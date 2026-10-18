@@ -211,3 +211,10 @@ harvest/timeline/.merge.lock
 /tools/playtest/.state/
 # The auto-sync watcher's own lock, state and log (tools/module-sync/autosync.mjs).
 /tools/module-sync/.autosync/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

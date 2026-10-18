@@ -1,75 +1,84 @@
 {
-  "permissions": {
-    "allow": [
-      "Bash(node tools/playtest/pt.mjs:*)",
-      "Read(tools/playtest/runs/**)"
-    ]
-  },
   "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "node tools/scene-edits/pre-edit.mjs",
+            "timeout": 30,
+            "type": "command"
+          },
+          {
+            "command": "node tools/story/pre-edit.mjs",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit"
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
           {
-            "type": "command",
             "command": "node tools/scene-signoff/console.mjs --line",
+            "statusMessage": "Checking the Sign-Off board…",
             "timeout": 30,
-            "statusMessage": "Checking the Sign-Off board…"
+            "type": "command"
           },
           {
-            "type": "command",
             "command": "node tools/module-sync/deploy-status.mjs",
+            "statusMessage": "Checking whether the Foundry server is behind…",
             "timeout": 30,
-            "statusMessage": "Checking whether the Foundry server is behind…"
+            "type": "command"
           },
           {
-            "type": "command",
             "command": "node tools/module-sync/autosync.mjs start",
+            "statusMessage": "Starting the auto-sync watcher…",
             "timeout": 30,
-            "statusMessage": "Starting the auto-sync watcher…"
+            "type": "command"
           },
           {
-            "type": "command",
             "command": "node tools/scene-edits/session-start.mjs",
+            "statusMessage": "Bringing Ingram's scene edits home from the server…",
             "timeout": 40,
-            "statusMessage": "Bringing Ingram's scene edits home from the server…"
+            "type": "command"
           },
           {
-            "type": "command",
             "command": "node tools/haunts/pull.mjs --line",
+            "statusMessage": "Bringing the haunts' regulars home from the server…",
             "timeout": 30,
-            "statusMessage": "Bringing the haunts' regulars home from the server…"
+            "type": "command"
           },
           {
-            "type": "command",
             "command": "node tools/objectives/pull.mjs --line",
+            "statusMessage": "Bringing the objectives home from the server…",
             "timeout": 30,
-            "statusMessage": "Bringing the objectives home from the server…"
+            "type": "command"
           },
           {
-            "type": "command",
             "command": "node tools/story/session-start.mjs",
+            "statusMessage": "Reading Ingram's edits and notes on the plot timeline…",
             "timeout": 30,
-            "statusMessage": "Reading Ingram's edits and notes on the plot timeline…"
+            "type": "command"
           }
         ]
-      }
-    ],
-    "PreToolUse": [
+      },
       {
-        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
-            "type": "command",
-            "command": "node tools/scene-edits/pre-edit.mjs",
-            "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "node tools/story/pre-edit.mjs",
-            "timeout": 15
+            "command": "bd prime --hook-json",
+            "type": "command"
           }
-        ]
+        ],
+        "matcher": ""
       }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node tools/playtest/pt.mjs:*)",
+      "Read(tools/playtest/runs/**)"
     ]
   }
 }

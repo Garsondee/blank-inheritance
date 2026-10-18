@@ -124,6 +124,7 @@ Two large reference trees live at the project root, both **gitignored** — same
 
 - **The story data refactor is under way, and other work is paused until Ingram says otherwise (2026-09-27): [design/story-data-refactor.md](design/story-data-refactor.md), [canon/README.md](canon/README.md).** `canon/` is the new tree: decisions (`canon/decisions/`, one file each; the LEDGER is frozen, so new decisions start at D047 there; record any lore Ingram states there word for word, the same turn), source records for whole documents she gives (`canon/sources/`), facts (`canon/world/`, each with `known`, who in the world knows it, and `told`, when the table hears it), the chapter plan with a rough day and time for every scene (`canon/plan/`), and scenes rebuilt one per output in play order (`canon/scenes/`, copied into `data/` by `node tools/story/story.mjs build`; never edit the `data/` copy of a canon scene). **Everything outside `canon/` is old: search it for ideas, never cite it.** Every scene you write or edit gets the re-read in `canon/reread.md`, recorded beside it, and is approved only when Ingram has read all of it. `node tools/story/story.mjs check` and `test/canon.test.mjs` enforce the rules; the Casebook is built by `tools/casebook/build.mjs`.
 - **Every piece of story material has one home, set by the filing rules at the top of [canon/README.md](canon/README.md) (D070, 2026-10-07): read them before writing anything about the story.** Only Episode One and the induction are ink; everything else is pencil (`status: sketch`, `by: ingram` or `by: claude`) until Ingram goes through it, and play material never cites pencil. File whatever she says about the story the same turn with `/lore`. No story fact goes in this file, memory, design documents or `ideas/entries/`. The whole design, and what is built of it, is [design/plot-timeline.md](design/plot-timeline.md): one store, an editable horizontal timeline of the whole adventure (`npm run timeline`; `-- --sandbox` for a scratch copy), and the consolidation of every old story store into canon. **The timeline interface is the gold standard for story (Ingram, D079, 2026-10-07): when any other tool, check, document or habit disagrees with how canon and the timeline hold the story, change the other thing; keep no older concept for its own sake. The merge of the whole store down to a manageable size has begun (D080; plot-timeline.md §8, step 7): `node tools/story/merge.mjs` joins pencil pieces of one thing, each merge undoable and shown to her on the page, so never hand-edit a merge record, take fact ids from `story context` (a merged id is gone), and extend a pencil fact rather than adding a near-duplicate.** **Ingram edits on that timeline too**: each day's edits are quoted in a `kind: timeline` decision that only the page writes, her notes are answered with `story note`, and `/plot` is the routine before touching the story.
+- **When Ingram wants to talk the plot through, that is the Narrative Agent's job ([design/narrative-agent.md](design/narrative-agent.md), 2026-10-17):** a project output style (`.claude/output-styles/narrative-agent.md`, picked from a session's Output style menu) or `/narrative` in any session. It reads `story horizon` (the whole plot, near, middle and far) before speaking, talks in story terms, never asks her a story question without the full decision brief (where it sits, what is fixed, why now, each option played out short to long term, how it survives the players going another way, a recommendation), and points at items on her open timeline (`tools/timeline/point.mjs`; `--what` says what she has open; `localhost:4193/#<id>` opens an item). Even outside that style: **never ask her a story decision without that context** (her complaint that started it).
 - **Don't resolve open design questions unilaterally.** They're listed in `data/campaign/open-questions.json` because they're the user's creative calls (tone, structure, character agency), not implementation details. Surface them when relevant; update a question's `status`/`resolution` and the fields that reference it only once the user actually decides.
 - **Don't invent the six kids/Frames' names, classes, or backstories.** Character creation is collaborative creative work with the user, not something to fill in to make the roster look complete.
 - **Mechanical/numeric content is NOT locked.** **Resonance, Bleed, Anchors, Suppression and the five ground roles were all CUT on 2026-09-20**: build nothing on them and treat any surviving reference as dead text (`open-questions.json#resonance-playability`, `#bleed-playability`, `#anchors-without-resonance`, `#ground-roles-viability`). What replaced the old spine: lockstep levelling, Frames and vehicles as PC-grade sheets that amplify the pilot, and a credit budget that buys capability, never levels. Time Economy and Contact Pool are still written as concrete rules, but treat the whole mechanical layer as provisional rather than settled. **The standing requirement, from Ingram 2026-09-13: this is a heavily modified SF2E campaign first — every player must have real agency over their own role and actions, and nothing should stray from what makes a good SF2E table experience, however close the design gets to the genre fantasy.**
@@ -135,3 +136,59 @@ Two large reference trees live at the project root, both **gitignored** — same
 - **One authoritative writer per contested field, and it's a test, not a comment — [design/data-ownership.md](design/data-ownership.md).** When a field could plausibly be written by more than one tool (Claude's generators, the Location Editor, the Foundry module, a future Desk...), exactly one is the real one, declared in the schema itself, and — where it matters enough to have already caused a real collision, as `authoring.status` did on 2026-09-18 between the (since-retired) gazetteer and the Desk (built and closed 2026-09-20) — enforced by a test that fails if a second writer touches it. Extends `design/foundry-module-design.md` §0's authored/promotable/runtime field taxonomy with a fourth class, `lifecycle`, for exactly this shape. This does not by itself resolve the standing data-fragmentation problem across the ~43 storage bins this campaign's information lives in (that consolidation is still Ingram's own call) — it is the mechanism that keeps a new bin from silently forking into two disagreeing authorities the way this one almost did.
 - **FROZEN 2026-10-07: the node registry ([design/node-registry.md](design/node-registry.md)) is superseded by `canon/`; its session-start hook is retired and nothing new is authored as a Node.** What it was, for history: the sibling problem one level up from field ownership, proposed and largely built 2026-09-19. Where `data-ownership.md` is about who may *write* a contested field, this is about where a contested *story fact or open narrative thread* canonically lives, so it stops getting silently copied into two files that then drift — found live the same day, twice: a mystery-ledger payoff assigned "Ch5" in one scene brief and "currently unassigned" in another (both wrong — the real answer was cleared for reassignment in `ch1-v2.md` §5 and neither file knew it), and an episode file still describing a reveal `ch1-v2.md` had already corrected elsewhere. A **Node** — one shared shape (status, an optional enumerated set of candidate resolutions, a generated backlink list) generalizing five things this project already independently reinvented (`open-questions.json`, the now-retired `naming-placeholders.json`, `npc.schema.json`'s `socialProfile.facts`, the bible's own per-entity "Open questions"/"Appearances so far" sections, and the Mystery Ledger's plant→payoff table) — authored inline in the entity file it belongs to (never a new storage bin), referenced from data files via a `nodeRefs` field instead of being restated in prose. **Built:** `tools/node-registry/generate.mjs` (the generator, walking `ideas/story/**/*.md` for Node blocks and `data/**/*.json` for `nodeRefs`, producing `data/generated/node-index.json` — never hand-edited); `tools/node-registry/detect-stale-claims.mjs` (a related but distinct lint — scans for prose claiming something doesn't exist paired with a path, checked against the real filesystem; a third bug class found live the same day, alongside duplicated facts and broken references); both combined into a `SessionStart` hook (`tools/node-registry/session-start-summary.mjs`, wired via `.claude/settings.json`) surfacing broken refs/orphans/stale claims/oldest-open automatically at session start; `test/node-registry.test.mjs` and `test/stale-claims.test.mjs`. `mitflits.md` is the pilot file, retrofitted with a real inline Node. Explicitly does not consolidate the ~43-bin crisis and says so — check `design/node-registry.md`'s own header for current node counts rather than trusting this line, which moves slower than the code.
 - **Check `ideas/entries/` before starting speculative new work.** A lot of forward-looking scope (asset pipeline, mech classification, audio system, UI panel, antagonist structure, etc.) is already captured there with a real status — don't re-propose or re-decide something that's already `accepted` there, and don't start building something still sitting at `new` without checking whether it's actually been prioritized.
+
+
+<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:1105d646 -->
+## Beads Issue Tracker
+
+This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
+
+### Quick Reference
+
+```bash
+bd ready              # Find available work
+bd show <id>          # View issue details
+bd update <id> --claim  # Claim work
+bd close <id>         # Complete work
+```
+
+### Rules
+
+- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
+- Run `bd prime` for detailed command reference and session close protocol
+- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
+
+**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
+
+## Agent Context Profiles
+
+The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
+
+- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
+- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
+- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
+
+## Session Completion
+
+This protocol applies when ending a Beads implementation workflow. It is subordinate to explicit user, repository, and orchestrator instructions.
+
+1. **File issues for remaining work** - Create beads for anything that needs follow-up
+2. **Run quality gates** (if code changed) - Tests, linters, builds
+3. **Update issue status** - Close finished work, update in-progress items
+4. **Handle git/sync by active profile**:
+   ```bash
+   # Conservative/minimal/default: report status and proposed commands; wait for approval.
+   git status
+
+   # Team-maintainer opt-in only, unless current instructions forbid it:
+   git pull --rebase
+   git push
+   git status
+   ```
+5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
+
+**Critical rules:**
+- Explicit user or orchestrator instructions override this Beads block.
+- Do not commit or push without clear authority from the active profile or the current user request.
+- If a required sync or push is blocked, stop and report the exact command and error.
+<!-- END BEADS INTEGRATION -->
