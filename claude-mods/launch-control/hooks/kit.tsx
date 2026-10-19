@@ -68,13 +68,25 @@ export function makeKit(els: Elements, cols: number, surface: string) {
     <Button key={p.id} label={p.label} onPress={p.onPress} variant={p.primary ? 'primary' : undefined} dimColor={p.dim} hotkey={p.hotkey} />
   )
 
+  /**
+   * A line she can press, with its dressing beside it. The app draws everything inside a button in the button's own
+   * colours, so a coloured dot, a ✓ or a dim aside never goes inside one: the words are the label, the rest are siblings.
+   */
+  const Line = (p: { id: string; label: string; onPress: () => void; lead?: any; trail?: any; dim?: boolean }) => (
+    <Box flexDirection="row" flexWrap="wrap" columnGap="sm">
+      {p.lead ?? null}
+      <Button key={p.id} plain label={p.label} dimColor={p.dim} onPress={p.onPress} />
+      {p.trail ?? null}
+    </Box>
+  )
+
   /** A progress bar: a drawing where the app has Svg, blocks of text where it does not. */
   const Bar = (p: { value: number; max: number; tone?: Light; label?: string; w?: number }) => {
     const max = Math.max(1, p.max)
     const frac = Math.max(0, Math.min(1, p.value / max))
     const tone: Light = p.tone ?? (frac >= 1 ? 'green' : 'amber')
     if (hasSvg) {
-      const w = Math.round(p.w ?? Math.min(420, Math.max(120, width * 6.5)))
+      const w = Math.round(p.w ?? Math.min(720, Math.max(160, width * 7)))
       const bar = 8
       const fill = Math.round(w * frac)
       const source = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${bar}" width="${w}" height="${bar}"><rect width="${w}" height="${bar}" rx="4" fill="${HEX.track}"/>${fill > 0 ? `<rect width="${Math.max(bar, fill)}" height="${bar}" rx="4" fill="${lightHex(tone)}"/>` : ''}</svg>`
@@ -93,5 +105,5 @@ export function makeKit(els: Elements, cols: number, surface: string) {
   /** A thin rule across the pane. */
   const Rule = () => <Text dimColor wrap="truncate">{'─'.repeat(Math.min(width, 90))}</Text>
 
-  return { Box, Text, Button, Input, Select, Svg, Link, Markdown, Code, hasSvg, cols: width, Label, Title, Note, Mono, Chip, Lamp, MarkGlyph, Card, Btn, Bar, Rule }
+  return { Box, Text, Button, Input, Select, Svg, Link, Markdown, Code, hasSvg, cols: width, Label, Title, Note, Mono, Chip, Lamp, MarkGlyph, Card, Btn, Line, Bar, Rule }
 }

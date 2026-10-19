@@ -4,7 +4,7 @@ import type { Register } from 'claude-code'
 import type { Actions, Draft, FindHit } from './actions'
 import { contextLine } from './context'
 import { ELSEWHERE, lc, lcAct, repoRoot } from './engine'
-import { minutesText } from './format'
+import { agoText, minutesText } from './format'
 import { makeKit } from './kit'
 import { parseSnap } from './model'
 import type { SceneDetail, SceneRow, Snap } from './model'
@@ -280,6 +280,41 @@ function actionsFor($: any, found: FindHit[] = []): Actions {
   return a
 }
 
+/**
+ * What the pane was last drawn into, kept in the plugin's own store so Claude can see how it really looks (which
+ * surface, how many columns) without a screen. Written at most once in ten seconds, and only when something changed.
+ */
+async function noteRender($: any, e: any, tab: string): Promise<void> {
+  const now = await $.clock.now()
+  const note = { surface: e.surface ?? null, columns: e.viewport?.columns ?? null, rows: e.viewport?.rows ?? null, bodyColumns: e.props?.bodyColumns ?? null, placement: e.props?.placement ?? null, tab }
+  const bad: any = await $.store.get('renderError')
+  if (bad && bad.tab === tab) await $.store.delete('renderError') // it drew this time: the old failure no longer stands
+  const before: any = await $.store.get('render')
+  if (before) {
+    const { at, ...was } = before
+    const changed = JSON.stringify(was) !== JSON.stringify(note)
+    if (!changed && now - at < 600_000) return // the same as last time: only the time is refreshed, every ten minutes
+    if (changed && now - at < 10_000) return // changing fast (the window being resized): wait
+  }
+  await $.store.set('render', { ...note, at: now })
+}
+
+/** The pane's drawing record, as plain lines for Claude's state report. */
+async function paneNote($: any): Promise<string> {
+  try {
+    const d: any = await $.store.get('render')
+    const bad: any = await $.store.get('renderError')
+    const now = await $.clock.now()
+    const lines = ['PANE (the real thing, as last drawn):']
+    if (!d) lines.push('  never drawn yet: nobody has had it open since it was installed.')
+    else lines.push(`  ${d.surface} surface, ${d.columns ?? '?'} columns by ${d.rows ?? '?'} rows (body ${d.bodyColumns ?? '?'} wide, ${d.placement ?? 'placement unknown'}), tab ${d.tab}, ${agoText(d.at, now)}.`)
+    if (bad) lines.push(`  last draw failure on the ${bad.tab} tab: ${bad.message} (${agoText(bad.at, now)})`)
+    return lines.join('\n')
+  } catch {
+    return ''
+  }
+}
+
 /** The hook that answers one of Claude's tools: ask the engine, and say plainly what came of it. */
 async function serveTool($: any, e: any, short: string) {
   const input: Record<string, any> = { ...e }
@@ -291,7 +326,8 @@ async function serveTool($: any, e: any, short: string) {
   const root = await repoRoot($)
   if (plan.kind === 'read') {
     const r = await lc($, root, plan.args)
-    return r.text ? { result: r.text } : { deny: r.error ?? 'Launch Control did not answer.' }
+    if (!r.text) return { deny: r.error ?? 'Launch Control did not answer.' }
+    return { result: short === 'state' ? `${r.text}\n\n${await paneNote($)}` : r.text }
   }
   if (plan.kind === 'today') {
     const mode = plan.input.action ?? 'show'
@@ -337,6 +373,69 @@ async function toolToday($: any, e: any) {
 }
 async function toolNote($: any, e: any) {
   return serveTool($, e, 'note')
+}
+
+/** Draw the pane: the snapshot as the six tabs, or a plain word about why there is nothing to show yet. */
+async function drawPane($: any, e: any) {
+  const els = $.ui.resolve(e)
+  const k = makeKit(els, e.props.bodyColumns ?? 60, e.surface)
+  const { Box, Text } = k
+  const u = await read($, ui)
+  quiet(noteRender($, e, u.tab))
+  const text = await read($, snapshot)
+  const failure = await read($, error)
+  const loading = await read($, isLoading)
+  const fetched = await read($, fetchedAt)
+  const detailText = await read($, detail)
+  const hitsText = await read($, hits)
+  const nowMs = await $.clock.now()
+  const a = actionsFor($, parseJson<FindHit[]>(hitsText, []))
+  const snap: Snap | null = parseSnap(text)
+  if (!snap) {
+    return (
+      <Box flexDirection="column" gap="md">
+        {failure ? <Text color="error">{failure}</Text> : <Text dimColor>{loading ? 'Looking at the repository…' : 'Starting up…'}</Text>}
+        {k.Btn({ id: 'again', label: 'Try again', onPress: a.refresh })}
+      </Box>
+    )
+  }
+  const c: Ctx = { k, snap, ui: u, detail: parseJson<SceneDetail | null>(detailText, null), run: await read($, run), draft: await read($, draft), nowMs, fetchedAt: fetched, isLoading: loading, a }
+  const body = u.tab === 'queue' ? Queue(c) : u.tab === 'scenes' ? Scenes(c) : u.tab === 'plot' ? Plot(c) : u.tab === 'board' ? Board(c) : u.tab === 'notes' ? Notes(c) : Home(c)
+  return (
+    <Box flexDirection="column" gap="md">
+      {Header(c)}
+      {failure ? (
+        <Text color="error" size="footnote">
+          {`The last look failed: ${failure}`}
+        </Text>
+      ) : null}
+      {body}
+    </Box>
+  )
+}
+
+/** The pane's hook: a screen that cannot be drawn says so on the pane, and leaves the reason where Claude can read it. */
+async function paneHook($: any, e: any) {
+  try {
+    return await drawPane($, e)
+  } catch (err: any) {
+    const message = String(err?.message ?? err)
+    try {
+      const shown = await read($, ui)
+      await $.store.set('renderError', { at: await $.clock.now(), tab: shown.tab, message: message.slice(0, 300) })
+    } catch {
+      /* the note is only for Claude */
+    }
+    const { Box, Text } = $.ui.resolve(e)
+    return (
+      <Box flexDirection="column" gap="sm">
+        <Text color="error">This screen could not be drawn. Claude can see why.</Text>
+        <Text size="footnote" dimColor>
+          {message.slice(0, 160)}
+        </Text>
+      </Box>
+    )
+  }
 }
 
 export const register: Register = on => {
@@ -475,45 +574,7 @@ export const register: Register = on => {
   on('tool.call', { tool: 'mcp__launch-control__note' }, toolNote).catch(toolFailed)
 
   // ---- the pane
-  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
-    const els = $.ui.resolve(e)
-    const k = makeKit(els, e.props.bodyColumns ?? 60, e.surface)
-    const { Box, Text } = k
-    const u = await read($, ui)
-    const text = await read($, snapshot)
-    const failure = await read($, error)
-    const loading = await read($, isLoading)
-    const fetched = await read($, fetchedAt)
-    const detailText = await read($, detail)
-    const hitsText = await read($, hits)
-    const nowMs = await $.clock.now()
-    const a = actionsFor($, parseJson<FindHit[]>(hitsText, []))
-    const snap: Snap | null = parseSnap(text)
-    if (!snap) {
-      return (
-        <Box flexDirection="column" gap="md">
-          <Text weight="semibold" size="heading" color="claude">
-            Launch Control
-          </Text>
-          {failure ? <Text color="error">{failure}</Text> : <Text dimColor>{loading ? 'Looking at the repository…' : 'Starting up…'}</Text>}
-          {k.Btn({ id: 'again', label: 'Try again', onPress: a.refresh })}
-        </Box>
-      )
-    }
-    const c: Ctx = { k, snap, ui: u, detail: parseJson<SceneDetail | null>(detailText, null), run: await read($, run), draft: await read($, draft), nowMs, fetchedAt: fetched, isLoading: loading, a }
-    const body = u.tab === 'queue' ? Queue(c) : u.tab === 'scenes' ? Scenes(c) : u.tab === 'plot' ? Plot(c) : u.tab === 'board' ? Board(c) : u.tab === 'notes' ? Notes(c) : Home(c)
-    return (
-      <Box flexDirection="column" gap="md">
-        {Header(c)}
-        {failure ? (
-          <Text color="error" size="footnote">
-            {`The last look failed: ${failure}`}
-          </Text>
-        ) : null}
-        {body}
-      </Box>
-    )
-  })
+  on('ui.render', { component: 'Pane', requestId: PANE }, paneHook)
 
   // ---- the band above the prompt
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {

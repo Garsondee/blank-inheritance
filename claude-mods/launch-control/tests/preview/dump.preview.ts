@@ -11,7 +11,8 @@ test('every tab is drawn and kept for the picture', async ($, on) => {
   on('tool.call', () => ({ result: 'ok' }))
   await ready($)
   const shots: Record<string, unknown> = {}
-  const widths = { wide: 96, narrow: 44 }
+  // 106 is what the Desktop app's docked pane really gave the body when it was first drawn (116 columns by 82 rows).
+  const widths = { wide: 106, narrow: 52 }
   for (const [name, cols] of Object.entries(widths)) {
     const ui = await $.ui.mount({ ...PANE, surface: 'desktop', props: { ...PANE.props, bodyColumns: cols } })
     await until(() => ui.find({ key: 'tab-queue' }))
@@ -47,7 +48,7 @@ test('every tab is drawn and kept for the picture', async ($, on) => {
   }
   await $.turn.start({ text: 'go', turnId: 't1' })
   await $.tool.call({ tool: 'Edit', file_path: 'C:/repo/canon/scenes/episode-c1e1--assembly.json' })
-  const busyPane = await $.ui.mount({ ...PANE, surface: 'desktop', props: { ...PANE.props, bodyColumns: 96 } })
+  const busyPane = await $.ui.mount({ ...PANE, surface: 'desktop', props: { ...PANE.props, bodyColumns: 106 } })
   await wait(80)
   shots['wide:home-busy'] = await busyPane.drawn()
   await busyPane.unmount()

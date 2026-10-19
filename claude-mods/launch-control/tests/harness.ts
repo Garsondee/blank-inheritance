@@ -69,6 +69,10 @@ export function world(on: any, answers: Record<string, any> = {}, snapText: stri
     store.set(e.key, e.value)
     return { value: undefined }
   })
+  on('store.delete', (_$: any, e: any) => {
+    store.delete(e.key)
+    return { value: undefined }
+  })
   on('ui.open', (_$: any, e: any) => {
     opens.push(e.pane ?? e)
     return { value: { isPlaced: true } }

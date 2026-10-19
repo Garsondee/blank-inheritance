@@ -156,6 +156,33 @@ test('a session that starts in a folder inside the repository finds the engine a
   expect(w.runs.filter(r => r.argv[2] === 'find').every(r => r.cwd === 'C:/repo')).toBe(true)
 })
 
+test('the state tool says how the pane was last drawn, or that nobody has opened it yet', async ($, on) => {
+  world(on)
+  await ready($)
+  const before = await $.tool.call({ tool: 'mcp__launch-control__state' })
+  expect(String(before.result)).toContain('never drawn yet')
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await until(() => ui.find({ key: 'tab-queue' }))).toBeDefined()
+  await ui.press({ key: 'tab-queue' })
+  await ui.unmount()
+  await wait(30)
+  const after = await $.tool.call({ tool: 'mcp__launch-control__state' })
+  expect(String(after.result)).toContain('PANE (the real thing, as last drawn):')
+  expect(String(after.result)).toContain('desktop surface, 110 columns by 40 rows (body 64 wide, dock), tab home')
+  expect(String(after.result)).not.toContain('last draw failure')
+})
+
+test('a screen that cannot be drawn says so on the pane instead of vanishing, and Claude can see why', async ($, on) => {
+  world(on, {}, JSON.stringify({ v: 1 }))
+  await ready($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await until(() => ui.find({ type: 'Text', text: /could not be drawn/ }))).toBeDefined()
+  await ui.unmount()
+  const state = await $.tool.call({ tool: 'mcp__launch-control__state' })
+  expect(String(state.result)).toContain('last draw failure on the home tab')
+})
+
 test('a failing engine is shown on the pane, with a way to try again', async ($, on) => {
   world(on, {}, undefined, { run: () => ({ exitCode: 1, stdout: '', stderr: 'bd: not found' }) })
   await ready($)

@@ -1,4 +1,5 @@
-// The top of the pane: the name, when it last looked, and the six tabs.
+// The top of the pane: the six tabs, and when it last looked. The app already puts "Launch Control" in the pane's own title
+// bar, so the pane does not say it again.
 import { agoText } from '../format'
 import type { Ctx } from './ctx'
 import type { Tab } from '../../types'
@@ -27,11 +28,12 @@ export function Header(c: Ctx) {
   const updated = c.fetchedAt ? agoText(c.fetchedAt, c.nowMs) : 'not yet'
   return (
     <Box flexDirection="column" gap="sm">
-      <Box flexDirection="row" justifyContent="space-between" columnGap="md">
-        <Box flexDirection="row" columnGap="sm">
-          <Text weight="semibold" size="heading" color="claude">
-            Launch Control
-          </Text>
+      <Box flexDirection="row" flexWrap="wrap" justifyContent="space-between" columnGap="md" rowGap="xs">
+        <Box flexDirection="row" flexWrap="wrap" columnGap="sm" rowGap="xs">
+          {TABS.map(t => {
+            const b = badge(c, t.key)
+            return <Button key={`tab-${t.key}`} label={b ? `${t.label} ${b}` : t.label} variant={ui.tab === t.key ? 'primary' : undefined} onPress={() => a.tab(t.key)} />
+          })}
         </Box>
         <Box flexDirection="row" columnGap="sm">
           <Text size="footnote" dimColor>
@@ -39,18 +41,6 @@ export function Header(c: Ctx) {
           </Text>
           <Button key="refresh" plain label="⟳" onPress={a.refresh} />
         </Box>
-      </Box>
-      <Box flexDirection="row" flexWrap="wrap" columnGap="sm">
-        {TABS.map(t => {
-          const b = badge(c, t.key)
-          const kids: any[] = [t.label]
-          if (b) kids.push(' ', <Text dimColor={ui.tab !== t.key}>{b}</Text>)
-          return (
-            <Button key={`tab-${t.key}`} variant={ui.tab === t.key ? 'primary' : undefined} onPress={() => a.tab(t.key)}>
-              {kids}
-            </Button>
-          )
-        })}
       </Box>
       {ui.notice ? (
         <Box flexDirection="row" columnGap="sm">

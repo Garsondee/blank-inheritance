@@ -8,6 +8,12 @@ import type { Ctx } from './ctx'
 
 const KIND_WORD: Record<string, string> = { plot: 'plot', light: 'light', downtime: 'downtime' }
 
+/** What a row is waiting for, in a few words. */
+function statusOf(r: SceneRow): string {
+  const what = r.ready ? 'ready' : r.state === 'unwritten' ? 'not written' : r.state === 'old-draft' ? 'old draft' : r.step ? `needs ${r.step.rung}` : ''
+  return `${what}${r.fight ? `${what ? ' · ' : ''}fight` : ''}`
+}
+
 function Marks(c: Ctx, r: SceneRow) {
   const { Text } = c.k
   return (
@@ -156,6 +162,8 @@ export function Scenes(c: Ctx) {
   const rows = rowsOf(snap, key)
   const t = snap.scenes.totals
   const def = snap.scenes.definition
+  // The title column is as wide as the titles need, so the marks sit near them instead of at the far edge of a wide pane.
+  const titleW = Math.max(26, Math.min(46, k.cols - 26))
   return (
     <Box flexDirection="column" gap="md">
       <Box flexDirection="column">
@@ -168,9 +176,7 @@ export function Scenes(c: Ctx) {
       </Box>
       <Box flexDirection="row" flexWrap="wrap" columnGap="sm">
         {groups.map(g => (
-          <Button key={`g-${g.key}`} variant={key === g.key ? 'primary' : undefined} onPress={() => a.patch({ group: g.key, scene: null })}>
-            {[g.title.replace(/:.*$/, ''), ' ', <Text dimColor={key !== g.key}>{`${g.ready}/${g.written}`}</Text>]}
-          </Button>
+          <Button key={`g-${g.key}`} label={`${g.title.replace(/:.*$/, '')} ${g.ready}/${g.written}`} variant={key === g.key ? 'primary' : undefined} onPress={() => a.patch({ group: g.key, scene: null })} />
         ))}
       </Box>
       <Note>{`Each row: ${snap.scenes.rungs.map(g => g.label).join(' · ')}.  ● yes  ◐ look  ✕ no  ○ not yet  · waits`}</Note>
@@ -179,16 +185,13 @@ export function Scenes(c: Ctx) {
           const open = ui.scene === r.id
           return (
             <Box flexDirection="column">
-              <Box flexDirection="row" justifyContent="space-between" columnGap="md">
-                <Button key={`sc-${r.id}`} plain onPress={() => a.openScene(open ? null : r.id)}>
-                  {[
-                    <Text dimColor size="footnote" tabular>{String(r.n).padStart(2, ' ')}</Text>,
-                    '  ',
-                    <Text weight={open ? 'semibold' : 'regular'} dimColor={r.state === 'unwritten'}>{r.title}</Text>,
-                    <Text dimColor size="footnote">{`  ${r.ready ? 'ready' : r.state === 'unwritten' ? 'not written' : r.state === 'old-draft' ? 'old draft' : r.step ? 'needs ' + r.step.rung : ''}${r.fight ? ' · fight' : ''}`}</Text>,
-                  ]}
-                </Button>
+              <Box flexDirection="row" flexWrap="wrap" columnGap="md">
+                <Box width={titleW} flexDirection="row" columnGap="sm">
+                  <Text dimColor size="footnote" tabular>{open ? ' ▾' : String(r.n).padStart(2, ' ')}</Text>
+                  <Button key={`sc-${r.id}`} plain dimColor={r.state === 'unwritten'} label={r.title} onPress={() => a.openScene(open ? null : r.id)} />
+                </Box>
                 {Marks(c, r)}
+                <Text dimColor size="footnote">{statusOf(r)}</Text>
               </Box>
               {open ? Detail(c, r) : null}
             </Box>

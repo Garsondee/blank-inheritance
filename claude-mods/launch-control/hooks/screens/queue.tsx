@@ -44,21 +44,19 @@ function Detail(c: Ctx, i: QueueItem) {
 
 function Row(c: Ctx, i: QueueItem) {
   const { k, ui, a } = c
-  const { Box, Text, Button } = k
+  const { Box, Text, Line } = k
   const open = ui.open === i.id
   const meta = [i.kindLabel, minutesText(i.minutes), i.priority === 0 ? 'P0' : '', i.snoozedUntil ? `put off to ${i.snoozedUntil}` : '', i.blockedBy.length ? 'waiting' : ''].filter(Boolean).join(' · ')
   return (
     <Box flexDirection="column">
-      <Button key={`q-${i.id}`} plain onPress={() => a.patch({ open: open ? null : i.id })}>
-        {[
-          <Text color="inactive">{open ? '▾' : '▸'}</Text>,
-          ' ',
-          <Text weight={open ? 'semibold' : 'regular'} dimColor={Boolean(i.snoozedUntil) || i.blockedBy.length > 0}>
-            {i.title}
-          </Text>,
-          <Text dimColor size="footnote">{`  ${meta}`}</Text>,
-        ]}
-      </Button>
+      <Line
+        id={`q-${i.id}`}
+        label={i.title}
+        dim={Boolean(i.snoozedUntil) || i.blockedBy.length > 0}
+        lead={<Text color="inactive">{open ? '▾' : '▸'}</Text>}
+        trail={<Text dimColor size="footnote">{meta}</Text>}
+        onPress={() => a.patch({ open: open ? null : i.id })}
+      />
       {open ? Detail(c, i) : null}
     </Box>
   )
@@ -80,13 +78,9 @@ export function Queue(c: Ctx) {
         <Note>{t.count ? `About ${minutesText(t.minutes)} in all; ${t.quick} take under ten minutes. Most urgent first.` : 'Everything on the board is with Claude.'}</Note>
       </Box>
       <Box flexDirection="row" flexWrap="wrap" columnGap="sm">
-        <Button key="f-all" variant={ui.filter === 'all' ? 'primary' : undefined} onPress={() => a.patch({ filter: 'all', more: false })}>
-          {['All ', <Text dimColor={ui.filter !== 'all'}>{String(t.count)}</Text>]}
-        </Button>
+        <Button key="f-all" label={`All ${t.count}`} variant={ui.filter === 'all' ? 'primary' : undefined} onPress={() => a.patch({ filter: 'all', more: false })} />
         {KINDS.filter(kk => t.byKind[kk.key]).map(kk => (
-          <Button key={`f-${kk.key}`} variant={ui.filter === kk.key ? 'primary' : undefined} onPress={() => a.patch({ filter: kk.key, more: false })}>
-            {[`${kk.label} `, <Text dimColor={ui.filter !== kk.key}>{String(t.byKind[kk.key].count)}</Text>]}
-          </Button>
+          <Button key={`f-${kk.key}`} label={`${kk.label} ${t.byKind[kk.key].count}`} variant={ui.filter === kk.key ? 'primary' : undefined} onPress={() => a.patch({ filter: kk.key, more: false })} />
         ))}
       </Box>
       <Box flexDirection="column">{shown.map(i => Row(c, i))}</Box>

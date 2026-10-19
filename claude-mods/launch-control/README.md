@@ -93,6 +93,13 @@ script, nothing at all) still draws. They do not see pixels: the paint is the ho
 
 ## Things this platform taught us
 
+- **The app draws everything inside a button in the button's own colours** (seen on the real pane: the dots inside
+  buttons came out white). A button holds its words as its `label`; a coloured dot, a tick or a dim aside goes beside it
+  in a row (`Line` in `hooks/kit.tsx`). A test holds this for every tab.
+- The pane's own title bar already says "Launch Control"; the pane does not repeat it.
+- The docked pane was 116 columns by 82 rows on the first real draw (body 106). The `state` tool's last line reports the
+  size it was last drawn at, and any screen that failed to draw.
+
 - `$` may be passed only to **function declarations** (not to a name bound to a function expression), and a hook must be
   a literal function or the name of one: a factory like `serveTool('state')` is refused by `validate`.
 - Never name a local `h`: it shadows the JSX factory and every tree after it fails with "h is not a function".

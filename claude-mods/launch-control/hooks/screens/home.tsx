@@ -90,21 +90,21 @@ function NextMove(c: Ctx) {
 
 function Today(c: Ctx) {
   const { k, snap, a } = c
-  const { Box, Text, Button, Card, Btn, Note } = k
+  const { Box, Text, Card, Btn, Line, Note } = k
   const items = snap.plan.items
   const done = items.filter(i => i.done).length
   const mins = items.filter(i => !i.done).reduce((n, i) => n + i.minutes, 0)
   return (
     <Card title="Today" right={<Text size="footnote" dimColor>{items.length ? `${done} of ${items.length} · ${mins ? `about ${minutesText(mins)} to go` : 'all done'}` : 'not chosen yet'}</Text>}>
       {items.map(i => (
-        <Button key={`today-${i.id}`} plain onPress={() => a.tick(i.id, !i.done)}>
-          {[
-            <Text color={i.done ? 'success' : 'inactive'}>{i.done ? '✓' : '○'}</Text>,
-            ' ',
-            <Text dimColor={i.done} strikethrough={i.done}>{i.title}</Text>,
-            <Text dimColor size="footnote">{`  ${minutesText(i.minutes)}`}</Text>,
-          ]}
-        </Button>
+        <Line
+          id={`today-${i.id}`}
+          label={i.title}
+          dim={i.done}
+          lead={<Text color={i.done ? 'success' : 'inactive'}>{i.done ? '✓' : '○'}</Text>}
+          trail={<Text dimColor size="footnote">{minutesText(i.minutes)}</Text>}
+          onPress={() => a.tick(i.id, !i.done)}
+        />
       ))}
       {snap.plan.allDone ? <Text color="success">That is today. Everything else can wait.</Text> : null}
       {!items.length ? <Note>Pick up to three things and the day has a finish line.</Note> : null}
@@ -117,33 +117,29 @@ function Today(c: Ctx) {
 
 function Safe(c: Ctx) {
   const { k, snap, ui, a } = c
-  const { Box, Text, Button, Card, Lamp, Note } = k
+  const { Box, Card, Lamp, Line, Note } = k
   const shown = snap.safety.lights.find(l => l.id === ui.light) ?? snap.safety.lights.find(l => l.light !== 'green') ?? snap.safety.lights[0]
   return (
     <Card title="Is everything safe?" tone={LIGHT_COLOR[snap.safety.worst]}>
       <Box flexDirection="row" flexWrap="wrap" columnGap="md">
         {snap.safety.lights.map(l => (
-          <Button key={`light-${l.id}`} plain onPress={() => a.patch({ light: l.id })}>
-            {[<Lamp light={l.light} />, ' ', <Text weight={shown?.id === l.id ? 'semibold' : 'regular'}>{l.label}</Text>]}
-          </Button>
+          <Line id={`light-${l.id}`} label={l.label} lead={<Lamp light={l.light} />} onPress={() => a.patch({ light: l.id })} />
         ))}
       </Box>
-      {shown ? <Note>{`${lightWord(shown.light)}: ${shown.text}`}</Note> : null}
+      {shown ? <Note>{`${shown.label} (${lightWord(shown.light)}): ${shown.text}`}</Note> : null}
     </Card>
   )
 }
 
 function Worries(c: Ctx) {
   const { k, snap, a } = c
-  const { Box, Text, Button, Card, Lamp, Note } = k
+  const { Box, Text, Card, Lamp, Line, Note } = k
   const bad = snap.worries.filter(w => w.light !== 'green').length
   return (
     <Card title="What I am worried about" right={<Text size="footnote" dimColor>{bad ? `${bad} to watch` : 'all clear'}</Text>}>
       {snap.worries.map(w => (
         <Box flexDirection="column">
-          <Button key={`worry-${w.id}`} plain onPress={() => a.tab(w.tab as any)}>
-            {[<Lamp light={w.light} />, ' ', <Text weight="semibold">{w.label}</Text>]}
-          </Button>
+          <Line id={`worry-${w.id}`} label={w.label} lead={<Lamp light={w.light} />} onPress={() => a.tab(w.tab as any)} />
           <Note>{w.evidence}</Note>
         </Box>
       ))}

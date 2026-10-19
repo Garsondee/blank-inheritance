@@ -6,7 +6,7 @@ import type { Ctx } from './ctx'
 
 export function Plot(c: Ctx) {
   const { k, snap, a } = c
-  const { Box, Text, Btn, Button, Card, Note, Mono, Link } = k
+  const { Box, Text, Btn, Line, Card, Note, Mono, Link } = k
   const p = snap.plot
   return (
     <Box flexDirection="column" gap="md">
@@ -39,11 +39,7 @@ export function Plot(c: Ctx) {
       {p.weakQuestions.length ? (
         <Card title={`Questions with too few roads (${p.weakQuestions.length})`}>
           {p.weakQuestions.map(q => (
-            <Box flexDirection="row" flexWrap="wrap" columnGap="sm">
-              <Button key={`wq-${q.id}`} plain onPress={() => a.point(q.id)}>
-                {[<Text weight="semibold">{q.id}</Text>, <Text dimColor size="footnote">{`  ${q.message}`}</Text>]}
-              </Button>
-            </Box>
+            <Line id={`wq-${q.id}`} label={q.id} trail={<Text dimColor size="footnote">{q.message}</Text>} onPress={() => a.point(q.id)} />
           ))}
           <Note>A mystery should be solvable three ways, so one missed clue never blocks the table.</Note>
         </Card>

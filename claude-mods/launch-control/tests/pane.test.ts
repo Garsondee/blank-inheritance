@@ -11,16 +11,49 @@ test('Home draws the next move, today, the runway, the safety lights and the wor
   await ready($)
   for (const surface of SURFACES) {
     const ui = await $.ui.mount({ ...PANE, surface })
-    expect(await until(() => ui.find({ type: 'Text', text: 'Launch Control' }))).toBeDefined()
+    expect(await until(() => ui.find({ key: 'tab-home' }))).toBeDefined()
+    // the app's own title bar says "Launch Control": the pane does not say it a second time
+    expect(await ui.find({ type: 'Text', text: 'Launch Control' })).toBeUndefined()
     expect(await until(() => ui.find({ type: 'Text', text: /Decide: what 'ready' means for a scene/ }))).toBeDefined()
     expect(await ui.find({ key: 'plan-day' })).toBeDefined()
     expect(await ui.find({ type: 'Text', text: /Session 0/ })).toBeDefined()
     expect(await ui.find({ type: 'Text', text: /Is everything safe/i })).toBeDefined()
-    expect(await ui.find({ type: 'Text', text: /I don't know what DONE looks like/ })).toBeDefined()
+    expect(await ui.find({ key: 'worry-done' })).toBeDefined() // a worry is a pressable line: its words are the button's label
+    expect(await ui.find({ type: 'Text', text: /Proposed: 7 things must be true of a scene/ })).toBeDefined()
     expect(await ui.find({ key: 'next-brief' })).toBeDefined()
     expect(await ui.find({ key: 'tab-queue' })).toBeDefined()
     await ui.unmount()
   }
+})
+
+/** The buttons in a drawn tree that hold anything but words. */
+function dressedButtons(tree: any, found: string[] = []): string[] {
+  if (!tree || typeof tree !== 'object') return found
+  if (tree.type === 'Button' && (tree.children ?? []).some((c: any) => c !== null && typeof c === 'object')) found.push(String(tree.props?.key ?? tree.props?.label ?? '?'))
+  for (const c of tree.children ?? []) dressedButtons(c, found)
+  return found
+}
+
+test('a button holds words only: the app draws its contents in its own colours, so dots, ticks and dim parts sit beside it', async ($, on) => {
+  // Learned from the real pane: the traffic-light dots inside buttons came out white.
+  world(on)
+  await ready($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  await until(() => ui.find({ key: 'tab-queue' }))
+  const dressed: string[] = []
+  for (const tab of ['home', 'queue', 'scenes', 'plot', 'board', 'notes']) {
+    await ui.press({ key: `tab-${tab}` })
+    await wait(40)
+    if (tab === 'queue') await ui.press({ key: 'q-bi-bm3.1' })
+    if (tab === 'scenes') {
+      await ui.press({ key: 'g-c1e1' })
+      await ui.press({ key: 'sc-episode-c1e1--assembly' })
+    }
+    await wait(60)
+    dressed.push(...dressedButtons(await ui.drawn()).map(k => `${tab}:${k}`))
+  }
+  await ui.unmount()
+  expect(dressed).toEqual([])
 })
 
 test('the runway uses a drawing where the app has one and blocks of text where it does not', async ($, on) => {
