@@ -1,0 +1,7 @@
+# Written by the Claude Code engine when it loads the mod (editor types); never hand-edited.
+.claude-plugin/types/
+
+# The design preview is regenerated from the tests (tests/preview/dump-and-render.ps1).
+tests/preview/trees.out.txt
+tests/preview/preview.html
+tests/preview/dump.test.ts

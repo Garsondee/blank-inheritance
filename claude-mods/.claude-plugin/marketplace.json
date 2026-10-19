@@ -1,0 +1,12 @@
+{
+  "name": "blank-inheritance-mods",
+  "owner": { "name": "Blank Inheritance" },
+  "description": "Claude Code mods for the Blank Inheritance campaign repository.",
+  "plugins": [
+    {
+      "name": "launch-control",
+      "source": "./launch-control",
+      "description": "Ingram's control panel for Blank Inheritance: what needs her, what is ready to run, what is safe, and what Claude is doing, in a pane beside the conversation."
+    }
+  ]
+}

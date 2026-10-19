@@ -1,0 +1,7 @@
+{
+  "name": "launch-control",
+  "version": "0.1.0",
+  "description": "Ingram's control panel for Blank Inheritance: what needs her, what is ready to run, what is safe, and what Claude is doing, in a pane beside the conversation.",
+  "author": { "name": "Blank Inheritance" },
+  "types": "./types/index.d.ts"
+}
