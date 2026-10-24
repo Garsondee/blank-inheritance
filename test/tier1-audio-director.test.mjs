@@ -167,7 +167,9 @@ test("a cue with every verb validates, including a handout on a musical marker",
       { do: "score", score: "the-dragon", mood: "menace", step: "hush" },
       { do: "mood", mood: "menace" },
       { do: "intensity", step: "drive" },
+      { do: "voice", owner: "the-observer" },
       { do: "light", look: "storm", fade: 4 },
+      { do: "voice-stop" },
       { do: "score-stop" },
       { do: "ambience-stop", fade: 8000 },
       { do: "music-stop", fade: 0 }
@@ -184,7 +186,10 @@ test("the dynamic-music and lighting cue steps each name their own real mistake"
   assert.match(problems([{ do: "intensity", step: "turbo" }]), /step must be one of hush, hint, undercurrent, tension, drive, full/);
   assert.match(problems([{ do: "light" }]), /needs a look id/);
   assert.match(problems([{ do: "light", look: "storm", fade: 999 }]), /fade must be 0-120 seconds/);
+  assert.match(problems([{ do: "voice" }]), /needs an owner/);
+  assert.match(problems([{ do: "voice", owner: "   " }]), /needs an owner/);
   assert.deepEqual(validateCue(cue({ steps: [{ do: "score-stop" }] }), index), [], "score-stop needs nothing");
+  assert.deepEqual(validateCue(cue({ steps: [{ do: "voice-stop" }] }), index), [], "voice-stop needs nothing");
 });
 
 test("cue validation catches wrong kinds, missing markers, nesting and bad triggers", () => {

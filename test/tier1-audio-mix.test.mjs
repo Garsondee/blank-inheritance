@@ -24,6 +24,7 @@ import {
   nearestFadeStep,
   normaliseMix,
   peakHold,
+  reverbImpulseSamples,
   volumeToFoundrySlider,
   vuStep,
   withMixChange
@@ -178,4 +179,23 @@ test("formatDb prints like a desk: signed, one place, infinity for silence, no n
   assert.equal(formatDb(-12.46), "-12.5");
   assert.equal(formatDb(-0.01), "0.0");
   assert.equal(formatDb(-Infinity), "-∞");
+});
+
+test("reverbImpulseSamples is the right length, bounded, decays, and is decorrelated left-to-right", () => {
+  const { left, right } = reverbImpulseSamples({ durationSec: 0.5, decay: 3, sampleRate: 1000, seed: 7 });
+  assert.equal(left.length, 500);
+  assert.equal(right.length, 500);
+  assert.ok(left.every((v) => v >= -1 && v <= 1) && right.every((v) => v >= -1 && v <= 1));
+  const rms = (a) => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length);
+  assert.ok(rms(left.slice(0, 50)) > rms(left.slice(-50)), "the tail is quieter than the head");
+  assert.ok(left.some((v, i) => v !== right[i]), "left and right are not the same noise panned to centre");
+});
+
+test("reverbImpulseSamples is deterministic (the same seed always gives the same tail) but a different seed does not", () => {
+  const a = reverbImpulseSamples({ durationSec: 0.1, sampleRate: 1000, seed: 42 });
+  const b = reverbImpulseSamples({ durationSec: 0.1, sampleRate: 1000, seed: 42 });
+  const c = reverbImpulseSamples({ durationSec: 0.1, sampleRate: 1000, seed: 43 });
+  assert.deepEqual([...a.left], [...b.left]);
+  assert.deepEqual([...a.right], [...b.right]);
+  assert.ok(a.left.some((v, i) => v !== c.left[i]));
 });

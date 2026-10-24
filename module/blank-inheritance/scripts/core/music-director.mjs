@@ -21,6 +21,11 @@
  *   memory     cardKey -> fileName (the other way round from voices: a `voice` cue step names the CARD it wants
  *              to evoke, not the stem), the one stem that stands for an absent card or faction's own memory. Also
  *              fixed for the life of the score.
+ *   remembering   the one cardKey, if any, the `voice`/`voice-stop` cue steps most recently asked every client to
+ *              remember right now — rememberingCard() below, read back through `memory` above to find the actual
+ *              stem. Not tied to a score's own life the way voices/memory are: it survives a mood/step change but
+ *              resets to null the moment the score itself changes (there is no guarantee the new score's own
+ *              `memory` map still has an entry for the same card).
  */
 
 import { nextChangeBoundary } from "./music-transport.mjs";
@@ -31,7 +36,7 @@ const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArr
 export const MOOD_PHRASE_BARS = 4;
 
 export function emptyMusicState() {
-  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {} };
+  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {}, remembering: null };
 }
 
 /**
@@ -60,7 +65,8 @@ export function requestChange(state, request, now, { phraseBars = MOOD_PHRASE_BA
       changeAt: request.score ? now : null,
       rev,
       voices: request.score && isPlainObject(request.voices) ? request.voices : {},
-      memory: request.score && isPlainObject(request.memory) ? request.memory : {}
+      memory: request.score && isPlainObject(request.memory) ? request.memory : {},
+      remembering: null   // the new score's own memory map may not even have an entry for whoever this was
     };
   }
 
@@ -69,6 +75,18 @@ export function requestChange(state, request, now, { phraseBars = MOOD_PHRASE_BA
   if ("step" in request && request.step !== undefined) next.step = request.step;
   next.changeAt = Number.isFinite(s.epoch) && Number.isFinite(s.bpm) ? nextChangeBoundary(s.epoch, s.bpm, phraseBars, now, minLeadSec) : now;
   return next;
+}
+
+/**
+ * The `voice`/`voice-stop` cue steps' own write: remember this card's own theme gently from now on, or null to let
+ * it go. Starting a fresh memory voice needs no phrase boundary the way a mood/step change does — there is no
+ * existing loop of that stem for every client to stay in phase with (the same reasoning foundry/music-engine.mjs's
+ * own "a stem never yet heard starts at once" rule already follows) — so this is a plain, unquantised write, the
+ * same shape as a score change rather than a mood/step one.
+ */
+export function rememberingCard(state, owner) {
+  const s = state && typeof state === "object" ? state : emptyMusicState();
+  return { ...s, rev: (Number(s.rev) || 0) + 1, remembering: typeof owner === "string" && owner ? owner : null };
 }
 
 /** Is `state` actually a score with something to schedule (an epoch and a tempo to count bars from)? */

@@ -327,3 +327,38 @@ export function formatDb(db, places = 1) {
   if (Number(fixed) === 0) return (0).toFixed(places);
   return `${n > 0 ? "+" : "-"}${fixed}`;
 }
+
+/* -------------------------------------------- */
+/*  Reverb                                      */
+/* -------------------------------------------- */
+
+/** xorshift32: a tiny, deterministic noise source — real reverb hides far smaller differences than Math.random() vs. this would ever produce, and a fixed seed means the same call always gives back the same tail. */
+function xorshift32(state) {
+  let s = state;
+  s ^= s << 13;
+  s ^= s >>> 17;
+  s ^= s << 5;
+  return s >>> 0;
+}
+
+/**
+ * A synthetic reverb tail: exponentially-decaying stereo noise, the standard way to build a convolver's impulse
+ * response without shipping a recorded one (design/dynamic-music.md's memory voice — foundry/music-engine.mjs
+ * is the only caller, which copies these into a real AudioBuffer; no Web Audio here). Decorrelated left/right
+ * (two independent noise streams) for a wash with real width rather than a mono echo panned to centre.
+ */
+export function reverbImpulseSamples({ durationSec = 1.8, decay = 3, sampleRate = 48000, seed = 1 } = {}) {
+  const n = Math.max(1, Math.round(durationSec * sampleRate));
+  let s0 = (seed >>> 0) || 1;
+  let s1 = (Math.imul(seed, 2654435761) >>> 0) || 2;
+  const left = new Float32Array(n);
+  const right = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    s0 = xorshift32(s0);
+    s1 = xorshift32(s1);
+    const envelope = Math.pow(1 - i / n, decay);
+    left[i] = (s0 / 0xffffffff - 0.5) * 2 * envelope;
+    right[i] = (s1 / 0xffffffff - 0.5) * 2 * envelope;
+  }
+  return { left, right };
+}

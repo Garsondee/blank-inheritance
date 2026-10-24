@@ -12,12 +12,15 @@
  * by whoever is actually watching the stage (stagecraft-bridge.mjs, the one file allowed to know Stagecraft exists)
  * through setPresence() below, since this file must not gain any Foundry/Stagecraft awareness of its own — `held`
  * rides Stagecraft's own stagecraft.grab/drop hooks there, matched back to a card's voice key by the bridge's own
- * musicVoiceKeys flag. Deliberately NOT built here: memory's own filtered/reverbed playback (the `voice` cue step
- * that would trigger it) and cross-score meetings.
+ * musicVoiceKeys flag. Memory (the `voice`/`voice-stop` cue steps, core/music-director.mjs#rememberingCard) plays
+ * an absent card's own stem low-passed and reverbed (buildMemoryChain() below), but only for the case the design
+ * calls "compatible": the stem belongs to the score already loaded, so nothing new to decode and the same clock to
+ * schedule it against. The OTHER case it describes — a short memory phrase from a score that is not the one
+ * playing — and cross-score meetings are deliberately NOT built here.
  */
 
 import { AUDIO_ROOT } from "../core/audio-library.mjs";
-import { dbToGain } from "../core/audio-mix.mjs";
+import { dbToGain, reverbImpulseSamples } from "../core/audio-mix.mjs";
 import { activeMoodStep, isPlayable } from "../core/music-director.mjs";
 import { targetMix } from "../core/music-score.mjs";
 import { audioTimeFor, clockOrigin as makeClockOrigin, iterationsInWindow, needsResync } from "../core/music-transport.mjs";
@@ -31,6 +34,13 @@ const MUSIC_DIR = "data/campaign/audio/music";
 const TICK_MS = 25;              // how often the scheduler looks ahead (the classic "two clocks" cadence)
 const LOOKAHEAD_SEC = 0.2;       // how far ahead it schedules a loop's own next start
 const RAMP_SEC = 0.08;           // how quickly a stem's own gain rides to its target level
+
+// Memory's own chain (design/dynamic-music.md): "quiet, low-passed and given reverb" — a muffled, distant quality
+// rather than the clarity of the real mix, well under it in level.
+const MEMORY_FILTER_HZ = 800;
+const MEMORY_REVERB_SEC = 1.8;
+const MEMORY_REVERB_DECAY = 3;
+const MEMORY_LEVEL_DB = -12;
 
 const sharedNow = () => (globalThis.game?.time?.serverTime ?? Date.now()) / 1000;
 
@@ -77,7 +87,9 @@ const engine = {
   buffers: new Map(),  // fileName -> decoded AudioBuffer
   nextIteration: new Map(), // fileName -> next loop iteration index not yet scheduled
   present: new Set(),  // cardKeys actually on the stage right now (setPresence(), pushed in from outside)
-  held: null           // the cardKey currently grabbed, or null (setPresence())
+  held: null,          // the cardKey currently grabbed, or null (setPresence())
+  memory: { fileName: null, nextIteration: 0 }, // the one stem memory is currently playing, derived from musicState.remembering each tick
+  memoryChain: null    // lazily built: { filter, convolver, gain } -> musicDestination(), reused across scores
 };
 
 /**
@@ -103,7 +115,9 @@ export function engineDiagnostics() {
     stems: [...engine.gains.keys()],
     gains: Object.fromEntries([...engine.gains.entries()].map(([f, g]) => [f, g.gain.value])),
     present: [...engine.present],
-    held: engine.held
+    held: engine.held,
+    memoryFile: engine.memory.fileName,
+    memoryGain: engine.memoryChain?.gain.gain.value ?? 0
   };
 }
 
@@ -119,6 +133,32 @@ function silenceAll() {
   engine.nextIteration.clear();
   engine.setDef = null;
   engine.loadedSlug = null;
+  // A score's own memory map is fixed for that score's life (core/music-director.mjs); the buffer behind whatever
+  // memory was playing is gone with it. The chain nodes themselves (generic DSP, nothing score-specific) are kept.
+  engine.memory = { fileName: null, nextIteration: 0 };
+  if (engine.memoryChain) engine.memoryChain.gain.gain.value = 0;
+}
+
+/** The low-pass + reverb chain memory plays through, built once and reused across scores (musicDestination() carries the GM's own fader, duck and limiter, same as every other stem). */
+function buildMemoryChain() {
+  if (engine.memoryChain) return engine.memoryChain;
+  const ctx = game.audio.music;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = MEMORY_FILTER_HZ;
+  const convolver = ctx.createConvolver();
+  const { left, right } = reverbImpulseSamples({ durationSec: MEMORY_REVERB_SEC, decay: MEMORY_REVERB_DECAY, sampleRate: ctx.sampleRate });
+  const ir = ctx.createBuffer(2, left.length, ctx.sampleRate);
+  ir.copyToChannel(left, 0);
+  ir.copyToChannel(right, 1);
+  convolver.buffer = ir;
+  const gain = ctx.createGain();
+  gain.gain.value = 0;
+  filter.connect(convolver);
+  convolver.connect(gain);
+  gain.connect(musicDestination());
+  engine.memoryChain = { filter, convolver, gain };
+  return engine.memoryChain;
 }
 
 async function loadBuffer(ctx, src) {
@@ -237,6 +277,42 @@ function tick() {
       engine.nextIteration.set(stem.fileName, it.iteration + 1);
     }
   }
+
+  // Memory: musicState.remembering says who, musicState.memory says which of THIS score's own stems — and only
+  // while they are actually absent (once they are really here, the mix above already speaks for them, so the
+  // gentle form yields). A stem that is not part of the score already loaded is the "otherwise" case the design
+  // describes, not built here; this simply plays nothing for it rather than guessing at a substitute.
+  const rememberedOwner = state.remembering && !engine.present.has(state.remembering) ? state.remembering : null;
+  const rememberedFile = rememberedOwner && engine.buffers.has(state.memory?.[rememberedOwner]) ? state.memory[rememberedOwner] : null;
+  // Built lazily, and only once there is ever anything to play or ramp down — a session that never uses memory
+  // never calls createBiquadFilter/createConvolver at all.
+  if (rememberedFile || engine.memoryChain) {
+    const memChain = buildMemoryChain();
+    if (rememberedFile !== engine.memory.fileName) engine.memory = { fileName: rememberedFile, nextIteration: 0 };
+    memChain.gain.gain.setTargetAtTime(rememberedFile ? dbToGain(MEMORY_LEVEL_DB) : 0, aNow, RAMP_SEC);
+    if (rememberedFile) {
+      const stem = engine.setDef.stems.find((s) => s.fileName === rememberedFile);
+      const buffer = engine.buffers.get(rememberedFile);
+      if (stem && buffer) {
+        if (engine.memory.nextIteration === 0) {
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.connect(memChain.filter);
+          src.start(aNow, 0);
+          engine.memory.nextIteration = 1;
+        }
+        for (const it of iterationsInWindow(state.epoch, state.bpm, stem.bars, sNow, LOOKAHEAD_SEC)) {
+          if (it.iteration < engine.memory.nextIteration) continue;
+          const when = audioTimeFor(engine.origin, it.when);
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.connect(memChain.filter);
+          src.start(Math.max(aNow, when), 0);
+          engine.memory.nextIteration = it.iteration + 1;
+        }
+      }
+    }
+  }
 }
 
 /* -------------------------------------------- */
@@ -260,6 +336,8 @@ export function uninstallMusicEngine() {
   if (engine.tickHandle) clearInterval(engine.tickHandle);
   engine.tickHandle = null;
   silenceAll();
+  if (engine.memoryChain) { try { engine.memoryChain.gain.disconnect(); } catch { /* already gone */ } }
+  engine.memoryChain = null;
 }
 
 export const isMusicEngineInstalled = () => engine.enabled;

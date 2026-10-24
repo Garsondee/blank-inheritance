@@ -393,6 +393,14 @@ async function runStep(step, context) {
         const { setMoodStep } = await import("./music-director.mjs");
         return await setMoodStep({ step: step.step });
       }
+      case "voice": {
+        const { setRemembering } = await import("./music-director.mjs");
+        return await setRemembering(step.owner);
+      }
+      case "voice-stop": {
+        const { setRemembering } = await import("./music-director.mjs");
+        return await setRemembering(null);
+      }
       case "light": {
         const { playStagecraftLook } = await import("./stagecraft-bridge.mjs");
         return await playStagecraftLook(canvas?.scene, step.look, { fade: step.fade ?? 0 });

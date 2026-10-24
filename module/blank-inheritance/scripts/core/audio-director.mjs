@@ -69,6 +69,11 @@ export const CUE_STEPS = Object.freeze({
   "score-stop": { presentational: false },
   mood: { presentational: false },
   intensity: { presentational: false },
+  // Memory (design/dynamic-music.md): the one stem that stands for an absent card or faction, named by the card
+  // it evokes rather than the stem itself (the score's own `memory` map, musicState's record of it). Every client
+  // schedules it from the same state, so it too is decided once, never presented per client.
+  voice: { presentational: false },
+  "voice-stop": { presentational: false },
   // A look (the lighting desk's own design) is likewise one write every
   // screen eases toward on the shared clock, not a per-client flash.
   light: { presentational: false }
@@ -398,6 +403,13 @@ function validateStep(step, where, index, soundscapeIds, problems, depth) {
       break;
     case "intensity":
       if (!MUSIC_STEPS.includes(step.step)) problems.push(`${w}: step must be one of ${MUSIC_STEPS.join(", ")}`);
+      break;
+    case "voice":
+      // owner is a card key, free text (see checkVoiceMap's own note) — not checked against the score's memory
+      // map here, since the cue and the score it names may be authored and validated independently.
+      if (typeof step.owner !== "string" || !step.owner.trim()) problems.push(`${w}: needs an owner (a card key)`);
+      break;
+    case "voice-stop":
       break;
     case "light":
       // Seconds, not the other steps' milliseconds: this fade is the lighting desk's own playLook() argument,

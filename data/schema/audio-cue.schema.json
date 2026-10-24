@@ -41,8 +41,8 @@
       "required": ["do"],
       "properties": {
         "do": {
-          "enum": ["music", "music-stop", "ambience", "ambience-stop", "soundscape", "sting", "mix", "wait", "at-marker", "banner", "handout", "macro", "score", "score-stop", "mood", "intensity", "light"],
-          "description": "music: play a pool or a named track. ambience: set the beds. soundscape: apply a whole one. sting: fire a one-shot. mix: move the GM's faders. wait: pause before the next group. at-marker: run steps when the music reaches a named moment. banner/handout: put something on screen, on each client's own beat. macro: an escape hatch. score/score-stop/mood/intensity: start, stop or steer the dynamic-music engine (design/dynamic-music.md). light: play a Stagecraft look (design/stagecraft/lighting.md)."
+          "enum": ["music", "music-stop", "ambience", "ambience-stop", "soundscape", "sting", "mix", "wait", "at-marker", "banner", "handout", "macro", "score", "score-stop", "mood", "intensity", "voice", "voice-stop", "light"],
+          "description": "music: play a pool or a named track. ambience: set the beds. soundscape: apply a whole one. sting: fire a one-shot. mix: move the GM's faders. wait: pause before the next group. at-marker: run steps when the music reaches a named moment. banner/handout: put something on screen, on each client's own beat. macro: an escape hatch. score/score-stop/mood/intensity: start, stop or steer the dynamic-music engine (design/dynamic-music.md). voice/voice-stop: remember, or stop remembering, an absent card or faction's own theme, gently (the same doc's memory voice). light: play a Stagecraft look (design/stagecraft/lighting.md)."
         },
         "pool": { "type": "string" },
         "track": { "type": "string" },
@@ -53,6 +53,7 @@
         "mood": { "type": "string", "description": "A set's own named ladder (do: score, mood)." },
         "step": { "type": "string", "enum": ["hush", "hint", "undercurrent", "tension", "drive", "full"], "description": "One of the shared six slider positions (do: score, intensity)." },
         "look": { "type": "string", "description": "A look id, built-in or the scene's own (do: light)." },
+        "owner": { "type": "string", "description": "A card key, the same one the playing score's own `memory` map uses (do: voice)." },
         "layers": {
           "type": "array",
           "items": {

@@ -126,7 +126,7 @@ test("a fight raises an already-playing score's step via combat: { step }, and l
   }
 });
 
-test("the score, score-stop, mood and intensity cue steps each reach the director", async () => {
+test("the score, score-stop, mood, intensity, voice and voice-stop cue steps each reach the director", async () => {
   const mock = installAudioMock({ moduleFiles: moduleFiles() });
   try {
     await refreshAudio();
@@ -145,6 +145,12 @@ test("the score, score-stop, mood and intensity cue steps each reach the directo
 
     await director.runCue({ id: "raise-intensity", type: "audio-cue", steps: [{ do: "intensity", step: "full" }] });
     assert.equal(musicDirector.currentMusicState().step, "full");
+
+    await director.runCue({ id: "remember-the-watcher", type: "audio-cue", steps: [{ do: "voice", owner: "the-watcher" }] });
+    assert.equal(musicDirector.currentMusicState().remembering, "the-watcher");
+
+    await director.runCue({ id: "forget", type: "audio-cue", steps: [{ do: "voice-stop" }] });
+    assert.equal(musicDirector.currentMusicState().remembering, null);
 
     await director.runCue({ id: "stop-the-dragon", type: "audio-cue", steps: [{ do: "score-stop" }] });
     assert.equal(musicDirector.currentMusicState().score, null);

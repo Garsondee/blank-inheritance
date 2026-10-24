@@ -2,11 +2,11 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activeMoodStep, emptyMusicState, isPlayable, requestChange } from "../module/blank-inheritance/scripts/core/music-director.mjs";
+import { activeMoodStep, emptyMusicState, isPlayable, rememberingCard, requestChange } from "../module/blank-inheritance/scripts/core/music-director.mjs";
 import { nextChangeBoundary } from "../module/blank-inheritance/scripts/core/music-transport.mjs";
 
 test("emptyMusicState plays nothing", () => {
-  assert.deepEqual(emptyMusicState(), { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {} });
+  assert.deepEqual(emptyMusicState(), { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {}, remembering: null });
   assert.equal(isPlayable(emptyMusicState()), false);
   assert.equal(isPlayable(null), false);
 });
@@ -123,4 +123,31 @@ test("activeMoodStep plays the TARGET once changeAt has passed", () => {
 test("activeMoodStep is sensible with no state at all", () => {
   assert.deepEqual(activeMoodStep(null, 0), { mood: "default", step: "hush" });
   assert.deepEqual(activeMoodStep(emptyMusicState(), 0), { mood: "default", step: "hush" });
+});
+
+test("rememberingCard sets or clears who is remembered, unquantised, bumping rev — nothing else moves", () => {
+  const playing = { score: "x", epoch: 0, bpm: 120, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: 0, rev: 1, voices: {}, memory: { "the-watcher": "theme-hint.wav" }, remembering: null };
+  const remembered = rememberingCard(playing, "the-watcher");
+  assert.equal(remembered.remembering, "the-watcher");
+  assert.equal(remembered.rev, 2);
+  assert.equal(remembered.mood, "default", "a memory voice touches nothing about the score itself");
+  const forgotten = rememberingCard(remembered, null);
+  assert.equal(forgotten.remembering, null);
+  assert.equal(forgotten.rev, 3);
+});
+
+test("rememberingCard is sensible with no state at all, and ignores a non-string owner", () => {
+  const next = rememberingCard(null, "the-watcher");
+  assert.equal(next.remembering, "the-watcher");
+  assert.equal(next.rev, 1);
+  assert.equal(rememberingCard(next, "").remembering, null, "an empty string is the same as none");
+  assert.equal(rememberingCard(next, 42).remembering, null);
+});
+
+test("a mood/step-only change carries `remembering` over untouched; a score change resets it (the new score's own memory map may not even name the same card)", () => {
+  const remembered = rememberingCard({ score: "x", epoch: 0, bpm: 120, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: 0, rev: 1 }, "the-watcher");
+  const afterStep = requestChange(remembered, { step: "full" }, 1);
+  assert.equal(afterStep.remembering, "the-watcher");
+  const afterScore = requestChange(remembered, { score: "the-dragon", bpm: 87 }, 1);
+  assert.equal(afterScore.remembering, null);
 });

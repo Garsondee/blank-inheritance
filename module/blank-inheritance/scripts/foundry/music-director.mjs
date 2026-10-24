@@ -5,7 +5,7 @@
  * (foundry/check-console.mjs §"WHERE THINGS LIVE": "a relaxed game with friends", not an "active GM" lock.
  */
 
-import { emptyMusicState, requestChange } from "../core/music-director.mjs";
+import { emptyMusicState, rememberingCard, requestChange } from "../core/music-director.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SETTING = "musicState";
@@ -63,6 +63,18 @@ export async function setMoodStep({ mood, step } = {}) {
   if (mood !== undefined) request.mood = mood;
   if (step !== undefined) request.step = step;
   const next = requestChange(state, request, sharedNow());
+  await game.settings.set(MODULE_ID, SETTING, next);
+  return next;
+}
+
+/**
+ * GM only. The `voice`/`voice-stop` cue steps' own write (core/music-director.mjs#rememberingCard): remember this
+ * card's own theme gently from now on, or null (voice-stop) to let it go. Every client reads `remembering` back
+ * off this same state (foundry/music-engine.mjs), the same way every client already reads mood/step/voices.
+ */
+export async function setRemembering(owner) {
+  if (!game.user?.isGM) return null;
+  const next = rememberingCard(currentMusicState(), owner);
   await game.settings.set(MODULE_ID, SETTING, next);
   return next;
 }

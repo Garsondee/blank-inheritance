@@ -220,6 +220,96 @@ test("setPresence sets present and held independently: a call naming only one ne
   }
 });
 
+test("memory: a remembered card's own stem plays low-passed and reverbed, quietly, without disturbing the real mix — and yields the moment they are actually present", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    // melody.wav is not in the "hush" ladder at all: at step hush it is silent for everyone, exactly the case
+    // memory is for — a stem the real mix has no reason to be playing.
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush", memory: { "the-watcher": "melody.wav" } });
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    let diag = engine.engineDiagnostics();
+    assert.equal(diag.memoryFile, null, "nobody is remembered yet");
+    assert.equal(diag.gains["melody.wav"], 0, "the ladder has no reason to play it either");
+
+    await director.setRemembering("the-watcher");
+    engine.forceTick();
+    diag = engine.engineDiagnostics();
+    assert.equal(diag.memoryFile, "melody.wav");
+    assert.ok(diag.memoryGain > 0 && diag.memoryGain < 1, "quiet, not full level");
+    assert.equal(diag.gains["melody.wav"], 0, "the real mix's own gain for that stem is untouched — memory plays through its own chain");
+
+    // the watcher actually arrives: the gentle form yields to the real thing
+    engine.setPresence({ present: new Set(["the-watcher"]) });
+    engine.forceTick();
+    assert.equal(engine.engineDiagnostics().memoryFile, null, "present overrides remembered — Law 11's own reasoning the other way round");
+
+    // gone again, remembered again, then told to forget
+    engine.setPresence({ present: new Set() });
+    engine.forceTick();
+    assert.equal(engine.engineDiagnostics().memoryFile, "melody.wav", "absent once more: memory resumes");
+    await director.setRemembering(null);
+    engine.forceTick();
+    assert.equal(engine.engineDiagnostics().memoryFile, null);
+    assert.equal(engine.engineDiagnostics().memoryGain, 0);
+
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("memory does nothing for a card the score's own memory map says nothing about, and nothing throws", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush" }); // no memory map at all
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+
+    await director.setRemembering("nobody-the-score-knows");
+    assert.doesNotThrow(() => engine.forceTick());
+    assert.equal(engine.engineDiagnostics().memoryFile, null);
+
+    await new Promise((r) => setTimeout(r, 10)); // let ensureScore's own fetch settle before tearing the mock down
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
 test("a loop iteration is actually scheduled: start() is called with a sensible `when`, bar-locked to the shared epoch", async () => {
   const mock = installAudioMock({
     settings: { "blank-inheritance.dynamicMusic": true },

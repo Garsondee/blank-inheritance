@@ -79,6 +79,37 @@ class MockCompressor extends MockNode {
   }
 }
 
+/** Just enough of a BiquadFilterNode for the dynamic-music engine's memory voice (foundry/music-engine.mjs): the type and cutoff a test can read back, no actual filtering. */
+class MockBiquadFilter extends MockNode {
+  constructor(ctx) {
+    super("biquad", ctx);
+    this.type = "lowpass";
+    this.frequency = new MockParam(350);
+    this.Q = new MockParam(1);
+  }
+}
+
+/** Just enough of a ConvolverNode to hold the impulse response buildMemoryChain() builds and connects it. */
+class MockConvolver extends MockNode {
+  constructor(ctx) {
+    super("convolver", ctx);
+    this.buffer = null;
+  }
+}
+
+/** A fabricated AudioBuffer good enough for copyToChannel()'s own simplest contract: store what was written, per channel. */
+class MockAudioBuffer {
+  constructor(numberOfChannels, length, sampleRate) {
+    this.numberOfChannels = numberOfChannels;
+    this.length = length;
+    this.sampleRate = sampleRate;
+    this.channels = Array.from({ length: numberOfChannels }, () => new Float32Array(length));
+  }
+  copyToChannel(source, channel) {
+    this.channels[channel].set(source);
+  }
+}
+
 /**
  * A BufferSourceNode good enough for the dynamic-music engine's own scheduling logic (foundry/music-engine.mjs): it
  * records every `start`/`stop` call (when, offset, duration) rather than actually producing sound, which is what a
@@ -109,6 +140,7 @@ class MockAudioContext {
   constructor(name, volume = 0.5) {
     this.name = name;
     this.currentTime = 0;
+    this.sampleRate = 44100;   // matches decodeAudioData's own assumption below
     this.destination = new MockNode("destination", this);
     this.gainNode = new MockNode("master", this);
     this.gainNode.gain.value = volume;
@@ -137,6 +169,19 @@ class MockAudioContext {
     const node = new MockBufferSource(this);
     this.nodes.push(node);
     return node;
+  }
+  createBiquadFilter() {
+    const node = new MockBiquadFilter(this);
+    this.nodes.push(node);
+    return node;
+  }
+  createConvolver() {
+    const node = new MockConvolver(this);
+    this.nodes.push(node);
+    return node;
+  }
+  createBuffer(numberOfChannels, length, sampleRate) {
+    return new MockAudioBuffer(numberOfChannels, length, sampleRate);
   }
   /** A fabricated AudioBuffer-shaped object; real byte decoding is never exercised here (adapters/ffmpeg.mjs's own test convention: a browser-only API gets a live/bench check, not a Node mock of its actual decoding). */
   async decodeAudioData(arrayBuffer) {
