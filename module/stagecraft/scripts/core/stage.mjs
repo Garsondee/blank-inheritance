@@ -24,6 +24,7 @@ import { describeRoutine, prepareRoutine, lifeAt, gestureAt } from "./life.mjs";
 import { arrange } from "./formations.mjs";
 import { spreadApart, cardRect, coveredShare, HIDDEN_AT_MOST } from "./visibility.mjs";
 import { EMOTES, EMOTE_SHOWN, EMOTE_EVERY, emoteMotion } from "./emotes.mjs";
+import { liveLookWithEffect } from "./light-cue.mjs";
 
 export const STEP = 1 / 120;
 
@@ -98,6 +99,8 @@ export class Stage {
     this.speaker = null;            // who has the floor: lit, and everyone else turns to look at them
     this.turn = null;               // whose turn it is: lit, and nobody turns
     this.calm = false;              // the calm version: emotes pop on and fade, and do not move
+    this.lightCue = null;           // the lighting desk's live cue (core/light-cue.mjs): { from, to, t0, fade, rev }
+    this.authoredLooks = [];        // a scene's own named looks, over the built-in library (core/looks.mjs#lookById)
     this.slots = new Map();         // zone id -> the places a card can dock in it (worked out when first wanted)
     for (const p of people) this.addCard(p);
   }
@@ -341,6 +344,12 @@ export class Stage {
 
   /** The calm version (a player's choice, or reduced motion): an emote stays still, with no shake, drift or flicker. */
   setCalm(calm) { this.calm = !!calm; }
+
+  /** The lighting desk's live cue (flags.stagecraft.live.light), and the scene's own named looks to resolve it against. */
+  setLightCue(cue, authoredLooks = []) {
+    this.lightCue = cue ?? null;
+    this.authoredLooks = Array.isArray(authoredLooks) ? authoredLooks : [];
+  }
 
   /**
    * Where a card let go inside a fight position docks while the board is up (stage.md §8.3): the nearest place in that
@@ -785,7 +794,10 @@ export class Stage {
       });
       if (viewer !== null && c.holder === viewer) marks.push(...this.marksFor(c.id));
     }
-    return { t, cards, bonks: this.recentBonks.map((b) => ({ ...b })), marks, zones: this.zoneStates(), board: this.board ? this.boardState() : null };
+    // the calm version never sees an effect flicker or flash, whatever the live cue names (this.calm already holds an
+    // emote still for the same reason); the look itself (a plain colour grade) still applies, since that is not motion
+    const { look, effectStrength } = liveLookWithEffect(this.lightCue, this.authoredLooks, now, { calm: this.calm });
+    return { t, cards, bonks: this.recentBonks.map((b) => ({ ...b })), marks, zones: this.zoneStates(), board: this.board ? this.boardState() : null, lighting: { look, effectStrength } };
   }
 
   /** Who is in each zone, and the range bands between zones: what the fight board shows (stage.md §8.6). */

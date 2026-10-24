@@ -286,6 +286,10 @@ export class ThreeBackend {
   draw(snapshot) {
     if (!this.ready || this.disposed || this.contextLost) return;
     const t = snapshot.t;
+    if (snapshot.lighting) {
+      this.world.setLook(snapshot.lighting.look);
+      this.post?.setGrade(snapshot.lighting.look);
+    }
     this.world.update(t);
     for (const c of snapshot.cards) this.views.get(c.id)?.pose(c);
     this.zones.update(snapshot.zones, this.zoneSetting, t, snapshot.board ?? null);

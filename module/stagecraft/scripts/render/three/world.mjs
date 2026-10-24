@@ -2,13 +2,22 @@
  * The room: the painting, the counter and other cut-outs standing at their own depths, the floor and the back wall that
  * take shadows, the lights, the pools of light, the footlights, and the dust. Built once from a scene description and
  * flickered each frame from the clock.
+ *
+ * The lighting desk's resolved look (core/looks.mjs, `setLook`) rides on top of all of this as a set of multipliers and
+ * overrides: `lanterns.level`/`flicker` scale every lantern's own authored numbers, `lanterns.colour` (or its absence)
+ * recolours or restores them, `cards.ambient`/`ambientColour` do the same for the room's ambient wash, `cards.footlights`
+ * overrides the scene's own authored default when it has an opinion, and `haze.dust` scales the dust's own opacity. None
+ * of it touches the scene's AUTHORED numbers (`this.description`) — a look is always relative to the painting as painted.
  */
 
 import * as THREE from "three";
 import { noise1 } from "../../core/diorama.mjs";
+import { identityLook } from "../../core/looks.mjs";
 import { cutoutFade, CUTOUT_FADE, CUTOUT_FADE_MOST } from "../../core/visibility.mjs";
 import { atDepth, pointScale, BACKDROP_DEPTH } from "./support.mjs";
 const SPOT = 3.2e6;          // candela per unit of a light's authored intensity, tuned for pixel-sized worlds (renderer.md §8.4)
+const AMBIENT_COLOUR = 0xffd2a0;    // the room's own authored ambient colour, restored whenever a look has no opinion
+const DUST_OPACITY = 0.9;           // the dust's own authored opacity; a look's haze.dust scales it
 
 export class World {
   constructor({ scene, rig, tracker, softDot, settings }) {
@@ -22,6 +31,8 @@ export class World {
     this.lanterns = [];        // their places, for lighting the dust
     this.foot = [];
     this.dust = null;
+    this.look = identityLook();
+    this.footlightsOn = false;
   }
 
   async build(paintingImage) {
@@ -136,7 +147,7 @@ export class World {
     const spot = new THREE.SpotLight(col, 0, 0, 1.2, 0.9, 2);
     spot.position.copy(pos);
     spot.target.position.set(pos.x, 0, pos.z);
-    spot.userData = { base: L.intensity * SPOT, flicker: L.flicker, hz: L.flickerHz, seed: i + 1 };
+    spot.userData = { base: L.intensity * SPOT, flicker: L.flicker, hz: L.flickerHz, seed: i + 1, authoredColour: col.clone() };
     if (L.shadow && this.settings.shadows) {
       spot.castShadow = true;
       spot.shadow.mapSize.set(1024, 1024);
@@ -189,8 +200,24 @@ export class World {
     on = !!on && this.settings.footlights;
     for (const l of this.foot) { l.visible = on; l.intensity = on ? l.userData.base : 0; }
     this.wall.visible = on;
-    this.ambient.intensity = on ? this.description.ambient * 0.75 : this.description.ambient;
     this.footlightsOn = on;
+    this.#applyAmbient();
+  }
+
+  /** The room's ambient wash: the scene's own authored level (dimmed a touch when the footlights are up, as before), times the look's own level and colour. */
+  #applyAmbient() {
+    const base = this.description.ambient * (this.footlightsOn ? 0.75 : 1);
+    this.ambient.intensity = base * this.look.master * this.look.cards.ambient;
+    const col = this.look.cards.ambientColour;
+    if (col) this.ambient.color.setRGB(col[0] / 255, col[1] / 255, col[2] / 255);
+    else this.ambient.color.setHex(AMBIENT_COLOUR);
+  }
+
+  /** The lighting desk's resolved look (core/looks.mjs). `cards.footlights` overrides the scene's own authored default only when it has an opinion (not null). */
+  setLook(look) {
+    this.look = look;
+    const footlightsOn = look.cards.footlights === null ? this.description.footlights : look.cards.footlights;
+    this.setFootlights(footlightsOn);
   }
 
   #dust() {
@@ -203,19 +230,24 @@ export class World {
     const geo = this.T.add(new THREE.BufferGeometry());
     geo.setAttribute("position", new THREE.BufferAttribute(p.slice(), 3));
     geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    const mat = this.T.add(new THREE.PointsMaterial({ size: 8 * pointScale(this.rig), map: this.softDot, vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+    const mat = this.T.add(new THREE.PointsMaterial({ size: 8 * pointScale(this.rig), map: this.softDot, vertexColors: true, transparent: true, opacity: DUST_OPACITY, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
     this.dust = new THREE.Points(geo, mat);
     this.dust.frustumCulled = false;
     this.dustBase = p;
     this.group.add(this.dust);
   }
 
-  /** Lanterns flicker; the dust drifts and glimmers near them. */
+  /** Lanterns flicker, scaled and recoloured by the lighting desk's current look; the dust drifts, glimmers near them, and thins or thickens with the look's own haze. */
   update(t) {
+    const lk = this.look;
+    const level = lk.master * lk.lanterns.level;
     for (const L of this.lights) {
       const u = L.userData;
-      L.intensity = u.base * (1 + u.flicker * noise1(t * u.hz, u.seed));
+      L.intensity = u.base * level * (1 + u.flicker * lk.lanterns.flicker * noise1(t * u.hz, u.seed));
+      if (lk.lanterns.colour) L.color.setRGB(lk.lanterns.colour[0] / 255, lk.lanterns.colour[1] / 255, lk.lanterns.colour[2] / 255);
+      else L.color.copy(u.authoredColour);
     }
+    if (this.dust) this.dust.material.opacity = DUST_OPACITY * Math.max(0, lk.haze.dust);
     if (!this.dust) return;
     const a = this.dust.geometry.attributes.position;
     const col = this.dust.geometry.attributes.color;

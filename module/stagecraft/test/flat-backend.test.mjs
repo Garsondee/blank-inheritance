@@ -434,3 +434,25 @@ test("a screen that pans and zooms sees the stage through its own view: picking 
   assert.deepEqual(t.winOf(id), before);
   t.dom.restore();
 });
+
+test("the lighting desk's look is approximated with a CSS filter and a gel overlay, rougher but never broken (core/looks.mjs)", async () => {
+  const t = await table();
+  t.backend.draw(t.snapshot()); // the identity look: no filter worth a human reading twice
+  assert.equal(t.backend.canvas.style.filter, "brightness(1) contrast(100%) saturate(100%) hue-rotate(0deg) sepia(0%)");
+  assert.ok(t.element.children.includes(t.backend.gelEl), "the gel overlay (at zero strength) is mounted from the first draw");
+  assert.equal(t.backend.gelEl.style.backgroundColor, "rgba(255,255,255,0)", "no gel at the identity look");
+
+  t.stage.setLightCue({ from: "night", to: "night", t0: 0, fade: 0 }, []);
+  t.backend.draw(t.snapshot());
+  // night: master 0.7, exposure -0.5 stops, saturation 0.85 -> brightness = 2^-0.5 * 0.7
+  assert.match(t.backend.canvas.style.filter, /^brightness\(0\.494\d*\) contrast\(100%\) saturate\(85%\)/);
+
+  t.stage.setLightCue({ from: "emergency", to: "emergency", t0: 0, fade: 0 }, []);
+  t.backend.draw(t.snapshot());
+  assert.equal(t.backend.gelEl.style.backgroundColor, "rgba(220,40,40,0.55)", "emergency's own gel colour and strength");
+
+  t.stage.setLightCue(null);
+  t.backend.draw(t.snapshot());
+  assert.equal(t.backend.gelEl.style.backgroundColor, "rgba(255,255,255,0)", "back to no gel at all once the cue is cleared");
+  t.dom.restore();
+});

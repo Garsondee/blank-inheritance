@@ -67,7 +67,7 @@ test("mixLooks snaps a nullable colour and a boolean/enum field at the fade's ha
   const red = withLook(identityLook(), { lanterns: { colour: [255, 0, 0] }, cards: { footlights: true }, effect: "fire" });
   assert.equal(mixLooks(asPainted, red, 0.49).lanterns.colour, null, "still the as-painted side just before the midpoint");
   assert.deepEqual(mixLooks(asPainted, red, 0.5).lanterns.colour, [255, 0, 0], "snapped to the target at the midpoint");
-  assert.equal(mixLooks(asPainted, red, 0.49).cards.footlights, false);
+  assert.equal(mixLooks(asPainted, red, 0.49).cards.footlights, null, "still the as-painted side (no opinion) just before the midpoint");
   assert.equal(mixLooks(asPainted, red, 0.5).cards.footlights, true);
   assert.equal(mixLooks(asPainted, red, 0.5).effect, "fire");
 });

@@ -33,7 +33,14 @@ export function installFakeDom() {
   const made = [];
   const before = { document: globalThis.document, Image: globalThis.Image };
   globalThis.document = {
-    createElement(tag) { if (tag !== "canvas") return {}; const c = fakeCanvas(); made.push(c); return c; },
+    // Anything that isn't a canvas (the lighting look's own gel overlay div, say) gets a plain stand-in with a
+    // `.style` object and the ability to hold children, which is all production code ever asks of one here.
+    createElement(tag) {
+      if (tag !== "canvas") return { style: {}, children: [], append(c) { this.children.push(c); }, remove() { this.removed = true; } };
+      const c = fakeCanvas();
+      made.push(c);
+      return c;
+    },
     fonts: { load: () => Promise.resolve() }
   };
   globalThis.Image = class { set src(v) { this._src = v; queueMicrotask(() => this.onload?.()); } };

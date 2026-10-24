@@ -18,6 +18,7 @@ import { makeTitleBlock } from "../titleblock.mjs";
 import { faceOf } from "../badges.mjs";
 import { paintingGrid } from "../grade.mjs";
 import { lightAt, easeLight } from "../../core/grade.mjs";
+import { identityLook } from "../../core/looks.mjs";
 import { cutoutFade, CUTOUT_FADE, CUTOUT_FADE_MOST } from "../../core/visibility.mjs";
 import { cardPlacement, hitCard, floorAt, paintingAt, project, byDepth, toWindow, FOOT } from "./geometry.mjs";
 import { boxLayout, hitBox } from "./box.mjs";
@@ -64,6 +65,8 @@ export class FlatBackend {
     this.hidden = false;
     this.boxShown = false;
     this.draws = 0;
+    this.look = identityLook();
+    this.gelEl = null;             // the gel/master-darkening overlay, made on first use (setLook)
   }
 
   /* ---------------------------------------------------------------- lifecycle */
@@ -319,12 +322,38 @@ export class FlatBackend {
     this.chalkDirty.clear();
   }
 
+  /**
+   * The lighting desk's resolved look (core/looks.mjs), approximated with a CSS filter on the canvas itself plus a
+   * translucent overlay for the gel — rougher than the three.js backend's real grade pass, never broken: this is the
+   * "flat is the fallback" promise applied to lighting too. Lanterns, footlights and haze stay exactly as painted;
+   * this backend never claimed real lights to begin with (`capabilities.lights` is false).
+   */
+  setLook(look) {
+    this.look = look;
+    if (!this.canvas) return;
+    const g = look.grade;
+    const brightness = Math.max(0, Math.pow(2, g.exposure) * look.master);
+    // CSS has no direct warmth/tint knob: a small hue-rotate stands in for tint, and sepia for a push towards warm.
+    const hueRotate = -g.warmth * 16 + g.tint * 10;
+    const sepia = Math.max(0, g.warmth) * 22;
+    this.canvas.style.filter = `brightness(${brightness}) contrast(${g.contrast * 100}%) saturate(${g.saturation * 100}%) hue-rotate(${hueRotate}deg) sepia(${sepia}%)`;
+    this.gelEl ??= (() => {
+      const el = document.createElement("div");
+      el.style.cssText = "position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;";
+      this.element.append(el);
+      return el;
+    })();
+    const [gr, gg, gb] = g.gelColour;
+    this.gelEl.style.backgroundColor = `rgba(${gr},${gg},${gb},${g.gelStrength})`;
+  }
+
   /** Draw one moment. `snapshot` is Stage#snapshot(). */
   draw(snapshot) {
     if (!this.ready || this.disposed) return;
     const { ctx, rig, view } = this;
     const t = snapshot.t;
     this.draws++;
+    if (snapshot.lighting) this.setLook(snapshot.lighting.look);
 
     ctx.imageSmoothingQuality = "medium";         // the canvas forgets this whenever it is resized, so it is said every frame
     this.#backdrop(snapshot, t);
@@ -760,7 +789,7 @@ export class FlatBackend {
 
   stats() { return { calls: this.draws, triangles: 0, textures: 0, geometries: 0, tracked: this.views.size }; }
 
-  unmount() { this.canvas?.remove(); }
+  unmount() { this.canvas?.remove(); this.gelEl?.remove(); }
 
   dispose() {
     if (this.disposed) return;

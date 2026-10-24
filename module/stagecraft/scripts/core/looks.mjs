@@ -31,7 +31,8 @@
  *   lanterns.flicker       a multiplier on every painted lantern's own authored flicker amount
  *   cards.ambient          a multiplier on the scene's own authored ambient light level
  *   cards.ambientColour    null (as painted) or an [r,g,b] override for the ambient wash
- *   cards.footlights       on or off: whether the two warm footlights (world.mjs's own pair) are lit
+ *   cards.footlights       null (as painted: leave the scene's own authored default alone), or true/false to force
+ *                          the two warm footlights (world.mjs's own pair) on or off
  *   cards.rim              0..1: a new cool back-light's strength, silhouetting a card from behind (not built in the
  *                          renderer yet — this is the number a later rendering step reads)
  *   spot                   null, or { cardId, strength } — a follow spot's pool of light on one card, everyone else dimmed
@@ -39,11 +40,12 @@
  *   haze.fog               0..1: a new depth fog's density (not built in the renderer yet, same as `cards.rim`)
  *   effect                 null, or the id of one of EFFECTS — a short, repeating thing layered on top of the look
  *
- * `lanterns.colour`, `cards.ambientColour` and `spot` are the one place a crossfade cannot be a plain blend: there is no
- * honest halfway point between "each lantern keeps its own colour" and "every lantern is red". `mixLooks` SNAPS these at
- * the fade's halfway mark (u >= 0.5), the way a real desk's non-dimmable practical fixtures snap mid-crossfade rather
- * than dim through a meaningless intermediate colour. Everything else — every plain number, and every colour where
- * BOTH sides name one — blends continuously.
+ * `lanterns.colour`, `cards.ambientColour`, `cards.footlights`, `spot` and `effect` are the one place a crossfade
+ * cannot be a plain blend: there is no honest halfway point between "each lantern keeps its own colour" and "every
+ * lantern is red", or between footlights on and off. `mixLooks` SNAPS these at the fade's halfway mark (u >= 0.5), the
+ * way a real desk's non-dimmable practical fixtures snap mid-crossfade rather than dim through a meaningless
+ * intermediate state. Everything else — every plain number, and every colour where BOTH sides name one — blends
+ * continuously.
  */
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -62,7 +64,10 @@ export function identityLook() {
     vignette: 0.42,
     bloom: 1,
     lanterns: { level: 1, colour: null, flicker: 1 },
-    cards: { ambient: 1, ambientColour: null, footlights: false, rim: 0 },
+    // footlights: null is "no opinion, leave the scene's own authored default alone" — the same shape as
+    // lanterns.colour/cards.ambientColour, since forcing it to a fixed false here would make every look that
+    // doesn't care about footlights accidentally turn them off on a scene that authored them on.
+    cards: { ambient: 1, ambientColour: null, footlights: null, rim: 0 },
     spot: null,
     haze: { dust: 1, fog: 0 },
     effect: null
