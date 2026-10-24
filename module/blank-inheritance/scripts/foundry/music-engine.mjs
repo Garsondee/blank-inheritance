@@ -8,12 +8,12 @@
  * live server, so nothing here should make a sound until a GM has actually turned it on.
  *
  * Leitmotifs (design/dynamic-music.md): `ownership` comes straight off the shared musicState (voices, set once per
- * score by whoever started it — core/audio-director.mjs#resolveSoundscape); `present` is pushed in by whoever is
- * actually watching the stage (stagecraft-bridge.mjs, the one file allowed to know Stagecraft exists) through
- * setPresence() below, since this file must not gain any Foundry/Stagecraft awareness of its own. `held` (the
- * grab boost) is part of that same call, but nothing calls it with a real value yet — Stagecraft has no public way
- * to say who is holding a card, so every tick runs with held: null until that exists. Deliberately NOT built here:
- * memory's own filtered/reverbed playback (the `voice` cue step that would trigger it) and cross-score meetings.
+ * score by whoever started it — core/audio-director.mjs#resolveSoundscape); `present` and `held` are both pushed in
+ * by whoever is actually watching the stage (stagecraft-bridge.mjs, the one file allowed to know Stagecraft exists)
+ * through setPresence() below, since this file must not gain any Foundry/Stagecraft awareness of its own — `held`
+ * rides Stagecraft's own stagecraft.grab/drop hooks there, matched back to a card's voice key by the bridge's own
+ * musicVoiceKeys flag. Deliberately NOT built here: memory's own filtered/reverbed playback (the `voice` cue step
+ * that would trigger it) and cross-score meetings.
  */
 
 import { AUDIO_ROOT } from "../core/audio-library.mjs";
@@ -83,13 +83,16 @@ const engine = {
 /**
  * Leitmotifs: which cards are actually on the stage, and which one (if any) is being held, so targetMix() can
  * silence an owned stem whose card has left and boost whichever one is in hand. Called from stagecraft-bridge.mjs
- * whenever the published cast or the grip changes — this file has no way to find either out for itself. A stale
- * cardKey (one belonging to a stem nobody owns, or that doesn't match anything in the current score at all) is
- * harmless: targetMix() only ever looks a card up by the key an owned stem actually names.
+ * whenever the published cast or the grip changes — this file has no way to find either out for itself. The two
+ * fields are set independently: a bare `{ held }` leaves `present` exactly as it was, and a bare `{ present }`
+ * leaves `held` exactly as it was, since the cast and the grip change on their own separate schedules and neither
+ * call may stomp on what the other most recently set. A stale cardKey (one belonging to a stem nobody owns, or
+ * that doesn't match anything in the current score at all) is harmless: targetMix() only ever looks a card up by
+ * the key an owned stem actually names.
  */
-export function setPresence({ present, held = null } = {}) {
-  engine.present = present instanceof Set ? present : new Set(present ?? []);
-  engine.held = typeof held === "string" && held ? held : null;
+export function setPresence({ present, held } = {}) {
+  if (present !== undefined) engine.present = present instanceof Set ? present : new Set(present ?? []);
+  if (held !== undefined) engine.held = typeof held === "string" && held ? held : null;
 }
 
 /** For tests and diagnostics: what the engine is doing right now. */
@@ -98,7 +101,9 @@ export function engineDiagnostics() {
     enabled: engine.enabled,
     loadedSlug: engine.loadedSlug,
     stems: [...engine.gains.keys()],
-    gains: Object.fromEntries([...engine.gains.entries()].map(([f, g]) => [f, g.gain.value]))
+    gains: Object.fromEntries([...engine.gains.entries()].map(([f, g]) => [f, g.gain.value])),
+    present: [...engine.present],
+    held: engine.held
   };
 }
 
@@ -181,8 +186,9 @@ async function ensureScore(slug) {
 /**
  * One tick: resync the clock mapping if it has drifted, bring the right score's stems into memory, ride every gain
  * towards targetMix()'s current level, and schedule any loop iteration due within the look-ahead window. `ownership`
- * is empty until a later step wires leitmotifs; present/held are likewise not read yet, so every stem in the active
- * ladder plays for everyone — which is honest for what is built so far, not a shortcut.
+ * is whatever the score's own cue authored as `voices` (empty until one does); `present` and `held` are read from
+ * this engine's own state, kept current by setPresence() — a stem nobody owns plays for everyone regardless of
+ * either, exactly as targetMix() itself says.
  */
 function tick() {
   if (!engine.enabled) return;

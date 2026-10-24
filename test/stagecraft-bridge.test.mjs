@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { rawKeyOf, partySlot, partyYaw, placeFor, mirrorCards, momentMoves, sameCards, summonsForTrigger, entryFor, descriptionFor, layoutOf, deckCover, ORB_COLLAR, DECK_MAX_SCALE, STAGES_PATH, presentKeysOf } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
+import { rawKeyOf, partySlot, partyYaw, placeFor, mirrorCards, momentMoves, sameCards, summonsForTrigger, entryFor, descriptionFor, layoutOf, deckCover, ORB_COLLAR, DECK_MAX_SCALE, STAGES_PATH, presentKeysOf, voiceKeyByCardId } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
 import { publishedCast, leaksConcealed } from "../module/blank-inheritance/scripts/core/stage-layout.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -550,6 +550,18 @@ test("presentKeysOf resolves a protected person's real id, the same as rawKeyOf 
   assert.deepEqual(presentKeysOf(cards, [{ portraitId: "summon-abc123", nameKey: "section-officer" }]), ["section-officer"]);
 });
 
+test("voiceKeyByCardId is presentKeysOf's own keys, kept by the card's raw id so a grab can be matched back to its voice", () => {
+  const cards = mirrorCards({ published: [member("summon-nobu"), member("summon-pc-a", { kind: "pc", actorId: "A1" })], def });
+  assert.deepEqual(voiceKeyByCardId(cards), { "summon-nobu": "nobu" }, "the party's own card never gets a voice key");
+  assert.deepEqual(voiceKeyByCardId([]), {});
+  assert.deepEqual(voiceKeyByCardId(null), {});
+  assert.deepEqual(
+    voiceKeyByCardId(mirrorCards({ published: [member("summon-abc123")], def }), [{ portraitId: "summon-abc123", nameKey: "section-officer" }]),
+    { "summon-abc123": "section-officer" },
+    "a protected person's card id still maps to their real key, not the alias"
+  );
+});
+
 test("the party stands in a row across the front, six places, none the same", () => {
   const slots = Array.from({ length: 6 }, (_, n) => partySlot(def, n));
   assert.equal(new Set(slots.map((s) => s.join())).size, 6);
@@ -599,6 +611,17 @@ test("the bridge mirrors only the scenes the adventure built: a Stagecraft scene
     const head = body.slice(0, body.indexOf("\n}\n"));
     assert.match(head, /ownsScene\(scene\.getFlag\(MODULE_ID, "sourceId"\)\)/, `${fn} leaves a scene that is not the adventure's alone`);
   }
+});
+
+test("the bridge files a per-card voice-key map alongside presence, and wires the grab boost to Stagecraft's real hooks", () => {
+  const bridge = readFileSync(path.join(root, "module", "blank-inheritance", "scripts", "foundry", "stagecraft-bridge.mjs"), "utf8");
+  const mirror = bridge.slice(bridge.indexOf("export async function mirrorScene("));
+  assert.match(mirror.slice(0, mirror.indexOf("\n}\n")), /musicVoiceKeys\`\]\s*=\s*voiceKeyByCardId\(cards, authored\)/, "every presence write files the matching voice-key map, the same inputs");
+  const sync = bridge.slice(bridge.indexOf("export function startMusicPresenceSync("));
+  const syncBody = sync.slice(0, sync.indexOf("\n}\n"));
+  assert.match(syncBody, /Hooks\.on\("stagecraft\.grab"/, "a grab is heard");
+  assert.match(syncBody, /Hooks\.on\("stagecraft\.drop"/, "a drop is heard");
+  assert.match(syncBody, /event\.card !== heldCardId/, "a drop only clears the boost when it is the held card's own — a different hand's card must not clear someone else's");
 });
 
 test("members of the party are cards held by their players, and a scene never places them (stage.md §4.2)", () => {

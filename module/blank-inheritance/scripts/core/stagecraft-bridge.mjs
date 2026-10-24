@@ -279,6 +279,22 @@ export function presentKeysOf(cards, authored = []) {
 }
 
 /**
+ * The same keys as presentKeysOf(), kept by the card's own raw id rather than collapsed to a plain list — so a hand
+ * that takes hold of a card (Stagecraft's own stagecraft.grab/drop, which name a card only by that raw id) can be
+ * matched straight back to the voice it owns, on any client, without redoing the published-cast lookup itself
+ * (readAuthoredCast is GM-only).
+ */
+export function voiceKeyByCardId(cards, authored = []) {
+  const real = new Map(authored.map((m) => [m.portraitId, m]));
+  const out = {};
+  for (const c of cards ?? []) {
+    if (!c?.id || c.pc) continue;
+    out[c.id] = rawKeyOf({ portraitId: c.id }, real.get(c.id));
+  }
+  return out;
+}
+
+/**
  * An authored moment of a scene (stage entry `moments`) as moves for Stagecraft: who goes where. `moment.places` maps a
  * person's key to { at: [fx, fy] | mark, yaw?, lean?, pitch?, gait?, still?, packed? }; `keyOf(cardId)` gives the key of a
  * card on the stage. Anyone the moment names who is not on the stage is left out (they have not been revealed).

@@ -37,7 +37,7 @@ import { brass } from "./stagecraft-brass-skin.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
-import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf } from "../core/stagecraft-bridge.mjs";
+import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId } from "../core/stagecraft-bridge.mjs";
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
 Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
@@ -340,8 +340,12 @@ export async function playStagecraftLook(scene, lookId, opts = {}) {
 /**
  * Every client, GM and players alike (unlike startStagecraftBridge above — readAuthoredCast is GM-only, so
  * mirrorScene is the one place the real presence list gets worked out; this is every OTHER client just reading
- * what it wrote). Keeps the dynamic-music engine's own idea of who is on the stage current: once on load, and
- * again whenever the flag changes. Safe to call whether or not Stagecraft, or the engine, is actually in use.
+ * what it wrote). Keeps the dynamic-music engine's own idea of who is on the stage, and who is held, current:
+ * presence once on load and again whenever the flag changes; the grip from Stagecraft's own stagecraft.grab/drop,
+ * which fire identically on every screen (the same sync that moves a held card there) so the boost needs no flag
+ * of its own. A grab or drop of a card nobody owns a voice for (an unowned prop, or the party's own cards — never
+ * in musicVoiceKeys, see voiceKeyByCardId) simply does nothing. Safe to call whether or not Stagecraft, or the
+ * engine, is actually in use.
  */
 export function startMusicPresenceSync() {
   const apply = async (scene) => {
@@ -350,10 +354,25 @@ export function startMusicPresenceSync() {
     const { setPresence } = await import("./music-engine.mjs");
     setPresence({ present: new Set(present) });
   };
+  const voiceKeyFor = (cardId) => (canvas?.scene?.flags?.[MODULE_ID]?.musicVoiceKeys ?? {})[cardId] ?? null;
+  let heldCardId = null;
   Hooks.on("updateScene", (scene, changes) => {
     if (changes?.flags?.[MODULE_ID]?.musicPresence !== undefined) apply(scene);
   });
   Hooks.on("canvasReady", (c) => apply(c?.scene ?? canvas?.scene));
+  Hooks.on("stagecraft.grab", async (event) => {
+    heldCardId = event?.card ?? null;
+    const key = voiceKeyFor(heldCardId);
+    if (!key) return;
+    const { setPresence } = await import("./music-engine.mjs");
+    setPresence({ held: key });
+  });
+  Hooks.on("stagecraft.drop", async (event) => {
+    if (!event?.card || event.card !== heldCardId) return;   // a different hand's card; this one's boost still stands
+    heldCardId = null;
+    const { setPresence } = await import("./music-engine.mjs");
+    setPresence({ held: null });
+  });
   apply(canvas?.scene);
 }
 
@@ -428,6 +447,7 @@ export async function mirrorScene(scene) {
     // Leitmotifs (design/dynamic-music.md): every client reads this, not just the GM — readAuthoredCast is GM-only,
     // so this is the one place the real person keys are resolved and handed to everyone else.
     update[`flags.${MODULE_ID}.musicPresence`] = presentKeysOf(cards, authored);
+    update[`flags.${MODULE_ID}.musicVoiceKeys`] = voiceKeyByCardId(cards, authored);
   }
   await scene.update(update);
   return true;

@@ -187,7 +187,7 @@ test("leitmotifs: an owned stem silences itself when its card leaves the stage, 
     assert.ok(diag.gains["melody.wav"] > 0, "hideo has entered: his stem joins");
     assert.ok(diag.gains["melody.wav"] > diag.gains["bass.wav"], "the held card is the loudest thing in the mix");
 
-    engine.setPresence({ present: new Set(["manako", "hideo"]) }); // let go
+    engine.setPresence({ held: null }); // let go
     engine.forceTick();
     diag = engine.engineDiagnostics();
     assert.ok(diag.gains["melody.wav"] <= diag.gains["bass.wav"], "letting go settles back: no longer boosted over an unowned-and-unheld stem");
@@ -195,6 +195,27 @@ test("leitmotifs: an owned stem silences itself when its card leaves the stage, 
     engine.uninstallMusicEngine();
   } finally {
     restoreFetch();
+    mock.restore();
+  }
+});
+
+test("setPresence sets present and held independently: a call naming only one never resets the other", async () => {
+  const mock = installAudioMock({ moduleFiles: {} });
+  try {
+    const engine = await freshEngine();
+    engine.setPresence({ present: new Set(["manako"]), held: "manako" });
+    assert.deepEqual(new Set(engine.engineDiagnostics().present), new Set(["manako"]));
+    assert.equal(engine.engineDiagnostics().held, "manako");
+
+    // the published cast changes (hideo entered) — the grip on manako's card did not, so it must still read held
+    engine.setPresence({ present: new Set(["manako", "hideo"]) });
+    assert.equal(engine.engineDiagnostics().held, "manako", "a present-only update leaves held exactly as it was");
+
+    // manako's card is let go — the cast on stage did not change, so present must still hold both
+    engine.setPresence({ held: null });
+    assert.deepEqual(new Set(engine.engineDiagnostics().present), new Set(["manako", "hideo"]), "a held-only update leaves present exactly as it was");
+    assert.equal(engine.engineDiagnostics().held, null);
+  } finally {
     mock.restore();
   }
 });
