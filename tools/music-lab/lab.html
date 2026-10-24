@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dynamic music lab</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font: 14px/1.5 -apple-system, Segoe UI, sans-serif; background: #15120f; color: #e8ddc8; margin: 0; padding: 20px; max-width: 920px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.sub { color: #a8967c; margin: 0 0 20px; }
+  section { background: #1f1a15; border: 1px solid #39301f; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #c9a85f; margin: 0 0 12px; }
+  label { display: block; font-size: 12px; color: #a8967c; margin-bottom: 4px; }
+  select, button { background: #2a231b; color: #e8ddc8; border: 1px solid #4a3f2b; border-radius: 6px; padding: 7px 10px; font-size: 14px; }
+  button { cursor: pointer; }
+  button.primary { background: #7a5a2b; border-color: #c9a85f; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .steps { display: flex; gap: 6px; }
+  .steps button { flex: 1; text-transform: capitalize; }
+  .steps button.on { background: #8a6a2b; border-color: #e8c66f; color: #15120f; font-weight: 600; }
+  .stems { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px 10px; align-items: center; }
+  .stems .hd { font-size: 11px; color: #786a53; text-transform: uppercase; letter-spacing: 0.05em; padding-bottom: 4px; border-bottom: 1px solid #39301f; }
+  .stems .name { font-size: 13px; }
+  .meter { height: 6px; background: #39301f; border-radius: 3px; overflow: hidden; width: 90px; }
+  .meter > i { display: block; height: 100%; background: #c9a85f; width: 0%; }
+  .clock { font: 20px/1 ui-monospace, monospace; color: #e8c66f; }
+  #status { font-size: 12px; color: #a8967c; min-height: 18px; }
+</style>
+</head>
+<body>
+<h1>Dynamic music lab</h1>
+<p class="sub">Real Web Audio, the real engine (core/music-score.mjs, core/music-transport.mjs) — plan build-order step 5.</p>
+
+<section>
+  <h2>Set &amp; mood</h2>
+  <div class="row">
+    <div><label>Set</label><select id="setPick"></select></div>
+    <div><label>Mood</label><select id="moodPick"></select></div>
+    <div><button id="playBtn" class="primary">▶ Start</button></div>
+    <div class="clock" id="clock">0:00 · bar 0</div>
+  </div>
+  <div id="status">Pick a set, then press Start (a click is needed before a browser will play audio).</div>
+</section>
+
+<section>
+  <h2>Intensity</h2>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section>
+  <h2>Cast — present &amp; held</h2>
+  <div class="stems" id="stems">
+    <div class="hd">stem</div><div class="hd">present</div><div class="hd">held</div><div class="hd">level</div>
+  </div>
+</section>
+
+<script type="module">
+import { MUSIC_STEPS } from "/module/blank-inheritance/scripts/core/music-transport.mjs";
+import { targetMix, diffMix } from "/module/blank-inheritance/scripts/core/music-score.mjs";
+import { iterationsInWindow } from "/module/blank-inheritance/scripts/core/music-transport.mjs";
+
+const $ = (id) => document.getElementById(id);
+const status = (s) => { $("status").textContent = s; };
+
+const analysis = await (await fetch("/data/audio/music/analysis.json", { cache: "no-store" })).json();
+const sets = analysis.sets.filter((s) => s.stems.some((st) => Number.isFinite(st.bars)));
+$("setPick").innerHTML = sets.map((s) => `<option value="${s.slug}">${s.title} (${s.pack}, ${s.bpm} BPM)</option>`).join("");
+
+$("steps").innerHTML = MUSIC_STEPS.map((s) => `<button data-step="${s}">${s}</button>`).join("");
+
+let ctx = null;
+let currentSet = null;       // the chosen set's analysis entry
+let setDef = null;           // { bpm, stems, moods } built for targetMix/diffMix
+let loopStems = [];          // this set's own bar-having stems
+let buffers = new Map();     // fileName -> AudioBuffer
+let gainNodes = new Map();   // fileName -> GainNode
+let nextIteration = new Map(); // fileName -> next loop iteration index to schedule
+let state = { mood: "default", step: "hush", present: new Set(), held: null };
+let ownership = {};           // fileName -> itself: every stem is its own "card" for this lab
+let mix = {};                 // last computed target mix (fileName -> level)
+let running = false;
+let tickHandle = null;
+
+const LOOKAHEAD_SEC = 0.2;
+const TICK_MS = 25;
+const RAMP_SEC = 0.08;
+
+function buildLadder(set) {
+  // this set's own PROPOSED ladder if there is one on disk already fetched into analysis — otherwise everything in
+  // one step so the lab is never silent while a real ladder is still being picked
+  return { hush: set.stems.filter((s) => Number.isFinite(s.bars)).map((s) => s.fileName), hint: [], undercurrent: [], tension: [], drive: [], full: [] };
+}
+
+async function loadSet(slug) {
+  stopPlayback();
+  status(`loading ${slug}…`);
+  currentSet = sets.find((s) => s.slug === slug);
+  loopStems = currentSet.stems.filter((s) => Number.isFinite(s.bars));
+  ownership = Object.fromEntries(loopStems.map((s) => [s.fileName, s.fileName]));
+  let proposed = null;
+  try { proposed = await (await fetch(`/data/audio/music/proposed/${slug}.json`, { cache: "no-store" })).json(); } catch { /* fine, fall back */ }
+  const ladder = proposed?.moods?.default ?? buildLadder(currentSet);
+  setDef = { bpm: currentSet.bpm, stems: loopStems, moods: { default: ladder } };
+  $("moodPick").innerHTML = Object.keys(setDef.moods).map((m) => `<option value="${m}">${m}</option>`).join("");
+  state.present = new Set(loopStems.map((s) => s.fileName));   // everyone present by default, so the lab is audible at once
+  state.held = null;
+  renderStems();
+  ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+  buffers.clear();
+  for (const stem of loopStems) {
+    const res = await fetch(`/audio/in-tray/music/modular_music/${encodeURIComponent(stem.fileName)}`, { cache: "no-store" });
+    buffers.set(stem.fileName, await ctx.decodeAudioData(await res.arrayBuffer()));
+  }
+  status(`${currentSet.title}: ${loopStems.length} loop stems decoded. Press ▶ Start.`);
+}
+
+function renderStems() {
+  const rows = loopStems.map((s) => {
+    const present = state.present.has(s.fileName);
+    const held = state.held === s.fileName;
+    return `<div class="name" title="${s.fileName}">${s.role}</div>
+      <div><input type="checkbox" data-present="${s.fileName}" ${present ? "checked" : ""}></div>
+      <div><input type="radio" name="held" data-held="${s.fileName}" ${held ? "checked" : ""}></div>
+      <div class="meter"><i data-meter="${s.fileName}"></i></div>`;
+  }).join("");
+  $("stems").innerHTML = `<div class="hd">stem</div><div class="hd">present</div><div class="hd">held</div><div class="hd">level</div>` + rows;
+  $("stems").querySelectorAll("[data-present]").forEach((el) => el.addEventListener("change", (e) => {
+    const f = e.target.dataset.present;
+    if (e.target.checked) state.present.add(f); else state.present.delete(f);
+  }));
+  $("stems").querySelectorAll("[data-held]").forEach((el) => el.addEventListener("change", (e) => { state.held = e.target.dataset.held; }));
+  highlightStep();
+}
+
+function highlightStep() {
+  $("steps").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.step === state.step));
+}
+
+$("steps").addEventListener("click", (e) => {
+  const step = e.target.dataset.step;
+  if (step) { state.step = step; highlightStep(); }
+});
+$("setPick").addEventListener("change", (e) => loadSet(e.target.value));
+$("moodPick").addEventListener("change", (e) => { state.mood = e.target.value; });
+
+function ensureGain(fileName) {
+  let g = gainNodes.get(fileName);
+  if (!g) {
+    g = ctx.createGain();
+    g.gain.value = 0;
+    g.connect(ctx.destination);
+    gainNodes.set(fileName, g);
+    nextIteration.set(fileName, 0);
+  }
+  return g;
+}
+
+/** One scheduler tick: recompute the target mix, ride every gain towards it, and schedule any loop start that falls inside the look-ahead window. The two-clock drift correction a multi-client engine needs doesn't apply here — this is one page, so ctx.currentTime IS the shared clock. */
+function tick() {
+  const before = mix;
+  mix = targetMix(setDef, { mood: state.mood, step: state.step }, { present: state.present, held: state.held, ownership });
+  diffMix(before, mix); // computed for its own sake here (the lab doesn't need the action list directly; targetMix's own levels drive the gain nodes)
+  const now = ctx.currentTime;
+  for (const stem of loopStems) {
+    const level = mix[stem.fileName] ?? 0;
+    const g = ensureGain(stem.fileName);
+    g.gain.setTargetAtTime(level, now, RAMP_SEC);
+    const meter = document.querySelector(`[data-meter="${stem.fileName}"]`);
+    if (meter) meter.style.width = `${Math.min(100, level * 70)}%`;
+    if (level <= 0) continue;
+    const buf = buffers.get(stem.fileName);
+    if (!buf) continue;
+    for (const it of iterationsInWindow(0, setDef.bpm, stem.bars, now, LOOKAHEAD_SEC)) {
+      if (it.iteration < nextIteration.get(stem.fileName)) continue;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(g);
+      src.start(Math.max(now, it.when), 0);
+      nextIteration.set(stem.fileName, it.iteration + 1);
+    }
+  }
+  const bar = Math.max(0, Math.floor(now / ((4 * 60) / setDef.bpm)));
+  $("clock").textContent = `${now.toFixed(1)}s · bar ${bar}`;
+}
+
+function stopPlayback() {
+  running = false;
+  if (tickHandle) clearInterval(tickHandle);
+  for (const g of gainNodes.values()) { g.gain.cancelScheduledValues(0); g.disconnect(); }
+  gainNodes.clear();
+  nextIteration.clear();
+  $("playBtn").textContent = "▶ Start";
+}
+
+$("playBtn").addEventListener("click", async () => {
+  if (running) { stopPlayback(); return; }
+  if (!ctx || !loopStems.length) { status("pick a set first"); return; }
+  await ctx.resume();
+  running = true;
+  $("playBtn").textContent = "■ Stop";
+  tick();
+  tickHandle = setInterval(tick, TICK_MS);
+});
+
+await loadSet(sets[0].slug);
+window.__lab = { state, mix: () => mix }; // for a bench/puppeteer check to read
+</script>
+</body>
+</html>
