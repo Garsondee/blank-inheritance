@@ -30,6 +30,7 @@
 import { normalizeMoment } from "./day-ring.mjs";
 import { emptyPromptState } from "./choice-prompt.mjs";
 import { emptyConsoleState } from "./check-console.mjs";
+import { emptyMusicState } from "./music-director.mjs";
 import { emptyCityState, eligible, isChoosing, STATUS, takers } from "./departures.mjs";
 import { offersAt } from "./commitments.mjs";
 import { rollTagFromOptions } from "./runner-view.mjs";
@@ -41,8 +42,9 @@ export const START_EPISODE_ID = "episode-c1e1-mothers-maiden-name";
  * World settings a reset returns to the start. Each one is state the table
  * PRODUCED by playing: the clock, bookings, the City, the Runner's position
  * and ticks, the scene-close review count, granted equipment, which portraits
- * have had their first-appearance splash, the soundscape playing, and which
- * events each deck has had drawn and witnessed.
+ * have had their first-appearance splash, the soundscape playing, which
+ * events each deck has had drawn and witnessed, and which dynamic-music
+ * score is playing.
  */
 export const RESET_SETTINGS = Object.freeze([
   "campaignMoment",
@@ -59,7 +61,8 @@ export const RESET_SETTINGS = Object.freeze([
   "audioScape",
   "runnerDecks",
   "hauntAttitudes",
-  "hauntFactions"
+  "hauntFactions",
+  "musicState"
 ]);
 
 /** World settings a reset leaves alone, and why. Configuration and records, not play. */
@@ -110,7 +113,9 @@ export function resetValues(start) {
     // Every regular back to how they felt before they met the group (D051).
     hauntAttitudes: {},
     // Every faction back to indifferent too (D052).
-    hauntFactions: {}
+    hauntFactions: {},
+    // No dynamic score playing on anyone's screen.
+    musicState: emptyMusicState()
   };
 }
 

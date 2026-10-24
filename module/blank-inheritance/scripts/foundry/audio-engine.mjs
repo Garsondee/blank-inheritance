@@ -176,6 +176,17 @@ export function isEngineInstalled() {
   return installed;
 }
 
+/**
+ * Where a dynamic-music stem connects (foundry/music-engine.mjs): the music chain's own duck node, so a GM's music
+ * fader, a sting's duck, and the limiter all apply to it exactly as they already do to playlist beds. Falls back to
+ * Foundry's own master gain when the chain was never spliced in (the client has the mixer switched off) — the music
+ * still plays, just without the GM's layer over it, the same graceful fallback `audioEngine: false` already gives
+ * everything else.
+ */
+export function musicDestination() {
+  return chains.get("music")?.duck ?? game.audio?.music?.gainNode ?? null;
+}
+
 /** Undo the splice — for tests and for turning the mixer off without a reload. */
 export function uninstallAudioEngine() {
   for (const chain of chains.values()) {

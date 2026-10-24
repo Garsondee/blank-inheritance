@@ -1,0 +1,56 @@
+/**
+ * The dynamic-music world setting, the GM's own writes (design/dynamic-music.md; core/music-director.mjs owns the
+ * shape and the transition rules). One world setting, `musicState`, read by every client (foundry/music-engine.mjs)
+ * and written by a GM — any GM, the same relaxed-table doctrine the check console already settled on
+ * (foundry/check-console.mjs §"WHERE THINGS LIVE": "a relaxed game with friends", not an "active GM" lock.
+ */
+
+import { emptyMusicState, requestChange } from "../core/music-director.mjs";
+
+const MODULE_ID = "blank-inheritance";
+const SETTING = "musicState";
+
+export function registerMusicDirectorSettings(onChange = () => {}) {
+  game.settings.register(MODULE_ID, SETTING, { scope: "world", config: false, type: Object, default: emptyMusicState(), onChange });
+}
+
+/** The world's own dynamic-music state right now. */
+export function currentMusicState() {
+  try {
+    const stored = game.settings.get(MODULE_ID, SETTING);
+    return stored && typeof stored === "object" ? stored : emptyMusicState();
+  } catch {
+    return emptyMusicState();
+  }
+}
+
+const sharedNow = () => (globalThis.game?.time?.serverTime ?? Date.now()) / 1000;
+
+/** GM only. Start a score (a slug into data/audio/music/analysis.json) at its own `bpm`: bar 0 is now, immediately. `mood`/`step` default to "default"/"hush". Resolves to the state written, or null if refused. */
+export async function playScore(slug, bpm, { mood = "default", step = "hush" } = {}) {
+  if (!game.user?.isGM) return null;
+  const next = requestChange(currentMusicState(), { score: slug, bpm, mood, step }, sharedNow());
+  await game.settings.set(MODULE_ID, SETTING, next);
+  return next;
+}
+
+/** GM only. Stop the music outright: score null, nothing scheduled by any client from the next read on. */
+export async function stopScore() {
+  if (!game.user?.isGM) return null;
+  const next = requestChange(currentMusicState(), { score: null }, sharedNow());
+  await game.settings.set(MODULE_ID, SETTING, next);
+  return next;
+}
+
+/** GM only. Change the mood and/or the step of whatever is already playing; quantised to the next phrase boundary of the score's own bar grid, so every client switches on the same bar. Does nothing if nothing is playing. */
+export async function setMoodStep({ mood, step } = {}) {
+  if (!game.user?.isGM) return null;
+  const state = currentMusicState();
+  if (!state.score) return null;
+  const request = {};
+  if (mood !== undefined) request.mood = mood;
+  if (step !== undefined) request.step = step;
+  const next = requestChange(state, request, sharedNow());
+  await game.settings.set(MODULE_ID, SETTING, next);
+  return next;
+}

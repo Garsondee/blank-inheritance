@@ -79,6 +79,31 @@ class MockCompressor extends MockNode {
   }
 }
 
+/**
+ * A BufferSourceNode good enough for the dynamic-music engine's own scheduling logic (foundry/music-engine.mjs): it
+ * records every `start`/`stop` call (when, offset, duration) rather than actually producing sound, which is what a
+ * scheduling test needs to assert against. `onended` fires (synchronously, via the test's own clock advance) only if
+ * the caller drives it — nothing here runs on a real timer, matching this mock's own "simulate the API shape, not
+ * real time" doctrine (test/support/mock-audio-foundry.mjs's header).
+ */
+class MockBufferSource extends MockNode {
+  constructor(ctx) {
+    super("buffer-source", ctx);
+    this.buffer = null;
+    this.loop = false;
+    this.calls = [];
+    this.onended = null;
+    this.stopped = false;
+  }
+  start(when = 0, offset = 0, duration) {
+    this.calls.push({ type: "start", when, offset, duration });
+  }
+  stop(when = 0) {
+    this.stopped = true;
+    this.calls.push({ type: "stop", when });
+  }
+}
+
 /** Mirrors AudioHelper.#createContext: a context with a gainNode wired to its destination. */
 class MockAudioContext {
   constructor(name, volume = 0.5) {
@@ -97,6 +122,14 @@ class MockAudioContext {
   }
   createDynamicsCompressor() {
     return new MockCompressor(this);
+  }
+  createBufferSource() {
+    return new MockBufferSource(this);
+  }
+  /** A fabricated AudioBuffer-shaped object; real byte decoding is never exercised here (adapters/ffmpeg.mjs's own test convention: a browser-only API gets a live/bench check, not a Node mock of its actual decoding). */
+  async decodeAudioData(arrayBuffer) {
+    const bytes = arrayBuffer?.byteLength ?? 0;
+    return { duration: bytes / (44100 * 2 * 4), length: Math.round(bytes / 8), numberOfChannels: 2, sampleRate: 44100 };
   }
 }
 
@@ -311,6 +344,20 @@ export function installAudioMock({ settings = {}, isGM = true, moduleFiles = {} 
       environment: contexts.environment,
       interface: contexts.interface,
       playing: new Map(),
+      // Mirrors AudioBufferCache's own interface (client/audio/cache.mjs): a dynamic-music stem is locked here so it
+      // survives being least-recently-used out while a scene is still using it (foundry/music-engine.mjs).
+      buffers: (() => {
+        const store = new Map();
+        const locked = new Set();
+        const self = {
+          getBuffer: (src) => store.get(src),
+          setBuffer: (src, buffer) => { store.set(src, buffer); return self; },
+          lock: (src, isLocked = true) => { if (isLocked) locked.add(src); else locked.delete(src); },
+          has: (src) => store.has(src),
+          isLocked: (src) => locked.has(src)
+        };
+        return self;
+      })(),
       create: ({ src, context }) => {
         const sound = {
           src,

@@ -1,0 +1,1603 @@
+{
+  "$schema": "../../schema/audio-music-encoded.schema.json",
+  "generated": "2026-10-24T10:33:19.821Z",
+  "source": "audio/in-tray/music/modular_music/ (never modified)",
+  "sets": {
+    "dbk-li-109-la-tentazione": {
+      "bpm": 109,
+      "key": "Em",
+      "stems": {
+        "DBK_LI_109_acoustic_piano_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-acoustic-piano-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-acoustic-piano-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-obligato-loop"
+        },
+        "DBK_LI_109_acoustic_piano_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-acoustic-piano-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-acoustic-piano-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-primary-loop"
+        },
+        "DBK_LI_109_songstarter_loop_bridge_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-songstarter-loop-bridge-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-songstarter-loop-bridge-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-bridge"
+        },
+        "DBK_LI_109_songstarter_loop_chorus_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-songstarter-loop-chorus-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-songstarter-loop-chorus-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_LI_109_songstarter_loop_prechorus_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-songstarter-loop-prechorus-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-songstarter-loop-prechorus-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-prechorus"
+        },
+        "DBK_LI_109_songstarter_loop_vers_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-songstarter-loop-vers-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-songstarter-loop-vers-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_LI_109_strings_bass_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-bass-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-bass-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-bass-obligato-loop"
+        },
+        "DBK_LI_109_strings_bass_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-bass-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-bass-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-bass-primary-loop"
+        },
+        "DBK_LI_109_strings_ensemble_counter_melody_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-ensemble-counter-melody-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-ensemble-counter-melody-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-ensemble-counter-melody-obligato-loop"
+        },
+        "DBK_LI_109_strings_ensemble_counter_melody_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-ensemble-counter-melody-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-ensemble-counter-melody-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-ensemble-counter-melody-primary-loop"
+        },
+        "DBK_LI_109_strings_ensemble_pizzi_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-ensemble-pizzi-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-ensemble-pizzi-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-ensemble-pizzi-obligato-loop"
+        },
+        "DBK_LI_109_strings_ensemble_pizzi_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-ensemble-pizzi-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-ensemble-pizzi-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-ensemble-pizzi-primary-loop"
+        },
+        "DBK_LI_109_strings_ensemble_staccato_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-ensemble-staccato-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-ensemble-staccato-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-ensemble-staccato-obligato-loop"
+        },
+        "DBK_LI_109_strings_ensemble_staccato_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-ensemble-staccato-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-ensemble-staccato-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-ensemble-staccato-primary-loop"
+        },
+        "DBK_LI_109_strings_violin_melody_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-violin-melody-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-violin-melody-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-violin-melody-obligato-loop"
+        },
+        "DBK_LI_109_strings_violin_melody_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-violin-melody-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-violin-melody-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-violin-melody-primary-loop"
+        },
+        "DBK_LI_109_strings_violin_solo_obligato_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-violin-solo-obligato-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-violin-solo-obligato-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-violin-solo-obligato-loop"
+        },
+        "DBK_LI_109_strings_violin_solo_primary_loop_la_tentazione_Emin.wav": {
+          "id": "dbk-li-109-strings-violin-solo-primary-loop-la-tentazione-emin",
+          "path": "music/dbk-li-109-la-tentazione/dbk-li-109-strings-violin-solo-primary-loop-la-tentazione-emin.ogg",
+          "bars": 8,
+          "role": "strings-violin-solo-primary-loop"
+        }
+      }
+    },
+    "dbk-li-85-narcotraffico": {
+      "bpm": 85,
+      "key": "Dm",
+      "stems": {
+        "DBK_LI_85_acoustic_piano_chords_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-acoustic-piano-chords-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-acoustic-piano-chords-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-chords-loop"
+        },
+        "DBK_LI_85_acoustic_piano_melody_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-acoustic-piano-melody-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-acoustic-piano-melody-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-melody-loop"
+        },
+        "DBK_LI_85_mandolin_melody_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-mandolin-melody-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-mandolin-melody-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "mandolin-melody-loop"
+        },
+        "DBK_LI_85_mandolin_tremo_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-mandolin-tremo-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-mandolin-tremo-loop-narcotraffico-dmin.ogg",
+          "bars": 4,
+          "role": "mandolin-tremo-loop"
+        },
+        "DBK_LI_85_songstarter_loop_bridge_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-songstarter-loop-bridge-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-songstarter-loop-bridge-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-bridge"
+        },
+        "DBK_LI_85_songstarter_loop_chorus_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-songstarter-loop-chorus-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-songstarter-loop-chorus-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_LI_85_songstarter_loop_interlude_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-songstarter-loop-interlude-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-songstarter-loop-interlude-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-interlude"
+        },
+        "DBK_LI_85_songstarter_loop_vers_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-songstarter-loop-vers-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-songstarter-loop-vers-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_LI_85_strings_bass_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-strings-bass-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-strings-bass-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "strings-bass-loop"
+        },
+        "DBK_LI_85_strings_cello_high_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-strings-cello-high-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-strings-cello-high-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "strings-cello-high-loop"
+        },
+        "DBK_LI_85_strings_cello_low_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-strings-cello-low-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-strings-cello-low-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "strings-cello-low-loop"
+        },
+        "DBK_LI_85_strings_violins_high_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-strings-violins-high-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-strings-violins-high-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "strings-violins-high-loop"
+        },
+        "DBK_LI_85_strings_violins_low_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-strings-violins-low-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-strings-violins-low-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "strings-violins-low-loop"
+        },
+        "DBK_LI_85_synth_bass_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-synth-bass-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-synth-bass-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "synth-bass-loop"
+        },
+        "DBK_LI_85_vocals_choir_high_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-vocals-choir-high-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-vocals-choir-high-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "vocals-choir-high-loop"
+        },
+        "DBK_LI_85_vocals_choir_low_loop_narcotraffico_Dmin.wav": {
+          "id": "dbk-li-85-vocals-choir-low-loop-narcotraffico-dmin",
+          "path": "music/dbk-li-85-narcotraffico/dbk-li-85-vocals-choir-low-loop-narcotraffico-dmin.ogg",
+          "bars": 8,
+          "role": "vocals-choir-low-loop"
+        }
+      }
+    },
+    "dbk-tciii-118-grand-master": {
+      "bpm": 118,
+      "key": "Dm",
+      "stems": {
+        "DBK_TCIII_118_acoustic_piano_old_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-acoustic-piano-old-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-acoustic-piano-old-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-old-loop"
+        },
+        "DBK_TCIII_118_erhu_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-erhu-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-erhu-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "erhu-loop"
+        },
+        "DBK_TCIII_118_flute_harmony_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-harmony-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-harmony-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-harmony-loop"
+        },
+        "DBK_TCIII_118_flute_high_layer_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-high-layer-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-high-layer-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-high-layer-loop"
+        },
+        "DBK_TCIII_118_flute_high_main_chorus_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-high-main-chorus-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-high-main-chorus-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-high-main-chorus-loop"
+        },
+        "DBK_TCIII_118_flute_high_main_vers_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-high-main-vers-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-high-main-vers-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-high-main-vers-loop"
+        },
+        "DBK_TCIII_118_flute_layer_chorus_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-layer-chorus-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-layer-chorus-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-layer-chorus-loop"
+        },
+        "DBK_TCIII_118_flute_layer_vers_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-layer-vers-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-layer-vers-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-layer-vers-loop"
+        },
+        "DBK_TCIII_118_flute_low_main_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-low-main-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-low-main-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-low-main-loop"
+        },
+        "DBK_TCIII_118_flute_synth_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-flute-synth-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-flute-synth-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "flute-synth-loop"
+        },
+        "DBK_TCIII_118_guzheng_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-guzheng-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-guzheng-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "guzheng-loop"
+        },
+        "DBK_TCIII_118_songstarter_loop_chorus_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-songstarter-loop-chorus-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-songstarter-loop-chorus-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_TCIII_118_songstarter_loop_intro_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-songstarter-loop-intro-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-songstarter-loop-intro-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-intro"
+        },
+        "DBK_TCIII_118_songstarter_loop_prechorus_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-songstarter-loop-prechorus-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-songstarter-loop-prechorus-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-prechorus"
+        },
+        "DBK_TCIII_118_songstarter_loop_vers_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-songstarter-loop-vers-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-songstarter-loop-vers-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_TCIII_118_strings_high_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-strings-high-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-strings-high-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "strings-high-loop"
+        },
+        "DBK_TCIII_118_synth_bass_gnarly_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-synth-bass-gnarly-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-synth-bass-gnarly-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "synth-bass-gnarly-loop"
+        },
+        "DBK_TCIII_118_synth_bass_pad_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-synth-bass-pad-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-synth-bass-pad-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "synth-bass-pad-loop"
+        },
+        "DBK_TCIII_118_synth_pluck_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-synth-pluck-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-synth-pluck-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "synth-pluck-loop"
+        },
+        "DBK_TCIII_118_synth_pluck_pad_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-synth-pluck-pad-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-synth-pluck-pad-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "synth-pluck-pad-loop"
+        },
+        "DBK_TCIII_118_vocals_choir_loop_grand_master_Dmin.wav": {
+          "id": "dbk-tciii-118-vocals-choir-loop-grand-master-dmin",
+          "path": "music/dbk-tciii-118-grand-master/dbk-tciii-118-vocals-choir-loop-grand-master-dmin.ogg",
+          "bars": 8,
+          "role": "vocals-choir-loop"
+        }
+      }
+    },
+    "dbk-tciii-120-ki": {
+      "bpm": 120,
+      "key": "Cm",
+      "stems": {
+        "DBK_TCIII_120_acoustic_piano_chords_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-acoustic-piano-chords-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-acoustic-piano-chords-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-chords-loop"
+        },
+        "DBK_TCIII_120_acoustic_piano_chords_melody_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-acoustic-piano-chords-melody-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-acoustic-piano-chords-melody-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "acoustic-piano-chords-melody-loop"
+        },
+        "DBK_TCIII_120_erhu_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-erhu-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-erhu-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "erhu-loop"
+        },
+        "DBK_TCIII_120_songstarter_loop_chorus_Ki_Cmin.wav": {
+          "id": "dbk-tciii-120-songstarter-loop-chorus-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-songstarter-loop-chorus-ki-cmin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_TCIII_120_songstarter_loop_intro_Ki_Cmin.wav": {
+          "id": "dbk-tciii-120-songstarter-loop-intro-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-songstarter-loop-intro-ki-cmin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-intro"
+        },
+        "DBK_TCIII_120_songstarter_loop_vers_Ki_Cmin.wav": {
+          "id": "dbk-tciii-120-songstarter-loop-vers-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-songstarter-loop-vers-ki-cmin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_TCIII_120_strings_bass_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-strings-bass-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-strings-bass-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "strings-bass-loop"
+        },
+        "DBK_TCIII_120_strings_cello_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-strings-cello-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-strings-cello-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "strings-cello-loop"
+        },
+        "DBK_TCIII_120_strings_high_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-strings-high-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-strings-high-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "strings-high-loop"
+        },
+        "DBK_TCIII_120_synth_bass_pad_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-synth-bass-pad-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-synth-bass-pad-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "synth-bass-pad-loop"
+        },
+        "DBK_TCIII_120_yangqin_loop_ki_Cmin.wav": {
+          "id": "dbk-tciii-120-yangqin-loop-ki-cmin",
+          "path": "music/dbk-tciii-120-ki/dbk-tciii-120-yangqin-loop-ki-cmin.ogg",
+          "bars": 8,
+          "role": "yangqin-loop"
+        }
+      }
+    },
+    "dbk-tciii-80-tai-chi": {
+      "bpm": 80,
+      "key": "Em",
+      "stems": {
+        "DBK_TCIII_80_808_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-808-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-808-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "808-loop"
+        },
+        "DBK_TCIII_80_electric_piano_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-electric-piano-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-electric-piano-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "electric-piano-loop"
+        },
+        "DBK_TCIII_80_erhu_harmony_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-erhu-harmony-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-erhu-harmony-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "erhu-harmony-loop"
+        },
+        "DBK_TCIII_80_erhu_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-erhu-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-erhu-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "erhu-loop"
+        },
+        "DBK_TCIII_80_guzheng_chords_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-guzheng-chords-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-guzheng-chords-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "guzheng-chords-loop"
+        },
+        "DBK_TCIII_80_guzheng_mids_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-guzheng-mids-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-guzheng-mids-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "guzheng-mids-loop"
+        },
+        "DBK_TCIII_80_perc_chimes_oneshot_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-perc-chimes-oneshot-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-perc-chimes-oneshot-tai-chi-emin.ogg",
+          "bars": 2,
+          "role": "perc-chimes-oneshot"
+        },
+        "DBK_TCIII_80_songstarter_loop_chorus_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-songstarter-loop-chorus-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-songstarter-loop-chorus-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_TCIII_80_songstarter_loop_intro_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-songstarter-loop-intro-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-songstarter-loop-intro-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-intro"
+        },
+        "DBK_TCIII_80_songstarter_loop_prechorus_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-songstarter-loop-prechorus-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-songstarter-loop-prechorus-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-prechorus"
+        },
+        "DBK_TCIII_80_songstarter_loop_vers_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-songstarter-loop-vers-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-songstarter-loop-vers-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_TCIII_80_strings_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-strings-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-strings-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "strings-loop"
+        },
+        "DBK_TCIII_80_synth_bass_pad_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-synth-bass-pad-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-synth-bass-pad-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "synth-bass-pad-loop"
+        },
+        "DBK_TCIII_80_synth_keys_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-synth-keys-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-synth-keys-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "synth-keys-loop"
+        },
+        "DBK_TCIII_80_synth_pluck_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-synth-pluck-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-synth-pluck-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "synth-pluck-loop"
+        },
+        "DBK_TCIII_80_yangqin_loop_tai_chi_Emin.wav": {
+          "id": "dbk-tciii-80-yangqin-loop-tai-chi-emin",
+          "path": "music/dbk-tciii-80-tai-chi/dbk-tciii-80-yangqin-loop-tai-chi-emin.ogg",
+          "bars": 4,
+          "role": "yangqin-loop"
+        }
+      }
+    },
+    "dbk-triv-77-from-the-ashes": {
+      "bpm": 77,
+      "key": "Cm",
+      "stems": {
+        "DBK_TRIV_77_acoustic_piano_main_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-acoustic-piano-main-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-acoustic-piano-main-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "acoustic-piano-main-loop"
+        },
+        "DBK_TRIV_77_digital_electric_piano_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-digital-electric-piano-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-digital-electric-piano-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "digital-electric-piano-loop"
+        },
+        "DBK_TRIV_77_electric_bass_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-electric-bass-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-electric-bass-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "electric-bass-loop"
+        },
+        "DBK_TRIV_77_electric_guitar_chords_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-electric-guitar-chords-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-electric-guitar-chords-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "electric-guitar-chords-loop"
+        },
+        "DBK_TRIV_77_electric_guitar_fx_fall_oneshot_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-electric-guitar-fx-fall-oneshot-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-electric-guitar-fx-fall-oneshot-from-the-ashes-cmin.ogg",
+          "bars": 1,
+          "role": "electric-guitar-fx-fall-oneshot"
+        },
+        "DBK_TRIV_77_electric_guitar_fx_tick_oneshot_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-electric-guitar-fx-tick-oneshot-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-electric-guitar-fx-tick-oneshot-from-the-ashes-cmin.ogg",
+          "bars": 2,
+          "role": "electric-guitar-fx-tick-oneshot"
+        },
+        "DBK_TRIV_77_electric_guitar_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-electric-guitar-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-electric-guitar-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "electric-guitar-loop"
+        },
+        "DBK_TRIV_77_electric_piano_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-electric-piano-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-electric-piano-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "electric-piano-loop"
+        },
+        "DBK_TRIV_77_high_strings_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-high-strings-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-high-strings-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "high-strings-loop"
+        },
+        "DBK_TRIV_77_organ_pad_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-organ-pad-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-organ-pad-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "organ-pad-loop"
+        },
+        "DBK_TRIV_77_songstarter_loop_chorus_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-songstarter-loop-chorus-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-songstarter-loop-chorus-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_TRIV_77_songstarter_loop_prechorus_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-songstarter-loop-prechorus-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-songstarter-loop-prechorus-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-prechorus"
+        },
+        "DBK_TRIV_77_songstarter_loop_vers_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-songstarter-loop-vers-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-songstarter-loop-vers-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_TRIV_77_strings_low_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-strings-low-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-strings-low-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "strings-low-loop"
+        },
+        "DBK_TRIV_77_synth_arp_fills_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-synth-arp-fills-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-synth-arp-fills-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "synth-arp-fills-loop"
+        },
+        "DBK_TRIV_77_synth_bass_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-synth-bass-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-synth-bass-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "synth-bass-loop"
+        },
+        "DBK_TRIV_77_synth_lead_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-synth-lead-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-synth-lead-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "synth-lead-loop"
+        },
+        "DBK_TRIV_77_synth_string_pad_loop_from_the_ashes_Cmin.wav": {
+          "id": "dbk-triv-77-synth-string-pad-loop-from-the-ashes-cmin",
+          "path": "music/dbk-triv-77-from-the-ashes/dbk-triv-77-synth-string-pad-loop-from-the-ashes-cmin.ogg",
+          "bars": 4,
+          "role": "synth-string-pad-loop"
+        }
+      }
+    },
+    "dbk-triv-85-strong-feelings": {
+      "bpm": 85,
+      "key": "Cm",
+      "stems": {
+        "DBK_TRIV_85_electric_bass_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-electric-bass-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-electric-bass-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "electric-bass-loop"
+        },
+        "DBK_TRIV_85_electric_piano_chords_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-electric-piano-chords-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-electric-piano-chords-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "electric-piano-chords-loop"
+        },
+        "DBK_TRIV_85_electric_piano_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-electric-piano-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-electric-piano-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "electric-piano-loop"
+        },
+        "DBK_TRIV_85_songstarter_loop_chorus_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-songstarter-loop-chorus-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-songstarter-loop-chorus-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-chorus"
+        },
+        "DBK_TRIV_85_songstarter_loop_prechorus_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-songstarter-loop-prechorus-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-songstarter-loop-prechorus-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-prechorus"
+        },
+        "DBK_TRIV_85_songstarter_loop_vers_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-songstarter-loop-vers-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-songstarter-loop-vers-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "songstarter-loop-vers"
+        },
+        "DBK_TRIV_85_synth_arp_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-synth-arp-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-synth-arp-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "synth-arp-loop"
+        },
+        "DBK_TRIV_85_synth_bass_reesy_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-synth-bass-reesy-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-synth-bass-reesy-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "synth-bass-reesy-loop"
+        },
+        "DBK_TRIV_85_synth_keys_melody_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-synth-keys-melody-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-synth-keys-melody-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "synth-keys-melody-loop"
+        },
+        "DBK_TRIV_85_synth_pad_chords_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-synth-pad-chords-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-synth-pad-chords-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "synth-pad-chords-loop"
+        },
+        "DBK_TRIV_85_synth_pluck_melody_loop_strong_feelings_Cmin.wav": {
+          "id": "dbk-triv-85-synth-pluck-melody-loop-strong-feelings-cmin",
+          "path": "music/dbk-triv-85-strong-feelings/dbk-triv-85-synth-pluck-melody-loop-strong-feelings-cmin.ogg",
+          "bars": 8,
+          "role": "synth-pluck-melody-loop"
+        }
+      }
+    },
+    "dbk-vhsviii-127-downhill": {
+      "bpm": 127,
+      "key": "C#m",
+      "stems": {
+        "DBK_VHSVIII_127_songstarter_bridge_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-songstarter-bridge-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-songstarter-bridge-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-bridge"
+        },
+        "DBK_VHSVIII_127_songstarter_chorus_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-songstarter-chorus-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-songstarter-chorus-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-chorus"
+        },
+        "DBK_VHSVIII_127_songstarter_prechorus_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-songstarter-prechorus-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-songstarter-prechorus-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-prechorus"
+        },
+        "DBK_VHSVIII_127_songstarter_vers_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-songstarter-vers-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-songstarter-vers-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-vers"
+        },
+        "DBK_VHSVIII_127_synth_arp_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-arp-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-arp-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-arp"
+        },
+        "DBK_VHSVIII_127_synth_arp_layer_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-arp-layer-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-arp-layer-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-arp-layer"
+        },
+        "DBK_VHSVIII_127_synth_bass_fat_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-bass-fat-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-bass-fat-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-bass-fat"
+        },
+        "DBK_VHSVIII_127_synth_bass_stereo_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-bass-stereo-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-bass-stereo-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-bass-stereo"
+        },
+        "DBK_VHSVIII_127_synth_bass_sustain_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-bass-sustain-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-bass-sustain-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-bass-sustain"
+        },
+        "DBK_VHSVIII_127_synth_keys_chords_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-keys-chords-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-keys-chords-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-keys-chords"
+        },
+        "DBK_VHSVIII_127_synth_keys_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-keys-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-keys-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-keys"
+        },
+        "DBK_VHSVIII_127_synth_lead_downhill_C#min.wav": {
+          "id": "dbk-vhsviii-127-synth-lead-downhill-c-min",
+          "path": "music/dbk-vhsviii-127-downhill/dbk-vhsviii-127-synth-lead-downhill-c-min.ogg",
+          "bars": 8,
+          "role": "synth-lead"
+        }
+      }
+    },
+    "dbk-vhsviii-82-still-of-the-night": {
+      "bpm": 82,
+      "key": "A#m",
+      "stems": {
+        "DBK_VHSVIII_82_electric_guitar_low_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-electric-guitar-low-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-electric-guitar-low-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "electric-guitar-low"
+        },
+        "DBK_VHSVIII_82_electric_guitar_melody_double_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-electric-guitar-melody-double-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-electric-guitar-melody-double-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "electric-guitar-melody-double"
+        },
+        "DBK_VHSVIII_82_electric_guitar_melody_single_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-electric-guitar-melody-single-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-electric-guitar-melody-single-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "electric-guitar-melody-single"
+        },
+        "DBK_VHSVIII_82_electric_guitar_muted_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-electric-guitar-muted-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-electric-guitar-muted-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "electric-guitar-muted"
+        },
+        "DBK_VHSVIII_82_electric_piano_classic_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-electric-piano-classic-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-electric-piano-classic-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "electric-piano-classic"
+        },
+        "DBK_VHSVIII_82_electric_piano_wide_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-electric-piano-wide-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-electric-piano-wide-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "electric-piano-wide"
+        },
+        "DBK_VHSVIII_82_songstarter_chorus_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-songstarter-chorus-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-songstarter-chorus-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "songstarter-chorus"
+        },
+        "DBK_VHSVIII_82_songstarter_interlude_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-songstarter-interlude-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-songstarter-interlude-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "songstarter-interlude"
+        },
+        "DBK_VHSVIII_82_songstarter_intro_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-songstarter-intro-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-songstarter-intro-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "songstarter-intro"
+        },
+        "DBK_VHSVIII_82_songstarter_vers_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-songstarter-vers-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-songstarter-vers-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "songstarter-vers"
+        },
+        "DBK_VHSVIII_82_synth_bass_shallow_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-bass-shallow-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-bass-shallow-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-bass-shallow"
+        },
+        "DBK_VHSVIII_82_synth_bass_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-bass-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-bass-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-bass"
+        },
+        "DBK_VHSVIII_82_synth_brass_mellow_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-brass-mellow-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-brass-mellow-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-brass-mellow"
+        },
+        "DBK_VHSVIII_82_synth_keys_chords_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-keys-chords-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-keys-chords-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-keys-chords"
+        },
+        "DBK_VHSVIII_82_synth_keys_layer_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-keys-layer-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-keys-layer-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-keys-layer"
+        },
+        "DBK_VHSVIII_82_synth_keys_melody_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-keys-melody-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-keys-melody-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-keys-melody"
+        },
+        "DBK_VHSVIII_82_synth_lead_melody__still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-lead-melody-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-lead-melody-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-lead-melody"
+        },
+        "DBK_VHSVIII_82_synth_pluck_counter_melody_still_of_the_night_A#min.wav": {
+          "id": "dbk-vhsviii-82-synth-pluck-counter-melody-still-of-the-night-a-min",
+          "path": "music/dbk-vhsviii-82-still-of-the-night/dbk-vhsviii-82-synth-pluck-counter-melody-still-of-the-night-a-min.ogg",
+          "bars": 4,
+          "role": "synth-pluck-counter-melody"
+        }
+      }
+    },
+    "dbm-tc-106-samurai": {
+      "bpm": 106,
+      "key": "F#m",
+      "stems": {
+        "DBM_TC_106_Bass_Loop_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-bass-loop-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-bass-loop-samurai-f-min.ogg",
+          "bars": 8,
+          "role": "bass-loop"
+        },
+        "DBM_TC_106_Choir_Pad_Loop_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-choir-pad-loop-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-choir-pad-loop-samurai-f-min.ogg",
+          "bars": 4,
+          "role": "choir-pad-loop"
+        },
+        "DBM_TC_106_electric_piano_Loop_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-electric-piano-loop-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-electric-piano-loop-samurai-f-min.ogg",
+          "bars": 4,
+          "role": "electric-piano-loop"
+        },
+        "DBM_TC_106_Flute_Loop_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-flute-loop-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-flute-loop-samurai-f-min.ogg",
+          "bars": 8,
+          "role": "flute-loop"
+        },
+        "DBM_TC_106_Lead_Loop_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-lead-loop-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-lead-loop-samurai-f-min.ogg",
+          "bars": 8,
+          "role": "lead-loop"
+        },
+        "DBM_TC_106_Percussion_Loop_Samurai.wav": {
+          "id": "dbm-tc-106-percussion-loop-samurai",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-percussion-loop-samurai.ogg",
+          "bars": 4,
+          "role": "percussion-loop"
+        },
+        "DBM_TC_106_Yangqin_Loop_Break_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-yangqin-loop-break-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-yangqin-loop-break-samurai-f-min.ogg",
+          "bars": 4,
+          "role": "yangqin-loop-break"
+        },
+        "DBM_TC_106_Yangqin_Loop_Main_Samurai_F#min.wav": {
+          "id": "dbm-tc-106-yangqin-loop-main-samurai-f-min",
+          "path": "music/dbm-tc-106-samurai/dbm-tc-106-yangqin-loop-main-samurai-f-min.ogg",
+          "bars": 4,
+          "role": "yangqin-loop-main"
+        }
+      }
+    },
+    "dbm-tc-114-anime": {
+      "bpm": 114,
+      "key": "Fm",
+      "stems": {
+        "DBM_TC_114_Bass_Loop_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-bass-loop-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-bass-loop-anime-fmin.ogg",
+          "bars": 8,
+          "role": "bass-loop"
+        },
+        "DBM_TC_114_electric_piano_Loop_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-electric-piano-loop-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-electric-piano-loop-anime-fmin.ogg",
+          "bars": 16,
+          "role": "electric-piano-loop"
+        },
+        "DBM_TC_114_Erhu_Loop_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-erhu-loop-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-erhu-loop-anime-fmin.ogg",
+          "bars": 8,
+          "role": "erhu-loop"
+        },
+        "DBM_TC_114_Guitar_Loop_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-guitar-loop-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-guitar-loop-anime-fmin.ogg",
+          "bars": 8,
+          "role": "guitar-loop"
+        },
+        "DBM_TC_114_Piano_Loop_High_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-piano-loop-high-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-piano-loop-high-anime-fmin.ogg",
+          "bars": 8,
+          "role": "piano-loop-high"
+        },
+        "DBM_TC_114_Piano_Loop_Low_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-piano-loop-low-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-piano-loop-low-anime-fmin.ogg",
+          "bars": 8,
+          "role": "piano-loop-low"
+        },
+        "DBM_TC_114_Piano_Loop_Low_Melody_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-piano-loop-low-melody-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-piano-loop-low-melody-anime-fmin.ogg",
+          "bars": 8,
+          "role": "piano-loop-low-melody"
+        },
+        "DBM_TC_114_Pluck_Loop_Anime_Fmin.wav": {
+          "id": "dbm-tc-114-pluck-loop-anime-fmin",
+          "path": "music/dbm-tc-114-anime/dbm-tc-114-pluck-loop-anime-fmin.ogg",
+          "bars": 8,
+          "role": "pluck-loop"
+        }
+      }
+    },
+    "dbm-tc-70-tiger-mask": {
+      "bpm": 70,
+      "key": "Dm",
+      "stems": {
+        "DBM_TC_70_Acoustic_Guitar_Loop_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-acoustic-guitar-loop-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-acoustic-guitar-loop-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "acoustic-guitar-loop"
+        },
+        "DBM_TC_70_Acoustic_Guitar_Loop_Tremolo_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-acoustic-guitar-loop-tremolo-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-acoustic-guitar-loop-tremolo-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "acoustic-guitar-loop-tremolo"
+        },
+        "DBM_TC_70_Bass_Loop_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-bass-loop-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-bass-loop-tiger-mask-dmin.ogg",
+          "bars": 8,
+          "role": "bass-loop"
+        },
+        "DBM_TC_70_Brass_Loop_Intro_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-brass-loop-intro-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-brass-loop-intro-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "brass-loop-intro"
+        },
+        "DBM_TC_70_Brass_Loop_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-brass-loop-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-brass-loop-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "brass-loop"
+        },
+        "DBM_TC_70_Drum_Loop_Tiger_Mask.wav": {
+          "id": "dbm-tc-70-drum-loop-tiger-mask",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-drum-loop-tiger-mask.ogg",
+          "bars": 2,
+          "role": "drum-loop"
+        },
+        "DBM_TC_70_electric_piano_Loop_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-electric-piano-loop-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-electric-piano-loop-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "electric-piano-loop"
+        },
+        "DBM_TC_70_Flute_Loop_Intro_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-flute-loop-intro-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-flute-loop-intro-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "flute-loop-intro"
+        },
+        "DBM_TC_70_Flute_Loop_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-flute-loop-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-flute-loop-tiger-mask-dmin.ogg",
+          "bars": 8,
+          "role": "flute-loop"
+        },
+        "DBM_TC_70_Guitar_Loop_Arp_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-guitar-loop-arp-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-guitar-loop-arp-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "guitar-loop-arp"
+        },
+        "DBM_TC_70_Guitar_Loop_Melody_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-guitar-loop-melody-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-guitar-loop-melody-tiger-mask-dmin.ogg",
+          "bars": 8,
+          "role": "guitar-loop-melody"
+        },
+        "DBM_TC_70_Guitar_Loop_Muted_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-guitar-loop-muted-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-guitar-loop-muted-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "guitar-loop-muted"
+        },
+        "DBM_TC_70_Guitar_Loop_Tremolo_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-guitar-loop-tremolo-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-guitar-loop-tremolo-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "guitar-loop-tremolo"
+        },
+        "DBM_TC_70_Piano_Loop_Arp_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-piano-loop-arp-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-piano-loop-arp-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "piano-loop-arp"
+        },
+        "DBM_TC_70_Piano_Loop_Melody_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-piano-loop-melody-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-piano-loop-melody-tiger-mask-dmin.ogg",
+          "bars": 8,
+          "role": "piano-loop-melody"
+        },
+        "DBM_TC_70_Piano_Loop_Tremolo_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-piano-loop-tremolo-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-piano-loop-tremolo-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "piano-loop-tremolo"
+        },
+        "DBM_TC_70_Trombone_Loop_Soft_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-trombone-loop-soft-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-trombone-loop-soft-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "trombone-loop-soft"
+        },
+        "DBM_TC_70_Trombone_Loop_Tiger_Mask_Dmin.wav": {
+          "id": "dbm-tc-70-trombone-loop-tiger-mask-dmin",
+          "path": "music/dbm-tc-70-tiger-mask/dbm-tc-70-trombone-loop-tiger-mask-dmin.ogg",
+          "bars": 4,
+          "role": "trombone-loop"
+        }
+      }
+    },
+    "dbm-tc-78-heroes": {
+      "bpm": 78,
+      "key": "D#m",
+      "stems": {
+        "DBM_TC_78_Acoustic_Guitar_Loop_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-acoustic-guitar-loop-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-acoustic-guitar-loop-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "acoustic-guitar-loop"
+        },
+        "DBM_TC_78_Bass_Loop_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-bass-loop-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-bass-loop-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "bass-loop"
+        },
+        "DBM_TC_78_Choir_Loop_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-choir-loop-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-choir-loop-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "choir-loop"
+        },
+        "DBM_TC_78_Erhu_Loop_Harmony_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-erhu-loop-harmony-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-erhu-loop-harmony-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "erhu-loop-harmony"
+        },
+        "DBM_TC_78_Erhu_Loop_Melody_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-erhu-loop-melody-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-erhu-loop-melody-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "erhu-loop-melody"
+        },
+        "DBM_TC_78_Horns_Loop_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-horns-loop-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-horns-loop-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "horns-loop"
+        },
+        "DBM_TC_78_Percussion_Loop_Heroes.wav": {
+          "id": "dbm-tc-78-percussion-loop-heroes",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-percussion-loop-heroes.ogg",
+          "bars": 4,
+          "role": "percussion-loop"
+        },
+        "DBM_TC_78_Piano_Loop_High_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-piano-loop-high-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-piano-loop-high-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "piano-loop-high"
+        },
+        "DBM_TC_78_Piano_Loop_Low_Chorus_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-piano-loop-low-chorus-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-piano-loop-low-chorus-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "piano-loop-low-chorus"
+        },
+        "DBM_TC_78_Piano_Loop_Low_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-piano-loop-low-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-piano-loop-low-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "piano-loop-low"
+        },
+        "DBM_TC_78_Strings_Loop_Heroes_D#min.wav": {
+          "id": "dbm-tc-78-strings-loop-heroes-d-min",
+          "path": "music/dbm-tc-78-heroes/dbm-tc-78-strings-loop-heroes-d-min.ogg",
+          "bars": 8,
+          "role": "strings-loop"
+        }
+      }
+    },
+    "dbm-tc-82-red-gates": {
+      "bpm": 82,
+      "key": "Em",
+      "stems": {
+        "DBM_TC_82_Bass_Strings_Loop_Hard_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-bass-strings-loop-hard-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-bass-strings-loop-hard-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "bass-strings-loop-hard"
+        },
+        "DBM_TC_82_Bass_Strings_Loop_Soft_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-bass-strings-loop-soft-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-bass-strings-loop-soft-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "bass-strings-loop-soft"
+        },
+        "DBM_TC_82_Erhu_Loop_Intro_High_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-erhu-loop-intro-high-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-erhu-loop-intro-high-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "erhu-loop-intro-high"
+        },
+        "DBM_TC_82_Erhu_Loop_Intro_Low_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-erhu-loop-intro-low-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-erhu-loop-intro-low-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "erhu-loop-intro-low"
+        },
+        "DBM_TC_82_Erhu_Loop_Verse_High_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-erhu-loop-verse-high-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-erhu-loop-verse-high-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "erhu-loop-verse-high"
+        },
+        "DBM_TC_82_Erhu_Loop_Verse_Low_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-erhu-loop-verse-low-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-erhu-loop-verse-low-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "erhu-loop-verse-low"
+        },
+        "DBM_TC_82_Guitar_Chords_Loop_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-guitar-chords-loop-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-guitar-chords-loop-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "guitar-chords-loop"
+        },
+        "DBM_TC_82_Guitar_Melody_Loop_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-guitar-melody-loop-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-guitar-melody-loop-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "guitar-melody-loop"
+        },
+        "DBM_TC_82_GuitarFx_One_Shot_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-guitar-fx-one-shot-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-guitar-fx-one-shot-red-gates-emin.ogg",
+          "bars": 4,
+          "role": "guitar-fx-one-shot"
+        },
+        "DBM_TC_82_Piano_Loop_Alternative_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-piano-loop-alternative-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-piano-loop-alternative-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "piano-loop-alternative"
+        },
+        "DBM_TC_82_Piano_Loop_Chords_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-piano-loop-chords-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-piano-loop-chords-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "piano-loop-chords"
+        },
+        "DBM_TC_82_Piano_Loop_Main_Red_Gates_Emin.wav": {
+          "id": "dbm-tc-82-piano-loop-main-red-gates-emin",
+          "path": "music/dbm-tc-82-red-gates/dbm-tc-82-piano-loop-main-red-gates-emin.ogg",
+          "bars": 8,
+          "role": "piano-loop-main"
+        }
+      }
+    },
+    "dbm-tc-87-the-dragon": {
+      "bpm": 87,
+      "key": "Gm",
+      "stems": {
+        "DBM_TC_87_Bass_Loop_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-bass-loop-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-bass-loop-the-dragon-gmin.ogg",
+          "bars": 4,
+          "role": "bass-loop"
+        },
+        "DBM_TC_87_Brass_Loop_Chords_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-brass-loop-chords-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-brass-loop-chords-the-dragon-gmin.ogg",
+          "bars": 4,
+          "role": "brass-loop-chords"
+        },
+        "DBM_TC_87_Brass_Loop_Melody_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-brass-loop-melody-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-brass-loop-melody-the-dragon-gmin.ogg",
+          "bars": 8,
+          "role": "brass-loop-melody"
+        },
+        "DBM_TC_87_Brass_One_Shot_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-brass-one-shot-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-brass-one-shot-the-dragon-gmin.ogg",
+          "bars": 2,
+          "role": "brass-one-shot"
+        },
+        "DBM_TC_87_Drum_Loop_The_Dragon.wav": {
+          "id": "dbm-tc-87-drum-loop-the-dragon",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-drum-loop-the-dragon.ogg",
+          "bars": 4,
+          "role": "drum-loop"
+        },
+        "DBM_TC_87_Flute_Loop_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-flute-loop-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-flute-loop-the-dragon-gmin.ogg",
+          "bars": 8,
+          "role": "flute-loop"
+        },
+        "DBM_TC_87_Guitar_Loop_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-guitar-loop-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-guitar-loop-the-dragon-gmin.ogg",
+          "bars": 4,
+          "role": "guitar-loop"
+        },
+        "DBM_TC_87_Guitar_Loop_Tremolo_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-guitar-loop-tremolo-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-guitar-loop-tremolo-the-dragon-gmin.ogg",
+          "bars": 4,
+          "role": "guitar-loop-tremolo"
+        },
+        "DBM_TC_87_Guzheng_Loop_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-guzheng-loop-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-guzheng-loop-the-dragon-gmin.ogg",
+          "bars": 8,
+          "role": "guzheng-loop"
+        },
+        "DBM_TC_87_Piano_Loop_Main_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-piano-loop-main-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-piano-loop-main-the-dragon-gmin.ogg",
+          "bars": 8,
+          "role": "piano-loop-main"
+        },
+        "DBM_TC_87_Piano_Loop_Melody_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-piano-loop-melody-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-piano-loop-melody-the-dragon-gmin.ogg",
+          "bars": 4,
+          "role": "piano-loop-melody"
+        },
+        "DBM_TC_87_Piano_Loop_Riff_The_Dragon_Gmin.wav": {
+          "id": "dbm-tc-87-piano-loop-riff-the-dragon-gmin",
+          "path": "music/dbm-tc-87-the-dragon/dbm-tc-87-piano-loop-riff-the-dragon-gmin.ogg",
+          "bars": 4,
+          "role": "piano-loop-riff"
+        }
+      }
+    },
+    "dbm-tc2-124-loop-a-heroes-tale": {
+      "bpm": 124,
+      "key": "C#m",
+      "stems": {
+        "DBM_TC2_124_Bass_Synth_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-bass-synth-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-bass-synth-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "bass-synth"
+        },
+        "DBM_TC2_124_Electric_Bass_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-electric-bass-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-electric-bass-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "electric-bass"
+        },
+        "DBM_TC2_124_Electric_Guitar_Fx_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-electric-guitar-fx-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-electric-guitar-fx-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "electric-guitar-fx"
+        },
+        "DBM_TC2_124_Electric_Guitar_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-electric-guitar-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-electric-guitar-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "electric-guitar"
+        },
+        "DBM_TC2_124_Erhu_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-erhu-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-erhu-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "erhu"
+        },
+        "DBM_TC2_124_Flute_High_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-flute-high-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-flute-high-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "flute-high"
+        },
+        "DBM_TC2_124_Flute_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-flute-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-flute-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "flute"
+        },
+        "DBM_TC2_124_Low_Piano_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-low-piano-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-low-piano-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "low-piano"
+        },
+        "DBM_TC2_124_Piano_High_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-piano-high-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-piano-high-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "piano-high"
+        },
+        "DBM_TC2_124_Piano_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-piano-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-piano-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "piano"
+        },
+        "DBM_TC2_124_Songstarter_Loop_A_Heroes_Tale_Chorus_C#min.wav": {
+          "id": "dbm-tc2-124-songstarter-loop-a-heroes-tale-chorus-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-songstarter-loop-a-heroes-tale-chorus-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-chorus"
+        },
+        "DBM_TC2_124_Songstarter_Loop_A_Heroes_Tale_Outro_C#min.wav": {
+          "id": "dbm-tc2-124-songstarter-loop-a-heroes-tale-outro-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-songstarter-loop-a-heroes-tale-outro-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-outro"
+        },
+        "DBM_TC2_124_Songstarter_Loop_A_Heroes_Tale_Verse_C#min.wav": {
+          "id": "dbm-tc2-124-songstarter-loop-a-heroes-tale-verse-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-songstarter-loop-a-heroes-tale-verse-c-min.ogg",
+          "bars": 8,
+          "role": "songstarter-verse"
+        },
+        "DBM_TC2_124_Yangqin_Loop_A_Heroes_Tale_C#min.wav": {
+          "id": "dbm-tc2-124-yangqin-loop-a-heroes-tale-c-min",
+          "path": "music/dbm-tc2-124-loop-a-heroes-tale/dbm-tc2-124-yangqin-loop-a-heroes-tale-c-min.ogg",
+          "bars": 8,
+          "role": "yangqin"
+        }
+      }
+    },
+    "dbm-tc2-136-loop-forbidden-city": {
+      "bpm": 136,
+      "key": "Fm",
+      "stems": {
+        "DBM_TC2_136_Bass_Synth_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-bass-synth-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-bass-synth-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "bass-synth"
+        },
+        "DBM_TC2_136_Electric_Piano_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-electric-piano-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-electric-piano-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "electric-piano"
+        },
+        "DBM_TC2_136_Flute_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-flute-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-flute-loop-forbidden-city-fmin.ogg",
+          "bars": 8,
+          "role": "flute"
+        },
+        "DBM_TC2_136_Guzheng_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-guzheng-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-guzheng-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "guzheng"
+        },
+        "DBM_TC2_136_Songstarter_Loop_Forbidden_City_Chorus_Fmin.wav": {
+          "id": "dbm-tc2-136-songstarter-loop-forbidden-city-chorus-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-songstarter-loop-forbidden-city-chorus-fmin.ogg",
+          "bars": 16,
+          "role": "songstarter-chorus"
+        },
+        "DBM_TC2_136_Songstarter_Loop_Forbidden_City_Outro_Fmin.wav": {
+          "id": "dbm-tc2-136-songstarter-loop-forbidden-city-outro-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-songstarter-loop-forbidden-city-outro-fmin.ogg",
+          "bars": 16,
+          "role": "songstarter-outro"
+        },
+        "DBM_TC2_136_Songstarter_Loop_Forbidden_City_Verse_Fmin.wav": {
+          "id": "dbm-tc2-136-songstarter-loop-forbidden-city-verse-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-songstarter-loop-forbidden-city-verse-fmin.ogg",
+          "bars": 16,
+          "role": "songstarter-verse"
+        },
+        "DBM_TC2_136_Synth_Brass_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-synth-brass-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-synth-brass-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "synth-brass"
+        },
+        "DBM_TC2_136_Synth_Fills_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-synth-fills-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-synth-fills-loop-forbidden-city-fmin.ogg",
+          "bars": 8,
+          "role": "synth-fills"
+        },
+        "DBM_TC2_136_Synth_Keys_High_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-synth-keys-high-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-synth-keys-high-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "synth-keys-high"
+        },
+        "DBM_TC2_136_Synth_Keys_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-synth-keys-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-synth-keys-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "synth-keys"
+        },
+        "DBM_TC2_136_Synth_Stabs_Loop_Forbidden_City_Fmin.wav": {
+          "id": "dbm-tc2-136-synth-stabs-loop-forbidden-city-fmin",
+          "path": "music/dbm-tc2-136-loop-forbidden-city/dbm-tc2-136-synth-stabs-loop-forbidden-city-fmin.ogg",
+          "bars": 16,
+          "role": "synth-stabs"
+        }
+      }
+    },
+    "dbm-tc2-60-loop-for-honor": {
+      "bpm": 60,
+      "key": "Fm",
+      "stems": {
+        "DBM_TC2_60_Choir_Layer_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-choir-layer-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-choir-layer-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "choir-layer"
+        },
+        "DBM_TC2_60_Choir_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-choir-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-choir-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "choir"
+        },
+        "DBM_TC2_60_Electric_Bass_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-electric-bass-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-electric-bass-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "electric-bass"
+        },
+        "DBM_TC2_60_Electric_Piano_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-electric-piano-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-electric-piano-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "electric-piano"
+        },
+        "DBM_TC2_60_Erhu_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-erhu-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-erhu-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "erhu"
+        },
+        "DBM_TC2_60_Songstarter_Loop_For_Honor_Chorus_Fmin.wav": {
+          "id": "dbm-tc2-60-songstarter-loop-for-honor-chorus-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-songstarter-loop-for-honor-chorus-fmin.ogg",
+          "bars": 8,
+          "role": "songstarter-chorus"
+        },
+        "DBM_TC2_60_Songstarter_Loop_For_Honor_Verse_Fmin.wav": {
+          "id": "dbm-tc2-60-songstarter-loop-for-honor-verse-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-songstarter-loop-for-honor-verse-fmin.ogg",
+          "bars": 8,
+          "role": "songstarter-verse"
+        },
+        "DBM_TC2_60_Soprano_Melody_Filter_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-soprano-melody-filter-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-soprano-melody-filter-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "soprano-melody-filter"
+        },
+        "DBM_TC2_60_Soprano_Melody_Low_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-soprano-melody-low-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-soprano-melody-low-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "soprano-melody-low"
+        },
+        "DBM_TC2_60_Soprano_Melody_Main_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-soprano-melody-main-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-soprano-melody-main-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "soprano-melody-main"
+        },
+        "DBM_TC2_60_Strings_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-strings-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-strings-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "strings"
+        },
+        "DBM_TC2_60_Synth_Pad_Loop_For_Honor_Fmin.wav": {
+          "id": "dbm-tc2-60-synth-pad-loop-for-honor-fmin",
+          "path": "music/dbm-tc2-60-loop-for-honor/dbm-tc2-60-synth-pad-loop-for-honor-fmin.ogg",
+          "bars": 8,
+          "role": "synth-pad"
+        }
+      }
+    }
+  }
+}

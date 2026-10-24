@@ -1,0 +1,71 @@
+/**
+ * The dynamic-music world state (design/dynamic-music.md): one shared score/mood/step, written by a GM and read by
+ * every client from the same world setting (`musicState`), so every screen schedules from the same numbers. Pure:
+ * the shape, and what a GM's request turns it into. foundry/music-director.mjs is the settings read/write.
+ *
+ *   score      which set is playing (a slug into data/audio/music/analysis.json), or null (nothing playing)
+ *   epoch      the shared clock's own time (seconds) of this score's bar 0 — core/music-transport.mjs's own convention
+ *   bpm        the score's own tempo, carried here so a client never has to look it up before it can schedule
+ *   mood/step  the TARGET mood and step — what is playing once `changeAt` has passed
+ *   fromMood/fromStep   what was playing just before this request, kept so a client reading the state BEFORE
+ *                       changeAt arrives knows to keep playing that, not the target early (activeMoodStep() below
+ *                       is the one place this is worked out, so nobody else has to re-derive it)
+ *   changeAt   the shared-clock time mood/step actually takes effect — before it, a client is still finishing
+ *              fromMood/fromStep; at or after it, mood/step
+ *   rev        a plain counter, bumped on every write, so a client can tell "a newer state arrived" from "the same
+ *              one sent again" without comparing every field
+ */
+
+import { nextChangeBoundary } from "./music-transport.mjs";
+
+/** How many bars a mood or step change is quantised to (design's own "the next 4-bar phrase" rule). A score change is never quantised: there is no old grid to stay in phase with. */
+export const MOOD_PHRASE_BARS = 4;
+
+export function emptyMusicState() {
+  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0 };
+}
+
+/**
+ * The next state after a GM's request. Changing `score` restarts everything from `now` (bar 0 of the new score is
+ * now, immediately — there is no old grid left to land a change on, and nothing to transition FROM: the new mood/step
+ * is already showing from the first instant). Changing only `mood` and/or `step` on the SAME score is quantised to
+ * the next phrase boundary of the score's own bar grid (music-transport.mjs#nextChangeBoundary), and the state's
+ * PREVIOUS mood/step is kept as `fromMood`/`fromStep` so a client reading the state before `changeAt` arrives still
+ * knows what to actually play. `minLeadSec` is the same half-second rule every dynamic-music change already follows.
+ */
+export function requestChange(state, request, now, { phraseBars = MOOD_PHRASE_BARS, minLeadSec = 0.5 } = {}) {
+  const s = state && typeof state === "object" ? state : emptyMusicState();
+  const rev = (Number(s.rev) || 0) + 1;
+
+  if ("score" in request && request.score !== s.score) {
+    const mood = request.mood ?? "default";
+    const step = request.step ?? "hush";
+    return {
+      score: request.score ?? null,
+      epoch: request.score ? now : null,
+      bpm: request.score ? (Number(request.bpm) || null) : null,
+      mood,
+      step,
+      fromMood: mood,
+      fromStep: step,
+      changeAt: request.score ? now : null,
+      rev
+    };
+  }
+
+  const next = { ...s, rev, fromMood: s.mood, fromStep: s.step };
+  if ("mood" in request && request.mood !== undefined) next.mood = request.mood;
+  if ("step" in request && request.step !== undefined) next.step = request.step;
+  next.changeAt = Number.isFinite(s.epoch) && Number.isFinite(s.bpm) ? nextChangeBoundary(s.epoch, s.bpm, phraseBars, now, minLeadSec) : now;
+  return next;
+}
+
+/** Is `state` actually a score with something to schedule (an epoch and a tempo to count bars from)? */
+export const isPlayable = (state) => !!state?.score && Number.isFinite(state.epoch) && Number.isFinite(state.bpm);
+
+/** Which mood/step a client should actually be playing right now: the target once `changeAt` has passed, the previous one before it. */
+export function activeMoodStep(state, now) {
+  if (!state) return { mood: "default", step: "hush" };
+  if (Number.isFinite(state.changeAt) && now < state.changeAt) return { mood: state.fromMood ?? state.mood, step: state.fromStep ?? state.step };
+  return { mood: state.mood, step: state.step };
+}
