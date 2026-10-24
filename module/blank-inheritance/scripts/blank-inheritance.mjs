@@ -91,6 +91,7 @@ import { registerSceneCloseSettings, openSceneCloseDialogue } from "./foundry/sc
 import { registerChatExportHooks } from "./foundry/chat-export.mjs";
 import { installAudioEngine, registerAudioSettings, registerAudioSocket } from "./foundry/audio-engine.mjs";
 import { onCastRevealed, onSegmentChanged, registerAudioDirectorSettings, registerAudioTriggers, runCue } from "./foundry/audio-director.mjs";
+import { installMusicEngine, registerMusicEngineSettings } from "./foundry/music-engine.mjs";
 import { syncAudioPlaylists } from "./foundry/audio-playlists.mjs";
 import { loadAudio, refreshAudio } from "./foundry/audio-store.mjs";
 import { mountSoundDesk, refreshSoundDesk, toggleSoundDesk } from "./foundry/sound-desk.mjs";
@@ -257,6 +258,10 @@ Hooks.once("init", () => {
   // themselves cannot exist until the audio contexts do -- see ready below.
   registerAudioSettings(() => refreshSoundDesk());
   registerAudioDirectorSettings(() => refreshSoundDesk());
+  // The dynamic-music engine (design/dynamic-music.md): off by default (its own
+  // dynamicMusic setting manages install/uninstall itself on change), so nothing
+  // here makes a sound until a GM turns it on.
+  registerMusicEngineSettings();
 
   // `@Cue[...]` links in journals and chat. Registered in init because
   // enrichers have to exist before any content is enriched.
@@ -591,6 +596,9 @@ Hooks.once("ready", async () => {
     registerAudioSocket();
     installAudioEngine().catch((err) => console.error("Blank Inheritance | Could not install the audio mixer:", err));
     registerAudioTriggers();
+    // Only actually starts if a GM has already turned dynamicMusic on; installMusicEngine awaits game.audio.unlock
+    // itself, same reasoning as installAudioEngine above.
+    installMusicEngine().catch((err) => console.error("Blank Inheritance | Could not install the dynamic-music engine:", err));
   } catch (err) {
     console.error("Blank Inheritance | Could not set up audio:", err);
   }

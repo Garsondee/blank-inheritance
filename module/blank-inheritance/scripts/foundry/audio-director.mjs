@@ -263,9 +263,17 @@ export async function applySoundscape(soundscapeId, { fadeMs = null } = {}) {
   // was never built) should still lay its ambience beds down and still say so
   // out loud -- half a soundscape beats an uncaught rejection and silence.
   try {
-    if (plan.music.mode === "silence") await stopMusic({ fadeMs: fade });
-    else if (plan.music.mode === "pool") await playMusicPool(plan.music.pool, { fadeMs: fade });
-    else if (plan.music.mode === "track") await playMusicTrack(plan.music.assetId, { fadeMs: fade, loop: plan.music.loop, from: plan.music.from });
+    if (plan.music.mode === "score") {
+      // The channel is the dynamic-music engine's now, not Foundry's own Playlist system (design/dynamic-music.md:
+      // "playlist music stops and the ambience carries on").
+      await stopMusic({ fadeMs: fade });
+      await playDynamicScore(plan.music.score, plan.music.mood, plan.music.step);
+    } else {
+      if (plan.music.mode !== "keep") await stopDynamicScoreIfPlaying();
+      if (plan.music.mode === "silence") await stopMusic({ fadeMs: fade });
+      else if (plan.music.mode === "pool") await playMusicPool(plan.music.pool, { fadeMs: fade });
+      else if (plan.music.mode === "track") await playMusicTrack(plan.music.assetId, { fadeMs: fade, loop: plan.music.loop, from: plan.music.from });
+    }
   } catch (err) {
     console.error(`Blank Inheritance | Soundscape "${soundscapeId}" could not start its music:`, err);
     ui.notifications?.warn(err.message);
@@ -281,8 +289,43 @@ export async function applySoundscape(soundscapeId, { fadeMs = null } = {}) {
 export async function stopAllAudio({ fadeMs = 2000 } = {}) {
   clearScatter();
   await stopMusic({ fadeMs });
+  await stopDynamicScoreIfPlaying();
   await stopAmbience({ fadeMs });
   await rememberSoundscape(null);
+}
+
+/* -------------------------------------------- */
+/*  Dynamic music & lighting                     */
+/* -------------------------------------------- */
+
+let analysisPromise = null;
+
+/** data/audio/music/analysis.json, fetched once per client and kept — the same set of sets throughout a session. */
+async function musicAnalysis() {
+  if (!analysisPromise) {
+    analysisPromise = import("./io.mjs")
+      .then(({ fetchModuleJson }) => fetchModuleJson("data/campaign/audio/music/analysis.json"))
+      .catch((err) => {
+        analysisPromise = null;
+        throw err;
+      });
+  }
+  return analysisPromise;
+}
+
+/** Start (or restart) a dynamic score: looks up its own tempo from the analysed sets, then hands it to the director. */
+async function playDynamicScore(slug, mood, step) {
+  const analysis = await musicAnalysis();
+  const setAnalysis = analysis.sets?.find((s) => s.slug === slug);
+  if (!setAnalysis) throw new Error(`No analysed music set "${slug}"`);
+  const { playScore } = await import("./music-director.mjs");
+  await playScore(slug, setAnalysis.bpm, { mood, step });
+}
+
+/** Whatever is playing, lower the music channel back to silence so the next soundscape owns it outright. */
+async function stopDynamicScoreIfPlaying() {
+  const { currentMusicState, stopScore } = await import("./music-director.mjs");
+  if (currentMusicState().score) await stopScore();
 }
 
 /* -------------------------------------------- */
@@ -337,6 +380,22 @@ async function runStep(step, context) {
         const macro = game.macros.getName(step.name);
         if (!macro) throw new Error(`No macro named "${step.name}"`);
         return await macro.execute();
+      }
+      case "score":
+        return await playDynamicScore(step.score, step.mood ?? "default", step.step ?? "hush");
+      case "score-stop":
+        return await stopDynamicScoreIfPlaying();
+      case "mood": {
+        const { setMoodStep } = await import("./music-director.mjs");
+        return await setMoodStep({ mood: step.mood });
+      }
+      case "intensity": {
+        const { setMoodStep } = await import("./music-director.mjs");
+        return await setMoodStep({ step: step.step });
+      }
+      case "light": {
+        const { playStagecraftLook } = await import("./stagecraft-bridge.mjs");
+        return await playStagecraftLook(canvas?.scene, step.look, { fade: step.fade ?? 0 });
       }
       default:
         throw new Error(`Unknown cue step "${step.do}"`);
@@ -467,7 +526,8 @@ async function onSceneActivated(scene) {
   for (const key of sceneKeys(scene)) await fireEvent({ on: "scene-activate", scene: key });
 }
 
-async function onCombatStart(combat) {
+/** Exported so a test can await it directly — Hooks.callAll never awaits its own listeners, real Foundry included. */
+export async function onCombatStart(combat) {
   if (!game.user.isGM) return;
   for (const key of sceneKeys(combat?.scene ?? canvas?.scene)) await fireEvent({ on: "combat-start", scene: key });
   if (!game.settings.get(MODULE_ID, SETTING_AUTO_COMBAT)) return;
@@ -475,15 +535,36 @@ async function onCombatStart(combat) {
   const scape = audio?.soundscapes?.get(currentSoundscapeId());
   const plan = scape ? resolveSoundscape(scape) : null;
   if (!plan?.combat) return;
+  if (plan.combat.mode === "step") {
+    // A fight raises the same dynamic score rather than switching to another (design/dynamic-music.md); remember
+    // its step so the fight's intensity is a detour, not a change of state.
+    const { currentMusicState, setMoodStep } = await import("./music-director.mjs");
+    const before = currentMusicState();
+    if (!before.score) return;
+    combatMemory = { priorStep: before.step };
+    await setMoodStep({ step: plan.combat.step });
+    return;
+  }
   // Remember what to come back to, so the fight's music is a detour, not a change of state.
   combatMemory = { soundscapeId: currentSoundscapeId() };
   if (plan.combat.mode === "pool") await playMusicPool(plan.combat.pool, { fadeMs: 1500 });
   else await playMusicTrack(plan.combat.assetId, { fadeMs: 1500, loop: true });
 }
 
-async function onCombatEnd(combat) {
+export async function onCombatEnd(combat) {
   if (!game.user.isGM) return;
   for (const key of sceneKeys(combat?.scene ?? canvas?.scene)) await fireEvent({ on: "combat-end", scene: key });
+  if (combatMemory?.priorStep) {
+    const step = combatMemory.priorStep;
+    combatMemory = null;
+    try {
+      const { setMoodStep } = await import("./music-director.mjs");
+      await setMoodStep({ step });
+    } catch (err) {
+      console.error("Blank Inheritance | Could not lower the score back down after the fight:", err);
+    }
+    return;
+  }
   if (combatMemory?.soundscapeId) {
     const back = combatMemory.soundscapeId;
     combatMemory = null;

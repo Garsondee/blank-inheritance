@@ -325,6 +325,18 @@ export async function playMoment(scene, momentId) {
 
 export { stagecraftInstalled, stagecraftActive, stagecraftDraws };
 
+/**
+ * Play one of the viewed scene's own lighting looks (the lighting desk's own API). The audio director's `light` cue
+ * step reaches it through here rather than touching the module directly — this file, named stagecraft-*.mjs, is the
+ * one place in the adventure allowed to mention Stagecraft at all (test/stagecraft-boundary.test.mjs's own rule 3).
+ * A silent no-op if the module is not installed or there is no scene to light.
+ */
+export async function playStagecraftLook(scene, lookId, opts = {}) {
+  const api = game.modules.get(NS)?.api;
+  if (!api?.lights || !scene) return false;
+  return api.lights.play(scene, lookId, opts);
+}
+
 /** Only one GM screen does the writing, so two connected GMs never both do it. */
 const actingGM = () => game.user.isGM && (game.users.activeGM ? game.users.activeGM.id === game.user.id : true);
 

@@ -22,6 +22,7 @@
 
 import { AUDIO_KINDS } from "./audio-library.mjs";
 import { BUSES, MAX_BUS_DB, SILENCE_DB, dbToGain } from "./audio-mix.mjs";
+import { MUSIC_STEPS } from "./music-transport.mjs";
 
 /** Longest fade or wait a cue may ask for. A 20-minute "fade" is a typo, not a choice. */
 export const MAX_FADE_MS = 60000;
@@ -60,7 +61,17 @@ export const CUE_STEPS = Object.freeze({
   // Decided once, on the GM, since 2026-09-26: a handout is filed in the
   // players' Papers (foundry/handouts.mjs), not flashed per client.
   handout: { presentational: false },
-  macro: { presentational: false }
+  macro: { presentational: false },
+  // design/dynamic-music.md: the world's own musicState is what every client
+  // reads, so these are decided once, on the GM, the same as every other
+  // document-backed step above — there is nothing to present per client.
+  score: { presentational: false },
+  "score-stop": { presentational: false },
+  mood: { presentational: false },
+  intensity: { presentational: false },
+  // A look (the lighting desk's own design) is likewise one write every
+  // screen eases toward on the shared clock, not a per-client flash.
+  light: { presentational: false }
 });
 
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
@@ -74,6 +85,19 @@ function checkFade(v, where, problems) {
 function checkLevel(v, where, problems, { max = 0 } = {}) {
   if (v === undefined) return;
   if (!Number.isFinite(v) || v < SILENCE_DB || v > max) problems.push(`${where}: level must be ${SILENCE_DB} to ${max} dB, got ${JSON.stringify(v)}`);
+}
+
+/**
+ * The fields a dynamic-music "score" shares between a soundscape's own `music.score` and the `score` cue step:
+ * which set (its slug into data/audio/music/analysis.json, not an asset — the audio library's own index knows
+ * nothing about stems), and the mood/step to start it at. `mood`/`step` are each a free-form name into that set's
+ * own ladder (checked against the library at analyse-music.mjs time, not here), except step, which is always one
+ * of the shared six (core/music-transport.mjs#MUSIC_STEPS).
+ */
+function checkScoreFields(v, where, problems) {
+  if (!isId(v.score)) problems.push(`${where}: score must be a valid set id`);
+  if (v.mood !== undefined && (typeof v.mood !== "string" || !v.mood.trim())) problems.push(`${where}: mood must be a non-empty string`);
+  if (v.step !== undefined && !MUSIC_STEPS.includes(v.step)) problems.push(`${where}: step must be one of ${MUSIC_STEPS.join(", ")}`);
 }
 
 /**
@@ -117,18 +141,25 @@ export function validateSoundscape(doc, index = null) {
   if (music !== undefined && music !== null) {
     if (!isObj(music)) problems.push(`${where}: music must be an object or null`);
     else {
-      const modes = ["pool", "track", "silence"].filter((k) => music[k] !== undefined);
-      if (modes.length !== 1) problems.push(`${where}: music needs exactly one of pool, track or silence`);
+      const modes = ["pool", "track", "silence", "score"].filter((k) => music[k] !== undefined);
+      if (modes.length !== 1) problems.push(`${where}: music needs exactly one of pool, track, silence or score`);
       if (music.pool !== undefined && index && !index.pools?.[music.pool]) problems.push(`${where}: no music pool "${music.pool}"`);
       if (music.track !== undefined) checkAsset(index, music.track, ["music"], `${where} music`, problems);
+      if (music.score !== undefined) checkScoreFields(music, `${where} music`, problems);
     }
   }
   if (doc.combat !== undefined && doc.combat !== null) {
-    if (!isObj(doc.combat) || (doc.combat.pool === undefined) === (doc.combat.track === undefined)) {
-      problems.push(`${where}: combat needs exactly one of pool or track`);
-    } else if (doc.combat.pool !== undefined && index && !index.pools?.[doc.combat.pool]) {
-      problems.push(`${where}: no music pool "${doc.combat.pool}" for combat`);
-    } else if (doc.combat.track !== undefined) checkAsset(index, doc.combat.track, ["music"], `${where} combat`, problems);
+    if (!isObj(doc.combat)) problems.push(`${where}: combat must be an object`);
+    else {
+      const modes = ["pool", "track", "step"].filter((k) => doc.combat[k] !== undefined);
+      if (modes.length !== 1) problems.push(`${where}: combat needs exactly one of pool, track or step`);
+      if (doc.combat.pool !== undefined && index && !index.pools?.[doc.combat.pool]) problems.push(`${where}: no music pool "${doc.combat.pool}" for combat`);
+      if (doc.combat.track !== undefined) checkAsset(index, doc.combat.track, ["music"], `${where} combat`, problems);
+      // A combat step only means something while a dynamic score is already playing (design/dynamic-music.md's own
+      // "combat may name a step instead of a pool, so a fight raises the same song rather than switching to
+      // another") — that is a runtime fact the Foundry adapter checks, not something this soundscape can know.
+      if (doc.combat.step !== undefined && !MUSIC_STEPS.includes(doc.combat.step)) problems.push(`${where}: combat step must be one of ${MUSIC_STEPS.join(", ")}`);
+    }
   }
 
   const seen = new Set();
@@ -183,7 +214,11 @@ export function resolveSoundscape(doc) {
   if (m?.silence) music = { mode: "silence" };
   else if (m?.pool) music = { mode: "pool", pool: m.pool };
   else if (m?.track) music = { mode: "track", assetId: m.track, loop: m.loop !== false, from: Number(m.from) || 0 };
-  const combat = doc?.combat?.pool ? { mode: "pool", pool: doc.combat.pool } : doc?.combat?.track ? { mode: "track", assetId: doc.combat.track, loop: true, from: 0 } : null;
+  else if (m?.score) music = { mode: "score", score: m.score, mood: m.mood ?? "default", step: m.step ?? "hush" };
+  const combat = doc?.combat?.pool ? { mode: "pool", pool: doc.combat.pool }
+    : doc?.combat?.track ? { mode: "track", assetId: doc.combat.track, loop: true, from: 0 }
+    : doc?.combat?.step ? { mode: "step", step: doc.combat.step }
+    : null;
   return {
     id: doc?.id ?? null,
     music,
@@ -300,6 +335,23 @@ function validateStep(step, where, index, soundscapeIds, problems, depth) {
       break;
     case "macro":
       if (typeof step.name !== "string" || !step.name.trim()) problems.push(`${w}: needs a macro name`);
+      break;
+    case "score":
+      checkScoreFields(step, w, problems);
+      break;
+    case "score-stop":
+      break;
+    case "mood":
+      if (typeof step.mood !== "string" || !step.mood.trim()) problems.push(`${w}: needs a mood name`);
+      break;
+    case "intensity":
+      if (!MUSIC_STEPS.includes(step.step)) problems.push(`${w}: step must be one of ${MUSIC_STEPS.join(", ")}`);
+      break;
+    case "light":
+      // Seconds, not the other steps' milliseconds: this fade is the lighting desk's own playLook() argument,
+      // passed straight through, not converted (the adventure reaches it only through stagecraft-bridge.mjs).
+      if (!isId(step.look)) problems.push(`${w}: needs a look id`);
+      if (step.fade !== undefined && (!Number.isFinite(step.fade) || step.fade < 0 || step.fade > 120)) problems.push(`${w}: fade must be 0-120 seconds`);
       break;
   }
 }

@@ -41,14 +41,18 @@
       "required": ["do"],
       "properties": {
         "do": {
-          "enum": ["music", "music-stop", "ambience", "ambience-stop", "soundscape", "sting", "mix", "wait", "at-marker", "banner", "handout", "macro"],
-          "description": "music: play a pool or a named track. ambience: set the beds. soundscape: apply a whole one. sting: fire a one-shot. mix: move the GM's faders. wait: pause before the next group. at-marker: run steps when the music reaches a named moment. banner/handout: put something on screen, on each client's own beat. macro: an escape hatch."
+          "enum": ["music", "music-stop", "ambience", "ambience-stop", "soundscape", "sting", "mix", "wait", "at-marker", "banner", "handout", "macro", "score", "score-stop", "mood", "intensity", "light"],
+          "description": "music: play a pool or a named track. ambience: set the beds. soundscape: apply a whole one. sting: fire a one-shot. mix: move the GM's faders. wait: pause before the next group. at-marker: run steps when the music reaches a named moment. banner/handout: put something on screen, on each client's own beat. macro: an escape hatch. score/score-stop/mood/intensity: start, stop or steer the dynamic-music engine (design/dynamic-music.md). light: play a Stagecraft look (design/stagecraft/lighting.md)."
         },
         "pool": { "type": "string" },
         "track": { "type": "string" },
         "from": { "type": "number", "minimum": 0 },
         "loop": { "type": "boolean" },
-        "fade": { "type": "number", "minimum": 0, "maximum": 60000 },
+        "fade": { "type": "number", "minimum": 0, "maximum": 60000, "description": "Milliseconds for every step except light, where it is Stagecraft's own playLook() argument and is seconds (0-120, code-checked, not this shared ceiling): 0 is a snap, 30-120 is a sneak nobody notices happening." },
+        "score": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "A modular-music set's slug (do: score)." },
+        "mood": { "type": "string", "description": "A set's own named ladder (do: score, mood)." },
+        "step": { "type": "string", "enum": ["hush", "hint", "undercurrent", "tension", "drive", "full"], "description": "One of the shared six slider positions (do: score, intensity)." },
+        "look": { "type": "string", "description": "A look id, built-in or the scene's own (do: light)." },
         "layers": {
           "type": "array",
           "items": {

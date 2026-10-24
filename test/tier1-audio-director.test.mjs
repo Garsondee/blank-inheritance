@@ -73,7 +73,7 @@ test("soundscape validation names each real mistake", () => {
     }),
     index
   ).join("\n");
-  assert.match(problems, /exactly one of pool, track or silence/);
+  assert.match(problems, /exactly one of pool, track, silence or score/);
   assert.match(problems, /"horn" is sting, expected ambience/);
   assert.match(problems, /level must be -60 to 0 dB, got 3/);
   assert.match(problems, /"rain" is layered twice/);
@@ -93,6 +93,22 @@ test("a soundscape's music can be a pool, a reserved track, silence, or left alo
   assert.ok(Math.abs(r.ambience[0].gain - 0.501) < 0.001);
   assert.deepEqual(r.scatter[0], { key: "harbour-night-0", assetIds: ["dispatch-1"], everySec: [5, 9], levelDb: 0 });
   assert.equal(r.fadeMs, 3000, "a soundscape that doesn't say gets the default crossfade");
+});
+
+test("a soundscape's music can also hand the channel to a dynamic score, and combat can raise its step instead of switching tracks", () => {
+  assert.deepEqual(validateSoundscape(soundscape({ music: { score: "the-dragon" } })), []);
+  assert.deepEqual(validateSoundscape(soundscape({ music: { score: "the-dragon", mood: "menace", step: "drive" } })), []);
+  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon" } })).music, { mode: "score", score: "the-dragon", mood: "default", step: "hush" });
+  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon", mood: "menace", step: "drive" } })).music, { mode: "score", score: "the-dragon", mood: "menace", step: "drive" });
+
+  assert.deepEqual(validateSoundscape(soundscape({ combat: { step: "drive" } })), []);
+  assert.deepEqual(resolveSoundscape(soundscape({ combat: { step: "drive" } })).combat, { mode: "step", step: "drive" });
+
+  const problems = validateSoundscape(soundscape({ music: { score: "Not An Id" }, combat: { pool: "battle", step: "drive" } })).join("\n");
+  assert.match(problems, /score must be a valid set id/);
+  assert.match(problems, /combat needs exactly one of pool, track or step/);
+
+  assert.match(validateSoundscape(soundscape({ combat: { step: "turbo" } })).join("\n"), /combat step must be one of hush, hint, undercurrent, tension, drive, full/);
 });
 
 test("ambienceDiff touches only what actually changes", () => {
@@ -126,11 +142,27 @@ test("a cue with every verb validates, including a handout on a musical marker",
       { do: "at-marker", track: "observer-theme", marker: "brass-hit", then: [{ do: "handout", brief: "episode-c1e1--canteen", handout: "the-memo" }, { do: "banner", text: "He is here." }] },
       { do: "soundscape", ref: "harbour-night" },
       { do: "macro", name: "Lights Down" },
+      { do: "score", score: "the-dragon", mood: "menace", step: "hush" },
+      { do: "mood", mood: "menace" },
+      { do: "intensity", step: "drive" },
+      { do: "light", look: "storm", fade: 4 },
+      { do: "score-stop" },
       { do: "ambience-stop", fade: 8000 },
       { do: "music-stop", fade: 0 }
     ]
   });
   assert.deepEqual(validateCue(doc, index, new Set(["harbour-night"])), []);
+});
+
+test("the dynamic-music and lighting cue steps each name their own real mistake", () => {
+  const problems = (steps) => validateCue(cue({ steps }), index).join("\n");
+  assert.match(problems([{ do: "score", score: "Not An Id" }]), /score must be a valid set id/);
+  assert.match(problems([{ do: "score", score: "the-dragon", step: "turbo" }]), /step must be one of hush, hint, undercurrent, tension, drive, full/);
+  assert.match(problems([{ do: "mood" }]), /needs a mood name/);
+  assert.match(problems([{ do: "intensity", step: "turbo" }]), /step must be one of hush, hint, undercurrent, tension, drive, full/);
+  assert.match(problems([{ do: "light" }]), /needs a look id/);
+  assert.match(problems([{ do: "light", look: "storm", fade: 999 }]), /fade must be 0-120 seconds/);
+  assert.deepEqual(validateCue(cue({ steps: [{ do: "score-stop" }] }), index), [], "score-stop needs nothing");
 });
 
 test("cue validation catches wrong kinds, missing markers, nesting and bad triggers", () => {
