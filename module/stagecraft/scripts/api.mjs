@@ -16,8 +16,11 @@ import { registerMargins } from "./foundry/margins.mjs";
 import { registerWings, registerFinder } from "./foundry/wings.mjs";
 import { registerCardActions } from "./foundry/card-menu.mjs";
 import { registerTokenActors } from "./foundry/tokens.mjs";
+import { lightCueOf, authoredLooksOf, playLook, blackout, restore, recordLook } from "./foundry/lighting.mjs";
+import { registerDeskStrip } from "./foundry/light-desk.mjs";
+import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 
-export const API_VERSION = "0.15.0";
+export const API_VERSION = "0.16.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -115,6 +118,33 @@ export function createApi({ skins, current }) {
       setMargins: (provider) => registerMargins(provider),
       /** Glide this screen's view home (call it when your interface opened, shut or changed size); { animate: false } jumps. Returns whether a stage was there. */
       home: (opts = {}) => current.host?.home(opts) === true
+    },
+
+    /**
+     * The lighting desk (design/stagecraft/lighting.md): a look is a named lighting state, written relative to the
+     * painting as painted. Playing one crossfades every screen from whatever is showing now, over the shared clock.
+     */
+    lights: {
+      /** The looks every stage starts with, by id (core/looks.mjs). */
+      builtIn: [...BUILT_IN_LOOK_IDS],
+      /** A scene's own looks, over the built-in library: [{ id, label, look }]. */
+      of: (scene) => authoredLooksOf(scene),
+      /** The live cue now, or null (nothing has ever been played: the stage is simply "as painted"). */
+      current: (scene) => lightCueOf(scene),
+      /** Play a look: a crossfade from whatever is showing now. { fade } in seconds, 0 is a snap, 30-120s is a sneak. Resolves to whether it was written. (GM only.) */
+      play: (scene, id, opts = {}) => playLook(scene, id, opts),
+      /** Every light out, instantly unless told otherwise. (GM only.) */
+      blackout: (scene, opts = {}) => blackout(scene, opts),
+      /** Back to the painting as painted. (GM only.) */
+      restore: (scene, opts = {}) => restore(scene, opts),
+      /** Record the look showing right now under a name of its own, written into the scene's description (where a scene's author would have put it); recording the same name again replaces it. Resolves to whether it was written. (GM only.) */
+      record: (scene, id, label, look) => recordLook(scene, id, label, look)
+    },
+
+    /** The lighting desk's own panel: other modules dock a strip of their own into it. */
+    desk: {
+      /** Add your own strip to the desk (the music desk's own, say): provider() -> an HTMLElement, or a promise of one, mounted every time the desk opens. Returns a function that takes it away. */
+      addStrip: (provider) => registerDeskStrip(provider)
     },
 
     /** The stage on screen now, or null: { stage, backend }. */

@@ -7,6 +7,8 @@
  * problems, so a half-written scene can still be drawn and the author can be told what is wrong.
  */
 
+import { identityLook, withLook } from "./looks.mjs";
+
 export const SCENE_VERSION = 1;
 
 export const CHALK_MODES = Object.freeze(["off", "zones", "anywhere"]);
@@ -119,13 +121,24 @@ export function describeScene(raw) {
   const chalk = { mode: chalkMode, lock: r.chalk?.lock === true, weather: r.chalk?.weather === true, box: isPoint(r.chalk?.box) ? [r.chalk.box[0], r.chalk.box[1]] : null };
   if (chalk.mode === "zones" && !zones.some((z) => z.kind === "chalk")) problems.push("chalk: the mode is zones but the scene has no zone of kind chalk");
 
+  // The lighting desk's own named looks (design/stagecraft/lighting.md), over the built-in library (core/looks.mjs).
+  // Normalised here, once, with withLook() over the identity look, so an author only has to say what a look CHANGES —
+  // the same shape BUILT_IN_LOOKS itself is written in — and every reader downstream (light-cue.mjs's liveLook(),
+  // called every frame) gets back a complete look object, never a partial one that would crash on a missing field.
+  const lightingRaw = Array.isArray(r.lighting?.looks) ? r.lighting.looks : [];
+  const looks = lightingRaw.flatMap((l, i) => {
+    if (!l || typeof l.id !== "string" || !l.id) { problems.push(`lighting.looks[${i}]: needs an id`); return []; }
+    return [{ id: l.id, label: str(l.label, l.id), look: withLook(identityLook(), l.look && typeof l.look === "object" ? l.look : {}) }];
+  });
+  const lighting = { looks: unique(looks, "lighting.looks", problems), start: typeof r.lighting?.start === "string" ? r.lighting.start : null };
+
   const scene = {
     version: SCENE_VERSION,
     painting, rig,
     skin: str(r.skin),
     cardScale: Math.max(0.2, Math.min(2, num(r.cardScale, 0.7))),
     ambient: Math.max(0, num(r.ambient, 1.7)),
-    lights, occluders, zones, marks, chalk,
+    lights, occluders, zones, marks, chalk, lighting,
     marksOnly: r.marksOnly === true,
     // how far a card takes on the light of the painting under it (0 none, 1 the default, more is more)
     grade: Math.max(0, Math.min(1.5, num(r.grade, 1))),

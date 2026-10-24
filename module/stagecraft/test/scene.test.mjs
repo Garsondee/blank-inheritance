@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { describeScene, CHALK_MODES, ZONE_KINDS } from "../scripts/core/scene.mjs";
+import { identityLook } from "../scripts/core/looks.mjs";
 import { RAW_SCENE } from "./fixture.mjs";
 
 test("a complete description is understood without a complaint", () => {
@@ -77,6 +78,35 @@ test("the zone kinds the module knows include the fun ones, and any other kind i
   for (const k of ["door", "spot", "area", "exit", "track", "chalk", "podium", "photo", "quiet", "music", "shelter", "shot", "trigger"]) assert.ok(ZONE_KINDS.includes(k), k);
   const r = describeScene({ ...RAW_SCENE, zones: [{ id: "dartboard", kind: "dartboard", shape: [[0.1, 0.1], [0.2, 0.1], [0.2, 0.2]] }], chalk: { mode: "off" } });
   assert.equal(r.scene.zones[0].kind, "dartboard");
+});
+
+test("a scene with no lighting.looks still has a usable, empty lighting field", () => {
+  const r = describeScene(RAW_SCENE);
+  assert.deepEqual(r.scene.lighting, { looks: [], start: null });
+});
+
+test("lighting.looks are normalised to a complete look, the same shape as a built-in: an author only has to say what changes", () => {
+  const r = describeScene({ ...RAW_SCENE, lighting: { looks: [{ id: "house-noir", label: "House noir", look: { master: 0.5 } }], start: "house-noir" } });
+  assert.equal(r.ok, true, r.problems.join("; "));
+  const [l] = r.scene.lighting.looks;
+  assert.equal(l.id, "house-noir");
+  assert.equal(l.label, "House noir");
+  assert.equal(l.look.master, 0.5);
+  assert.deepEqual(l.look.grade, identityLook().grade, "every untouched field filled in from the identity look");
+  assert.equal(r.scene.lighting.start, "house-noir");
+});
+
+test("a look with no label falls back to its id, and one with no id is reported and dropped", () => {
+  const r = describeScene({ ...RAW_SCENE, lighting: { looks: [{ id: "dim" }, { label: "no id here" }] } });
+  assert.equal(r.scene.lighting.looks.length, 1);
+  assert.equal(r.scene.lighting.looks[0].label, "dim");
+  assert.ok(r.problems.some((p) => p.includes("lighting.looks[1]")));
+});
+
+test("two lighting looks with the same id are a reported clash, same as any other duplicate id in a scene", () => {
+  const r = describeScene({ ...RAW_SCENE, lighting: { looks: [{ id: "x", look: {} }, { id: "x", look: { master: 0 } }] } });
+  assert.equal(r.scene.lighting.looks.length, 1);
+  assert.ok(r.problems.some((p) => p.includes('"x" is used twice')));
 });
 
 test("the description is a copy: changing it afterwards does not change the input", () => {

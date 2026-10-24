@@ -26,9 +26,11 @@ import { CardTokens } from "./tokens.mjs";
 import { tKey } from "../core/tokens.mjs";
 import { StageEditor, editorMemory } from "./stage-editor.mjs";
 import { StageBar } from "./bar.mjs";
+import { LightDesk } from "./light-desk.mjs";
 import { BlockingBar } from "./blocking-bar.mjs";
 import { Wings } from "./wings.mjs";
 import { sharedNow, serially, lifeOn, boardOn, speakerOf, setSpeaker, turnOf, setDown, coverShapes, coverOnPage } from "./blocking.mjs";
+import { lightCueOf, authoredLooksOf } from "./lighting.mjs";
 import { boxSpot, boxClear, DEFAULT_BOX } from "../core/chalk.mjs";
 import { homeLook, viewOf, clampLook, zoomAt, panBy, wheelFactor, tweenLook, sameLook } from "../core/look.mjs";
 import { marginsNow } from "./margins.mjs";
@@ -92,6 +94,7 @@ export class StageHost {
     this.stage.setSpeaker(speakerOf(this.scene));
     this.stage.setTurn(turnOf(this.scene));
     this.stage.setCalm(isCalm());
+    this.stage.setLightCue(lightCueOf(this.scene), description.lighting?.looks ?? []);
     // a move already published was made before this screen was here: the card stands where it went, nothing to walk
     for (const p of this.people) { const c = this.stage.cards.get(p.id); if (c) c.appliedMove = p.move?.t0 ?? null; }
     for (const p of this.stage.problems) console.warn(`${NS} | ${p}`);
@@ -128,7 +131,7 @@ export class StageHost {
       this.chalk.refresh();
       this.#placeBox();
     }
-    if (game.user.isGM) { this.bar = new StageBar(this); this.blocking = new BlockingBar(this); this.healthBoard = new HealthBoard(this); this.editor = new StageEditor(this); if (editorMemory.on) this.editor.toggle(true); this.#gmToggle(); }
+    if (game.user.isGM) { this.bar = new StageBar(this); this.blocking = new BlockingBar(this); this.healthBoard = new HealthBoard(this); this.editor = new StageEditor(this); if (editorMemory.on) this.editor.toggle(true); this.lightKey = new LightDesk(this); this.#gmToggle(); }
     // the people who could still come on, for the GM alone: a tray under the strips and a faded card where each would stand
     if (game.user.isGM) this.wings = new Wings(this);
     this.#boardKey();
@@ -238,9 +241,10 @@ export class StageHost {
     this.targetPill?.remove();
     this.bar?.dispose();
     this.blocking?.dispose();
+    this.lightKey?.dispose();
     this.backend?.dispose();
     this.root?.remove();
-    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.wings = this.backend = this.root = null;
+    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.backend = this.root = null;
     this.targeting = false;
     this.hoverCard = null;
   }
@@ -871,6 +875,10 @@ export class StageHost {
     this.bar?.refresh();
     this.blocking?.refresh();
     this.editor?.refresh();
+    // flags.stage (and so the scene's own authored looks) is unchanged on this branch; only a live cue (GO,
+    // blackout, restore) could have moved, so the authored list is kept and only the cue itself is re-read
+    this.stage.setLightCue(lightCueOf(this.scene), this.stage.authoredLooks);
+    this.lightKey?.refresh();
     this.#syncCast();
     this.wings?.refresh();                    // who still waits: the provider's story may have moved on with the scene
     // hands off: a player who is carrying a card puts it down now
