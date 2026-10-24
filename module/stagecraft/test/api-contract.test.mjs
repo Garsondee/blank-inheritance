@@ -28,11 +28,17 @@ test("the api has exactly the members the schema lists", () => {
   }
 });
 
-test("the version in the code, the schema and the manifest agree", () => {
+test("the version in the code, the schema, the manifest and the package agree — exactly, not just the major number", () => {
+  // Found 2026-10-24: module.json's own version had sat at 0.1.0 since the start while API_VERSION climbed to
+  // 0.16.0 across sixteen real releases, because nothing ever checked the two stayed together. While there is no
+  // real reason yet for the module's own package version to move independently of its interface version, they
+  // track as one number; a future release train of its own is a deliberate change to this test, not a drift.
   const manifest = JSON.parse(readFileSync(path.join(root, "module.json"), "utf8"));
+  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   assert.equal(api.version, API_VERSION);
   assert.equal(schema.version, API_VERSION);
-  assert.equal(manifest.version.split(".")[0], API_VERSION.split(".")[0], "the manifest and the interface share a major version");
+  assert.equal(manifest.version, API_VERSION, "module.json");
+  assert.equal(pkg.version, API_VERSION, "package.json");
 });
 
 test("the hooks the code raises are exactly the hooks the schema lists", () => {

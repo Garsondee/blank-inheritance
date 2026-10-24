@@ -190,8 +190,18 @@ test (`renderer.md` §6.5) holds it.
 
 ## 6. The public interface
 
-The interface is `game.modules.get("stagecraft").api`, versioned (`api.version`), plus hooks. Names below are a sketch to
-be fixed in phase 1; the point is its shape.
+**The real, current interface is [`API.md`](../../module/stagecraft/API.md) — read that, not this section.** It is a
+test-enforced contract (`api.schema.json`, `test/api-contract.test.mjs`), kept exactly current by construction; this
+section is the ORIGINAL SKETCH, frozen as a record of the first thinking, same as `design-bible.md` is for the
+adventure. It is wrong about the actual shape in nearly every particular: the real interface grew as
+`blocking`/`wings`/`tokens`/`view`/`lights`/`desk`, not the `cards`/`camera`/`zones`/`capture` imagined below, because
+each addition answered a real request rather than filling in this plan. **Found 2026-10-24, while looking at the whole
+module with an eye to releasing it:** the "as built" paragraph that used to follow this sketch (checking it against
+the code) had itself gone stale at 0.1.0 while the real interface passed 0.16.0 — a second place claiming to say
+"what's built" is a second place that can lie. Nothing here is removed, since the sketch is worth keeping as a record
+of the original shape; nothing here is updated either, since that is exactly the job `API.md` already does properly.
+
+Names below are a sketch to be fixed in phase 1; the point is its shape.
 
 **Calls.**
 
@@ -221,11 +231,6 @@ prefixed `stagecraft.`.
 | `stagecraft.tier` | notice | The quality tier changed (for a module that wants to know) |
 
 Anything the adventure does that is campaign-specific is a listener on one of these in the bridge.
-
-**As built in 0.1.0** (`API.md` and `api.schema.json`, which a test holds equal to the code): the api has `version`,
-`skins.{register,use,list}`, `scenes.{isStage,describe,validate}`, `stage()`, `zoneKinds` and `chalkModes`; the hooks are
-`stagecraft.ready`, `stageReady`, `grab`, `drop`, `bonk`, `mark`, `zone`, `chalk` and `settingsChanged`. The cancelling
-hooks, `cards.*`, `camera.*`, `capture` and `systems.register` above are still the plan.
 
 ---
 
