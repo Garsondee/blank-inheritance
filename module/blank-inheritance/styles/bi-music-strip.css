@@ -1,0 +1,93 @@
+/* =====================================================================
+   THE DYNAMIC-MUSIC STRIP
+   ---------------------------------------------------------------------
+   Docked into Stagecraft's own lighting desk through its strip slot
+   (foundry/music-strip.mjs, registered from stagecraft-bridge.mjs).
+   Styled to sit inside that panel — same amber-on-near-black treatment,
+   not the campaign's own hardware doctrine (bi-components.css), since
+   this lives inside someone else's panel, not ours.
+   ===================================================================== */
+
+.bi-music-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(230, 201, 141, 0.25);
+  font: 600 12px/1.3 var(--font-primary, "Signika"), system-ui, sans-serif;
+  color: #f4ead2;
+}
+
+.bi-music-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bi-music-strip-score {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bi-music-strip-score--empty {
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.bi-music-strip-stop,
+.bi-music-strip-mood {
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 201, 141, 0.35);
+  background: rgba(0, 0, 0, 0.3);
+  color: #f4ead2;
+  font: inherit;
+}
+
+.bi-music-strip-stop {
+  all: unset;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 201, 141, 0.35);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.bi-music-strip-stop:hover {
+  background: rgba(230, 201, 141, 0.18);
+}
+
+.bi-music-strip-mood {
+  width: 100%;
+  padding: 4px 6px;
+}
+
+.bi-music-strip-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+
+.bi-music-strip-steps button {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 5px 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(230, 201, 141, 0.25);
+  font-size: 10px;
+  line-height: 1.1;
+}
+
+.bi-music-strip-steps button:hover {
+  background: rgba(230, 201, 141, 0.18);
+}
+
+.bi-music-strip-steps button[aria-pressed="true"] {
+  background: rgba(230, 201, 141, 0.85);
+  color: #1a1208;
+  border-color: rgba(230, 201, 141, 0.85);
+}

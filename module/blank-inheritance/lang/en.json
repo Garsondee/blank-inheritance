@@ -416,6 +416,10 @@
       "AudioAutoCombat": {
         "Name": "Change music when a fight starts",
         "Hint": "When the scene's soundscape names combat music, start it automatically at the beginning of an encounter and return to the scene's own music when the encounter ends."
+      },
+      "DynamicMusic": {
+        "Name": "Dynamic music (experimental)",
+        "Hint": "Layered stems that build and recede with a GM's own slider, instead of a single looping track. Off by default: a world setting, so it never plays until a GM switches it on."
       }
     },
     "Notebook": {
@@ -1213,7 +1217,20 @@
       "BoundTo": "{scene} will now play {soundscape}",
       "Unbound": "{scene} no longer has its own soundscape",
       "NothingToBind": "Apply a soundscape first, then bind it to this scene",
-      "AutoBuilt": "Built {count} audio playlists — the library had not been set up in this world yet."
+      "AutoBuilt": "Built {count} audio playlists — the library had not been set up in this world yet.",
+      "Score": {
+        "NoScore": "No score",
+        "Stop": "Stop",
+        "Mood": "Mood",
+        "Step": {
+          "hush": "Hush",
+          "hint": "Hint",
+          "undercurrent": "Undercurrent",
+          "tension": "Tension",
+          "drive": "Drive",
+          "full": "Full"
+        }
+      }
     },
     "Scenes": {
       "Built": "Scenes: {created} built, {updated} updated.",

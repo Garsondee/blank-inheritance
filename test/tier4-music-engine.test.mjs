@@ -66,6 +66,7 @@ test("dynamicMusicEnabled defaults false, and installing while off does nothing"
     assert.equal(engine.dynamicMusicEnabled(), false);
     await engine.installMusicEngine();
     assert.equal(engine.isMusicEngineInstalled(), false);
+    assert.deepEqual(engine.currentScoreMoods(), [], "nothing loaded yet, so a desk strip finds nothing to offer");
   } finally {
     mock.restore();
   }
@@ -100,6 +101,7 @@ test("once enabled and a score is playing, every loop stem gets a gain node on t
     const diag = engine.engineDiagnostics();
     assert.equal(diag.loadedSlug, SLUG);
     assert.deepEqual(diag.stems.sort(), ["bass.wav", "melody.wav"], "the one-shot (no bar count) never gets a gain node");
+    assert.deepEqual(engine.currentScoreMoods(), ["default"], "a desk strip reads the loaded score's own mood names from here");
 
     const musicChain = mock.contexts.music;
     const duck = musicChain.gainNode.outputs[0]; // musicDestination() with the mixer off falls back to gainNode itself when uninstalled...

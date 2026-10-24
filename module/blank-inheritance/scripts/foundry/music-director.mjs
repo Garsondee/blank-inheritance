@@ -10,8 +10,20 @@ import { emptyMusicState, requestChange } from "../core/music-director.mjs";
 const MODULE_ID = "blank-inheritance";
 const SETTING = "musicState";
 
+/** HOOK is fired on every client (writer included — Foundry's own onChange does too) whenever musicState changes, so a desk strip or any other UI can redraw without needing a settings registration slot of its own (only one onChange may be registered per setting). */
+export const HOOK = "blank-inheritance.music";
+
 export function registerMusicDirectorSettings(onChange = () => {}) {
-  game.settings.register(MODULE_ID, SETTING, { scope: "world", config: false, type: Object, default: emptyMusicState(), onChange });
+  game.settings.register(MODULE_ID, SETTING, {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: emptyMusicState(),
+    onChange: (value) => {
+      onChange(value);
+      Hooks.callAll(HOOK, value);
+    }
+  });
 }
 
 /** The world's own dynamic-music state right now. */

@@ -84,6 +84,11 @@ export function engineDiagnostics() {
   };
 }
 
+/** The mood names the currently-loaded score's own ladder offers, for a desk strip's dropdown. Empty if nothing is loaded yet (the director's own musicState.score may already name one whose stems have not finished loading). */
+export function currentScoreMoods() {
+  return Object.keys(engine.setDef?.moods ?? {});
+}
+
 function silenceAll() {
   for (const g of engine.gains.values()) { try { g.disconnect(); } catch { /* already gone */ } }
   engine.gains.clear();

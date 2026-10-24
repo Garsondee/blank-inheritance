@@ -516,6 +516,10 @@ async function lightTurn(combat) {
 export async function startStagecraftBridge() {
   if (!game.user.isGM) return;
   if (!(await ensureEnabled())) return;
+  // The dynamic-music strip docks on the lighting desk the same way (design/dynamic-music.md): the strip itself
+  // knows nothing of Stagecraft, this file is just where it is handed over.
+  const { buildMusicStrip } = await import("./music-strip.mjs");
+  game.modules.get(NS)?.api?.desk?.addStrip?.(buildMusicStrip);
   await loadStages();
   await applyStages();
   const sync = (scene) => mirrorScene(scene).catch((err) => console.warn(`${LOG} | could not mirror the cast`, err));
