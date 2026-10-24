@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbm-tc-106-samurai",
+  "title": "Samurai",
+  "generated": "2026-10-24T03:26:30.879Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBM_TC_106_Bass_Loop_Samurai_F#min.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBM_TC_106_electric_piano_Loop_Samurai_F#min.wav",
+        "DBM_TC_106_Flute_Loop_Samurai_F#min.wav",
+        "DBM_TC_106_Flute_Low_One_Shot_Samurai_F#min.wav",
+        "DBM_TC_106_Flute_Solo_One_Shot_Samurai_F#min.wav",
+        "DBM_TC_106_Percussion_Loop_Samurai.wav",
+        "DBM_TC_106_Yangqin_Loop_Break_Samurai_F#min.wav",
+        "DBM_TC_106_Yangqin_Loop_Main_Samurai_F#min.wav"
+      ],
+      "drive": [
+        "DBM_TC_106_Choir_Pad_Loop_Samurai_F#min.wav",
+        "DBM_TC_106_Lead_Loop_Samurai_F#min.wav",
+        "DBM_TC_106_Vocal_One_Shot_Samurai.wav"
+      ],
+      "full": [
+        "DBM_TC_106_Music_One_Shot_Samurai_F#min.wav",
+        "DBM_TC_106_Music_One_Shot_Samurai_No_Bass_F#min.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

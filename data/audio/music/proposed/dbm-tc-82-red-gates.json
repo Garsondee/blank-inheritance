@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbm-tc-82-red-gates",
+  "title": "Red Gates",
+  "generated": "2026-10-24T03:26:30.882Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBM_TC_82_Bass_Strings_Loop_Hard_Red_Gates_Emin.wav",
+        "DBM_TC_82_Bass_Strings_Loop_Soft_Red_Gates_Emin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBM_TC_82_Erhu_Loop_Intro_High_Red_Gates_Emin.wav",
+        "DBM_TC_82_Erhu_Loop_Intro_Low_Red_Gates_Emin.wav",
+        "DBM_TC_82_Erhu_Loop_Verse_High_Red_Gates_Emin.wav",
+        "DBM_TC_82_Erhu_Loop_Verse_Low_Red_Gates_Emin.wav",
+        "DBM_TC_82_Guitar_Chords_Loop_Red_Gates_Emin.wav",
+        "DBM_TC_82_Guitar_Melody_Loop_Red_Gates_Emin.wav",
+        "DBM_TC_82_GuitarFx_One_Shot_Red_Gates_Emin.wav",
+        "DBM_TC_82_Piano_Loop_Alternative_Red_Gates_Emin.wav",
+        "DBM_TC_82_Piano_Loop_Chords_Red_Gates_Emin.wav",
+        "DBM_TC_82_Piano_Loop_Main_Red_Gates_Emin.wav",
+        "DBM_TC_82_Strings_One_Shot_Red_Gates_Emin.wav"
+      ],
+      "drive": [],
+      "full": [
+        "DBM_TC_82_Music_One_Shot_Red_Gates_Emin.wav",
+        "DBM_TC_82_Music_One_Shot_Red_Gates_No_Bass_Emin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

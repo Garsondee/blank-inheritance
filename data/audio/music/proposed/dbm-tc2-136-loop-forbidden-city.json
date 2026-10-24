@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbm-tc2-136-loop-forbidden-city",
+  "title": "Loop Forbidden City",
+  "generated": "2026-10-24T03:26:30.885Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBM_TC2_136_Bass_Synth_Loop_Forbidden_City_Fmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBM_TC2_136_Electric_Piano_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Flute_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Guzheng_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Synth_Brass_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Synth_Fills_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Synth_Keys_High_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Synth_Keys_Loop_Forbidden_City_Fmin.wav",
+        "DBM_TC2_136_Synth_Stabs_Loop_Forbidden_City_Fmin.wav"
+      ],
+      "drive": [],
+      "full": [
+        "DBM_TC2_136_Songstarter_Loop_Forbidden_City_Chorus_Fmin.wav",
+        "DBM_TC2_136_Songstarter_Loop_Forbidden_City_Outro_Fmin.wav",
+        "DBM_TC2_136_Songstarter_Loop_Forbidden_City_Verse_Fmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

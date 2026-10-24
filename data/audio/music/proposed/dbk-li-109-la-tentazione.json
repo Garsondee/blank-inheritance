@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-li-109-la-tentazione",
+  "title": "La Tentazione",
+  "generated": "2026-10-24T03:26:30.870Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_LI_109_strings_bass_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_bass_primary_loop_la_tentazione_Emin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBK_LI_109_acoustic_piano_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_acoustic_piano_primary_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_ensemble_counter_melody_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_ensemble_counter_melody_primary_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_ensemble_pizzi_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_ensemble_pizzi_primary_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_ensemble_staccato_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_ensemble_staccato_primary_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_violin_melody_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_violin_melody_primary_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_violin_solo_obligato_loop_la_tentazione_Emin.wav",
+        "DBK_LI_109_strings_violin_solo_primary_loop_la_tentazione_Emin.wav"
+      ],
+      "drive": [],
+      "full": [
+        "DBK_LI_109_songstarter_loop_bridge_la_tentazione_Emin.wav",
+        "DBK_LI_109_songstarter_loop_chorus_la_tentazione_Emin.wav",
+        "DBK_LI_109_songstarter_loop_prechorus_la_tentazione_Emin.wav",
+        "DBK_LI_109_songstarter_loop_vers_la_tentazione_Emin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

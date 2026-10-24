@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-tciii-80-tai-chi",
+  "title": "Tai Chi",
+  "generated": "2026-10-24T03:26:30.874Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_TCIII_80_synth_bass_pad_loop_tai_chi_Emin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBK_TCIII_80_synth_pluck_loop_tai_chi_Emin.wav"
+      ],
+      "tension": [
+        "DBK_TCIII_80_electric_piano_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_erhu_harmony_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_erhu_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_guzheng_chords_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_guzheng_mids_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_strings_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_synth_keys_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_yangqin_loop_tai_chi_Emin.wav"
+      ],
+      "drive": [
+        "DBK_TCIII_80_808_loop_tai_chi_Emin.wav",
+        "DBK_TCIII_80_perc_chimes_oneshot_tai_chi_Emin.wav",
+        "DBK_TCIII_80_synth_lead_fill_oneshot_tai_chi_Emin.wav"
+      ],
+      "full": [
+        "DBK_TCIII_80_songstarter_loop_chorus_tai_chi_Emin.wav",
+        "DBK_TCIII_80_songstarter_loop_intro_tai_chi_Emin.wav",
+        "DBK_TCIII_80_songstarter_loop_prechorus_tai_chi_Emin.wav",
+        "DBK_TCIII_80_songstarter_loop_vers_tai_chi_Emin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-tciii-118-grand-master",
+  "title": "Grand Master",
+  "generated": "2026-10-24T03:26:30.872Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_TCIII_118_synth_bass_gnarly_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_synth_bass_pad_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_synth_pluck_pad_loop_grand_master_Dmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBK_TCIII_118_synth_pluck_loop_grand_master_Dmin.wav"
+      ],
+      "tension": [
+        "DBK_TCIII_118_acoustic_piano_old_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_erhu_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_harmony_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_high_layer_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_high_main_chorus_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_high_main_vers_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_layer_chorus_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_layer_vers_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_low_main_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_flute_synth_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_guzheng_loop_grand_master_Dmin.wav",
+        "DBK_TCIII_118_strings_high_loop_grand_master_Dmin.wav"
+      ],
+      "drive": [
+        "DBK_TCIII_118_vocals_choir_loop_grand_master_Dmin.wav"
+      ],
+      "full": [
+        "DBK_TCIII_118_songstarter_loop_chorus_grand_master_Dmin.wav",
+        "DBK_TCIII_118_songstarter_loop_intro_grand_master_Dmin.wav",
+        "DBK_TCIII_118_songstarter_loop_prechorus_grand_master_Dmin.wav",
+        "DBK_TCIII_118_songstarter_loop_vers_grand_master_Dmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

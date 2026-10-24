@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbm-tc-87-the-dragon",
+  "title": "The Dragon",
+  "generated": "2026-10-24T03:26:30.883Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBM_TC_87_Bass_Loop_The_Dragon_Gmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBM_TC_87_Brass_Loop_Chords_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Brass_Loop_Melody_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Brass_One_Shot_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Flute_Loop_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Flute_Solo_One_Shot_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Guitar_Loop_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Guitar_Loop_Tremolo_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Guzheng_Loop_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Guzheng_One_Shot_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Piano_Loop_Main_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Piano_Loop_Melody_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Piano_Loop_Riff_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Piano_One_Shot_The_Dragon_Gmin.wav"
+      ],
+      "drive": [
+        "DBM_TC_87_Drum_Loop_The_Dragon.wav"
+      ],
+      "full": [
+        "DBM_TC_87_Music_One_Shot_The_Dragon_Gmin.wav",
+        "DBM_TC_87_Music_One_Shot_The_Dragon_No_Drums_Gmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

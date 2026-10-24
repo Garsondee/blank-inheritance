@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbm-tc-114-anime",
+  "title": "Anime",
+  "generated": "2026-10-24T03:26:30.880Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBM_TC_114_Bass_Loop_Anime_Fmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBM_TC_114_Pluck_Loop_Anime_Fmin.wav"
+      ],
+      "tension": [
+        "DBM_TC_114_electric_piano_Loop_Anime_Fmin.wav",
+        "DBM_TC_114_Erhu_Loop_Anime_Fmin.wav",
+        "DBM_TC_114_Guitar_Loop_Anime_Fmin.wav",
+        "DBM_TC_114_Piano_Loop_High_Anime_Fmin.wav",
+        "DBM_TC_114_Piano_Loop_Low_Anime_Fmin.wav",
+        "DBM_TC_114_Piano_Loop_Low_Melody_Anime_Fmin.wav"
+      ],
+      "drive": [],
+      "full": [
+        "DBM_TC_114_Music_One_Shot_Anime_Fmin.wav",
+        "DBM_TC_114_Music_One_Shot_Anime_No_Bass_Fmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

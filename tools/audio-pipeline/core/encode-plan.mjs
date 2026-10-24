@@ -35,7 +35,8 @@ export const ENCODE_PROFILES = Object.freeze({
   sting: Object.freeze({ bitrateK: 160, maxChannels: 2 }),
   sfx: Object.freeze({ bitrateK: 128, maxChannels: 2 }),
   voice: Object.freeze({ bitrateK: 64, maxChannels: 1 }),
-  interface: Object.freeze({ bitrateK: 96, maxChannels: 2 })
+  interface: Object.freeze({ bitrateK: 96, maxChannels: 2 }),
+  stem: Object.freeze({ bitrateK: 160, maxChannels: 2 })
 });
 
 const round3 = (n) => Math.round(n * 1000) / 1000;

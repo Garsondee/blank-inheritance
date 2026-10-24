@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-vhsviii-127-downhill",
+  "title": "Downhill",
+  "generated": "2026-10-24T03:26:30.877Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_VHSVIII_127_synth_bass_fat_downhill_C#min.wav",
+        "DBK_VHSVIII_127_synth_bass_stereo_downhill_C#min.wav",
+        "DBK_VHSVIII_127_synth_bass_sustain_downhill_C#min.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBK_VHSVIII_127_synth_arp_downhill_C#min.wav",
+        "DBK_VHSVIII_127_synth_arp_layer_downhill_C#min.wav"
+      ],
+      "tension": [
+        "DBK_VHSVIII_127_synth_keys_chords_downhill_C#min.wav",
+        "DBK_VHSVIII_127_synth_keys_downhill_C#min.wav"
+      ],
+      "drive": [
+        "DBK_VHSVIII_127_synth_lead_downhill_C#min.wav"
+      ],
+      "full": [
+        "DBK_VHSVIII_127_songstarter_bridge_downhill_C#min.wav",
+        "DBK_VHSVIII_127_songstarter_chorus_downhill_C#min.wav",
+        "DBK_VHSVIII_127_songstarter_prechorus_downhill_C#min.wav",
+        "DBK_VHSVIII_127_songstarter_vers_downhill_C#min.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

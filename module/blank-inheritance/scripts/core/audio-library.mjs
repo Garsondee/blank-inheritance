@@ -54,7 +54,16 @@ export const AUDIO_KINDS = Object.freeze({
   sting: Object.freeze({ context: "music", measure: "short-term", targetLufs: -14, fireOnce: true, loopByDefault: false }),
   sfx: Object.freeze({ context: "environment", measure: "short-term", targetLufs: -16, fireOnce: true, loopByDefault: false }),
   voice: Object.freeze({ context: "environment", measure: "short-term", targetLufs: -18, fireOnce: true, loopByDefault: false }),
-  interface: Object.freeze({ context: "interface", measure: "short-term", targetLufs: -20, fireOnce: true, loopByDefault: false })
+  interface: Object.freeze({ context: "interface", measure: "short-term", targetLufs: -20, fireOnce: true, loopByDefault: false }),
+  // A dynamic-music stem (design/dynamic-music.md): one loop of a modular song,
+  // meant to be scheduled bar-locked against its siblings by the music engine
+  // rather than played alone. Never trimmed and never loop-folded — the whole
+  // point is that its length is exactly a round bar count at its own tempo,
+  // and its OWN loudness is not what it is normalised against (see
+  // tools/audio-pipeline/core/music-sets.mjs#referenceStemFor): one gain is
+  // measured from a single reference stem and applied to every stem in its
+  // set, so the composer's own balance between them survives.
+  stem: Object.freeze({ context: "music", measure: "integrated", targetLufs: -18, fireOnce: false, loopByDefault: false })
 });
 
 export const KIND_NAMES = Object.freeze(Object.keys(AUDIO_KINDS));

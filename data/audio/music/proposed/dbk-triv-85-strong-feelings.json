@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-triv-85-strong-feelings",
+  "title": "Strong Feelings",
+  "generated": "2026-10-24T03:26:30.876Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_TRIV_85_electric_bass_loop_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_synth_bass_reesy_loop_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_synth_pad_chords_loop_strong_feelings_Cmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBK_TRIV_85_synth_arp_loop_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_synth_pluck_melody_loop_strong_feelings_Cmin.wav"
+      ],
+      "tension": [
+        "DBK_TRIV_85_electric_piano_chords_loop_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_electric_piano_loop_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_synth_keys_melody_loop_strong_feelings_Cmin.wav"
+      ],
+      "drive": [],
+      "full": [
+        "DBK_TRIV_85_songstarter_loop_chorus_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_songstarter_loop_prechorus_strong_feelings_Cmin.wav",
+        "DBK_TRIV_85_songstarter_loop_vers_strong_feelings_Cmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

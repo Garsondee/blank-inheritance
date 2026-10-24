@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-triv-77-from-the-ashes",
+  "title": "From The Ashes",
+  "generated": "2026-10-24T03:26:30.875Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_TRIV_77_electric_bass_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_organ_pad_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_synth_bass_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_synth_string_pad_loop_from_the_ashes_Cmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBK_TRIV_77_synth_arp_fills_loop_from_the_ashes_Cmin.wav"
+      ],
+      "tension": [
+        "DBK_TRIV_77_acoustic_piano_main_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_digital_electric_piano_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_electric_guitar_chords_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_electric_guitar_fx_fall_oneshot_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_electric_guitar_fx_tick_oneshot_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_electric_guitar_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_electric_piano_high_oneshot_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_electric_piano_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_high_strings_loop_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_horns_rip_oneshot_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_strings_low_loop_from_the_ashes_Cmin.wav"
+      ],
+      "drive": [
+        "DBK_TRIV_77_synth_lead_loop_from_the_ashes_Cmin.wav"
+      ],
+      "full": [
+        "DBK_TRIV_77_songstarter_loop_chorus_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_songstarter_loop_prechorus_from_the_ashes_Cmin.wav",
+        "DBK_TRIV_77_songstarter_loop_vers_from_the_ashes_Cmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-li-85-narcotraffico",
+  "title": "Narcotraffico",
+  "generated": "2026-10-24T03:26:30.871Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_LI_85_strings_bass_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_synth_bass_loop_narcotraffico_Dmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBK_LI_85_acoustic_piano_chords_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_acoustic_piano_melody_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_mandolin_melody_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_mandolin_tremo_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_strings_cello_high_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_strings_cello_low_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_strings_violins_high_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_strings_violins_low_loop_narcotraffico_Dmin.wav"
+      ],
+      "drive": [
+        "DBK_LI_85_vocals_choir_high_loop_narcotraffico_Dmin.wav",
+        "DBK_LI_85_vocals_choir_low_loop_narcotraffico_Dmin.wav"
+      ],
+      "full": [
+        "DBK_LI_85_songstarter_loop_bridge_narcotraffico_Dmin.wav",
+        "DBK_LI_85_songstarter_loop_chorus_narcotraffico_Dmin.wav",
+        "DBK_LI_85_songstarter_loop_interlude_narcotraffico_Dmin.wav",
+        "DBK_LI_85_songstarter_loop_vers_narcotraffico_Dmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

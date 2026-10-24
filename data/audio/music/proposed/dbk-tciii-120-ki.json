@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-tciii-120-ki",
+  "title": "Ki",
+  "generated": "2026-10-24T03:26:30.873Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_TCIII_120_strings_bass_loop_ki_Cmin.wav",
+        "DBK_TCIII_120_synth_bass_pad_loop_ki_Cmin.wav"
+      ],
+      "hint": [],
+      "undercurrent": [],
+      "tension": [
+        "DBK_TCIII_120_acoustic_piano_chords_loop_ki_Cmin.wav",
+        "DBK_TCIII_120_acoustic_piano_chords_melody_loop_ki_Cmin.wav",
+        "DBK_TCIII_120_erhu_loop_ki_Cmin.wav",
+        "DBK_TCIII_120_strings_cello_loop_ki_Cmin.wav",
+        "DBK_TCIII_120_strings_high_loop_ki_Cmin.wav",
+        "DBK_TCIII_120_yangqin_loop_ki_Cmin.wav"
+      ],
+      "drive": [],
+      "full": [
+        "DBK_TCIII_120_songstarter_loop_chorus_Ki_Cmin.wav",
+        "DBK_TCIII_120_songstarter_loop_intro_Ki_Cmin.wav",
+        "DBK_TCIII_120_songstarter_loop_vers_Ki_Cmin.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}

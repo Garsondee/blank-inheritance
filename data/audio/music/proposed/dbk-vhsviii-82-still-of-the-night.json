@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/audio-music-proposed.schema.json",
+  "slug": "dbk-vhsviii-82-still-of-the-night",
+  "title": "Still Of The Night",
+  "generated": "2026-10-24T03:26:30.878Z",
+  "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+  "moods": {
+    "default": {
+      "hush": [
+        "DBK_VHSVIII_82_synth_bass_shallow_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_synth_bass_still_of_the_night_A#min.wav"
+      ],
+      "hint": [],
+      "undercurrent": [
+        "DBK_VHSVIII_82_synth_pluck_counter_melody_still_of_the_night_A#min.wav"
+      ],
+      "tension": [
+        "DBK_VHSVIII_82_electric_guitar_low_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_electric_guitar_melody_double_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_electric_guitar_melody_single_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_electric_guitar_muted_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_electric_piano_classic_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_electric_piano_wide_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_synth_brass_mellow_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_synth_keys_chords_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_synth_keys_layer_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_synth_keys_melody_still_of_the_night_A#min.wav"
+      ],
+      "drive": [
+        "DBK_VHSVIII_82_synth_lead_melody__still_of_the_night_A#min.wav"
+      ],
+      "full": [
+        "DBK_VHSVIII_82_songstarter_chorus_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_songstarter_interlude_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_songstarter_intro_still_of_the_night_A#min.wav",
+        "DBK_VHSVIII_82_songstarter_vers_still_of_the_night_A#min.wav"
+      ]
+    }
+  },
+  "steps": [
+    "hush",
+    "hint",
+    "undercurrent",
+    "tension",
+    "drive",
+    "full"
+  ]
+}
