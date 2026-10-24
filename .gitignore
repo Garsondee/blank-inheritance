@@ -30,6 +30,12 @@ id_ed25519.*
 /artwork/
 /audio/
 
+# The music spike gate's own encoded test fixtures (ffmpeg output from the
+# in-tray, kept out of git like every other derived audio render) and the
+# Music Lab's rendered case studies.
+/tools/music-lab/spike/
+/tools/music-lab/renders/
+
 # Third-party source material (someone else's licensed work, not ours to
 # redistribute raw) — same "bulk material, not project content" treatment as
 # gamesystems/foundryvtt/reference/artwork above, and the same shape as

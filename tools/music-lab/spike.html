@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dynamic music spike gate</title>
+<style>body{font:13px/1.4 monospace;background:#111;color:#ddd;padding:16px;white-space:pre-wrap}</style>
+</head>
+<body>
+<!--
+  The spike gate (plan step 0, design/dynamic-music.md §0): before any music engine code is written, this answers the
+  one real unknown the plan named — does Chrome's decodeAudioData trim an Ogg Opus file's pre-skip silence exactly, the
+  way it must for a stem to loop and layer without a click? And does either format decode to the exact authored bar
+  length a stem claims? Both are empirical: nothing in the Opus or Chromium documentation settles them (see the
+  research notes in design/dynamic-music.md). Everything else the music engine needs from Web Audio (sample-accurate
+  `AudioBufferSourceNode#start(when)`) is guaranteed by the spec itself and is not re-tested here.
+
+  Driven by tools/music-lab/spike-check.mjs via puppeteer-core, served by tools/induction-terminal/serve.py; opening it
+  by hand in a browser works too and prints the same report to the page and the console.
+-->
+<pre id="out">running…</pre>
+<script type="module">
+const out = document.getElementById("out");
+const log = (s) => { out.textContent += s + "\n"; };
+
+// La Tentazione, DBK_LI_109: 109 BPM, an 8-bar loop. 1920 sixteenth-notes... no: 8 bars * 4 beats/bar * 60s/beat / 109.
+const BPM = 109;
+const BARS = 8;
+const EXPECT_S = (BARS * 4 * 60) / BPM; // 17.614678899082568...
+
+async function loadBuffer(ctx, url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  const bytes = await res.arrayBuffer();
+  return ctx.decodeAudioData(bytes);
+}
+
+/** A coarse (block-averaged) absolute-value envelope of channel 0: fast and robust to lossy-codec noise, which is all
+ * a gross pre-skip offset search needs — we are looking for whole blocks of silence or signal, not sub-sample phase. */
+function envelope(buffer, windowSize) {
+  const ch = buffer.getChannelData(0);
+  const n = Math.floor(ch.length / windowSize);
+  const env = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let sum = 0;
+    for (let j = 0; j < windowSize; j++) sum += Math.abs(ch[i * windowSize + j]);
+    env[i] = sum / windowSize;
+  }
+  return env;
+}
+
+/** The shift (in envelope windows) of `b` against `a` that best correlates them, searched within +/- maxShift. */
+function bestOffset(a, b, maxShift) {
+  let best = 0;
+  let bestScore = -Infinity;
+  for (let shift = -maxShift; shift <= maxShift; shift++) {
+    let score = 0;
+    let count = 0;
+    for (let i = 0; i < a.length; i++) {
+      const j = i + shift;
+      if (j < 0 || j >= b.length) continue;
+      score += a[i] * b[j];
+      count++;
+    }
+    if (count < a.length * 0.5) continue;
+    score /= count;
+    if (score > bestScore) { bestScore = score; best = shift; }
+  }
+  return best;
+}
+
+async function run() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const checks = [];
+
+  const files = {
+    pianoOpus: "spike/piano-primary.opus",
+    pianoFlac: "spike/piano-primary.flac",
+    bassOpus: "spike/bass-primary.opus",
+    bassFlac: "spike/bass-primary.flac"
+  };
+  const buffers = {};
+  for (const [key, url] of Object.entries(files)) {
+    try {
+      buffers[key] = await loadBuffer(ctx, url);
+      checks.push({ name: `decode:${key}`, ok: true, detail: `${buffers[key].duration.toFixed(6)}s, ${buffers[key].sampleRate}Hz` });
+    } catch (err) {
+      checks.push({ name: `decode:${key}`, ok: false, detail: String(err) });
+    }
+  }
+
+  // A: decoded length against the authored bar count, both formats. A stem that scheduling restarts every N bars
+  // must decode to within a sample or two of that exact length, or the loop drifts out from under the beat grid.
+  for (const stem of ["piano", "bass"]) {
+    for (const fmt of ["Opus", "Flac"]) {
+      const b = buffers[stem + fmt];
+      if (!b) continue;
+      const deltaSamples = Math.round((b.duration - EXPECT_S) * b.sampleRate);
+      checks.push({
+        name: `length:${stem}${fmt}`,
+        ok: Math.abs(deltaSamples) <= 2,
+        detail: `duration ${b.duration.toFixed(6)}s vs expected ${EXPECT_S.toFixed(6)}s (${deltaSamples >= 0 ? "+" : ""}${deltaSamples} samples)`
+      });
+    }
+  }
+
+  // B: the real question. Cross-correlate the Opus decode's envelope against the FLAC decode of the SAME source
+  // file. FLAC carries no pre-skip concept, so it is the reference: its decode starts at the true first sample.
+  // If Chrome trims Opus pre-skip correctly, the two line up within a handful of samples (filter-delay slop); if it
+  // doesn't, the Opus decode is offset by a block of leftover pre-skip silence.
+  for (const stem of ["piano", "bass"]) {
+    const o = buffers[stem + "Opus"];
+    const f = buffers[stem + "Flac"];
+    if (!o || !f) continue;
+    const WIN = 32;
+    const envO = envelope(o, WIN);
+    const envF = envelope(f, WIN);
+    const maxShiftWindows = Math.ceil(4800 / WIN); // search +/- 100ms either way
+    const shiftWindows = bestOffset(envF, envO, maxShiftWindows);
+    const shiftSamples = shiftWindows * WIN;
+    checks.push({
+      name: `preskip:${stem}`,
+      ok: Math.abs(shiftSamples) <= 64,
+      detail: `Opus decode sits ${shiftSamples} samples (${((shiftSamples / o.sampleRate) * 1000).toFixed(2)} ms) from the FLAC decode`
+    });
+  }
+
+  const ok = checks.every((c) => c.ok);
+  const result = { ok, checks };
+  window.__spikeResult = result;
+  log(JSON.stringify(result, null, 2));
+  out.dataset.done = "1";
+}
+
+run().catch((err) => {
+  window.__spikeResult = { ok: false, error: String((err && err.stack) || err) };
+  out.textContent = "ERROR: " + ((err && err.stack) || err);
+  out.dataset.done = "1";
+});
+</script>
+</body>
+</html>
