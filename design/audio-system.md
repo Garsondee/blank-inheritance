@@ -216,6 +216,12 @@ default rather than the exception.
 Verbs: `music`, `music-stop`, `ambience`, `ambience-stop`, `soundscape`,
 `sting`, `mix`, `wait`, `at-marker`, `banner`, `handout`, `macro`.
 
+**Dynamic music and lighting are a separate system, built 2026-10-24 onward**, with their own cue verbs (`score`,
+`score-stop`, `mood`, `intensity`, `voice`, `voice-stop`, `meet`, `meet-stop`, `light`) and their own shared world
+state (`musicState`) rather than Foundry's own playlists — a scene's stems are loaded ahead of time and layered
+live, which the playlist model above was never built to do. See [`design/dynamic-music.md`](dynamic-music.md) and
+[`design/stagecraft/lighting.md`](stagecraft/lighting.md).
+
 ### 5.3 Triggers — cues that fire themselves
 
 `scene-activate`, `splash`, `stage-reveal`, `combat-start`, `combat-end`,
@@ -520,6 +526,7 @@ under `data/campaign/` should check this first.
 | Kinds, targets, ids, the index | `audio-library.mjs` | `audio-store.mjs` |
 | Soundscapes, cues, triggers, playlists-as-data | `audio-director.mjs` | `audio-director.mjs`, `audio-playlists.mjs` |
 | The desk's model | `audio-desk.mjs` | `sound-desk.mjs`, `radio-app.mjs`, `audio-present.mjs` |
+| Dynamic music and lighting (a separate system) | see [`design/dynamic-music.md`](dynamic-music.md) §10, [`design/stagecraft/lighting.md`](stagecraft/lighting.md) | |
 
 Pipeline: `tools/audio-pipeline/` (`core/` pure, `adapters/` the only place
 ffmpeg or the filesystem is touched).
@@ -527,3 +534,4 @@ ffmpeg or the filesystem is touched).
 Tests: `test/tier1-audio-{mix,library,director,desk}.test.mjs`,
 `test/tier3-audio-contract.test.mjs` (pins the real Foundry APIs this leans
 on), `test/tier4-audio-{engine,playlists}.test.mjs`, `test/audio-pipeline/`.
+Dynamic music and lighting have their own tests, listed in their own documents above.

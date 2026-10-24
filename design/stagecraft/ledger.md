@@ -316,3 +316,23 @@ chalk 'tools' too."* Built the same day (`chalk.md` §11, `module.md` §22).
 | V1 | A left click on a card selects its token, the NPC's or the PC's, as it does on Foundry's own canvas | module.md §39 | bench |
 | V2 | T, with a card selected, lets you aim at other things: aim at a card by pointing, or start aiming and click | module.md §39 | bench |
 | V3 | Every card of every stage has a real token, very basic ones for the NPCs | module.md §39 | bench |
+
+## W. Her nineteenth message: a theatre lighting desk (2026-10-24)
+
+*"It's a stage system so we need to give me control of lighting as if I were at a theatre lighting rig. We create
+tons of moods, we basically give me a way to control the lighting of every scene. [...] The goal of the lighting
+desk should be that it gives me two modes, one designed to be small and sit as a tiny button on the screen most
+of the time but with a big context menu to summon things by name and a larger UI mode where I can select
+lighting with full control. We can eventually add special effects to this panel too."* (`canon/sources/S002.md`,
+the same entry dynamic music's own brief came from — `design/dynamic-music.md` §1.) Built the same day
+(`lighting.md`): the small key and its type-to-summon panel. The larger full-control mode and the effects panel
+are named below as what she asked for and this build does not yet give her.
+
+| # | Idea | Where | Plates |
+|---|---|---|---|
+| W1 | Theatre-style control of every scene's lighting, stored by name, summoned by a tiny key's big context menu | lighting.md | bench |
+| W2 | A look is relative to the painting as painted; eleven built-in looks; a crossfade over the shared clock so the whole table sees the same stage at the same moment | lighting.md | bench |
+| W3 | Five built-in effects (failing power, lightning, an alarm beacon, fire glow, TV glow), none over three flashes a second, and none at all for a player's own calm setting | lighting.md | bench |
+| W4 | Record the look showing right now under a name of its own, filed where the scene's own author would have put it | lighting.md | bench |
+| W5 | A strip slot on the desk's own panel for another module to dock into (the dynamic-music desk's own strip) | lighting.md | bench |
+| W6 | **Not yet built, by her own request**: a larger UI mode with full fader/colour-wheel control, a Blind preview before GO, and a cue list — named here so they are not lost, waiting on her own use of the one mode that exists first | lighting.md | none |

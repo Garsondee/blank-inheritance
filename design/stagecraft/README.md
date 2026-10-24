@@ -24,6 +24,10 @@ and says where it may go; zones say what they are for.
 **And then chalk was painted** (`chalk.md` §11, `module.md` §22): pixels instead of lines, a kit of eight tools (chalk,
 magic chalk in any colour, pencil, brush, spray, smudge, fill, eraser), steadied strokes that follow a pen's pressure,
 strokes seen live on every screen, and Ctrl+Z for everyone.
+**A theatre lighting desk, 2026-10-24** ([lighting.md](lighting.md), ledger group W): a look is a named lighting
+state, crossfaded over the shared clock; eleven built-ins, five effects, a lamp key on the stage and a type-to-
+summon panel to play or record one. The full fader programmer, a Blind preview and a cue list are named, on
+purpose, as not yet built.
 **An end goal, recorded and not built:** [the Draft](draft.md), cards the GM draws in action scenes for the players to pick.
 The decisions that are Ingram's are collected in [§ Calls waiting](#calls-waiting-for-ingram).
 
@@ -38,6 +42,7 @@ The decisions that are Ingram's are collected in [§ Calls waiting](#calls-waiti
 | **[renderer.md](renderer.md)** | **How it is drawn.** The Stage Renderer: taking over Foundry's scene rendering with three.js. What it buys, what it costs, how it is built, what was measured | 2026-10-01 |
 | **[feel.md](feel.md)** | **What must never be lost.** The stick, the furious wiggle and the bang, as measurable requirements | 2026-10-01 |
 | **[chalk.md](chalk.md)** | **The box of chalk.** Players paint graffiti on the scene with a kit of tools; off in serious scenes, a GM override, and it persists between sessions | 2026-10-01, painted 2026-10-03 |
+| **[lighting.md](lighting.md)** | **The lighting desk.** A named, storable look played as a crossfade; a lamp key and a type-to-summon panel; eleven built-in looks, five effects | 2026-10-24 |
 | **[draft.md](draft.md)** | **The Draft, an end goal (recorded only).** A row of draft cards for the GM in action scenes: draw a series, the players pick a face-down one, the group takes the result | 2026-10-01 |
 | **[module.md](module.md)** | **How it becomes a module of its own.** The boundary with the adventure, the layout, the interface, skins, packaging, and (§17) what is built | 2026-10-01 |
 | [`module/stagecraft/`](../../module/stagecraft/README.md) | **The module itself**, with its own tests, build and API contract (`API.md`) | 2026-10-01 |
@@ -132,6 +137,7 @@ Whatever else in these documents is argued with, these hold:
 | 2026-10-01 | Chalk is kept in one world journal entry (a page per scene and drawer), hidden from players' Journal lists; the GM's override stays until set back | Mine, built and proved live; hers to keep or change (`chalk.md` §9) |
 | 2026-10-01 | Chalk is tighter and less fuzzy, and 35% smaller by default: a solid core, slightly fuzzy outside | Ingram (`chalk.md` §5) |
 | 2026-10-03 | Chalk is painted in pixels, not drawn as vector lines: a smooth art experience, magic chalk in any colour, more precise, less clunky, a range of tools, stored afresh | Ingram (`chalk.md` §11; built the same day) |
+| 2026-10-24 | A theatre lighting desk: a tiny key most of the time, with a big context menu to summon looks by name, and a larger full-control mode later; special effects on the same panel eventually | Ingram (`lighting.md`; the type-to-summon mode built the same day, ledger group W) |
 | 2026-10-01 | No need to worry about spoofing or strong security measures: a relaxed game with friends, and an attack that complicated is an accepted risk, not a concern | Ingram (`module.md` §18) |
 | 2026-10-01 | Build the sensible things first, the fun features after | Ingram |
 | 2026-10-01 | **The Draft** is an end goal: the GM draws a series of draft cards face up or face down in action scenes, the players pick a face-down one, and the group takes the result. Recorded only | Ingram (`draft.md`) |
@@ -198,6 +204,7 @@ with six players; then whether it saves the GM time; then whether it is only del
 | 12 | **Chalk extras**: dust and a scratch sound, lamplight on chalk, weathering, floor chalk | Delight | Planned |
 | 13 | **The accessible mirror**: keyboard and screen-reader access to the cards | Rises if any player needs it | Planned |
 | 14 | **The Draft, and releasing Stagecraft as its own module** (name, id, licence) | End goals, recorded | Recorded |
+| 15 | **The lighting desk's larger mode**: a full fader/colour-wheel programmer, a Blind preview before GO, a cue list | The type-to-summon key covers what she asked to reach for most; these are named extras to grow into | Needs Ingram's own use of the key first |
 
 ---
 
@@ -213,6 +220,7 @@ Each document ends with its own list; these are the ones that unblock the rest.
 6. **The Watcher's tells as renderer effects**, and where the reveal line is (`renderer.md` §5.5).
 6b. **Chalk** (`chalk.md` §9): which scenes default to what, whether it is a zone or the whole painting, and who may rub out whose.
 7. The older lists: `stage.md` §13 and `diorama.md` §14.
+8. **Try the lighting desk's lamp key for a session or two**, then say whether the full programmer, Blind preview and cue list (`lighting.md`, ledger group W) are worth building, or whether type-to-summon alone keeps up with the table.
 
 ---
 
