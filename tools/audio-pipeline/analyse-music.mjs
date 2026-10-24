@@ -30,6 +30,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { planGain } from "../../module/blank-inheritance/scripts/core/audio-library.mjs";
+import { MUSIC_STEPS } from "../../module/blank-inheritance/scripts/core/music-transport.mjs";
 import { barsFromDuration, compatibilityScore, groupStems, referenceStemFor } from "./core/music-sets.mjs";
 import { analyseFile, locateFfmpeg, probeFile } from "./adapters/ffmpeg.mjs";
 import { listAudioFiles, mapLimit, writeJson } from "./adapters/files.mjs";
@@ -53,8 +54,10 @@ function parseArgs(argv) {
  * drums, leads and full-mix sections are what makes the top steps loud and
  * busy. This is a starting point for her ear, not a decision — see the
  * header's note on data/audio/music/sets/.
+ * The six step names themselves live in the module's own
+ * core/music-transport.mjs, the single source every dynamic-music file
+ * reads rather than restating.
  */
-const STEP_NAMES = Object.freeze(["hush", "hint", "undercurrent", "tension", "drive", "full"]);
 function proposeStep(stem) {
   const role = stem.role;
   if (stem.isFullMix || stem.isSongstarter) return "full";
@@ -170,7 +173,7 @@ async function main() {
   }
   for (const set of setDocs) {
     const ladder = {};
-    for (const stepName of STEP_NAMES) ladder[stepName] = [];
+    for (const stepName of MUSIC_STEPS) ladder[stepName] = [];
     for (const stem of set.stems) ladder[proposeStep(stem)].push(stem.fileName);
     writeJson(path.join(PROPOSED_DIR, `${set.slug}.json`), {
       $schema: "../../../schema/audio-music-proposed.schema.json",
@@ -179,7 +182,7 @@ async function main() {
       generated: new Date().toISOString(),
       note: "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
       moods: { default: ladder },
-      steps: STEP_NAMES
+      steps: MUSIC_STEPS
     });
   }
   console.log(`wrote ${setDocs.length} proposed ladders to ${path.relative(REPO_ROOT, PROPOSED_DIR)}/`);

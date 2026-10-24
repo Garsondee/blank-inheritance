@@ -2,7 +2,7 @@
   "$schema": "../../../schema/audio-music-proposed.schema.json",
   "slug": "dbk-tciii-120-ki",
   "title": "Ki",
-  "generated": "2026-10-24T03:26:30.873Z",
+  "generated": "2026-10-24T03:35:05.830Z",
   "note": "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
   "moods": {
     "default": {
