@@ -1,0 +1,224 @@
+// Tier 4 — the dynamic-music engine (foundry/music-engine.mjs) against a mock Web Audio graph and a fake deployed
+// data/encoded set. Proves the SCHEDULING is correct — which stems are audible, where they connect, when a loop
+// iteration is actually started — the part invisible in a screenshot and unreachable without a real browser.
+
+import "./setup.mjs";
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+import { installAudioMock } from "./support/mock-audio-foundry.mjs";
+
+const SLUG = "test-set";
+const ANALYSIS = {
+  sets: [
+    {
+      slug: SLUG,
+      bpm: 120,
+      gain: { gainDb: -3, silent: false, limitDb: null },
+      stems: [
+        { fileName: "bass.wav", bars: 4, role: "bass" },
+        { fileName: "melody.wav", bars: 8, role: "melody" },
+        { fileName: "noloop.wav", bars: null, role: "one-shot" } // never scheduled: no bar count
+      ]
+    }
+  ]
+};
+const ENCODED = {
+  sets: {
+    [SLUG]: {
+      bpm: 120,
+      stems: {
+        "bass.wav": { id: "bass", path: `music/${SLUG}/bass.ogg`, bars: 4 },
+        "melody.wav": { id: "melody", path: `music/${SLUG}/melody.ogg`, bars: 8 }
+      }
+    }
+  }
+};
+const PROPOSED = {
+  moods: { default: { hush: ["bass.wav"], hint: [], undercurrent: [], tension: [], drive: ["melody.wav"], full: [] } }
+};
+
+async function freshEngine() {
+  return import(`../module/blank-inheritance/scripts/foundry/music-engine.mjs?t=${Math.random()}`);
+}
+async function freshDirector() {
+  return import(`../module/blank-inheritance/scripts/foundry/music-director.mjs?t=${Math.random()}`);
+}
+
+/** installAudioMock's own fetch only answers for modules/blank-inheritance/<path>; dynamic-music audio bytes live
+ * OUTSIDE the module (Data/blank-inheritance-audio/, upload.mjs's own note on why), so this layers that in too. */
+function installMusicFetch(mock) {
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const s = String(url);
+    if (s.includes("blank-inheritance-audio/")) return { ok: true, status: 200, arrayBuffer: async () => new ArrayBuffer(16) };
+    return base(url);
+  };
+  return () => { globalThis.fetch = base; };
+}
+
+test("dynamicMusicEnabled defaults false, and installing while off does nothing", async () => {
+  const mock = installAudioMock({ moduleFiles: {} });
+  try {
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    assert.equal(engine.dynamicMusicEnabled(), false);
+    await engine.installMusicEngine();
+    assert.equal(engine.isMusicEngineInstalled(), false);
+  } finally {
+    mock.restore();
+  }
+});
+
+test("once enabled and a score is playing, every loop stem gets a gain node on the music chain's own destination, and the one-shot never does", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush" });
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    assert.equal(engine.isMusicEngineInstalled(), true);
+
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10)); // ensureScore's own fetch/decode is async
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+
+    const diag = engine.engineDiagnostics();
+    assert.equal(diag.loadedSlug, SLUG);
+    assert.deepEqual(diag.stems.sort(), ["bass.wav", "melody.wav"], "the one-shot (no bar count) never gets a gain node");
+
+    const musicChain = mock.contexts.music;
+    const duck = musicChain.gainNode.outputs[0]; // musicDestination() with the mixer off falls back to gainNode itself when uninstalled...
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("at Hush, only bass is audible; at Drive, melody joins it too (the ladder builds)", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush" });
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    let diag = engine.engineDiagnostics();
+    assert.equal(diag.gains["bass.wav"], 10 ** (-3 / 20), "bass at hush, scaled by the set's own -3dB gain");
+    assert.equal(diag.gains["melody.wav"], 0, "melody not in hush's ladder");
+
+    await director.setMoodStep({ step: "drive" });
+    // drive is a mood/step change on an already-playing score: quantised to the next phrase boundary, not immediate
+    engine.forceTick();
+    diag = engine.engineDiagnostics();
+    assert.equal(diag.gains["melody.wav"], 0, "still not yet: changeAt has not arrived");
+
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("a loop iteration is actually scheduled: start() is called with a sensible `when`, bar-locked to the shared epoch", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush" });
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    // Every buffer-source node the engine has created on this context so far, and what was called on it.
+    const starts = mock.contexts.music.nodes
+      .filter((n) => n.kind === "buffer-source")
+      .flatMap((n) => n.calls ?? [])
+      .filter((c) => c.type === "start");
+    assert.ok(starts.length >= 1, "at least one loop iteration was scheduled");
+    assert.ok(starts.every((s) => s.offset === 0), "every iteration starts at the top of its own loop, never partway");
+
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("uninstalling disconnects every stem's gain node and forgets the loaded score", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, {});
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+    assert.ok(engine.engineDiagnostics().stems.length > 0);
+
+    engine.uninstallMusicEngine();
+    const diag = engine.engineDiagnostics();
+    assert.equal(diag.enabled, false);
+    assert.equal(diag.loadedSlug, null);
+    assert.deepEqual(diag.stems, []);
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});

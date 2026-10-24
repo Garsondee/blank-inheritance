@@ -71,6 +71,7 @@ export const KEPT_SETTINGS = Object.freeze({
   audioMix: "the GM's own faders",
   audioAutoCombat: "a GM preference",
   inductionAgreementEnabled: "a switch Ingram sets once the agreement text is graded",
+  dynamicMusic: "a switch Ingram turns on once she is ready to use the dynamic-music engine",
   openingVideoFolder: "where the opening videos are served from",
   adminSnapshot: "the admin panel's own record of the last reset, which undo reads",
   adminTestParty: "which characters the admin panel lent to which player accounts"

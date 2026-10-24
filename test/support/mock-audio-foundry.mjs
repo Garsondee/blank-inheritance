@@ -113,18 +113,30 @@ class MockAudioContext {
     this.gainNode = new MockNode("master", this);
     this.gainNode.gain.value = volume;
     this.gainNode.connect(this.destination);
+    // Every node this context has ever created, source-ward and bus-ward alike — connect() only ever records a
+    // node's own downstream targets (this.outputs.push(target)), so there is no way to walk UP from a shared bus to
+    // find what feeds it; a test that needs "every buffer-source node on this context" reads this list instead.
+    this.nodes = [];
   }
   createGain() {
-    return new MockNode("gain", this);
+    const node = new MockNode("gain", this);
+    this.nodes.push(node);
+    return node;
   }
   createAnalyser() {
-    return new MockAnalyser(this);
+    const node = new MockAnalyser(this);
+    this.nodes.push(node);
+    return node;
   }
   createDynamicsCompressor() {
-    return new MockCompressor(this);
+    const node = new MockCompressor(this);
+    this.nodes.push(node);
+    return node;
   }
   createBufferSource() {
-    return new MockBufferSource(this);
+    const node = new MockBufferSource(this);
+    this.nodes.push(node);
+    return node;
   }
   /** A fabricated AudioBuffer-shaped object; real byte decoding is never exercised here (adapters/ffmpeg.mjs's own test convention: a browser-only API gets a live/bench check, not a Node mock of its actual decoding). */
   async decodeAudioData(arrayBuffer) {
@@ -326,7 +338,14 @@ export function installAudioMock({ settings = {}, isGM = true, moduleFiles = {} 
     user: { id: "mock-gm", isGM },
     i18n: { localize: (k) => k, format: (k, d) => `${k} ${JSON.stringify(d)}` },
     settings: {
-      register: (scope, key, config) => store.set(`${scope}.${key}`, config.default),
+      // Real Foundry's register() only establishes a default for a setting nobody has stored yet
+      // (client/helpers/client-settings.mjs); it never clobbers an existing value on a second register()
+      // call, which happens for real whenever two adapters both declare the same setting (e.g.
+      // music-engine.mjs's registerMusicEngineSettings() calling music-director.mjs's own registerMusicDirectorSettings()).
+      register: (scope, key, config) => {
+        const k = `${scope}.${key}`;
+        if (!store.has(k)) store.set(k, config.default);
+      },
       get: (scope, key) => store.get(`${scope}.${key}`),
       set: async (scope, key, value) => {
         store.set(`${scope}.${key}`, value);
