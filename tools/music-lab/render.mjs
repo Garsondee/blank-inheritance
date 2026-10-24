@@ -52,6 +52,20 @@ const SLIDER_LADDER = {
 const STEP_NAMES = Object.keys(SLIDER_LADDER);
 const HOLD_BARS = 4;
 
+/**
+ * The second case study: one organisation, three people. The Dragon's bed (bass, drums) is unowned and plays
+ * throughout at a constant step; three instruments stand for three members, each owned by a card id, entering one
+ * at a time as that card is published to the stage — step never changes here, presence does, which is the point:
+ * this exercises targetMix()'s ownership gate and the held-card boost, not the mood ladder.
+ */
+const ORG_BED = ["DBM_TC_87_Bass_Loop_The_Dragon_Gmin.wav", "DBM_TC_87_Drum_Loop_The_Dragon.wav"];
+const ORG_VOICES = Object.freeze({
+  "card-guzheng": "DBM_TC_87_Guzheng_Loop_The_Dragon_Gmin.wav",
+  "card-brass": "DBM_TC_87_Brass_Loop_Melody_The_Dragon_Gmin.wav",
+  "card-flute": "DBM_TC_87_Flute_Loop_The_Dragon_Gmin.wav"
+});
+const ORG_HOLD_BARS = 8;
+
 const CASE_STUDIES = {
   "the-dragon-slider": {
     setSlug: "dbm-tc-87-the-dragon",
@@ -64,6 +78,31 @@ const CASE_STUDIES = {
       const durationSec = STEP_NAMES.length * holdSec;
       const setDef = { bpm, stems: setAnalysis.stems.filter((s) => Number.isFinite(s.bars)), moods: { default: SLIDER_LADDER } };
       return { setDef, keyframes, durationSec };
+    }
+  },
+  "the-dragon-organisation": {
+    setSlug: "dbm-tc-87-the-dragon",
+    title: "The Dragon — one organisation, three people",
+    build(setAnalysis) {
+      const bpm = setAnalysis.bpm;
+      const barSec = (4 * 60) / bpm;
+      const holdSec = ORG_HOLD_BARS * barSec;
+      const voiceFiles = Object.values(ORG_VOICES);
+      const everyone = [...ORG_BED, ...voiceFiles];
+      // one ladder, "hush" alone: the bed and all three voices are always IN the step; presence/ownership below is
+      // what actually turns a voice on or off, and the slider never moves for this case study.
+      const ladder = { hush: everyone, hint: [], undercurrent: [], tension: [], drive: [], full: [] };
+      const keyframes = [
+        { at: 0, mood: "default", step: "hush", present: [] },
+        { at: holdSec, mood: "default", step: "hush", present: ["card-guzheng"] },
+        { at: holdSec * 2, mood: "default", step: "hush", present: ["card-guzheng", "card-brass"] },
+        { at: holdSec * 3, mood: "default", step: "hush", present: ["card-guzheng", "card-brass", "card-flute"], held: "card-guzheng" },
+        { at: holdSec * 4, mood: "default", step: "hush", present: ["card-guzheng", "card-brass", "card-flute"] }
+      ];
+      const durationSec = holdSec * 5;
+      const ownership = Object.fromEntries(Object.entries(ORG_VOICES).map(([cardId, fileName]) => [fileName, cardId]));
+      const setDef = { bpm, stems: setAnalysis.stems.filter((s) => everyone.includes(s.fileName)), moods: { default: ladder } };
+      return { setDef, keyframes, durationSec, ownership };
     }
   }
 };
@@ -106,8 +145,8 @@ function writeViaFfmpeg(tools, pcm, outPath) {
 async function renderOne(id, def, tools, analysis) {
   const setAnalysis = analysis.sets.find((s) => s.slug === def.setSlug);
   if (!setAnalysis) throw new Error(`${id}: no set "${def.setSlug}" in analysis.json — run analyse-music.mjs first`);
-  const { setDef, keyframes, durationSec } = def.build(setAnalysis);
-  const { gainTimeline } = compileGainTimeline(setDef, keyframes, durationSec);
+  const { setDef, keyframes, durationSec, ownership = {} } = def.build(setAnalysis);
+  const { gainTimeline } = compileGainTimeline(setDef, keyframes, durationSec, { ownership });
 
   console.log(`${id}: decoding ${setDef.stems.length} stems (${durationSec.toFixed(1)}s)...`);
   const stems = {};
@@ -140,6 +179,7 @@ async function main() {
   for (const id of ids) {
     const def = CASE_STUDIES[id];
     if (!def) { console.error(`no case study "${id}" — known: ${Object.keys(CASE_STUDIES).join(", ")}`); process.exitCode = 1; continue; }
+    console.log(def.title);
     await renderOne(id, def, tools, analysis);
   }
 }
