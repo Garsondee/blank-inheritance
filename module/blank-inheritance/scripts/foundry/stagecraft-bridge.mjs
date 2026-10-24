@@ -53,7 +53,7 @@ Hooks.once("stagecraft.ready", (api) => {
   // the wings (Stagecraft 0.13.0): who waits, anyone else, and the GM's own things on a card's menu
   api?.wings?.setProvider?.((scene) => wingsOf(scene));
   api?.wings?.setFinder?.((scene, query) => findAnyone(scene, query));
-  api?.blocking?.setCardActions?.((scene, cardId, card) => cardActions(scene, cardId, card));
+  api?.cards?.setCardActions?.((scene, cardId, card) => cardActions(scene, cardId, card));
   // every card has a token on its scene (Stagecraft 0.14.0): a click controls it and a T aims at one. Who it stands for: a creature that already has a statblock (the centipedes), else the person's real actor, else a basic figure (stage-figures.mjs).
   api?.tokens?.setActorProvider?.((scene, card) => actorForCard(scene, card));
 });
@@ -185,7 +185,7 @@ export async function bringOn({ scene, id, way = null, at = null, found = false 
   return summonToStage(target, summonDescriptorFor(member, sting ?? member.arrival), { at });
 }
 
-/** The GM's own things on a card's menu (Stagecraft's `api.blocking.setCardActions`): send them off, tell their name. */
+/** The GM's own things on a card's menu (Stagecraft's `api.cards.setCardActions`): send them off, tell their name. */
 function cardActions(scene, cardId, card) {
   if (!game.user?.isGM || !scene) return [];
   const published = scene.getFlag?.(MODULE_ID, "stage")?.cast ?? [];
@@ -318,8 +318,8 @@ export async function playMoment(scene, momentId) {
   if (moves.length) await api.blocking.move(scene, moves);
   const request = formationRequest(moment.formation, cards, keyOf);
   if (request) await api.blocking.arrange(scene, request.kind, request.opts);
-  if (typeof moment.board === "boolean") await api.blocking.setBoard(scene, moment.board);
-  if (typeof moment.life === "boolean") await api.blocking.setLife(scene, moment.life);
+  if (typeof moment.board === "boolean") await api.scenes.setBoard(scene, moment.board);
+  if (typeof moment.life === "boolean") await api.scenes.setLife(scene, moment.life);
   return moves;
 }
 
@@ -470,7 +470,7 @@ async function fallByHp(actor) {
   if (down === null) return;
   const card = cardOfActor(scene.flags?.[NS]?.published?.cards ?? [], actor.id);
   if (!card || (card.down === true) === down) return;
-  await game.modules.get(NS)?.api?.blocking?.setDown?.(scene, card.id, down);
+  await game.modules.get(NS)?.api?.cards?.setDown?.(scene, card.id, down);
 }
 
 /** The file the kept places are filed in, in the module's storage/, for `npm run stages` to bring home into the stages file. */
@@ -523,7 +523,7 @@ async function badgeByConditions(actor) {
   if (badges === null) return;
   const card = cardOfActor(scene.flags?.[NS]?.published?.cards ?? [], actor.id);
   if (!card) return;
-  await game.modules.get(NS)?.api?.blocking?.setBadges?.(scene, card.id, badges);
+  await game.modules.get(NS)?.api?.cards?.setBadges?.(scene, card.id, badges);
 }
 
 /** The fight's turn moved on: the card of whoever's turn it is is lit, and the light goes out when the fight ends. */
@@ -532,7 +532,7 @@ async function lightTurn(combat) {
   if (!scene?.flags?.[NS]?.stage || !actingGM()) return;
   const who = combat?.started ? combat.combatant : null;
   const card = who ? cardOfCombatant(scene.flags?.[NS]?.published?.cards ?? [], { actorId: who.actorId, name: who.name }) : null;
-  await game.modules.get(NS)?.api?.blocking?.setTurn?.(scene, card?.id ?? null);
+  await game.modules.get(NS)?.api?.cards?.setTurn?.(scene, card?.id ?? null);
 }
 
 /* ---------------------------------------------------------------- start */

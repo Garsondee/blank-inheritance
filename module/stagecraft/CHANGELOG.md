@@ -4,6 +4,19 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.18.0 — 2026-10-24
+
+**Breaking.** `api.blocking` had become six different things in one noun (vocabulary, movement, whole-stage
+switches, per-card state, staging tools and three extension points). Split, checked first against the only real
+consumer (the adventure's own bridge has six calls into the moved members, in one file — cheap enough for a clean
+break instead of carrying the old names forward as aliases):
+
+- `setLife` and `setBoard` moved to `api.scenes` (facts and switches about the scene as a whole).
+- `setSpeaker`, `setTurn`, `setBadges`, `setDown`, `setEmote` and `setCardActions` moved to the new `api.cards`
+  (things about one specific card).
+- `api.blocking` keeps movement, its own vocabulary (`formations`, `gaits`, `routines`) and the staging tools
+  (`setChalkBox`, `editStage`) — theatre's own word for where people stand and how they get there.
+
 ## 0.17.0 — 2026-10-24
 
 - A party card nobody has placed yet starts in a rack instead of standing on the stage: two small holding areas

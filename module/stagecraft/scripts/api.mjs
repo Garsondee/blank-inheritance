@@ -20,7 +20,7 @@ import { lightCueOf, authoredLooksOf, playLook, blackout, restore, recordLook } 
 import { registerDeskStrip } from "./foundry/light-desk.mjs";
 import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 
-export const API_VERSION = "0.17.0";
+export const API_VERSION = "0.18.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -32,13 +32,18 @@ export function createApi({ skins, current }) {
       list: () => skins.list()
     },
 
+    /** Facts and switches about the scene as a whole. */
     scenes: {
       /** Is this a stage scene (does it carry a description)? */
       isStage: (scene) => isStageScene(scene),
       /** The description of a scene, understood: { ok, usable, scene, problems }. */
       describe: (scene) => readStage(scene),
       /** Understand a description that is not in a scene yet (a GM's draft). */
-      validate: (raw) => describeScene(raw)
+      validate: (raw) => describeScene(raw),
+      /** Routines run (on, the default) or everyone stands exactly where they are. */
+      setLife: (scene, on) => setLife(scene, on),
+      /** The fight board: positions (zones of kind "area") drawn plainly, with who is in each and the range bands. */
+      setBoard: (scene, on) => setBoard(scene, on)
     },
 
     /**
@@ -63,8 +68,14 @@ export function createApi({ skins, current }) {
       editStage: (scene, edit) => editStage(scene, edit),
       /** Every loose card walks to its nearest free mark. */
       tidy: (scene) => tidyUp(scene, current.host),
-      setLife: (scene, on) => setLife(scene, on),
-      setBoard: (scene, on) => setBoard(scene, on),
+      /** Offer a scene's authored blocking as buttons on the GM's strip: provider(scene) -> [{ id, label, tip?, run(scene) }]. */
+      registerMoments: (provider) => registerMoments(provider),
+      /** Say what your own interface covers over the stage: provider() -> [{ rect: [x0, y0, x1, y1] } | { circle: [cx, cy, r] }], window pixels. */
+      setCover: (provider) => registerCover(provider)
+    },
+
+    /** Things about one specific card. */
+    cards: {
       /** Give someone the floor (a card's id; null takes it back): lit, and everyone turns to look at them. */
       setSpeaker: (scene, id) => setSpeaker(scene, id),
       /** Light a card as the one whose turn it is (a card's id; null puts the light out): nobody turns to look. */
@@ -75,10 +86,6 @@ export function createApi({ skins, current }) {
       setDown: (scene, id, down) => setDown(scene, id, down),
       /** Put an emote on a card (an id from api.emotes), shown once, or with { keep: true } until cleared; null clears it. */
       setEmote: (scene, id, emote, opts = {}) => setEmote(scene, id, emote, opts),
-      /** Offer a scene's authored blocking as buttons on the GM's strip: provider(scene) -> [{ id, label, tip?, run(scene) }]. */
-      registerMoments: (provider) => registerMoments(provider),
-      /** Say what your own interface covers over the stage: provider() -> [{ rect: [x0, y0, x1, y1] } | { circle: [cx, cy, r] }], window pixels. */
-      setCover: (provider) => registerCover(provider),
       /** Add your own things to the GM's card menu: provider(scene, cardId, card) -> [{ id, label, run() }], answered at once. Returns a function that takes it away. */
       setCardActions: (provider) => registerCardActions(provider)
     },
@@ -152,7 +159,7 @@ export function createApi({ skins, current }) {
 
     zoneKinds: [...ZONE_KINDS],
     chalkModes: [...CHALK_MODES],
-    /** The emotes a card can show (its menu offers them all): what api.blocking.setEmote takes. */
+    /** The emotes a card can show (its menu offers them all): what api.cards.setEmote takes. */
     emotes: [...EMOTE_ORDER],
     /** The tools in the chalk kit (chalk.md §5): what the `stagecraft.chalk` hook's `tool` can be. */
     chalkTools: [...TOOL_NAMES]

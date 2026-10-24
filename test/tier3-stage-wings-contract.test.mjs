@@ -24,7 +24,7 @@ test("the bridge answers Stagecraft's wings, finder and card menu, and listens f
   const ready = fn(bridge, /Hooks\.once\("stagecraft\.ready", \(api\) => \{[\s\S]*?\n\}\);/);
   assert.match(ready, /api\?\.wings\?\.setProvider\?\.\(\(scene\) => wingsOf\(scene\)\)/);
   assert.match(ready, /api\?\.wings\?\.setFinder\?\.\(\(scene, query\) => findAnyone\(scene, query\)\)/);
-  assert.match(ready, /api\?\.blocking\?\.setCardActions\?\.\(\(scene, cardId, card\) => cardActions\(scene, cardId, card\)\)/);
+  assert.match(ready, /api\?\.cards\?\.setCardActions\?\.\(\(scene, cardId, card\) => cardActions\(scene, cardId, card\)\)/);
   assert.match(bridge, /Hooks\.on\("stagecraft\.bring", \(event\) => \{ bringOn\(event\)\.catch/);
 });
 

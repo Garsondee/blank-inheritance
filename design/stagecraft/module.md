@@ -232,6 +232,45 @@ prefixed `stagecraft.`.
 
 Anything the adventure does that is campaign-specific is a listener on one of these in the bridge.
 
+**The shape every system actually follows, made explicit 2026-10-24.** Nothing below was decided up front; it is
+what the systems that existed that day (`blocking`, `wings`, `tokens`, `view`, `lights`, `desk`, `skins`, `scenes`)
+turned out to have in common, written down so the next one follows it on purpose instead of by luck. A system is
+some mix of four parts, and almost none need all four:
+
+1. **Author.** What a scene's own description says about it (lighting's `lighting.looks`, blocking's marks and
+   zones). Nothing to author, nothing here — `tokens` and `view` have no authored shape at all.
+2. **Do.** The calls that change something: always a plain function, always resolving to whether it actually wrote
+   anything where that is knowable (`lights.play`, `blocking.setBadges`), GM-gated wherever only the GM may act.
+3. **Know.** A `stagecraft.*` hook raised once a `do` call lands, for anything else that wants to react
+   (`stagecraft.light`, `stagecraft.keep`). Not every `do` needs one — `view.home` changes nothing anyone else could
+   care about.
+4. **Extend.** A `setXProvider`/`setProvider` the adventure answers because the module cannot know the answer
+   itself (who waits in the wings, who a card's token stands for, what your own interface covers on screen).
+   **Providers are not all one shape, on purpose, not by oversight:** `setCardActions`'s provider must answer
+   synchronously, because it fills a context menu that cannot wait on a promise; `wings.setProvider` and
+   `tokens.setActorProvider` may return a promise, because both are asked ahead of actual need (when a stage starts
+   or a card is first made, not at the moment of a click). A provider that gates an instant UI action is sync; one
+   asked ahead of time may be async. Getting this backwards — an async card-menu provider, say — is the mistake
+   this paragraph exists to prevent.
+
+Every one of those is additive: a new system can always be built this way without needing a new top-level api call
+for the parts it does not have. The rack (§40) is the clean proof — do and know only, through calls and a hook
+`blocking` and `stage.mjs` already had, and nothing published anywhere had to change shape to carry it.
+
+**One real inconsistency this did find, and did fix (0.18.0): `api.blocking` was six different things in one
+noun** — vocabulary (`formations`, `gaits`, `routines`), movement (`move`, `arrange`, `backToPlaces`, `keepPlaces`,
+`tidy`), whole-stage switches (`setLife`, `setBoard`), per-card state (`setSpeaker`, `setTurn`, `setBadges`,
+`setDown`, `setEmote`), staging tools (`setChalkBox`, `editStage`) and three of the four extension points above
+(`registerMoments`, `setCover`, `setCardActions`). Every one of its eighteen members made sense added where it was;
+a stranger reading the interface cold would not guess the grouping. Checked against the only real consumer (the
+adventure's own bridge has exactly six calls into it, in one file) before deciding: cheap enough, and the module is
+still major version 0 with nobody outside this repository depending on it, so a clean break beat carrying an alias
+forever. Movement, its own vocabulary and the staging tools stay `blocking` (theatre's own word for where people
+stand and how they get there); the whole-stage switches joined `scenes` (already "facts about the scene as a
+whole"); the per-card state and the card menu's own extension point became `cards` — reviving the name the very
+first sketch above used for a family that was never built, now meaning something real. See `API.md` for the exact
+shape; nothing here duplicates it, on purpose (that duplication is what broke the first time, see above).
+
 ---
 
 ## 7. Skins
