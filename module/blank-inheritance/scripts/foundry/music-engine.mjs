@@ -236,9 +236,12 @@ async function ensureScore(slug) {
       engine.gains.set(s.fileName, g);
       engine.nextIteration.set(s.fileName, 0);
     }));
-    // One gain per SET, never per stem (design/dynamic-music.md), so the composer's own relative balance survives.
-    const gainDb = setAnalysis.gain?.silent ? 0 : (setAnalysis.gain?.gainDb ?? 0);
-    engine.setDef = { bpm: setAnalysis.bpm, stems, moods, setGain: dbToGain(gainDb) };
+    // One gain per SET, never per stem (design/dynamic-music.md), so the composer's own relative balance
+    // survives — already baked into every stem's own encoded file at encode time (encode-music.mjs's own
+    // planFor()), from this exact setAnalysis.gain, so it is never reapplied here (found live 2026-10-24: it
+    // was, which meant every corrected set played back quieter than intended by roughly double its own
+    // correction — dynamic-music.md §8).
+    engine.setDef = { bpm: setAnalysis.bpm, stems, moods };
     engine.loadedSlug = slug;
   } catch (err) {
     console.error(`Blank Inheritance | dynamic music: could not load "${slug}"`, err);
@@ -343,7 +346,8 @@ function tick() {
   const mix = targetMix(engine.setDef, { mood, step }, { present: engine.present, held: engine.held, ownership: state.voices ?? {} });
 
   for (const stem of engine.setDef.stems) {
-    const level = (mix[stem.fileName] ?? 0) * engine.setDef.setGain;
+    // No set-level gain multiplier here — the encoded file already carries it (ensureScore's own note above).
+    const level = mix[stem.fileName] ?? 0;
     const g = engine.gains.get(stem.fileName);
     if (!g) continue;
     g.gain.setTargetAtTime(level, aNow, RAMP_SEC);

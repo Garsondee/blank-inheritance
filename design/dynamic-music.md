@@ -237,18 +237,18 @@ the full picture; summaries here are deliberately short.
 
 ---
 
-## 8. A real finding, not yet fixed
+## 8. A real finding, found and fixed the same day
 
-Measured while building meetings (2026-10-24), outside this feature's own scope to fix: a set's own gain
-correction (`analysis.json`'s `gain.gainDb`) is applied **twice** for the main score's own stems — once baked
-into the file at encode time (`encode-music.mjs`, confirmed by measuring a real encoded file: exactly -18 LUFS,
-the correct target), and again at playback (`music-engine.mjs#tick`'s own `engine.setDef.setGain`). Every
-corrected set likely plays back quieter than intended by roughly double its own correction. This document's own
-meeting-layer code was written to NOT repeat the mistake (a conformed stem's gain is applied once, at encode time
-only, nowhere else) — but the main score's own path still has it. Worth fixing before judging levels in the Lab;
-the fix is almost certainly to stop baking gain into a stem's own file at encode time, since `music-engine.mjs`'s
-own header comment ("One gain per SET, never per stem... so the composer's own relative balance survives") makes
-clear the live, playback-time gain is the one actually meant to apply.
+Measured while building meetings (2026-10-24): a set's own gain correction (`analysis.json`'s `gain.gainDb`) was
+applied **twice** for the main score's own stems — once baked into the file at encode time (`encode-music.mjs`,
+confirmed by measuring a real encoded file: exactly -18 LUFS, the correct target), and again at playback
+(`music-engine.mjs#tick`'s own `engine.setDef.setGain`). Every corrected set was playing back quieter than
+intended by roughly double its own correction. The meeting-layer code written the same day never repeated the
+mistake (a conformed stem's gain is applied once, at encode time only) — which is also the fix: `music-engine.mjs`
+no longer computes or applies a set-level gain at playback at all, trusting the encoded file's own baked-in
+correction the same way the meeting layer always has. A regression test (`test/tier4-music-engine.test.mjs`)
+plays a set whose analysed gain is a dramatic -20 dB and checks that its stem's own node gain still reads a
+plain 1 — proving the correction no longer touches playback, however large it is.
 
 ---
 

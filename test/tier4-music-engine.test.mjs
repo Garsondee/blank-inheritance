@@ -152,7 +152,7 @@ test("at Hush, only bass is audible; at Drive, melody joins it too (the ladder b
     engine.forceTick();
 
     let diag = engine.engineDiagnostics();
-    assert.equal(diag.gains["bass.wav"], 10 ** (-3 / 20), "bass at hush, scaled by the set's own -3dB gain");
+    assert.equal(diag.gains["bass.wav"], 1, "bass at hush, full node gain — the set's own -3dB correction is already baked into the encoded file, never reapplied here");
     assert.equal(diag.gains["melody.wav"], 0, "melody not in hush's ladder");
 
     await director.setMoodStep({ step: "drive" });
@@ -161,6 +161,42 @@ test("at Hush, only bass is audible; at Drive, melody joins it too (the ladder b
     diag = engine.engineDiagnostics();
     assert.equal(diag.gains["melody.wav"], 0, "still not yet: changeAt has not arrived");
 
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("regression: a set's own gain correction is never reapplied at playback, however large it is (found live 2026-10-24, dynamic-music.md §8)", async () => {
+  // Same set, a dramatically different gain correction from the one every other test in this file uses (-3dB)
+  // — if the engine ever again multiplies a stem's own node gain by this, the two will disagree.
+  const bigCorrection = { ...ANALYSIS, sets: [{ ...ANALYSIS.sets[0], gain: { gainDb: -20, silent: false, limitDb: null } }] };
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": bigCorrection,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush" });
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    assert.equal(engine.engineDiagnostics().gains["bass.wav"], 1, "-20dB in analysis.json changes nothing at playback: the correction lives only in the encoded file, which this mock does not model");
+
+    await new Promise((r) => setTimeout(r, 10));
     engine.uninstallMusicEngine();
   } finally {
     restoreFetch();
