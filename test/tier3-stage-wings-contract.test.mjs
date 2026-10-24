@@ -56,7 +56,7 @@ test("a drop point is kept on the authored member, never published, and stands t
   const layout = readFileSync(path.join(ROOT, "module", "blank-inheritance", "scripts", "core", "stage-layout.mjs"), "utf8");
   assert.doesNotMatch(fn(layout, /const PUBLISHABLE = Object\.freeze\(\[[\s\S]*?\]\);/), /stageAt/, "the drop point is never published");
   const core = readFileSync(path.join(ROOT, "module", "blank-inheritance", "scripts", "core", "stagecraft-bridge.mjs"), "utf8");
-  assert.match(core, /card\.at = placeFor\(\{ member, key, def, cards: out, at: real\.get\(member\.portraitId\)\?\.stageAt \?\? null \}\);/);
+  assert.match(core, /const at = placeFor\(\{ member, key, def, cards: out, at: real\.get\(member\.portraitId\)\?\.stageAt \?\? null \}\);/);
 });
 
 test("the card menu sends someone off or tells their name through the same calls as the Runner, answered at once from memory", () => {

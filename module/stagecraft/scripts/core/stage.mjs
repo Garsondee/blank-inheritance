@@ -15,8 +15,9 @@
  */
 
 import { idle, cheatOut, yawTo } from "./diorama.mjs";
-import { createPuppet, stepPuppet, collide, box, perform, verbPose } from "./puppets.mjs";
+import { createPuppet, stepPuppet, collide, box, perform, verbPose, FEEL } from "./puppets.mjs";
 import { makeRig, depthGrow } from "./rigspace.mjs";
+import { rackSlots, nearestFreeSlot, slotsTaken } from "./rack.mjs";
 import { resolveMarks, nearestFree, visibleMarks, markPose, tidy } from "./marks.mjs";
 import { zonesAt, zoneChanges, outlineStates, rangeBands, zoneSlots } from "./zones.mjs";
 import { planWalk, walkAt, entrancePoint, floorDistance } from "./walks.mjs";
@@ -78,6 +79,7 @@ export class Stage {
     this.clock = typeof opts.clock === "function" ? opts.clock : () => this.time;
     this.coverFn = typeof opts.cover === "function" ? opts.cover : null;
     this.rig = makeRig(scene.painting, scene.rig);
+    this.rackSlots = rackSlots(this.rig);   // the party's own rack (stage.md §4.2): fixed, not scene-authored
     const placed = resolveMarks(scene.marks, this.rig);
     this.marks = placed.marks;
     this.problems = placed.dropped.map((id) => `mark "${id}" is above the horizon and cannot be stood on`);
@@ -166,7 +168,12 @@ export class Stage {
 
   /* ---------------------------------------------------------------- cards */
 
-  /** Put a card on the stage. A card names a mark to stand on, a point of the painting, or a place on the floor. */
+  /**
+   * Put a card on the stage. A card names a mark to stand on, a point of the painting, or a place on the floor. A
+   * party card nobody has placed yet — and nothing in `stages.json` ever should (stage.md §4.2) — starts in the
+   * rack instead, at the first free slot in seat order; one reloaded at a slot's own position (its published `at`
+   * round-tripped through a reload) is recognised as racked again the same way, by where it actually stands.
+   */
   addCard(person) {
     if (!person?.id || this.cards.has(person.id)) return null;
     const w = this.opts.card.w;
@@ -178,10 +185,18 @@ export class Stage {
     if (mark) { X = mark.X; Z = mark.Z; }
     else if (person.at) { const p = this.rig.place(person.at); if (p) { X = p.X; Z = p.Z; } }
     else if (Number.isFinite(person.X) && Number.isFinite(person.Z)) { X = person.X; Z = person.Z; }
+    else if (person.pc === true) {
+      const taken = slotsTaken([...this.cards.values()]);
+      const slot = this.rackSlots.find((sl) => !taken.has(sl.id));
+      if (slot) { X = slot.X; Z = slot.Z; }
+    }
+    const rackSlot = mark ? null : this.#slotAt(X, Z);
+    const racked = !!rackSlot;
     const c = {
       id: person.id, person, s, w: w * s, h: h * s, seed: hashSeed(person.id),
-      puppet: createPuppet({ id: person.id, x: X, y: 0, rod: 0, w: w * s, h: h * s, scale: 1 }),
-      Z, restZ: Z, zOff: 0, grip: 0, holder: null, hand: null,
+      puppet: createPuppet({ id: person.id, x: X, y: 0, rod: 0, w: w * s, h: h * s, scale: racked ? FEEL.parked : FEEL.held, home: racked ? "wings" : "stage" }),
+      racked, rackSlot: rackSlot?.id ?? null,
+      Z, restZ: Z, zOff: 0, grip: racked ? 1 : 0, holder: null, hand: null,
       yaw: person.yaw ?? 0, yawV: 0, yawTo: person.yaw ?? 0,
       lean: person.lean ?? 0, leanV: 0, leanTo: person.lean ?? 0,
       pitch: person.pitch ?? 0, pitchV: 0, pitchTo: person.pitch ?? 0,
@@ -235,6 +250,12 @@ export class Stage {
     return c;
   }
 
+  /** Which rack slot (if any) a floor point actually is — a round trip through a saved fraction loses a little precision, so this is a reach, not an exact match. */
+  #slotAt(X, Z) {
+    for (const s of this.rackSlots) if (Math.hypot(s.X - X, s.Z - Z) < 2) return s;
+    return null;
+  }
+
   removeCard(id) {
     const c = this.cards.get(id);
     if (!c) return false;
@@ -272,6 +293,8 @@ export class Stage {
       set.add(id);
       c.mark = mark.id;
     }
+    // the GM sending a racked card somewhere (a scripted "everyone arrives together") brings it out of the rack too
+    if (c.racked) { c.racked = false; c.rackSlot = null; c.puppet.home = "stage"; c.puppet.scaleTo = FEEL.held; }
     if (still !== null) c.still = !!still;
     if (packed !== null) c.packed = !!packed;
     const pose = mark ? markPose(mark, this.#faceContext()) : { yaw: yaw ?? c.yawTo, lean: lean ?? 0, pitch: pitch ?? 0, lift: 0 };
@@ -382,6 +405,9 @@ export class Stage {
     if (c.mark) { this.resting.get(c.mark)?.delete(id); c.mark = null; }   // its mark is free the moment it is lifted
     this.#stopWalking(c);
     if (c.routine) c.still = true;     // someone has taken charge of it: it stays wherever it is put down
+    // out of the rack and into a hand: it grows to full size and comes off the "wings" exemption (bumps, magnets)
+    if (c.racked) { c.racked = false; c.rackSlot = null; c.puppet.home = "stage"; }
+    c.puppet.scaleTo = FEEL.held;
     c.holder = who;
     c.hand = { x: c.puppet.x, z: c.Z };
     c.puppet.heldBy = who;
@@ -399,9 +425,10 @@ export class Stage {
   }
 
   /**
-   * Let go. The card rests where it is, or goes to the mark within reach. Returns what happened.
-   * A screen that was only watching the hand passes `landing` (the holder's own { X, Z, mark }), so that every screen
-   * puts the card in exactly the place its holder's screen chose.
+   * Let go. The card rests where it is, goes to the mark within reach, or — a party card dropped near the rack —
+   * is put away (stage.md §6.1: "drop it back on a rack and it is put away"). Returns what happened.
+   * A screen that was only watching the hand passes `landing` (the holder's own { X, Z, mark, rack }), so that every
+   * screen puts the card in exactly the place its holder's screen chose.
    */
   release(id, landing = null) {
     const c = this.cards.get(id);
@@ -412,33 +439,57 @@ export class Stage {
     c.hand = null;
     c.puppet.heldBy = null;
     const mark = L.mark ? this.marks.find((m) => m.id === L.mark) ?? null : null;
-    if (mark) this.#settle(c, mark, false);
-    else { c.puppet.restX = L.X; c.restZ = clamp(L.Z, this.opts.limits.z[0], this.opts.limits.z[1]); c.mark = null; }
-    const result = { type: "drop", card: id, by, t: this.time, mark: mark?.id ?? null, X: c.puppet.restX, Z: c.restZ };
+    if (L.rack) {
+      c.racked = true;
+      c.rackSlot = L.rack;
+      c.puppet.home = "wings";
+      c.puppet.scaleTo = FEEL.parked;
+      c.puppet.restX = L.X;
+      c.restZ = L.Z;
+      c.mark = null;
+    } else {
+      c.racked = false;
+      c.rackSlot = null;
+      c.puppet.home = "stage";
+      c.puppet.scaleTo = FEEL.held;
+      if (mark) this.#settle(c, mark, false);
+      else { c.puppet.restX = L.X; c.restZ = clamp(L.Z, this.opts.limits.z[0], this.opts.limits.z[1]); c.mark = null; }
+    }
+    const result = { type: "drop", card: id, by, t: this.time, mark: mark?.id ?? null, rack: L.rack ?? null, X: c.puppet.restX, Z: c.restZ };
     this.events.push(result);
-    // put down at a door or at something to look at: the card has gone there (the stage says so, the GM hears of it)
-    const f = this.rig.fractionOf(c.puppet.restX, c.restZ);
-    const at = zonesAt(this.zones.filter((z) => z.kind === "door" || z.kind === "spot"), f[0], f[1])[0];
-    if (at) this.events.push({ type: "visit", card: id, by, zone: at.id, name: at.name, hint: at.hint, t: this.time });
+    // put down at a door or at something to look at: the card has gone there (the stage says so, the GM hears of it).
+    // A card put back in the rack is not "at" anything in the room.
+    if (!L.rack) {
+      const f = this.rig.fractionOf(c.puppet.restX, c.restZ);
+      const at = zonesAt(this.zones.filter((z) => z.kind === "door" || z.kind === "spot"), f[0], f[1])[0];
+      if (at) this.events.push({ type: "visit", card: id, by, zone: at.id, name: at.name, hint: at.hint, t: this.time });
+    }
     return result;
   }
 
-  /** Where a held card would come to rest if it were let go this instant: { X, Z, mark } (mark is an id or null). */
+  /** Where a held card would come to rest if it were let go this instant: { X, Z, mark, rack } (`mark`/`rack` are an id or null). */
   landingFor(id) {
     const c = this.cards.get(id);
     if (!c || c.holder === null) return null;
     const x = c.puppet.x;
     const z = c.hand?.z ?? c.Z;
+    // a party card dropped near the rack goes back in it, ahead of a mark or the open floor — the rack sits well
+    // outside the room, so there is no real scene where this could compete with where the author meant a mark to be
+    if (c.person?.pc === true) {
+      const taken = slotsTaken([...this.cards.values()].filter((o) => o.id !== id));
+      const slot = nearestFreeSlot(this.rackSlots, taken, x, z);
+      if (slot) return { X: slot.X, Z: slot.Z, mark: null, rack: slot.id };
+    }
     let mark = nearestFree(this.marks, this.resting, x, z, this.scene.reach.snap);
     if (!mark && this.scene.marksOnly) mark = nearestFree(this.marks, this.resting, x, z, Infinity);
     // with the fight board up, a card let go in a position docks in a free place in it
     const dock = mark ? null : this.dockFor(id, x, z);
-    if (dock) return { X: dock.X, Z: dock.Z, mark: null };
+    if (dock) return { X: dock.X, Z: dock.Z, mark: null, rack: null };
     // let go where the screen's own furniture would hide it (the deck's dial), it steps back up the stage until it is seen;
     // the holder's screen decides, and every other screen puts it where the holder's did
     const free = { X: x, Z: clamp(z, this.opts.limits.z[0], this.opts.limits.z[1]) };
     const seen = mark ? free : this.clearOfCover(free, c);
-    return { X: seen.X, Z: seen.Z, mark: mark?.id ?? null };
+    return { X: seen.X, Z: seen.Z, mark: mark?.id ?? null, rack: null };
   }
 
   /** Another hand has the card now (a grab that lost to an earlier one). No event, no landing: the card stays in the air. */
@@ -503,7 +554,7 @@ export class Stage {
    */
   tidy({ t0 = null } = {}) {
     const free = this.marks.map((m) => ({ ...m, capacity: m.capacity - (this.resting.get(m.id)?.size ?? 0) })).filter((m) => m.capacity > 0);
-    const loose = [...this.cards.values()].filter((c) => !c.mark && c.holder === null && !c.walk).map((c) => ({ id: c.id, X: c.puppet.x, Z: c.Z }));
+    const loose = [...this.cards.values()].filter((c) => !c.mark && !c.racked && c.holder === null && !c.walk).map((c) => ({ id: c.id, X: c.puppet.x, Z: c.Z }));
     const pairs = tidy(free, loose);
     for (const { card, mark } of pairs) this.walkTo(card, { mark }, { t0, gait: "hurry", still: true });
     return pairs;
@@ -532,12 +583,13 @@ export class Stage {
     for (const c of this.cards.values()) {
       const p = c.puppet;
       const inHand = c.holder !== null;
-      if (!inHand) this.#move(c, now);
+      if (!inHand && !c.racked) this.#move(c, now);
       p.heldBy = inHand ? c.holder : null;
       p.target = inHand ? { x: c.hand.x, y: 0 } : null;
       stepPuppet(p, dt);
       c.Z += ((inHand ? c.hand.z : c.restZ) - c.Z) * Math.min(1, dt * (inHand ? 24 : 12));
-      c.grip += ((inHand ? 1 : 0) - c.grip) * Math.min(1, dt * o.gripRate);
+      // the handle is out whenever a card is held OR racked (stage.md §4.1): only a card simply standing has none
+      c.grip += ((inHand || c.racked ? 1 : 0) - c.grip) * Math.min(1, dt * o.gripRate);
       spring(c, "yaw", "yawV", c.yawTo, dt, 16, 0.72);
       spring(c, "lean", "leanV", c.leanTo, dt, 18, 0.8);
       spring(c, "pitch", "pitchV", c.pitchTo, dt, 18, 0.8);
@@ -661,7 +713,7 @@ export class Stage {
    */
   #magnets(dt) {
     const M = this.opts.magnet;
-    const free = [...this.cards.values()].filter((c) => c.holder === null && !c.walk && !c.packed && !(c.routine && this.lifeOn && !c.still));
+    const free = [...this.cards.values()].filter((c) => c.holder === null && !c.racked && !c.walk && !c.packed && !(c.routine && this.lifeOn && !c.still));
     for (let i = 0; i < free.length; i++) {
       for (let j = i + 1; j < free.length; j++) {
         const a = free[i];
@@ -781,8 +833,8 @@ export class Stage {
         // down: tipped over backwards to lie on the floor (a little short of flat, so the face still reads from the table)
         pitch: (c.pitch + life.pitch + vp.tipX + vp.dip * 0.4) * (1 - Math.min(1, c.down)) - 78 * c.down,
         down: Math.max(0, Math.min(1, c.down)),
-        grip: g, breathe: life.breathe, squash: vp.squash * up, scale: c.s * c.grow, grow: c.grow,
-        held: c.holder !== null, holder: c.holder, mark: c.mark,
+        grip: g, breathe: life.breathe, squash: vp.squash * up, scale: c.s * c.grow * p.scale, grow: c.grow,
+        held: c.holder !== null, holder: c.holder, mark: c.mark, racked: c.racked, rackSlot: c.rackSlot,
         walking: !!c.walk || (c.living && Math.abs(c.stepLift) > 0.2),
         selected: !!selected?.has?.(c.id),
         // the card's token is the one this user controls (a click), and who is aiming at it, each as their colour (T): Foundry's own, read by the host

@@ -20,7 +20,7 @@ import { lightCueOf, authoredLooksOf, playLook, blackout, restore, recordLook } 
 import { registerDeskStrip } from "./foundry/light-desk.mjs";
 import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 
-export const API_VERSION = "0.16.0";
+export const API_VERSION = "0.17.0";
 
 export function createApi({ skins, current }) {
   return {

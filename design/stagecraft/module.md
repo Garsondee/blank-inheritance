@@ -1047,3 +1047,39 @@ tokens and their actors, a real click controlling the token, a real T reaching o
 renaming its token and actor, and what is really drawn on the card's 3D views).** Run it after `npm run build:stagecraft`: **a live
 check runs the built bundle, not the sources**, and a stale one passed everything it could and failed the rest in ways that looked
 like bugs in the new code.
+
+## 40. The party's rack, built (interface 0.17.0)
+
+Stage.md §4.2 and diorama.md §11.3 had this designed since the first day (**decision G1**: "players always start in a
+group, in the wings, and bring their own cards into the scene") but what actually shipped was `partyRow`, the
+adventure's own on-stage corner formation — every party card standing on the painting from the very start, just
+pushed to the edges. Found 2026-10-24, asked for in almost these words: six players' own cards were crowding the
+stage. Built the same day as a core feature, not an adventure one, since any table with a party needs it:
+
+- **Six fixed slots** (`core/rack.mjs`), three a side, as points of the 2560 x 1440 reference page — "the screen, not
+  the painting" (diorama.md §11.3) — turned into real floor positions once per scene through the same unprojection
+  the floor itself already uses (`diorama.mjs#unprojectFloor`), so nothing downstream needs to know the rack is not
+  really part of the room. **First-draft pixel numbers, not yet checked against a real screen**: the geometry does
+  not care what they are, and a live look may move them.
+- **A racked card is a real card standing at a fixed place**, nothing more: half scale (`puppets.mjs#FEEL.parked`,
+  defined on day one and never wired to anything until now), its handle out (`grip` pinned rather than sprung to 0),
+  `home: "wings"` (`puppets.mjs#collide`'s own bump exemption, likewise built from the start and unused until now),
+  and left out of magnets, Tidy and a formation's own sweep. Picking it up is the existing `hold()` — it grows to
+  full size and comes off every exemption; letting go near a free slot is a new branch of `landingFor()`/`release()`
+  that snaps it back in, exactly as letting go near a mark already did. Nothing in either renderer changed: a card
+  at a fixed point, at a fixed scale, is exactly what both already know how to draw.
+- **A scene never places the party** (the decision, finally built to match): `placeFor` returns no place at all for
+  a `pc` card with nowhere explicit to go, so it has no `at`, and the rack is simply where a card with no `at` and
+  `pc: true` starts. A party card already standing somewhere — the rack included, since its own position round-trips
+  through the published `at` fraction exactly like any other — keeps it, a relayout or not, since a relayout is the
+  scene's own authored places changing and that was never true of the party.
+- **No new call was needed.** `stagecraft.drop`'s own event carries a new `rack` field (a slot id, or `null`); every
+  other system (grab, bonk, formations, the renderer) already ran through code the rack only had to plug into.
+
+Checks: `module/stagecraft/test/rack.test.mjs` (the slots, pure), `module/stagecraft/test/stage-rack.test.mjs` (11:
+starts racked, an NPC does not, six fill six slots, holding un-racks, releasing near and far, a taken slot is
+skipped, no bump between two racked cards, Tidy leaves it alone, a reload round-trips, a formation never sweeps it
+up), and the adventure's own `test/stagecraft-bridge.test.mjs` (a party card gets no place at all, an NPC still
+does, a relayout never un-places an already-placed one). **Not yet done:** a live or bench check of the actual
+pixel geometry — whether the six slots really do sit clear of the deck on a real screen — and the "two bands of
+three" shape of the rack itself (a fixed row today, not drawn as any kind of rack furniture).

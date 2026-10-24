@@ -153,16 +153,13 @@ function freeSlot(slots, cards) {
  */
 export function placeFor({ member, key, def, cards, at = null }) {
   if (Array.isArray(at) && at.length >= 2 && Number.isFinite(at[0]) && Number.isFinite(at[1])) return [at[0], at[1]];
+  // A scene does not place the party (stage.md §4.2, Ingram 2026-10-01: "it is up to each player to pick up their
+  // card and move it into the scene"); a party card with nowhere explicit to go gets none at all, and Stagecraft's
+  // own stage engine starts it in its rack instead (core/rack.mjs) — the one exception above is a real drop point
+  // (`stageAt`), the wings' own "bring them on where they were dropped".
+  if (member.kind === "pc") return null;
   const named = def?.places?.[key];
   if (Array.isArray(named)) return [named[0], named[1]];
-  if (member.kind === "pc") {
-    const mine = cards.filter((c) => c.pc);
-    for (let n = 0; n < (def?.partyRow?.of ?? 6); n++) {
-      const slot = partySlot(def, n);
-      if (!mine.some((c) => near(c.at ?? [9, 9], slot, 0.03))) return slot;
-    }
-    return partySlot(def, mine.length);
-  }
   return freeSlot(def?.npcSlots ?? [[0.5, 0.82]], cards);
 }
 
@@ -222,25 +219,36 @@ export function mirrorCards({ published = [], authored = [], existing = [], def 
     // a regular's habit, shown now and then over their head (Sanzo humming, a patient asleep), each out of step with the rest
     const emote = member.kind === "pc" ? null : def.emotes?.[key];
     if (typeof emote === "string") card.emote = { id: emote, t0: Math.round(([...key].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 60) / 10 * 10) / 10 };
-    if ((before?.at || before?.mark) && !relayout) {
+    // A party card already standing somewhere — the rack included — keeps it, whether or not this is a relayout:
+    // a relayout is the scene's OWN authored places changing, which was never true of the party in the first place.
+    const keepsPlace = member.kind === "pc" ? !!before : (before?.at || before?.mark) && !relayout;
+    if (keepsPlace) {
       for (const k of KEPT) if (before[k] !== undefined) card[k] = before[k];
     } else {
-      card.at = placeFor({ member, key, def, cards: out, at: real.get(member.portraitId)?.stageAt ?? null });
-      const yaw = def.yaws?.[key] ?? (member.kind === "pc" ? partyYaw(def, card.at) : undefined);
-      if (yaw !== undefined) card.yaw = yaw;
-      // where the scene put them is home, the party's place in the wings included: the GM's Places button, and a moment
-      // that sends everyone back, return them there (a room with nobody else in it is staged by moving the party about)
-      card.home = [card.at[0], card.at[1]];
-      if (yaw !== undefined) card.homeYaw = yaw;
-      if (before) {
-        // laid out afresh while already on the stage: it walks over to its new place (and stays down if it was down)
-        if (Number.isFinite(now)) card.move = { t0: Math.round(now * 1000) / 1000, gait: "walk" };
-        if (before.down === true) card.down = true;
-        if (Array.isArray(before.badges) && before.badges.length) card.badges = before.badges;
-      } else {
-        const enter = entranceOf(def.enter?.[key], now);
-        if (enter) card.enter = enter;
+      const at = placeFor({ member, key, def, cards: out, at: real.get(member.portraitId)?.stageAt ?? null });
+      // A brand-new party card with nowhere explicit to go gets no `at` at all: Stagecraft's own stage engine starts
+      // it in the rack instead (core/rack.mjs), and there is nothing here for it to walk back to, turn towards or
+      // walk on from — all of that is the rack's own concern, not a scene's.
+      if (at) {
+        card.at = at;
+        const yaw = def.yaws?.[key] ?? (member.kind === "pc" ? partyYaw(def, at) : undefined);
+        if (yaw !== undefined) card.yaw = yaw;
+        // where the scene put them is home, the party's place in the wings included: the GM's Places button, and a moment
+        // that sends everyone back, return them there (a room with nobody else in it is staged by moving the party about)
+        card.home = [at[0], at[1]];
+        if (yaw !== undefined) card.homeYaw = yaw;
+        if (before) {
+          // laid out afresh while already on the stage: it walks over to its new place (and stays down if it was down)
+          if (Number.isFinite(now)) card.move = { t0: Math.round(now * 1000) / 1000, gait: "walk" };
+          if (before.down === true) card.down = true;
+          if (Array.isArray(before.badges) && before.badges.length) card.badges = before.badges;
+        } else {
+          const enter = entranceOf(def.enter?.[key], now);
+          if (enter) card.enter = enter;
+        }
       }
+      // else: a party card with nowhere explicit to go and no `before` to keep — a brand-new card, which is always
+      // the case here (keepsPlace already took the only other branch whenever `before` existed for a PC).
     }
     // an emote someone chose at the table from the card's menu (or one they cleared) stays: the habit does not come back over it
     if (before?.emote?.chosen === true) card.emote = before.emote;

@@ -277,7 +277,9 @@ test("a stage laid out afresh walks the people already on it to their new places
   assert.deepEqual(fresh[0].move, { t0: 1790995000, gait: "walk" }, "it walks over rather than jumping");
   assert.equal(fresh[0].down, true, "the fallen stay down");
   assert.equal(fresh[0].enter, undefined, "nobody already there walks on again");
-  assert.deepEqual(fresh[1].at, partySlot(def, 0));
+  // a relayout is the scene's OWN authored places changing — it was never true of the party, so a card they have
+  // already put somewhere (the rack included) keeps it, relayout or not
+  assert.deepEqual(fresh[1].at, [0.5, 0.95], "a relayout never touches where the party already is");
   assert.notEqual(layoutOf(def), layoutOf({ ...def, places: { tama: [0.41, 0.8] } }), "a moved place is a new layout");
   assert.equal(layoutOf(def), layoutOf(JSON.parse(JSON.stringify(def))), "and the same entry is the same layout");
 });
@@ -365,12 +367,15 @@ test("a new person on the stage takes their routine, their home and their entran
   assert.deepEqual(tama.enter, { from: "right", t0: 1790995000.5, gait: "walk" });
   assert.equal(pc.life, undefined);
   assert.equal(pc.enter, undefined);
-  // 2026-10-03: the party's place in the wings is its home, so a scene can be put back as it was, the party included
-  assert.deepEqual(pc.home, pc.at);
-  assert.equal(pc.homeYaw, pc.yaw);
+  // a scene never places the party (stage.md §4.2): a brand-new party card has no scene-side home at all — it is
+  // still in Stagecraft's own rack, which is not a point this file has anything to say about
+  assert.equal(pc.at, undefined);
+  assert.equal(pc.home, undefined);
   const keyOf = (id) => id.replace(/^summon-/, "");
   const back = { home: true };
-  const away = [{ ...tama, at: [0.7, 0.9] }, { ...pc, at: [0.5, 0.8] }];
+  // once a player has actually brought their card onto the stage (KEPT carries `home` forward from then on,
+  // exactly like Tama's), "send everyone home" has somewhere real to send them — simulated here directly
+  const away = [{ ...tama, at: [0.7, 0.9] }, { ...pc, at: [0.5, 0.8], home: [0.3, 0.9] }];
   assert.deepEqual(momentMoves(back, away, keyOf).map((m) => m.id), ["summon-tama"], "a moment sends the scene's own people home");
   assert.deepEqual(momentMoves({ ...back, party: true }, away, keyOf).map((m) => m.id), ["summon-tama", "summon-pc-a"], "and the party too when it says so");
   // mirrored again, everything Stagecraft wrote is kept, and the entrance is not played twice
@@ -596,14 +601,29 @@ test("the bridge mirrors only the scenes the adventure built: a Stagecraft scene
   }
 });
 
-test("members of the party are cards held by their players, in the front row", () => {
+test("members of the party are cards held by their players, and a scene never places them (stage.md §4.2)", () => {
   const cards = mirrorCards({
     published: [member("summon-pc-a", { kind: "pc", actorId: "A1" }), member("summon-pc-b", { kind: "pc", actorId: "B1" })],
     def, ownersOf: (id) => (id === "A1" ? ["userA"] : ["userB"])
   });
   assert.deepEqual(cards.map((c) => c.owners), [["userA"], ["userB"]]);
-  assert.ok(cards.every((c) => c.pc && c.at[1] === 0.95));
-  assert.notDeepEqual(cards[0].at, cards[1].at);
+  // a scene does not place the party (Ingram, 2026-10-01): a brand-new party card gets no `at` at all, so
+  // Stagecraft's own stage engine starts it in the rack instead (core/rack.mjs)
+  assert.ok(cards.every((c) => c.pc && c.at === undefined && c.home === undefined));
+});
+
+test("an NPC with no place still goes to the next free slot as before — only the party stopped being auto-placed", () => {
+  const cards = mirrorCards({ published: [member("summon-x"), member("summon-y")], def });
+  assert.deepEqual(cards[0].at, [0.2, 0.9]);
+  assert.deepEqual(cards[1].at, [0.4, 0.9]);
+});
+
+test("once a player has actually brought their card onto the stage, a relayout never moves it back to nothing", () => {
+  const before = [{ id: "summon-pc-a", name: "A", pc: true, at: [0.33, 0.5], home: [0.33, 0.5], mark: "bar-1" }];
+  const published = [member("summon-pc-a", { kind: "pc", actorId: "A1" })];
+  const fresh = mirrorCards({ published, existing: before, def, now: 1790995000, relayout: true });
+  assert.deepEqual(fresh[0].at, [0.33, 0.5]);
+  assert.equal(fresh[0].mark, "bar-1");
 });
 
 test("where a card was put down is kept when the cast is mirrored again, and a new arrival does not disturb it", () => {

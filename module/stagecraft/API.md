@@ -3,7 +3,7 @@
 Everything here is reached through `game.modules.get("stagecraft").api`, or is a hook. Anything else may change
 without notice. `api.schema.json` lists exactly this, and a test fails if the code and that file disagree.
 
-**Version 0.16.0.** Early: the interface will grow, and while the major version is 0 it may also change. 0.2.0 added
+**Version 0.17.0.** Early: the interface will grow, and while the major version is 0 it may also change. 0.17.0 gave the party's own cards a rack (stage.md §4.2): two small holding areas either side of the deck where a party card rests at half size until its player picks it up — built entirely on the existing engine (a real card, a real grab, a real drop), so no new call was needed; the only visible change to the interface is that `stagecraft.drop`'s own event may now carry `rack` (a slot id, or null). 0.2.0 added
 `api.blocking` and the `stagecraft.walk` and `stagecraft.arrive` hooks; 0.3.0 added the `stagecraft.visit` hook, and a
 published card whose `home` changes now goes about its routine round the new one; 0.4.0 added `api.blocking.setCover`;
 0.5.0 paints chalk instead of drawing lines: the `stagecraft.chalk` hook now says which tool and colour and where, and
@@ -71,7 +71,7 @@ Raised with `Hooks.callAll`. The first argument is the event; the second is the 
 | `stagecraft.ready` | The module is up; the argument is the api |
 | `stagecraft.stageReady` | A stage scene has been taken over and is drawing; the argument is the host |
 | `stagecraft.grab` | A hand took hold of a card: `{ card, by, t }` |
-| `stagecraft.drop` | A card was let go: `{ card, by, mark, X, Z, t }` |
+| `stagecraft.drop` | A card was let go: `{ card, by, mark, rack, X, Z, t }`. `rack` is a slot id when a party card was dropped back into its rack (below), or `null` |
 | `stagecraft.bonk` | A card in a hand met another: `{ a, b, x, speed, Z, t }` |
 | `stagecraft.mark` | A card settled on a mark: `{ card, mark, t }` |
 | `stagecraft.zone` | A card entered or left a zone: `{ card, zone, entered, t }` |
@@ -160,6 +160,19 @@ stage brings them on where they are dropped. Each raises `stagecraft.bring`; the
 their card on the stage, and they leave the wings because the provider stops naming them. The tray's **Show on stage** key
 hides the faded cards (remembered on that machine); they also step aside while chalk is in hand, a formation waits for the floor or
 the stage is being edited.
+
+## The party's rack
+
+Every party card (`pc: true`) that nobody has placed yet starts in the rack (stage.md §4.2): six fixed points of the
+reference page, three either side of the deck, at half the card's own scale with its handle already out. Nothing
+authors this and nothing need call for it — a scene never places the party, so a brand-new party card simply has no
+`at` at all and the stage puts it in the first free slot in seat order, left rack first. It is a real card the whole
+time: the same `stagecraft.grab` picks it up (growing to full size, coming off the bump exemption), the same
+`stagecraft.drop` lets it go, and letting go near a free slot puts it away again (shrinking back down, handle still
+out) — `rack` on that event names which one. A racked card takes no part in bumps, magnets, Tidy or a formation's
+own sweep; the GM can still send it somewhere directly (`api.blocking.move`), which brings it out of the rack the
+same way picking it up does. Nothing here is drawn differently: a racked card is simply a card standing at a fixed
+point, same as any other, so every skin, every backend and every existing hit-test already knows how to show it.
 
 ## The box of chalk
 
