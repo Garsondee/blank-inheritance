@@ -11,6 +11,7 @@ import {
   compatibilityScore,
   groupStems,
   keyDistanceSemitones,
+  keyRoot,
   parseStemFile,
   parseStemHead,
   referenceStemFor
@@ -206,6 +207,15 @@ test("referenceStemFor falls back to a songstarter's chorus, then any songstarte
   const loudness = { "DBK_VHSVIII_82_electric_guitar_low_still_of_the_night_A#min.wav": -20, "DBK_VHSVIII_82_electric_guitar_melody_double_still_of_the_night_A#min.wav": -8, "DBK_VHSVIII_82_synth_bass_shallow_still_of_the_night_A#min.wav": -22 };
   const ref = referenceStemFor(noSongstarter, (s) => loudness[s.fileName]);
   assert.equal(ref.fileName, "DBK_VHSVIII_82_electric_guitar_melody_double_still_of_the_night_A#min.wav");
+});
+
+test("keyRoot reads sharps, flats and major/minor to the same pitch class, and is null without a key", () => {
+  assert.equal(keyRoot("Em"), 4);
+  assert.equal(keyRoot("C#m"), 1);
+  assert.equal(keyRoot("Dbm"), 1, "C# and Db are the same key");
+  assert.equal(keyRoot("Gmaj"), 7);
+  assert.equal(keyRoot(null), null);
+  assert.equal(keyRoot(""), null);
 });
 
 test("keyDistanceSemitones reads sharps, flats and major/minor the same way", () => {

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/audio-music-conform-proposed.schema.json",
+  "generated": "2026-10-24T16:38:30.522Z",
+  "note": "A PROPOSAL, not a decision. Which of these pairs actually matter to the story goes in data/audio/music/conform-pairs.json, once Ingram has heard them meet in the Music Lab.",
+  "pairs": [
+    {
+      "a": "dbk-vhsviii-127-downhill",
+      "b": "dbm-tc2-124-loop-a-heroes-tale",
+      "tempoRatio": 0.0236,
+      "semitones": 0
+    },
+    {
+      "a": "dbk-tciii-80-tai-chi",
+      "b": "dbm-tc-82-red-gates",
+      "tempoRatio": 0.0244,
+      "semitones": 0
+    },
+    {
+      "a": "dbk-li-85-narcotraffico",
+      "b": "dbk-triv-85-strong-feelings",
+      "tempoRatio": 0,
+      "semitones": 2
+    },
+    {
+      "a": "dbk-tciii-80-tai-chi",
+      "b": "dbm-tc-78-heroes",
+      "tempoRatio": 0.025,
+      "semitones": 1
+    },
+    {
+      "a": "dbk-tciii-120-ki",
+      "b": "dbm-tc2-124-loop-a-heroes-tale",
+      "tempoRatio": 0.0323,
+      "semitones": 1
+    },
+    {
+      "a": "dbk-tciii-118-grand-master",
+      "b": "dbk-tciii-120-ki",
+      "tempoRatio": 0.0167,
+      "semitones": 2
+    },
+    {
+      "a": "dbk-li-109-la-tentazione",
+      "b": "dbm-tc-106-samurai",
+      "tempoRatio": 0.0275,
+      "semitones": 2
+    },
+    {
+      "a": "dbk-li-85-narcotraffico",
+      "b": "dbm-tc-82-red-gates",
+      "tempoRatio": 0.0353,
+      "semitones": 2
+    },
+    {
+      "a": "dbk-triv-85-strong-feelings",
+      "b": "dbk-vhsviii-82-still-of-the-night",
+      "tempoRatio": 0.0353,
+      "semitones": 2
+    }
+  ]
+}

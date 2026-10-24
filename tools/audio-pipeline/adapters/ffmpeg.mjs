@@ -16,6 +16,7 @@ import { promisify } from "node:util";
 
 import { createEbur128Accumulator, createSilenceAccumulator, parseFfmpegVersion, parseProbe } from "../core/ffmpeg-parse.mjs";
 import { analysisArgsFor, ffmpegArgsFor } from "../core/encode-plan.mjs";
+import { conformArgsFor } from "../core/conform-plan.mjs";
 
 const execFileAsync = promisify(execFile);
 const EXE = process.platform === "win32" ? ".exe" : "";
@@ -58,6 +59,19 @@ async function withVersion(tools) {
     throw new Error(`${tools.ffmpeg} (${version}) has no libopus encoder — it is a stripped build (Playwright ships one like this). Use a full build.`);
   }
   return { ...tools, version };
+}
+
+/**
+ * Confirms this ffmpeg build has the rubberband filter (conform-music.mjs's only consumer) — unlike libopus, not
+ * every full build carries it, since linking it pulls in GPL code a distributor may choose to leave out. Checked
+ * on demand, not inside locateFfmpeg() itself, since analyse/encode/upload never need it and should not be made to
+ * fail on a build that is otherwise perfectly fine for them.
+ */
+export async function ensureRubberband(tools) {
+  const { stdout } = await execFileAsync(tools.ffmpeg, ["-hide_banner", "-filters"], { windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
+  if (!/\brubberband\b/.test(stdout)) {
+    throw new Error(`${tools.ffmpeg} has no rubberband filter (it needs --enable-librubberband). Conforming needs a build with it; see tools/audio-pipeline/README.md.`);
+  }
 }
 
 /** Run a process, feeding each stderr line to `onLine`. Resolves with the exit code and the last lines of stderr. */
@@ -125,6 +139,22 @@ export async function encodeFile(tools, plan, inputPath, outputPath) {
   if (code !== 0) {
     rmSync(partial, { force: true });
     throw new Error(`ffmpeg encode failed (exit ${code}) for ${plan.id}:\n${tail.join("\n")}`);
+  }
+  renameSync(partial, outputPath);
+}
+
+/**
+ * Conform one stem to another set's tempo and key (core/conform-plan.mjs's own plan). Same temp-file-then-rename
+ * safety as encodeFile: an interrupted run can never leave a truncated file that looks finished.
+ */
+export async function conformFile(tools, plan, inputPath, outputPath) {
+  mkdirSync(path.dirname(outputPath), { recursive: true });
+  const partial = `${outputPath}.part`;
+  const args = conformArgsFor(plan, inputPath, partial);
+  const { code, tail } = await runLines(tools.ffmpeg, args);
+  if (code !== 0) {
+    rmSync(partial, { force: true });
+    throw new Error(`ffmpeg conform failed (exit ${code}) for ${plan.id}:\n${tail.join("\n")}`);
   }
   renameSync(partial, outputPath);
 }

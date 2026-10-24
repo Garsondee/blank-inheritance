@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audio-music-conform-pairs.schema.json",
+  "title": "Conform Pairs",
+  "description": "AUTHORED by Ingram — tools/audio-pipeline/conform-music.mjs never writes this file, the same doctrine as data/audio/music/sets/. Which pairs of sets are worth retiming onto each other's tempo and key for 'two themes meet' (design/dynamic-music.md): a real creative call, not something the tempo/key matrix alone should decide, since conforming is real work for a real file. data/audio/music/conform-proposed.json (GENERATED) lists every pair close enough to be worth considering; this is which of them actually matter to the story. Singleton file: data/audio/music/conform-pairs.json. Both directions of a named pair are conformed — whichever set ends up already playing when the other's theme needs to visit.",
+  "type": "object",
+  "required": ["pairs"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["a", "b"],
+        "additionalProperties": false,
+        "properties": {
+          "a": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "A set's slug (data/audio/music/analysis.json's own sets[].slug)." },
+          "b": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "note": { "type": "string", "description": "Why these two: which scenes or characters this is for." }
+        }
+      }
+    }
+  }
+}

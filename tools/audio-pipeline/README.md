@@ -16,6 +16,27 @@ node tools/audio-pipeline/audio-pipeline.mjs status    # what the library curren
 Options: `--only <text>` (limit to matching paths/ids), `--jobs N` (parallel
 ffmpeg processes, default half your cores), `--dry-run` (upload only).
 
+## Dynamic music: a separate set of tools
+
+`audio/in-tray/music/modular_music/` is not ordinary library material — stems meant to be layered, never played
+alone — so it gets its own three tools instead of going through `audio-pipeline.mjs` (design/dynamic-music.md):
+
+```bash
+node tools/audio-pipeline/analyse-music.mjs    # measure every stem, group into sets, propose a step ladder each
+node tools/audio-pipeline/encode-music.mjs     # encode a set's stems (or one set by slug) to Ogg Opus
+node tools/audio-pipeline/conform-music.mjs    # retime one set's stems onto another's tempo/key, for "two themes meet"
+```
+
+The first two write `data/audio/music/{analysis,encoded}.json` and `proposed/<slug>.json`; Ingram's own moods,
+ladders and leitmotifs go in `data/audio/music/sets/<slug>.json`, which neither tool writes or reads.
+
+`conform-music.mjs` always rewrites `data/audio/music/conform-proposed.json` (every pair close enough in tempo
+and key to be worth it, nearest first), but only actually conforms a pair once it is named in
+`data/audio/music/conform-pairs.json` — a file this tool never writes either; conforming is real processing for a
+real file, worth doing only where the story actually wants two themes able to meet. Needs the same ffmpeg as
+everything else, plus the `rubberband` filter specifically (checked up front, with a clear error naming what is
+missing rather than a cryptic failure partway through a run).
+
 ## Two promises
 
 1. **Nothing in `audio/in-tray/` is ever modified, moved or deleted.** A
@@ -67,3 +88,7 @@ ran it would produce different bytes on different machines.
   (up to +1.9 dB), so encoding aims a dB under the true-peak ceiling.
 - **A surround downmix changes measured loudness**, because R128 weights the
   rear channels. The second pass exists for exactly this and corrects it.
+- **Not every full build has `rubberband`.** Unlike `libopus`, it is left out
+  of some distributable ffmpeg builds because linking it pulls in GPL code —
+  `conform-music.mjs` checks for the filter itself (`adapters/ffmpeg.mjs#ensureRubberband`),
+  separately from the general `libopus` check every other tool relies on.

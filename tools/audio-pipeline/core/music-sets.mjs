@@ -223,13 +223,18 @@ export function compatibilityScore(a, b, { maxTempoPct = 0.08, maxSemitones = 4 
 
 const NOTE_INDEX = Object.freeze({ c: 0, "c#": 1, db: 1, d: 2, "d#": 3, eb: 3, e: 4, f: 5, "f#": 6, gb: 6, g: 7, "g#": 8, ab: 8, a: 9, "a#": 10, bb: 10, b: 11 });
 
+/** A key's root as a pitch class 0 (C) to 11 (B); enharmonic spellings agree, mode (min/maj) is ignored. `null` if `key` is missing or not one of the parsed forms. */
+export function keyRoot(key) {
+  if (!key) return null;
+  const idx = NOTE_INDEX[String(key).toLowerCase().replace(/m(in|aj)?$/, "")];
+  return Number.isFinite(idx) ? idx : null;
+}
+
 /** Semitone distance between two keys' roots, shortest way round the chromatic circle; mode (min/maj) is ignored. `null` if either key is missing. */
 export function keyDistanceSemitones(a, b) {
-  if (!a || !b) return null;
-  const rootOf = (k) => NOTE_INDEX[String(k).toLowerCase().replace(/m(in|aj)?$/, "")];
-  const ra = rootOf(a);
-  const rb = rootOf(b);
-  if (!Number.isFinite(ra) || !Number.isFinite(rb)) return null;
+  const ra = keyRoot(a);
+  const rb = keyRoot(b);
+  if (ra === null || rb === null) return null;
   const d = Math.abs(ra - rb) % 12;
   return Math.min(d, 12 - d);
 }
