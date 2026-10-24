@@ -26,6 +26,11 @@
  *              stem. Not tied to a score's own life the way voices/memory are: it survives a mood/step change but
  *              resets to null the moment the score itself changes (there is no guarantee the new score's own
  *              `memory` map still has an entry for the same card).
+ *   meeting    { score, mood, step } | null — "two themes meet" (design/dynamic-music.md): a SECOND set, layered
+ *              over this one, its own stems retimed onto this score's grid by conform-music.mjs (the `meet` cue
+ *              step's own write, meetingState() below). Only means anything alongside the SAME score it was set
+ *              for — a conformed pair is conformed FOR a particular host, so this resets to null the moment the
+ *              host score itself changes, the same as `remembering`.
  */
 
 import { nextChangeBoundary } from "./music-transport.mjs";
@@ -36,7 +41,7 @@ const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArr
 export const MOOD_PHRASE_BARS = 4;
 
 export function emptyMusicState() {
-  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {}, remembering: null };
+  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {}, remembering: null, meeting: null };
 }
 
 /**
@@ -66,7 +71,8 @@ export function requestChange(state, request, now, { phraseBars = MOOD_PHRASE_BA
       rev,
       voices: request.score && isPlainObject(request.voices) ? request.voices : {},
       memory: request.score && isPlainObject(request.memory) ? request.memory : {},
-      remembering: null   // the new score's own memory map may not even have an entry for whoever this was
+      remembering: null,  // the new score's own memory map may not even have an entry for whoever this was
+      meeting: null        // any conformed pair was conformed for the OLD host; it means nothing against a new one
     };
   }
 
@@ -87,6 +93,15 @@ export function requestChange(state, request, now, { phraseBars = MOOD_PHRASE_BA
 export function rememberingCard(state, owner) {
   const s = state && typeof state === "object" ? state : emptyMusicState();
   return { ...s, rev: (Number(s.rev) || 0) + 1, remembering: typeof owner === "string" && owner ? owner : null };
+}
+
+/**
+ * The `meet`/`meet-stop` cue steps' own write: layer this other set over the current score from now on (or clear
+ * it, meet-stop). Unlike the main score's own mood/step, no quantised transition — a second, occasional layer
+ * does not carry the same cost a misstep in the constantly-running main score would, so changing it is immediate.
+ */
+export function meetingState(score, mood = "default", step = "hush") {
+  return typeof score === "string" && score ? { score, mood, step } : null;
 }
 
 /** Is `state` actually a score with something to schedule (an epoch and a tempo to count bars from)? */

@@ -39,6 +39,22 @@ const PROPOSED = {
   moods: { default: { hush: ["bass.wav"], hint: [], undercurrent: [], tension: [], drive: ["melody.wav"], full: [] } }
 };
 
+const VISITOR_SLUG = "test-visitor";
+const VISITOR_PROPOSED = {
+  moods: { default: { hush: [], hint: [], undercurrent: [], tension: [], drive: ["visitor-lead.wav"], full: ["visitor-lead.wav", "visitor-pad.wav"] } }
+};
+const CONFORMED = {
+  pairs: {
+    [`${VISITOR_SLUG}>>:${SLUG}`]: {
+      fromSlug: VISITOR_SLUG, toSlug: SLUG, fromBpm: 100, toBpm: 120, tempoRatio: 1.2, semitones: 0,
+      stems: {
+        "visitor-lead.wav": { id: `${VISITOR_SLUG}-as-${SLUG}/visitor-lead`, path: `music/${VISITOR_SLUG}-as-${SLUG}/visitor-lead.ogg`, bars: 8 },
+        "visitor-pad.wav": { id: `${VISITOR_SLUG}-as-${SLUG}/visitor-pad`, path: `music/${VISITOR_SLUG}-as-${SLUG}/visitor-pad.ogg`, bars: 4 }
+      }
+    }
+  }
+};
+
 async function freshEngine() {
   return import(`../module/blank-inheritance/scripts/foundry/music-engine.mjs?t=${Math.random()}`);
 }
@@ -305,6 +321,102 @@ test("memory does nothing for a card the score's own memory map says nothing abo
     await new Promise((r) => setTimeout(r, 10)); // let ensureScore's own fetch settle before tearing the mock down
     engine.uninstallMusicEngine();
   } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("meetings: a conformed visitor layers in by its OWN mood/step ladder, carries no extra gain, and never disturbs the host's own stems", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED,
+      "data/campaign/audio/music/proposed/test-visitor.json": VISITOR_PROPOSED,
+      "data/campaign/audio/music/conformed.json": CONFORMED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  let engine = null;
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "hush" });
+
+    engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    let diag = engine.engineDiagnostics();
+    assert.equal(diag.meetingPairKey, null, "nobody has met yet");
+
+    await director.setMeeting(VISITOR_SLUG, { mood: "default", step: "drive" });
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    diag = engine.engineDiagnostics();
+    assert.equal(diag.meetingPairKey, `${VISITOR_SLUG}>>:${SLUG}`);
+    assert.equal(diag.meetingGains["visitor-lead.wav"], 1, "drive calls for the visitor's own lead, at the conformed file's own baked-in level — no extra gain");
+    assert.equal(diag.meetingGains["visitor-pad.wav"], 0, "drive's own ladder has no entry for the pad");
+    assert.ok(diag.gains["bass.wav"] > 0, "the host's own hush-step bass is untouched by the visitor layering in");
+    assert.equal(diag.gains["melody.wav"], 0, "the host is still at hush: its own drive-only stem stays silent regardless of the VISITOR's own step");
+
+    await director.setMeeting(null);
+    engine.forceTick();
+    assert.equal(engine.engineDiagnostics().meetingPairKey, null);
+  } finally {
+    if (engine) { await new Promise((r) => setTimeout(r, 10)); engine.uninstallMusicEngine(); }
+    restoreFetch();
+    mock.restore();
+  }
+});
+
+test("meetings: switching the host score silences the meeting layer too — a conformed pair means nothing against a new host", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED,
+      "data/campaign/audio/music/proposed/test-visitor.json": VISITOR_PROPOSED,
+      "data/campaign/audio/music/conformed.json": CONFORMED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  let engine = null;
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    await director.playScore(SLUG, 120, { mood: "default", step: "drive" });
+
+    engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    await director.setMeeting(VISITOR_SLUG, { mood: "default", step: "drive" });
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+    assert.equal(engine.engineDiagnostics().meetingPairKey, `${VISITOR_SLUG}>>:${SLUG}`);
+
+    // core/music-director.mjs resets musicState.meeting to null the moment the score itself changes — a DIFFERENT
+    // slug is what makes it a score change at all (requestChange: "score" in request && request.score !== s.score);
+    // the new host need not be fully loadable for this — only the state transition is under test here.
+    await director.playScore("other-host", 90, { mood: "default", step: "hush" });
+    engine.forceTick();
+    assert.equal(engine.engineDiagnostics().meetingPairKey, null, "the layer is gone the instant its host is no longer the one it was conformed for");
+  } finally {
+    if (engine) { await new Promise((r) => setTimeout(r, 10)); engine.uninstallMusicEngine(); }
     restoreFetch();
     mock.restore();
   }

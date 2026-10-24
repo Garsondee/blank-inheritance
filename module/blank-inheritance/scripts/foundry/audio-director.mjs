@@ -401,6 +401,14 @@ async function runStep(step, context) {
         const { setRemembering } = await import("./music-director.mjs");
         return await setRemembering(null);
       }
+      case "meet": {
+        const { meet } = await import("./music-meetings.mjs");
+        return await meet(step.score, { mood: step.mood ?? "default", step: step.step ?? "hush" });
+      }
+      case "meet-stop": {
+        const { stopMeeting } = await import("./music-meetings.mjs");
+        return await stopMeeting();
+      }
       case "light": {
         const { playStagecraftLook } = await import("./stagecraft-bridge.mjs");
         return await playStagecraftLook(canvas?.scene, step.look, { fade: step.fade ?? 0 });

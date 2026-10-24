@@ -16,7 +16,13 @@ import { installAudioMock } from "./support/mock-audio-foundry.mjs";
 import { refreshAudio } from "../module/blank-inheritance/scripts/foundry/audio-store.mjs";
 
 const SLUG = "the-dragon";
-const ANALYSIS = { sets: [{ slug: SLUG, bpm: 87, gain: { gainDb: 0, silent: true, limitDb: null }, stems: [] }] };
+const VISITOR_SLUG = "ki";
+const ANALYSIS = {
+  sets: [
+    { slug: SLUG, bpm: 87, gain: { gainDb: 0, silent: true, limitDb: null }, stems: [] },
+    { slug: VISITOR_SLUG, bpm: 120, gain: { gainDb: 0, silent: true, limitDb: null }, stems: [] }
+  ]
+};
 
 const AUDIO_DIR = "data/campaign/audio";
 
@@ -153,6 +159,75 @@ test("the score, score-stop, mood, intensity, voice and voice-stop cue steps eac
     assert.equal(musicDirector.currentMusicState().remembering, null);
 
     await director.runCue({ id: "stop-the-dragon", type: "audio-cue", steps: [{ do: "score-stop" }] });
+    assert.equal(musicDirector.currentMusicState().score, null);
+  } finally {
+    mock.restore();
+  }
+});
+
+test("meet layers the visitor when a conformed copy exists: musicState.meeting is set, the host score is untouched", async () => {
+  const mock = installAudioMock({
+    moduleFiles: moduleFiles({
+      "data/campaign/audio/music/conformed.json": { pairs: { [`${VISITOR_SLUG}>>:${SLUG}`]: { fromSlug: VISITOR_SLUG, toSlug: SLUG, stems: {} } } }
+    })
+  });
+  try {
+    await refreshAudio();
+    const { director, musicDirector, engine } = await freshModules();
+    engine.registerAudioSettings();
+    musicDirector.registerMusicDirectorSettings();
+
+    await director.runCue({ id: "start", type: "audio-cue", steps: [{ do: "score", score: SLUG, step: "drive" }] });
+    await director.runCue({ id: "ki-meets", type: "audio-cue", steps: [{ do: "meet", score: VISITOR_SLUG, mood: "menace" }] });
+    const state = musicDirector.currentMusicState();
+    assert.deepEqual(state.meeting, { score: VISITOR_SLUG, mood: "menace", step: "hush" });
+    assert.equal(state.score, SLUG, "the host keeps playing; only a second layer joined it");
+
+    await director.runCue({ id: "ki-leaves", type: "audio-cue", steps: [{ do: "meet-stop" }] });
+    assert.equal(musicDirector.currentMusicState().meeting, null);
+  } finally {
+    mock.restore();
+  }
+});
+
+test("meet hands off at the host's own next phrase when no conformed copy exists, rather than layering or cutting instantly", async () => {
+  const mock = installAudioMock({ moduleFiles: moduleFiles() }); // no conformed.json at all
+  const realSetTimeout = globalThis.setTimeout;
+  let captured = null;
+  try {
+    await refreshAudio();
+    const { director, musicDirector, engine } = await freshModules();
+    engine.registerAudioSettings();
+    musicDirector.registerMusicDirectorSettings();
+
+    await director.runCue({ id: "start", type: "audio-cue", steps: [{ do: "score", score: SLUG, step: "drive" }] });
+
+    globalThis.setTimeout = (fn, ms) => { captured = { fn, ms }; return 1; };
+    await director.runCue({ id: "ki-hands-off", type: "audio-cue", steps: [{ do: "meet", score: VISITOR_SLUG }] });
+    assert.ok(captured, "the real swap waits for the host's own next phrase rather than cutting it off instantly");
+    assert.ok(captured.ms > 0, "not immediate — it is timed to a boundary ahead of now");
+    assert.equal(musicDirector.currentMusicState().score, SLUG, "nothing has actually changed yet: only the wait is scheduled");
+    assert.equal(musicDirector.currentMusicState().meeting, null, "a far pair hands off rather than layering: no meeting is ever set");
+
+    captured.fn(); // the boundary arrives
+    await new Promise((r) => setImmediate(r));
+    const after = musicDirector.currentMusicState();
+    assert.equal(after.score, VISITOR_SLUG, "now it has actually swapped");
+    assert.equal(after.bpm, 120);
+  } finally {
+    globalThis.setTimeout = realSetTimeout;
+    mock.restore();
+  }
+});
+
+test("meet does nothing when nothing is playing yet — it is for a SECOND theme, not the first", async () => {
+  const mock = installAudioMock({ moduleFiles: moduleFiles() });
+  try {
+    await refreshAudio();
+    const { director, musicDirector, engine } = await freshModules();
+    engine.registerAudioSettings();
+    musicDirector.registerMusicDirectorSettings();
+    await assert.doesNotReject(() => director.runCue({ id: "meet-cold", type: "audio-cue", steps: [{ do: "meet", score: VISITOR_SLUG }] }));
     assert.equal(musicDirector.currentMusicState().score, null);
   } finally {
     mock.restore();

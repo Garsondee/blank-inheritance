@@ -74,6 +74,11 @@ export const CUE_STEPS = Object.freeze({
   // schedules it from the same state, so it too is decided once, never presented per client.
   voice: { presentational: false },
   "voice-stop": { presentational: false },
+  // "Two themes meet" (design/dynamic-music.md): layer another set over whatever is already playing (a conformed
+  // pair exists) or hand off to it at the next phrase (one does not) — music-meetings.mjs#meet decides which; the
+  // cue step only ever names which set wants to meet the current one.
+  meet: { presentational: false },
+  "meet-stop": { presentational: false },
   // A look (the lighting desk's own design) is likewise one write every
   // screen eases toward on the shared clock, not a per-client flash.
   light: { presentational: false }
@@ -410,6 +415,13 @@ function validateStep(step, where, index, soundscapeIds, problems, depth) {
       if (typeof step.owner !== "string" || !step.owner.trim()) problems.push(`${w}: needs an owner (a card key)`);
       break;
     case "voice-stop":
+      break;
+    case "meet":
+      if (!isId(step.score)) problems.push(`${w}: score must be a valid set id`);
+      if (step.mood !== undefined && (typeof step.mood !== "string" || !step.mood.trim())) problems.push(`${w}: mood must be a non-empty string`);
+      if (step.step !== undefined && !MUSIC_STEPS.includes(step.step)) problems.push(`${w}: step must be one of ${MUSIC_STEPS.join(", ")}`);
+      break;
+    case "meet-stop":
       break;
     case "light":
       // Seconds, not the other steps' milliseconds: this fade is the lighting desk's own playLook() argument,

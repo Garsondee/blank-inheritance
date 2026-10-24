@@ -2,11 +2,11 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activeMoodStep, emptyMusicState, isPlayable, rememberingCard, requestChange } from "../module/blank-inheritance/scripts/core/music-director.mjs";
+import { activeMoodStep, emptyMusicState, isPlayable, meetingState, rememberingCard, requestChange } from "../module/blank-inheritance/scripts/core/music-director.mjs";
 import { nextChangeBoundary } from "../module/blank-inheritance/scripts/core/music-transport.mjs";
 
 test("emptyMusicState plays nothing", () => {
-  assert.deepEqual(emptyMusicState(), { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {}, remembering: null });
+  assert.deepEqual(emptyMusicState(), { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {}, remembering: null, meeting: null });
   assert.equal(isPlayable(emptyMusicState()), false);
   assert.equal(isPlayable(null), false);
 });
@@ -150,4 +150,20 @@ test("a mood/step-only change carries `remembering` over untouched; a score chan
   assert.equal(afterStep.remembering, "the-watcher");
   const afterScore = requestChange(remembered, { score: "the-dragon", bpm: 87 }, 1);
   assert.equal(afterScore.remembering, null);
+});
+
+test("meetingState sets or clears a layered second score, and is null for a non-string or empty one", () => {
+  assert.deepEqual(meetingState("dbk-tciii-120-ki"), { score: "dbk-tciii-120-ki", mood: "default", step: "hush" });
+  assert.deepEqual(meetingState("dbk-tciii-120-ki", "menace", "drive"), { score: "dbk-tciii-120-ki", mood: "menace", step: "drive" });
+  assert.equal(meetingState(null), null);
+  assert.equal(meetingState(""), null);
+  assert.equal(meetingState(42), null);
+});
+
+test("a mood/step-only change carries `meeting` over untouched; a score change resets it (a conformed pair means nothing against a new host)", () => {
+  const playing = { score: "dbk-tciii-118-grand-master", epoch: 0, bpm: 118, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: 0, rev: 1, meeting: meetingState("dbk-tciii-120-ki") };
+  const afterStep = requestChange(playing, { step: "full" }, 1);
+  assert.deepEqual(afterStep.meeting, meetingState("dbk-tciii-120-ki"));
+  const afterScore = requestChange(playing, { score: "the-dragon", bpm: 87 }, 1);
+  assert.equal(afterScore.meeting, null);
 });

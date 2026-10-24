@@ -5,7 +5,7 @@
  * (foundry/check-console.mjs §"WHERE THINGS LIVE": "a relaxed game with friends", not an "active GM" lock.
  */
 
-import { emptyMusicState, rememberingCard, requestChange } from "../core/music-director.mjs";
+import { emptyMusicState, meetingState, rememberingCard, requestChange } from "../core/music-director.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SETTING = "musicState";
@@ -75,6 +75,18 @@ export async function setMoodStep({ mood, step } = {}) {
 export async function setRemembering(owner) {
   if (!game.user?.isGM) return null;
   const next = rememberingCard(currentMusicState(), owner);
+  await game.settings.set(MODULE_ID, SETTING, next);
+  return next;
+}
+
+/**
+ * GM only. "Two themes meet" (design/dynamic-music.md), the layering half of it: layer `score` over whatever is
+ * already playing, or null (meet-stop) to stop. music-meetings.mjs#meet is what decides whether this is the right
+ * call to make at all (a conformed pair must actually exist) — this file only ever writes what it is told.
+ */
+export async function setMeeting(score, { mood, step } = {}) {
+  if (!game.user?.isGM) return null;
+  const next = { ...currentMusicState(), rev: (Number(currentMusicState().rev) || 0) + 1, meeting: meetingState(score, mood, step) };
   await game.settings.set(MODULE_ID, SETTING, next);
   return next;
 }
