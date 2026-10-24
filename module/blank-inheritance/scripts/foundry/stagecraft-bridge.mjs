@@ -37,7 +37,7 @@ import { brass } from "./stagecraft-brass-skin.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
-import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene } from "../core/stagecraft-bridge.mjs";
+import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf } from "../core/stagecraft-bridge.mjs";
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
 Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
@@ -337,6 +337,26 @@ export async function playStagecraftLook(scene, lookId, opts = {}) {
   return api.lights.play(scene, lookId, opts);
 }
 
+/**
+ * Every client, GM and players alike (unlike startStagecraftBridge above — readAuthoredCast is GM-only, so
+ * mirrorScene is the one place the real presence list gets worked out; this is every OTHER client just reading
+ * what it wrote). Keeps the dynamic-music engine's own idea of who is on the stage current: once on load, and
+ * again whenever the flag changes. Safe to call whether or not Stagecraft, or the engine, is actually in use.
+ */
+export function startMusicPresenceSync() {
+  const apply = async (scene) => {
+    if (!scene) return;
+    const present = scene.flags?.[MODULE_ID]?.musicPresence ?? [];
+    const { setPresence } = await import("./music-engine.mjs");
+    setPresence({ present: new Set(present) });
+  };
+  Hooks.on("updateScene", (scene, changes) => {
+    if (changes?.flags?.[MODULE_ID]?.musicPresence !== undefined) apply(scene);
+  });
+  Hooks.on("canvasReady", (c) => apply(c?.scene ?? canvas?.scene));
+  apply(canvas?.scene);
+}
+
 /** Only one GM screen does the writing, so two connected GMs never both do it. */
 const actingGM = () => game.user.isGM && (game.users.activeGM ? game.users.activeGM.id === game.user.id : true);
 
@@ -403,7 +423,12 @@ export async function mirrorScene(scene) {
   const cards = mirrorCards({ published, authored, existing, def: entry, ownersOf, npcOwners: game.users.filter((u) => u.isGM).map((u) => u.id), now: sharedNow() + 0.4, relayout });
   if (sameCards(cards, existing) && !relayout) return false;
   const update = { [`flags.${MODULE_ID}.stageLayout`]: layout };
-  if (!sameCards(cards, existing)) update[`flags.${NS}.published`] = { cards, rev: (scene.flags?.[NS]?.published?.rev ?? 0) + 1 };
+  if (!sameCards(cards, existing)) {
+    update[`flags.${NS}.published`] = { cards, rev: (scene.flags?.[NS]?.published?.rev ?? 0) + 1 };
+    // Leitmotifs (design/dynamic-music.md): every client reads this, not just the GM — readAuthoredCast is GM-only,
+    // so this is the one place the real person keys are resolved and handed to everyone else.
+    update[`flags.${MODULE_ID}.musicPresence`] = presentKeysOf(cards, authored);
+  }
   await scene.update(update);
   return true;
 }

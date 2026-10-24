@@ -260,6 +260,17 @@ export function mirrorCards({ published = [], authored = [], existing = [], def 
 }
 
 /**
+ * The person keys actually on the stage right now, from mirrorCards()'s own output — for the dynamic-music engine's
+ * leitmotifs (design/dynamic-music.md): a stem silences itself when its owning card is not among these. Skips the
+ * party's own cards (`card.pc`): a voice is authored against an NPC or faction's own key (the same one `places`/
+ * `titles`/`demeanours` already use), never a player character's.
+ */
+export function presentKeysOf(cards, authored = []) {
+  const real = new Map(authored.map((m) => [m.portraitId, m]));
+  return (cards ?? []).filter((c) => c?.id && !c.pc).map((c) => rawKeyOf({ portraitId: c.id }, real.get(c.id)));
+}
+
+/**
  * An authored moment of a scene (stage entry `moments`) as moves for Stagecraft: who goes where. `moment.places` maps a
  * person's key to { at: [fx, fy] | mark, yaw?, lean?, pitch?, gait?, still?, packed? }; `keyOf(cardId)` gives the key of a
  * card on the stage. Anyone the moment names who is not on the stage is left out (they have not been revealed).

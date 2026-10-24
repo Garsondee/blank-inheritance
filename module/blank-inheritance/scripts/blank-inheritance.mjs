@@ -107,7 +107,7 @@ import { registerNotebook, startNotebook } from "./foundry/notebook.mjs";
 import { registerObjectives, remountObjectives, startObjectives } from "./foundry/objectives.mjs";
 import { createLocationEditorMacroIfMissing, openLocationEditor, registerLocationEditorHooks } from "./foundry/location-editor.mjs";
 import { registerLocationDrawKeybindings, registerLocationDrawLayer } from "./foundry/location-draw-layer.mjs";
-import { reloadStages, startStagecraftBridge } from "./foundry/stagecraft-bridge.mjs";
+import { reloadStages, startMusicPresenceSync, startStagecraftBridge } from "./foundry/stagecraft-bridge.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -677,6 +677,13 @@ Hooks.once("ready", async () => {
   // Not awaited -- the page must not wait on a rebuild to finish loading.
   // The puppet-show stage (foundry/stagecraft-bridge.mjs): switched on, given its scenes and its cast, by itself.
   startStagecraftBridge().catch((err) => console.error("Blank Inheritance | Could not start the Stagecraft bridge:", err));
+  // Leitmotifs (design/dynamic-music.md): every client, GM or player, keeps the dynamic-music engine's idea of who
+  // is on the stage current — unlike the bridge above, this is not GM-gated.
+  try {
+    startMusicPresenceSync();
+  } catch (err) {
+    console.error("Blank Inheritance | Could not start the music presence sync:", err);
+  }
   // a deploy also changes the stages file: the bridge reads it afresh, so the open stage is drawn and laid out anew
   startWorldSync({
     beforeApply: async () => {

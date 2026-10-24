@@ -267,7 +267,7 @@ export async function applySoundscape(soundscapeId, { fadeMs = null } = {}) {
       // The channel is the dynamic-music engine's now, not Foundry's own Playlist system (design/dynamic-music.md:
       // "playlist music stops and the ambience carries on").
       await stopMusic({ fadeMs: fade });
-      await playDynamicScore(plan.music.score, plan.music.mood, plan.music.step);
+      await playDynamicScore(plan.music.score, plan.music.mood, plan.music.step, { voices: plan.music.voices, memory: plan.music.memory });
     } else {
       if (plan.music.mode !== "keep") await stopDynamicScoreIfPlaying();
       if (plan.music.mode === "silence") await stopMusic({ fadeMs: fade });
@@ -313,13 +313,13 @@ async function musicAnalysis() {
   return analysisPromise;
 }
 
-/** Start (or restart) a dynamic score: looks up its own tempo from the analysed sets, then hands it to the director. */
-async function playDynamicScore(slug, mood, step) {
+/** Start (or restart) a dynamic score: looks up its own tempo from the analysed sets, then hands it to the director. `voices`/`memory` are the soundscape's own leitmotif maps (core/audio-director.mjs#resolveSoundscape); the `score` cue step has none of its own to give, which is fine — a score started that way plays with nobody owning any of it. */
+async function playDynamicScore(slug, mood, step, { voices, memory } = {}) {
   const analysis = await musicAnalysis();
   const setAnalysis = analysis.sets?.find((s) => s.slug === slug);
   if (!setAnalysis) throw new Error(`No analysed music set "${slug}"`);
   const { playScore } = await import("./music-director.mjs");
-  await playScore(slug, setAnalysis.bpm, { mood, step });
+  await playScore(slug, setAnalysis.bpm, { mood, step, voices, memory });
 }
 
 /** Whatever is playing, lower the music channel back to silence so the next soundscape owns it outright. */

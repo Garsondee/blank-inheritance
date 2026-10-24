@@ -6,7 +6,7 @@ import { activeMoodStep, emptyMusicState, isPlayable, requestChange } from "../m
 import { nextChangeBoundary } from "../module/blank-inheritance/scripts/core/music-transport.mjs";
 
 test("emptyMusicState plays nothing", () => {
-  assert.deepEqual(emptyMusicState(), { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0 });
+  assert.deepEqual(emptyMusicState(), { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {} });
   assert.equal(isPlayable(emptyMusicState()), false);
   assert.equal(isPlayable(null), false);
 });
@@ -68,6 +68,34 @@ test("a request naming only mood leaves step untouched, and vice versa", () => {
 test("a mood/step change before any score has ever played lands immediately: there is nothing to quantise against", () => {
   const next = requestChange(emptyMusicState(), { step: "drive" }, 42);
   assert.equal(next.changeAt, 42);
+});
+
+test("leitmotifs (voices/memory) travel with a score change and survive a mood/step-only change", () => {
+  const next = requestChange(emptyMusicState(), {
+    score: "the-dragon", bpm: 87,
+    voices: { "guzheng.wav": "manako" },
+    memory: { "the-watcher": "theme-hint.wav" }
+  }, 0);
+  assert.deepEqual(next.voices, { "guzheng.wav": "manako" });
+  assert.deepEqual(next.memory, { "the-watcher": "theme-hint.wav" });
+
+  const after = requestChange(next, { step: "drive" }, 1);
+  assert.deepEqual(after.voices, { "guzheng.wav": "manako" }, "untouched by a step-only change — there is no new score to reset them for");
+  assert.deepEqual(after.memory, { "the-watcher": "theme-hint.wav" });
+});
+
+test("a score change with no voices/memory given resets both to empty — the PREVIOUS score's leitmotifs never leak into a new one", () => {
+  const withVoices = requestChange(emptyMusicState(), { score: "the-dragon", bpm: 87, voices: { "guzheng.wav": "manako" } }, 0);
+  const next = requestChange(withVoices, { score: "grand-master", bpm: 118 }, 1);
+  assert.deepEqual(next.voices, {});
+  assert.deepEqual(next.memory, {});
+});
+
+test("clearing the score (null) also clears voices/memory", () => {
+  const withVoices = requestChange(emptyMusicState(), { score: "the-dragon", bpm: 87, voices: { "guzheng.wav": "manako" } }, 0);
+  const cleared = requestChange(withVoices, { score: null }, 1);
+  assert.deepEqual(cleared.voices, {});
+  assert.deepEqual(cleared.memory, {});
 });
 
 test("rev counts up by exactly one on every request, score change or not", () => {

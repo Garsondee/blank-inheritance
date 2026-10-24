@@ -101,6 +101,30 @@ function checkScoreFields(v, where, problems) {
 }
 
 /**
+ * A card-key -> stem (or stem list) map, the shared shape behind both `voices` (ownership, several stems may belong
+ * to one card) and `memory` (one representative stem per card or faction, listed: false). Card keys and set stem
+ * filenames are both free text here — a card key is whatever the stage's own cast uses (not an id this file can
+ * check against), and a stem filename is only real once the pipeline has analysed the actual set, which may not
+ * have happened yet when this is authored.
+ */
+function checkVoiceMap(v, where, problems, { listed }) {
+  if (!isObj(v)) {
+    problems.push(`${where}: must be an object of card key -> ${listed ? "a list of stem filenames" : "one stem filename"}`);
+    return;
+  }
+  for (const [card, value] of Object.entries(v)) {
+    if (!card.trim()) problems.push(`${where}: a card key must not be empty`);
+    if (listed) {
+      if (!Array.isArray(value) || !value.length || value.some((s) => typeof s !== "string" || !s.trim())) {
+        problems.push(`${where}.${card}: needs a non-empty list of stem filenames`);
+      }
+    } else if (typeof value !== "string" || !value.trim()) {
+      problems.push(`${where}.${card}: needs one stem filename`);
+    }
+  }
+}
+
+/**
  * Asset lookup that reports rather than throws, and checks the asset is the
  * right KIND for the job — a sting step pointing at a ten-minute ambience bed
  * is a real mistake an author can make, and the desk would happily play it.
@@ -146,6 +170,11 @@ export function validateSoundscape(doc, index = null) {
       if (music.pool !== undefined && index && !index.pools?.[music.pool]) problems.push(`${where}: no music pool "${music.pool}"`);
       if (music.track !== undefined) checkAsset(index, music.track, ["music"], `${where} music`, problems);
       if (music.score !== undefined) checkScoreFields(music, `${where} music`, problems);
+      // Leitmotifs (design/dynamic-music.md): which card owns which of the score's own stems, and the one stem
+      // that stands for an absent card or faction's quiet memory. Both only mean anything alongside `score`, but
+      // are checked whenever present — a stray voices block on a pool/track soundscape is still a real mistake.
+      if (music.voices !== undefined) checkVoiceMap(music.voices, `${where} music.voices`, problems, { listed: true });
+      if (music.memory !== undefined) checkVoiceMap(music.memory, `${where} music.memory`, problems, { listed: false });
     }
   }
   if (doc.combat !== undefined && doc.combat !== null) {
@@ -203,6 +232,17 @@ export function validateSoundscape(doc, index = null) {
   return problems;
 }
 
+/** Card key -> [stems] (the natural way to author it) to fileName -> cardKey (the shape music-score.mjs#targetMix's own `ownership` param wants). A stem named under two cards keeps whichever card's entry came first in the object — a real authoring mistake validateSoundscape does not currently catch, since nothing here can tell error from someone genuinely sharing a stem on purpose. */
+function invertVoices(voices) {
+  const out = {};
+  if (!isObj(voices)) return out;
+  for (const [card, stems] of Object.entries(voices)) {
+    if (!Array.isArray(stems)) continue;
+    for (const stem of stems) if (typeof stem === "string" && !(stem in out)) out[stem] = card;
+  }
+  return out;
+}
+
 /**
  * What a soundscape means in playable terms. Music is one of four modes:
  * `keep` (leave whatever is playing alone — the right default for a
@@ -214,7 +254,19 @@ export function resolveSoundscape(doc) {
   if (m?.silence) music = { mode: "silence" };
   else if (m?.pool) music = { mode: "pool", pool: m.pool };
   else if (m?.track) music = { mode: "track", assetId: m.track, loop: m.loop !== false, from: Number(m.from) || 0 };
-  else if (m?.score) music = { mode: "score", score: m.score, mood: m.mood ?? "default", step: m.step ?? "hush" };
+  else if (m?.score) {
+    music = {
+      mode: "score",
+      score: m.score,
+      mood: m.mood ?? "default",
+      step: m.step ?? "hush",
+      // Leitmotifs: fileName -> cardKey (inverted from the authored card -> stems map, since that is the natural way
+      // to write "Manako owns the guzheng and the flute" but targetMix() wants to look a stem up by its own name),
+      // and the one memory stem per absent card or faction.
+      voices: invertVoices(m.voices),
+      memory: isObj(m.memory) ? { ...m.memory } : {}
+    };
+  }
   const combat = doc?.combat?.pool ? { mode: "pool", pool: doc.combat.pool }
     : doc?.combat?.track ? { mode: "track", assetId: doc.combat.track, loop: true, from: 0 }
     : doc?.combat?.step ? { mode: "step", step: doc.combat.step }

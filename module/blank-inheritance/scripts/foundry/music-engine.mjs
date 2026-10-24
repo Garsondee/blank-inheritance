@@ -7,9 +7,13 @@
  * Off by default (the `dynamicMusic` world setting): auto-sync deploys every change in this repo straight to the
  * live server, so nothing here should make a sound until a GM has actually turned it on.
  *
- * Deliberately NOT built here (later steps): leitmotif ownership (which card brings which stem in — `ownership`
- * stays empty, so targetMix() never silences a stem for being unowned-and-absent) and memory (an absent theme's
- * quiet form). This step is the scheduler alone, proven against the real analysed and encoded stems.
+ * Leitmotifs (design/dynamic-music.md): `ownership` comes straight off the shared musicState (voices, set once per
+ * score by whoever started it — core/audio-director.mjs#resolveSoundscape); `present` is pushed in by whoever is
+ * actually watching the stage (stagecraft-bridge.mjs, the one file allowed to know Stagecraft exists) through
+ * setPresence() below, since this file must not gain any Foundry/Stagecraft awareness of its own. `held` (the
+ * grab boost) is part of that same call, but nothing calls it with a real value yet — Stagecraft has no public way
+ * to say who is holding a card, so every tick runs with held: null until that exists. Deliberately NOT built here:
+ * memory's own filtered/reverbed playback (the `voice` cue step that would trigger it) and cross-score meetings.
  */
 
 import { AUDIO_ROOT } from "../core/audio-library.mjs";
@@ -71,8 +75,22 @@ const engine = {
   setDef: null,        // { bpm, stems: [...], moods } for the currently loaded score
   gains: new Map(),    // fileName -> persistent GainNode
   buffers: new Map(),  // fileName -> decoded AudioBuffer
-  nextIteration: new Map() // fileName -> next loop iteration index not yet scheduled
+  nextIteration: new Map(), // fileName -> next loop iteration index not yet scheduled
+  present: new Set(),  // cardKeys actually on the stage right now (setPresence(), pushed in from outside)
+  held: null           // the cardKey currently grabbed, or null (setPresence())
 };
+
+/**
+ * Leitmotifs: which cards are actually on the stage, and which one (if any) is being held, so targetMix() can
+ * silence an owned stem whose card has left and boost whichever one is in hand. Called from stagecraft-bridge.mjs
+ * whenever the published cast or the grip changes — this file has no way to find either out for itself. A stale
+ * cardKey (one belonging to a stem nobody owns, or that doesn't match anything in the current score at all) is
+ * harmless: targetMix() only ever looks a card up by the key an owned stem actually names.
+ */
+export function setPresence({ present, held = null } = {}) {
+  engine.present = present instanceof Set ? present : new Set(present ?? []);
+  engine.held = typeof held === "string" && held ? held : null;
+}
 
 /** For tests and diagnostics: what the engine is doing right now. */
 export function engineDiagnostics() {
@@ -182,7 +200,7 @@ function tick() {
   if (engine.origin === null || needsResync(engine.origin, sNow, aNow)) engine.origin = makeClockOrigin(sNow, aNow);
 
   const { mood, step } = activeMoodStep(state, sNow);
-  const mix = targetMix(engine.setDef, { mood, step }, { present: new Set(), held: null, ownership: {} });
+  const mix = targetMix(engine.setDef, { mood, step }, { present: engine.present, held: engine.held, ownership: state.voices ?? {} });
 
   for (const stem of engine.setDef.stems) {
     const level = (mix[stem.fileName] ?? 0) * engine.setDef.setGain;

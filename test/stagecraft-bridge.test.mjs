@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { rawKeyOf, partySlot, partyYaw, placeFor, mirrorCards, momentMoves, sameCards, summonsForTrigger, entryFor, descriptionFor, layoutOf, deckCover, ORB_COLLAR, DECK_MAX_SCALE, STAGES_PATH } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
+import { rawKeyOf, partySlot, partyYaw, placeFor, mirrorCards, momentMoves, sameCards, summonsForTrigger, entryFor, descriptionFor, layoutOf, deckCover, ORB_COLLAR, DECK_MAX_SCALE, STAGES_PATH, presentKeysOf } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
 import { publishedCast, leaksConcealed } from "../module/blank-inheritance/scripts/core/stage-layout.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -531,6 +531,18 @@ const def = { places: { nobu: [0.6, 0.64] }, npcSlots: [[0.2, 0.9], [0.4, 0.9]],
 test("a person is looked up by their real id when they have one (the published id is an alias for a protected person)", () => {
   assert.equal(rawKeyOf({ portraitId: "summon-nobu" }), "nobu");
   assert.equal(rawKeyOf({ portraitId: "summon-abc123" }, { nameKey: "section-officer" }), "section-officer");
+});
+
+test("presentKeysOf lists who is actually on the stage, by the same key voices/places/titles use, and skips the party's own cards", () => {
+  const cards = mirrorCards({ published: [member("summon-nobu"), member("summon-pc-a", { kind: "pc", actorId: "A1" })], def });
+  assert.deepEqual(presentKeysOf(cards), ["nobu"]);
+  assert.deepEqual(presentKeysOf([]), []);
+  assert.deepEqual(presentKeysOf(null), []);
+});
+
+test("presentKeysOf resolves a protected person's real id, the same as rawKeyOf itself", () => {
+  const cards = mirrorCards({ published: [member("summon-abc123")], def });
+  assert.deepEqual(presentKeysOf(cards, [{ portraitId: "summon-abc123", nameKey: "section-officer" }]), ["section-officer"]);
 });
 
 test("the party stands in a row across the front, six places, none the same", () => {

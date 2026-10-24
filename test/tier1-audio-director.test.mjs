@@ -98,8 +98,8 @@ test("a soundscape's music can be a pool, a reserved track, silence, or left alo
 test("a soundscape's music can also hand the channel to a dynamic score, and combat can raise its step instead of switching tracks", () => {
   assert.deepEqual(validateSoundscape(soundscape({ music: { score: "the-dragon" } })), []);
   assert.deepEqual(validateSoundscape(soundscape({ music: { score: "the-dragon", mood: "menace", step: "drive" } })), []);
-  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon" } })).music, { mode: "score", score: "the-dragon", mood: "default", step: "hush" });
-  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon", mood: "menace", step: "drive" } })).music, { mode: "score", score: "the-dragon", mood: "menace", step: "drive" });
+  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon" } })).music, { mode: "score", score: "the-dragon", mood: "default", step: "hush", voices: {}, memory: {} });
+  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon", mood: "menace", step: "drive" } })).music, { mode: "score", score: "the-dragon", mood: "menace", step: "drive", voices: {}, memory: {} });
 
   assert.deepEqual(validateSoundscape(soundscape({ combat: { step: "drive" } })), []);
   assert.deepEqual(resolveSoundscape(soundscape({ combat: { step: "drive" } })).combat, { mode: "step", step: "drive" });
@@ -109,6 +109,28 @@ test("a soundscape's music can also hand the channel to a dynamic score, and com
   assert.match(problems, /combat needs exactly one of pool, track or step/);
 
   assert.match(validateSoundscape(soundscape({ combat: { step: "turbo" } })).join("\n"), /combat step must be one of hush, hint, undercurrent, tension, drive, full/);
+});
+
+test("leitmotifs: voices (ownership) inverts to fileName -> cardKey, and memory stays keyed by card", () => {
+  const doc = soundscape({
+    music: {
+      score: "the-dragon",
+      voices: { manako: ["guzheng.wav", "guzheng-solo.wav"], hideo: ["brass.wav"] },
+      memory: { "the-watcher": "theme-hint.wav" }
+    }
+  });
+  assert.deepEqual(validateSoundscape(doc), []);
+  assert.deepEqual(resolveSoundscape(doc).music.voices, { "guzheng.wav": "manako", "guzheng-solo.wav": "manako", "brass.wav": "hideo" });
+  assert.deepEqual(resolveSoundscape(doc).music.memory, { "the-watcher": "theme-hint.wav" });
+
+  // no voices/memory authored at all: still the empty object a client can safely spread into targetMix's ownership
+  assert.deepEqual(resolveSoundscape(soundscape({ music: { score: "the-dragon" } })).music.voices, {});
+
+  const problems = validateSoundscape(
+    soundscape({ music: { score: "the-dragon", voices: { manako: [] }, memory: { "the-watcher": 7 } } })
+  ).join("\n");
+  assert.match(problems, /music\.voices\.manako: needs a non-empty list of stem filenames/);
+  assert.match(problems, /music\.memory\.the-watcher: needs one stem filename/);
 });
 
 test("ambienceDiff touches only what actually changes", () => {

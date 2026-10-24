@@ -38,10 +38,10 @@ export function currentMusicState() {
 
 const sharedNow = () => (globalThis.game?.time?.serverTime ?? Date.now()) / 1000;
 
-/** GM only. Start a score (a slug into data/audio/music/analysis.json) at its own `bpm`: bar 0 is now, immediately. `mood`/`step` default to "default"/"hush". Resolves to the state written, or null if refused. */
-export async function playScore(slug, bpm, { mood = "default", step = "hush" } = {}) {
+/** GM only. Start a score (a slug into data/audio/music/analysis.json) at its own `bpm`: bar 0 is now, immediately. `mood`/`step` default to "default"/"hush". `voices`/`memory` are the leitmotif maps the soundscape authored (core/audio-director.mjs#resolveSoundscape) — omit them for a score with none. Resolves to the state written, or null if refused. */
+export async function playScore(slug, bpm, { mood = "default", step = "hush", voices, memory } = {}) {
   if (!game.user?.isGM) return null;
-  const next = requestChange(currentMusicState(), { score: slug, bpm, mood, step }, sharedNow());
+  const next = requestChange(currentMusicState(), { score: slug, bpm, mood, step, voices, memory }, sharedNow());
   await game.settings.set(MODULE_ID, SETTING, next);
   return next;
 }

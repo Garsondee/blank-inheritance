@@ -14,15 +14,24 @@
  *              fromMood/fromStep; at or after it, mood/step
  *   rev        a plain counter, bumped on every write, so a client can tell "a newer state arrived" from "the same
  *              one sent again" without comparing every field
+ *   voices     leitmotifs (design/dynamic-music.md): fileName -> cardKey, fixed for the life of this score (set
+ *              only when `score` itself changes) — a stem silences itself when its own card leaves the stage.
+ *              Travels with the shared state, unlike presence/held, which every client already sees for itself
+ *              from the scene Stagecraft is drawing and so are never written here.
+ *   memory     cardKey -> fileName (the other way round from voices: a `voice` cue step names the CARD it wants
+ *              to evoke, not the stem), the one stem that stands for an absent card or faction's own memory. Also
+ *              fixed for the life of the score.
  */
 
 import { nextChangeBoundary } from "./music-transport.mjs";
+
+const isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
 /** How many bars a mood or step change is quantised to (design's own "the next 4-bar phrase" rule). A score change is never quantised: there is no old grid to stay in phase with. */
 export const MOOD_PHRASE_BARS = 4;
 
 export function emptyMusicState() {
-  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0 };
+  return { score: null, epoch: null, bpm: null, mood: "default", step: "hush", fromMood: "default", fromStep: "hush", changeAt: null, rev: 0, voices: {}, memory: {} };
 }
 
 /**
@@ -49,7 +58,9 @@ export function requestChange(state, request, now, { phraseBars = MOOD_PHRASE_BA
       fromMood: mood,
       fromStep: step,
       changeAt: request.score ? now : null,
-      rev
+      rev,
+      voices: request.score && isPlainObject(request.voices) ? request.voices : {},
+      memory: request.score && isPlainObject(request.memory) ? request.memory : {}
     };
   }
 

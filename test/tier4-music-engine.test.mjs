@@ -152,6 +152,53 @@ test("at Hush, only bass is audible; at Drive, melody joins it too (the ladder b
   }
 });
 
+test("leitmotifs: an owned stem silences itself when its card leaves the stage, and the held card reads loudest", async () => {
+  const mock = installAudioMock({
+    settings: { "blank-inheritance.dynamicMusic": true },
+    moduleFiles: {
+      "data/campaign/audio/music/analysis.json": ANALYSIS,
+      "data/campaign/audio/music/encoded.json": ENCODED,
+      "data/campaign/audio/music/proposed/test-set.json": PROPOSED
+    }
+  });
+  const restoreFetch = installMusicFetch(mock);
+  try {
+    const director = await freshDirector();
+    director.registerMusicDirectorSettings();
+    // Both stems are in the "full" ladder (hush's bass plus drive's melody): the ladder alone would make both audible.
+    await director.playScore(SLUG, 120, { mood: "default", step: "full", voices: { "bass.wav": "manako", "melody.wav": "hideo" } });
+
+    const engine = await freshEngine();
+    engine.registerMusicEngineSettings();
+    await game.settings.set("blank-inheritance", "dynamicMusic", true);
+    engine.setPresence({ present: new Set(["manako"]) }); // hideo has not entered yet
+    await engine.installMusicEngine();
+    engine.forceTick();
+    await new Promise((r) => setTimeout(r, 10));
+    engine.forceTick();
+
+    let diag = engine.engineDiagnostics();
+    assert.ok(diag.gains["bass.wav"] > 0, "manako is on stage: her own stem plays");
+    assert.equal(diag.gains["melody.wav"], 0, "hideo is off stage: his stem stays silent even though the ladder calls for it");
+
+    engine.setPresence({ present: new Set(["manako", "hideo"]), held: "hideo" });
+    engine.forceTick();
+    diag = engine.engineDiagnostics();
+    assert.ok(diag.gains["melody.wav"] > 0, "hideo has entered: his stem joins");
+    assert.ok(diag.gains["melody.wav"] > diag.gains["bass.wav"], "the held card is the loudest thing in the mix");
+
+    engine.setPresence({ present: new Set(["manako", "hideo"]) }); // let go
+    engine.forceTick();
+    diag = engine.engineDiagnostics();
+    assert.ok(diag.gains["melody.wav"] <= diag.gains["bass.wav"], "letting go settles back: no longer boosted over an unowned-and-unheld stem");
+
+    engine.uninstallMusicEngine();
+  } finally {
+    restoreFetch();
+    mock.restore();
+  }
+});
+
 test("a loop iteration is actually scheduled: start() is called with a sensible `when`, bar-locked to the shared epoch", async () => {
   const mock = installAudioMock({
     settings: { "blank-inheritance.dynamicMusic": true },
