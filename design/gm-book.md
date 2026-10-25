@@ -51,13 +51,17 @@ long. A Book scene is written to fit: an Open of about a screen, a Play board of
 
 The paper register (visual-identity.md §1b): the Book is a document a person wrote, so it is set like a printed module.
 
-- **Type.** Body text is 17px Signika at 1.6 line height; read-aloud is 20px Spectral at 1.7, in a boxed panel with a
-  brass rule, measure capped at about 68 characters. Labels are Antonio, tracked. Numbers are Share Tech Mono.
-- **Space.** 28px padding inside the page, 20px between cards, nothing touching the edge. One idea per card.
+- **Type.** Body text is 18px Signika at 1.6 line height; read-aloud is 21px Spectral at 1.7, in a boxed panel with a
+  brass rule, measure capped at about 68 characters; Read out mode sets it at 28px. Sized for Ingram's screen, a 16:9
+  4K monitor at 150% (a 2560 x 1271 window), where every screenshot in the report was taken. Labels are Antonio, tracked. Numbers are Share Tech Mono.
+- **Space.** 30px padding inside the page, 16px between cards, nothing touching the edge. One idea per card. Cards sit
+  in two columns from a page 860px wide and three from 1200px (the Wide size on her screen). The breathing room is in
+  the type and the line height, not in dead height: a closed card puts its tags on the kind line, and the header and
+  footer are kept slim, so Intake Medicals' whole board fits one screen at Comfortable (measured, §12 of the report).
 - **Genre boxes.** Each lever kind has one icon and one colour band, in the campaign's honest palette, the way Paizo's
   Encounter / Exploration / Treasure boxes answer "is there a fight here" by shape alone: Talk (brass), Look (phosphor
   green), Do (steel blue), Choice (amber), Fight (signal red), Give (bone). Violet stays reserved for Claimants.
-- **Secrets** are the one dark surface on the page: ink-black, blurred until pressed, with a lock. They are never inline
+- **Secrets** are the one dark surface on the page: ink-black, closed until pressed, with a lock. They are never inline
   with read-aloud text (PAT-6).
 - **One-way actions** (a handout, a fight, going live, closing a scene) wear a hatched edge and a ⚑, and ask in place,
   never in a modal (PAT-4): the first press arms the button and says what cannot be undone, the second does it.

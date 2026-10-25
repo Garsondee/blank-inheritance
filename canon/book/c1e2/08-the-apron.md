@@ -11,7 +11,7 @@ cast: wren, vetch, brack, mizuno, young-one, tomoe
 status: drafted
 ---
 
-The point: For ten minutes they are heroes (the ferry cheers, the crews come running, Wren asks for their names, the duty lance arrives late), then Vetch dresses them down on the apron in front of the same crews, reading them the manual page they were never taught, and Brack takes the machines off him.
+The point: For ten minutes they are heroes (the crews come running, Wren asks for their names, the duty lance arrives late), then Vetch dresses them down on the apron in front of the same crews, reading them the manual page they were never taught, and Brack takes the machines off him.
 
 ## Because
 - if held-the-range: The range crews reach whoever held the range first, and won't stop shaking their hands.

@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
- * The review's own measure, taken again: how many screens of scrolling it costs to read Episode One's GM material,
+ * The review's own measure, taken again and made fair: how much scrolling it costs to read Episode One's GM material,
  * the old Scene Runner beside the GM Book, in the same Foundry and the same window (her 2560 x 1271).
  *
- *   PT_FOUNDRY_PORT=30101 node tools/book/measure.mjs [--out reviews/gm-book-shots/measure.json]
+ *   PT_FOUNDRY_PORT=30100 node tools/book/measure.mjs [--out reviews/gm-book-shots/measure.json]
  *
- * A "screen" is the scrolling box's own visible height: scrollHeight / clientHeight, summed over a scene's parts.
- * The Runner is measured as it ships (compact) and as the review found it ("show every beat in full"); the Book over
- * its three tabs with every card closed, its default. The old briefs and Runner are untouched on this branch, so both
- * run on the same build.
+ * For every scrolling box a GM reads a scene in (the Runner's script, people and kit columns; the Book's Open, Play and
+ * Land tabs), two numbers are taken from scrollHeight / clientHeight:
+ *   pages   the whole of it, in screens (a box that fits counts as one);
+ *   scroll  the screens you have to scroll past to see all of it (pages minus one, never below zero).
+ * The Runner is measured as it ships (compact), with "show every beat in full" on, and as the review found it (show-all
+ * at 24% width). The Book at its Comfortable and Wide sizes, every card closed (its default). The old briefs and Runner
+ * are untouched on this branch, so both run on the same build.
  */
 
 import { writeFile } from "node:fs/promises";
@@ -20,70 +23,84 @@ import { readBook } from "./build.mjs";
 const out = path.resolve(REPO, process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "reviews/gm-book-shots/measure.json");
 const EP1 = "episode-c1e1-mothers-maiden-name";
 const BRIEFS = ["from-up-here", "the-road-in", "intake-medicals", "assembly", "school-first-period", "kit-issue", "school-second-period", "the-errand", "the-tram-back", "canteen", "the-walk-down", "flood-tunnel"].map((s) => `episode-c1e1--${s}`);
+const RUNNER_MODES = { runnerCompact: { folds: {}, width: 0 }, runnerShowAll: { folds: { detail: true }, width: 0 }, runnerAsFound: { folds: { detail: true }, width: 0.2424 } };
+const BOOK_SIZES = ["comfortable", "wide"];
 
 const { books } = await readBook();
 const scenes = books.find((b) => b.episode.id === "c1e1").scenes.map((s) => s.id);
+const r1 = (n) => Math.round(n * 10) / 10;
+const measureOf = (ratios) => ({ pages: r1(ratios.reduce((n, r) => n + Math.max(1, r), 0)), scroll: r1(ratios.reduce((n, r) => n + Math.max(0, r - 1), 0)), boxes: ratios.map(r1) });
 
 const browser = await launchChrome();
-const result = { window: "2560 x 1271", runnerCompact: {}, runnerShowAll: {}, book: {} };
+const result = { window: "2560 x 1271", runner: {}, book: {} };
 try {
   const page = await (await browser.createBrowserContext()).newPage();
   await page.setViewport({ width: 2560, height: 1271 });
   await joinFoundry(page, "Gamemaster");
   await sleep(12000);
 
-  // The old Scene Runner: the tallest scrolling box inside the drawer is its script column.
-  const runnerScreens = async () =>
+  // Every scrolling box in the Runner's drawer that is tall enough to read in, outermost only.
+  const runnerRatios = async () =>
     page.evaluate(() => {
-      const boxes = [...document.querySelectorAll("#bi-scene-runner *")].filter((el) => el.clientHeight > 200 && el.scrollHeight > el.clientHeight - 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY));
-      const box = boxes.sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
-      return box ? Math.round((box.scrollHeight / box.clientHeight) * 10) / 10 : null;
+      const scrolls = (el) => /(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.clientHeight > 200;
+      const boxes = [...document.querySelectorAll("#bi-scene-runner *")].filter(scrolls);
+      const outer = boxes.filter((el) => !boxes.some((o) => o !== el && o.contains(el)));
+      return outer.map((el) => el.scrollHeight / el.clientHeight);
     });
   await page.evaluate(async () => {
     const b = foundry.applications.instances.get("bi-book");
     if (b?.isOpen) b.setOpen(false);
   });
-  for (const [mode, folds] of [["runnerCompact", {}], ["runnerShowAll", { detail: true }]]) {
-    await page.evaluate(async (f) => {
+  for (const [mode, { folds, width }] of Object.entries(RUNNER_MODES)) {
+    result.runner[mode] = {};
+    await page.evaluate(async (f, w) => {
       await game.settings.set("blank-inheritance", "runnerFolds", f);
-      await game.settings.set("blank-inheritance", "runnerWidth", 0);
-    }, folds);
+      await game.settings.set("blank-inheritance", "runnerWidth", w);
+    }, folds, width);
     for (const brief of BRIEFS) {
       await page.evaluate(async (ep, b) => game.modules.get("blank-inheritance").api.openSceneRunner(ep, b), EP1, brief);
       await sleep(1800);
-      result[mode][brief] = await runnerScreens();
+      result.runner[mode][brief] = measureOf(await runnerRatios());
     }
   }
   await page.evaluate(async () => {
     await game.settings.set("blank-inheritance", "runnerFolds", {});
+    await game.settings.set("blank-inheritance", "runnerWidth", 0);
     const { unmountSceneRunner } = await import("/modules/blank-inheritance/scripts/foundry/scene-runner.mjs");
     unmountSceneRunner();
   });
 
-  // The GM Book: each of the three tabs, every card closed.
+  // The GM Book: each of the three tabs, every card closed, at each size.
   await page.evaluate(async () => {
     await game.settings.set("blank-inheritance", "bookState", { version: 1, episode: "c1e1", reading: null, live: null, liveSince: null, flags: {}, picks: {}, attitudes: {}, landings: {}, results: {}, read: {}, threads: {}, events: [] });
-    await game.settings.set("blank-inheritance", "bookSize", "comfortable");
   });
-  for (const scene of scenes) {
-    await page.evaluate(async (s) => game.modules.get("blank-inheritance").api.openBook("c1e1", s), scene);
-    await sleep(1500);
-    const parts = {};
-    for (const part of ["open", "play", "land"]) {
-      await page.evaluate((p) => document.querySelector(`#bi-book [data-action='part'][data-part='${p}']`)?.click(), part);
-      await sleep(900);
-      parts[part] = await page.evaluate(() => {
-        const body = document.querySelector("#bi-book .bi-book__body");
-        return body ? Math.round((body.scrollHeight / body.clientHeight) * 10) / 10 : null;
-      });
+  for (const size of BOOK_SIZES) {
+    result.book[size] = {};
+    await page.evaluate(async (s) => game.settings.set("blank-inheritance", "bookSize", s), size);
+    for (const scene of scenes) {
+      await page.evaluate(async (s) => game.modules.get("blank-inheritance").api.openBook("c1e1", s), scene);
+      await sleep(1500);
+      const ratios = [];
+      for (const part of ["open", "play", "land"]) {
+        await page.evaluate((p) => document.querySelector(`#bi-book [data-action='part'][data-part='${p}']`)?.click(), part);
+        await sleep(900);
+        ratios.push(await page.evaluate(() => {
+          const body = document.querySelector("#bi-book .bi-book__body");
+          return body ? body.scrollHeight / body.clientHeight : 1;
+        }));
+      }
+      result.book[size][scene] = measureOf(ratios);
     }
-    result.book[scene] = parts;
   }
+  await page.evaluate(async () => game.settings.set("blank-inheritance", "bookSize", "comfortable"));
 } finally {
   await browser.close();
 }
 
-const sum = (o) => Math.round(Object.values(o).reduce((n, v) => n + (typeof v === "number" ? v : Object.values(v).reduce((m, x) => m + (x ?? 0), 0)), 0) * 10) / 10;
-result.totals = { runnerCompact: sum(result.runnerCompact), runnerShowAll: sum(result.runnerShowAll), book: sum(result.book) };
+const total = (o) => ({ pages: r1(Object.values(o).reduce((n, v) => n + v.pages, 0)), scroll: r1(Object.values(o).reduce((n, v) => n + v.scroll, 0)) });
+result.totals = {
+  ...Object.fromEntries(Object.entries(result.runner).map(([k, v]) => [k, total(v)])),
+  ...Object.fromEntries(Object.entries(result.book).map(([k, v]) => [`book-${k}`, total(v)]))
+};
 await writeFile(out, `${JSON.stringify(result, null, 2)}\n`);
 console.log(JSON.stringify(result.totals));

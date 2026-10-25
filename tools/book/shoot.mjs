@@ -294,7 +294,7 @@ const PLANS = {
     },
     {
       name: "book-as-discussed",
-      caption: "Episode Two opens on what Episode One left behind: the vial filed so people would see, the lie on Form 12-B, Manako's message.",
+      caption: "Episode Two opens on what Episode One left behind: the vial filed so people would see, and Manako's number in someone's pocket.",
       state: "c1e2-as-discussed",
       run: async (page) => book.openOn(page, "c1e2", "c1e2-as-discussed")
     },
@@ -324,13 +324,13 @@ const PLANS = {
     },
     {
       name: "book-hearing",
-      caption: "The Hearing: choices from both episodes come back at once, at the top and on the cards: the report on the sea wall, the note on the desk, the question at Assembly, article nine.",
+      caption: "The Hearing: choices from both episodes come back at once, at the top and on the cards: the report on the sea wall, the note on the desk, the question at Assembly, the civics lesson.",
       state: "c1e2-the-hearing",
       run: async (page) => book.openOn(page, "c1e2", "c1e2-the-hearing")
     },
     {
       name: "book-hearing-wide",
-      caption: "The same scene at the Wide size: two columns of cards and people with attitude dials. The width is one of three visible choices on the header, never a hidden drag.",
+      caption: "The same scene at the Wide size: three columns of cards, and further down, people with attitude dials. The width is one of three visible choices on the header, never a hidden drag.",
       state: "c1e2-the-hearing",
       run: async (page) => {
         await book.openOn(page, "c1e2", "c1e2-the-hearing");
