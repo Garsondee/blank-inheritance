@@ -7,8 +7,9 @@ breathing space, slightly larger than current sized text and clarity", and "a st
 the way, that have fun impacts". This document is the design; the case for it, with 32 screenshots, is the report
 `reviews/gm-book-shots/report.html` (published privately as https://claude.ai/artifact/Ud7KKQYX5VFk46TKr2SitJ).
 
-The Book replaces the Scene Runner for Episodes One and Two. The Runner stays in the module, untouched, for the haunts
-and the night's rests until they are rewritten the same way.
+**Approved 2026-10-25.** Ingram, after reading the report: "The GM Book should completely replace the scene runner, I've
+read your report and I'm very impressed with it as an improvement." The Book replaces the Scene Runner entirely; until
+the haunts and the night's rests are rewritten as Book pages, the Runner stays in the module, untouched, for those alone.
 
 ## 1. What a GM needs from a tool at the table
 
