@@ -1,0 +1,71 @@
+// The GM Book's Foundry half (foundry/book.mjs and its template) keeps the review's rules in its source
+// (reviews/ui-ux-review-2026-10-25.md, design/gm-book.md §3-§4). Foundry is needed to run the window, so these read
+// the code, the way the repo's other tier-3 contract tests do; the behaviour itself was checked live in the rig.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "module", "blank-inheritance");
+const src = readFileSync(path.join(ROOT, "scripts", "foundry", "book.mjs"), "utf8");
+const hbs = readFileSync(path.join(ROOT, "templates", "book", "book.hbs"), "utf8");
+const story = readFileSync(path.join(ROOT, "scripts", "foundry", "story-so-far.mjs"), "utf8");
+const method = (name) => src.match(new RegExp(`static async #${name}\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}`))?.[0] ?? src.match(new RegExp(`static #${name}\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}`))?.[0] ?? "";
+
+test("the Book is never mounted on a player's client", () => {
+  assert.match(src, /export function mountBook\(\) \{\s*if \(!game\.user\?\.isGM\) return null;/);
+});
+
+test("reading is not cueing: opening a scene never moves the table (review M3)", () => {
+  const open = method("onOpenScene");
+  assert.ok(open, "#onOpenScene is missing");
+  assert.doesNotMatch(open, /goLiveTo|cueScene|activate\(/);
+  assert.doesNotMatch(method("onCloseScene"), /goLiveTo|cueScene/, "closing a scene opens the next one for reading, never for the table");
+});
+
+test("every one-way action arms on the first press and acts on the second, and no modal is ever opened (review G7, PAT-4)", () => {
+  for (const [name, key] of [["onGoLive", '"goLive"'], ["onGive", "`lever:${lever.id}`"], ["onFight", "`lever:${lever.id}`"], ["onCloseScene", '"close"']]) {
+    assert.ok(method(name).includes(`this.#arm(${key})`), `${name} does not arm first`);
+  }
+  assert.doesNotMatch(src, /DialogV2|Dialog\.confirm|\.prompt\(/, "the Book must not open a modal");
+  assert.match(hbs, /bi-book__oneway[\s\S]*Press again/, "an armed button says what it is about to do");
+});
+
+test("a journey across the map cannot be started twice", () => {
+  assert.match(method("onGoLive"), /if \(this\.#moving \|\| !this\.#arm\("goLive"\)\) return;/);
+});
+
+test("no invisible stored state: the one per-browser preference is the width, and the header shows it (review G8, G9, PAT-5)", () => {
+  const registered = [...src.matchAll(/game\.settings\.register\(MODULE_ID, (\w+), \{\s*scope: "(\w+)"/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(registered, [["SETTING_STATE", "world"], ["SETTING_SIZE", "client"]]);
+  assert.match(hbs, /bi-book__sizes[\s\S]*data-action="size"/, "the width choice is on the header");
+  assert.doesNotMatch(src, /localStorage/);
+});
+
+test("secrets are behind a deliberate press, never inline with read-aloud (review G12, PAT-6)", () => {
+  assert.match(hbs, /<details class="bi-book__secrets">/);
+  const open = hbs.slice(hbs.indexOf('{{#if (eq tab "open")}}'), hbs.indexOf('{{#if (eq tab "play")}}'));
+  assert.doesNotMatch(open, /secrets/, "the Open (what is read aloud) never shows a secret");
+});
+
+test("check results are on the card, not only inside a modal (review M5)", () => {
+  assert.match(hbs, /bi-lever__outcomes[\s\S]*data-action="markResult"/);
+});
+
+test("The Story So Far receives only read-aloud and told lines, which are written for players", () => {
+  const calls = [...src.matchAll(/fileToStory\(\{[^}]*kind: "(\w+)"/g)].map((m) => m[1]);
+  assert.ok(calls.length >= 2);
+  assert.deepEqual([...new Set(calls)].sort(), ["read", "told"]);
+  assert.match(story, /ownership: \{ default: OBSERVER \}/);
+});
+
+test("checks the Book did not open still reach the Scene Runner", () => {
+  assert.match(src, /if \(session\?\.source\?\.kind !== "book"\) return before\.context \? before\.context\(session\) : null;/);
+  assert.match(src, /if \(args\?\.session\?\.source\?\.kind !== "book"\) return before\.record\?\.\(args\);/);
+});
+
+test("the action names avoid the ones ApplicationV2 keeps for itself", () => {
+  const actions = src.match(/actions: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
+  for (const reserved of ["tab", "close", "minimize", "toggleControls"]) assert.doesNotMatch(actions, new RegExp(`\\b${reserved}:`), `"${reserved}" is ApplicationV2's own action`);
+});

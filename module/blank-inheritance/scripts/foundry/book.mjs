@@ -334,6 +334,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   #readOut = null;
   #focus = null;
   #shown = null;
+  #moving = null;
 
   get isOpen() {
     return this.#open;
@@ -388,6 +389,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       drawer: this.#drawer,
       sizes: SIZES.map((s) => ({ ...s, on: s.id === size })),
       armedGoLive: this.#armed === "goLive",
+      moving: this.#moving,
       armedClose: this.#armed === "close",
       readOut: this.#readOut ? { ...this.#readOut, page: view.open?.read?.[this.#readOut.page] ?? null, total: view.open?.read?.length ?? 0, n: this.#readOut.page + 1, last: this.#readOut.page >= (view.open?.read?.length ?? 1) - 1 } : null,
       episodes: (idx.episodes ?? []).map((e) => ({ ...e, on: e.id === episodeId })),
@@ -498,14 +500,19 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   /* ---------------------------------------------------------------- going live */
 
   static async #onGoLive() {
-    if (!this.#arm("goLive")) return;
+    if (this.#moving || !this.#arm("goLive")) return;
     const { scene } = await this.#current();
     if (!scene) return;
+    // A journey across the map takes half a minute: say so, and refuse a second press until it lands.
+    this.#moving = scene.title;
+    this.render();
     try {
       await goLiveTo(scene);
     } catch (err) {
       console.error("Blank Inheritance | The Book could not move the table:", err);
       ui.notifications.warn("The Book could not move the table to that scene. The scene is still open here.");
+    } finally {
+      this.#moving = null;
     }
     this.render();
   }

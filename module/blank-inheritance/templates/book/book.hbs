@@ -47,9 +47,11 @@
           <span class="bi-book__live-text"><strong>Live</strong> · the table is here · {{view.live.since}}</span>
         {{else}}
           <span class="bi-book__live-text">Reading ahead{{#if view.live.title}} · the table is on <strong>{{view.live.title}}</strong>{{/if}}</span>
+          {{#if moving}}<span class="bi-book__moving"><span class="bi-book__live-lamp" aria-hidden="true"></span> Moving the table to {{moving}}…</span>{{else}}
           <button type="button" class="bi-book__oneway bi-book__golive {{#if armedGoLive}}is-armed{{/if}}" data-action="goLive">
             {{#if armedGoLive}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: show <em>{{view.scene.title}}</em> to everyone{{else}}<i class="fa-solid fa-play" aria-hidden="true"></i> Go live{{#if view.scene.isDraft}} <span class="bi-book__golive-note">draft</span>{{/if}}{{/if}}
           </button>
+          {{/if}}
         {{/if}}
       </div>
 

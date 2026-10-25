@@ -925,3 +925,5 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-book .bi-lever__optmini { display: inline-flex; align-items: center; gap: 4px; }
 #bi-book .bi-lever__read { max-width: none; }
 #bi-book .bi-outcome__mark--happened { background: var(--book-green-bg); border-left: 4px solid var(--book-green); }
+
+#bi-book .bi-book__moving { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; font-weight: 700; color: #174d2c; }
