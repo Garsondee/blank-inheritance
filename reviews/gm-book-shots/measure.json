@@ -1,0 +1,513 @@
+{
+  "window": "2560 x 1271",
+  "runner": {
+    "runnerCompact": {
+      "episode-c1e1--from-up-here": {
+        "pages": 2.3,
+        "scroll": 0.3,
+        "boxes": [
+          1.3,
+          1
+        ]
+      },
+      "episode-c1e1--the-road-in": {
+        "pages": 2.5,
+        "scroll": 0.5,
+        "boxes": [
+          1.5,
+          1.1
+        ]
+      },
+      "episode-c1e1--intake-medicals": {
+        "pages": 3.3,
+        "scroll": 1.3,
+        "boxes": [
+          2.2,
+          1.1
+        ]
+      },
+      "episode-c1e1--assembly": {
+        "pages": 3.3,
+        "scroll": 1.3,
+        "boxes": [
+          1.9,
+          1.4
+        ]
+      },
+      "episode-c1e1--school-first-period": {
+        "pages": 2.8,
+        "scroll": 0.8,
+        "boxes": [
+          1.1,
+          1.7
+        ]
+      },
+      "episode-c1e1--kit-issue": {
+        "pages": 3.3,
+        "scroll": 1.3,
+        "boxes": [
+          1.3,
+          2
+        ]
+      },
+      "episode-c1e1--school-second-period": {
+        "pages": 2.5,
+        "scroll": 0.5,
+        "boxes": [
+          1.3,
+          1.2
+        ]
+      },
+      "episode-c1e1--the-errand": {
+        "pages": 3,
+        "scroll": 1,
+        "boxes": [
+          1.8,
+          1.3
+        ]
+      },
+      "episode-c1e1--the-tram-back": {
+        "pages": 2,
+        "scroll": 0,
+        "boxes": [
+          1,
+          1
+        ]
+      },
+      "episode-c1e1--canteen": {
+        "pages": 2.6,
+        "scroll": 0.6,
+        "boxes": [
+          1.5,
+          1.2
+        ]
+      },
+      "episode-c1e1--the-walk-down": {
+        "pages": 2,
+        "scroll": 0,
+        "boxes": [
+          1,
+          1
+        ]
+      },
+      "episode-c1e1--flood-tunnel": {
+        "pages": 3.3,
+        "scroll": 1.3,
+        "boxes": [
+          2,
+          1.3
+        ]
+      }
+    },
+    "runnerShowAll": {
+      "episode-c1e1--from-up-here": {
+        "pages": 5.4,
+        "scroll": 3.4,
+        "boxes": [
+          4.4,
+          1
+        ]
+      },
+      "episode-c1e1--the-road-in": {
+        "pages": 3.1,
+        "scroll": 1.1,
+        "boxes": [
+          2,
+          1.1
+        ]
+      },
+      "episode-c1e1--intake-medicals": {
+        "pages": 5,
+        "scroll": 3,
+        "boxes": [
+          3.9,
+          1.1
+        ]
+      },
+      "episode-c1e1--assembly": {
+        "pages": 7,
+        "scroll": 5,
+        "boxes": [
+          5.6,
+          1.4
+        ]
+      },
+      "episode-c1e1--school-first-period": {
+        "pages": 2.9,
+        "scroll": 0.9,
+        "boxes": [
+          1.3,
+          1.7
+        ]
+      },
+      "episode-c1e1--kit-issue": {
+        "pages": 4.4,
+        "scroll": 2.4,
+        "boxes": [
+          2.3,
+          2
+        ]
+      },
+      "episode-c1e1--school-second-period": {
+        "pages": 2.8,
+        "scroll": 0.8,
+        "boxes": [
+          1.6,
+          1.2
+        ]
+      },
+      "episode-c1e1--the-errand": {
+        "pages": 4.9,
+        "scroll": 2.9,
+        "boxes": [
+          3.7,
+          1.3
+        ]
+      },
+      "episode-c1e1--the-tram-back": {
+        "pages": 2.3,
+        "scroll": 0.3,
+        "boxes": [
+          1.3,
+          1
+        ]
+      },
+      "episode-c1e1--canteen": {
+        "pages": 3.4,
+        "scroll": 1.4,
+        "boxes": [
+          2.2,
+          1.2
+        ]
+      },
+      "episode-c1e1--the-walk-down": {
+        "pages": 2.6,
+        "scroll": 0.6,
+        "boxes": [
+          1.6,
+          1
+        ]
+      },
+      "episode-c1e1--flood-tunnel": {
+        "pages": 5.1,
+        "scroll": 3.1,
+        "boxes": [
+          3.7,
+          1.3
+        ]
+      }
+    },
+    "runnerAsFound": {
+      "episode-c1e1--from-up-here": {
+        "pages": 5.1,
+        "scroll": 4.1,
+        "boxes": [
+          5.1
+        ]
+      },
+      "episode-c1e1--the-road-in": {
+        "pages": 3.2,
+        "scroll": 2.2,
+        "boxes": [
+          3.2
+        ]
+      },
+      "episode-c1e1--intake-medicals": {
+        "pages": 5.2,
+        "scroll": 4.2,
+        "boxes": [
+          5.2
+        ]
+      },
+      "episode-c1e1--assembly": {
+        "pages": 7.8,
+        "scroll": 6.8,
+        "boxes": [
+          7.8
+        ]
+      },
+      "episode-c1e1--school-first-period": {
+        "pages": 3.1,
+        "scroll": 2.1,
+        "boxes": [
+          3.1
+        ]
+      },
+      "episode-c1e1--kit-issue": {
+        "pages": 4.5,
+        "scroll": 3.5,
+        "boxes": [
+          4.5
+        ]
+      },
+      "episode-c1e1--school-second-period": {
+        "pages": 2.9,
+        "scroll": 1.9,
+        "boxes": [
+          2.9
+        ]
+      },
+      "episode-c1e1--the-errand": {
+        "pages": 5.1,
+        "scroll": 4.1,
+        "boxes": [
+          5.1
+        ]
+      },
+      "episode-c1e1--the-tram-back": {
+        "pages": 2.2,
+        "scroll": 1.2,
+        "boxes": [
+          2.2
+        ]
+      },
+      "episode-c1e1--canteen": {
+        "pages": 3.5,
+        "scroll": 2.5,
+        "boxes": [
+          3.5
+        ]
+      },
+      "episode-c1e1--the-walk-down": {
+        "pages": 2.7,
+        "scroll": 1.7,
+        "boxes": [
+          2.7
+        ]
+      },
+      "episode-c1e1--flood-tunnel": {
+        "pages": 5.3,
+        "scroll": 4.3,
+        "boxes": [
+          5.3
+        ]
+      }
+    }
+  },
+  "book": {
+    "comfortable": {
+      "c1e1-from-up-here": {
+        "pages": 6.5,
+        "scroll": 3.5,
+        "boxes": [
+          4.5,
+          1,
+          1
+        ]
+      },
+      "c1e1-the-road-in": {
+        "pages": 3.2,
+        "scroll": 0.2,
+        "boxes": [
+          1,
+          1,
+          1.2
+        ]
+      },
+      "c1e1-intake-medicals": {
+        "pages": 4.8,
+        "scroll": 1.8,
+        "boxes": [
+          1.1,
+          2.5,
+          1.3
+        ]
+      },
+      "c1e1-assembly": {
+        "pages": 6.9,
+        "scroll": 3.9,
+        "boxes": [
+          2.2,
+          3.5,
+          1.2
+        ]
+      },
+      "c1e1-first-period": {
+        "pages": 3.4,
+        "scroll": 0.4,
+        "boxes": [
+          1.1,
+          1.3,
+          1
+        ]
+      },
+      "c1e1-kit-issue": {
+        "pages": 4.4,
+        "scroll": 1.4,
+        "boxes": [
+          1,
+          2.2,
+          1.2
+        ]
+      },
+      "c1e1-second-period": {
+        "pages": 4.2,
+        "scroll": 1.2,
+        "boxes": [
+          1,
+          2.2,
+          1
+        ]
+      },
+      "c1e1-the-errand": {
+        "pages": 5.4,
+        "scroll": 2.4,
+        "boxes": [
+          1.2,
+          2.9,
+          1.3
+        ]
+      },
+      "c1e1-the-train-back": {
+        "pages": 3.6,
+        "scroll": 0.6,
+        "boxes": [
+          1,
+          1.3,
+          1.3
+        ]
+      },
+      "c1e1-canteen": {
+        "pages": 5.1,
+        "scroll": 2.1,
+        "boxes": [
+          1.3,
+          2.5,
+          1.3
+        ]
+      },
+      "c1e1-flood-tunnel": {
+        "pages": 6.2,
+        "scroll": 3.2,
+        "boxes": [
+          1.7,
+          2.7,
+          1.8
+        ]
+      }
+    },
+    "wide": {
+      "c1e1-from-up-here": {
+        "pages": 6.5,
+        "scroll": 3.5,
+        "boxes": [
+          4.5,
+          1,
+          1
+        ]
+      },
+      "c1e1-the-road-in": {
+        "pages": 3.2,
+        "scroll": 0.2,
+        "boxes": [
+          1,
+          1,
+          1.2
+        ]
+      },
+      "c1e1-intake-medicals": {
+        "pages": 4.3,
+        "scroll": 1.3,
+        "boxes": [
+          1.1,
+          2,
+          1.2
+        ]
+      },
+      "c1e1-assembly": {
+        "pages": 6.3,
+        "scroll": 3.3,
+        "boxes": [
+          2.1,
+          3,
+          1.2
+        ]
+      },
+      "c1e1-first-period": {
+        "pages": 3.2,
+        "scroll": 0.2,
+        "boxes": [
+          1,
+          1.2,
+          1
+        ]
+      },
+      "c1e1-kit-issue": {
+        "pages": 4.2,
+        "scroll": 1.2,
+        "boxes": [
+          1,
+          2,
+          1.2
+        ]
+      },
+      "c1e1-second-period": {
+        "pages": 4,
+        "scroll": 1,
+        "boxes": [
+          1,
+          2,
+          1
+        ]
+      },
+      "c1e1-the-errand": {
+        "pages": 4.7,
+        "scroll": 1.7,
+        "boxes": [
+          1.1,
+          2.3,
+          1.2
+        ]
+      },
+      "c1e1-the-train-back": {
+        "pages": 3.3,
+        "scroll": 0.3,
+        "boxes": [
+          1,
+          1.1,
+          1.2
+        ]
+      },
+      "c1e1-canteen": {
+        "pages": 4.7,
+        "scroll": 1.7,
+        "boxes": [
+          1.3,
+          2.2,
+          1.2
+        ]
+      },
+      "c1e1-flood-tunnel": {
+        "pages": 5.6,
+        "scroll": 2.6,
+        "boxes": [
+          1.6,
+          2.4,
+          1.6
+        ]
+      }
+    }
+  },
+  "totals": {
+    "runnerCompact": {
+      "pages": 32.9,
+      "scroll": 8.9
+    },
+    "runnerShowAll": {
+      "pages": 48.9,
+      "scroll": 24.9
+    },
+    "runnerAsFound": {
+      "pages": 50.6,
+      "scroll": 38.6
+    },
+    "book-comfortable": {
+      "pages": 53.7,
+      "scroll": 20.7
+    },
+    "book-wide": {
+      "pages": 50,
+      "scroll": 17
+    }
+  }
+}

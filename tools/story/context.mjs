@@ -152,7 +152,7 @@ export function contextPack(model, id, { all = false } = {}) {
   const grouped = new Map();
   const loose = [];
   for (const f of pencil) { const t = cardTitle.get(f.id); if (t) { if (!grouped.has(t)) grouped.set(t, []); grouped.get(t).push(f); } else loose.push(f); }
-  out.push(`## Pencil (${pencil.length}): not yet gone through; never cite in play material`);
+  out.push(`## Pencil (${pencil.length}): not yet gone through; drafted pages may use them; a sealed page may not (D097)`);
   if (!pencil.length) out.push("(none)");
   for (const [title, list] of grouped) out.push(`### ${title} (${list.length})`, ...list.map(fmtFact));
   if (grouped.size && loose.length) out.push(`### Not in a card (${loose.length})`);

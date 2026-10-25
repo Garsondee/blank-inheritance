@@ -1,0 +1,652 @@
+<title>The GM Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600&family=Share+Tech+Mono&family=Signika:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: a printed GM's module in the campaign's paper register; one reading column, with before/after plates
+   set side by side as spreads where the screen is wide enough, and every plate opening full size. */
+:root {
+  --paper: #f3ecdd;
+  --plate: #e8dfca;
+  --ink: #211b12;
+  --soft: #5d5343;
+  --rule: #cfc1a2;
+  --brass: #87661f;
+  --before: #9a3a26;
+  --after: #2e6a49;
+  --amber: #9c600c;
+  --steel: #36597a;
+  --shade: rgb(33 27 18 / 10%);
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Signika", "Segoe UI", system-ui, sans-serif;
+  --font-label: "Antonio", "Arial Narrow", "Segoe UI", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #17140f; --plate: #221d16; --ink: #ede4d0; --soft: #b4a88e; --rule: #3e3629; --brass: #d2a95b;
+    --before: #e48d74; --after: #87c69c; --amber: #e3aa55; --steel: #93b5d6; --shade: rgb(0 0 0 / 35%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #17140f; --plate: #221d16; --ink: #ede4d0; --soft: #b4a88e; --rule: #3e3629; --brass: #d2a95b;
+  --before: #e48d74; --after: #87c69c; --amber: #e3aa55; --steel: #93b5d6; --shade: rgb(0 0 0 / 35%);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.page { max-width: 1320px; margin: 0 auto; display: grid; gap: 72px; }
+.measure { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(44px, 7vw, 84px); letter-spacing: -0.01em; }
+h2 { font-size: clamp(30px, 3.6vw, 42px); }
+h3 { font-size: 24px; }
+p { margin: 0; }
+.stack { display: grid; gap: 16px; }
+.label {
+  font-family: var(--font-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 14px; color: var(--brass);
+}
+a { color: var(--steel); }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+:focus-visible { outline: 3px solid var(--steel); outline-offset: 3px; }
+
+/* Masthead */
+header.mast { padding-block: 56px 8px; border-bottom: 2px solid var(--ink); display: grid; gap: 20px; }
+.mast .lead { font-family: var(--font-display); font-size: clamp(20px, 2.1vw, 25px); line-height: 1.5; max-width: 62ch; }
+.mast .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--soft); font-size: 15px; padding-bottom: 20px; }
+
+/* The figures that matter, as a module's stat line */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stat { padding: 22px 20px; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--rule); }
+.stat:last-child { border-right: 0; }
+.stat .num { font-family: var(--font-mono); font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .num s { color: var(--soft); text-decoration-thickness: 2px; font-size: 0.7em; }
+.stat p { font-size: 15px; color: var(--soft); }
+
+/* Section heads carry the review's own finding ids */
+section { display: grid; gap: 28px; scroll-margin-top: 24px; }
+.sechead { display: grid; gap: 10px; border-top: 1px solid var(--rule); padding-top: 20px; }
+.ids { display: flex; flex-wrap: wrap; gap: 6px; }
+.id { font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--rule); padding: 1px 7px; border-radius: 3px; color: var(--soft); }
+
+/* Before / after spreads */
+.spread { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .spread { grid-template-columns: 1fr 1fr; } }
+.spread.single { grid-template-columns: 1fr; }
+figure { margin: 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.plate {
+  position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--rule); background: var(--plate);
+  cursor: zoom-in; border-radius: 2px; box-shadow: 0 1px 0 var(--shade);
+}
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 2560 / 1271; }
+.tag {
+  position: absolute; top: 10px; left: 10px; font-family: var(--font-label); font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; font-size: 13px; padding: 3px 9px; color: var(--paper); border-radius: 2px;
+}
+.tag.before { background: var(--before); }
+.tag.after { background: var(--after); }
+figcaption { font-size: 15px; color: var(--soft); line-height: 1.5; }
+.more { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+
+.why { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; max-width: 78ch; }
+.why li { padding-left: 26px; position: relative; }
+.why li::before { content: "→"; position: absolute; left: 0; color: var(--after); font-weight: 600; }
+.cost li::before { content: "·"; color: var(--before); font-size: 1.4em; line-height: 1; top: 2px; }
+
+/* Open / Play / Land */
+.shape { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: 1px solid var(--rule); }
+.shape > div { padding: 22px; display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--rule); }
+.shape > div:last-child { border-right: 0; }
+.shape .n { font-family: var(--font-mono); font-size: 13px; color: var(--soft); }
+.shape h3 { font-size: 28px; }
+.shape ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15.5px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.kind { font-family: var(--font-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; padding: 2px 8px; border-top: 3px solid; }
+.k-talk { border-color: var(--brass); } .k-look { border-color: var(--after); } .k-do { border-color: var(--steel); }
+.k-choice { border-color: var(--amber); } .k-fight { border-color: var(--before); } .k-give { border-color: var(--soft); }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--font-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; color: var(--soft); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .id { white-space: nowrap; }
+.st { font-family: var(--font-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12.5px; white-space: nowrap; padding: 1px 7px; border-radius: 2px; border: 1px solid; }
+.st.fixed { color: var(--after); } .st.partly { color: var(--amber); } .st.kept { color: var(--steel); } .st.untouched { color: var(--soft); }
+tr.total td { font-weight: 600; border-top: 2px solid var(--ink); }
+
+/* Episodes */
+.eps { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.ep { display: grid; gap: 12px; align-content: start; }
+.ep ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.ep li { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.ep li .o { font-family: var(--font-mono); color: var(--soft); }
+.ep li .t { font-weight: 600; }
+.ep li .t small { display: block; font-weight: 400; color: var(--soft); font-size: 14px; }
+.ep li .m { font-family: var(--font-mono); font-size: 14px; color: var(--soft); white-space: nowrap; }
+.ep li.new .t::after { content: "new"; margin-left: 8px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.1em; font-size: 11.5px; color: var(--after); border: 1px solid var(--after); padding: 0 5px; border-radius: 2px; vertical-align: 2px; }
+
+pre.page-src {
+  margin: 0; overflow-x: auto; background: var(--plate); border: 1px solid var(--rule); padding: 18px 20px;
+  font: 14.5px/1.55 var(--font-mono); white-space: pre; color: var(--ink);
+}
+.cols2 { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.note { border-left: 3px solid var(--amber); padding: 4px 0 4px 16px; max-width: 78ch; }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 78ch; }
+.cmd { display: block; font-family: var(--font-mono); background: var(--plate); border: 1px solid var(--rule); padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
+
+/* Lightbox */
+dialog#lb { border: 0; padding: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; background: rgb(12 10 7 / 94%); color: #efe6d2; }
+dialog#lb::backdrop { background: rgb(12 10 7 / 80%); }
+.lb-inner { height: 100%; display: grid; grid-template-rows: 1fr auto; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 12px; }
+.lb-img { min-height: 0; display: grid; place-items: center; }
+.lb-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lb-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.lb-bar p { flex: 1 1 300px; font-size: 15px; line-height: 1.5; }
+.lb-bar button { font: 600 14px var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: #efe6d2; border: 1px solid #8a7d64; padding: 8px 14px; cursor: pointer; border-radius: 2px; }
+.lb-bar button:hover { background: rgb(255 255 255 / 8%); }
+@media (prefers-reduced-motion: no-preference) { .plate img { transition: filter 0.15s ease; } .plate:hover img { filter: brightness(1.04); } }
+</style>
+
+<div class="page">
+
+<header class="mast">
+  <p class="label">Blank Inheritance · branch gm-book/reimagining · Sunday 25 October 2026</p>
+  <h1>The GM Book</h1>
+  <p class="lead">Last night's UI/UX review found that reading Episode One in the Scene Runner meant screen after screen of scrolling, a modal on every cue, secrets set in the same column as the read-aloud, and nothing the players could read back. Overnight I replaced the Runner for Episodes One and Two with a new tool, rewrote both episodes for it, and photographed every step in a real Foundry at your monitor's real size.</p>
+  <div class="meta">
+    <span>Every screenshot: a 2560 × 1271 window, your 4K screen at 150%</span>
+    <span>Nothing here is on the live server</span>
+    <span>Click any picture to see it full size</span>
+  </div>
+</header>
+
+<div class="stats" aria-label="The changes in figures">
+  <div class="stat"><span class="label">Text size</span><span class="num">18<span style="font-size:.55em">px</span> <s>14.5</s></span><p>Body text. Read-aloud is 21px (was 15px), and 28px in Read out.</p></div>
+  <div class="stat"><span class="label">Modals to move the table</span><span class="num">0 <s>12</s></span><p>Moving the table is its own button, armed by one press and done by a second. The old Runner asked once per drafted scene, and the asks stacked.</p></div>
+  <div class="stat"><span class="label">Choices that come back</span><span class="num">39<span style="font-size:.55em"> of 41</span></span><p>Choice options that set something and are picked up in a later scene, with names. 114 call-backs in all. The build fails a choice that leads nowhere.</p></div>
+  <div class="stat"><span class="label">Episode Two</span><span class="num">10 <s>1</s></span><p>Scenes written. Before, it was one stub scene; now it runs from the morning after the drains to the names on the board.</p></div>
+</div>
+
+<section id="shape">
+  <div class="sechead">
+    <span class="label">The idea</span>
+    <h2>A scene is three things: Open, Play, Land</h2>
+  </div>
+  <div class="measure stack">
+    <p>The review's sharpest point was that a GM's grip on a scene loosens the longer the table is in it, yet the Runner put all its weight in the middle, as a list of beats to scroll through. The Book puts the writing where a GM needs it: a short, reliable opening, a board of things the players can do, and the ways the scene can end. Each part is a numbered tab, so nothing is more than one press away.</p>
+  </div>
+  <div class="shape">
+    <div><span class="n">1</span><h3>Open</h3><ul><li>The point of the scene, in one plain sentence</li><li><strong>Because</strong>: what earlier choices change here, with the players' names</li><li>The read-aloud as one continuous text, with its length in minutes and a Read out mode</li><li><strong>Then say</strong>: the options, spoken aloud, so the mood and the menu meet</li></ul></div>
+    <div><span class="n">2</span><h3>Play</h3><ul><li>Six to ten typed cards: what the players can do here</li><li>Each card says what it gets them, its roll, and all four results</li><li>People, with what they want, their first line and an attitude dial</li><li>If they… (attack, lie, walk out), and Secrets in a closed drawer</li></ul>
+      <div class="kinds"><span class="kind k-talk">Talk</span><span class="kind k-look">Look</span><span class="kind k-do">Do</span><span class="kind k-choice">Choice</span><span class="kind k-fight">Fight</span><span class="kind k-give">Give</span></div></div>
+    <div><span class="n">3</span><h3>Land</h3><ul><li>Two to four named ways the scene can end</li><li>What each one makes true later, and what the players are told</li><li>A stamp that stays provisional until you close the scene</li><li>Closing files the outcome for the players and opens the next scene for reading</li></ul></div>
+  </div>
+</section>
+
+<section id="arrival">
+  <div class="sechead">
+    <span class="label">1 · Finding it</span>
+    <h2>The tool has a name on the screen</h2>
+    <div class="ids"><span class="id">G1</span><span class="id">PAT-7</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/01-arrival.webp"><img loading="lazy" src="before/01-arrival.small.webp" alt="The GM's screen before: the deck, Director Bar and chalk row, with no script open"><span class="tag before">Before</span></button><figcaption>The GM's screen on arrival. The button named Scene Runner is hidden once the deck loads; the way in is a tab called Script in the bottom-right log.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/01-book-arrival.webp"><img loading="lazy" src="after/01-book-arrival.small.webp" alt="The GM's screen after: a key labelled Book on the left edge"><span class="tag after">After</span></button><figcaption>A key labelled BOOK on the left edge. One press opens it, and the deck's Script tab opens the same thing.</figcaption></figure>
+  </div>
+</section>
+
+<section id="speech">
+  <div class="sechead">
+    <span class="label">2 · A speech</span>
+    <h2>Read it straight through, the way the scene says to</h2>
+    <div class="ids"><span class="id">S0</span><span class="id">PAT-1</span><span class="id">PAT-3</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/02-runner-from-up-here.webp"><img loading="lazy" src="before/02-runner-from-up-here.small.webp" alt="From Up Here in the Scene Runner as seven cards"><span class="tag before">Before</span></button><figcaption>From Up Here in the Runner: one nine-minute speech, cut into seven collapsible cards.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/02-book-from-up-here.webp"><img loading="lazy" src="after/02-book-from-up-here.small.webp" alt="From Up Here in the Book as one continuous text"><span class="tag after">After</span></button><figcaption>The point in one line, the speech as one text with its length in minutes, and the line that sets up the next scene.</figcaption></figure>
+  </div>
+  <div class="spread single">
+    <figure><button class="plate" type="button" data-full="after/03-book-read-out.webp"><img loading="lazy" src="after/03-book-read-out.small.webp" alt="Read out mode: one page of the speech in large type"><span class="tag after">After · Read out</span></button><figcaption>Read out: the speech a page at a time in 28px type, Space for the next page. Every page you turn is filed for the players in The Story So Far.</figcaption></figure>
+  </div>
+  <ul class="why">
+    <li>A scene meant to be read without stopping is set as one text, so you never scroll mid-sentence.</li>
+    <li>Every scene tells you, before you open it, whether it is a speech, a conversation, a choice or a fight, and how many minutes of read-aloud it holds.</li>
+  </ul>
+</section>
+
+<section id="busy">
+  <div class="sechead">
+    <span class="label">3 · A busy scene</span>
+    <h2>Intake Medicals on one board</h2>
+    <div class="ids"><span class="id">M4</span><span class="id">M5</span><span class="id">G8</span><span class="id">G9</span><span class="id">PAT-2</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/04-runner-intake-as-found.webp"><img loading="lazy" src="before/04-runner-intake-as-found.small.webp" alt="Intake Medicals in the Runner as the review found it"><span class="tag before">Before · as found</span></button><figcaption>As the review found it: "show every beat in full" on and the drawer at 24% width, both stored invisibly in the browser. Seventeen beats in one column.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="before/03-runner-intake-medicals.webp"><img loading="lazy" src="before/03-runner-intake-medicals.small.webp" alt="Intake Medicals in the Runner at default settings"><span class="tag before">Before · default</span></button><figcaption>The same scene at the Runner's default settings. Eight check pills, and what each one pays is inside the check console.</figcaption></figure>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="after/04-book-intake-open.webp"><img loading="lazy" src="after/04-book-intake-open.small.webp" alt="Intake Medicals in the Book, Open tab"><span class="tag after">After · Open</span></button><figcaption>Open: the point, what the tram arrivals and the sharp-eyed already know (named), and the read-aloud.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/05-book-intake-play.webp"><img loading="lazy" src="after/05-book-intake-play.small.webp" alt="Intake Medicals in the Book, Play tab, as typed cards"><span class="tag after">After · Play</span></button><figcaption>Play: all nine cards on one screen. Each says what it gets the players, whether it matters or is texture, what it can change, and whether the roll is secret.</figcaption></figure>
+  </div>
+  <ul class="why">
+    <li>The width is one of three sizes shown on the header (Narrow, Comfortable, Wide), with the current one lit. There is no drag handle and no hidden stored setting to drift.</li>
+    <li>There is no "show everything" switch to leave on. Cards are closed by default and open in place, one at a time.</li>
+    <li>Every Open ends with <strong>Then say</strong>: the options said out loud, so a player who freezes hears the menu, and the read-aloud and the choices stop being two documents that meet only in your head.</li>
+  </ul>
+</section>
+
+<section id="checks">
+  <div class="sechead">
+    <span class="label">4 · A check</span>
+    <h2>The results are on the card</h2>
+    <div class="ids"><span class="id">M5</span><span class="id">G10</span><span class="id">G11</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/06-check-console.webp"><img loading="lazy" src="before/06-check-console.small.webp" alt="The check console covering the stage"><span class="tag before">Before</span></button><figcaption>To see what a check pays, open the console. It covers the stage, and closing it loses your place in the beats.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/06-book-intake-card-open.webp"><img loading="lazy" src="after/06-book-intake-card-open.small.webp" alt="A Book card opened in place showing all four results"><span class="tag after">After</span></button><figcaption>A card opened in place: all four results, each with what it makes true later. "Ask for the roll" puts it to the table; the result comes back onto the card.</figcaption></figure>
+  </div>
+  <ul class="why">
+    <li>You can read every result in a scene before the session without opening a single window.</li>
+    <li>A secret roll says SECRET ROLL in words on the card and its button reads "Roll it in secret", instead of a small eye icon on a pill.</li>
+    <li>Rolling still opens the check console, because the players roll from its window. Pressing a result on the card records it without one.</li>
+  </ul>
+</section>
+
+<section id="assembly">
+  <div class="sechead">
+    <span class="label">5 · A long address</span>
+    <h2>Assembly: a short speech and a choice for everyone</h2>
+    <div class="ids"><span class="id">S3</span><span class="id">PAT-3</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/05-runner-assembly.webp"><img loading="lazy" src="before/05-runner-assembly.small.webp" alt="Assembly in the Runner"><span class="tag before">Before</span></button><figcaption>Assembly in the Runner: the Deputy Director's whole address as seven beats of verbatim speech, the longest scroll in the episode.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/07-book-assembly-open.webp"><img loading="lazy" src="after/07-book-assembly-open.small.webp" alt="Assembly in the Book, Open tab"><span class="tag after">After</span></button><figcaption>The address is cut to about 260 words. The rest of what he knows became answers the players pull with their own questions.</figcaption></figure>
+  </div>
+  <div class="spread single">
+    <figure><button class="plate" type="button" data-full="after/08-book-assembly-faces.webp"><img loading="lazy" src="after/08-book-assembly-faces.small.webp" alt="Assembly choice: whose face do you watch"><span class="tag after">After · Play</span></button><figcaption>"Whose face do you watch?" is a choice for each player, and every answer is noticed back later: Brack greets the watcher in her workshop, Wren knows their name on the range net, Shucks winks at the hearing, and the elf at the end of the platform looks up once outside the Deputy Director's office.</figcaption></figure>
+  </div>
+</section>
+
+<section id="cueing">
+  <div class="sechead">
+    <span class="label">6 · Moving the table</span>
+    <h2>Reading ahead never moves anyone</h2>
+    <div class="ids"><span class="id">M3</span><span class="id">G7</span><span class="id">M9</span><span class="id">M8</span><span class="id">PAT-4</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/07-drafted-modal.webp"><img loading="lazy" src="before/07-drafted-modal.small.webp" alt="The drafted-scene modal"><span class="tag before">Before</span></button><figcaption>Pressing a scene number loads its script and cues it for the table in one click, behind a "Scene still drafted" modal that comes back for every scene.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/09-book-go-live-armed.webp"><img loading="lazy" src="after/09-book-go-live-armed.small.webp" alt="Go live armed in the Book"><span class="tag after">After</span></button><figcaption>The header says which scene the table is on. Go live is one-way: the first press arms it and says exactly what will happen, the second does it.</figcaption></figure>
+  </div>
+  <ul class="why">
+    <li>Opening a scene, pressing Next, or browsing the episode only changes what you are reading.</li>
+    <li>Every one-way action (going live, a handout, setting up a fight, closing a scene) wears a hatched edge and asks in place. Nothing pops up and nothing can stack.</li>
+    <li>A drafted scene says "draft" on its Go live button instead of interrupting you.</li>
+  </ul>
+</section>
+
+<section id="ask">
+  <div class="sechead">
+    <span class="label">7 · A question for everyone</span>
+    <h2>The one part that worked, finished</h2>
+    <div class="ids"><span class="id">M7</span><span class="id">PAT-2</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="after/10-book-ask-the-players.webp"><img loading="lazy" src="after/10-book-ask-the-players.small.webp" alt="A choice put to every screen from the Book"><span class="tag after">After · your screen</span></button><figcaption>A choice card: the question to read aloud, each option with the player's line and your line, and the answers arriving live, with names.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/11-player-choice-prompt.webp"><img loading="lazy" src="after/11-player-choice-prompt.small.webp" alt="The same choice on a player's screen"><span class="tag after">After · a player's screen</span></button><figcaption>The same question on Susumu's screen: the options in plain words, no dice, and Something else always there.</figcaption></figure>
+  </div>
+  <ul class="why">
+    <li>The review liked the Ask the players prompt. The Book keeps it for every group choice, and adds the spoken half: each option is also in Then say.</li>
+    <li>When a question is answered, the picks become what is true, with who chose what, and later scenes use the names.</li>
+  </ul>
+</section>
+
+<section id="fight">
+  <div class="sechead">
+    <span class="label">8 · The first fight</span>
+    <h2>Flood Tunnel Clearance, after a whole day of choices</h2>
+    <div class="ids"><span class="id">S11</span><span class="id">M8</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/08-runner-flood-tunnel.webp"><img loading="lazy" src="before/08-runner-flood-tunnel.small.webp" alt="Flood Tunnel in the Runner"><span class="tag before">Before</span></button><figcaption>The Runner: ten beats, two choice points and a Set Up Fight key at the same weight as everything around it.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/12-book-flood-tunnel-play.webp"><img loading="lazy" src="after/12-book-flood-tunnel-play.small.webp" alt="Flood Tunnel in the Book, Play tab with earlier choices on the cards"><span class="tag after">After</span></button><figcaption>Every earlier choice lands on the card it changes, named: the workshop's +2 on the panels for Susumu and Masaru, the crate stamp the ferry arrivals know, the handlamp Yumiko doesn't have.</figcaption></figure>
+  </div>
+  <div class="more">
+    <figure><button class="plate" type="button" data-full="after/13-book-flood-tunnel-fight.webp"><img loading="lazy" src="after/13-book-flood-tunnel-fight.small.webp" alt="The fight card"><span class="tag after">After · the fight card</span></button><figcaption>The fight card: the day's choices that change it, named; how it can end, as a question for the table; and who is at stake (easy on the dice, hard on the story). Further down, Set up the fight is one-way.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/14-book-flood-tunnel-land.webp"><img loading="lazy" src="after/14-book-flood-tunnel-land.small.webp" alt="Flood Tunnel's Land tab"><span class="tag after">After · Land</span></button><figcaption>Land: the ways it can end, what each makes true, what the players are told. You stamp one; nothing is final until you close the scene.</figcaption></figure>
+  </div>
+  <div class="spread single">
+    <figure><button class="plate" type="button" data-full="after/24-book-first-contact-fight.webp"><img loading="lazy" src="after/24-book-first-contact-fight.small.webp" alt="First Contact's fight set up: the encounter tracker with Track one, two and three and the six characters"><span class="tag after">After · Episode Two's fight</span></button><figcaption>First Contact's fight, set up by its card: Track one, two and three (sf2e's own Ferrofluid Ooze, reskinned, called the way Wren calls them on the net) and all six characters, initiative rolled for the tracks only. Below the fight card: Help in steps, and one card for each place a track can reach.</figcaption></figure>
+  </div>
+</section>
+
+<section id="players">
+  <div class="sechead">
+    <span class="label">9 · The players' side</span>
+    <h2>What was said is kept</h2>
+    <div class="ids"><span class="id">P5</span><span class="id">PAT-8</span><span class="id">P3</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="before/09-player-screen.webp"><img loading="lazy" src="before/09-player-screen.small.webp" alt="A player's screen before"><span class="tag before">Before</span></button><figcaption>A player's screen during a session. Nothing on it keeps what the GM read.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/23-player-story-so-far.webp"><img loading="lazy" src="after/23-player-story-so-far.small.webp" alt="The Story So Far journal on a player's screen"><span class="tag after">After</span></button><figcaption>The Story So Far, on a player's screen: every read-aloud you read, and each scene's outcome, in order, for anyone to read again.</figcaption></figure>
+  </div>
+  <ul class="why">
+    <li>Only read-aloud and the players' own outcome lines are ever filed there, both written to be heard, so nothing GM-only can leak into it.</li>
+    <li>These player shots come from a real second seat (PT Player 1, playing Susumu) in the playtest rig, which the review could not safely get on the live server.</li>
+  </ul>
+</section>
+
+<section id="memory">
+  <div class="sechead">
+    <span class="label">10 · Choices that come back</span>
+    <h2>Episode Two remembers Episode One</h2>
+  </div>
+  <div class="more">
+    <figure><button class="plate" type="button" data-full="after/15-book-as-discussed.webp"><img loading="lazy" src="after/15-book-as-discussed.small.webp" alt="As Discussed with Because lines from Episode One"><span class="tag after">After</span></button><figcaption>As Discussed, the first scene of Episode Two, opens on what Episode One left: the vial filed so people would see, and Manako's number in someone's pocket.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/19-book-hearing.webp"><img loading="lazy" src="after/19-book-hearing.small.webp" alt="The Hearing with choices from both episodes"><span class="tag after">After</span></button><figcaption>The Hearing: the sea-wall report, Shucks's note, the face watched at Assembly, the civics lesson and the apron all come back at once, at the top and on six cards.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/22-book-the-names.webp"><img loading="lazy" src="after/22-book-the-names.small.webp" alt="The Names Are Still Up"><span class="tag after">After</span></button><figcaption>The last scene: choices from both episodes come back once more before the names on the board.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/16-book-record.webp"><img loading="lazy" src="after/16-book-record.small.webp" alt="The Record drawer"><span class="tag after">After</span></button><figcaption>The Record: where every person stands with the group, everything that has become true and who made it so, the threads, and the session so far in plain words.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/17-book-episode.webp"><img loading="lazy" src="after/17-book-episode.small.webp" alt="The Episode drawer"><span class="tag after">After</span></button><figcaption>The episode at a glance: every scene with its shape and length, how each closed scene landed, and which one is live. Pressing one only opens it for reading.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/18-book-first-contact.webp"><img loading="lazy" src="after/18-book-first-contact.small.webp" alt="First Contact Open tab"><span class="tag after">After</span></button><figcaption>First Contact: the rise, Vetch's order and Wren's answer as one read-aloud, and Then say: three targets, the order, and a choice that is each player's own.</figcaption></figure>
+  </div>
+</section>
+
+<section id="secrets">
+  <div class="sechead">
+    <span class="label">11 · Width and secrets</span>
+    <h2>Nothing hidden that should be visible, nothing visible that should be hidden</h2>
+    <div class="ids"><span class="id">G12</span><span class="id">PAT-5</span><span class="id">PAT-6</span></div>
+  </div>
+  <div class="spread">
+    <figure><button class="plate" type="button" data-full="after/20-book-hearing-wide.webp"><img loading="lazy" src="after/20-book-hearing-wide.small.webp" alt="The Hearing at the Wide size"><span class="tag after">After · Wide</span></button><figcaption>The Wide size: three columns of cards, with people and their attitude dials further down. The size is a visible choice on the header.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/21-book-secrets.webp"><img loading="lazy" src="after/21-book-secrets.small.webp" alt="The Secrets drawer opened"><span class="tag after">After · Secrets</span></button><figcaption>Secrets are the one dark surface on the page, closed until you press them, and never in the same block as anything read aloud.</figcaption></figure>
+  </div>
+</section>
+
+<section id="edits">
+  <div class="sechead">
+    <span class="label">12 · Your edits</span>
+    <h2>Rewrite a page on the server, and nothing old overwrites it</h2>
+  </div>
+  <div class="measure stack">
+    <p>Your rule for the Runner holds for the Book: you rewrite scenes on the live server, and nothing old may overwrite what you wrote. <strong>Edit page</strong> on the header opens the page itself. The line under the box tells you, as you type, whether it still reads as a page. <strong>Save</strong> keeps your words in the module's storage, which no deploy touches, and the Book shows your version from that moment, through every reload and deploy, until it has been merged.</p>
+  </div>
+  <div class="more">
+    <figure><button class="plate" type="button" data-full="after/25-book-edit-page.webp"><img loading="lazy" src="after/25-book-edit-page.small.webp" alt="The Book's edit sheet: the page as Markdown in a large text box"><span class="tag after">Edit page</span></button><figcaption>The page as it is written, in a box the height of the Book. Typing never re-renders the window, so the caret stays where it is.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/26-book-edit-refused.webp"><img loading="lazy" src="after/26-book-edit-refused.small.webp" alt="The edit sheet refusing a broken page, with the line named"><span class="tag after">A page that no longer reads</span></button><figcaption>A change that breaks the page is named, with its line, and Save stays off until it reads again.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/27-book-edit-saved.webp"><img loading="lazy" src="after/27-book-edit-saved.small.webp" alt="The Book showing the edited page, marked Your edit, saved just now"><span class="tag after">Saved</span></button><figcaption>Saved: the Book shows your words at once, and the header says so ("Your edit · saved just now").</figcaption></figure>
+  </div>
+  <div class="cols2">
+    <ul class="why">
+      <li><code>npm run book:edits</code> brings your edits home and merges each one three ways. If nothing changed in the repo since you started, your page goes in word for word. If I had changed other lines, both changes are kept. If I had changed the same lines, it is a clash: nothing is written, both versions are reported, and it is settled your way unless you say otherwise.</li>
+      <li>It runs by itself as step 0 of every deploy, beside your Runner edits.</li>
+      <li>A guard fails the tests and refuses a deploy if any line you wrote ever goes missing from a page.</li>
+      <li>Tested live in the rig's Foundry with real clicks and typing: 14 checks, from Edit page to the merge. The merge prints your change line by line, like this:</li>
+    </ul>
+    <pre class="page-src" aria-label="What a merge prints">MERGED  canon/book/c1e1/09-the-train-back.md
+        Her page, word for word.
+        @@ -13,3 +13,3 @@ status: drafted
+
+        -The point: A quiet ride back across the causeway
+        +The point: A slow, quiet ride back across the causeway
+
+Rebuilt data/book.</pre>
+  </div>
+  <p class="note">The Sign-Off seals Book pages too, with the same five passes and the same seal. A page's record sits in <code>canon/book/reviews/</code>, and the build refuses a page marked live without one, so a status typed into a page cannot pass as a seal.</p>
+</section>
+
+<section id="scroll">
+  <div class="sechead">
+    <span class="label">13 · The review's measure, taken again</span>
+    <h2>How much scrolling Episode One costs now</h2>
+  </div>
+  <div class="measure stack">
+    <p>The answer is mixed. With every card closed, the Book has less to scroll past than the Runner showing its beats (21 screens at Comfortable and 17 at Wide, against 25), and about half what the review found on the night (39).</p>
+    <p>It has more than the Runner's compact view (9). That view folds each beat into one line, so you open beats one at a time to read them; a closed Book card already shows what it gets the players, its roll, its options and what it can change. The first version of the Book was worse, at 30 screens; a pass on the header, the cards and the footer brought it down without making any text smaller. Three and a half of the Book's screens are From Up Here's nine-minute speech, which Read out shows a page at a time.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>How it was read</th><th class="num">Screens of material</th><th class="num">Screens to scroll past</th></tr></thead>
+      <tbody>
+        <tr><td>Scene Runner, as the review found it (every beat in full, drawer at 24% width)</td><td class="num">50.6</td><td class="num">38.6</td></tr>
+        <tr><td>Scene Runner, every beat in full</td><td class="num">48.9</td><td class="num">24.9</td></tr>
+        <tr><td>Scene Runner, compact (its default: each beat folded to a line until you open it)</td><td class="num">32.9</td><td class="num">8.9</td></tr>
+        <tr class="total"><td>GM Book, Comfortable, every card closed</td><td class="num">53.7</td><td class="num">20.7</td></tr>
+        <tr class="total"><td>GM Book, Wide, every card closed</td><td class="num">50</td><td class="num">17</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Measured in the playtest rig's Foundry at 2560 × 1271 with <code>tools/book/measure.mjs</code>, across Episode One's scenes. A screen is the height of the box you read in. "Screens of material" counts every column or tab a GM reads a scene in, one screen at least for each; "screens to scroll past" counts only what does not fit. The review measured a smaller window (about 535px tall), which is why its 74 is larger than any number here.</p>
+</section>
+
+<section id="story">
+  <div class="sechead">
+    <span class="label">The story</span>
+    <h2>Two episodes, rewritten for the table</h2>
+  </div>
+  <div class="measure stack">
+    <p>Both episodes tell roughly the same story as before: six strangers arrive, find out their blood came back irregular, get sent on a fool's errand by Section Officer Vetch, win their first fight in the drains, and then, in Episode Two, get their machines, disobey a direct order to save people in plain sight, and are punished and proved right. What changed is that every scene is now built around things the players choose, and almost every choice comes back.</p>
+  </div>
+  <div class="eps">
+    <div class="ep">
+      <h3>Episode One · Mother's Maiden Name</h3>
+      <p class="label">Day 0 and Day 1 · 11 scenes</p>
+      <ol>
+        <li><span class="o">1</span><span class="t">From Up Here<small>speech</small></span><span class="m">9 min</span></li>
+        <li><span class="o">2</span><span class="t">The Road In<small>montage, choice</small></span><span class="m">25 min</span></li>
+        <li><span class="o">3</span><span class="t">Intake Medicals<small>talk, choice</small></span><span class="m">35 min</span></li>
+        <li><span class="o">4</span><span class="t">Assembly<small>speech, choice</small></span><span class="m">20 min</span></li>
+        <li><span class="o">5</span><span class="t">First Period<small>look</small></span><span class="m">15 min</span></li>
+        <li><span class="o">6</span><span class="t">Kit Issue<small>job, choice</small></span><span class="m">20 min</span></li>
+        <li><span class="o">7</span><span class="t">Second Period<small>choice, montage</small></span><span class="m">15 min</span></li>
+        <li><span class="o">8</span><span class="t">The Errand<small>journey, talk, choice</small></span><span class="m">35 min</span></li>
+        <li><span class="o">9</span><span class="t">The Train Back<small>breather, choice</small></span><span class="m">10 min</span></li>
+        <li><span class="o">10</span><span class="t">Canteen<small>talk, choice</small></span><span class="m">20 min</span></li>
+        <li><span class="o">11</span><span class="t">Flood Tunnel Clearance<small>job, fight, choice</small></span><span class="m">50 min</span></li>
+      </ol>
+    </div>
+    <div class="ep">
+      <h3>Episode Two · Scheduled Exercise</h3>
+      <p class="label">Day 2 and Day 3 · 10 scenes, 9 of them new</p>
+      <ol>
+        <li><span class="o">1</span><span class="t">As Discussed<small>talk, choice</small></span><span class="m">15 min</span></li>
+        <li class="new"><span class="o">2</span><span class="t">The Lesson<small>choice, montage</small></span><span class="m">20 min</span></li>
+        <li class="new"><span class="o">3</span><span class="t">Slack Water<small>job, look, choice</small></span><span class="m">25 min</span></li>
+        <li class="new"><span class="o">4</span><span class="t">The Night Off<small>montage, choice</small></span><span class="m">30 min</span></li>
+        <li class="new"><span class="o">5</span><span class="t">Hangar Two<small>talk, choice</small></span><span class="m">20 min</span></li>
+        <li class="new"><span class="o">6</span><span class="t">The Range<small>job, montage</small></span><span class="m">25 min</span></li>
+        <li class="new"><span class="o">7</span><span class="t">First Contact<small>fight, choice</small></span><span class="m">50 min</span></li>
+        <li class="new"><span class="o">8</span><span class="t">The Apron<small>talk, choice</small></span><span class="m">25 min</span></li>
+        <li class="new"><span class="o">9</span><span class="t">The Hearing<small>talk</small></span><span class="m">35 min</span></li>
+        <li class="new"><span class="o">10</span><span class="t">The Names Are Still Up<small>ending, breather</small></span><span class="m">10 min</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Some of the choices, and where they come back</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>The choice</th><th>Where it comes back</th></tr></thead>
+      <tbody>
+        <tr><td><strong>How do you come into Kurose?</strong><br>The Road In</td><td>Ferry arrivals saw a tug tip three crates off the point at dawn, so they know the stamp on the crates in the drains, the slick at the sea wall, and the deckhand on the ferry in the fight. Tram arrivals know the violet marks. Lorry riders watched police wave a crate through on a Directorate slip, which is exactly what Inspector Sumida wants to hear at the hearing.</td></tr>
+        <tr><td><strong>Whose face do you watch?</strong><br>Assembly</td><td>Brack greets the watcher by name in her workshop; Wren knows their name on the range net two days later; Shucks winks at them after his private word with the Deputy Director; the elf at the end of the platform looks up once, outside the Deputy Director's office, and nothing explains it.</td></tr>
+        <tr><td><strong>Where do you spend second period?</strong><br>Second Period</td><td>A success in the workshop is +2 on the drain chamber's panels; in natural history, the centipedes are already known; at the range, +1 on the first ranged Strike. The Book applies each in the drains with the names of whoever earned it.</td></tr>
+        <tr><td><strong>How do you hand in the vial?</strong><br>The Train Back</td><td>So people see: the hall knows at supper, and next morning the vial is on Vetch's desk with the door open. Quietly: it comes back countersigned in green ink, Rand, Medical. Empty-handed: Rand writes "Received, one (1)" on the docket anyway, and Vetch stops laughing.</td></tr>
+        <tr><td><strong>Which lesson?</strong><br>The Lesson</td><td>Civil defence: you know the real siren a round before anyone else. History: you know the three things are nothing like the old accounts. Field medicine: +2 to treat the hurt on the apron. Civics: +2 at the hearing, and your words go on your file.</td></tr>
+        <tr><td><strong>What goes in the report?</strong><br>Slack Water</td><td>Everything: the Plot Room has a chip on that water by the next morning, and Wren tells you so mid-fight. A clean wall: Vetch reports the stencil as his own find, and only you know about the crate.</td></tr>
+        <tr><td><strong>How do you spend the night?</strong><br>The Night Off</td><td>The side door: your crew chief greets you like an old friend. The Paper Lantern: face down a Salt Dogs collector and the waterfront talks about it by morning; pay Kiku's debt and a crate of six bottles turns up at the hangar. An early night: a Hero Point.</td></tr>
+        <tr><td><strong>Three things, three ways, and an order to withdraw</strong><br>First Contact</td><td>Whoever held the range, went for the ferry or crossed for the city is thanked by those people on the apron. Whoever withdrew sits as a witness at the hearing, not charged. Every place a track reached carries its hurt through to the last scene.</td></tr>
+        <tr><td><strong>How do you take the dressing down?</strong><br>The Apron</td><td>Catch Vetch on his own manual and he reads his charges very slowly at the hearing, and somebody chalks the paragraph under the names on the board.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="sechead">
+    <span class="label">The review, finding by finding</span>
+    <h2>What happened to each problem</h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Finding</th><th>The problem</th><th>Now</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><span class="id">G1</span></td><td>The button named Scene Runner is hidden; the way in is a tab called Script.</td><td>A key labelled BOOK on the screen's left edge; Script opens the same thing.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G2</span></td><td>Foundry's sidebar is unlabelled icons.</td><td>Foundry's own interface, left alone.</td><td><span class="st untouched">Not touched</span></td></tr>
+        <tr><td><span class="id">G3</span> <span class="id">G4</span></td><td>The Director Bar and chalk row are two walls of one-word buttons.</td><td>Left alone. The Book reaches the stage from a person's card instead ("Bring on").</td><td><span class="st untouched">Not touched</span></td></tr>
+        <tr><td><span class="id">G5</span></td><td>The console's DC is a drag dial.</td><td>Authored checks print their DC on the card; the dial is unchanged for made-up checks.</td><td><span class="st untouched">Not touched</span></td></tr>
+        <tr><td><span class="id">G6</span></td><td>The pacing timer read "29024 min".</td><td>Time since going live, capped: under a minute is "just now", over six hours is "—". Tested.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G7</span></td><td>"Scene still drafted" on every cue, stacking four deep.</td><td>No modal. A drafted scene says "draft" on its Go live button.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G8</span> <span class="id">M2</span></td><td>Panel width is an invisible per-browser value that collapses the layout.</td><td>Three named sizes on the header, the current one lit. No drag handle.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G9</span> <span class="id">M1</span></td><td>"Show every beat in full" was on, invisibly.</td><td>No such switch. Three short tabs; cards open one at a time, in place.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G10</span></td><td>The check console covers the stage.</td><td>Results live on the card and can be recorded from it. Rolling still opens the console, since the players roll from its window.</td><td><span class="st partly">Partly</span></td></tr>
+        <tr><td><span class="id">G11</span></td><td>Blind rolls are marked only by a small icon.</td><td>"SECRET ROLL" in words on the card; the button says "Roll it in secret".</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G12</span> <span class="id">PAT-6</span></td><td>Secrets sit in the same scroll as read-aloud, marked only by type.</td><td>A separate dark drawer, closed until pressed. Read out mode shows read-aloud only.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G13</span></td><td>A loud red STORY banner on every scene.</td><td>Gone. Each scene shows its own shape (speech, talk, choice, fight…) and length.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">G14</span></td><td>Admin and GM controls share one look.</td><td>The deck is unchanged. In the Book, one-way actions are hatched and arm before they act.</td><td><span class="st partly">Partly</span></td></tr>
+        <tr><td><span class="id">M3</span> <span class="id">M9</span></td><td>Reading a scene also cues it for the table.</td><td>Reading never moves the table. Go live is its own one-way button; the header always says where the table is.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">M4</span> <span class="id">PAT-1</span></td><td>Even compact, scenes run to several screens.</td><td>Less than the Runner with every beat shown (21 screens to scroll past at Comfortable, 17 at Wide, against 25), more than its compact view (9). See section 13.</td><td><span class="st partly">Partly</span></td></tr>
+        <tr><td><span class="id">M5</span></td><td>Check outcomes are one click deeper than the beat.</td><td>All four results on the card.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">M6</span></td><td>The running order changes width as you move.</td><td>Previous and next scenes by name at the foot; the Episode drawer lists every scene in full.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">M7</span></td><td>Ask the players works well.</td><td>Kept for every group choice, with the options also said aloud in Then say.</td><td><span class="st kept">Kept</span></td></tr>
+        <tr><td><span class="id">M8</span> <span class="id">PAT-4</span></td><td>One-way actions look like reversible ones.</td><td>Hatched edge and a flag; first press arms, second acts; no modals.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">M10</span></td><td>The note bar is low-friction.</td><td>Kept at the foot of every page: type, Enter.</td><td><span class="st kept">Kept</span></td></tr>
+        <tr><td><span class="id">M11</span></td><td>Cast and rules are at the bottom of the kit column.</td><td>People are on the Play tab beside the cards; what has become true is in the Record.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">P1</span> <span class="id">P2</span></td><td>GM material never reaches a player's client.</td><td>The Book is built only for a GM, the same way.</td><td><span class="st kept">Kept</span></td></tr>
+        <tr><td><span class="id">P3</span></td><td>The review could not see a real player's screen.</td><td>Shot from a real player seat in the playtest rig.</td><td><span class="st fixed">Done</span></td></tr>
+        <tr><td><span class="id">P4</span></td><td>The player's deck has the same dense rows.</td><td>Left alone.</td><td><span class="st untouched">Not touched</span></td></tr>
+        <tr><td><span class="id">P5</span> <span class="id">PAT-8</span></td><td>Nothing keeps what was said for the players.</td><td>The Story So Far journal.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">PAT-2</span></td><td>The mood and the menu never meet.</td><td>Every Open ends with Then say; every choice has a line for the player.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">PAT-3</span></td><td>Nothing says in advance whether a scene is speech or improvisation.</td><td>Every scene shows its shape, its minutes and its read-aloud length, in the header and in the Episode drawer.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">PAT-5</span></td><td>Invisible stored state does quiet damage.</td><td>The only stored preference is the width, and it is shown.</td><td><span class="st fixed">Fixed</span></td></tr>
+        <tr><td><span class="id">PAT-7</span></td><td>Controls you can only find by memorised label.</td><td>Every Book key is a word, not an icon. Foundry's and Stagecraft's rows are unchanged.</td><td><span class="st partly">Partly</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="sechead">
+    <span class="label">Writing a scene</span>
+    <h2>A scene is a page you can read in any editor</h2>
+  </div>
+  <div class="cols2">
+    <div class="stack measure">
+      <p>Each scene is a Markdown file in <code>canon/book/</code> that reads like a printed module. <code>npm run book</code> turns the pages into what Foundry loads, and refuses a page with a mistake, naming the line.</p>
+      <p>The build also checks the things that make choices fun: every flag a choice sets must be read by a later scene, every flag read must be set first, every choice needs a line for the player and a line for you, every ending tells the players something, and every scene fits its budget (at most ten cards and six people).</p>
+      <p>Every person is written once, in <code>cast.md</code>, with their voice, their starting attitude and their DCs, and recurs from there.</p>
+    </div>
+    <pre class="page-src" aria-label="A real card from Second Period">### Choice · Where do you go?
+ask: Second period is yours. Where does your character go?
+each: yes
+- The workshop | Hulda Brack's machine shop, and a safety talk. | Tools,
+  hands and control panels. On a success in the room, pays off tonight:
+  +2 on the drain chamber's panels. [+room-workshop]
+
+### Do · The workshop induction
+only if: room-workshop
+who: brack
+check: Crafting or Athletics DC 15
+success: They can work safely on her floor, and she shows them how a
+  control panel thinks: +2 circumstance on panel work tonight. [+took-workshop]</pre>
+  </div>
+</section>
+
+<section id="review">
+  <div class="sechead">
+    <span class="label">A second reader</span>
+    <h2>A cold review of the new pages, and all 25 findings fixed</h2>
+  </div>
+  <div class="measure stack">
+    <p>When both episodes were written, a separate agent read every page against canon with nothing else to go on. It found 25 problems. All 25 are fixed, and the kinds a machine can see are now tests, so they cannot come back:</p>
+  </div>
+  <ul class="why cost">
+    <li>An ending that gave the table credit it had not earned (First Contact's told lines said "stopped all three" whatever happened). The fight now has one ending per real outcome, the encounter's help in steps on a card, and a card for each place a track can reach.</li>
+    <li>Held-back facts creeping into what players hear. A test now fails if read-aloud, Then say, a choice or a told line names the Sap, the cult, the Watcher, or the elf at Assembly as a founder.</li>
+    <li>Cut facts returning (article nine, a "hydraulic compensation" aside). The same test fails them.</li>
+    <li>Payoffs for being in a room instead of succeeding there; a lie on Form 12-B that came back when canon says it stands unchecked; Nozomi named in more detail than canon allows; a refusal path with no card of its own.</li>
+  </ul>
+  <p class="measure">The whole test suite passes: 5,391 tests, 73 of them the Book's own. A live check in the rig's Foundry (<code>tools/book/live-check.mjs</code>) passes all 14 of its checks.</p>
+</section>
+
+<section id="open">
+  <div class="sechead">
+    <span class="label">Not done, and yours to decide</span>
+    <h2>What this does not do yet</h2>
+  </div>
+  <ul class="plain">
+    <li><strong>Nothing is on the live server.</strong> All of it lives on the branch <code>gm-book/reimagining</code> in a separate folder, so the auto-sync watcher never saw it. Whether the Book replaces the Runner for real is your call.</li>
+    <li><strong>Haunts, rests and the Magic Show</strong> still run in the Scene Runner, which is untouched.</li>
+    <li><strong>Every page is drafted.</strong> The Sign-Off can now seal a Book page, but none has been through it. The Sign-Off's automatic checklist still reads the old briefs, so on a Book page its passes are run in conversation. The Approvals Desk does not read Book pages.</li>
+    <li><strong>Episode Two is pencil,</strong> like everything past Episode One. Its people (Kiku and the Paper Lantern, Shige of the Salt Dogs, Satoru, Soma, Tomoe) are already pencil in canon, from canon's own plan for Episode Two, so the whole episode waits for your read. Episode One's pages cite only what canon already holds.</li>
+    <li><strong>canon/scenes is untouched.</strong> The Book is a parallel rewrite of the same two episodes. If you want it, the next step is to decide whether Book pages become the canon form of these scenes.</li>
+    <li><strong>First Contact's balance.</strong> The three things are sf2e's own Ferrofluid Ooze: three level-2 creatures, a Moderate fight for six level-2 pilots on their own sheets. The machine sheets that should make it easier are not built yet.</li>
+    <li><strong>Outside the Book</strong>, Foundry's sidebar, the Director Bar, the chalk row and the player's deck are as they were.</li>
+  </ul>
+</section>
+
+<section id="try">
+  <div class="sechead">
+    <span class="label">Trying it</span>
+    <h2>How to see it for yourself</h2>
+  </div>
+  <div class="stack measure">
+    <p>The playtest rig's Foundry already has this build installed. Start it (the <code>foundry-playtest</code> entry, port 30100), join as Gamemaster, and press BOOK on the left edge. To reinstall it from the branch's folder:</p>
+    <code class="cmd">cd C:\Users\Hivemind\bi-book &amp;&amp; node tools/playtest/pt.mjs build</code>
+    <p>To read the pages instead: <code>canon/book/c1e1/</code> and <code>canon/book/c1e2/</code> in that folder, and <code>design/gm-book.md</code> for the design.</p>
+  </div>
+</section>
+
+</div>
+
+<dialog id="lb" aria-label="Screenshot, full size">
+  <div class="lb-inner">
+    <div class="lb-img"><img id="lb-img" alt=""></div>
+    <div class="lb-bar">
+      <p id="lb-cap"></p>
+      <button type="button" id="lb-prev">← Previous</button>
+      <button type="button" id="lb-next">Next →</button>
+      <button type="button" id="lb-close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const plates = [...document.querySelectorAll(".plate")];
+  const lb = document.getElementById("lb");
+  const img = document.getElementById("lb-img");
+  const cap = document.getElementById("lb-cap");
+  let at = 0;
+  const show = (i) => {
+    at = (i + plates.length) % plates.length;
+    const p = plates[at];
+    const fig = p.closest("figure");
+    img.src = p.dataset.full;
+    img.alt = p.querySelector("img").alt;
+    cap.textContent = `${p.querySelector(".tag").textContent} · ${fig.querySelector("figcaption").textContent}`;
+  };
+  plates.forEach((p, i) => p.addEventListener("click", () => { show(i); if (!lb.open) lb.showModal(); }));
+  document.getElementById("lb-prev").addEventListener("click", () => show(at - 1));
+  document.getElementById("lb-next").addEventListener("click", () => show(at + 1));
+  document.getElementById("lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-img")) lb.close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.open) return;
+    if (e.key === "ArrowRight") show(at + 1);
+    if (e.key === "ArrowLeft") show(at - 1);
+  });
+})();
+</script>

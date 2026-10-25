@@ -1,0 +1,240 @@
+# The GM Book
+
+**Status:** built on the branch `gm-book/reimagining` (2026-10-25), from Ingram's overnight brief: read the UI/UX review of
+the Scene Runner (the claude.ai doc *UI/UX review: Scene Runner and module interface*, kept at
+`reviews/ui-ux-review-2026-10-25.md`), then reimagine the GM's tool and rewrite Episodes One and Two together, "a UI with
+breathing space, slightly larger than current sized text and clarity", and "a story with some fun choices to make along
+the way, that have fun impacts". This document is the design; the case for it, with 32 screenshots, is the report
+`reviews/gm-book-shots/report.html` (published privately as https://claude.ai/artifact/Ud7KKQYX5VFk46TKr2SitJ).
+
+**Approved 2026-10-25.** Ingram, after reading the report: "The GM Book should completely replace the scene runner, I've
+read your report and I'm very impressed with it as an improvement." The Book replaces the Scene Runner entirely; until
+the haunts and the night's rests are rewritten as Book pages, the Runner stays in the module, untouched, for those alone.
+
+## 1. What a GM needs from a tool at the table
+
+A GM at the table is doing three things at once: talking, listening, and glancing down. Everything on the screen has to
+be answerable in one glance, and nothing may cost a scroll to find. The review measured the old Runner at about 74
+screens of scrolling to read Episode One, and found that the size of a scene on screen tracked how much speech it had,
+not how hard it was to run (PAT-1, PAT-3). The tool has to answer nine questions, in this order of how often they are
+asked:
+
+1. **Where am I?** The scene, what the table is looking at, how long we have been here, what comes next.
+2. **What do I say now?** The read-aloud, big and continuous, in order, and the spoken menu that goes with it.
+3. **What can they do here?** The levers, each with what it pays, its roll and all four results, on the card.
+4. **Who is here?** What each person wants, says first, will tell, will never tell, and how they feel about the group.
+5. **What is secret?** Kept apart from everything spoken, behind a deliberate press.
+6. **How can this end?** The landings, and what each one makes true later.
+7. **What has already happened that changes this?** The earlier choices, surfaced where they matter, with names.
+8. **What do I press?** Going live, asking the players, asking for a roll, a handout, a fight: each one obvious, and the
+   one-way ones unmistakable.
+9. **What did I decide?** One stamp for how the scene landed, and a note line that costs nothing.
+
+## 2. The shape of a scene: Open, Play, Land
+
+The review's thesis (tab *Toward a redesign*) is adopted whole: a scene is three things with three lifespans, and
+authoring weight belongs at the two ends.
+
+- **Open** (setup): short, scripted, reliable. The point of the scene in one plain sentence; what earlier choices change
+  here (**Because**); the read-aloud as one continuous text; **Then say**, the spoken menu that joins the mood to the
+  options (PAT-2); who is on stage.
+- **Play** (drift): not a script but a board. **Levers** are what the players can do here, each a typed card (Talk,
+  Look, Do, Choice, Fight, Give), carrying its outcome text inline. **People** are cards with an attitude dial.
+  **If they…** answers attack, lie, refuse and walk out. **Secrets** sit in their own guarded drawer.
+- **Land** (resolution space): two to four named ways the scene can end, each with what becomes true, what the players
+  are told, and a free "Something else". The GM stamps one; the stamp stays provisional until the scene is closed (the
+  FATE discipline: collect everything, decide once). Episode threads (stakes questions, PbtA's sense) are marked here.
+
+The three are tabs, numbered 1 2 3, so no part of a scene is more than one press from any other, and none of them is
+long. A Book scene is written to fit: an Open of about a screen, a Play board of six to ten cards, two to four landings.
+
+## 3. The look
+
+The paper register (visual-identity.md §1b): the Book is a document a person wrote, so it is set like a printed module.
+
+- **Type.** Body text is 18px Signika at 1.6 line height; read-aloud is 21px Spectral at 1.7, in a boxed panel with a
+  brass rule, measure capped at about 68 characters; Read out mode sets it at 28px. Sized for Ingram's screen, a 16:9
+  4K monitor at 150% (a 2560 x 1271 window), where every screenshot in the report was taken. Labels are Antonio, tracked. Numbers are Share Tech Mono.
+- **Space.** 30px padding inside the page, 16px between cards, nothing touching the edge. One idea per card. Cards sit
+  in two columns from a page 860px wide and three from 1200px (the Wide size on her screen). The breathing room is in
+  the type and the line height, not in dead height: a closed card puts its tags on the kind line, and the header and
+  footer are kept slim, so Intake Medicals' whole board fits one screen at Comfortable (measured, §12 of the report).
+- **Genre boxes.** Each lever kind has one icon and one colour band, in the campaign's honest palette, the way Paizo's
+  Encounter / Exploration / Treasure boxes answer "is there a fight here" by shape alone: Talk (brass), Look (phosphor
+  green), Do (steel blue), Choice (amber), Fight (signal red), Give (bone). Violet stays reserved for Claimants.
+- **Secrets** are the one dark surface on the page: ink-black, closed until pressed, with a lock. They are never inline
+  with read-aloud text (PAT-6).
+- **One-way actions** (a handout, a fight, going live, closing a scene) wear a hatched edge and a ⚑, and ask in place,
+  never in a modal (PAT-4): the first press arms the button and says what cannot be undone, the second does it.
+- **Width** is one of three visible sizes (Narrow, Comfortable, Wide), shown on the header with the current one lit.
+  There is no hidden drag handle and no invisible stored state (PAT-5, G8, G9). The Book never collapses its layout
+  silently: below its smallest size it says so.
+
+## 4. Reading is not cueing
+
+The old Runner fused "open this scene's script" and "show this scene to the table" into one click (M3), and gated every
+cue with a modal (G7) that stacked four deep. In the Book:
+
+- Opening a scene in the episode list, or pressing Next, only changes what the GM is reading. The table never moves.
+- The header always says what the table is on: **● Live** when the GM is reading the live scene, or **Reading ahead —
+  the table is on Kit Issue** with a **Go live** button.
+- Go live is a one-way action (§3): armed by one press, done by the second. A drafted scene says "Draft" on the button
+  itself; there is no separate modal and nothing can queue.
+- The time on a scene is the time since it went live, capped: anything under a minute reads "just now", anything over
+  six hours reads "—" (G6).
+
+## 5. The format: a scene is a Markdown page
+
+Ingram's second named fear is that writing content becomes a second job. A scene in the Book is written as a Markdown
+page that reads like a printed module, so it can be written and read in any editor and on GitHub, and is compiled by
+`npm run book` into the JSON the module loads (`data/book/<episode>.json`). The grammar is small and strict, and the
+build names the line of any mistake.
+
+```
+canon/book/
+  cast.md                    every recurring person, once: who they are, how they talk, their DCs
+  c1e1/_episode.md           the episode: its point, threads, flags, and what is NOT a thread
+  c1e1/01-from-up-here.md    one file per scene, in play order
+  ...
+```
+
+A scene page:
+
+```markdown
+---
+id: c1e1-assembly
+title: Assembly
+shape: speech, choice
+minutes: 20
+where: The drill hall, on the island.
+backdrop: episode-c1e1--assembly
+sound: episode-c1e1--assembly
+cast: takamine, vetch, brack, wren
+---
+
+The point: They hear why the Directorate is in Kurose, choose how to stand for the anthem, and Vetch collects them.
+
+## Because
+- if filed-loudly: The hall already knows about the vial.
+
+## Open
+> The drill hall smells of floor polish and four hundred people.
+
+### Then say
+- You can stand for the anthem, or not.
+
+## Levers
+### Choice · The anthem
+ask: The piano starts and four hundred people stand. What does your character do?
+each: yes
+- Stand and sing | Stand, and sing the words you know. | Nothing on the record. [+stood-and-sang]
+- Stay seated | Stay in your seat. | Vetch writes the name in his book. [vetch -1] [+in-vetchs-book]
+
+### Look · The charter
+check: Society DC 15
+gets: The four founders' signatures.
+success: They read three of the four names. [+read-the-charter]
+
+## People
+### Seiichi Takamine {#takamine}
+wants: This intake to understand what it has joined.
+opens: "My name is Seiichi Takamine."
+
+## Secrets
+- Wren is watching the intake, not the speaker.
+
+## If they
+- walk out: Vetch follows them to the door and writes the name down.
+
+## Landings
+### They listened {#listened}
+looks like: Everyone stood, or nobody made a scene of not standing.
+becomes: Nothing on the record yet. [+assembly-quiet]
+told: Section Nine sat through the address in the front row.
+```
+
+**Effects** are tokens in square brackets at the end of a choice option, a check result or a landing:
+`[+flag]` sets a flag, `[-flag]` clears one, `[vetch +1]` moves a person's attitude one step, and
+`[thread rand]` marks a thread as touched. **Conditions** (in Because and in a lever's `only if:`) are a flag, `not
+flag`, or `person >= friendly`, joined by `and`. Every flag is declared in its episode's `_episode.md` with what it
+means; the corpus test fails a flag that is set and never read, read and never set, or used and never declared, so a
+choice cannot land in a void and a plant cannot be forgotten. A flag that only exists to be remembered is declared
+`log` and is shown in the episode's record instead.
+
+A choice made by each player (`each: yes`) records who picked what, so a later Because names them: "Because Aiko and
+Ren went to the workshop: +2 on the panels."
+
+## 6. State
+
+One world setting, `bookState`, written only by the GM:
+`{ episode, reading, live, liveSince, flags, picks, attitudes, landings, read, results, threads }`. Attitudes are SF2E's
+five steps (hostile, unfriendly, indifferent, friendly, helpful); a person's starting step comes from `cast.md`, and the
+state holds the step they are on now. The pure model is `scripts/core/book/state.mjs`; nothing in it touches Foundry.
+
+## 7. The players' side
+
+Nothing a player heard used to be kept anywhere (PAT-8, P5). The Book keeps **The Story So Far**, a journal every player
+can read: when the GM marks a read-aloud as read (or reads it in Read-out mode), it is filed on that scene's page, and
+when a scene closes its landing's `told` line is added. Nothing GM-only can reach it: only read-aloud and `told` text
+are ever written there, and both are player-facing by definition.
+
+## 8. What it reuses
+
+The Book is new code over old plumbing, and reuses rather than rebuilds: `director-panel.mjs#cueScene` and the travel
+sequence to move the table; the Check Console (`openCheckConsole`) to put a roll to the table, with the Book's lever as
+its source; the choice prompt (`openChoicePrompt`) for every group question, with "Something else" added automatically;
+`fight-setup.mjs#setUpFight` for fights; `handouts.mjs#fileHandout` for papers; `stage.mjs#summonToStage` for the stage;
+`audio-director.mjs#applySoundscape` for sound; `session-log.mjs#recordLogEntry` for notes. The Foundry scenes, art and
+Stagecraft stages built for the old briefs are the Book's backdrops (`backdrop:` names the old brief).
+
+## 9. Tests
+
+`test/book/*.test.mjs`: the parser (grammar, errors with line numbers), the state model, the view model, and the corpus
+(every page in `canon/book` builds, every reference resolves, every flag is set and read, every choice has a blurb and
+a consequence, every landing has a `told` line, every scene fits its budget). `tools/book/shoot.mjs` drives a real
+Foundry (the playtest rig's, port 30100) with real clicks and takes the screenshots in the report.
+
+## 10. Not carried over yet
+
+Haunts, the night's rests and the Magic Show still run in the Runner, which is untouched; they are outside Episodes
+One and Two. The Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's automatic checklist
+(the board's Completeness checks) reads the old briefs; on a Book page the four passes are run in the conversation and
+recorded with the same commands.
+
+## 11. Her edits (design/scene-edits.md, her hard rule)
+
+Ingram rewrites scenes only on the live server, and nothing old may overwrite what she wrote. In the Book:
+
+- **Edit page** (a key on the header) opens the page itself, the Markdown it was built from, in a text box. The line
+  under the box says, as she types, whether it still reads as a page (and which line does not); **Save** is off until
+  it does. Typing never re-renders the window. Cancel with unsaved changes arms first, like every one-way action.
+- **Save** writes one immutable record into the module's `storage/` (`core/book/edits.mjs#makeEditRecord`): the page
+  as she left it, the page she started from, and a hash of each. A deploy never touches `storage/`.
+- **What the Book shows**: each compiled scene carries its page and its hash (`file`, `source`, `sourceHash`); her
+  latest record for a page is laid over it until the deployed page is hers (`overlayEdits`), and the header says
+  "Your edit · saved 12 min ago". A record the ledger calls settled is never laid over a page again.
+- **Home**: `npm run book:edits` (also step 0 of every deploy) pulls the records into `harvest/book-edits/` and merges
+  each three ways with `git merge-file`: her page word for word if the repo has not changed; both changes if the repo
+  changed elsewhere; a **clash** if it changed the same lines, which writes nothing and is settled her way with
+  `resolve <id> --hers`. Each merge prints her change line by line. The ledger is `data/book/edits.json`, written only
+  by the tool and deployed with the Book.
+- **The guard**: `npm run book:edits -- check`, a test, and every deploy fail while any line she wrote in a merged edit
+  is missing from its page (she may take her own lines back out; nothing else may).
+- Live check: `node tools/book/live-check.mjs` in the playtest rig (real clicks and typing; it cleans up after itself).
+
+## 12. Sealing a Book page
+
+**Her seal in the Book (D097, 2026-10-25).** Ingram reads a page in the Book and presses **Seal this page** (one-way: the
+first press arms it, the second seals the page as it reads now, her own edit included). The press is one record in the
+module's `storage/` (`core/book/seals.mjs`), naming the page and the hash of the text she read; the Book shows the page
+sealed at once (the Draft mark and the key go, "Sealed · saved just now" shows). `npm run book:edits` (and deploy step
+0) brings the record home and, after her edits are merged, applies it through `seal.mjs book-key`, which refuses if the
+page is no longer exactly the text she sealed; `core/promote.mjs#sealByReading` decides, as `seal()` does for the passes.
+No Sign-Off passes are needed for a Book page. She may also seal by saying so in chat, which Claude records with
+`seal.mjs`.
+
+**Or the Sign-Off's passes.** A Book page can still be sealed with the Sign-Off's own commands and the same `seal()` decision (`node
+tools/scene-signoff/seal.mjs pass c1e1-assembly comprehension CLEAR` and so on). Its record lives beside the pages in
+`canon/book/reviews/<scene id>.json`, written only by `seal.mjs`; a seal sets the page's front-matter status to
+`live`, which takes the Draft mark off its header and its Go live key. The build refuses a page that says `status:
+live` without a sealed record behind it, so a status typed into a page (an edit included) cannot pass as a seal.

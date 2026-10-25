@@ -1,0 +1,13 @@
+1 Book edit(s) in C:\Users\Hivemind\bi-book\tools\playtest\foundry-data\Data\modules\blank-inheritance\storage; 1 new. 1 seal(s); 1 new.
+
+MERGED  canon/book/c1e1/09-the-train-back.md  (book-edit-c1e1-the-train-back-20261025T114315534-yvEaQp, saved by Gamemaster at 2026-10-25T11:43:15.534Z)
+        Her page, word for word.
+        @@ -13,3 +13,3 @@ status: drafted
+         
+        -The point: A quiet ride back across the causeway at dusk, a moment for anyone who wants one, and then the stores hatch before nineteen hundred, where they decide how to hand in their paper.
+        +The point: A slow, quiet ride back across the causeway at dusk, a moment for anyone who wants one, and then the stores hatch before nineteen hundred, where they decide how to hand in their paper.
+
+SEALED  canon/book/c1e1/09-the-train-back.md  (book-seal-c1e1-the-train-back-20261025T114321803-KK1pCB, by Gamemaster at 2026-10-25T11:43:21.803Z)
+        c1e1-the-train-back is LIVE -- sealed by Gamemaster in the Book on 2026-10-25.
+
+Rebuilt data/book.

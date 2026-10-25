@@ -1,0 +1,110 @@
+{
+  "01-book-arrival": {
+    "caption": "Arrival: the Book is a labelled key on the left edge of the screen. One press opens it; nothing else on the GM's screen has to change.",
+    "player": null
+  },
+  "02-book-from-up-here": {
+    "caption": "From Up Here: the point in one plain line, the speech as one continuous text with its length in minutes, one key to read it out, and the line that sets up the next scene.",
+    "player": null
+  },
+  "03-book-read-out": {
+    "caption": "Read out: the speech one page at a time in 28px type, Space for the next page. Every page turned is filed for the players in The Story So Far.",
+    "player": null
+  },
+  "04-book-intake-open": {
+    "caption": "Intake Medicals, Open: the point, what earlier choices change here (with the players' names), the read-aloud, and Then say: the options, said out loud.",
+    "player": null
+  },
+  "05-book-intake-play": {
+    "caption": "Intake Medicals, Play: the whole scene on one screen as typed cards (Choice, Look, Talk), each saying what it pays and what it can change, with secret rolls marked.",
+    "player": null
+  },
+  "06-book-intake-card-open": {
+    "caption": "One card opened in place: all four results on the card, each with what it makes true later. Pressing a result records it; no modal, and the board stays where it was.",
+    "player": null
+  },
+  "07-book-assembly-open": {
+    "caption": "Assembly, Open: the Deputy Director's address cut to about 260 words; the rest of what he knows became answers the players pull with their questions.",
+    "player": null
+  },
+  "08-book-assembly-faces": {
+    "caption": "Assembly: \"whose face do you watch?\" is a choice for each player, and each answer is remembered: Brack, Wren, Shucks and the elf at the end all notice back, in later scenes.",
+    "player": null
+  },
+  "09-book-go-live-armed": {
+    "caption": "Reading ahead never moves the table. Go live is one-way, so the first press arms it and says exactly what will happen; the second press does it. No modal, nothing can stack.",
+    "player": null
+  },
+  "10-book-ask-the-players": {
+    "caption": "A choice put to every screen: the question to read aloud, every option with the player's line and the GM's line, and the answers arriving live.",
+    "player": null
+  },
+  "11-player-choice-prompt": {
+    "caption": "The same question on a player's screen (Susumu's): the options in plain words, no dice, and Something else always there.",
+    "player": "PT Player 1"
+  },
+  "12-book-flood-tunnel-play": {
+    "caption": "Flood Tunnel Clearance after a full session: every earlier choice lands on the card it changes, with names. Workshop +2, the stamp on the crates, the vial at the top.",
+    "player": null
+  },
+  "13-book-flood-tunnel-fight": {
+    "caption": "The fight card: who is at risk (mechanically easy, narratively hard), the one-way Set up the fight, and how it ends as a choice that carries into Episode Two.",
+    "player": null
+  },
+  "14-book-flood-tunnel-land": {
+    "caption": "Flood Tunnel, Land: three ways it can end, what each makes true, what the players are told. Stamping is provisional until the scene is closed.",
+    "player": null
+  },
+  "15-book-as-discussed": {
+    "caption": "Episode Two opens on what Episode One left behind: the vial filed so people would see, and Manako's number in someone's pocket.",
+    "player": null
+  },
+  "16-book-record": {
+    "caption": "The Record: where every person stands with the group now, everything that has become true and who made it so, the threads, and the session so far in plain words.",
+    "player": null
+  },
+  "17-book-episode": {
+    "caption": "The episode at a glance: every scene with its shape and length, how each closed scene landed, and which scene is live. Pressing one only opens it for reading.",
+    "player": null
+  },
+  "18-book-first-contact": {
+    "caption": "First Contact, Open: the rise, Vetch's order and Wren's answer as one read-aloud, and Then say: three targets, the order, the choice that is each player's own.",
+    "player": null
+  },
+  "19-book-hearing": {
+    "caption": "The Hearing: choices from both episodes come back at once, at the top and on the cards: the report on the sea wall, the note on the desk, the question at Assembly, the civics lesson.",
+    "player": null
+  },
+  "20-book-hearing-wide": {
+    "caption": "The same scene at the Wide size: three columns of cards, and further down, people with attitude dials. The width is one of three visible choices on the header, never a hidden drag.",
+    "player": null
+  },
+  "21-book-secrets": {
+    "caption": "Secrets are the one dark surface on the page, closed until pressed, and never inline with anything read aloud.",
+    "player": null
+  },
+  "22-book-the-names": {
+    "caption": "The last scene: six choices from two episodes come back once more in the closing montage, before the names on the board.",
+    "player": null
+  },
+  "23-player-story-so-far": {
+    "caption": "A player's screen: The Story So Far, every read-aloud the GM read and every scene's outcome, kept where any player can read it again.",
+    "player": "PT Player 1"
+  },
+  "24-book-first-contact-fight": {
+    "caption": "First Contact's fight, set up from its card: Track one, two and three (sf2e's Ferrofluid Ooze, reskinned) and all six characters. Taken by tools/book/live-check.mjs.",
+    "player": null
+  },
+  "25-book-edit-page": {
+    "caption": "Edit page: the page itself, as written, in a box the height of the Book. Taken by tools/book/live-check.mjs.",
+    "player": null
+  },
+  "26-book-edit-refused": {
+    "caption": "A change that breaks the page is named with its line, and Save stays off. Taken by tools/book/live-check.mjs.",
+    "player": null
+  },
+  "27-book-edit-saved": {
+    "caption": "Saved: the Book shows her words at once, marked as her edit. Taken by tools/book/live-check.mjs.",
+    "player": null
+  }
+}

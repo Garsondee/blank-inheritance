@@ -46,6 +46,8 @@ import {
   registerSceneRunnerSettings,
   resetSceneRunnerCache
 } from "./foundry/scene-runner.mjs";
+import { mountBook, openBook, registerBookSettings, resetBookCache, toggleBook } from "./foundry/book.mjs";
+import { openStorySoFar } from "./foundry/story-so-far.mjs";
 import {
   cancelCityDeparture,
   cityState,
@@ -155,6 +157,10 @@ Hooks.once("init", () => {
       // the API rather than taking up room on a panel used mid-scene.
       openSceneRunner,
       resetSceneRunnerCache,
+      // The GM Book (design/gm-book.md): the GM's script for Episodes One and Two.
+      openBook,
+      toggleBook,
+      openStorySoFar,
       // Session-zero character creation (design/induction-terminal.md).
       // Deliberately not auto-mounted on ready -- the "opens automatically
       // for a characterless user" trigger isn't built yet, so this is the
@@ -286,6 +292,8 @@ Hooks.once("init", () => {
   // happened. All GM-written, all world-scoped: what the table did is a fact
   // about the campaign, not about one browser.
   registerSceneRunnerSettings();
+  // The GM Book's run state and its one visible per-browser preference, its width (design/gm-book.md §3, §6).
+  registerBookSettings();
 
   // Departures on The City: the one GM-written world setting every screen
   // redraws from, and the guards that stop a player moving a pawn by hand
@@ -577,6 +585,13 @@ Hooks.once("ready", async () => {
     console.error("Blank Inheritance | Could not mount the scene runner:", err);
   }
 
+  // The GM Book, the GM's script for Episodes One and Two. GM-only inside mountBook, like the runner.
+  try {
+    mountBook();
+  } catch (err) {
+    console.error("Blank Inheritance | Could not mount the GM Book:", err);
+  }
+
   // The personal comm device. Every client -- unlike the scene runner, both
   // seats carry a phone, just with a different app list (foundry/phone.mjs's
   // own GM_APPS/PLAYER_APPS). Its own try, same reasoning as every other
@@ -688,6 +703,7 @@ Hooks.once("ready", async () => {
   startWorldSync({
     beforeApply: async () => {
       resetSceneRunnerCache();
+      resetBookCache();
       await reloadStages().catch((err) => console.warn("Blank Inheritance | Could not reload the stages:", err));
     }
   }).catch((err) =>

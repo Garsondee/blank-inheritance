@@ -18,7 +18,7 @@ test("REAL DATA: a context pack puts ink, open and pencil apart, with her words 
   assert.ok(order.every((i) => i >= 0), "every section is there");
   assert.deepEqual([...order].sort((a, b) => a - b), order, "in that order");
   assert.match(pack, /manako\.name\s+\[decided/);
-  assert.match(pack, /## Pencil \(\d+\): not yet gone through; never cite in play material[\s\S]*manako\.was-warning/);
+  assert.match(pack, /## Pencil \(\d+\): not yet gone through; drafted pages may use them; a sealed page may not \(D097\)[\s\S]*manako\.was-warning/);
   assert.match(pack, /### D068/);
   assert.match(pack, /> "Lore: The directorate have a large number/);
   assert.match(contextPack(model, "nothing-here"), /Nothing in canon has the id/);

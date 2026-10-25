@@ -18,7 +18,9 @@
 /**
  * The actors a fight needs: one per creature, numbered when there is more
  * than one ("Giant Centipede 3"), each from the compendium entry the
- * encounter names. A creature with no compendium entry cannot be set up and
+ * encounter names. A creature the table calls something else carries
+ * `called`: one name each (First Contact's "Track one", "Track two", "Track
+ * three", which is what Wren calls them on the net), or one name to number. A creature with no compendium entry cannot be set up and
  * is named in `missing`, so the card can say so rather than half-build.
  */
 export function fightRoster(encounter) {
@@ -31,8 +33,12 @@ export function fightRoster(encounter) {
       missing.push(name);
       continue;
     }
+    const called = creature.called;
     for (let n = 1; n <= count; n += 1) {
-      roster.push({ uuid: creature.compendium, baseName: name, name: count > 1 ? `${name} ${n}` : name, n });
+      let shown = count > 1 ? `${name} ${n}` : name;
+      if (Array.isArray(called) && called[n - 1]) shown = called[n - 1];
+      else if (typeof called === "string" && called) shown = count > 1 ? `${called} ${n}` : called;
+      roster.push({ uuid: creature.compendium, baseName: name, name: shown, n });
     }
   }
   return { roster, missing };

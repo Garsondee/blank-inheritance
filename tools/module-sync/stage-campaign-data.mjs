@@ -25,6 +25,7 @@ import { listSources } from "./local-hash.mjs";
 export const SYNCED_CAMPAIGN_DIRS = [
   "antagonists",
   "audio",
+  "book",
   "campaign",
   "challenges",
   "characters",

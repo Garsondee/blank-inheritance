@@ -28,6 +28,7 @@
           "count": { "type": "integer", "default": 1 },
           "compendium": { "type": ["string", "null"], "description": "The shipped compendium entry this creature is, as a Foundry UUID (Compendium.sf2e.<pack>.Actor.<id>). The Scene Runner's Set up the fight key (foundry/fight-setup.mjs) brings in one Actor per count from it. test/tier3-fight-setup-contract.test.mjs checks it resolves in the shipped packs." },
           "statline": { "type": ["string", "null"], "description": "One line the fight card prints, so the GM runs a turn without opening a sheet: AC, HP, saves, Perception, speed, strikes. The contract test holds its numbers to the compendium entry." },
+          "called": { "type": ["string", "array", "null"], "items": { "type": "string" }, "description": "What the table calls these creatures when that is not the compendium entry's name: one name per creature (an array as long as count), or one name to number (Track gives Track 1, Track 2). The Actors that Set up the fight makes take these names." },
           "build": { "type": "string", "description": "Notes on what the creature is and how it was chosen." }
         }
       }

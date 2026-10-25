@@ -26,6 +26,7 @@
  */
 
 import { stageFrame } from "../core/camera-fit.mjs";
+import { leftDrawerEdge } from "./drawer-edge.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -40,9 +41,7 @@ const MODULE_ID = "blank-inheritance";
  * the right answer to give a camera being set at the moment it opens.
  */
 export function drawerInset() {
-  const host = globalThis.document?.getElementById("bi-scene-runner");
-  if (!host?.querySelector(".bi-runner-shell--open")) return 0;
-  return Math.max(0, host.getBoundingClientRect().right);
+  return leftDrawerEdge(globalThis.document);
 }
 
 /** True when this scene is meant to be staged rather than played on. */

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book-index.schema.json",
+  "title": "GM Book: the list of compiled episodes",
+  "description": "data/book/index.json, written by tools/book/build.mjs: the GM Book's episodes in play order (design/gm-book.md §5). Built, never edited by hand.",
+  "type": "object",
+  "required": ["$schema", "episodes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "scenes"],
+        "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "number": { "type": ["integer", "null"] }, "scenes": { "type": "integer" } }
+      }
+    }
+  }
+}

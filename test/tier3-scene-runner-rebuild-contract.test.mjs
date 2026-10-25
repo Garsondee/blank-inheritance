@@ -89,7 +89,9 @@ test("a staged scene's camera is never pinned: it is only framed (beside the dra
   assert.match(camera, /leftInset: drawerInset\(\)/);
   const inset = camera.match(/export function drawerInset\(\) \{[\s\S]*?\n\}/)?.[0];
   assert.ok(inset, "drawerInset is missing or no longer exported (the Stagecraft bridge reads it too)");
-  assert.match(inset, /querySelector\("\.bi-runner-shell--open"\)\) return 0;/, "a shut drawer (and every player, who has none) must see the plain full-window cover");
+  // Since the GM Book, the drawer is whichever is open, the Book or the Runner: foundry/drawer-edge.mjs decides, and a
+  // shut drawer (and every player, who has none) gets 0 there (test/book/drawer-edge.test.mjs).
+  assert.match(inset, /return leftDrawerEdge\(globalThis\.document\);/, "drawerInset must ask the shared drawer edge");
   const refit = camera.match(/export function refitStageCamera\(\) \{[\s\S]*?\n\}/)?.[0];
   assert.match(refit, /canvas\.animatePan\(/, "the refit glides through Foundry's public pan; it does not pin");
   assert.match(camera, /export function syncCameraToScene\(\) \{[\s\S]*?canvas\.pan\(frame\)/);

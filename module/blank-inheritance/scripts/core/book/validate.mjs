@@ -1,0 +1,193 @@
+/**
+ * The GM Book's checks: what makes a Book page well built, as findings rather than hopes.
+ *
+ * design/gm-book.md §5 and §9. Run by tools/book/build.mjs (an error stops the build) and by
+ * test/book/corpus.test.mjs. Pure: it is handed the compiled episodes and the ids that exist elsewhere in the
+ * campaign (encounters, old briefs for backdrops, soundscapes, handouts), and returns findings.
+ *
+ * The rules that carry the design:
+ * - a flag that is set must be read somewhere (a Because, an `only if:`), or be declared `(log)`: no choice lands in a void;
+ * - a flag that is read must be set somewhere: no Because waits on something that can never happen;
+ * - every flag is declared, with what it means, in an episode page;
+ * - a choice has a question, at least two options, and each option a player's line and a GM's line;
+ * - every landing says what the players are told;
+ * - a scene with things to do has a "Then say", the spoken menu (review PAT-2);
+ * - a scene fits: at most ten levers, six people, five landings, and a read-aloud a GM can say without losing the table.
+ */
+
+import { wordCount } from "./view.mjs";
+
+/** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
+export const TOOLS = Object.freeze(["equipment-locker"]);
+
+export const BUDGET = Object.freeze({ levers: 10, people: 6, landings: 5, readWords: 520, speechWords: 1500, blurb: 90 });
+
+function finding(list, level, where, message) {
+  list.push({ level, file: where?.file ?? "?", line: where?.line ?? 0, message });
+}
+
+/** Every effect and condition in a scene, with where it is, for the flag accounting. */
+function* uses(scene, file) {
+  for (const b of scene.because ?? []) for (const c of b.when) yield { kind: "read", clause: c, where: { file, line: b.line } };
+  for (const lever of scene.levers ?? []) {
+    for (const c of lever.onlyIf ?? []) yield { kind: "read", clause: c, where: { file, line: lever.line } };
+    for (const o of Object.values(lever.outcomes ?? {})) for (const e of o.effects) yield { kind: "effect", effect: e, where: { file, line: lever.line } };
+    for (const o of lever.options ?? []) for (const e of o.effects) yield { kind: "effect", effect: e, where: { file, line: lever.line } };
+  }
+  for (const l of scene.landings ?? []) for (const e of l.effects ?? []) yield { kind: "effect", effect: e, where: { file, line: l.line } };
+}
+
+/**
+ * @param books  [{ episode, scenes, cast, files: { scenes: { id: file }, episode: file, cast: file } }] in play order
+ * @param known  { encounters: Set, briefs: Set, soundscapes: Set, handouts: Set("<brief>/<id>") }
+ */
+export function validateBook(books, known = {}) {
+  const out = [];
+  const cast = new Map();
+  for (const book of books) for (const p of book.cast ?? []) cast.set(p.id, p);
+  const flags = new Map();
+  const threads = new Map();
+  const sceneIds = new Map();
+  for (const book of books) {
+    const epFile = book.files?.episode ?? `${book.episode.id}/_episode.md`;
+    for (const f of book.episode.flags ?? []) {
+      if (flags.has(f.id)) finding(out, "error", { file: epFile, line: f.line }, `the flag "${f.id}" is declared twice`);
+      flags.set(f.id, { ...f, file: epFile, set: [], read: [] });
+    }
+    for (const t of book.episode.threads ?? []) threads.set(t.id, t);
+    for (const s of book.scenes ?? []) {
+      if (sceneIds.has(s.id)) finding(out, "error", { file: book.files?.scenes?.[s.id] }, `two scenes share the id "${s.id}"`);
+      sceneIds.set(s.id, s);
+    }
+  }
+
+  for (const book of books) {
+    for (const scene of book.scenes ?? []) {
+      const file = book.files?.scenes?.[scene.id] ?? `${scene.id}.md`;
+      const at = (line = 1) => ({ file, line });
+      if (!scene.point) finding(out, "error", at(), "a scene needs its \"The point:\" line");
+      const isSpeech = (scene.shape ?? []).includes("speech");
+      const isQuiet = (scene.shape ?? []).some((s) => s === "breather" || s === "ending");
+
+      // references out of the Book
+      if (scene.backdrop && known.briefs && !known.briefs.has(scene.backdrop)) finding(out, "error", at(), `backdrop "${scene.backdrop}" is not a scene brief with built Foundry scenes`);
+      if (scene.sound && known.soundscapes && !known.soundscapes.has(scene.sound)) finding(out, "error", at(), `sound "${scene.sound}" is not a soundscape`);
+      if (scene.next && !sceneIds.has(scene.next)) finding(out, "error", at(), `next "${scene.next}" is not a scene`);
+      for (const id of scene.cast ?? []) if (!cast.has(id)) finding(out, "error", at(), `cast "${id}" is not in cast.md`);
+      for (const p of scene.people ?? []) if (!cast.has(p.id)) finding(out, "error", at(p.line), `"${p.name}" {#${p.id}} is not in cast.md: every person is written once there`);
+
+      // the Open
+      const readWords = (scene.open?.read ?? []).reduce((n, r) => n + r.paragraphs.reduce((m, p) => m + wordCount(p), 0), 0);
+      if (!(scene.open?.read ?? []).length) finding(out, "error", at(), "a scene needs read-aloud in its ## Open (lines starting with >)");
+      const limit = isSpeech ? BUDGET.speechWords : BUDGET.readWords;
+      if (readWords > limit) finding(out, "error", at(), `the read-aloud is ${readWords} words; a ${isSpeech ? "speech" : "scene"} may have at most ${limit}`);
+      if ((scene.levers ?? []).length && !(scene.open?.say ?? []).length) finding(out, "error", at(), 'a scene with levers needs "### Then say": the options, said out loud');
+
+      // budgets
+      if ((scene.levers ?? []).length > BUDGET.levers) finding(out, "error", at(), `${scene.levers.length} levers; at most ${BUDGET.levers}`);
+      const people = new Set([...(scene.cast ?? []), ...(scene.people ?? []).map((p) => p.id)]);
+      if (people.size > BUDGET.people) finding(out, "error", at(), `${people.size} people; at most ${BUDGET.people} in one scene`);
+      if ((scene.landings ?? []).length > BUDGET.landings) finding(out, "error", at(), `${scene.landings.length} landings; at most ${BUDGET.landings}`);
+      if (!(scene.landings ?? []).length) finding(out, "error", at(), "a scene needs at least one landing");
+      if ((scene.landings ?? []).length === 1 && !isQuiet && !isSpeech) finding(out, "warn", at(), "only one way for this scene to land: is there really no other?");
+
+      // levers
+      for (const lever of scene.levers ?? []) {
+        const l = at(lever.line);
+        for (const id of lever.who ?? []) if (!cast.has(id)) finding(out, "error", l, `who "${id}" is not in cast.md`);
+        if (lever.kind === "choice") {
+          if (!lever.ask) finding(out, "error", l, "a choice needs ask: the question put to the players");
+          if ((lever.options ?? []).length < 2) finding(out, "error", l, "a choice needs at least two options");
+          if (lever.each == null) finding(out, "error", l, 'a choice says "each: yes" (every player answers) or "each: no" (the group decides)');
+        }
+        for (const o of lever.options ?? []) {
+          if (o.id === "something-else") finding(out, "error", l, '"Something else" is added to every question by itself');
+          if (!o.blurb) finding(out, "error", l, `option "${o.label}" needs the player's line (Label | player's line | GM's line)`);
+          else if (o.blurb.length > BUDGET.blurb) finding(out, "error", l, `option "${o.label}": the player's line is ${o.blurb.length} characters; at most ${BUDGET.blurb}`);
+          if (o.blurb && /\bDC\b|\d+\s*%|\bd\d+\b|\broll(s|ing)?\s+(a|for|to|the dice|dice|against)\b/i.test(o.blurb)) finding(out, "error", l, `option "${o.label}": the player's line must not talk about dice or DCs`);
+          if (!o.consequence) finding(out, "error", l, `option "${o.label}" needs the GM's line: what choosing it means`);
+        }
+        if (lever.check && !lever.outcomes) finding(out, "error", l, "a check needs its results (success:, fail:, … or any:)");
+        if (lever.check && lever.outcomes && !lever.outcomes.any && !(lever.outcomes.success && lever.outcomes.fail)) finding(out, "error", l, "a check needs at least success: and fail:, or any:");
+        if (lever.kind === "fight") {
+          if (!lever.encounter) finding(out, "error", l, "a fight needs encounter: the encounter it sets up");
+          else if (known.encounters && !known.encounters.has(lever.encounter)) finding(out, "error", l, `encounter "${lever.encounter}" does not exist`);
+          if (!lever.stakes) finding(out, "error", l, "a fight needs stakes: who is at risk, so it is narratively hard (D094)");
+        }
+        if (lever.kind === "give") {
+          if (!lever.handout) finding(out, "error", l, "a give lever needs handout: <brief>/<handout id>");
+          else if (known.handouts && !known.handouts.has(`${lever.handout.briefRef}/${lever.handout.handoutId}`)) finding(out, "error", l, `handout "${lever.handout.briefRef}/${lever.handout.handoutId}" does not exist`);
+        }
+        if (lever.tool && !TOOLS.includes(lever.tool)) finding(out, "error", l, `tool "${lever.tool}" is not one the Book can open (${TOOLS.join(", ")})`);
+        if (lever.departure && known.briefs && !known.briefs.has(lever.departure)) finding(out, "error", l, `departure "${lever.departure}" is not a scene brief with a departure`);
+        if (!lever.gets && !lever.outcomes && !lever.options && !lever.tool && lever.kind !== "fight" && lever.kind !== "give") finding(out, "warn", l, `"${lever.title}" says nothing about what it gets them (gets:)`);
+      }
+
+      // landings
+      for (const landing of scene.landings ?? []) {
+        if (!landing.told) finding(out, "error", at(landing.line), `landing "${landing.title}" needs told: what the players are told`);
+        if (!landing.looksLike) finding(out, "warn", at(landing.line), `landing "${landing.title}" has no "looks like:" for the GM to recognise it by`);
+        if (landing.next && !sceneIds.has(landing.next)) finding(out, "error", at(landing.line), `landing next "${landing.next}" is not a scene`);
+      }
+
+      // secrets never spoken
+      const spoken = (scene.open?.read ?? []).flatMap((r) => r.paragraphs).join(" ").toLowerCase();
+      for (const secret of scene.secrets ?? []) {
+        const probe = secret.toLowerCase().slice(0, 40);
+        if (probe.length > 20 && spoken.includes(probe)) finding(out, "error", at(), `a secret is in the read-aloud: "${secret.slice(0, 60)}"`);
+      }
+
+      // a Because pinned to a card names a card of this scene
+      for (const b of scene.because ?? []) if (b.lever && !(scene.levers ?? []).some((l) => l.id === b.lever)) finding(out, "error", at(b.line), `Because @${b.lever}: there is no lever with that id in this scene`);
+
+      // threads named exist
+      for (const t of scene.threads ?? []) if (!threads.has(t.id)) finding(out, "error", at(), `thread "${t.id}" is not in any episode page`);
+
+      // the flag accounting
+      for (const use of uses(scene, file)) {
+        if (use.kind === "read") {
+          if ("flag" in use.clause) {
+            const f = flags.get(use.clause.flag);
+            if (!f) finding(out, "error", use.where, `the flag "${use.clause.flag}" is not declared in any episode page`);
+            else f.read.push(scene.id);
+          } else if (!cast.has(use.clause.person)) finding(out, "error", use.where, `"${use.clause.person}" in a condition is not in cast.md`);
+        } else {
+          const e = use.effect;
+          if (e.type === "set" || e.type === "clear") {
+            const f = flags.get(e.flag);
+            if (!f) finding(out, "error", use.where, `the flag "${e.flag}" is not declared in any episode page`);
+            else if (e.type === "set") f.set.push(scene.id);
+          } else if (e.type === "attitude" && !cast.has(e.person)) finding(out, "error", use.where, `"${e.person}" in an effect is not in cast.md`);
+          else if (e.type === "thread" && !threads.has(e.thread)) finding(out, "error", use.where, `thread "${e.thread}" is not in any episode page`);
+        }
+      }
+    }
+  }
+
+  for (const f of flags.values()) {
+    if (!f.set.length) finding(out, "error", { file: f.file, line: f.line }, `the flag "${f.id}" is never set by any choice, result or landing`);
+    if (!f.log && !f.read.length) finding(out, "error", { file: f.file, line: f.line }, `the flag "${f.id}" is set but never read: give it a Because or an "only if:" that pays it off, or mark it (log)`);
+  }
+  return out;
+}
+
+/** The ids of flags read before they could have been set (a Because in a scene that comes before every setter). */
+export function readBeforeSet(books) {
+  const order = new Map();
+  let n = 0;
+  for (const book of books) for (const s of book.scenes ?? []) order.set(s.id, n++);
+  const firstSet = new Map();
+  const reads = [];
+  for (const book of books) {
+    for (const s of book.scenes ?? []) {
+      for (const use of uses(s, s.id)) {
+        if (use.kind === "effect" && use.effect.type === "set") {
+          const was = firstSet.get(use.effect.flag);
+          if (was == null || order.get(s.id) < was) firstSet.set(use.effect.flag, order.get(s.id));
+        }
+        if (use.kind === "read" && "flag" in use.clause && use.clause.is) reads.push({ flag: use.clause.flag, scene: s.id });
+      }
+    }
+  }
+  return reads.filter((r) => firstSet.has(r.flag) && order.get(r.scene) < firstSet.get(r.flag));
+}

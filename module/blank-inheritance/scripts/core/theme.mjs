@@ -93,6 +93,7 @@ export const STYLESHEETS = Object.freeze([
   "styles/bi-check.css",
   "styles/bi-journeys.css",
   "styles/bi-music-strip.css",
+  "styles/bi-book.css",
   "styles/bi-foundry-bridge.css"
 ]);
 

@@ -180,6 +180,26 @@ export function setCheckConsoleProvider({ context = null, record = null } = {}) 
   recordResult = typeof record === "function" ? record : null;
 }
 
+/**
+ * The provider plugged in now, so a second one (the GM Book, foundry/book.mjs) can take the checks it opened and hand
+ * every other check on to the first.
+ */
+export function checkConsoleProvider() {
+  return { context: provideContext, record: recordResult };
+}
+
+/** Every roll on a check with its degree as the GM may see it: [{ userId, name, degree, total }] in the order they landed. */
+export function sessionResults(session) {
+  if (!session) return [];
+  return Object.entries(session.rolls ?? {})
+    .sort(([, a], [, b]) => (a.at ?? 0) - (b.at ?? 0))
+    .map(([userId]) => {
+      const user = game.users.get(userId);
+      const result = gmResult(session, userId);
+      return { userId, name: user?.character?.name ?? user?.name ?? null, degree: result?.degree ?? null, total: result?.total ?? null };
+    });
+}
+
 async function contextFor(session) {
   const fallback = { title: null, outcomes: {}, bySkill: null, recordedDegree: null, tally: null, canMark: false };
   if (!session || !provideContext) return fallback;

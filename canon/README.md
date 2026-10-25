@@ -46,8 +46,9 @@ brainstorming, lore discussions").
   from now on.
 - **Pencil** (`status: sketch`) is everything else: plans, history and ideas waiting for her to go through them. Her own
   earlier words carry `by: ingram`, and Claude's carry `by: claude`.
-- **Pencil may be read, discussed and drawn on the timeline, but play material never cites it.** A scene that needs a
-  pencil fact asks her to ink it first.
+- **Pencil may be read, discussed, drawn on the timeline and used in drafted play material** (D097, 2026-10-25). A
+  sealed scene, page or objective (`live` or `final`) never cites it: her seal approves what it says, so anything it
+  leans on is inked first.
 - **Pencil becomes ink only by her word:** `decide <id>` or `accept <id>` in a decision's `## Changes`. Once the
   timeline page is built, its **Ink it** writes that decision for her.
 - **An open fact is neither.** It is a question she still has to answer, wherever it sits.
@@ -67,7 +68,9 @@ brainstorming, lore discussions").
   is now frozen. New decisions start at D047 and have Ingram's words under `## Ingram` (quoted, verbatim), what they
   settle, and a `## Changes` list (below).
 - `sources/`: material Ingram gave as a whole document rather than as an answer, such as S001, her First Impact
-  dossier as first filed. A source record says where the original is and which parts of it still stand.
+  dossier as first filed. S002 is her rants: every message she types in a story conversation, word for word, newest
+  last, kept as the truth of what she hopes to see and play (2026-10-18). Add to it the same turn; read it before
+  guessing what she would choose. A source record says where the original is and which parts of it still stand.
 - `world/`: one file per person, place, group, thing or event. Each holds **facts**: single statements that are true
   now, each with a status, a source, who in the world knows it, and when the table is told it.
 - `plan/`: each chapter's episodes and scenes in play order, with a rough day and time of day and each scene's state;
