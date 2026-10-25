@@ -18,7 +18,7 @@
 import { ATTITUDES } from "./parse.mjs";
 
 export const STATE_VERSION = 1;
-export const DEGREE_ORDER = Object.freeze(["crit", "success", "fail", "critfail"]);
+export const DEGREE_ORDER = Object.freeze(["crit", "success", "fail", "critfail", "mark"]);
 const MAX_EVENTS = 400;
 
 export function emptyBookState() {
@@ -185,6 +185,7 @@ export function recordResult(state, scene, lever, { who = null, degree, at = nul
   let next = { ...state, results: { ...state.results, [key]: [...(state.results[key] ?? []), { who, degree, at }] } };
   const outcome = lever.outcomes?.[degree] ?? lever.outcomes?.any ?? null;
   if (outcome?.effects?.length) next = applyEffects(next, outcome.effects, { source: key, who: who ? [who] : [], at, cast, scene: scene.id, why: lever.title });
+  if (degree === "mark") return withEvent(next, at, scene.id, `“${lever.title}”: ${outcome?.text ?? "it happened"}`);
   const label = { crit: "a critical success", success: "a success", fail: "a failure", critfail: "a critical failure" }[degree];
   return withEvent(next, at, scene.id, `${who ?? "Someone"} rolled ${label} on “${lever.title}”.`);
 }

@@ -153,6 +153,19 @@ test("checks, conditions and effects read their small grammars", () => {
   ]);
 });
 
+test("a check's ways may be listed the way people write lists", () => {
+  assert.deepEqual(parseCheck("Society, Survival or Perception DC 13, each").ways, ["society", "survival", "perception"]);
+  assert.deepEqual(parseCheck("Society, Survival or Perception DC 13, each").each, true);
+});
+
+test("a lever may carry its own read-aloud, a Because may be pinned to a card, and a mark is an outcome with no roll", () => {
+  const s = parseScene(`---\nid: x\ntitle: X\n---\nThe point: p.\n\n## Because\n- if a @the-float: Shown on the card.\n- if b: Shown at the top.\n\n## Levers\n### Do · The float {#the-float}\ngets: g\nRead it, then go on.\n> The float rocks,\n> and stays.\n>\n> The sea rises.\nmark: It happened. [+c]\n`);
+  assert.deepEqual(s.because.map((b) => b.lever), ["the-float", null]);
+  assert.deepEqual(s.levers[0].read, ["The float rocks, and stays.", "The sea rises."]);
+  assert.equal(s.levers[0].text, "Read it, then go on.");
+  assert.deepEqual(s.levers[0].outcomes.mark, { text: "It happened.", effects: [{ type: "set", flag: "c" }] });
+});
+
 test("an episode page reads its threads, flags (with chip words) and what is not a thread", () => {
   const e = parseEpisode(`---\nid: c9\ntitle: T\nnumber: 9\n---\nThe point: p.\n\n## Threads\n### Who is Rand? {#rand}\nask: Who signed it?\nnot: Never answered.\n- One answer.\n\n## Flags\n- filed-loudly: Filed so people see — the base heard by supper.\n- quiet (log): Kept quiet. Nothing reads it.\n\n## Not threads\n- The jar.\n`);
   assert.equal(e.number, 9);

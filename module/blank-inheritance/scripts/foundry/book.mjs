@@ -301,6 +301,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       give: GMBook.#onGive,
       fight: GMBook.#onFight,
       departure: GMBook.#onDeparture,
+      tool: GMBook.#onTool,
       stage: GMBook.#onStage,
       attitude: GMBook.#onAttitude,
       stamp: GMBook.#onStamp,
@@ -515,7 +516,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onMarkRead(event, target) {
     const { scene, state } = await this.#current();
-    const page = scene?.open?.read?.find((r) => r.id === target.dataset.readId);
+    const id = target.dataset.readId ?? "";
+    // A card's own read-aloud is filed under "lever:<id>", the Open's pages under their own ids.
+    const lever = id.startsWith("lever:") ? scene?.levers?.find((l) => `lever:${l.id}` === id) : null;
+    const page = lever ? { id, paragraphs: lever.read ?? [] } : scene?.open?.read?.find((r) => r.id === id);
     if (!page) return;
     const already = (state.read[scene.id] ?? []).includes(page.id);
     if (already) await updateBook((s) => markRead(s, scene.id, page.id, false));
@@ -622,6 +626,15 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const { openCityDeparture } = await import("./city-state.mjs");
     await openCityDeparture(brief.outro.departure, { sourceBriefId: lever.departure });
     this.render();
+  }
+
+  /** A lever's GM tool, by name: an unknown name opens nothing (the build refuses it first). */
+  static async #onTool(event, target) {
+    const { lever } = await this.#lever(target);
+    if (lever?.tool === "equipment-locker") {
+      const { openEquipmentPanel } = await import("./equipment-panel.mjs");
+      openEquipmentPanel();
+    }
   }
 
   /* ---------------------------------------------------------------- people */

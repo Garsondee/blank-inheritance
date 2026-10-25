@@ -76,6 +76,7 @@
           </div>
         {{/each}}
 
+        {{#if view.becauseOnCards}}<p class="bi-book__gmnote"><i class="fa-solid fa-link" aria-hidden="true"></i> Earlier choices also change {{view.becauseOnCards}} card(s) in Play; each is shown on its card.</p>{{/if}}
         {{#each view.open.notes}}<p class="bi-book__gmnote">{{this}}</p>{{/each}}
 
         {{#if view.open.read.length}}
@@ -139,6 +140,7 @@
               <i class="fa-solid {{#if focused}}fa-chevron-up{{else}}fa-chevron-down{{/if}} bi-lever__chev" aria-hidden="true"></i>
             </button>
 
+            {{#each because}}<p class="bi-lever__because"><i class="fa-solid fa-link" aria-hidden="true"></i> <strong>Because{{#if who}} {{who}}{{/if}}:</strong> {{text}}</p>{{/each}}
             {{#unless focused}}
             <div class="bi-lever__tile">
               {{#if gets}}<p class="bi-lever__gets">{{gets}}</p>{{/if}}
@@ -147,6 +149,7 @@
                 {{#if check}}<span class="bi-lever__checkmini"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{check.waysLabel}} <strong>DC {{check.dc}}</strong></span>{{/if}}
                 {{#if options.length}}<span class="bi-lever__optmini"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> {{#if askEach}}Each answers{{else}}The group decides{{/if}}</span>{{/if}}
                 {{#if encounter}}<span class="bi-lever__checkmini"><i class="fa-solid fa-burst" aria-hidden="true"></i> One-way: makes the combat</span>{{/if}}
+                {{#if read.length}}<span class="bi-lever__checkmini"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Read aloud inside{{#if isRead}} · read{{/if}}</span>{{/if}}
                 {{#if handout}}<span class="bi-lever__checkmini"><i class="fa-solid fa-envelope" aria-hidden="true"></i> One-way: files a handout</span>{{/if}}
               </p>
               {{#if options.length}}<p class="bi-lever__optnames">{{#each options}}<span class="bi-optname {{#if chosen}}is-chosen{{/if}}">{{label}}</span>{{/each}}</p>{{/if}}
@@ -161,6 +164,12 @@
             {{#if who}}<p class="bi-lever__who">With {{who}}</p>{{/if}}
             {{#if gets}}<p class="bi-lever__gets"><span class="bi-book__label">Gets them</span>{{gets}}</p>{{/if}}
             {{#if text}}<p class="bi-lever__text">{{text}}</p>{{/if}}
+            {{#if read.length}}
+            <div class="bi-book__read bi-lever__read {{#if isRead}}is-read{{/if}}">
+              {{#each read}}<p>{{this}}</p>{{/each}}
+              <button type="button" class="bi-book__readmark" data-action="markRead" data-read-id="{{readId}}" aria-pressed="{{#if isRead}}true{{else}}false{{/if}}">{{#if isRead}}<i class="fa-solid fa-check" aria-hidden="true"></i> Read · in The Story So Far{{else}}Mark as read{{/if}}</button>
+            </div>
+            {{/if}}
             {{#if points.length}}<ul class="bi-lever__points">{{#each points}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
 
             {{#if ask}}<p class="bi-lever__ask"><span class="bi-book__label"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Ask</span>{{ask}}</p>{{/if}}
@@ -207,7 +216,7 @@
               {{#each outcomes}}
               <div class="bi-outcome bi-outcome--{{degree}} {{#if happened}}is-happened{{/if}}">
                 <dt>
-                  {{#if (eq degree "any")}}{{label}}{{else}}<button type="button" class="bi-outcome__mark" data-action="markResult" data-lever-id="{{../id}}" data-degree="{{degree}}" title="Record a {{label}}">{{label}}</button>{{/if}}
+                  {{#if (eq degree "any")}}{{label}}{{else if (eq degree "mark")}}<button type="button" class="bi-outcome__mark bi-outcome__mark--happened" data-action="markResult" data-lever-id="{{../id}}" data-degree="mark" title="Press when it happens">It happened</button>{{else}}<button type="button" class="bi-outcome__mark" data-action="markResult" data-lever-id="{{../id}}" data-degree="{{degree}}" title="Record a {{label}}">{{label}}</button>{{/if}}
                 </dt>
                 <dd>{{text}}{{#if effects.length}}<span class="bi-chips">{{#each effects}}<span class="bi-chip bi-chip--{{kind}}" title="{{title}}">{{text}}</span>{{/each}}</span>{{/if}}</dd>
               </div>
@@ -236,6 +245,11 @@
               <button type="button" class="bi-book__oneway {{#if armed}}is-armed{{/if}}" data-action="give" data-lever-id="{{id}}">
                 {{#if armed}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: give it to everyone, kept in their Papers{{else}}<i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Give it to the table{{/if}}
               </button>
+            </div>
+            {{/if}}
+            {{#if tool}}
+            <div class="bi-lever__actions">
+              <button type="button" class="bi-book__button bi-book__button--primary" data-action="tool" data-lever-id="{{id}}"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Open the Equipment Locker on every screen</button>
             </div>
             {{/if}}
             {{#if departure}}

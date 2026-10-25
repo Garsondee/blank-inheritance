@@ -1,0 +1,171 @@
+---
+id: c1e1-flood-tunnel
+title: Flood Tunnel Clearance
+shape: job, fight, choice
+minutes: 50
+where: Down a ladder from the old landing's quay: a disused drainage chamber under the old town.
+when: Day 1, twenty-one hundred
+backdrop: episode-c1e1--flood-tunnel
+sound: episode-c1e1--flood-tunnel
+cast: vetch, takamine
+status: drafted
+---
+
+The point: Waders, a launch across the black harbour and a ladder down: Section Nine powers the drainage line and clears the jam, which is a stack of smuggled crates, a nest of giant centipedes wakes, they end the fight their way, and at the top of the ladder Vetch is holding their requisition, countersigned by someone nobody has heard of.
+
+## Because
+- if took-workshop @power-the-line: +2 circumstance on panel work for whoever took Brack's workshop.
+- if took-natural-history @the-nest: Whoever took natural history knows giant centipedes on sight: they have already made the Recall Knowledge check. If they got a critical success in class, a show of force sends one running.
+- if took-range @the-nest: +1 circumstance on the first ranged Strike for whoever qualified at the range.
+- if late-to-stores @clear-the-jam: Whoever was kept back by Ota has no handlamp, and works by the others' light.
+- if came-by-ferry @clear-the-jam: The ferry arrivals know this stamp: it was on the three crates the tug tipped off the island's point at first light.
+- if came-by-lorry @clear-the-jam: The lorry riders watched crates with this exact stamp waved through a police checkpoint on a Directorate slip.
+- if got-nobus-extra @clear-the-jam: It is the same stamp as the one under the paint of Nobu's extra.
+- if refused-drains @the-hearing: Whoever refused the order is in the Deputy Director's office. Cut between the office and the drains.
+- if filed-quietly @the-top: Vetch is holding their requisition for a vial, countersigned in green ink over Medical's stamp: Rand, Medical. He genuinely wants to know.
+- if filed-loudly @the-top: Vetch is holding their requisition, countersigned "Rand, Medical". He has had a whole supper of the hall laughing at him, and he is very, very calm.
+- if came-back-empty @the-top: No vial, no green ink. Vetch has the empty docket and his laugh: "Empty-handed. Like every section." Then the drains report, and dismissal.
+
+## Open
+
+> The night lockup is a counter, a single bulb and a clerk who has already issued everything worth having. Six pairs of waders, every one the wrong size, and one chit to sign. At the door, Taka catches your eye: "Told you. Waders."
+>
+> At Dock C, Vetch ticks something on his clipboard. "Power to the drainage line. Clear the compactor feed. Report to me when it runs. The launch will take you over. I'll be at the top."
+>
+> The launch is cold and loud and smells of oil. Behind you are the island's lights, and Hangar Two's doors standing open under floodlights, with a Frame inside on its gantry. Ahead, the old town is dark down at the waterline. The crew don't talk. It's ten minutes across black water.
+
+Ask each player what their character does with the ten minutes on the launch. Then the hatch, and down:
+
+> The smell reaches you before the light does: standing water that hasn't moved in a long time, and under it something sweeter.
+>
+> The ladder puts you on a raised platform with a bank of panels, half their lights dead. Below, a wide floor slopes under black water to a grate the size of a cart wheel, glowing faint amber. Conveyor walkways run along both walls.
+
+### Then say
+- The job is in two places: the panels up here, to power the line, and the jam down in the compactor feed, on the flooded floor. Or someone can wait at the ladder.
+- Look around first if you want. Nobody is hurrying you yet.
+
+## Levers
+
+### Choice · Where do you work?
+ask: The job is in two places. Where does your character work?
+each: yes
+- The panels | Power the line from the platform, out of the water. | Up on the platform. The workshop's +2 applies here. When the nest wakes they are above it.
+- The feed | Down on the flooded floor, clearing the jam. | In dim light and standing water at the jam. When the nest wakes they are standing in it, and the base will hear about it. [+in-the-water]
+- The ladder | Wait at the ladder and watch. | They can come down any time. The job doesn't wait for them.
+
+### Look · Read the water
+check: Nature, Survival or Perception DC 15, blind
+gets: Warning of what's asleep under the grate.
+If anyone studies the water before touching anything, roll it for them in secret.
+crit: A nest under the grate, several of them, still asleep. Starting the machinery will wake them, so they can get into position first.
+success: Something large lives under that water, more than one of it, and it's asleep.
+fail: Black water. Nothing they can read.
+critfail: They're sure the water is empty.
+
+### Do · Power the line {#power-the-line}
+check: Crafting or Computers DC 15
+gets: The job, part one. Runs alongside the jam.
+crit: Clean, first try. The others notice.
+success: The line comes up.
+fail: It comes up with a bang that carries through the drains. The nest wakes now, before anyone's in position.
+critfail: As failure, with a shower of sparks: whoever was working it is off-guard in the first round.
+
+### Do · Clear the jam {#clear-the-jam}
+check: Athletics or Crafting DC 15
+gets: The job, part two, and what the jam really is.
+The feed is packed solid with whatever the old town puts down its drains, pressed into something with a grain to it. It comes apart if you work it in the right place: it is a stack of wooden crates, stamped OLD LANDING.
+crit: Clean and fast; the machinery starts smoothly, and they get a good look at the crates and the chandlers' stamp before the feed takes them. [+found-the-crates] [thread crates]
+success: It clears, crates and all; the stamp is plain on every one. [+found-the-crates] [thread crates]
+fail: It clears with a shove and the compactor lurches into motion (if it's running, start it at 1). Splinters with a stamp on them go down the grate. [+found-the-crates]
+critfail: As failure, and a face full of standing water. Nobody's hurt, and nobody saw what the jam was.
+
+### Fight · The nest wakes {#the-nest}
+encounter: c1e1-flood-tunnel
+stakes: Whoever is on the flooded floor when the machinery wakes the nest. If the compactor cycle starts, the feed closes on anyone still in it; the fight is easy on the dice and hard on anyone caught in the wrong place.
+gets: The first fight: six giant centipedes up out of the water around the grate.
+The machinery wakes the nest. Six giant centipedes come up out of the water around the grate. They are animals: nothing about them points at anything else. Once it is clear how the table means to finish it, ask the players how they end it.
+- Kill the nest | Fight until the last one is dead. | A straight fight, until the last centipede is dead.
+- Drive them off | Hurt them enough that the rest flee. | Losses and a show of force send the rest down the grate. They will be back, somewhere. [+drove-them-off]
+- Use the room | The compactor, the grate or the water. | The machinery does the work: someone at the panels runs the compactor, or floods the grate. Brack will hear about it and approve. [+used-the-room] [brack +1]
+
+### Do · Override the compactor
+gets: Someone at the panels can save whoever is in the feed.
+If the compactor is closing in, anyone at the north panels can spend their turn overriding it (Crafting or Computers against the same DC as the line). Say plainly who is in danger before anyone acts.
+
+### Talk · The hearing {#the-hearing}
+only if: refused-drains
+who: takamine
+check: Diplomacy, Society or Deception DC 15
+gets: Their side heard by the Deputy Director, the same night.
+Cut between the office and the drains. "Sit down. Section Officer Vetch says you refused a direct order. Tell me why." He listens to all of it before he says anything.
+crit: On report, with his note beside it: "Heard. A fair objection." Anyone who reads their file reads that too, and he remembers their name. [takamine +1] [+takamine-remembers]
+success: On report. He thanks them for an honest answer, and tells them plainly that the order stood.
+fail: On report, and extra duty at five tomorrow morning, scrubbing the drill hall floor. They start tomorrow Fatigued.
+critfail: As failure, and he says he is disappointed. Their next refused order goes over his head. [takamine -1]
+
+### Do · The top of the ladder {#the-top}
+who: vetch
+gets: The episode's last surprise, and a question nobody can answer.
+They climb out. Vetch is waiting at the top of the ladder with a lamp and a sheet of paper.
+- "Which one of you is Rand?"
+- If nobody answers: "Medical has no Rand. I asked." He folds the paper very small. "Dismissed."
+If they filed the vial, it is countersigned; if not, he has his laugh (the Because on this card says which).
+
+### Do · Level two
+gets: Their first level, characters and machines together.
+Everyone goes up to level 2, their characters and their machines, before the night's rest.
+
+### Do · Where do you spend the night?
+departure: episode-c1e1--flood-tunnel
+gets: Each player's own night's rest, chosen on The City.
+Dismissed. Each of them picks where to spend the night: open The City and let them choose. The rests run in the Scene Runner, as they always have.
+
+## People
+
+### Section Officer Vetch {#vetch}
+here: At Dock C, then waiting at the top of the ladder with a lamp.
+wants: To find out which of them is Rand.
+opens: "Power to the drainage line. Clear the compactor feed. Report to me when it runs."
+never: Why Section Nine got the drains.
+
+### Deputy Director Seiichi Takamine {#takamine}
+here: In his office, only if someone refused the order.
+wants: The whole account before he decides anything.
+opens: "Sit down. Section Officer Vetch says you refused a direct order. Tell me why."
+
+## Secrets
+- The jam is a stack of smuggled crates someone hid in the drains: the Old Landing chandlers' stamp, the same as on Nobu's off-book kit and the crates the tug dumped at dawn. It is a hint of the criminal side of Kurose and explains nothing yet.
+- Nobody called Rand works in Medical. Vetch has asked. He has never heard of Rand, and it frightens him a little: somebody well above him is taking an interest in his section.
+- The compactor cycle is optional; the fight works without it.
+
+## If they
+- refuse to go down: They are already standing at the hatch with the order given; refusing now is a refused order, heard tonight.
+- go for Vetch: Striking him ends in a hearing, not a fight.
+- carry a crate out: It is evidence of something; Vetch confiscates it at the top without looking inside. It reaches nobody.
+- leave someone in the feed: Say plainly that the compactor is closing on them before the next turn.
+
+## Landings
+
+### The line runs {#line-runs}
+looks like: The line is powered, the jam is clear, the nest is dealt with, and they climbed out.
+becomes: Vetch's report reads "satisfactory", which from him is a medal.
+told: Section Nine went down the storm drains under the old town, powered the line, cleared a jam of smuggled crates and fought off a nest of giant centipedes. At the top of the ladder Vetch was waiting with a question: which one of you is Rand?
+
+### The line runs, and it cost them {#cost}
+looks like: Someone went down in the fight, or the compactor nearly had someone.
+becomes: Whoever was hurt should think hard about the hospital tonight.
+told: Section Nine went down the storm drains, powered the line and cleared the jam, but the centipedes made them pay for it. At the top, Vetch asked which one of them was Rand.
+
+### The line never ran {#unfinished}
+looks like: They climbed out with the line still dead.
+becomes: Vetch writes them up, and the fortnight he gives them tomorrow starts with the drains again. [+drains-unfinished] [vetch -1]
+told: Section Nine went down the storm drains and came back up with the line still dead. Vetch wrote it down.
+
+## Threads
+- rand: the green ink, if they filed the vial.
+- crates: the smuggled crates in the feed.
+- docket: lands, one way or the other, at the top of the ladder.
+
+## Notes
+
+The episode's real climax, and its only fight. Everything the six chose today lands here, on the cards it changes, with their names: the room they took in second period, the way they came into Kurose, the thing Nobu gave them, the map they copied, the order they refused, the vial they filed.

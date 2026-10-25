@@ -17,6 +17,9 @@
 
 import { wordCount } from "./view.mjs";
 
+/** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
+export const TOOLS = Object.freeze(["equipment-locker"]);
+
 export const BUDGET = Object.freeze({ levers: 10, people: 6, landings: 5, readWords: 520, speechWords: 1500, blurb: 90 });
 
 function finding(list, level, where, message) {
@@ -115,8 +118,9 @@ export function validateBook(books, known = {}) {
           if (!lever.handout) finding(out, "error", l, "a give lever needs handout: <brief>/<handout id>");
           else if (known.handouts && !known.handouts.has(`${lever.handout.briefRef}/${lever.handout.handoutId}`)) finding(out, "error", l, `handout "${lever.handout.briefRef}/${lever.handout.handoutId}" does not exist`);
         }
+        if (lever.tool && !TOOLS.includes(lever.tool)) finding(out, "error", l, `tool "${lever.tool}" is not one the Book can open (${TOOLS.join(", ")})`);
         if (lever.departure && known.briefs && !known.briefs.has(lever.departure)) finding(out, "error", l, `departure "${lever.departure}" is not a scene brief with a departure`);
-        if (!lever.gets && !lever.outcomes && !lever.options && lever.kind !== "fight" && lever.kind !== "give") finding(out, "warn", l, `"${lever.title}" says nothing about what it gets them (gets:)`);
+        if (!lever.gets && !lever.outcomes && !lever.options && !lever.tool && lever.kind !== "fight" && lever.kind !== "give") finding(out, "warn", l, `"${lever.title}" says nothing about what it gets them (gets:)`);
       }
 
       // landings
@@ -132,6 +136,9 @@ export function validateBook(books, known = {}) {
         const probe = secret.toLowerCase().slice(0, 40);
         if (probe.length > 20 && spoken.includes(probe)) finding(out, "error", at(), `a secret is in the read-aloud: "${secret.slice(0, 60)}"`);
       }
+
+      // a Because pinned to a card names a card of this scene
+      for (const b of scene.because ?? []) if (b.lever && !(scene.levers ?? []).some((l) => l.id === b.lever)) finding(out, "error", at(b.line), `Because @${b.lever}: there is no lever with that id in this scene`);
 
       // threads named exist
       for (const t of scene.threads ?? []) if (!threads.has(t.id)) finding(out, "error", at(), `thread "${t.id}" is not in any episode page`);

@@ -315,32 +315,39 @@
         "line": 74
       },
       {
+        "id": "in-the-water",
+        "log": false,
+        "means": "was standing in the flooded feed when the nest woke.",
+        "short": "In the water",
+        "line": 75
+      },
+      {
         "id": "found-the-crates",
         "log": false,
         "means": "found the jam in the compactor feed is a stack of crates with the Old Landing chandlers' stamp.",
         "short": "Found the crates",
-        "line": 75
+        "line": 76
       },
       {
         "id": "drove-them-off",
         "log": false,
         "means": "ended the centipede fight by driving the survivors down the grate.",
         "short": "Drove off the nest",
-        "line": 76
+        "line": 77
       },
       {
         "id": "used-the-room",
         "log": false,
         "means": "ended the fight with the compactor, the grate or the water.",
         "short": "Used the room",
-        "line": 77
+        "line": 78
       },
       {
         "id": "drains-unfinished",
         "log": false,
         "means": "left the drains with the line still dead.",
         "short": "Line not running",
-        "line": 78
+        "line": 79
       }
     ],
     "notThreads": [
@@ -741,6 +748,7 @@
             }
           ],
           "condition": "noticed-marks",
+          "lever": null,
           "text": "By the clerk's hatch, at head height, is a small violet mark. Whoever noticed the marks on the way in knows the shade.",
           "line": 17
         },
@@ -752,6 +760,7 @@
             }
           ],
           "condition": "came-by-tram",
+          "lever": null,
           "text": "The tram arrivals have already seen marks like the one by the hatch, at every stop down from the Upper Wards.",
           "line": 18
         }
@@ -1181,9 +1190,3225 @@
         }
       ],
       "notes": "A school medical crossed with a passport office. Every private conversation in this campaign is played in front of the whole table; only the moment Shucks says \"irregular\" is played solo, so each player believes, for a while, that they are the only one."
+    },
+    {
+      "id": "c1e1-assembly",
+      "title": "Assembly",
+      "order": 4,
+      "shape": [
+        "speech",
+        "choice"
+      ],
+      "minutes": 20,
+      "where": "The drill hall on the island. The whole base has turned out.",
+      "when": "Day 1, mid-morning",
+      "backdrop": "episode-c1e1--assembly",
+      "sound": "episode-c1e1--assembly",
+      "cast": [
+        "takamine",
+        "vetch",
+        "wren",
+        "brack",
+        "shucks",
+        "rupiah"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "The whole base welcomes the intake; the Deputy Director tells them in a short address why the Directorate is in Kurose and what their days will be, each of them picks someone on the platform to watch and is noticed back, and Vetch collects Section Nine.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "saw-the-note",
+              "is": true
+            }
+          ],
+          "condition": "saw-the-note",
+          "lever": null,
+          "text": "Whoever read the note on Shucks's desk knows who \"T\" is the moment the Deputy Director says his name.",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "came-by-train",
+              "is": true
+            }
+          ],
+          "condition": "came-by-train",
+          "lever": null,
+          "text": "One of them heard an old soldier on the train call the Directorate a foreign army in the harbour. If they want to put that to the Deputy Director, he answers it plainly and without heat.",
+          "line": 18
+        },
+        {
+          "when": [
+            {
+              "flag": "know-all-six",
+              "is": true
+            }
+          ],
+          "condition": "know-all-six",
+          "lever": null,
+          "text": "Section Nine sits together in the front row, six blank-tracked cards between them, and they know why.",
+          "line": 19
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 23,
+            "paragraphs": [
+              "The drill hall smells of floor polish and four hundred people: the whole base has turned out, and the forty of you in the new intake have the front rows. Along the platform, a dozen staff in a dozen different uniforms stand in a line. Above them, in a heavy frame, hangs the founding charter, and somebody has polished the glass.",
+              "A piano starts, and four hundred people stand. The anthem is old and slow, and everyone in the room over thirty knows every word without looking."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 29,
+            "paragraphs": [
+              "\"My name is Seiichi Takamine. It will be on a great many documents you sign this year, so you may as well hear it said once, by me.",
+              "\"You have joined Tokubetsu Taisaku Honbu, which this city calls the Directorate. We exist to be ready. A hundred and fifty years ago the founders went to Minkai and told it the truth: what happened on Kortos will happen again, and the next time it will be here, in Kurose. We could not tell them when, and we cannot tell you. They let us stay, and in a hundred and fifty years nobody in Minkai has been able to answer what we told them.",
+              "\"So we wait. While we wait we keep the sirens, the shelters and the drills; the roads and the drains a city needs to empty itself in a hurry; and the Frames. And we keep watch. If you see anything in this city that does not belong, tell your section officer. You will not be laughed at.",
+              "\"We are two things at once. We are a school, so you will sit lessons in the mornings. We are a service, so you will drill, carry orders and stand watches. Your afternoons, once your section officer releases you, are yours.",
+              "\"Two rules today. Out after curfew is a small thing: it is written down, and you are told off. Refuse a direct order, and that is the most serious thing you can do here, and you will explain yourself to someone like me.",
+              "\"Welcome to the Directorate. I am glad you are here. I will take a question from each of you.\""
+            ]
+          }
+        ],
+        "notes": [
+          "Stop after the anthem's first line and ask what each character does (the anthem card). Then read the address."
+        ],
+        "say": [
+          "The piano starts and everyone stands. What does your character do?",
+          "While he talks, tell me whose face on the platform you watch: the bone doctor from this morning, a loud woman with horns, a woman in a headset watching the front rows, the officer with a little book, or someone at the far end.",
+          "When he's done, each of you can ask him one question."
+        ]
+      },
+      "levers": [
+        {
+          "id": "the-anthem",
+          "kind": "choice",
+          "title": "The anthem",
+          "line": 48,
+          "text": null,
+          "ask": "The piano starts and four hundred people stand. What does your character do?",
+          "each": true,
+          "options": [
+            {
+              "id": "sing",
+              "label": "Sing",
+              "blurb": "Stand and sing, or at least try.",
+              "consequence": "If they don't know the words, Performance or Deception DC 13 to carry it off; on a critical failure they are loudly wrong exactly where the piano stops.",
+              "effects": []
+            },
+            {
+              "id": "stand-silent",
+              "label": "Stand silent",
+              "blurb": "Stand, and keep quiet.",
+              "consequence": "Nothing on the record. Nobody minds.",
+              "effects": []
+            },
+            {
+              "id": "stay-seated",
+              "label": "Stay seated",
+              "blurb": "Stay in your seat.",
+              "consequence": "Vetch, at the end of the front row, writes their name in a small book.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "in-vetchs-book"
+                },
+                {
+                  "type": "attitude",
+                  "person": "vetch",
+                  "steps": -1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "whose-face-do-you-watch",
+          "kind": "choice",
+          "title": "Whose face do you watch?",
+          "line": 55,
+          "text": null,
+          "ask": "While the Deputy Director speaks, whose face on the platform does your character watch?",
+          "each": true,
+          "options": [
+            {
+              "id": "the-doctor",
+              "label": "The doctor",
+              "blurb": "The bone doctor from this morning.",
+              "consequence": "Shucks catches them looking and winks, which on a skull is a remarkable thing to see.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "watched-shucks"
+                }
+              ]
+            },
+            {
+              "id": "the-woman-with-horns",
+              "label": "The woman with horns",
+              "blurb": "The loud woman with horns.",
+              "consequence": "Hulda Brack sees them looking and laughs, much too loud for the room, and cuts it off halfway. She will remember the face.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "watched-brack"
+                },
+                {
+                  "type": "attitude",
+                  "person": "brack",
+                  "steps": 1
+                }
+              ]
+            },
+            {
+              "id": "the-woman-in-the-headset",
+              "label": "The woman in the headset",
+              "blurb": "The woman watching the front rows.",
+              "consequence": "The comms officer is watching the intake, not the speaker, and meets their eye before they meet hers.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "watched-wren"
+                }
+              ]
+            },
+            {
+              "id": "the-officer-with-the-book",
+              "label": "The officer with the book",
+              "blurb": "The officer with the little book.",
+              "consequence": "Vetch looks straight back, and writes something down.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "in-vetchs-book"
+                }
+              ]
+            },
+            {
+              "id": "the-one-at-the-far-end",
+              "label": "The one at the far end",
+              "blurb": "Someone at the far end nobody looks at.",
+              "consequence": "An elf in a plain administration uniform. He looks back at them, and does not look away until they do.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "watched-rupiah"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-question-from-the-floor",
+          "kind": "talk",
+          "title": "A question from the floor",
+          "line": 64,
+          "text": "Each player may ask one question. He answers it plainly, in a sentence or two. The rest of his address lives here, in answers:",
+          "who": [
+            "takamine"
+          ],
+          "gets": "A plain answer, and perhaps his attention.",
+          "outcomes": {
+            "mark": {
+              "text": "Someone asks a good question he cannot answer. \"Good question. I don't know. Find out, and tell me.\" He remembers their name.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "takamine-remembers"
+                },
+                {
+                  "type": "attitude",
+                  "person": "takamine",
+                  "steps": 1
+                }
+              ]
+            }
+          },
+          "points": [
+            "Why Kurose? \"Because the next one will be here. We told Minkai so, and Minkai let us stay.\"",
+            "When? \"We have never been able to tell anyone when.\"",
+            "Who pays? \"Every nation that remembers Kortos: Absalom, Katapesh, Taldor, Qadira, Cheliax. Once a year their delegations come to see what their money built, and for weeks before, this base is cleaner than it has any right to be.\"",
+            "What happens on the day? \"You will be told where to stand, and you will stand there. That is what the drills are for.\"",
+            "What is a hearing? \"You would sit in my office, I would ask you why, and I would listen.\"",
+            "How do you know it will be here? \"The founders' reasons are the founders' to give.\" He means it kindly.",
+            "Why was the intake brought forward? \"The date moved. Dates do, here. I'm sorry it cost some of you a fortnight at home.\""
+          ]
+        },
+        {
+          "id": "read-the-room",
+          "kind": "look",
+          "title": "Read the room",
+          "line": 77,
+          "text": "If anyone watches the platform instead of the speaker, offer the check.",
+          "gets": "Who runs what, on the platform.",
+          "check": {
+            "ways": [
+              "perception",
+              "society"
+            ],
+            "label": "Perception or Society",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "The shape of the place: machines, radio, medical, stores. And at the far end, an elf in a plain administration uniform, whom nobody on the platform has looked at once.",
+              "effects": []
+            },
+            "success": {
+              "text": "About a dozen departments: who runs the machines, the radio, and medical. The doctor from this morning is up there.",
+              "effects": []
+            },
+            "fail": {
+              "text": "Too many uniforms to keep straight.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They are sure the woman with horns runs the whole base.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-charter",
+          "kind": "look",
+          "title": "The charter",
+          "line": 86,
+          "text": "If anyone looks closely at the charter, offer the check.",
+          "gets": "The four founders' signatures, before anyone tells them the names.",
+          "check": {
+            "ways": [
+              "society",
+              "perception"
+            ],
+            "label": "Society or Perception",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and they would know the doctor's scrawl again anywhere.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "read-the-charter"
+                }
+              ]
+            },
+            "success": {
+              "text": "Four signatures: a flowing hand; a quick doctor's scrawl; HYUCK in capitals, pressed so hard the nib tore the paper; and small careful characters in a script nobody here reads.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "read-the-charter"
+                }
+              ]
+            },
+            "fail": {
+              "text": "It's a charter. It says what charters say.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "A staffer tells them, confidently, that the original burned and this is a copy. It isn't.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "section-nine-with-me",
+          "kind": "do",
+          "title": "Section Nine, with me",
+          "line": 95,
+          "text": "At the door, Vetch collects Section Nine and gives them the day. If a name is in his book, he looks at that one as he says \"Yes, all of you.\"",
+          "who": [
+            "vetch"
+          ],
+          "gets": "The end of the scene, and their officer.",
+          "points": [
+            "\"Section Nine. With me. Yes, all of you.\"",
+            "\"Section Officer Vetch. First period, then the stores, then second period. It's on the sheet. Read the sheet.\""
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "takamine",
+          "name": "Deputy Director Seiichi Takamine",
+          "line": 105,
+          "here": "At the lectern, under the charter.",
+          "wants": "This intake to understand what it has joined, and to take it as seriously as he does.",
+          "opens": "He waits, without a word, until the room goes quiet on its own.",
+          "never": "How the Directorate knows the next rift will be here; why the intake was brought forward; what the screen is for (\"Medical's business, and Medical will tell you\")."
+        },
+        {
+          "id": "vetch",
+          "name": "Section Officer Vetch",
+          "line": 111,
+          "here": "At the end of the front row, with a small book open on his knee.",
+          "wants": "To be seen with the senior staff, and to start Section Nine's day his way.",
+          "opens": "He doesn't speak until the end."
+        },
+        {
+          "id": "wren",
+          "name": "Wren Ashida",
+          "line": 116,
+          "here": "On the platform, in a headset pushed back off one ear, watching the front rows instead of the speaker.",
+          "wants": "To see who this year's intake are."
+        },
+        {
+          "id": "brack",
+          "name": "Hulda Brack",
+          "line": 120,
+          "here": "On the platform, arms folded, plainly wishing she were on her shop floor."
+        },
+        {
+          "id": "shucks",
+          "name": "Doctor Shucks Mordant",
+          "line": 123,
+          "here": "On the platform, rumpled, back from forty medicals."
+        },
+        {
+          "id": "rupiah",
+          "name": "The man at the end of the platform",
+          "line": 126,
+          "here": "At the far end of the platform: an elf in a plain administration uniform. Nobody on the platform looks at him."
+        }
+      ],
+      "secrets": [
+        "\"T\" on Shucks's note is the Deputy Director, Takamine.",
+        "The comms officer, Wren Ashida, read every name on the board this morning, so she already knows theirs.",
+        "The elf at the end of the platform is Rupiah, one of the four founders. Nobody says so. Mister Ota names the founders in first period."
+      ],
+      "ifThey": [
+        {
+          "when": "heckle",
+          "then": "The Deputy Director answers the heckle plainly, once, as if it were a question, and goes on."
+        },
+        {
+          "when": "walk out",
+          "then": "Vetch follows them to the door and writes the name in his book. Nobody else moves."
+        },
+        {
+          "when": "ask Vetch anything",
+          "then": "\"It's on the sheet.\""
+        }
+      ],
+      "landings": [
+        {
+          "id": "listened",
+          "title": "They listened",
+          "line": 141,
+          "looksLike": "Everyone stood, or nobody made a scene of not standing, and the questions were questions.",
+          "becomes": "Nothing on the record yet.",
+          "effects": [],
+          "told": "The whole base welcomed the intake in the drill hall. The Deputy Director, Seiichi Takamine, told you the Directorate is here because the next rift will open in Kurose, and that your mornings are lessons and your afternoons are yours. Section Officer Vetch collected Section Nine at the door.",
+          "next": null
+        },
+        {
+          "id": "in-the-book",
+          "title": "A name in Vetch's book",
+          "line": 146,
+          "looksLike": "Someone stayed seated, stared at Vetch, or made a scene, and he wrote it down.",
+          "becomes": "Vetch starts Section Nine's day already irritated. He hands the docket to the first name in his book, in Kit Issue.",
+          "effects": [
+            {
+              "type": "attitude",
+              "person": "vetch",
+              "steps": -1
+            }
+          ],
+          "told": "The whole base welcomed the intake in the drill hall, and the Deputy Director told you why the Directorate is in Kurose. Section Officer Vetch collected Section Nine at the door, after writing a name in his little book.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "brought-forward",
+          "note": "he apologises for the fortnight and says nothing else."
+        }
+      ],
+      "notes": "Everyone on the platform is someone the six will deal with again, and the face each of them watches decides who notices them back: Brack greets the watcher by name in her workshop, Wren says so on the range net in Episode Two, Shucks catches their eye at the hearing, and the elf at the end turns out to be a founder when Mister Ota names them in first period. The address is short on purpose: the rest of what the Deputy Director knows is in his answers, so the players pull it rather than sit through it."
+    },
+    {
+      "id": "c1e1-first-period",
+      "title": "First Period",
+      "order": 5,
+      "shape": [
+        "look"
+      ],
+      "minutes": 15,
+      "where": "The school block, first floor: Section Nine's classroom.",
+      "when": "Day 1, late morning",
+      "backdrop": "episode-c1e1--school-first-period",
+      "sound": "episode-c1e1--school-first-period",
+      "cast": [
+        "ota"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "Mister Ota teaches the city from a wall map and asks the room to name the four founders, so the table hears all four names, and each of them learns the city well enough to cross it this afternoon, or is kept back.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "read-the-charter",
+              "is": true
+            }
+          ],
+          "condition": "read-the-charter",
+          "lever": null,
+          "text": "Whoever read the charter's signatures at Assembly can tell Ota that HYUCK was pressed so hard the nib tore the paper. He is delighted: \"You looked. Nobody looks.\"",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "watched-rupiah",
+              "is": true
+            }
+          ],
+          "condition": "watched-rupiah",
+          "lever": null,
+          "text": "When Ota names Rupiah, he adds: \"On the platform at every Assembly, right at the end. Nobody ever looks at him.\" Whoever watched the elf at the end of the platform knows exactly who he means.",
+          "line": 18
+        },
+        {
+          "when": [
+            {
+              "flag": "watched-shucks",
+              "is": true
+            }
+          ],
+          "condition": "watched-shucks",
+          "lever": null,
+          "text": "The approved picture of the four is four tall, handsome humans, and one of them is labelled Shucks Mordant. Whoever got a wink from the bone doctor this morning may have something to say about that.",
+          "line": 19
+        },
+        {
+          "when": [
+            {
+              "flag": "local",
+              "is": true
+            }
+          ],
+          "condition": "local",
+          "lever": null,
+          "text": "The Kurose local knows the map already. Ota notices in thirty seconds and has them point things out for the others; they pass the map work without rolling.",
+          "line": 20
+        },
+        {
+          "when": [
+            {
+              "flag": "came-by-tram",
+              "is": true
+            }
+          ],
+          "condition": "came-by-tram",
+          "lever": null,
+          "text": "The tram arrivals know the Upper Wards line stop by stop, and can say so.",
+          "line": 21
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 25,
+            "paragraphs": [
+              "A bell goes, and the corridor fills in about four seconds. Section Nine's room is at the near end. Inside, a man is pulling a city map down over the blackboard, and he doesn't wait for you to sit.",
+              "\"Mister Ota. Local studies. By the end of this week you will be able to get from anywhere in this city to anywhere else without asking a policeman, because the policemen won't know either.\" He taps the harbour. \"You are here. No. You are here, which is a mile from where you just said, and that mile is all steps.\""
+            ]
+          }
+        ],
+        "notes": [],
+        "say": [
+          "Ota wants the room to name the four founders. Anyone can have a go.",
+          "Then he takes you round the city on the map. Anyone who works at it can learn the way across town for this afternoon.",
+          "You have about thirty seconds in the corridor afterwards before the stores."
+        ]
+      },
+      "levers": [
+        {
+          "id": "name-the-four-founders",
+          "kind": "talk",
+          "title": "Name the four founders",
+          "line": 36,
+          "text": "Ota asks the room. On any result, the four names end up on the board, and he holds up the approved picture: four tall, handsome humans in old coats.",
+          "who": [
+            "ota"
+          ],
+          "gets": "The four names, on any result. The table always hears them.",
+          "check": {
+            "ways": [
+              "society",
+              "academia-lore"
+            ],
+            "label": "Society or Academia Lore",
+            "dc": 15,
+            "blind": false,
+            "weight": "texture",
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "They name all four, and add that Rupiah still cuts the ribbon on Founding Day. Ota is delighted.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "ota",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "They name all four: Hyuck, Rupiah, Anabala, Shucks Mordant. Ota writes them on the board.",
+              "effects": []
+            },
+            "fail": {
+              "text": "They get two. Ota fills in the rest, kindly.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They name a famous general instead. Ota corrects them, and the room laughs, not unkindly.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "learn-the-city-on-the-wall-map",
+          "kind": "do",
+          "title": "Learn the city on the wall map",
+          "line": 46,
+          "text": "Each player who works at the map rolls.",
+          "who": [
+            "ota"
+          ],
+          "gets": "The way across the city this afternoon; at best, Ota's own tram map.",
+          "check": {
+            "ways": [
+              "society",
+              "survival",
+              "perception"
+            ],
+            "label": "Society, Survival or Perception",
+            "dc": 13,
+            "blind": false,
+            "weight": null,
+            "each": true
+          },
+          "outcomes": {
+            "crit": {
+              "text": "Ota hands over his own tram map: twenty years of pencil notes on which services actually run.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "has-tram-map"
+                },
+                {
+                  "type": "attitude",
+                  "person": "ota",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "They can find their way across the city this afternoon, and know which tram to take.",
+              "effects": []
+            },
+            "fail": {
+              "text": "Kept back to copy the map out, so they are last into the stores, and the handlamps have sold out.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "late-to-stores"
+                }
+              ]
+            },
+            "critfail": {
+              "text": "Kept back through the break and late for everything after; they go into tonight's job Fatigued.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "late-to-stores"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ask-him-something-he-doesnt-know",
+          "kind": "talk",
+          "title": "Ask him something he doesn't know",
+          "line": 56,
+          "text": "Ota teaches local studies because he loves it and history because he was handed it, and he is a different teacher in each. Ask him something about the city and he lights up; ask him about Kortos and he reads from the approved text, carefully.",
+          "who": [
+            "ota"
+          ],
+          "gets": "A teacher who says \"I don't know\" plainly, and an ally for it.",
+          "outcomes": {
+            "mark": {
+              "text": "A player asks him a question he can't answer, and doesn't let it go. \"I don't know. Good. Write it down, and tell me when you find out.\"",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "ota",
+                  "steps": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "thirty-seconds-in-the-corridor",
+          "kind": "do",
+          "title": "Thirty seconds in the corridor",
+          "line": 62,
+          "text": "The bell. Give them about thirty seconds in the corridor to compare what they have, then send them to the stores. If anyone says \"irregular\" here, let it land.",
+          "gets": "A moment to compare notes before the stores."
+        }
+      ],
+      "people": [
+        {
+          "id": "ota",
+          "name": "Mister Ota",
+          "line": 68,
+          "here": "At the wall map, with a pointer he never uses.",
+          "wants": "For them to find their way round the city by the end of the week.",
+          "opens": "\"You are here. No. You are here.\"",
+          "tells": "Anything about the city's streets, trams, districts and the old town. The founders' names, from the approved text.",
+          "never": "Anything about the founders that isn't in the approved text, because he doesn't know it, and says so."
+        }
+      ],
+      "secrets": [],
+      "ifThey": [
+        {
+          "when": "talk over him",
+          "then": "He waits, then asks the talker to point at the Old Landing on the map."
+        },
+        {
+          "when": "leave early",
+          "then": "The bell hasn't gone. He writes their name on the board, under \"late for the stores\"."
+        }
+      ],
+      "landings": [
+        {
+          "id": "know-the-way",
+          "title": "Everyone knows their way",
+          "line": 81,
+          "looksLike": "The map work went well enough, and nobody was kept back.",
+          "becomes": "They can cross the city this afternoon without help.",
+          "effects": [],
+          "told": "Mister Ota taught you the city from his wall map, and the room named the four founders: Hyuck, Rupiah, Anabala and Shucks Mordant.",
+          "next": null
+        },
+        {
+          "id": "kept-back",
+          "title": "Someone was kept back",
+          "line": 86,
+          "looksLike": "A failed map roll; somebody stays to copy the map.",
+          "becomes": "They are last into the stores, where the handlamps have gone.",
+          "effects": [],
+          "told": "Mister Ota taught you the city from his wall map, and the room named the four founders: Hyuck, Rupiah, Anabala and Shucks Mordant. Somebody was kept back to copy the map out.",
+          "next": null
+        }
+      ],
+      "threads": [],
+      "notes": "The mornings are taught, as the Deputy Director said; second period is the first free choice. Not rolling is always free, and rewards and costs are never announced. The founders' names are told here on every result: what changes is who says them."
+    },
+    {
+      "id": "c1e1-kit-issue",
+      "title": "Kit Issue",
+      "order": 6,
+      "shape": [
+        "job",
+        "choice"
+      ],
+      "minutes": 20,
+      "where": "The quartermaster's stores, after first period.",
+      "when": "Day 1, midday",
+      "backdrop": "episode-c1e1--kit-issue",
+      "sound": "episode-c1e1--kit-issue",
+      "cast": [
+        "nobu",
+        "vetch"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "Nobu kits them out (uniforms and a hundred and fifty credits of gear each, maybe something extra off the books), Vetch inspects them and finds fault, and hands Section Nine a stores docket for a part that does not exist.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "late-to-stores",
+              "is": true
+            }
+          ],
+          "condition": "late-to-stores",
+          "lever": null,
+          "text": "Whoever was kept back by Ota is last to the counter. The handlamps have gone: \"Last one went ten minutes ago. Sorry. Next.\"",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "in-vetchs-book",
+              "is": true
+            }
+          ],
+          "condition": "in-vetchs-book",
+          "lever": null,
+          "text": "Vetch hands the docket to the first name in his book, by name.",
+          "line": 18
+        },
+        {
+          "when": [
+            {
+              "flag": "know-all-six",
+              "is": true
+            }
+          ],
+          "condition": "know-all-six",
+          "lever": null,
+          "text": "Nobu, reading the list: \"Section Nine. Six of you. Shucks said you were sharp this morning. Don't make him a liar.\"",
+          "line": 19
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 23,
+            "paragraphs": [
+              "The stores smell of machine oil and stamped paper. There's no queue, only a scrum at one long counter, and behind it a young man in braces is talking to a candidate, a clipboard and somebody in the back room at once, and finishing all three conversations.",
+              "\"Section Nine? Good. Tunics first.\" The uniforms come over the counter in a stack: slate teal-grey, with an orange tab on the collar. \"Sizes are approximate. Life is approximate. Next.\""
+            ]
+          }
+        ],
+        "notes": [],
+        "say": [
+          "You each have a hundred and fifty credits to spend from the stores catalogue. I'll put it on your screens.",
+          "If you want something that isn't on the list, ask Nobu properly.",
+          "Your section officer is coming to inspect you before you go."
+        ]
+      },
+      "levers": [
+        {
+          "id": "a-hundred-and-fifty-credits-each",
+          "kind": "do",
+          "title": "A hundred and fifty credits each",
+          "line": 34,
+          "text": "Open the Equipment Locker so everyone sees the catalogue on their own screen, and let them shop. Nobu answers questions about any item in one breath.",
+          "who": [
+            "nobu"
+          ],
+          "gets": "Each player's own kit, chosen from real SF2E gear reflavoured as Directorate issue.",
+          "tool": "equipment-locker"
+        },
+        {
+          "id": "ask-nobu-for-something-extra",
+          "kind": "talk",
+          "title": "Ask Nobu for something extra",
+          "line": 40,
+          "text": "Never automatic: they have to ask for something specific, and ask well.",
+          "who": [
+            "nobu"
+          ],
+          "gets": "Something off the books, if they ask him properly.",
+          "check": {
+            "ways": [
+              "diplomacy",
+              "deception",
+              "crafting"
+            ],
+            "label": "Diplomacy, Deception or Crafting",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "He stops writing, looks at them properly for the first time, and goes into the back. Everyone in Section Nine gets something extra.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "got-nobus-extra"
+                },
+                {
+                  "type": "attitude",
+                  "person": "nobu",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "\"...Fine. Quickly.\" That player gets something extra: a good knife, a better lamp, a coil of real rope.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "got-nobus-extra"
+                }
+              ]
+            },
+            "fail": {
+              "text": "\"You've had your allowance.\"",
+              "effects": []
+            },
+            "critfail": {
+              "text": "He loudly assumes they're after a second weapon, and won't be worked again today.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "nobu",
+                  "steps": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-stamp-under-the-paint",
+          "kind": "look",
+          "title": "The stamp under the paint",
+          "line": 50,
+          "text": "If anyone looks closely at the thing Nobu gave them, roll it for them in secret.",
+          "gets": "Where Nobu's extra really came from.",
+          "onlyIf": [
+            {
+              "flag": "got-nobus-extra",
+              "is": true
+            }
+          ],
+          "check": {
+            "ways": [
+              "crafting",
+              "perception"
+            ],
+            "label": "Crafting or Perception",
+            "dc": 15,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and the stamp names a chandler on the old town's waterfront, with a price pencilled beside it in Nobu's own hand.",
+              "effects": []
+            },
+            "success": {
+              "text": "Under the fresh Directorate paint is a ship's chandler's stamp: OLD LANDING. This did not come out of Directorate stores.",
+              "effects": []
+            },
+            "fail": {
+              "text": "Issue kit, freshly painted.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They decide it's old navy surplus, repainted, and tell anyone who asks.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "personal-effects",
+          "kind": "do",
+          "title": "Personal effects",
+          "line": 60,
+          "text": "If there's time, Nobu logs personal effects: \"Anything you brought that you couldn't leave? It goes in the book.\" Go round once. Whatever they name is safe in the stores for as long as they serve.",
+          "who": [
+            "nobu"
+          ],
+          "gets": "A moment for each character to say what they brought."
+        },
+        {
+          "id": "vetchs-inspection",
+          "kind": "choice",
+          "title": "Vetch's inspection",
+          "line": 65,
+          "text": null,
+          "who": [
+            "vetch"
+          ],
+          "ask": "Vetch is coming down the line to inspect you. How do you stand?",
+          "each": true,
+          "options": [
+            {
+              "id": "fix-it-first",
+              "label": "Fix it first",
+              "blurb": "Straighten everything before he gets there.",
+              "consequence": "He finds nothing wrong, which annoys him more than anything; he faults the angle of a button instead.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "vetch",
+                  "steps": -1
+                }
+              ]
+            },
+            {
+              "id": "swap-tunics",
+              "label": "Swap tunics",
+              "blurb": "Trade tunics with whoever's closer to your size.",
+              "consequence": "He spots it at once: \"That is not your tunic.\" But it fits, and he cannot find the rule it breaks. Pleasing to watch.",
+              "effects": []
+            },
+            {
+              "id": "let-him-find-it",
+              "label": "Let him find it",
+              "blurb": "Leave the loose thread where he'll see it.",
+              "consequence": "He finds the loose thread he was looking for, and is satisfied. It's the most pleased anyone will see him all week.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "vetch",
+                  "steps": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-docket",
+          "kind": "give",
+          "title": "The docket",
+          "line": 73,
+          "text": "Vetch hands the docket to whoever is nearest (or the first name in his book): \"Second period first. Then the city. Back to me by nineteen hundred.\" Read it aloud as it lands. It is the bubble in a spirit level: there is nothing in it, and that is the joke.",
+          "who": [
+            "vetch"
+          ],
+          "gets": "The fool's errand, in writing: COMPOUND, LEVELLING, BUBBLE, ONE (1).",
+          "handout": {
+            "briefRef": "episode-c1e1--kit-issue",
+            "handoutId": "the-docket"
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "nobu",
+          "name": "Nobu",
+          "line": 81,
+          "here": "Behind the counter, running three conversations at once.",
+          "wants": "Forty candidates kitted by the end of the day, with nothing that matters dropped.",
+          "opens": "\"Sidearm or long arm, both on the list, your money, your choice. Good. Next thing.\"",
+          "tells": "Anything about any item, how the stores run, that issue never arrives on time.",
+          "never": "Where the off-book kit comes from. \"Shelf in the back. Next.\""
+        },
+        {
+          "id": "vetch",
+          "name": "Section Officer Vetch",
+          "line": 88,
+          "here": "Come to inspect Section Nine, with a clipboard.",
+          "wants": "To find something wrong with Section Nine before they've done anything.",
+          "opens": "\"Line up. No. A line.\""
+        }
+      ],
+      "secrets": [
+        "Nobu buys some of what he hands out for cash from the chandlers on the old town's waterfront, because issue never arrives on time. The same chandlers' stamp is on the crates hidden in the drains tonight.",
+        "Vetch sends every new section for the bubble because it was done to him. He believes it builds character."
+      ],
+      "ifThey": [
+        {
+          "when": "refuse the docket",
+          "then": "That is a refused direct order. Vetch says so, in those words, and writes it down. The Deputy Director will hear them while the others are in the city (play it as a cut-away in The Train Back)."
+        },
+        {
+          "when": "ask what the part is",
+          "then": "Vetch: \"It's on the docket.\" Nobu, quietly, afterwards: \"Ask in the city. Someone always knows.\""
+        },
+        {
+          "when": "argue with the inspection",
+          "then": "Vetch cannot let a wrong statement about procedure stand, and will correct it at length."
+        }
+      ],
+      "landings": [
+        {
+          "id": "docket",
+          "title": "The docket in hand",
+          "line": 104,
+          "looksLike": "Everyone is kitted, Vetch has inspected them and handed over the docket.",
+          "becomes": "Second period, then the city, with the docket in a pocket.",
+          "effects": [],
+          "told": "Nobu kitted Section Nine out in slate teal-grey with orange tabs. Section Officer Vetch inspected you, found fault, and handed you a docket: COMPOUND, LEVELLING, BUBBLE, ONE (1). Back to him by nineteen hundred.",
+          "next": null
+        },
+        {
+          "id": "grudge",
+          "title": "The docket, and a grudge",
+          "line": 109,
+          "looksLike": "Someone crossed Vetch at the inspection or refused the docket.",
+          "becomes": "He leaves already looking forward to giving Section Nine tonight's worst job.",
+          "effects": [
+            {
+              "type": "attitude",
+              "person": "vetch",
+              "steps": -1
+            }
+          ],
+          "told": "Nobu kitted Section Nine out, and Section Officer Vetch handed you a docket for COMPOUND, LEVELLING, BUBBLE, ONE (1), after an inspection that did not go his way.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "docket",
+          "note": "Vetch hands it over."
+        }
+      ],
+      "notes": "Nobu's extra is earned by asking properly, never automatic, and its stamp is a quiet plant: the same chandlers' stamp is on the crates in the drains tonight, and on a split stave in the rocks in Episode Two."
+    },
+    {
+      "id": "c1e1-second-period",
+      "title": "Second Period",
+      "order": 7,
+      "shape": [
+        "choice",
+        "montage"
+      ],
+      "minutes": 15,
+      "where": "The school block and the Butts, the period after the stores.",
+      "when": "Day 1, early afternoon",
+      "backdrop": "episode-c1e1--school-second-period",
+      "sound": "episode-c1e1--school-second-period",
+      "cast": [
+        "naturalist",
+        "brack",
+        "range-officer"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "Their first free period: each player picks natural history, Hulda Brack's workshop induction or the small-arms range, and whatever they pick pays off in the drains tonight.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "watched-brack",
+              "is": true
+            }
+          ],
+          "condition": "watched-brack",
+          "lever": null,
+          "text": "Whoever watched Hulda Brack at Assembly walks into her workshop and gets a nod: \"You. Front row. You looked at me like I was the only one up there who'd ever fixed anything. Good. Stand there.\"",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "got-nobus-extra",
+              "is": true
+            }
+          ],
+          "condition": "got-nobus-extra",
+          "lever": null,
+          "text": "Brack spots Nobu's extra on whoever has it, turns it over, and grunts: \"Chandler's. Better than ours.\" She hands it back.",
+          "line": 18
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 22,
+            "paragraphs": [
+              "The timetable has nothing against second period but two words: own choice. Down the corridor, a door is propped open on a room that smells of seawater and preserving jars, and from the far end somebody is already shouting about fingers. Across the yard, a long roofed range is popping with small-arms fire."
+            ]
+          }
+        ],
+        "notes": [],
+        "say": [
+          "Second period is yours. You can go to natural history, the room full of jars; the workshop induction, where someone is shouting about fingers; or the small-arms range across the yard.",
+          "Pick one each. You can split up."
+        ]
+      },
+      "levers": [
+        {
+          "id": "where-do-you-go",
+          "kind": "choice",
+          "title": "Where do you go?",
+          "line": 30,
+          "text": null,
+          "ask": "Second period is yours. Where does your character go?",
+          "each": true,
+          "options": [
+            {
+              "id": "natural-history",
+              "label": "Natural history",
+              "blurb": "A room full of jars and a teacher glad of company.",
+              "consequence": "What lives in the city's drains. Pays off tonight: they will know giant centipedes on sight.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "took-natural-history"
+                }
+              ]
+            },
+            {
+              "id": "the-workshop",
+              "label": "The workshop",
+              "blurb": "Hulda Brack's machine shop, and a safety talk.",
+              "consequence": "Tools, hands and control panels. Pays off tonight: +2 on the drain chamber's panels.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "took-workshop"
+                }
+              ]
+            },
+            {
+              "id": "the-range",
+              "label": "The range",
+              "blurb": "The Butts: fire your new weapon for the first time.",
+              "consequence": "Their weapon, properly. Pays off tonight: +1 on their first ranged Strike.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "took-range"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "what-lives-down-there",
+          "kind": "look",
+          "title": "What lives down there",
+          "line": 37,
+          "text": "The teacher hands round the jars. If anyone engages, offer the check.",
+          "who": [
+            "naturalist"
+          ],
+          "gets": "The creatures in the drains, before they meet them.",
+          "onlyIf": [
+            {
+              "flag": "took-natural-history",
+              "is": true
+            }
+          ],
+          "check": {
+            "ways": [
+              "nature",
+              "medicine",
+              "survival"
+            ],
+            "label": "Nature, Medicine or Survival",
+            "dc": 13,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and they know a centipede's nerve is its weak spot: a show of force sends one running.",
+              "effects": []
+            },
+            "success": {
+              "text": "Giant centipedes: they climb, they nest, the bite is venomous. Tonight they have already made the Recall Knowledge check.",
+              "effects": []
+            },
+            "fail": {
+              "text": "They knock a jar over, and tidying up takes the rest of the period.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They break a jar and stay late to help clean up; they go into tonight's job Fatigued.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-workshop-induction",
+          "kind": "do",
+          "title": "The workshop induction",
+          "line": 48,
+          "text": "Brack runs the safety induction herself. Admitting you are useless with your hands gets more of her attention, not less; it is the people who say they are handy she watches.",
+          "who": [
+            "brack"
+          ],
+          "gets": "Safe hands, how a control panel thinks, and Brack's eye.",
+          "onlyIf": [
+            {
+              "flag": "took-workshop",
+              "is": true
+            }
+          ],
+          "check": {
+            "ways": [
+              "crafting",
+              "athletics",
+              "medicine",
+              "intimidation"
+            ],
+            "label": "Crafting, Athletics, Medicine or Intimidation",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and she says their name out loud in front of everyone, and means it well.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "brack",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "They can work safely on her floor, and she shows them how a control panel thinks: +2 circumstance on panel work tonight.",
+              "effects": []
+            },
+            "fail": {
+              "text": "She stops them with one hand and a word. They sweep while the others work.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "Something that would have cost a finger. She stops the floor and keeps them past the bell; they go into tonight's job Fatigued.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "range-qualification",
+          "kind": "do",
+          "title": "Range qualification",
+          "line": 59,
+          "text": "At the Butts, the range officer runs them through their weapons. If anyone fires, offer the check.",
+          "who": [
+            "range-officer"
+          ],
+          "gets": "Qualified on their own weapon.",
+          "onlyIf": [
+            {
+              "flag": "took-range",
+              "is": true
+            }
+          ],
+          "check": {
+            "ways": [
+              "perception",
+              "crafting",
+              "athletics"
+            ],
+            "label": "Perception, Crafting or Athletics",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "They qualify, and the range officer remembers their name: +1 circumstance on their first ranged Strike tonight.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "range-officer",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "They qualify: +1 circumstance on their first ranged Strike tonight.",
+              "effects": []
+            },
+            "fail": {
+              "text": "Not today. Nothing lost; they can come back.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "A breach of range drill. They stay to strip and clean every rifle on the rack, and go into tonight's job Fatigued.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-unlabelled-jar",
+          "kind": "talk",
+          "title": "The unlabelled jar",
+          "line": 70,
+          "text": "If anyone asks about the one jar with no label: \"I don't know. I've had it thirty years. Isn't that wonderful?\" It is a jar. It is not a clue, and never will be.",
+          "who": [
+            "naturalist"
+          ],
+          "gets": "The teacher's delight, and nothing else."
+        },
+        {
+          "id": "pass-at-the-gate",
+          "kind": "do",
+          "title": "Pass at the gate",
+          "line": 75,
+          "text": "The bell. Thirty seconds to compare, then a pass at the Candidate Gate and the train into the city with the docket.",
+          "gets": "The way into the city."
+        }
+      ],
+      "people": [
+        {
+          "id": "naturalist",
+          "name": "The natural history teacher",
+          "line": 81,
+          "here": "Among the jars, delighted anyone has come.",
+          "wants": "Anyone, at all, to be interested.",
+          "opens": "\"Ask me something. Anything. I've four minutes and nobody ever asks me anything.\""
+        },
+        {
+          "id": "brack",
+          "name": "Hulda Brack",
+          "line": 86,
+          "here": "On her shop floor, taking the safety induction herself.",
+          "wants": "Everyone leaving her workshop with the same number of fingers they came in with.",
+          "opens": "\"Hands where I can see them. Both. That's it. Now: who here thinks they're handy?\""
+        },
+        {
+          "id": "range-officer",
+          "name": "The range officer",
+          "line": 91,
+          "here": "On the line at the Butts.",
+          "wants": "Nobody shot, and every round accounted for.",
+          "opens": "\"The line is hot. Breathe out, then squeeze. No. Out.\""
+        }
+      ],
+      "secrets": [],
+      "ifThey": [
+        {
+          "when": "skip the period",
+          "then": "Nothing happens, and nothing pays off tonight."
+        },
+        {
+          "when": "go to two rooms",
+          "then": "One room each; the bell is the bell."
+        }
+      ],
+      "landings": [
+        {
+          "id": "rooms",
+          "title": "Everyone found their room",
+          "line": 102,
+          "looksLike": "Each player went somewhere and did something there.",
+          "becomes": "Section Nine leaves for the city with the docket, carrying what each room taught them.",
+          "effects": [],
+          "told": "Second period was your own choice: natural history, Hulda Brack's workshop, or the range. Then a pass at the gate, and the train into the city with Vetch's docket.",
+          "next": null
+        },
+        {
+          "id": "fatigued",
+          "title": "Someone left Fatigued",
+          "line": 107,
+          "looksLike": "A critical failure in a room kept someone late.",
+          "becomes": "Whoever it was goes into tonight's job Fatigued.",
+          "effects": [],
+          "told": "Second period was your own choice. One of you stayed late to make amends, and caught the last train into the city.",
+          "next": null
+        }
+      ],
+      "threads": [],
+      "notes": "What each room pays tonight is applied by the Book in the drains, with the names of whoever took it. Not rolling is free; the payoffs come from being in the room."
+    },
+    {
+      "id": "c1e1-the-errand",
+      "title": "The Errand",
+      "order": 8,
+      "shape": [
+        "journey",
+        "talk",
+        "choice"
+      ],
+      "minutes": 35,
+      "where": "The city: an instrument makers' workshop, then a tea house on The Slope.",
+      "when": "Day 1, afternoon",
+      "backdrop": "episode-c1e1--the-errand",
+      "sound": "episode-c1e1--the-errand",
+      "cast": [
+        "instrument-maker",
+        "manako"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "In the city with the docket, the instrument maker laughs at it and sends them to Manako, an old chemist in a tea house who was sent for the same bubble forty years ago and came back empty-handed; he gives them a plan to win, and they decide whether to take it.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "has-tram-map",
+              "is": true
+            }
+          ],
+          "condition": "has-tram-map",
+          "lever": null,
+          "text": "Ota's tram map takes them straight to the instrument makers without a wrong turn, and they reach the tea house with time in hand.",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "local",
+              "is": true
+            }
+          ],
+          "condition": "local",
+          "lever": null,
+          "text": "The Kurose local knows The Slope, and knows the tea house by sight: everyone says hello to the old man in the corner.",
+          "line": 18
+        },
+        {
+          "when": [
+            {
+              "flag": "noticed-marks",
+              "is": true
+            }
+          ],
+          "condition": "noticed-marks",
+          "lever": null,
+          "text": "At the tram stop on the way up The Slope there is a violet mark at head height, the same shade they noticed before.",
+          "line": 19
+        },
+        {
+          "when": [
+            {
+              "flag": "came-by-tram",
+              "is": true
+            }
+          ],
+          "condition": "came-by-tram",
+          "lever": null,
+          "text": "The tram arrivals have seen a mark at every stop down from the Upper Wards; this one is the same shade, at the same height.",
+          "line": 20
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 24,
+            "paragraphs": [
+              "Off the train, the city is loud and close: cranes working behind the rooftops, a tram grinding past, a man arguing with a delivery van. The harbour is two streets over, and you can smell it. Your new uniforms are very obviously new."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 28,
+            "paragraphs": [
+              "The tea house is small, warm and full: steam, low voices, a counter polished by a century of elbows. The regulars nod to the old man at the corner table as they pass, and his tea arrives without his asking. He is already looking at the docket in your hands."
+            ]
+          }
+        ],
+        "notes": [
+          "Let them find the instrument makers (the Talk card). Afterwards, read the tea house:"
+        ],
+        "say": [
+          "The docket says COMPOUND, LEVELLING, BUBBLE, ONE (1). The instrument makers are a few streets from the station.",
+          "At the tea house: you can ask the old man anything. He likes being asked.",
+          "Before you go, the table decides together whether to take his plan."
+        ]
+      },
+      "levers": [
+        {
+          "id": "the-instrument-maker",
+          "kind": "talk",
+          "title": "The instrument maker",
+          "line": 37,
+          "text": "She reads the docket twice and laughs: \"Love, we make the vials. There's nothing in the bubble. That's the whole point of the bubble. It's the bit that isn't there.\"",
+          "who": [
+            "instrument-maker"
+          ],
+          "gets": "A laugh at Vetch's expense, and the name Manako, on any result.",
+          "check": {
+            "ways": [
+              "diplomacy",
+              "deception",
+              "intimidation"
+            ],
+            "label": "Diplomacy, Deception or Intimidation",
+            "dc": 13,
+            "blind": false,
+            "weight": "texture",
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "She walks them to the door: \"Manako. Tea house, few streets on. Tell him I sent you.\" They arrive half-trusted.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "manako",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "Cheerful, no help, and the name: \"Ask Manako.\"",
+              "effects": []
+            },
+            "fail": {
+              "text": "The docket is somebody else's problem. A voice from the back says, \"Ask Manako.\"",
+              "effects": []
+            },
+            "critfail": {
+              "text": "She calls them \"the Directorate\" for the rest of the visit, the way you'd say \"the electric company\". Someone still says, \"Ask Manako.\"",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-mark-at-the-tram-stop",
+          "kind": "look",
+          "title": "The mark at the tram stop",
+          "line": 47,
+          "text": "On the walk up The Slope, a small deep-violet mark at head height on a tram-stop wall. If anyone looks, roll it for them in secret.",
+          "gets": "That someone chooses where the marks go.",
+          "check": {
+            "ways": [
+              "occultism",
+              "crafting",
+              "society"
+            ],
+            "label": "Occultism, Crafting or Society",
+            "dc": 17,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "Like every one they've seen, it is where a crowd stands and waits. Somebody is choosing these walls.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "noticed-marks"
+                },
+                {
+                  "type": "thread",
+                  "thread": "marks",
+                  "answered": false
+                }
+              ]
+            },
+            "success": {
+              "text": "Somebody has been doing this for a while.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "noticed-marks"
+                }
+              ]
+            },
+            "fail": {
+              "text": "It looks like paint, nothing more.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They decide it's a tram company mark, and say so with confidence.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "manako-and-his-story",
+          "kind": "talk",
+          "title": "Manako and his story",
+          "line": 56,
+          "text": "He reads the docket before they finish explaining: \"May I? Ah. They've sent you for the bubble.\" Then, once they are sitting:",
+          "who": [
+            "manako"
+          ],
+          "gets": "Who he is, freely, and why he wants to help.",
+          "points": [
+            "\"They did this to me, you know. Forty-odd years ago. I came back with nothing, and they laughed, and I've had a long time to think about what I should have done.\"",
+            "On himself: \"Manako. I was a chemist, a long time ago. For them, as it happens.\"",
+            "On the Directorate: \"They're not wicked. They're just very good at not talking.\"",
+            "On chemistry, happily and at length, until he catches himself: \"Sorry. You asked one question and I've given you four.\""
+          ]
+        },
+        {
+          "id": "the-plan",
+          "kind": "talk",
+          "title": "The plan",
+          "line": 65,
+          "text": "He gives it plainly, tapping the docket: He writes the vial's part number on the back of a bill and gives it to them.",
+          "who": [
+            "manako"
+          ],
+          "gets": "A way to win: take the docket at its word.",
+          "outcomes": {
+            "mark": {
+              "text": "A player keeps the bill with his handwriting on it.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "has-manakos-bill"
+                }
+              ]
+            }
+          },
+          "points": [
+            "\"He's written BUBBLE, ONE. Don't argue with him. Take him at his word. The bubble lives in a sealed vial, and the vial is a real part, with a real number, and it isn't cheap.\"",
+            "\"Requisition a new vial against this docket, exactly as he wrote it. It needs a signature from a desk above his, and it makes a form that says who asked for it, and why.\"",
+            "\"You'll have done exactly what you were told. Somebody upstairs will spend four minutes of their afternoon working out why.\""
+          ]
+        },
+        {
+          "id": "do-you-take-his-plan",
+          "kind": "choice",
+          "title": "Do you take his plan?",
+          "line": 75,
+          "text": null,
+          "ask": "Manako's plan: file a real requisition for a real vial, exactly as the docket says. Do you take it?",
+          "each": false,
+          "options": [
+            {
+              "id": "take-it",
+              "label": "Take it",
+              "blurb": "File for the vial, exactly as the docket says.",
+              "consequence": "They leave with the part number and a plan. How they file it is decided at the hatch, on the way back.",
+              "effects": []
+            },
+            {
+              "id": "go-back-empty-handed",
+              "label": "Go back empty-handed",
+              "blurb": "Thank him, and take Vetch nothing.",
+              "consequence": "Manako is disappointed, and too polite to say so. \"Well. It's your joke now.\" They will hand Vetch the docket with nothing, as every section does.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "no-vial"
+                },
+                {
+                  "type": "attitude",
+                  "person": "manako",
+                  "steps": -1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "watch-the-regulars",
+          "kind": "look",
+          "title": "Watch the regulars",
+          "line": 81,
+          "text": "If anyone watches the regulars rather than Manako, roll it for them in secret.",
+          "gets": "How much Manako matters on The Slope.",
+          "check": {
+            "ways": [
+              "society",
+              "perception"
+            ],
+            "label": "Society or Perception",
+            "dc": 15,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and when he speaks, the room lowers its voice without being asked.",
+              "effects": []
+            },
+            "success": {
+              "text": "People come to his table to ask him things, a lease, a quarrel, a job, and he settles each in a sentence. He matters round here.",
+              "effects": []
+            },
+            "fail": {
+              "text": "A tea house full of regulars, fond of the old man in the corner.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They decide he's a lonely old man the regulars humour.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "place-the-name",
+          "kind": "look",
+          "title": "Place the name",
+          "line": 90,
+          "text": "If anyone tries to place the name Manako, roll it for them in secret.",
+          "gets": "A disgraced chemist, a long time ago.",
+          "check": {
+            "ways": [
+              "society",
+              "academia-lore"
+            ],
+            "label": "Society or Academia Lore",
+            "dc": 20,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "The Directorate scientist who had a breakdown at a science conference, caused a huge fuss, and was expelled. Nothing about why.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "placed-manako"
+                }
+              ]
+            },
+            "success": {
+              "text": "A chemist, disgraced, a long time ago.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "placed-manako"
+                }
+              ]
+            },
+            "fail": {
+              "text": "Nothing comes.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They're sure they've heard it, and can't place it.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "what-he-says-about-your-employer",
+          "kind": "talk",
+          "title": "What he says about your employer",
+          "line": 99,
+          "text": "Before they go, if it hasn't come up, he asks who they work for, and says one true thing about them: He asks them to come back and say how it went.",
+          "who": [
+            "manako"
+          ],
+          "gets": "One true thing about the Directorate.",
+          "outcomes": {
+            "mark": {
+              "text": "One of them was especially kind to him, or impressed him. He writes his number on a napkin and gives it to that one.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "manakos-number"
+                },
+                {
+                  "type": "attitude",
+                  "person": "manako",
+                  "steps": 1
+                }
+              ]
+            }
+          },
+          "points": [
+            "\"They dig things up, you know, the people you work for. Whatever they find goes in a vault, and nobody talks about it again. That's not wicked, mind. Some things ought to be locked away. But keeping quiet gets to be a habit.\""
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "manako",
+          "name": "Manako",
+          "line": 109,
+          "here": "At his corner table, with tea that arrives without his asking.",
+          "wants": "To help these six win, and to be listened to while he does it.",
+          "opens": "\"May I? Ah. They've sent you for the bubble.\"",
+          "tells": "His name, that he was a chemist for the Directorate long ago, that the same joke was played on him, chemistry at length.",
+          "pushed": "Why he left: \"They decided I'd made a fool of myself. Maybe I had.\" Then he changes the subject.",
+          "never": "What the violet marks are. He shrugs: \"Somebody's sign for something. The city's full of them.\""
+        },
+        {
+          "id": "instrument-maker",
+          "name": "The instrument maker",
+          "line": 117,
+          "here": "At her bench, among glass and brass.",
+          "wants": "Six uniforms away from her bench, nicely.",
+          "opens": "\"That's not a thing. I've been here nineteen years and that's not a thing.\""
+        }
+      ],
+      "secrets": [
+        "Manako founded Cicada, the people behind the violet marks. The Directorate has never linked the tea-house owner to the cult, and both halves of that discovery belong to the players, much later. Nothing here hints at it.",
+        "Every line of Manako's is checked for leaks: he talks freely about everything except the marks and why he left, and he never lies.",
+        "The same errand was done to Vetch, and to Manako before him: the institution hands the joke down \"like a watch\"."
+      ],
+      "ifThey": [
+        {
+          "when": "ask Manako to come with them",
+          "then": "He laughs. \"They'd have me arrested for loitering.\""
+        },
+        {
+          "when": "try to pay",
+          "then": "He won't take it. \"Tell me how it went. That's the price.\""
+        },
+        {
+          "when": "threaten him",
+          "then": "The regulars stand up, all of them, quietly. He asks them to sit down, and they do."
+        },
+        {
+          "when": "refused the docket",
+          "then": "Whoever refused it is with the Deputy Director instead, explaining themselves; cut to them in The Train Back."
+        }
+      ],
+      "landings": [
+        {
+          "id": "with-a-plan",
+          "title": "A plan in their pocket",
+          "line": 135,
+          "looksLike": "They took Manako's plan and the part number.",
+          "becomes": "They leave with a plan, a part number and the time. How they file it is the hatch's question.",
+          "effects": [],
+          "told": "The instrument maker laughed at Vetch's docket: there is nothing in the bubble. An old chemist called Manako, who was sent for the same bubble forty years ago, showed you how to take the docket at its word and requisition a real vial.",
+          "next": null
+        },
+        {
+          "id": "empty",
+          "title": "Empty-handed, by choice",
+          "line": 140,
+          "looksLike": "They turned his plan down.",
+          "becomes": "They will take Vetch nothing, and he will have his laugh.",
+          "effects": [],
+          "told": "The instrument maker laughed at Vetch's docket, and an old chemist called Manako offered you a way to turn the joke round. You thanked him, and decided to take Vetch nothing.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "docket",
+          "note": "Manako's plan turns it round, if they take it."
+        },
+        {
+          "id": "marks",
+          "note": "the mark at the tram stop, for whoever looks."
+        }
+      ],
+      "notes": "Manako's scenes need care: he is warm, fatherly to recruits and openly bitter about the Directorate, and he gives his real name. The workshop and the tea house still wait for Ingram's siting on the map."
+    },
+    {
+      "id": "c1e1-the-train-back",
+      "title": "The Train Back",
+      "order": 9,
+      "shape": [
+        "breather",
+        "choice"
+      ],
+      "minutes": 10,
+      "where": "The island train across the causeway at dusk, then the stores hatch.",
+      "when": "Day 1, evening, before nineteen hundred",
+      "backdrop": "episode-c1e1--the-tram-back",
+      "sound": "episode-c1e1--the-tram-back",
+      "cast": [
+        "nobu"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "A quiet ride back across the causeway at dusk, a moment for anyone who wants one, and then the stores hatch before nineteen hundred, where they decide how to hand in their paper.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "no-vial",
+              "is": true
+            }
+          ],
+          "condition": "no-vial",
+          "lever": null,
+          "text": "They turned Manako's plan down: at the hatch they have only the docket to hand back. Offer the filing question anyway; the table can still change its mind.",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "has-manakos-bill",
+              "is": true
+            }
+          ],
+          "condition": "has-manakos-bill",
+          "lever": null,
+          "text": "Whoever kept Manako's bill has the part number in his handwriting, and Nobu can read it.",
+          "line": 18
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 22,
+            "paragraphs": [
+              "The island train is four short carriages, half empty at this hour. Out of the window the city's lights are coming on behind you, and the causeway runs out ahead across the water.",
+              "The light through the window has gone long and orange. Nobody needs anything from any of you for about twenty minutes."
+            ]
+          }
+        ],
+        "notes": [],
+        "say": [
+          "A quiet ride is fine. If your character wants a moment of their own, tell me what it is.",
+          "At the stores hatch, before nineteen hundred, you hand in your paper. The table decides how."
+        ]
+      },
+      "levers": [
+        {
+          "id": "a-moment-of-their-own",
+          "kind": "do",
+          "title": "A moment of their own",
+          "line": 32,
+          "text": "If a player wants a moment, ask what it is, they roll a skill they can argue for, then tell it.",
+          "gets": "A small scene that belongs to one character.",
+          "check": {
+            "ways": [
+              "any-skill"
+            ],
+            "label": "Any skill",
+            "dc": 15,
+            "blind": false,
+            "weight": "texture",
+            "each": true
+          },
+          "outcomes": {
+            "crit": {
+              "text": "Somebody else on the train noticed, in a small, real way.",
+              "effects": []
+            },
+            "success": {
+              "text": "It goes fine, and it's theirs.",
+              "effects": []
+            },
+            "fail": {
+              "text": "It doesn't quite land.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "The kind of thing that's funnier in a week.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "how-do-you-hand-it-in",
+          "kind": "choice",
+          "title": "How do you hand it in?",
+          "line": 41,
+          "text": null,
+          "who": [
+            "nobu"
+          ],
+          "ask": "Nobu is closing the stores hatch. How do you hand in your paper?",
+          "each": false,
+          "options": [
+            {
+              "id": "quietly",
+              "label": "Quietly",
+              "blurb": "File the vial requisition and say nothing to anyone.",
+              "consequence": "Nobu takes it without reading it: \"A vial? Medical countersigns those. It'll go up tonight. Next.\" Nobody else knows, until it comes back.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "filed-quietly"
+                }
+              ]
+            },
+            {
+              "id": "so-people-see",
+              "label": "So people see",
+              "blurb": "File it where the queue can hear exactly what it's for.",
+              "consequence": "Nobu reads it aloud, slowly, and the candidates behind them laugh. By supper the whole base has heard what Section Nine sent up.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "filed-loudly"
+                }
+              ]
+            },
+            {
+              "id": "hand-in-nothing",
+              "label": "Hand in nothing",
+              "blurb": "Give back the docket with nothing, as every section does.",
+              "consequence": "Nobu takes the docket, sympathetic: \"Bubble? He sends everyone for the bubble.\" It goes back to Vetch tonight.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "came-back-empty"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-clock",
+          "kind": "look",
+          "title": "The clock",
+          "line": 49,
+          "text": "If they dawdled in the city, or anyone made the train late, it is close.",
+          "gets": "Whether they make the hatch by nineteen hundred.",
+          "outcomes": {
+            "mark": {
+              "text": "They reach the hatch after nineteen hundred. Nobu is pulling the shutter down, and lets them in with a sigh. Vetch will know the minute.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "late-at-the-hatch"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "nobu",
+          "name": "Nobu",
+          "line": 56,
+          "here": "Closing the stores hatch for the night.",
+          "wants": "To shut the hatch and go home.",
+          "opens": "\"Paper. Quickly. I have a home, allegedly.\"",
+          "never": "What happens to a vial requisition after it goes up to Medical, because he doesn't know. \"Up. It goes up.\""
+        }
+      ],
+      "secrets": [
+        "Vials are Medical's, so a vial requisition goes up to Shucks's desk for its countersignature, where someone who signs as Rand reads everything at night."
+      ],
+      "ifThey": [
+        {
+          "when": "refused the docket",
+          "then": "The refuser comes off the Deputy Director's office stairs as the train pulls in, and joins them at the hatch. Ask what they told him."
+        },
+        {
+          "when": "try to file something else",
+          "then": "Nobu takes anything with a number on it. It comes back tomorrow, stamped in green ink."
+        }
+      ],
+      "landings": [
+        {
+          "id": "in-time",
+          "title": "In by nineteen hundred",
+          "line": 71,
+          "looksLike": "Their paper is in before the shutter comes down.",
+          "becomes": "Nothing to hold against them but the paper itself.",
+          "effects": [],
+          "told": "You rode the island train back across the causeway at dusk, and handed your paper in at the stores hatch before nineteen hundred.",
+          "next": null
+        },
+        {
+          "id": "late",
+          "title": "Late at the hatch",
+          "line": 76,
+          "looksLike": "The shutter was coming down.",
+          "becomes": "Vetch will have the minute written down at supper.",
+          "effects": [
+            {
+              "type": "attitude",
+              "person": "vetch",
+              "steps": -1
+            }
+          ],
+          "told": "You rode the island train back across the causeway at dusk, and reached the stores hatch just as the shutter came down.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "docket",
+          "note": "filed, one way or another."
+        },
+        {
+          "id": "rand",
+          "note": "the requisition goes up to Medical tonight, if they filed one."
+        }
+      ],
+      "notes": "The episode's breather after the city: its one job is the deadline and the filing. Keep it short and let the quiet be quiet."
+    },
+    {
+      "id": "c1e1-canteen",
+      "title": "Canteen",
+      "order": 10,
+      "shape": [
+        "talk",
+        "choice"
+      ],
+      "minutes": 20,
+      "where": "The Long Hall, the base's canteen, at the evening sitting.",
+      "when": "Day 1, evening",
+      "backdrop": "episode-c1e1--canteen",
+      "sound": "episode-c1e1--canteen",
+      "cast": [
+        "taka",
+        "vetch",
+        "young-one"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "Supper in the Long Hall: Taka claims the six as his table, the hall reacts to how they filed the vial, and Vetch reads out the evening's orders, giving Section Nine the storm drains in front of everyone.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "filed-loudly",
+              "is": true
+            }
+          ],
+          "condition": "filed-loudly",
+          "lever": null,
+          "text": "The hall already knows. Somebody at the next table makes a bubble noise with their cheeks, and half the room laughs, with them rather than at them. Taka arrives already grinning: \"You sent Vetch a VIAL?\"",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "filed-quietly",
+              "is": true
+            }
+          ],
+          "condition": "filed-quietly",
+          "lever": null,
+          "text": "Nobody knows yet. Taka asks how the errand went, and nobody has to tell him.",
+          "line": 18
+        },
+        {
+          "when": [
+            {
+              "flag": "came-back-empty",
+              "is": true
+            }
+          ],
+          "condition": "came-back-empty",
+          "lever": null,
+          "text": "Taka, kindly: \"He sent you for the bubble. He sends everyone for the bubble. I came back with a jar of air.\"",
+          "line": 19
+        },
+        {
+          "when": [
+            {
+              "flag": "late-at-the-hatch",
+              "is": true
+            }
+          ],
+          "condition": "late-at-the-hatch",
+          "lever": null,
+          "text": "Vetch, reading the orders, looks up once: \"Nineteen-oh-four, Section Nine.\" Then he reads on.",
+          "line": 20
+        },
+        {
+          "when": [
+            {
+              "flag": "know-all-six",
+              "is": false
+            }
+          ],
+          "condition": "not know-all-six",
+          "lever": null,
+          "text": "Taka wants to see their cards: \"Section Nine? What's that, then? No track? Let's see.\" This is where they find out it was all six of them, in front of him.",
+          "line": 21
+        },
+        {
+          "when": [
+            {
+              "flag": "overheard-nozomi",
+              "is": true
+            }
+          ],
+          "condition": "overheard-nozomi",
+          "lever": null,
+          "text": "If anyone asks Taka about Nozomi: \"Nozomi? Pilot track, my year. Didn't turn up after the weekend. Nobody's saying.\" He goes quiet for a moment.",
+          "line": 22
+        },
+        {
+          "when": [
+            {
+              "flag": "in-vetchs-book",
+              "is": true
+            }
+          ],
+          "condition": "in-vetchs-book",
+          "lever": null,
+          "text": "When Vetch reads \"storm drains\", he looks at the first name in his book.",
+          "line": 23
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 27,
+            "paragraphs": [
+              "You hear the Long Hall before you see it: several hundred candidates at long tables, all talking at once about the same day. Every table already seems to belong to somebody. Behind the serving line, a radio is playing an evening phone-in that nobody is listening to."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 31,
+            "paragraphs": [
+              "Vetch stands at the end of the hall with a clipboard and reads without looking up. \"Section Four: harbour patrol, east gate. Section Six: survey with Structural, Hangar Two.\" He looks up for the first time. \"Section Nine: storm drain clearance under the old town. Dock C at twenty-one hundred. Waders from the night lockup.\""
+            ]
+          }
+        ],
+        "notes": [
+          "Let them find a table and talk for a minute. Then Taka arrives (his People card), and later Vetch reads the orders:"
+        ],
+        "say": [
+          "Find a table. Taka is coming over with two chairs, and he will ask each of you where you're properly from.",
+          "When Vetch reads the orders, you can take yours, or refuse it. Refusing an order means explaining yourself to the Deputy Director tonight."
+        ]
+      },
+      "levers": [
+        {
+          "id": "taka-claims-the-table",
+          "kind": "talk",
+          "title": "Taka claims the table",
+          "line": 39,
+          "text": "He drags two chairs over before anyone asks: \"Budge up. Properly. There's six of you and I'm not sitting on the end like a coat.\" Then he goes round the table:",
+          "who": [
+            "taka"
+          ],
+          "gets": "A friend a year ahead, and everything he knows about the first week.",
+          "points": [
+            "\"Where are you from? No, properly from.\"",
+            "\"First day? Then you've had the forms. Mother's maiden name, twice. Everybody laughs at it. Nobody knows why.\"",
+            "On Vetch: \"Did he send you for the bubble? He sends everyone for the bubble.\"",
+            "On the radio: \"They play that every night. Somebody's always angry about something. Pickles?\""
+          ]
+        },
+        {
+          "id": "the-radio",
+          "kind": "look",
+          "title": "The radio",
+          "line": 48,
+          "text": "Read it once, under the noise. Offer the check to anyone who listens.",
+          "gets": "A father's call that nobody in the hall reacts to.",
+          "check": {
+            "ways": [
+              "perception"
+            ],
+            "label": "Perception",
+            "dc": 13,
+            "blind": false,
+            "weight": "texture",
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and the host cuts the father off mid-sentence and plays a song. Nobody in the hall looks up.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "heard-the-radio"
+                }
+              ]
+            },
+            "success": {
+              "text": "On the radio, a father is trying hard not to shout. His daughter is seventeen, she's being held without charge, and nobody will tell him where.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "heard-the-radio"
+                }
+              ]
+            },
+            "fail": {
+              "text": "Somebody angry on the radio. Somebody's always angry on the radio.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They hear it as a play, and ask Taka what it's called.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "watch-vetch-read-the-orders",
+          "kind": "look",
+          "title": "Watch Vetch read the orders",
+          "line": 57,
+          "text": "If anyone watches Vetch rather than listening to him, roll it for them in secret.",
+          "who": [
+            "vetch"
+          ],
+          "gets": "That he came to watch this one land.",
+          "check": {
+            "ways": [
+              "perception",
+              "deception"
+            ],
+            "label": "Perception or Deception",
+            "dc": 15,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and the paper they handed in at the stores is clipped to his board. He is taking this one personally.",
+              "effects": []
+            },
+            "success": {
+              "text": "He reads every other section without lifting his head, and looks up for theirs. He came to watch this one land.",
+              "effects": []
+            },
+            "fail": {
+              "text": "It sounds like a duty list.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They decide it's the easiest job on the list, he read it so evenly.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-pilot-track-lad-gloats",
+          "kind": "choice",
+          "title": "The pilot-track lad gloats",
+          "line": 67,
+          "text": null,
+          "who": [
+            "young-one"
+          ],
+          "ask": "A pilot-track candidate at the next table leans over: \"Section Nine? Rough. We got harbour patrol.\" What does Section Nine do?",
+          "each": false,
+          "options": [
+            {
+              "id": "rise-to-it",
+              "label": "Rise to it",
+              "blurb": "Give it back to him, in front of his table.",
+              "consequence": "He laughs, a little stung. It becomes a thing between the tables, good-natured, and he will remember Section Nine.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "needled-the-young-one"
+                }
+              ]
+            },
+            {
+              "id": "laugh-it-off",
+              "label": "Laugh it off",
+              "blurb": "Laugh along, and let it go.",
+              "consequence": "He grins and goes back to his supper. Nothing more.",
+              "effects": []
+            },
+            {
+              "id": "let-taka-answer",
+              "label": "Let Taka answer",
+              "blurb": "Look at Taka.",
+              "consequence": "Taka: \"Harbour patrol. Very brave. Mind the seagulls.\" The lad's table laughs at him, not at them.",
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "ask-taka-whats-down-there",
+          "kind": "talk",
+          "title": "Ask Taka what's down there",
+          "line": 75,
+          "text": null,
+          "who": [
+            "taka"
+          ],
+          "gets": "A warning about the drains, if they ask him properly after the order.",
+          "check": {
+            "ways": [
+              "diplomacy",
+              "perception"
+            ],
+            "label": "Diplomacy or Perception",
+            "dc": 15,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "\"I did the drains my first month. Something nests down there every spring. Get up on the walkways and stay out of the water.\"",
+              "effects": []
+            },
+            "success": {
+              "text": "\"Something lives down there. Keep out of the water if you can.\" He doesn't want to be asked again.",
+              "effects": []
+            },
+            "fail": {
+              "text": "He makes a joke of it and asks about the pickles.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "He laughs it off so well that they decide there's nothing down there.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-order",
+          "kind": "choice",
+          "title": "The order",
+          "line": 84,
+          "text": null,
+          "who": [
+            "vetch"
+          ],
+          "ask": "Vetch has given Section Nine the storm drains, in front of the hall. Do you take the order?",
+          "each": true,
+          "options": [
+            {
+              "id": "take-it",
+              "label": "Take it",
+              "blurb": "\"Yes, Section Officer.\"",
+              "consequence": "They go down the drains tonight with the others.",
+              "effects": []
+            },
+            {
+              "id": "refuse-it",
+              "label": "Refuse it",
+              "blurb": "Refuse, out loud, in front of the hall.",
+              "consequence": "A refused direct order. Vetch writes it down, in silence, and the hall goes quiet. While the others are in the drains, the Deputy Director hears them in his office.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "refused-drains"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-last-word",
+          "kind": "do",
+          "title": "The last word",
+          "line": 91,
+          "text": "The hall goes back to its supper. Taka is quiet for a moment, which is new. \"Storm drains. Wear the waders. Trust me.\"",
+          "who": [
+            "taka"
+          ],
+          "gets": "Taka's send-off, and the end of supper."
+        }
+      ],
+      "people": [
+        {
+          "id": "taka",
+          "name": "Taka",
+          "line": 98,
+          "here": "Arriving with two chairs.",
+          "wants": "Six new faces at his table tonight, before anyone else claims them.",
+          "opens": "\"Budge up. Properly.\"",
+          "never": "Anything unkind about anyone. \"Nah. Have you tried the pickles?\""
+        },
+        {
+          "id": "vetch",
+          "name": "Section Officer Vetch",
+          "line": 104,
+          "here": "Duty officer tonight, reading the evening's orders.",
+          "wants": "To watch Section Nine get the worst job on the list, from him, in front of everyone."
+        },
+        {
+          "id": "young-one",
+          "name": "The pilot-track candidate",
+          "line": 108,
+          "here": "At the next table, pleased about harbour patrol.",
+          "wants": "Everyone to know his section got harbour patrol.",
+          "opens": "\"Section Nine? Rough. We got harbour patrol.\""
+        }
+      ],
+      "secrets": [
+        "Vetch gives Section Nine the drains because of the vial requisition, or, if they came back empty-handed, for the laugh. He never says which.",
+        "The father on the radio is talking about Shinobu Kudo, detained without charge. Neither is named on air. Satoru, who teaches civics, has spent years trying to get her released.",
+        "The pilot-track candidate is more than he seems, much later. Play him as an ordinary, slightly smug classmate, nothing more."
+      ],
+      "ifThey": [
+        {
+          "when": "start a fight with the next table",
+          "then": "Taka is between them in a heartbeat, laughing, steering. Nobody's hurt; Vetch writes it down."
+        },
+        {
+          "when": "ask Vetch why the drains",
+          "then": "\"It's on the list.\" If they filed the vial loudly: \"Initiative, Section Nine. Let's see some.\""
+        },
+        {
+          "when": "leave supper early",
+          "then": "Taka saves their pickles."
+        }
+      ],
+      "landings": [
+        {
+          "id": "takas-table",
+          "title": "Taka's table",
+          "line": 125,
+          "looksLike": "Supper, the order taken, Taka's last word.",
+          "becomes": "Section Nine heads for the night lockup and Dock C.",
+          "effects": [],
+          "told": "Taka, a candidate a year ahead, claimed you as his table at supper. Vetch gave Section Nine the night's worst job in front of the hall: storm drain clearance under the old town, from Dock C at twenty-one hundred.",
+          "next": null
+        },
+        {
+          "id": "refusal",
+          "title": "A refusal",
+          "line": 130,
+          "looksLike": "Someone refused the order out loud.",
+          "becomes": "The hall's quiet follows them out. The Deputy Director will hear them tonight while the others go down.",
+          "effects": [
+            {
+              "type": "attitude",
+              "person": "vetch",
+              "steps": -1
+            }
+          ],
+          "told": "Vetch gave Section Nine the storm drains in front of the hall, and one of you refused the order. The hall went quiet.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "docket",
+          "note": "the hall's reaction to how it was filed."
+        },
+        {
+          "id": "brought-forward",
+          "note": "Nozomi, if they ask Taka."
+        }
+      ],
+      "notes": "Taka's warmth is inclusion, never nicknames. The radio is a deliberate plant that nobody in the hall reacts to; it pays off in Episode Two with the civics teacher."
+    },
+    {
+      "id": "c1e1-flood-tunnel",
+      "title": "Flood Tunnel Clearance",
+      "order": 11,
+      "shape": [
+        "job",
+        "fight",
+        "choice"
+      ],
+      "minutes": 50,
+      "where": "Down a ladder from the old landing's quay: a disused drainage chamber under the old town.",
+      "when": "Day 1, twenty-one hundred",
+      "backdrop": "episode-c1e1--flood-tunnel",
+      "sound": "episode-c1e1--flood-tunnel",
+      "cast": [
+        "vetch",
+        "takamine"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "Waders, a launch across the black harbour and a ladder down: Section Nine powers the drainage line and clears the jam, which is a stack of smuggled crates, a nest of giant centipedes wakes, they end the fight their way, and at the top of the ladder Vetch is holding their requisition, countersigned by someone nobody has heard of.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "took-workshop",
+              "is": true
+            }
+          ],
+          "condition": "took-workshop",
+          "lever": "power-the-line",
+          "text": "+2 circumstance on panel work for whoever took Brack's workshop.",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "took-natural-history",
+              "is": true
+            }
+          ],
+          "condition": "took-natural-history",
+          "lever": "the-nest",
+          "text": "Whoever took natural history knows giant centipedes on sight: they have already made the Recall Knowledge check. If they got a critical success in class, a show of force sends one running.",
+          "line": 18
+        },
+        {
+          "when": [
+            {
+              "flag": "took-range",
+              "is": true
+            }
+          ],
+          "condition": "took-range",
+          "lever": "the-nest",
+          "text": "+1 circumstance on the first ranged Strike for whoever qualified at the range.",
+          "line": 19
+        },
+        {
+          "when": [
+            {
+              "flag": "late-to-stores",
+              "is": true
+            }
+          ],
+          "condition": "late-to-stores",
+          "lever": "clear-the-jam",
+          "text": "Whoever was kept back by Ota has no handlamp, and works by the others' light.",
+          "line": 20
+        },
+        {
+          "when": [
+            {
+              "flag": "came-by-ferry",
+              "is": true
+            }
+          ],
+          "condition": "came-by-ferry",
+          "lever": "clear-the-jam",
+          "text": "The ferry arrivals know this stamp: it was on the three crates the tug tipped off the island's point at first light.",
+          "line": 21
+        },
+        {
+          "when": [
+            {
+              "flag": "came-by-lorry",
+              "is": true
+            }
+          ],
+          "condition": "came-by-lorry",
+          "lever": "clear-the-jam",
+          "text": "The lorry riders watched crates with this exact stamp waved through a police checkpoint on a Directorate slip.",
+          "line": 22
+        },
+        {
+          "when": [
+            {
+              "flag": "got-nobus-extra",
+              "is": true
+            }
+          ],
+          "condition": "got-nobus-extra",
+          "lever": "clear-the-jam",
+          "text": "It is the same stamp as the one under the paint of Nobu's extra.",
+          "line": 23
+        },
+        {
+          "when": [
+            {
+              "flag": "refused-drains",
+              "is": true
+            }
+          ],
+          "condition": "refused-drains",
+          "lever": "the-hearing",
+          "text": "Whoever refused the order is in the Deputy Director's office. Cut between the office and the drains.",
+          "line": 24
+        },
+        {
+          "when": [
+            {
+              "flag": "filed-quietly",
+              "is": true
+            }
+          ],
+          "condition": "filed-quietly",
+          "lever": "the-top",
+          "text": "Vetch is holding their requisition for a vial, countersigned in green ink over Medical's stamp: Rand, Medical. He genuinely wants to know.",
+          "line": 25
+        },
+        {
+          "when": [
+            {
+              "flag": "filed-loudly",
+              "is": true
+            }
+          ],
+          "condition": "filed-loudly",
+          "lever": "the-top",
+          "text": "Vetch is holding their requisition, countersigned \"Rand, Medical\". He has had a whole supper of the hall laughing at him, and he is very, very calm.",
+          "line": 26
+        },
+        {
+          "when": [
+            {
+              "flag": "came-back-empty",
+              "is": true
+            }
+          ],
+          "condition": "came-back-empty",
+          "lever": "the-top",
+          "text": "No vial, no green ink. Vetch has the empty docket and his laugh: \"Empty-handed. Like every section.\" Then the drains report, and dismissal.",
+          "line": 27
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 31,
+            "paragraphs": [
+              "The night lockup is a counter, a single bulb and a clerk who has already issued everything worth having. Six pairs of waders, every one the wrong size, and one chit to sign. At the door, Taka catches your eye: \"Told you. Waders.\"",
+              "At Dock C, Vetch ticks something on his clipboard. \"Power to the drainage line. Clear the compactor feed. Report to me when it runs. The launch will take you over. I'll be at the top.\"",
+              "The launch is cold and loud and smells of oil. Behind you are the island's lights, and Hangar Two's doors standing open under floodlights, with a Frame inside on its gantry. Ahead, the old town is dark down at the waterline. The crew don't talk. It's ten minutes across black water."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 39,
+            "paragraphs": [
+              "The smell reaches you before the light does: standing water that hasn't moved in a long time, and under it something sweeter.",
+              "The ladder puts you on a raised platform with a bank of panels, half their lights dead. Below, a wide floor slopes under black water to a grate the size of a cart wheel, glowing faint amber. Conveyor walkways run along both walls."
+            ]
+          }
+        ],
+        "notes": [
+          "Ask each player what their character does with the ten minutes on the launch. Then the hatch, and down:"
+        ],
+        "say": [
+          "The job is in two places: the panels up here, to power the line, and the jam down in the compactor feed, on the flooded floor. Or someone can wait at the ladder.",
+          "Look around first if you want. Nobody is hurrying you yet."
+        ]
+      },
+      "levers": [
+        {
+          "id": "where-do-you-work",
+          "kind": "choice",
+          "title": "Where do you work?",
+          "line": 49,
+          "text": null,
+          "ask": "The job is in two places. Where does your character work?",
+          "each": true,
+          "options": [
+            {
+              "id": "the-panels",
+              "label": "The panels",
+              "blurb": "Power the line from the platform, out of the water.",
+              "consequence": "Up on the platform. The workshop's +2 applies here. When the nest wakes they are above it.",
+              "effects": []
+            },
+            {
+              "id": "the-feed",
+              "label": "The feed",
+              "blurb": "Down on the flooded floor, clearing the jam.",
+              "consequence": "In dim light and standing water at the jam. When the nest wakes they are standing in it, and the base will hear about it.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "in-the-water"
+                }
+              ]
+            },
+            {
+              "id": "the-ladder",
+              "label": "The ladder",
+              "blurb": "Wait at the ladder and watch.",
+              "consequence": "They can come down any time. The job doesn't wait for them.",
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "read-the-water",
+          "kind": "look",
+          "title": "Read the water",
+          "line": 56,
+          "text": "If anyone studies the water before touching anything, roll it for them in secret.",
+          "gets": "Warning of what's asleep under the grate.",
+          "check": {
+            "ways": [
+              "nature",
+              "survival",
+              "perception"
+            ],
+            "label": "Nature, Survival or Perception",
+            "dc": 15,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "A nest under the grate, several of them, still asleep. Starting the machinery will wake them, so they can get into position first.",
+              "effects": []
+            },
+            "success": {
+              "text": "Something large lives under that water, more than one of it, and it's asleep.",
+              "effects": []
+            },
+            "fail": {
+              "text": "Black water. Nothing they can read.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They're sure the water is empty.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "power-the-line",
+          "kind": "do",
+          "title": "Power the line",
+          "line": 65,
+          "text": null,
+          "gets": "The job, part one. Runs alongside the jam.",
+          "check": {
+            "ways": [
+              "crafting",
+              "computers"
+            ],
+            "label": "Crafting or Computers",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "Clean, first try. The others notice.",
+              "effects": []
+            },
+            "success": {
+              "text": "The line comes up.",
+              "effects": []
+            },
+            "fail": {
+              "text": "It comes up with a bang that carries through the drains. The nest wakes now, before anyone's in position.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "As failure, with a shower of sparks: whoever was working it is off-guard in the first round.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "clear-the-jam",
+          "kind": "do",
+          "title": "Clear the jam",
+          "line": 73,
+          "text": "The feed is packed solid with whatever the old town puts down its drains, pressed into something with a grain to it. It comes apart if you work it in the right place: it is a stack of wooden crates, stamped OLD LANDING.",
+          "gets": "The job, part two, and what the jam really is.",
+          "check": {
+            "ways": [
+              "athletics",
+              "crafting"
+            ],
+            "label": "Athletics or Crafting",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "Clean and fast; the machinery starts smoothly, and they get a good look at the crates and the chandlers' stamp before the feed takes them.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "found-the-crates"
+                },
+                {
+                  "type": "thread",
+                  "thread": "crates",
+                  "answered": false
+                }
+              ]
+            },
+            "success": {
+              "text": "It clears, crates and all; the stamp is plain on every one.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "found-the-crates"
+                },
+                {
+                  "type": "thread",
+                  "thread": "crates",
+                  "answered": false
+                }
+              ]
+            },
+            "fail": {
+              "text": "It clears with a shove and the compactor lurches into motion (if it's running, start it at 1). Splinters with a stamp on them go down the grate.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "found-the-crates"
+                }
+              ]
+            },
+            "critfail": {
+              "text": "As failure, and a face full of standing water. Nobody's hurt, and nobody saw what the jam was.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-nest",
+          "kind": "fight",
+          "title": "The nest wakes",
+          "line": 82,
+          "text": "The machinery wakes the nest. Six giant centipedes come up out of the water around the grate. They are animals: nothing about them points at anything else. Once it is clear how the table means to finish it, ask the players how they end it.",
+          "gets": "The first fight: six giant centipedes up out of the water around the grate.",
+          "encounter": "c1e1-flood-tunnel",
+          "stakes": "Whoever is on the flooded floor when the machinery wakes the nest. If the compactor cycle starts, the feed closes on anyone still in it; the fight is easy on the dice and hard on anyone caught in the wrong place.",
+          "options": [
+            {
+              "id": "kill-the-nest",
+              "label": "Kill the nest",
+              "blurb": "Fight until the last one is dead.",
+              "consequence": "A straight fight, until the last centipede is dead.",
+              "effects": []
+            },
+            {
+              "id": "drive-them-off",
+              "label": "Drive them off",
+              "blurb": "Hurt them enough that the rest flee.",
+              "consequence": "Losses and a show of force send the rest down the grate. They will be back, somewhere.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "drove-them-off"
+                }
+              ]
+            },
+            {
+              "id": "use-the-room",
+              "label": "Use the room",
+              "blurb": "The compactor, the grate or the water.",
+              "consequence": "The machinery does the work: someone at the panels runs the compactor, or floods the grate. Brack will hear about it and approve.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "used-the-room"
+                },
+                {
+                  "type": "attitude",
+                  "person": "brack",
+                  "steps": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "override-the-compactor",
+          "kind": "do",
+          "title": "Override the compactor",
+          "line": 91,
+          "text": "If the compactor is closing in, anyone at the north panels can spend their turn overriding it (Crafting or Computers against the same DC as the line). Say plainly who is in danger before anyone acts.",
+          "gets": "Someone at the panels can save whoever is in the feed."
+        },
+        {
+          "id": "the-hearing",
+          "kind": "talk",
+          "title": "The hearing",
+          "line": 95,
+          "text": "Cut between the office and the drains. \"Sit down. Section Officer Vetch says you refused a direct order. Tell me why.\" He listens to all of it before he says anything.",
+          "who": [
+            "takamine"
+          ],
+          "gets": "Their side heard by the Deputy Director, the same night.",
+          "onlyIf": [
+            {
+              "flag": "refused-drains",
+              "is": true
+            }
+          ],
+          "check": {
+            "ways": [
+              "diplomacy",
+              "society",
+              "deception"
+            ],
+            "label": "Diplomacy, Society or Deception",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "On report, with his note beside it: \"Heard. A fair objection.\" Anyone who reads their file reads that too, and he remembers their name.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "takamine",
+                  "steps": 1
+                },
+                {
+                  "type": "set",
+                  "flag": "takamine-remembers"
+                }
+              ]
+            },
+            "success": {
+              "text": "On report. He thanks them for an honest answer, and tells them plainly that the order stood.",
+              "effects": []
+            },
+            "fail": {
+              "text": "On report, and extra duty at five tomorrow morning, scrubbing the drill hall floor. They start tomorrow Fatigued.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "As failure, and he says he is disappointed. Their next refused order goes over his head.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "takamine",
+                  "steps": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-top",
+          "kind": "do",
+          "title": "The top of the ladder",
+          "line": 106,
+          "text": "They climb out. Vetch is waiting at the top of the ladder with a lamp and a sheet of paper. If they filed the vial, it is countersigned; if not, he has his laugh (the Because on this card says which).",
+          "who": [
+            "vetch"
+          ],
+          "gets": "The episode's last surprise, and a question nobody can answer.",
+          "points": [
+            "\"Which one of you is Rand?\"",
+            "If nobody answers: \"Medical has no Rand. I asked.\" He folds the paper very small. \"Dismissed.\""
+          ]
+        },
+        {
+          "id": "level-two",
+          "kind": "do",
+          "title": "Level two",
+          "line": 114,
+          "text": "Everyone goes up to level 2, their characters and their machines, before the night's rest.",
+          "gets": "Their first level, characters and machines together."
+        },
+        {
+          "id": "where-do-you-spend-the-night",
+          "kind": "do",
+          "title": "Where do you spend the night?",
+          "line": 118,
+          "text": "Dismissed. Each of them picks where to spend the night: open The City and let them choose. The rests run in the Scene Runner, as they always have.",
+          "gets": "Each player's own night's rest, chosen on The City.",
+          "departure": "episode-c1e1--flood-tunnel"
+        }
+      ],
+      "people": [
+        {
+          "id": "vetch",
+          "name": "Section Officer Vetch",
+          "line": 125,
+          "here": "At Dock C, then waiting at the top of the ladder with a lamp.",
+          "wants": "To find out which of them is Rand.",
+          "opens": "\"Power to the drainage line. Clear the compactor feed. Report to me when it runs.\"",
+          "never": "Why Section Nine got the drains."
+        },
+        {
+          "id": "takamine",
+          "name": "Deputy Director Seiichi Takamine",
+          "line": 131,
+          "here": "In his office, only if someone refused the order.",
+          "wants": "The whole account before he decides anything.",
+          "opens": "\"Sit down. Section Officer Vetch says you refused a direct order. Tell me why.\""
+        }
+      ],
+      "secrets": [
+        "The jam is a stack of smuggled crates someone hid in the drains: the Old Landing chandlers' stamp, the same as on Nobu's off-book kit and the crates the tug dumped at dawn. It is a hint of the criminal side of Kurose and explains nothing yet.",
+        "Nobody called Rand works in Medical. Vetch has asked. He has never heard of Rand, and it frightens him a little: somebody well above him is taking an interest in his section.",
+        "The compactor cycle is optional; the fight works without it."
+      ],
+      "ifThey": [
+        {
+          "when": "refuse to go down",
+          "then": "They are already standing at the hatch with the order given; refusing now is a refused order, heard tonight."
+        },
+        {
+          "when": "go for Vetch",
+          "then": "Striking him ends in a hearing, not a fight."
+        },
+        {
+          "when": "carry a crate out",
+          "then": "It is evidence of something; Vetch confiscates it at the top without looking inside. It reaches nobody."
+        },
+        {
+          "when": "leave someone in the feed",
+          "then": "Say plainly that the compactor is closing on them before the next turn."
+        }
+      ],
+      "landings": [
+        {
+          "id": "line-runs",
+          "title": "The line runs",
+          "line": 149,
+          "looksLike": "The line is powered, the jam is clear, the nest is dealt with, and they climbed out.",
+          "becomes": "Vetch's report reads \"satisfactory\", which from him is a medal.",
+          "effects": [],
+          "told": "Section Nine went down the storm drains under the old town, powered the line, cleared a jam of smuggled crates and fought off a nest of giant centipedes. At the top of the ladder Vetch was waiting with a question: which one of you is Rand?",
+          "next": null
+        },
+        {
+          "id": "cost",
+          "title": "The line runs, and it cost them",
+          "line": 154,
+          "looksLike": "Someone went down in the fight, or the compactor nearly had someone.",
+          "becomes": "Whoever was hurt should think hard about the hospital tonight.",
+          "effects": [],
+          "told": "Section Nine went down the storm drains, powered the line and cleared the jam, but the centipedes made them pay for it. At the top, Vetch asked which one of them was Rand.",
+          "next": null
+        },
+        {
+          "id": "unfinished",
+          "title": "The line never ran",
+          "line": 159,
+          "looksLike": "They climbed out with the line still dead.",
+          "becomes": "Vetch writes them up, and the fortnight he gives them tomorrow starts with the drains again.",
+          "effects": [
+            {
+              "type": "set",
+              "flag": "drains-unfinished"
+            },
+            {
+              "type": "attitude",
+              "person": "vetch",
+              "steps": -1
+            }
+          ],
+          "told": "Section Nine went down the storm drains and came back up with the line still dead. Vetch wrote it down.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "rand",
+          "note": "the green ink, if they filed the vial."
+        },
+        {
+          "id": "crates",
+          "note": "the smuggled crates in the feed."
+        },
+        {
+          "id": "docket",
+          "note": "lands, one way or the other, at the top of the ladder."
+        }
+      ],
+      "notes": "The episode's real climax, and its only fight. Everything the six chose today lands here, on the cards it changes, with their names: the room they took in second period, the way they came into Kurose, the thing Nobu gave them, the map they copied, the order they refused, the vial they filed."
     }
   ],
   "cast": [
+    {
+      "id": "vetch",
+      "name": "Section Officer Vetch",
+      "line": 10,
+      "npc": "section-officer",
+      "short": "Vetch",
+      "is": "Section Nine's officer. Tedious, self-important and small; never wrong in his own account.",
+      "voice": "Clipped and procedural. Surprised, he pauses one beat, then says it was the plan. \"As discussed.\"",
+      "start": "indifferent",
+      "dc": {
+        "perception": 19,
+        "will": 19,
+        "deception": 19
+      },
+      "knows": "He sends every new section on a fool's errand because it was done to him. Someone well above him has taken an interest in Section Nine, and he does not know who.",
+      "next": "Finds the next tedious job for whoever annoyed him most today, and writes their name in his small book."
+    },
+    {
+      "id": "takamine",
+      "name": "Deputy Director Seiichi Takamine",
+      "line": 20,
+      "npc": "deputy-director",
+      "short": "Takamine",
+      "is": "The Deputy Director, one rung below the top. Hears every refused order from a new intake himself, the same day.",
+      "voice": "Measured and warm; pauses before the parts he cares about. Apologises for trivia, which is how you know the rest is deliberate.",
+      "start": "indifferent",
+      "dc": {
+        "perception": 26,
+        "will": 29,
+        "deception": 26
+      },
+      "knows": "Doctor Mordant has asked him to keep the six together and to talk to Mordant before anyone talks to them.",
+      "next": "Remembers the name of anyone who asks him a good question."
+    },
     {
       "id": "shucks",
       "name": "Doctor Shucks Mordant",
@@ -1202,6 +4427,75 @@
       "next": "Asks the Deputy Director for a private word about the six before anyone else gets to them."
     },
     {
+      "id": "brack",
+      "name": "Hulda Brack",
+      "line": 40,
+      "npc": "shop-boss",
+      "short": "Brack",
+      "is": "Head of the machine shop; every repair crew answers to her. Horned, loud, and the one adult with no hidden agenda.",
+      "voice": "One laugh, much louder than the room allows, cut off halfway. Furious at machines, never at people.",
+      "start": "indifferent",
+      "dc": {
+        "perception": 20,
+        "will": 22,
+        "deception": 14
+      },
+      "knows": "Which machines are fit to go out, and she has refused officers to their faces.",
+      "next": "Takes her machines back from anyone who has misused them, and watches the people who say they are handy."
+    },
+    {
+      "id": "wren",
+      "name": "Wren Ashida",
+      "line": 50,
+      "npc": "comms-officer",
+      "short": "Wren",
+      "is": "The comms officer: the calm voice on the range net and off the Plot Room. Late twenties, sleeves rolled, cap pushed back.",
+      "voice": "On the net, calm, quick and warm; \"Range, Ashida\", then every pilot by their own name. Off it, informal and funny. Always says how old a piece of news is.",
+      "start": "friendly",
+      "dc": {
+        "perception": 21,
+        "will": 20,
+        "deception": 16
+      },
+      "knows": "She read every name on the board this morning, so she knows theirs before they have met her.",
+      "next": "Puts herself outside procedure to protect somebody, and takes the consequence herself."
+    },
+    {
+      "id": "taka",
+      "name": "Taka",
+      "line": 60,
+      "npc": "taka",
+      "short": "Taka",
+      "is": "A candidate a year ahead, who flies a Gen 1 and takes the six under his wing.",
+      "voice": "Loud, warm and quick, with a real question in every third sentence. Goes quiet for a moment when something real comes up.",
+      "start": "friendly",
+      "dc": {
+        "perception": 18,
+        "will": 18,
+        "deception": 17
+      },
+      "knows": "That the drains are the worst job on the list, and that everybody over-grips the controls the first time.",
+      "next": "Turns up at six in the morning before their first machine, to tell them the one true thing nobody official will."
+    },
+    {
+      "id": "young-one",
+      "name": "The pilot-track candidate",
+      "line": 70,
+      "npc": "the-young-one",
+      "short": "The pilot-track lad",
+      "called": "the pilot-track candidate",
+      "is": "A pilot a year or two ahead, at the next table in the canteen. Confident, a little competitive, not unkind. Has no name yet.",
+      "voice": "Easy and pleased with himself. \"Section Nine? Rough. We got harbour patrol.\"",
+      "start": "indifferent",
+      "dc": {
+        "perception": 18,
+        "will": 17,
+        "deception": 19
+      },
+      "knows": "Nothing the table needs to know yet.",
+      "next": "Flies with the duty lance, and has an opinion about whatever Section Nine does."
+    },
+    {
       "id": "clerk",
       "name": "The records clerk",
       "line": 81,
@@ -1215,6 +4509,112 @@
         "will": 15,
         "deception": 14
       }
+    },
+    {
+      "id": "nobu",
+      "name": "Nobu",
+      "line": 89,
+      "npc": "nobu",
+      "short": "Nobu",
+      "is": "The quartermaster. Young, in braces, running three conversations at once and finishing all three.",
+      "voice": "Harried and fast, in run-on sentences. Does the generous thing too quickly to be thanked for it.",
+      "start": "friendly",
+      "dc": {
+        "perception": 18,
+        "will": 18,
+        "deception": 17
+      },
+      "knows": "Some of what he hands out is not Directorate stock: he buys it from the chandlers on the old town's waterfront, because issue never arrives on time.",
+      "next": "Closes the stores hatch at nineteen hundred sharp, and sends a vial requisition up to Medical without reading it."
+    },
+    {
+      "id": "ota",
+      "name": "Mister Ota",
+      "line": 99,
+      "npc": "school-history-teacher",
+      "short": "Ota",
+      "is": "Teaches local studies, which he loves, and history, which he was handed.",
+      "voice": "Unhurried and dry. Taps the map. Says \"I don't know\" plainly and doesn't mind.",
+      "start": "friendly",
+      "dc": {
+        "perception": 16,
+        "will": 17,
+        "deception": 13
+      }
+    },
+    {
+      "id": "naturalist",
+      "name": "The natural history teacher",
+      "line": 107,
+      "npc": "school-natural-history-teacher",
+      "short": "The naturalist",
+      "is": "Teaches natural history from thirty years of the city's drains and tide-line. Desperate for anyone to be interested.",
+      "voice": "Fast and delighted. Says the Latin, then the real name. \"I don't know. Isn't that wonderful?\"",
+      "start": "friendly",
+      "dc": {
+        "perception": 17,
+        "will": 15,
+        "deception": 12
+      }
+    },
+    {
+      "id": "range-officer",
+      "name": "The range officer",
+      "line": 115,
+      "npc": "range-safety-officer",
+      "short": "The range officer",
+      "is": "Runs the line at the Butts, and Range Control on the proving ground. His call on a machine is final.",
+      "voice": "Calm. Loud when it matters, and never twice. \"The line is hot.\"",
+      "start": "indifferent",
+      "dc": {
+        "perception": 20,
+        "will": 21,
+        "deception": 15
+      },
+      "knows": "Exactly what he watches for, and he will explain it in full to anyone who asks before their run."
+    },
+    {
+      "id": "instrument-maker",
+      "name": "The instrument maker",
+      "line": 124,
+      "npc": "the-storekeeper",
+      "short": "The instrument maker",
+      "is": "Runs the instrument makers' workshop in the city. Brisk, and amused by new uniforms.",
+      "voice": "Repeats a request back flattened, like a form. \"That's not a thing. I've been here nineteen years and that's not a thing.\"",
+      "start": "indifferent",
+      "dc": {
+        "perception": 16,
+        "will": 15,
+        "deception": 14
+      }
+    },
+    {
+      "id": "manako",
+      "name": "Manako",
+      "line": 132,
+      "npc": "manako",
+      "short": "Manako",
+      "is": "Owns a small tea house on The Slope. A chemist for the Directorate, long ago, and sent on the same errand they are on.",
+      "voice": "Unhurried and warm, an old teacher's voice. Handles a thing before he talks about it. Goes over old failures out loud, then apologises.",
+      "start": "indifferent",
+      "dc": {
+        "perception": 24,
+        "will": 26,
+        "deception": 25
+      },
+      "knows": "Far more than he says about what the Directorate keeps in its vaults. He gives his name freely.",
+      "next": "Waits to hear how it went. If someone was kind to him, he hopes they will message."
+    },
+    {
+      "id": "rupiah",
+      "name": "The man at the end of the platform",
+      "line": 228,
+      "npc": "rupiah",
+      "short": "The man at the end",
+      "called": "the man at the end of the platform",
+      "is": "At the far end of the Assembly platform, an elf in a plain administration uniform, whom nobody looks at. He looks back at anyone who looks at him.",
+      "voice": "He does not speak in these episodes.",
+      "start": "indifferent"
     }
   ]
 }

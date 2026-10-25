@@ -536,6 +536,8 @@
 #bi-book .bi-tag--blind { background: var(--book-secret); color: #f1e6cc; }
 #bi-book .bi-tag--off { background: transparent; color: var(--book-ink-3); border: 1px dashed var(--book-ink-3); }
 
+#bi-book .bi-lever__because { margin: 0 18px 10px; padding: 8px 12px; border-radius: 8px; background: var(--book-amber-bg); border: 1px solid #ecc982; font-size: 16px; }
+#bi-book .bi-lever__because i { color: var(--book-amber); }
 #bi-book .bi-lever__tile { display: flex; flex-direction: column; gap: 8px; padding: 0 18px 16px; }
 #bi-book .bi-lever__tile .bi-lever__gets { color: var(--book-ink-2); font-size: 17px; }
 #bi-book .bi-lever__line { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 16px; color: var(--book-ink-2); }

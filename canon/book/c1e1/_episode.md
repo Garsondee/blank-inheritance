@@ -72,6 +72,7 @@ not: Not answered here. A careful listener can hear the name of a missing pilot,
 - heard-the-radio: Heard the radio — listened to the canteen radio's phone-in: a father whose seventeen-year-old daughter is held without charge.
 - needled-the-young-one: Needled the pilot-track lad — rose to the pilot-track candidate's gloating at supper.
 - refused-drains: Refused the drains — refused Vetch's order to clear the drains, and goes before the Deputy Director.
+- in-the-water: In the water — was standing in the flooded feed when the nest woke.
 - found-the-crates: Found the crates — found the jam in the compactor feed is a stack of crates with the Old Landing chandlers' stamp.
 - drove-them-off: Drove off the nest — ended the centipede fight by driving the survivors down the grate.
 - used-the-room: Used the room — ended the fight with the compactor, the grate or the water.

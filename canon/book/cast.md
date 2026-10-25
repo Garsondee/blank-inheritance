@@ -229,6 +229,6 @@ dc: Perception 17, Will 16, Deception 18
 npc: rupiah
 short: The man at the end
 called: the man at the end of the platform
-is: At the far end of the Assembly platform, a man nobody looks at. He looks back at anyone who looks at him.
+is: At the far end of the Assembly platform, an elf in a plain administration uniform, whom nobody looks at. He looks back at anyone who looks at him.
 voice: He does not speak in these episodes.
 start: indifferent

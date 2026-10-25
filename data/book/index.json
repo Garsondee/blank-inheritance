@@ -5,7 +5,13 @@
       "id": "c1e1",
       "title": "Mother's Maiden Name",
       "number": 1,
-      "scenes": 3
+      "scenes": 11
+    },
+    {
+      "id": "c1e2",
+      "title": "Scheduled Exercise",
+      "number": 2,
+      "scenes": 10
     }
   ]
 }

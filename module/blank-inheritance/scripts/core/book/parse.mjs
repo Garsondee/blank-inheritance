@@ -10,11 +10,13 @@
 export const LEVER_KINDS = Object.freeze(["talk", "look", "do", "choice", "fight", "give"]);
 export const ATTITUDES = Object.freeze(["hostile", "unfriendly", "indifferent", "friendly", "helpful"]);
 export const DEGREES = Object.freeze(["crit", "success", "fail", "critfail"]);
+/** `mark:` is an outcome with no roll: something that may happen, which the GM presses when it does. */
+export const OUTCOME_KEYS = Object.freeze(["any", "mark", ...DEGREES]);
 
 const SCENE_SECTIONS = new Set(["because", "open", "levers", "people", "secrets", "if they", "landings", "threads", "notes"]);
 const EPISODE_SECTIONS = new Set(["threads", "flags", "not threads", "notes"]);
 
-const LEVER_KEYS = new Set(["who", "gets", "check", "any", ...DEGREES, "only if", "ask", "each", "encounter", "handout", "departure", "stakes", "after", "note"]);
+const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "handout", "departure", "tool", "stakes", "after", "note"]);
 const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next"]);
 const LANDING_KEYS = new Set(["looks like", "becomes", "told", "next"]);
 const THREAD_KEYS = new Set(["ask", "answers", "not", "status"]);
@@ -82,15 +84,15 @@ export function parseCondition(raw, where = { file: "?", line: 0 }) {
 }
 
 /**
- * `Society or Diplomacy DC 15, blind, texture`: the ways (sf2e slugs), the DC, and the words after it.
+ * `Society, Survival or Perception DC 15, blind, texture`: the ways (sf2e slugs) before the DC, separated by commas or
+ * "or", and the words after it.
  */
 export function parseCheck(raw, where = { file: "?", line: 0 }) {
-  const [head, ...tail] = String(raw).split(",").map((s) => s.trim());
-  const m = head.match(/^(.*?)\s+DC\s+(\d+)$/i);
+  const m = String(raw).trim().match(/^(.*?)\s+DC\s+(\d+)\s*(?:,(.*))?$/i);
   if (!m) throw new BookParseError(where.file, where.line, `a check needs ways and a DC, like "Society or Diplomacy DC 15" (got "${raw}")`);
-  const ways = m[1].split(/\s+or\s+|\s*\/\s*/i).map((s) => slugify(s)).filter(Boolean);
+  const ways = m[1].split(/\s*,\s*|\s+or\s+|\s*\/\s*/i).map((s) => slugify(s)).filter(Boolean);
   if (!ways.length) throw new BookParseError(where.file, where.line, "a check names no way to make it");
-  const words = new Set(tail.map((s) => s.toLowerCase()));
+  const words = new Set((m[3] ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
   for (const w of words) {
     if (!["blind", "texture", "matters", "secret", "each", "group"].includes(w)) throw new BookParseError(where.file, where.line, `"${w}" is not a check word (blind, texture, matters, each, group)`);
   }
@@ -259,9 +261,24 @@ function parseLever(block, file) {
   const kind = m[1].toLowerCase();
   if (!LEVER_KINDS.includes(kind)) throw new BookParseError(file, block.line, `"${m[1]}" is not a lever kind (${LEVER_KINDS.join(", ")})`);
   const { text: title, id } = headingId(m[2]);
-  const f = fields(block.lines, LEVER_KEYS, file, `a ${kind} lever`);
+  // A blockquote inside a lever is read-aloud for that moment (a line said mid-scene, not in the Open).
+  const quoted = block.lines.filter((e) => /^>/.test(e.text));
+  const f = fields(block.lines.filter((e) => !/^>/.test(e.text)), LEVER_KEYS, file, `a ${kind} lever`);
   const at = (key) => ({ file, line: f.lines[key] ?? block.line });
   const lever = { id, kind, title, line: block.line, text: f.free.map((p) => p.text).join("\n\n") || null };
+  if (quoted.length) {
+    const read = [];
+    let fresh = true;
+    for (const e of quoted) {
+      const t = e.text.replace(/^>\s?/, "").trim();
+      if (!t) fresh = true;
+      else if (fresh) {
+        read.push(t);
+        fresh = false;
+      } else read[read.length - 1] += " " + t;
+    }
+    lever.read = read;
+  }
   if (f.values.who) lever.who = f.values.who.split(",").map((s) => s.trim()).filter(Boolean);
   if (f.values.gets) lever.gets = f.values.gets;
   if (f.values.note) lever.note = f.values.note;
@@ -269,7 +286,7 @@ function parseLever(block, file) {
   if (f.values["only if"]) lever.onlyIf = parseCondition(f.values["only if"], at("only if"));
   if (f.values.check) lever.check = parseCheck(f.values.check, at("check"));
   const outcomes = {};
-  for (const key of ["any", ...DEGREES]) {
+  for (const key of OUTCOME_KEYS) {
     if (f.values[key] == null) continue;
     outcomes[key] = splitEffects(f.values[key], at(key));
   }
@@ -279,6 +296,7 @@ function parseLever(block, file) {
   if (f.values.encounter) lever.encounter = f.values.encounter;
   if (f.values.stakes) lever.stakes = f.values.stakes;
   if (f.values.departure) lever.departure = f.values.departure;
+  if (f.values.tool) lever.tool = f.values.tool;
   if (f.values.handout) {
     const [briefRef, handoutId] = f.values.handout.split("/").map((s) => s.trim());
     if (!handoutId) throw new BookParseError(file, f.lines.handout, `a handout is "<old brief id>/<handout id>" (got "${f.values.handout}")`);
@@ -425,9 +443,10 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     seen.add(name);
     if (name === "because") {
       scene.because = bullets(section.lines, file).map((b) => {
-        const m = b.text.match(/^if\s+(.+?):\s+(.+)$/i);
+        // "- if <condition>: text", or "- if <condition> @lever-id: text" to show it on the card it changes.
+        const m = b.text.match(/^if\s+(.+?)(?:\s+@([a-z0-9][a-z0-9-]*))?:\s+(.+)$/i);
         if (!m) throw new BookParseError(file, b.line, `a Because line is "- if <condition>: <what changes>" (got "${b.text}")`);
-        return { when: parseCondition(m[1], { file, line: b.line }), condition: m[1].trim(), text: m[2].trim(), line: b.line };
+        return { when: parseCondition(m[1], { file, line: b.line }), condition: m[1].trim(), lever: m[2] ?? null, text: m[3].trim(), line: b.line };
       });
     } else if (name === "open") scene.open = parseOpen(section, file);
     else if (name === "levers") {

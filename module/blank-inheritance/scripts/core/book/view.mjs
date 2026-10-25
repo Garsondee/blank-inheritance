@@ -42,8 +42,8 @@ export const LEVER_STYLE = Object.freeze({
   give: { label: "Give", icon: "fa-envelope-open-text" }
 });
 
-const DEGREE_LABEL = { any: "Any result", crit: "Critical success", success: "Success", fail: "Failure", critfail: "Critical failure" };
-const DEGREE_SHORT = { crit: "Crit", success: "Success", fail: "Fail", critfail: "Crit fail" };
+const DEGREE_LABEL = { any: "Any result", mark: "When it happens", crit: "Critical success", success: "Success", fail: "Failure", critfail: "Critical failure" };
+const DEGREE_SHORT = { mark: "Happened", crit: "Crit", success: "Success", fail: "Fail", critfail: "Crit fail" };
 const ATTITUDE_LABEL = { hostile: "Hostile", unfriendly: "Unfriendly", indifferent: "Indifferent", friendly: "Friendly", helpful: "Helpful" };
 const WORDS_PER_MINUTE = 150;
 
@@ -100,23 +100,23 @@ function becauseLines(scene, state, idx) {
     .filter((b) => conditionHolds(state, b.when, idx.cast))
     .map((b) => {
       const names = [...new Set(b.when.filter((c) => "flag" in c && c.is).flatMap((c) => whoSet(state, c.flag)))];
-      return { text: b.text, who: names.length ? listNames(names) : null, condition: b.condition };
+      return { text: b.text, who: names.length ? listNames(names) : null, condition: b.condition, lever: b.lever ?? null };
     });
 }
 
-function leverView(scene, lever, state, idx, partyNames) {
+function leverView(scene, lever, state, idx, partyNames, because = []) {
   const style = LEVER_STYLE[lever.kind];
   const available = !lever.onlyIf || conditionHolds(state, lever.onlyIf, idx.cast);
   const results = resultsFor(state, scene.id, lever.id);
   const effectsOf = (list) => (list ?? []).map((e) => effectLabel(e, idx));
-  const outcomes = ["any", "crit", "success", "fail", "critfail"]
+  const outcomes = ["any", "mark", "crit", "success", "fail", "critfail"]
     .filter((d) => lever.outcomes?.[d])
     .map((d) => ({
       degree: d,
       label: DEGREE_LABEL[d],
       text: lever.outcomes[d].text,
       effects: effectsOf(lever.outcomes[d].effects),
-      happened: results.some((r) => r.degree === d) || (d === "any" && results.length > 0)
+      happened: results.some((r) => r.degree === d) || (d === "any" && results.some((r) => r.degree !== "mark"))
     }));
   const changesSomething = outcomes.some((o) => o.effects.length) || (lever.options ?? []).some((o) => o.effects.length);
   const weight = lever.check?.weight ?? (changesSomething ? "matters" : "texture");
@@ -133,6 +133,9 @@ function leverView(scene, lever, state, idx, partyNames) {
   return {
     ...lever,
     askEach: lever.each === true,
+    readId: lever.read?.length ? `lever:${lever.id}` : null,
+    isRead: lever.read?.length ? isRead(state, scene.id, `lever:${lever.id}`) : false,
+    because: because.filter((b) => b.lever === lever.id).map(({ text, who }) => ({ text, who })),
     changes,
     kindLabel: style.label,
     icon: style.icon,
@@ -220,7 +223,8 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
   const liveScene = state.live ? idx.byId[state.live] : null;
   const isLive = state.live === scene.id;
   const people = peopleOf(scene, idx).map((p) => personView(scene, p, state, idx));
-  const levers = (scene.levers ?? []).map((l) => leverView(scene, l, state, idx, partyNames));
+  const because = becauseLines(scene, state, idx);
+  const levers = (scene.levers ?? []).map((l) => leverView(scene, l, state, idx, partyNames, because));
   const stamp = state.landings[scene.id] ?? null;
   return {
     empty: false,
@@ -248,7 +252,8 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
       title: liveScene?.title ?? liveTitle ?? null,
       since: isLive ? sinceLabel(state.liveSince, now) : null
     },
-    because: becauseLines(scene, state, idx),
+    because: because.filter((b) => !b.lever).map(({ text, who, condition }) => ({ text, who, condition })),
+    becauseOnCards: because.filter((b) => b.lever).length,
     open: {
       read: (scene.open?.read ?? []).map((r, i) => ({ ...r, n: i + 1, isRead: isRead(state, scene.id, r.id) })),
       say: scene.open?.say ?? [],
