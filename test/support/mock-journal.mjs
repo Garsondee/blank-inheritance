@@ -44,6 +44,7 @@ export function installJournalMock({ users = [], confirm = true } = {}) {
     folders: makeCollection(),
     journal: makeCollection(),
     shows: [],
+    localRenders: [],
     confirms: [],
     notifications: [],
     confirmAnswer: confirm,
@@ -135,6 +136,14 @@ export function installJournalMock({ users = [], confirm = true } = {}) {
     users: userCollection,
     folders: world.folders,
     journal: world.journal,
+    // The socket Journal.show itself emits on (journal.mjs:75): the server relays "showEntry" to the named users and
+    // calls back. Recorded as a show; nothing is rendered on the GM's own screen.
+    socket: {
+      emit(event, uuid, { force = false, users: to = [] } = {}, ack) {
+        if (event === "showEntry") world.shows.push({ uuid, pageId: String(uuid).split(".").at(-1), force, users: [...to] });
+        ack?.();
+      }
+    },
     i18n: {
       localize: (key) => key,
       format: (key, data) => `${key} ${JSON.stringify(data)}`
@@ -163,9 +172,12 @@ export function installJournalMock({ users = [], confirm = true } = {}) {
     documents: {
       collections: {
         Journal: {
+          // Foundry's own show also renders the document on the caller's screen (journal.mjs:76): recorded apart, so a
+          // test can hold that the handout filer never opens a paper over the GM's Book (bd bi-1c9).
           async show(doc, { force = false, users: to = [] } = {}) {
             if (!doc.isOwner) throw new Error("JOURNAL.ShowBadPermissions");
             world.shows.push({ uuid: doc.uuid, pageId: doc.id, force, users: [...to] });
+            world.localRenders.push(doc.uuid);
             return doc;
           }
         }

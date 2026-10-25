@@ -21,7 +21,8 @@
  * - client/documents/collections/journal.mjs Journal.show(doc, {force, users}):
  *   with `users` the server relays to those users' sockets only
  *   (dist/database/documents/journal.mjs); the showing GM's own client also
- *   renders it, from the ack callback.
+ *   renders it, from the ack callback. So this file emits the same
+ *   "showEntry" event itself and leaves out that local render (showToPlayers).
  * - common/abstract/document.mjs getUserLevel(): a page's own ownership wins;
  *   INHERIT (a page's default) defers to its entry. So a page owned
  *   {default: NONE, [player]: OBSERVER} is private inside an entry the whole
@@ -183,6 +184,17 @@ function describeAudience(plan, players) {
 }
 
 /**
+ * Open a paper on the named players' screens, and only theirs. Foundry's Journal.show emits this same "showEntry"
+ * socket event and then renders the paper on the showing GM's own screen too, from the ack (journal.mjs:75-76): in
+ * play that opened the Papers journal over the GM Book at every Give (bd bi-1c9, found by the GM walker). The paper is
+ * filed either way, so the GM reads it in Papers when they want to.
+ */
+function showToPlayers(page, users) {
+  if (!page.isOwner) throw new Error(game.i18n.localize("JOURNAL.ShowBadPermissions"));
+  return new Promise((resolve) => game.socket.emit("showEntry", page.uuid, { force: true, users }, () => resolve(page)));
+}
+
+/**
  * Hand a document to the table, or to some of it: file it in their Papers for
  * good, then open it on their screens. `audience` is "table" or a list of user
  * ids. Returns whether it was actually handed over -- false for a cancelled
@@ -223,10 +235,9 @@ export async function fileHandout(handout, { audience = "table", confirm = true 
     const folder = await ensurePapersFolder();
     const entry = await upsertEntry(plan, folder);
     const pages = await upsertPages(entry, plan);
-    const { Journal } = foundry.documents.collections;
     for (const { pageKey, userIds } of plan.show) {
       const page = pages.get(pageKey);
-      if (page && userIds.length) await Journal.show(page, { force: true, users: userIds });
+      if (page && userIds.length) await showToPlayers(page, userIds);
     }
     ui.notifications.info(game.i18n.format("BLANKINHERITANCE.Runner.Filed", { title: plan.title, who }));
     return true;

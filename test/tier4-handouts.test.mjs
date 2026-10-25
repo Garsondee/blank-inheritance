@@ -65,6 +65,7 @@ test("one press to the table: filed in a Papers folder, open to every player, sh
 
   assert.equal(world.shows.length, 1);
   assert.deepEqual(world.shows[0].users, ["u1", "u2"], "shown to an offline player, or to the GM as a player");
+  assert.deepEqual(world.localRenders, [], "never opened on the GM's own screen, over the Book (regression bd bi-1c9)");
   assert.equal(world.confirms.length, 1, "a reveal must ask first (Law 17)");
 }));
 

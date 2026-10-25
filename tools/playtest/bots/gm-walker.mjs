@@ -103,11 +103,11 @@ export async function runGmWalker({ seat, plan, signal, file = () => {}, log = (
 }
 
 /**
- * A press the way a GM makes it: if another window lies over the key (a paper the walk just gave opens its journal on
- * the GM's screen over the Book; the check console can sit over the next card), that window is moved off it first, shut
- * with its own close key, or for the check console (which must stay open) dragged aside by its title bar. Found on the
- * first live walk of the Book (2026-10-25, run book-walk-1): after The Road In's letter, every press landed on the
- * journal's table of contents.
+ * A press the way a GM makes it: if another window lies over the key (the check console over the next card, a sheet
+ * someone opened), that window is moved off it first, shut with its own close key, or for the check console (which must
+ * stay open) dragged aside by its title bar. Found on the first live walk of the Book (2026-10-25, run book-walk-1):
+ * after The Road In's letter every press landed on the Papers journal, which giving a paper used to open over the Book
+ * (fixed in foundry/handouts.mjs, bd bi-1c9).
  */
 async function press(seat, selector, opts = {}) {
   for (let tries = 0; tries < 3; tries++) {
