@@ -13,7 +13,7 @@
       "items": {
         "type": "object",
         "required": ["id", "title", "scenes"],
-        "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "number": { "type": ["integer", "null"] }, "scenes": { "type": "integer" } }
+        "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "number": { "type": ["integer", "null"] }, "kind": { "enum": ["episode", "haunts"], "description": "haunts: the places the group comes back to (canon/book/haunts), not a chunk of the story." }, "scenes": { "type": "integer" } }
       }
     }
   }

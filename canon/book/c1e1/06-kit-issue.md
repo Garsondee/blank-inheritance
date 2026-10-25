@@ -116,6 +116,12 @@ looks like: Someone crossed Vetch at the inspection or refused the docket.
 becomes: He leaves already looking forward to giving Section Nine tonight's worst job. [vetch -1]
 told: Nobu kitted Section Nine out, and Section Officer Vetch handed you a docket for COMPOUND, LEVELLING, BUBBLE, ONE (1), after an inspection that did not go his way.
 
+## Objectives
+
+- Tick c1e1-report-for-enrolment/kit @a-hundred-and-fifty-credits-each: when their kit is drawn.
+- Close c1e1-report-for-enrolment: when every one of them has drawn their kit; enrolment is done.
+- Give c1e1-the-docket @the-docket: when Vetch hands over the docket; giving the docket gives it.
+
 ## Threads
 - docket: Vetch hands it over.
 

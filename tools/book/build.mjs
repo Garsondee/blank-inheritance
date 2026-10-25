@@ -15,7 +15,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCast, parseEpisode, parseScene, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
+import { parseCast, parseEpisode, parsePage, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
 import { hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
@@ -89,9 +89,26 @@ export async function knownIds(repo = REPO) {
       for (const h of brief.handouts ?? []) if (h?.id) handouts.add(`${id}/${h.id}`);
     } catch {}
   }
+  const objectives = new Map();
+  const objectivesDir = path.join(repo, "data", "objectives");
+  for (const name of existsSync(objectivesDir) ? await readdir(objectivesDir) : []) {
+    if (!name.endsWith(".json")) continue;
+    try {
+      const o = JSON.parse(await readFile(path.join(objectivesDir, name), "utf8"));
+      objectives.set(o.id, new Set((o.parts ?? []).map((p) => p.id)));
+    } catch {}
+  }
+  const stageCues = new Set();
+  try {
+    const stages = JSON.parse(await readFile(path.join(repo, "module", "blank-inheritance", "stagecraft", "stages.json"), "utf8"));
+    for (const entry of Object.values(stages.stages ?? {})) for (const id of Object.keys(entry?.onTrigger ?? {})) stageCues.add(id);
+  } catch {}
   return {
     briefs,
     handouts,
+    objectives,
+    stageCues,
+    subsystems: await ids(path.join(repo, "data", "subsystems")),
     encounters: await ids(path.join(repo, "data", "encounters")),
     soundscapes: await ids(path.join(repo, "data", "audio", "soundscapes"), { field: "file" })
   };
@@ -125,7 +142,7 @@ export async function readBook(dir = BOOK_DIR) {
     for (const name of names) {
       const file = path.join(epDir, name);
       const text = readFileSyncSafe(file);
-      const scene = tryParse(() => parseScene(text, { file: rel(file), order: Number(name.slice(0, 2)) }));
+      const scene = tryParse(() => parsePage(text, { file: rel(file), order: Number(name.slice(0, 2)) }));
       if (scene) {
         scenes.push(scene);
         files.scenes[scene.id] = rel(file);
@@ -190,7 +207,7 @@ export async function buildBook({ write = true, draft = false } = {}) {
     for (const book of books) await writeFile(path.join(OUT_DIR, `${book.episode.id}.json`), JSON.stringify(compile(book), null, 2) + "\n");
     await writeFile(
       path.join(OUT_DIR, "index.json"),
-      JSON.stringify({ $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: books.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, scenes: b.scenes.length })) }, null, 2) + "\n"
+      JSON.stringify({ $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: books.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, kind: b.episode.kind, scenes: b.scenes.length })) }, null, 2) + "\n"
     );
   }
   return { books, findings, failed };

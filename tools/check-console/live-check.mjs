@@ -32,6 +32,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 
+// RETIRED-RUNNER-GUARD: This live check of the check console drove the Scene Runner, which the GM Book replaced (bd bi-jrj). Porting it is bd bi-orp.
+if (!process.env.BI_RUN_RETIRED_RUNNER_TOOL) {
+  console.error("tools/check-console/live-check.mjs: This live check of the check console drove the retired Scene Runner and is being ported to the GM Book (bd bi-orp). Not run.");
+  process.exit(2);
+}
+
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..");
 const require = createRequire(path.join(repo, "module", "stagecraft", "package.json"));

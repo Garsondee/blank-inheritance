@@ -74,6 +74,10 @@ looks like: A player would rather their character's first moment be in the queue
 becomes: That character's arrival is told in one line in the queue; nothing is lost.
 told: Six recruits came into Kurose in the same week, one of them saying almost nothing about how.
 
+## Objectives
+
+- Give c1e1-report-for-enrolment @the-acceptance-letter: when the acceptance letter is handed over; giving the letter gives it.
+
 ## Threads
 - brought-forward: every letter carries the stamp; nobody explains it.
 - marks: the first sighting, for whoever looks.

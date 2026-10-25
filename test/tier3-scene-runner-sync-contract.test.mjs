@@ -24,7 +24,6 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
-const src = readFileSync(path.join(repoRoot, "module", "blank-inheritance", "scripts", "foundry", "scene-runner.mjs"), "utf8");
 
 test("every scene brief scene-set.json references actually exists and actually has content — the full audit", () => {
   const manifest = JSON.parse(readFileSync(path.join(repoRoot, "data", "campaign", "scene-set.json"), "utf8"));
@@ -43,16 +42,3 @@ test("every scene brief scene-set.json references actually exists and actually h
   assert.deepEqual(empty, [], "a scene-brief file exists but has zero beats — genuinely empty, not just unsynced");
 });
 
-test("cutting the table to ANY scene with a real briefRef flag syncs the Scene Runner to it, not only its own #onCutTo picker", () => {
-  const hook = src.match(/Hooks\.on\("updateScene", \(scene, changed\) => \{\s*if \(!game\.user\?\.isGM \|\| changed\?\.active !== true\) return;[\s\S]*?\n\}\);/);
-  assert.ok(hook, "the scene-activation sync listener is missing from scene-runner.mjs");
-  assert.match(hook[0], /scene\.getFlag\(MODULE_ID, "briefRef"\)/, "no longer reads the newly-active scene's own briefRef flag");
-  assert.match(hook[0], /game\.settings\s*\.set\(MODULE_ID, SETTING_BRIEF, briefRef\)/, "no longer writes the synced brief into SETTING_BRIEF");
-  assert.match(hook[0], /refreshSceneRunner\(\)/, "no longer repaints the panel once the brief is synced — a setting change alone would still leave a stale render on screen");
-});
-
-test("the sync is a no-op when the newly active scene already matches, or carries no briefRef at all (a sub-room, the hub) — it must not fight a GM reading ahead in a DIFFERENT brief with zero cost", () => {
-  const hook = src.match(/Hooks\.on\("updateScene", \(scene, changed\) => \{[\s\S]*?\n\}\);/);
-  assert.ok(hook);
-  assert.match(hook[0], /if \(!briefRef \|\| briefRef === currentBriefId\(\)\) return;/, "the early-return guard against an unflagged or already-current scene is missing");
-});

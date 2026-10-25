@@ -23,7 +23,6 @@ const read = (rel) => readFileSync(path.join(moduleRoot, rel), "utf8");
 const state = read("scripts/foundry/city-state.mjs");
 const pawns = read("scripts/foundry/city-pawns.mjs");
 const layer = read("scripts/foundry/city-layer.mjs");
-const runner = read("scripts/foundry/scene-runner.mjs");
 const entry = read("scripts/blank-inheritance.mjs");
 const lang = JSON.parse(read("lang/en.json"));
 const css = read("styles/bi-components.css");
@@ -47,7 +46,7 @@ test("a private pick never reaches the world setting every client can read (Ingr
 
 test("the shared record is one GM-written world setting that repaints every screen", () => {
   assert.match(state, /game\.settings\.register\(MODULE_ID, SETTING, \{ scope: "world", config: false, type: Object/);
-  assert.match(entry, /registerCitySettings\(\(\) => \{[\s\S]*?refreshCityLayer\(\)[\s\S]*?refreshSceneRunner\(\);[\s\S]*?\}\);/, "a change to the record no longer repaints the map and the Runner");
+  assert.match(entry, /registerCitySettings\(\(\) => \{[\s\S]*?refreshCityLayer\(\)[\s\S]*?refreshBook\(\);[\s\S]*?\}\);/, "a change to the record no longer repaints the map and the Runner");
   assert.match(entry, /registerCityConversation\(\(\) => refreshCityLayer\(\)\)/);
 });
 
@@ -81,18 +80,6 @@ test("each chosen journey is drawn as a dashed line, marching, on the canvas", (
   assert.match(layer, /canvas\.controls\.addChild\(new PIXI\.Graphics\(\)\)/);
   assert.match(layer, /dashSegments\(line\.from, line\.to,/);
   assert.match(layer, /canvas\.app\.ticker\.add\(/);
-});
-
-test("the Scene Runner hands a closed scene to the city first, and moves pawns rather than the old travel marker", () => {
-  const advance = runner.slice(runner.indexOf("async function advanceAfterClose("));
-  const cityFirst = advance.indexOf("if (await onCitySceneClosed(closedBriefId, closedBrief)) return;");
-  assert.ok(cityFirst > 0, "advanceAfterClose no longer asks the City first");
-  assert.ok(cityFirst < advance.indexOf('loadJson("episodes"'), "the episode's running order runs before the City gets its say");
-  assert.match(runner, /if \(hasPawns\(\) && toRef\)/);
-  assert.match(runner, /sendPartyTo\(toRef, targetSceneId\)/);
-  // The GM can still change anyone's destination after Go (Ingram's answer 3).
-  assert.match(runner, /data-bi-reassign/);
-  assert.match(runner, /reassignCityPlayer\(/);
 });
 
 test("every departure kind and every refusal reason has words on screen", () => {

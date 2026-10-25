@@ -144,6 +144,11 @@ looks like: Nobody said it aloud. Each of them thinks they are the only one.
 becomes: They will find out at supper, in front of Taka.
 told: Each of you who gave blood was told your screen came back irregular. Each of you was put in Section Nine.
 
+## Objectives
+
+- Tick c1e1-report-for-enrolment/report: when they have reached the Gate and joined the queue.
+- Tick c1e1-report-for-enrolment/medical: when the last of them is out of the doctor's room.
+
 ## Threads
 - six: the flag, the blank track, and perhaps the note.
 - brought-forward: the name Nozomi, for whoever listens.

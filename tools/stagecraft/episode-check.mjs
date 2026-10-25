@@ -117,19 +117,26 @@ try {
   check("the flood tunnel is drawn by Stagecraft: no older frames over it, Foundry's own canvas stood down", drawn.backend === "three" && !drawn.overlay && drawn.canvasHidden === "none", JSON.stringify(drawn));
   const party = await cardsOn(gm);
   check("the test pilot is on the stage as a card, put there by itself", party.some((c) => c.id.includes(actorId)), JSON.stringify(party.map((c) => c.id)));
-  await gm.evaluate(() => game.modules.get("blank-inheritance").api.openSceneRunner("episode-c1e1-mothers-maiden-name", "episode-c1e1--flood-tunnel"));
+  await gm.evaluate(async () => {
+    const api = game.modules.get("blank-inheritance").api;
+    await api.openBook("c1e1", "c1e1-flood-tunnel");
+  });
   await sleep(2500);
+  await gm.evaluate(() => document.querySelector('#bi-book [data-action="part"][data-part="play"]')?.click());
+  await sleep(1000);
+  await gm.evaluate(() => document.querySelector('#bi-book [data-action="focusLever"][data-lever-id="the-nest"]')?.click());
+  await sleep(1200);
   const chip = await gm.evaluate(async () => {
-    const el = document.querySelector('button.bi-trig[data-trigger-id="nest-wakes"]');
+    const el = document.querySelector('#bi-book .bi-lever.is-focused [data-action="stageCue"]');
     if (!el) return null;
     el.scrollIntoView({ block: "center" });
     await new Promise((r) => setTimeout(r, 400));
     const r = el.getBoundingClientRect();
     const x = r.x + r.width / 2;
     const y = r.y + r.height / 2;
-    return { x, y, reachable: document.elementFromPoint(x, y)?.closest("button.bi-trig") === el };
+    return { x, y, reachable: document.elementFromPoint(x, y)?.closest("[data-action='stageCue']") === el };
   });
-  check('"The nest wakes" is on the Scene Runner and a real click can reach it', chip?.reachable === true, JSON.stringify(chip));
+  check('"The nest wakes" is on the GM Book\'s fight card and a real click can reach it', chip?.reachable === true, JSON.stringify(chip));
   const before = (await cardsOn(gm)).length;
   await gm.mouse.move(chip.x, chip.y);
   await sleep(150);
@@ -137,7 +144,7 @@ try {
   await sleep(4000);
   const after = await cardsOn(gm);
   check("a real click on it brings six giant centipedes onto the stage", after.length === before + 6 && after.filter((c) => c.id.includes("giant-centipede")).length === 6, `${before} -> ${after.length} cards`);
-  await gm.evaluate(() => game.modules.get("blank-inheritance").api.openSceneRunner?.());   // (closes the drawer if it toggles)
+  await gm.evaluate(() => game.modules.get("blank-inheritance").api.toggleBook?.());   // (closes the Book)
   await sleep(800);
   await gm.screenshot({ path: path.join(SHOTS, "episode-check-gm-nest.png") });
 

@@ -22,6 +22,12 @@ const { books: BOOKS } = await readBook();
 
 const args = process.argv.slice(2);
 const plan = args[0];
+if (plan === "before") {
+  // The "before" shots were the retired Scene Runner (bd bi-jrj); they were taken for the review and are kept in
+  // reviews/gm-book-shots/before. There is nothing left to shoot them from.
+  console.error("shoot.mjs before: the Scene Runner is retired; the before shots are kept in reviews/gm-book-shots/before.");
+  process.exit(2);
+}
 const opt = (name, fallback = null) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;

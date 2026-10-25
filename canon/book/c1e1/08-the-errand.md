@@ -154,6 +154,12 @@ looks like: They turned his plan down.
 becomes: They will take Vetch nothing, and he will have his laugh.
 told: The instrument maker laughed at Vetch's docket, and an old chemist called Manako offered you a way to turn the joke round. You thanked him, and decided to take Vetch nothing.
 
+## Objectives
+
+- Strike c1e1-the-docket/collect @the-instrument-maker: when the instrument maker tells them there is no such part.
+- Reveal c1e1-the-docket/requisition @the-plan: when Manako tells them how to file it.
+- Reveal c1e1-the-docket/tell-manako @what-he-says-about-your-employer: when he asks them to come back and say how it went.
+
 ## Threads
 - docket: Manako's plan turns it round, if they take it.
 - marks: the mark at the tram stop, for whoever looks.

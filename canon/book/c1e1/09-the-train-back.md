@@ -78,6 +78,12 @@ looks like: The shutter was coming down.
 becomes: Vetch will have the minute written down at supper. [vetch -1]
 told: You rode the island train back across the causeway at dusk, and reached the stores hatch just as the shutter came down.
 
+## Objectives
+
+- Tick c1e1-the-docket/requisition @how-do-you-hand-it-in: when what they file is handed in at the hatch.
+- Tick c1e1-the-docket/back-by-1900: when they are at the hatch before nineteen hundred (not if they were late).
+- Close c1e1-the-docket: when the docket is handed in, whatever was on it.
+
 ## Threads
 - docket: filed, one way or another.
 - rand: the requisition goes up to Medical tonight, if they filed one.

@@ -37,6 +37,13 @@ import { fileURLToPath } from "node:url";
 
 import { worldChange } from "./world-guard.mjs";
 
+// RETIRED-RUNNER-GUARD: This click-through check drove the Scene Runner, which the GM Book replaced (bd bi-jrj). Porting it is bd bi-orp.
+if (!process.env.BI_RUN_RETIRED_RUNNER_TOOL) {
+  console.error("tools/overlay-check/click-through.mjs: This click-through check drove the retired Scene Runner and is being ported to the GM Book (bd bi-orp). Not run.");
+  process.exit(2);
+}
+
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..");
 const require = createRequire(path.join(repo, "module", "stagecraft", "package.json"));

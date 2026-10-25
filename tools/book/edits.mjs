@@ -41,7 +41,7 @@ import {
   sortEdits,
   validateEditRecord
 } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
-import { parseScene } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
+import { parsePage } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { SEAL_PREFIX, sealFilename, validateSealRecord } from "../../module/blank-inheritance/scripts/core/book/seals.mjs";
 import { folderInbox, serverInbox } from "../scene-edits/inbox.mjs";
 import { sha256 } from "../scene-edits/store.mjs";
@@ -184,7 +184,7 @@ export function mergeRecord(record, { paths, now = () => new Date().toISOString(
     note = "Merged with changes made in the repo since she started.";
   }
   try {
-    const parsed = parseScene(next, { file: record.file });
+    const parsed = parsePage(next, { file: record.file });
     if (parsed.id !== record.sceneId) throw new Error(`the page's id became ${parsed.id}`);
   } catch (err) {
     return { state: "clash", at, file: record.file, note: `The merged page would not read as a page (${err.message}). Nothing written.` };

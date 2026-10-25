@@ -11,28 +11,8 @@ import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(path.join(repo, p), "utf8").replace(/\r\n/g, "\n");
-const runner = read("module/blank-inheritance/scripts/foundry/scene-runner.mjs");
-const panel = read("module/blank-inheritance/templates/runner/panel.hbs");
 const editor = read("module/blank-inheritance/scripts/foundry/location-editor.mjs");
 const lang = JSON.parse(read("module/blank-inheritance/lang/en.json"));
-
-test("the header has a Locations key wired to the Scene Runner's handler, which calls the editor's own function", () => {
-  assert.match(panel, /data-action="openLocationEditor"/);
-  assert.match(runner, /openLocationEditor: SceneRunner\.#onOpenLocationEditor,/);
-  assert.match(runner, /static async #onOpenLocationEditor\(\) \{\n\s+await openLocationEditorOnMap\(\);/);
-  assert.match(runner, /import \{ openLocationEditorOnMap \} from "\.\/location-editor\.mjs";/);
-});
-
-test("it is a small key among the others: the same tier-1 button, with an icon and a short word, and a tooltip that names the editor", () => {
-  const key = panel.match(/<button[^>]*data-action="openLocationEditor"[\s\S]*?<\/button>/)?.[0] ?? "";
-  assert.match(key, /bi-runner__tier1-btn/);
-  assert.match(key, /fa-map-location-dot/);
-  const runnerLang = lang.BLANKINHERITANCE.Runner;
-  assert.ok(runnerLang.LocationsKey.length <= 12, "short enough not to crowd the header");
-  assert.match(runnerLang.LocationsKeyHint, /Location Editor/);
-  assert.match(runnerLang.LocationsKeyHint, /01\. The City/);
-  assert.ok(lang.BLANKINHERITANCE.LocationEditor.NoHubScene);
-});
 
 test("the function cuts this GM's screen to the hub first (view, never activate), waits for the canvas, then opens the editor and claims the canvas", () => {
   const start = editor.indexOf("export async function openLocationEditorOnMap()");

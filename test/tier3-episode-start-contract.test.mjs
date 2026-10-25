@@ -32,7 +32,6 @@ const read = (...p) => readFileSync(path.join(moduleRoot, ...p), "utf8");
 const stripCssComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 
 const adapter = read("scripts", "foundry", "opening-titles.mjs");
-const runner = read("scripts", "foundry", "scene-runner.mjs");
 const directorPanel = read("scripts", "foundry", "director-panel.mjs");
 const audioDirector = read("scripts", "foundry", "audio-director.mjs");
 const sceneBuild = read("scripts", "foundry", "scene-build.mjs");
@@ -98,36 +97,6 @@ test("the confirm window offers the choice, reads it back from its own form, and
   assert.match(wire, /\.bi-opening-confirm__detail/);
   assert.match(wire, /detail\.textContent = select\.selectedOptions\?\.\[0\]\?\.dataset\?\.detail \?\? "";/, "textContent: the sentence is never parsed as markup");
   assert.match(fn(adapter, "preflightTitles"), /episodeTitlePath\(folder, episodeId\)[\s\S]*missingTitleCards\(checks\)/);
-});
-
-test("the window offers the Scene Runner's own episode first, from the same episode files the runner reads", () => {
-  assert.match(adapter, /const EPISODE_DIR = "data\/campaign\/episodes";/);
-  assert.match(runner, /const dataPath = \(dir, id\) => `data\/campaign\/\$\{dir\}\/\$\{id\}\.json`;/);
-  assert.match(runner, /loadJson\("episodes", currentEpisodeId\(\)\)/, "the runner's episodes live in that same folder");
-  const setup = fn(adapter, "loadStartSetup");
-  assert.match(setup, /episodeStarts\(episodes, sceneDescriptors\(\)\)/);
-  assert.match(setup, /defaultStartId\(starts, currentEpisodeId\)/);
-  assert.match(fn(adapter, "runnerEpisode"), /runner\.runnerEpisodeId\?\.\(\)/);
-  assert.match(runner, /export function runnerEpisodeId\(\) \{\s*try \{\s*return currentEpisodeId\(\);/);
-});
-
-test("the runner is reached only dynamically, so this file stays out of the command bar's import graph", () => {
-  assert.doesNotMatch(adapter, /from "\.\/scene-runner\.mjs"/);
-  assert.ok((adapter.match(/import\("\.\/scene-runner\.mjs"\)/g) ?? []).length >= 2);
-});
-
-test("starting an episode points the Scene Runner at it without opening the drawer or touching the sound", () => {
-  const follow = fn(adapter, "followEpisode");
-  assert.match(follow, /runner\.setRunnerEpisode\?\.\(start\.episodeId, start\.briefRef \?\? null\)/);
-  assert.match(follow, /runner\.refreshSceneRunner\?\.\(\)/);
-  const set = fn(runner, "setRunnerEpisode");
-  assert.match(set, /if \(!game\.user\?\.isGM \|\| typeof episodeId !== "string" \|\| !episodeId\) return false;/);
-  assert.match(set, /game\.settings\.set\(MODULE_ID, SETTING_EPISODE, episodeId\)/);
-  assert.match(set, /if \(typeof briefId === "string"\) await game\.settings\.set\(MODULE_ID, SETTING_BRIEF, briefId\);/);
-  assert.match(set, /else if \(switching\) await game\.settings\.set\(MODULE_ID, SETTING_BRIEF, ""\);/);
-  assert.doesNotMatch(set, /toggle\(|mountSceneRunner\(|applySceneAudio\(/);
-  assert.match(fn(runner, "openSceneRunner"), /if \(typeof episodeId === "string" && episodeId\) \{\s*await setRunnerEpisode\(episodeId, briefId\);\s*\}/,
-    "openSceneRunner is the same write plus the drawer, not a second copy of it");
 });
 
 test("the first scene is found by the flags the scene set writes", () => {

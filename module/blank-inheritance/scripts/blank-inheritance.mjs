@@ -39,14 +39,7 @@ import { ensureWorldSyncMacro, registerWorldSyncSettings, runWorldSync, startWor
 import { registerPaletteKeybinding, registerPaletteSettings, toggleDirectorPalette } from "./foundry/director-palette.mjs";
 import { announceCastChange, primeStingCache } from "./foundry/sting.mjs";
 import { checkForSplash, forceDismissSplash, primeSplashCache, registerSplashSettings } from "./foundry/splash.mjs";
-import {
-  mountSceneRunner,
-  openSceneRunner,
-  refreshSceneRunner,
-  registerSceneRunnerSettings,
-  resetSceneRunnerCache
-} from "./foundry/scene-runner.mjs";
-import { mountBook, openBook, registerBookSettings, resetBookCache, toggleBook } from "./foundry/book.mjs";
+import { mountBook, openBook, refreshBook, registerBookSettings, resetBookCache, toggleBook } from "./foundry/book.mjs";
 import { openStorySoFar } from "./foundry/story-so-far.mjs";
 import {
   cancelCityDeparture,
@@ -152,12 +145,8 @@ Hooks.once("init", () => {
       // to end (#175) — a diagnostic aid, not a production feature. Has its
       // own macro too; exposed here the same way buildStageDemoScenes is.
       placeTestFixturesOnWesternEdge,
-      // Which episode's running order the scene runner is showing. A
-      // once-per-session action rather than an in-play one, so it lives on
-      // the API rather than taking up room on a panel used mid-scene.
-      openSceneRunner,
-      resetSceneRunnerCache,
-      // The GM Book (design/gm-book.md): the GM's script for Episodes One and Two.
+      // The GM Book (design/gm-book.md): the GM's script, Episodes One and Two and the night's rests. It replaced the
+      // Scene Runner (D097, bd bi-jrj). openBook(episodeId, sceneId) is the once-per-session action.
       openBook,
       toggleBook,
       openStorySoFar,
@@ -225,7 +214,7 @@ Hooks.once("init", () => {
       // friendly way in, same reason every other panel is on this API too.
       toggleDemoRunner,
       // Departures on The City (design/world-map-destinations.md). The
-      // Scene Runner opens and resolves them itself; these are the console
+      // GM Book opens and resolves them itself; these are the console
       // way in, for a departure nobody authored.
       openCityDeparture,
       goCityDeparture,
@@ -291,7 +280,6 @@ Hooks.once("init", () => {
   // Which episode is open, which scene inside it, and which beats have
   // happened. All GM-written, all world-scoped: what the table did is a fact
   // about the campaign, not about one browser.
-  registerSceneRunnerSettings();
   // The GM Book's run state and its one visible per-browser preference, its width (design/gm-book.md §3, §6).
   registerBookSettings();
 
@@ -301,16 +289,16 @@ Hooks.once("init", () => {
   // system"). Guards are client-side hooks, so every client registers them.
   registerCitySettings(() => {
     refreshCityLayer().catch((err) => console.error("Blank Inheritance | City layer refresh failed:", err));
-    refreshSceneRunner();
+    refreshBook();
   });
   registerPawnGuards();
 
   // A choicePoint put to the table (Ingram, 2026-10-04): the open question and
   // each player's pick, one GM-written world setting. A player's window follows
-  // it on every client; the Scene Runner shows the GM the live picks.
+  // it on every client; the GM Book shows the GM the live picks.
   registerChoicePromptSettings(() => {
     syncChoicePromptWindow();
-    refreshSceneRunner();
+    refreshBook();
   });
 
   // The check console (2026-10-05): the check put to the table, the ways it can
@@ -318,7 +306,7 @@ Hooks.once("init", () => {
   // GM's window and the Runner's pills repaint from it.
   registerCheckConsoleSettings(() => {
     syncCheckConsoleWindows();
-    refreshSceneRunner();
+    refreshBook();
   });
 
   // The admin panel: its record of the last reset and of the test party
@@ -559,7 +547,7 @@ Hooks.once("ready", async () => {
   }
 
   // The session rail across the top of the GM's screen (2026-09-23). GM-only
-  // is enforced inside mountSessionRail, same as the scene runner below. The
+  // is enforced inside mountSessionRail, same as the GM Book below. The
   // scene that is live as the GM arrives opens tonight's timeline.
   try {
     if (game.user.isGM) noteSceneActivated(game.scenes?.active?.name ?? null);
@@ -576,23 +564,16 @@ Hooks.once("ready", async () => {
     console.error("Blank Inheritance | Could not mount the admin key:", err);
   }
 
-  // The GM's script. Its own try: a panel that fails to mount must not stop
-  // the bar or the sync macros. GM-only is enforced inside mountSceneRunner
-  // rather than here, so a player's client never constructs the class at all.
-  try {
-    mountSceneRunner();
-  } catch (err) {
-    console.error("Blank Inheritance | Could not mount the scene runner:", err);
-  }
-
-  // The GM Book, the GM's script for Episodes One and Two. GM-only inside mountBook, like the runner.
+  // The GM Book, the GM's script (it replaced the Scene Runner). Its own try: a panel that fails to mount must not stop
+  // the bar or the sync macros. GM-only is enforced inside mountBook rather than here, so a player's client never
+  // constructs the class at all.
   try {
     mountBook();
   } catch (err) {
     console.error("Blank Inheritance | Could not mount the GM Book:", err);
   }
 
-  // The personal comm device. Every client -- unlike the scene runner, both
+  // The personal comm device. Every client -- unlike the GM Book, both
   // seats carry a phone, just with a different app list (foundry/phone.mjs's
   // own GM_APPS/PLAYER_APPS). Its own try, same reasoning as every other
   // persistent-chrome mount here.
@@ -702,7 +683,6 @@ Hooks.once("ready", async () => {
   // a deploy also changes the stages file: the bridge reads it afresh, so the open stage is drawn and laid out anew
   startWorldSync({
     beforeApply: async () => {
-      resetSceneRunnerCache();
       resetBookCache();
       await reloadStages().catch((err) => console.warn("Blank Inheritance | Could not reload the stages:", err));
     }
@@ -790,7 +770,7 @@ Hooks.on("canvasReady", () => {
   }
 
   // The stage, and where a staged scene's camera starts (framed beside the
-  // Scene Runner if it is open). Both are no-ops on an ordinary scene. The
+  // GM Book if it is open). Both are no-ops on an ordinary scene. The
   // camera is never pinned (2026-10-04): everyone pans and zooms freely.
   try {
     syncStage();
@@ -900,7 +880,7 @@ Hooks.on("updateScene", (scene, changed) => {
   }
 });
 
-// Any log entry, from anywhere — the deck's own field, the Scene Runner, the
+// Any log entry, from anywhere — the deck's own field, the GM Book, the
 // Palette, the rail's Mark key — repaints the two things that draw the log:
 // the Director's log shoulder and the session rail's pins. Found live
 // 2026-09-23: before this, the deck showed only what was typed on the deck.
@@ -989,7 +969,7 @@ Hooks.on("updateUser", (user, changes) => {
   // The GM's Runner lists whose characters a rest covers, and the admin panel
   // the roster: both follow ANY player's character changing.
   if (game.user.isGM) {
-    refreshSceneRunner();
+    refreshBook();
     refreshAdminPanel();
   }
   if (user.id !== game.user.id) return;

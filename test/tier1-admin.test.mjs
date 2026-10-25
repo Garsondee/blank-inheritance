@@ -69,11 +69,13 @@ test("reset values cover every reset setting exactly, and none of them is left o
   const values = resetValues({ episodeId: "ep", briefId: "a", moment: { day: 1, quarter: "morning" } });
   assert.deepEqual(Object.keys(values).sort(), [...RESET_SETTINGS].sort());
   assert.deepEqual(values.commitments, []);
-  assert.deepEqual(values.runnerRuns, {});
   assert.equal(values.cityState.departure, null);
   assert.deepEqual(values.cityState.pawns, {});
-  assert.equal(values.runnerBrief, "a");
+  assert.equal(values.bookState.episode, "c1e1", "the Book goes back to Episode One");
+  assert.deepEqual(values.bookState.landings, {}, "with nothing closed");
+  assert.deepEqual(values.bookState.met, {}, "and nobody met yet");
   assert.equal(values.audioScape.soundscapeId, null);
+  for (const gone of ["runnerEpisode", "runnerBrief", "runnerRuns"]) assert.ok(!(gone in values), `${gone} was the retired Scene Runner's`);
 });
 
 test("no setting is both reset and kept", () => {

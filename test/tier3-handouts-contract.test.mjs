@@ -196,28 +196,6 @@ test("the handout preview page renders through the real renderer and the real st
 /*  The scene runner goes through the one filer                      */
 /* ---------------------------------------------------------------- */
 
-test("every reveal and every grant in the scene runner files through foundry/handouts.mjs", () => {
-  const src = read("module/blank-inheritance/scripts/foundry/scene-runner.mjs");
-  const reveal = src.match(/async function revealHandout\(handoutId, scene, users\) \{[\s\S]*?\n\}/);
-  assert.ok(reveal, "revealHandout is missing");
-  assert.match(reveal[0], /fileHandout\(handout, \{ audience: users\?\.length \? users : "table" \}\)/);
-  const grant = src.match(/static async #onGrantArtefact\(event, target\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(grant, "#onGrantArtefact is missing");
-  assert.match(grant[0], /fileHandout\(artefact, \{ audience: "table", confirm: false \}\)/);
-  // The old transient paths must not creep back: a flashed image or a page
-  // made outside the filer is a handout the players cannot find again.
-  assert.doesNotMatch(src, /ensureHandoutPage|Journal\.showImage/);
-});
-
-test("REGRESSION 2026-09-26: a one-player beat's button calls the one-player action, not the whole-table one", () => {
-  const beat = read("module/blank-inheritance/templates/runner/beat.hbs");
-  const block = beat.match(/\{\{#if handout\}\}\s*<div class="bi-runner__actions">[\s\S]*?<\/div>\s*\{\{\/if\}\}/);
-  assert.ok(block, "the beat's handout block is missing");
-  const solo = block[0].match(/\{\{#if isSolo\}\}([\s\S]*?)\{\{else\}\}/);
-  assert.ok(solo, "a solo beat no longer has its own button");
-  assert.match(solo[1], /data-action="revealHandoutSolo"/, "a 'Show one player' button that calls revealHandout hands the document to the whole table");
-});
-
 /* ---------------------------------------------------------------- */
 /*  REAL DATA: the acceptance letter                                 */
 /* ---------------------------------------------------------------- */

@@ -282,10 +282,11 @@ async function loadEpisodes() {
   return docs.filter(Boolean);
 }
 
+/** The episode the table is in, by the GM Book (the Scene Runner kept it until it was retired). */
 async function runnerEpisode() {
   try {
-    const runner = await import("./scene-runner.mjs");
-    return runner.runnerEpisodeId?.() ?? "";
+    const book = await import("./book.mjs");
+    return (await book.currentEpisodeRef()) ?? "";
   } catch {
     return "";
   }
@@ -386,18 +387,14 @@ async function headStatus(path) {
 }
 
 /**
- * The Scene Runner follows the episode the titles start: its open episode and
- * scene become this one's first, so its running order (and the scene it
- * advances to next) is the episode now being played. Never awaited, and
- * never able to stop the titles.
+ * The GM Book follows the episode the titles start: it opens on that episode's
+ * first page, the scene the titles fade into. Never awaited, and never able to
+ * stop the titles.
  */
 function followEpisode(start) {
-  import("./scene-runner.mjs")
-    .then(async (runner) => {
-      await runner.setRunnerEpisode?.(start.episodeId, start.briefRef ?? null);
-      runner.refreshSceneRunner?.();
-    })
-    .catch((err) => console.warn("Blank Inheritance | Could not point the Scene Runner at the episode:", err));
+  import("./book.mjs")
+    .then((book) => book.openBookOnEpisodeRef(start.episodeId, start.briefRef ?? null))
+    .catch((err) => console.warn("Blank Inheritance | Could not open the GM Book on the episode:", err));
 }
 
 /**

@@ -122,7 +122,7 @@
         },
         "Hub": {
           "DirectorPanel": "Director's Panel",
-          "SceneRunner": "Scene Runner",
+          "Book": "GM Book",
           "Equipment": "Equipment Locker",
           "SceneClose": "Scene Close",
           "Induction": "Induction Terminal",
@@ -1542,7 +1542,7 @@
         "Heading": "State",
         "Clock": "Clock (day · quarter)",
         "Scene": "Active scene",
-        "Runner": "Scene Runner",
+        "Book": "GM Book (live, else reading)",
         "Departure": "Departure",
         "Pawns": "Pawns on the map",
         "Bookings": "Downtime bookings",

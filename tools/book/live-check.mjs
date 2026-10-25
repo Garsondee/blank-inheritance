@@ -37,6 +37,8 @@ const check = (name, ok, detail = "") => {
 
 const browser = await launchChrome();
 const pageBefore = readFileSync(path.join(REPO, PAGE_FILE), "utf8");
+const LEDGER = path.join(REPO, "data", "book", "edits.json");
+const ledgerBefore = existsSync(LEDGER) ? readFileSync(LEDGER, "utf8") : null;
 let recordName = null;
 let sealName = null;
 const REVIEW = path.join(REPO, "canon", "book", "reviews", "c1e1-the-train-back.json");
@@ -206,14 +208,10 @@ if (recordName) {
     rmSync(path.join(REPO, "harvest", "book-edits", sealName), { force: true });
   }
   rmSync(REVIEW, { force: true });
-  const ledgerFile = path.join(REPO, "data", "book", "edits.json");
-  if (existsSync(ledgerFile)) {
-    const ledger = JSON.parse(readFileSync(ledgerFile, "utf8"));
-    delete ledger.entries[recordName.replace(/\.json$/, "")];
-    if (sealName) delete ledger.entries[sealName.replace(/\.json$/, "")];
-    if (Object.keys(ledger.entries).length) writeFileSync(ledgerFile, JSON.stringify(ledger, null, 2) + "\n");
-    else rmSync(ledgerFile);
-  }
+  // The ledger goes back exactly as it was before the run (it is a tracked file the Book deploys; found 2026-10-25:
+  // deleting it when its test entries were gone left the repo without one).
+  if (ledgerBefore !== null) writeFileSync(LEDGER, ledgerBefore);
+  else rmSync(LEDGER, { force: true });
   spawnSync(process.execPath, [path.join(REPO, "tools", "book", "build.mjs")], { cwd: REPO, encoding: "utf8" });
 }
 

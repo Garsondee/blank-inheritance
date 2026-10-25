@@ -41,8 +41,8 @@ export const START_EPISODE_ID = "episode-c1e1-mothers-maiden-name";
 
 /**
  * World settings a reset returns to the start. Each one is state the table
- * PRODUCED by playing: the clock, bookings, the City, the Runner's position
- * and ticks, the scene-close review count, granted equipment, which portraits
+ * PRODUCED by playing: the clock, bookings, the City, the GM Book's place
+ * and what the table chose, the scene-close review count, granted equipment, which portraits
  * have had their first-appearance splash, the soundscape playing, which
  * events each deck has had drawn and witnessed, and which dynamic-music
  * score is playing.
@@ -53,9 +53,6 @@ export const RESET_SETTINGS = Object.freeze([
   "cityState",
   "choicePrompt",
   "checkConsole",
-  "runnerEpisode",
-  "runnerBrief",
-  "runnerRuns",
   // The GM Book's run state (design/gm-book.md §6): a reset to the start clears what the table chose.
   "bookState",
   "sceneCloseReviewFlags",
@@ -105,9 +102,6 @@ export function resetValues(start) {
     choicePrompt: emptyPromptState(),
     // No check open on anyone's screen.
     checkConsole: emptyConsoleState(),
-    runnerEpisode: start?.episodeId ?? START_EPISODE_ID,
-    runnerBrief: start?.briefId ?? "",
-    runnerRuns: {},
     // The GM Book empty again, on Episode One (design/gm-book.md §6).
     bookState: { ...emptyBookState(), episode: "c1e1" },
     sceneCloseReviewFlags: 0,
@@ -127,8 +121,7 @@ export function resetValues(start) {
 
 /** The choices a GM makes before a reset. Defaults are the "true fresh start". */
 export const RESET_DEFAULTS = Object.freeze({
-  // The Runner lists every roll ever made against a scene by reading the chat
-  // log, so a log left from the last test run shows last run's results.
+  // A chat log left from the last test run would show last run's rolls.
   clearChat: true,
   endCombats: true,
   cutToStart: true,

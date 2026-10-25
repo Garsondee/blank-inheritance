@@ -167,9 +167,13 @@ Ren went to the workshop: +2 on the panels."
 ## 6. State
 
 One world setting, `bookState`, written only by the GM:
-`{ episode, reading, live, liveSince, flags, picks, attitudes, landings, read, results, threads }`. Attitudes are SF2E's
-five steps (hostile, unfriendly, indifferent, friendly, helpful); a person's starting step comes from `cast.md`, and the
-state holds the step they are on now. The pure model is `scripts/core/book/state.mjs`; nothing in it touches Foundry.
+`{ episode, reading, live, liveSince, flags, picks, attitudes, landings, read, results, threads, story, haunts, clocks,
+met }`. Attitudes are SF2E's five steps (hostile, unfriendly, indifferent, friendly, helpful); a person's starting step
+comes from `cast.md`, and the state holds the step they are on now. `story` is the episode the table was last live in
+(the haunts read their rumour sets by it); `haunts` holds tonight's visit to each haunt (§13); `clocks` a fight card's
+clock (§14); `met` who has been brought on the stage before (§14). The pure model is `scripts/core/book/state.mjs`;
+nothing in it touches Foundry. What a haunt remembers between nights is not here: the haunt engine's own settings keep
+it (`runnerDecks`, `hauntAttitudes`, `hauntFactions`), so nothing the table did at a place before the Book was lost.
 
 ## 7. The players' side
 
@@ -191,15 +195,33 @@ Stagecraft stages built for the old briefs are the Book's backdrops (`backdrop:`
 
 `test/book/*.test.mjs`: the parser (grammar, errors with line numbers), the state model, the view model, and the corpus
 (every page in `canon/book` builds, every reference resolves, every flag is set and read, every choice has a blurb and
-a consequence, every landing has a `told` line, every scene fits its budget). `tools/book/shoot.mjs` drives a real
-Foundry (the playtest rig's, port 30100) with real clicks and takes the screenshots in the report.
+a consequence, every landing has a `told` line, every scene fits its budget); `test/book/haunt.test.mjs` (the haunt
+grammar, the engine's shape, the view, and that every haunt page carries everything its scene brief did while it is
+still the imported text); `test/book/jobs.test.mjs` (objective chips, stage cues, a fight's clock, the day ring, and
+that Episode One's pages carry exactly the 26 objective acts and 3 stage cues the old briefs did). `tools/book/shoot.mjs
+after` drives a real Foundry (the playtest rig's, port 30100) with real clicks and takes the screenshots in the report.
+Three live checks, each with real clicks in the rig, each putting back what it changed: `tools/book/live-check.mjs`
+(a fight, editing and sealing a page), `tools/book/haunt-live-check.mjs` (a haunt page, its deck, its regulars, the
+rumour mill, the rest, closing the night, and the whole rest flow through The City), `tools/book/jobs-live-check.mjs`
+(objectives given, ticked and closed; the compactor rising on a real round; the nest waking on the stage; the day ring).
 
-## 10. Not carried over yet
+## 10. Carried over, and not yet
 
-Haunts, the night's rests and the Magic Show still run in the Runner, which is untouched; they are outside Episodes
-One and Two. The Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's automatic checklist
-(the board's Completeness checks) reads the old briefs; on a Book page the four passes are run in the conversation and
-recorded with the same commands.
+**The Scene Runner is retired (2026-10-25, bd bi-jrj).** Everything it did that the table needs is in the Book: the
+haunts, the night's rests and the Magic Show (§13), objectives, stage cues, a fight's clock, the day ring and first
+entrances (§14), the Location Editor (the header's **Map** key), the City's queue of groups (closing a scene that was
+one group's turn moves the next group on). The Palette's "GM Book" entry, the Console hub's tile, the deck's script key,
+the admin panel's Jump and the opening titles all open the Book. Its window, templates and party panel are deleted; its
+settings `runnerEpisode`, `runnerBrief` and `runnerRuns` are no longer registered (a reset snapshot that still holds
+them skips them).
+
+Not yet: the playtest rig's GM walker, the check console's live check and the overlay click-through check drove the
+Runner's own buttons and refuse to run until they are ported (bd bi-orp, which also lists the Runner's dead styles and
+pure modules to clear out). The Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's
+automatic checklist (the board's Completeness checks) reads the old briefs; on a Book page the four passes are run in
+the conversation and recorded with the same commands. `canon/scenes/` still holds the old briefs, which the story tools
+read; the Book's pages have moved on from them (the Episode One rewrite, the prose pass), so the pages are the play
+text and the briefs are what the story tools know.
 
 ## 11. Her edits (design/scene-edits.md, her hard rule)
 
@@ -238,3 +260,68 @@ tools/scene-signoff/seal.mjs pass c1e1-assembly comprehension CLEAR` and so on).
 `canon/book/reviews/<scene id>.json`, written only by `seal.mjs`; a seal sets the page's front-matter status to
 `live`, which takes the Draft mark off its header and its Go live key. The build refuses a page that says `status:
 live` without a sealed record behind it, so a status typed into a page (an edit included) cannot pass as a seal.
+
+## 13. Haunts: a place run as a menu
+
+A haunt (design/haunts.md) is a place the group keeps coming back to: its regulars remember them, a deck of events is
+drawn from at random and never repeats what the table saw, and a night there restores a fraction of maximum HP. Haunt
+pages live in `canon/book/haunts/` (the Book's third "episode", `kind: haunts`, after Episodes One and Two), one per
+place, in the order The City offers them after Flood Tunnel Clearance. `tools/book/import-haunts.mjs` brought the
+twelve in from their scene briefs and checked each against the brief it came from through the engine's own readers;
+`check` re-runs that comparison.
+
+A haunt page says `kind: haunt` in its front matter, and `place:` (the location its regulars are remembered at; a
+converted page keeps its brief's, so the attitudes already stored carry on), and optionally `discovery: yes`, `one time:
+yes` and `deck:` (a shared deck's id). Its sections:
+
+- `## Open`: the read-aloud and the GM's running order up to the night, like a scene's.
+- `## The place`: `every visit:`, `changes:`, `first thing:`, `landmark:`, `hold in reserve:` (shown in The night as a
+  secret), and `- Carries in: when | then`.
+- `## Regulars`: `### Name {#id}` with `is:`, `npc:`, `start:`, `faction:`, `walk on: yes`, `wants:`, `opens:`, `voice:`,
+  the five attitudes as `hostile:` … `helpful:` (how they behave at each), `statblock:`, and list items `- Opens at
+  friendly: …`, `- Closes at unfriendly: …` (their doors), `- Tells: topic | note`, `- Never: topic | why`, `- Pushed:
+  topic | how`, `- Asked: question | answer`, `- Tic: …`, `- Sample: …`.
+- `## Levers`: a scene's own levers, for a choice everyone makes (Kaede's three jobs, Tamsin's volunteer).
+- `## Deck`: a lead line, then `### Kind · Title {#id}` events (Roll, Buff, Roleplay, Dilemma, Informant, Plot, Danger)
+  with free text, `ask:`, `roll:` (in words; the console opens with the skills it names, at the party's level DC plus
+  any `+N` it says), `crit:` `success:` `fail:` `critfail:` (with `[regular +1]` for whoever that result moves),
+  `moves: [regular +1]` (whatever happens, pressed when it lands), `foe:` `press:` `retreat:` `surrender:` (a danger's
+  fight, narrated), `note:`, `episodes:`.
+- `## Rumours`: a lead line, then `### Set N {#id}` with `episode:` and `- True: … | hint: …` / `- False: … | plot`.
+- `## Rest` (`hp:` quarter, half, three-quarters or full; `buff:`), `## Upgrades` and `## Setbacks` (`### Title {#id}`,
+  text, `how:` or `lasting:`, and `rest:` `buff:` when it changes the night's rest: a setback in effect wins over an
+  unlocked upgrade, which wins over the page's own).
+- `## Closing`: the closing running order, `> what is read as they leave`, `ends when:`, `onwards:`, `- write down`.
+- `## Notes`.
+
+In the Book a haunt's tabs are **Open**, **The night** and **Morning**. The night: the alert while a danger or a plot
+event is on the table; Draw an event; each drawn event as a card whose result keys move the regulars it names (pressed
+again, taken back exactly), with Done (played, never back) and Put back (nobody saw it); the rumour mill (choose a set,
+roll it in secret or deal by hand; each player's three marked true or false for the GM); the choices; the regulars with
+their standing at this place (▲▼, the faction holding it lower said out loud, the line for how they behave now, their
+doors open or shut); how the place has changed (upgrades and setbacks toggled). Morning: the closing lines, the rest
+(who it heals, at what HP; one-way, arms first), what to write down, the notes, and **Close the night** (one-way: events
+with a result are played, the rest go back in the deck; then The City takes the next group to its night, or, after the
+last, the GM goes live on the morning).
+
+The Book follows The City: when a group is taken to a haunt, the Book opens that haunt's page; when the table goes back
+to the story, a Book still on a haunt follows it. Code: `core/book/parse.mjs#parseHaunt`, `core/book/haunt.mjs`
+(`hauntBrief` builds the brief shape the haunt engine has always read; `hauntView` the page), `foundry/book-haunts.mjs`.
+
+## 14. The jobs the Book took over from the Runner
+
+- **Objectives** (design/objectives.md): a page's `## Objectives` lists chips, `- Give|Tick|Reveal|Strike|Close
+  <objective>[/<part>] [@lever]: when it happens`. A chip on a card shows on that card, the rest at the top of Play; each
+  says whether it has happened and is pressable only when it can be (a tick waits for the give). Giving arms first, since
+  every player sees it; giving a paper on a Give card gives the objective that card names (D059); closing asks for the
+  Record's paragraph. Episode One's pages carry the 26 acts the old briefs did.
+- **Stage cues**: `## Stage` lists Stagecraft cues, `- <cue id> [@lever]: what happens`. A cue on a fight card fires when
+  the fight is set up (the nest wakes); the others are buttons in the Open. They fire the same hook the Runner did, so
+  `foundry/stagecraft-bridge.mjs` is unchanged.
+- **A fight's clock**: `clock: <subsystem>` on a fight card shows its pool on the card (the compactor's Encroachment),
+  started where the scene's results put it, ▲▼ by hand, rising by itself as each round of that fight ends unless switched
+  off on the card, each threshold said before it lands.
+- **The day ring**: going live (or The City moving the table) on a scene moves the ring forward to that scene's day and
+  quarter, from its episode file (an episode page's `ref:` names it); never backwards.
+- **First entrances**: a cast card's `arrival:` (quiet, announced, splash) is how they come on the stage the first time
+  they are brought on; after that they come on quietly. The Book remembers who it has met (`met`; a reset forgets).

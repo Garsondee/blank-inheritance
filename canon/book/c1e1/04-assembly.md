@@ -148,6 +148,15 @@ looks like: Someone stayed seated, stared at Vetch, or made a scene, and he wrot
 becomes: Vetch starts Section Nine's day already irritated. He hands the docket to the first name in his book, in Kit Issue.
 told: The whole base welcomed the intake in the drill hall, and the Deputy Director told you why the Directorate is in Kurose. Section Officer Vetch collected Section Nine at the door, after writing a name in his little book.
 
+## Stage
+
+- deputy-director-steps-up: The Deputy Director steps up to the lectern (press it as you start his speech).
+- vetch-collects @section-nine-with-me: Vetch comes down to collect Section Nine.
+
+## Objectives
+
+- Tick c1e1-report-for-enrolment/instructions @section-nine-with-me: when Vetch has told Section Nine where to be.
+
 ## Threads
 - brought-forward: he apologises for the fortnight and says nothing else.
 

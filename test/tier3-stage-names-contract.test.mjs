@@ -19,7 +19,6 @@ const read = (...parts) => readFileSync(path.join(scripts, ...parts), "utf8");
 
 const stage = read("foundry", "stage.mjs");
 const store = read("foundry", "stage-store.mjs");
-const runner = read("foundry", "scene-runner.mjs");
 const build = read("foundry", "scene-build.mjs");
 const admin = read("foundry", "admin-actions.mjs");
 const schema = JSON.parse(readFileSync(path.join(repoRoot, "data", "schema", "scene-brief.schema.json"), "utf8"));
@@ -59,18 +58,6 @@ test("scene-build imports the store, never stage.mjs (which loads ApplicationV2 
 test("hidden reference tokens are keyed by the alias and held anonymous while a name is held back", () => {
   assert.match(build, /wantedActorIdByAlias\.set\(stageAlias\(npcId\), actorId\)/);
   assert.match(build, /return \{ name: member\.called, img: ANONYMOUS_TOKEN_IMAGE \}/);
-});
-
-test("the Runner files a protected person under the shared stageIdFor and looks up art by the plain id", () => {
-  assert.match(runner, /from "\.\.\/core\/stage-names\.mjs"/);
-  assert.doesNotMatch(runner, /^function stageIdFor\(/m, "the Runner must not keep its own stage id function");
-  assert.match(runner, /stagePortraitFor\(rawStageId\(member\)\)/);
-  assert.doesNotMatch(runner, /stagePortraitFor\(stageIdFor\(member\)\)/, "an aliased id has no portrait file: art is looked up by the plain id");
-});
-
-test("both summon paths go through the one descriptor builder", () => {
-  const uses = runner.match(/summonToStage\(scene, summonDescriptorFor\(member, /g) ?? [];
-  assert.equal(uses.length, 2, "the Cast fold's Stage key and the npc-enter trigger must both use summonDescriptorFor");
 });
 
 test("the admin reset and snapshot both cover which names have been told", () => {

@@ -13,11 +13,16 @@ export const DEGREES = Object.freeze(["crit", "success", "fail", "critfail"]);
 /** `mark:` is an outcome with no roll: something that may happen, which the GM presses when it does. */
 export const OUTCOME_KEYS = Object.freeze(["any", "mark", ...DEGREES]);
 
-const SCENE_SECTIONS = new Set(["because", "open", "levers", "people", "secrets", "if they", "landings", "threads", "notes"]);
+const SCENE_SECTIONS = new Set(["because", "open", "levers", "people", "secrets", "if they", "landings", "threads", "objectives", "stage", "notes"]);
+/** What a page can do to an objective (design/objectives.md): give it, tick, reveal or strike out one of its parts, close it. */
+export const OBJECTIVE_ACTS = Object.freeze(["give", "tick", "reveal", "strike", "close"]);
+const OBJECTIVE_LINE = /^(Give|Tick|Reveal|Strike|Close)\s+([a-z0-9][a-z0-9-]*)(?:\/([a-z0-9][a-z0-9-]*))?(?:\s+@([a-z0-9][a-z0-9-]*))?:\s+(.+)$/;
 const EPISODE_SECTIONS = new Set(["threads", "flags", "not threads", "notes"]);
 
-const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "handout", "departure", "tool", "stakes", "after", "note"]);
-const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next"]);
+const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "clock", "handout", "departure", "tool", "stakes", "after", "note"]);
+const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next", "arrival"]);
+/** How someone comes on the stage the first time they are brought on (foundry/stage.mjs's stings); after that, quietly. */
+export const ARRIVALS = Object.freeze(["quiet", "announced", "splash"]);
 const LANDING_KEYS = new Set(["looks like", "becomes", "told", "next"]);
 const THREAD_KEYS = new Set(["ask", "answers", "not", "status"]);
 const FRONT_LIST_KEYS = new Set(["shape", "cast"]);
@@ -294,6 +299,9 @@ function parseLever(block, file) {
   if (f.values.ask) lever.ask = f.values.ask;
   if (f.values.each) lever.each = /^(yes|true|each)$/i.test(f.values.each);
   if (f.values.encounter) lever.encounter = f.values.encounter;
+  // A fight's clock (a subsystem with one pool): shown on the card, nudged by hand, and rising by itself as each round
+  // of the fight set up from this card ends.
+  if (f.values.clock) lever.clock = f.values.clock;
   if (f.values.stakes) lever.stakes = f.values.stakes;
   if (f.values.departure) lever.departure = f.values.departure;
   if (f.values.tool) lever.tool = f.values.tool;
@@ -321,6 +329,10 @@ function parsePerson(block, file, keys = PERSON_KEYS) {
       if (!ATTITUDES.includes(value)) throw new BookParseError(file, f.lines.start, `"${value}" is not an attitude (${ATTITUDES.join(", ")})`);
       person.start = value;
     } else if (key === "dc") person.dc = parseDcs(value, { file, line: f.lines.dc });
+    else if (key === "arrival") {
+      if (!ARRIVALS.includes(value)) throw new BookParseError(file, f.lines.arrival, `"${value}" is not an arrival (${ARRIVALS.join(", ")})`);
+      person.arrival = value;
+    }
     else person[key] = value;
   }
   if (f.free.length) person.notes = f.free.map((p) => p.text).join("\n\n");
@@ -435,6 +447,8 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     ifThey: [],
     landings: [],
     threads: [],
+    objectives: [],
+    stage: [],
     notes: null
   };
   for (const key of Object.keys(front)) {
@@ -479,6 +493,25 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
         if (!m) throw new BookParseError(file, b.line, `a Threads line is "- <thread id>: <what this scene does to it>" (got "${b.text}")`);
         return { id: m[1], note: m[2].trim() };
       });
+    } else if (name === "objectives") {
+      // "- Tick c1e1-storm-drains/power @power-the-line: when the line has power." The chip the GM presses when it
+      // happens, on the card it names (or in the Play tab's strip when it names none).
+      scene.objectives = bullets(section.lines, file).map((b) => {
+        const m = b.text.match(OBJECTIVE_LINE);
+        if (!m) throw new BookParseError(file, b.line, `an objective line is "- Give|Tick|Reveal|Strike|Close <objective id>[/<part>] [@lever]: when it happens" (got "${b.text}")`);
+        const act = m[1].toLowerCase();
+        if ((act === "give" || act === "close") && m[3]) throw new BookParseError(file, b.line, `"${m[1]}" acts on the whole objective, not a part`);
+        if (act !== "give" && act !== "close" && !m[3]) throw new BookParseError(file, b.line, `"${m[1]}" needs the part: <objective id>/<part>`);
+        return { act, objective: m[2], part: m[3] ?? null, lever: m[4] ?? null, when: m[5].trim(), line: b.line };
+      });
+    } else if (name === "stage") {
+      // "- nest-wakes @the-nest: The nest wakes." A cue for the Stagecraft stage (module/blank-inheritance/stagecraft/
+      // stages.json, onTrigger): who it calls on and what blocking it plays. A cue on a fight card fires with the fight.
+      scene.stage = bullets(section.lines, file).map((b) => {
+        const m = b.text.match(/^([a-z0-9][a-z0-9-]*)(?:\s+@([a-z0-9][a-z0-9-]*))?:\s+(.+)$/);
+        if (!m) throw new BookParseError(file, b.line, `a stage cue is "- <cue id> [@lever]: what happens" (got "${b.text}")`);
+        return { id: m[1], lever: m[2] ?? null, label: m[3].trim(), line: b.line };
+      });
     } else if (name === "notes") scene.notes = paragraphs(section.lines).map((p) => p.text).join("\n\n") || null;
   }
   const ids = new Set();
@@ -502,6 +535,10 @@ export function parseEpisode(source, { file = "_episode.md" } = {}) {
     days: front.days ?? null,
     level: front.level ?? null,
     next: front.next ?? null,
+    // The episode file the rest of the campaign knows it by (data/episodes/<ref>.json): its scenes' day and quarter.
+    ref: front.ref ?? null,
+    // "haunts" for canon/book/haunts/_episode.md: the places the group comes back to, not a chunk of the story.
+    kind: front.kind === "haunts" ? "haunts" : "episode",
     point: null,
     threads: [],
     flags: [],
@@ -561,4 +598,311 @@ export function parseCast(source, { file = "cast.md" } = {}) {
     ids.add(p.id);
   }
   return out;
+}
+
+/* ------------------------------------------------------------------ haunts */
+
+/*
+ * A haunt page (`kind: haunt`, canon/book/haunts/): a place the group keeps coming back to, run as a menu rather than a
+ * script (design/haunts.md). Its regulars remember the group per place, its deck of events is drawn at random and never
+ * repeats what the table saw, and a night there restores a fraction of maximum HP. design/gm-book.md §13 is the grammar
+ * in prose. core/book/haunt.mjs turns a parsed page into the shape the haunt engine has always read.
+ */
+
+export const EVENT_KINDS = Object.freeze(["roll", "buff", "roleplay", "dilemma", "informant", "plot", "danger"]);
+export const REST_GRADES = Object.freeze(["quarter", "half", "three-quarters", "full"]);
+
+const HAUNT_SECTIONS = new Set(["open", "the place", "regulars", "levers", "deck", "rumours", "rest", "upgrades", "setbacks", "closing", "notes"]);
+const HAUNT_FRONT = new Set(["id", "kind", "title", "place", "where", "minutes", "backdrop", "sound", "discovery", "one time", "deck", "status"]);
+const PLACE_KEYS = new Set(["every visit", "changes", "first thing", "landmark", "hold in reserve"]);
+const REGULAR_KEYS = new Set(["is", "npc", "start", "faction", "walk on", "arrival", "wants", "opens", "voice", "statblock", ...ATTITUDES]);
+const EVENT_KEYS = new Set(["ask", "roll", "moves", "note", "foe", "press", "retreat", "surrender", "episodes", ...DEGREES]);
+const REST_KEYS = new Set(["hp", "buff"]);
+const UPGRADE_KEYS = new Set(["how", "rest", "buff"]);
+const SETBACK_KEYS = new Set(["lasting", "rest", "buff"]);
+const RUMOUR_SET_KEYS = new Set(["episode"]);
+const CLOSING_KEYS = new Set(["ends when", "onwards"]);
+
+const yes = (value) => /^(yes|true)$/i.test(String(value ?? "").trim());
+
+/** "10-20" or "15" minutes: the upper number, which is what the GM plans for. */
+const upperMinutes = (raw) => {
+  const numbers = String(raw ?? "").match(/\d+/g);
+  return numbers ? Number(numbers.at(-1)) : null;
+};
+
+/** `First part | second part`: split on the first pipe, so the second part may hold one of its own. */
+function splitPipe(text) {
+  const at = text.indexOf(" | ");
+  return at < 0 ? [text.trim(), null] : [text.slice(0, at).trim(), text.slice(at + 3).trim()];
+}
+
+function freeText(f) {
+  return f.free.map((p) => p.text).join("\n\n") || null;
+}
+
+function restGrade(value, where) {
+  if (value == null) return null;
+  if (!REST_GRADES.includes(value)) throw new BookParseError(where.file, where.line, `"${value}" is not a rest (${REST_GRADES.join(", ")})`);
+  return value;
+}
+
+/** A regular: someone who is always here, with how they behave at each attitude and what each one opens or shuts. */
+function parseRegular(block, file) {
+  const { text: name, id } = headingId(block.heading);
+  const f = fields(block.lines, REGULAR_KEYS, file, `a regular (${name})`);
+  const start = f.values.start ?? "indifferent";
+  if (!ATTITUDES.includes(start)) throw new BookParseError(file, f.lines.start, `"${start}" is not an attitude (${ATTITUDES.join(", ")})`);
+  const regular = {
+    id,
+    name,
+    line: block.line,
+    npc: f.values.npc ?? id,
+    role: f.values.is ?? null,
+    start,
+    faction: f.values.faction ?? null,
+    walkOn: f.values["walk on"] != null ? yes(f.values["walk on"]) : false,
+    arrival: f.values.arrival ?? null,
+    wants: f.values.wants ?? null,
+    opens: f.values.opens ?? null,
+    voice: f.values.voice ?? null,
+    statblock: f.values.statblock ?? null,
+    byAttitude: Object.fromEntries(ATTITUDES.filter((a) => f.values[a] != null).map((a) => [a, f.values[a]])),
+    doors: [],
+    tics: [],
+    samples: [],
+    tells: [],
+    never: [],
+    pushed: [],
+    asked: []
+  };
+  for (const item of f.items) {
+    let m;
+    if ((m = item.text.match(/^(Opens|Closes) at ([a-z]+):\s+(.+)$/))) {
+      if (!ATTITUDES.includes(m[2])) throw new BookParseError(file, item.line, `"${m[2]}" is not an attitude (${ATTITUDES.join(", ")})`);
+      regular.doors.push({ kind: m[1].toLowerCase(), at: m[2], text: m[3].trim() });
+    } else if ((m = item.text.match(/^(Tic|Sample):\s+(.+)$/))) regular[m[1] === "Tic" ? "tics" : "samples"].push(m[2].trim());
+    else if ((m = item.text.match(/^(Tells|Never|Pushed|Asked):\s+(.+)$/))) {
+      const [first, second] = splitPipe(m[2]);
+      const list = { Tells: "tells", Never: "never", Pushed: "pushed", Asked: "asked" }[m[1]];
+      regular[list].push({ first, second });
+    } else {
+      throw new BookParseError(file, item.line, `a regular's list items are "Opens at <attitude>: ...", "Closes at <attitude>: ...", "Tells: topic | note", "Never: topic | why", "Pushed: topic | how", "Asked: question | answer", "Tic: ..." or "Sample: ..." (got "${item.text}")`);
+    }
+  }
+  if (f.free.length) throw new BookParseError(file, f.free[0].line, `everything about a regular is a "key: value" line or a "- " list item; this line is neither`);
+  return regular;
+}
+
+/** An event of the deck: `### Roll · Stand a round {#id}`. */
+function parseEvent(block, file) {
+  const m = block.heading.match(/^(\w+)\s*·\s*(.+)$/);
+  if (!m) throw new BookParseError(file, block.line, `an event heading is "Kind · Title" (${EVENT_KINDS.map((k) => k[0].toUpperCase() + k.slice(1)).join(", ")}), got "${block.heading}"`);
+  const kind = m[1].toLowerCase();
+  if (!EVENT_KINDS.includes(kind)) throw new BookParseError(file, block.line, `"${m[1]}" is not an event kind (${EVENT_KINDS.join(", ")})`);
+  const { text: title, id } = headingId(m[2]);
+  const f = fields(block.lines, EVENT_KEYS, file, `an event (${title})`);
+  if (f.items.length) throw new BookParseError(file, f.items[0].line, "an event has no list: its parts are \"key: value\" lines");
+  const at = (key) => ({ file, line: f.lines[key] ?? block.line });
+  const event = { id, kind, title, line: block.line, text: freeText(f) ?? "", ask: f.values.ask ?? null, roll: f.values.roll ?? null, note: f.values.note ?? null, outcomes: {}, moves: null, fight: null, episodes: [] };
+  for (const d of DEGREES) if (f.values[d] != null) event.outcomes[d] = splitEffects(f.values[d], at(d));
+  if (f.values.moves != null) event.moves = splitEffects(f.values.moves, at("moves"));
+  for (const outcome of [...Object.values(event.outcomes), event.moves].filter(Boolean)) {
+    const wrong = outcome.effects.find((e) => e.type !== "attitude");
+    if (wrong) throw new BookParseError(file, block.line, "an event's results can only move a regular, like [kiku +1]: flags and threads belong to a scene's levers");
+  }
+  if (["foe", "press", "retreat", "surrender"].some((k) => f.values[k] != null)) {
+    event.fight = { foe: f.values.foe ?? null, press: f.values.press ?? null, retreat: f.values.retreat ?? null, surrender: f.values.surrender ?? null };
+  }
+  if (f.values.episodes) event.episodes = f.values.episodes.split(",").map((s) => s.trim()).filter(Boolean);
+  return event;
+}
+
+function parseRumourSet(block, file) {
+  const { text: title, id } = headingId(block.heading);
+  const n = Number(title.match(/\d+/)?.[0]);
+  if (!Number.isInteger(n)) throw new BookParseError(file, block.line, `a rumour set's heading is "Set <number>" (got "${block.heading}")`);
+  const f = fields(block.lines, RUMOUR_SET_KEYS, file, `a rumour set (${title})`);
+  const set = { id, set: n, line: block.line, episode: f.values.episode ?? null, truths: [], lies: [] };
+  for (const item of f.items) {
+    const m = item.text.match(/^(True|False):\s+(.+)$/);
+    if (!m) throw new BookParseError(file, item.line, `a rumour is "- True: what is said" or "- False: what is said", with "| hint: ...", "| fact: <id>" or "| plot" after it (got "${item.text}")`);
+    const parts = m[2].split(" | ").map((s) => s.trim());
+    const statement = { text: parts[0] };
+    for (const part of parts.slice(1)) {
+      let p;
+      if (part === "plot") statement.plot = true;
+      else if ((p = part.match(/^(hint|fact):\s+(.+)$/))) statement[p[1]] = p[2].trim();
+      else throw new BookParseError(file, item.line, `"${part}" is not part of a rumour (hint: ..., fact: <id>, plot)`);
+    }
+    set[m[1] === "True" ? "truths" : "lies"].push(statement);
+  }
+  if (f.free.length) throw new BookParseError(file, f.free[0].line, "a rumour set holds only its episode and its rumours");
+  return set;
+}
+
+function parseUpgrade(block, file, keys, what) {
+  const { text: title, id } = headingId(block.heading);
+  const f = fields(block.lines, keys, file, `${what} (${title})`);
+  if (f.items.length) throw new BookParseError(file, f.items[0].line, `${what} has no list`);
+  const out = { id, title, line: block.line, text: freeText(f) ?? "" };
+  if (keys.has("how") && f.values.how != null) out.how = f.values.how;
+  if (keys.has("lasting")) {
+    const lasting = f.values.lasting ?? "permanent";
+    if (!["temporary", "permanent"].includes(lasting)) throw new BookParseError(file, f.lines.lasting, `"lasting:" is temporary or permanent (got "${lasting}")`);
+    out.lasting = lasting;
+  }
+  if (f.values.rest != null || f.values.buff != null) out.rest = { hp: restGrade(f.values.rest ?? null, { file, line: f.lines.rest ?? block.line }), buff: f.values.buff ?? null };
+  return out;
+}
+
+function parseClosing(section, file) {
+  const quoted = section.lines.filter((e) => /^>/.test(e.text));
+  const read = [];
+  let fresh = true;
+  for (const e of quoted) {
+    const t = e.text.replace(/^>\s?/, "").trim();
+    if (!t) fresh = true;
+    else if (fresh) {
+      read.push(t);
+      fresh = false;
+    } else read[read.length - 1] += " " + t;
+  }
+  const f = fields(section.lines.filter((e) => !/^>/.test(e.text)), CLOSING_KEYS, file, "the Closing");
+  return {
+    text: f.free.map((p) => p.text),
+    read,
+    endsWhen: f.values["ends when"] ?? null,
+    onwards: f.values.onwards ?? null,
+    writeDown: f.items.map((i) => i.text)
+  };
+}
+
+/** A haunt page. `file` is for error messages; `order` comes from the file name's number. */
+export function parseHaunt(source, { file = "haunt.md", order = null } = {}) {
+  const lines = String(source).replace(/\r\n?/g, "\n").split("\n");
+  const { front, start } = frontMatter(lines, file);
+  for (const key of Object.keys(front)) if (!HAUNT_FRONT.has(key)) throw new BookParseError(file, 1, `"${key}" is not a front matter field of a haunt`);
+  if (front.kind !== "haunt") throw new BookParseError(file, 1, 'a haunt page says "kind: haunt" in its front matter');
+  if (!front.id || !front.title) throw new BookParseError(file, 1, "a haunt needs an id and a title in its front matter");
+  if (!front.place) throw new BookParseError(file, 1, "a haunt needs a place (the location its regulars are remembered at)");
+  const { preamble, sections: parts } = sections(lines, start, file);
+  const haunt = {
+    id: front.id,
+    kind: "haunt",
+    title: front.title,
+    order,
+    place: front.place,
+    where: front.where ?? null,
+    minutes: upperMinutes(front.minutes),
+    minutesLabel: front.minutes ?? null,
+    backdrop: front.backdrop ?? null,
+    sound: front.sound ?? null,
+    discovery: yes(front.discovery),
+    oneTime: yes(front["one time"]),
+    deck: front.deck ?? null,
+    status: front.status ?? "drafted",
+    shape: ["breather"],
+    cast: [],
+    point: null,
+    open: { read: [], notes: [], flow: [], say: [] },
+    placeNotes: { everyVisit: null, changes: null, firstThing: null, landmark: null, holdInReserve: null, carriesIn: [] },
+    regulars: [],
+    levers: [],
+    deckLead: null,
+    events: [],
+    rumoursLead: null,
+    rumours: [],
+    rest: null,
+    upgrades: [],
+    setbacks: [],
+    closing: { text: [], read: [], endsWhen: null, onwards: null, writeDown: [] },
+    notes: null,
+    // What every page has, so the Book's running order, edits and seals treat a haunt like any other page.
+    because: [],
+    people: [],
+    secrets: [],
+    ifThey: [],
+    landings: [],
+    threads: []
+  };
+  for (const p of paragraphs(preamble)) {
+    const m = p.text.match(/^The point:\s*(.+)$/i);
+    if (m) haunt.point = m[1].trim();
+    else throw new BookParseError(file, p.line, 'before the first ## section a haunt has only its "The point: ..." line');
+  }
+  const seen = new Set();
+  const leadOf = (section) => paragraphs(section.lines).map((p) => p.text).join("\n\n") || null;
+  for (const section of parts) {
+    const name = section.name.toLowerCase();
+    if (!HAUNT_SECTIONS.has(name)) throw new BookParseError(file, section.line, `"## ${section.name}" is not a part of a haunt (${[...HAUNT_SECTIONS].join(", ")})`);
+    if (seen.has(name)) throw new BookParseError(file, section.line, `"## ${section.name}" appears twice`);
+    seen.add(name);
+    if (name === "open") haunt.open = parseOpen(section, file);
+    else if (name === "the place") {
+      const f = fields(section.lines, PLACE_KEYS, file, "the place");
+      if (f.free.length) throw new BookParseError(file, f.free[0].line, 'the place is "key: value" lines and "- Carries in: when | then" items');
+      haunt.placeNotes = {
+        everyVisit: f.values["every visit"] ?? null,
+        changes: f.values.changes ?? null,
+        firstThing: f.values["first thing"] ?? null,
+        landmark: f.values.landmark ?? null,
+        holdInReserve: f.values["hold in reserve"] ?? null,
+        carriesIn: f.items.map((item) => {
+          const m = item.text.match(/^Carries in:\s+(.+)$/);
+          if (!m) throw new BookParseError(file, item.line, `a list item here is "- Carries in: when | then" (got "${item.text}")`);
+          const [when, then] = splitPipe(m[1]);
+          if (!then) throw new BookParseError(file, item.line, 'a carry-in is "when | then"');
+          return { when, then };
+        })
+      };
+    } else if (name === "regulars") {
+      if (leadOf(section)) throw new BookParseError(file, section.line, "everything under ## Regulars belongs to a ### regular");
+      haunt.regulars = section.blocks.map((b) => parseRegular(b, file));
+    } else if (name === "levers") {
+      if (leadOf(section)) throw new BookParseError(file, section.line, "everything under ## Levers belongs to a ### lever");
+      haunt.levers = section.blocks.map((b) => parseLever(b, file));
+    } else if (name === "deck") {
+      haunt.deckLead = leadOf(section);
+      haunt.events = section.blocks.map((b) => parseEvent(b, file));
+    } else if (name === "rumours") {
+      haunt.rumoursLead = leadOf(section);
+      haunt.rumours = section.blocks.map((b) => parseRumourSet(b, file));
+    } else if (name === "rest") {
+      const f = fields(section.lines, REST_KEYS, file, "the rest");
+      haunt.rest = { hp: restGrade(f.values.hp ?? null, { file, line: f.lines.hp ?? section.line }), buff: f.values.buff ?? null };
+      if (!haunt.rest.hp) throw new BookParseError(file, section.line, `a rest says how much it restores: "hp: ${REST_GRADES.join(" | ")}"`);
+    } else if (name === "upgrades") haunt.upgrades = section.blocks.map((b) => parseUpgrade(b, file, UPGRADE_KEYS, "an upgrade"));
+    else if (name === "setbacks") haunt.setbacks = section.blocks.map((b) => parseUpgrade(b, file, SETBACK_KEYS, "a setback"));
+    else if (name === "closing") haunt.closing = parseClosing(section, file);
+    else if (name === "notes") haunt.notes = leadOf(section);
+  }
+  const unique = (list, what) => {
+    const ids = new Set();
+    for (const x of list) {
+      if (ids.has(x.id)) throw new BookParseError(file, x.line, `two ${what} share the id "${x.id}"`);
+      ids.add(x.id);
+    }
+  };
+  unique(haunt.regulars, "regulars");
+  unique(haunt.events, "events");
+  unique(haunt.levers, "levers");
+  unique(haunt.rumours, "rumour sets");
+  unique(haunt.upgrades, "upgrades");
+  unique(haunt.setbacks, "setbacks");
+  const regulars = new Set(haunt.regulars.map((r) => r.id));
+  for (const event of haunt.events) {
+    for (const outcome of [...Object.values(event.outcomes), event.moves].filter(Boolean)) {
+      for (const e of outcome.effects) {
+        if (!regulars.has(e.person)) throw new BookParseError(file, event.line, `"${event.title}" moves "${e.person}", who is not one of this haunt's regulars`);
+      }
+    }
+  }
+  return haunt;
+}
+
+/** Whichever kind of page this is: a haunt says so in its front matter; anything else is a scene. */
+export function parsePage(source, opts = {}) {
+  const head = String(source).replace(/\r\n?/g, "\n").split("\n---")[0];
+  return /^kind:\s*haunt\s*$/m.test(head) ? parseHaunt(source, opts) : parseScene(source, opts);
 }

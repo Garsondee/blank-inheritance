@@ -30,7 +30,6 @@ const bridge = stripComments(readFileSync(path.join(moduleRoot, "styles", "bi-fo
 const deckAdapter = readFileSync(path.join(moduleRoot, "scripts", "foundry", "deck.mjs"), "utf8");
 const commandBar = readFileSync(path.join(moduleRoot, "scripts", "foundry", "command-bar.mjs"), "utf8");
 const directorBar = readFileSync(path.join(moduleRoot, "scripts", "foundry", "director-bar.mjs"), "utf8");
-const sceneRunnerAdapter = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-runner.mjs"), "utf8");
 const deckDirectorTemplate = readFileSync(path.join(moduleRoot, "templates", "console", "deck", "deck-director.hbs"), "utf8");
 const entry = readFileSync(path.join(moduleRoot, "scripts", "blank-inheritance.mjs"), "utf8");
 
@@ -280,25 +279,6 @@ test("the hotbar rampart's gap corrects for its two end clusters being different
   assert.match(cleanupList[1], /--bi-hotbar-right-w/, "unmount cleanup no longer clears --bi-hotbar-right-w");
 });
 
-test("the Director's script is a pill on the deck's own shoulder, not only a floating circle (regression: Ingram's own feedback against the real server)", () => {
-  // "the scene runner button needs to be part of the main UI not a circle
-  // off on its own" — 2026-09-17. .bi-runner-toggle keeps working (the
-  // fallback if the deck ever fails to mount, same as .bi-phone-btn/
-  // .bi-console-btn), but the deck itself must carry its own door in, and
-  // that floating fallback must not show up a second time while the deck
-  // is mounted.
-  assert.match(deckDirectorTemplate, /data-action="openRunner"/, "deck-director.hbs no longer offers an openRunner pill");
-  assert.match(directorBar, /openRunner:\s*DirectorBar\.#onOpenRunner/, "DirectorBar no longer wires the openRunner action");
-  // Since the GM Book (design/gm-book.md, 2026-10-25) the deck's script key opens the Book; the Scene Runner keeps its
-  // own plain toggle for the Console hub and the haunts.
-  assert.match(directorBar, /import\s*\{[^}]*toggleBook[^}]*\}\s*from\s*"\.\/book\.mjs"/);
-  assert.match(sceneRunnerAdapter, /export function toggleSceneRunner/, "scene-runner.mjs no longer exports a plain toggle");
-
-  const hideRule = bridge.match(/:has\(#bi-command-bar\.bi-deck\)[^{]*\{\s*display:\s*none;\s*\}/s);
-  assert.ok(hideRule, "no rule hides the legacy floating buttons while the deck is mounted");
-  assert.match(hideRule[0], /\.bi-runner-toggle/, ".bi-runner-toggle is no longer hidden while the deck carries its own pill");
-});
-
 test("the Sound Desk's own floating button is hidden the same way, now the deck has its own Sound pill (2026-09-18)", () => {
   const hideRule = bridge.match(/:has\(#bi-command-bar\.bi-deck\)[^{]*\{\s*display:\s*none;\s*\}/s);
   assert.ok(hideRule);
@@ -330,4 +310,12 @@ test("the Deck's Staged and Playing chips actually get told to refresh, not just
   const activateListener = entry.match(/Hooks\.on\("updateScene", \(scene, changed\) => \{\s*if \(changed\?\.active !== true\) return;[\s\S]*?\n\}\);/);
   assert.ok(activateListener, "could not find a scene-activation updateScene listener refreshing the deck");
   assert.match(activateListener[0], /refreshCommandBar\(\["right"\]\)/, "a scene activation no longer refreshes the Deck's own right shoulder — the Playing chip will show stale data after SCENE -> MAP -> SCENE lands on the destination");
+});
+
+test("the Director's script is a pill on the deck's own shoulder, not only a floating circle (regression: Ingram's own feedback against the real server)", () => {
+  // "the scene runner button needs to be part of the main UI not a circle off on its own" -- 2026-09-17. The script is
+  // the GM Book now (D097, bd bi-jrj): the deck's script key opens it.
+  assert.match(deckDirectorTemplate, /data-action="openRunner"/, "deck-director.hbs no longer offers its script pill");
+  assert.match(directorBar, /openRunner:\s*DirectorBar\.#onOpenRunner/, "DirectorBar no longer wires the script pill's action");
+  assert.match(directorBar, /import\s*\{[^}]*toggleBook[^}]*\}\s*from\s*"\.\/book\.mjs"/);
 });

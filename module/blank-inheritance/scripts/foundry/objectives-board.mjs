@@ -21,14 +21,6 @@ async function json(path) {
   return doc;
 }
 
-const setting = (key) => {
-  try {
-    return game.settings.get(MODULE_ID, key) || "";
-  } catch {
-    return "";
-  }
-};
-
 /** The episode's scenes as `{ id, title, order, brief }`, in play order. */
 async function episodeBriefs(episodeId) {
   const episode = episodeId ? await json(`data/campaign/episodes/${episodeId}.json`) : null;
@@ -40,12 +32,14 @@ async function episodeBriefs(episodeId) {
 /** Everything the board draws, for the GM. */
 export async function objectivesBoardData() {
   const states = objectiveStates();
-  const briefs = await episodeBriefs(setting("runnerEpisode"));
+  const { currentBriefRef, currentEpisodeRef } = await import("./book.mjs");
+  const briefRef = await currentBriefRef();
+  const briefs = await episodeBriefs(await currentEpisodeRef());
   const chips = chipIndex(briefs);
   const ids = [...new Set([...chips.map((c) => c.objectiveRef), ...states.filter((s) => s.source === "story").map((s) => s.id)])];
   const authored = Object.fromEntries((await Promise.all(ids.map(async (id) => [id, await loadAuthored(id)]))).filter(([, doc]) => doc));
-  const model = boardModel({ states, authored, chips, currentSceneRef: setting("runnerBrief") || null, moment: currentMoment() });
-  const scene = briefs.find((b) => b.id === setting("runnerBrief"));
+  const model = boardModel({ states, authored, chips, currentSceneRef: briefRef, moment: currentMoment() });
+  const scene = briefs.find((b) => b.id === briefRef);
   return { ...model, scene: scene?.title ?? null, hasEpisode: briefs.length > 0 };
 }
 

@@ -62,16 +62,14 @@ try {
   check("the world has a Campaign Map scene (01. The City)", !!world.hub, JSON.stringify(world.hub));
   if (!world.hub || !world.other) throw new Error("needs a Campaign Map scene and one other scene in the local world");
 
-  // the Runner is on screen when the world loads (it is not remounted by a later scene change in this headless run): so start from whatever scene
-  // the GM is on, and if that IS the map, only then move off it with Foundry's own scene call and let the Runner follow
+  // start from whatever scene the GM is on, and if that IS the map, move off it with Foundry's own scene call first
   if (!world.viewing || world.viewing === world.hub.id) { await gm.evaluate(async (id) => { await game.scenes.get(id).view(); }, world.other.id); await idle(); }
-  await gm.waitForSelector('#bi-scene-runner [data-action="openLocationEditor"]', { timeout: 30000 }).catch(() => {});
-  let key = await gm.$('#bi-scene-runner [data-action="openLocationEditor"]');
-  // the Runner slides in from the left: closed, its header is off screen. Open it the way the GM does (its own toggle).
-  if (key && ((await key.boundingBox())?.x ?? 0) < 0) { await gm.evaluate(() => document.querySelector(".bi-runner-toggle")?.click()); await sleep(1500); key = await gm.$('#bi-scene-runner [data-action="openLocationEditor"]'); }
-  check("the Scene Runner header has the Locations key", !!key);
-  if (!key) console.log("runner dom:", await gm.evaluate(() => JSON.stringify({ host: document.querySelector("#bi-scene-runner")?.className, html: document.querySelector("#bi-scene-runner")?.innerHTML.slice(0, 400), scene: canvas.scene?.name })));
-  if (!key) throw new Error("no Locations key in the Runner header (is the Runner open and showing a scene?)");
+  // the GM Book's header carries the key (the Scene Runner's did, until it was retired, bd bi-jrj): open the Book the way the GM does
+  await gm.evaluate(async () => { await game.modules.get("blank-inheritance").api.openBook(); });
+  await gm.waitForSelector('#bi-book [data-action="locations"]', { timeout: 30000 }).catch(() => {});
+  const key = await gm.$('#bi-book [data-action="locations"]');
+  check("the GM Book header has the Map key", !!key);
+  if (!key) throw new Error("no Map key in the GM Book header (is the Book open on a page?)");
   const box = await key.boundingBox();
   check("it is small and on screen", !!box && box.x >= 0 && box.width < 200 && box.height < 60, JSON.stringify(box));
 
@@ -93,7 +91,7 @@ try {
   // on the map already: the key does not cut again, and re-claims the canvas if the layer was left
   await gm.evaluate(() => canvas.tokens.activate());
   await sleep(500);
-  await (await gm.$('#bi-scene-runner [data-action="openLocationEditor"]')).click();
+  await (await gm.$('#bi-book [data-action="locations"]')).click();
   await sleep(1500);
   const again = await gm.evaluate(() => ({ scene: canvas.scene?.name, layerActive: canvas.locationDraw?.active === true }));
   check("pressed again on the map: still the map, and the canvas is back in the editor", again.scene === world.hub.name && again.layerActive);

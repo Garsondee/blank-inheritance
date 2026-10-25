@@ -20,7 +20,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const moduleRoot = path.resolve(here, "..", "module", "blank-inheritance", "scripts");
 const demoRunner = readFileSync(path.join(moduleRoot, "foundry", "demo-runner.mjs"), "utf8");
 const entry = readFileSync(path.join(moduleRoot, "blank-inheritance.mjs"), "utf8");
-const sceneRunnerAdapter = readFileSync(path.join(moduleRoot, "foundry", "scene-runner.mjs"), "utf8");
 const stageLayout = readFileSync(path.join(moduleRoot, "core", "stage-layout.mjs"), "utf8");
 
 test("demo-runner builds on core/demo.mjs's own walk, not a second one", () => {
@@ -47,8 +46,8 @@ test("road-in-travel scatters the demo party, then crosses from The Road In to t
   // own destination (Kit Issue, several beats later), matching Ingram's own
   // literal ask: "watch the move from 'The Road In' to the next scene."
   assert.match(demoRunner, /scatterDemoParty\(\)/, "the road-in-travel demo no longer scatters the demo party");
-  assert.match(demoRunner, /openSceneRunner\(EPISODE_ID, "episode-c1e1--the-road-in"\)/);
-  assert.match(demoRunner, /data-brief-id="episode-c1e1--intake-medicals"/);
+  assert.match(demoRunner, /openOnBook\("c1e1-the-road-in"\)/);
+  assert.match(demoRunner, /openOnBook\("c1e1-intake-medicals"\);\s*await goLiveOnBook\(\);/);
   assert.match(demoRunner, /sceneFoundryId\("e1-intake-medicals"\)/);
 });
 
@@ -75,30 +74,22 @@ test("every step proving the map-travel ritual targets a REAL Episode One backdr
   // targeting nothing.
   assert.match(demoRunner, /sceneFoundryId\("e1-kit-issue"\)/);
   assert.match(demoRunner, /sceneFoundryId\("e1-canteen"\)/);
-  assert.match(demoRunner, /data-brief-id="episode-c1e1--kit-issue"/);
-  assert.match(demoRunner, /data-brief-id="episode-c1e1--canteen"/);
+  assert.match(demoRunner, /openOnBook\("c1e1-kit-issue"\);\s*await goLiveOnBook\(\);/);
+  assert.match(demoRunner, /openOnBook\("c1e1-canteen"\);\s*await goLiveOnBook\(\);/);
 });
 
-test("the two staging steps target real cast members authored with a non-quiet arrival tier", () => {
-  // Nobu (Kit Issue, "announced") and Taka (Canteen, "splash") are real
-  // authored content, not invented for the demo -- see
-  // data/scene-briefs/episode-c1e1--kit-issue.json and --canteen.json.
-  assert.match(demoRunner, /data-portrait-id="summon-nobu"/);
+test("the two staging steps target real cast members authored with a non-quiet first entrance", () => {
+  // Nobu ("announced") and Taka ("splash") are real authored content, not invented for the demo: their cards in
+  // canon/book/cast.md say so, and the demo makes the Book forget it has met them so their first entrance is the one
+  // it checks.
+  const castMd = readFileSync(path.join(moduleRoot, "..", "..", "..", "canon", "book", "cast.md"), "utf8");
+  assert.match(castMd, /npc: nobu\narrival: announced/);
+  assert.match(castMd, /npc: taka\narrival: splash/);
+  assert.match(demoRunner, /data-action="stage"\]\[data-person-id="nobu"\]/);
   assert.match(demoRunner, /stagedSting\("summon-nobu"\)\s*===\s*"announced"/);
-  assert.match(demoRunner, /data-portrait-id="summon-taka"/);
+  assert.match(demoRunner, /data-action="stage"\]\[data-person-id="taka"\]/);
   assert.match(demoRunner, /stagedSting\("summon-taka"\)\s*===\s*"splash"/);
-});
-
-test("every clickOnRunner/clickOnDeck selector actually targets a data-action this codebase still wires up elsewhere", () => {
-  // cueScene replaced pickScene 2026-09-19 (picking a scene and cutting the
-  // table there used to be two separate, undiscoverable clicks — see
-  // tier3-scene-runner-cue-contract.test.mjs for the merge itself). The demo
-  // no longer clicks cutTo directly either, now that cueScene does that work.
-  for (const action of ["cueScene", "stagePerson"]) {
-    assert.match(sceneRunnerAdapter, new RegExp(`${action}:\\s*SceneRunner\\.#on`), `scene-runner.mjs no longer wires the "${action}" action the demo depends on`);
-  }
-  assert.doesNotMatch(demoRunner, /data-action="pickScene"|data-action="cutTo"/, "the demo still clicks a two-step action pickScene/cutTo replaced");
-  assert.match(demoRunner, /clickOnDeck\('\[data-action="openSoundDesk"\]'\)/);
+  assert.match(demoRunner, /delete met\.nobu;\s*delete met\.taka;/);
 });
 
 test("the demo reads the same sting field name the stage's own publish boundary carries (regression: a silent rename would make every wait time out instead of fail loudly)", () => {
@@ -130,4 +121,16 @@ test("blank-inheritance.mjs mounts the demo runner, creates its macro, and expos
   assert.match(entry, /mountDemoRunner\(\);/);
   assert.match(entry, /await createDemoMacroIfMissing\(\);/);
   assert.match(entry, /^\s*toggleDemoRunner,?\s*$/m, "toggleDemoRunner no longer sits on mod.api");
+});
+
+test("every clickOnBook/clickOnDeck selector actually targets a data-action this codebase still wires up elsewhere", () => {
+  // The demo walks the GM Book now (bd bi-jrj): it opens a page, presses Go live, and brings people on.
+  const bookSrc = readFileSync(path.join(moduleRoot, "foundry", "book.mjs"), "utf8");
+  const bookHbs = readFileSync(path.join(moduleRoot, "..", "templates", "book", "book.hbs"), "utf8");
+  for (const action of ["goLive", "stage"]) {
+    assert.match(bookSrc, new RegExp(`\\b${action}:\\s*GMBook\\.#on`), `book.mjs no longer wires the "${action}" action the demo depends on`);
+    assert.match(bookHbs, new RegExp(`data-action="${action}"`), `book.hbs no longer draws a "${action}" button`);
+  }
+  assert.doesNotMatch(demoRunner, /SceneRunner|clickOnRunner/, "the demo still drives the retired Scene Runner");
+  assert.match(demoRunner, /clickOnDeck\('\[data-action="openSoundDesk"\]'\)/);
 });

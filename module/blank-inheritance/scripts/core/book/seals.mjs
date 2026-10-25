@@ -9,7 +9,7 @@
  */
 
 export const SEAL_PREFIX = "book-seal-";
-const ID = /^book-seal-(c\d+e\d+-[a-z0-9-]+)-(\d{8}T\d{9})-([A-Za-z0-9]{4,12})$/;
+const ID = /^book-seal-((?:c\d+e\d+-[a-z0-9-]+|(?:rest|discovery)--[a-z0-9-]+))-(\d{8}T\d{9})-([A-Za-z0-9]{4,12})$/;
 const stamp = (iso) => iso.replace(/[-:.Z]/g, "").slice(0, 18);
 
 export function makeSealRecord({ sceneId, episode, file, sourceHash, at, rand, by = null }) {
@@ -31,7 +31,7 @@ export function validateSealRecord(record) {
   if (!ID.test(record.id ?? "")) out.push("its id is not a Book seal id");
   for (const key of ["sceneId", "episode", "file", "at"]) if (typeof record[key] !== "string") out.push(`it has no ${key}`);
   if (!/^[0-9a-f]{16}$/.test(record.sourceHash ?? "")) out.push("it does not say which text was sealed");
-  if (typeof record.file === "string" && !/^canon\/book\/c\d+e\d+\/\d{2}-[a-z0-9-]+\.md$/.test(record.file)) out.push("its file is not a Book page");
+  if (typeof record.file === "string" && !/^canon\/book\/(?:c\d+e\d+|haunts)\/\d{2}-[a-z0-9-]+\.md$/.test(record.file)) out.push("its file is not a Book page");
   if (record.sceneId && record.id && !record.id.startsWith(`${SEAL_PREFIX}${record.sceneId}-`)) out.push("its id names another scene");
   return out;
 }

@@ -718,7 +718,7 @@ test("the bridge does its part with nobody pressing anything: skin before the fi
   assert.match(bridge, /Hooks\.once\("stagecraft\.init"/, "the skin is handed over at init");
   assert.match(bridge, /moduleConfiguration/, "the module is switched on in the world");
   assert.match(bridge, /blankInheritance\.triggerFired/);
-  assert.match(read("foundry/scene-runner.mjs"), /Hooks\.callAll\("blankInheritance\.triggerFired"/, "the Runner announces a fired trigger");
+  assert.match(read("foundry/book.mjs"), /Hooks\.callAll\("blankInheritance\.triggerFired"/, "the GM Book announces a stage cue");
   assert.match(read("blank-inheritance.mjs"), /startStagecraftBridge\(\)/, "and it starts at ready");
 });
 

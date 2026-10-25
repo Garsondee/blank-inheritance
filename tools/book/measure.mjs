@@ -20,6 +20,13 @@ import { joinFoundry, launchChrome, sleep } from "../playtest/browser/chrome.mjs
 import { REPO } from "../playtest/paths.mjs";
 import { readBook } from "./build.mjs";
 
+// The Runner half of this measure has nothing to measure since the Scene Runner was retired (bd bi-jrj); its result is
+// kept in reviews/gm-book-shots/measure.json, which the review's report cites.
+if (!process.env.BI_RUN_RETIRED_RUNNER_TOOL) {
+  console.error("measure.mjs compared the retired Scene Runner with the GM Book; its result is kept in reviews/gm-book-shots/measure.json.");
+  process.exit(2);
+}
+
 const out = path.resolve(REPO, process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "reviews/gm-book-shots/measure.json");
 const EP1 = "episode-c1e1-mothers-maiden-name";
 const BRIEFS = ["from-up-here", "the-road-in", "intake-medicals", "assembly", "school-first-period", "kit-issue", "school-second-period", "the-errand", "the-tram-back", "canteen", "the-walk-down", "flood-tunnel"].map((s) => `episode-c1e1--${s}`);

@@ -196,6 +196,20 @@ function allFactions() {
   return stored && typeof stored === "object" ? stored : {};
 }
 
+/**
+ * Everything the haunt engine keeps for one haunt, as stored: its deck, its place's attitudes and upgrades, every
+ * faction's standing, and its rumour mill. The GM Book reads these and decides what to show (core/book/haunt.mjs).
+ */
+export function hauntStores(brief) {
+  const decks = allDecks();
+  return {
+    deckState: normalizeDeckState(decks[deckIdFor(brief)]),
+    placeState: allPlaces()[hauntKey(brief)] ?? null,
+    factionState: allFactions(),
+    rumourState: decks[rumourKey(brief)] && typeof decks[rumourKey(brief)] === "object" ? decks[rumourKey(brief)] : {}
+  };
+}
+
 /** The regulars block the Runner shows for a haunt, or null for any other scene. */
 export function regularsContext(brief) {
   if (!brief?.haunt) return null;

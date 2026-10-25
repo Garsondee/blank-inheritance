@@ -121,7 +121,7 @@
         <dl class="bi-admin__facts">
             <dt>{{localize "BLANKINHERITANCE.Admin.State.Clock"}}</dt><dd>{{state.moment.day}} · {{state.moment.quarter}}</dd>
             <dt>{{localize "BLANKINHERITANCE.Admin.State.Scene"}}</dt><dd>{{state.activeScene}}</dd>
-            <dt>{{localize "BLANKINHERITANCE.Admin.State.Runner"}}</dt><dd>{{state.runner.brief}}</dd>
+            <dt>{{localize "BLANKINHERITANCE.Admin.State.Book"}}</dt><dd>{{#if state.book.live}}{{state.book.live}}{{else}}{{state.book.reading}}{{/if}}</dd>
             <dt>{{localize "BLANKINHERITANCE.Admin.State.Departure"}}</dt><dd>{{#if state.city.departure}}{{state.city.departure.kind}} · {{state.city.departure.status}} · {{state.city.departure.picks}}{{else}}—{{/if}}</dd>
             <dt>{{localize "BLANKINHERITANCE.Admin.State.Pawns"}}</dt><dd>{{state.city.pawns}}</dd>
             <dt>{{localize "BLANKINHERITANCE.Admin.State.Bookings"}}</dt><dd>{{state.commitments}}</dd>

@@ -984,3 +984,171 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
   text-transform: uppercase;
   color: var(--book-green);
 }
+
+/* ---------------------------------------------------------------- a haunt (design/gm-book.md §9)
+
+   A night at a place the group keeps coming back to. The deck's events are cards like the levers, banded by kind; a
+   danger or a plot event on the table raises one banner at the top of the Open and the Night. The regulars are
+   people cards with a standing that the place keeps, and their doors show which are open now. */
+
+#bi-book .bi-haunt__place {
+  padding: 14px 18px;
+  border-radius: var(--book-radius);
+  background: var(--book-card);
+  border: 1px solid var(--book-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#bi-book .bi-haunt__place p { margin: 0; }
+#bi-book .bi-haunt__discovery { color: #5a3f00; }
+#bi-book .bi-haunt__alert {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#bi-book .bi-haunt__alert[data-alert="danger"] { background: var(--book-red); color: #fff; }
+#bi-book .bi-haunt__alert[data-alert="plot"] { background: var(--book-blue-bg); color: var(--book-blue); border: 1px solid #b9cde0; }
+
+#bi-book .bi-haunt__deckhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+#bi-book .bi-haunt__deckhead .bi-book__heading { margin: 0; }
+#bi-book .bi-haunt__count { margin: 2px 0 0; color: var(--book-ink-2); font-size: 16px; }
+#bi-book .bi-haunt__events { display: flex; flex-direction: column; gap: var(--book-gap); }
+#bi-book .bi-haunt__empty { margin: 0; padding: 18px; border: 1px dashed var(--book-rule-2); border-radius: var(--book-radius); color: var(--book-ink-3); text-align: center; }
+
+#bi-book .bi-event {
+  --kind: var(--book-ink-2);
+  --kind-bg: var(--book-paper-2);
+  border-radius: var(--book-radius);
+  background: var(--book-card);
+  border: 1px solid var(--book-rule);
+  border-top: 6px solid var(--kind);
+  padding: 12px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#bi-book .bi-event[data-kind="roll"] { --kind: var(--book-blue); --kind-bg: var(--book-blue-bg); }
+#bi-book .bi-event[data-kind="buff"] { --kind: var(--book-green); --kind-bg: var(--book-green-bg); }
+#bi-book .bi-event[data-kind="roleplay"] { --kind: var(--book-brass); --kind-bg: var(--book-brass-bg); }
+#bi-book .bi-event[data-kind="dilemma"] { --kind: var(--book-amber); --kind-bg: var(--book-amber-bg); }
+#bi-book .bi-event[data-kind="informant"] { --kind: var(--book-bone); --kind-bg: var(--book-bone-bg); }
+#bi-book .bi-event[data-kind="plot"] { --kind: var(--book-blue); --kind-bg: var(--book-blue-bg); }
+#bi-book .bi-event[data-kind="danger"] { --kind: var(--book-red); --kind-bg: var(--book-red-bg); }
+#bi-book .bi-event.is-alert { box-shadow: 0 0 0 2px var(--kind-bg), 0 6px 24px rgba(60, 45, 20, 0.16); }
+#bi-book .bi-event__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+#bi-book .bi-event__head .bi-lever__kind { grid-area: auto; }
+#bi-book .bi-event__title { flex: 1 1 100%; order: 3; margin: 0; font: 600 20px/1.3 var(--book-font); }
+#bi-book .bi-event__text { margin: 0; }
+#bi-book .bi-event__moves { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#bi-book .bi-event__fight { margin: 0; display: grid; gap: 6px; padding: 10px 14px; border-radius: 8px; background: var(--book-red-bg); }
+#bi-book .bi-event__fight div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; }
+#bi-book .bi-event__fight dt { font: 600 14px/1.6 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; color: #842718; }
+#bi-book .bi-event__fight dd { margin: 0; }
+#bi-book .bi-event__foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 10px; border-top: 1px solid var(--book-rule); }
+
+#bi-book .bi-haunt__rumours { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; }
+#bi-book .bi-haunt__sets { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#bi-book .bi-haunt__deal { padding: 12px 16px; border-radius: var(--book-radius); background: var(--book-card); border: 1px solid var(--book-rule); }
+#bi-book .bi-haunt__deal ol { margin: 8px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+#bi-book .bi-haunt__deal li[data-true="false"] { color: var(--book-ink-2); }
+#bi-book .bi-haunt__hint { display: block; color: var(--book-ink-3); font-size: 15px; }
+
+#bi-book .bi-regular__standing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0 8px; }
+#bi-book .bi-regular__standing .bi-standing { font-size: 15px; padding: 2px 12px; }
+#bi-book .bi-regular__faction { flex-basis: 100%; color: var(--book-ink-2); font-size: 15px; }
+#bi-book .bi-regular__line { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid var(--book-brass); background: var(--book-brass-bg); border-radius: 0 8px 8px 0; }
+#bi-book .bi-regular__doors { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#bi-book .bi-regular__doors li { padding: 6px 10px; border-radius: 8px; border: 1px dashed var(--book-rule-2); color: var(--book-ink-3); font-size: 16px; line-height: 1.5; }
+#bi-book .bi-regular__doors li.is-active[data-kind="opens"] { border: 1px solid #a8d3b5; background: var(--book-green-bg); color: #1d5a36; }
+#bi-book .bi-regular__doors li.is-active[data-kind="closes"] { border: 1px solid #e3afa5; background: var(--book-red-bg); color: #842718; }
+#bi-book .bi-regular__door-at { font: 600 13px/1.4 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; margin-right: 6px; }
+#bi-book .bi-regular__more summary { cursor: pointer; font-weight: 600; color: var(--book-ink-2); padding: 6px 0; }
+#bi-book .bi-regular--walkon { border-style: dashed; }
+
+#bi-book .bi-haunt__changes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#bi-book .bi-haunt__change { padding: 10px 14px; border-radius: var(--book-radius); border: 1px solid var(--book-rule); background: var(--book-card); }
+#bi-book .bi-haunt__change.is-on[data-kind="upgrade"] { border-color: #a8d3b5; background: var(--book-green-bg); }
+#bi-book .bi-haunt__change.is-on[data-kind="setback"] { border-color: #e3afa5; background: var(--book-red-bg); }
+#bi-book .bi-haunt__change button { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; padding: 0; border: none; background: none; font: inherit; text-align: left; cursor: pointer; }
+#bi-book .bi-haunt__change p { margin: 6px 0 0; }
+
+#bi-book .bi-haunt__rest {
+  padding: 14px 18px;
+  border-radius: var(--book-radius);
+  background: var(--book-card);
+  border: 1px solid var(--book-rule);
+  border-top: 6px solid var(--book-green);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+#bi-book .bi-haunt__rest .bi-book__heading { margin: 0; }
+#bi-book .bi-haunt__rest p { margin: 0; }
+#bi-book .bi-haunt__who { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#bi-book .bi-haunt__who li { display: flex; gap: 10px; padding: 4px 12px; border-radius: 999px; background: var(--book-paper-2); }
+#bi-book .bi-haunt__who li span:last-child { font-family: var(--book-mono); }
+#bi-book .bi-haunt__notes p { margin: 0 0 10px; }
+#bi-book .bi-haunt__ends dt::before { content: none; }
+
+/* ---------------------------------------------------------------- objective chips (design/objectives.md) */
+
+#bi-book .bi-objectives { display: flex; flex-direction: column; gap: 8px; }
+#bi-book section.bi-objectives { padding: 12px 16px; border-radius: var(--book-radius); background: var(--book-card); border: 1px solid var(--book-rule); border-left: 6px solid var(--book-blue); }
+#bi-book .bi-objectives ul, #bi-book ul.bi-objectives { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#bi-book .bi-objchip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+#bi-book .bi-objchip__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--book-blue);
+  background: var(--book-blue-bg);
+  color: #23486a;
+  font: 600 16px/1.4 var(--book-font);
+  cursor: pointer;
+  width: auto;
+}
+#bi-book .bi-objchip__key:hover:not(:disabled) { background: #cddcec; }
+#bi-book .bi-objchip__key.is-armed { background: repeating-linear-gradient(135deg, var(--book-amber-bg) 0 8px, #f6dca8 8px 16px); border-color: var(--book-amber); color: #7a4a00; }
+#bi-book .bi-objchip__key:disabled { cursor: default; }
+#bi-book .bi-objchip.is-done .bi-objchip__key { background: var(--book-green-bg); border-color: #a8d3b5; color: #1d5a36; }
+#bi-book .bi-objchip.is-waiting .bi-objchip__key { opacity: 0.55; }
+#bi-book .bi-objchip__act { font: 600 13px/1.4 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; }
+#bi-book .bi-objchip__when { color: var(--book-ink-2); font-size: 16px; }
+#bi-book .bi-lever__checkmini.is-done { color: var(--book-green); }
+
+/* ---------------------------------------------------------------- a fight's clock (the compactor) */
+
+#bi-book .bi-clock { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: var(--book-radius); background: var(--book-red-bg); border: 1px solid #e3afa5; }
+#bi-book .bi-clock__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+#bi-book .bi-clock__value { font: 600 18px/1.2 var(--book-mono); color: #842718; }
+#bi-book .bi-clock__steps { display: inline-flex; gap: 4px; }
+#bi-book .bi-clock__step { width: 22px; height: 12px; border-radius: 3px; border: 1.5px solid #842718; background: transparent; }
+#bi-book .bi-clock__step.is-on { background: #842718; }
+#bi-book .bi-clock .bi-book__mini.is-on { background: #842718; color: #fff; border-color: #842718; }
+#bi-book .bi-clock p { margin: 0; }
+#bi-book .bi-clock__next { color: var(--book-ink-2); }
+
+/* ---------------------------------------------------------------- stage cues (Stagecraft) */
+
+#bi-book .bi-stagecues { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: var(--book-radius); background: var(--book-bone-bg); border: 1px solid var(--book-rule); }
+#bi-book .bi-stagecues .bi-book__label { flex-basis: 100%; }
+#bi-book .bi-stagecues .bi-book__button { white-space: normal; text-align: left; }
+#bi-book .bi-objectives--card { margin: 0; }
+#bi-book .bi-clock__now { color: #842718; font-weight: 600; }
+#bi-book .bi-regular[data-attitude="hostile"] { border-color: #e3afa5; }
+#bi-book .bi-regular[data-attitude="helpful"] { border-color: #a8d3b5; }

@@ -29,7 +29,7 @@ import { partyOverviewData } from "./party.mjs";
 import { currentEntries, localClock } from "./session-log.mjs";
 import { formatLogEntriesForDisplay, filterLogEntries, logFilterOptions } from "../core/phone.mjs";
 import { openDirectorPanel } from "./director-panel.mjs";
-import { openSceneRunner } from "./scene-runner.mjs";
+import { openBook } from "./book.mjs";
 import { openEquipmentPanel } from "./equipment-panel.mjs";
 import { openSceneCloseDialogue } from "./scene-close.mjs";
 import { openInductionTerminal } from "./induction-terminal.mjs";
@@ -90,7 +90,7 @@ async function buildPartyTab() {
 /** GM-only launcher tiles onto the panels that already exist as their own real windows — the console becomes a hub onto them rather than a second copy of them. */
 const HUB_TILES = [
   { id: "director-panel", labelKey: "BLANKINHERITANCE.Console.Window.Hub.DirectorPanel", faIcon: "fa-solid fa-clapperboard", open: () => openDirectorPanel() },
-  { id: "scene-runner", labelKey: "BLANKINHERITANCE.Console.Window.Hub.SceneRunner", faIcon: "fa-solid fa-film", open: () => openSceneRunner() },
+  { id: "gm-book", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Book", faIcon: "fa-solid fa-book-open", open: () => openBook() },
   { id: "equipment", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Equipment", faIcon: "fa-solid fa-toolbox", open: () => openEquipmentPanel() },
   { id: "scene-close", labelKey: "BLANKINHERITANCE.Console.Window.Hub.SceneClose", faIcon: "fa-solid fa-clapperboard", open: () => openSceneCloseDialogue() },
   { id: "induction", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Induction", faIcon: "fa-solid fa-id-card", open: () => openInductionTerminal() },

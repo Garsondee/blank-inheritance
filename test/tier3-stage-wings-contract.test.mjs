@@ -16,7 +16,6 @@ const read = (...p) => readFileSync(path.join(ROOT, "module", "blank-inheritance
 const bridge = read("scripts", "foundry", "stagecraft-bridge.mjs");
 const stage = read("scripts", "foundry", "stage.mjs");
 const cast = read("scripts", "foundry", "stage-cast.mjs");
-const runner = read("scripts", "foundry", "scene-runner.mjs");
 const en = JSON.parse(read("lang", "en.json"));
 const fn = (src, re) => src.match(re)?.[0] ?? "";
 
@@ -38,17 +37,6 @@ test("the wings are the GM's alone, for the adventure's own scenes, from the bri
   assert.match(cast, /overlayScene\(\{ brief \}\)\.brief \?\? brief/, "the brief is read as the table will meet it, her edits included");
 });
 
-test("bringing someone on uses the one shared descriptor, their own arrival unless a way was picked, and the drop point", () => {
-  const bring = fn(bridge, /export async function bringOn\([\s\S]*?\n\}/);
-  assert.match(bring, /const sting = wayOf\(way\);/);
-  assert.match(bring, /summonToStage\(target, summonDescriptorFor\(member, sting \?\? member\.arrival\), \{ at \}\)/);
-  assert.match(bring, /portraitIdFor\(m\) === id/, "found by the id the stage knows them by");
-  // the descriptor is built in one place for the Runner's Stage key, its entrance chips and the wings
-  assert.match(cast, /export function summonDescriptorFor\(member, sting\)/);
-  assert.match(runner, /import \{[^}]*summonDescriptorFor[^}]*\} from "\.\/stage-cast\.mjs"/);
-  assert.doesNotMatch(runner, /^function summonDescriptorFor\(/m, "the Runner keeps no copy of its own");
-});
-
 test("a drop point is kept on the authored member, never published, and stands the new card there", () => {
   const summon = fn(stage, /export async function summonToStage\([\s\S]*?\n\}/);
   assert.match(summon, /\{ side = null, at = null \} = \{\}/);
@@ -57,17 +45,6 @@ test("a drop point is kept on the authored member, never published, and stands t
   assert.doesNotMatch(fn(layout, /const PUBLISHABLE = Object\.freeze\(\[[\s\S]*?\]\);/), /stageAt/, "the drop point is never published");
   const core = readFileSync(path.join(ROOT, "module", "blank-inheritance", "scripts", "core", "stagecraft-bridge.mjs"), "utf8");
   assert.match(core, /const at = placeFor\(\{ member, key, def, cards: out, at: real\.get\(member\.portraitId\)\?\.stageAt \?\? null \}\);/);
-});
-
-test("the card menu sends someone off or tells their name through the same calls as the Runner, answered at once from memory", () => {
-  const actions = fn(bridge, /function cardActions\(scene, cardId, card\) \{[\s\S]*?\n\}/);
-  assert.match(actions, /castMemory\.get\(scene\.id\)/, "the menu cannot wait: the wings remember the authored cast and the names told");
-  assert.match(actions, /removeFromStage\(game\.scenes\.get\(scene\.id\) \?\? scene, cardId\)/);
-  assert.match(actions, /tellNameOf\(scene, cardId\)/);
-  assert.match(fn(bridge, /async function tellNameOf\([\s\S]*?\n\}/), /tellName\(\{ nameKey: real\.nameKey, called: real\.called, name: real\.label \}\)/);
-  assert.match(fn(runner, /static async #onRevealName\([\s\S]*?\n {2}\}/), /tellName\(\{ nameKey: rawStageId\(member\), called: member\.called, name: displayName\(member\) \}/, "the Runner's Name key tells it the same way");
-  for (const k of ["SendOff", "TellName"]) assert.equal(typeof en.BLANKINHERITANCE.Wings.Menu[k], "string");
-  for (const k of ["quiet", "announced", "splash"]) assert.equal(typeof en.BLANKINHERITANCE.Wings.Way[k], "string");
 });
 
 test("present people are put on before the party, the first time a scene is opened, by the acting GM alone", () => {
@@ -79,4 +56,16 @@ test("present people are put on before the party, the first time a scene is open
   const ready = fn(bridge, /Hooks\.on\("canvasReady", async \(c\) => \{[\s\S]*?\n {2}\}\);/);
   assert.ok(ready.indexOf("placePresent(") > 0 && ready.indexOf("placePresent(") < ready.indexOf("ensureParty("), "the stage is read as unset before the party is put on it");
   assert.match(bridge, /if \(changes\?\.active === true\) placePresent\(scene\)/, "and as the scene is cut to");
+});
+
+test("bringing someone on uses the one shared descriptor, their own arrival unless a way was picked, and the drop point", () => {
+  const bring = fn(bridge, /export async function bringOn\([\s\S]*?\n\}/);
+  assert.match(bring, /const sting = wayOf\(way\);/);
+  assert.match(bring, /summonToStage\(target, summonDescriptorFor\(member, sting \?\? member\.arrival\), \{ at \}\)/);
+  assert.match(bring, /portraitIdFor\(m\) === id/, "found by the id the stage knows them by");
+  // the descriptor is built in one place, for the GM Book's Bring on and the wings
+  assert.match(cast, /export function summonDescriptorFor\(member, sting\)/);
+  const book = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "module", "blank-inheritance", "scripts", "foundry", "book.mjs"), "utf8");
+  assert.match(book, /import \{[^}]*summonDescriptorFor[^}]*\} from "\.\/stage-cast\.mjs"/);
+  assert.doesNotMatch(book, /^function summonDescriptorFor\(/m, "the Book keeps no copy of its own");
 });

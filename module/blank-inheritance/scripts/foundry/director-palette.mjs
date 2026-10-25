@@ -38,7 +38,7 @@ import { askForWay } from "./check-console.mjs";
 import { removeFromStage, summonToStage } from "./stage.mjs";
 import { openSceneCloseDialogue } from "./scene-close.mjs";
 import { toggleSoundDesk } from "./sound-desk.mjs";
-import { toggleSceneRunner } from "./scene-runner.mjs";
+import { bookState, openBook, toggleBook } from "./book.mjs";
 import { togglePhone } from "./phone.mjs";
 import { toggleNotebook } from "./notebook.mjs";
 import { toggleJournal } from "./journal.mjs";
@@ -492,7 +492,7 @@ function quickCommands(query) {
  * one keystroke so that reaching for them costs nothing.
  */
 function offScriptCommands() {
-  const briefId = (() => { try { return game.settings.get(MODULE_ID, "runnerBrief") || null; } catch { return null; } })();
+  const liveScene = (() => { try { return bookState().live || null; } catch { return null; } })();
 
   return [
     {
@@ -539,14 +539,14 @@ function offScriptCommands() {
       group: "off-script",
       order: 3,
       title: "They refused the beat — mark it and move on",
-      hint: briefId ? "marks a beat not-taken in the open scene" : "no scene open in the Runner",
+      hint: liveScene ? "logs it against the scene the table is on" : "no scene is live in the Book",
       icon: "fa-solid fa-ban",
       keywords: ["refuse", "refused", "skip", "declined", "walked", "not taken", "chaos"],
-      hidden: !briefId,
+      hidden: !liveScene,
       run: async () => {
         const text = await promptForText("What did they refuse, and what did it cost?", "A refusal is a real outcome, not an error — say what follows from it");
         if (text) await recordLogEntry({ text: `decision refused: ${text}`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null });
-        toggleSceneRunner();
+        await openBook();
       }
     },
     {
@@ -575,9 +575,9 @@ function offScriptCommands() {
 /** Panels, and the handful of Foundry-native things a GM reaches for constantly. */
 function panelCommands() {
   return [
-    // Summoning left the Scene Runner for the stage's own wings on 2026-10-04
-    // (D060); typing "summon" finds the cast commands above, one per Actor.
-    { id: "panel.runner", group: "panel", order: 0, title: "Scene Runner", icon: "fa-solid fa-list-check", keywords: ["brief", "beats", "script", "cast", "stage"], run: () => toggleSceneRunner() },
+    // The GM Book replaced the Scene Runner (D097, bd bi-jrj); "runner" stays a keyword so the old habit still finds it.
+    // Summoning is the stage's own wings (D060); typing "summon" finds the cast commands above, one per Actor.
+    { id: "panel.book", group: "panel", order: 0, title: "GM Book", hint: "the script: Open, Play, Land, and the night's rests", icon: "fa-solid fa-book-open", keywords: ["book", "runner", "scene runner", "brief", "script", "scene", "haunt", "rest"], run: () => toggleBook() },
     // "Phone" was renamed Comms and rebuilt as the hand-held field set,
     // 2026-09-23 — the old name stays a keyword so it is still found by it.
     { id: "panel.comms", group: "panel", order: 1, title: "Comms", hint: "session log, radio, and the handset's apps", icon: "fa-solid fa-walkie-talkie", keywords: ["phone", "radio", "handset", "apps", "snake", "pet", "fortune"], run: () => togglePhone() },

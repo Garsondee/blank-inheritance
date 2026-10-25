@@ -28,7 +28,6 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
-const runnerSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-runner.mjs"), "utf8");
 const closeSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-close.mjs"), "utf8");
 const closeHbs = readFileSync(path.join(moduleRoot, "templates", "console", "scene-close.hbs"), "utf8");
 const css = readFileSync(path.join(moduleRoot, "styles", "bi-components.css"), "utf8");
@@ -131,19 +130,6 @@ test("a flagged closure records the scene's own prompts as a real review agenda 
   assert.match(confirmFn[0], /summarizeClosure\(\{ verdict, ending, carriesForward, notes, reactionPrompts \}\)/, "confirmSceneClosure no longer forwards everything the verdict needs into core");
   assert.match(confirmFn[0], /review:\s*result\.review/, "the review agenda is never attached to the session-log entry, so a flagged scene reaches the review with no questions");
   assert.match(confirmFn[0], /delta\.reviewFlags/, "the review counter never moves -- Law 15 wants a closure to change something real");
-});
-
-test("both scene-runner.mjs call sites that open the close dialogue pass the leaving/current brief's own reactionPrompts, which are now the review agenda", () => {
-  const cueSceneFn = runnerSrc.match(/static async #onCueScene\(event, target\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(cueSceneFn, "#onCueScene is missing from scene-runner.mjs");
-  assert.match(cueSceneFn[0], /reactionPrompts:\s*brief\?\.reactionPrompts/, "closing the LEAVING scene no longer passes its own reactionPrompts");
-
-  const closeSceneFn = runnerSrc.match(/static #onCloseScene\(\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(closeSceneFn, "#onCloseScene is missing from scene-runner.mjs");
-  assert.match(closeSceneFn[0], /reactionPrompts:\s*this\._scene\?\.brief\?\.reactionPrompts/, "the explicit Close Scene button no longer passes the current brief's reactionPrompts");
-
-  assert.match(closeSrc, /setContext\(\{ briefRef = null, title = null, mode = null, reactionPrompts = \[\](?:, writeDown = \[\])? \}/, "setContext no longer accepts reactionPrompts");
-  assert.match(closeSrc, /export function openSceneCloseDialogue\(\{ briefRef = null, title = null, mode = null, reactionPrompts = \[\](?:, writeDown = \[\])? \}/, "openSceneCloseDialogue no longer accepts/forwards reactionPrompts");
 });
 
 test("the 0-10 rating grid is GONE, not hidden behind a flag -- it is what made the dialogue unusable", () => {

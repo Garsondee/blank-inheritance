@@ -40,7 +40,7 @@ import { clearObjectives, restoreObjectives, snapshotObjectives } from "./object
 import { stopAllAudio } from "./audio-director.mjs";
 import { landingSceneId } from "./landing-scene.mjs";
 import { recordLogEntry } from "./session-log.mjs";
-import { refreshSceneRunner, resetSceneRunnerCache, setRunnerEpisode } from "./scene-runner.mjs";
+import { openBookOnBrief, refreshBook, resetBookCache } from "./book.mjs";
 import { cueScene } from "./director-panel.mjs";
 
 const MODULE_ID = "blank-inheritance";
@@ -172,7 +172,7 @@ const STEPS = {
     await stopAllAudio({ fadeMs: 800 }).catch((err) => console.warn("Blank Inheritance | Admin could not stop the audio:", err));
     const values = resetValues(ctx.start);
     for (const key of RESET_SETTINGS) await game.settings.set(MODULE_ID, key, values[key]);
-    resetSceneRunnerCache();
+    resetBookCache();
   },
 
   async downtime() {
@@ -293,7 +293,7 @@ export async function resetToStart(rawOptions = {}, { onStep = () => {} } = {}) 
       failed.push({ id: step.id, error: err.message });
     }
   }
-  refreshSceneRunner();
+  refreshBook();
   return { ok: failed.length === 0, file, done, failed };
 }
 
@@ -326,8 +326,9 @@ export async function undoLastReset() {
   };
 
   await attempt("settings", async () => {
-    for (const [key, value] of Object.entries(snapshot.settings)) await game.settings.set(MODULE_ID, key, value);
-    resetSceneRunnerCache();
+    // A snapshot taken before the Scene Runner was retired still holds its settings: nothing is there to put them back to.
+    for (const [key, value] of Object.entries(snapshot.settings)) if (game.settings.settings.has(`${MODULE_ID}.${key}`)) await game.settings.set(MODULE_ID, key, value);
+    resetBookCache();
   });
   await attempt("vaults", async () => {
     const downtime = await ensureDowntimeVault();
@@ -386,7 +387,7 @@ export async function undoLastReset() {
     recordLogEntry({ text: `Admin: undid the reset taken at ${snapshot.takenAt}.`, nowIso: new Date().toISOString(), scene: game.scenes.active?.name ?? null })
   );
   await game.settings.set(MODULE_ID, SETTING_SNAPSHOT, { ...lastSnapshot(), undoneAt: new Date().toISOString() });
-  refreshSceneRunner();
+  refreshBook();
   return { ok: failed.length === 0, failed };
 }
 
@@ -454,18 +455,18 @@ export async function setClock(day, quarter) {
 }
 
 /**
- * Put the table in any scene: the Runner opens on it, its backdrop is cued,
- * and the clock is set to the moment the episode dates it to.
+ * Put the table in any scene: the GM Book opens on its page, its backdrop is
+ * cued, and the clock is set to the moment the episode dates it to.
  */
 export async function jumpToScene(episodeId, briefId) {
   if (!isGM() || !episodeId || !briefId) return false;
-  await setRunnerEpisode(episodeId, briefId);
+  await openBookOnBrief(briefId);
   const episode = await loadEpisode(episodeId);
   const entry = (episode?.scenes ?? []).find((s) => s.briefRef === briefId);
   if (entry && Number.isInteger(entry.day) && entry.quarter) await setClock(entry.day, entry.quarter);
   const scene = sceneForBrief(briefId);
   if (scene) await cueScene(scene.id);
-  refreshSceneRunner();
+  refreshBook();
   return Boolean(scene);
 }
 
@@ -525,7 +526,11 @@ export function collectState() {
   return {
     at: new Date().toISOString(),
     moment: get("campaignMoment"),
-    runner: { episode: get("runnerEpisode"), brief: get("runnerBrief"), scenesWithTicks: Object.keys(get("runnerRuns") ?? {}).length },
+    // Where the GM Book is: the page being read, the scene the table is live on, and how many scenes are closed.
+    book: (() => {
+      const b = get("bookState") ?? {};
+      return { episode: b.episode ?? null, reading: b.reading ?? null, live: b.live ?? null, closed: Object.values(b.landings ?? {}).filter((l) => l?.closed).length };
+    })(),
     activeScene: game.scenes.active?.name ?? null,
     city: {
       departure: live ? { kind: live.kind, status: live.status, question: live.question, picks: Object.keys(live.picks ?? {}).length } : null,

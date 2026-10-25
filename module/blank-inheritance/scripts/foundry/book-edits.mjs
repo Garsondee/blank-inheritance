@@ -13,7 +13,7 @@
  * GM-only in practice: the Book is never built on a player's client, and only a GM may upload into storage/.
  */
 
-import { BookParseError, parseScene } from "../core/book/parse.mjs";
+import { BookParseError, parsePage } from "../core/book/parse.mjs";
 import { isSettled, makeEditRecord, overlayEdits, recordFilename, recordIdFromFilename, validateEditRecord } from "../core/book/edits.mjs";
 import { makeSealRecord, overlaySeals, sealFilename, sealIdFromFilename, validateSealRecord } from "../core/book/seals.mjs";
 import { fetchModuleJson, tryListModuleJsonIds, writeStorageJson } from "./io.mjs";
@@ -87,7 +87,7 @@ export function resetBookEditsCache() {
 /** A compiled episode with her edits laid over it; each overlaid scene carries `edit` (who, when, clash). */
 export function overlayEpisode(book) {
   if (!book?.scenes) return book;
-  const parse = (text, scene) => parseScene(text, { file: scene.file ?? "page.md", order: scene.order ?? null });
+  const parse = (text, scene) => parsePage(text, { file: scene.file ?? "page.md", order: scene.order ?? null });
   const { scenes, edits, problems } = overlayEdits(book.scenes, [...known.values()], parse, ledger);
   if (problems.length) for (const p of problems) console.warn(`Blank Inheritance | ${p}`);
   return { ...book, scenes: overlaySeals(scenes, [...seals.values()], ledger), edits, editProblems: problems };
@@ -99,12 +99,13 @@ export function overlayEpisode(book) {
  */
 export function checkPage(text, scene) {
   try {
-    const parsed = parseScene(text, { file: scene.file ?? "page.md", order: scene.order ?? null });
+    const parsed = parsePage(text, { file: scene.file ?? "page.md", order: scene.order ?? null });
     if (parsed.id !== scene.id) return { ok: false, line: null, message: `The id must stay ${scene.id}.` };
     const count = (k, one, many) => {
       const n = parsed[k]?.length ?? 0;
       return `${n} ${n === 1 ? one : many}`;
     };
+    if (parsed.kind === "haunt") return { ok: true, line: null, message: `Reads as a haunt: ${count("regulars", "regular", "regulars")}, ${count("events", "event in the deck", "events in the deck")}${parsed.rumours.length ? `, ${count("rumours", "rumour set", "rumour sets")}` : ""}.` };
     return { ok: true, line: null, message: `Reads as a page: ${count("levers", "card", "cards")}, ${count("people", "person", "people")}, ${count("landings", "ending", "endings")}.` };
   } catch (err) {
     if (err instanceof BookParseError) return { ok: false, line: err.line, message: `Line ${err.line}: ${err.message.replace(/^.*?:\d+: /, "")}` };

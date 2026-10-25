@@ -25,20 +25,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
-const src = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-runner.mjs"), "utf8");
 const consoleSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "check-console.mjs"), "utf8");
-const beatHbs = readFileSync(path.join(moduleRoot, "templates", "runner", "beat.hbs"), "utf8");
 const en = JSON.parse(readFileSync(path.join(moduleRoot, "lang", "en.json"), "utf8"));
-
-test("a check is put to the table with every skill it lists, not just the first", () => {
-  const spec = src.match(/function checkSpecFor\(scene, key\) \{[\s\S]*?\n\}/)?.[0];
-  assert.ok(spec, "checkSpecFor is missing from scene-runner.mjs");
-  // checkSkills(check) is core/roll-intent.mjs's own "every skill this check
-  // offers" (the whole skillOptions list, or every skill for an any-skill check).
-  assert.equal((spec.match(/skills: checkSkills\(check\),/g) ?? []).length, 2, "a beat's check and a person's topic both offer checkSkills(check)");
-  assert.doesNotMatch(spec, /checkSkills\(check\)\s*\[0\]|skillOptions\s*\?\?\s*\[\]\s*\)\s*\[0\]/, "still slices out only the first skill option somewhere");
-  assert.match(src, /import \{[^}]*\bcheckSkills\b[^}]*\} from "\.\.\/core\/roll-intent\.mjs"/);
-});
 
 test("each player's window offers every way as its own key, and posting to chat posts every one", () => {
   const player = readFileSync(path.join(moduleRoot, "templates", "check-console", "player.hbs"), "utf8");
@@ -50,9 +38,3 @@ test("each player's window offers every way as its own key, and posting to chat 
   assert.match(post, /anySkillCard\(\{\s*skillOptions: session\.skills,/, "an any-skill check no longer posts every skill as one card");
 });
 
-test("the \"Bring this in\" button has a real tooltip explaining its effect", () => {
-  const button = beatHbs.match(/<button type="button" class="bi-runner__stamp" data-action="openBeat"[\s\S]*?<\/button>/);
-  assert.ok(button, "the openBeat button is missing from beat.hbs");
-  assert.match(button[0], /title="\{\{localize 'BLANKINHERITANCE\.Runner\.OpenHint'\}\}"/, "openBeat's button lost its tooltip");
-  assert.match(en.BLANKINHERITANCE.Runner.OpenHint, /\S/, "OpenHint has no real localized text");
-});

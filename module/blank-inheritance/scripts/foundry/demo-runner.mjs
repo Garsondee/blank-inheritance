@@ -7,9 +7,9 @@
  * during the demo because we always run real commands on the real server."
  *
  * Every step below either calls the exact exported function a macro/menu
- * click would use (openSceneRunner — there is no pre-existing button for
+ * click would use (openBook — there is no pre-existing button for
  * "start a session," a GM would run this from a macro too), or clicks a REAL
- * button on the REAL rendered Scene Runner / Deck, the same element a GM's
+ * button on the REAL rendered GM Book / Deck, the same element a GM's
  * own mouse would land on. A step that cannot find its element, or whose
  * expected end state never arrives, throws — visibly stalling the demo at
  * exactly that step, which is the whole point: a renamed data-action or a
@@ -25,7 +25,7 @@ import { sceneCalibration } from "../core/travel-animation.mjs";
 import { resolveTokenRing } from "../core/generators/token-ring.mjs";
 import { SEATS } from "../core/console-model.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
-import { getSceneRunner, openSceneRunner } from "./scene-runner.mjs";
+import { bookState, getBook, openBook, updateBook } from "./book.mjs";
 import { soundDeskState } from "./sound-desk.mjs";
 import { campaignMapImageWidth, convergeTokensOnHub, hubScene } from "./travel.mjs";
 import { frameCameraOn } from "./travel-camera.mjs";
@@ -34,15 +34,24 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "blank-inheritance";
 const TEMPLATE_ROOT = `modules/${MODULE_ID}/templates/demo`;
 
-// Matches scene-runner.mjs's own SETTING_BRIEF key exactly — that file does
-// not export a getter for it (currentBriefId is a private module const
-// there), so this reads the same world setting directly by its known name
-// rather than duplicating scene-runner's own internals.
-const SETTING_BRIEF = "runnerBrief";
-const EPISODE_ID = "episode-c1e1-mothers-maiden-name";
+const EPISODE = "c1e1";
 
-function currentBriefId() {
-  return game.settings.get(MODULE_ID, SETTING_BRIEF) || "";
+/** The Book scene the table is live on: the Book follows the table, whichever way it was moved. */
+function liveScene() {
+  return bookState().live ?? "";
+}
+
+/** Open the Book on a scene of Episode One and wait until it is showing. */
+async function openOnBook(sceneId) {
+  await openBook(EPISODE, sceneId);
+  await waitUntil(() => getBook()?.isOpen === true && bookState().reading === sceneId, { onTimeout: "the GM Book never opened on that scene" });
+}
+
+/** Go live on the scene the Book is showing: Go live is one-way, so it is pressed twice, as a GM would. */
+async function goLiveOnBook() {
+  await clickOnBook('[data-action="goLive"]');
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  await clickOnBook('[data-action="goLive"]');
 }
 
 function stagedSting(portraitId) {
@@ -160,7 +169,7 @@ async function waitUntil(predicate, { timeoutMs = 6000, intervalMs = 100, onTime
 }
 
 /**
- * Click a real button on the real rendered Scene Runner.
+ * Click a real button on the real rendered GM Book.
  *
  * Waits briefly for the element to exist first — #onPickScene's own
  * `game.settings.set(...)` resolves before its OWN subsequent `this.render()`
@@ -172,12 +181,12 @@ async function waitUntil(predicate, { timeoutMs = 6000, intervalMs = 100, onTime
  * actually exhausted — a genuinely moved/renamed data-action must still
  * stall the demo, not silently skip the step.
  */
-async function clickOnRunner(selector, { timeoutMs = 2000 } = {}) {
+async function clickOnBook(selector, { timeoutMs = 2000 } = {}) {
   const start = Date.now();
   for (;;) {
-    const element = getSceneRunner()?.element?.querySelector(selector);
+    const element = getBook()?.element?.querySelector(selector);
     if (element) return element.click();
-    if (Date.now() - start >= timeoutMs) throw new Error(`Could not find "${selector}" on the Scene Runner — has it moved or been renamed?`);
+    if (Date.now() - start >= timeoutMs) throw new Error(`Could not find "${selector}" on the GM Book — has it moved or been renamed?`);
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
 }
@@ -205,25 +214,29 @@ const SESSION_INTEGRATION_DEMO = {
       id: "open-session",
       narrationKey: "BLANKINHERITANCE.Demo.SessionIntegration.Step1",
       run: async () => {
-        await openSceneRunner(EPISODE_ID, "episode-c1e1--the-road-in");
-        await waitUntil(() => getSceneRunner()?.open === true, { onTimeout: "the Scene Runner never opened" });
+        // Nobu and Taka make their first entrances in this demo, so the Book forgets it has met them.
+        await updateBook((st) => {
+          const met = { ...(st.met ?? {}) };
+          delete met.nobu;
+          delete met.taka;
+          return { ...st, met };
+        });
+        await openOnBook("c1e1-the-road-in");
       }
     },
     {
-      // Merged 2026-09-19: picking a scene from the running order and
-      // cutting the table there used to be two separate clicks (the second
-      // one undiscoverable — a real reported gap). #onCueScene now does
-      // both in one action, so this demo step proves that directly rather
-      // than performing a two-step dance the real UI no longer has.
+      // Reading a scene never moves the table (the review's M3): the Book opens Kit Issue, and Go live takes the table
+      // there, across the map.
       id: "cross-to-kit-issue",
       narrationKey: "BLANKINHERITANCE.Demo.SessionIntegration.Step2",
       run: async () => {
-        await clickOnRunner('[data-action="cueScene"][data-brief-id="episode-c1e1--kit-issue"]');
+        await openOnBook("c1e1-kit-issue");
+        await goLiveOnBook();
         const targetId = await sceneFoundryId("e1-kit-issue");
         // The map crossing itself runs two 10-second fades either side of an
         // 8-second animation (foundry/travel.mjs) — a generous timeout, not a
         // sign anything is wrong if this step visibly takes half a minute.
-        await waitUntil(() => currentBriefId() === "episode-c1e1--kit-issue" && game.scenes.active?.id === targetId, {
+        await waitUntil(() => liveScene() === "c1e1-kit-issue" && game.scenes.active?.id === targetId, {
           timeoutMs: 45000,
           onTimeout: "the table never actually arrived at Kit Issue"
         });
@@ -233,7 +246,7 @@ const SESSION_INTEGRATION_DEMO = {
       id: "stage-nobu",
       narrationKey: "BLANKINHERITANCE.Demo.SessionIntegration.Step3",
       run: async () => {
-        await clickOnRunner('[data-action="stagePerson"][data-portrait-id="summon-nobu"]');
+        await clickOnBook('[data-action="stage"][data-person-id="nobu"]');
         await waitUntil(() => stagedSting("summon-nobu") === "announced", {
           onTimeout: "Nobu never staged with his authored \"announced\" arrival"
         });
@@ -243,9 +256,10 @@ const SESSION_INTEGRATION_DEMO = {
       id: "cross-to-canteen",
       narrationKey: "BLANKINHERITANCE.Demo.SessionIntegration.Step4",
       run: async () => {
-        await clickOnRunner('[data-action="cueScene"][data-brief-id="episode-c1e1--canteen"]');
+        await openOnBook("c1e1-canteen");
+        await goLiveOnBook();
         const targetId = await sceneFoundryId("e1-canteen");
-        await waitUntil(() => currentBriefId() === "episode-c1e1--canteen" && game.scenes.active?.id === targetId, {
+        await waitUntil(() => liveScene() === "c1e1-canteen" && game.scenes.active?.id === targetId, {
           timeoutMs: 45000,
           onTimeout: "the table never actually arrived at Canteen"
         });
@@ -255,7 +269,7 @@ const SESSION_INTEGRATION_DEMO = {
       id: "stage-taka",
       narrationKey: "BLANKINHERITANCE.Demo.SessionIntegration.Step5",
       run: async () => {
-        await clickOnRunner('[data-action="stagePerson"][data-portrait-id="summon-taka"]');
+        await clickOnBook('[data-action="stage"][data-person-id="taka"]');
         await waitUntil(() => stagedSting("summon-taka") === "splash", {
           onTimeout: "Taka never staged with her authored \"splash\" arrival"
         });
@@ -313,8 +327,7 @@ const ROAD_IN_TRAVEL_DEMO = {
       id: "open-session",
       narrationKey: "BLANKINHERITANCE.Demo.RoadInTravel.Step2",
       run: async () => {
-        await openSceneRunner(EPISODE_ID, "episode-c1e1--the-road-in");
-        await waitUntil(() => getSceneRunner()?.open === true, { onTimeout: "the Scene Runner never opened" });
+        await openOnBook("c1e1-the-road-in");
       }
     },
     {
@@ -341,13 +354,14 @@ const ROAD_IN_TRAVEL_DEMO = {
       id: "cross-to-intake-medicals",
       narrationKey: "BLANKINHERITANCE.Demo.RoadInTravel.Step4",
       run: async () => {
-        await clickOnRunner('[data-action="cueScene"][data-brief-id="episode-c1e1--intake-medicals"]');
+        await openOnBook("c1e1-intake-medicals");
+        await goLiveOnBook();
         const targetId = await sceneFoundryId("e1-intake-medicals");
         // The travel time itself is no longer a fixed budget (core/
         // travel-speed.mjs's per-hop, per-mode duration replaced that
         // 2026-09-23) -- generous purely for the two 10-second fades
         // either side (foundry/travel.mjs's own FADE_MS).
-        await waitUntil(() => currentBriefId() === "episode-c1e1--intake-medicals" && game.scenes.active?.id === targetId, {
+        await waitUntil(() => liveScene() === "c1e1-intake-medicals" && game.scenes.active?.id === targetId, {
           timeoutMs: 60000,
           onTimeout: "the table never actually arrived at Intake Medicals"
         });

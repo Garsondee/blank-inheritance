@@ -20,10 +20,11 @@
     {{!-- ======================================================== header --}}
     <header class="bi-book__head">
       <div class="bi-book__topline">
-        <span class="bi-book__episode">Episode {{view.episode.number}} · {{view.episode.title}}</span>
+        <span class="bi-book__episode">{{#if view.episode.isHaunts}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{view.episode.title}}{{else}}Episode {{view.episode.number}} · {{view.episode.title}}{{/if}}</span>
         <span class="bi-book__tools">
           <button type="button" class="bi-book__tool {{#if (eq drawer 'episode')}}is-on{{/if}}" data-action="drawer" data-drawer="episode" aria-pressed="{{#if (eq drawer 'episode')}}true{{else}}false{{/if}}"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Episode</button>
           <button type="button" class="bi-book__tool {{#if (eq drawer 'record')}}is-on{{/if}}" data-action="drawer" data-drawer="record" aria-pressed="{{#if (eq drawer 'record')}}true{{else}}false{{/if}}"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record</button>
+          <button type="button" class="bi-book__tool" data-action="locations" title="The Location Editor on the Campaign Map: place a scene, draw a building or a pin"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Map</button>
           {{#if canEdit}}<button type="button" class="bi-book__tool {{#if editing}}is-on{{/if}}" data-action="editPage" aria-pressed="{{#if editing}}true{{else}}false{{/if}}" title="Rewrite this page. Your words are kept on the server the moment you save."><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit page</button>{{/if}}
           <span class="bi-book__sizes" role="group" aria-label="Book width">
             {{#each sizes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="size" data-size="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" title="{{label}}">{{label}}</button>{{/each}}
@@ -41,7 +42,7 @@
 
       <div class="bi-book__meta">
         {{#each view.scene.shapes}}<span class="bi-book__shape"><i class="fa-solid {{icon}}" aria-hidden="true"></i>{{label}}</span>{{/each}}
-        {{#if view.scene.minutes}}<span class="bi-book__minutes"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{view.scene.minutes}} min</span>{{/if}}
+        {{#if view.scene.minutes}}<span class="bi-book__minutes"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{#if view.scene.minutesLabel}}{{view.scene.minutesLabel}}{{else}}{{view.scene.minutes}}{{/if}} min</span>{{/if}}
         {{#if view.scene.where}}<span class="bi-book__where">{{view.scene.where}}</span>{{/if}}
       </div>
 
@@ -83,6 +84,23 @@
       <section class="bi-book__part bi-book__part--open" aria-label="Open">
         <p class="bi-book__point"><span class="bi-book__label">The point</span>{{view.scene.point}}</p>
 
+        {{#if view.haunt}}
+        {{#if view.haunt.discovery}}<p class="bi-book__gmnote bi-haunt__discovery"><i class="fa-solid fa-star" aria-hidden="true"></i> A discovery. The players chose it without knowing what it was{{#if view.haunt.oneTime}}, and it happens once{{/if}}: let them find it.</p>{{/if}}
+        {{#if view.haunt.alert}}<p class="bi-haunt__alert" data-alert="{{view.haunt.alert}}">{{#if (eq view.haunt.alert "danger")}}<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> A danger is on the table in The night{{else}}<i class="fa-solid fa-eye" aria-hidden="true"></i> Something on the table in The night is more than it seems{{/if}}</p>{{/if}}
+        <div class="bi-haunt__place">
+          <span class="bi-book__label"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Every visit</span>
+          <p>{{view.haunt.place.everyVisit}}</p>
+          {{#if view.haunt.place.firstThing}}<p><span class="bi-book__label">The first thing they notice</span>{{view.haunt.place.firstThing}}</p>{{/if}}
+          {{#if view.haunt.place.landmark}}<p><span class="bi-book__label">Where everyone looks</span>{{view.haunt.place.landmark}}</p>{{/if}}
+        </div>
+        {{#if view.haunt.place.carriesIn.length}}
+        <div class="bi-book__because">
+          <span class="bi-book__label"><i class="fa-solid fa-link" aria-hidden="true"></i> If they bring something in with them</span>
+          <ul>{{#each view.haunt.place.carriesIn}}<li><strong>{{when}}</strong> · {{then}}</li>{{/each}}</ul>
+        </div>
+        {{/if}}
+        {{/if}}
+
         {{#if view.because.length}}
         <div class="bi-book__because">
           <span class="bi-book__label"><i class="fa-solid fa-link" aria-hidden="true"></i> Because of what happened earlier</span>
@@ -108,6 +126,13 @@
           {{/if}}
         {{/each}}
 
+        {{#if view.stageCues.length}}
+        <div class="bi-stagecues">
+          <span class="bi-book__label"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> On the stage</span>
+          {{#each view.stageCues}}<button type="button" class="bi-book__button" data-action="stageCue" data-index="{{index}}"><i class="fa-solid fa-play" aria-hidden="true"></i> {{label}}</button>{{/each}}
+        </div>
+        {{/if}}
+
         {{#if view.open.say.length}}
         <div class="bi-book__say">
           <span class="bi-book__label"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Then say</span>
@@ -130,15 +155,133 @@
         </div>
         {{/if}}
 
+        {{#if view.haunt}}
+        <div class="bi-book__onstage">
+          <span class="bi-book__label">The regulars, as they feel about the group now</span>
+          <ul class="bi-book__faces">
+            {{#each view.haunt.regulars}}
+            <li class="bi-book__face">
+              {{#if portrait}}<img src="{{portrait}}" alt="" loading="lazy">{{else}}<span class="bi-book__face-blank" aria-hidden="true"><i class="fa-solid fa-user"></i></span>{{/if}}
+              <span class="bi-book__face-name">{{name}}</span>
+              <span data-attitude="{{attitude}}" class="bi-standing">{{attitudeLabel}}</span>
+              <button type="button" class="bi-book__mini" data-action="regularStage" data-regular-id="{{id}}" title="Put {{name}} on the stage">Bring on</button>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+        {{/if}}
+
         <div class="bi-book__partnext">
-          <button type="button" class="bi-book__button" data-action="part" data-part="play">Next: what they can do <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="bi-book__button" data-action="part" data-part="play">{{#if view.haunt}}Next: the night <i class="fa-solid fa-moon" aria-hidden="true"></i>{{else}}Next: what they can do <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>{{/if}}</button>
         </div>
       </section>
       {{/if}}
 
       {{#if (eq tab "play")}}
-      <section class="bi-book__part bi-book__part--play" aria-label="Play">
+      <section class="bi-book__part bi-book__part--play" aria-label="{{#if view.haunt}}The night{{else}}Play{{/if}}">
+        {{#if view.haunt}}
+        {{#if view.haunt.alert}}<p class="bi-haunt__alert" data-alert="{{view.haunt.alert}}">{{#if (eq view.haunt.alert "danger")}}<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> A danger is on the table: it can turn violent without warning the players.{{else}}<i class="fa-solid fa-eye" aria-hidden="true"></i> Something on the table is more than it seems.{{/if}}</p>{{/if}}
+        <div class="bi-haunt__deckhead">
+          <div>
+            <h2 class="bi-book__heading">The deck</h2>
+            <p class="bi-haunt__count">{{view.haunt.deck.remaining}} of {{view.haunt.deck.total}} left in the deck · {{view.haunt.deck.witnessed}} played on earlier nights · {{view.haunt.deck.drawn.length}} on the table</p>
+          </div>
+          <button type="button" class="bi-book__button bi-book__button--primary" data-action="hauntDraw" {{#unless view.haunt.deck.canDraw}}disabled{{/unless}}><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Draw an event</button>
+        </div>
+        {{#if view.haunt.deck.lead}}<p class="bi-book__gmnote bi-book__direction"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> {{view.haunt.deck.lead}}</p>{{/if}}
+        <div class="bi-haunt__events">
+          {{#each view.haunt.deck.drawn}}
+          <article class="bi-event {{#if isAlert}}is-alert{{/if}}" data-kind="{{kind}}" aria-label="{{kindLabel}}: {{title}}">
+            <header class="bi-event__head">
+              <span class="bi-lever__kind"><i class="fa-solid {{icon}}" aria-hidden="true"></i>{{kindLabel}}</span>
+              <h3 class="bi-event__title">{{title}}</h3>
+              {{#if resultLabel}}<span data-degree="{{result}}" class="bi-result">{{resultLabel}}</span>{{/if}}
+            </header>
+            {{#if text}}<p class="bi-event__text">{{text}}</p>{{/if}}
+            {{#if ask}}<p class="bi-lever__ask"><span class="bi-book__label"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Ask</span>{{ask}}</p>{{/if}}
+            {{#if roll}}
+            <div class="bi-lever__check">
+              <span class="bi-lever__checkline"><span class="bi-lever__ways">{{roll}}</span></span>
+              {{#if checkOpen}}<span class="bi-lever__status"><span class="bi-book__live-lamp" aria-hidden="true"></span> Check open on every screen</span>
+              {{else}}<button type="button" class="bi-book__button bi-book__button--primary" data-action="hauntRoll" data-event-id="{{id}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Ask for the roll · {{rollLabel}}</button>{{/if}}
+            </div>
+            {{/if}}
+            {{#if outcomes.length}}
+            <dl class="bi-lever__outcomes">
+              {{#each outcomes}}
+              <div data-degree="{{degree}}" class="bi-outcome {{#if happened}}is-happened{{/if}}">
+                <dt><button type="button" class="bi-outcome__mark" data-action="hauntResult" data-event-id="{{../id}}" data-degree="{{degree}}" aria-pressed="{{#if happened}}true{{else}}false{{/if}}" title="{{#if happened}}Press again to take it back{{else}}Record a {{label}}{{/if}}">{{label}}</button></dt>
+                <dd>{{text}}{{#if shifts.length}}<span class="bi-chips">{{#each shifts}}<span data-kind="{{#if warmer}}warmer{{else}}colder{{/if}}" class="bi-chip">{{text}}</span>{{/each}}</span>{{/if}}</dd>
+              </div>
+              {{/each}}
+            </dl>
+            {{/if}}
+            {{#if moves.length}}
+            <p class="bi-event__moves">
+              <button type="button" class="bi-book__button {{#if moved}}bi-book__button--primary{{/if}}" data-action="hauntMove" data-event-id="{{id}}" aria-pressed="{{#if moved}}true{{else}}false{{/if}}">{{#if moved}}<i class="fa-solid fa-check" aria-hidden="true"></i> It landed{{else}}If it lands, press{{/if}}</button>
+              <span class="bi-chips">{{#each moves}}<span data-kind="{{#if warmer}}warmer{{else}}colder{{/if}}" class="bi-chip">{{text}}</span>{{/each}}</span>
+            </p>
+            {{/if}}
+            {{#if fight}}
+            <dl class="bi-event__fight">
+              {{#if fight.foe}}<div><dt>Who</dt><dd>{{fight.foe}}</dd></div>{{/if}}
+              {{#if fight.press}}<div><dt>If they press it</dt><dd>{{fight.press}}</dd></div>{{/if}}
+              {{#if fight.retreat}}<div><dt>If they leave</dt><dd>{{fight.retreat}}</dd></div>{{/if}}
+              {{#if fight.surrender}}<div><dt>Who gives up</dt><dd>{{fight.surrender}}</dd></div>{{/if}}
+            </dl>
+            {{/if}}
+            {{#if note}}<p class="bi-book__gmnote">{{note}}</p>{{/if}}
+            <footer class="bi-event__foot">
+              <button type="button" class="bi-book__button" data-action="hauntPlayed" data-event-id="{{id}}" title="It never comes up again"><i class="fa-solid fa-check" aria-hidden="true"></i> Done: the table saw it</button>
+              {{#unless result}}{{#unless moved}}<button type="button" class="bi-book__mini" data-action="hauntPutBack" data-event-id="{{id}}" title="Back in the deck, to come up another night">Nobody saw it: put it back</button>{{/unless}}{{/unless}}
+            </footer>
+          </article>
+          {{else}}
+          <p class="bi-haunt__empty">Nothing on the table. Draw an event when the table is ready for one.</p>
+          {{/each}}
+        </div>
+
+        {{#if view.haunt.rumours}}
+        <section class="bi-haunt__rumours" aria-label="Rumours">
+          <h2 class="bi-book__heading">Rumours</h2>
+          {{#if view.haunt.rumours.lead}}<p class="bi-book__gmnote">{{view.haunt.rumours.lead}}</p>{{/if}}
+          <p class="bi-haunt__sets" role="group" aria-label="Which set of rumours">
+            {{#each view.haunt.rumours.sets}}<button type="button" class="bi-book__size {{#if current}}is-on{{/if}}" data-action="rumourSet" data-set-id="{{id}}" aria-pressed="{{#if current}}true{{else}}false{{/if}}">Set {{n}} · {{used}} of {{size}} heard</button>{{/each}}
+          </p>
+          <div class="bi-lever__actions">
+            {{#if view.haunt.rumours.checkOpen}}<span class="bi-lever__status"><span class="bi-book__live-lamp" aria-hidden="true"></span> Rolling in secret</span>
+            {{else}}<button type="button" class="bi-book__button bi-book__button--primary" data-action="rumourRoll"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Roll it in secret, any skill</button>{{/if}}
+            <span class="bi-lever__hint">or deal by hand:</span>
+            {{#each view.haunt.rumours.degrees}}<button type="button" class="bi-book__mini" data-action="rumourDeal" data-degree="{{degree}}">{{label}}</button>{{/each}}
+          </div>
+          {{#each view.haunt.rumours.deals}}
+          <div class="bi-haunt__deal">
+            <span class="bi-book__label">{{#if who}}{{who}} · {{/if}}{{label}}: read them these three</span>
+            <ol>{{#each statements}}<li data-true="{{#if isTrue}}true{{else}}false{{/if}}"><span class="bi-tag {{#if isTrue}}bi-tag--matters{{else}}bi-tag--off{{/if}}">{{#if isTrue}}True{{else}}False{{/if}}{{#if plot}} · plot{{/if}}</span> {{text}}{{#if hint}}<small class="bi-haunt__hint">{{hint}}</small>{{/if}}</li>{{/each}}</ol>
+          </div>
+          {{/each}}
+        </section>
+        {{/if}}
+        {{/if}}
+
+        {{#if view.objectives.length}}
+        <section class="bi-objectives" aria-label="Objectives on this page">
+          <span class="bi-book__label"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Objectives · press each when it happens</span>
+          <ul>
+            {{#each view.objectives}}
+            <li class="bi-objchip {{#if done}}is-done{{/if}} {{#if waiting}}is-waiting{{/if}}">
+              <button type="button" class="bi-objchip__key {{#if armed}}is-armed{{/if}}" data-action="objectiveAct" data-index="{{index}}" {{#unless available}}disabled{{/unless}} aria-pressed="{{#if done}}true{{else}}false{{/if}}">
+                {{#if done}}<i class="fa-solid fa-check" aria-hidden="true"></i>{{/if}}<span class="bi-objchip__act">{{actLabel}}</span> {{title}}{{#if partText}} · {{partText}}{{/if}}{{#if armed}} · press again: every player sees it{{/if}}
+              </button>
+              <span class="bi-objchip__when">{{when}}{{#if waiting}} <em>(not given yet)</em>{{/if}}</span>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{/if}}
+
         {{#if view.levers.length}}
+        {{#if view.haunt}}<h2 class="bi-book__heading">A choice tonight</h2>{{/if}}
         <div class="bi-book__levers">
           {{#each view.levers}}
           <article data-kind="{{kind}}" class="bi-lever {{#unless available}}is-unavailable{{/unless}} {{#if focused}}is-focused{{else}}is-tile{{/if}}" aria-label="{{kindLabel}}: {{title}}">
@@ -163,8 +306,10 @@
                 {{#if check}}<span class="bi-lever__checkmini"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{check.waysLabel}} <strong>DC {{check.dc}}</strong></span>{{/if}}
                 {{#if options.length}}<span class="bi-lever__optmini"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> {{#if askEach}}Each answers{{else}}The group decides{{/if}}</span>{{/if}}
                 {{#if encounter}}<span class="bi-lever__checkmini"><i class="fa-solid fa-burst" aria-hidden="true"></i> One-way: makes the combat</span>{{/if}}
+                {{#if clockView}}<span class="bi-lever__checkmini"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> {{clockView.name}} {{clockView.current}} of {{clockView.limit}}</span>{{/if}}
                 {{#if read.length}}<span class="bi-lever__checkmini"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Read aloud inside{{#if isRead}} · read{{/if}}</span>{{/if}}
                 {{#if handout}}<span class="bi-lever__checkmini"><i class="fa-solid fa-envelope" aria-hidden="true"></i> One-way: files a handout</span>{{/if}}
+                {{#each objectives}}<span class="bi-lever__checkmini {{#if done}}is-done{{/if}}"><i class="fa-solid {{#if done}}fa-check{{else}}fa-bullseye{{/if}}" aria-hidden="true"></i> {{actLabel}}: {{title}}{{#if partText}} · {{partText}}{{/if}}</span>{{/each}}
               </p>
               {{#if options.length}}<p class="bi-lever__optnames">{{#each options}}<span class="bi-optname {{#if chosen}}is-chosen{{/if}}">{{label}}</span>{{/each}}</p>{{/if}}
               {{#if changes.length}}<p class="bi-chips"><span class="bi-chips__lead">Can change</span>{{#each changes}}<span data-kind="{{kind}}" class="bi-chip" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
@@ -246,7 +391,41 @@
             </p>
             {{/if}}
 
+            {{#if stageCues.length}}
+            <div class="bi-stagecues">
+              <span class="bi-book__label"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> On the stage</span>
+              {{#each stageCues}}<button type="button" class="bi-book__button" data-action="stageCue" data-index="{{index}}"><i class="fa-solid fa-play" aria-hidden="true"></i> {{label}}</button>{{/each}}
+            </div>
+            {{/if}}
+
+            {{#if objectives.length}}
+            <ul class="bi-objectives bi-objectives--card">
+              {{#each objectives}}
+              <li class="bi-objchip {{#if done}}is-done{{/if}} {{#if waiting}}is-waiting{{/if}}">
+                <button type="button" class="bi-objchip__key {{#if armed}}is-armed{{/if}}" data-action="objectiveAct" data-index="{{index}}" {{#unless available}}disabled{{/unless}} aria-pressed="{{#if done}}true{{else}}false{{/if}}">
+                  {{#if done}}<i class="fa-solid fa-check" aria-hidden="true"></i>{{else}}<i class="fa-solid fa-bullseye" aria-hidden="true"></i>{{/if}}<span class="bi-objchip__act">{{actLabel}}</span> {{title}}{{#if partText}} · {{partText}}{{/if}}{{#if armed}} · press again: every player sees it{{/if}}
+                </button>
+                <span class="bi-objchip__when">{{when}}{{#if waiting}} <em>(not given yet)</em>{{/if}}</span>
+              </li>
+              {{/each}}
+            </ul>
+            {{/if}}
+
             {{#if stakes}}<p class="bi-lever__stakes"><span class="bi-book__label">At stake</span>{{stakes}}</p>{{/if}}
+            {{#if clockView}}
+            <div class="bi-clock" role="group" aria-label="{{clockView.name}}">
+              <div class="bi-clock__head">
+                <span class="bi-book__label"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> {{clockView.name}}</span>
+                <span class="bi-clock__value">{{clockView.current}} of {{clockView.limit}}</span>
+                <span class="bi-clock__steps" aria-hidden="true">{{#each clockView.steps}}<span class="bi-clock__step {{#if on}}is-on{{/if}}"></span>{{/each}}</span>
+                <button type="button" class="bi-book__mini" data-action="clockNudge" data-lever-id="{{id}}" data-delta="-1" {{#unless clockView.canLower}}disabled{{/unless}} aria-label="Down one">▼</button>
+                <button type="button" class="bi-book__mini" data-action="clockNudge" data-lever-id="{{id}}" data-delta="1" {{#unless clockView.canRaise}}disabled{{/unless}} aria-label="Up one">▲</button>
+                <button type="button" class="bi-book__mini {{#if clockView.auto}}is-on{{/if}}" data-action="clockAuto" data-lever-id="{{id}}" aria-pressed="{{#if clockView.auto}}true{{else}}false{{/if}}">{{#if clockView.auto}}Rises each round: on{{else}}Rises each round: off{{/if}}</button>
+              </div>
+              {{#if clockView.latest}}<p class="bi-clock__now"><span class="bi-book__label">Now, at {{clockView.latest.atValue}}</span>{{clockView.latest.effect}}</p>{{/if}}
+              {{#if clockView.next}}<p class="bi-clock__next"><span class="bi-book__label">Next, at {{clockView.next.atValue}}: say it before it lands</span>{{clockView.next.effect}}</p>{{/if}}
+            </div>
+            {{/if}}
             {{#if encounter}}
             <div class="bi-lever__actions">
               <button type="button" class="bi-book__oneway {{#if armed}}is-armed{{/if}}" data-action="fight" data-lever-id="{{id}}">
@@ -309,6 +488,96 @@
         </div>
         {{/if}}
 
+        {{#if view.haunt}}
+        {{#if view.haunt.place.holdInReserve}}
+        <details class="bi-book__secrets">
+          <summary><i class="fa-solid fa-lock" aria-hidden="true"></i> Hold in reserve <span>· for your eyes only · press to open</span></summary>
+          <ul><li>{{view.haunt.place.holdInReserve}}</li></ul>
+        </details>
+        {{/if}}
+        <h2 class="bi-book__heading">The regulars</h2>
+        <div class="bi-book__people">
+          {{#each view.haunt.regulars}}
+          <article class="bi-person bi-regular" data-attitude="{{attitude}}">
+            <header class="bi-person__head">
+              {{#if portrait}}<img class="bi-person__portrait" src="{{portrait}}" alt="" loading="lazy">{{/if}}
+              <div>
+                <h3 class="bi-person__name">{{name}}</h3>
+                {{#if role}}<p class="bi-person__is">{{role}}</p>{{/if}}
+              </div>
+              <button type="button" class="bi-book__mini" data-action="regularStage" data-regular-id="{{id}}" title="Put {{name}} on the stage">Bring on</button>
+            </header>
+            <div class="bi-regular__standing" role="group" aria-label="{{name}}'s attitude to the group, kept at this place">
+              <button type="button" class="bi-book__mini" data-action="regularShift" data-regular-id="{{id}}" data-change="-1" {{#if atBottom}}disabled{{/if}} aria-label="One step colder">▼</button>
+              <span data-attitude="{{attitude}}" class="bi-standing">{{attitudeLabel}}</span>
+              <button type="button" class="bi-book__mini" data-action="regularShift" data-regular-id="{{id}}" data-change="1" {{#if atTop}}disabled{{/if}} aria-label="One step warmer">▲</button>
+              {{#if loweredByFaction}}<span class="bi-regular__faction"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Their own standing is {{personalLabel}}; {{factionLabel}} hold it lower</span>{{else if faction}}<span class="bi-regular__faction"><i class="fa-solid fa-people-group" aria-hidden="true"></i> {{factionLabel}}: a change here reaches all of them</span>{{/if}}
+            </div>
+            {{#if line}}<p class="bi-regular__line"><span class="bi-book__label">At {{attitudeLabel}}</span>{{line}}</p>{{/if}}
+            {{#if doors.length}}
+            <ul class="bi-regular__doors">
+              {{#each doors}}<li data-kind="{{kind}}" class="{{#if active}}is-active{{/if}}"><i class="fa-solid {{#if (eq kind 'opens')}}fa-door-open{{else}}fa-door-closed{{/if}}" aria-hidden="true"></i> <span class="bi-regular__door-at">{{#if (eq kind 'opens')}}Opens at {{atLabel}}{{else}}Shut at {{atLabel}}{{/if}}</span> {{text}}</li>{{/each}}
+            </ul>
+            {{/if}}
+            <dl class="bi-person__facts">
+              {{#if wants}}<div><dt>Wants</dt><dd>{{wants}}</dd></div>{{/if}}
+              {{#if opens}}<div class="bi-person__opens"><dt>Opens with</dt><dd>{{opens}}</dd></div>{{/if}}
+              {{#if voice}}<div><dt>Voice</dt><dd>{{voice}}{{#each tics}}<br>· {{this}}{{/each}}</dd></div>{{/if}}
+              {{#if samples.length}}<div><dt>Sounds like</dt><dd>{{#each samples}}{{this}}<br>{{/each}}</dd></div>{{/if}}
+            </dl>
+            {{#if (or tells.length never.length pushed.length asked.length)}}
+            <details class="bi-regular__more">
+              <summary>What {{name}} will talk about, and won't</summary>
+              <dl class="bi-person__facts">
+                {{#each tells}}<div><dt>Tells · {{first}}</dt><dd>{{second}}</dd></div>{{/each}}
+                {{#each pushed}}<div><dt>If pushed · {{first}}</dt><dd>{{second}}</dd></div>{{/each}}
+                {{#each never}}<div class="bi-person__never"><dt>Won't · {{first}}</dt><dd>{{second}}</dd></div>{{/each}}
+                {{#each asked}}<div><dt>Asked · {{first}}</dt><dd>{{second}}</dd></div>{{/each}}
+              </dl>
+            </details>
+            {{/if}}
+            {{#if statblock}}<p class="bi-person__dcs"><span>{{statblock}}</span></p>{{/if}}
+          </article>
+          {{/each}}
+          {{#each view.haunt.walkOns}}
+          <article class="bi-person bi-regular bi-regular--walkon">
+            <header class="bi-person__head">
+              {{#if portrait}}<img class="bi-person__portrait" src="{{portrait}}" alt="" loading="lazy">{{/if}}
+              <div><h3 class="bi-person__name">{{name}}</h3><p class="bi-person__is">{{#if role}}{{role}} · {{/if}}passing through tonight</p></div>
+              <button type="button" class="bi-book__mini" data-action="regularStage" data-regular-id="{{id}}" title="Put {{name}} on the stage">Bring on</button>
+            </header>
+            <dl class="bi-person__facts">
+              {{#if wants}}<div><dt>Wants</dt><dd>{{wants}}</dd></div>{{/if}}
+              {{#if opens}}<div class="bi-person__opens"><dt>Opens with</dt><dd>{{opens}}</dd></div>{{/if}}
+              {{#if voice}}<div><dt>Voice</dt><dd>{{voice}}</dd></div>{{/if}}
+            </dl>
+          </article>
+          {{/each}}
+        </div>
+
+        {{#if (or view.haunt.upgrades.length view.haunt.setbacks.length)}}
+        <h2 class="bi-book__heading">How the place has changed</h2>
+        {{#if view.haunt.place.changes}}<p class="bi-book__gmnote">{{view.haunt.place.changes}}</p>{{/if}}
+        <ul class="bi-haunt__changes">
+          {{#each view.haunt.upgrades}}
+          <li class="bi-haunt__change {{#if unlocked}}is-on{{/if}}" data-kind="upgrade">
+            <button type="button" data-action="hauntUpgrade" data-id="{{id}}" aria-pressed="{{#if unlocked}}true{{else}}false{{/if}}"><i class="fa-solid {{#if unlocked}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i> <strong>{{title}}</strong> <span class="bi-tag bi-tag--matters">Better</span></button>
+            <p>{{text}}</p>
+            {{#if how}}<p class="bi-book__gmnote">Earned by: {{how}}</p>{{/if}}
+            {{#if rest}}<p class="bi-book__gmnote">Changes the rest{{#if rest.buff}}: {{rest.buff}}{{/if}}</p>{{/if}}
+          </li>
+          {{/each}}
+          {{#each view.haunt.setbacks}}
+          <li class="bi-haunt__change {{#if active}}is-on{{/if}}" data-kind="setback">
+            <button type="button" data-action="hauntSetback" data-id="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"><i class="fa-solid {{#if active}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i> <strong>{{title}}</strong> <span class="bi-tag bi-tag--off">Worse · {{lasting}}</span></button>
+            <p>{{text}}</p>
+            {{#if rest}}<p class="bi-book__gmnote">Changes the rest{{#if rest.buff}}: {{rest.buff}}{{/if}}</p>{{/if}}
+          </li>
+          {{/each}}
+        </ul>
+        {{/if}}
+        {{/if}}
+
         {{#if view.ifThey.length}}
         <h2 class="bi-book__heading">If they…</h2>
         <dl class="bi-book__ifthey">
@@ -324,12 +593,57 @@
         {{/if}}
 
         <div class="bi-book__partnext">
-          <button type="button" class="bi-book__button" data-action="part" data-part="land">Next: how it lands <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="bi-book__button" data-action="part" data-part="land">{{#if view.haunt}}Next: the morning <i class="fa-solid fa-sun" aria-hidden="true"></i>{{else}}Next: how it lands <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>{{/if}}</button>
         </div>
       </section>
       {{/if}}
 
-      {{#if (eq tab "land")}}
+      {{#if (and (eq tab "land") view.haunt)}}
+      <section class="bi-book__part bi-book__part--land" aria-label="The morning">
+        {{#each view.haunt.closing.text}}<p class="bi-book__gmnote bi-book__direction"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> {{this}}</p>{{/each}}
+        {{#if view.haunt.rest}}
+        <article class="bi-haunt__rest">
+          <h2 class="bi-book__heading"><i class="fa-solid fa-bed" aria-hidden="true"></i> The night's rest · {{view.haunt.rest.label}}{{#if view.haunt.rest.because}} <span class="bi-tag bi-tag--matters">with {{view.haunt.rest.because}}</span>{{/if}}</h2>
+          {{#if view.haunt.rest.buff}}<p>{{view.haunt.rest.buff}}</p>{{/if}}
+          {{#if view.haunt.rest.applied}}
+            <p class="bi-book__closed"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Applied: {{#each view.haunt.rest.applied.results}}{{name}} {{from}} → {{to}}{{#unless @last}} · {{/unless}}{{else}}nobody was here to heal{{/each}}</p>
+          {{else}}
+            <ul class="bi-haunt__who">{{#each view.haunt.rest.who}}<li><span>{{name}}</span><span>{{value}} / {{max}} HP</span></li>{{else}}<li>Nobody's character is here to heal.</li>{{/each}}</ul>
+            <button type="button" class="bi-book__oneway {{#if view.haunt.armedRest}}is-armed{{/if}}" data-action="hauntRest">
+              {{#if view.haunt.armedRest}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: heal them now (cannot be undone here){{else}}<i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Apply the rest{{/if}}
+            </button>
+          {{/if}}
+        </article>
+        {{/if}}
+
+        {{#if view.haunt.closing.read.length}}
+        <div class="bi-book__readhead"><span class="bi-book__label"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Read aloud as they leave</span></div>
+        <div class="bi-book__read">{{#each view.haunt.closing.read}}<p>{{this}}</p>{{/each}}</div>
+        {{/if}}
+        <dl class="bi-book__ifthey bi-haunt__ends">
+          {{#if view.haunt.closing.endsWhen}}<div><dt>It ends when</dt><dd>{{view.haunt.closing.endsWhen}}</dd></div>{{/if}}
+          {{#if view.haunt.closing.onwards}}<div><dt>Then</dt><dd>{{view.haunt.closing.onwards}}</dd></div>{{/if}}
+        </dl>
+        {{#if view.haunt.closing.writeDown.length}}
+        <h2 class="bi-book__heading">Write down</h2>
+        <ul class="bi-book__threads">{{#each view.haunt.closing.writeDown}}<li>{{this}}</li>{{/each}}</ul>
+        {{/if}}
+        {{#if view.haunt.notes.length}}
+        <details class="bi-book__secrets">
+          <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i> Notes <span>· if the group does something else · press to open</span></summary>
+          <div class="bi-haunt__notes">{{#each view.haunt.notes}}<p>{{this}}</p>{{/each}}</div>
+        </details>
+        {{/if}}
+        <div class="bi-book__closerow">
+          <button type="button" class="bi-book__oneway {{#if view.haunt.armedClose}}is-armed{{/if}}" data-action="closeNight">
+            {{#if view.haunt.armedClose}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: the night is over. Events with a result are played; the rest go back in the deck{{else}}<i class="fa-solid fa-sun" aria-hidden="true"></i> Close the night{{/if}}
+          </button>
+          {{#unless view.haunt.rest.applied}}{{#if view.haunt.rest}}<span class="bi-lever__hint">The rest has not been applied yet.</span>{{/if}}{{/unless}}
+        </div>
+      </section>
+      {{/if}}
+
+      {{#if (and (eq tab "land") (not view.haunt))}}
       <section class="bi-book__part bi-book__part--land" aria-label="Land">
         <p class="bi-book__gmnote">Stamp how the scene is landing as soon as you can see it; you can change your mind until you close the scene. Closing it makes it final, files what the players are told, and opens the next scene here, without moving the table.</p>
         <div class="bi-book__landings">
@@ -388,7 +702,7 @@
           <h2>{{view.episode.title}}</h2>
           <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="episode">Close</button>
         </header>
-        {{#if episodes.length}}<p class="bi-book__episodes">{{#each episodes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="episode" data-episode-id="{{id}}">Episode {{number}} · {{title}}</button>{{/each}}</p>{{/if}}
+        {{#if episodes.length}}<p class="bi-book__episodes">{{#each episodes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="episode" data-episode-id="{{id}}">{{#if number}}Episode {{number}} · {{title}}{{else}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{title}}{{/if}}</button>{{/each}}</p>{{/if}}
         {{#if view.episode.point}}<p class="bi-book__point"><span class="bi-book__label">The point</span>{{view.episode.point}}</p>{{/if}}
         <ol class="bi-book__order">
           {{#each view.order}}

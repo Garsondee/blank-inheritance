@@ -9,6 +9,7 @@ they know that the table does not; `next:` is what they would do next of their o
 
 ## Section Officer Vetch {#vetch}
 npc: section-officer
+arrival: announced
 short: Vetch
 is: Section Nine's section officer: tedious, self-important and small, and never wrong in his own account.
 voice: Clipped and procedural. Surprised, he pauses one beat, then says it was the plan. "As discussed."
@@ -19,6 +20,7 @@ next: Finds the next tedious job for whoever annoyed him most today, and writes 
 
 ## Deputy Director Seiichi Takamine {#takamine}
 npc: deputy-director
+arrival: announced
 short: Takamine
 is: The Deputy Director, one rung below the top, who hears every refused order from a new intake himself, the same day.
 voice: Measured and warm; pauses before the parts he cares about. Apologises for trivia, which is how you know the rest is deliberate.
@@ -29,6 +31,7 @@ next: Remembers the name of anyone who asks him a good question.
 
 ## Doctor Shucks Mordant {#shucks}
 npc: shucks-mordant
+arrival: quiet
 short: Shucks
 is: The head of medical: an animated skeleton in a white coat, and one of the four founders, though nobody makes a fuss about it.
 voice: Kind, brisk, a little absent. Says "other arm" in exactly the same tone forty times a morning. Means every joke.
@@ -39,6 +42,7 @@ next: Asks the Deputy Director for a private word about the six before anyone el
 
 ## Hulda Brack {#brack}
 npc: shop-boss
+arrival: announced
 short: Brack
 is: The head of the machine shop, to whom every repair crew answers: horned, loud, and the one adult on the base with no hidden agenda.
 voice: She has one laugh, much louder than the room allows, and cuts it off halfway. She gets furious at machines, never at people.
@@ -49,6 +53,7 @@ next: Takes her machines back from anyone who has misused them, and watches the 
 
 ## Wren Ashida {#wren}
 npc: comms-officer
+arrival: announced
 short: Wren
 is: The comms officer: the calm voice on the range net and in the Plot Room, in her late twenties, with her sleeves rolled and her cap pushed back.
 voice: On the net, calm, quick and warm; "Range, Ashida", then every pilot by their own name. Off it, informal and funny. Always says how old a piece of news is.
@@ -59,6 +64,7 @@ next: Puts herself outside procedure to protect somebody, and takes the conseque
 
 ## Taka {#taka}
 npc: taka
+arrival: splash
 short: Taka
 is: A candidate a year ahead, who flies a Gen 1 and takes the six under his wing.
 voice: Loud, warm and quick, with a real question in every third sentence. Goes quiet for a moment when something real comes up.
@@ -69,6 +75,7 @@ next: Turns up at six in the morning before their first machine, to tell them th
 
 ## The pilot-track candidate {#young-one}
 npc: the-young-one
+arrival: announced
 short: The pilot-track lad
 called: the pilot-track candidate
 is: A pilot a year or two ahead, at the next table in the canteen. He is confident, a little competitive and not unkind, and he has no name yet.
@@ -80,6 +87,7 @@ next: Flies with the duty lance, and has an opinion about whatever Section Nine 
 
 ## The records clerk {#clerk}
 npc: intake-medicals-clerk
+arrival: quiet
 short: The clerk
 is: The records clerk at Intake, who wants every form filled in correctly, once.
 voice: Flat and patient. Answers the question asked, then stops. "Box nineteen. Capitals."
@@ -88,6 +96,7 @@ dc: Perception 15, Will 15, Deception 14
 
 ## Nobu {#nobu}
 npc: nobu
+arrival: announced
 short: Nobu
 is: The quartermaster: young, in braces, running three conversations at once and finishing all three.
 voice: Harried and fast, in run-on sentences. Does the generous thing too quickly to be thanked for it.
@@ -98,6 +107,7 @@ next: Closes the stores hatch at nineteen hundred sharp, and sends a vial requis
 
 ## Mister Ota {#ota}
 npc: school-history-teacher
+arrival: quiet
 short: Ota
 is: Teaches local studies, which he loves, and history, which he was handed.
 voice: Unhurried and dry. He taps the map as he talks, and says "I don't know" plainly without minding.
@@ -106,6 +116,7 @@ dc: Perception 16, Will 17, Deception 13
 
 ## The natural history teacher {#naturalist}
 npc: school-natural-history-teacher
+arrival: quiet
 short: The naturalist
 is: Teaches natural history from thirty years of the city's drains and tide-line, and desperate for anyone to be interested.
 voice: Fast and delighted. Says the Latin, then the real name. "I don't know. Isn't that wonderful?"
@@ -114,6 +125,7 @@ dc: Perception 17, Will 15, Deception 12
 
 ## The range officer {#range-officer}
 npc: range-safety-officer
+arrival: announced
 short: The range officer
 is: Runs the line at the Butts, and Range Control on the proving ground. His call on a machine is final.
 voice: Calm, loud only when it matters, and never twice. "The line is hot."
@@ -123,6 +135,7 @@ knows: Exactly what he watches for, and he will explain it in full to anyone who
 
 ## The instrument maker {#instrument-maker}
 npc: the-storekeeper
+arrival: quiet
 short: The instrument maker
 is: Runs the instrument makers' workshop in the city. She is brisk, and amused by new uniforms.
 voice: Repeats a request back flattened, like a form. "That's not a thing. I've been here nineteen years and that's not a thing."
@@ -131,6 +144,7 @@ dc: Perception 16, Will 15, Deception 14
 
 ## Manako {#manako}
 npc: manako
+arrival: quiet
 short: Manako
 is: He owns a small tea house on The Slope. Long ago he was a chemist for the Directorate, and was sent on the same errand they are on.
 voice: Unhurried and warm, an old teacher's voice. Handles a thing before he talks about it. Goes over old failures out loud, then apologises.
@@ -141,6 +155,7 @@ next: Waits to hear how it went. If someone was kind to him, he hopes they will 
 
 ## Lieutenant Mizuno {#mizuno}
 npc: mizuno
+arrival: announced
 short: Mizuno
 is: Commands the duty lance. Stiff, honest, a little embarrassed.
 voice: Says what happened in the order it happened, including the parts that make him look slow.
@@ -149,6 +164,7 @@ dc: Perception 20, Will 19, Deception 17
 
 ## Tomoe Hashida {#tomoe}
 npc: tomoe
+arrival: quiet
 short: Tomoe
 is: Chief of Refit Crew Three. Runs the crews' book on her chalk slate on range days: odds on every new pilot, paid in canteen tokens.
 voice: Taps the slate. "Nobody had money on that. Nobody."
@@ -159,6 +175,7 @@ next: Won't let anyone rub a name off the board.
 
 ## The crew chiefs {#crew-chiefs}
 npc: crew-chiefs
+arrival: quiet
 short: The crew chiefs
 is: Each pilot's own repair crew chief, one to a machine: practical, friendly, already talking about lunch.
 voice: "Bring her back with the paint on, and I'll buy you a beer."
@@ -167,6 +184,7 @@ dc: Perception 15, Will 15, Deception 14
 
 ## Soma Kitagawa {#soma}
 npc: soma
+arrival: quiet
 short: Soma
 is: A young, cheerful deckhand on the mainland ferry, fluent in every tug whistle in the harbour.
 voice: Quick, loud, laughing. Blows the whistle first and explains after.
@@ -175,6 +193,7 @@ dc: Perception 16, Will 14, Deception 15
 
 ## Inspector Daigo Sumida {#sumida}
 npc: sumida
+arrival: quiet
 short: Sumida
 is: An inspector of the Kurose police. Dry, tired, quietly competent, and tired of hearing things last.
 voice: "Everyone on this island has a form for everything except telling us."
@@ -185,6 +204,7 @@ next: Wants a contact on the island who will tell him things first.
 
 ## The Plot Room supervisor {#supervisor}
 npc: plot-room-supervisor
+arrival: quiet
 short: The supervisor
 is: Runs the Plot Room's table. Was too busy to answer Wren this morning.
 voice: Tired, precise, honest when it's earned. "The table's always behind. I can tell you by how much."

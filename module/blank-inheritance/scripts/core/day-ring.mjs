@@ -88,6 +88,15 @@ export function advance(moment, steps = 1) {
 }
 
 /** Whether moving from `before` to `after` crossed midnight. Drives the louder ceremony. */
+/** Whether `next` comes after `before` on the ring. The story only ever moves the ring forward. */
+export function isLaterMoment(next, before) {
+  const at = (m) => {
+    const n = normalizeMoment(m);
+    return (n.day - 1) * QUARTER_IDS.length + quarterIndex(n.quarter);
+  };
+  return at(next) > at(before);
+}
+
 export function isNewDay(before, after) {
   return normalizeMoment(after).day > normalizeMoment(before).day;
 }

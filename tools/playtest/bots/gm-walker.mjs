@@ -39,6 +39,9 @@ async function waitFor(check, { timeout = 15000, every = 300, signal } = {}) {
  * @returns {Promise<{ observations: Record<string, object>, findings: object[], summary: string }>}
  */
 export async function runGmWalker({ seat, plan, signal, file = () => {}, log = () => {}, rollWaitMs = 45000, choiceWaitMs = 20000 }) {
+  // The walker presses the Scene Runner's own buttons, and the GM Book replaced the Runner (bd bi-jrj, 2026-10-25).
+  // Until it walks the Book's pages instead (bd bi-orp) it says so rather than reporting every scene as broken.
+  if (!process.env.BI_RUN_RETIRED_RUNNER_TOOL) throw new Error("The GM walker drives the retired Scene Runner; porting it to the GM Book is bd bi-orp.");
   const observations = {};
   const findings = [];
   const errorsSince = async () => seat.page.evaluate(() => (globalThis.__ptWalkErrors ?? []).splice(0));

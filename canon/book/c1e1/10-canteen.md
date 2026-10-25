@@ -132,6 +132,11 @@ looks like: Someone refused the order out loud.
 becomes: The hall's quiet follows them out. The Deputy Director will hear them tonight while the others go down. [vetch -1]
 told: Vetch gave Section Nine the storm drains in front of the hall, and one of you refused the order. The hall went quiet.
 
+## Objectives
+
+- Give c1e1-storm-drains @the-order: when Vetch reads out Section Nine's order in front of the hall.
+- Reveal c1e1-storm-drains/wear-them @ask-taka-whats-down-there: when Taka tells them to stay out of the water.
+
 ## Threads
 - docket: the hall's reaction to how it was filed.
 - brought-forward: Nozomi, if they ask Taka.

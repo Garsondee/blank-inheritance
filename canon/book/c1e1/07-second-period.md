@@ -109,6 +109,10 @@ looks like: A critical failure in a room kept someone late.
 becomes: Whoever it was goes into tonight's job Fatigued.
 told: Second period was your own choice. One of you stayed late to make amends, and caught the last train into the city.
 
+## Objectives
+
+- Tick c1e1-the-docket/second-period @pass-at-the-gate: when second period is over and they pass the gate.
+
 ## Notes
 
 What each room pays tonight needs a success in that room, and the Book applies it in the drains with the names of whoever earned it. Not rolling is free, and earns nothing tonight.

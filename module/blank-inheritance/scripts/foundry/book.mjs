@@ -51,6 +51,94 @@ import { recordLogEntry } from "./session-log.mjs";
 import { fileToStory, openStorySoFar } from "./story-so-far.mjs";
 import { bookEditsState, checkPage, loadBookEdits, overlayEpisode, resetBookEditsCache, saveBookEdit, saveBookSeal } from "./book-edits.mjs";
 import { savedLabel } from "../core/book/edits.mjs";
+import { registerDeckSettings } from "./runner-rest-deck.mjs";
+import {
+  applyHauntRest,
+  chooseHauntRumourSet,
+  closeHauntNight,
+  dealHauntRumours,
+  drawHauntEvent,
+  hauntContext,
+  hauntEventMove,
+  hauntEventResult,
+  hauntEventRoll,
+  playedHauntEvent,
+  putBackHauntEvent,
+  rumourRoll,
+  shiftHauntRegular,
+  toggleHauntSetback,
+  toggleHauntUpgrade
+} from "./book-haunts.mjs";
+import { arrivalFor, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
+import { leverClock } from "../core/book/view.mjs";
+import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
+import { isLaterMoment } from "../core/day-ring.mjs";
+import { loadAuthored, objectiveStates } from "./objectives-store.mjs";
+import { runObjectiveTrigger } from "./objectives-runner.mjs";
+
+/**
+ * The objectives a page's chips name, as they stand now and as they were written (for the words on each chip). The
+ * authored files are fetched once each by the objectives store.
+ */
+async function objectivesFor(scene) {
+  const ids = [...new Set((scene?.objectives ?? []).map((o) => o.objective))];
+  if (!ids.length) return {};
+  let states = {};
+  try {
+    states = Object.fromEntries(objectiveStates().map((s) => [s.id, s]));
+  } catch {}
+  const docs = {};
+  for (const id of ids) {
+    const doc = await loadAuthored(id).catch(() => null);
+    if (doc) docs[id] = { title: doc.title, parts: Object.fromEntries((doc.parts ?? []).map((p) => [p.id, p.text])) };
+  }
+  return { states, docs };
+}
+
+const subsystemCache = new Map();
+
+/** The subsystems behind a page's clocks, fetched once each. */
+async function subsystemsFor(scene) {
+  const out = {};
+  for (const id of new Set((scene?.levers ?? []).map((l) => l.clock).filter(Boolean))) {
+    if (!subsystemCache.has(id)) subsystemCache.set(id, await fetchModuleJson(`data/campaign/subsystems/${id}.json`).catch(() => null));
+    if (subsystemCache.get(id)) out[id] = subsystemCache.get(id);
+  }
+  return out;
+}
+
+/**
+ * The compactor rises by itself (D059, kept from the Runner): when a round of a fight set up from a Book card with a
+ * clock ends, that clock goes up one, unless the GM switched it off on the card; the new threshold is said when one is
+ * crossed. Only the active GM writes.
+ */
+Hooks.on("updateCombat", async (combat, changed, options = {}) => {
+  if (!game.user?.isGM || !("round" in (changed ?? {}))) return;
+  const activeGm = game.users?.activeGM;
+  if (activeGm && activeGm.id !== game.user.id) return;
+  const fight = combat?.getFlag?.(MODULE_ID, "fight");
+  if (!fight?.beatId || !roundEnded(changed.round, { direction: options?.direction ?? 1 })) return;
+  const found = (await allScenes()).find(({ scene }) => scene.backdrop === fight.briefId && scene.levers?.some((l) => l.id === fight.beatId && l.clock));
+  if (!found) return;
+  const lever = found.scene.levers.find((l) => l.id === fight.beatId);
+  const subsystem = (await subsystemsFor(found.scene))[lever.clock];
+  const before = leverClock(found.scene, lever, bookState(), subsystem);
+  if (!before?.auto) return;
+  const step = clockStepOnRound(before);
+  if (!step) return;
+  const next = await updateBook((s) => nudgeClock(s, found.scene.id, lever.id, before.poolId, step));
+  const after = leverClock(found.scene, lever, next, subsystem);
+  const crossed = after?.latest && after.latest.atValue !== before.latest?.atValue ? after.latest : null;
+  await recordLogEntry({ text: `${after.name}: ${before.current} → ${after.current} (round ${changed.round}).`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `clock::${before.poolId}` }).catch(() => {});
+  ui.notifications.info(`${after.name} rises to ${after.current} of ${after.limit}.${crossed ? ` ${crossed.effect}` : ""}`);
+});
+
+/** When an objective changes (a chip here, the Console's board, a player's Journal), the Book's chips follow. */
+for (const hook of ["createJournalEntryPage", "updateJournalEntryPage", "deleteJournalEntryPage"]) {
+  Hooks.on(hook, (page) => {
+    if (game.user?.isGM && page?.getFlag?.("blank-inheritance", "objective")) refreshBook();
+  });
+}
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -70,6 +158,9 @@ const ARM_MS = 6000;
 /* ------------------------------------------------------------------ settings and state */
 
 export function registerBookSettings() {
+  // The haunts' decks, the places' attitudes and the factions' standing (core/event-deck.mjs, core/haunt-regulars.mjs,
+  // D050 to D052): the Book runs the haunts now, so it registers them and redraws when they change.
+  registerDeckSettings(() => refreshBook());
   game.settings.register(MODULE_ID, SETTING_STATE, {
     scope: "world",
     config: false,
@@ -177,12 +268,44 @@ async function allScenes() {
   return out;
 }
 
-/** Where a scene's page sits in The Story So Far: ordered across episodes, labelled with its episode. */
+/**
+ * Where a scene's page sits in The Story So Far: ordered across episodes, labelled with its episode. A haunt's page sits
+ * at the end of the episode the table is in, since a night's rest comes after the day.
+ */
 async function storyPlace(scene) {
+  if (scene.kind === "haunt") {
+    const story = await loadEpisode(bookState().story ?? "c1e1");
+    const number = story?.episode?.number ?? 0;
+    return { sceneId: scene.id, n: number * 100 + 80 + (scene.order ?? 0), title: `E${number} · The night · ${scene.title}` };
+  }
   const found = (await allScenes()).find((x) => x.scene.id === scene.id);
   const book = found ? await loadEpisode(found.episodeId) : null;
   const number = book?.episode?.number ?? 0;
   return { sceneId: scene.id, n: number * 100 + (scene.order ?? 0), title: `E${number} · ${scene.order ?? ""}. ${scene.title}` };
+}
+
+const episodeFiles = new Map();
+
+/**
+ * The day ring follows the story (design/ux-doctrine.md §7a, "the ring is the fiction's time of day"): when the table
+ * goes live on a scene, the ring moves to that scene's day and quarter, from its episode file (data/episodes, written by
+ * `story quarters` from the chapter plan). Forward only: going back to an earlier scene never winds the day back, and
+ * a scene with no time of its own (a haunt, a narration) leaves the ring alone.
+ */
+async function followDayRing(scene, episodeId) {
+  if (!scene?.backdrop || scene.kind === "haunt" || !game.user?.isGM) return;
+  const ref = (await loadEpisode(episodeId))?.episode?.ref;
+  if (!ref) return;
+  if (!episodeFiles.has(ref)) episodeFiles.set(ref, await fetchModuleJson(`data/campaign/episodes/${ref}.json`).catch(() => null));
+  const entry = (episodeFiles.get(ref)?.scenes ?? []).find((s) => s.briefRef === scene.backdrop);
+  if (!Number.isInteger(entry?.day) || !entry?.quarter) return;
+  const { currentMoment, setMoment } = await import("./campaign-state.mjs");
+  if (isLaterMoment({ day: entry.day, quarter: entry.quarter }, currentMoment())) await setMoment({ day: entry.day, quarter: entry.quarter });
+}
+
+/** Which Book a scene id belongs to: its episode id, or null. */
+async function episodeOf(sceneId) {
+  return (await allScenes()).find((x) => x.scene.id === sceneId)?.episodeId ?? null;
 }
 
 const partyNames = () =>
@@ -211,19 +334,60 @@ async function goLiveTo(scene) {
     } else await cueScene(target.id);
   }
   if (scene.sound) applySoundscape(scene.sound).catch((err) => console.warn("Blank Inheritance | The Book could not set the sound:", err));
-  await updateBook((s) => goLive(s, scene.id, Date.now()));
+  const episodeId = await episodeOf(scene.id);
+  await updateBook((s) => goLive(s, scene.id, Date.now(), { episodeId, isHaunt: scene.kind === "haunt" }));
+  await followDayRing(scene, episodeId).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   await recordLogEntry({ text: `Live: ${scene.title}.`, nowIso: new Date().toISOString(), scene: target?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
 }
 
-/** When the table's scene changes by any route, the Book follows it if that scene is one of its backdrops. */
+/**
+ * When the table's scene changes by any route, the Book follows it if that scene is one of its backdrops. When The City
+ * takes a group to a haunt (a night's rest, the next group's turn after a split), the Book also opens that haunt's
+ * page: the GM pressed Go on The City, so the table moving there is what they asked for. When the table leaves the
+ * haunts for the story again, a Book still on a haunt page follows it back.
+ */
 Hooks.on("updateScene", async (doc, change) => {
   if (!game.user?.isGM || change?.active !== true) return;
   const briefRef = doc.getFlag(MODULE_ID, "briefRef");
   if (!briefRef) return;
   const state = bookState();
   const found = (await allScenes()).find(({ scene }) => scene.backdrop === briefRef);
-  if (found && state.live !== found.scene.id) await updateBook((s) => goLive(s, found.scene.id, Date.now()));
+  if (!found) return;
+  const isHaunt = found.scene.kind === "haunt";
+  const readingHaunt = state.episode === "haunts";
+  const follow = isHaunt || readingHaunt;
+  await followDayRing(found.scene, found.episodeId).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
+  if (state.live === found.scene.id && (!follow || state.reading === found.scene.id)) return;
+  await updateBook((s) => {
+    let next = goLive(s, found.scene.id, Date.now(), { episodeId: found.episodeId, isHaunt });
+    if (follow) next = setReading(setEpisode(next, found.episodeId), found.scene.id);
+    return next;
+  });
 });
+
+/**
+ * Tell the Stagecraft stage a cue has come (the hook the Runner's triggers used, so foundry/stagecraft-bridge.mjs
+ * answers it unchanged), and keep it in the session log.
+ */
+function fireStageCue(scene, cue, beatId = null) {
+  Hooks.callAll("blankInheritance.triggerFired", { briefId: scene.backdrop ?? scene.id, beatId, trigger: { id: cue.id, kind: "stage", label: cue.label } });
+  recordLogEntry({ text: `Stage: ${cue.label}`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+}
+
+/** Close one group's turn on The City, when the scene just closed is the turn it is waiting on. */
+async function advanceCityQueue(briefRef) {
+  if (!briefRef) return false;
+  try {
+    const { cityState, onCitySceneClosed } = await import("./city-state.mjs");
+    const state = cityState();
+    const current = (state.queue ?? []).find((e) => e.key === state.currentKey);
+    if (current?.briefRef !== briefRef) return false;
+    return await onCitySceneClosed(briefRef, null);
+  } catch (err) {
+    console.error("Blank Inheritance | The City could not move on from this scene:", err);
+    return false;
+  }
+}
 
 /* ------------------------------------------------------------------ checks: the console reports back */
 
@@ -236,7 +400,17 @@ function wrapCheckConsole() {
   const before = checkConsoleProvider();
   setCheckConsoleProvider({
     async context(session) {
-      if (session?.source?.kind !== "book") return before.context ? before.context(session) : null;
+      const kind = session?.source?.kind;
+      if (kind === "book-haunt" || kind === "book-rumour") {
+        const found = await hauntOf(session);
+        if (!found) return null;
+        if (kind === "book-rumour") return { title: `${found.page.title}: getting the room talking`, outcomes: {}, bySkill: null, recordedDegree: null, tally: null, canMark: true };
+        const event = found.page.events.find((e) => e.id === session.source.eventId);
+        const outcomes = {};
+        for (const [d, c] of Object.entries(DEGREE_TO_CONSOLE)) if (event?.outcomes?.[d]?.text) outcomes[c] = event.outcomes[d].text;
+        return { title: event?.title ?? found.page.title, outcomes, bySkill: null, recordedDegree: null, tally: null, canMark: true };
+      }
+      if (kind !== "book") return before.context ? before.context(session) : null;
       const found = await leverOf(session);
       if (!found) return null;
       const outcomes = {};
@@ -244,7 +418,19 @@ function wrapCheckConsole() {
       return { title: found.lever.title, outcomes, bySkill: null, recordedDegree: null, tally: null, canMark: true };
     },
     async record(args) {
-      if (args?.session?.source?.kind !== "book") return before.record?.(args);
+      const kind = args?.session?.source?.kind;
+      if (kind === "book-haunt" || kind === "book-rumour") {
+        const degree = DEGREE_FROM_CONSOLE[args.degree];
+        const found = await hauntOf(args.session);
+        if (!found || !degree) return;
+        if (args.kind === "hand" && args.userId) {
+          const seen = recordedHands.get(args.session.id) ?? new Set();
+          seen.add(args.userId);
+          recordedHands.set(args.session.id, seen);
+        }
+        return recordHauntRoll(found.page, args.session, degree, args.userId ? partyNames()[args.userId] ?? null : null);
+      }
+      if (kind !== "book") return before.record?.(args);
       const found = await leverOf(args.session);
       const degree = DEGREE_FROM_CONSOLE[args.degree];
       if (!found || !degree) return;
@@ -257,6 +443,29 @@ function wrapCheckConsole() {
       await updateBook((s) => recordResult(s, found.scene, found.lever, { who, degree, at: Date.now(), cast: castIndex(found.book) }));
     }
   });
+}
+
+/** The haunt page a check the Book opened at a haunt belongs to. */
+async function hauntOf(session) {
+  const id = session?.source?.sceneId;
+  for (const { scene, episodeId } of await allScenes()) if (scene.id === id && scene.kind === "haunt") return { page: scene, book: await loadEpisode(episodeId) };
+  return null;
+}
+
+/**
+ * A roll at a haunt has landed: an event's result moves whoever it moves (the first result tonight only: the event
+ * happened once), and a roll at the rumour mill deals that player their three.
+ */
+async function recordHauntRoll(page, session, degree, who) {
+  if (session.source.kind === "book-rumour") {
+    const step = await dealHauntRumours(page, bookState(), degree, who);
+    if (step) await updateBook(step);
+    return;
+  }
+  const eventId = session.source.eventId;
+  if (hauntVisit(bookState(), page.id).results[eventId]) return;
+  const step = await hauntEventResult(page, bookState(), eventId, degree);
+  if (step) await updateBook(step);
 }
 
 async function leverOf(session) {
@@ -281,6 +490,13 @@ Hooks.on("updateSetting", async (setting) => {
     const now = currentCheck();
     const was = lastSession;
     lastSession = now;
+    if ((was?.source?.kind === "book-haunt" || was?.source?.kind === "book-rumour") && (!now || now.id !== was.id)) {
+      const found = await hauntOf(was);
+      const hands = recordedHands.get(was.id) ?? new Set();
+      const rows = sessionResults(was).filter((r) => r.degree && !hands.has(r.userId));
+      for (const r of rows) if (found) await recordHauntRoll(found.page, was, DEGREE_FROM_CONSOLE[r.degree], r.name ?? null);
+      recordedHands.delete(was.id);
+    }
     if (was?.source?.kind === "book" && (!now || now.id !== was.id)) {
       const found = await leverOf(was);
       const hands = recordedHands.get(was.id) ?? new Set();
@@ -340,9 +556,35 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       editPage: GMBook.#onEditPage,
       saveEdit: GMBook.#onSaveEdit,
       cancelEdit: GMBook.#onCancelEdit,
-      sealPage: GMBook.#onSealPage
+      sealPage: GMBook.#onSealPage,
+      hauntDraw: GMBook.#onHauntDraw,
+      hauntPlayed: GMBook.#onHauntPlayed,
+      hauntPutBack: GMBook.#onHauntPutBack,
+      hauntResult: GMBook.#onHauntResult,
+      hauntMove: GMBook.#onHauntMove,
+      hauntRoll: GMBook.#onHauntRoll,
+      regularShift: GMBook.#onRegularShift,
+      regularStage: GMBook.#onRegularStage,
+      hauntUpgrade: GMBook.#onHauntUpgrade,
+      hauntSetback: GMBook.#onHauntSetback,
+      rumourSet: GMBook.#onRumourSet,
+      rumourDeal: GMBook.#onRumourDeal,
+      rumourRoll: GMBook.#onRumourRoll,
+      hauntRest: GMBook.#onHauntRest,
+      closeNight: GMBook.#onCloseNight,
+      objectiveAct: GMBook.#onObjectiveAct,
+      clockNudge: GMBook.#onClockNudge,
+      clockAuto: GMBook.#onClockAuto,
+      stageCue: GMBook.#onStageCue,
+      locations: GMBook.#onLocations
     }
   };
+
+  /** The Location Editor on the Campaign Map, where a scene is placed (the key the Scene Runner's header had). */
+  static async #onLocations() {
+    const { openLocationEditorOnMap } = await import("./location-editor.mjs");
+    await openLocationEditorOnMap();
+  }
 
   // The body keeps its scroll across a re-render, so a press never throws the GM back to the top of the page.
   static PARTS = { book: { template: TEMPLATE, scrollable: [".bi-book__body"] } };
@@ -378,7 +620,24 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const episodeId = state.episode ?? idx.episodes?.[0]?.id ?? null;
     const book = await loadEpisode(episodeId);
     await primeStagePortraits().catch(() => null);
-    const view = book ? bookView(book, state, { now: Date.now(), partyNames: partyNames(), liveTitle: game.scenes?.active?.name ?? null }) : { empty: true };
+    const reading = book?.scenes?.find((s) => s.id === state.reading) ?? book?.scenes?.[0] ?? null;
+    const haunt = reading?.kind === "haunt" ? hauntContext(reading, state) : null;
+    const objectives = await objectivesFor(reading);
+    const subsystems = await subsystemsFor(reading);
+    const view = book ? bookView(book, state, { now: Date.now(), partyNames: partyNames(), liveTitle: game.scenes?.active?.name ?? null, haunt, objectives, subsystems }) : { empty: true };
+    if (!view.empty) {
+      for (const c of [...(view.objectives ?? []), ...view.levers.flatMap((l) => l.objectives ?? [])]) c.armed = this.#armed === `objective:${c.index}`;
+    }
+    if (view.haunt) {
+      for (const r of [...view.haunt.regulars, ...view.haunt.walkOns]) r.portrait = r.npc ? stagePortraitFor(r.npc) ?? null : null;
+      for (const e of view.haunt.deck.drawn) {
+        e.checkOpen = currentCheck()?.source?.kind === "book-haunt" && currentCheck()?.source?.eventId === e.id;
+        e.rollLabel = e.rollSpec?.ways?.length ? e.rollSpec.ways.map((w) => w[0].toUpperCase() + w.slice(1)).join(", ") : "any skill";
+      }
+      if (view.haunt.rumours) view.haunt.rumours.checkOpen = currentCheck()?.source?.kind === "book-rumour";
+      view.haunt.armedRest = this.#armed === "hauntRest";
+      view.haunt.armedClose = this.#armed === "closeNight";
+    }
     // A different scene always opens clean on its Open, however it was reached (Next, the episode list, Close, the API).
     const shown = view.scene?.id ?? null;
     if (shown !== this.#shown) {
@@ -412,7 +671,15 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       open: this.#open,
       view,
       tab: this.#tab,
-      tabs: TABS.map((id, i) => ({ id, n: i + 1, label: { open: "Open", play: "Play", land: "Land" }[id], on: id === this.#tab, count: id === "play" ? view.leverCounts?.available ?? 0 : id === "land" ? view.landings?.length ?? 0 : view.open?.read?.length ?? 0 })),
+      tabs: TABS.map((id, i) => ({
+        id,
+        n: i + 1,
+        label: view.haunt ? { open: "Open", play: "The night", land: "Morning" }[id] : { open: "Open", play: "Play", land: "Land" }[id],
+        on: id === this.#tab,
+        count: view.haunt
+          ? id === "play" ? view.haunt.deck.drawn.length : id === "land" ? (view.haunt.rest?.applied ? 0 : 1) : view.open?.read?.length ?? 0
+          : id === "play" ? view.leverCounts?.available ?? 0 : id === "land" ? view.landings?.length ?? 0 : view.open?.read?.length ?? 0
+      })),
       drawer: this.#drawer,
       sizes: SIZES.map((s) => ({ ...s, on: s.id === size })),
       armedGoLive: this.#armed === "goLive",
@@ -709,6 +976,27 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!handout) return ui.notifications.warn(`The handout ${lever.handout.handoutId} could not be found.`);
     await fileHandout(handout, { audience: "table", confirm: false });
     await recordLogEntry({ text: `Gave: ${handout.title ?? handout.id}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}/${lever.id}` }).catch(() => {});
+    // Giving the paper gives the objective it carries (D059): the press was the deliberate act, so nothing more is asked.
+    for (const o of (scene.objectives ?? []).filter((x) => x.lever === lever.id && x.act === "give")) {
+      await runObjectiveTrigger({ act: "give", objectiveRef: o.objective }, { scene: canvas?.scene?.name ?? scene.title, confirm: false, quiet: true }).catch((err) =>
+        console.error(`Blank Inheritance | Could not give "${o.objective}" with its handout:`, err)
+      );
+    }
+    this.render();
+  }
+
+  /**
+   * An objective chip: give, tick, reveal, strike out or close, at the moment it happens. Giving puts it on every
+   * player's screen, so it arms first; closing asks for the Record's paragraph (objectives-runner.mjs).
+   */
+  static async #onObjectiveAct(event, target) {
+    const { scene } = await this.#current();
+    const index = Number(target.dataset.index);
+    const o = scene?.objectives?.[index];
+    if (!o) return;
+    if (o.act === "give" && !this.#arm(`objective:${index}`)) return;
+    const changed = await runObjectiveTrigger({ act: o.act, objectiveRef: o.objective, partRef: o.part }, { scene: canvas?.scene?.name ?? scene.title, confirm: false });
+    if (changed) await recordLogEntry({ text: `Objective: ${o.act} ${o.objective}${o.part ? `/${o.part}` : ""}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
     this.render();
   }
 
@@ -717,8 +1005,41 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!lever?.encounter || !this.#arm(`lever:${lever.id}`)) return;
     const encounter = await fetchModuleJson(`data/campaign/encounters/${lever.encounter}.json`).catch(() => null);
     if (!encounter) return ui.notifications.warn(`The encounter ${lever.encounter} could not be found.`);
-    await setUpFight(encounter, { briefId: scene.backdrop, beatId: lever.id });
+    await setUpFight(encounter, { briefId: scene.backdrop, beatId: lever.id, clockAuto: clockOf(bookState(), scene.id, lever.id).auto !== false });
+    // A stage cue on the fight's card fires with it: the nest wakes on the stage as the combat starts.
+    for (const cue of (scene.stage ?? []).filter((c) => c.lever === lever.id)) fireStageCue(scene, cue, lever.id);
     this.render();
+  }
+
+  /** A stage cue, pressed: the Stagecraft stage calls on whoever it names and plays its blocking (stagecraft-bridge.mjs). */
+  static async #onStageCue(event, target) {
+    const { scene } = await this.#current();
+    const cue = scene?.stage?.[Number(target.dataset.index)];
+    if (cue) fireStageCue(scene, cue, cue.lever);
+  }
+
+  /** The clock on a card, one step by hand (the round's own rise is the updateCombat hook's). */
+  static async #onClockNudge(event, target) {
+    const { scene, lever, state } = await this.#lever(target);
+    if (!lever?.clock) return;
+    const subsystem = (await subsystemsFor(scene))[lever.clock];
+    const before = leverClock(scene, lever, state, subsystem);
+    const delta = Math.sign(Number(target.dataset.delta) || 0);
+    if (!before || !delta || (delta > 0 && !before.canRaise) || (delta < 0 && !before.canLower)) return;
+    const next = await updateBook((s) => nudgeClock(s, scene.id, lever.id, before.poolId, delta));
+    const after = leverClock(scene, lever, next, subsystem);
+    await recordLogEntry({ text: `${after.name}: ${before.current} → ${after.current}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `clock::${before.poolId}` }).catch(() => {});
+  }
+
+  /** Whether the clock rises by itself as the fight's rounds end; shown on the card, so nothing is hidden. */
+  static async #onClockAuto(event, target) {
+    const { scene, lever, state } = await this.#lever(target);
+    if (!lever?.clock) return;
+    const auto = !(clockOf(state, scene.id, lever.id).auto !== false);
+    await updateBook((s) => setClockAuto(s, scene.id, lever.id, auto));
+    for (const combat of game.combats?.filter((c) => c.getFlag(MODULE_ID, "fight")?.beatId === lever.id && c.getFlag(MODULE_ID, "fight")?.briefId === scene.backdrop) ?? []) {
+      await combat.setFlag(MODULE_ID, "fight", { ...combat.getFlag(MODULE_ID, "fight"), clockAuto: auto });
+    }
   }
 
   static async #onDeparture(event, target) {
@@ -748,7 +1069,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const scene = canvas?.scene;
     if (!person || !scene) return ui.notifications.warn("There is no scene on the canvas to put them on.");
     const member = { id: person.npc ?? person.id, npcRef: person.npc ?? person.id, label: person.name, called: person.called };
-    await summonToStage(scene, summonDescriptorFor(member, "announced"));
+    await summonToStage(scene, summonDescriptorFor(member, arrivalFor(bookState(), person)));
+    await updateBook((s) => markMet(s, person.id, Date.now()));
   }
 
   static async #onAttitude(event, target) {
@@ -789,6 +1111,9 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const told = landing?.told ?? (stamp?.custom ? null : null);
     if (told) await fileToStory({ ...(await storyPlace(scene)), key: "told", kind: "told", paragraphs: [told] }).catch(() => {});
     await recordLogEntry({ text: `Closed ${scene.title}${stamp?.title ? `: ${stamp.title}` : ""}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+    // If this scene was one group's turn after a split on The City, the next group's scene starts (or the muster
+    // opens). A scene The City did not send anyone to is left alone: its own departure is a card, pressed by hand.
+    await advanceCityQueue(scene.backdrop);
     // Move the GM's page on; the table moves only when they press Go live.
     const next = (landing?.next && book.scenes.find((s) => s.id === landing.next)) || book.scenes[book.scenes.indexOf(scene) + 1];
     if (next) {
@@ -878,6 +1203,118 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onStorySoFar() {
     openStorySoFar();
   }
+
+  /* ---------------------------------------------------------------- a haunt (book-haunts.mjs) */
+
+  async #haunt() {
+    const { scene, state, book } = await this.#current();
+    return scene?.kind === "haunt" ? { page: scene, state, book } : {};
+  }
+
+  static async #onHauntDraw() {
+    const { page, state } = await this.#haunt();
+    if (!page) return;
+    const event = await drawHauntEvent(page, state);
+    if (!event) ui.notifications.info("The deck is empty: every event here has been played or is on the table.");
+    this.#tab = "play";
+    this.render();
+  }
+
+  static async #onHauntPlayed(event, target) {
+    const { page } = await this.#haunt();
+    if (page) await playedHauntEvent(page, target.dataset.eventId);
+  }
+
+  static async #onHauntPutBack(event, target) {
+    const { page } = await this.#haunt();
+    if (page) await putBackHauntEvent(page, target.dataset.eventId);
+  }
+
+  static async #onHauntResult(event, target) {
+    const { page, state } = await this.#haunt();
+    if (!page) return;
+    const step = await hauntEventResult(page, state, target.dataset.eventId, target.dataset.degree);
+    if (step) await updateBook(step);
+  }
+
+  static async #onHauntMove(event, target) {
+    const { page, state } = await this.#haunt();
+    if (!page) return;
+    const step = await hauntEventMove(page, state, target.dataset.eventId);
+    if (step) await updateBook(step);
+  }
+
+  static async #onHauntRoll(event, target) {
+    const { page } = await this.#haunt();
+    if (!page) return;
+    wrapCheckConsole();
+    await hauntEventRoll(page, target.dataset.eventId);
+    this.render();
+  }
+
+  static async #onRegularShift(event, target) {
+    const { page } = await this.#haunt();
+    if (page) await shiftHauntRegular(page, target.dataset.regularId, Number(target.dataset.change));
+  }
+
+  static async #onRegularStage(event, target) {
+    const { page } = await this.#haunt();
+    const r = page?.regulars?.find((x) => x.id === target.dataset.regularId);
+    const scene = canvas?.scene;
+    if (!r || !scene) return ui.notifications.warn("There is no scene on the canvas to put them on.");
+    await summonToStage(scene, summonDescriptorFor({ id: r.npc ?? r.id, npcRef: r.npc ?? r.id, label: r.name }, arrivalFor(bookState(), { id: r.npc ?? r.id })));
+    await updateBook((s) => markMet(s, r.npc ?? r.id, Date.now()));
+  }
+
+  static async #onHauntUpgrade(event, target) {
+    const { page } = await this.#haunt();
+    if (page) await toggleHauntUpgrade(page, target.dataset.id);
+  }
+
+  static async #onHauntSetback(event, target) {
+    const { page } = await this.#haunt();
+    if (page) await toggleHauntSetback(page, target.dataset.id);
+  }
+
+  static async #onRumourSet(event, target) {
+    const { page } = await this.#haunt();
+    if (page) await chooseHauntRumourSet(page, target.dataset.setId);
+  }
+
+  static async #onRumourDeal(event, target) {
+    const { page, state } = await this.#haunt();
+    if (!page) return;
+    const step = await dealHauntRumours(page, state, target.dataset.degree, null);
+    if (step) await updateBook(step);
+  }
+
+  static async #onRumourRoll() {
+    const { page } = await this.#haunt();
+    if (!page) return;
+    wrapCheckConsole();
+    await rumourRoll(page);
+    this.render();
+  }
+
+  /** The night's rest heals the characters it covers: one-way, so it arms first. */
+  static async #onHauntRest() {
+    if (!this.#arm("hauntRest")) return;
+    const { page, state } = await this.#haunt();
+    if (!page) return;
+    const step = await applyHauntRest(page, state);
+    if (step) await updateBook(step);
+    else ui.notifications.info("Tonight's rest has already been applied.");
+  }
+
+  /** The night is over: one-way, so it arms first. The City then moves the next group on, if the party split. */
+  static async #onCloseNight() {
+    if (!this.#arm("closeNight")) return;
+    const { page, state } = await this.#haunt();
+    if (!page) return;
+    const { step, moved } = await closeHauntNight(page, state);
+    await updateBook(step);
+    ui.notifications.info(moved ? `${page.title} is over. The City is taking the next group to theirs.` : `${page.title} is over. When the table is ready, open the morning and go live.`);
+  }
 }
 
 /* ------------------------------------------------------------------ mounting */
@@ -913,4 +1350,35 @@ export async function openBook(episodeId = null, sceneId = null) {
 
 export function getBook() {
   return active;
+}
+
+/**
+ * The episode the table is in, as the rest of the module names it (data/episodes/<ref>.json): the objectives board, the
+ * opening titles and the Palette ask this now that the Scene Runner is retired (it kept the same in `runnerEpisode`).
+ */
+export async function currentEpisodeRef() {
+  return (await loadEpisode(bookState().story ?? (await loadIndex()).episodes?.[0]?.id))?.episode?.ref ?? null;
+}
+
+/** The scene brief whose Foundry scene the table is on, by the Book's live scene (what `runnerBrief` used to hold). */
+export async function currentBriefRef() {
+  const live = bookState().live;
+  return live ? (await allScenes()).find(({ scene }) => scene.id === live)?.scene?.backdrop ?? null : null;
+}
+
+/** Open the Book on the page whose backdrop is this scene brief (the admin panel's jump, a cue by brief), if there is one. */
+export async function openBookOnBrief(briefRef) {
+  const found = (await allScenes()).find(({ scene }) => scene.backdrop === briefRef);
+  if (!found) return null;
+  return openBook(found.episodeId, found.scene.id);
+}
+
+/** Open the Book on the first page of the Book episode an episode file belongs to (the opening titles' episode). */
+export async function openBookOnEpisodeRef(ref, briefRef = null) {
+  if (briefRef && (await openBookOnBrief(briefRef))) return getBook();
+  for (const ep of (await loadIndex()).episodes ?? []) {
+    const book = await loadEpisode(ep.id);
+    if (book?.episode?.ref === ref) return openBook(ep.id, book.scenes?.[0]?.id ?? null);
+  }
+  return null;
 }

@@ -39,9 +39,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
 const themeSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "runner-theme.mjs"), "utf8");
-const runnerSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-runner.mjs"), "utf8");
 const closeSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-close.mjs"), "utf8");
-const panelHbs = readFileSync(path.join(moduleRoot, "templates", "runner", "panel.hbs"), "utf8");
 const closeHbs = readFileSync(path.join(moduleRoot, "templates", "console", "scene-close.hbs"), "utf8");
 const css = readFileSync(path.join(moduleRoot, "styles", "bi-components.css"), "utf8");
 const en = JSON.parse(readFileSync(path.join(moduleRoot, "lang", "en.json"), "utf8"));
@@ -52,38 +50,6 @@ test("foundry/runner-theme.mjs is the one place the light/dark client setting is
   assert.match(themeSrc, /export async function setRunnerTheme\(/);
   assert.match(themeSrc, /scope:\s*"client"/, "the theme must be per-GM, not a world setting");
   assert.match(themeSrc, /default:\s*"dark"/, "dark is Ingram's own stated preference, and must stay the default");
-});
-
-test("scene-runner.mjs shares foundry/runner-theme.mjs rather than keeping its own copy of the setting", () => {
-  assert.match(runnerSrc, /import \{[^}]*registerRunnerThemeSetting[^}]*currentRunnerTheme[^}]*setRunnerTheme[^}]*\} from "\.\/runner-theme\.mjs"/s);
-  assert.doesNotMatch(runnerSrc, /SETTING_THEME/, "the old local theme-setting constant must be gone, not left dead alongside the shared module");
-
-  const registerFn = runnerSrc.match(/export function registerSceneRunnerSettings\(\) \{[\s\S]*?\n\}/);
-  assert.ok(registerFn, "registerSceneRunnerSettings is missing");
-  assert.match(registerFn[0], /registerRunnerThemeSetting\(\)/, "registerSceneRunnerSettings no longer registers the shared theme setting");
-});
-
-test("scene-runner.mjs#_prepareContext exposes theme/themeIsDark on both the early-return and full-render paths", () => {
-  const themeMentions = runnerSrc.match(/themeIsDark:\s*currentRunnerTheme\(\)\s*===\s*"dark"/g) ?? [];
-  assert.ok(themeMentions.length >= 2, `expected themeIsDark on both _prepareContext return paths, found ${themeMentions.length}`);
-});
-
-test("the theme toggle is wired end to end: action registered, handler flips and persists via the shared setter", () => {
-  assert.match(runnerSrc, /toggleTheme:\s*SceneRunner\.#onToggleTheme/, "toggleTheme is not wired as a DEFAULT_OPTIONS action");
-  const handler = runnerSrc.match(/static async #onToggleTheme\(\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(handler, "#onToggleTheme is missing");
-  assert.match(handler[0], /setRunnerTheme\(/, "the handler no longer calls the shared setRunnerTheme");
-  assert.match(handler[0], /this\.render\(/, "flipping the theme must re-render so the change is visible immediately");
-});
-
-test("panel.hbs carries data-bi-theme on the runner root and a real toggle button using the boolean, not a hand-rolled {{#eq}}", () => {
-  assert.match(panelHbs, /<section class="bi-runner" data-bi-theme="\{\{theme\}\}">/, "the runner root must declare its own theme for the CSS attribute selector to match");
-  assert.match(panelHbs, /data-action="toggleTheme"/);
-  // This project has no {{#eq}} Handlebars helper (confirmed twice live this
-  // session, once for the equipment panel and once here) -- the icon must
-  // switch on the pre-computed boolean, never on a raw string comparison.
-  assert.doesNotMatch(panelHbs, /\{\{#eq\b/, "no {{#eq}} helper exists in this project's Handlebars setup");
-  assert.match(panelHbs, /\{\{#if themeIsDark\}\}/);
 });
 
 test("foundry/scene-close.mjs reads the SAME shared theme as the runner, so the two dialogues can never disagree", () => {
@@ -118,12 +84,6 @@ test("scene-close.hbs renders highlights only when there is one, with a fallback
   const opens = (withoutComments.match(/\{\{#(if|each|unless)\b/g) ?? []).length;
   const closes = (withoutComments.match(/\{\{\/(if|each|unless)\}\}/g) ?? []).length;
   assert.equal(opens, closes, `scene-close.hbs has unbalanced Handlebars blocks (${opens} opens, ${closes} closes)`);
-});
-
-test("the Summon gallery is gone with its template and its styles (2026-10-04, D060): the stage's own wings bring anyone on", () => {
-  assert.ok(!existsSync(path.join(moduleRoot, "templates", "runner", "summon-row.hbs")), "templates/runner/summon-row.hbs is still there");
-  assert.doesNotMatch(panelHbs, /summon-row\.hbs|data-section="summon"/);
-  assert.doesNotMatch(css, /\.bi-summon__/, "the gallery's styles outlived it");
 });
 
 test("every new class this pass introduces is real, styled CSS -- not markup pointing at a rule that doesn't exist", () => {

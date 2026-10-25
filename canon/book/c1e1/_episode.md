@@ -1,6 +1,7 @@
 ---
 id: c1e1
 title: Mother's Maiden Name
+ref: episode-c1e1-mothers-maiden-name
 number: 1
 days: Day 0 and Day 1
 level: 1, rising to 2 after the first fight

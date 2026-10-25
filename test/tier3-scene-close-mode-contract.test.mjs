@@ -28,20 +28,9 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
-const runnerSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-runner.mjs"), "utf8");
 const closeSrc = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-close.mjs"), "utf8");
 const closeHbs = readFileSync(path.join(moduleRoot, "templates", "console", "scene-close.hbs"), "utf8");
 const css = readFileSync(path.join(moduleRoot, "styles", "bi-components.css"), "utf8");
-
-test("both scene-runner.mjs call sites that open the close dialogue pass the leaving/current brief's own mode", () => {
-  const cueSceneFn = runnerSrc.match(/static async #onCueScene\(event, target\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(cueSceneFn, "#onCueScene is missing from scene-runner.mjs");
-  assert.match(cueSceneFn[0], /openSceneCloseDialogue\(\{[^}]*mode:\s*brief\?\.mode/, "closing the LEAVING scene on cueScene no longer passes its own mode");
-
-  const closeSceneFn = runnerSrc.match(/static #onCloseScene\(\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(closeSceneFn, "#onCloseScene is missing from scene-runner.mjs");
-  assert.match(closeSceneFn[0], /openSceneCloseDialogue\(\{[^}]*mode:\s*this\._scene\?\.brief\?\.mode/, "the explicit Close Scene button no longer passes the current brief's mode");
-});
 
 test("the dialogue is TOLD which scene it is closing, and never guesses -- setContext carries brief, title and mode together", () => {
   assert.match(closeSrc, /setContext\(\{ briefRef = null, title = null, mode = null,/, "setContext no longer accepts brief/title/mode");

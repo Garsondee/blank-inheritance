@@ -1,6 +1,7 @@
 ---
 id: c1e2
 title: Scheduled Exercise
+ref: episode-c1e2-scheduled-exercise
 number: 2
 days: Day 2 and Day 3
 level: 2, rising to 3 at its end

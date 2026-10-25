@@ -76,11 +76,12 @@ gets: The second half of the job, and what the jam really is.
 The feed is packed solid with whatever the old town puts down its drains, pressed into something with a grain to it. It comes apart if you work it in the right place: it is a stack of wooden crates, stamped OLD LANDING. If they open one: rice wine, cigarettes with no tax stamp, tins of lamp oil and a bundle of blank customs forms already stamped, all in straw, with a tally chalked on the lid. Someone is smuggling, and that is all it says.
 crit: They clear it cleanly and fast; the machinery starts smoothly, and they get a good look at the crates and the chandlers' stamp before the feed takes them. [+found-the-crates] [thread crates]
 success: It clears, crates and all; the stamp is plain on every one. [+found-the-crates] [thread crates]
-fail: It clears with a shove and the compactor lurches into motion (if it's running, start it at 1). Splinters with a stamp on them go down the grate. [+found-the-crates]
+fail: It clears with a shove and the compactor lurches into motion: its clock on the fight card starts at 1. Splinters with a stamp on them go down the grate. [+found-the-crates]
 critfail: As failure, and they get a face full of standing water. Nobody is hurt, and nobody sees what the jam was.
 
 ### Fight · The nest wakes {#the-nest}
 encounter: c1e1-flood-tunnel
+clock: c1e1-compactor-cycle
 stakes: Whoever is on the flooded floor when the machinery wakes the nest. If the compactor cycle starts, the feed closes on anyone still in it; the fight is easy on the dice and hard on anyone caught in the wrong place.
 gets: The first fight: six giant centipedes up out of the water around the grate.
 The machinery wakes the nest. Six giant centipedes come up out of the water around the grate. They are animals: nothing about them points at anything else. Once it is clear how the table means to finish it, ask the players how they end it.
@@ -118,7 +119,7 @@ Everyone goes up to level 2, their characters and their machines, before the nig
 ### Do · Where do you spend the night?
 departure: episode-c1e1--flood-tunnel
 gets: Each player's own night's rest, chosen on The City.
-Dismissed. Each of them picks where to spend the night: open The City and let them choose. The rests run in the Scene Runner, as they always have.
+Dismissed. Each of them picks where to spend the night: open The City and let them choose. When you press Go there, The City takes the first group to its rest and the Book opens that haunt's page by itself; closing each night moves the next group on.
 
 ## People
 
@@ -160,6 +161,23 @@ told: Section Nine went down the storm drains, powered the line and cleared the 
 looks like: They climbed out with the line still dead.
 becomes: Vetch writes them up, and the fortnight he gives them tomorrow starts with the drains again. [+drains-unfinished] [vetch -1]
 told: Section Nine went down the storm drains and came back up with the line still dead. Vetch wrote it down.
+
+## Stage
+
+- nest-wakes @the-nest: The nest wakes: six centipedes come up around the grate. It fires by itself when you set up the fight.
+
+## Objectives
+
+- Tick c1e1-storm-drains/waders: when they sign for the waders at the night lockup.
+- Tick c1e1-storm-drains/wear-them: when they are in the waders, going down the ladder.
+- Tick c1e1-storm-drains/dock-c: when they reach Dock C.
+- Reveal c1e1-storm-drains/power: when Vetch gives them the job at Dock C.
+- Reveal c1e1-storm-drains/feed: when Vetch gives them the job at Dock C.
+- Reveal c1e1-storm-drains/report: when Vetch gives them the job at Dock C.
+- Tick c1e1-storm-drains/power @power-the-line: when the line has power.
+- Tick c1e1-storm-drains/feed @clear-the-jam: when the jam is cleared.
+- Tick c1e1-storm-drains/report @the-top: when they report the line running at the top of the ladder.
+- Close c1e1-storm-drains @the-top: when the night's work is reported, done or not.
 
 ## Threads
 - rand: the green ink, if they filed the vial.

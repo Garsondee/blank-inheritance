@@ -60,9 +60,10 @@ test("The Story So Far receives only read-aloud and told lines, which are writte
   assert.match(story, /ownership: \{ default: OBSERVER \}/);
 });
 
-test("checks the Book did not open still reach the Scene Runner", () => {
-  assert.match(src, /if \(session\?\.source\?\.kind !== "book"\) return before\.context \? before\.context\(session\) : null;/);
-  assert.match(src, /if \(args\?\.session\?\.source\?\.kind !== "book"\) return before\.record\?\.\(args\);/);
+test("checks the Book did not open still reach whoever opened them; the Book's own kinds are its scenes and its haunts", () => {
+  assert.match(src, /if \(kind !== "book"\) return before\.context \? before\.context\(session\) : null;/);
+  assert.match(src, /if \(kind !== "book"\) return before\.record\?\.\(args\);/);
+  assert.match(src, /kind === "book-haunt" \|\| kind === "book-rumour"/);
 });
 
 test("the action names avoid the ones ApplicationV2 keeps for itself", () => {

@@ -21,33 +21,8 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const moduleRoot = path.resolve(here, "..", "module", "blank-inheritance", "scripts");
-const sceneRunner = readFileSync(path.join(moduleRoot, "foundry", "scene-runner.mjs"), "utf8");
 const travel = readFileSync(path.join(moduleRoot, "foundry", "travel.mjs"), "utf8");
 const sceneBuild = readFileSync(path.join(moduleRoot, "foundry", "scene-build.mjs"), "utf8");
-
-test("scene-runner imports the travel gate and the travel ritual", () => {
-  assert.match(sceneRunner, /import\s*\{\s*needsTravel\s*\}\s*from\s*"\.\.\/core\/travel-trigger\.mjs"/);
-  assert.match(sceneRunner, /import\s*\{\s*runTravelSequence\s*\}\s*from\s*"\.\/travel\.mjs"/);
-});
-
-test("cutting to a backdrop reads locationRef off both the active scene and the target, not just one", () => {
-  const cutTo = sceneRunner.match(/static async #onCutTo\([^)]*\)\s*\{[\s\S]*?\n  \}/);
-  assert.ok(cutTo, "could not find #onCutTo");
-  assert.match(cutTo[0], /game\.scenes\.active\?\.getFlag\(MODULE_ID,\s*"locationRef"\)/, "no longer reads the CURRENT scene's location");
-  assert.match(cutTo[0], /game\.scenes\.get\(targetSceneId\)\?\.getFlag\(MODULE_ID,\s*"locationRef"\)/, "no longer reads the TARGET scene's location");
-  assert.match(cutTo[0], /needsTravel\(fromRef,\s*toRef\)/, "no longer gates on needsTravel");
-  assert.match(cutTo[0], /runTravelSequence\(fromRef,\s*toRef,\s*targetSceneId\)/, "the travel branch no longer calls runTravelSequence");
-});
-
-test("scene-build stamps every real scene with the same locationRef flag travel.mjs and scene-runner both read", () => {
-  // The whole wiring only works because these three files agree on both the
-  // flag's NAME and which module namespaces it — confirmed here rather than
-  // trusted, since a rename in one place would otherwise fail silently (every
-  // cut would just read undefined on both sides and never travel).
-  assert.match(sceneBuild, /scene\.setFlag\(MODULE_ID,\s*"locationRef",\s*plan\.locationRef\)/);
-  assert.match(sceneRunner, /getFlag\(MODULE_ID,\s*"locationRef"\)/);
-  assert.match(travel, /HUB_SOURCE_ID\s*=\s*"the-city"/, "travel.mjs's hub scene id no longer matches scene-set.json's own \"the-city\" hub entry");
-});
 
 test("runTravelSequence always cues the destination, whether or not the map animation itself succeeded", () => {
   // The try/catch must wrap ONLY the animation, and the final cueScene call
@@ -114,4 +89,15 @@ test("convergeTokensOnHub cuts the viewed canvas to the hub itself before moving
   assert.ok(fn, "convergeTokensOnHub is missing");
   assert.match(fn[0], /await cueScene\(hub\.id, \{ transitionType: "fade", transitionDuration: FADE_MS \}\);/, "no longer cuts the table's own view to the hub before the crossing — the movement would be real but invisible again");
   assert.match(fn[0], /await wait\(FADE_MS\);/, "no longer waits for the fade-in before the first token starts moving");
+});
+
+test("scene-build stamps every real scene with the same locationRef flag travel.mjs and the GM Book both read", () => {
+  // The whole wiring only works because these files agree on both the flag's NAME and which module namespaces it --
+  // confirmed here rather than trusted, since a rename in one place would otherwise fail silently (every cut would
+  // just read undefined on both sides and never travel).
+  assert.match(sceneBuild, /scene\.setFlag\(MODULE_ID,\s*"locationRef",\s*plan\.locationRef\)/);
+  const book = readFileSync(path.join(moduleRoot, "foundry", "book.mjs"), "utf8");
+  assert.match(book, /getFlag\(MODULE_ID,\s*"locationRef"\)/);
+  assert.match(book, /import \{ needsTravel \} from "\.\.\/core\/travel-trigger\.mjs";/, "the Book's Go live asks the travel gate");
+  assert.match(travel, /HUB_SOURCE_ID\s*=\s*"the-city"/, "travel.mjs's hub scene id no longer matches scene-set.json's own \"the-city\" hub entry");
 });

@@ -31,12 +31,10 @@ const briefDir = path.join(repoRoot, "data", "scene-briefs");
 // design-doc decision log), as opposed to WHAT the GM needs to run it.
 const RATIONALE_PATTERN = /same design rule|design rule as|decision log|full rationale/i;
 
-test("panel.hbs never renders a scene brief's own top-level `notes` field — confirmed, not assumed, since that's what makes it the safe place for authoring rationale", () => {
-  const panel = readFileSync(
-    path.join(repoRoot, "module", "blank-inheritance", "templates", "runner", "panel.hbs"),
-    "utf8"
-  );
-  assert.doesNotMatch(panel, /\{\{notes\}\}|\{\{brief\.notes\}\}/, "panel.hbs now renders the brief's own top-level notes field live — the whole premise of this test file is now wrong");
+test("the GM Book never renders a scene brief's own top-level `notes` field — confirmed, not assumed, since that's what makes it the safe place for authoring rationale", () => {
+  // The Book reads its own pages, not the briefs (the Scene Runner that rendered briefs is retired, bd bi-jrj).
+  const book = readFileSync(path.join(repoRoot, "module", "blank-inheritance", "templates", "book", "book.hbs"), "utf8");
+  assert.doesNotMatch(book, /\{\{brief\.notes\}\}/, "book.hbs now renders a brief's own top-level notes field live — the whole premise of this test file is now wrong");
 });
 
 test("no beat's live-rendered note or direction cites another beat/scene's own design rationale — the exact pattern found live in Kit Issue and Canteen", () => {

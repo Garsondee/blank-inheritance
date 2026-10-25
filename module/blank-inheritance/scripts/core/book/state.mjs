@@ -13,6 +13,10 @@
  * - `read`      the read-aloud blocks already read: { scene: [readId] }
  * - `threads`   { thread: { touched: [scene], answered, answer } }
  * - `events`    the episode's record in plain words, newest last.
+ * - `story`     the Book episode the table was last live in (not the haunts): which rumour sets and events apply.
+ * - `haunts`    tonight's visit to each haunt: { haunt: { results: { event: { degree, shifts } }, moved: { event: shifts },
+ *               rest: { at, results }, deals: [{ who, degree, statements }] } }. A night closed clears it; what lasts
+ *               (the deck, the place's attitudes, a faction's grudge) is kept by the haunt engine's own settings.
  */
 
 import { ATTITUDES } from "./parse.mjs";
@@ -35,8 +39,44 @@ export function emptyBookState() {
     results: {},
     read: {},
     threads: {},
-    events: []
+    events: [],
+    story: null,
+    haunts: {},
+    clocks: {},
+    met: {}
   };
+}
+
+/**
+ * Who has been brought on the stage before, so their first time gets their own entrance and every later one comes on
+ * quietly (the Runner's per-scene arrivals, kept as one rule).
+ */
+export const arrivalFor = (state, person) => (state.met?.[person?.id] ? "quiet" : person?.arrival ?? "announced");
+
+export function markMet(state, personId, at = null) {
+  if (state.met?.[personId]) return state;
+  return { ...state, met: { ...(state.met ?? {}), [personId]: at ?? true } };
+}
+
+/* ------------------------------------------------------------------ a fight's clock */
+
+/**
+ * A card's clock (a lever with `clock:`): how far it has been moved by hand or by the rounds of its fight, per pool,
+ * and whether it rises by itself. Keyed "<scene>/<lever>". The clock's value is worked out from this and the scene's
+ * results by core/scene-brief.mjs#clockState.
+ */
+export const clockOf = (state, sceneId, leverId) => state.clocks?.[leverKey(sceneId, leverId)] ?? { adjust: {}, auto: true };
+
+export function nudgeClock(state, sceneId, leverId, poolId, delta) {
+  const key = leverKey(sceneId, leverId);
+  const was = clockOf(state, sceneId, leverId);
+  const adjust = { ...was.adjust, [poolId]: (Number(was.adjust?.[poolId]) || 0) + delta };
+  return { ...state, clocks: { ...(state.clocks ?? {}), [key]: { ...was, adjust } } };
+}
+
+export function setClockAuto(state, sceneId, leverId, auto) {
+  const key = leverKey(sceneId, leverId);
+  return { ...state, clocks: { ...(state.clocks ?? {}), [key]: { ...clockOf(state, sceneId, leverId), auto: Boolean(auto) } } };
 }
 
 /** A stored value made safe to read: missing keys filled, an older or broken record replaced rather than trusted. */
@@ -69,10 +109,67 @@ export function setReading(state, sceneId) {
   return { ...state, reading: sceneId };
 }
 
-/** The table is now on this scene (the GM pressed Go live, or the active Foundry scene is this scene's backdrop). */
-export function goLive(state, sceneId, at) {
-  if (state.live === sceneId) return state;
-  return { ...state, live: sceneId, liveSince: at };
+/**
+ * The table is now on this scene (the GM pressed Go live, or the active Foundry scene is this scene's backdrop). A
+ * story scene also says which episode the table is in, which the haunts read their rumour sets and events by.
+ */
+export function goLive(state, sceneId, at, { episodeId = null, isHaunt = false } = {}) {
+  const story = !isHaunt && episodeId && episodeId !== state.story ? episodeId : state.story;
+  if (state.live === sceneId && story === state.story) return state;
+  return { ...state, live: sceneId, liveSince: state.live === sceneId ? state.liveSince : at, story };
+}
+
+/* ------------------------------------------------------------------ a night at a haunt */
+
+const visitOf = (state, hauntId) => state.haunts?.[hauntId] ?? { results: {}, moved: {}, rest: null, deals: [] };
+const withVisit = (state, hauntId, visit) => ({ ...state, haunts: { ...(state.haunts ?? {}), [hauntId]: visit } });
+
+export const hauntVisit = (state, hauntId) => visitOf(state, hauntId);
+
+/** An event's result tonight, with the attitude changes it made (so it can be taken back exactly); null clears it. */
+export function setEventResult(state, hauntId, eventId, result) {
+  const visit = visitOf(state, hauntId);
+  const results = { ...visit.results };
+  if (result) results[eventId] = { degree: result.degree, shifts: result.shifts ?? [] };
+  else delete results[eventId];
+  return withVisit(state, hauntId, { ...visit, results });
+}
+
+/** An event's "whatever happens" change, applied tonight (or taken back with null). */
+export function setEventMoved(state, hauntId, eventId, shifts) {
+  const visit = visitOf(state, hauntId);
+  const moved = { ...visit.moved };
+  if (shifts) moved[eventId] = shifts;
+  else delete moved[eventId];
+  return withVisit(state, hauntId, { ...visit, moved });
+}
+
+/** Tonight's rest was applied: who it healed and by how much. One rest a night. */
+export function recordRest(state, hauntId, results, at, title = hauntId) {
+  const visit = visitOf(state, hauntId);
+  if (visit.rest) return state;
+  const gained = (results ?? []).filter((r) => r.gained > 0).map((r) => `${r.name} +${r.gained}`);
+  return withEvent(withVisit(state, hauntId, { ...visit, rest: { at, results } }), at, hauntId, `${title}: the night's rest. ${gained.length ? gained.join(", ") : "Nobody needed healing"}.`);
+}
+
+/** One player's rumours, dealt at the rumour mill tonight. */
+export function recordDeal(state, hauntId, deal) {
+  const visit = visitOf(state, hauntId);
+  return withVisit(state, hauntId, { ...visit, deals: [...visit.deals, deal] });
+}
+
+/**
+ * The night is over: tonight's visit is cleared, and so is what the page showed as read, chosen or rolled, so the next
+ * visit opens fresh. What the place remembers is not here: the haunt engine's settings keep it.
+ */
+export function closeVisit(state, hauntId, { at = null, title = hauntId } = {}) {
+  const haunts = { ...(state.haunts ?? {}) };
+  delete haunts[hauntId];
+  const prefix = `${hauntId}/`;
+  const drop = (map) => Object.fromEntries(Object.entries(map).filter(([k]) => !k.startsWith(prefix)));
+  const read = { ...state.read };
+  delete read[hauntId];
+  return withEvent({ ...state, haunts, read, picks: drop(state.picks), results: drop(state.results) }, at, hauntId, `${title}: the night is over.`);
 }
 
 /* ------------------------------------------------------------------ the read-aloud */

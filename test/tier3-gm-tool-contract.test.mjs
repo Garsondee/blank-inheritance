@@ -20,36 +20,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
-const src = readFileSync(path.join(moduleRoot, "scripts", "foundry", "scene-runner.mjs"), "utf8");
-const beatHbs = readFileSync(path.join(moduleRoot, "templates", "runner", "beat.hbs"), "utf8");
 const css = readFileSync(path.join(moduleRoot, "styles", "bi-components.css"), "utf8");
 const schema = JSON.parse(readFileSync(path.join(repoRoot, "data", "schema", "scene-brief.schema.json"), "utf8"));
-
-test("a beat's gmTool.id resolves through a real registry, not a free string trusted at click time", () => {
-  assert.match(src, /const GM_TOOLS = \{/, "GM_TOOLS registry is missing from scene-runner.mjs");
-  assert.match(src, /"equipment-locker":\s*openEquipmentPanel/, "equipment-locker is no longer registered against the real openEquipmentPanel import");
-
-  const handler = src.match(/static #onOpenGmTool\(event, target\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(handler, "#onOpenGmTool is missing from scene-runner.mjs");
-  assert.match(handler[0], /GM_TOOLS\[target\.dataset\.toolId\]/, "no longer looks the tool up in GM_TOOLS");
-  assert.match(handler[0], /console\.error/, "an unrecognised tool id should fail loudly, not silently do nothing");
-});
-
-test("openGmTool is wired into the action registry", () => {
-  assert.match(src, /openGmTool:\s*SceneRunner\.#onOpenGmTool/);
-});
-
-test("beat.hbs renders a real button for a beat's gmTool, and the block stays balanced", () => {
-  assert.match(beatHbs, /\{\{#if gmTool\}\}/, "gmTool is never checked in beat.hbs");
-  assert.match(beatHbs, /data-action="openGmTool"/);
-  assert.match(beatHbs, /data-tool-id="\{\{gmTool\.id\}\}"/);
-  assert.match(beatHbs, /\{\{gmTool\.label\}\}/, "the button's own label is never rendered -- a hardcoded caption would drift from the data");
-
-  const withoutComments = beatHbs.replace(/\{\{!--[\s\S]*?--\}\}/g, "");
-  const opens = (withoutComments.match(/\{\{#(if|each|unless)\b/g) ?? []).length;
-  const closes = (withoutComments.match(/\{\{\/(if|each|unless)\}\}/g) ?? []).length;
-  assert.equal(opens, closes, `beat.hbs has unbalanced Handlebars blocks (${opens} opens, ${closes} closes)`);
-});
 
 test(".bi-runner__stamp--tool is real, styled CSS, and distinct from the check/insight stamp colours", () => {
   // 2026-09-19: migrated from a hardcoded --bi-cyan-dim (a dark teal that

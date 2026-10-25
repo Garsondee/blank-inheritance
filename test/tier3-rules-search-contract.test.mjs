@@ -15,37 +15,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
 const read = (...p) => readFileSync(path.join(moduleRoot, ...p), "utf8");
-const runnerSrc = read("scripts", "foundry", "scene-runner.mjs");
 const paletteSrc = read("scripts", "foundry", "director-palette.mjs");
 const paletteCore = read("scripts", "core", "director-palette.mjs");
 const paletteHbs = read("templates", "palette", "palette.hbs");
 const glossarySrc = read("scripts", "foundry", "rules-glossary.mjs");
-const panelHbs = read("templates", "runner", "panel.hbs");
 const css = read("styles", "bi-components.css");
 const en = JSON.parse(read("lang", "en.json"));
-
-test("the Runner's search box is gone, with its key, its handlers and its styles", () => {
-  assert.doesNotMatch(panelHbs, /bi-runner__rules-input|data-section="rules"|focusRules|rules\.results/);
-  assert.doesNotMatch(runnerSrc, /#onSearchRules|#onFocusRules|#rulesQuery|searchRules|loadRulesIndex/);
-  assert.doesNotMatch(css, /\.bi-runner__rules-input|\.bi-rules__result/);
-  assert.equal(en.BLANKINHERITANCE.Runner.Rules, undefined, "the box's words outlived it");
-});
-
-test("the Runner offers the rules its scene names: computed from the loaded scene and the glossary, one press each", () => {
-  assert.match(runnerSrc, /import \{ rulesInScene \} from "\.\.\/core\/scene-rules\.mjs"/);
-  assert.match(runnerSrc, /import \{ loadRulesGlossary, openRule \} from "\.\/rules-glossary\.mjs"/);
-  assert.match(runnerSrc, /sceneRules: \(this\._sceneRules = rulesInScene\(\{ brief, challenges, encounters: loaded\.encounters \?\? \{\}, subsystem \}, await loadRulesGlossary\(\)\)\)/);
-  assert.match(runnerSrc, /openRule:\s*SceneRunner\.#onOpenRule/);
-  const handler = runnerSrc.match(/static async #onOpenRule\(event, target\) \{[\s\S]*?\n {2}\}/)?.[0] ?? "";
-  assert.match(handler, /this\._sceneRules \?\? \[\]\)\.find\(\(r\) => r\.id === target\.dataset\.ruleId\)/, "a press opens the rule that was rendered, by its id");
-  assert.match(handler, /await openRule\(rule\)/);
-  const section = panelHbs.match(/\{\{#if sceneRules\.length\}\}[\s\S]*?\{\{\/if\}\}\n/)?.[0] ?? "";
-  assert.match(section, /data-action="openRule" data-rule-id="\{\{id\}\}"/);
-  assert.match(section, /class="bi-runner__rule" data-kind="\{\{kind\}\}"/, "coloured by what it is, through a data attribute (a built class name escapes the stylesheet check)");
-  assert.match(section, /data-tooltip="\{\{summary\}\}"/);
-  assert.match(section, /BLANKINHERITANCE\.Runner\.SceneRules\.Hint/, "the section says where any other rule is");
-  for (const k of ["creature", "condition", "action", "rule"]) assert.ok(css.includes(`.bi-runner__rule[data-kind="${k}"] {`), `a ${k} chip is not styled`);
-});
 
 test("a rule opens the system's own card by its UUID, or the SRD article from the shipped index, marked where it names the rule", () => {
   const open = glossarySrc.match(/export async function openRule\(rule\) \{[\s\S]*?\n\}/)?.[0] ?? "";

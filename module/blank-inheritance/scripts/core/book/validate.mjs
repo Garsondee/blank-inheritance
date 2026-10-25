@@ -16,6 +16,7 @@
  */
 
 import { wordCount } from "./view.mjs";
+import { normalizeRumourSets, rumourSetProblems } from "../rumours.mjs";
 
 /** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
 export const TOOLS = Object.freeze(["equipment-locker"]);
@@ -65,6 +66,10 @@ export function validateBook(books, known = {}) {
     for (const scene of book.scenes ?? []) {
       const file = book.files?.scenes?.[scene.id] ?? `${scene.id}.md`;
       const at = (line = 1) => ({ file, line });
+      if (scene.kind === "haunt") {
+        validateHaunt(scene, at, out, known);
+        continue;
+      }
       if (!scene.point) finding(out, "error", at(), "a scene needs its \"The point:\" line");
       const isSpeech = (scene.shape ?? []).includes("speech");
       const isQuiet = (scene.shape ?? []).some((s) => s === "breather" || s === "ending");
@@ -118,6 +123,7 @@ export function validateBook(books, known = {}) {
           if (!lever.handout) finding(out, "error", l, "a give lever needs handout: <brief>/<handout id>");
           else if (known.handouts && !known.handouts.has(`${lever.handout.briefRef}/${lever.handout.handoutId}`)) finding(out, "error", l, `handout "${lever.handout.briefRef}/${lever.handout.handoutId}" does not exist`);
         }
+        if (lever.clock && known.subsystems && !known.subsystems.has(lever.clock)) finding(out, "error", l, `clock "${lever.clock}" is not a subsystem`);
         if (lever.tool && !TOOLS.includes(lever.tool)) finding(out, "error", l, `tool "${lever.tool}" is not one the Book can open (${TOOLS.join(", ")})`);
         if (lever.departure && known.briefs && !known.briefs.has(lever.departure)) finding(out, "error", l, `departure "${lever.departure}" is not a scene brief with a departure`);
         if (!lever.gets && !lever.outcomes && !lever.options && !lever.tool && lever.kind !== "fight" && lever.kind !== "give") finding(out, "warn", l, `"${lever.title}" says nothing about what it gets them (gets:)`);
@@ -142,6 +148,20 @@ export function validateBook(books, known = {}) {
 
       // threads named exist
       for (const t of scene.threads ?? []) if (!threads.has(t.id)) finding(out, "error", at(), `thread "${t.id}" is not in any episode page`);
+
+      // stage cues are ones the stage knows, on the cards named
+      for (const c of scene.stage ?? []) {
+        if (known.stageCues && !known.stageCues.has(c.id)) finding(out, "error", at(c.line), `stage cue "${c.id}" is not an onTrigger of any stage in stagecraft/stages.json`);
+        if (c.lever && !(scene.levers ?? []).some((l) => l.id === c.lever)) finding(out, "error", at(c.line), `@${c.lever}: there is no lever with that id in this scene`);
+      }
+
+      // objectives named exist, with the parts named, on the cards named
+      for (const o of scene.objectives ?? []) {
+        const parts = known.objectives?.get(o.objective);
+        if (known.objectives && !parts) finding(out, "error", at(o.line), `objective "${o.objective}" is not in canon/objectives`);
+        else if (parts && o.part && !parts.has(o.part)) finding(out, "error", at(o.line), `objective "${o.objective}" has no part "${o.part}"`);
+        if (o.lever && !(scene.levers ?? []).some((l) => l.id === o.lever)) finding(out, "error", at(o.line), `@${o.lever}: there is no lever with that id in this scene`);
+      }
 
       // the flag accounting
       for (const use of uses(scene, file)) {
@@ -169,6 +189,53 @@ export function validateBook(books, known = {}) {
     if (!f.log && !f.read.length) finding(out, "error", { file: f.file, line: f.line }, `the flag "${f.id}" is set but never read: give it a Because or an "only if:" that pays it off, or mark it (log)`);
   }
   return out;
+}
+
+/**
+ * A haunt page's checks (design/haunts.md): it can be read out, it has people who remember the group and a deck to draw
+ * from, every roll says what each result does, every rumour set can deal a critical success and a critical failure, and
+ * a choice on it is built like any other.
+ */
+function validateHaunt(haunt, at, out, known) {
+  if (!haunt.point) finding(out, "error", at(), 'a haunt needs its "The point:" line');
+  if (haunt.backdrop && known.briefs && !known.briefs.has(haunt.backdrop)) finding(out, "error", at(), `backdrop "${haunt.backdrop}" is not a scene brief with built Foundry scenes`);
+  if (haunt.sound && known.soundscapes && !known.soundscapes.has(haunt.sound)) finding(out, "error", at(), `sound "${haunt.sound}" is not a soundscape`);
+  const read = haunt.open?.read ?? [];
+  if (!read.length) finding(out, "error", at(), "a haunt needs read-aloud in its ## Open (lines starting with >)");
+  const words = read.reduce((n, r) => n + r.paragraphs.reduce((m, p) => m + wordCount(p), 0), 0);
+  if (words > BUDGET.readWords) finding(out, "error", at(), `the read-aloud is ${words} words; a haunt may have at most ${BUDGET.readWords}`);
+  if (!haunt.placeNotes?.everyVisit) finding(out, "error", at(), 'a haunt says what the place is like on every visit (## The place, "every visit:")');
+  if (!(haunt.regulars ?? []).length) finding(out, "error", at(), "a haunt needs its regulars: the people who remember the group here");
+  if ((haunt.regulars ?? []).length > BUDGET.people) finding(out, "error", at(), `${haunt.regulars.length} regulars; at most ${BUDGET.people}`);
+  for (const r of haunt.regulars ?? []) {
+    if (!r.walkOn && Object.keys(r.byAttitude ?? {}).length < 5) finding(out, "warn", at(r.line), `${r.name} says how they behave at ${Object.keys(r.byAttitude ?? {}).length} of the five attitudes`);
+    if (r.faction && !/^[a-z0-9][a-z0-9-]*$/.test(r.faction)) finding(out, "error", at(r.line), `${r.name}'s faction "${r.faction}" is not an id (lower case, with hyphens)`);
+  }
+  if ((haunt.events ?? []).length < 3) finding(out, "error", at(), `a haunt's deck has ${(haunt.events ?? []).length} event(s); a night needs at least three to draw from`);
+  for (const e of haunt.events ?? []) {
+    if (!e.text) finding(out, "error", at(e.line), `"${e.title}" says nothing about what happens`);
+    if (e.kind === "roll") {
+      if (!e.roll) finding(out, "error", at(e.line), `"${e.title}" is a roll and needs roll: what they roll, and against what`);
+      if (!e.outcomes?.success || !e.outcomes?.fail) finding(out, "error", at(e.line), `"${e.title}" is a roll and needs at least success: and fail:`);
+    }
+    if (e.kind === "danger" && !e.fight && !e.outcomes?.fail) finding(out, "warn", at(e.line), `"${e.title}" is a danger with no fight (foe:, press:, retreat:, surrender:) and no failure`);
+  }
+  for (const s of normalizeRumourSets(haunt.rumours ?? [])) for (const p of rumourSetProblems(s)) finding(out, "error", at((haunt.rumours ?? []).find((x) => x.id === s.id)?.line), p);
+  if (!haunt.rest?.hp) finding(out, "error", at(), 'a haunt needs ## Rest, with "hp:" saying how much a night here restores');
+  for (const u of [...(haunt.upgrades ?? []), ...(haunt.setbacks ?? [])]) if (!u.text) finding(out, "error", at(u.line), `"${u.title}" says nothing about what changes`);
+  if (!haunt.closing?.endsWhen) finding(out, "warn", at(), 'the Closing has no "ends when:" for the GM to recognise the end of the night by');
+  for (const lever of haunt.levers ?? []) {
+    const l = at(lever.line);
+    if (lever.kind !== "choice") continue;
+    if (!lever.ask) finding(out, "error", l, "a choice needs ask: the question put to the players");
+    if ((lever.options ?? []).length < 2) finding(out, "error", l, "a choice needs at least two options");
+    if (lever.each == null) finding(out, "error", l, 'a choice says "each: yes" (every player answers) or "each: no" (the group decides)');
+    for (const o of lever.options ?? []) {
+      if (!o.blurb) finding(out, "error", l, `option "${o.label}" needs the player's line (Label | player's line | GM's line)`);
+      else if (o.blurb.length > BUDGET.blurb) finding(out, "error", l, `option "${o.label}": the player's line is ${o.blurb.length} characters; at most ${BUDGET.blurb}`);
+      if (!o.consequence) finding(out, "error", l, `option "${o.label}" needs the GM's line: what choosing it means`);
+    }
+  }
 }
 
 /** The ids of flags read before they could have been set (a Because in a scene that comes before every setter). */

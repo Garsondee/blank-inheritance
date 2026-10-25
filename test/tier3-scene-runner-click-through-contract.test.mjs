@@ -195,31 +195,6 @@ test("nothing makes the host hit-testable again while the drawer is closed", () 
   assert.deepEqual(offenders, [], "a rule re-enables pointer events on the Scene Runner's host with the drawer closed");
 });
 
-test("the host the stylesheet targets is the element the Scene Runner really mounts, and it has no window frame of its own", () => {
-  const src = read("scripts", "foundry", "scene-runner.mjs");
-  assert.match(src, /id:\s*"bi-scene-runner"/, "the ApplicationV2 id changed; the click-through rule targets #bi-scene-runner");
-  assert.match(src, /classes:\s*\["bi-runner-host"\]/);
-  assert.match(src, /window:\s*\{\s*frame:\s*false,\s*positioned:\s*false\s*\}/, "the host is the bare root (no Foundry window frame), so its own box is what the rule governs");
-});
-
-test("the frame inside the host has exactly two children, the toggle and the shell -- a third one would inherit `none` and be dead", () => {
-  // Template-level tripwire for the reason above: everything in the host inherits pointer-events: none unless it says otherwise.
-  // Whoever adds a third child to .bi-runner-frame must give it pointer-events: auto (and then list it here).
-  const src = read("templates", "runner", "panel.hbs").replace(/\{\{!--[\s\S]*?--\}\}/g, "").replace(/\{\{![\s\S]*?\}\}/g, "");
-  const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-  const tag = /<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
-  const stack = [];
-  const children = [];
-  for (let m = tag.exec(src); m; m = tag.exec(src)) {
-    const [, closing, name, attrs] = m;
-    if (closing) { stack.pop(); continue; }
-    const cls = (attrs.match(/class="([^"]*)"/)?.[1] ?? "").replace(/\{\{[\s\S]*?\}\}/g, " ").trim();   // `bi-runner-shell{{#if open}} ...` -> the real classes
-    if (stack.at(-1)?.cls.split(/\s+/).includes("bi-runner-frame")) children.push(`${name}.${cls.split(/\s+/)[0]}`);
-    if (!VOID.has(name.toLowerCase()) && !/\/\s*$/.test(attrs)) stack.push({ name, cls });
-  }
-  assert.deepEqual(children, ["button.bi-runner-toggle", "section.bi-runner-shell"]);
-});
-
 /* ---------------------------------------------------------------- */
 /*  The sibling overlays, checked live the same day and found right  */
 /* ---------------------------------------------------------------- */

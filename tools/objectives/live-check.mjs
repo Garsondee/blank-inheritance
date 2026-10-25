@@ -110,15 +110,20 @@ try {
   await join(player, PLAYER);
   check("before anything is given, the player's tracker is hidden", await player.evaluate(() => Boolean(document.querySelector("#bi-objectives .bi-obj[hidden]")) || !document.querySelector("#bi-objectives .bi-obj__tab, #bi-objectives .bi-obj__panel")));
 
-  /* --- the GM gives one from the Scene Runner, with a real click on the chip --------------------------------- */
-  await gm.evaluate(() => game.modules.get("blank-inheritance").api.openSceneRunner("episode-c1e1-mothers-maiden-name", "episode-c1e1--kit-issue"));
+  /* --- the GM gives one from the GM Book, with a real click on the chip (the Scene Runner is retired, bd bi-jrj) ---- */
+  await gm.evaluate(() => game.modules.get("blank-inheritance").api.openBook("c1e1", "c1e1-kit-issue"));
   await sleep(2500);
-  const chip = '[data-action="fireTrigger"][data-trigger-id="give-docket"]';
+  await click(gm, '#bi-book [data-action="part"][data-part="play"]', { timeout: 20000 });
+  await sleep(800);
+  await click(gm, '#bi-book [data-action="focusLever"][data-lever-id="the-docket"]', { timeout: 20000 });
+  await sleep(800);
+  const chip = '#bi-book .bi-lever.is-focused [data-action="objectiveAct"]';
   await gm.evaluate((sel) => document.querySelector(sel)?.scrollIntoView({ block: "center" }), chip);
   await click(gm, chip, { timeout: 20000 });
-  const asked = await gm.waitForSelector(".application.dialog button[data-action='yes']", { timeout: 8000 }).catch(() => null);
-  check("Give asks first (Law 17)", Boolean(asked));
-  if (asked) await asked.click();
+  await sleep(600);
+  const armed = await gm.evaluate((sel) => document.querySelector(sel)?.textContent ?? "", chip);
+  check("Give arms first and says the players will see it (Law 17)", /press again/i.test(armed), armed.replace(/\s+/g, " ").trim().slice(0, 90));
+  await click(gm, chip, { timeout: 20000 });
   await player.waitForSelector("#bi-objectives .bi-obj__line, #bi-objectives .bi-obj__tab, #bi-objectives .bi-obj__ob", { timeout: 15000 });
   await sleep(800);
   const seen = await player.evaluate(() => ({

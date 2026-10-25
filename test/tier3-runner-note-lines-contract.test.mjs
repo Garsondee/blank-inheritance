@@ -12,8 +12,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const mod = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "module", "blank-inheritance");
-const runner = readFileSync(path.join(mod, "scripts/foundry/scene-runner.mjs"), "utf8");
-const beat = readFileSync(path.join(mod, "templates/runner/beat.hbs"), "utf8");
 const css = readFileSync(path.join(mod, "styles/bi-components.css"), "utf8");
 
 const rule = (selector) => {
@@ -21,21 +19,6 @@ const rule = (selector) => {
   assert.ok(at >= 0, `no rule for ${selector}`);
   return css.slice(at, css.indexOf("}", at));
 };
-
-test("the beat view builds noteLines from the note, escaped and with emphasis", () => {
-  assert.match(runner, /import \{ parseNoteLines \} from "\.\.\/core\/note-lines\.mjs";/);
-  assert.match(runner, /noteLines: \(parseNoteLines\(beat\.note\) \?\? \[\]\)\.map/);
-  assert.match(runner, /html: renderProse\(line\.text, escapeHtml\)/, "each line goes through the same escape-then-emphasis path as the note");
-  assert.match(runner, /isSecret: line\.kind === "secret"/);
-});
-
-test("the beat template lays out labelled lines, marks a Secret, and falls back to the paragraph", () => {
-  assert.match(beat, /\{\{#if noteLines\.length\}\}/);
-  assert.match(beat, /bi-runner__line\{\{#if isSecret\}\} bi-runner__line--secret\{\{\/if\}\}/);
-  assert.match(beat, /<dt class="bi-runner__line-label">/);
-  assert.match(beat, /<dd class="bi-runner__line-text">\{\{\{html\}\}\}<\/dd>/);
-  assert.match(beat, /\{\{else\}\}\s*\{\{#if note\}\}<p class="bi-runner__note">\{\{\{decoratedNote\}\}\}<\/p>\{\{\/if\}\}/);
-});
 
 test("notes and directions keep their line breaks and are set in the readable face", () => {
   for (const selector of [".bi-runner__note", ".bi-runner__direction"]) {

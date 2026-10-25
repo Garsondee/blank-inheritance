@@ -19,56 +19,11 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
-const src = readFileSync(path.join(repoRoot, "module", "blank-inheritance", "scripts", "foundry", "scene-runner.mjs"), "utf8");
-
-test("a CLEAN scene closure advances the table to the next scene, using the same travel ritual #onCutTo already uses", () => {
-  const fn = src.match(/async function advanceAfterClose\(closedBriefId\) \{[\s\S]*?\n\}/);
-  assert.ok(fn, "advanceAfterClose is missing from scene-runner.mjs");
-  assert.match(fn[0], /needsTravel\(fromRef, toRef\)/, "does not check whether the crossing needs the map ritual");
-  assert.match(fn[0], /runTravelSequence\(fromRef, toRef, targetSceneId\)/, "does not drive the real SCENE -> MAP -> SCENE sequence");
-  assert.match(fn[0], /cueScene\(targetSceneId\)/, "does not fall back to a plain cut when travel is not needed");
-
-  const hook = src.match(/Hooks\.on\("blank-inheritance\.sceneClosed", \(\{ briefRef, advances \} = \{\}\) => \{[\s\S]*?\n\}\);/);
-  assert.ok(hook, "the sceneClosed listener no longer destructures `advances`");
-  assert.match(hook[0], /advances \? advanceAfterClose\(briefRef\) : null/, "advancing is no longer gated on the closure\'s own `advances`");
-});
-
-test("a closure that should NOT advance (unfinished, or a PANIC verdict) never calls advanceAfterClose — leaving mid-scene must not silently travel the table away", () => {
-  const hook = src.match(/Hooks\.on\("blank-inheritance\.sceneClosed", \(\{ briefRef, advances \} = \{\}\) => \{[\s\S]*?\n\}\);/);
-  assert.ok(hook);
-  // The ternary above IS the gate; this just pins the shape so a future edit
-  // cannot quietly drop the condition and call advanceAfterClose unconditionally.
-  assert.doesNotMatch(hook[0], /\.then\(\(\) => advanceAfterClose\(briefRef\)\)/, "advanceAfterClose is called unconditionally, not gated on `advances`");
-  // And the listener must not rebuild the rule itself out of the raw parts,
-  // which is exactly how the panic case would get lost. `advances` rather than
-  // `complete` as of the 2026-09-22 Close Scene rebuild: core/scene-close.mjs
-  // folds BOTH reasons to stay put into that one field -- an unfinished scene
-  // ("carries forward", the original reason) and a PANIC verdict, which means
-  // the GM is in trouble right now and is the last person who should have the
-  // table teleported out from under them.
-  assert.doesNotMatch(hook[0], /\bcomplete\b/, "the listener reads `complete` again instead of the single `advances` decision core already made");
-});
 
 // Ingram, 2026-09-28: the day ring should follow the story, not wait for a GM to click "advance" by hand
 // (design/ux-doctrine.md §7a: "the ring is the fiction's time of day"). Found while confirming Episode One's
 // scenes actually carry a day/quarter: nothing moved the campaign clock when the table moved between authored
 // scenes at all, only the Director's own manual control.
-test("advancing to the next authored scene also moves the day ring to that scene's own day and quarter", () => {
-  const fn = src.match(/async function advanceAfterClose\(closedBriefId\) \{[\s\S]*?\n\}/);
-  assert.ok(fn);
-  assert.match(fn[0], /await advanceMomentTo\(next\);/, "the next scene's day/quarter never reaches the campaign clock");
-  // Before anything about backdrops or travel: the clock reflects the story even when the next scene has no built
-  // Scene document yet.
-  const momentAt = fn[0].indexOf("advanceMomentTo(next)");
-  const backdropAt = fn[0].indexOf("backdropsFor(next.briefRef)");
-  assert.ok(momentAt > -1 && backdropAt > momentAt, "the clock is moved after the backdrop lookup, not before it");
-
-  const helper = src.match(/async function advanceMomentTo\(next\) \{[\s\S]*?\n\}/);
-  assert.ok(helper, "advanceMomentTo is missing from scene-runner.mjs");
-  assert.match(helper[0], /if \(!Number\.isInteger\(next\?\.day\) \|\| !next\?\.quarter \|\| !game\.user\?\.isGM\) return;/, "a scene with no fixed day/quarter (Scene 0, or the plan's flexible/unknown) must never force the clock");
-  assert.match(helper[0], /if \(before\.day === next\.day && before\.quarter === next\.quarter\) return;/, "must not call setMoment when the quarter has not actually changed -- every write fires the segment ceremony on every client");
-  assert.match(helper[0], /await setMoment\(\{ day: next\.day, quarter: next\.quarter \}\);/);
-});
 
 // This used to assert the specific pair Kit Issue (order 3) -> The Errand
 // (order 4). That was a snapshot of one running order, and it broke the moment

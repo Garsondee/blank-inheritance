@@ -21,7 +21,6 @@ const tracker = read("scripts/foundry/objectives-tracker.mjs");
 const journal = read("scripts/foundry/journal.mjs");
 const wiring = read("scripts/foundry/objectives.mjs");
 const entry = read("scripts/blank-inheritance.mjs");
-const runner = read("scripts/foundry/scene-runner.mjs");
 const bridge = read("scripts/foundry/stagecraft-bridge.mjs");
 const css = read("styles/bi-objectives.css");
 const manifest = JSON.parse(read("module.json"));
@@ -78,13 +77,6 @@ test("the Journal keeps Q and E from Foundry only while it is the window in fron
   // Foundry's own keys listen on the window, so the document's capture phase runs first (found live: a listener on
   // the window element lost its keys whenever a re-render dropped focus).
   assert.match(journal, /document\.addEventListener\("keydown", this\.#keys, true\)/);
-});
-
-test("the Scene Runner dispatches objective chips, and logs only what changed", () => {
-  const body = runner.match(/case "objective": \{[\s\S]*?\n {6}\}/)?.[0];
-  assert.ok(body, "no objective case in the dispatcher");
-  assert.match(body, /runObjectiveTrigger\(trigger/);
-  assert.match(body, /if \(changed\) await logFired\(\);/);
 });
 
 test("the deploy ships data/objectives, the stylesheet is loaded, and cards stand clear of the tracker", () => {

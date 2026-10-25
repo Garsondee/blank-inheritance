@@ -20,13 +20,10 @@ const src = read("scripts", "foundry", "check-console.mjs");
 const core = read("scripts", "core", "check-console.mjs");
 const main = read("scripts", "blank-inheritance.mjs");
 const admin = read("scripts", "core", "admin.mjs");
-const runner = read("scripts", "foundry", "scene-runner.mjs");
 const palette = read("scripts", "foundry", "director-palette.mjs");
 const autopilot = read("scripts", "foundry", "admin-autopilot.mjs");
 const gmHbs = read("templates", "check-console", "gm.hbs");
 const playerHbs = read("templates", "check-console", "player.hbs");
-const panel = read("templates", "runner", "panel.hbs");
-const beatHbs = read("templates", "runner", "beat.hbs");
 const css = read("styles", "bi-check.css");
 const components = read("styles", "bi-components.css");
 const manifest = JSON.parse(read("module.json"));
@@ -48,7 +45,7 @@ test("a reset clears it, and the admin contract knows it", () => {
 });
 
 test("every client follows the record: the GM's window and the Runner repaint, a player's window opens and closes with it", () => {
-  assert.match(main, /registerCheckConsoleSettings\(\(\) => \{\s*\n\s*syncCheckConsoleWindows\(\);\s*\n\s*refreshSceneRunner\(\);\s*\n\s*\}\);/);
+  assert.match(main, /registerCheckConsoleSettings\(\(\) => \{\s*\n\s*syncCheckConsoleWindows\(\);\s*\n\s*refreshBook\(\);\s*\n\s*\}\);/);
   assert.match(main, /registerCheckConsoleConversation\(\);/);
   const sync = fnBody("syncCheckConsoleWindows");
   assert.match(sync, /if \(!session\) gmWindow\?\.closeFromSync\(\);/);
@@ -157,38 +154,6 @@ test("the bank of six tall lights along the bottom, on both screens: unlit, then
   assert.doesNotMatch(css + gmHbs + playerHbs, /bi-gem/, "the gems are gone");
 });
 
-test("the Scene Runner reaches it: a pill in the prose, a Check key in the header, and no check card left", () => {
-  assert.match(runner, /openCheck: SceneRunner\.#onOpenCheck,/);
-  assert.match(runner, /openAdhocCheck: SceneRunner\.#onOpenAdhocCheck,/);
-  assert.match(method("onOpenAdhocCheck", runner), /await openCheckConsole\(\{ briefId: currentBriefId\(\) \|\| null, key: null, source: \{ kind: "adhoc" \}, skills: \[\], dc: 15 \}\);/);
-  assert.match(panel, /data-action="openAdhocCheck"/);
-  for (const gone of ["bi-runner__checkbox", "data-action=\"postCheck\"", "data-action=\"recordOutcome\"", "data-action=\"useRoll\"", "bi-runner__chip--check", "perPlayer"]) {
-    assert.doesNotMatch(beatHbs, new RegExp(gone.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `${gone} is back on the beat`);
-  }
-  assert.match(runner, /setCheckConsoleProvider\(\{/);
-});
-
-test("the deck's Ask keys and the Palette ask the table through it, and the admin panel's stand-ins roll from it", () => {
-  // A second ask before anyone has rolled adds another way to the same made-up check; otherwise a new one, at the
-  // standard DC for the party's level.
-  const ask = fnBody("askForWay");
-  assert.ok(ask, "askForWay is missing");
-  assert.match(ask, /if \(open\?\.source\?\.kind === "adhoc" && !Object\.keys\(open\.rolls \?\? \{\}\)\.length\) \{/);
-  assert.match(ask, /const next = s\.skills\.includes\(slug\) \? s : toggleSkill\(s, slug\);/);
-  assert.match(ask, /return openCheckConsole\(\{ briefId: null, key: null, source: \{ kind: "adhoc" \}, skills: \[slug\], dc: Number\.isFinite\(dc\) \? dc : standardDc\(\) \}\);/);
-  assert.match(src, /export const standardDc = \(\) => levelDc\(partyLevel\(\)\) \?\? STANDARD_DC;/);
-  assert.match(read("scripts", "foundry", "director-bar.mjs"), /import \{ askForWay \} from "\.\/check-console\.mjs";/);
-  assert.match(palette, /import \{ askForWay \} from "\.\/check-console\.mjs";/);
-  assert.match(palette, /case "ask": return askTheTable\(intent\.slug, intent\.dc\);/);
-  assert.match(palette, /run: \(\) => askTheTable\(slug\)/);
-  assert.match(palette, /return askForWay\(slug, \{ dc: Number\.isFinite\(dc\) \? dc : null \}\);/);
-  assert.match(autopilot, /if \(key === `\$\{MODULE_ID\}\.checkConsole` && settings\.rolls\) \{/);
-  const roll = fnBody("rollConsoleForEveryone", autopilot);
-  assert.ok(roll, "rollConsoleForEveryone is missing");
-  assert.match(roll, /await rollForCheck\(currentCheck\(\) \?\? session, slug, \{ actor \}\);/);
-  assert.match(roll, /if \(!roster\.has\(userId\) \|\| session\.rolls\?\.\[userId\] \|\| consoleRolled\.has\(mark\)\) continue;/, "a stand-in never rolls twice");
-});
-
 test("its stylesheet ships, and every word it shows is in the language file", () => {
   assert.ok(manifest.styles.includes("styles/bi-check.css"));
   for (const key of ["Title", "PlayerTitle", "Legend", "Ways", "Results", "Lights", "Hidden", "Open", "Blind", "DcShown", "DcHidden", "AddWay", "Close", "YouGot", "YouRolledBlind", "NotAsked", "TallyHint", "CheckWord", "Or", "LevelShort", "DifficultyHint", "SameForEvery"]) {
@@ -238,4 +203,25 @@ test("the dial moves on screen at once and writes only the last value, a moment 
   assert.match(js, /setTimeout\(\(\) => this\.#flush\(\), FLUSH_MS\)/);
   assert.match(js, /setDc\(s, target\.dc, target\.slug\)/, "what is written is the absolute value, so a repeat does nothing");
   assert.match(js, /this\.#target \? setDc\(stored, this\.#target\.dc, this\.#target\.slug\) : stored/, "the window shows the pending value over the record");
+});
+
+test("the deck's Ask keys and the Palette ask the table through it, and the admin panel's stand-ins roll from it", () => {
+  // A second ask before anyone has rolled adds another way to the same made-up check; otherwise a new one, at the
+  // standard DC for the party's level.
+  const ask = fnBody("askForWay");
+  assert.ok(ask, "askForWay is missing");
+  assert.match(ask, /if \(open\?\.source\?\.kind === "adhoc" && !Object\.keys\(open\.rolls \?\? \{\}\)\.length\) \{/);
+  assert.match(ask, /const next = s\.skills\.includes\(slug\) \? s : toggleSkill\(s, slug\);/);
+  assert.match(ask, /return openCheckConsole\(\{ briefId: null, key: null, source: \{ kind: "adhoc" \}, skills: \[slug\], dc: Number\.isFinite\(dc\) \? dc : standardDc\(\) \}\);/);
+  assert.match(src, /export const standardDc = \(\) => levelDc\(partyLevel\(\)\) \?\? STANDARD_DC;/);
+  assert.match(read("scripts", "foundry", "director-bar.mjs"), /import \{ askForWay \} from "\.\/check-console\.mjs";/);
+  assert.match(palette, /import \{ askForWay \} from "\.\/check-console\.mjs";/);
+  assert.match(palette, /case "ask": return askTheTable\(intent\.slug, intent\.dc\);/);
+  assert.match(palette, /run: \(\) => askTheTable\(slug\)/);
+  assert.match(palette, /return askForWay\(slug, \{ dc: Number\.isFinite\(dc\) \? dc : null \}\);/);
+  assert.match(autopilot, /if \(key === `\$\{MODULE_ID\}\.checkConsole` && settings\.rolls\) \{/);
+  const roll = fnBody("rollConsoleForEveryone", autopilot);
+  assert.ok(roll, "rollConsoleForEveryone is missing");
+  assert.match(roll, /await rollForCheck\(currentCheck\(\) \?\? session, slug, \{ actor \}\);/);
+  assert.match(roll, /if \(!roster\.has\(userId\) \|\| session\.rolls\?\.\[userId\] \|\| consoleRolled\.has\(mark\)\) continue;/, "a stand-in never rolls twice");
 });

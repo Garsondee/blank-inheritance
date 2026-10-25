@@ -60,7 +60,7 @@ test("a GM never gets the player's window, and a player who closed it is not nag
 });
 
 test("the module registers the setting in init and answers picks at ready; both repaint the window and the Runner", () => {
-  assert.match(entry, /registerChoicePromptSettings\(\(\) => \{\s*syncChoicePromptWindow\(\);\s*refreshSceneRunner\(\);\s*\}\)/);
+  assert.match(entry, /registerChoicePromptSettings\(\(\) => \{\s*syncChoicePromptWindow\(\);\s*refreshBook\(\);\s*\}\)/);
   assert.match(entry, /registerChoicePromptConversation\(\)/);
   const init = entry.indexOf('Hooks.once("init"');
   const ready = entry.indexOf('Hooks.once("ready"');
@@ -86,25 +86,11 @@ test("the window template is one element, with a button per option wired to pick
 
 test("every ChoicePrompt language key the code and templates use has real text", () => {
   const used = new Set();
-  for (const src of [adapter, windowHbs, read("templates/runner/beat.hbs"), read("scripts/foundry/scene-runner.mjs")]) {
+  for (const src of [adapter, windowHbs]) {
     for (const m of src.matchAll(/BLANKINHERITANCE\.ChoicePrompt\.([A-Za-z]+)/g)) used.add(m[1]);
   }
   assert.ok(used.has("NoGM") && used.has("NotTaken"), "both refusal messages must be written out in full, as tier0's key scan cannot read a built key");
-  assert.ok(used.size >= 10, `expected to find the keys in use, found ${used.size}`);
   for (const key of used) {
     assert.match(String(en.BLANKINHERITANCE.ChoicePrompt?.[key] ?? ""), /\S/, `BLANKINHERITANCE.ChoicePrompt.${key} has no text`);
   }
-});
-
-test("closing the question records the whole split and logs who took which option", () => {
-  const src = read("scripts/foundry/scene-runner.mjs");
-  const close = src.match(/static async #onClosePrompt\(event, target\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(close, "#onClosePrompt is missing");
-  assert.match(close[0], /settlePrompt\(prompt\)/);
-  assert.match(close[0], /choice: settled\.choice, picks: settled\.picks/, "the split is no longer kept alongside the single choice");
-  assert.match(close[0], /choiceLogSubject\(beatId, option\.id\)/, "the picks are no longer logged under the same subject a by-hand choice uses");
-  assert.match(close[0], /NobodyPicked/, "closing with nobody picked must say so rather than record nothing silently");
-  // Deciding by hand while a question is open closes it: two answers must not both stand.
-  const hand = src.match(/static async #onRecordChoice\(event, target\) \{[\s\S]*?\n {2}\}/);
-  assert.match(hand[0], /closeChoicePrompt\(\)/);
 });

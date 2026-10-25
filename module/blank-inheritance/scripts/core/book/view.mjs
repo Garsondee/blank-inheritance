@@ -6,6 +6,9 @@
  */
 
 import { ATTITUDES } from "./parse.mjs";
+import { hauntView } from "./haunt.mjs";
+import { clockState } from "../scene-brief.mjs";
+import { clockOf } from "./state.mjs";
 import {
   attitudeOf,
   conditionHolds,
@@ -183,6 +186,71 @@ function landingView(scene, landing, state, idx) {
   };
 }
 
+/* ------------------------------------------------------------------ a fight's clock */
+
+const TO_ENGINE_DEGREE = { crit: "criticalSuccess", success: "success", fail: "failure", critfail: "criticalFailure" };
+
+/**
+ * The clock on a card (`clock:` on a lever), as it stands: the subsystem's pool, started where the scene's results put it
+ * (a failed Clear the jam starts the compactor at 1), plus every nudge by hand and every round of its fight. Null when
+ * the card has no clock or its subsystem is not loaded.
+ */
+export function leverClock(scene, lever, state, subsystem) {
+  if (!lever.clock || !subsystem) return null;
+  const ticked = {};
+  for (const l of scene.levers ?? []) {
+    const last = resultsFor(state, scene.id, l.id).filter((r) => TO_ENGINE_DEGREE[r.degree]).at(-1);
+    if (last) ticked[l.id] = { degree: TO_ENGINE_DEGREE[last.degree] };
+  }
+  const own = clockOf(state, scene.id, lever.id);
+  const clock = clockState(subsystem, { ticked, adjust: own.adjust ?? {} });
+  if (!clock) return null;
+  return {
+    ...clock,
+    auto: own.auto !== false,
+    steps: Array.from({ length: Math.max(0, clock.limit ?? 0) }, (_, i) => ({ n: i + 1, on: i < clock.current }))
+  };
+}
+
+/* ------------------------------------------------------------------ objectives */
+
+const OBJECTIVE_ACT_LABEL = { give: "Give", tick: "Tick", reveal: "Reveal", strike: "Strike out", close: "Close" };
+
+/**
+ * A page's objective chips (design/objectives.md), each with whether it has happened and whether it can be pressed now.
+ * `objectives.states` is what the objectives store holds ({ id: { status, parts: [{ id, state }] } }); `objectives.docs`
+ * is the authored objectives ({ id: { title, parts: { partId: text } } }), for the words on the chip.
+ */
+export function objectiveChips(scene, { states = {}, docs = {} } = {}) {
+  return (scene.objectives ?? []).map((o, index) => {
+    const state = states[o.objective] ?? null;
+    const part = o.part ? state?.parts?.find((p) => p.id === o.part) ?? null : null;
+    const done =
+      o.act === "give" ? Boolean(state)
+      : o.act === "close" ? Boolean(state) && state.status !== "active"
+      : o.act === "reveal" ? Boolean(part)
+      : o.act === "tick" ? part?.state === "done"
+      : o.act === "strike" ? part?.state === "struck"
+      : false;
+    const doc = docs[o.objective] ?? null;
+    return {
+      index,
+      act: o.act,
+      actLabel: OBJECTIVE_ACT_LABEL[o.act] ?? o.act,
+      objective: o.objective,
+      part: o.part,
+      lever: o.lever,
+      when: o.when,
+      title: doc?.title ?? o.objective,
+      partText: o.part ? doc?.parts?.[o.part] ?? o.part : null,
+      done,
+      // Everything but a give waits for the objective to be given first.
+      waiting: o.act !== "give" && !state,
+      available: !done && (o.act === "give" || Boolean(state))
+    };
+  });
+}
+
 /* ------------------------------------------------------------------ the running order */
 
 export function runningOrder(book, state, idx = indexBook(book)) {
@@ -212,8 +280,11 @@ export function runningOrder(book, state, idx = indexBook(book)) {
  * @param opts.now          ms, for the time on the live scene
  * @param opts.partyNames   { userId: character name } for naming who chose what
  * @param opts.liveTitle    what the table's Foundry scene is called, when it is not one of the Book's
+ * @param opts.haunt        for a haunt page, what the haunt engine has stored (core/book/haunt.mjs#hauntView)
+ * @param opts.objectives   { states, docs }: the objectives as they stand, for the page's chips (objectiveChips)
+ * @param opts.subsystems   { id: subsystem } for the cards with a clock (leverClock)
  */
-export function bookView(book, state, { now = Date.now(), partyNames = {}, liveTitle = null } = {}) {
+export function bookView(book, state, { now = Date.now(), partyNames = {}, liveTitle = null, haunt = null, objectives = {}, subsystems = {} } = {}) {
   const idx = indexBook(book);
   const order = runningOrder(book, state, idx);
   const sceneId = state.reading && idx.byId[state.reading] ? state.reading : idx.scenes[0]?.id;
@@ -222,13 +293,21 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
   const at = idx.scenes.indexOf(scene);
   const liveScene = state.live ? idx.byId[state.live] : null;
   const isLive = state.live === scene.id;
-  const people = peopleOf(scene, idx).map((p) => personView(scene, p, state, idx));
+  const isHaunt = scene.kind === "haunt";
+  const people = isHaunt ? [] : peopleOf(scene, idx).map((p) => personView(scene, p, state, idx));
   const because = becauseLines(scene, state, idx);
-  const levers = (scene.levers ?? []).map((l) => leverView(scene, l, state, idx, partyNames, because));
+  const chips = objectiveChips(scene, objectives);
+  const cues = (scene.stage ?? []).map((c, index) => ({ ...c, index }));
+  const levers = (scene.levers ?? []).map((l) => ({
+    ...leverView(scene, l, state, idx, partyNames, because),
+    objectives: chips.filter((c) => c.lever === l.id),
+    stageCues: cues.filter((c) => c.lever === l.id),
+    clockView: leverClock(scene, l, state, subsystems[l.clock])
+  }));
   const stamp = state.landings[scene.id] ?? null;
   return {
     empty: false,
-    episode: { ...book.episode, sceneCount: idx.scenes.length },
+    episode: { ...book.episode, sceneCount: idx.scenes.length, isHaunts: book.episode?.kind === "haunts" || isHaunt },
     scene: {
       id: scene.id,
       title: scene.title,
@@ -242,8 +321,11 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
       isDraft: scene.status !== "live" && scene.status !== "final",
       shapes: (scene.shape ?? []).map((id) => ({ id, ...(SHAPES[id] ?? { label: id, icon: "fa-circle" }) })),
       backdrop: scene.backdrop,
-      notes: scene.notes
+      notes: scene.notes,
+      isHaunt,
+      minutesLabel: scene.minutesLabel ?? null
     },
+    haunt: isHaunt ? hauntView(scene, haunt ?? {}) : null,
     prev: at > 0 ? { id: idx.scenes[at - 1].id, title: idx.scenes[at - 1].title } : null,
     next: at < idx.scenes.length - 1 ? { id: idx.scenes[at + 1].id, title: idx.scenes[at + 1].title } : null,
     live: {
@@ -268,6 +350,10 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
     },
     levers,
     leverCounts: { total: levers.length, available: levers.filter((l) => l.available).length },
+    // The chips no card names: shown together at the top of Play.
+    objectives: chips.filter((c) => !c.lever || !levers.some((l) => l.id === c.lever)),
+    // The stage cues no card names: buttons in the Open, pressed as the moment comes.
+    stageCues: cues.filter((c) => !c.lever),
     people,
     secrets: scene.secrets ?? [],
     ifThey: scene.ifThey ?? [],
