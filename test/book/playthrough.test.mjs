@@ -30,7 +30,9 @@ test("in the drains, the day's choices sit on the cards they change, naming who 
 
 test("Episode Two opens on what Episode One left behind", () => {
   const v = at("c1e2-as-discussed");
-  assert.ok(v.because.some((b) => /Form 12-B/.test(b.text) && b.who === "Masaru"));
+  assert.ok(v.because.some((b) => /vial/.test(b.text) && b.who === "Susumu, Masaru, Ren and Hiroshi"));
+  // A lie on Form 12-B stands and is never checked (D093): nothing in Episode Two reads it.
+  assert.ok(!v.because.some((b) => /Form 12-B/.test(b.text)));
   assert.ok(v.because.some((b) => /Manako/.test(b.text) && b.who === "Susumu"));
 });
 

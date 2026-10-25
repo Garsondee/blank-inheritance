@@ -11,7 +11,7 @@
  * to the repo except the pictures.
  */
 
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { joinFoundry, launchChrome, sleep } from "../playtest/browser/chrome.mjs";
 import { REPO } from "../playtest/paths.mjs";
@@ -498,6 +498,11 @@ async function main() {
     await joinFoundry(gm, "Gamemaster");
     await sleep(15000); // world-sync at GM login, and its whispered card
     let n = 0;
+    const manifestFile = path.join(dir, "manifest.json");
+    let manifest = {};
+    try {
+      manifest = JSON.parse(await readFile(manifestFile, "utf8"));
+    } catch {}
     for (const shot of shots) {
       n += 1;
       if (only && !only.has(shot.name)) continue;
@@ -519,9 +524,11 @@ async function main() {
       const file = path.join(dir, `${String(n).padStart(2, "0")}-${shot.name}.png`);
       await page.screenshot({ path: file });
       console.log(`shot ${path.relative(REPO, file)} — ${shot.caption}`);
+      manifest[`${String(n).padStart(2, "0")}-${shot.name}`] = { caption: shot.caption, player: shot.player ?? null };
       if (shot.after) await shot.after(page);
       if (ctx) await ctx.close();
     }
+    await writeFile(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
   } finally {
     await browser.close();
   }

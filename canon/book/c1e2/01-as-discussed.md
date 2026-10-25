@@ -16,17 +16,16 @@ The point: A note at reveille calls Section Nine to Vetch's office, where he tel
 ## Because
 - if filed-quietly: On the desk, open, in a padded case lined with grey foam, is a single precision-ground glass vial. Correctly requisitioned, correctly issued, signed for. He does not look at it once.
 - if filed-loudly: The vial is on the desk in its case, and the door is open, and two clerks in the corridor are finding reasons to walk past it. He is extremely polite.
-- if came-back-empty: The empty docket is on his desk, stamped RECEIVED, ONE (1) in green ink. He is in a good mood, which is worse.
+- if came-back-empty: The empty docket is on his desk, "Received, one (1)" written across the back in green ink. He keeps turning it face down.
 - if refused-drains: He opens a file before he speaks: whoever refused the drains is on report. He reads the note in it twice.
 - if drains-unfinished: The first item on the fortnight is "Drainage line, old town: complete." He says nothing about it. He doesn't need to.
-- if lied-on-form: He has a Records slip clipped to his board: "Form 12-B, box 19: discrepancy." He asks whoever wrote it to explain, in front of the others, and enjoys every second.
-- if manakos-number: Whoever has Manako's number has a message waiting: "How did it go? M." They can answer now, later, or never.
+- if manakos-number: Whoever has Manako's number can message him. If they do, he answers within the hour: "Well? How did it go?"
 
 ## Open
 
 > A note at reveille, under the door: SECTION NINE, SECTION OFFICER'S OFFICE, 0700.
 >
-> The office is small and very tidy. There is a duty roster on the wall, and the next fortnight is already filled in on it, which nobody can have had time to do since yesterday.
+> The office is small and very tidy. There is a duty roster on the wall, and the next fortnight is already filled in on it, in his own small hand. He must have been up half the night.
 >
 > "Right. As discussed: yesterday was an initiative assessment. You'll find a good deal of your first fortnight is. Standard practice, it's in the handbook, nobody reads the handbook. You passed. I'm pleased."
 
@@ -70,15 +69,14 @@ who: vetch
 gets: Two weeks of drudgery, every item real and correctly assigned.
 He turns the roster round so they can see it, which is somehow worse:
 - "Sea wall, north-east side, before the tide turns: today, midday."
-- "Quarter four inventory, Monday through Thursday. Drain inspection Friday: you've done drains, you'll be quick."
-- "Following week, stores audit support, and the vehicle park needs its numbers checking against the book."
+- "Rest of this week: quarter four inventory."
+- "Next week: drain inspection on Friday, you've done drains, you'll be quick. Then stores audit support, and the vehicle park needs its numbers checking against the book."
 - "Mornings, you're still candidates. Lessons as timetabled. Afternoons, as discussed."
 
 ### Look · Who signed above him
-only if: not came-back-empty
 check: Thievery or Perception DC 18
-gets: A look at the countersignature block.
-If anyone tries to see the requisition's signature block, offer the check.
+gets: A look at the green ink on what they handed in.
+If anyone tries to see the signature on their paper (the requisition, the receipt or the docket), offer the check.
 crit: Green ink, over Medical's stamp: Rand, Medical. And under it, in pencil, in Vetch's hand: "Who?"
 success: Green ink, over Medical's stamp: Rand, Medical.
 fail: He turns the paper over without looking at it.
@@ -95,7 +93,7 @@ never: The vial, or the countersignature, or Rand. He has never heard of Rand, a
 
 ## Secrets
 - Vetch has asked Medical who Rand is, and been told there is nobody called Rand. Somebody well above him has taken an interest in his section, and he does not know who.
-- The roster for the fortnight was filled in overnight by someone above him, to keep Section Nine together and busy.
+- The roster is Vetch's own, written up overnight out of spite: every item real, every item miserable. That is the joke.
 
 ## If they
 - mention the vial: He does not look at it. "Is there a question?"
@@ -116,7 +114,7 @@ told: Section Officer Vetch called yesterday an initiative assessment; one of yo
 
 ## Threads
 - rand: the green ink on his desk, and his fear of it.
-- watching: the roster nobody had time to fill in.
+- watching: Vetch's fear of something above him.
 
 ## Notes
 

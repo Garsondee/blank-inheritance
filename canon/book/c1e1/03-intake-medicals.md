@@ -36,7 +36,7 @@ The point: The six meet in a slow queue, fill in a form that asks for mother's m
 ask: Boxes 4 and 19 both ask for your mother's maiden name. Do you write anything untrue?
 each: yes
 - The truth | The truth, both times, in capitals. | Nothing happens. It is the right answer and nobody will ever mention it.
-- Something untrue | Something else. It's nobody's business. | Write down what. It comes back to them in Episode Two, when Records finds the discrepancy. [+lied-on-form]
+- Something untrue | Something else. It's nobody's business. | Write down what. It stands, and nobody checks it. [+lied-on-form]
 - Box 19 blank | Leave box nineteen empty. You've answered it once. | The clerk taps the box without looking up: "Box nineteen. Capitals." They can fill it in or go to the back of the queue.
 
 ### Look · The name already typed
@@ -53,10 +53,17 @@ critfail: They decide the clerk typed it while they queued, and admire her speed
 check: Perception DC 16
 gets: The name of a missing pilot.
 If anyone listens to the staff instead of the queue, offer the check.
-crit: A nurse and an orderly, low and worried: a pilot called Nozomi, pilot track, a year ahead, hasn't turned up since the weekend, and the intake was moved because of it. [+overheard-nozomi]
-success: Staff are quietly hunting for somebody who hasn't turned up. They catch the name: Nozomi. [+overheard-nozomi]
+crit: A nurse and an orderly, low and worried: "...the pilot, Nozomi, still hasn't turned up..." Then they see the candidates listening, and stop. [+overheard-nozomi]
+success: Staff are quietly hunting for somebody. They catch one name: Nozomi. [+overheard-nozomi]
 fail: Staff talking about a rota.
 critfail: They are sure they heard their own name, and someone looks at them oddly.
+
+### Choice · The needle
+ask: Doctor Mordant holds up the needle. What does your character do?
+each: yes
+- Hold out an arm | Roll up a sleeve and look away. | "Other arm." He means the other arm, and he means it kindly.
+- Ask first | "What's it for?" | "To see what you're made of. Mostly water, in my experience." He is not lying and not telling.
+- Refuse | "No." | "Your choice. The door's open if you change your mind." He lets them go untested. What that means later is not decided here. [+refused-needle]
 
 ### Talk · The doctor, one at a time
 who: shucks
@@ -67,24 +74,17 @@ Shucks sees each of them alone: the blood sample, then two or three questions ab
 - "Who knows you're here?"
 If a player tells him something real they need (an old injury, food, a body they hide), he gives them one concrete thing: a chit, a name, a promise kept by Thursday.
 
-Last, to each of them alone (whisper it, or send it as a private message): "Your screen came back irregular. It does that. Nothing to worry about."
-
-### Choice · The needle
-ask: Doctor Mordant holds up the needle. What does your character do?
-each: yes
-- Hold out an arm | Roll up a sleeve and look away. | "Other arm." He means the other arm, and he means it kindly.
-- Ask first | "What's it for?" | "To see what you're made of. Mostly water, in my experience." He is not lying and not telling.
-- Refuse | "No." | "Your choice. The door's open if you change your mind." He lets them go untested. What that means later is not decided here. [+refused-needle]
+Put the needle to each of them first (the needle card). Last, to each who gave blood, alone (whisper it, or send it as a private message): "Your screen came back irregular. It does that. Nothing to worry about." To anyone who refused the needle he says only: "Your card will be waiting at the gate."
 
 ### Talk · Ask what "irregular" means
 who: shucks
 check: Diplomacy DC 20
 gets: The kindest possible non-answer, or a little more.
 If anyone asks him what irregular means, he deflects kindly. Offer the check to ask him straight.
-crit: "It's not an illness, it's not your fault, and it's not my place to say more. Ask me again in a month." He means the month. [shucks +1]
+crit: "It's not an illness, it's not your fault, and it's not my place to say more. Ask me again when I'm allowed to answer." He means it kindly. [shucks +1]
 success: "It means your results want a second look, and they'll get one. Nothing to worry about." It is true, and it is not all of it.
 fail: "It does that. Nothing to worry about. Next!"
-critfail: He laughs, pats their shoulder with the hand that wandered off, and they leave feeling better and knowing nothing.
+critfail: He laughs, pats their shoulder with his gloved right hand, and they leave feeling better and knowing nothing.
 
 ### Choice · The faint
 ask: As the last of you comes out, a candidate in the queue faints at the sight of the needle. Doctor Mordant is out of his room before anyone moves, and his door stands open. What do you do?
@@ -113,7 +113,7 @@ Out in the corridor, the clerk hands each of them a card: SECTION NINE, with the
 here: Doing the morning's forty medicals himself.
 wants: To do forty medicals properly, and to send each of these six out feeling looked after.
 opens: "Other arm."
-tells: His name, if asked: "Shucks. Yes, that one. Arm." Asked about his right hand, he says it wandered off, and means it.
+tells: His name, if asked: "Shucks. Shucks Mordant. Arm." Asked about his gloved right hand, he says the real one wandered off, and means it.
 never: What the screen tests for, or anything about the note on his desk.
 
 ### The records clerk {#clerk}
@@ -137,12 +137,12 @@ opens: "It's the same form for everyone. I know. I do know."
 ### All six, and they know it {#all-six}
 looks like: They compared their cards in the corridor, and someone said "irregular" out loud.
 becomes: The six know they were all flagged, and that it put them together. [+know-all-six]
-told: All six of you were told, alone, that your screen came back irregular, and all six of you were put in Section Nine, with your track left blank.
+told: All six of you were put in Section Nine with your track left blank, and each of you who gave blood was told, alone, that your screen came back irregular.
 
 ### Six separate secrets {#six-secrets}
 looks like: Nobody said it aloud. Each of them thinks they are the only one.
 becomes: They will find out at supper, in front of Taka.
-told: Each of you was told your screen came back irregular. Each of you was put in Section Nine.
+told: Each of you who gave blood was told your screen came back irregular. Each of you was put in Section Nine.
 
 ## Threads
 - six: the flag, the blank track, and perhaps the note.

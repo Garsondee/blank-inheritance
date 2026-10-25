@@ -14,8 +14,8 @@ status: drafted
 The point: Taka meets them in an empty canteen at six with the one piece of advice he wishes he'd had; at seven, in Hangar Two, each pilot meets their machine and their crew chief, and Brack tells them only what each machine does on its own, promising the rest after lunch.
 
 ## Because
-- if early-night: Whoever had an early night starts the day with a Hero Point.
-- if saw-machines-early: Whoever went through the side door last night is greeted by their crew chief like an old friend: "You! The one who set off my work light."
+- if early-night: Whoever had an early night is the only one not yawning, and still has the Hero Point they woke with.
+- if saw-machines-early: Whoever went through the side door last night is greeted by their crew chief like an old friend: "You! Couldn't wait, could you?"
 - if went-to-the-lantern: There is a sheet pinned to the hangar door in Vetch's hand: CURFEW, with names on it. Brack takes it down without reading it and uses it to wipe her hands.
 - if used-the-room: Brack, to whoever used the compactor on the centipedes: "Heard you used the machinery on them. Good. Machines are for using."
 - if in-the-water: Whoever was standing in the water when the centipedes came up is famous in the hangar already. Their crew chief: "You're the one who was in the drains with them? In the water? Respect."
@@ -25,7 +25,7 @@ The point: Taka meets them in an empty canteen at six with the one piece of advi
 
 > Six in the morning, and the Long Hall is empty except for one table. Taka is there on purpose, with seven mugs of tea, because somebody told him what you are doing today.
 >
-> At seven, Hangar Two is cold and smells of grease and hot metal, and every light in the roof is on. Down the length of the floor stand the machines you were promised: converted diggers with their buckets swapped for guns, a crane rig, two army trucks with armour bolted on, one bright red sports car that nobody can explain, and a helicopter with its blades folded. Each one has a chalked name on the board by the door, and the names are yours.
+> At seven, Hangar Two is cold and smells of grease and hot metal, and every light in the roof is on. Down the length of the floor stand the machines, and they are not what anyone was promised: converted diggers with their buckets swapped for guns, a crane rig, two army trucks with armour bolted on, one bright red sports car that nobody can explain, and a helicopter with its blades folded. Each one has a chalked name on the board by the door, and the names are yours.
 
 ### Then say
 - Taka has one piece of advice. You can take it or leave it.
@@ -37,7 +37,7 @@ The point: Taka meets them in an empty canteen at six with the one piece of advi
 ### Talk · Taka's one true thing
 who: taka
 gets: The advice nobody official will give.
-"Everybody over-grips the controls the first time. Everybody. You'll want to hold on like it's going to buck you off. Don't. Hold it like a cup of tea." He goes quiet for a moment at "hydraulic compensation" and doesn't explain why.
+"Everybody over-grips the controls the first time. Everybody. You'll want to hold on like it's going to buck you off. Don't. Hold it like a cup of tea."
 mark: A player says they'll take his advice. They walk it with a loose grip: +1 on their walk down the range. [+loosened-grip]
 
 ### Talk · The pilot-track lad at the next table
@@ -63,7 +63,7 @@ who: brack
 check: Crafting or Diplomacy DC 16
 gets: One trick with their own machine, from the one adult with no agenda.
 If a player asks Brack honestly for help with their machine, offer the check. Admitting you're useless gets more of her attention, not less.
-crit: She shows them the trick and lets them try it twice: once on this morning's range, their machine's simple ability works one step better. [brack +1]
+crit: She shows them the trick and lets them try it twice: +1 circumstance on their machine's first check this morning. [brack +1]
 success: One trick, shown once, and a grunt that means "good".
 fail: "After lunch."
 critfail: "You touched my calibration." She resets it, glaring, and they wait.

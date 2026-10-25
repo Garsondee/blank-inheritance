@@ -37,7 +37,7 @@ The Range Safety Officer calls the line safe, and a second siren starts across t
 ### Then say
 - Three things, three places: the range and its crews, the ferry with people at its rail, the waterfront across the channel.
 - Vetch has ordered you to withdraw. Wren has told you everything she knows. Each of you says what you do.
-- Disobeying a direct order means a hearing. Nobody here will think less of you for either choice.
+- Disobeying a direct order means a hearing. Whatever you don't stop reaches the people it's heading for.
 
 ## Levers
 
@@ -78,9 +78,24 @@ who: wren
 gets: A voice they can trust, every round.
 At the top of each round, Wren calls what each track is doing and how old that is: "Track two is a hundred yards off the ferry's bow, turning. That's ten seconds old."
 
-### Do · Who gets hurt
-gets: The cost of what the party could not stop, said plainly.
-If a track reaches its target, describe who it hurts there, plainly and without gore: a crew knocked flat and a crane down on the range; passengers in the water off the ferry, Soma throwing rings; a stall and a sea wall smashed on the waterfront, people running. Stamp it on the Land tab.
+### Do · Help in steps
+gets: A way for the fight to end even when it is going badly.
+Only if it goes badly: first the harbour battery ranges in on the tracks in the water (each takes a heavy hit and turns towards the battery for a round); then the duty lance under Lieutenant Mizuno arrives early, and finishes whatever is left. Use it so no track walks unopposed through the people in its way.
+
+### Do · The range is hit
+gets: The cost on the range, said plainly.
+If track one reaches the range: a crew knocked flat and a crane down, Tomoe among the hurt. Say it plainly, without gore.
+mark: The range was hit. [+range-hurt]
+
+### Do · The ferry is hit
+gets: The cost on the water, said plainly.
+If track two reaches the ferry: passengers in the water, Soma throwing rings from the rail.
+mark: The ferry was hit. [+ferry-hurt]
+
+### Do · The waterfront is hit
+gets: The cost in the city, said plainly.
+If track three reaches the Old Landing: a stall and a stretch of sea wall smashed, people running.
+mark: The waterfront was hit. [+waterfront-hurt]
 
 ### Do · The slick
 gets: The end of the fight, and nothing left to examine.
@@ -107,35 +122,30 @@ opens: "Away from the rail! Everybody, other side!"
 
 ## Secrets
 - The three are the Watcher's children: eyes first, and now defenders of something. Nobody names them, now or later today, and nothing in this scene explains them.
-- The duty lance under Lieutenant Mizuno is twelve minutes out. It arrives when the work is done.
+- The duty lance under Lieutenant Mizuno is twelve minutes out. Unless the fight goes badly (Help in steps), it arrives when the work is done.
 - Their creature statistics are not built yet (the Frame-scale machine sheets they are balanced against are not built either). Run them kind: generous on the dice, deadly only to bystanders.
 
 ## If they
-- all withdraw: Track one comes for the range anyway, so they fight it there. The ferry and the waterfront take the other two, and that is on the Land tab.
+- all withdraw: Track one comes for the range anyway, so they fight it there. The ferry and the waterfront take the other two until Help in steps arrives: mark what was hit.
 - attack the tower: Nobody does this. If they do, Wren says, very calmly, "Don't."
 - flee the field: Their crew chiefs watch them go. The names on the board may not stay up.
 
 ## Landings
 
-### Nobody hurt {#nobody-hurt}
+### Every track stopped in time {#nobody-hurt}
 looks like: All three were turned or brought down before they reached anyone.
 becomes: The ferry cheers from the rail, and every crew on the range comes running.
-told: Three things rose out of the sea off the island's point and went for the range, the ferry and the waterfront. Section Nine went against Vetch's order to withdraw and stopped all three before they reached anyone. Each came apart into a dark slick and drained back into the sea.
+told: Three things rose out of the sea off the island's point and went for the range, the ferry and the waterfront. Section Nine's machines met all three before they reached anyone, and each came apart into a dark slick and drained back into the sea.
 
-### The range took it {#range-hurt}
-looks like: Track one reached the range before it was stopped.
-becomes: Crews hurt, a crane down; Tomoe's arm in a sling by the evening. [+range-hurt]
-told: Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine stopped them, but not before one reached the range and hurt the crews there.
+### Some got through {#range-hurt}
+looks like: One or more tracks reached people before they were stopped (the hit cards are marked).
+becomes: Each place that was hit carries it into the rest of the episode.
+told: Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine's machines fought them, but not every one was stopped in time, and people in their way were hurt.
 
-### The ferry took it {#ferry-hurt}
-looks like: Track two reached the ferry.
-becomes: Passengers in the water; Soma pulling them out with rings. [+ferry-hurt]
-told: Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine stopped them, but not before one reached the ferry and put passengers in the water.
-
-### The waterfront took it {#waterfront-hurt}
-looks like: Track three reached the Old Landing.
-becomes: People hurt on the waterfront, a sea wall broken; the police heard about it last. [+waterfront-hurt]
-told: Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine stopped them, but not before one crossed the channel and smashed into the Old Landing waterfront.
+### They withdrew {#withdrew}
+looks like: The section obeyed the order and fell back to the hangar.
+becomes: Track one came for the range and they fought it there; the battery and the duty lance stopped the rest. [+obeyed-vetch-all]
+told: Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine withdrew as ordered and fought the one that came for the range; the others reached the ferry and the waterfront before help arrived.
 
 ## Threads
 - three-things: they rise, they fight, they drain away, and nobody can say what they were.

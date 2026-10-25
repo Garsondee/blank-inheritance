@@ -34,7 +34,7 @@ The reporting date is ruled through, "Monday next" is written beside it in pen, 
 ask: How does your character come into Kurose?
 each: yes
 - The ferry | The mainland ferry, at first light, across the bay. | Soma the deckhand names everything from the rail. Off the island's point a tug lies dark; the patrol launch's searchlight finds it and the crew tip three crates over the side and run. Soma laughs: smugglers would sooner feed it to the fish. [+came-by-ferry]
-- The tram | The tram down from the Upper Wards, stop by stop. | The conductor sings every stop and knows half his passengers. There are small violet marks at head height at the stops; he tells them never to scrape one, the city thinks them lucky. [+came-by-tram]
+- The tram | The tram down from the Upper Wards, stop by stop. | The conductor sings every stop and knows half his passengers. There are small violet marks at head height at the stops; he says they were on his line before he ever worked it. Separately, he tells a boy not to scrape the little cicada emblem on the step: the city thinks cicadas are lucky. [+came-by-tram]
 - A lorry | A lift on a lorry full of crates. | The driver sweats at a police checkpoint. The sergeant starts opening crates, reads a Directorate delivery slip, and waves the lot through. One crate is too light, and clinks. Every crate has the Old Landing chandlers' stamp. [+came-by-lorry]
 - The train | The mainland train, in a full carriage. | An old soldier tells the carriage the Directorate is a foreign army in the harbour. A quiet woman helps him up when the train lurches; he doesn't thank her. [+came-by-train]
 - I live here | Already here: Kurose is home. | They wake in their own bed with the letter on the mat. Whoever they live with has an opinion about it. They know the city's streets. [+local]
@@ -53,7 +53,7 @@ check: Perception DC 13, texture
 gets: The violet mark, and the shade, which they will see again.
 When an arrival ends where people stand and wait (a tram stop, a station platform, the ferry queue), describe a small deep-violet mark at head height on the wall, then offer the check.
 crit: They remember the shade exactly, and that there was one at every stop or platform they passed. [+noticed-marks]
-success: They remember the shade: deep violet, the same as nothing else they own. [+noticed-marks]
+success: They remember the shade: deep violet, a shade they would know again. [+noticed-marks]
 fail: A smudge of paint. A child's, probably.
 critfail: They are sure it is a child's chalk, and say so if asked.
 

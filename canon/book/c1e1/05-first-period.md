@@ -15,7 +15,6 @@ The point: Mister Ota teaches the city from a wall map and asks the room to name
 
 ## Because
 - if read-the-charter: Whoever read the charter's signatures at Assembly can tell Ota that HYUCK was pressed so hard the nib tore the paper. He is delighted: "You looked. Nobody looks."
-- if watched-rupiah: When Ota names Rupiah, he adds: "On the platform at every Assembly, right at the end. Nobody ever looks at him." Whoever watched the elf at the end of the platform knows exactly who he means.
 - if watched-shucks: The approved picture of the four is four tall, handsome humans, and one of them is labelled Shucks Mordant. Whoever got a wink from the bone doctor this morning may have something to say about that.
 - if local: The Kurose local knows the map already. Ota notices in thirty seconds and has them point things out for the others; they pass the map work without rolling.
 - if came-by-tram: The tram arrivals know the Upper Wards line stop by stop, and can say so.

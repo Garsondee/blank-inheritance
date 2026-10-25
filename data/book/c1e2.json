@@ -26,7 +26,7 @@
         "line": 17,
         "ask": "Is the violet stencil on the sea wall the work of a cult, and does it have anything to do with the morning?",
         "answers": [],
-        "not": "Nothing in this episode says who makes the marks. The Plot Room's chalked \"Cicada?\" is a guess, and a wrong one about the morning.",
+        "not": "Nothing in this episode says who makes the marks or what was in the crate. The Plot Room's chalked \"Cicada?\" is a guess made too early to prove.",
         "status": "open"
       },
       {
@@ -76,7 +76,7 @@
       {
         "id": "took-civics",
         "log": false,
-        "means": "learned from Satoru exactly what an order may and may not require.",
+        "means": "learned from Satoru how a hearing runs and what goes on a candidate's file.",
         "short": "Took civics",
         "line": 35
       },
@@ -179,32 +179,39 @@
         "line": 49
       },
       {
+        "id": "obeyed-vetch-all",
+        "log": true,
+        "means": "the whole section obeyed the order.",
+        "short": "Everyone withdrew",
+        "line": 50
+      },
+      {
         "id": "range-hurt",
         "log": false,
         "means": "a track reached the range, and crews were hurt.",
         "short": "The range took it",
-        "line": 50
+        "line": 51
       },
       {
         "id": "ferry-hurt",
         "log": false,
         "means": "a track reached the ferry, and passengers were hurt.",
         "short": "The ferry took it",
-        "line": 51
+        "line": 52
       },
       {
         "id": "waterfront-hurt",
         "log": false,
         "means": "a track reached the Old Landing waterfront, and people there were hurt.",
         "short": "The waterfront took it",
-        "line": 52
+        "line": 53
       },
       {
         "id": "corrected-vetch",
         "log": false,
         "means": "beat him on a point of procedure, in front of the crews.",
         "short": "Corrected Vetch",
-        "line": 53
+        "line": 54
       }
     ],
     "notThreads": [
@@ -267,7 +274,7 @@
           ],
           "condition": "came-back-empty",
           "lever": null,
-          "text": "The empty docket is on his desk, stamped RECEIVED, ONE (1) in green ink. He is in a good mood, which is worse.",
+          "text": "The empty docket is on his desk, \"Received, one (1)\" written across the back in green ink. He keeps turning it face down.",
           "line": 19
         },
         {
@@ -297,36 +304,24 @@
         {
           "when": [
             {
-              "flag": "lied-on-form",
-              "is": true
-            }
-          ],
-          "condition": "lied-on-form",
-          "lever": null,
-          "text": "He has a Records slip clipped to his board: \"Form 12-B, box 19: discrepancy.\" He asks whoever wrote it to explain, in front of the others, and enjoys every second.",
-          "line": 22
-        },
-        {
-          "when": [
-            {
               "flag": "manakos-number",
               "is": true
             }
           ],
           "condition": "manakos-number",
           "lever": null,
-          "text": "Whoever has Manako's number has a message waiting: \"How did it go? M.\" They can answer now, later, or never.",
-          "line": 23
+          "text": "Whoever has Manako's number can message him. If they do, he answers within the hour: \"Well? How did it go?\"",
+          "line": 22
         }
       ],
       "open": {
         "read": [
           {
             "id": "read-1",
-            "line": 27,
+            "line": 26,
             "paragraphs": [
               "A note at reveille, under the door: SECTION NINE, SECTION OFFICER'S OFFICE, 0700.",
-              "The office is small and very tidy. There is a duty roster on the wall, and the next fortnight is already filled in on it, which nobody can have had time to do since yesterday.",
+              "The office is small and very tidy. There is a duty roster on the wall, and the next fortnight is already filled in on it, in his own small hand. He must have been up half the night.",
               "\"Right. As discussed: yesterday was an initiative assessment. You'll find a good deal of your first fortnight is. Standard practice, it's in the handbook, nobody reads the handbook. You passed. I'm pleased.\""
             ]
           }
@@ -348,7 +343,7 @@
           "id": "is-there-a-question",
           "kind": "choice",
           "title": "Is there a question?",
-          "line": 39,
+          "line": 38,
           "text": null,
           "who": [
             "vetch"
@@ -383,7 +378,7 @@
           "id": "push-back-on-the-credit",
           "kind": "talk",
           "title": "Push back on the credit",
-          "line": 47,
+          "line": 46,
           "text": "For whoever pushes back.",
           "who": [
             "vetch"
@@ -447,7 +442,7 @@
           "id": "watch-how-hes-taking-it",
           "kind": "look",
           "title": "Watch how he's taking it",
-          "line": 58,
+          "line": 57,
           "text": "If anyone watches him rather than listening to him, roll it for them in secret.",
           "who": [
             "vetch"
@@ -487,7 +482,7 @@
           "id": "the-fortnight",
           "kind": "do",
           "title": "The fortnight",
-          "line": 68,
+          "line": 67,
           "text": "He turns the roster round so they can see it, which is somehow worse:",
           "who": [
             "vetch"
@@ -495,8 +490,8 @@
           "gets": "Two weeks of drudgery, every item real and correctly assigned.",
           "points": [
             "\"Sea wall, north-east side, before the tide turns: today, midday.\"",
-            "\"Quarter four inventory, Monday through Thursday. Drain inspection Friday: you've done drains, you'll be quick.\"",
-            "\"Following week, stores audit support, and the vehicle park needs its numbers checking against the book.\"",
+            "\"Rest of this week: quarter four inventory.\"",
+            "\"Next week: drain inspection on Friday, you've done drains, you'll be quick. Then stores audit support, and the vehicle park needs its numbers checking against the book.\"",
             "\"Mornings, you're still candidates. Lessons as timetabled. Afternoons, as discussed.\""
           ]
         },
@@ -504,15 +499,9 @@
           "id": "who-signed-above-him",
           "kind": "look",
           "title": "Who signed above him",
-          "line": 77,
-          "text": "If anyone tries to see the requisition's signature block, offer the check.",
-          "gets": "A look at the countersignature block.",
-          "onlyIf": [
-            {
-              "flag": "came-back-empty",
-              "is": false
-            }
-          ],
+          "line": 76,
+          "text": "If anyone tries to see the signature on their paper (the requisition, the receipt or the docket), offer the check.",
+          "gets": "A look at the green ink on what they handed in.",
           "check": {
             "ways": [
               "thievery",
@@ -548,7 +537,7 @@
         {
           "id": "vetch",
           "name": "Section Officer Vetch",
-          "line": 89,
+          "line": 87,
           "here": "Behind a very tidy desk.",
           "wants": "For yesterday to have been his idea. Failing that, for it to be over and for nobody above him to mention it again.",
           "opens": "\"Right. As discussed.\"",
@@ -558,7 +547,7 @@
       ],
       "secrets": [
         "Vetch has asked Medical who Rand is, and been told there is nobody called Rand. Somebody well above him has taken an interest in his section, and he does not know who.",
-        "The roster for the fortnight was filled in overnight by someone above him, to keep Section Nine together and busy."
+        "The roster is Vetch's own, written up overnight out of spite: every item real, every item miserable. That is the joke."
       ],
       "ifThey": [
         {
@@ -578,7 +567,7 @@
         {
           "id": "credit",
           "title": "He has his credit",
-          "line": 107,
+          "line": 105,
           "looksLike": "Nobody contested it, or someone tried and lost.",
           "becomes": "The fortnight is the fortnight. Vetch is calm, which won't last.",
           "effects": [],
@@ -588,7 +577,7 @@
         {
           "id": "conceded",
           "title": "He conceded it",
-          "line": 112,
+          "line": 110,
           "looksLike": "Someone pushed back and won.",
           "becomes": "He admitted it in four words, and is already looking for the next worst job.",
           "effects": [
@@ -609,7 +598,7 @@
         },
         {
           "id": "watching",
-          "note": "the roster nobody had time to fill in."
+          "note": "Vetch's fear of something above him."
         }
       ],
       "notes": "The joke is the vial, and the joke is that nobody mentions it. It is a real, expensive, correctly issued object, and it sits on his desk for the rest of the campaign. Vetch is never cruel and never wins on the merits: he is small, and frightened of something above him."
@@ -746,7 +735,7 @@
             {
               "id": "civics",
               "label": "Civics",
-              "blurb": "Satoru, the charter, and what an order may require.",
+              "blurb": "Satoru, the charter, and how a hearing runs.",
               "consequence": "Their rights and duties, precisely. Pays off tomorrow: +2 when they make their case at a hearing.",
               "effects": [
                 {
@@ -915,13 +904,13 @@
         {
           "id": "civics",
           "kind": "talk",
-          "title": "What an order may require",
+          "title": "How a hearing runs",
           "line": 74,
-          "text": "Satoru teaches under the framed charter, and answers more than he is asked. \"A direct order may require you to go where you are sent and do what you are told. It may not require you to stand by while somebody is hurt who you could help. That is article nine. Nobody has ever cited article nine in a hearing. I would very much like somebody to.\"",
+          "text": "Satoru teaches under the framed charter, and answers more than he is asked. \"Refuse a direct order and you are heard by someone senior, the same day. You may say everything. You may ask for it to be written down, and it will be, word for word, beside the charge. Almost nobody asks. Ask.\"",
           "who": [
             "satoru"
           ],
-          "gets": "Exactly what can and cannot be required of a candidate, by heart.",
+          "gets": "How a hearing runs and what goes on a file, by heart.",
           "onlyIf": [
             {
               "flag": "took-civics",
@@ -941,7 +930,7 @@
           },
           "outcomes": {
             "crit": {
-              "text": "As success, and he writes article nine out for them on a card, word for word.",
+              "text": "As success, and he writes the procedure out for them on a card, and adds: \"The Deputy Director reads what you ask him to write down. Make it good.\"",
               "effects": [
                 {
                   "type": "attitude",
@@ -951,7 +940,7 @@
               ]
             },
             "success": {
-              "text": "They know article nine, and where to find it.",
+              "text": "They know how a hearing runs, and to ask for their words to go on the file.",
               "effects": []
             },
             "fail": {
@@ -959,7 +948,7 @@
               "effects": []
             },
             "critfail": {
-              "text": "They ask if article nine means they can refuse anything they like. He spends the rest of the period explaining, kindly, that it does not.",
+              "text": "They ask whether a hearing means they can refuse anything they like. He spends the rest of the period explaining, kindly, that it does not.",
               "effects": []
             }
           }
@@ -1044,10 +1033,10 @@
       "threads": [
         {
           "id": "the-order",
-          "note": "article nine, for whoever learned it."
+          "note": "how a hearing runs, for whoever took civics."
         }
       ],
-      "notes": "Every lesson pays off tomorrow, by name: the siren on the range, the Kortos accounts in the fight, the eleven minutes after it, article nine at the hearing. Not rolling is free, and the payoffs come from being in the room."
+      "notes": "Every lesson pays off tomorrow, by name: the siren on the range, the Kortos accounts in the fight, the eleven minutes after it, the procedure at the hearing. Not rolling is free, and the payoffs come from being in the room."
     },
     {
       "id": "c1e2-slack-water",
@@ -1380,8 +1369,8 @@
       ],
       "secrets": [
         "The stencil is Cicada's: the violet marks show where its people will gather one day. Nothing here says so.",
-        "The crate is one of the three a Salt Dogs tug tipped off the point at dawn the day the ferry recruits arrived. One crate held fast in the rocks.",
-        "The slick is where tomorrow's three things will rise. Nobody can know that today."
+        "The crate is one of the three a Salt Dogs tug tipped off the point at dawn the day the ferry recruits arrived. It held the cult's Sap, and broke on these rocks; the slick is what is left of it. If players probe, the GM can say the rock round the stave is stained and smells faintly of pennies. That explains nothing yet, and nothing here says what it was.",
+        "The Sap in that slick is what will let tomorrow's three things rise there. Nobody can know that today."
       ],
       "ifThey": [
         {
@@ -1405,7 +1394,7 @@
           "looksLike": "The wall is painted and the report went in, with whatever they chose.",
           "becomes": "The Plot Room has a violet chip on its table by evening.",
           "effects": [],
-          "told": "Section Nine scraped and painted the sea wall on the island's north-east side before the tide came in. Under the weed was an old violet stencil; in the rocks below, a split crate; on the water, a patch the gulls would not land on.",
+          "told": "Section Nine scraped and painted the sea wall on the island's north-east side before the tide came in, and wrote up the job for Vetch.",
           "next": null
         },
         {
@@ -1421,7 +1410,7 @@
               "steps": -1
             }
           ],
-          "told": "Section Nine tried to paint the sea wall before the tide came in, and the tide won. Under the weed was an old violet stencil.",
+          "told": "Section Nine tried to paint the sea wall before the tide came in, and the tide won.",
           "next": null
         }
       ],
@@ -1473,7 +1462,7 @@
           ],
           "condition": "manakos-number",
           "lever": null,
-          "text": "Whoever has Manako's number can message him tonight. He answers within the hour, warmly, and asks one question about the vial.",
+          "text": "Whoever has Manako's number can message him tonight. If they do, he answers within the hour, warmly, and asks one question about the vial.",
           "line": 17
         },
         {
@@ -1496,7 +1485,8 @@
             "line": 22,
             "paragraphs": [
               "Evening muster: the parade ground in the last of the light, every section in its lines. Vetch has a paper he did not write, and he reads it as if every word costs him.",
-              "\"From the Office of the Deputy Director. With effect from the end of the current fortnight, Section Nine is made available to the City Liaison Office for civil assistance, at the request of the city.\" He folds it. \"That's all six of you. By name.\" He does not say whose idea it was, because he doesn't know."
+              "\"From the Office of the Deputy Director. With effect from the end of the current fortnight, Section Nine is made available to the City Liaison Office for civil assistance, at the request of the city.\" He folds it. \"That's all six of you. By name.\" He does not say whose idea it was, because he doesn't know.",
+              "There is a second sheet under the first. He reads it to himself, then aloud, flatly: \"Section Nine. Hangar Two, oh-seven-hundred tomorrow. Machine familiarisation. Medical order.\" He does not read out the signature. It is in green ink."
             ]
           }
         ],
@@ -1514,7 +1504,7 @@
           }
         ],
         "say": [
-          "Tonight is yours. Taka knows a side door into Hangar Two, where your machines are waiting for tomorrow.",
+          "Tonight is yours. Taka knows a side door into Hangar Two, where tomorrow's machines are waiting.",
           "There's the Paper Lantern in the city, over the wire. Curfew is a small thing; it gets you told off.",
           "Or an early night. Tomorrow is a big day."
         ]
@@ -1524,7 +1514,7 @@
           "id": "how-do-you-spend-the-night",
           "kind": "choice",
           "title": "How do you spend the night?",
-          "line": 35,
+          "line": 37,
           "text": null,
           "ask": "The night is yours. Where does your character go?",
           "each": true,
@@ -1571,7 +1561,7 @@
           "id": "takas-tip",
           "kind": "talk",
           "title": "Taka's tip",
-          "line": 42,
+          "line": 44,
           "text": "On the way off the parade ground: \"Hangar Two. The side door by the oil store doesn't lock, never has. Your machines are in there, with your names on the board. Don't touch anything Brack's touched.\" If anyone asks about \"civil assistance\": \"Means the police, I think. Or worse. Nobody's done it before.\"",
           "who": [
             "taka"
@@ -1582,7 +1572,7 @@
           "id": "shige-at-the-paper-lantern",
           "kind": "choice",
           "title": "Shige at the Paper Lantern",
-          "line": 47,
+          "line": 49,
           "text": null,
           "who": [
             "shige",
@@ -1601,7 +1591,7 @@
               "id": "step-in",
               "label": "Step in",
               "blurb": "Get between him and Kiku.",
-              "consequence": "Shige weighs six Directorate candidates, smiles, and leaves without his money. The Salt Dogs will remember the faces. Kiku pours them a drink on the house.",
+              "consequence": "Shige weighs the Directorate candidates in front of him, smiles, and leaves without his money. The Salt Dogs will remember the faces. Kiku pours them a drink on the house.",
               "effects": [
                 {
                   "type": "set",
@@ -1655,7 +1645,7 @@
           "id": "the-machines-at-night",
           "kind": "look",
           "title": "The machines at night",
-          "line": 56,
+          "line": 58,
           "text": null,
           "gets": "One thing about their own machine before anyone tells them.",
           "onlyIf": [
@@ -1704,7 +1694,7 @@
           "id": "a-nights-sleep",
           "kind": "do",
           "title": "A night's sleep",
-          "line": 65,
+          "line": 67,
           "text": "They wake before reveille, properly rested: a Hero Point to start tomorrow with.",
           "gets": "A rested start.",
           "onlyIf": [
@@ -1719,14 +1709,14 @@
         {
           "id": "taka",
           "name": "Taka",
-          "line": 72,
+          "line": 74,
           "here": "Falling into step after muster.",
           "wants": "To see them off to a good night, and to tell them the one thing nobody official will."
         },
         {
           "id": "kiku",
           "name": "Kiku Enomoto",
-          "line": 76,
+          "line": 78,
           "here": "Behind the Paper Lantern's counter, past the noren curtain.",
           "wants": "Her bar left alone.",
           "opens": "\"Rank stays outside the curtain. What are you drinking?\""
@@ -1734,7 +1724,7 @@
         {
           "id": "shige",
           "name": "Shige",
-          "line": 81,
+          "line": 83,
           "here": "At the counter, in oilskins, friendly until he isn't.",
           "wants": "Kiku's harbour money, and to be seen collecting it.",
           "opens": "\"Evening. Just a word with the lady about harbour money.\""
@@ -1742,13 +1732,14 @@
         {
           "id": "vetch",
           "name": "Section Officer Vetch",
-          "line": 86,
+          "line": 88,
           "here": "At muster, reading an order he did not write.",
           "wants": "For nobody to ask him why."
         }
       ],
       "secrets": [
         "The civil assistance order is the mayor's idea, by way of the Deputy Director. Nobody tells the six that for a long time.",
+        "The familiarisation order is signed in green ink over Medical's stamp: the same hand as the countersignature. Vetch has noticed, and it frightens him.",
         "The Salt Dogs are the tug and lighter crews who own the harbour after dark; it was one of their tugs that dumped the crates off the point."
       ],
       "ifThey": [
@@ -1769,7 +1760,7 @@
         {
           "id": "nights",
           "title": "Everyone's night",
-          "line": 101,
+          "line": 104,
           "looksLike": "Each player has spent the evening somewhere.",
           "becomes": "Tomorrow at six, the canteen, then Hangar Two.",
           "effects": [],
@@ -1779,7 +1770,7 @@
         {
           "id": "lantern",
           "title": "Trouble at the Lantern",
-          "line": 106,
+          "line": 109,
           "looksLike": "Things went badly with Shige, or someone was caught coming back over the wire.",
           "becomes": "Vetch has curfew names on his board by morning.",
           "effects": [],
@@ -1827,7 +1818,7 @@
           ],
           "condition": "early-night",
           "lever": null,
-          "text": "Whoever had an early night starts the day with a Hero Point.",
+          "text": "Whoever had an early night is the only one not yawning, and still has the Hero Point they woke with.",
           "line": 17
         },
         {
@@ -1839,7 +1830,7 @@
           ],
           "condition": "saw-machines-early",
           "lever": null,
-          "text": "Whoever went through the side door last night is greeted by their crew chief like an old friend: \"You! The one who set off my work light.\"",
+          "text": "Whoever went through the side door last night is greeted by their crew chief like an old friend: \"You! Couldn't wait, could you?\"",
           "line": 18
         },
         {
@@ -1898,7 +1889,7 @@
             "line": 26,
             "paragraphs": [
               "Six in the morning, and the Long Hall is empty except for one table. Taka is there on purpose, with seven mugs of tea, because somebody told him what you are doing today.",
-              "At seven, Hangar Two is cold and smells of grease and hot metal, and every light in the roof is on. Down the length of the floor stand the machines you were promised: converted diggers with their buckets swapped for guns, a crane rig, two army trucks with armour bolted on, one bright red sports car that nobody can explain, and a helicopter with its blades folded. Each one has a chalked name on the board by the door, and the names are yours."
+              "At seven, Hangar Two is cold and smells of grease and hot metal, and every light in the roof is on. Down the length of the floor stand the machines, and they are not what anyone was promised: converted diggers with their buckets swapped for guns, a crane rig, two army trucks with armour bolted on, one bright red sports car that nobody can explain, and a helicopter with its blades folded. Each one has a chalked name on the board by the door, and the names are yours."
             ]
           }
         ],
@@ -1921,7 +1912,7 @@
           "kind": "talk",
           "title": "Taka's one true thing",
           "line": 37,
-          "text": "\"Everybody over-grips the controls the first time. Everybody. You'll want to hold on like it's going to buck you off. Don't. Hold it like a cup of tea.\" He goes quiet for a moment at \"hydraulic compensation\" and doesn't explain why.",
+          "text": "\"Everybody over-grips the controls the first time. Everybody. You'll want to hold on like it's going to buck you off. Don't. Hold it like a cup of tea.\"",
           "who": [
             "taka"
           ],
@@ -2030,7 +2021,7 @@
           },
           "outcomes": {
             "crit": {
-              "text": "She shows them the trick and lets them try it twice: once on this morning's range, their machine's simple ability works one step better.",
+              "text": "She shows them the trick and lets them try it twice: +1 circumstance on their machine's first check this morning.",
               "effects": [
                 {
                   "type": "attitude",
@@ -2699,7 +2690,7 @@
         "say": [
           "Three things, three places: the range and its crews, the ferry with people at its rail, the waterfront across the channel.",
           "Vetch has ordered you to withdraw. Wren has told you everything she knows. Each of you says what you do.",
-          "Disobeying a direct order means a hearing. Nobody here will think less of you for either choice."
+          "Disobeying a direct order means a hearing. Whatever you don't stop reaches the people it's heading for."
         ]
       },
       "levers": [
@@ -2868,18 +2859,75 @@
           "gets": "A voice they can trust, every round."
         },
         {
-          "id": "who-gets-hurt",
+          "id": "help-in-steps",
           "kind": "do",
-          "title": "Who gets hurt",
+          "title": "Help in steps",
           "line": 81,
-          "text": "If a track reaches its target, describe who it hurts there, plainly and without gore: a crew knocked flat and a crane down on the range; passengers in the water off the ferry, Soma throwing rings; a stall and a sea wall smashed on the waterfront, people running. Stamp it on the Land tab.",
-          "gets": "The cost of what the party could not stop, said plainly."
+          "text": "Only if it goes badly: first the harbour battery ranges in on the tracks in the water (each takes a heavy hit and turns towards the battery for a round); then the duty lance under Lieutenant Mizuno arrives early, and finishes whatever is left. Use it so no track walks unopposed through the people in its way.",
+          "gets": "A way for the fight to end even when it is going badly."
+        },
+        {
+          "id": "the-range-is-hit",
+          "kind": "do",
+          "title": "The range is hit",
+          "line": 85,
+          "text": "If track one reaches the range: a crew knocked flat and a crane down, Tomoe among the hurt. Say it plainly, without gore.",
+          "gets": "The cost on the range, said plainly.",
+          "outcomes": {
+            "mark": {
+              "text": "The range was hit.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "range-hurt"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-ferry-is-hit",
+          "kind": "do",
+          "title": "The ferry is hit",
+          "line": 90,
+          "text": "If track two reaches the ferry: passengers in the water, Soma throwing rings from the rail.",
+          "gets": "The cost on the water, said plainly.",
+          "outcomes": {
+            "mark": {
+              "text": "The ferry was hit.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "ferry-hurt"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-waterfront-is-hit",
+          "kind": "do",
+          "title": "The waterfront is hit",
+          "line": 95,
+          "text": "If track three reaches the Old Landing: a stall and a stretch of sea wall smashed, people running.",
+          "gets": "The cost in the city, said plainly.",
+          "outcomes": {
+            "mark": {
+              "text": "The waterfront was hit.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "waterfront-hurt"
+                }
+              ]
+            }
+          }
         },
         {
           "id": "the-slick",
           "kind": "do",
           "title": "The slick",
-          "line": 85,
+          "line": 100,
           "text": "Whatever they beat comes apart. Read it for each one.",
           "read": [
             "It doesn't fall. It comes apart, all at once, into a dark wet slick that spreads, and shivers, and then runs, every drop of it the same way, down into the water below the point. In a few breaths there is nothing left of it at all."
@@ -2891,7 +2939,7 @@
         {
           "id": "wren",
           "name": "Wren Ashida",
-          "line": 92,
+          "line": 107,
           "here": "On the range net, and the only person answering.",
           "wants": "Nobody on that ferry, that range or that waterfront hurt, and none of the six killed.",
           "opens": "\"Range, Ashida. I heard that, and I don't agree with it.\"",
@@ -2900,7 +2948,7 @@
         {
           "id": "vetch",
           "name": "Section Officer Vetch",
-          "line": 98,
+          "line": 113,
           "here": "In the range tower.",
           "wants": "His section back in the hangar, and nothing on his record.",
           "opens": "\"Section Nine will withdraw to the hangar.\""
@@ -2908,7 +2956,7 @@
         {
           "id": "soma",
           "name": "Soma Kitagawa",
-          "line": 103,
+          "line": 118,
           "here": "At the ferry's rail, whistling passengers away from it.",
           "wants": "Everyone on his ferry alive.",
           "opens": "\"Away from the rail! Everybody, other side!\""
@@ -2916,13 +2964,13 @@
       ],
       "secrets": [
         "The three are the Watcher's children: eyes first, and now defenders of something. Nobody names them, now or later today, and nothing in this scene explains them.",
-        "The duty lance under Lieutenant Mizuno is twelve minutes out. It arrives when the work is done.",
+        "The duty lance under Lieutenant Mizuno is twelve minutes out. Unless the fight goes badly (Help in steps), it arrives when the work is done.",
         "Their creature statistics are not built yet (the Frame-scale machine sheets they are balanced against are not built either). Run them kind: generous on the dice, deadly only to bystanders."
       ],
       "ifThey": [
         {
           "when": "all withdraw",
-          "then": "Track one comes for the range anyway, so they fight it there. The ferry and the waterfront take the other two, and that is on the Land tab."
+          "then": "Track one comes for the range anyway, so they fight it there. The ferry and the waterfront take the other two until Help in steps arrives: mark what was hit."
         },
         {
           "when": "attack the tower",
@@ -2936,57 +2984,37 @@
       "landings": [
         {
           "id": "nobody-hurt",
-          "title": "Nobody hurt",
-          "line": 120,
+          "title": "Every track stopped in time",
+          "line": 135,
           "looksLike": "All three were turned or brought down before they reached anyone.",
           "becomes": "The ferry cheers from the rail, and every crew on the range comes running.",
           "effects": [],
-          "told": "Three things rose out of the sea off the island's point and went for the range, the ferry and the waterfront. Section Nine went against Vetch's order to withdraw and stopped all three before they reached anyone. Each came apart into a dark slick and drained back into the sea.",
+          "told": "Three things rose out of the sea off the island's point and went for the range, the ferry and the waterfront. Section Nine's machines met all three before they reached anyone, and each came apart into a dark slick and drained back into the sea.",
           "next": null
         },
         {
           "id": "range-hurt",
-          "title": "The range took it",
-          "line": 125,
-          "looksLike": "Track one reached the range before it was stopped.",
-          "becomes": "Crews hurt, a crane down; Tomoe's arm in a sling by the evening.",
-          "effects": [
-            {
-              "type": "set",
-              "flag": "range-hurt"
-            }
-          ],
-          "told": "Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine stopped them, but not before one reached the range and hurt the crews there.",
+          "title": "Some got through",
+          "line": 140,
+          "looksLike": "One or more tracks reached people before they were stopped (the hit cards are marked).",
+          "becomes": "Each place that was hit carries it into the rest of the episode.",
+          "effects": [],
+          "told": "Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine's machines fought them, but not every one was stopped in time, and people in their way were hurt.",
           "next": null
         },
         {
-          "id": "ferry-hurt",
-          "title": "The ferry took it",
-          "line": 130,
-          "looksLike": "Track two reached the ferry.",
-          "becomes": "Passengers in the water; Soma pulling them out with rings.",
+          "id": "withdrew",
+          "title": "They withdrew",
+          "line": 145,
+          "looksLike": "The section obeyed the order and fell back to the hangar.",
+          "becomes": "Track one came for the range and they fought it there; the battery and the duty lance stopped the rest.",
           "effects": [
             {
               "type": "set",
-              "flag": "ferry-hurt"
+              "flag": "obeyed-vetch-all"
             }
           ],
-          "told": "Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine stopped them, but not before one reached the ferry and put passengers in the water.",
-          "next": null
-        },
-        {
-          "id": "waterfront-hurt",
-          "title": "The waterfront took it",
-          "line": 135,
-          "looksLike": "Track three reached the Old Landing.",
-          "becomes": "People hurt on the waterfront, a sea wall broken; the police heard about it last.",
-          "effects": [
-            {
-              "type": "set",
-              "flag": "waterfront-hurt"
-            }
-          ],
-          "told": "Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine stopped them, but not before one crossed the channel and smashed into the Old Landing waterfront.",
+          "told": "Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine withdrew as ordered and fought the one that came for the range; the others reached the ferry and the waterfront before help arrived.",
           "next": null
         }
       ],
@@ -3079,13 +3107,25 @@
           "when": [
             {
               "flag": "ferry-hurt",
+              "is": false
+            }
+          ],
+          "condition": "not ferry-hurt",
+          "lever": null,
+          "text": "Out on the ferry, every passenger seems to be at the rail at once, and they are cheering.",
+          "line": 21
+        },
+        {
+          "when": [
+            {
+              "flag": "ferry-hurt",
               "is": true
             }
           ],
           "condition": "ferry-hurt",
           "lever": null,
           "text": "Out on the water, Soma is still pulling the last passengers out with rings. He stops long enough to wave both arms at the machines, then goes back to it.",
-          "line": 21
+          "line": 22
         },
         {
           "when": [
@@ -3097,7 +3137,7 @@
           "condition": "needled-the-young-one",
           "lever": null,
           "text": "The pilot-track lad, in his combat Frame: \"Section Nine? Not bad. For drains.\" He's grinning.",
-          "line": 22
+          "line": 23
         },
         {
           "when": [
@@ -3109,7 +3149,7 @@
           "condition": "not needled-the-young-one",
           "lever": null,
           "text": "The pilot-track lad, in his combat Frame: \"Section Nine? Not bad.\" He means it.",
-          "line": 23
+          "line": 24
         },
         {
           "when": [
@@ -3121,7 +3161,7 @@
           "condition": "bet-on-themselves",
           "lever": null,
           "text": "Tomoe, tapping her slate: \"Nobody had money on that. Nobody. Except you.\" She pays out in canteen tokens, in front of everyone.",
-          "line": 24
+          "line": 25
         },
         {
           "when": [
@@ -3133,7 +3173,7 @@
           "condition": "obeyed-vetch",
           "lever": null,
           "text": "Vetch finds fault anyway: they took eleven minutes to withdraw, and the range is damaged. Nobody else on the apron agrees with him.",
-          "line": 25
+          "line": 26
         },
         {
           "when": [
@@ -3145,22 +3185,22 @@
           "condition": "took-field-medicine",
           "lever": "treat-the-hurt",
           "text": "+2 to treat the hurt for whoever learned the eleven minutes from Doctor Mordant.",
-          "line": 26
+          "line": 27
         }
       ],
       "open": {
         "read": [
           {
             "id": "read-1",
-            "line": 30,
+            "line": 31,
             "paragraphs": [
-              "The water off the point is flat and ordinary again. Out on the ferry, every passenger seems to be at the rail at once, and they are cheering. Up on the range, the crews are already running towards you, and somebody is waving a slate over their head.",
+              "The water off the point is flat and ordinary again. Up on the range, the crews are already running towards you, and somebody is waving a slate over their head.",
               "Twelve minutes late, the duty lance arrives: three combat Frames, polished, in formation, over water with nothing left in it. Lieutenant Mizuno, on the open net, says so: \"Duty lance on station. We're late. That's on the record.\" Then Vetch, on the open net, from the tower: \"Section Nine. Hangar. Now.\""
             ]
           },
           {
             "id": "read-2",
-            "line": 36,
+            "line": 37,
             "paragraphs": [
               "The machines stand in a row on the apron with the sea still drying on them. The crews who cheered you an hour ago have gone quiet and found things to do with their hands. Vetch is waiting in front of the hangar doors with a manual under his arm."
             ]
@@ -3193,7 +3233,7 @@
           "id": "say-your-names",
           "kind": "talk",
           "title": "Say your names",
-          "line": 44,
+          "line": 45,
           "text": "Wren, on the net: \"Say your names. One at a time. I want to hear every one of you.\" Go round the table; each player says their character's name, in their own way. She says \"thank you\" to each.",
           "who": [
             "wren"
@@ -3204,7 +3244,7 @@
           "id": "treat-the-hurt",
           "kind": "do",
           "title": "Treat the hurt",
-          "line": 49,
+          "line": 50,
           "text": "If anyone was hurt (a pilot, a crew, someone from the ferry), whoever helps can treat them.",
           "gets": "Anyone hurt in the fight back on their feet.",
           "check": {
@@ -3246,7 +3286,7 @@
           "id": "the-waterline",
           "kind": "look",
           "title": "The waterline",
-          "line": 58,
+          "line": 59,
           "text": "If anyone goes down to the waterline where the slick drained, offer the check.",
           "gets": "Where the slick went.",
           "check": {
@@ -3288,7 +3328,7 @@
           "id": "the-dressing-down",
           "kind": "choice",
           "title": "The dressing down",
-          "line": 67,
+          "line": 68,
           "text": null,
           "who": [
             "vetch"
@@ -3335,7 +3375,7 @@
           "id": "answer-back-on-procedure",
           "kind": "talk",
           "title": "Answer back on procedure",
-          "line": 75,
+          "line": 76,
           "text": "Vetch cannot let a wrong statement about procedure stand, and he has never been beaten on it.",
           "who": [
             "vetch"
@@ -3401,7 +3441,7 @@
           "id": "the-charges",
           "kind": "do",
           "title": "The charges",
-          "line": 86,
+          "line": 87,
           "text": "Vetch lists the charges in front of the crews, then reads aloud the manual's page on combined manoeuvres, paragraph by paragraph: the drills scheduled for after lunch.",
           "who": [
             "vetch"
@@ -3416,7 +3456,7 @@
           "id": "brack-takes-the-machines",
           "kind": "do",
           "title": "Brack takes the machines",
-          "line": 93,
+          "line": 94,
           "text": null,
           "read": [
             "Hulda Brack comes out of the hangar at a walk that makes the crews step aside, and stops in front of the nearest machine. \"Look at this. Look at it.\" She lays a hand flat on a buckled panel as if it were a sick animal. Then, without looking at Vetch: \"Machines are mine now, Officer. You can have the children.\""
@@ -3430,7 +3470,7 @@
           "id": "walk",
           "kind": "do",
           "title": "Walk",
-          "line": 98,
+          "line": 99,
           "text": "\"Every refused order is heard by the Deputy Director, the same day. Walk.\" If they all obeyed: \"The Deputy Director will want witnesses. Walk.\"",
           "who": [
             "vetch"
@@ -3442,42 +3482,42 @@
         {
           "id": "wren",
           "name": "Wren Ashida",
-          "line": 105,
+          "line": 106,
           "here": "On the net, still, until they are on the apron.",
           "wants": "To hear every one of their voices."
         },
         {
           "id": "mizuno",
           "name": "Lieutenant Mizuno",
-          "line": 109,
+          "line": 110,
           "here": "Commanding the duty lance, twelve minutes late.",
           "wants": "It on record that the lance came when it said it would, and that it was late."
         },
         {
           "id": "young-one",
           "name": "The pilot-track candidate",
-          "line": 113,
+          "line": 114,
           "here": "In one of the duty lance's combat Frames.",
           "wants": "To see who did this."
         },
         {
           "id": "tomoe",
           "name": "Tomoe Hashida",
-          "line": 117,
+          "line": 118,
           "here": "On the range, then at the edge of the apron with her slate.",
           "wants": "Her crews and her pilots back."
         },
         {
           "id": "vetch",
           "name": "Section Officer Vetch",
-          "line": 121,
+          "line": 122,
           "here": "In front of the hangar doors with a manual under his arm.",
           "wants": "It on record, in front of witnesses, that none of this was his order and all of it was their fault."
         },
         {
           "id": "brack",
           "name": "Hulda Brack",
-          "line": 125,
+          "line": 126,
           "here": "Coming out of the hangar.",
           "wants": "Her machines in the shop, now, and the pilots out of the shouting."
         }
@@ -3504,17 +3544,17 @@
         {
           "id": "scolded",
           "title": "Heroes, then scolded",
-          "line": 140,
+          "line": 141,
           "looksLike": "The cheer, the charges, Brack, and Vetch's \"Walk.\"",
           "becomes": "They are marched to the Plot Room on the way to the Deputy Director.",
           "effects": [],
-          "told": "For ten minutes you were heroes: the ferry cheered, the crews came running, and Wren asked to hear your names. Then Vetch dressed Section Nine down on the apron in front of everyone, and Hulda Brack took the machines off his hands: \"You can have the children.\"",
+          "told": "For ten minutes you were heroes: the crews came running, and Wren asked to hear your names. Then Vetch dressed Section Nine down on the apron in front of everyone, and Hulda Brack took the machines off his hands: \"You can have the children.\"",
           "next": null
         },
         {
           "id": "lost-the-apron",
           "title": "Vetch lost the apron",
-          "line": 145,
+          "line": 146,
           "looksLike": "Someone corrected him, and the crews heard him stop.",
           "becomes": "He marches them off faster than he needs to. The crews are on Section Nine's side now, openly.",
           "effects": [
@@ -3603,13 +3643,13 @@
         {
           "when": [
             {
-              "flag": "came-by-tram",
+              "flag": "watched-rupiah",
               "is": true
             }
           ],
-          "condition": "came-by-tram",
+          "condition": "watched-rupiah",
           "lever": null,
-          "text": "Someone has chalked \"Cicada?\" beside the chip. The tram arrivals know the city thinks cicada marks are lucky.",
+          "text": "At the far end of the corridor, an elf in a plain administration uniform is reading a notice board. Whoever watched him at Assembly sees him look up, once, and go back to it.",
           "line": 20
         },
         {
@@ -3633,7 +3673,7 @@
           ],
           "condition": "watched-shucks",
           "lever": null,
-          "text": "Doctor Mordant comes out of the private word smiling, and winks at whoever he winked at yesterday.",
+          "text": "Doctor Mordant comes out of the private word smiling, and winks at whoever he winked at during Assembly.",
           "line": 22
         },
         {
@@ -3669,7 +3709,7 @@
           ],
           "condition": "stood-up-to-shige",
           "lever": "talk-to-sumida",
-          "text": "Sumida: \"A Salt Dogs collector came in this morning with a story about six Directorate candidates at the Paper Lantern. Was that you?\" He is trying not to smile.",
+          "text": "Sumida: \"Word on the waterfront this morning is that some Directorate candidates faced down a Salt Dogs man at the Paper Lantern. Was that you?\" He is trying not to smile.",
           "line": 25
         },
         {
@@ -3705,7 +3745,7 @@
           ],
           "condition": "took-civics",
           "lever": "make-your-case",
-          "text": "+2 for whoever learned article nine, and they can cite it: an order may not require them to stand by while somebody is hurt who they could help. Nobody has ever cited it in a hearing.",
+          "text": "+2 for whoever took civics: they know how a hearing runs, and can ask for their words to go on the file beside the charge. He writes them down, word for word.",
           "line": 28
         },
         {
@@ -3751,7 +3791,7 @@
             "id": "read-1",
             "line": 35,
             "paragraphs": [
-              "The Plot Room is long and warm and full of quiet voices. Most of it is one enormous table: a map of the whole city and the sea around it, drawn to scale, where young men and women in headsets push little markers about with long wooden rakes. Above it, behind a rail, a gallery looks down on the whole picture. Every voice you heard on the radio this morning came from somewhere in this room.",
+              "The Plot Room is long and warm and full of quiet voices. Most of it is one enormous table: a map of the whole city and the sea around it, drawn to scale, where young men and women in headsets push little markers about with long wooden rakes. Above it, behind a rail, a gallery looks down on the whole picture. Wren's voice, and every track she called this morning, came from this room.",
               "A woman at a desk off the plotting floor takes her headset off and comes over: late twenties, sleeves rolled, cap pushed back, the woman on the Assembly platform who was watching the intake instead of the speaker. \"Ashida,\" she says. \"Wren. I'm coming with you.\" And to Vetch, quite pleasantly, picking up her cap: \"Unless you'd like to write down why I'm not.\""
             ]
           },
@@ -3819,7 +3859,7 @@
               ]
             },
             "success": {
-              "text": "She tells them she read their names off the board yesterday morning. That's why she knew them on the net.",
+              "text": "She tells them she read their names off the Hangar Two board this morning, before the walk. That is why she knew them on the net.",
               "effects": []
             },
             "fail": {
@@ -4117,7 +4157,7 @@
       ],
       "secrets": [
         "Mordant's private word is why the six are kept together: he asks the Deputy Director to keep Section Nine as it is and to talk to him before anyone talks to them. Nobody hears it.",
-        "The Plot Room's \"Cicada?\" is wrong about the morning: the violet marks have nothing to do with the three things. It is simply the only explanation on the table.",
+        "The Plot Room's \"Cicada?\" is early, not wrong: one of the crates tipped off the point held the cult's Sap and broke on those rocks, and the Sap is what let the three things appear. Nobody can know that yet, and nothing in this scene says so.",
         "Wren is putting herself outside procedure to protect them, and will take the consequence herself."
       ],
       "ifThey": [
@@ -4270,7 +4310,7 @@
           ],
           "condition": "manakos-number",
           "lever": null,
-          "text": "Whoever has Manako's number gets a message: \"I hear there was excitement on the island this morning. Were you in it? M.\"",
+          "text": "If whoever has Manako's number messages him tonight, he answers with one line: \"Are you all right?\" Nothing else.",
           "line": 22
         },
         {
@@ -4514,7 +4554,7 @@
         "will": 20,
         "deception": 16
       },
-      "knows": "She read every name on the board this morning, so she knows theirs before they have met her.",
+      "knows": "Before any exercise or sortie she reads every name on the board, so she knows a pilot's name before they have met her.",
       "next": "Puts herself outside procedure to protect somebody, and takes the consequence herself."
     },
     {

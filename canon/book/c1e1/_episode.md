@@ -38,12 +38,12 @@ not: Not answered here. A careful listener can hear the name of a missing pilot,
 ## Flags
 
 - came-by-ferry: Came by ferry — came into Kurose on the mainland ferry and, at first light, watched a tug tip three crates over the side off the island's point.
-- came-by-tram: Came by tram — came down from the Upper Wards on the tram, and heard the conductor say the violet marks are lucky.
+- came-by-tram: Came by tram — came down from the Upper Wards on the tram, whose conductor says the violet marks were on his line before he ever worked it.
 - came-by-lorry: Came by lorry — rode in on a chandler's lorry and watched a police checkpoint wave a crate through on a Directorate delivery slip.
 - came-by-train: Came by train — came on the mainland train, where an old soldier told the carriage that the Directorate is a foreign army in the harbour.
 - local: Kurose local — already lives in Kurose and knows its streets.
 - noticed-marks: Noticed the marks — has seen the violet mark at head height and remembers the shade.
-- lied-on-form: Lied on Form 12-B — wrote something untrue on the intake form.
+- lied-on-form (log): Lied on Form 12-B — wrote something untrue on the intake form. It stands, and nobody checks it (D093).
 - refused-needle (log): Refused the needle — left the medical without the blood test. What follows is Ingram's call (it is an open question in canon) and the Book does not decide it.
 - overheard-nozomi: Heard "Nozomi" — overheard staff hunting for a missing pilot called Nozomi.
 - saw-the-note: Read the note — read the note on Shucks's desk: "T. Six of six. Keep them together. Talk to me before anyone talks to them. S."
@@ -52,15 +52,19 @@ not: Not answered here. A careful listener can hear the name of a missing pilot,
 - watched-brack: Watched Brack — watched Hulda Brack at Assembly, and she noticed.
 - watched-wren: Watched Wren — watched the comms officer at Assembly, and she was watching back.
 - watched-shucks: Watched Shucks — watched Doctor Mordant at Assembly, and he winked.
-- watched-rupiah: Watched the man at the end — watched the man nobody looks at, at the end of the platform, and he looked back.
+- watched-rupiah: Watched the elf at the end — watched the elf nobody looks at, at the end of the platform, and he looked back.
 - read-the-charter: Read the charter — read the four signatures on the founding charter.
 - takamine-remembers: Takamine remembers them — asked the Deputy Director a question he could not answer; he told them to find out, and remembers their name.
 - has-tram-map: Ota's tram map — earned Mister Ota's own tram map of the city.
 - late-to-stores: Kept back — was kept back after local studies and reached the stores last.
 - got-nobus-extra: Nobu's extra — asked Nobu properly and got something extra, off the books, stamped by the Old Landing chandlers.
-- took-workshop: Workshop induction — spent second period in Hulda Brack's workshop.
-- took-natural-history: Natural history — spent second period with the natural history teacher and his jars.
-- took-range: The range — spent second period firing at the Butts.
+- room-workshop (log): In the workshop — spent second period in Hulda Brack's workshop.
+- room-natural-history (log): In natural history — spent second period with the natural history teacher and his jars.
+- room-range (log): At the range — spent second period firing at the Butts.
+- took-workshop: Passed the workshop — passed Brack's induction: +2 on panel work tonight.
+- took-natural-history: Knows centipedes — learned what lives in the drains: the Recall Knowledge is already made tonight.
+- took-range: Qualified at the range — qualified on their own weapon: +1 on their first ranged Strike tonight.
+- refused-docket: Refused the docket — refused Vetch's docket, a direct order, and is heard by the Deputy Director while the others are in the city.
 - placed-manako (log): Placed Manako — remembered the story of a Directorate chemist disgraced at a conference, decades ago.
 - has-manakos-bill (log): Manako's bill — keeps the back of the bill Manako wrote the vial's part number on, in his own hand.
 - manakos-number: Manako's number — has Manako's number, written on a napkin.

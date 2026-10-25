@@ -30,40 +30,40 @@ The point: Their first free period: each player picks natural history, Hulda Bra
 ### Choice · Where do you go?
 ask: Second period is yours. Where does your character go?
 each: yes
-- Natural history | A room full of jars and a teacher glad of company. | What lives in the city's drains. Pays off tonight: they will know giant centipedes on sight. [+took-natural-history]
-- The workshop | Hulda Brack's machine shop, and a safety talk. | Tools, hands and control panels. Pays off tonight: +2 on the drain chamber's panels. [+took-workshop]
-- The range | The Butts: fire your new weapon for the first time. | Their weapon, properly. Pays off tonight: +1 on their first ranged Strike. [+took-range]
+- Natural history | A room full of jars and a teacher glad of company. | What lives in the city's drains. On a success in the room, pays off tonight: they will know giant centipedes on sight. [+room-natural-history]
+- The workshop | Hulda Brack's machine shop, and a safety talk. | Tools, hands and control panels. On a success in the room, pays off tonight: +2 on the drain chamber's panels. [+room-workshop]
+- The range | The Butts: fire your new weapon for the first time. | Their weapon, properly. On a success at the range, pays off tonight: +1 on their first ranged Strike. [+room-range]
 
 ### Look · What lives down there
-only if: took-natural-history
+only if: room-natural-history
 who: naturalist
 check: Nature, Medicine or Survival DC 13
 gets: The creatures in the drains, before they meet them.
 The teacher hands round the jars. If anyone engages, offer the check.
-crit: As success, and they know a centipede's nerve is its weak spot: a show of force sends one running.
-success: Giant centipedes: they climb, they nest, the bite is venomous. Tonight they have already made the Recall Knowledge check.
+crit: As success, and they know a centipede's nerve is its weak spot: a show of force sends one running. [+took-natural-history]
+success: Giant centipedes: they climb, they nest, the bite is venomous. Tonight they have already made the Recall Knowledge check. [+took-natural-history]
 fail: They knock a jar over, and tidying up takes the rest of the period.
 critfail: They break a jar and stay late to help clean up; they go into tonight's job Fatigued.
 
 ### Do · The workshop induction
-only if: took-workshop
+only if: room-workshop
 who: brack
 check: Crafting, Athletics, Medicine or Intimidation DC 15
 gets: Safe hands, how a control panel thinks, and Brack's eye.
 Brack runs the safety induction herself. Admitting you are useless with your hands gets more of her attention, not less; it is the people who say they are handy she watches.
-crit: As success, and she says their name out loud in front of everyone, and means it well. [brack +1]
-success: They can work safely on her floor, and she shows them how a control panel thinks: +2 circumstance on panel work tonight.
+crit: As success, and she says their name out loud in front of everyone, and means it well. [brack +1] [+took-workshop]
+success: They can work safely on her floor, and she shows them how a control panel thinks: +2 circumstance on panel work tonight. [+took-workshop]
 fail: She stops them with one hand and a word. They sweep while the others work.
 critfail: Something that would have cost a finger. She stops the floor and keeps them past the bell; they go into tonight's job Fatigued.
 
 ### Do · Range qualification
-only if: took-range
+only if: room-range
 who: range-officer
 check: Perception, Crafting or Athletics DC 15
 gets: Qualified on their own weapon.
 At the Butts, the range officer runs them through their weapons. If anyone fires, offer the check.
-crit: They qualify, and the range officer remembers their name: +1 circumstance on their first ranged Strike tonight. [range-officer +1]
-success: They qualify: +1 circumstance on their first ranged Strike tonight.
+crit: They qualify, and the range officer remembers their name: +1 circumstance on their first ranged Strike tonight. [range-officer +1] [+took-range]
+success: They qualify: +1 circumstance on their first ranged Strike tonight. [+took-range]
 fail: Not today. Nothing lost; they can come back.
 critfail: A breach of range drill. They stay to strip and clean every rifle on the rack, and go into tonight's job Fatigued.
 
@@ -111,4 +111,4 @@ told: Second period was your own choice. One of you stayed late to make amends, 
 
 ## Notes
 
-What each room pays tonight is applied by the Book in the drains, with the names of whoever took it. Not rolling is free; the payoffs come from being in the room.
+What each room pays tonight needs a success in that room, and the Book applies it in the drains with the names of whoever earned it. Not rolling is free, and earns nothing tonight.

@@ -17,22 +17,22 @@ The point: On the way to the Deputy Director, Vetch stops at the Plot Room, wher
 - if reported-everything: On the Plot Room table, beside the three contacts, are two violet chips: the stencil and the crate, from their report. The supervisor looks up: "Section Nine? Your report. Stay a minute."
 - if reported-nothing: On the Plot Room table, the violet chip for the stencil is labelled REP: SECT. OFF. VETCH. Whoever kept the crate and the slick out of the report knows something the room doesn't.
 - if noticed-marks: The violet chip on the table is the exact shade they keep seeing.
-- if came-by-tram: Someone has chalked "Cicada?" beside the chip. The tram arrivals know the city thinks cicada marks are lucky.
+- if watched-rupiah: At the far end of the corridor, an elf in a plain administration uniform is reading a notice board. Whoever watched him at Assembly sees him look up, once, and go back to it.
 - if saw-the-note: When Doctor Mordant asks for a private word, whoever read his note knows what it says: "Six of six. Keep them together. Talk to me before anyone talks to them."
-- if watched-shucks: Doctor Mordant comes out of the private word smiling, and winks at whoever he winked at yesterday.
+- if watched-shucks: Doctor Mordant comes out of the private word smiling, and winks at whoever he winked at during Assembly.
 - if found-the-crates @talk-to-sumida: Sumida wants to hear about the crates in the drains, every detail.
 - if came-by-lorry @talk-to-sumida: Whoever watched police wave a crate through on a Directorate slip can tell Sumida so. "That," he says, "is exactly my problem."
-- if stood-up-to-shige @talk-to-sumida: Sumida: "A Salt Dogs collector came in this morning with a story about six Directorate candidates at the Paper Lantern. Was that you?" He is trying not to smile.
+- if stood-up-to-shige @talk-to-sumida: Sumida: "Word on the waterfront this morning is that some Directorate candidates faced down a Salt Dogs man at the Paper Lantern. Was that you?" He is trying not to smile.
 - if waterfront-hurt @talk-to-sumida: People were hurt on his waterfront, and the police heard last. He is angry, quietly, and not at them.
 - if takamine-remembers @make-your-case: The Deputy Director uses their name before Vetch reads it: "You. Did you find out?"
-- if took-civics @make-your-case: +2 for whoever learned article nine, and they can cite it: an order may not require them to stand by while somebody is hurt who they could help. Nobody has ever cited it in a hearing.
+- if took-civics @make-your-case: +2 for whoever took civics: they know how a hearing runs, and can ask for their words to go on the file beside the charge. He writes them down, word for word.
 - if refused-drains @make-your-case: For whoever refused the drains: "A second refused order in two days." He reads the note on the first file before he goes on.
 - if corrected-vetch: Vetch reads his charges very slowly, very exactly, by the book.
 - if obeyed-vetch @make-your-case: Whoever obeyed the order sits as a witness, not charged. The Deputy Director asks them what they saw, and listens just as carefully.
 
 ## Open
 
-> The Plot Room is long and warm and full of quiet voices. Most of it is one enormous table: a map of the whole city and the sea around it, drawn to scale, where young men and women in headsets push little markers about with long wooden rakes. Above it, behind a rail, a gallery looks down on the whole picture. Every voice you heard on the radio this morning came from somewhere in this room.
+> The Plot Room is long and warm and full of quiet voices. Most of it is one enormous table: a map of the whole city and the sea around it, drawn to scale, where young men and women in headsets push little markers about with long wooden rakes. Above it, behind a rail, a gallery looks down on the whole picture. Wren's voice, and every track she called this morning, came from this room.
 >
 > A woman at a desk off the plotting floor takes her headset off and comes over: late twenties, sleeves rolled, cap pushed back, the woman on the Assembly platform who was watching the intake instead of the speaker. "Ashida," she says. "Wren. I'm coming with you." And to Vetch, quite pleasantly, picking up her cap: "Unless you'd like to write down why I'm not."
 
@@ -53,7 +53,7 @@ check: Diplomacy DC 14
 gets: The voice they trusted, as a person they like.
 If a player talks with Wren for a real minute, offer the check. She asks more questions than she answers, and taps two fingers on her cap when she's thinking.
 crit: As success, and she tells them she would do it all again, the disagreeing and the dialling, and she wants them to know that before they go in. [wren +1]
-success: She tells them she read their names off the board yesterday morning. That's why she knew them on the net.
+success: She tells them she read their names off the Hangar Two board this morning, before the walk. That is why she knew them on the net.
 fail: She is warm and funny and they learn nothing.
 critfail: They ask her something she can't answer, and she says so, and it's awkward for both of them.
 
@@ -144,7 +144,7 @@ wants: A box on the form for what happened this morning.
 
 ## Secrets
 - Mordant's private word is why the six are kept together: he asks the Deputy Director to keep Section Nine as it is and to talk to him before anyone talks to them. Nobody hears it.
-- The Plot Room's "Cicada?" is wrong about the morning: the violet marks have nothing to do with the three things. It is simply the only explanation on the table.
+- The Plot Room's "Cicada?" is early, not wrong: one of the crates tipped off the point held the cult's Sap and broke on those rocks, and the Sap is what let the three things appear. Nobody can know that yet, and nothing in this scene says so.
 - Wren is putting herself outside procedure to protect them, and will take the consequence herself.
 
 ## If they

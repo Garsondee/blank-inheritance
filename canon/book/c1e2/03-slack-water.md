@@ -83,8 +83,8 @@ tells: That he has scraped this wall himself, twenty years ago; he tests the pai
 
 ## Secrets
 - The stencil is Cicada's: the violet marks show where its people will gather one day. Nothing here says so.
-- The crate is one of the three a Salt Dogs tug tipped off the point at dawn the day the ferry recruits arrived. One crate held fast in the rocks.
-- The slick is where tomorrow's three things will rise. Nobody can know that today.
+- The crate is one of the three a Salt Dogs tug tipped off the point at dawn the day the ferry recruits arrived. It held the cult's Sap, and broke on these rocks; the slick is what is left of it. If players probe, the GM can say the rock round the stave is stained and smells faintly of pennies. That explains nothing yet, and nothing here says what it was.
+- The Sap in that slick is what will let tomorrow's three things rise there. Nobody can know that today.
 
 ## If they
 - climb down to the crate: Reachable at low tide only; Athletics DC 14 to get back up before the water does.
@@ -96,12 +96,12 @@ tells: That he has scraped this wall himself, twenty years ago; he tests the pai
 ### A wall, and a report {#reported}
 looks like: The wall is painted and the report went in, with whatever they chose.
 becomes: The Plot Room has a violet chip on its table by evening.
-told: Section Nine scraped and painted the sea wall on the island's north-east side before the tide came in. Under the weed was an old violet stencil; in the rocks below, a split crate; on the water, a patch the gulls would not land on.
+told: Section Nine scraped and painted the sea wall on the island's north-east side before the tide came in, and wrote up the job for Vetch.
 
 ### The tide won {#tide-won}
 looks like: The water reached the bottom course before they finished.
 becomes: Vetch finds the underwater paint with his thumbnail, and adds a Saturday to the fortnight. [vetch -1]
-told: Section Nine tried to paint the sea wall before the tide came in, and the tide won. Under the weed was an old violet stencil.
+told: Section Nine tried to paint the sea wall before the tide came in, and the tide won.
 
 ## Threads
 - cicada: the stencil, older than anyone thought.

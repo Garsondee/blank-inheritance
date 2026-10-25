@@ -19,7 +19,7 @@ The point: Hangar Two after dark, the crews mending the machines and the morning
 - if bet-on-themselves: Whoever bet on themselves has a pocket full of canteen tokens from Tomoe's book, and the crews expect them to be spent here, tonight, on tea.
 - if paid-for-kiku: A crate arrives at the hangar door from the Paper Lantern, addressed to Section Nine in Kiku's square hand: six bottles, and a note: "Paid in full. K."
 - if corrected-vetch: Somebody has chalked, small, under the board: "p.4, para.1: a section engages as a section." Nobody admits to it.
-- if manakos-number: Whoever has Manako's number gets a message: "I hear there was excitement on the island this morning. Were you in it? M."
+- if manakos-number: If whoever has Manako's number messages him tonight, he answers with one line: "Are you all right?" Nothing else.
 - if obeyed-vetch: The names are up anyway. Tomoe: "You were on the range. You came back. That's what the board's for."
 
 ## Open

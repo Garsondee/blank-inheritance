@@ -54,7 +54,7 @@ is: The comms officer: the calm voice on the range net and off the Plot Room. La
 voice: On the net, calm, quick and warm; "Range, Ashida", then every pilot by their own name. Off it, informal and funny. Always says how old a piece of news is.
 start: friendly
 dc: Perception 21, Will 20, Deception 16
-knows: She read every name on the board this morning, so she knows theirs before they have met her.
+knows: Before any exercise or sortie she reads every name on the board, so she knows a pilot's name before they have met her.
 next: Puts herself outside procedure to protect somebody, and takes the consequence herself.
 
 ## Taka {#taka}

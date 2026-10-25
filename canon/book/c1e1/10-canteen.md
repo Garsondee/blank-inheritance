@@ -19,7 +19,7 @@ The point: Supper in the Long Hall: Taka claims the six as his table, the hall r
 - if came-back-empty: Taka, kindly: "He sent you for the bubble. He sends everyone for the bubble. I came back with a jar of air."
 - if late-at-the-hatch: Vetch, reading the orders, looks up once: "Nineteen-oh-four, Section Nine." Then he reads on.
 - if not know-all-six: Taka wants to see their cards: "Section Nine? What's that, then? No track? Let's see." This is where they find out it was all six of them, in front of him.
-- if overheard-nozomi: If anyone asks Taka about Nozomi: "Nozomi? Pilot track, my year. Didn't turn up after the weekend. Nobody's saying." He goes quiet for a moment.
+- if overheard-nozomi: If anyone asks Taka about Nozomi: "Nozomi? Don't know her. Nobody's saying anything." He changes the subject to the pickles.
 - if in-vetchs-book: When Vetch reads "storm drains", he looks at the first name in his book.
 
 ## Open

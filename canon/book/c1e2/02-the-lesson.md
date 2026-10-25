@@ -36,7 +36,7 @@ each: yes
 - History | Mister Ota and page forty: First Impact. | The approved story of Kortos. Pays off tomorrow: they will know nothing in the Kortos accounts moves like what they meet. [+took-history]
 - Civil defence | Sirens, shelters and the four alert states. | The most boring lesson on the timetable. Pays off tomorrow: they will know a test siren from a real one, and move first. [+took-civil-defence]
 - Field medicine | Doctor Mordant, and the eleven minutes. | Keeping someone alive until help comes. Pays off tomorrow: +2 to treat the hurt after the fight. [+took-field-medicine]
-- Civics | Satoru, the charter, and what an order may require. | Their rights and duties, precisely. Pays off tomorrow: +2 when they make their case at a hearing. [+took-civics]
+- Civics | Satoru, the charter, and how a hearing runs. | Their rights and duties, precisely. Pays off tomorrow: +2 when they make their case at a hearing. [+took-civics]
 
 ### Talk · Page forty {#history}
 only if: took-history
@@ -71,16 +71,16 @@ success: They know what to do with their hands.
 fail: They press in the wrong place, and he moves their hands without comment.
 critfail: They faint, which he finds genuinely funny, and holds their feet up.
 
-### Talk · What an order may require {#civics}
+### Talk · How a hearing runs {#civics}
 only if: took-civics
 who: satoru
 check: Society or Diplomacy DC 15
-gets: Exactly what can and cannot be required of a candidate, by heart.
-Satoru teaches under the framed charter, and answers more than he is asked. "A direct order may require you to go where you are sent and do what you are told. It may not require you to stand by while somebody is hurt who you could help. That is article nine. Nobody has ever cited article nine in a hearing. I would very much like somebody to."
-crit: As success, and he writes article nine out for them on a card, word for word. [satoru +1]
-success: They know article nine, and where to find it.
+gets: How a hearing runs and what goes on a file, by heart.
+Satoru teaches under the framed charter, and answers more than he is asked. "Refuse a direct order and you are heard by someone senior, the same day. You may say everything. You may ask for it to be written down, and it will be, word for word, beside the charge. Almost nobody asks. Ask."
+crit: As success, and he writes the procedure out for them on a card, and adds: "The Deputy Director reads what you ask him to write down. Make it good." [satoru +1]
+success: They know how a hearing runs, and to ask for their words to go on the file.
 fail: Rights and duties, at length. Some of it sticks.
-critfail: They ask if article nine means they can refuse anything they like. He spends the rest of the period explaining, kindly, that it does not.
+critfail: They ask whether a hearing means they can refuse anything they like. He spends the rest of the period explaining, kindly, that it does not.
 
 ## People
 
@@ -125,8 +125,8 @@ becomes: Satoru talks to them after the bell, carefully, about what a detention 
 told: Section Nine split up for the morning's lessons. One of you stayed behind after civics, at the teacher's request.
 
 ## Threads
-- the-order: article nine, for whoever learned it.
+- the-order: how a hearing runs, for whoever took civics.
 
 ## Notes
 
-Every lesson pays off tomorrow, by name: the siren on the range, the Kortos accounts in the fight, the eleven minutes after it, article nine at the hearing. Not rolling is free, and the payoffs come from being in the room.
+Every lesson pays off tomorrow, by name: the siren on the range, the Kortos accounts in the fight, the eleven minutes after it, the procedure at the hearing. Not rolling is free, and the payoffs come from being in the room.

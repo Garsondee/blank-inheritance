@@ -16,7 +16,7 @@ not: Nobody names them, now or later today. The Plot Room reaches for the only e
 
 ### The violet marks, again {#cicada}
 ask: Is the violet stencil on the sea wall the work of a cult, and does it have anything to do with the morning?
-not: Nothing in this episode says who makes the marks. The Plot Room's chalked "Cicada?" is a guess, and a wrong one about the morning.
+not: Nothing in this episode says who makes the marks or what was in the crate. The Plot Room's chalked "Cicada?" is a guess made too early to prove.
 
 ### Who is watching Section Nine? {#watching}
 ask: Who above Vetch has taken an interest in Section Nine, and why are the six kept together?
@@ -32,7 +32,7 @@ ask: Will anyone admit the six were right to disobey?
 - took-history: Took history — sat Ota's history lesson, page forty, on First Impact.
 - took-civil-defence: Took civil defence — learned the four alert states, and the difference between a test siren and a real one.
 - took-field-medicine: Took field medicine — learned the eleven minutes from Doctor Mordant.
-- took-civics: Took civics — learned from Satoru exactly what an order may and may not require.
+- took-civics: Took civics — learned from Satoru how a hearing runs and what goes on a candidate's file.
 - reported-everything: Reported everything — put the stencil, the split crate and the slick in the sea-wall job report.
 - reported-nothing: Reported nothing — said the wall was clean; Vetch found the stencil himself and reported it under his own name.
 - saw-machines-early: Saw the machines early — took Taka's tip and went through Hangar Two's side door the night before.
@@ -47,6 +47,7 @@ ask: Will anyone admit the six were right to disobey?
 - held-the-range: Held the range — went at the one heading for the range and its crews.
 - went-for-the-ferry: Went for the ferry — went at the one heading for the passenger ferry off the point.
 - went-for-the-city: Went for the city — went at the one heading across the channel for the waterfront.
+- obeyed-vetch-all (log): Everyone withdrew — the whole section obeyed the order.
 - range-hurt: The range took it — a track reached the range, and crews were hurt.
 - ferry-hurt: The ferry took it — a track reached the ferry, and passengers were hurt.
 - waterfront-hurt: The waterfront took it — a track reached the Old Landing waterfront, and people there were hurt.

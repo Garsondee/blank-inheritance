@@ -42,9 +42,9 @@ critfail: The kind of thing that's funnier in a week.
 who: nobu
 ask: Nobu is closing the stores hatch. How do you hand in your paper?
 each: no
-- Quietly | File the vial requisition and say nothing to anyone. | Nobu takes it without reading it: "A vial? Medical countersigns those. It'll go up tonight. Next." Nobody else knows, until it comes back. [+filed-quietly]
+- Quietly | File the vial paper and say nothing to anyone. | The requisition, or the receipt for a vial they bought. Nobu takes it without looking up: "Requisition? Medical countersigns those. It'll go up tonight. Next." Nobody else knows, until it comes back. [+filed-quietly]
 - So people see | File it where the queue can hear exactly what it's for. | Nobu reads it aloud, slowly, and the candidates behind them laugh. By supper the whole base has heard what Section Nine sent up. [+filed-loudly]
-- Hand in nothing | Give back the docket with nothing, as every section does. | Nobu takes the docket, sympathetic: "Bubble? He sends everyone for the bubble." It goes back to Vetch tonight. [+came-back-empty]
+- Hand in nothing | Give back the docket with nothing, as every section does. | Nobu takes the docket, sympathetic: "Bubble? He sends everyone for the bubble." It goes up with the night's paper all the same, and on to Vetch. [+came-back-empty]
 
 ### Look · The clock
 gets: Whether they make the hatch by nineteen hundred.
@@ -60,7 +60,7 @@ opens: "Paper. Quickly. I have a home, allegedly."
 never: What happens to a vial requisition after it goes up to Medical, because he doesn't know. "Up. It goes up."
 
 ## Secrets
-- Vials are Medical's, so a vial requisition goes up to Shucks's desk for its countersignature, where someone who signs as Rand reads everything at night.
+- Vials are Medical's, so a vial requisition goes up to Shucks's desk for its countersignature, where someone who signs as Rand reads everything at night. If they hand in only the docket, Rand writes on the back of that instead: "Received, one (1)."
 
 ## If they
 - refused the docket: The refuser comes off the Deputy Director's office stairs as the train pulls in, and joins them at the hatch. Ask what they told him.

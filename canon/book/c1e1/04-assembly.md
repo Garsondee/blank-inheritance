@@ -128,8 +128,8 @@ here: At the far end of the platform: an elf in a plain administration uniform. 
 
 ## Secrets
 - "T" on Shucks's note is the Deputy Director, Takamine.
-- The comms officer, Wren Ashida, read every name on the board this morning, so she already knows theirs.
-- The elf at the end of the platform is Rupiah, one of the four founders. Nobody says so. Mister Ota names the founders in first period.
+- The comms officer, Wren Ashida, is watching to see who this year's intake are; she will be the voice in their ear on the range, two days from now.
+- The elf at the end of the platform is Rupiah, one of the four founders. Nobody says so, in these episodes or for a long while after, and nothing here hints at it.
 
 ## If they
 - heckle: The Deputy Director answers the heckle plainly, once, as if it were a question, and goes on.
@@ -145,7 +145,7 @@ told: The whole base welcomed the intake in the drill hall. The Deputy Director,
 
 ### A name in Vetch's book {#in-the-book}
 looks like: Someone stayed seated, stared at Vetch, or made a scene, and he wrote it down.
-becomes: Vetch starts Section Nine's day already irritated. He hands the docket to the first name in his book, in Kit Issue. [vetch -1]
+becomes: Vetch starts Section Nine's day already irritated. He hands the docket to the first name in his book, in Kit Issue.
 told: The whole base welcomed the intake in the drill hall, and the Deputy Director told you why the Directorate is in Kurose. Section Officer Vetch collected Section Nine at the door, after writing a name in his little book.
 
 ## Threads
@@ -153,4 +153,4 @@ told: The whole base welcomed the intake in the drill hall, and the Deputy Direc
 
 ## Notes
 
-Everyone on the platform is someone the six will deal with again, and the face each of them watches decides who notices them back: Brack greets the watcher by name in her workshop, Wren says so on the range net in Episode Two, Shucks catches their eye at the hearing, and the elf at the end turns out to be a founder when Mister Ota names them in first period. The address is short on purpose: the rest of what the Deputy Director knows is in his answers, so the players pull it rather than sit through it.
+Everyone on the platform is someone the six will deal with again, and the face each of them watches decides who notices them back: Brack greets the watcher by name in her workshop, Wren says so on the range net in Episode Two, Shucks catches their eye at the hearing, and the elf at the end is seen once more outside the Deputy Director's office, unexplained. The address is short on purpose: the rest of what the Deputy Director knows is in his answers, so the players pull it rather than sit through it.

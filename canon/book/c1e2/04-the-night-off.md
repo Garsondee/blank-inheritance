@@ -14,7 +14,7 @@ status: drafted
 The point: At evening muster Vetch reads out an order from above his head that lends Section Nine to the city, and hates every word of it; then the night is theirs, and each player picks how to spend it: a look at the machines through a side door, the Paper Lantern over the wire, or an early night.
 
 ## Because
-- if manakos-number: Whoever has Manako's number can message him tonight. He answers within the hour, warmly, and asks one question about the vial.
+- if manakos-number: Whoever has Manako's number can message him tonight. If they do, he answers within the hour, warmly, and asks one question about the vial.
 - if reported-nothing: Vetch, at muster, mentions in passing that he found a violet stencil on the sea wall today, and reported it. He looks at nobody.
 
 ## Open
@@ -22,11 +22,13 @@ The point: At evening muster Vetch reads out an order from above his head that l
 > Evening muster: the parade ground in the last of the light, every section in its lines. Vetch has a paper he did not write, and he reads it as if every word costs him.
 >
 > "From the Office of the Deputy Director. With effect from the end of the current fortnight, Section Nine is made available to the City Liaison Office for civil assistance, at the request of the city." He folds it. "That's all six of you. By name." He does not say whose idea it was, because he doesn't know.
+>
+> There is a second sheet under the first. He reads it to himself, then aloud, flatly: "Section Nine. Hangar Two, oh-seven-hundred tomorrow. Machine familiarisation. Medical order." He does not read out the signature. It is in green ink.
 
 Afterwards, Taka falls into step with them (his People card), and the night is theirs.
 
 ### Then say
-- Tonight is yours. Taka knows a side door into Hangar Two, where your machines are waiting for tomorrow.
+- Tonight is yours. Taka knows a side door into Hangar Two, where tomorrow's machines are waiting.
 - There's the Paper Lantern in the city, over the wire. Curfew is a small thing; it gets you told off.
 - Or an early night. Tomorrow is a big day.
 
@@ -49,7 +51,7 @@ only if: went-to-the-lantern
 who: shige, kiku
 ask: A man in oilskins at the counter is telling Kiku she's behind on her harbour money. She is telling him, very quietly, to leave. What do you do?
 each: no
-- Step in | Get between him and Kiku. | Shige weighs six Directorate candidates, smiles, and leaves without his money. The Salt Dogs will remember the faces. Kiku pours them a drink on the house. [+stood-up-to-shige] [kiku +1] [shige -1]
+- Step in | Get between him and Kiku. | Shige weighs the Directorate candidates in front of him, smiles, and leaves without his money. The Salt Dogs will remember the faces. Kiku pours them a drink on the house. [+stood-up-to-shige] [kiku +1] [shige -1]
 - Pay it for her | Put the money on the counter yourselves. | Shige takes it, amused. Kiku is furious with them and grateful, in that order. [+paid-for-kiku] [kiku +1]
 - Stay out of it | Keep your heads down. | Kiku pays. She doesn't look at them again tonight. [kiku -1]
 
@@ -89,6 +91,7 @@ wants: For nobody to ask him why.
 
 ## Secrets
 - The civil assistance order is the mayor's idea, by way of the Deputy Director. Nobody tells the six that for a long time.
+- The familiarisation order is signed in green ink over Medical's stamp: the same hand as the countersignature. Vetch has noticed, and it frightens him.
 - The Salt Dogs are the tug and lighter crews who own the harbour after dark; it was one of their tugs that dumped the crates off the point.
 
 ## If they

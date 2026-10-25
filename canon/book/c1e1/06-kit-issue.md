@@ -16,7 +16,6 @@ The point: Nobu kits them out (uniforms and a hundred and fifty credits of gear 
 ## Because
 - if late-to-stores: Whoever was kept back by Ota is last to the counter. The handlamps have gone: "Last one went ten minutes ago. Sorry. Next."
 - if in-vetchs-book: Vetch hands the docket to the first name in his book, by name.
-- if know-all-six: Nobu, reading the list: "Section Nine. Six of you. Shucks said you were sharp this morning. Don't make him a liar."
 
 ## Open
 
@@ -70,6 +69,12 @@ each: yes
 - Swap tunics | Trade tunics with whoever's closer to your size. | He spots it at once: "That is not your tunic." But it fits, and he cannot find the rule it breaks. Pleasing to watch.
 - Let him find it | Leave the loose thread where he'll see it. | He finds the loose thread he was looking for, and is satisfied. It's the most pleased anyone will see him all week. [vetch +1]
 
+### Do · Refuse the docket
+who: vetch
+gets: A refused direct order, and a hearing with the Deputy Director.
+If a player refuses the docket, Vetch says plainly that it is a refused direct order, writes it down, and sends them to the Deputy Director's office while the others go to the city.
+mark: Someone refuses the docket. [+refused-docket] [vetch -1]
+
 ### Give · The docket
 who: vetch
 handout: episode-c1e1--kit-issue/the-docket
@@ -95,7 +100,7 @@ opens: "Line up. No. A line."
 - Vetch sends every new section for the bubble because it was done to him. He believes it builds character.
 
 ## If they
-- refuse the docket: That is a refused direct order. Vetch says so, in those words, and writes it down. The Deputy Director will hear them while the others are in the city (play it as a cut-away in The Train Back).
+- refuse the docket: Press Refuse the docket. The Deputy Director hears them while the others are in the city: The Errand has the card.
 - ask what the part is: Vetch: "It's on the docket." Nobu, quietly, afterwards: "Ask in the city. Someone always knows."
 - argue with the inspection: Vetch cannot let a wrong statement about procedure stand, and will correct it at length.
 

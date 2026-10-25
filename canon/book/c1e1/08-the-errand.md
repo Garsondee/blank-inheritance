@@ -104,6 +104,17 @@ Before they go, if it hasn't come up, he asks who they work for, and says one tr
 He asks them to come back and say how it went.
 mark: One of them was especially kind to him, or impressed him. He writes his number on a napkin and gives it to that one. [+manakos-number] [manako +1]
 
+### Talk · The hearing
+only if: refused-docket
+who: takamine
+check: Diplomacy, Society or Deception DC 15
+gets: Their side heard by the Deputy Director, the same day.
+Cut between the office and the city. "Sit down. Section Officer Vetch says you refused a direct order. Tell me why." He listens to all of it before he says anything.
+crit: On report, with his note beside it: "Heard. A fair objection." Anyone who reads their file reads that too, and he remembers their name. [takamine +1] [+takamine-remembers]
+success: On report. He thanks them for an honest answer, and tells them plainly that the order stood.
+fail: On report, and extra duty at five tomorrow morning, scrubbing the drill hall floor. They start tomorrow Fatigued.
+critfail: As failure, and he says he is disappointed. Their next refused order is heard with this one on the table beside it. [takamine -1]
+
 ## People
 
 ### Manako {#manako}
@@ -128,7 +139,8 @@ opens: "That's not a thing. I've been here nineteen years and that's not a thing
 - ask Manako to come with them: He laughs. "They'd have me arrested for loitering."
 - try to pay: He won't take it. "Tell me how it went. That's the price."
 - threaten him: The regulars stand up, all of them, quietly. He asks them to sit down, and they do.
-- refused the docket: Whoever refused it is with the Deputy Director instead, explaining themselves; cut to them in The Train Back.
+- refused the docket: Whoever refused it is with the Deputy Director instead: the hearing card, cut in between the city and the office.
+- buy a vial or a level: The instrument maker sells a spirit level for forty credits and a sealed vial for more, with a receipt. A receipt is paper they can hand in at the hatch.
 
 ## Landings
 

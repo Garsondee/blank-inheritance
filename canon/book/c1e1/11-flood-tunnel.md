@@ -22,9 +22,9 @@ The point: Waders, a launch across the black harbour and a ladder down: Section 
 - if came-by-lorry @clear-the-jam: The lorry riders watched crates with this exact stamp waved through a police checkpoint on a Directorate slip.
 - if got-nobus-extra @clear-the-jam: It is the same stamp as the one under the paint of Nobu's extra.
 - if refused-drains @the-hearing: Whoever refused the order is in the Deputy Director's office. Cut between the office and the drains.
-- if filed-quietly @the-top: Vetch is holding their requisition for a vial, countersigned in green ink over Medical's stamp: Rand, Medical. He genuinely wants to know.
+- if filed-quietly @the-top: Vetch is holding their paper for the vial, countersigned in green ink over Medical's stamp: Rand, Medical. He genuinely wants to know.
 - if filed-loudly @the-top: Vetch is holding their requisition, countersigned "Rand, Medical". He has had a whole supper of the hall laughing at him, and he is very, very calm.
-- if came-back-empty @the-top: No vial, no green ink. Vetch has the empty docket and his laugh: "Empty-handed. Like every section." Then the drains report, and dismissal.
+- if came-back-empty @the-top: Vetch has the empty docket, and across the back of it, in green ink over Medical's stamp: "Received, one (1). Rand, Medical." He is not laughing.
 
 ## Open
 
@@ -73,7 +73,7 @@ critfail: As failure, with a shower of sparks: whoever was working it is off-gua
 ### Do · Clear the jam {#clear-the-jam}
 check: Athletics or Crafting DC 15
 gets: The job, part two, and what the jam really is.
-The feed is packed solid with whatever the old town puts down its drains, pressed into something with a grain to it. It comes apart if you work it in the right place: it is a stack of wooden crates, stamped OLD LANDING.
+The feed is packed solid with whatever the old town puts down its drains, pressed into something with a grain to it. It comes apart if you work it in the right place: it is a stack of wooden crates, stamped OLD LANDING. If they open one: rice wine, cigarettes with no tax stamp, tins of lamp oil and a bundle of blank customs forms already stamped, all in straw, with a tally chalked on the lid. Someone is smuggling, and that is all it says.
 crit: Clean and fast; the machinery starts smoothly, and they get a good look at the crates and the chandlers' stamp before the feed takes them. [+found-the-crates] [thread crates]
 success: It clears, crates and all; the stamp is plain on every one. [+found-the-crates] [thread crates]
 fail: It clears with a shove and the compactor lurches into motion (if it's running, start it at 1). Splinters with a stamp on them go down the grate. [+found-the-crates]
@@ -101,7 +101,7 @@ Cut between the office and the drains. "Sit down. Section Officer Vetch says you
 crit: On report, with his note beside it: "Heard. A fair objection." Anyone who reads their file reads that too, and he remembers their name. [takamine +1] [+takamine-remembers]
 success: On report. He thanks them for an honest answer, and tells them plainly that the order stood.
 fail: On report, and extra duty at five tomorrow morning, scrubbing the drill hall floor. They start tomorrow Fatigued.
-critfail: As failure, and he says he is disappointed. Their next refused order goes over his head. [takamine -1]
+critfail: As failure, and he says he is disappointed. Their next refused order is heard with this one on the table beside it. [takamine -1]
 
 ### Do · The top of the ladder {#the-top}
 who: vetch
@@ -109,7 +109,7 @@ gets: The episode's last surprise, and a question nobody can answer.
 They climb out. Vetch is waiting at the top of the ladder with a lamp and a sheet of paper.
 - "Which one of you is Rand?"
 - If nobody answers: "Medical has no Rand. I asked." He folds the paper very small. "Dismissed."
-If they filed the vial, it is countersigned; if not, he has his laugh (the Because on this card says which).
+Whatever they handed in came back countersigned in green ink (the Because on this card says what it was).
 
 ### Do · Level two
 gets: Their first level, characters and machines together.

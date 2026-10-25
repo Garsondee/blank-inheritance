@@ -18,6 +18,7 @@ The point: For ten minutes they are heroes (the ferry cheers, the crews come run
 - if went-for-the-ferry: Out on the ferry, Soma whistles every tug signal he knows, for whoever came for it.
 - if went-for-the-city: Across the channel, people on the Old Landing waterfront are waving at the machines. Somebody has a flag.
 - if range-hurt: Tomoe is on the range with her arm strapped up, organising stretchers. She is not angry with anyone but the sea.
+- if not ferry-hurt: Out on the ferry, every passenger seems to be at the rail at once, and they are cheering.
 - if ferry-hurt: Out on the water, Soma is still pulling the last passengers out with rings. He stops long enough to wave both arms at the machines, then goes back to it.
 - if needled-the-young-one: The pilot-track lad, in his combat Frame: "Section Nine? Not bad. For drains." He's grinning.
 - if not needled-the-young-one: The pilot-track lad, in his combat Frame: "Section Nine? Not bad." He means it.
@@ -27,7 +28,7 @@ The point: For ten minutes they are heroes (the ferry cheers, the crews come run
 
 ## Open
 
-> The water off the point is flat and ordinary again. Out on the ferry, every passenger seems to be at the rail at once, and they are cheering. Up on the range, the crews are already running towards you, and somebody is waving a slate over their head.
+> The water off the point is flat and ordinary again. Up on the range, the crews are already running towards you, and somebody is waving a slate over their head.
 >
 > Twelve minutes late, the duty lance arrives: three combat Frames, polished, in formation, over water with nothing left in it. Lieutenant Mizuno, on the open net, says so: "Duty lance on station. We're late. That's on the record." Then Vetch, on the open net, from the tower: "Section Nine. Hangar. Now."
 
@@ -140,7 +141,7 @@ wants: Her machines in the shop, now, and the pilots out of the shouting.
 ### Heroes, then scolded {#scolded}
 looks like: The cheer, the charges, Brack, and Vetch's "Walk."
 becomes: They are marched to the Plot Room on the way to the Deputy Director.
-told: For ten minutes you were heroes: the ferry cheered, the crews came running, and Wren asked to hear your names. Then Vetch dressed Section Nine down on the apron in front of everyone, and Hulda Brack took the machines off his hands: "You can have the children."
+told: For ten minutes you were heroes: the crews came running, and Wren asked to hear your names. Then Vetch dressed Section Nine down on the apron in front of everyone, and Hulda Brack took the machines off his hands: "You can have the children."
 
 ### Vetch lost the apron {#lost-the-apron}
 looks like: Someone corrected him, and the crews heard him stop.
