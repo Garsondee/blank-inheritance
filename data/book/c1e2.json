@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/book-episode.schema.json",
   "$comment": "Built by tools/book/build.mjs from canon/book; never edit by hand.",
   "version": 1,
   "episode": {
@@ -331,6 +332,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "He is taking the credit for yesterday. You can let him, push back, or say nothing and enjoy it.",
           "Then he reads you the fortnight."
@@ -679,6 +686,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "Pick one lesson each: history, civil defence, field medicine or civics. You can split up.",
           "Not rolling is always fine. Each room has one thing worth doing in it."
@@ -1118,6 +1131,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "Six of you, one stretch of wall, and the tide coming in. You can split the work however you like.",
           "Anyone can look at what you uncover, or at the rocks and the water below.",
@@ -1483,6 +1502,16 @@
         ],
         "notes": [
           "Afterwards, Taka falls into step with them (his People card), and the night is theirs."
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Afterwards, Taka falls into step with them (his People card), and the night is theirs."
+          }
         ],
         "say": [
           "Tonight is yours. Taka knows a side door into Hangar Two, where your machines are waiting for tomorrow.",
@@ -1874,6 +1903,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "Taka has one piece of advice. You can take it or leave it.",
           "In the hangar, find the machine with your name on the board. Each of you has a crew chief who will keep it alive: meet them however you like.",
@@ -2225,6 +2260,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "Each of you walks or drives your machine the length of the range: one roll each. Failing is funny, not dangerous.",
           "Tomoe is running a book on you in canteen tokens. You can bet on yourself.",
@@ -2640,6 +2681,20 @@
         ],
         "notes": [
           "The Range Safety Officer calls the line safe, and a second siren starts across the island. Then Vetch, from the tower, on the open net:"
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "The Range Safety Officer calls the line safe, and a second siren starts across the island. Then Vetch, from the tower, on the open net:"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
         ],
         "say": [
           "Three things, three places: the range and its crews, the ferry with people at its rail, the waterfront across the channel.",
@@ -3113,6 +3168,20 @@
         ],
         "notes": [
           "At the hangar, read the apron:"
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "At the hangar, read the apron:"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
         ],
         "say": [
           "First, a few minutes of being heroes: Wren wants to hear each of your names; anyone hurt can be treated.",
@@ -3697,6 +3766,20 @@
         "notes": [
           "Then the top floor:"
         ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Then the top floor:"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
+        ],
         "say": [
           "Wren is coming with you, and Vetch can't stop her. Anyone can look at the map table.",
           "In the waiting room: a police inspector, the lieutenant of the duty lance, and Doctor Mordant. You can talk to any of them.",
@@ -4214,6 +4297,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "The crews are mending your machines. You can help your own crew, or just be here.",
           "That board by the door: names come off it when a pilot doesn't come back."

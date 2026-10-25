@@ -15,6 +15,10 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { joinFoundry, launchChrome, sleep } from "../playtest/browser/chrome.mjs";
 import { REPO } from "../playtest/paths.mjs";
+import { readBook } from "./build.mjs";
+import { playthrough } from "./playthrough.mjs";
+
+const { books: BOOKS } = await readBook();
 
 const args = process.argv.slice(2);
 const plan = args[0];
@@ -168,24 +172,20 @@ const PLANS = {
   after: [
     {
       name: "book-arrival",
-      caption: "The GM's screen on arrival: the Book is a labelled key on the left edge, and nothing else has changed.",
+      caption: "Arrival: the Book is a labelled key on the left edge of the screen. One press opens it; nothing else on the GM's screen has to change.",
       run: async (page) => {
         await book.reset(page);
-        await page.evaluate(() => game.modules.get("blank-inheritance").api.toggleBook() && null);
-        await page.evaluate(() => { const b = foundry.applications.instances.get("bi-book"); if (b?.isOpen) b.setOpen(false); });
-        await sleep(1500);
+        await book.mount(page, false);
       }
     },
     {
-      name: "book-from-up-here-open",
-      caption: "From Up Here: the point in one line, the speech as one continuous text, a Read out key, and the line that sets up the next scene.",
-      run: async (page) => {
-        await book.openOn(page, "c1e1", "c1e1-from-up-here");
-      }
+      name: "book-from-up-here",
+      caption: "From Up Here: the point in one plain line, the speech as one continuous text with its length in minutes, one key to read it out, and the line that sets up the next scene.",
+      run: async (page) => book.openOn(page, "c1e1", "c1e1-from-up-here")
     },
     {
       name: "book-read-out",
-      caption: "Read out: one page of the speech at a time, in large type, Space for the next; each page turned is filed for the players.",
+      caption: "Read out: the speech one page at a time in 28px type, Space for the next page. Every page turned is filed for the players in The Story So Far.",
       run: async (page) => {
         await book.openOn(page, "c1e1", "c1e1-from-up-here");
         await book.click(page, "[data-action='readOut']");
@@ -194,34 +194,182 @@ const PLANS = {
     },
     {
       name: "book-intake-open",
-      caption: "Intake Medicals, Open: the point, what earlier choices change here (with names), the read-aloud, and Then say: the options, spoken.",
-      run: async (page) => {
-        await book.openOn(page, "c1e1", "c1e1-intake-medicals");
-      }
+      caption: "Intake Medicals, Open: the point, what earlier choices change here (with the players' names), the read-aloud, and Then say: the options, said out loud.",
+      state: "c1e1-intake-medicals",
+      run: async (page) => book.openOn(page, "c1e1", "c1e1-intake-medicals")
     },
     {
       name: "book-intake-play",
-      caption: "Intake Medicals, Play: every option in the scene on one screen, each tile saying what it pays and what it can change.",
+      caption: "Intake Medicals, Play: the whole scene on one screen as typed cards (Choice, Look, Talk), each saying what it pays and what it can change, with secret rolls marked.",
+      state: "c1e1-intake-medicals",
       run: async (page) => {
         await book.openOn(page, "c1e1", "c1e1-intake-medicals");
-        await book.click(page, "[data-action='part'][data-part='play']");
+        await book.part(page, "play");
       }
     },
     {
-      name: "book-intake-lever-open",
-      caption: "One tile opened in place: all four results with what each makes true, the roll, and who rolled what. No modal; the board stays put.",
+      name: "book-intake-card-open",
+      caption: "One card opened in place: all four results on the card, each with what it makes true later. Pressing a result records it; no modal, and the board stays where it was.",
+      state: "c1e1-intake-medicals",
       run: async (page) => {
         await book.openOn(page, "c1e1", "c1e1-intake-medicals");
-        await book.click(page, "[data-action='part'][data-part='play']");
+        await book.part(page, "play");
         await book.click(page, "[data-action='focusLever'][data-lever-id='the-desk']");
       }
     },
     {
-      name: "book-intake-land",
-      caption: "Intake Medicals, Land: the ways the scene can end, what each makes true later, and what the players are told.",
+      name: "book-assembly-open",
+      caption: "Assembly, Open: the Deputy Director's address cut to about 260 words; the rest of what he knows became answers the players pull with their questions.",
+      state: "c1e1-assembly",
+      run: async (page) => book.openOn(page, "c1e1", "c1e1-assembly")
+    },
+    {
+      name: "book-assembly-faces",
+      caption: "Assembly: \"whose face do you watch?\" is a choice for each player, and each answer is remembered: Brack, Wren, Shucks and the elf at the end all notice back, in later scenes.",
+      state: "c1e1-assembly",
       run: async (page) => {
-        await book.openOn(page, "c1e1", "c1e1-intake-medicals");
-        await book.click(page, "[data-action='part'][data-part='land']");
+        await book.openOn(page, "c1e1", "c1e1-assembly");
+        await book.part(page, "play");
+        await book.click(page, "[data-action='focusLever'][data-lever-id='whose-face-do-you-watch']");
+      }
+    },
+    {
+      name: "book-go-live-armed",
+      caption: "Reading ahead never moves the table. Go live is one-way, so the first press arms it and says exactly what will happen; the second press does it. No modal, nothing can stack.",
+      state: "c1e1-assembly",
+      live: "c1e1-intake-medicals",
+      run: async (page) => {
+        await book.openOn(page, "c1e1", "c1e1-kit-issue");
+        await book.click(page, "[data-action='goLive']");
+      }
+    },
+    {
+      name: "book-ask-the-players",
+      caption: "A choice put to every screen: the question to read aloud, every option with the player's line and the GM's line, and the answers arriving live.",
+      state: "c1e1-the-road-in",
+      run: async (page) => {
+        await book.openOn(page, "c1e1", "c1e1-the-road-in");
+        await book.part(page, "play");
+        await book.click(page, "[data-action='focusLever'][data-lever-id='how-do-you-come-into-kurose']");
+        await book.click(page, "[data-action='askPlayers'][data-lever-id='how-do-you-come-into-kurose']");
+        await book.fakePicks(page, { 1: "the-tram", 2: "the-ferry", 4: "i-live-here" });
+      }
+    },
+    {
+      name: "player-choice-prompt",
+      player: "PT Player 1",
+      caption: "The same question on a player's screen (Susumu's): the options in plain words, no dice, and Something else always there.",
+      run: async (page) => sleep(1500),
+      after: async () => {}
+    },
+    {
+      name: "book-flood-tunnel-play",
+      caption: "Flood Tunnel Clearance after a full session: every earlier choice lands on the card it changes, with names. Workshop +2, the stamp on the crates, the vial at the top.",
+      state: "c1e1-flood-tunnel",
+      run: async (page) => {
+        await book.closePrompt(page);
+        await book.openOn(page, "c1e1", "c1e1-flood-tunnel");
+        await book.part(page, "play");
+      }
+    },
+    {
+      name: "book-flood-tunnel-fight",
+      caption: "The fight card: who is at risk (mechanically easy, narratively hard), the one-way Set up the fight, and how it ends as a choice that carries into Episode Two.",
+      state: "c1e1-flood-tunnel",
+      run: async (page) => {
+        await book.openOn(page, "c1e1", "c1e1-flood-tunnel");
+        await book.part(page, "play");
+        await book.click(page, "[data-action='focusLever'][data-lever-id='the-nest']");
+      }
+    },
+    {
+      name: "book-flood-tunnel-land",
+      caption: "Flood Tunnel, Land: three ways it can end, what each makes true, what the players are told. Stamping is provisional until the scene is closed.",
+      state: "c1e1-flood-tunnel",
+      run: async (page) => {
+        await book.openOn(page, "c1e1", "c1e1-flood-tunnel");
+        await book.part(page, "land");
+        await book.click(page, "[data-action='stamp'][data-landing-id='line-runs']");
+      }
+    },
+    {
+      name: "book-as-discussed",
+      caption: "Episode Two opens on what Episode One left behind: the vial filed so people would see, the lie on Form 12-B, Manako's message.",
+      state: "c1e2-as-discussed",
+      run: async (page) => book.openOn(page, "c1e2", "c1e2-as-discussed")
+    },
+    {
+      name: "book-record",
+      caption: "The Record: where every person stands with the group now, everything that has become true and who made it so, the threads, and the session so far in plain words.",
+      state: "c1e2-the-range",
+      run: async (page) => {
+        await book.openOn(page, "c1e2", "c1e2-the-range");
+        await book.click(page, "[data-action='drawer'][data-drawer='record']");
+      }
+    },
+    {
+      name: "book-episode",
+      caption: "The episode at a glance: every scene with its shape and length, how each closed scene landed, and which scene is live. Pressing one only opens it for reading.",
+      state: "c1e2-first-contact",
+      run: async (page) => {
+        await book.openOn(page, "c1e2", "c1e2-first-contact");
+        await book.click(page, "[data-action='drawer'][data-drawer='episode']");
+      }
+    },
+    {
+      name: "book-first-contact",
+      caption: "First Contact, Open: the rise, Vetch's order and Wren's answer as one read-aloud, and Then say: three targets, the order, the choice that is each player's own.",
+      state: "c1e2-first-contact",
+      run: async (page) => book.openOn(page, "c1e2", "c1e2-first-contact")
+    },
+    {
+      name: "book-hearing",
+      caption: "The Hearing: choices from both episodes come back at once, at the top and on the cards: the report on the sea wall, the note on the desk, the question at Assembly, article nine.",
+      state: "c1e2-the-hearing",
+      run: async (page) => book.openOn(page, "c1e2", "c1e2-the-hearing")
+    },
+    {
+      name: "book-hearing-wide",
+      caption: "The same scene at the Wide size: two columns of cards and people with attitude dials. The width is one of three visible choices on the header, never a hidden drag.",
+      state: "c1e2-the-hearing",
+      run: async (page) => {
+        await book.openOn(page, "c1e2", "c1e2-the-hearing");
+        await book.part(page, "play");
+        await book.click(page, "[data-action='size'][data-size='wide']");
+      },
+      after: async (page) => book.click(page, "[data-action='size'][data-size='comfortable']")
+    },
+    {
+      name: "book-secrets",
+      caption: "Secrets are the one dark surface on the page, closed until pressed, and never inline with anything read aloud.",
+      state: "c1e2-the-hearing",
+      run: async (page) => {
+        await book.openOn(page, "c1e2", "c1e2-the-hearing");
+        await book.part(page, "play");
+        await page.evaluate(() => {
+          const d = document.querySelector("#bi-book .bi-book__secrets");
+          if (d) { d.open = true; d.scrollIntoView({ block: "center" }); }
+        });
+        await sleep(600);
+      }
+    },
+    {
+      name: "book-the-names",
+      caption: "The last scene: six choices from two episodes come back once more in the closing montage, before the names on the board.",
+      state: "c1e2-the-names",
+      run: async (page) => book.openOn(page, "c1e2", "c1e2-the-names")
+    },
+    {
+      name: "player-story-so-far",
+      player: "PT Player 1",
+      caption: "A player's screen: The Story So Far, every read-aloud the GM read and every scene's outcome, kept where any player can read it again.",
+      run: async (page) => {
+        await page.evaluate(async () => {
+          document.querySelectorAll(".application").forEach((a) => { if (/induction/i.test(a.id ?? "")) a.remove(); });
+          const entry = game.journal.find((j) => j.getFlag("blank-inheritance", "storySoFar"));
+          await entry?.sheet?.render(true, { width: 980, height: 1000 });
+        });
+        await sleep(2500);
       }
     }
   ]
@@ -229,7 +377,13 @@ const PLANS = {
 
 /* ------------------------------------------------------------------ the Book, driven like a GM would */
 
+let SEATS = null;
 const book = {
+  /** The test seats, in seat order (PT Player 1-6), as the playthrough expects them. */
+  async seats(page) {
+    if (!SEATS) SEATS = await page.evaluate(() => game.users.filter((u) => !u.isGM).sort((a, b) => a.name.localeCompare(b.name)).map((u) => ({ id: u.id, name: u.character?.name ?? u.name })));
+    return SEATS;
+  },
   /** A fresh run state, so every shot starts from the same place. */
   async reset(page) {
     await page.evaluate(async () => {
@@ -238,19 +392,94 @@ const book = {
     });
     await sleep(500);
   },
+  /** The state a real session would have at `stop`: tools/book/playthrough.mjs, played with the Book's own functions. */
+  async stateAt(page, stop, { live = null } = {}) {
+    // Each shot starts with no question or check out on the table.
+    await book.closePrompt(page);
+    await page.evaluate(async () => {
+      const m = await import("/modules/blank-inheritance/scripts/foundry/check-console.mjs");
+      await m.closeCheckConsole({ record: false });
+    });
+    const state = playthrough(BOOKS, await book.seats(page), { until: stop });
+    if (live) {
+      state.live = live;
+      state.liveSince = Date.now() - 14 * 60_000;
+    } else state.liveSince = Date.now() - 14 * 60_000;
+    await page.evaluate(async (s) => game.settings.set("blank-inheritance", "bookState", s), state);
+    await sleep(800);
+    // The canvas shows the live scene's backdrop, as it would at the table.
+    const liveScene = BOOKS.flatMap((b) => b.scenes).find((x) => x.id === state.live);
+    const moved = await page.evaluate(async (briefRef) => {
+      const scene = game.scenes.find((x) => x.getFlag("blank-inheritance", "briefRef") === briefRef && x.getFlag("blank-inheritance", "kind") !== "sub");
+      if (!scene || scene.active) return false;
+      await scene.activate();
+      return true;
+    }, liveScene?.backdrop ?? null);
+    if (moved) await sleep(5000);
+  },
+  async mount(page, open = true) {
+    await page.evaluate(async (o) => {
+      const api = game.modules.get("blank-inheritance").api;
+      const b = foundry.applications.instances.get("bi-book") ?? api.toggleBook();
+      if (b && b.isOpen !== o) b.setOpen(o);
+    }, open);
+    await sleep(1500);
+  },
   async openOn(page, episode, scene) {
     await page.evaluate(async (e, s) => {
       await game.modules.get("blank-inheritance").api.openBook(e, s);
     }, episode, scene);
-    await sleep(2000);
+    await sleep(1800);
+    await page.evaluate(() => document.querySelectorAll("#bi-book .bi-book__body").forEach((b) => (b.scrollTop = 0)));
+  },
+  async part(page, part) {
+    await book.click(page, `[data-action='part'][data-part='${part}']`);
   },
   async click(page, selector) {
     const el = await page.$(`#bi-book ${selector}`);
     if (!el) throw new Error(`no ${selector} in the Book`);
-    await el.evaluate((node) => node.scrollIntoView({ block: "center" }));
+    await el.evaluate((node) => node.scrollIntoView({ block: "nearest" }));
     await sleep(200);
     await el.click();
+    await sleep(1300);
+  },
+  /** Answers arriving from the players, written the way their own clients write them. */
+  async fakePicks(page, bySeat) {
+    const seats = await book.seats(page);
+    const picks = Object.fromEntries(Object.entries(bySeat).map(([n, option]) => [seats[Number(n) - 1].id, option]));
+    await page.evaluate(async (p) => {
+      const s = foundry.utils.deepClone(game.settings.get("blank-inheritance", "choicePrompt"));
+      if (s?.prompt) {
+        s.prompt.picks = p;
+        await game.settings.set("blank-inheritance", "choicePrompt", s);
+      }
+    }, picks);
     await sleep(1200);
+  },
+  async closePrompt(page) {
+    await page.evaluate(async () => {
+      const m = await import("/modules/blank-inheritance/scripts/foundry/choice-prompt.mjs");
+      await m.closeChoicePrompt();
+    });
+    await sleep(600);
+  },
+  /** File what a session up to the end of Episode Two would have filed in The Story So Far. */
+  async fileStory(page) {
+    await page.evaluate(async (books) => {
+      for (const j of game.journal.filter((x) => x.getFlag("blank-inheritance", "storySoFar"))) await j.delete();
+      const { fileToStory } = await import("/modules/blank-inheritance/scripts/foundry/story-so-far.mjs");
+      const state = game.settings.get("blank-inheritance", "bookState");
+      for (const b of books) {
+        for (const s of b.scenes) {
+          if (!state.landings?.[s.id]?.closed) continue;
+          const place = { sceneId: s.id, n: b.number * 100 + s.order, title: `E${b.number} · ${s.order}. ${s.title}` };
+          for (const r of s.open.read) await fileToStory({ ...place, key: r.id, kind: "read", paragraphs: r.paragraphs });
+          const landing = s.landings.find((l) => l.id === state.landings[s.id].id);
+          if (landing?.told) await fileToStory({ ...place, key: "told", kind: "told", paragraphs: [landing.told] });
+        }
+      }
+    }, BOOKS.map((b) => ({ number: b.episode.number, scenes: b.scenes.map((s) => ({ id: s.id, order: s.order, title: s.title, open: { read: s.open.read }, landings: s.landings.map((l) => ({ id: l.id, told: l.told })) })) })));
+    await sleep(500);
   }
 };
 
@@ -281,6 +510,11 @@ async function main() {
         await joinFoundry(page, shot.player);
         await sleep(8000);
       } else await inPage.tidy(gm);
+      if (shot.state) await book.stateAt(gm, shot.state, { live: shot.live ?? null });
+      if (shot.name === "player-story-so-far") {
+        await book.stateAt(gm, "c1e2-the-names");
+        await book.fileStory(gm);
+      }
       await shot.run(page);
       const file = path.join(dir, `${String(n).padStart(2, "0")}-${shot.name}.png`);
       await page.screenshot({ path: file });

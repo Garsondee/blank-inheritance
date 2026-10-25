@@ -27,6 +27,7 @@
  * runs the stand-ins; foundry/admin-panel.mjs is the window.
  */
 
+import { emptyBookState } from "./book/state.mjs";
 import { normalizeMoment } from "./day-ring.mjs";
 import { emptyPromptState } from "./choice-prompt.mjs";
 import { emptyConsoleState } from "./check-console.mjs";
@@ -55,6 +56,8 @@ export const RESET_SETTINGS = Object.freeze([
   "runnerEpisode",
   "runnerBrief",
   "runnerRuns",
+  // The GM Book's run state (design/gm-book.md §6): a reset to the start clears what the table chose.
+  "bookState",
   "sceneCloseReviewFlags",
   "equipmentGrants",
   "splashedPortraits",
@@ -105,6 +108,8 @@ export function resetValues(start) {
     runnerEpisode: start?.episodeId ?? START_EPISODE_ID,
     runnerBrief: start?.briefId ?? "",
     runnerRuns: {},
+    // The GM Book empty again, on Episode One (design/gm-book.md §6).
+    bookState: { ...emptyBookState(), episode: "c1e1" },
     sceneCloseReviewFlags: 0,
     equipmentGrants: [],
     splashedPortraits: [],

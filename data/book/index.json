@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/book-index.schema.json",
   "$comment": "Built by tools/book/build.mjs; never edit by hand.",
   "episodes": [
     {

@@ -289,8 +289,10 @@ test("the Director's script is a pill on the deck's own shoulder, not only a flo
   // is mounted.
   assert.match(deckDirectorTemplate, /data-action="openRunner"/, "deck-director.hbs no longer offers an openRunner pill");
   assert.match(directorBar, /openRunner:\s*DirectorBar\.#onOpenRunner/, "DirectorBar no longer wires the openRunner action");
-  assert.match(directorBar, /import\s*\{[^}]*toggleSceneRunner[^}]*\}\s*from\s*"\.\/scene-runner\.mjs"/);
-  assert.match(sceneRunnerAdapter, /export function toggleSceneRunner/, "scene-runner.mjs no longer exports a plain toggle for the deck pill to call");
+  // Since the GM Book (design/gm-book.md, 2026-10-25) the deck's script key opens the Book; the Scene Runner keeps its
+  // own plain toggle for the Console hub and the haunts.
+  assert.match(directorBar, /import\s*\{[^}]*toggleBook[^}]*\}\s*from\s*"\.\/book\.mjs"/);
+  assert.match(sceneRunnerAdapter, /export function toggleSceneRunner/, "scene-runner.mjs no longer exports a plain toggle");
 
   const hideRule = bridge.match(/:has\(#bi-command-bar\.bi-deck\)[^{]*\{\s*display:\s*none;\s*\}/s);
   assert.ok(hideRule, "no rule hides the legacy floating buttons while the deck is mounted");

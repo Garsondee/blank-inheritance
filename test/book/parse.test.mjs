@@ -153,6 +153,11 @@ test("checks, conditions and effects read their small grammars", () => {
   ]);
 });
 
+test("the Open keeps the order it was written in: a direction between two read-aloud blocks stays between them", () => {
+  const s = parseScene(`---\nid: x\ntitle: X\n---\nThe point: p.\n\n## Open\n> First read.\n\nStop here and ask.\n\n> Second read.\n`);
+  assert.deepEqual(s.open.flow, [{ kind: "read", id: "read-1" }, { kind: "note", text: "Stop here and ask." }, { kind: "read", id: "read-2" }]);
+});
+
 test("a check's ways may be listed the way people write lists", () => {
   assert.deepEqual(parseCheck("Society, Survival or Perception DC 13, each").ways, ["society", "survival", "perception"]);
   assert.deepEqual(parseCheck("Society, Survival or Perception DC 13, each").each, true);

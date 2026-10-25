@@ -360,14 +360,23 @@ function parseLanding(block, file) {
 function parseOpen(section, file) {
   const read = [];
   const notes = [];
+  // The Open in the order it was written: a GM direction between two read-aloud blocks stays between them.
+  const flow = [];
+  let pending = [];
+  const flushNotes = () => {
+    for (const p of paragraphs(pending)) flow.push({ kind: "note", text: p.text });
+    pending = [];
+  };
   let say = [];
   let quote = null;
   for (const e of section.lines) {
     const q = e.text.match(/^>\s?(.*)$/);
     if (q) {
       if (!quote) {
+        flushNotes();
         quote = { paragraphs: [], line: e.line, fresh: true };
         read.push(quote);
+        flow.push({ kind: "read", index: read.length - 1 });
       }
       const text = q[1].trim();
       if (!text) quote.fresh = true;
@@ -379,7 +388,9 @@ function parseOpen(section, file) {
     }
     quote = null;
     notes.push(e);
+    pending.push(e);
   }
+  flushNotes();
   for (const block of section.blocks) {
     const name = block.heading.toLowerCase();
     if (name !== "then say") throw new BookParseError(file, block.line, `the Open has one ### part, "Then say" (got "${block.heading}")`);
@@ -388,6 +399,7 @@ function parseOpen(section, file) {
   return {
     read: read.map((r, i) => ({ id: `read-${i + 1}`, line: r.line, paragraphs: r.paragraphs })),
     notes: paragraphs(notes).map((p) => p.text),
+    flow: flow.map((f) => (f.kind === "read" ? { kind: "read", id: `read-${f.index + 1}` } : f)),
     say
   };
 }
@@ -416,7 +428,7 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     status: front.status ?? "drafted",
     point: null,
     because: [],
-    open: { read: [], notes: [], say: [] },
+    open: { read: [], notes: [], flow: [], say: [] },
     levers: [],
     people: [],
     secrets: [],

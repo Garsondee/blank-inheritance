@@ -160,6 +160,14 @@ async function allScenes() {
   return out;
 }
 
+/** Where a scene's page sits in The Story So Far: ordered across episodes, labelled with its episode. */
+async function storyPlace(scene) {
+  const found = (await allScenes()).find((x) => x.scene.id === scene.id);
+  const book = found ? await loadEpisode(found.episodeId) : null;
+  const number = book?.episode?.number ?? 0;
+  return { sceneId: scene.id, n: number * 100 + (scene.order ?? 0), title: `E${number} · ${scene.order ?? ""}. ${scene.title}` };
+}
+
 const partyNames = () =>
   Object.fromEntries((game.users?.contents ?? []).filter((u) => !u.isGM).map((u) => [u.id, u.character?.name ?? u.name]));
 
@@ -325,6 +333,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   #armTimer = null;
   #readOut = null;
   #focus = null;
+  #shown = null;
 
   get isOpen() {
     return this.#open;
@@ -345,6 +354,18 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const book = await loadEpisode(episodeId);
     await primeStagePortraits().catch(() => null);
     const view = book ? bookView(book, state, { now: Date.now(), partyNames: partyNames(), liveTitle: game.scenes?.active?.name ?? null }) : { empty: true };
+    // A different scene always opens clean on its Open, however it was reached (Next, the episode list, Close, the API).
+    const shown = view.scene?.id ?? null;
+    if (shown !== this.#shown) {
+      if (this.#shown !== null) {
+        this.#tab = "open";
+        this.#drawer = null;
+        this.#focus = null;
+        this.#readOut = null;
+        this.#armed = null;
+      }
+      this.#shown = shown;
+    }
     const prompt = currentChoicePrompt();
     const check = currentCheck();
     if (!view.empty) {
@@ -528,7 +549,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async #fileRead(scene, page) {
     await updateBook((s) => markRead(s, scene.id, page.id, true));
-    await fileToStory({ sceneId: scene.id, n: scene.order ?? 0, title: scene.title, key: page.id, kind: "read", paragraphs: page.paragraphs }).catch((err) =>
+    await fileToStory({ ...(await storyPlace(scene)), key: page.id, kind: "read", paragraphs: page.paragraphs }).catch((err) =>
       console.warn("Blank Inheritance | Could not file to The Story So Far:", err)
     );
   }
@@ -684,7 +705,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await updateBook((s) => closeScene(s, scene, { at: Date.now(), cast: castIndex(book) }));
     const landing = stamp && !stamp.custom ? scene.landings.find((l) => l.id === stamp.id) : null;
     const told = landing?.told ?? (stamp?.custom ? null : null);
-    if (told) await fileToStory({ sceneId: scene.id, n: scene.order ?? 0, title: scene.title, key: "told", kind: "told", paragraphs: [told] }).catch(() => {});
+    if (told) await fileToStory({ ...(await storyPlace(scene)), key: "told", kind: "told", paragraphs: [told] }).catch(() => {});
     await recordLogEntry({ text: `Closed ${scene.title}${stamp?.title ? `: ${stamp.title}` : ""}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
     // Move the GM's page on; the table moves only when they press Go live.
     const next = (landing?.next && book.scenes.find((s) => s.id === landing.next)) || book.scenes[book.scenes.indexOf(scene) + 1];

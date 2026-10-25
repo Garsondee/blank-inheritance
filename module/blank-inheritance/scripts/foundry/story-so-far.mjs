@@ -35,9 +35,9 @@ async function pageFor(entry, { sceneId, n, title }) {
   if (!page) {
     [page] = await entry.createEmbeddedDocuments("JournalEntryPage", [
       {
-        name: `${n}. ${title}`,
+        name: title,
         type: "text",
-        sort: n * 1000,
+        sort: n * 100,
         text: { content: "", format: 1 },
         flags: { [MODULE_ID]: { scene: sceneId } }
       }

@@ -256,6 +256,13 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
     becauseOnCards: because.filter((b) => b.lever).length,
     open: {
       read: (scene.open?.read ?? []).map((r, i) => ({ ...r, n: i + 1, isRead: isRead(state, scene.id, r.id) })),
+      // In the order written: directions stay between the read-aloud they direct.
+      flow: (scene.open?.flow ?? (scene.open?.read ?? []).map((r) => ({ kind: "read", id: r.id }))).map((f) => {
+        if (f.kind !== "read") return { isNote: true, text: f.text };
+        const i = (scene.open?.read ?? []).findIndex((r) => r.id === f.id);
+        const r = scene.open.read[i];
+        return { isRead: false, isNote: false, ...r, n: i + 1, done: isRead(state, scene.id, r.id) };
+      }),
       say: scene.open?.say ?? [],
       notes: scene.open?.notes ?? []
     },

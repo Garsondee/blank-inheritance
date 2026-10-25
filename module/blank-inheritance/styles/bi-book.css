@@ -121,6 +121,10 @@
   text-shadow: none;
 }
 #bi-book p, #bi-book ul, #bi-book ol, #bi-book dl { margin: 0; }
+/* The campaign dark-panel theme colours some elements (dt, dd...) in bone; on the Book paper they take the
+   Book own ink instead. Any class rule of the Book still wins: :is() counts as one element here. */
+#bi-book :is(p, dt, dd, li, h1, h2, h3, h4, label, summary, strong, em) { color: inherit; font-family: inherit; }
+#bi-book .bi-outcome__mark { color: var(--book-ink); }
 #bi-book h1, #bi-book h2, #bi-book h3 { margin: 0; border: none; font-family: var(--book-font); color: var(--book-ink); text-shadow: none; }
 
 #bi-book .bi-book__label {
@@ -313,13 +317,18 @@
   line-height: 1.5;
 }
 #bi-book .bi-book__because {
-  padding: 14px 18px;
+  padding: 14px 18px 14px 18px;
   border-radius: var(--book-radius);
   background: var(--book-amber-bg);
   border: 1px solid #ecc982;
 }
+#bi-book .bi-book__because ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#bi-book .bi-book__because li { padding-left: 14px; border-left: 3px solid #e6b85c; font-size: 17px; line-height: 1.5; }
+#bi-book .bi-book__because strong { color: #7a4a00; }
 #bi-book .bi-book__because .bi-book__label { color: var(--book-amber); }
 #bi-book .bi-book__gmnote { color: var(--book-ink-2); font-size: 17px; }
+#bi-book .bi-book__direction { padding: 8px 14px; border-radius: 8px; background: var(--book-paper-2); color: var(--book-ink); font-style: italic; }
+#bi-book .bi-book__direction i { color: var(--book-ink-3); margin-right: 6px; font-style: normal; }
 
 #bi-book .bi-book__readhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 #bi-book .bi-book__readhead .bi-book__label { margin: 0; }
@@ -485,12 +494,12 @@
   border-top: 6px solid var(--kind);
   overflow: hidden;
 }
-#bi-book .bi-lever--talk { --kind: var(--book-brass); --kind-bg: var(--book-brass-bg); }
-#bi-book .bi-lever--look { --kind: var(--book-green); --kind-bg: var(--book-green-bg); }
-#bi-book .bi-lever--do { --kind: var(--book-blue); --kind-bg: var(--book-blue-bg); }
-#bi-book .bi-lever--choice { --kind: var(--book-amber); --kind-bg: var(--book-amber-bg); }
-#bi-book .bi-lever--fight { --kind: var(--book-red); --kind-bg: var(--book-red-bg); }
-#bi-book .bi-lever--give { --kind: var(--book-bone); --kind-bg: var(--book-bone-bg); }
+#bi-book .bi-lever[data-kind="talk"] { --kind: var(--book-brass); --kind-bg: var(--book-brass-bg); }
+#bi-book .bi-lever[data-kind="look"] { --kind: var(--book-green); --kind-bg: var(--book-green-bg); }
+#bi-book .bi-lever[data-kind="do"] { --kind: var(--book-blue); --kind-bg: var(--book-blue-bg); }
+#bi-book .bi-lever[data-kind="choice"] { --kind: var(--book-amber); --kind-bg: var(--book-amber-bg); }
+#bi-book .bi-lever[data-kind="fight"] { --kind: var(--book-red); --kind-bg: var(--book-red-bg); }
+#bi-book .bi-lever[data-kind="give"] { --kind: var(--book-bone); --kind-bg: var(--book-bone-bg); }
 #bi-book .bi-lever.is-unavailable { opacity: 0.55; }
 #bi-book .bi-lever.is-focused { box-shadow: 0 6px 24px rgba(60, 45, 20, 0.18); border-color: var(--book-rule-2); }
 
@@ -605,11 +614,11 @@
   text-transform: uppercase;
   text-align: left;
 }
-#bi-book .bi-outcome--crit .bi-outcome__mark { border-left: 4px solid var(--book-green); }
-#bi-book .bi-outcome--success .bi-outcome__mark { border-left: 4px solid var(--book-blue); }
-#bi-book .bi-outcome--fail .bi-outcome__mark { border-left: 4px solid var(--book-amber); }
-#bi-book .bi-outcome--critfail .bi-outcome__mark { border-left: 4px solid var(--book-red); }
-#bi-book .bi-outcome--any dt { font: 600 14px/1.3 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--book-ink-3); }
+#bi-book .bi-outcome[data-degree="crit"] .bi-outcome__mark { border-left: 4px solid var(--book-green); }
+#bi-book .bi-outcome[data-degree="success"] .bi-outcome__mark { border-left: 4px solid var(--book-blue); }
+#bi-book .bi-outcome[data-degree="fail"] .bi-outcome__mark { border-left: 4px solid var(--book-amber); }
+#bi-book .bi-outcome[data-degree="critfail"] .bi-outcome__mark { border-left: 4px solid var(--book-red); }
+#bi-book .bi-outcome[data-degree="any"] dt { font: 600 14px/1.3 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--book-ink-3); }
 #bi-book .bi-outcome.is-happened { background: #fff4d6; outline: 2px solid #e6c56f; }
 
 #bi-book .bi-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
@@ -622,19 +631,19 @@
   border: 1px solid var(--book-rule-2);
   background: var(--book-paper);
 }
-#bi-book .bi-chip--flag { background: var(--book-amber-bg); border-color: #ecc982; color: #7a4a00; }
-#bi-book .bi-chip--warmer { background: var(--book-green-bg); border-color: #a8d3b5; color: #1d5a36; }
-#bi-book .bi-chip--colder { background: var(--book-red-bg); border-color: #e3afa5; color: #842718; }
-#bi-book .bi-chip--thread { background: var(--book-blue-bg); border-color: #b9cde0; color: #23486a; }
-#bi-book .bi-chip--clear { text-decoration: line-through; }
+#bi-book .bi-chip[data-kind="flag"] { background: var(--book-amber-bg); border-color: #ecc982; color: #7a4a00; }
+#bi-book .bi-chip[data-kind="warmer"] { background: var(--book-green-bg); border-color: #a8d3b5; color: #1d5a36; }
+#bi-book .bi-chip[data-kind="colder"] { background: var(--book-red-bg); border-color: #e3afa5; color: #842718; }
+#bi-book .bi-chip[data-kind="thread"] { background: var(--book-blue-bg); border-color: #b9cde0; color: #23486a; }
+#bi-book .bi-chip[data-kind="clear"] { text-decoration: line-through; }
 
 #bi-book .bi-lever__results { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 #bi-book .bi-lever__results .bi-book__label { margin: 0 6px 0 0; }
 #bi-book .bi-result { padding: 1px 10px; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--book-paper-2); }
-#bi-book .bi-result--crit { background: var(--book-green-bg); color: #1d5a36; }
-#bi-book .bi-result--success { background: var(--book-blue-bg); color: #23486a; }
-#bi-book .bi-result--fail { background: var(--book-amber-bg); color: #7a4a00; }
-#bi-book .bi-result--critfail { background: var(--book-red-bg); color: #842718; }
+#bi-book .bi-result[data-degree="crit"] { background: var(--book-green-bg); color: #1d5a36; }
+#bi-book .bi-result[data-degree="success"] { background: var(--book-blue-bg); color: #23486a; }
+#bi-book .bi-result[data-degree="fail"] { background: var(--book-amber-bg); color: #7a4a00; }
+#bi-book .bi-result[data-degree="critfail"] { background: var(--book-red-bg); color: #842718; }
 
 #bi-book .bi-lever__options { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: opt; }
 #bi-book .bi-option {
@@ -656,6 +665,7 @@
   background: transparent;
   text-align: left;
 }
+#bi-book .bi-option__pick, #bi-book .bi-book__flags button { justify-content: flex-start; text-align: left; }
 #bi-book .bi-option__label { font-size: 19px; font-weight: 700; }
 #bi-book .bi-option__blurb { font-family: var(--book-read); font-style: italic; color: var(--book-ink-2); }
 #bi-book .bi-option__gm { margin-top: 6px; color: var(--book-ink); font-size: 17px; }
@@ -689,11 +699,11 @@
 #bi-book .bi-dial__step:first-child { border-radius: 6px 0 0 6px; }
 #bi-book .bi-dial__step:last-child { border-radius: 0 6px 6px 0; }
 #bi-book .bi-dial__step.is-on { color: #fff; border-color: transparent; }
-#bi-book .bi-dial__step--hostile.is-on { background: var(--book-red); }
-#bi-book .bi-dial__step--unfriendly.is-on { background: #c26a2c; }
-#bi-book .bi-dial__step--indifferent.is-on { background: var(--book-ink-3); }
-#bi-book .bi-dial__step--friendly.is-on { background: #4c8d55; }
-#bi-book .bi-dial__step--helpful.is-on { background: var(--book-green); }
+#bi-book .bi-dial__step[data-step="hostile"].is-on { background: var(--book-red); }
+#bi-book .bi-dial__step[data-step="unfriendly"].is-on { background: #c26a2c; }
+#bi-book .bi-dial__step[data-step="indifferent"].is-on { background: var(--book-ink-3); }
+#bi-book .bi-dial__step[data-step="friendly"].is-on { background: #4c8d55; }
+#bi-book .bi-dial__step[data-step="helpful"].is-on { background: var(--book-green); }
 #bi-book .bi-person__facts { display: flex; flex-direction: column; gap: 8px; }
 #bi-book .bi-person__facts > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
 #bi-book .bi-person__facts dt { margin: 0; font: 600 13px/1.6 var(--book-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--book-ink-3); }
@@ -812,11 +822,11 @@
 #bi-book .bi-book__standings li { display: flex; justify-content: space-between; padding: 6px 12px; border-radius: 8px; background: var(--book-card); }
 #bi-book .bi-book__standings li.is-moved { outline: 2px solid var(--book-amber-bg); }
 #bi-book .bi-standing { font: 600 13px/1.6 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; padding: 0 8px; border-radius: 999px; }
-#bi-book .bi-standing--hostile { background: var(--book-red); color: #fff; }
-#bi-book .bi-standing--unfriendly { background: #f3d2bd; color: #7b3c10; }
-#bi-book .bi-standing--indifferent { background: var(--book-paper-2); color: var(--book-ink-2); }
-#bi-book .bi-standing--friendly { background: var(--book-green-bg); color: #1d5a36; }
-#bi-book .bi-standing--helpful { background: var(--book-green); color: #fff; }
+#bi-book .bi-standing[data-attitude="hostile"] { background: var(--book-red); color: #fff; }
+#bi-book .bi-standing[data-attitude="unfriendly"] { background: #f3d2bd; color: #7b3c10; }
+#bi-book .bi-standing[data-attitude="indifferent"] { background: var(--book-paper-2); color: var(--book-ink-2); }
+#bi-book .bi-standing[data-attitude="friendly"] { background: var(--book-green-bg); color: #1d5a36; }
+#bi-book .bi-standing[data-attitude="helpful"] { background: var(--book-green); color: #fff; }
 #bi-book .bi-book__flags button { display: flex; gap: 8px; align-items: baseline; width: 100%; margin: 0; padding: 6px 12px; border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: left; font-size: 16px; color: var(--book-ink-3); }
 #bi-book .bi-book__flags li.is-set button { background: var(--book-amber-bg); color: var(--book-ink); }
 #bi-book .bi-book__events { padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; color: var(--book-ink-2); }
@@ -885,3 +895,33 @@ body.bi-theme:has(#bi-book.bi-book--open) #bi-stage.bi-stage {
 body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-console-window-standalone .bi-terminal {
   width: min(1480px, calc(100vw - var(--bi-book-width) - 142px));
 }
+
+/* ---------------------------------------------------------------- The Story So Far, as players read it */
+
+.journal-entry-page .bi-story-read p,
+.journal-entry-page .bi-story-told p {
+  font-family: var(--bi-font-document, Spectral, Georgia, serif);
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0 0 0.8em;
+}
+.journal-entry-page .bi-story-told {
+  margin: 1.2em 0 1.6em;
+  padding: 10px 16px;
+  border-left: 4px solid #2c7448;
+  background: rgba(44, 116, 72, 0.08);
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------- small parts the template names */
+
+#bi-book .bi-book__golive { margin-left: auto; }
+#bi-book .bi-book__part--open,
+#bi-book .bi-book__part--play,
+#bi-book .bi-book__part--land { min-height: 100%; }
+#bi-book .bi-book__onstage { display: flex; flex-direction: column; gap: 8px; }
+#bi-book .bi-lever__with,
+#bi-book .bi-lever__checkmini,
+#bi-book .bi-lever__optmini { display: inline-flex; align-items: center; gap: 4px; }
+#bi-book .bi-lever__read { max-width: none; }
+#bi-book .bi-outcome__mark--happened { background: var(--book-green-bg); border-left: 4px solid var(--book-green); }

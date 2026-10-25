@@ -111,6 +111,7 @@ export function compile(book) {
     for (const b of s.because ?? []) for (const c of b.when) if (c.person) named.add(c.person);
   }
   return {
+    $schema: "../schema/book-episode.schema.json",
     $comment: "Built by tools/book/build.mjs from canon/book; never edit by hand.",
     version: 1,
     episode: book.episode,
@@ -140,7 +141,7 @@ export async function buildBook({ write = true, draft = false } = {}) {
     for (const book of books) await writeFile(path.join(OUT_DIR, `${book.episode.id}.json`), JSON.stringify(compile(book), null, 2) + "\n");
     await writeFile(
       path.join(OUT_DIR, "index.json"),
-      JSON.stringify({ $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: books.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, scenes: b.scenes.length })) }, null, 2) + "\n"
+      JSON.stringify({ $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: books.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, scenes: b.scenes.length })) }, null, 2) + "\n"
     );
   }
   return { books, findings, failed };

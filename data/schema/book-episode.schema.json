@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book-episode.schema.json",
+  "title": "GM Book: a compiled episode",
+  "description": "One episode of the GM Book as tools/book/build.mjs writes it from canon/book (design/gm-book.md §5). Built, never edited by hand: the pages in canon/book are the source, and test/book/corpus.test.mjs holds this file to them.",
+  "type": "object",
+  "required": ["$schema", "version", "episode", "scenes", "cast"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "version": { "const": 1 },
+    "episode": {
+      "type": "object",
+      "required": ["id", "title", "flags", "threads"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "number": { "type": ["integer", "null"] },
+        "point": { "type": ["string", "null"] },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "means", "short"],
+            "properties": { "id": { "type": "string" }, "means": { "type": "string" }, "short": { "type": "string" }, "log": { "type": "boolean" } }
+          }
+        },
+        "threads": {
+          "type": "array",
+          "items": { "type": "object", "required": ["id", "title", "ask"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "ask": { "type": "string" } } }
+        },
+        "notThreads": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "point", "open", "levers", "landings", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^c\\d+e\\d+-[a-z0-9-]+$" },
+          "title": { "type": "string" },
+          "order": { "type": ["integer", "null"] },
+          "shape": { "type": "array", "items": { "type": "string" } },
+          "minutes": { "type": ["integer", "null"] },
+          "backdrop": { "type": ["string", "null"] },
+          "sound": { "type": ["string", "null"] },
+          "cast": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["drafted", "sound", "final", "live"] },
+          "point": { "type": "string" },
+          "because": { "type": "array", "items": { "type": "object", "required": ["when", "text"] } },
+          "open": {
+            "type": "object",
+            "required": ["read", "say"],
+            "properties": {
+              "read": { "type": "array", "items": { "type": "object", "required": ["id", "paragraphs"] } },
+              "say": { "type": "array", "items": { "type": "string" } },
+              "flow": { "type": "array" },
+              "notes": { "type": "array" }
+            }
+          },
+          "levers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "title"],
+              "properties": { "kind": { "enum": ["talk", "look", "do", "choice", "fight", "give"] } }
+            }
+          },
+          "people": { "type": "array" },
+          "secrets": { "type": "array", "items": { "type": "string" } },
+          "ifThey": { "type": "array" },
+          "landings": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "title", "told"] } },
+          "threads": { "type": "array" }
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "name"], "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }
+    }
+  }
+}

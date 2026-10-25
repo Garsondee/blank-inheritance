@@ -69,30 +69,30 @@
       <section class="bi-book__part bi-book__part--open" aria-label="Open">
         <p class="bi-book__point"><span class="bi-book__label">The point</span>{{view.scene.point}}</p>
 
-        {{#each view.because}}
-          <div class="bi-book__because">
-            <span class="bi-book__label"><i class="fa-solid fa-link" aria-hidden="true"></i> Because{{#if who}} {{who}}{{/if}}</span>
-            <p>{{text}}</p>
-          </div>
-        {{/each}}
+        {{#if view.because.length}}
+        <div class="bi-book__because">
+          <span class="bi-book__label"><i class="fa-solid fa-link" aria-hidden="true"></i> Because of what happened earlier</span>
+          <ul>{{#each view.because}}<li>{{#if who}}<strong>{{who}}</strong> · {{/if}}{{text}}</li>{{/each}}</ul>
+        </div>
+        {{/if}}
 
         {{#if view.becauseOnCards}}<p class="bi-book__gmnote"><i class="fa-solid fa-link" aria-hidden="true"></i> Earlier choices also change {{view.becauseOnCards}} card(s) in Play; each is shown on its card.</p>{{/if}}
-        {{#each view.open.notes}}<p class="bi-book__gmnote">{{this}}</p>{{/each}}
-
         {{#if view.open.read.length}}
         <div class="bi-book__readhead">
           <span class="bi-book__label"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Read aloud{{#if view.scene.readMinutes}} · about {{view.scene.readMinutes}} min{{/if}}</span>
           <button type="button" class="bi-book__button bi-book__button--primary" data-action="readOut" data-page="0"><i class="fa-solid fa-display" aria-hidden="true"></i> Read out, page by page</button>
         </div>
-        {{#each view.open.read}}
-          <div class="bi-book__read {{#if isRead}}is-read{{/if}}">
+        {{/if}}
+        {{#each view.open.flow}}
+          {{#if isNote}}<p class="bi-book__gmnote bi-book__direction"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> {{text}}</p>{{else}}
+          <div class="bi-book__read {{#if done}}is-read{{/if}}">
             {{#each paragraphs}}<p>{{this}}</p>{{/each}}
-            <button type="button" class="bi-book__readmark" data-action="markRead" data-read-id="{{id}}" aria-pressed="{{#if isRead}}true{{else}}false{{/if}}">
-              {{#if isRead}}<i class="fa-solid fa-check" aria-hidden="true"></i> Read · in The Story So Far{{else}}Mark as read{{/if}}
+            <button type="button" class="bi-book__readmark" data-action="markRead" data-read-id="{{id}}" aria-pressed="{{#if done}}true{{else}}false{{/if}}">
+              {{#if done}}<i class="fa-solid fa-check" aria-hidden="true"></i> Read · in The Story So Far{{else}}Mark as read{{/if}}
             </button>
           </div>
+          {{/if}}
         {{/each}}
-        {{/if}}
 
         {{#if view.open.say.length}}
         <div class="bi-book__say">
@@ -127,7 +127,7 @@
         {{#if view.levers.length}}
         <div class="bi-book__levers">
           {{#each view.levers}}
-          <article class="bi-lever bi-lever--{{kind}} {{#unless available}}is-unavailable{{/unless}} {{#if focused}}is-focused{{else}}is-tile{{/if}}" aria-label="{{kindLabel}}: {{title}}">
+          <article data-kind="{{kind}}" class="bi-lever {{#unless available}}is-unavailable{{/unless}} {{#if focused}}is-focused{{else}}is-tile{{/if}}" aria-label="{{kindLabel}}: {{title}}">
             <button type="button" class="bi-lever__head" data-action="focusLever" data-lever-id="{{id}}" aria-expanded="{{#if focused}}true{{else}}false{{/if}}">
               <span class="bi-lever__kind"><i class="fa-solid {{icon}}" aria-hidden="true"></i>{{kindLabel}}</span>
               <span class="bi-lever__title">{{title}}</span>
@@ -153,9 +153,9 @@
                 {{#if handout}}<span class="bi-lever__checkmini"><i class="fa-solid fa-envelope" aria-hidden="true"></i> One-way: files a handout</span>{{/if}}
               </p>
               {{#if options.length}}<p class="bi-lever__optnames">{{#each options}}<span class="bi-optname {{#if chosen}}is-chosen{{/if}}">{{label}}</span>{{/each}}</p>{{/if}}
-              {{#if changes.length}}<p class="bi-chips"><span class="bi-chips__lead">Can change</span>{{#each changes}}<span class="bi-chip bi-chip--{{kind}}" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
-              {{#if results.length}}<p class="bi-lever__results">{{#each results}}<span class="bi-result bi-result--{{degree}}">{{#if who}}{{who}}: {{/if}}{{label}}</span>{{/each}}</p>{{/if}}
-              {{#if asked}}<p class="bi-lever__results"><span class="bi-result bi-result--success"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Answered</span></p>{{/if}}
+              {{#if changes.length}}<p class="bi-chips"><span class="bi-chips__lead">Can change</span>{{#each changes}}<span data-kind="{{kind}}" class="bi-chip" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
+              {{#if results.length}}<p class="bi-lever__results">{{#each results}}<span data-degree="{{degree}}" class="bi-result">{{#if who}}{{who}}: {{/if}}{{label}}</span>{{/each}}</p>{{/if}}
+              {{#if asked}}<p class="bi-lever__results"><span data-degree="success" class="bi-result"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Answered</span></p>{{/if}}
               {{#if promptOpen}}<p class="bi-lever__status"><span class="bi-book__live-lamp" aria-hidden="true"></span> On every screen · {{promptCount}} answered</p>{{/if}}
               {{#if checkOpen}}<p class="bi-lever__status"><span class="bi-book__live-lamp" aria-hidden="true"></span> Check open</p>{{/if}}
             </div>
@@ -183,7 +183,7 @@
                   {{#if blurb}}<span class="bi-option__blurb">“{{blurb}}”</span>{{/if}}
                 </button>
                 {{#if consequence}}<p class="bi-option__gm">{{consequence}}</p>{{/if}}
-                {{#if effects.length}}<p class="bi-chips">{{#each effects}}<span class="bi-chip bi-chip--{{kind}}" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
+                {{#if effects.length}}<p class="bi-chips">{{#each effects}}<span data-kind="{{kind}}" class="bi-chip" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
                 {{#if who}}<p class="bi-option__who"><i class="fa-solid fa-user-check" aria-hidden="true"></i> {{who}}</p>{{/if}}
               </li>
               {{/each}}
@@ -214,11 +214,11 @@
             {{#if outcomes.length}}
             <dl class="bi-lever__outcomes">
               {{#each outcomes}}
-              <div class="bi-outcome bi-outcome--{{degree}} {{#if happened}}is-happened{{/if}}">
+              <div data-degree="{{degree}}" class="bi-outcome {{#if happened}}is-happened{{/if}}">
                 <dt>
                   {{#if (eq degree "any")}}{{label}}{{else if (eq degree "mark")}}<button type="button" class="bi-outcome__mark bi-outcome__mark--happened" data-action="markResult" data-lever-id="{{../id}}" data-degree="mark" title="Press when it happens">It happened</button>{{else}}<button type="button" class="bi-outcome__mark" data-action="markResult" data-lever-id="{{../id}}" data-degree="{{degree}}" title="Record a {{label}}">{{label}}</button>{{/if}}
                 </dt>
-                <dd>{{text}}{{#if effects.length}}<span class="bi-chips">{{#each effects}}<span class="bi-chip bi-chip--{{kind}}" title="{{title}}">{{text}}</span>{{/each}}</span>{{/if}}</dd>
+                <dd>{{text}}{{#if effects.length}}<span class="bi-chips">{{#each effects}}<span data-kind="{{kind}}" class="bi-chip" title="{{title}}">{{text}}</span>{{/each}}</span>{{/if}}</dd>
               </div>
               {{/each}}
             </dl>
@@ -227,7 +227,7 @@
             {{#if results.length}}
             <p class="bi-lever__results">
               <span class="bi-book__label">Rolled</span>
-              {{#each results}}<span class="bi-result bi-result--{{degree}}">{{#if who}}{{who}}: {{/if}}{{label}}</span>{{/each}}
+              {{#each results}}<span data-degree="{{degree}}" class="bi-result">{{#if who}}{{who}}: {{/if}}{{label}}</span>{{/each}}
               <button type="button" class="bi-book__mini" data-action="undoResult" data-lever-id="{{id}}" title="Take back the last result">Undo</button>
             </p>
             {{/if}}
@@ -278,7 +278,7 @@
               <button type="button" class="bi-book__mini" data-action="stage" data-person-id="{{id}}" title="Put {{name}} on the stage">Bring on</button>
             </header>
             <div class="bi-dial" role="group" aria-label="{{name}}'s attitude to the group">
-              {{#each steps}}<button type="button" class="bi-dial__step bi-dial__step--{{id}} {{#if on}}is-on{{/if}}" data-action="attitude" data-person-id="{{../id}}" data-step="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
+              {{#each steps}}<button type="button" class="bi-dial__step {{#if on}}is-on{{/if}}" data-action="attitude" data-person-id="{{../id}}" data-step="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
             </div>
             <dl class="bi-person__facts">
               {{#if here}}<div><dt>Here</dt><dd>{{here}}</dd></div>{{/if}}
@@ -331,7 +331,7 @@
             </header>
             {{#if looksLike}}<p><span class="bi-book__label">Looks like</span>{{looksLike}}</p>{{/if}}
             {{#if becomes}}<p><span class="bi-book__label">Then</span>{{becomes}}</p>{{/if}}
-            {{#if effects.length}}<p class="bi-chips">{{#each effects}}<span class="bi-chip bi-chip--{{kind}}" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
+            {{#if effects.length}}<p class="bi-chips">{{#each effects}}<span data-kind="{{kind}}" class="bi-chip" title="{{title}}">{{text}}</span>{{/each}}</p>{{/if}}
             {{#if told}}<p class="bi-landing__told"><span class="bi-book__label"><i class="fa-solid fa-book" aria-hidden="true"></i> The players are told</span>{{told}}</p>{{/if}}
           </article>
           {{/each}}
@@ -401,7 +401,7 @@
         </header>
         <h3 class="bi-book__heading">Where people stand</h3>
         <ul class="bi-book__standings">
-          {{#each view.record.attitudes}}<li class="{{#if moved}}is-moved{{/if}}"><span>{{name}}</span><span class="bi-standing bi-standing--{{attitude}}">{{label}}</span></li>{{/each}}
+          {{#each view.record.attitudes}}<li class="{{#if moved}}is-moved{{/if}}"><span>{{name}}</span><span data-attitude="{{attitude}}" class="bi-standing">{{label}}</span></li>{{/each}}
         </ul>
         <h3 class="bi-book__heading">What is true</h3>
         <ul class="bi-book__flags">

@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/book-episode.schema.json",
   "$comment": "Built by tools/book/build.mjs from canon/book; never edit by hand.",
   "version": 1,
   "episode": {
@@ -442,6 +443,40 @@
         "notes": [
           "Read it straight through, in Read-out mode: one page at a time, the next one only when you are ready. No rolls and no questions; if a player asks something, \"you'll find out\" is the right answer."
         ],
+        "flow": [
+          {
+            "kind": "note",
+            "text": "Read it straight through, in Read-out mode: one page at a time, the next one only when you are ready. No rolls and no questions; if a player asks something, \"you'll find out\" is the right answer."
+          },
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          },
+          {
+            "kind": "read",
+            "id": "read-3"
+          },
+          {
+            "kind": "read",
+            "id": "read-4"
+          },
+          {
+            "kind": "read",
+            "id": "read-5"
+          },
+          {
+            "kind": "read",
+            "id": "read-6"
+          },
+          {
+            "kind": "read",
+            "id": "read-7"
+          }
+        ],
         "say": [
           "In a moment, each of you will tell us how your character got here. Think about how they arrive, and how we first see them."
         ]
@@ -495,6 +530,16 @@
         ],
         "notes": [
           "Give the letter (the Give card), read it aloud as it lands on their screens, then ask how they come in."
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Give the letter (the Give card), read it aloud as it lands on their screens, then ask how they come in."
+          }
         ],
         "say": [
           "You can come into Kurose by the mainland ferry, by the tram down from the Upper Wards, riding on a chandler's lorry, on the mainland train, or you might already live here. Or some other way: tell me.",
@@ -778,6 +823,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "The queue isn't moving. Each of you: tell me one thing your character says or does while you wait.",
           "There's a form to fill in. Then you'll each see the doctor, alone, one at a time.",
@@ -1279,6 +1330,20 @@
         "notes": [
           "Stop after the anthem's first line and ask what each character does (the anthem card). Then read the address."
         ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Stop after the anthem's first line and ask what each character does (the anthem card). Then read the address."
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
+        ],
         "say": [
           "The piano starts and everyone stands. What does your character do?",
           "While he talks, tell me whose face on the platform you watch: the bone doctor from this morning, a loud woman with horns, a woman in a headset watching the front rows, the officer with a little book, or someone at the far end.",
@@ -1731,6 +1796,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "Ota wants the room to name the four founders. Anyone can have a go.",
           "Then he takes you round the city on the map. Anyone who works at it can learn the way across town for this afternoon.",
@@ -1995,6 +2066,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "You each have a hundred and fifty credits to spend from the stores catalogue. I'll put it on your screens.",
           "If you want something that isn't on the list, ask Nobu properly.",
@@ -2325,6 +2402,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "Second period is yours. You can go to natural history, the room full of jars; the workshop induction, where someone is shouting about fingers; or the small-arms range across the yard.",
           "Pick one each. You can split up."
@@ -2704,6 +2787,20 @@
         ],
         "notes": [
           "Let them find the instrument makers (the Talk card). Afterwards, read the tea house:"
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Let them find the instrument makers (the Talk card). Afterwards, read the tea house:"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
         ],
         "say": [
           "The docket says COMPOUND, LEVELLING, BUBBLE, ONE (1). The instrument makers are a few streets from the station.",
@@ -3141,6 +3238,12 @@
           }
         ],
         "notes": [],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
         "say": [
           "A quiet ride is fine. If your character wants a moment of their own, tell me what it is.",
           "At the stores hatch, before nineteen hundred, you hand in your paper. The table decides how."
@@ -3443,6 +3546,20 @@
         ],
         "notes": [
           "Let them find a table and talk for a minute. Then Taka arrives (his People card), and later Vetch reads the orders:"
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Let them find a table and talk for a minute. Then Taka arrives (his People card), and later Vetch reads the orders:"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
         ],
         "say": [
           "Find a table. Taka is coming over with two chairs, and he will ask each of you where you're properly from.",
@@ -3940,6 +4057,20 @@
         ],
         "notes": [
           "Ask each player what their character does with the ten minutes on the launch. Then the hatch, and down:"
+        ],
+        "flow": [
+          {
+            "kind": "read",
+            "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Ask each player what their character does with the ten minutes on the launch. Then the hatch, and down:"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          }
         ],
         "say": [
           "The job is in two places: the panels up here, to power the line, and the jam down in the compactor feed, on the flooded floor. Or someone can wait at the ladder.",
