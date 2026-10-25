@@ -1,0 +1,11 @@
+{
+  "$comment": "Built by tools/book/build.mjs; never edit by hand.",
+  "episodes": [
+    {
+      "id": "c1e1",
+      "title": "Mother's Maiden Name",
+      "number": 1,
+      "scenes": 3
+    }
+  ]
+}

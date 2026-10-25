@@ -1,0 +1,1220 @@
+{
+  "$comment": "Built by tools/book/build.mjs from canon/book; never edit by hand.",
+  "version": 1,
+  "episode": {
+    "id": "c1e1",
+    "title": "Mother's Maiden Name",
+    "number": 1,
+    "days": "Day 0 and Day 1",
+    "level": "1, rising to 2 after the first fight",
+    "next": "c1e2",
+    "point": "Six strangers arrive in Kurose, are told separately that their blood came back irregular, find out it was all six of them, get sent on a fool's errand they turn against the officer who sent them, and win their first fight in the drains under the old town.",
+    "threads": [
+      {
+        "id": "rand",
+        "title": "Who is Rand?",
+        "line": 14,
+        "ask": "Who countersigned the vial requisition in green ink as \"Rand, Medical\", when nobody called Rand works in Medical?",
+        "answers": [],
+        "not": "Never answered in these two episodes. No scene names Rand, hints at who Rand is, or lets a check reveal it.",
+        "status": "open"
+      },
+      {
+        "id": "six",
+        "title": "Why all six?",
+        "line": 18,
+        "ask": "Why was each of the six told, alone, that their screen came back irregular, and why are they kept together?",
+        "answers": [],
+        "not": "Nobody tells them what the screen tests for. Shucks deflects kindly and never lies.",
+        "status": "open"
+      },
+      {
+        "id": "docket",
+        "title": "The docket",
+        "line": 22,
+        "ask": "Will Vetch's fool's errand land on the six, or on him?",
+        "answers": [
+          "They come back empty-handed and Vetch has his laugh.",
+          "They file Manako's vial and Vetch is left holding a requisition he cannot explain."
+        ],
+        "not": null,
+        "status": "open"
+      },
+      {
+        "id": "marks",
+        "title": "The violet marks",
+        "line": 27,
+        "ask": "What are the small deep-violet marks at head height where crowds wait?",
+        "answers": [],
+        "not": "Nobody in these episodes says who makes them or why.",
+        "status": "open"
+      },
+      {
+        "id": "crates",
+        "title": "The crates in the drains",
+        "line": 31,
+        "ask": "Whose crates, stamped by the Old Landing chandlers, are hidden in the drains under the old town?",
+        "answers": [],
+        "not": null,
+        "status": "open"
+      },
+      {
+        "id": "brought-forward",
+        "title": "Brought forward",
+        "line": 34,
+        "ask": "Why was every acceptance letter this year stamped BROUGHT FORWARD?",
+        "answers": [],
+        "not": "Not answered here. A careful listener can hear the name of a missing pilot, and no more.",
+        "status": "open"
+      }
+    ],
+    "flags": [
+      {
+        "id": "came-by-ferry",
+        "log": false,
+        "means": "came into Kurose on the mainland ferry and, at first light, watched a tug tip three crates over the side off the island's point.",
+        "short": "Came by ferry",
+        "line": 40
+      },
+      {
+        "id": "came-by-tram",
+        "log": false,
+        "means": "came down from the Upper Wards on the tram, and heard the conductor say the violet marks are lucky.",
+        "short": "Came by tram",
+        "line": 41
+      },
+      {
+        "id": "came-by-lorry",
+        "log": false,
+        "means": "rode in on a chandler's lorry and watched a police checkpoint wave a crate through on a Directorate delivery slip.",
+        "short": "Came by lorry",
+        "line": 42
+      },
+      {
+        "id": "came-by-train",
+        "log": false,
+        "means": "came on the mainland train, where an old soldier told the carriage that the Directorate is a foreign army in the harbour.",
+        "short": "Came by train",
+        "line": 43
+      },
+      {
+        "id": "local",
+        "log": false,
+        "means": "already lives in Kurose and knows its streets.",
+        "short": "Kurose local",
+        "line": 44
+      },
+      {
+        "id": "noticed-marks",
+        "log": false,
+        "means": "has seen the violet mark at head height and remembers the shade.",
+        "short": "Noticed the marks",
+        "line": 45
+      },
+      {
+        "id": "lied-on-form",
+        "log": false,
+        "means": "wrote something untrue on the intake form.",
+        "short": "Lied on Form 12-B",
+        "line": 46
+      },
+      {
+        "id": "refused-needle",
+        "log": true,
+        "means": "left the medical without the blood test. What follows is Ingram's call (it is an open question in canon) and the Book does not decide it.",
+        "short": "Refused the needle",
+        "line": 47
+      },
+      {
+        "id": "overheard-nozomi",
+        "log": false,
+        "means": "overheard staff hunting for a missing pilot called Nozomi.",
+        "short": "Heard \"Nozomi\"",
+        "line": 48
+      },
+      {
+        "id": "saw-the-note",
+        "log": false,
+        "means": "read the note on Shucks's desk: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\"",
+        "short": "Read the note",
+        "line": 49
+      },
+      {
+        "id": "know-all-six",
+        "log": false,
+        "means": "compared their cards and know all six were flagged.",
+        "short": "Know it's all six",
+        "line": 50
+      },
+      {
+        "id": "in-vetchs-book",
+        "log": false,
+        "means": "a name went into Vetch's small book at Assembly.",
+        "short": "In Vetch's book",
+        "line": 51
+      },
+      {
+        "id": "watched-brack",
+        "log": false,
+        "means": "watched Hulda Brack at Assembly, and she noticed.",
+        "short": "Watched Brack",
+        "line": 52
+      },
+      {
+        "id": "watched-wren",
+        "log": false,
+        "means": "watched the comms officer at Assembly, and she was watching back.",
+        "short": "Watched Wren",
+        "line": 53
+      },
+      {
+        "id": "watched-shucks",
+        "log": false,
+        "means": "watched Doctor Mordant at Assembly, and he winked.",
+        "short": "Watched Shucks",
+        "line": 54
+      },
+      {
+        "id": "watched-rupiah",
+        "log": false,
+        "means": "watched the man nobody looks at, at the end of the platform, and he looked back.",
+        "short": "Watched the man at the end",
+        "line": 55
+      },
+      {
+        "id": "read-the-charter",
+        "log": false,
+        "means": "read the four signatures on the founding charter.",
+        "short": "Read the charter",
+        "line": 56
+      },
+      {
+        "id": "takamine-remembers",
+        "log": false,
+        "means": "asked the Deputy Director a question he could not answer; he told them to find out, and remembers their name.",
+        "short": "Takamine remembers them",
+        "line": 57
+      },
+      {
+        "id": "has-tram-map",
+        "log": false,
+        "means": "earned Mister Ota's own tram map of the city.",
+        "short": "Ota's tram map",
+        "line": 58
+      },
+      {
+        "id": "late-to-stores",
+        "log": false,
+        "means": "was kept back after local studies and reached the stores last.",
+        "short": "Kept back",
+        "line": 59
+      },
+      {
+        "id": "got-nobus-extra",
+        "log": false,
+        "means": "asked Nobu properly and got something extra, off the books, stamped by the Old Landing chandlers.",
+        "short": "Nobu's extra",
+        "line": 60
+      },
+      {
+        "id": "took-workshop",
+        "log": false,
+        "means": "spent second period in Hulda Brack's workshop.",
+        "short": "Workshop induction",
+        "line": 61
+      },
+      {
+        "id": "took-natural-history",
+        "log": false,
+        "means": "spent second period with the natural history teacher and his jars.",
+        "short": "Natural history",
+        "line": 62
+      },
+      {
+        "id": "took-range",
+        "log": false,
+        "means": "spent second period firing at the Butts.",
+        "short": "The range",
+        "line": 63
+      },
+      {
+        "id": "placed-manako",
+        "log": true,
+        "means": "remembered the story of a Directorate chemist disgraced at a conference, decades ago.",
+        "short": "Placed Manako",
+        "line": 64
+      },
+      {
+        "id": "has-manakos-bill",
+        "log": true,
+        "means": "keeps the back of the bill Manako wrote the vial's part number on, in his own hand.",
+        "short": "Manako's bill",
+        "line": 65
+      },
+      {
+        "id": "manakos-number",
+        "log": false,
+        "means": "has Manako's number, written on a napkin.",
+        "short": "Manako's number",
+        "line": 66
+      },
+      {
+        "id": "no-vial",
+        "log": false,
+        "means": "decided against Manako's plan, and means to go back empty-handed.",
+        "short": "Turned down the plan",
+        "line": 67
+      },
+      {
+        "id": "filed-quietly",
+        "log": false,
+        "means": "filed the vial requisition at the hatch with nobody else the wiser.",
+        "short": "Filed quietly",
+        "line": 68
+      },
+      {
+        "id": "filed-loudly",
+        "log": false,
+        "means": "filed the vial requisition where the whole base would hear about it by supper.",
+        "short": "Filed so people see",
+        "line": 69
+      },
+      {
+        "id": "came-back-empty",
+        "log": false,
+        "means": "handed in the docket with nothing, as every section does.",
+        "short": "Came back empty-handed",
+        "line": 70
+      },
+      {
+        "id": "late-at-the-hatch",
+        "log": false,
+        "means": "reached the stores hatch after nineteen hundred.",
+        "short": "Late at the hatch",
+        "line": 71
+      },
+      {
+        "id": "heard-the-radio",
+        "log": false,
+        "means": "listened to the canteen radio's phone-in: a father whose seventeen-year-old daughter is held without charge.",
+        "short": "Heard the radio",
+        "line": 72
+      },
+      {
+        "id": "needled-the-young-one",
+        "log": false,
+        "means": "rose to the pilot-track candidate's gloating at supper.",
+        "short": "Needled the pilot-track lad",
+        "line": 73
+      },
+      {
+        "id": "refused-drains",
+        "log": false,
+        "means": "refused Vetch's order to clear the drains, and goes before the Deputy Director.",
+        "short": "Refused the drains",
+        "line": 74
+      },
+      {
+        "id": "found-the-crates",
+        "log": false,
+        "means": "found the jam in the compactor feed is a stack of crates with the Old Landing chandlers' stamp.",
+        "short": "Found the crates",
+        "line": 75
+      },
+      {
+        "id": "drove-them-off",
+        "log": false,
+        "means": "ended the centipede fight by driving the survivors down the grate.",
+        "short": "Drove off the nest",
+        "line": 76
+      },
+      {
+        "id": "used-the-room",
+        "log": false,
+        "means": "ended the fight with the compactor, the grate or the water.",
+        "short": "Used the room",
+        "line": 77
+      },
+      {
+        "id": "drains-unfinished",
+        "log": false,
+        "means": "left the drains with the line still dead.",
+        "short": "Line not running",
+        "line": 78
+      }
+    ],
+    "notThreads": [
+      "The natural history teacher's unlabelled jar. It is a jar; the teacher has forgotten what is in it. Never make it a clue.",
+      "\"Bring nothing you cannot carry, and nothing you cannot leave\" on the acceptance letter is a stock phrase the Directorate has printed for a century. It means nothing more.",
+      "The anthem's chant is old and slow and only an anthem."
+    ],
+    "notes": "Episode One is the six arriving and becoming a section. It has one fight, at the very end, and every scene before it gives the players something to choose that shows up later: how they came into Kurose, what they wrote on the form, whose face they watched, which room they took, how they filed the vial. The Book carries each of those forward and names who did it, so the GM never has to remember."
+  },
+  "scenes": [
+    {
+      "id": "c1e1-from-up-here",
+      "title": "From Up Here",
+      "order": 1,
+      "shape": [
+        "speech"
+      ],
+      "minutes": 9,
+      "where": "Nowhere yet. High above the world, looking down.",
+      "when": "Before Day 0",
+      "backdrop": "episode-c1e1--from-up-here",
+      "sound": "episode-c1e1--from-up-here",
+      "cast": [],
+      "next": null,
+      "status": "drafted",
+      "point": "Everyone hears what Kurose grew up knowing, in one unbroken speech over one picture, before anyone plays a character.",
+      "because": [],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 19,
+            "paragraphs": [
+              "Start high, high enough to see the world curve.",
+              "This is Golarion, and a great deal has changed here in the last two hundred years. Magic is still part of everyday life, small and cheap and everywhere, but the great works of this age are built with engines. Steam and oil came first, and then electricity. Railways run across whole continents now, steamships cross the oceans without waiting for the wind, and wires strung from pole to pole carry voices from one city to the next."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 23,
+            "paragraphs": [
+              "Two hundred years ago, on the far side of the world, on the island of Kortos near the great city of Absalom, something opened in the air and would not close. The people who saw it described a violet light with a black heart.",
+              "At first it grew slowly. Then it grew faster, and the speed of its growing kept on climbing, in fits and starts that made it deadly to study. It swallowed many of the most powerful clerics, wizards and sorcerers who went to stop it. It carved a jagged road across the island, changing direction without warning, and the road it carved led towards Absalom.",
+              "Adventurers and magic-users came to fight it, first from all over the island and then from all over the region. At the very end, four people were standing in front of it. It was forced back and crushed down into a small space, and then it was either destroyed or turned into something else. Nobody who was there has ever said for certain which."
+            ]
+          },
+          {
+            "id": "read-3",
+            "line": 29,
+            "paragraphs": [
+              "About five years afterwards, four of the people who had stood in front of it founded the Directorate. They promised that if anything like it ever happened again, the world would be ready, and would answer it faster and more decisively than anyone had managed on Kortos.",
+              "Then, about a hundred and fifty years ago, the Directorate packed up everything it had, crossed the whole world, and settled in a tiny fishing village on the other side of it. The country that owned that coast had no reason to welcome it, and let it stay for one reason only: the Directorate told the country the truth. The next time something like that opens in the air, it will open there, in that village, and in the city that has since grown up around it. How the Directorate can be so sure of that, it has never said, and when it will happen, nobody can tell."
+            ]
+          },
+          {
+            "id": "read-4",
+            "line": 33,
+            "paragraphs": [
+              "Come east, then, across the sea and over the curve of the world, and down through this cloud to the coast below: a long bay with a beach, and a city spread along it with a river running through the middle.",
+              "This is Kurose, in Minkai. A hundred and fifty years ago it was a tiny fishing village with one road in. Then the Directorate arrived with a vast amount of money, and within a few generations the village had become a great city: a harbour deep enough for anything that floats, factories and smokestacks along the shore, tram lines following the river inland, and streets climbing into the hills. The old town is still down on the waterfront, where the village used to be, and the families who were there first still live in it.",
+              "They are not the only ones any more. People came from all over Golarion to be part of the Directorate, and after them the people who fed them, housed them and sold them things. Some of the families who were there first did very well out of all this. Some sold their land too cheaply and have never forgiven anybody."
+            ]
+          },
+          {
+            "id": "read-5",
+            "line": 39,
+            "paragraphs": [
+              "Come lower, and you can see the Frames working on the docks.",
+              "A Frame is a walking machine, built roughly in the shape of a person and taller than the warehouses it works beside, with a pilot sitting inside it to work its arms and legs. They are patched and riveted and loud, and they are hard work to drive. In the early light, one of them is unloading a freighter, and another is trying to step over a tram and not quite managing it.",
+              "Every child in Kurose can tell you the Directorate was built to save the world, but the only thing anyone has ever seen a Frame do is lift girders at a building site or help lift a crate of cabbage. It's the oldest joke in the city, and people are still telling it."
+            ]
+          },
+          {
+            "id": "read-6",
+            "line": 45,
+            "paragraphs": [
+              "The city has changed faster than anyone could keep up with: electric light in most of its streets, a radio in most of its kitchens, trams that run on time and factories that work through the night. For everyone who got rich, somebody else lost a trade, or a boat, or the street they grew up in.",
+              "Minkai has its own army and its own navy, and every year its generals and admirals complain in the newspapers that a foreign institution keeps a private base in their harbour. Some people call the Directorate intruders, and others call it their protector. There is unrest in the city, and the gangs do very well in a city that grows this fast.",
+              "People in Kurose have also learned to be careful about how they look. Magic that makes someone look ordinary is cheap, and anyone who looks too unusual for the neighbours tends to wear a glamour in public. Some call that good manners. Some say it's a city asking people to hide."
+            ]
+          },
+          {
+            "id": "read-7",
+            "line": 51,
+            "paragraphs": [
+              "Now look out into the harbour. At the end of a long causeway, with a railway line running beside it, is the Directorate's own island: man-made, built up around a rock, with a flat grey fortress at its southern end that has no windows anywhere on it. Around it are hangars, workshops, offices and barracks, and a high fence. At the land end of the causeway there is a gate: a red-and-white barrier, a booth not much bigger than a telephone box, and a guard with a ledger.",
+              "Every year the Directorate sends for new trainees. Most people think of it as a faff and a bother: drills and forms and being shouted at. Some volunteer. Some are encouraged into it by a teacher or a parent. Some are pushed.",
+              "This year, it sent for you."
+            ]
+          }
+        ],
+        "notes": [
+          "Read it straight through, in Read-out mode: one page at a time, the next one only when you are ready. No rolls and no questions; if a player asks something, \"you'll find out\" is the right answer."
+        ],
+        "say": [
+          "In a moment, each of you will tell us how your character got here. Think about how they arrive, and how we first see them."
+        ]
+      },
+      "levers": [],
+      "people": [],
+      "secrets": [],
+      "ifThey": [],
+      "landings": [
+        {
+          "id": "heard",
+          "title": "Everyone has heard it",
+          "line": 62,
+          "looksLike": "The last line is said and the table is quiet for a second.",
+          "becomes": "The Road In begins at once.",
+          "effects": [],
+          "told": "Two hundred years ago a rift opened over Kortos; the Directorate that four of its survivors founded settled in Kurose, because it says the next one will open there. This year it sent for you.",
+          "next": null
+        }
+      ],
+      "threads": [],
+      "notes": "The picture is the world from very high up at golden hour: the curve of the world, cumulus, the long bay and the city. The speech goes lower than the picture does. Held back for later, deliberately: the founders' names, where the rift stopped, how the Directorate knows the next rift will open at Kurose, and anything about the violet marks."
+    },
+    {
+      "id": "c1e1-the-road-in",
+      "title": "The Road In",
+      "order": 2,
+      "shape": [
+        "montage",
+        "choice"
+      ],
+      "minutes": 25,
+      "where": "Six separate places, then the roads into Kurose.",
+      "when": "Day 0, the week before intake",
+      "backdrop": "episode-c1e1--the-road-in",
+      "sound": "episode-c1e1--the-road-in",
+      "cast": [],
+      "next": null,
+      "status": "drafted",
+      "point": "Each player gets their letter, picks how their character comes into Kurose, and has one small problem on the way, so everyone has played their character once before anyone meets.",
+      "because": [],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 17,
+            "paragraphs": [
+              "It happened on six separate mornings, in six separate places, all in the same week. Whatever you were doing that day, you stopped, because an envelope had come for you from the Directorate. Some of you have lived in its shadow all your lives, and some of you had only ever heard its name, but not one of you has worn its uniform."
+            ]
+          }
+        ],
+        "notes": [
+          "Give the letter (the Give card), read it aloud as it lands on their screens, then ask how they come in."
+        ],
+        "say": [
+          "You can come into Kurose by the mainland ferry, by the tram down from the Upper Wards, riding on a chandler's lorry, on the mainland train, or you might already live here. Or some other way: tell me.",
+          "Then tell us how we first see your character, and one small thing that goes wrong on the way.",
+          "Nobody's first roll can hurt them. Fail it and you still get there; you just have a story about it."
+        ]
+      },
+      "levers": [
+        {
+          "id": "the-acceptance-letter",
+          "kind": "give",
+          "title": "The acceptance letter",
+          "line": 28,
+          "text": "The reporting date is ruled through, \"Monday next\" is written beside it in pen, and there is a red BROUGHT FORWARD stamp. If anyone asks about it: nobody they can ask knows.",
+          "gets": "Each player a private copy with their own character's name typed in, kept in their Papers for the rest of the campaign.",
+          "handout": {
+            "briefRef": "episode-c1e1--the-road-in",
+            "handoutId": "acceptance-letter"
+          }
+        },
+        {
+          "id": "how-do-you-come-into-kurose",
+          "kind": "choice",
+          "title": "How do you come into Kurose?",
+          "line": 33,
+          "text": null,
+          "ask": "How does your character come into Kurose?",
+          "each": true,
+          "options": [
+            {
+              "id": "the-ferry",
+              "label": "The ferry",
+              "blurb": "The mainland ferry, at first light, across the bay.",
+              "consequence": "Soma the deckhand names everything from the rail. Off the island's point a tug lies dark; the patrol launch's searchlight finds it and the crew tip three crates over the side and run. Soma laughs: smugglers would sooner feed it to the fish.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "came-by-ferry"
+                }
+              ]
+            },
+            {
+              "id": "the-tram",
+              "label": "The tram",
+              "blurb": "The tram down from the Upper Wards, stop by stop.",
+              "consequence": "The conductor sings every stop and knows half his passengers. There are small violet marks at head height at the stops; he tells them never to scrape one, the city thinks them lucky.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "came-by-tram"
+                }
+              ]
+            },
+            {
+              "id": "a-lorry",
+              "label": "A lorry",
+              "blurb": "A lift on a lorry full of crates.",
+              "consequence": "The driver sweats at a police checkpoint. The sergeant starts opening crates, reads a Directorate delivery slip, and waves the lot through. One crate is too light, and clinks. Every crate has the Old Landing chandlers' stamp.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "came-by-lorry"
+                }
+              ]
+            },
+            {
+              "id": "the-train",
+              "label": "The train",
+              "blurb": "The mainland train, in a full carriage.",
+              "consequence": "An old soldier tells the carriage the Directorate is a foreign army in the harbour. A quiet woman helps him up when the train lurches; he doesn't thank her.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "came-by-train"
+                }
+              ]
+            },
+            {
+              "id": "i-live-here",
+              "label": "I live here",
+              "blurb": "Already here: Kurose is home.",
+              "consequence": "They wake in their own bed with the letter on the mat. Whoever they live with has an opinion about it. They know the city's streets.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "local"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one-small-thing-goes-wrong",
+          "kind": "do",
+          "title": "One small thing goes wrong",
+          "line": 42,
+          "text": "Straight after their answer, ask which skill gets them past it, put the check to them, and let them tell us how it goes.",
+          "gets": "Their first roll, and the first story the table hears them tell.",
+          "check": {
+            "ways": [
+              "any-skill"
+            ],
+            "label": "Any skill",
+            "dc": 15,
+            "blind": false,
+            "weight": "texture",
+            "each": true
+          },
+          "outcomes": {
+            "crit": {
+              "text": "It goes better than it should, and they arrive with something to show for it: a friend, a tip, a good story. Give them a Hero Point.",
+              "effects": []
+            },
+            "success": {
+              "text": "They get past it, and tell us how.",
+              "effects": []
+            },
+            "fail": {
+              "text": "It costs them a little dignity or a little time. They still arrive by Monday.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "It goes badly and memorably, and they arrive late on Sunday night, but they arrive.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "a-mark-at-head-height",
+          "kind": "look",
+          "title": "A mark at head height",
+          "line": 51,
+          "text": "When an arrival ends where people stand and wait (a tram stop, a station platform, the ferry queue), describe a small deep-violet mark at head height on the wall, then offer the check.",
+          "gets": "The violet mark, and the shade, which they will see again.",
+          "check": {
+            "ways": [
+              "perception"
+            ],
+            "label": "Perception",
+            "dc": 13,
+            "blind": false,
+            "weight": "texture",
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "They remember the shade exactly, and that there was one at every stop or platform they passed.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "noticed-marks"
+                }
+              ]
+            },
+            "success": {
+              "text": "They remember the shade: deep violet, the same as nothing else they own.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "noticed-marks"
+                }
+              ]
+            },
+            "fail": {
+              "text": "A smudge of paint. A child's, probably.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They are sure it is a child's chalk, and say so if asked.",
+              "effects": []
+            }
+          }
+        }
+      ],
+      "people": [],
+      "secrets": [],
+      "ifThey": [
+        {
+          "when": "want to arrive together",
+          "then": "Two players may share a way in and meet on the road; that is the only meeting before the queue."
+        },
+        {
+          "when": "invent a way in",
+          "then": "Say yes. Take the nearest option's plant if it fits, or none."
+        },
+        {
+          "when": "stall",
+          "then": "Offer the ferry. It has the most to look at."
+        }
+      ],
+      "landings": [
+        {
+          "id": "all-told",
+          "title": "Six arrivals told",
+          "line": 67,
+          "looksLike": "Every player has said how they came in and rolled their small problem.",
+          "becomes": "Intake Medicals opens in the queue on Monday morning.",
+          "effects": [],
+          "told": "Six recruits came into Kurose in the same week, each by their own road, each with a letter stamped BROUGHT FORWARD.",
+          "next": null
+        },
+        {
+          "id": "held-back",
+          "title": "Someone held back",
+          "line": 72,
+          "looksLike": "A player would rather their character's first moment be in the queue, with the others.",
+          "becomes": "That character's arrival is told in one line in the queue; nothing is lost.",
+          "effects": [],
+          "told": "Six recruits came into Kurose in the same week, one of them saying almost nothing about how.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "brought-forward",
+          "note": "every letter carries the stamp; nobody explains it."
+        },
+        {
+          "id": "marks",
+          "note": "the first sighting, for whoever looks."
+        }
+      ],
+      "notes": "Six separate places, so no cast and nothing on the board yet. Every check here is free on every result, so nobody's first roll with their own character can hurt them. Stop before anyone meets."
+    },
+    {
+      "id": "c1e1-intake-medicals",
+      "title": "Intake Medicals",
+      "order": 3,
+      "shape": [
+        "talk",
+        "choice"
+      ],
+      "minutes": 35,
+      "where": "The Candidate Gate, then the infirmary waiting room on the island.",
+      "when": "Day 1, first thing Monday",
+      "backdrop": "episode-c1e1--intake-medicals",
+      "sound": "episode-c1e1--intake-medicals",
+      "cast": [
+        "shucks",
+        "clerk"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "The six meet in a slow queue, fill in a form that asks for mother's maiden name twice, are each told alone by a skeleton doctor that their screen came back irregular, and can find out it was all six of them.",
+      "because": [
+        {
+          "when": [
+            {
+              "flag": "noticed-marks",
+              "is": true
+            }
+          ],
+          "condition": "noticed-marks",
+          "text": "By the clerk's hatch, at head height, is a small violet mark. Whoever noticed the marks on the way in knows the shade.",
+          "line": 17
+        },
+        {
+          "when": [
+            {
+              "flag": "came-by-tram",
+              "is": true
+            }
+          ],
+          "condition": "came-by-tram",
+          "text": "The tram arrivals have already seen marks like the one by the hatch, at every stop down from the Upper Wards.",
+          "line": 18
+        }
+      ],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 22,
+            "paragraphs": [
+              "At the land end of the causeway, the guard in the booth finds your name in his ledger before you say it, takes your return slip, and waves you on to the island and the infirmary.",
+              "The waiting room smells of disinfectant, floor polish and somebody's wet coat. A hand-lettered sign says FORMS FIRST, NO EXCEPTIONS. It is taped over an older sign, in better handwriting, that says MEDICALS FIRST.",
+              "Somewhere ahead a man keeps saying \"other arm\" in exactly the same tone. When the queue shuffles forward you see him: a doctor built entirely of bone, in a white coat, with a badge on the pocket that says MORDANT. Nobody else in the queue looks up."
+            ]
+          }
+        ],
+        "notes": [],
+        "say": [
+          "The queue isn't moving. Each of you: tell me one thing your character says or does while you wait.",
+          "There's a form to fill in. Then you'll each see the doctor, alone, one at a time.",
+          "Anyone can listen to the staff, read the form closely, or just talk to each other."
+        ]
+      },
+      "levers": [
+        {
+          "id": "form-12-b",
+          "kind": "choice",
+          "title": "Form 12-B",
+          "line": 35,
+          "text": null,
+          "ask": "Boxes 4 and 19 both ask for your mother's maiden name. Do you write anything untrue?",
+          "each": true,
+          "options": [
+            {
+              "id": "the-truth",
+              "label": "The truth",
+              "blurb": "The truth, both times, in capitals.",
+              "consequence": "Nothing happens. It is the right answer and nobody will ever mention it.",
+              "effects": []
+            },
+            {
+              "id": "something-untrue",
+              "label": "Something untrue",
+              "blurb": "Something else. It's nobody's business.",
+              "consequence": "Write down what. It comes back to them in Episode Two, when Records finds the discrepancy.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "lied-on-form"
+                }
+              ]
+            },
+            {
+              "id": "box-19-blank",
+              "label": "Box 19 blank",
+              "blurb": "Leave box nineteen empty. You've answered it once.",
+              "consequence": "The clerk taps the box without looking up: \"Box nineteen. Capitals.\" They can fill it in or go to the back of the queue.",
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "the-name-already-typed",
+          "kind": "look",
+          "title": "The name already typed",
+          "line": 42,
+          "text": "If anyone studies the typed name at the top of their form, roll it for them in secret.",
+          "who": [
+            "clerk"
+          ],
+          "gets": "That their name was typed before they arrived.",
+          "check": {
+            "ways": [
+              "perception",
+              "society"
+            ],
+            "label": "Perception or Society",
+            "dc": 15,
+            "blind": true,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As success, and every form in the clerk's stack already has a name typed on it. The whole intake was ready before anyone reached the gate.",
+              "effects": []
+            },
+            "success": {
+              "text": "Their name was typed before they arrived, on the same machine as their acceptance letter: the same lower-case e, striking low and faint.",
+              "effects": []
+            },
+            "fail": {
+              "text": "A form with their name on it. Somebody is efficient.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They decide the clerk typed it while they queued, and admire her speed.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "listen-to-the-staff",
+          "kind": "look",
+          "title": "Listen to the staff",
+          "line": 52,
+          "text": "If anyone listens to the staff instead of the queue, offer the check.",
+          "gets": "The name of a missing pilot.",
+          "check": {
+            "ways": [
+              "perception"
+            ],
+            "label": "Perception",
+            "dc": 16,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "A nurse and an orderly, low and worried: a pilot called Nozomi, pilot track, a year ahead, hasn't turned up since the weekend, and the intake was moved because of it.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "overheard-nozomi"
+                }
+              ]
+            },
+            "success": {
+              "text": "Staff are quietly hunting for somebody who hasn't turned up. They catch the name: Nozomi.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "overheard-nozomi"
+                }
+              ]
+            },
+            "fail": {
+              "text": "Staff talking about a rota.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "They are sure they heard their own name, and someone looks at them oddly.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-doctor-one-at-a-time",
+          "kind": "talk",
+          "title": "The doctor, one at a time",
+          "line": 61,
+          "text": "Shucks sees each of them alone: the blood sample, then two or three questions about them. Ask these, one each, in his voice, and let the player answer. Everyone else listens. If a player tells him something real they need (an old injury, food, a body they hide), he gives them one concrete thing: a chit, a name, a promise kept by Thursday.\n\nLast, to each of them alone (whisper it, or send it as a private message): \"Your screen came back irregular. It does that. Nothing to worry about.\"",
+          "who": [
+            "shucks"
+          ],
+          "gets": "Each player's private moment with Shucks, played in front of the table.",
+          "points": [
+            "\"Any old injuries? Things that hurt when it rains?\"",
+            "\"What do you eat that you'd miss if you couldn't get it here?\"",
+            "\"Who knows you're here?\""
+          ]
+        },
+        {
+          "id": "the-needle",
+          "kind": "choice",
+          "title": "The needle",
+          "line": 72,
+          "text": null,
+          "ask": "Doctor Mordant holds up the needle. What does your character do?",
+          "each": true,
+          "options": [
+            {
+              "id": "hold-out-an-arm",
+              "label": "Hold out an arm",
+              "blurb": "Roll up a sleeve and look away.",
+              "consequence": "\"Other arm.\" He means the other arm, and he means it kindly.",
+              "effects": []
+            },
+            {
+              "id": "ask-first",
+              "label": "Ask first",
+              "blurb": "\"What's it for?\"",
+              "consequence": "\"To see what you're made of. Mostly water, in my experience.\" He is not lying and not telling.",
+              "effects": []
+            },
+            {
+              "id": "refuse",
+              "label": "Refuse",
+              "blurb": "\"No.\"",
+              "consequence": "\"Your choice. The door's open if you change your mind.\" He lets them go untested. What that means later is not decided here.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "refused-needle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ask-what-irregular-means",
+          "kind": "talk",
+          "title": "Ask what \"irregular\" means",
+          "line": 79,
+          "text": "If anyone asks him what irregular means, he deflects kindly. Offer the check to ask him straight.",
+          "who": [
+            "shucks"
+          ],
+          "gets": "The kindest possible non-answer, or a little more.",
+          "check": {
+            "ways": [
+              "diplomacy"
+            ],
+            "label": "Diplomacy",
+            "dc": 20,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "\"It's not an illness, it's not your fault, and it's not my place to say more. Ask me again in a month.\" He means the month.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "shucks",
+                  "steps": 1
+                }
+              ]
+            },
+            "success": {
+              "text": "\"It means your results want a second look, and they'll get one. Nothing to worry about.\" It is true, and it is not all of it.",
+              "effects": []
+            },
+            "fail": {
+              "text": "\"It does that. Nothing to worry about. Next!\"",
+              "effects": []
+            },
+            "critfail": {
+              "text": "He laughs, pats their shoulder with the hand that wandered off, and they leave feeling better and knowing nothing.",
+              "effects": []
+            }
+          }
+        },
+        {
+          "id": "the-faint",
+          "kind": "choice",
+          "title": "The faint",
+          "line": 89,
+          "text": null,
+          "ask": "As the last of you comes out, a candidate in the queue faints at the sight of the needle. Doctor Mordant is out of his room before anyone moves, and his door stands open. What do you do?",
+          "each": true,
+          "options": [
+            {
+              "id": "hold-the-feet",
+              "label": "Hold the feet",
+              "blurb": "Get down and help.",
+              "consequence": "\"Feet up. Somebody hold the feet.\" He remembers who did.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "shucks",
+                  "steps": 1
+                }
+              ]
+            },
+            {
+              "id": "look-at-the-desk",
+              "label": "Look at the desk",
+              "blurb": "Step into his room while he's busy.",
+              "consequence": "Go to the desk card. Nobody stops them; nobody is looking.",
+              "effects": []
+            },
+            {
+              "id": "stay-in-line",
+              "label": "Stay in line",
+              "blurb": "Keep your place. Someone else will help.",
+              "consequence": "Nothing happens. The candidate is fine.",
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "the-desk",
+          "kind": "look",
+          "title": "The desk",
+          "line": 96,
+          "text": "Only for whoever chose the desk.",
+          "gets": "A note, and a sheet with six names on it.",
+          "check": {
+            "ways": [
+              "stealth",
+              "thievery"
+            ],
+            "label": "Stealth or Thievery",
+            "dc": 15,
+            "blind": false,
+            "weight": null,
+            "each": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "A sheet of six results, all marked IRREGULAR, all Section Nine, theirs among them; and a folded note for the Deputy Director: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\" They are back in the queue before he turns round.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "saw-the-note"
+                }
+              ]
+            },
+            "success": {
+              "text": "The note: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\"",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "saw-the-note"
+                }
+              ]
+            },
+            "fail": {
+              "text": "A sheet of six names, theirs among them, before Shucks says \"Ah,\" mildly, from the door, and closes the folder. He says nothing else about it.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "Shucks finds them reading. He closes the folder, looks at them a long moment, and says only \"Back in the queue, please.\" He is a little sad.",
+              "effects": [
+                {
+                  "type": "attitude",
+                  "person": "shucks",
+                  "steps": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-cards-in-the-corridor",
+          "kind": "do",
+          "title": "The cards in the corridor",
+          "line": 105,
+          "text": "Out in the corridor, the clerk hands each of them a card: SECTION NINE, with the track left blank. Everybody else's card names a track. Let them compare, and let them decide whether to say \"irregular\" out loud.",
+          "who": [
+            "clerk"
+          ],
+          "gets": "The six find out it was all of them, if they compare."
+        }
+      ],
+      "people": [
+        {
+          "id": "shucks",
+          "name": "Doctor Shucks Mordant",
+          "line": 112,
+          "here": "Doing the morning's forty medicals himself.",
+          "wants": "To do forty medicals properly, and to send each of these six out feeling looked after.",
+          "opens": "\"Other arm.\"",
+          "tells": "His name, if asked: \"Shucks. Yes, that one. Arm.\" Asked about his right hand, he says it wandered off, and means it.",
+          "never": "What the screen tests for, or anything about the note on his desk."
+        },
+        {
+          "id": "clerk",
+          "name": "The records clerk",
+          "line": 119,
+          "here": "Behind the hatch with forty forms.",
+          "wants": "Every form filled in correctly, once.",
+          "opens": "\"It's the same form for everyone. I know. I do know.\""
+        }
+      ],
+      "secrets": [
+        "Every one of the six carries a heritable marker in their blood, the reason they are irregular. Six in one intake has never happened.",
+        "Shucks's desk holds the sheet of six results and his note for the Deputy Director, \"T\": keep them together, talk to me first.",
+        "The intake was brought forward because Nozomi, the pilot expected to fly first, refused the draft."
+      ],
+      "ifThey": [
+        {
+          "when": "refuse the form",
+          "then": "The clerk waits, patiently, for as long as it takes. Nobody else moves either."
+        },
+        {
+          "when": "hit the doctor",
+          "then": "He sits down, asks if they would like some water, and writes nothing down."
+        },
+        {
+          "when": "walk out",
+          "then": "The door is open. Their Section Nine card is waiting for them at the gate."
+        },
+        {
+          "when": "ask the queue",
+          "then": "Nobody else in the queue was told \"irregular\". Ask, and they get puzzled looks."
+        }
+      ],
+      "landings": [
+        {
+          "id": "all-six",
+          "title": "All six, and they know it",
+          "line": 137,
+          "looksLike": "They compared their cards in the corridor, and someone said \"irregular\" out loud.",
+          "becomes": "The six know they were all flagged, and that it put them together.",
+          "effects": [
+            {
+              "type": "set",
+              "flag": "know-all-six"
+            }
+          ],
+          "told": "All six of you were told, alone, that your screen came back irregular, and all six of you were put in Section Nine, with your track left blank.",
+          "next": null
+        },
+        {
+          "id": "six-secrets",
+          "title": "Six separate secrets",
+          "line": 142,
+          "looksLike": "Nobody said it aloud. Each of them thinks they are the only one.",
+          "becomes": "They will find out at supper, in front of Taka.",
+          "effects": [],
+          "told": "Each of you was told your screen came back irregular. Each of you was put in Section Nine.",
+          "next": null
+        }
+      ],
+      "threads": [
+        {
+          "id": "six",
+          "note": "the flag, the blank track, and perhaps the note."
+        },
+        {
+          "id": "brought-forward",
+          "note": "the name Nozomi, for whoever listens."
+        }
+      ],
+      "notes": "A school medical crossed with a passport office. Every private conversation in this campaign is played in front of the whole table; only the moment Shucks says \"irregular\" is played solo, so each player believes, for a while, that they are the only one."
+    }
+  ],
+  "cast": [
+    {
+      "id": "shucks",
+      "name": "Doctor Shucks Mordant",
+      "line": 30,
+      "npc": "shucks-mordant",
+      "short": "Shucks",
+      "is": "Head of medical. An animated skeleton in a white coat; one of the four founders, though nobody waves it about.",
+      "voice": "Kind, brisk, a little absent. Says \"other arm\" in exactly the same tone forty times a morning. Means every joke.",
+      "start": "friendly",
+      "dc": {
+        "perception": 39,
+        "will": 36,
+        "deception": 37
+      },
+      "knows": "All six of Section Nine carry the marker in their blood. Six in one intake has never happened before.",
+      "next": "Asks the Deputy Director for a private word about the six before anyone else gets to them."
+    },
+    {
+      "id": "clerk",
+      "name": "The records clerk",
+      "line": 81,
+      "npc": "intake-medicals-clerk",
+      "short": "The clerk",
+      "is": "Records clerk, Intake. Every form filled in correctly, once.",
+      "voice": "Flat and patient. Answers the question asked, then stops. \"Box nineteen. Capitals.\"",
+      "start": "indifferent",
+      "dc": {
+        "perception": 15,
+        "will": 15,
+        "deception": 14
+      }
+    }
+  ]
+}

@@ -55,6 +55,7 @@ import { castForScene } from "./cast.mjs";
 import { currentEntries, localClock } from "./session-log.mjs";
 import { directorState } from "./audio-director.mjs";
 import { fitAdminKey } from "./admin-button.mjs";
+import { leftDrawerEdge } from "./drawer-edge.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -886,13 +887,10 @@ export function fitDeck() {
   // so its rect is where it actually is right now.
   const sidebar = document.getElementById("sidebar")?.getBoundingClientRect();
   const rightReserve = sidebar && sidebar.width > 0 ? Math.max(0, viewportWidth - sidebar.left) : 0;
-  // The scene runner's drawer host never changes size (only its inner
-  // .bi-runner-shell slides via transform, so a closed drawer's box would
-  // still measure full width) — read whether it is actually OPEN first,
-  // and only then trust the host's own rect.
-  const runnerHost = document.getElementById("bi-scene-runner");
-  const runnerOpen = !!runnerHost?.querySelector(".bi-runner-shell--open");
-  const leftReserve = runnerOpen ? Math.max(0, runnerHost.getBoundingClientRect().right) : 0;
+  // The GM's left drawer, the Book or the Scene Runner, whichever is open
+  // (foundry/drawer-edge.mjs reads whether it is actually OPEN before
+  // trusting a rect, since a closed drawer's host keeps its full width).
+  const leftReserve = leftDrawerEdge(document);
   const fit = deckFit({ viewportWidth, viewportHeight, leftReserve, rightReserve, maxScale: DECK_MAX_SCALE });
   style.setProperty("--bi-deck-scale", String(fit.scale));
   style.setProperty("--bi-deck-left", `${fit.left}px`);

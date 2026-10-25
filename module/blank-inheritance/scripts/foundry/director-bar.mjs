@@ -21,7 +21,7 @@ import { recordLogEntry } from "./session-log.mjs";
 import { quarterAt, quarterIndex } from "../core/day-ring.mjs";
 import { advanceSegment } from "./campaign-state.mjs";
 import { deckCastFor, deckDirectorFor } from "./deck.mjs";
-import { toggleSceneRunner } from "./scene-runner.mjs";
+import { toggleBook } from "./book.mjs";
 import { toggleSoundDesk } from "./sound-desk.mjs";
 import { toggleDirectorPalette } from "./director-palette.mjs";
 import { toggleDemoRunner } from "./demo-runner.mjs";
@@ -183,7 +183,8 @@ export class DirectorBar extends CommandBar {
    * native door in alongside its own standalone toggle button.
    */
   static #onOpenRunner() {
-    toggleSceneRunner();
+    // The deck's script key opens the GM Book (design/gm-book.md); the Scene Runner stays on the Console hub for the haunts.
+    toggleBook();
   }
 
   /**
