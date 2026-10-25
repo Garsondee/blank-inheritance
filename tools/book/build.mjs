@@ -51,7 +51,10 @@ export function unsealedLivePages(books, { dir = BOOK_DIR, passes = SIGNOFF_PASS
         record = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
       } catch {}
       const a = record?.authoring;
-      const clear = a?.status === "live" && passes.every((p) => a.review?.passes?.[p]?.verdict === "CLEAR");
+      // Two ways to a seal: every Sign-Off pass CLEAR, or her press of Seal this page in the Book (D097).
+      const byPasses = passes.every((p) => a?.review?.passes?.[p]?.verdict === "CLEAR");
+      const byReading = a?.review?.route === "read-in-the-book" && Boolean(a.review.readBy) && Boolean(a.review.recordId);
+      const clear = a?.status === "live" && (byPasses || byReading);
       if (!clear) out.push({ level: "error", file: book.files.scenes[scene.id], line: 0, message: "says status: live, but the Sign-Off has not sealed it (only tools/scene-signoff/seal.mjs may mark a page live)" });
     }
   }

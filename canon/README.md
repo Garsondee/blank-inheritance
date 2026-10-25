@@ -46,8 +46,9 @@ brainstorming, lore discussions").
   from now on.
 - **Pencil** (`status: sketch`) is everything else: plans, history and ideas waiting for her to go through them. Her own
   earlier words carry `by: ingram`, and Claude's carry `by: claude`.
-- **Pencil may be read, discussed and drawn on the timeline, but play material never cites it.** A scene that needs a
-  pencil fact asks her to ink it first.
+- **Pencil may be read, discussed, drawn on the timeline and used in drafted play material** (D097, 2026-10-25). A
+  sealed scene, page or objective (`live` or `final`) never cites it: her seal approves what it says, so anything it
+  leans on is inked first.
 - **Pencil becomes ink only by her word:** `decide <id>` or `accept <id>` in a decision's `## Changes`. Once the
   timeline page is built, its **Ink it** writes that decision for her.
 - **An open fact is neither.** It is a question she still has to answer, wherever it sits.

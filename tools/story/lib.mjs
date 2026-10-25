@@ -23,7 +23,8 @@ export { parseMeta };
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-// `sketch` is pencil (D070): plans, history and ideas Ingram hasn't gone through yet. Play material never cites it.
+// `sketch` is pencil (D070): plans, history and ideas Ingram hasn't gone through yet. Drafted play material may cite it
+// (loosened by Ingram, 2026-10-25); a sealed scene (live or final) may not: her seal approves what a page says.
 export const STATUSES = ["decided", "accepted", "proposal", "open", "provisional", "sketch", "cut"];
 export const AUTHORS = ["ingram", "claude"];
 // A decision record is Ingram's words (the default), an import (Claude's record of material brought into canon as
@@ -500,6 +501,7 @@ export function checkModel(model) {
   for (const s of model.scenes) if (!order.has(s.id)) err(`scenes/${s.file}`, "every canon scene must appear in the plan");
 
   // Scenes: citations, early reveals, dependencies
+  const sealed = (doc) => ["live", "final"].includes(doc?.authoring?.status);
   for (const s of model.scenes) {
     const here = order.has(s.id) ? order.get(s.id) : Infinity;
     for (const b of s.json.beats || []) {
@@ -509,7 +511,7 @@ export function checkModel(model) {
           const f = facts.get(id);
           if (!f) { err(at, `cites ${id}, which is not a canon fact`); continue; }
           if (f.status === "cut") err(at, `cites ${id}, which is cut`);
-          if (f.status === "sketch") err(at, `cites ${id}, which is pencil: play material never cites pencil, so ask Ingram to ink it first`);
+          if (f.status === "sketch" && sealed(s.json)) err(at, `cites ${id}, which is pencil: a sealed scene never cites pencil, so ask Ingram to ink it`);
           if (key === "facts") {
             const reveal = (f.told || "").match(/^in:(.+)$/);
             const ok = f.told === "start" || (reveal && order.has(reveal[1]) && order.get(reveal[1]) <= here);
@@ -535,7 +537,7 @@ export function checkModel(model) {
 
   problems.push(...checkObjectives(model, { scenes, facts, order }));
   for (const o of model.objectives || []) for (const id of o.json?.facts || []) {
-    if (facts.get(id)?.status === "sketch") err(`objectives/${o.file}`, `cites ${id}, which is pencil: play material never cites pencil, so ask Ingram to ink it first`);
+    if (facts.get(id)?.status === "sketch" && sealed(o.json)) err(`objectives/${o.file}`, `cites ${id}, which is pencil: a sealed objective never cites pencil, so ask Ingram to ink it`);
   }
 
   // The plot's own files: threads, questions, ideas, the Books and the chapters' beats

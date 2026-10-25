@@ -970,3 +970,17 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-book .bi-book__edit-error { flex-basis: 100%; color: var(--book-red); font-weight: 600; }
 #bi-book .bi-book__edit-save:disabled { opacity: 0.45; cursor: default; }
 #bi-book .bi-book__button--danger { background: var(--book-red); border-color: var(--book-red); color: #fff; white-space: normal; }
+
+/* ---------------------------------------------------------------- her seal (D097) */
+
+#bi-book .bi-book__seal { padding: 4px 12px; font-size: 15px; border-width: 1.5px; }
+#bi-book .bi-book__sealed {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--book-green-bg);
+  border: 1px solid var(--book-green);
+  font: 600 14px/1.4 var(--book-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--book-green);
+}

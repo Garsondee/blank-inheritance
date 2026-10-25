@@ -222,9 +222,18 @@ Ingram rewrites scenes only on the live server, and nothing old may overwrite wh
   is missing from its page (she may take her own lines back out; nothing else may).
 - Live check: `node tools/book/live-check.mjs` in the playtest rig (real clicks and typing; it cleans up after itself).
 
-## 12. The Sign-Off on a Book page
+## 12. Sealing a Book page
 
-A Book page is sealed with the Sign-Off's own commands and the same `seal()` decision (`node
+**Her seal in the Book (D097, 2026-10-25).** Ingram reads a page in the Book and presses **Seal this page** (one-way: the
+first press arms it, the second seals the page as it reads now, her own edit included). The press is one record in the
+module's `storage/` (`core/book/seals.mjs`), naming the page and the hash of the text she read; the Book shows the page
+sealed at once (the Draft mark and the key go, "Sealed · saved just now" shows). `npm run book:edits` (and deploy step
+0) brings the record home and, after her edits are merged, applies it through `seal.mjs book-key`, which refuses if the
+page is no longer exactly the text she sealed; `core/promote.mjs#sealByReading` decides, as `seal()` does for the passes.
+No Sign-Off passes are needed for a Book page. She may also seal by saying so in chat, which Claude records with
+`seal.mjs`.
+
+**Or the Sign-Off's passes.** A Book page can still be sealed with the Sign-Off's own commands and the same `seal()` decision (`node
 tools/scene-signoff/seal.mjs pass c1e1-assembly comprehension CLEAR` and so on). Its record lives beside the pages in
 `canon/book/reviews/<scene id>.json`, written only by `seal.mjs`; a seal sets the page's front-matter status to
 `live`, which takes the Draft mark off its header and its Go live key. The build refuses a page that says `status:

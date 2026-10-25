@@ -15,11 +15,14 @@
 
 import { BookParseError, parseScene } from "../core/book/parse.mjs";
 import { isSettled, makeEditRecord, overlayEdits, recordFilename, recordIdFromFilename, validateEditRecord } from "../core/book/edits.mjs";
+import { makeSealRecord, overlaySeals, sealFilename, sealIdFromFilename, validateSealRecord } from "../core/book/seals.mjs";
 import { fetchModuleJson, tryListModuleJsonIds, writeStorageJson } from "./io.mjs";
 
 const LEDGER_PATH = "data/campaign/book/edits.json";
 
 const known = new Map();
+/** Her Seal this page presses (core/book/seals.mjs), by id. */
+const seals = new Map();
 let ledger = { entries: {} };
 let loaded = false;
 let loading = null;
@@ -38,6 +41,17 @@ export async function loadBookEdits({ refresh = false } = {}) {
     else {
       listError = null;
       const names = ids.filter((id) => recordIdFromFilename(id) && !known.has(id) && !isSettled(ledger, id)).map((id) => `${id}.json`);
+      const sealNames = ids.filter((id) => sealIdFromFilename(id) && !seals.has(id) && ledger.entries?.[id]?.state !== "sealed").map((id) => `${id}.json`);
+      await Promise.all(
+        sealNames.map(async (name) => {
+          try {
+            const record = await fetchModuleJson(`storage/${name}`, { fresh: true });
+            if (validateSealRecord(record).length === 0 && sealFilename(record) === name) seals.set(record.id, record);
+          } catch (err) {
+            console.error(`Blank Inheritance | Could not read Book seal ${name}:`, err);
+          }
+        })
+      );
       await Promise.all(
         names.map(async (name) => {
           try {
@@ -76,7 +90,7 @@ export function overlayEpisode(book) {
   const parse = (text, scene) => parseScene(text, { file: scene.file ?? "page.md", order: scene.order ?? null });
   const { scenes, edits, problems } = overlayEdits(book.scenes, [...known.values()], parse, ledger);
   if (problems.length) for (const p of problems) console.warn(`Blank Inheritance | ${p}`);
-  return { ...book, scenes, edits, editProblems: problems };
+  return { ...book, scenes: overlaySeals(scenes, [...seals.values()], ledger), edits, editProblems: problems };
 }
 
 /**
@@ -96,6 +110,20 @@ export function checkPage(text, scene) {
     if (err instanceof BookParseError) return { ok: false, line: err.line, message: `Line ${err.line}: ${err.message.replace(/^.*?:\d+: /, "")}` };
     return { ok: false, line: null, message: err?.message ?? String(err) };
   }
+}
+
+/**
+ * Save her seal on a page: the press of Seal this page (D097), naming the text she read. Throws if the server did not
+ * take it, so the page is never shown as sealed when it is not.
+ */
+export async function saveBookSeal({ scene, episode }) {
+  const now = Math.max(Date.now(), lastAt + 1);
+  lastAt = now;
+  const record = makeSealRecord({ sceneId: scene.id, episode, file: scene.file, sourceHash: scene.sourceHash, at: new Date(now).toISOString(), rand: foundry.utils.randomID(6), by: game.user?.name ?? null });
+  await writeStorageJson("", sealFilename(record), record);
+  seals.set(record.id, record);
+  version += 1;
+  return record;
 }
 
 /** Save one edit of a page. Throws if the server did not take it: the caller keeps her text on screen and says so. */

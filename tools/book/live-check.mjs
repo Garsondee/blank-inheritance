@@ -8,7 +8,10 @@
  *      Ferrofluid Ooze's own numbers.
  *   2. Editing a page: Edit page on The Train Back; a line that breaks the page is refused under the box; a real edit
  *      saves into the rig's storage/ and the Book shows it at once, marked as her edit.
- *   3. Home: `tools/book/edits.mjs pull --rig` merges the record into canon/book, word for word.
+ *   3. Her seal (D097): Seal this page arms, then seals the page as she sees it (her edit included); the Book shows it
+ *      sealed at once.
+ *   4. Home: `tools/book/edits.mjs pull --rig` merges the edit into canon/book word for word, then records the seal
+ *      through seal.mjs: the page says status: live and its review record says who sealed it in the Book.
  *
  *   PT_FOUNDRY_PORT=30100 node tools/book/live-check.mjs [--shots reviews/gm-book-shots/after]
  *
@@ -35,6 +38,8 @@ const check = (name, ok, detail = "") => {
 const browser = await launchChrome();
 const pageBefore = readFileSync(path.join(REPO, PAGE_FILE), "utf8");
 let recordName = null;
+let sealName = null;
+const REVIEW = path.join(REPO, "canon", "book", "reviews", "c1e1-the-train-back.json");
 try {
   const page = await (await browser.createBrowserContext()).newPage();
   await page.setViewport({ width: 2560, height: 1271 });
@@ -154,6 +159,21 @@ try {
   check("the Book shows her version at once", /A slow, quiet ride back/.test(shown.point) && !shown.editing);
   check("the page is marked as her edit, with when", /Your edit · saved just now/.test(shown.chip), shown.chip);
   await shot("27-book-edit-saved");
+  // 3. her seal
+  await click("[data-action='sealPage']");
+  const sealArmed = await page.$eval("#bi-book [data-action='sealPage']", (b) => b.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
+  check("Seal this page arms on the first press and says what it means", /Press again: seal The Train Back/.test(sealArmed), sealArmed);
+  await click("[data-action='sealPage']");
+  await sleep(1500);
+  const afterSeal = await page.evaluate(() => ({
+    sealed: document.querySelector("#bi-book .bi-book__sealed")?.textContent?.replace(/\s+/g, " ").trim() ?? "",
+    draft: Boolean(document.querySelector("#bi-book .bi-book__draft")),
+    key: Boolean(document.querySelector("#bi-book [data-action='sealPage']"))
+  }));
+  check("the second press seals it: the Book says Sealed and the Draft mark and key are gone", /Sealed · saved just now/.test(afterSeal.sealed) && !afterSeal.draft && !afterSeal.key, afterSeal.sealed);
+  sealName = (existsSync(STORAGE) ? readdirSync(STORAGE) : []).find((n) => n.startsWith("book-seal-c1e1-the-train-back-")) ?? null;
+  check("the seal is one record in the module's storage/", Boolean(sealName), sealName ?? "none");
+  await shot("28-book-sealed");
   await page.evaluate(() => location.reload());
   await sleep(14000);
   await openOn("c1e1", "c1e1-the-train-back");
@@ -169,17 +189,28 @@ if (recordName) {
   const pull = spawnSync(process.execPath, [path.join(REPO, "tools", "book", "edits.mjs"), "pull", "--rig"], { cwd: REPO, encoding: "utf8" });
   console.log(pull.stdout.split("\n").map((l) => `      ${l}`).join("\n"));
   const merged = readFileSync(path.join(REPO, PAGE_FILE), "utf8");
-  check("the pull merges her record into the page, word for word", merged.includes("A slow, quiet ride back") && merged === pageBefore.replace("A quiet ride back", "A slow, quiet ride back"));
-  if (SHOTS) writeFileSync(path.join(SHOTS, "28-book-edit-pull.txt"), pull.stdout);
+  check("the pull merges her record into the page, word for word", merged.includes("A slow, quiet ride back") && merged.replace("status: live", "status: drafted") === pageBefore.replace("A quiet ride back", "A slow, quiet ride back"));
+  if (sealName) {
+    const review = existsSync(REVIEW) ? JSON.parse(readFileSync(REVIEW, "utf8")) : null;
+    check("the pull records her seal through seal.mjs: the page says live", /^status: live$/m.test(merged));
+    check("its review record says it was sealed by reading in the Book, by whom", review?.authoring?.status === "live" && review.authoring.review?.route === "read-in-the-book" && review.authoring.gradedBy === "Gamemaster");
+  }
+  if (SHOTS) writeFileSync(path.join(SHOTS, "29-book-edit-pull.txt"), pull.stdout);
 
   // Clean up: this was a test edit.
   writeFileSync(path.join(REPO, PAGE_FILE), pageBefore);
   rmSync(path.join(STORAGE, recordName), { force: true });
   rmSync(path.join(REPO, "harvest", "book-edits", recordName), { force: true });
+  if (sealName) {
+    rmSync(path.join(STORAGE, sealName), { force: true });
+    rmSync(path.join(REPO, "harvest", "book-edits", sealName), { force: true });
+  }
+  rmSync(REVIEW, { force: true });
   const ledgerFile = path.join(REPO, "data", "book", "edits.json");
   if (existsSync(ledgerFile)) {
     const ledger = JSON.parse(readFileSync(ledgerFile, "utf8"));
     delete ledger.entries[recordName.replace(/\.json$/, "")];
+    if (sealName) delete ledger.entries[sealName.replace(/\.json$/, "")];
     if (Object.keys(ledger.entries).length) writeFileSync(ledgerFile, JSON.stringify(ledger, null, 2) + "\n");
     else rmSync(ledgerFile);
   }

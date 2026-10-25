@@ -3,7 +3,9 @@
 version 7 · 2026-10-24
 
 Read the scene as a GM who has never seen this repo. Answer every question, fix what fails, and record the answers in
-`scenes/<id>.reread.md`. When Ingram's reading of a scene finds something these questions missed, add a question here
+`scenes/<id>.reread.md`. **A GM Book page (canon/book/) does not get a written re-read** (D097, 2026-10-25): its build
+checks, one cold review against canon and the live check (`tools/book/live-check.mjs`) take its place, and a question
+here that a machine can answer becomes a build check. When Ingram's reading of a scene finds something these questions missed, add a question here
 and raise the version. A question keeps its number for good; new ones go at the end of their group.
 
 Version 2 added R16 to R25, and widened R3 and R12, from Ingram's read of Scene 0 (D048). Version 3 added R26 to R28

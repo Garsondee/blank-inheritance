@@ -7,6 +7,8 @@
  *   node tools/scene-signoff/seal.mjs na    <scene> <checkId> --why "..."
  *   node tools/scene-signoff/seal.mjs seal <scene> --by Ingram [--session <id>]
  *   node tools/scene-signoff/seal.mjs show <scene>
+ *   node tools/scene-signoff/seal.mjs book-key <book page> --by <name> --read-at <iso> --hash <hash> --record <id>
+ *       (run by tools/book/edits.mjs when Ingram pressed Seal this page in the Book, D097)
  *
  * This is the I/O half; every decision lives in core/promote.mjs's seal(),
  * which is pure and tested. The split matters here more than usual, because
@@ -27,7 +29,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { seal as sealEntity, SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
+import { seal as sealEntity, sealByReading, SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
+import { hashSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { loadCorpus, findScene } from "./corpus.mjs";
 
 const VERDICTS = ["CLEAR", "FIX", "STOP", "BLOCKED"];
@@ -74,6 +77,22 @@ if (bookPage) {
   };
   /** The seal's one change to the page itself: its front-matter status line, and nothing else. */
   const markPageLive = () => writeFileSync(bookPage.file, withLiveStatus(readFileSync(bookPage.file, "utf8")));
+  if (command === "book-key") {
+    // Ingram pressed Seal this page in the Book (D097): her press, carried by a storage record, is the approval. The
+    // page must still be exactly the text she read.
+    const hash = opt("--hash");
+    if (hashSource(readFileSync(bookPage.file, "utf8")) !== hash) die(`${bookPage.scene.id} has changed since it was sealed; it needs reading and sealing again`);
+    let sealed;
+    try {
+      sealed = sealByReading({ id: bookPage.scene.id, authoring: readRecord().authoring }, { sealedBy: opt("--by"), readAt: opt("--read-at"), sourceHash: hash, recordId: opt("--record") });
+    } catch (err) {
+      die(err.message);
+    }
+    updateBookScene(() => sealed.authoring);
+    markPageLive();
+    console.log(`${bookPage.scene.id} is LIVE -- sealed by ${sealed.authoring.gradedBy} in the Book on ${sealed.authoring.gradedAt}.`);
+    process.exit(0);
+  }
   await runCommand(updateBookScene, { scene: { ...bookPage.scene, authoring: readRecord().authoring }, onSeal: markPageLive });
   process.exit(0);
 }

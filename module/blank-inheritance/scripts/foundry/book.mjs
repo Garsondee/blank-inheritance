@@ -49,7 +49,7 @@ import { primeStagePortraits, stagePortraitFor, summonDescriptorFor } from "./st
 import { applySoundscape } from "./audio-director.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { fileToStory, openStorySoFar } from "./story-so-far.mjs";
-import { bookEditsState, checkPage, loadBookEdits, overlayEpisode, resetBookEditsCache, saveBookEdit } from "./book-edits.mjs";
+import { bookEditsState, checkPage, loadBookEdits, overlayEpisode, resetBookEditsCache, saveBookEdit, saveBookSeal } from "./book-edits.mjs";
 import { savedLabel } from "../core/book/edits.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -339,7 +339,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       episode: GMBook.#onEpisode,
       editPage: GMBook.#onEditPage,
       saveEdit: GMBook.#onSaveEdit,
-      cancelEdit: GMBook.#onCancelEdit
+      cancelEdit: GMBook.#onCancelEdit,
+      sealPage: GMBook.#onSealPage
     }
   };
 
@@ -423,7 +424,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       canEdit: Boolean(page?.source && page?.file),
       editInfo: edit ? { ...edit, since: savedLabel(edit.at, Date.now()) } : null,
       editing: this.#editing ? { ...this.#editing, canSave: this.#editing.check.ok && this.#editing.text !== page?.source && !this.#editing.saving } : null,
-      armedDiscard: this.#armed === "discardEdit"
+      armedDiscard: this.#armed === "discardEdit",
+      canSeal: Boolean(page?.file && page?.sourceHash) && view.scene?.isDraft && !this.#editing,
+      armedSeal: this.#armed === "seal",
+      sealInfo: page?.sealPending ? { ...page.sealPending, since: savedLabel(page.sealPending.at, Date.now()) } : null
     };
   }
 
@@ -852,6 +856,22 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const text = this.element?.querySelector(".bi-book__edit-text")?.value ?? this.#editing.text;
     if (text !== scene?.source && !this.#arm("discardEdit")) return;
     this.#editing = null;
+    this.render();
+  }
+
+  /** Her seal on the page (D097): one-way, so the first press arms it and says what it means. */
+  static async #onSealPage() {
+    const { book, scene } = await this.#current();
+    if (!scene?.sourceHash || !this.#arm("seal")) return;
+    try {
+      await saveBookSeal({ scene, episode: book.episode.id });
+      overlaid.clear();
+      ui.notifications.info(`Sealed: ${scene.title}. It is approved as it reads now.`);
+      await recordLogEntry({ text: `Sealed the page: ${scene.title}.`, nowIso: new Date().toISOString(), subject: `book:${scene.id}` }).catch(() => {});
+    } catch (err) {
+      console.error("Blank Inheritance | The Book could not save the seal:", err);
+      ui.notifications.error(`Not sealed: ${err?.message ?? err}`);
+    }
     this.render();
   }
 

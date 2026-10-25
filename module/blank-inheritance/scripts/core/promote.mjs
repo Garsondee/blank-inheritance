@@ -188,3 +188,29 @@ export function seal(entity, { sealedBy, review, sessionRef = null } = {}) {
     }
   };
 }
+
+/**
+ * The second way a seal is granted, for a GM Book page only (D097, 2026-10-25): Ingram read the page in the Book and
+ * pressed Seal this page. Her press is the approval, so no Sign-Off passes are required; what is required is the
+ * record of the press itself: who pressed it, when, which text they read (its hash), and the storage record that
+ * carried it. Like seal(), this decides and returns; tools/scene-signoff/seal.mjs is still the one file that writes.
+ */
+export function sealByReading(entity, { sealedBy, readAt, sourceHash, recordId } = {}) {
+  if (!entity || typeof entity !== "object" || Array.isArray(entity)) {
+    throw new Error("sealByReading() needs the page object itself");
+  }
+  if (!sealedBy) throw new Error("sealByReading() requires sealedBy: whose seal this is");
+  if (!readAt || Number.isNaN(Date.parse(readAt))) throw new Error("sealByReading() requires readAt: when the page was sealed");
+  if (!/^[0-9a-f]{16}$/.test(sourceHash ?? "")) throw new Error("sealByReading() requires sourceHash: which text was read and sealed");
+  if (!/^book-seal-/.test(recordId ?? "")) throw new Error("sealByReading() requires recordId: the storage record of the press");
+  return {
+    ...entity,
+    authoring: {
+      ...entity.authoring,
+      status: "live",
+      review: { route: "read-in-the-book", readBy: sealedBy, readAt, sourceHash, recordId },
+      gradedAt: readAt.slice(0, 10),
+      gradedBy: sealedBy
+    }
+  };
+}

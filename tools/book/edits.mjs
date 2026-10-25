@@ -9,6 +9,10 @@
  *   npm run book:edits -- resolve <id> --hers   settle a clash her way: her page, word for word
  *   npm run book:edits -- check              the guard: every line she wrote is still in the pages
  *
+ * Her seals come home the same way (D097): a press of Seal this page in the Book is a record naming the page and the
+ * hash of the text she read. After her edits are merged, each seal is applied through tools/scene-signoff/seal.mjs
+ * (the one writer of a seal) if the page is still exactly that text; if it is not, the seal is reported, never forced.
+ *
  * Each record is the whole page as she saved it, with the page she started from. Merging is three ways (git
  * merge-file): her start, her page, and the page as it is in the repo now. If nothing changed in the repo since she
  * started, her page is written as it is. If the repo changed elsewhere in the page, both changes are kept. If the repo
@@ -38,6 +42,7 @@ import {
   validateEditRecord
 } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { parseScene } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
+import { SEAL_PREFIX, sealFilename, validateSealRecord } from "../../module/blank-inheritance/scripts/core/book/seals.mjs";
 import { folderInbox, serverInbox } from "../scene-edits/inbox.mjs";
 import { sha256 } from "../scene-edits/store.mjs";
 
@@ -73,10 +78,28 @@ export function harvestedRecords(paths) {
   return out;
 }
 
-/** Bring home every record not yet in harvest/book-edits/, each checked before it is kept. */
+/** Every seal already home, by file name. */
+export function harvestedSeals(paths) {
+  const out = new Map();
+  if (!existsSync(paths.harvest)) return out;
+  for (const name of readdirSync(paths.harvest).sort()) {
+    if (name.startsWith(SEAL_PREFIX) && name.endsWith(".json")) out.set(name, readFileSync(path.join(paths.harvest, name), "utf8"));
+  }
+  return out;
+}
+
+/** Bring home every edit record not yet in harvest/book-edits/, each checked before it is kept. */
 export async function pullRecords({ inbox, paths }) {
-  const home = harvestedRecords(paths);
-  const listed = await inbox.list(RECORD_PREFIX);
+  return pullKind({ inbox, paths, prefix: RECORD_PREFIX, home: harvestedRecords(paths), validate: validateEditRecord, filename: recordFilename, what: "edit" });
+}
+
+/** Bring home every seal record not yet home, checked the same way. */
+export async function pullSeals({ inbox, paths }) {
+  return pullKind({ inbox, paths, prefix: SEAL_PREFIX, home: harvestedSeals(paths), validate: validateSealRecord, filename: sealFilename, what: "seal" });
+}
+
+async function pullKind({ inbox, paths, prefix, home, validate, filename, what }) {
+  const listed = await inbox.list(prefix);
   const wanted = [...listed.keys()].filter((n) => !home.has(n)).sort();
   const texts = wanted.length ? await inbox.read(wanted) : new Map();
   const fetched = [];
@@ -93,9 +116,9 @@ export async function pullRecords({ inbox, paths }) {
         problems.push(`${name} is not JSON: ${err.message}`);
         continue;
       }
-      const invalid = validateEditRecord(record);
-      if (invalid.length) problems.push(`${name} is not a usable edit: ${invalid.join("; ")}`);
-      else if (recordFilename(record) !== name) problems.push(`${name} carries the id ${record.id}, which does not match its name`);
+      const invalid = validate(record);
+      if (invalid.length) problems.push(`${name} is not a usable ${what}: ${invalid.join("; ")}`);
+      else if (filename(record) !== name) problems.push(`${name} carries the id ${record.id}, which does not match its name`);
       else {
         mkdirSync(paths.harvest, { recursive: true });
         writeFileSync(path.join(paths.harvest, name), text);
@@ -189,6 +212,38 @@ export function mergePending({ paths, log = console.log, now }) {
   return results;
 }
 
+/** The real sealer: tools/scene-signoff/seal.mjs book-key, the one writer of a seal, against this repo. */
+export function sealWithSealMjs(record, { paths }) {
+  const run = spawnSync(process.execPath, [path.join(paths.repo, "tools", "scene-signoff", "seal.mjs"), "book-key", record.sceneId, "--by", record.by ?? "Ingram", "--read-at", record.at, "--hash", record.sourceHash, "--record", record.id], { cwd: paths.repo, encoding: "utf8" });
+  return { ok: run.status === 0, message: (run.stdout || run.stderr || "").trim() };
+}
+
+/**
+ * Apply every seal home that the ledger has not settled, oldest first: if the page is still exactly the text she
+ * sealed, `sealer` records it (by default seal.mjs); otherwise it is reported, and she reads and seals again.
+ */
+export function applySeals({ paths, log = console.log, sealer = sealWithSealMjs, now = () => new Date().toISOString() }) {
+  const ledger = readLedger(paths);
+  const seals = sortEdits([...harvestedSeals(paths).values()].map((t) => JSON.parse(t)));
+  const results = [];
+  for (const record of seals) {
+    if (["sealed", "superseded", "withdrawn"].includes(ledger.entries[record.id]?.state)) continue;
+    const file = path.join(paths.repo, record.file);
+    const current = existsSync(file) ? hashSource(readFileSync(file, "utf8")) : null;
+    let entry;
+    if (current !== record.sourceHash) entry = { state: "clash", at: now(), file: record.file, note: "The page changed after it was sealed; it needs reading and sealing again." };
+    else {
+      const done = sealer(record, { paths });
+      entry = done.ok ? { state: "sealed", at: now(), file: record.file, note: done.message || "Sealed." } : { state: "clash", at: now(), file: record.file, note: `The seal could not be recorded: ${done.message}` };
+    }
+    ledger.entries[record.id] = { ...entry, by: record.by, savedAt: record.at };
+    results.push({ record, entry });
+    log(`\n${entry.state === "sealed" ? "SEALED" : "NOT SEALED"}  ${record.file}  (${record.id}, by ${record.by ?? "?"} at ${record.at})\n        ${entry.note}`);
+  }
+  writeLedger(paths, ledger);
+  return results;
+}
+
 /** Settle a clash her way: her page, word for word, over whatever the repo has. */
 export function resolveHers(id, { paths, now = () => new Date().toISOString() }) {
   const name = `${id}.json`;
@@ -233,11 +288,14 @@ export async function bookEditsForDeploy({ dryRun = false, repoRoot = REPO, log 
   const paths = pathsFor(repoRoot);
   if (!dryRun) {
     try {
-      const { fetched, problems } = await pullRecords({ inbox: inbox ?? serverInbox(), paths });
-      for (const p of problems) log(`  problem: ${p}`);
+      const source = inbox ?? serverInbox();
+      const { fetched, problems } = await pullRecords({ inbox: source, paths });
+      const seals = await pullSeals({ inbox: source, paths });
+      for (const p of [...problems, ...seals.problems]) log(`  problem: ${p}`);
       const results = mergePending({ paths, log });
-      // The build reads this repo's own pages; a scratch copy (a test) is merged but not built.
-      if (results.some((r) => r.entry.state === "merged") && paths.repo === REPO) await rebuild(log);
+      // A seal is applied only to this repo (seal.mjs writes here); a scratch copy (a test) is merged but not sealed or built.
+      const sealed = paths.repo === REPO ? applySeals({ paths, log }) : [];
+      if ((results.some((r) => r.entry.state === "merged") || sealed.some((r) => r.entry.state === "sealed")) && paths.repo === REPO) await rebuild(log);
       log(fetched.length ? `  ${fetched.length} Book edit(s) of hers came home` : "  no new Book edits from Ingram");
     } catch (err) {
       log(`  could not pull Book edits (${err?.message ?? err}); her edits stay safe on the server and come home next time`);
@@ -268,13 +326,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     } else if (args.includes("--from")) inbox = folderInbox(path.resolve(args[args.indexOf("--from") + 1]));
     else inbox = serverInbox();
     const { fetched, problems, onServer } = await pullRecords({ inbox, paths });
-    console.log(`${onServer} Book edit(s) in ${inbox.describe}; ${fetched.length} new.`);
-    for (const p of problems) console.log(`  problem: ${p}`);
+    const seals = await pullSeals({ inbox, paths });
+    console.log(`${onServer} Book edit(s) in ${inbox.describe}; ${fetched.length} new. ${seals.onServer} seal(s); ${seals.fetched.length} new.`);
+    for (const p of [...problems, ...seals.problems]) console.log(`  problem: ${p}`);
     const results = mergePending({ paths });
-    if (results.some((r) => r.entry.state === "merged")) await rebuild(console.log);
+    const sealed = applySeals({ paths });
+    if (results.some((r) => r.entry.state === "merged") || sealed.some((r) => r.entry.state === "sealed")) await rebuild(console.log);
     const clashes = results.filter((r) => r.entry.state === "clash");
     if (clashes.length) console.log(`\n${clashes.length} clash(es). Settle each her way with: npm run book:edits -- resolve <id> --hers`);
-    if (!results.length) console.log("Nothing new to merge.");
+    if (!results.length && !sealed.length) console.log("Nothing new to merge or seal.");
   } else if (cmd === "status") {
     const rows = status(paths);
     if (!rows.length) console.log("No Book edits have come home yet.");

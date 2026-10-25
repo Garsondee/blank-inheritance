@@ -314,11 +314,17 @@ test("her words, not Claude's import, are what make anything ink", () => {
   assert.ok(errors(model({ decisions: [{ ...importRecord, changes: [{ verb: "decide", target: "x.y", rest: "" }] }], facts: [fact("x.y", { source: ["D071"] })] })).some((e) => /only brings material in as pencil/.test(e)));
 });
 
-test("play material never cites pencil: not a scene's beats, not an objective", () => {
+test("drafted play material may cite pencil; a sealed scene or objective may not (loosened by Ingram, 2026-10-25)", () => {
   const p = fact("x.y", { status: "sketch", by: "claude", source: ["D071"], zone: "pencil", told: "later" });
-  assert.ok(errors(model({ facts: [p], decisions: [importRecord], beats: [{ id: "b", gmFacts: ["x.y"] }] })).some((e) => /which is pencil/.test(e)));
-  const withObjective = { ...model({ facts: [p], decisions: [importRecord] }), objectives: [{ file: "o.json", id: "o", json: { facts: ["x.y"] }, raw: "{}" }] };
-  assert.ok(checkModel(withObjective).some((x) => x.level === "error" && x.where === "objectives/o.json" && /which is pencil/.test(x.message)));
+  const drafted = model({ facts: [p], decisions: [importRecord], beats: [{ id: "b", gmFacts: ["x.y"] }] });
+  assert.ok(!errors(drafted).some((e) => /which is pencil/.test(e)), "a drafted scene may use pencil");
+  const sealedScene = model({ facts: [p], decisions: [importRecord], beats: [{ id: "b", gmFacts: ["x.y"] }] });
+  sealedScene.scenes[0].json.authoring = { status: "live" };
+  assert.ok(errors(sealedScene).some((e) => /which is pencil/.test(e)), "her seal approves the page, so a sealed scene must not lean on pencil");
+  const draftedObjective = { ...model({ facts: [p], decisions: [importRecord] }), objectives: [{ file: "o.json", id: "o", json: { facts: ["x.y"] }, raw: "{}" }] };
+  assert.ok(!checkModel(draftedObjective).some((x) => x.level === "error" && /which is pencil/.test(x.message)));
+  const sealedObjective = { ...model({ facts: [p], decisions: [importRecord] }), objectives: [{ file: "o.json", id: "o", json: { facts: ["x.y"], authoring: { status: "final" } }, raw: "{}" }] };
+  assert.ok(checkModel(sealedObjective).some((x) => x.level === "error" && x.where === "objectives/o.json" && /which is pencil/.test(x.message)));
 });
 
 test("a status raised by hand fails: the latest decision about an item sets what it must be", () => {

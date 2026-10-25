@@ -33,7 +33,9 @@
 
       <div class="bi-book__titleline">
         <h1 class="bi-book__title"><span class="bi-book__n">{{view.scene.n}}</span>{{view.scene.title}}</h1>
-        {{#if view.scene.isDraft}}<span class="bi-book__draft" title="Not yet read and graded by Ingram">Draft</span>{{/if}}
+        {{#if view.scene.isDraft}}<span class="bi-book__draft" title="Not yet read and sealed by Ingram">Draft</span>{{/if}}
+        {{#if canSeal}}<button type="button" class="bi-book__oneway bi-book__seal {{#if armedSeal}}is-armed{{/if}}" data-action="sealPage" title="Your approval of this page as it reads now">{{#if armedSeal}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: seal {{view.scene.title}} as it reads now{{else}}<i class="fa-solid fa-stamp" aria-hidden="true"></i> Seal this page{{/if}}</button>{{/if}}
+        {{#if sealInfo}}<span class="bi-book__sealed" title="Sealed in the Book; shown as sealed until the seal is merged and deployed"><i class="fa-solid fa-stamp" aria-hidden="true"></i> Sealed · {{sealInfo.since}}</span>{{/if}}
         {{#if editInfo}}<span class="bi-book__edited {{#if editInfo.clash}}is-clash{{/if}}" title="{{#if editInfo.clash}}The page was changed after you started; your words are shown, and the merge will say what clashed.{{else}}Shown from your saved edit until it is merged and deployed.{{/if}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Your edit · {{editInfo.since}}{{#if editInfo.clash}} · the page changed under it{{/if}}</span>{{/if}}
       </div>
 
