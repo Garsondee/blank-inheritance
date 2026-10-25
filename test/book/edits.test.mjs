@@ -237,3 +237,13 @@ test("the deploy calls Book edits in step 0 and refuses on the guard (tools/modu
   assert.match(src, /bookMissing = \(deps\.checkBookReversions \?\? checkBookReversions\)\(bookEditPaths\(config\.repoRoot\)\);/, "the guard runs on every deploy");
   assert.match(src, /if \(bookMissing\.length\) \{[\s\S]*?REFUSED/);
 });
+
+test("a pull with nothing new leaves the ledger untouched (a quiet deploy writes nothing)", () => {
+  const s = scratch();
+  try {
+    assert.equal(mergePending({ paths: s.paths, log: quiet }).length, 0);
+    assert.equal(existsSync(s.paths.ledger), false, "no ledger is written when nothing came home");
+  } finally {
+    s.done();
+  }
+});

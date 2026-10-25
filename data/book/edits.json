@@ -1,0 +1,5 @@
+{
+  "$schema": "../schema/book-edits.schema.json",
+  "$comment": "Written only by tools/book/edits.mjs.",
+  "entries": {}
+}

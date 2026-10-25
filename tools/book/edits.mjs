@@ -208,7 +208,8 @@ export function mergePending({ paths, log = console.log, now }) {
     const change = herChange(record.baseText, record.text);
     if (change) log(change.split("\n").map((l) => `        ${l}`).join("\n"));
   }
-  writeLedger(paths, ledger);
+  // Rewritten only when something came home, so a quiet deploy leaves the ledger untouched.
+  if (results.length) writeLedger(paths, ledger);
   return results;
 }
 
@@ -240,7 +241,7 @@ export function applySeals({ paths, log = console.log, sealer = sealWithSealMjs,
     results.push({ record, entry });
     log(`\n${entry.state === "sealed" ? "SEALED" : "NOT SEALED"}  ${record.file}  (${record.id}, by ${record.by ?? "?"} at ${record.at})\n        ${entry.note}`);
   }
-  writeLedger(paths, ledger);
+  if (results.length) writeLedger(paths, ledger);
   return results;
 }
 
