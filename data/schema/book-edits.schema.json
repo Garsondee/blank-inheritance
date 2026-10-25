@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book-edits.schema.json",
+  "title": "GM Book: the ledger of Ingram's page edits",
+  "description": "Which of Ingram's saved Book page edits (records in the module's storage/, core/book/edits.mjs) have come home, and what happened to each. Written only by tools/book/edits.mjs; deployed with the Book at data/campaign/book/edits.json, so the Book stops laying a settled record over its page.",
+  "type": "object",
+  "required": ["$schema", "entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "entries": {
+      "type": "object",
+      "propertyNames": { "pattern": "^book-edit-c[0-9]+e[0-9]+-[a-z0-9-]+-[0-9]{8}T[0-9]{9}-[A-Za-z0-9]{4,12}$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["state", "at", "file"],
+        "properties": {
+          "state": { "enum": ["merged", "merged-hers", "clash", "superseded", "withdrawn"] },
+          "at": { "type": "string", "description": "When it was merged, or found to clash." },
+          "file": { "type": "string" },
+          "note": { "type": "string" },
+          "by": { "type": ["string", "null"] },
+          "savedAt": { "type": "string", "description": "When she saved it." }
+        }
+      }
+    }
+  }
+}

@@ -51,7 +51,8 @@
     "test:location-sync": "node --test test/tier1-location-editor.test.mjs \"test/location-sync/**/*.test.mjs\"",
     "book": "node tools/book/build.mjs",
     "book:check": "node tools/book/build.mjs check",
-    "test:book": "node --test \"test/book/*.test.mjs\""
+    "test:book": "node --test \"test/book/*.test.mjs\"",
+    "book:edits": "node tools/book/edits.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1"

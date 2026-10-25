@@ -70,6 +70,7 @@ import { composeStamp, manifestFiles, STAMP_PATH_IN_DATA } from "./build-stamp.m
 import { runPreflight } from "./preflight.mjs";
 import { DEFAULT_VIDEO_FOLDER, EPISODE_TITLE_FOLDER, OPENING_FILES } from "../../module/blank-inheritance/scripts/core/opening-titles.mjs";
 import { checkReversions, pathsFor, sceneEditsForDeploy } from "../scene-edits/edits.mjs";
+import { bookEditsForDeploy, checkReversions as checkBookReversions, pathsFor as bookEditPaths } from "../book/edits.mjs";
 import { checkTimelineReversions } from "../story/guard.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -293,6 +294,25 @@ export async function runDeploy(
   if (reversions.length) {
     const where = reversions.map((r) => `${r.file} ${r.path}`).join("; ");
     const error = `the repo has gone back to older words than Ingram's in ${reversions.length} place(s): ${where}. Run \`npm run edits -- restore\`, then deploy again.`;
+    log(`REFUSED: ${error}`);
+    result.errors.push(error);
+    process.exitCode = 1;
+    return result;
+  }
+  // The same rule for her edits to GM Book pages (tools/book/edits.mjs, design/gm-book.md §11): pulled home with
+  // the scene edits on a real deploy; the guard runs on every deploy.
+  let bookMissing;
+  if (config.sceneEdits === true || deps.bookEdits) {
+    log("=== 0. Ingram's Book edits: pull and merge before anything is sent ===");
+    const book = await (deps.bookEdits ?? bookEditsForDeploy)({ dryRun: Boolean(config.dryRun), repoRoot: config.repoRoot, log });
+    result.bookEdits = book;
+    bookMissing = book.missing ?? [];
+  } else {
+    bookMissing = (deps.checkBookReversions ?? checkBookReversions)(bookEditPaths(config.repoRoot));
+  }
+  if (bookMissing.length) {
+    const where = [...new Set(bookMissing.map((m) => m.file))].join("; ");
+    const error = `${bookMissing.length} line(s) Ingram wrote in a Book page are missing from the repo (${where}). Run \`npm run book:edits -- check\`, put her lines back, then deploy again.`;
     log(`REFUSED: ${error}`);
     result.errors.push(error);
     process.exitCode = 1;

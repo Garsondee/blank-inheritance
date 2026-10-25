@@ -24,6 +24,7 @@
         <span class="bi-book__tools">
           <button type="button" class="bi-book__tool {{#if (eq drawer 'episode')}}is-on{{/if}}" data-action="drawer" data-drawer="episode" aria-pressed="{{#if (eq drawer 'episode')}}true{{else}}false{{/if}}"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Episode</button>
           <button type="button" class="bi-book__tool {{#if (eq drawer 'record')}}is-on{{/if}}" data-action="drawer" data-drawer="record" aria-pressed="{{#if (eq drawer 'record')}}true{{else}}false{{/if}}"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record</button>
+          {{#if canEdit}}<button type="button" class="bi-book__tool {{#if editing}}is-on{{/if}}" data-action="editPage" aria-pressed="{{#if editing}}true{{else}}false{{/if}}" title="Rewrite this page. Your words are kept on the server the moment you save."><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit page</button>{{/if}}
           <span class="bi-book__sizes" role="group" aria-label="Book width">
             {{#each sizes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="size" data-size="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" title="{{label}}">{{label}}</button>{{/each}}
           </span>
@@ -33,6 +34,7 @@
       <div class="bi-book__titleline">
         <h1 class="bi-book__title"><span class="bi-book__n">{{view.scene.n}}</span>{{view.scene.title}}</h1>
         {{#if view.scene.isDraft}}<span class="bi-book__draft" title="Not yet read and graded by Ingram">Draft</span>{{/if}}
+        {{#if editInfo}}<span class="bi-book__edited {{#if editInfo.clash}}is-clash{{/if}}" title="{{#if editInfo.clash}}The page was changed after you started; your words are shown, and the merge will say what clashed.{{else}}Shown from your saved edit until it is merged and deployed.{{/if}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Your edit · {{editInfo.since}}{{#if editInfo.clash}} · the page changed under it{{/if}}</span>{{/if}}
       </div>
 
       <div class="bi-book__meta">
@@ -55,6 +57,7 @@
         {{/if}}
       </div>
 
+      {{#unless editing}}
       <nav class="bi-book__tabs" role="tablist" aria-label="Scene parts">
         {{#each tabs}}
           <button type="button" role="tab" class="bi-book__tab {{#if on}}is-on{{/if}}" aria-selected="{{#if on}}true{{else}}false{{/if}}" data-action="part" data-part="{{id}}">
@@ -62,10 +65,17 @@
           </button>
         {{/each}}
       </nav>
+      {{/unless}}
     </header>
 
     {{!-- ======================================================== body --}}
-    <div class="bi-book__body">
+    <div class="bi-book__body {{#if editing}}bi-book__body--edit{{/if}}">
+      {{#if editing}}
+      <section class="bi-book__part bi-book__edit" aria-label="Edit this page">
+        <p class="bi-book__edit-lead">This is the page itself, as it is written. Change anything; <strong>Save</strong> keeps your words on the server at once, and nothing old will overwrite them. The Book shows your version from then on.</p>
+        <textarea class="bi-book__edit-text" spellcheck="true" aria-label="The page, as Markdown">{{editing.text}}</textarea>
+      </section>
+      {{else}}
 
       {{#if (eq tab "open")}}
       <section class="bi-book__part bi-book__part--open" aria-label="Open">
@@ -423,6 +433,7 @@
         {{/if}}
       </aside>
       {{/if}}
+      {{/if}}
 
       {{!-- ====================================================== read out --}}
       {{#if readOut}}
@@ -441,6 +452,16 @@
     </div>
 
     {{!-- ======================================================== footer --}}
+    {{#if editing}}
+    <footer class="bi-book__foot bi-book__foot--edit">
+      <p class="bi-book__edit-status {{#if editing.check.ok}}is-ok{{else}}is-bad{{/if}}" aria-live="polite">{{editing.check.message}}</p>
+      {{#if editing.error}}<p class="bi-book__edit-error" role="alert">{{editing.error}}</p>{{/if}}
+      <span class="bi-book__nav">
+        <button type="button" class="bi-book__button {{#if armedDiscard}}bi-book__button--danger{{/if}}" data-action="cancelEdit">{{#if armedDiscard}}Press again: throw away your changes{{else}}Cancel{{/if}}</button>
+        <button type="button" class="bi-book__button bi-book__button--primary bi-book__edit-save" data-action="saveEdit" {{#unless editing.canSave}}disabled{{/unless}}>{{#if editing.saving}}Saving…{{else}}<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save{{/if}}</button>
+      </span>
+    </footer>
+    {{else}}
     <footer class="bi-book__foot">
       <input type="text" class="bi-book__note-input" placeholder="What just happened? Enter to keep it" aria-label="A note for the session log">
       <span class="bi-book__nav">
@@ -449,6 +470,7 @@
         <button type="button" class="bi-book__mini" data-action="storySoFar" title="What the players can read">The Story So Far</button>
       </span>
     </footer>
+    {{/if}}
     {{/if}}
   </article>
   {{/if}}

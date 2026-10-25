@@ -44,3 +44,14 @@ test("the fight card's lines carry each creature's stat line and whether it can 
   assert.equal(lines[1].canSetUp, false);
   assert.equal(lines[1].statline, null);
 });
+
+test("a creature the table calls something else is set up under those names (First Contact's tracks)", () => {
+  const uuid = "Compendium.sf2e.alien-core-bestiary.Actor.w5PKiJr1qb36mH2d";
+  const each = fightRoster({ creatures: [{ name: "Ferrofluid Ooze", level: 2, count: 3, compendium: uuid, called: ["Track one", "Track two", "Track three"] }] });
+  assert.deepEqual(each.roster.map((r) => r.name), ["Track one", "Track two", "Track three"]);
+  assert.ok(each.roster.every((r) => r.baseName === "Ferrofluid Ooze" && r.uuid === uuid), "the compendium entry is still the ooze");
+  const numbered = fightRoster({ creatures: [{ name: "Ferrofluid Ooze", level: 2, count: 2, compendium: uuid, called: "Track" }] });
+  assert.deepEqual(numbered.roster.map((r) => r.name), ["Track 1", "Track 2"]);
+  const short = fightRoster({ creatures: [{ name: "Ferrofluid Ooze", level: 2, count: 3, compendium: uuid, called: ["Track one"] }] });
+  assert.deepEqual(short.roster.map((r) => r.name), ["Track one", "Ferrofluid Ooze 2", "Ferrofluid Ooze 3"], "a short list falls back to the numbered name");
+});

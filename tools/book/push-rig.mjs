@@ -13,4 +13,6 @@ const src = path.join(REPO, "module", "blank-inheritance");
 for (const part of ["scripts", "templates", "styles", "lang", "module.json"]) cpSync(path.join(src, part), path.join(MODULE_DIR, part), { recursive: true });
 const book = path.join(REPO, "data", "book");
 if (existsSync(book)) cpSync(book, path.join(MODULE_DIR, "data", "campaign", "book"), { recursive: true });
-console.log(`pushed the module's code and data/book to ${path.relative(REPO, MODULE_DIR)}`);
+const encounters = path.join(REPO, "data", "encounters");
+if (existsSync(encounters)) cpSync(encounters, path.join(MODULE_DIR, "data", "campaign", "encounters"), { recursive: true });
+console.log(`pushed the module's code, data/book and data/encounters to ${path.relative(REPO, MODULE_DIR)}`);

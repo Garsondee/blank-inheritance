@@ -931,3 +931,42 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-book .bi-outcome__mark--happened { background: var(--book-green-bg); border-left: 4px solid var(--book-green); }
 
 #bi-book .bi-book__moving { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; font-weight: 700; color: #174d2c; }
+
+/* ---------------------------------------------------------------- editing the page (design/gm-book.md §11) */
+
+#bi-book .bi-book__edited {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--book-amber-bg);
+  border: 1px solid #ecc982;
+  font: 600 14px/1.4 var(--book-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--book-amber);
+}
+#bi-book .bi-book__edited.is-clash { background: var(--book-red-bg); border-color: var(--book-red); color: var(--book-red); }
+#bi-book .bi-book__body--edit { display: flex; flex-direction: column; }
+#bi-book .bi-book__edit { flex: 1 1 auto; min-height: 0; }
+#bi-book .bi-book__edit-lead { font-size: 16px; color: var(--book-ink-2); max-width: 72ch; }
+#bi-book .bi-book__edit-text {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 60vh;
+  resize: vertical;
+  padding: 16px 18px;
+  border: 1px solid var(--book-rule-2);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--book-ink);
+  font: 16px/1.6 var(--book-mono);
+  tab-size: 2;
+  white-space: pre-wrap;
+}
+#bi-book .bi-book__edit-text:focus-visible { outline: 3px solid var(--book-amber); outline-offset: 2px; }
+#bi-book .bi-book__foot--edit { align-items: center; }
+#bi-book .bi-book__edit-status { flex: 1 1 260px; min-width: 0; font-size: 16px; }
+#bi-book .bi-book__edit-status.is-ok { color: var(--book-green); }
+#bi-book .bi-book__edit-status.is-bad { color: var(--book-red); font-weight: 600; }
+#bi-book .bi-book__edit-error { flex-basis: 100%; color: var(--book-red); font-weight: 600; }
+#bi-book .bi-book__edit-save:disabled { opacity: 0.45; cursor: default; }
+#bi-book .bi-book__button--danger { background: var(--book-red); border-color: var(--book-red); color: #fff; white-space: normal; }

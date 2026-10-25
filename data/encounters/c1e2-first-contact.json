@@ -9,16 +9,21 @@
   "description": "The campaign's first Frame-scale fight: three building-sized things that rose out of the sea off the island's north-east point, each heading for its own target (the range, the mainland ferry, the Old Landing's waterfront). An ordinary SF2E combat on the city map. Mechanically easy, narratively hard: the danger is to the people in their way.",
   "partyLevel": 2,
   "partySize": 6,
-  "intendedThreatLevel": "low",
+  "intendedThreatLevel": "moderate",
   "creatures": [
     {
       "creatureRef": null,
-      "name": "Track one, track two, track three",
-      "level": 1,
+      "name": "Ferrofluid Ooze",
+      "called": [
+        "Track one",
+        "Track two",
+        "Track three"
+      ],
+      "level": 2,
       "count": 3,
-      "compendium": null,
-      "statline": "Not built yet: their numbers wait for the Frame-scale machine sheets. Keep the three a low threat for six level-2 pilots in their machines.",
-      "build": "Each one has a target and a clock: track one reaches the range in 3 rounds, track two the ferry in 4, track three the waterfront in 5. It moves straight for its target and ignores everything in its way until something hits it; then it turns on whatever hit it, and the clock stops while it fights. Strange and flowing: no face, a changing number of arms, and it moves like oil poured upwards. At 0 HP it doesn't die: it comes apart into a dark slick and drains into the sea below the point."
+      "compendium": "Compendium.sf2e.alien-core-bestiary.Actor.w5PKiJr1qb36mH2d",
+      "statline": "AC 13 · HP 60 · Fort +11, Ref +2, Will +4 · Perception +8, magnetic sense · Speed 20, climb 20 (metal only) · Pseudopod +10, 1d8+4 bludgeoning · resists physical 3, electricity 3; immune to critical hits, precision and visual effects",
+      "build": "Ships with the system, in Alien Core's bestiary (numbers read from the shipped pack), reskinned. At the table they are the three things out of the sea, called Track one, two and three the way Wren calls them; nobody names them, and nothing on the stat line should be read out. Chosen because it is black liquid that rises into shifting spikes, which is the read-aloud's \"oil poured upwards\" that keeps changing its mind about how many arms it has, and because its numbers are kind where the scene needs kindness: AC 13 and Reflex +2 mean every machine's simple ability lands, and 60 HP means plenty of hits that turn a track before it comes apart.\n\nIts own abilities, as the scene uses them. Magnetic Field (30 feet): tech items inside take a -1 circumstance penalty, so the machines' instruments flicker as one closes in. Attach and Magnetic Leap: it clings to a creature carrying tech and moves with it, so it can climb onto a machine. Fire damage switches the field off and makes it let go until the end of its next turn. Mindless, so no morale: it stops only when it comes apart.\n\nThe scene's own rules sit on top: each track walks straight for its target and ignores everything until something hits it, then turns on whatever hit it; at 0 HP it comes apart into a dark slick and drains into the sea."
     }
   ],
   "environment": "The campaign's city map: the firing range and the bullet catcher on the island's north-east edge, the water off the point where the mainland ferry is coming round with about sixty people aboard, and the channel to the Old Landing's waterfront. Machines on the island fight on land; reaching the ferry or the channel means wading the shallows, the causeway, or flying.",
@@ -37,5 +42,5 @@
     "episode-c1e2--first-contact",
     "c1e2-unidentified-contact"
   ],
-  "notes": "Generous and mechanically easy, narratively hard if the players don't act effectively to help the people being attacked, so that they feel like heroes against an unknown alien foe. It runs on the city map, not on a stage. The creatures' statistics are the one part not built, because the Frame-scale machine sheets they are balanced against are not built either."
+  "notes": "Threat. Three level-2 creatures against six level-2 pilots is a 120 XP budget, Moderate for six (Low is 100, Moderate 120, Severe 180) on the pilots' own sheets. The machines are meant to make it easier still (PC-grade sheets that amplify the pilot, which are not built yet), so until they exist it is a Moderate fight, softened by the turning rule (no track hits anyone who is not fighting it) and by Help in steps. The XP only measures how dangerous the fight is; nobody is awarded it.\n\nGenerous and mechanically easy, narratively hard if the players don't act effectively to help the people being attacked, so that they feel like heroes against an unknown alien foe. It runs on the city map, not on a stage."
 }

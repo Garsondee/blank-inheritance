@@ -17,10 +17,46 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCast, parseEpisode, parseScene, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
+import { hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
+import { SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const BOOK_DIR = path.join(REPO, "canon", "book");
 export const OUT_DIR = path.join(REPO, "data", "book");
+
+/** A page's text with its front-matter status set to live, and nothing else changed: what a seal does to the page. */
+export function withLiveStatus(text) {
+  const end = text.indexOf("\n---", 4);
+  if (!text.startsWith("---") || end < 0) throw new Error("the page has no front matter");
+  const front = text.slice(0, end);
+  const next = /^status: .*$/m.test(front) ? front.replace(/^status: .*$/m, "status: live") : `${front}\nstatus: live`;
+  return next + text.slice(end);
+}
+
+/** Where the Sign-Off keeps one Book page's review record (tools/scene-signoff/seal.mjs is its only writer). */
+export const bookReviewPath = (sceneId, dir = BOOK_DIR) => path.join(dir, "reviews", `${sceneId}.json`);
+
+/**
+ * A page may say `status: live` only when the Sign-Off sealed it: its review record says live, with every pass
+ * CLEAR (design/scene-signoff.md). Anything else, a hand edit included, is an error naming the page.
+ */
+export function unsealedLivePages(books, { dir = BOOK_DIR, passes = SIGNOFF_PASSES } = {}) {
+  const out = [];
+  for (const book of books) {
+    for (const scene of book.scenes) {
+      if (scene.status !== "live") continue;
+      const file = bookReviewPath(scene.id, dir);
+      let record = null;
+      try {
+        record = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+      } catch {}
+      const a = record?.authoring;
+      const clear = a?.status === "live" && passes.every((p) => a.review?.passes?.[p]?.verdict === "CLEAR");
+      if (!clear) out.push({ level: "error", file: book.files.scenes[scene.id], line: 0, message: "says status: live, but the Sign-Off has not sealed it (only tools/scene-signoff/seal.mjs may mark a page live)" });
+    }
+  }
+  return out;
+}
 
 async function ids(dir, { field = "id" } = {}) {
   if (!existsSync(dir)) return new Set();
@@ -81,14 +117,16 @@ export async function readBook(dir = BOOK_DIR) {
     const episode = tryParse(() => parseEpisode(readFileSyncSafe(epFile), { file: rel(epFile) }));
     if (!episode) continue;
     const scenes = [];
-    const files = { episode: rel(epFile), scenes: {} };
+    const files = { episode: rel(epFile), scenes: {}, sources: {} };
     const names = (await readdir(epDir)).filter((n) => /^\d{2}-.+\.md$/.test(n)).sort();
     for (const name of names) {
       const file = path.join(epDir, name);
-      const scene = tryParse(() => parseScene(readFileSyncSafe(file), { file: rel(file), order: Number(name.slice(0, 2)) }));
+      const text = readFileSyncSafe(file);
+      const scene = tryParse(() => parseScene(text, { file: rel(file), order: Number(name.slice(0, 2)) }));
       if (scene) {
         scenes.push(scene);
         files.scenes[scene.id] = rel(file);
+        files.sources[scene.id] = normalizeSource(text);
       }
     }
     books.push({ episode, scenes, cast: castList, files });
@@ -100,7 +138,11 @@ function readFileSyncSafe(file) {
   return readFileSync(file, "utf8");
 }
 
-/** The compiled form the module loads: the episode, its scenes, and the people they name. */
+/**
+ * The compiled form the module loads: the episode, its scenes, and the people they name. Each scene also carries its
+ * page (`file`, `source`, `sourceHash`), so the Book can open the page for editing and tell whether a saved edit
+ * of Ingram's is already deployed (core/book/edits.mjs).
+ */
 export function compile(book) {
   const named = new Set();
   for (const s of book.scenes) {
@@ -115,7 +157,10 @@ export function compile(book) {
     $comment: "Built by tools/book/build.mjs from canon/book; never edit by hand.",
     version: 1,
     episode: book.episode,
-    scenes: book.scenes,
+    scenes: book.scenes.map((s) => {
+      const source = book.files?.sources?.[s.id];
+      return source === undefined ? s : { ...s, file: book.files.scenes[s.id], source, sourceHash: hashSource(source) };
+    }),
     cast: book.cast.filter((p) => named.has(p.id))
   };
 }
@@ -134,6 +179,7 @@ const DRAFT_SOFT = /is set but never read|is never set by any/;
 export async function buildBook({ write = true, draft = false } = {}) {
   const { books, errors } = await readBook();
   const findings = [...errors, ...validateBook(books, await knownIds())].map((f) => (draft && DRAFT_SOFT.test(f.message) ? { ...f, level: "warn" } : f));
+  findings.push(...unsealedLivePages(books));
   for (const r of readBeforeSet(books)) findings.push({ level: "error", file: books.flatMap((b) => Object.entries(b.files.scenes)).find(([id]) => id === r.scene)?.[1] ?? r.scene, line: 0, message: `"${r.flag}" is read here before any scene could have set it` });
   const failed = findings.some((f) => f.level === "error");
   if (write && !failed) {

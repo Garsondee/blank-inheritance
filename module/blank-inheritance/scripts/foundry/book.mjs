@@ -14,6 +14,10 @@
  *   and act on the second, in place, and say what cannot be undone.
  * - No invisible stored state (G8, G9, PAT-5). The one preference kept per browser, the Book's width, is shown on its
  *   header with the current choice lit.
+ *
+ * And one rule from Ingram (design/scene-edits.md): she rewrites scenes on the live server, and nothing old may
+ * overwrite what she wrote. The Edit key opens the page itself; a save is a record in storage/ (foundry/book-edits.mjs)
+ * that the Book shows at once and after every deploy, until tools/book/edits.mjs has merged it home.
  */
 
 import { bookView, indexBook, TABS } from "../core/book/view.mjs";
@@ -45,6 +49,8 @@ import { primeStagePortraits, stagePortraitFor, summonDescriptorFor } from "./st
 import { applySoundscape } from "./audio-director.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { fileToStory, openStorySoFar } from "./story-so-far.mjs";
+import { bookEditsState, checkPage, loadBookEdits, overlayEpisode, resetBookEditsCache, saveBookEdit } from "./book-edits.mjs";
+import { savedLabel } from "../core/book/edits.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -139,15 +145,26 @@ async function loadIndex() {
   return index;
 }
 
+const overlaid = new Map();
+
+/** An episode as the Book shows it: the compiled pages with Ingram's unmerged edits laid over them. */
 async function loadEpisode(id) {
   if (!id) return null;
   if (!episodes.has(id)) episodes.set(id, await fetchModuleJson(`data/campaign/book/${id}.json`).catch(() => null));
-  return episodes.get(id);
+  await loadBookEdits().catch((err) => console.warn("Blank Inheritance | The Book could not read the saved edits:", err));
+  const version = bookEditsState().version;
+  const cached = overlaid.get(id);
+  if (cached?.version === version && cached.raw === episodes.get(id)) return cached.book;
+  const book = overlayEpisode(episodes.get(id));
+  overlaid.set(id, { version, raw: episodes.get(id), book });
+  return book;
 }
 
 export function resetBookCache() {
   index = null;
   episodes.clear();
+  overlaid.clear();
+  resetBookEditsCache();
 }
 
 /** Every Book scene across every episode, by id: to know which episode a scene id (or a backdrop) belongs to. */
@@ -319,7 +336,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleFlag: GMBook.#onToggleFlag,
       note: GMBook.#onNote,
       storySoFar: GMBook.#onStorySoFar,
-      episode: GMBook.#onEpisode
+      episode: GMBook.#onEpisode,
+      editPage: GMBook.#onEditPage,
+      saveEdit: GMBook.#onSaveEdit,
+      cancelEdit: GMBook.#onCancelEdit
     }
   };
 
@@ -335,6 +355,9 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   #focus = null;
   #shown = null;
   #moving = null;
+  /** The page being edited: { sceneId, text, check, saving, error }, or null. */
+  #editing = null;
+  #checkTimer = null;
 
   get isOpen() {
     return this.#open;
@@ -381,6 +404,9 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     }
     const size = sizeId();
+    const page = view.empty ? null : book.scenes.find((s) => s.id === view.scene.id) ?? null;
+    if (this.#editing && this.#editing.sceneId !== page?.id) this.#editing = null;
+    const edit = page?.edit ?? null;
     return {
       open: this.#open,
       view,
@@ -393,7 +419,11 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       armedClose: this.#armed === "close",
       readOut: this.#readOut ? { ...this.#readOut, page: view.open?.read?.[this.#readOut.page] ?? null, total: view.open?.read?.length ?? 0, n: this.#readOut.page + 1, last: this.#readOut.page >= (view.open?.read?.length ?? 1) - 1 } : null,
       episodes: (idx.episodes ?? []).map((e) => ({ ...e, on: e.id === episodeId })),
-      stamped: view.stamp && !view.closed ? view.stamp : null
+      stamped: view.stamp && !view.closed ? view.stamp : null,
+      canEdit: Boolean(page?.source && page?.file),
+      editInfo: edit ? { ...edit, since: savedLabel(edit.at, Date.now()) } : null,
+      editing: this.#editing ? { ...this.#editing, canSave: this.#editing.check.ok && this.#editing.text !== page?.source && !this.#editing.saving } : null,
+      armedDiscard: this.#armed === "discardEdit"
     };
   }
 
@@ -408,6 +438,22 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     });
     if (this.#readOut) this.element.querySelector(".bi-book__readout")?.focus();
+    const area = this.element.querySelector(".bi-book__edit-text");
+    if (area && this.#editing) {
+      // Typing never re-renders the window (the caret and the scroll stay where they are): the check under the box and
+      // the Save key are updated in place, a moment after the typing stops.
+      area.addEventListener("input", () => {
+        if (!this.#editing) return;
+        this.#editing.text = area.value;
+        clearTimeout(this.#checkTimer);
+        this.#checkTimer = setTimeout(() => this.#updateEditStatus(), 250);
+      });
+      if (!this.#editing.focused) {
+        this.#editing.focused = true;
+        area.focus();
+        area.setSelectionRange(0, 0);
+      }
+    }
     this.element.querySelector(".bi-book__readout")?.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
         event.preventDefault();
@@ -420,6 +466,27 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /* ---------------------------------------------------------------- helpers */
+
+  async #updateEditStatus() {
+    const { scene } = await this.#current();
+    if (!this.#editing || !scene) return;
+    this.#editing.check = checkPage(this.#editing.text, scene);
+    const status = this.element?.querySelector(".bi-book__edit-status");
+    if (status) {
+      status.textContent = this.#editing.check.message;
+      status.classList.toggle("is-ok", this.#editing.check.ok);
+      status.classList.toggle("is-bad", !this.#editing.check.ok);
+    }
+    const save = this.element?.querySelector(".bi-book__edit-save");
+    if (save) save.disabled = !(this.#editing.check.ok && this.#editing.text !== scene.source && !this.#editing.saving);
+  }
+
+  /** While a page is being edited, nothing else may take the Book somewhere else and lose the text. */
+  #blockedByEdit() {
+    if (!this.#editing) return false;
+    ui.notifications.info("Save or cancel the page you are editing first.");
+    return true;
+  }
 
   async #current() {
     const state = bookState();
@@ -455,6 +522,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
 
   // Not "tab": ApplicationV2 keeps that action name for its own tab groups.
   static #onPart(event, target) {
+    if (this.#blockedByEdit()) return;
     if (TABS.includes(target.dataset.part)) this.#tab = target.dataset.part;
     this.render();
   }
@@ -468,6 +536,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onOpenScene(event, target) {
+    if (this.#blockedByEdit()) return;
     const id = target.dataset.sceneId;
     if (!id) return;
     this.#tab = "open";
@@ -479,6 +548,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onEpisode(event, target) {
+    if (this.#blockedByEdit()) return;
     const id = target.dataset.episodeId;
     if (!id) return;
     const book = await loadEpisode(id);
@@ -487,6 +557,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onDrawer(event, target) {
+    if (this.#blockedByEdit()) return;
     const which = target.dataset.drawer;
     this.#drawer = this.#drawer === which ? null : which;
     this.render();
@@ -737,6 +808,51 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await recordLogEntry({ text, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: scene ? `book:${scene.id}` : "book" });
     input.value = "";
     ui.notifications.info("Noted.");
+  }
+
+  /* ---------------------------------------------------------------- editing the page */
+
+  static async #onEditPage() {
+    if (this.#editing) return GMBook.#onCancelEdit.call(this);
+    const { scene } = await this.#current();
+    if (!scene?.source) return ui.notifications.warn("This page cannot be edited here: it was built without its text.");
+    this.#drawer = null;
+    this.#readOut = null;
+    this.#editing = { sceneId: scene.id, text: scene.source, check: checkPage(scene.source, scene), saving: false, error: null, focused: false };
+    this.render();
+  }
+
+  static async #onSaveEdit() {
+    const { book, scene } = await this.#current();
+    if (!this.#editing || !scene || this.#editing.saving) return;
+    const text = this.element?.querySelector(".bi-book__edit-text")?.value ?? this.#editing.text;
+    this.#editing.text = text;
+    this.#editing.check = checkPage(text, scene);
+    if (!this.#editing.check.ok || text === scene.source) return this.render();
+    this.#editing.saving = true;
+    this.#editing.error = null;
+    this.render();
+    try {
+      await saveBookEdit({ scene, episode: book.episode.id, text });
+      this.#editing = null;
+      overlaid.clear();
+      ui.notifications.info(`Saved: ${scene.title}. Your version is what the Book shows now.`);
+      await recordLogEntry({ text: `Edited the page: ${scene.title}.`, nowIso: new Date().toISOString(), subject: `book:${scene.id}` }).catch(() => {});
+    } catch (err) {
+      console.error("Blank Inheritance | The Book could not save the edit:", err);
+      this.#editing.saving = false;
+      this.#editing.error = `Not saved: ${err?.message ?? err}. Your text is still here; try Save again.`;
+    }
+    this.render();
+  }
+
+  static async #onCancelEdit() {
+    if (!this.#editing) return;
+    const { scene } = await this.#current();
+    const text = this.element?.querySelector(".bi-book__edit-text")?.value ?? this.#editing.text;
+    if (text !== scene?.source && !this.#arm("discardEdit")) return;
+    this.#editing = null;
+    this.render();
   }
 
   static #onStorySoFar() {

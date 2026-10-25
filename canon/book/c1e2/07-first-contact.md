@@ -123,7 +123,7 @@ opens: "Away from the rail! Everybody, other side!"
 ## Secrets
 - The three are the Watcher's children: eyes first, and now defenders of something. Nobody names them, now or later today, and nothing in this scene explains them.
 - The duty lance under Lieutenant Mizuno is twelve minutes out. Unless the fight goes badly (Help in steps), it arrives when the work is done.
-- Their creature statistics are not built yet (the Frame-scale machine sheets they are balanced against are not built either). Run them kind: generous on the dice, deadly only to bystanders.
+- Mechanically, the three are sf2e's own Ferrofluid Ooze (Alien Core), reskinned: Set up the fight brings them in as Track one, two and three, with the stat line on the encounter. AC 13 and Reflex +2 make every machine's simple ability land; their magnetic field puts -1 on tech items within 30 feet, so the machines' instruments flicker as one closes in, and fire makes one let go. Run them kind: generous on the dice, deadly only to bystanders.
 
 ## If they
 - all withdraw: Track one comes for the range anyway, so they fight it there. The ferry and the waterfront take the other two until Help in steps arrives: mark what was hit.

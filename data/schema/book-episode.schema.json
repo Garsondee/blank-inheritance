@@ -72,7 +72,10 @@
           "secrets": { "type": "array", "items": { "type": "string" } },
           "ifThey": { "type": "array" },
           "landings": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "title", "told"] } },
-          "threads": { "type": "array" }
+          "threads": { "type": "array" },
+          "file": { "type": "string", "pattern": "^canon/book/c[0-9]+e[0-9]+/[0-9]{2}-[a-z0-9-]+[.]md$", "description": "The page this scene was built from." },
+          "source": { "type": "string", "description": "The page's Markdown, line endings made LF: what the Book's Edit key opens." },
+          "sourceHash": { "type": "string", "pattern": "^[0-9a-f]{16}$", "description": "core/book/edits.mjs#hashSource of source: how the Book tells whether one of Ingram's saved edits is already deployed." }
         }
       }
     },
