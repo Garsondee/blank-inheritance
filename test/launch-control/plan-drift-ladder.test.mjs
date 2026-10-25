@@ -159,6 +159,7 @@ test("failing checks, no place and a broken seam each name themselves", () => {
   const l = evaluateLadder(base({ signoff: { requiredFail: 2, sited: false }, seam: { state: "fail", why: "silent hard cut" } }));
   assert.equal(l.rungs.checks.state, "fail");
   assert.match(l.rungs.checks.why, /2 required checks failing/);
+  assert.equal(l.rungs.checks.items, undefined); // no detail was given, so none is invented
   assert.equal(l.rungs.placed.state, "fail");
   assert.equal(l.rungs.seams.state, "fail");
   assert.deepEqual(l.missing.slice(0, 3), ["checks", "placed", "seams"]);

@@ -382,26 +382,43 @@
       "blurb": "Hangar Two. Twelve machines under one glazed roof, none of them what the posters promised: converted diggers, a crane rig, decommissioned army trucks, and a slate board by the door where a name gets chalked against each one."
     },
     {
+      "id": "e2-the-walk-out",
+      "name": "The Walk Out",
+      "group": "episode-two",
+      "kind": "beat",
+      "briefRef": "episode-c1e2--the-walk-out",
+      "order": 11,
+      "art": "episode-c1e2--the-exercise",
+      "locationRef": "the-proving-ground",
+      "approximate": true,
+      "locationNote": "Stand-in: the Proving Ground, until this scene's own place is drawn. Art is the old Exercise painting of the range, reused until The Walk Out has its own. Open request: req-12.",
+      "blurb": "The firing range, from Hangar Two's doors to the bullet catcher at the island's north-east edge, with the crews out to watch."
+    },
+    {
       "id": "e2-the-exercise",
       "name": "The Exercise",
       "art": "episode-c1e2--the-exercise",
       "group": "episode-two",
       "kind": "beat",
-      "order": 11,
+      "order": 12,
       "briefRef": "episode-c1e2--the-exercise",
       "locationRef": "the-proving-ground",
-      "blurb": "The Proving Ground. A manoeuvre course laid out in cones and oil drums on cinder ground east of the Gatehouse, with a control post that calls the line hot or safe and means it."
+      "blurb": "The bullet catcher at the end of the range, facing the open sea: target floats on their moorings, the ferry rounding the point, the city across the channel.",
+      "approximate": true,
+      "locationNote": "Stand-in: the Proving Ground, until this scene's own place is drawn. The scene is at the bullet catcher, on the island's edge. Open request: req-13."
     },
     {
       "id": "e2-unidentified-contact",
       "name": "Unidentified Contact",
-      "art": "episode-c1e2--unidentified-contact",
+      "art": "episode-c1e2--the-exercise",
       "group": "episode-two",
       "kind": "beat",
-      "order": 12,
+      "order": 13,
       "briefRef": "episode-c1e2--unidentified-contact",
-      "locationRef": "the-plot-room",
-      "blurb": "The Plot Room. A bank of consoles the width of the wall, headphones and hand-marked charts, and — this morning — one chair pushed back from the desk a little too fast."
+      "locationRef": "the-proving-ground",
+      "blurb": "The island's north-east edge, the moment the water stands up.",
+      "approximate": true,
+      "locationNote": "Stand-in: the Proving Ground, until this scene's own place is drawn. The three rise out of the sea off the point. Art is the range painting until this scene has its own. Open request: req-13."
     },
     {
       "id": "e2-first-contact",
@@ -409,11 +426,49 @@
       "art": "episode-c1e2--first-contact",
       "group": "episode-two",
       "kind": "beat",
-      "order": 13,
+      "order": 14,
       "briefRef": "episode-c1e2--first-contact",
-      "locationRef": "old-landing",
-      "approximate": false,
-      "locationNote": "'The harbour road below the old town' -- The Old Landing is the mainland's original waterfront, 'still the point every road eventually reaches', with ferry stages and chandlers. Corrected from north-quay 2026-09-22: that is the north-east shore, not below the old town. The fight is on civilian mainland ground, which is the point -- the Directorate does not define this shore, and the call-out crosses the causeway off the fortress island to reach it."
+      "locationRef": "the-proving-ground",
+      "approximate": true,
+      "locationNote": "Stand-in: the fight runs on the campaign's city map across three places (the range, the water off the point, the channel to the Old Landing). Open request: req-13.",
+      "blurb": "Three things heading for the range, the ferry and the waterfront."
+    },
+    {
+      "id": "e2-after-the-fight",
+      "name": "After the Fight",
+      "group": "episode-two",
+      "kind": "beat",
+      "briefRef": "episode-c1e2--after-the-fight",
+      "order": 15,
+      "art": "episode-c1e2--the-exercise",
+      "locationRef": "the-proving-ground",
+      "approximate": true,
+      "locationNote": "Stand-in: the Proving Ground, until this scene's own place is drawn. The scene is on the shore below the bullet catcher. Art is the range painting until this scene has its own. Open request: req-13.",
+      "blurb": "The shore below the bullet catcher, the ferry cheering from off the point."
+    },
+    {
+      "id": "e2-the-dressing-down",
+      "name": "The Dressing Down",
+      "group": "episode-two",
+      "kind": "beat",
+      "briefRef": "episode-c1e2--the-dressing-down",
+      "order": 16,
+      "art": "episode-c1e2--familiarisation",
+      "locationRef": "main-mech-hangar",
+      "approximate": true,
+      "locationNote": "Stand-in: Hangar Two. The scene is on the apron outside its doors. Art is the Familiarisation painting of the hangar until this scene has its own. Open request: req-14.",
+      "blurb": "The apron outside Hangar Two, the machines in a row, the crews gone quiet."
+    },
+    {
+      "id": "e2-the-plot-room",
+      "name": "The Plot Room",
+      "group": "episode-two",
+      "kind": "beat",
+      "briefRef": "episode-c1e2--the-plot-room",
+      "order": 17,
+      "art": "episode-c1e2--unidentified-contact",
+      "locationRef": "the-plot-room",
+      "blurb": "The Plot Room: a map table the size of the room, rakes, headsets, and a gallery above."
     },
     {
       "id": "e2-the-hammer",
@@ -421,7 +476,7 @@
       "art": "episode-c1e2--the-hammer",
       "group": "episode-two",
       "kind": "beat",
-      "order": 14,
+      "order": 18,
       "briefRef": "episode-c1e2--the-hammer",
       "locationRef": "the-administrative-block",
       "locationNote": "The top floor -- 'Carpet, which none of them has stood on since they arrived.' Same building as As Discussed, two floors above the noise."
@@ -432,7 +487,7 @@
       "art": "episode-c1e2--the-names-are-still-up",
       "group": "episode-two",
       "kind": "beat",
-      "order": 15,
+      "order": 19,
       "briefRef": "episode-c1e2--the-names-are-still-up",
       "locationRef": "main-mech-hangar",
       "blurb": "Hangar Two, after dark. The gantry crane silent overhead, the machines parked in rows, and the same slate board from this morning — the names on it not rubbed off yet."

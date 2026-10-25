@@ -154,3 +154,28 @@ Ingram, grading the first episode confidence run: temptations "need to be fun or
 - **R3, R28.** No history or tool names; each twist is one or two sentences, 35 words or fewer.
 - **Conditional twists.** Some only apply if something is already true at the table (a player with a different number of arms, a player from the city, a section that filed its requisition loudly). The GM skips them otherwise.
 - **For Ingram.** These are a first attempt at what she described. Cut or rewrite any; the old lines are in this file's history (git) if one was better.
+
+## Re-read 2 · 2026-10-18 · against `canon/reread.md` version 5 · by Claude · state: awaiting Ingram's read
+
+Ingram's rulings (D093): the screen is Shucks's magic reading their DNA for traces of mitflit DNA, so a lie about their parents changes nothing; a candidate may leave without the needle; she may ask whether anyone writes lies on their forms.
+
+**What changed.**
+- **The lies on the form** (new beat, each player): does their character write anything untrue? Written down for later; it changes nothing in the result.
+- **Refusing the needle** (new beat): Shucks lets them go untested ("Your choice. The door's open if you change your mind."). Their card still says Section Nine; what it means is an open question for later.
+- **Bringing Shucks something real** (new beat): an old injury, food they need, a body they hide earns one concrete thing (a remedy, a note to the canteen, his word) and raises his attitude a step. His attitude starts Friendly.
+- **The faint** (a temptation, now a beat and two checks): as the last of the six comes out, a candidate faints and Shucks steps out, leaving his door open. Hold the feet (Medicine, Athletics or Diplomacy, DC 13: "Good hands", his attitude up) or look at the desk (Stealth, Thievery or Perception, DC 15: the sheet of six irregular results and his note to the Deputy Director, "T. Six of six. Keep them together. Talk to me before anyone talks to them. S.").
+- **New private beats are played in front of the table,** as every private conversation in this campaign is; only the flag is solo.
+
+**R32, what they can do.** Speak in the queue; take a spare form; write a lie or not; study the form; overhear the staff; talk with Shucks; bring him something real; refuse the needle; ask about his badge, his hand, the screen; hold the feet or read the desk; compare cards. Twelve levers, with three real choices among them (the lie, the needle, the faint).
+**R33, disrupting it.** Refusing the needle is allowed and remembered. Snooping is a check whose failure he meets with humour and a mark on their file. Lying on the form is a choice, not a disruption.
+**R34, changing direction.** Reading the note tells a player before anyone else that the six are being kept together on purpose, which they can carry to Assembly and to The Hammer. Refusing the needle opens a question the story answers later.
+**R35, fun.** The faint: who holds the feet and who goes for the desk.
+**R36, payoffs.** The note pays off at The Hammer (Mordant's private word) and at Assembly (a question nobody else can ask); the overheard pilot at Assembly and in Chapter 2; the hand and the badge in later scenes; Shucks's attitude when they need him signed in at the detention block in Chapter 2.
+**R37, rewarding an aim.** Bringing him something real earns a remedy or a note and his help later; holding the feet earns "Good hands".
+
+**R28.** Inside every budget after trimming: the faint's beat line is 22 words, and the scene's GM text is under 900.
+
+## R38 and R39 · 2026-10-18 · re-read version 6
+
+**R38.** Refusing the needle: their card still says Section Nine, and what it means is an open question for later. Reading the note early: Assembly answers a question about it, and The Hammer's private word fits it. A lie on the form changes nothing. Not comparing cards: a candidate asks loudly whether anyone else got irregular.
+**R39.** Not a fight.

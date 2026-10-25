@@ -93,17 +93,57 @@ export function createTimelineServer({ root = ROOT, codeRoot = ROOT, token = cry
     return undefined;
   };
 
+  // Pointing (design/narrative-agent.md §4): Claude puts an item in front of her on every open page, and the page says
+  // what she has open, so "this one" in the chat can be looked up. Neither touches canon; both live only in memory.
+  const focus = { pointed: null, viewing: null };
+  const smallJson = (req, res, then) => {
+    if (!/^application\/json\b/.test(req.headers["content-type"] || "")) return json(res, 415, { ok: false, error: "JSON only" });
+    const chunks = [];
+    let size = 0;
+    req.on("data", (c) => { size += c.length; if (size > 4096) { json(res, 413, { ok: false, error: "too large" }); req.destroy(); return; } chunks.push(c); });
+    req.on("end", () => {
+      if (res.writableEnded) return;
+      let body;
+      try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return json(res, 400, { ok: false, error: "not JSON" }); }
+      const id = typeof body?.id === "string" ? body.id.trim() : "";
+      if (!id || id.length > 200 || /[\u0000-\u001f]/.test(id)) return json(res, 400, { ok: false, error: "an id is needed" });
+      const note = typeof body.note === "string" ? body.note.trim().slice(0, 300) : "";
+      then(id, note);
+    });
+    return undefined;
+  };
+  const point = (req, res, origins) => {
+    // From Claude's command line (no Origin) or the page itself; never from another site.
+    if (req.headers.origin && !origins.has(req.headers.origin)) return json(res, 403, { ok: false, error: "pointing comes from this PC" });
+    return smallJson(req, res, (id, note) => {
+      focus.pointed = { id, note, at: new Date().toISOString() };
+      for (const c of clients) c.write(`event: point\ndata: ${JSON.stringify(focus.pointed)}\n\n`);
+      json(res, 200, { ok: true, pages: clients.size });
+    });
+  };
+  const viewing = (req, res, origins) => {
+    if (!origins.has(req.headers.origin || "")) return json(res, 403, { ok: false, error: "only the page says what it shows" });
+    return smallJson(req, res, (id) => {
+      focus.viewing = id === "none" ? null : { id, at: new Date().toISOString() };
+      json(res, 200, { ok: true });
+    });
+  };
+
   const server = http.createServer((req, res) => {
     const port = server.address()?.port;
     const allowed = new Set([`localhost:${port}`, `127.0.0.1:${port}`]);
     if (!allowed.has(req.headers.host || "")) return send(res, 403, TYPES[".html"], "This server answers only on localhost.");
     const url = new URL(req.url, `http://${req.headers.host}`);
     const p = url.pathname;
-    if (req.method === "POST" && p === "/api/ops") return save(req, res, new Set([...allowed].map((h) => `http://${h}`)));
+    const origins = new Set([...allowed].map((h) => `http://${h}`));
+    if (req.method === "POST" && p === "/api/ops") return save(req, res, origins);
+    if (req.method === "POST" && p === "/api/point") return point(req, res, origins);
+    if (req.method === "POST" && p === "/api/viewing") return viewing(req, res, origins);
     if (req.method !== "GET") return send(res, 405, TYPES[".html"], "Not here.");
     try {
       if (p === "/" || p === "/index.html") return send(res, 200, TYPES[".html"], pageDocument(codeRoot, { token }));
       if (p === "/api/snapshot") return send(res, 200, TYPES[".json"], JSON.stringify(liveSnapshot(root, { sandbox })));
+      if (p === "/api/focus") return json(res, 200, { ...focus, pages: clients.size, sandbox });
       if (p === "/api/events") {
         res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
         res.write(`event: hello\ndata: ${JSON.stringify({ hash: lastHash || canonHash(root), notes: lastNotes ?? notesStamp(root) })}\n\n`);

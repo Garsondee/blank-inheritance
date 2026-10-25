@@ -373,7 +373,7 @@
       "kind": "check",
       "mandatory": false,
       "delivery": "table",
-      "text": "If someone refused the docket, the Deputy Director hears them in his office while the others are in the city. Cut between the two.",
+      "text": "If someone refused the docket or walked out of Assembly, the Deputy Director hears them while the others are in the city. Cut between.",
       "when": {
         "condition": "someone refused the docket"
       },

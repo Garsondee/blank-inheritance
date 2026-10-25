@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/challenge.schema.json",
+  "id": "c1e2-the-hammer",
+  "type": "challenge",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "The Hammer",
+  "description": "Telling Inspector Sumida what they saw in the waiting room, and making their case to the Deputy Director at the hearing.",
+  "levelContext": 2,
+  "checks": [
+    {
+      "id": "win-sumida",
+      "name": "Tell Sumida what they saw",
+      "skillOptions": [
+        "diplomacy",
+        "society",
+        "perception"
+      ],
+      "dc": {
+        "value": 16,
+        "basis": "level 2, no adjustment",
+        "adjustment": "none"
+      },
+      "outcomes": {
+        "criticalSuccess": "As success, and he tells them the police found people at the Old Landing who say they saw the thing turn back.",
+        "success": "He writes it down, believes them, and gives them his card: he starts Friendly to that player.",
+        "failure": "He writes it down, and doesn't look up.",
+        "criticalFailure": "He decides they're covering for the Directorate, and says so."
+      },
+      "bySkill": {
+        "diplomacy": "An honest account.",
+        "society": "They give it to him the way a police report wants it.",
+        "perception": "They give him details nobody else noticed."
+      },
+      "repeatable": false
+    },
+    {
+      "id": "make-your-case",
+      "name": "Make your case",
+      "skillOptions": [
+        "diplomacy",
+        "society",
+        "deception"
+      ],
+      "dc": {
+        "value": 16,
+        "basis": "level 2, no adjustment. One step easier (14) if the order was absurd or wrong, or if he told them \"Find out, and tell me\" at Assembly; one step harder (18) if they had no real reason.",
+        "adjustment": "none"
+      },
+      "outcomes": {
+        "criticalSuccess": "On report, with his note beside it: \"Heard. A fair objection.\" Anyone who reads their file reads that too, and he remembers their name.",
+        "success": "On report. He thanks them for an honest answer, and tells them plainly that the order stood.",
+        "failure": "On report, and extra duty at five tomorrow morning, scrubbing the drill hall floor. They start the day Fatigued.",
+        "criticalFailure": "As failure, and he says he's disappointed. Their next refused order goes over his head."
+      },
+      "bySkill": {
+        "diplomacy": "He hears a person, not an excuse.",
+        "society": "They argue it regulation by regulation, and he enjoys being argued with properly.",
+        "deception": "He knows. On a failure, the file says they lied as well."
+      },
+      "repeatable": false
+    }
+  ],
+  "resolutionMode": "narrative-only",
+  "participants": [
+    "Any of the six"
+  ],
+  "relatedRefs": [
+    "episode-c1e2-scheduled-exercise",
+    "episode-c1e2--the-hammer",
+    "c1e1-the-hearing"
+  ],
+  "notes": "Sumida works beside them in the city from Chapter 2; where he starts with each player is worth writing down."
+}

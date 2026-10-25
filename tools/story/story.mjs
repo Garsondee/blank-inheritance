@@ -13,6 +13,7 @@
 //   node tools/story/story.mjs brief <chapter|scene>  what is due there
 //   node tools/story/story.mjs when              the whole timeline as text
 //   node tools/story/story.mjs health            what needs attention before the table gets there
+//   node tools/story/story.mjs horizon [--full]  the whole plot near, middle and far, for a conversation about it (narrative-agent.md)
 //   node tools/story/story.mjs edit <id> <field> <value...>      change one detail (or `text`); never the status
 //   node tools/story/story.mjs ink <id> <Dnnn> decide|accept     pencil to ink, by a decision in Ingram's words
 //   node tools/story/story.mjs pencil <id> <Dnnn> ingram|claude  ink to pencil, by a decision
@@ -26,6 +27,8 @@ import { mergedInto } from "./merges.mjs";
 import { applyToFile, setField, setText, ink, pencil } from "./edit.mjs";
 import { notesOf, readNotesState, setNoteState, findTimelineReversions } from "./daybook.mjs";
 import { readPublished } from "../timeline/export.mjs";
+import { horizonReport } from "./horizon.mjs";
+import { snapshot } from "./snapshot.mjs";
 
 const [cmd, arg, ...rest] = process.argv.slice(2);
 const model = loadModel();
@@ -122,6 +125,9 @@ switch (cmd) {
   case "health":
     console.log(healthReport(model, { publishedHash: readPublished()?.canonHash || null }));
     break;
+  case "horizon":
+    console.log(horizonReport(snapshot(model), { full: arg === "--full" || rest.includes("--full"), notes: notesOf(model, readNotesState(model.root)) }));
+    break;
   case "edit":
   case "ink":
   case "pencil": {
@@ -180,6 +186,6 @@ switch (cmd) {
     process.exit(printProblems(checkModel(loadModel()).filter((p) => p.level === "error")) ? 1 : 0);
   }
   default:
-    console.log("Usage: story.mjs show <entity> | where <fact> | check | apply <Dnnn> | build | time | quarters | digest <scene> | context <id> | brief <chapter|scene> | when | health | edit <id> <field> <value> | ink <id> <Dnnn> decide|accept | pencil <id> <Dnnn> ingram|claude | note [Nn --reply \"...\" | --done] | restore");
+    console.log("Usage: story.mjs show <entity> | where <fact> | check | apply <Dnnn> | build | time | quarters | digest <scene> | context <id> | brief <chapter|scene> | when | health | horizon [--full] | edit <id> <field> <value> | ink <id> <Dnnn> decide|accept | pencil <id> <Dnnn> ingram|claude | note [Nn --reply \"...\" | --done] | restore");
     process.exit(cmd ? 1 : 0);
 }

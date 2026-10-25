@@ -32,9 +32,11 @@ test("Scene 0 is the first scene in the plan, and it is in canon", () => {
 test("every scene in both episodes has a rough time of day in the plan", () => {
   const m = loadModel();
   // Episode One is the twelve scenes it was, with the Road In split into the letter, six Ways In and the gate, and the Errand
-  // split into its hub, three optional stops, the tea house and the hearing (D085): 24 rows. Episode Two gained one scene.
+  // split into its hub, three optional stops, the tea house and the hearing (D085): 24 rows. Episode Two gained one scene,
+  // then its first fight was split into focused scenes (D090): The Walk Out, After the Fight (replacing After the Harbour
+  // Road), The Dressing Down and The Plot Room.
   assert.equal(m.plan.filter((r) => r.scene.startsWith("episode-c1e1--")).length, 24);
-  assert.equal(m.plan.filter((r) => r.scene.startsWith("episode-c1e2--")).length, 16);
+  assert.equal(m.plan.filter((r) => r.scene.startsWith("episode-c1e2--")).length, 19);
 });
 
 test("every scene of Book I is in the plan with a note that says why the table comes to it and where it leads (D085)", () => {

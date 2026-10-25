@@ -67,6 +67,23 @@ test("each scene row answers the ladder, with the first missing thing named", ()
   assert.equal(s.scenes.rows.find((r) => r.id === "episode-c1e2--the-board").rungs.written.state, "warn");
 });
 
+test("a scene row says where its pieces live, and each problem says where to mend it", () => {
+  const s = snap();
+  const assembly = row(s, "assembly");
+  assert.deepEqual(assembly.files, { plan: { path: "canon/plan/chapter-01.md", line: 27 }, scene: "canon/scenes/episode-c1e1--assembly.json", reread: "canon/scenes/episode-c1e1--assembly.reread.md", place: "the-drill-hall" });
+  assert.deepEqual(assembly.rungs.checks.items, [
+    { tag: "S1", pass: "seam", text: "opens with no locationRef and is not `scattered` -- every other state owes a real coordinate", state: "fail", file: "canon/scenes/episode-c1e1--assembly.json" },
+    { tag: "P2", pass: "place", text: "marked approximate -- a guess recorded as a fact is how a map stops being trustworthy", state: "fail", file: "data/locations/the-drill-hall.json" },
+  ]);
+  const kit = row(s, "kit-issue");
+  assert.equal(kit.files.scene, "canon/scenes/episode-c1e1--kit-issue.json");
+  const promised = kit.rungs.seams.items.find((i) => i.point);
+  assert.deepEqual([promised.point, promised.file], ["nobu.off-book", "canon/world/nobu.md"]);
+  const ferry = row(s, "way-in-ferry");
+  assert.deepEqual(ferry.files, { plan: { path: "canon/plan/chapter-01.md", line: 26 }, scene: null, reread: null, place: null });
+  assert.equal(row(s, "from-up-here").rungs.checks.items, undefined);
+});
+
 test("the totals count the path the table walks, and nothing is ready yet", () => {
   const s = snap();
   assert.deepEqual(s.scenes.totals, { total: 6, written: 4, ready: 0, seamFail: 1, seamWarn: 1, changed: 0, unwritten: 1, rests: { total: 0, written: 0, ready: 0 } });

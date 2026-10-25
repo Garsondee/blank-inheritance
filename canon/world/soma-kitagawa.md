@@ -2,6 +2,10 @@
 kind: person
 lane: city
 
+## soma-kitagawa.crates-overboard
+From the ferry at first light, the recruit sees a tug lying dark off the north-east point of the Directorate's island. When the island's patrol launch finds it with a searchlight, the crew tip three crates over the side and run for the harbour. Soma laughs: smugglers would rather feed it to the fish than be caught with it.
+status: accepted · source: D090 · known: some · told: in:episode-c1e1--way-in-ferry
+
 ## Pencil
 
 ## soma-kitagawa.deckhand
@@ -14,4 +18,4 @@ status: sketch · by: claude · source: D085 · known: everyone · told: in:epis
 
 ## soma-kitagawa.the-dark-film
 A recruit who does well on the ferry hears from Soma that at the end of the harbour road a dark film lies on the water where the gulls will not go.
-status: sketch · by: claude · source: D085 · known: some · told: in:episode-c1e1--way-in-ferry
+status: cut · source: D085, D090 · known: some · told: in:episode-c1e1--way-in-ferry · retire: at the end of the harbour road a dark film

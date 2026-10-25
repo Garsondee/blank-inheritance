@@ -34,6 +34,14 @@ export type Actions = {
   addCard(title: string, to: 'claude' | 'ingram'): void
 
   openScene(id: string | null): void
+  /** open a scene's row on one of its rungs (a second press of the same one closes it) */
+  focusRung(id: string, rung: string): void
+  /** go to another scene's row, in whichever group it is */
+  goTo(id: string): void
+  /** send Claude one rung of one scene, with exactly what is wrong */
+  fixWith(row: SceneRow, rung: string, label: string): void
+  /** have Claude open a file for her at a line */
+  showFile(row: SceneRow, path: string, line?: number): void
   markRead(row: SceneRow): void
   markRun(row: SceneRow): void
   needsWork(row: SceneRow, notes: string): void

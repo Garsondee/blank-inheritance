@@ -1,6 +1,10 @@
 # The Young One
 kind: person
 
+## the-young-one.not-bad
+After the first fight the Young One arrives with the duty lance in one of its combat Frames, once the party has done the work, and tells them "Section Nine? Not bad."
+status: provisional · source: episode-c1e2--after-the-fight · known: some · told: in:episode-c1e2--after-the-fight
+
 ## Pencil
 
 ## the-young-one.as-the-party-meets-him
@@ -68,8 +72,8 @@ The Young One is confident, a little competitive and not actually malicious. He 
 status: sketch · by: claude · source: D075 · from: npc:the-young-one · known: nobody · told: later
 
 ## the-young-one.the-rescue
-At the end of First Contact, if the party is failing, a combat Frame flown by the Young One arrives and saves them, cool and competent. The party likes him, which is what his unmasking will cost.
-status: sketch · by: claude · source: D085 · known: some · told: in:episode-c1e2--first-contact
+After First Contact the Young One arrives with the duty lance, flying one of its combat Frames, once the party has done the work. He is impressed, and says so: "Section Nine? Not bad." The party likes him, which is what his unmasking will cost.
+status: sketch · by: claude · source: D085, D090 · known: some · told: later
 
 ## Cards
 

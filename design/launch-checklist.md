@@ -1,5 +1,7 @@
 # Launch checklist: what has to be true before the campaign starts
 
+> **Superseded as the live list on 2026-10-18 by the launch board in bd (beads):** two milestones (Session 0, Session 1) and seven epics, every item below carried over as a card, with Book I's plot and the recurring cast's arcs added as Ingram's conditions for Session 1. See it at http://localhost:3737/p/blank-inheritance, or `bd list`; `node tools/beads/board-line.mjs` reports it at every session start. This page stays as the record of what was checked up to that day, and is no longer updated.
+
 *Written 2026-10-01 at Ingram's request (D055: "the checklist (which you should now produce) of things to do before launching the campaign"). A working list. Claude keeps it current, and every status says where it comes from and when it was checked, so it cannot quietly go stale. It does not replace GitHub epic #140, which tracks the same ground from the engineering side and is partly out of date (its body was last audited 2026-09-20); this is the plain list to work from, and #140 links here.*
 
 Words here are the repo's own: a **Chapter** is a level, an **Episode** is a chunk of authored content, a **Session** is a real evening at the table. "Launch" is two gates, because induction is done by each player on their own, at any time before the adventure starts (`design/induction.md`), and Episode One is the first thing played together.

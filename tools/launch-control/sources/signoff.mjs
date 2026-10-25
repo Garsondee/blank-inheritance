@@ -22,6 +22,11 @@ export function readSignoff() {
       stale: r.stale,
       status: r.status,
       passes: r.passes,
+      locationRef: r.locationRef ?? null,
+      // The required checks that fail, with what is wrong in the check's own words, so the panel can say what to fix.
+      failing: (r.results || [])
+        .filter((x) => x.severity === "required" && x.state === "fail")
+        .map((x) => ({ id: x.id, pass: x.pass, question: x.question, detail: String(x.detail || "") })),
     });
   }
   const legs = new Map();

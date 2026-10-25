@@ -49,7 +49,8 @@ test("REAL DATA: nothing the import brought in is ink", () => {
   const model = loadModel();
   for (const [id, hit] of itemIndex(model)) {
     if (!(hit.item.source || []).includes("D071")) continue;
-    assert.ok(["sketch", "open"].includes(hit.item.status) || (hit.kind === "chapter" && hit.item.status === "sketch"), `${id} is ${hit.item.status}`);
+    // A later cut is not ink either (D090 cut the Plot Room's early reading, which the import brought in).
+    assert.ok(["sketch", "open", "cut"].includes(hit.item.status) || (hit.kind === "chapter" && hit.item.status === "sketch"), `${id} is ${hit.item.status}`);
     if (hit.item.status === "sketch") assert.equal(hit.item.by, "claude", `${id}: the Casebook is Claude's wording`);
   }
 });

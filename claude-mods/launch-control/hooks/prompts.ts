@@ -38,6 +38,40 @@ export function looksRightText(row: Pick<SceneRow, 'id' | 'title' | 'missing' | 
   return `Ingram read "${row.title}" (${row.id}) in Launch Control and pressed "Looks right". Her words, as given: "Looks right".${rest}\n\nRecord it as her decision and ink it by the filing rules (canon/README.md; story ink), update its card${row.card ? ` (${row.card.id})` : ''} and anything it releases, and tell her what changed.`
 }
 
+/** How to go about mending each rung, by the project's own rules (CLAUDE.md, design/scene-edits.md, the Sign-Off). */
+const GUIDE: Record<string, string> = {
+  written: 'Talk it through with her first: she gives the feel and the ideas, you riff until you both understand the scene, and only then write it in canon (/narrative, /plot). Do not write it before she has said what she wants.',
+  reread: 'Re-read it against the current question set (canon/reread.md) the way every scene is re-read, and record it beside the scene (canon/scenes/<id>.reread.md).',
+  checks: 'Read the failing checks (node tools/scene-signoff/console.mjs shows them) and clear each one in the scene or in its location. Anything that is her decision, such as a place or a reveal, you propose and leave for her.',
+  placed: 'Siting is her call. Prepare up to three candidate places from data/locations, with what each would mean for the scene, and let her choose in the Location Editor.',
+  seams: "Mend the hand-off: the plan row (After, Next), the scene's own opening and closing positions, or the fact it promises and does not tell. Check the scenes either side of it.",
+  run: 'Play it once in the local Foundry with the playtest rig (design/playtest-process.md) and record what you find.',
+}
+
+/** "Fix with Claude" on one rung of one scene: what is wrong, where it lives, how to go about it. */
+export function fixText(row: Pick<SceneRow, 'id' | 'title' | 'rungs' | 'files' | 'card'>, key: string, label: string, stateWord: string): string {
+  const x = row.rungs[key]
+  const lines = (x?.items ?? []).map(i => `- ${i.tag ? `${i.tag}${i.pass ? ` (${i.pass})` : ''}: ` : ''}${i.text}${i.file ? `  [${i.file}]` : ''}${i.point ? `  [Timeline: ${i.point}]` : ''}`)
+  const f = row.files
+  const lives = [f?.plan ? `its plan row ${f.plan.path}:${f.plan.line}` : null, f?.scene ? `the scene ${f.scene}` : null, f?.reread ? `its re-read ${f.reread}` : null, f?.place ? `its place data/locations/${f.place}.json` : null].filter(Boolean)
+  return [
+    `Ingram pressed "Fix with Claude" on the ${label} cell of "${row.title}" (${row.id}) in Launch Control.`,
+    '',
+    `What is wrong (${stateWord}): ${x?.why ?? 'it is not done'}`,
+    ...(lines.length ? lines : []),
+    ...(lives.length ? ['', `Where it lives: ${lives.join('; ')}.`] : []),
+    '',
+    `How to go about it: ${GUIDE[key] ?? 'Say plainly what it needs and what you can do for her.'}`,
+    '',
+    `Her own wording from the Scene Runner is hers: run npm run edits before you touch any scene text, and never replace a line of hers silently (design/scene-edits.md). Tell her plainly what you changed and what is still hers to decide.${row.card ? ` Keep its card (${row.card.id}) up to date.` : ''}`,
+  ].join('\n')
+}
+
+/** "Show the file": have Claude put a file, at a line, in front of her in the app's Files pane. */
+export function showFileText(row: Pick<SceneRow, 'id' | 'title'>, path: string, line?: number): string {
+  return `Ingram pressed "Show the file" in Launch Control: ${path}${line ? ` at line ${line}` : ''}, about "${row.title}" (${row.id}). Open it for her in the app's Files pane (show_pane, pane "file"${line ? `, line ${line}` : ''}) and say in one sentence what she should look at there. Do not change anything.`
+}
+
 export function startCardText(id: string, title: string): string {
   return `Ingram pressed "Start" on ${id}, "${title}", in Launch Control, and the card is claimed for you. Work on it now, one thing at a time, and tell her plainly when it is done or when you need her. Keep the Launch Control focus up to date (set_focus).`
 }

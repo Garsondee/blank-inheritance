@@ -13,6 +13,14 @@ status: decided · source: D027, D028 · known: everyone · told: in:episode-c1e
 The harbour statue is Hyuck as he was: a gnoll.
 status: decided · source: D043 · known: few · told: later
 
+## hyuck.the-trainer
+Hyuck is the batshit crazy mech pilot: he puts the player pilots on a fast track to being better combat pilots, but his style and skills make his training dangerous. His backstory is the spiritual transfer he has been going through for two hundred years, and there will be quests involving him and gnolls.
+status: decided · source: D094 · known: few · told: later
+
+## hyuck.on-the-range
+On the morning of Section Nine's first walk down the range, a ridiculous prototype Frame tears past the other way at a dead run, with a gnoll whooping over the open net, and the Range Safety Officer orders it off his range. Nobody names its pilot.
+status: accepted · source: episode-c1e2--the-walk-out, D095 · known: some · told: in:episode-c1e2--the-walk-out
+
 ## Pencil
 
 ## hyuck.the-carrying
@@ -24,8 +32,8 @@ Hyuck is alive through the Carrying. He has been carried from body to body for t
 status: sketch · by: claude · source: D071, D041 · from: cb:truth.7, cb:words.41, cb:cast.4.4, cb:ch07.gm.0 · known: nobody · told: in:chapter-12
 
 ## hyuck.unnamed-until-12
-The gnoll test pilot in the ridiculous prototype is Hyuck. Nobody names him until Chapter 12, when the party learns that the harbour statue was always him.
-status: sketch · by: claude · source: D071, D043 · from: cb:ch07.gm.0, cb:ch12.table.7, cb:weave.7 · known: nobody · told: in:chapter-12
+The gnoll test pilot in the ridiculous prototype is Hyuck. In the world, nobody connects him with the hero of the harbour statue until Chapter 12; at the table, the players know their old ally on sight (D094).
+status: sketch · by: claude · source: D071, D043, D094 · from: cb:ch07.gm.0, cb:ch12.table.7, cb:weave.7 · known: nobody · told: in:chapter-12
 
 ## hyuck.protocol
 Hyuck's protocol, a Gen 2 thing still to be pinned down.

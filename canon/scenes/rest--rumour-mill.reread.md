@@ -59,3 +59,10 @@ set touching the plot. The Runner deals them (`core/rumours.mjs`).
 live, and the night's deck beat always runs (it is the menu). Wording only otherwise: no meaning changed.
 
 **Added after the re-read (2026-09-29, attitude as a promise, upgrades and setbacks):** Each regular has doors: Hana confirms a true rumour at friendly and closes the notebook at hostile; Mrs. Ueda joins block-wardens. Upgrades: A page of their own and The good tea. Setbacks: Lights-out means out (temporary) and Careful whom you tell (permanent). No danger event. Nothing already in the scene was changed. Waiting for Ingram's read with the rest.
+
+## Revision 2026-10-24: one rumour agrees with Ingram's note on Kurose (D096)
+
+Re-read against `canon/reread.md` version 7 · by Claude · state: awaiting Ingram's read
+
+- **What changed.** The true rumour "Nobody at the Founding Day speeches has ever said why the Directorate came to Kurose" was no longer true: the Directorate told Minkai that the next rift will open there, and the whole city knows it. It now says nobody has ever said how the Directorate knows the next one will be here, which is still true (`directorate.why-kurose-unexplained`), and its hint invites the question of how.
+- **R13.** The rumour still cites `directorate.why-kurose-unexplained`, whose words changed in the same decision.

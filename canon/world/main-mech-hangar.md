@@ -2,6 +2,10 @@
 kind: place
 lane: directorate
 
+## main-mech-hangar.the-names-stay-up
+On the night after the first fight, the chalk board by Hangar Two's door still has the morning's names on it, one to a machine. Tomoe Hashida won't let anyone rub them off: names come off when a pilot doesn't come back.
+status: provisional · source: episode-c1e2--the-names-are-still-up · known: some · told: in:episode-c1e2--the-names-are-still-up
+
 ## Pencil
 
 ## main-mech-hangar.nine-bays

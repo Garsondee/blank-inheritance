@@ -67,7 +67,9 @@ brainstorming, lore discussions").
   is now frozen. New decisions start at D047 and have Ingram's words under `## Ingram` (quoted, verbatim), what they
   settle, and a `## Changes` list (below).
 - `sources/`: material Ingram gave as a whole document rather than as an answer, such as S001, her First Impact
-  dossier as first filed. A source record says where the original is and which parts of it still stand.
+  dossier as first filed. S002 is her rants: every message she types in a story conversation, word for word, newest
+  last, kept as the truth of what she hopes to see and play (2026-10-18). Add to it the same turn; read it before
+  guessing what she would choose. A source record says where the original is and which parts of it still stand.
 - `world/`: one file per person, place, group, thing or event. Each holds **facts**: single statements that are true
   now, each with a status, a source, who in the world knows it, and when the table is told it.
 - `plan/`: each chapter's episodes and scenes in play order, with a rough day and time of day and each scene's state;

@@ -1,6 +1,10 @@
 # The second rift
 kind: event
 
+## second-rift.matter-from-the-vault
+The exotic matter that causes the actual Second Impact comes from the lowest levels of the Directorate's Cold Storage vault.
+status: decided · source: D096 · known: nobody · told: later
+
 ## Pencil
 
 ## second-rift.in-their-time
@@ -20,8 +24,8 @@ The Watcher learns what the exotic matter is worth by watching the Directorate g
 status: sketch · by: claude · source: D071 · from: cb:truth.10, cb:ch08.gm.5, cb:gaps.17 · known: nobody · told: later
 
 ## second-rift.takes-the-matter
-The Watcher takes the exotic matter from the deepest vault, through the breach the party makes: its people-shaped children follow them in and take the convoy's cargo.
-status: sketch · by: claude · source: D071, D032, D041 · from: cb:truth.10, cb:gaps.2, cb:gaps.17, cb:ch13.table.2, cb:ch13.gm.2, cb:ch13.gm.3, cb:ch13.learn, cb:words.54 · known: nobody · told: in:chapter-13
+The exotic matter in the deepest vault, the second vial and the convoy's cargo, has been taken before the party breaks in, and the party goes down to find it gone. Who took it is open.
+status: sketch · by: claude · source: D071, D032, D041, D096 · from: cb:truth.10, cb:gaps.2, cb:gaps.17, cb:ch13.table.2, cb:ch13.gm.2, cb:ch13.gm.3, cb:ch13.learn, cb:words.54 · known: nobody · told: in:chapter-13
 
 ## second-rift.the-violet-knot
 Through a lens, something new takes shape in the sky over the dig: the eyes folding inward around a violet glow. The founders know that violet: it's what opened the rift at Kortos.
@@ -33,7 +37,7 @@ status: sketch · by: claude · source: D071, D040 · from: cb:truth.10, cb:word
 
 ## second-rift.what-sets-it-off
 What sets the weapon off is open. The table's choices can move it, never stop it.
-status: open · source: D071 · from: cb:ch15.table.0 · known: nobody · told: later · candidates: the Watcher uses it when it's cornered | it goes off by accident · decide-by: before Chapter 15 is written
+status: open · source: D071, D096 · from: cb:ch15.table.0 · known: nobody · told: later · candidates: the Watcher uses it when it's cornered | it goes off by accident | someone strikes at the violet knot first and the Watcher fires back, which is what Manako fears · decide-by: before Chapter 15 is written
 
 ## second-rift.gap-is-after
 The Gap is an event that happens after the adventure, perhaps as a result of it. It is not the Second Impact, and it is not a past span of history: stock Starfinder lines that treat the Gap as lost history don't apply here.

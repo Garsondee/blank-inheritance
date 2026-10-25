@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "episode-c1e2--the-walk-out",
+  "type": "audio-soundscape",
+  "title": "S2 · The Walk Out",
+  "note": "'Comic, never dangerous': machines lumbering down a range while the crews bet on them. Playful pool. Open-air wind off the sea and gulls, low, so Wren's voice and Vetch's sit on top.",
+  "music": {
+    "pool": "playful"
+  },
+  "ambience": [
+    {
+      "track": "wind-02",
+      "level": -16
+    },
+    {
+      "track": "bay-shore-fisherman-s-wharf-pier-seagulls-san-francisco-ca-03",
+      "level": -20
+    }
+  ],
+  "fade": 3000
+}

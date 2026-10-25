@@ -4,6 +4,14 @@ lane: directorate
 
 The people who hold the island's working posts, mostly unnamed: what each runs and what they are in a position to know. None is a character yet; names and manner are left to be built through play.
 
+## directorate-posts.range-safety-officer-asked
+The Range Safety Officer explains what he is watching for, in full and patiently, to any pilot who asks before their run.
+status: provisional · source: episode-c1e2--the-walk-out · known: some · told: in:episode-c1e2--the-walk-out
+
+## directorate-posts.duty-officer-aboard
+On the morning of the first attack the island's duty officer is aboard the mainland ferry, coming back from the city, and out of radio reach.
+status: provisional · source: episode-c1e2--unidentified-contact · known: some · told: in:episode-c1e2--unidentified-contact
+
 ## Pencil
 
 ## directorate-posts.canteen-manager

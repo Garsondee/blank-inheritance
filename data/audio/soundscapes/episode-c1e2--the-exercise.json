@@ -3,10 +3,19 @@
   "id": "episode-c1e2--the-exercise",
   "type": "audio-soundscape",
   "title": "S2 · The Exercise",
-  "note": "'Nothing is at stake and everything is new, which is the best kind of scary.' Playful pool. No ambience bed -- nothing in the library yet honestly reads as an outdoor manoeuvre course with heavy plant running on it; noted here rather than force-fitting the wrong texture.",
+  "note": "Live fire out to sea from the island's edge, with the ferry and the waterfront in view. Playful pool: nothing is at stake yet. Gulls and wind off the water; the guns are the table's own.",
   "music": {
     "pool": "playful"
   },
-  "ambience": [],
+  "ambience": [
+    {
+      "track": "bay-shore-fisherman-s-wharf-pier-seagulls-san-francisco-ca-03",
+      "level": -12
+    },
+    {
+      "track": "wind-02",
+      "level": -18
+    }
+  ],
   "fade": 3000
 }

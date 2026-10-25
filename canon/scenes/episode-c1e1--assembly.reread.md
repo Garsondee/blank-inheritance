@@ -143,3 +143,57 @@ Ingram, grading the first episode confidence run: temptations "need to be fun or
 - **R3, R28.** No history or tool names; each twist is one or two sentences, 35 words or fewer.
 - **Conditional twists.** Some only apply if something is already true at the table (a player with a different number of arms, a player from the city, a section that filed its requisition loudly). The GM skips them otherwise.
 - **For Ingram.** These are a first attempt at what she described. Cut or rewrite any; the old lines are in this file's history (git) if one was better.
+
+## Re-read 2 · 2026-10-18 · against `canon/reread.md` version 5 · by Claude · state: awaiting Ingram's read
+
+Ingram's ruling (D093): passive is right this early; minor changes and additions only.
+
+**What changed.**
+- **A face on the platform** (new beat, each player): whoever they watch notices them back. Brack uses their name at Familiarisation; Mordant nods; the comms officer remembers them in Episode Two's Plot Room; Vetch writes them in his book; the elf (Rupiah, he) is the read-the-room check.
+- **Questions from the floor** (new beat, out of the address's note): a question he can't answer earns "Find out, and tell me" and he remembers their name, which makes their case one step easier at Episode Two's hearing. A question about the missing pilot (heard at the medicals) gets "Who told you that?"; one about Mordant's note gets "He sends me a great many notes."
+- **Vetch's book** (new beat): refusing to stand, heckling or laughing at the wrong moment puts a name in it, and Kit Issue hands that player the docket. Walking out after "Sit down" is a refused order.
+- **The anthem's neighbour** is Faruq Sallah from Katapesh, who doesn't know the words either.
+
+**R32, what they can do.** Fake the anthem; choose a face to watch; ask one question each; read the charter; watch the elf; disrupt and land in Vetch's book. Six levers, up from three.
+**R33, disrupting it.** Refusing to stand, heckling, laughing: Vetch's book, with a cost at Kit Issue. Walking out: "Sit down", then a refused order and a hearing. Heckling the Deputy Director: he answers it seriously, which is its own rebuke.
+**R34, changing direction.** "Find out, and tell me" gives a player a reason above Vetch's head to dig, and an easier hearing in Episode Two. Being in Vetch's book decides who carries the docket.
+**R35, fun.** Picking a face and being looked back at; faking the anthem beside someone who can't sing it either.
+**R36, payoffs.** The charter's doctor's scrawl and "Rand, Medical" after the flood tunnel; the elf and Founding Day; Brack at Familiarisation; the comms officer in the Plot Room; the Deputy Director's memory at The Hammer.
+**R37, rewarding an aim.** A good question earns his notice and an easier hearing; catching Brack's eye earns her using their name.
+
+## R38 and R39 · 2026-10-18 · re-read version 6
+
+**R38.** Walking out after "Sit down" is heard in The Errand's hearing beat. Vetch's book feeds Kit Issue (the docket goes to that player). "Find out, and tell me" feeds The Hammer (DC 13). Nothing here is needed later that a player can lose.
+**R39.** Not a fight.
+**Edit.** Each face on the platform now says who that person is and what they do, because Episode One's job is introducing the characters and their roles (D094).
+
+## Re-read 3 · 2026-10-24 · against `canon/reread.md` version 7 · by Claude · state: awaiting Ingram's read
+
+Ingram's note on Kurose (D096): rewrite and seriously lengthen the address so it tells the table what Kurose already knows, and give away nothing still to come. She calls it the heart of the story.
+
+**What changed.**
+- **The address is five beats and about 1,080 words, up from one beat of 330.** The Address (who he is), The Bargain (why the Directorate is in Kurose), The City That Waits (what living here means), The Watch (what the Directorate does while it waits, who pays, what to report) and The Rules (the days, the two rules, the welcome). Each beat is separable units, and the note on the first says what to keep when short on time. The faces on the platform now fall between the third and fourth movements, so the table is asked something halfway through.
+- **Told for the first time.** The Directorate told Minkai that the next rift will open in Kurose, and Minkai let it stay (`directorate.told-minkai`, `minkai.cannot-answer-it`). The Directorate's own name for the rift is an eruption of exotic matter (`exotic-matter.what-the-papers-say`). The city calls it the prophecy and the Directorate calls it the forecast (`prophecy.kurose-is-the-site`). Nothing has threatened Kurose in over a century, which drew the traders (`kurose.well-guarded`, `kurose.prosperous-traders`, `kurose.set-up-shop`), and the city has lived with the forecast for six generations (`kurose.lives-with-it`). Nations pay tribute and send delegations once a year (`contributing-nations.send-tribute`, `directorate.delegations-visit`). Every strange report is read, and recruits are asked to make them (`directorate.watches-for-the-unusual`, `directorate.reports-welcome`).
+- **Held back.** How the Directorate knows (the gods' answer to Rupiah), the founders' names, the Watcher, the cult, the marker, what Deep Storage keeps, and that the funding is slipping. The Deputy Director's card has the deflection ("The founders' reasons are the founders' to give") and plain answers to when, who pays, what to report and what happens on the day.
+- **The anthem ends in a chant** (a sentence in its read-aloud), so a crowd taking it up in the first fight is one the table has already heard.
+- **A twist:** Faruq Sallah when Katapesh is named among the nations that pay.
+- **The scene's goal, summary and length** say what it now does: 25 to 30 minutes.
+
+**R12, R19, R20.** Everything told is common knowledge in Kurose and is cited. The one answer the table will want, how the Directorate knows, is a question left open: the Deputy Director refuses it kindly, and `prophecy.asked` and `prophecy.answer` stay with the GM. No line tells the players what to do except the one request he makes as a request (report what does not belong).
+**R15, R21.** Read aloud, the address is a man talking: full sentences, one or two short ones at the end of a movement (Call them brave. I do. / Tell us anyway.) and no fragments or compressed lines. The promise and the guarantee are now said plainly: "We promise to be ready for the day it is. We cannot promise that ready will be enough."
+**R22.** "Exotic matter" is explained where it is first said; "forecast" is explained against "prophecy"; "Frames" were explained in Scene 0.
+**R23.** The address is eight minutes of one voice. It is separable into movements, and the faces on the platform break it halfway.
+**R32 to R37.** One lever is new: a player can report something they saw on the way in (the violet mark, the dogs, the crates), and Vetch writes it in his book. Everything else stands.
+**R38.** A player who reports nothing loses nothing. A player who reports gets Vetch's book and nothing that a later scene needs.
+**R40, who else reacts.** Vetch writes down reports. The Plot Room reads whatever reaches it. The paying nations' delegations come once a year, which sets up the Exercise (`idea--the-exercise-is-a-show`). Rupiah looks back at whoever looks at him. Minkai's generals complain in the papers, and the harbour stays the Directorate's.
+**R41.** It sets the table's expectation of a careful watch, so the slow first half hour of a Contact in Episode Two reads as the first strain on it (`directorate.contact-doctrine`).
+**R42.** Everyone present behaves as someone who knows: Hulda Brack laughs at the idea of breaking rules by accident, Faruq has an uncle who calls the tribute insurance, and the Comms Officer watches the intake.
+
+**For Ingram, while reading.** Mine, and provisional: the nations named (Absalom, Katapesh, Taldor, Qadira, Cheliax), the delegations' annual visit and the scrubbing before it, "forecast", the families who keep a bag by the door, "the best-guarded coast in the world", the request to report anything strange, and Faruq's uncle. Everything the Deputy Director says about Minkai, the tribute, the city and the watch comes from your note. I replaced "That is a promise, and it is not a guarantee" with the plainer pair above, and kept "never once been real".
+
+## Revision 2026-10-24 (later): the nations send delegations, not envoys (D096)
+
+Re-read against `canon/reread.md` version 7 · by Claude · state: awaiting Ingram's read
+
+- **What changed.** The nations that pay for the Directorate send "delegations" once a year, where the address and the Deputy Director's card said "envoys". "The Envoy" is canon's name for the Watcher's first person-shaped child, and its later generations are the Envoys, so the table would hear one word for two things. The fact is now `directorate.delegations-visit`.
+- **R3, R22.** Nothing else changed: the sentence reads the same with "delegations", and no new word needs explaining.

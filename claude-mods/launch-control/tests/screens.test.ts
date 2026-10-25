@@ -22,7 +22,10 @@ test("Scenes lists the chain with each scene's ladder, on both surfaces", async 
       if ((await ui.find({ key })) === undefined) throw new Error(`${surface}: nothing with the key ${key}`)
     }
     await ui.press({ key: 'g-c1e2' })
-    if ((await until(() => ui.find({ key: 'sc-episode-c1e2--the-board' }))) === undefined) throw new Error(`${surface}: Episode Two's first scene did not appear`)
+    // a scene only the old draft of which exists is not a row of dots: it waits in the fold of what is not rebuilt yet
+    if ((await until(() => ui.find({ key: 'un-toggle' }))) === undefined) throw new Error(`${surface}: Episode Two's fold of unwritten scenes did not appear`)
+    if ((await ui.find({ key: 'un-episode-c1e2--the-board' })) === undefined) await ui.press({ key: 'un-toggle' }) // the fold stays open from one surface to the next
+    if ((await until(() => ui.find({ key: 'un-episode-c1e2--the-board' }))) === undefined) throw new Error(`${surface}: Episode Two's first scene did not appear`)
     await ui.unmount()
   }
 })
@@ -34,7 +37,7 @@ test('opening a scene shows its ladder and the one thing missing, and fetches it
   await openTab(ui, 'scenes', /written scenes are ready to run/)
   await ui.press({ key: 'sc-episode-c1e1--assembly' })
   expect(await until(() => ui.find({ type: 'Text', text: /Re-read against the questions at version 4/ }))).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /1 required check failing/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /2 required checks failing/ })).toBeDefined() // every rung's sentence, in the ladder list
   expect(await ui.find({ key: 'v-read' })).toBeDefined()
   expect(w.runs.some(r => r.argv[2] === 'scene' && r.argv[3] === 'episode-c1e1--assembly')).toBe(true)
 
@@ -54,7 +57,9 @@ test('marking a scene read and played are actions on the engine, and "needs work
   await ui.press({ key: 'sc-episode-c1e1--assembly' })
   await until(() => ui.find({ key: 's-markread' }))
   await ui.press({ key: 's-markread' })
-  await ui.press({ key: 's-ran' })
+  await ui.press({ key: 'lad-run' }) // the Run rung's own panel has the button for having played it
+  await until(() => ui.find({ key: 'fx-ran' }))
+  await ui.press({ key: 'fx-ran' })
   await wait(50)
   expect(w.acts().map(a => [a.name, a.payload.id])).toEqual([['read-scene', 'episode-c1e1--assembly'], ['ran-scene', 'episode-c1e1--assembly']])
 

@@ -10,8 +10,8 @@ About a hundred and fifty years ago, the Directorate crossed the world and settl
 status: decided · source: S001, D024, D025 · known: everyone · told: start · when: about 150 years ago
 
 ## directorate.why-kurose-unexplained
-The Directorate has never said publicly why it believes there will be another rift, or why it crossed the world to wait for it in a fishing village.
-status: decided · source: D048 · known: everyone · told: start
+The Directorate has never said how it knows the next rift will open at Kurose, or when it will come.
+status: decided · source: D048, D096 · known: everyone · told: start
 
 ## directorate.public-view
 Kurose sees the Directorate as both a grand mission against a disaster nobody expects to see and a heavy-work corps everybody relies on, and people joke about the gap.
@@ -157,10 +157,50 @@ status: decided · source: D065 · known: everyone · told: later
 Security on the island is extremely patchy at the start of the adventure, because the Directorate cannot afford to upset the people of Minkai or Kurose, so it allows an uneasy balance of formal borders and informal oversight.
 status: proposal · source: D065 · known: some · told: later
 
+## directorate.higher-command-moves-the-plot
+After the first fight, Section Nine's brush with higher command introduces more characters and moves the plot along, taking them to new locations to meet new people.
+status: decided · source: D088 · known: some · told: in:episode-c1e2--the-hammer
+
 ## Notes
 Ingram's own phrase for the armed-response team is "Magical SWAT Team" (D068). It stays in this note and out of anything the table hears. Missions against criminals and missions against cultists are the campaign's two main branches of personnel-level combat. The mayor's support for the Directorate is why such missions are joint with the police (`mayor.support-forces-cooperation`).
 
+## directorate.may-refuse-the-screen
+A candidate may leave the intake medical without the needle, the DNA test. What follows is adjusted later; it will be a long time before the party gets into Gen 2 Frames.
+status: decided · source: D093 · known: some · told: in:episode-c1e1--intake-medicals
+
+## directorate.told-minkai
+To be allowed to settle in Kurose, the Directorate told the people of Minkai the truth: that Kurose would be the site of the next rift, the next eruption of exotic matter.
+status: decided · source: D096 · known: everyone · told: start
+
+## directorate.watches-for-the-unusual
+The Directorate has watched for unusual events for its entire existence. If a sea monster bit someone on the shore, it would want to know.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## directorate.crime-rise-not-a-sign
+The Directorate once judged a rise in criminal activity unlikely to be a sign that the prophecy had come to pass.
+status: decided · source: D096 · known: some · told: later
+
+## directorate.funding-risks
+The Directorate's slipping funding makes it take poor decisions and risks, and the events of the story grow out of them.
+status: decided · source: D096 · known: nobody · told: later
+
+## directorate.reports-welcome
+Everyone in the Directorate is asked to report anything strange, and every report is read: ninety-nine in a hundred are nothing, and the hundredth is the reason the Directorate exists.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
+## directorate.delegations-visit
+Once a year, delegations from the nations that pay for the Directorate (Absalom, Katapesh, Taldor, Qadira, Cheliax and others) come to see what their money has built, and for weeks before they arrive the base is scrubbed.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
 ## Pencil
+
+## directorate.contact-doctrine
+The Directorate rates every sighting against the signs of a rift: a violet light with a black heart, and growth on whatever is near it. Anything else is a category it has never had to use, so nobody is sure who may order a response, and the first hour is slow. It also cannot afford to say that the prophecy has begun, which would empty the city and frighten its donors, so its official line is a crime, and a cult will do.
+status: sketch · by: claude · source: D096 · known: nobody · told: later
+
+## directorate.anthem-chant
+What the few words are that the Directorate anthem ends on, the chant a whole crowd can take up, is not decided.
+status: open · source: D096 · known: everyone · told: later · candidates: "Here we stand" | "Hold the harbour" | "We will be ready" · decide-by: before the first fight, when the city takes the anthem up
 
 ## directorate.under-arms
 The Directorate has a large number of people under arms and training.
@@ -180,7 +220,7 @@ status: sketch · by: claude · source: D071 · from: cb:words.4, cb:ladder-note
 
 ## directorate.response-roster
 The response roster is the list of units the plotting floor calls out when something appears in the city. The party is put on it at the end of Chapter 1.
-status: sketch · by: claude · source: D071 · from: cb:words.6, cb:ch01.leaves · known: everyone · told: in:episode-c1e2--the-hammer
+status: sketch · by: claude · source: D071 · from: cb:words.6, cb:ch01.leaves · known: everyone · told: in:episode-c2e1--the-morning-after
 
 ## directorate.contact
 "Contact" is the plotting floor's word for something appearing in the city, read out over the radio as a numbered track ("track forty-one"), and for the event itself.
@@ -188,7 +228,7 @@ status: sketch · by: claude · source: D071 · from: cb:words.19 · known: ever
 
 ## directorate.claimants
 The Directorate calls the things that appear Claimants, announced by code ("Claimant Three, contact confirmed") and never named. The first ones are called Proto-Claimants.
-status: sketch · by: claude · source: D071 · from: cb:words.20 · known: some · told: in:episode-c1e2--first-contact
+status: sketch · by: claude · source: D071 · from: cb:words.20 · known: some · told: later
 
 ## directorate.first-gen-1
 When the Directorate came to Kurose it dug up the search ship's hull and built the first Gen 1 Frames: Golarion technology only, informed by what the Kortos site showed it, mechanical clankers with no living core. It dug to recover the ship's technology and lock it in deep storage vaults.
@@ -301,6 +341,10 @@ status: sketch · by: claude · source: D074 · from: arc:supporting-cast-arc ·
 ## directorate.first-look-mix
 On first arrival the campus reads as a genuine, deliberate mix of military and school, and neither dominates. Both registers carry equal weight from the first look: the tonal dissonance is the point of the very first image, not something that reveals itself gradually.
 status: sketch · by: ingram · source: D078, D012 · from: ledger:12-the-campus-s-first-look-register · known: everyone · told: later
+
+## directorate.what-a-refusal-means
+What it means for a candidate who refused the screen at the intake medical, and what the Directorate does about it, is not decided. Until it is, their card still says Section Nine.
+status: open · source: D093 · known: few · told: later · candidates: nothing, until they sit in a Gen 2 and it won't take them | Shucks tests them quietly some other way | the Directorate asks again, by order, once they matter · decide-by: before Gen 2 is offered, in Chapter 4
 
 ## Cards
 

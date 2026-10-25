@@ -114,6 +114,39 @@
       "hint": "Candidate to review, not decided: mainland-platforms (Old Landing). Its entry says passengers for the island get off there, but nothing says the island line runs into it.",
       "status": "open",
       "raisedAt": "2026-10-07T00:00:00Z"
+    },
+    {
+      "id": "req-12",
+      "what": "The firing range: from Hangar Two's doors across the training grounds to the bullet catcher.",
+      "why": "Blocks The Walk Out (episode-c1e2--the-walk-out). The machines walk the length of the range to the bullet catcher at the island's north-east edge, while the crews bet on them. Board card bi-dah.10.1.",
+      "hint": "The Proving Ground on the Directorate's island, running north-east from the hangar to the island's edge.",
+      "status": "open",
+      "raisedAt": "2026-10-18T00:00:00Z",
+      "blocks": [
+        "episode-c1e2--the-walk-out"
+      ]
+    },
+    {
+      "id": "req-13",
+      "what": "The shore below the bullet catcher, at the island's north-east point.",
+      "why": "Blocks After the Fight (episode-c1e2--after-the-fight). The slick drains into the rocks below the point, the ferry cheers from off the point, and the crews run down the range. Also where The Exercise and Unidentified Contact belong now (cards bi-dah.10.2, bi-dah.10.3), and First Contact's three places: the range, the water off the point, and the channel to the Old Landing (card bi-dah.10.4).",
+      "hint": "The water's edge at the end of the range, facing the open sea to the north-east, with the ferry route round the point in view.",
+      "status": "open",
+      "raisedAt": "2026-10-18T00:00:00Z",
+      "blocks": [
+        "episode-c1e2--after-the-fight"
+      ]
+    },
+    {
+      "id": "req-14",
+      "what": "The apron outside Hangar Two's doors.",
+      "why": "Blocks The Dressing Down (episode-c1e2--the-dressing-down). Vetch dresses Section Nine down in front of the crews, with the machines lined up on the apron. Board card bi-dah.10.6.",
+      "hint": "The hard standing in front of the Main Mech Hangar's doors.",
+      "status": "open",
+      "raisedAt": "2026-10-18T00:00:00Z",
+      "blocks": [
+        "episode-c1e2--the-dressing-down"
+      ]
     }
   ]
 }

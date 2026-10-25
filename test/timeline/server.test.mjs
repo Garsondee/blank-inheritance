@@ -187,7 +187,13 @@ test("the page only writes when it is live: the editing loads only with the serv
   const app = page("app.js");
   assert.match(app, /const LIVE = SOURCE\.startsWith\("api\/"\)/);
   assert.match(app, /if \(LIVE && TOKEN && !editing\) await startEditing\(\)/);
-  for (const f of [...PAGE_FILES]) assert.ok(!/method:\s*"(POST|PUT|DELETE)"/.test(page(f)), `${f} never writes`);
+  // The one POST outside the editing is the live page saying what she has open (design/narrative-agent.md §4): it
+  // writes nothing anywhere, lives in the server's memory, and the read-only copy never sends it.
+  for (const f of [...PAGE_FILES]) {
+    const text = f === "app.js" ? page(f).replace('fetch("api/viewing", { method: "POST"', "") : page(f);
+    assert.ok(!/method:\s*"(POST|PUT|DELETE)"/.test(text), `${f} never writes`);
+  }
+  assert.match(app, /if \(!LIVE\) return;\n\s*clearTimeout\(viewingTimer\);/, "only the live page reports what it shows");
   assert.match(page("editing.js"), /method: "POST"[^\n]*"x-timeline-token": TOKEN/);
   assert.match(page("editing.js"), /if \(!TOKEN\) return null;/);
 });

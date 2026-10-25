@@ -6,6 +6,46 @@
       "text": "Small deep-violet marks, always the same shade, appear at head height on walls where crowds stand and wait: queues, tram stops, waiting rooms.",
       "about": "Cicada"
     },
+    "comms-officer.comes-along": {
+      "text": "After the first fight, Wren tells Vetch she is coming to the hearing with Section Nine, and he can't refuse her without writing down why.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.comes-to-bat": {
+      "text": "The Comms Officer comes to bat for the players. She is a good character who can help the group, so the group needs to like her.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.keeps-time": {
+      "text": "Wren wears a heavy steel watch, with a plaited cord beside it that she doesn't explain, and she always says how old a piece of news is (\"that's two minutes old\"). Everything on her board is a little behind, and she knows exactly by how much.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.manner": {
+      "text": "Wren is in her late twenties, with her sleeves rolled, her cap pushed back and her hair escaping its bun, and she taps two fingers on the brim of her cap when she is thinking. On the net she is calm, quick and warm, and she calls every pilot by their own name, never by a section number. Off it she is informal and funny, and she asks more questions than she answers.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.name": {
+      "text": "The Comms Officer is Wren Ashida. On the net she gives her surname, \"Range, Ashida\", and to anyone she has talked through a bad morning she is Wren.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.tea-at-the-door": {
+      "text": "On the night after the first fight, Wren comes to Hangar Two's door off duty, with a flask of tea and seven cups, for anyone still there.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.unsure-and-disagrees": {
+      "text": "When the three things appear, the Comms Officer is unsure what to do. She disagrees with Vetch but cannot get a better answer quickly, which makes her a better ally to the group and shows that she cares about them.",
+      "about": "The Comms Officer"
+    },
+    "comms-officer.voice-they-can-trust": {
+      "text": "During operations the players have a voice in their ear they can trust, to keep Frame battles from becoming disasters.",
+      "about": "The Comms Officer"
+    },
+    "contributing-nations.send-tribute": {
+      "text": "Nations from across Golarion send the Directorate tribute to pay for the upkeep of its protection of the world.",
+      "about": "The contributing nations"
+    },
+    "deputy-director.find-out-and-tell-me": {
+      "text": "At Assembly the Deputy Director takes questions and answers plainly. A candidate who asks him a good question he can't answer is told \"Good question. I don't know. Find out, and tell me,\" and he remembers their name.",
+      "about": "The Deputy Director"
+    },
     "deputy-director.hears-refusals": {
       "text": "The Deputy Director hears every refused order from a new intake himself, the same day, in his office.",
       "about": "The Deputy Director"
@@ -13,6 +53,18 @@
     "deputy-director.name": {
       "text": "The Deputy Director is called Seiichi Takamine. His printed signature, on every acceptance letter, is too hurried to read.",
       "about": "The Deputy Director"
+    },
+    "deputy-director.the-ruling": {
+      "text": "At Section Nine's hearing the Deputy Director tells them they were wrong, that he would give the same order again, and that he is glad they are alive, and means all three. It goes on their files; if they turn out to have been right, that goes on too, in his hand. From the next day the Plot Room calls them.",
+      "about": "The Deputy Director"
+    },
+    "directorate-posts.duty-officer-aboard": {
+      "text": "On the morning of the first attack the island's duty officer is aboard the mainland ferry, coming back from the city, and out of radio reach.",
+      "about": "The Directorate's posts"
+    },
+    "directorate-posts.range-safety-officer-asked": {
+      "text": "The Range Safety Officer explains what he is watching for, in full and patiently, to any pilot who asks before their run.",
+      "about": "The Directorate's posts"
     },
     "directorate.alarm-never-real": {
       "text": "In a hundred and fifty years, the Directorate's alarm has never once been real.",
@@ -46,6 +98,10 @@
       "text": "Breaking curfew is a very minor offence: it is written down, and the candidate is told off.",
       "about": "The Directorate"
     },
+    "directorate.delegations-visit": {
+      "text": "Once a year, delegations from the nations that pay for the Directorate (Absalom, Katapesh, Taldor, Qadira, Cheliax and others) come to see what their money has built, and for weeks before they arrive the base is scrubbed.",
+      "about": "The Directorate"
+    },
     "directorate.digs": {
       "text": "The Directorate is Golarion's foremost gatherer of alien technology. It digs for it and locks it in deep storage vaults, so that it can't cause another disaster.",
       "about": "The Directorate"
@@ -76,6 +132,10 @@
     },
     "directorate.intake-size": {
       "text": "This year's intake is about forty candidates. The whole base turns out in the drill hall to welcome it.",
+      "about": "The Directorate"
+    },
+    "directorate.may-refuse-the-screen": {
+      "text": "A candidate may leave the intake medical without the needle, the DNA test. What follows is adjusted later; it will be a long time before the party gets into Gen 2 Frames.",
       "about": "The Directorate"
     },
     "directorate.missing-pilot-search": {
@@ -114,6 +174,10 @@
       "text": "Kurose sees the Directorate as both a grand mission against a disaster nobody expects to see and a heavy-work corps everybody relies on, and people joke about the gap.",
       "about": "The Directorate"
     },
+    "directorate.reports-welcome": {
+      "text": "Everyone in the Directorate is asked to report anything strange, and every report is read: ninety-nine in a hundred are nothing, and the hundredth is the reason the Directorate exists.",
+      "about": "The Directorate"
+    },
     "directorate.school-and-service": {
       "text": "The Directorate is a school and a service at once: candidates sit lessons, and they also drill, carry orders and stand watches.",
       "about": "The Directorate"
@@ -124,6 +188,10 @@
     },
     "directorate.sends-for-trainees": {
       "text": "Every year the Directorate sends for new trainees.",
+      "about": "The Directorate"
+    },
+    "directorate.told-minkai": {
+      "text": "To be allowed to settle in Kurose, the Directorate told the people of Minkai the truth: that Kurose would be the site of the next rift, the next eruption of exotic matter.",
       "about": "The Directorate"
     },
     "directorate.trainee-expectations": {
@@ -138,12 +206,16 @@
       "text": "The Directorate is a foreign army in the harbour: intruders, outsiders, even warmongers.",
       "about": "The Directorate"
     },
+    "directorate.watches-for-the-unusual": {
+      "text": "The Directorate has watched for unusual events for its entire existence. If a sea monster bit someone on the shore, it would want to know.",
+      "about": "The Directorate"
+    },
     "directorate.who-joins": {
       "text": "People apply to the Directorate, or are streamed on to it from school.",
       "about": "The Directorate"
     },
     "directorate.why-kurose-unexplained": {
-      "text": "The Directorate has never said publicly why it believes there will be another rift, or why it crossed the world to wait for it in a fishing village.",
+      "text": "The Directorate has never said how it knows the next rift will open at Kurose, or when it will come.",
       "about": "The Directorate"
     },
     "era.engines": {
@@ -153,6 +225,10 @@
     "era.two-hundred-years": {
       "text": "The rift at Kortos was about two hundred years ago, and the passage of time has changed much.",
       "about": "The age"
+    },
+    "exotic-matter.what-the-papers-say": {
+      "text": "In the Directorate's papers, the rift at Kortos was an eruption of exotic matter: matter that does not belong to this world's rules, and that grows on whatever is near it.",
+      "about": "Exotic matter"
     },
     "founders.charter-signatures": {
       "text": "The founding charter carries four signatures: a flowing hand, a quick doctor's scrawl, HYUCK in capitals pressed so hard the nib tore the paper, and small careful characters in a script nobody in Kurose reads.",
@@ -202,6 +278,14 @@
       "text": "Frames are purely mechanical: clanking machines, hard work to drive.",
       "about": "Frames"
     },
+    "frames.simple-to-pick-up": {
+      "text": "The vehicles and Frames offered to the players have abilities that are understandable and not overly complex. Players pick them up quickly, though their first fight still brings confusion and suboptimal plays.",
+      "about": "Frames"
+    },
+    "frames.the-tarp": {
+      "text": "Through a gap in Hangar Four's shutter, a tarp covers something the size of a Frame.",
+      "about": "Frames"
+    },
     "frames.what-a-frame-is": {
       "text": "A Frame is a mech: a walking machine with a pilot inside it.",
       "about": "Frames"
@@ -226,9 +310,25 @@
       "text": "Many aliens in the city refuse to disguise or tone down their appearance for anyone, and draw stares when they go out.",
       "about": "Glamour"
     },
+    "hulda-brack.takes-the-machines": {
+      "text": "After the first fight, Hulda Brack is loudly furious at the dented machines, never at the pilots, and takes the machines off Vetch's hands in front of the crews: \"Machines are mine now, Officer. You can have the children.\"",
+      "about": "Hulda Brack"
+    },
+    "hulda-brack.the-simple-version": {
+      "text": "At Familiarisation, Hulda Brack tells each pilot what their own machine does on its own, and promises that how to use the machines together will be taught at the combined drills after lunch.",
+      "about": "Hulda Brack"
+    },
+    "hyuck.on-the-range": {
+      "text": "On the morning of Section Nine's first walk down the range, a ridiculous prototype Frame tears past the other way at a dead run, with a gnoll whooping over the open net, and the Range Safety Officer orders it off his range. Nobody names its pilot.",
+      "about": "Hyuck"
+    },
     "hyuck.statue": {
       "text": "A weathered statue of a gnoll stands on the harbour with HYUCK on its plaque. People take it for somebody's mascot, since every picture of Hyuck shows a tall man with a sword.",
       "about": "Hyuck"
+    },
+    "inspector-sumida.whose-waterfront": {
+      "text": "On the evening after the first fight, Inspector Daigo Sumida of the Kurose police is waiting outside the Deputy Director's office, wanting to know what came across the channel at his waterfront, and why the police heard about it last.",
+      "about": "Inspector Sumida"
     },
     "kurose.everyday": {
       "text": "Kurose has electric light in most of its streets, a radio in most kitchens, trams that run on time, and factories that work through the night.",
@@ -258,6 +358,10 @@
       "text": "The change came so fast that it made winners and losers.",
       "about": "Kurose"
     },
+    "kurose.lives-with-it": {
+      "text": "Kurose has lived with the prophecy for six generations. Some families keep a bag packed by the door, some think about it every day, and most do not. Every child has been told since they were small that it is coming, and every one has decided for themselves what to do about that.",
+      "about": "Kurose"
+    },
     "kurose.locals-and-newcomers": {
       "text": "There is unrest between the families who lived in Kurose first and the hundreds of people from across Golarion who moved there to be part of the Directorate.",
       "about": "Kurose"
@@ -282,13 +386,33 @@
       "text": "Organised crime is a serious problem in Kurose.",
       "about": "Kurose"
     },
+    "kurose.prosperous-traders": {
+      "text": "That safety drew brave traders and brave workers, who grew prosperous in a city where goods were bought with the currency of nations from across Golarion.",
+      "about": "Kurose"
+    },
+    "kurose.set-up-shop": {
+      "text": "People from all over the world came to Kurose to set up shop.",
+      "about": "Kurose"
+    },
     "kurose.shape": {
       "text": "From above: a long bay with a beach and the city spread along it, a river through the middle with the tram lines following it inland, factories and smokestacks along the shore, and hills behind.",
+      "about": "Kurose"
+    },
+    "kurose.well-guarded": {
+      "text": "Kurose is so well guarded that few have ever dared to threaten it, and nothing has threatened it in over a century.",
       "about": "Kurose"
     },
     "kurose.winners-and-losers": {
       "text": "Some of the families who were there first did very well out of the Directorate. Some sold their land too cheaply and never forgave anybody.",
       "about": "Kurose"
+    },
+    "lieutenant-mizuno.twelve-minutes-out": {
+      "text": "When the three things rise off the island, the duty lance under Lieutenant Mizuno is twelve minutes out.",
+      "about": "Lieutenant Mizuno"
+    },
+    "main-mech-hangar.the-names-stay-up": {
+      "text": "On the night after the first fight, the chalk board by Hangar Two's door still has the morning's names on it, one to a machine. Tomoe Hashida won't let anyone rub them off: names come off when a pilot doesn't come back.",
+      "about": "Main Mech Hangar"
     },
     "manako.came-back-empty-handed": {
       "text": "He came back from that errand empty-handed and was laughed at, and he has spent years going over what he should have done.",
@@ -318,6 +442,10 @@
       "text": "Minkai feels it can more than defend itself.",
       "about": "Minkai"
     },
+    "minkai.cannot-answer-it": {
+      "text": "Nobody in Minkai has been able to answer what the Directorate told them, which is why the harbour has stayed the Directorate's however loudly its generals and admirals complain.",
+      "about": "Minkai"
+    },
     "minkai.grumbles": {
       "text": "The Directorate operating outside Minkai's national lines grates on its army and navy, and they complain about a foreign base in their harbour.",
       "about": "Minkai"
@@ -330,9 +458,25 @@
       "text": "Minkai's national pride is wounded.",
       "about": "Minkai"
     },
+    "night-regulars.tomoe-runs-the-book": {
+      "text": "On range days Tomoe Hashida, chief of Refit Crew Three, runs the crews' book on her chalk slate: odds on every new pilot, paid out in canteen tokens.",
+      "about": "The night regulars"
+    },
     "nobu.off-book": {
       "text": "Some of what Nobu hands out isn't Directorate stock. He buys it for cash from the ships' chandlers on the old town's waterfront, because issue never arrives on time.",
       "about": "Nobu"
+    },
+    "party.heroes-then-scolded": {
+      "text": "The first fight is generous and mechanically easy, and narratively hard if the players don't act effectively to help the people being attacked. That pressure pushes them to go against orders and become heroes: they feel like heroes against an unknown alien foe, and then the scolding brings them back down to earth.",
+      "about": "Section Nine"
+    },
+    "party.thrust-in-untaught": {
+      "text": "Section Nine are given their machines and told that how to use them effectively will all be explained. Before it is, the Watcher's children suddenly appear near the live-fire exercise and Section Nine are thrust into a fight, before anyone has told them how to use their abilities together.",
+      "about": "Section Nine"
+    },
+    "prophecy.kurose-is-the-site": {
+      "text": "Everyone in Kurose knows that the next rift will open there, and the city calls it the prophecy. It is the site of the next eruption of exotic matter.",
+      "about": "The prophecy"
     },
     "rift.converged": {
       "text": "Adventurers and magic-users converged to contain it, from across the island and then the whole region, among them the finest of Kortos's neighbouring states.",
@@ -382,12 +526,24 @@
       "text": "The history teacher, who also takes local studies, is called Ota.",
       "about": "The history teacher"
     },
+    "section-officer.his-book": {
+      "text": "Vetch keeps a small book of candidates who catch his eye for the wrong reason. At Assembly, anyone who stares at him, refuses to stand, heckles or laughs at the wrong moment goes in it, and he hands the first one the docket at Kit Issue.",
+      "about": "The Section Officer"
+    },
+    "section-officer.orders-them-not-to-act": {
+      "text": "When the exercise at the end of Episode Two turns into real combat, Vetch tells Section Nine not to act. They are put where the only sensible or heroic thing to do is act, and they still get in trouble with Vetch for acting.",
+      "about": "The Section Officer"
+    },
     "section-officer.the-docket": {
       "text": "On their first afternoon, Vetch sends Section Nine into the city with a stores docket for COMPOUND, LEVELLING, BUBBLE, ONE (1): the bubble in a spirit level.",
       "about": "The Section Officer"
     },
     "section-officer.the-drains": {
       "text": "At supper on the first day, Vetch reads Section Nine the night's worst job in front of the hall: storm drain clearance under the old town, from Dock C at twenty-one hundred.",
+      "about": "The Section Officer"
+    },
+    "section-officer.the-dressing-down": {
+      "text": "After the first fight, Section Nine are given a dressing down, built to make the group hate Vetch more.",
       "about": "The Section Officer"
     },
     "section-officer.the-job": {
@@ -401,6 +557,14 @@
     "shinobu.the-phone-in": {
       "text": "On an evening radio phone-in, a father tries hard not to shout: his seventeen-year-old daughter is being held without charge, and nobody will tell him where. Neither of them is named on air.",
       "about": "Shinobu Kudo"
+    },
+    "shucks.a-private-word": {
+      "text": "Before Section Nine's hearing, Doctor Mordant asks the Deputy Director for a private word, is let in at once ahead of everyone, and comes out smiling.",
+      "about": "Shucks Mordant"
+    },
+    "shucks.animated-skeleton": {
+      "text": "Shucks is literally an animated skeleton: an undead who has \"lived\" for a very long time by now.",
+      "about": "Shucks Mordant"
     },
     "shucks.hand-wandered": {
       "text": "Asked about his right hand, Shucks says it wandered off. He means it, and it sounds like a joke.",
@@ -418,9 +582,65 @@
       "text": "Shucks is the one founder the players meet at once: he runs their medical, and his badge says MORDANT.",
       "about": "Shucks Mordant"
     },
+    "shucks.the-note-for-t": {
+      "text": "On the morning of the intake medicals, Shucks's desk holds the sheet of the six irregular results, all Section Nine's, and a folded note for the Deputy Director: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\"",
+      "about": "Shucks Mordant"
+    },
+    "the-plot-room.cicada-chalked": {
+      "text": "After the first fight, the Plot Room's table shows the three contacts off the island's point beside a violet chip for the stencil on the sea wall, reported the day before, and someone has chalked \"Cicada?\" next to it.",
+      "about": "The Plot Room"
+    },
+    "the-plot-room.the-table": {
+      "text": "The Plot Room is a long, warm room full of quiet voices, most of it one table: a map of the whole city and the sea around it, drawn to scale, where plotters in headsets push markers about with long wooden rakes, under a gallery that looks down on the whole picture.",
+      "about": "The Plot Room"
+    },
+    "the-proving-ground.the-gulls": {
+      "text": "On the morning of the exercise the gulls won't land on one patch of water below the island's north-east point, which has a dark sheen like oil.",
+      "about": "The Proving Ground"
+    },
+    "the-proving-ground.the-range": {
+      "text": "The machines' hangar is next to the training grounds. From there the firing range runs to a bullet catcher at its far end, on the edge of the island, where machines can take positions facing the ocean to the north-east and fire out into it.",
+      "about": "The Proving Ground"
+    },
+    "the-proving-ground.the-stave": {
+      "text": "The slick from the first fight drained into the rocks below the island's north-east point, where a split crate stave stamped with the Old Landing chandlers' mark is wedged.",
+      "about": "The Proving Ground"
+    },
+    "the-young-one.not-bad": {
+      "text": "After the first fight the Young One arrives with the duty lance in one of its combat Frames, once the party has done the work, and tells them \"Section Nine? Not bad.\"",
+      "about": "The Young One"
+    },
     "visual-language.candidate-tunic": {
       "text": "A candidate's uniform is a slate teal-grey tunic with a high collar and brass buttons, worn over a cream shirt, with a small orange tab on the collar.",
       "about": "The visual language"
+    },
+    "watcher.children-building-sized": {
+      "text": "The Watcher's children are huge, building-sized enemies. The players fight them in Frames and vehicles, at Frame scale, and they can only be fought effectively with the special rules for that kind of combat.",
+      "about": "The Watcher"
+    },
+    "watcher.children-strange-and-flowing": {
+      "text": "The Watcher's children are strange, flowing creatures that move in unusual ways, and they give the players a feeling of the unknown.",
+      "about": "The Watcher"
+    },
+    "watcher.first-children-turn-on-blows": {
+      "text": "Each of the first three children goes straight for its target and ignores everything in its way, until something hits it; then it turns on whatever hit it.",
+      "about": "The Watcher"
+    },
+    "watcher.first-fight-an-alien-attack": {
+      "text": "The players' first encounter with the Watcher's children is like an attack by aliens, in the spirit of the first fight in Evangelion and its scary angels: it is scary, and it is a sudden, unexpected fight. The children act in a way that makes the group want to attack them and defend the city, which the escalation needs.",
+      "about": "The Watcher"
+    },
+    "watcher.the-slick-drains": {
+      "text": "Whatever the party beats in the first fight comes apart into a dark slick that runs, every drop the same way, into the sea below the island's north-east point.",
+      "about": "The Watcher"
+    },
+    "watcher.three-targets": {
+      "text": "The three children go for three different targets, doing different things in different places not too far from each other: one moves towards the firing range, one towards a passenger boat and one towards the city. It forces the players to swing into action against a complex threat.",
+      "about": "The Watcher"
+    },
+    "watcher.three-unknown-things": {
+      "text": "During an exercise at the end of Episode Two, three alien, completely unknown things appear out of thin air and start attacking things in the city.",
+      "about": "The Watcher"
     }
   }
 }

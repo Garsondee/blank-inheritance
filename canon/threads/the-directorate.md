@@ -1,6 +1,6 @@
 # The Directorate
 kind: thread
-lane: directorate · order: 8 · entities: directorate, deputy-director, commander, section-officer, nobu, hulda-brack, taka, nozomi, frames, school-history-teacher, visual-language
+lane: directorate · order: 8 · entities: directorate, deputy-director, commander, section-officer, nobu, hulda-brack, taka, nozomi, frames, school-history-teacher, visual-language, contributing-nations
 status: sketch · by: claude · source: D071 · from: cb:weave.3
 The institution the party serves, and finally runs.
 

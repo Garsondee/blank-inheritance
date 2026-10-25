@@ -33,6 +33,18 @@ status: decided · source: D032 · known: few · told: later
 There is a second kind of Frame, Anabala's, built from actual mitflit technology.
 status: decided · source: D032 · known: few · told: later
 
+## frames.simple-to-pick-up
+The vehicles and Frames offered to the players have abilities that are understandable and not overly complex. Players pick them up quickly, though their first fight still brings confusion and suboptimal plays.
+status: decided · source: D088 · known: some · told: in:episode-c1e2--familiarisation
+
+## frames.first-fight-on-the-city-map
+The first Frame-scale fight, Episode Two's First Contact, is an SF2E combat on the city map. The other scenes around it are theatre of the mind.
+status: decided · source: D091 · known: nobody · told: later
+
+## frames.the-tarp
+Through a gap in Hangar Four's shutter, a tarp covers something the size of a Frame.
+status: provisional · source: episode-c1e2--familiarisation · known: some · told: in:episode-c1e2--familiarisation
+
 ## Pencil
 
 ## frames.gen-1-diggers
@@ -49,7 +61,7 @@ status: sketch · by: claude · source: D071, D005, D033 · from: cb:words.16, c
 
 ## frames.prototype-under-the-tarp
 A Gen 2 prototype sits under a tarp in Hangar Four, glimpsed through the shutter in Episode Two's Familiarisation.
-status: sketch · by: claude · source: D071, D044 · from: cb:ch01.find.9, cb:ch04.gm.3, cb:plants.2 · known: few · told: in:episode-c1e2--familiarisation
+status: sketch · by: claude · source: D071, D044 · from: cb:ch01.find.9, cb:ch04.gm.3, cb:plants.2 · known: few · told: in:episode-c4e1--the-tarp
 
 ## frames.frame-sickness
 Frame Sickness: a pilot's first fight in each Gen 2 is under slowed 1 for the whole fight. Only Anabala and the senior staff know it exists until Gen 2 is offered.

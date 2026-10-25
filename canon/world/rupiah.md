@@ -13,6 +13,14 @@ status: decided · source: D028 · known: some · told: later
 Rupiah sits at the far end of the platform at the intake's assembly: high in the administration, there to watch the intake and not to be involved.
 status: decided · source: D058 · known: few · told: later
 
+## rupiah.male
+Rupiah is male.
+status: decided · source: D093 · known: everyone · told: later
+
+## rupiah.ally-and-boss
+Rupiah is an administrator who can be both an ally and a stern boss. A quest from Rupiah is aligned with the Directorate's direct purpose: preventing the collapse of the Directorate or of the city.
+status: decided · source: D094 · known: some · told: later
+
 ## Pencil
 
 ## rupiah.asked-the-gods

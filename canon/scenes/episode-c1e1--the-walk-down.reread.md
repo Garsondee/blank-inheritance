@@ -121,3 +121,8 @@ Re-read against `canon/reread.md` version 3 · by Claude · state: awaiting Ingr
   so the crossing's secret is untouched.
 - **R3.** No history, no tool names in any of the three.
 - **For Ingram.** The twists are Claude's first attempt at what she asked for; rewrite or cut any of them.
+
+## R38 and R39 · 2026-10-18 · re-read version 6
+
+**R38.** Refusing at Dock C: the Deputy Director's office now; the rest take the launch.
+**R39.** Not a fight.

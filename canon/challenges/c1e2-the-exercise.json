@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/challenge.schema.json",
+  "id": "c1e2-the-exercise",
+  "type": "challenge",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "The Exercise",
+  "description": "Live fire at targets moored out at sea, and an optional look at the water.",
+  "levelContext": 2,
+  "checks": [
+    {
+      "id": "live-fire",
+      "name": "Hit the targets",
+      "skillOptions": [
+        "piloting",
+        "perception"
+      ],
+      "dc": {
+        "value": 16,
+        "basis": "level 2, no adjustment",
+        "adjustment": "none"
+      },
+      "outcomes": {
+        "criticalSuccess": "Two floats gone in one volley. Top of Tomoe's slate.",
+        "success": "A float split and sunk. A tick on the slate.",
+        "failure": "Spray, and a lot of it. Wren is kind about it.",
+        "criticalFailure": "A round skips off the water towards the moorings, and the Range Safety Officer calls the line safe until they've reset."
+      },
+      "repeatable": false
+    },
+    {
+      "id": "the-gulls",
+      "name": "Watch the water",
+      "skillOptions": [
+        "perception",
+        "nature"
+      ],
+      "dc": {
+        "value": 16,
+        "basis": "level 2, no adjustment",
+        "adjustment": "none"
+      },
+      "insight": true,
+      "outcomes": {
+        "criticalSuccess": "As success, and under the sheen, wedged in the rocks below the point, is a dark broken shape like a crate.",
+        "success": "The gulls won't land on one patch of water below the point. It has a dark sheen, like oil.",
+        "failure": "Gulls, sea, floats.",
+        "criticalFailure": "They watch the gulls so hard they miss their turn on the line."
+      },
+      "repeatable": false
+    }
+  ],
+  "resolutionMode": "narrative-only",
+  "participants": [
+    "Each pilot"
+  ],
+  "relatedRefs": [
+    "episode-c1e2-scheduled-exercise",
+    "episode-c1e2--the-exercise"
+  ],
+  "notes": "The score only matters to Tomoe's book."
+}

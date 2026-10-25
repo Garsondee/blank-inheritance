@@ -43,3 +43,18 @@ test("ink is what Episode One tells or relies on, plus the truth behind it", () 
   assert.ok(!ink.has("a.later"));
   assert.deepEqual(plan(m).moves.map((x) => [x.id, x.to, x.by]), [["a.later", "sketch", "ingram"]]);
 });
+
+test("what she decides or accepts from D070 on is ink; an accept before D070, or by an import record, is not", () => {
+  const fact = (id, status, source) => ({ id, entity: "a", text: "x", status, source, told: "later", truth: null });
+  const m = {
+    scenes: [], objectives: [],
+    decisions: [{ id: "D071", kind: "import" }, { id: "D090" }],
+    world: [{ id: "a", facts: [
+      fact("a.decided", "decided", ["D090"]), fact("a.accepted", "accepted", ["D090"]),
+      fact("a.old-accept", "accepted", ["D012"]), fact("a.imported", "accepted", ["D071"]),
+    ] }],
+  };
+  const ink = inkSet(m);
+  assert.ok(ink.has("a.decided") && ink.has("a.accepted"));
+  assert.ok(!ink.has("a.old-accept") && !ink.has("a.imported"));
+});

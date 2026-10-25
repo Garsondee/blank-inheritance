@@ -52,6 +52,14 @@ status: accepted · source: D044 · known: everyone · told: in:episode-c1e1--as
 On the charter, the flowing hand is Rupiah's, the doctor's scrawl is Shucks's, the capitals are Hyuck's, and the small careful characters are Anabala's, in mitflit script.
 status: accepted · source: D044 · known: few · told: later
 
+## founders.what-they-are-for
+The founders aren't meant to be important or meaningful in themselves. They are partly fun, because the players see their old characters moving around, and partly powerful, high-placed authority figures who give the players interesting story interactions. They eventually tell the players about events in the history that never played out at the table. They exist to be eclipsed by the players, and they turn up in the final fight with strong effect.
+status: decided · source: D094 · known: nobody · told: later
+
+## founders.not-a-mystery
+The players won't be surprised to see their old characters: who the founders are isn't a mystery to them. What these old allies are up to is.
+status: decided · source: D094 · known: nobody · told: later
+
 ## Pencil
 
 ## founders.can-be-eclipsed

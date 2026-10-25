@@ -4,6 +4,7 @@ import { DEFAULT_CONFIG, bufferFor, gatesFrom, paceFor } from "./pace.mjs";
 import { CLAUDE, INGRAM, ROADS, indexCards, isOpen, isWork, kindOf, readMinutesFor, readyForClaude, roadOf } from "./cards.mjs";
 import { DEFAULT_REQUIRED, RUNGS, evaluateLadder } from "./ladder.mjs";
 import { kindOfScene, parsePlanNote, seamsOf } from "./plan.mjs";
+import { annotateItems } from "./where.mjs";
 import { nextMove, proposeToday, queueItems, queueTotals } from "./rank.mjs";
 import { lightsOf, worstLight } from "./safety.mjs";
 import { dateText, dayOf } from "./time.mjs";
@@ -72,6 +73,14 @@ export function buildSnapshot(input) {
     if (minutes !== null) readMinutes.set(r.id, minutes);
     const card = cardOfScene.get(r.id) || null;
     const kind = kindOfScene(f);
+    // Where its pieces live, so a problem can point at the place to fix it.
+    const files = {
+      plan: canon.planAt?.get(r.id) ?? null,
+      scene: doc ? `canon/scenes/${r.id}.json` : null,
+      reread: reread ? `canon/scenes/${r.id}.reread.md` : null,
+      place: so?.locationRef ?? null,
+    };
+    annotateItems(ladder.rungs, files);
     return {
       id: r.id,
       n: perGroup.get(ep),
@@ -100,6 +109,7 @@ export function buildSnapshot(input) {
       changed: Boolean(receipt && doc && receipt.hash !== doc.hash),
       reread: reread ? { against: reread.against, date: reread.date, state: reread.state } : null,
       card: card ? { id: card.id, status: card.status, assignee: card.assignee ?? null } : null,
+      files,
     };
   });
 

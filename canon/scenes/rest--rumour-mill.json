@@ -620,10 +620,10 @@
           "text": "There are people in the city who will sell you anything, including a pass off the island."
         },
         {
-          "text": "Nobody at the Founding Day speeches has ever said why the Directorate came to Kurose, of all places.",
+          "text": "Nobody at the Founding Day speeches has ever said how the Directorate knows the next one will be here, of all places.",
           "plot": true,
           "fact": "directorate.why-kurose-unexplained",
-          "hint": "Invites the question of why."
+          "hint": "Invites the question of how."
         }
       ],
       "lies": [

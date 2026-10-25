@@ -1,7 +1,19 @@
 # Exotic matter
 kind: thing
 
+## exotic-matter.second-vial
+After First Impact, digging in the ruins of the mitflit spaceship on Kortos, the Directorate found a second vial of exotic matter and guarded it with intense caution.
+status: decided · source: D096 · known: few · told: later
+
+## exotic-matter.what-the-papers-say
+In the Directorate's papers, the rift at Kortos was an eruption of exotic matter: matter that does not belong to this world's rules, and that grows on whatever is near it.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
 ## Pencil
+
+## exotic-matter.who-took-it
+Who took the second vial out of the Cold Storage vault before the party got there is not decided.
+status: open · source: D096 · known: nobody · told: later · candidates: "The Watcher alone, grain by grain through seams the seals cannot see: the vault is checked by its seals and never by looking, so nobody knew" | "The Watcher's children, who follow the Directorate's own convoy traffic down" | "Cicada, on Manako's order to take the weapon out of the Directorate's hands" | "An insider under the donors' pressure, who ships it out as proof of alien technology and loses it to the Watcher" | "More than one hand in turn: an insider moves it, Cicada takes it, the Watcher ends up with it" · decide-by: before the plan places the vault dive
 
 ## exotic-matter.what-and-where
 Exotic matter is the fuel the makers' ships run on, and what the four dropped at Kortos. Spilled, it opens a rift that grows on everything near it. More was found in the generation ship at Kortos, once First Impact had opened it up. The Directorate knows the search ship may carry the same exotic matter the founders dropped at Kortos, and any it finds is the most carefully guarded thing it owns.

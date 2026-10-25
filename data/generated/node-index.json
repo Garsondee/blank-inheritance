@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-12T14:42:05.151Z",
+  "generatedAt": "2026-10-25T00:17:55.062Z",
   "generatedBy": "tools/node-registry/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
     "total": 104,
@@ -7,14 +7,16 @@
     "resolved": 78,
     "superseded": 0,
     "brokenRefs": 0,
-    "orphans": 2,
+    "orphans": 4,
     "duplicateIds": 0
   },
   "brokenRefs": [],
   "duplicateIds": [],
   "orphans": [
+    "arc-what-shucks-said",
     "mystery-ledger-1",
-    "arc-gen1-baseline-inverted-by-gen2"
+    "arc-gen1-baseline-inverted-by-gen2",
+    "arc-contacts-that-never-travelled"
   ],
   "openByAge": [
     {
@@ -73,8 +75,7 @@
         "kind": "markdown"
       },
       "referencedBy": [
-        "data/intray/unorganised/live-before-replacement-2026-09-21/episode-c1e1--intake-medicals.json#beats.5.nodeRefs",
-        "data/scene-briefs/episode-c1e2--the-hammer.json#beats.5.nodeRefs"
+        "data/intray/unorganised/live-before-replacement-2026-09-21/episode-c1e1--intake-medicals.json#beats.5.nodeRefs"
       ]
     },
     {
@@ -90,9 +91,7 @@
         "file": "quarantine/ideas/story/bible/characters/shucks-mordant.md",
         "kind": "markdown"
       },
-      "referencedBy": [
-        "data/scene-briefs/episode-c1e2--the-hammer.json#beats.4.nodeRefs"
-      ]
+      "referencedBy": []
     },
     {
       "id": "arc-the-countersignature",
@@ -180,8 +179,7 @@
         "data/intray/unorganised/live-before-replacement-2026-09-21/episode-c1e1--the-errand.json#beats.3.nodeRefs",
         "data/intray/unorganised/live-before-replacement-2026-09-21/episode-c1e1--the-road-in.json#beats.3.nodeRefs",
         "data/scene-briefs/episode-c1e2--slack-water.json#beats.3.nodeRefs",
-        "data/scene-briefs/episode-c1e2--the-board.json#beats.3.nodeRefs",
-        "data/scene-briefs/episode-c1e2--unidentified-contact.json#beats.0.nodeRefs"
+        "data/scene-briefs/episode-c1e2--the-board.json#beats.3.nodeRefs"
       ]
     },
     {
@@ -312,10 +310,7 @@
         "file": "quarantine/ideas/story/dossier-observer.md",
         "kind": "markdown"
       },
-      "referencedBy": [
-        "data/scene-briefs/episode-c1e2--unidentified-contact.json#beats.0.nodeRefs",
-        "data/scene-briefs/episode-c1e2--unidentified-contact.json#beats.1.nodeRefs"
-      ]
+      "referencedBy": []
     },
     {
       "id": "bleed-visibility",

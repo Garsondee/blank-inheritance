@@ -242,7 +242,7 @@
       "npcRef": "section-officer",
       "text": "Vetch walks the line, finds fault with each of them, and hands Section Nine a docket. Show the table. <trig id=\"vetch-inspects\"/> <trig id=\"give-docket\"/>",
       "readAloud": "He hands the docket to whoever is nearest. It reads: COMPOUND, LEVELLING, BUBBLE, ONE (1). Collect from the instrument makers. Sign here, here, and on the reverse.\n\n\"Second period first. Then the city. Back to me by nineteen hundred.\"",
-      "note": "Plant: It's a direct order, and refusing one is the serious thing the Deputy Director warned them about.\nIf someone refuses it: Vetch writes their name down, slowly: \"The Deputy Director will see you at seventeen hundred.\" The rest go.\nSecret: There's no such part. Vetch sends every new section for the bubble in a spirit level. It was done to him once.",
+      "note": "If anyone is in Vetch's book: He hands them the docket, not the nearest.\nPlant: It's a direct order, and refusing one is the serious thing the Deputy Director warned them about.\nIf someone refuses it: Vetch writes their name down, slowly: \"The Deputy Director will see you at seventeen hundred.\" The rest go.\nSecret: There's no such part. Vetch sends every new section for the bubble in a spirit level. It was done to him once.",
       "handoutRef": "the-docket",
       "triggers": [
         {

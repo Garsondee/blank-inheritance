@@ -24,7 +24,7 @@
       "outcomes": {
         "criticalSuccess": "They carry it off so well that an officer on the platform nods at them.",
         "success": "Nobody notices a thing.",
-        "failure": "A neighbour notices they don't know the words and asks, kindly, where they're from.",
+        "failure": "Faruq, beside them, catches their eye: he doesn't know the words either. He asks, kindly, where they're from.",
         "criticalFailure": "They're loudly wrong exactly where the piano stops. Somebody on the platform makes a note."
       },
       "repeatable": false

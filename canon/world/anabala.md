@@ -1,6 +1,10 @@
 # Anabala
 kind: person
 
+## anabala.mitflit-expert
+Anabala knows mitflit technology and runs the Mk 2, the second-generation Frames. She is a source of information and quests about the mitflits and their technology, and at some point she introduces the group to the mitflits in the city.
+status: decided · source: D094 · known: few · told: later
+
 ## Pencil
 
 ## anabala.free-agent

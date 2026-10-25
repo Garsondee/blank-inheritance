@@ -220,8 +220,8 @@ Cicada's theology reads the Watcher's attention as meaningful, so when the Watch
 status: sketch · by: claude · source: D074, D020 · from: d-gen2:6-why-cicada-gets-it-backwards · known: nobody · told: later
 
 ## cicada.farming-it
-Cicada is not revealing the Watcher, it is farming it. Every demonstration is a meal, and the citywide simultaneous emergence is a mass feeding event. Manako believes he is waking the city to a god; he has spent decades making one.
-status: sketch · by: claude · source: D078 · from: v4:food-not-a-phase-agent-and-not-fuel · known: nobody · told: later
+Cicada is not revealing the Watcher, it is farming it. Every demonstration is a meal, and the citywide simultaneous emergence is a mass feeding event. Manako believes he is showing the city a gentle thing so that it will not fear it; he has spent decades feeding something that does not stay gentle.
+status: sketch · by: claude · source: D078, D096 · from: v4:food-not-a-phase-agent-and-not-fuel · known: nobody · told: later
 
 ## cicada.lieutenants-learn
 Each recurring Cadre lieutenant gets a stat block fitted to the level of the encounter, and they learn new tricks as the group fights them, so they stay a challenge and keep surprising the group. Each one's signature ability, escape, counter and voice never change; level and stats do, with exactly one new named ability per appearance.

@@ -4,7 +4,8 @@ import { expect, test } from 'claude-code/testing'
 import { contextLine } from '../hooks/context'
 import { agoText, clip, minutesText, plural, spanText } from '../hooks/format'
 import { KINDS, lightOfRow, parseSnap, rowsOf, sceneGroups, visibleQueue } from '../hooks/model'
-import { briefMeText, looksRightText, needsWorkText, nextText, sayText, startCardText, stopReportText, talkAboutText, toolLabel } from '../hooks/prompts'
+import { briefMeText, fixText, looksRightText, needsWorkText, nextText, sayText, showFileText, startCardText, stopReportText, talkAboutText, toolLabel } from '../hooks/prompts'
+import { nextLabel, rungPlan } from '../hooks/fixes'
 import { TOOL_SPECS, planTool, toolName } from '../hooks/tools'
 import { answersOf } from '../hooks/screens/notes'
 import { SNAPSHOT } from './fixtures/snapshot'
@@ -139,4 +140,70 @@ test('what she types carries one line of where she is, only when she typed it an
   expect(contextLine('composer', { ...ui, tab: 'queue', scene: null, open: 'bi-bm3.1' }, SNAPSHOT)).toContain('the queue item bi-bm3.1')
   expect(contextLine('composer', { ...ui, tab: 'notes', scene: null, brief: 'b1' }, SNAPSHOT)).toContain('the brief b1')
   expect(contextLine('composer', { ...ui, tab: 'home' }, SNAPSHOT)).toBeNull()
+})
+
+const row = (id: string): any => SNAPSHOT.scenes.rows.find((r: any) => r.id === `episode-c1e1--${id}`)
+const titleOf = (id: string) => SNAPSHOT.scenes.rows.find((r: any) => r.id === id)?.title ?? id
+
+test("a row's next step says who and what, and nothing when the scene is ready", () => {
+  expect(nextLabel(row('assembly'))).toBe('Claude: re-read')
+  expect(nextLabel({ ...row('assembly'), step: { rung: 'read', who: 'you', text: '' } })).toBe('You: read it')
+  expect(nextLabel({ ...row('assembly'), step: { rung: 'run', who: 'both', text: '' } })).toBe('Both: play it')
+  expect(nextLabel({ ...row('assembly'), ready: true })).toBeNull()
+  expect(nextLabel({ ...row('assembly'), step: null })).toBeNull()
+})
+
+test('each rung offers the buttons for mending it, and each thing wrong offers its own', () => {
+  const assembly = rungPlan(row('assembly'), 'checks', titleOf)
+  expect(assembly.intents.map(i => [i.kind, i.label])).toEqual([['ask', 'Fix with Claude'], ['point', 'On the Timeline']])
+  expect(assembly.items.map(p => p.item.tag)).toEqual(['S1', 'P2'])
+  expect(assembly.items[1].intents).toEqual([{ kind: 'file', key: 'fx-file-1', label: 'Show the file', path: 'data/locations/the-drill-hall.json' }])
+
+  const kit = rungPlan(row('kit-issue'), 'seams', titleOf)
+  const promised = kit.items.find(p => p.item.point)!
+  expect(promised.intents.map(i => i.kind)).toEqual(['point', 'file'])
+  expect(kit.intents.map(i => i.kind)).toEqual(['ask', 'file']) // the plan row, to see where it sits
+
+  const placed = rungPlan(row('kit-issue'), 'placed', titleOf)
+  expect(placed.hint).toContain('Location Editor')
+  expect(placed.intents[0]).toMatchObject({ kind: 'ask', primary: true, label: 'Ask Claude for candidate places' })
+
+  const reread = rungPlan(row('assembly'), 'reread', titleOf)
+  expect(reread.intents.map(i => i.label)).toEqual(['Ask Claude to re-read it', 'Show the re-read'])
+})
+
+test('a rung that is done offers no fix, only what she can still do', () => {
+  const written = rungPlan(row('assembly'), 'written', titleOf)
+  expect(written.intents.some(i => i.kind === 'ask')).toBe(false)
+  const read = rungPlan(row('assembly'), 'read', titleOf)
+  expect(read.intents).toEqual([{ kind: 'mark', key: 'fx-mark', label: 'Mark read again', primary: false }])
+  const run = rungPlan(row('assembly'), 'run', titleOf)
+  expect(run.intents.map(i => [i.kind, i.label])).toEqual([['ran', 'I played it in Foundry'], ['ask', 'Ask Claude to run it']])
+})
+
+test('a hand-off that names another scene offers to go there, by that scene\'s own name', () => {
+  const r = { ...row('kit-issue'), rungs: { ...row('kit-issue').rungs, seams: { state: 'fail', why: 'x', items: [{ text: 'follows Assembly, but runs before it', scene: 'episode-c1e1--assembly' }] } } }
+  const plan = rungPlan(r, 'seams', titleOf)
+  expect(plan.items[0].intents).toEqual([{ kind: 'goto', key: 'fx-go-0', label: 'Go to Assembly', scene: 'episode-c1e1--assembly' }])
+})
+
+test('"Fix with Claude" says what is wrong, where it lives and how to go about it, and protects her own words', () => {
+  const text = fixText(row('assembly'), 'checks', 'Checks', 'broken')
+  expect(text).toContain('Ingram pressed "Fix with Claude" on the Checks cell of "Assembly" (episode-c1e1--assembly)')
+  expect(text).toContain('What is wrong (broken): 2 required checks failing.')
+  expect(text).toContain('- S1 (seam): opens with no locationRef and is not `scattered` -- every other state owes a real coordinate  [canon/scenes/episode-c1e1--assembly.json]')
+  expect(text).toContain('its plan row canon/plan/chapter-01.md:27; the scene canon/scenes/episode-c1e1--assembly.json')
+  expect(text).toContain('its place data/locations/the-drill-hall.json')
+  expect(text).toContain('How to go about it: Read the failing checks')
+  expect(text).toContain('run npm run edits before you touch any scene text')
+  expect(text).toContain('Keep its card (bi-bm3.12) up to date.')
+  // siting stays hers
+  expect(fixText(row('kit-issue'), 'placed', 'Placed', 'broken')).toContain('Siting is her call')
+})
+
+test('"Show the file" asks Claude to open it in the Files pane at the line, and to change nothing', () => {
+  expect(showFileText({ id: 'episode-c1e1--assembly', title: 'Assembly' }, 'canon/plan/chapter-01.md', 27)).toBe(
+    'Ingram pressed "Show the file" in Launch Control: canon/plan/chapter-01.md at line 27, about "Assembly" (episode-c1e1--assembly). Open it for her in the app\'s Files pane (show_pane, pane "file", line 27) and say in one sentence what she should look at there. Do not change anything.',
+  )
+  expect(showFileText({ id: 'a', title: 'A' }, 'data/locations/x.json')).not.toContain('line')
 })

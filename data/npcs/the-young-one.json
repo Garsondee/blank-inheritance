@@ -81,5 +81,38 @@
         ]
       }
     ]
+  },
+  "socialProfile": {
+    "attitude": "friendly",
+    "facts": [
+      {
+        "id": "a-little-competitive",
+        "text": "He is a year or two ahead of them and can't help measuring Section Nine against himself. His praise is real, and so is the dig that comes with it.",
+        "revealTrigger": {
+          "narrative": "Any conversation with him about flying, or about their assignment."
+        },
+        "revealed": false,
+        "revealedNote": null
+      },
+      {
+        "id": "noticed-how-they-turned-them",
+        "text": "He watched how they turned the three things off their targets, and noticed that nobody had taught them to. He wants to know how they knew.",
+        "revealTrigger": {
+          "narrative": "Talking to him after Episode Two's first fight."
+        },
+        "revealed": false,
+        "revealedNote": null
+      },
+      {
+        "id": "harbour-patrol",
+        "text": "His own duty is harbour patrol. He knows the water round the island, and the tug crews, by sight.",
+        "revealTrigger": {
+          "skill": "diplomacy",
+          "dc": 15
+        },
+        "revealed": false,
+        "revealedNote": null
+      }
+    ]
   }
 }

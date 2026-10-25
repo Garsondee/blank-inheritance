@@ -59,6 +59,24 @@
       "canon": "comms-officer",
       "settled": [
         {
+          "id": "comms-officer.name",
+          "text": "The Comms Officer is Wren Ashida. On the net she gives her surname, \"Range, Ashida\", and to anyone she has talked through a bad morning she is Wren.",
+          "status": "accepted",
+          "known": "some",
+          "told": "in:episode-c1e2--the-walk-out",
+          "toldAt": "The Walk Out",
+          "heldBack": false
+        },
+        {
+          "id": "comms-officer.manner",
+          "text": "Wren is in her late twenties, with her sleeves rolled, her cap pushed back and her hair escaping its bun, and she taps two fingers on the brim of her cap when she is thinking. On the net she is calm, quick and warm, and she calls every pilot by their own name, never by a section number. Off it she is informal and funny, and she asks more questions than she answers.",
+          "status": "accepted",
+          "known": "some",
+          "told": "in:episode-c1e2--the-walk-out",
+          "toldAt": "The Walk Out",
+          "heldBack": false
+        },
+        {
           "id": "comms-officer.unsure-and-disagrees",
           "text": "When the three things appear, the Comms Officer is unsure what to do. She disagrees with Vetch but cannot get a better answer quickly, which makes her a better ally to the group and shows that she cares about them.",
           "status": "decided",
@@ -66,16 +84,63 @@
           "told": "in:episode-c1e2--unidentified-contact",
           "toldAt": "Unidentified Contact",
           "heldBack": false
-        }
-      ],
-      "open": [
+        },
         {
-          "id": "comms-officer.name",
-          "text": "The Comms Officer has no name yet. It should sound like a real Directorate radio person, not a mysterious figure.",
-          "candidates": [],
-          "decideBy": "before she is named in a scene"
+          "id": "comms-officer.keeps-time",
+          "text": "Wren wears a heavy steel watch, with a plaited cord beside it that she doesn't explain, and she always says how old a piece of news is (\"that's two minutes old\"). Everything on her board is a little behind, and she knows exactly by how much.",
+          "status": "accepted",
+          "known": "some",
+          "told": "in:episode-c1e2--unidentified-contact",
+          "toldAt": "Unidentified Contact",
+          "heldBack": false
+        },
+        {
+          "id": "comms-officer.voice-they-can-trust",
+          "text": "During operations the players have a voice in their ear they can trust, to keep Frame battles from becoming disasters.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e2--first-contact",
+          "toldAt": "First Contact",
+          "heldBack": false
+        },
+        {
+          "id": "comms-officer.comes-along",
+          "text": "After the first fight, Wren tells Vetch she is coming to the hearing with Section Nine, and he can't refuse her without writing down why.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-plot-room",
+          "toldAt": "The Plot Room",
+          "heldBack": false
+        },
+        {
+          "id": "comms-officer.comes-to-bat",
+          "text": "The Comms Officer comes to bat for the players. She is a good character who can help the group, so the group needs to like her.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e2--the-hammer",
+          "toldAt": "The Hammer",
+          "heldBack": false
+        },
+        {
+          "id": "comms-officer.tea-at-the-door",
+          "text": "On the night after the first fight, Wren comes to Hangar Two's door off duty, with a flask of tea and seven cups, for anyone still there.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-names-are-still-up",
+          "toldAt": "The Names Are Still Up",
+          "heldBack": false
+        },
+        {
+          "id": "comms-officer.attitude",
+          "text": "Wren starts Friendly towards Section Nine, before she has met them: she read their names off the board that morning.",
+          "status": "accepted",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
         }
       ],
+      "open": [],
       "sketched": 3
     },
     "daisuke": {
@@ -106,12 +171,30 @@
           "heldBack": false
         },
         {
+          "id": "deputy-director.find-out-and-tell-me",
+          "text": "At Assembly the Deputy Director takes questions and answers plainly. A candidate who asks him a good question he can't answer is told \"Good question. I don't know. Find out, and tell me,\" and he remembers their name.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e1--assembly",
+          "toldAt": "Assembly",
+          "heldBack": false
+        },
+        {
           "id": "deputy-director.hears-refusals",
           "text": "The Deputy Director hears every refused order from a new intake himself, the same day, in his office.",
           "status": "provisional",
           "known": "some",
           "told": "in:episode-c1e1--the-errand",
           "toldAt": "The Errand",
+          "heldBack": false
+        },
+        {
+          "id": "deputy-director.the-ruling",
+          "text": "At Section Nine's hearing the Deputy Director tells them they were wrong, that he would give the same order again, and that he is glad they are alive, and means all three. It goes on their files; if they turn out to have been right, that goes on too, in his hand. From the next day the Plot Room calls them.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-hammer",
+          "toldAt": "The Hammer",
           "heldBack": false
         }
       ],
@@ -345,6 +428,24 @@
           "told": "later",
           "toldAt": "later",
           "heldBack": true
+        },
+        {
+          "id": "manako.saw-it-happen",
+          "text": "Manako watched the city kill one of the first representations of the Watcher and his wife or partner in the same moment.",
+          "status": "decided",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "manako.knows-it-means-no-harm",
+          "text": "Manako knows the Watcher means no harm. He has spent a lot of time studying it, and despite its worrying appearance it turned out to be affectionate, trusting, certainly sentient and just watchful.",
+          "status": "decided",
+          "known": "nobody",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
         }
       ],
       "open": [
@@ -411,7 +512,7 @@
           "decideBy": "before Chapter 12 is written"
         }
       ],
-      "sketched": 42
+      "sketched": 43
     },
     "michiru": {
       "blurb": "Third-term candidate, dealer and keeper of the debt board",
@@ -536,7 +637,17 @@
     "range-safety-officer": {
       "blurb": "Range Safety Officer, The Proving Ground (Directorate)",
       "canon": "directorate-posts.range-safety-officer",
-      "settled": [],
+      "settled": [
+        {
+          "id": "directorate-posts.range-safety-officer-asked",
+          "text": "The Range Safety Officer explains what he is watching for, in full and patiently, to any pilot who asks before their run.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-walk-out",
+          "toldAt": "The Walk Out",
+          "heldBack": false
+        }
+      ],
       "open": [],
       "sketched": 2
     },
@@ -638,6 +749,15 @@
           "heldBack": false
         },
         {
+          "id": "section-officer.his-book",
+          "text": "Vetch keeps a small book of candidates who catch his eye for the wrong reason. At Assembly, anyone who stares at him, refuses to stand, heckles or laughs at the wrong moment goes in it, and he hands the first one the docket at Kit Issue.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e1--assembly",
+          "toldAt": "Assembly",
+          "heldBack": false
+        },
+        {
           "id": "section-officer.the-docket",
           "text": "On their first afternoon, Vetch sends Section Nine into the city with a stores docket for COMPOUND, LEVELLING, BUBBLE, ONE (1): the bubble in a spirit level.",
           "status": "decided",
@@ -671,6 +791,15 @@
           "known": "nobody",
           "told": "in:episode-c1e2--unidentified-contact",
           "toldAt": "Unidentified Contact",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.the-dressing-down",
+          "text": "After the first fight, Section Nine are given a dressing down, built to make the group hate Vetch more.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e2--the-dressing-down",
+          "toldAt": "The Dressing Down",
           "heldBack": false
         },
         {
@@ -709,7 +838,26 @@
     "shop-boss": {
       "blurb": "Head of the machine shop — every one of the party's repair crews answers to her (Directorate)",
       "canon": "hulda-brack",
-      "settled": [],
+      "settled": [
+        {
+          "id": "hulda-brack.the-simple-version",
+          "text": "At Familiarisation, Hulda Brack tells each pilot what their own machine does on its own, and promises that how to use the machines together will be taught at the combined drills after lunch.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--familiarisation",
+          "toldAt": "Familiarisation",
+          "heldBack": false
+        },
+        {
+          "id": "hulda-brack.takes-the-machines",
+          "text": "After the first fight, Hulda Brack is loudly furious at the dented machines, never at the pilots, and takes the machines off Vetch's hands in front of the crews: \"Machines are mine now, Officer. You can have the children.\"",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-dressing-down",
+          "toldAt": "The Dressing Down",
+          "heldBack": false
+        }
+      ],
       "open": [
         {
           "id": "hulda-brack.age-and-history",
@@ -752,12 +900,39 @@
           "heldBack": false
         },
         {
+          "id": "shucks.animated-skeleton",
+          "text": "Shucks is literally an animated skeleton: an undead who has \"lived\" for a very long time by now.",
+          "status": "decided",
+          "known": "everyone",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.the-note-for-t",
+          "text": "On the morning of the intake medicals, Shucks's desk holds the sheet of the six irregular results, all Section Nine's, and a folded note for the Deputy Director: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\"",
+          "status": "provisional",
+          "known": "few",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
           "id": "shucks.rand-signature",
           "text": "When Section Nine climb out of the drains, Vetch is holding their vial requisition, countersigned in green ink over Medical's stamp: Rand, Medical. Nobody called Rand works in Medical; he has asked.",
           "status": "provisional",
           "known": "few",
           "told": "in:episode-c1e1--flood-tunnel",
           "toldAt": "Flood Tunnel Clearance",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.a-private-word",
+          "text": "Before Section Nine's hearing, Doctor Mordant asks the Deputy Director for a private word, is let in at once ahead of everyone, and comes out smiling.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-hammer",
+          "toldAt": "The Hammer",
           "heldBack": false
         },
         {
@@ -810,6 +985,24 @@
           "text": "If Section Nine files no requisition, Rand countersigns whatever paper of theirs goes in that night instead: the docket handed back, or the receipt for a vial they bought. On the back of a docket it writes \"Received, one (1).\"",
           "status": "provisional",
           "known": "nobody",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.the-screen",
+          "text": "The intake screen is Shucks using magic to probe a candidate's DNA, and its objective is uncovering traces of mitflit DNA. A lie about a candidate's parents doesn't matter to it.",
+          "status": "decided",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.natural-ally",
+          "text": "Shucks, being a doctor, helps the group and is a natural ally. His right hand is somewhere in the city on its own mission, and the group eventually gets quests from both of them; the hand gives the players its quest through an elaborate game of charades.",
+          "status": "decided",
+          "known": "few",
           "told": "later",
           "toldAt": "later",
           "heldBack": true
@@ -929,7 +1122,17 @@
     "the-young-one": {
       "blurb": "Pilot-track student, a year or two ahead of Section Nine (Directorate)",
       "canon": "the-young-one",
-      "settled": [],
+      "settled": [
+        {
+          "id": "the-young-one.not-bad",
+          "text": "After the first fight the Young One arrives with the duty lance in one of its combat Frames, once the party has done the work, and tells them \"Section Nine? Not bad.\"",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--after-the-fight",
+          "toldAt": "After the Fight",
+          "heldBack": false
+        }
+      ],
       "open": [
         {
           "id": "the-young-one.name",
@@ -957,7 +1160,17 @@
     "tomoe": {
       "blurb": "Chief of Refit Crew Three, keeper of the slate",
       "canon": "night-regulars.tomoe",
-      "settled": [],
+      "settled": [
+        {
+          "id": "night-regulars.tomoe-runs-the-book",
+          "text": "On range days Tomoe Hashida, chief of Refit Crew Three, runs the crews' book on her chalk slate: odds on every new pilot, paid out in canteen tokens.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-walk-out",
+          "toldAt": "The Walk Out",
+          "heldBack": false
+        }
+      ],
       "open": [],
       "sketched": 1
     },

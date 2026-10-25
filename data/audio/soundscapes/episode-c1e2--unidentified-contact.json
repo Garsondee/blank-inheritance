@@ -3,15 +3,19 @@
   "id": "episode-c1e2--unidentified-contact",
   "type": "audio-soundscape",
   "title": "S2 · Unidentified Contact",
-  "note": "'Three contacts appear on the plotting board without having travelled to get there.' Tense pool, tight fade. A very quiet radio-static layer under the room rather than a room tone that does not exist in the library -- a comms floor is mostly the sound of nothing quite being wrong yet.",
+  "note": "'The water stands up.' Tense pool, tight fade. The same sea and gulls as the range, so the turn is the music changing under a place the table already knows, with radio static far underneath for the net.",
   "music": {
     "pool": "tense"
   },
   "ambience": [
     {
+      "track": "bay-shore-fisherman-s-wharf-pier-seagulls-san-francisco-ca-03",
+      "level": -14
+    },
+    {
       "track": "radio-static-no-signal-42",
-      "level": -22
+      "level": -26
     }
   ],
-  "fade": 2500
+  "fade": 2000
 }

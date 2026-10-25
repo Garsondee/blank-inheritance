@@ -1,7 +1,7 @@
 # Chapter 13 · The Deepest Vault
 book: IV · rank: Command, Clearance 4 · status: sketch · by: claude · source: D071 · from: cb:ch13.title, cb:ch13.rank, cb:ch13.line
 learn: The Watcher now has the exotic matter.
-The party breaks into the Directorate's deepest vault looking for answers, a demon gets out, the Watcher's people-shaped children follow them in and take what the convoy brought, and the Directorate's leadership falls to the six.
+The party breaks into the Directorate's deepest vault looking for answers, finds the second vial and what the convoy brought already gone, a demon gets out, the Watcher's people-shaped children walk the streets, and the Directorate's leadership falls to the six.
 
 ## Beats
 
@@ -14,8 +14,8 @@ Abraxas gets out, with Anabala there.
 status: sketch · by: claude · source: D071, D033 · from: cb:ch13.table.1 · kind: event · pace: up · threads: the-demon, the-founders
 
 ### beat--the-cargo-taken
-The Watcher has been watching them. Its people-shaped children follow them in through the breach they made, and take the convoy's cargo.
-status: sketch · by: claude · source: D071, D041 · from: cb:ch13.table.2 · kind: event · pace: up · threads: the-watcher
+The party finds the second vial's cradle and the convoy's shelf empty. The matter was taken before they came; who took it, and how, is open (`exotic-matter.who-took-it`), and by the end of the chapter the Watcher has it.
+status: sketch · by: claude · source: D071, D041, D096 · from: cb:ch13.table.2 · kind: event · pace: up · threads: the-watcher
 
 ### beat--resignations
 The people whose judgement failed resign and take full responsibility: here, NPCs can make bad mistakes and own them. The Commander is among them, for losing the convoy's cargo.

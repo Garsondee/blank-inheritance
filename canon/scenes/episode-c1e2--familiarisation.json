@@ -1,0 +1,237 @@
+{
+  "$schema": "../schema/scene-brief.schema.json",
+  "id": "episode-c1e2--familiarisation",
+  "type": "scene-brief",
+  "episodeRef": "episode-c1e2-scheduled-exercise",
+  "sceneRef": "familiarisation",
+  "title": "Familiarisation",
+  "summary": "Hangar Two at seven: each pilot meets their machine and their crew chief, and Hulda Brack gives them the simple version, with the rest promised for after lunch.",
+  "goal": "Each player has been shown what their machine does on its own, has met their crew chief, and has been promised the combined drills after lunch.",
+  "howToPlay": "Quick and loud, one machine at a time. **End with the hangar doors opening onto the range.**",
+  "runsAbout": "15 minutes",
+  "mode": "frame",
+  "intro": {
+    "where": "Hangar Two, seven o'clock on the third morning.",
+    "readAloud": "Hangar Two is cold and smells of grease and hot metal, and every light in the roof is on. Down the length of the floor stand the machines you were promised: converted diggers with their buckets swapped for guns, a crane rig, two army trucks with armour bolted on, one bright red sports car that nobody can explain, and a helicopter with its blades folded. Each one has a chalked name on the board by the door, and the names are yours.",
+    "landmark": "The chalk board by the door, one name to a machine.",
+    "carriesIn": [],
+    "position": {
+      "locationRef": "main-mech-hangar",
+      "state": "together",
+      "note": "On the hangar floor, by the board."
+    }
+  },
+  "cast": [
+    {
+      "id": "shop-boss",
+      "npcRef": "shop-boss",
+      "label": "Hulda Brack",
+      "role": "Head of the machine shop. Every repair crew answers to her.",
+      "arrival": "announced",
+      "brief": {
+        "wants": "Twelve machines walked to the end of the range and back this morning without a scratch on any of them.",
+        "attitude": "indifferent",
+        "opensWith": "\"Right. Nobody touch anything until I've told you what it is. Then touch it.\"",
+        "willDiscuss": [
+          {
+            "topic": "What a machine does",
+            "note": "Exactly, plainly, and loudly enough for the whole floor: one machine at a time."
+          },
+          {
+            "topic": "Using them together",
+            "note": "\"Combined drills, after lunch. One thing at a time.\""
+          },
+          {
+            "topic": "Their crew chief",
+            "note": "\"Yours. Be nice to them. They're the only reason you'll come back.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "Hangar Four",
+            "why": "\"Not mine, not yours. Eyes front.\""
+          }
+        ],
+        "coercible": [
+          {
+            "topic": "A trick for their own machine",
+            "how": "Asked honestly, especially by someone who admits they're useless with their hands.",
+            "challengeRef": "c1e2-familiarisation",
+            "checkRef": "ask-brack"
+          }
+        ],
+        "voice": {
+          "register": "Loud, warm and without ceremony. Calls each pilot by their machine until they've earned a name.",
+          "samples": [
+            "\"Digger. Yes, you. That lever's the one that kills people. Don't.\"",
+            "\"If it breaks, I shout at it. Not at you. Mostly.\""
+          ]
+        },
+        "statblock": "Proposed: level 4, a machinist, non-combat. Perception DC 19, Will DC 20, Deception DC 16."
+      }
+    },
+    {
+      "id": "crew-chiefs",
+      "npcRef": null,
+      "label": "The crew chiefs",
+      "role": "Each pilot's own repair crew chief.",
+      "arrival": "quiet",
+      "brief": {
+        "wants": "Their machine back in one piece, and a pilot worth keeping.",
+        "attitude": "indifferent",
+        "opensWith": "Each one shakes their pilot's hand and says what the machine's last pilot broke.",
+        "willDiscuss": [
+          {
+            "topic": "The machine's habits",
+            "note": "\"She pulls left when she's cold. Don't fight it.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "The last pilot",
+            "why": "\"Moved on.\" They change the subject to lunch."
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Practical and friendly, already talking about lunch.",
+          "samples": [
+            "\"Bring her back with the paint on, and I'll buy you a beer.\""
+          ]
+        },
+        "statblock": "Proposed: level 1, a fitter, non-combat. Perception DC 15, Will DC 15, Deception DC 14."
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "the-machines",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "shop-boss",
+      "text": "Brack walks them down the line. Each player finds the machine with their name on the board. <trig id=\"brack-enters\"/>",
+      "note": "Do: Each machine is the one on that player's sheet.\nIf anyone snuck into the hangar last night: They already know theirs, and Brack can tell.\nIf a player caught Brack's eye at Assembly: She calls them by name, not by their machine.",
+      "triggers": [
+        {
+          "id": "brack-enters",
+          "kind": "npc-enter",
+          "npcRef": "shop-boss",
+          "label": "Brack arrives"
+        }
+      ],
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "the-crew-chiefs",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "each",
+      "text": "Each player meets their crew chief, who shakes their hand and tells them one habit of their machine.",
+      "note": "Do: Name them from the crew board: Ishikawa, Kaneda, Kimura, Nakamura, Sato and Watanabe.\nIf a player is friendly: Their chief starts Friendly, not Indifferent. Write it down.",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "the-simple-version",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "shop-boss",
+      "text": "Brack tells each pilot what their machine does on its own, in a sentence or two, and nothing about using them together.",
+      "readAloud": "\"That's what yours does. That's all it does, and that's all you need this morning. How to use them together is the combined drills, after lunch. This morning you walk them to the end of the range, you shoot at the sea, and you walk them back. Questions? Good.\"",
+      "note": "Do: Read each player the abilities on their machine's sheet, simply.",
+      "facts": [
+        "frames.simple-to-pick-up",
+        "hulda-brack.the-simple-version"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "ask-brack",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "solo",
+      "npcRef": "shop-boss",
+      "text": "If a player asks Brack honestly for a trick with their machine, offer the check.",
+      "when": {
+        "condition": "a player asks Brack for help"
+      },
+      "note": "Do: The skill is one step easier if they admit they're useless with their hands.",
+      "challengeRef": "c1e2-familiarisation",
+      "checkRef": "ask-brack",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "the-tarp",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "solo",
+      "text": "If anyone looks out across the yard at Hangar Four, offer the check.",
+      "when": {
+        "condition": "someone looks at Hangar Four"
+      },
+      "challengeRef": "c1e2-familiarisation",
+      "checkRef": "the-tarp",
+      "facts": [
+        "frames.the-tarp"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "the-doors",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "shop-boss",
+      "text": "Brack hauls the hangar doors open onto the training grounds and the long range beyond them, and sends them out.",
+      "readAloud": "\"End of the range, Range Control's waiting. Don't hit anything. You'll hit something.\"",
+      "facts": [],
+      "gmFacts": []
+    }
+  ],
+  "artefacts": [],
+  "handouts": [],
+  "gmModifiers": [],
+  "offers": [],
+  "outro": {
+    "endsWhen": "The hangar doors are open and the first machine moves.",
+    "artefactRefs": [],
+    "tracks": [],
+    "transition": {
+      "mechanism": "ordered",
+      "line": "\"End of the range. Don't hit anything.\"",
+      "scatterRisk": false
+    },
+    "onwards": "The Walk Out: the length of the range to the bullet catcher.",
+    "writeDown": [
+      "Each player's crew chief, and whether they start Friendly.",
+      "Who got a trick from Brack."
+    ],
+    "position": {
+      "locationRef": "main-mech-hangar",
+      "state": "together",
+      "note": "At the open doors."
+    }
+  },
+  "carryForward": [],
+  "temptations": [
+    {
+      "id": "the-sports-car",
+      "text": "Whoever drew the sports car finds the keys already in it, and a crew chief who says the last driver was the fastest thing on the island, briefly."
+    }
+  ],
+  "reactionPrompts": [
+    {
+      "id": "machines-land",
+      "text": "Each player's first look at their machine."
+    },
+    {
+      "id": "brack",
+      "text": "Brack, loud and warm."
+    }
+  ],
+  "notes": "The players made their machines at induction; this is the first time they stand in front of them. Brack gives only what each machine does alone, so the first fight comes before anyone has been taught to combine them. Each crew chief is a recurring person: their pilot's treatment of them today sets where they start."
+}

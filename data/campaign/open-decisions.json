@@ -284,12 +284,51 @@
       "decideBy": "before any scene names him"
     },
     {
-      "id": "comms-officer.name",
-      "question": "The Comms Officer has no name yet. It should sound like a real Directorate radio person, not a mysterious figure.",
+      "id": "deep-storage.dive-when",
+      "question": "When the party goes down into the Cold Storage vault is not decided. Ingram's words are \"towards the half way point of the adventure\"; the plan has it at Chapter 13 of 20, after the accusation of Manako.",
       "status": "open",
-      "about": "The Comms Officer",
-      "candidates": [],
-      "decideBy": "before she is named in a scene"
+      "about": "Deep Storage",
+      "candidates": [
+        "Chapter 13, as planned, with the matter taken some chapters earlier so the loss has been growing unseen",
+        "Chapter 10 or 11, so the table knows for several chapters that the matter is gone and the Watcher has it"
+      ],
+      "decideBy": "before Book III is written"
+    },
+    {
+      "id": "deep-storage.vial-in-kurose",
+      "question": "Whether the Directorate knows that the second vial it keeps in Kurose, the city the prophecy names, is the likeliest source of the next rift, and who outside the founders knows the vial is there, is not decided. The Directorate told Minkai the truth about the prophecy and kept the vial under Minkai's harbour.",
+      "status": "open",
+      "about": "Deep Storage",
+      "candidates": [
+        "The founders put it there on purpose, to keep it under the strongest watch in the world, and the institution forgot why; Minkai was never told",
+        "Nobody ever put the two together: it is a blind spot nobody looks at, and Minkai was never told because nobody thought to",
+        "The Directorate knows, and the crown knows too, as a clause of the bargain that lets Minkai seal the city"
+      ],
+      "decideBy": "before the vault dive is written"
+    },
+    {
+      "id": "deep-storage.cold-storage",
+      "question": "Whether the Cold Storage vault is Deep Storage itself, its sealed lowest part, or a separate vault is not decided.",
+      "status": "open",
+      "about": "Deep Storage",
+      "candidates": [
+        "The sealed, cold lowest part of Deep Storage, where the second vial is kept",
+        "Another name for Deep Storage as a whole",
+        "A separate vault, deeper than and apart from Deep Storage"
+      ],
+      "decideBy": "before any scene names the vault"
+    },
+    {
+      "id": "directorate.anthem-chant",
+      "question": "What the few words are that the Directorate anthem ends on, the chant a whole crowd can take up, is not decided.",
+      "status": "open",
+      "about": "The Directorate",
+      "candidates": [
+        "Here we stand",
+        "Hold the harbour",
+        "We will be ready"
+      ],
+      "decideBy": "before the first fight, when the city takes the anthem up"
     },
     {
       "id": "directorate.school-name",
@@ -355,6 +394,18 @@
       "decideBy": "if it starts behaving like a fault"
     },
     {
+      "id": "directorate.what-a-refusal-means",
+      "question": "What it means for a candidate who refused the screen at the intake medical, and what the Directorate does about it, is not decided. Until it is, their card still says Section Nine.",
+      "status": "open",
+      "about": "The Directorate",
+      "candidates": [
+        "nothing, until they sit in a Gen 2 and it won't take them",
+        "Shucks tests them quietly some other way",
+        "the Directorate asks again, by order, once they matter"
+      ],
+      "decideBy": "before Gen 2 is offered, in Chapter 4"
+    },
+    {
       "id": "era.tech-trickle",
       "question": "Whether ship technology keeps trickling into civilian life over the campaign, or the gate stays hard throughout, is not decided.",
       "status": "open",
@@ -388,6 +439,20 @@
         "drop it"
       ],
       "decideBy": "before a scene or a paper mentions old disasters on Kortos"
+    },
+    {
+      "id": "exotic-matter.who-took-it",
+      "question": "Who took the second vial out of the Cold Storage vault before the party got there is not decided.",
+      "status": "open",
+      "about": "Exotic matter",
+      "candidates": [
+        "The Watcher alone, grain by grain through seams the seals cannot see: the vault is checked by its seals and never by looking, so nobody knew",
+        "The Watcher's children, who follow the Directorate's own convoy traffic down",
+        "Cicada, on Manako's order to take the weapon out of the Directorate's hands",
+        "An insider under the donors' pressure, who ships it out as proof of alien technology and loses it to the Watcher",
+        "More than one hand in turn: an insider moves it, Cicada takes it, the Watcher ends up with it"
+      ],
+      "decideBy": "before the plan places the vault dive"
     },
     {
       "id": "founders.old-loose-ends",
@@ -536,6 +601,18 @@
       "decideBy": "before the founders' flashbacks are written"
     },
     {
+      "id": "kurose.exodus-begins",
+      "question": "When the mass exodus begins is not decided. Ingram's vision has the city becoming \"a mass of people heading for somewhere else\" as soon as the next attack and the one after comes, while Book I is planned as a case played in a city that still goes to work.",
+      "status": "open",
+      "about": "Kurose",
+      "candidates": [
+        "In Chapter 2, after the next attack or two: Book I becomes a case played against a leaving city",
+        "A trickle from the first fight and a surge at the end of Book I, when the official line cracks and the duty lance rolls into the streets",
+        "Not until Book III, with the lens panic and the sirens"
+      ],
+      "decideBy": "before Chapter 2 is written"
+    },
+    {
       "id": "kurose.cicada-link",
       "question": "When, and by whom, the civic reverence for cicadas and the cult's use of the same emblem get connected in the fiction is not decided. It is worth not over-explaining early: let the two sit side by side before anyone links them.",
       "status": "open",
@@ -629,6 +706,32 @@
       "about": "The Mayor of Kurose",
       "candidates": [],
       "decideBy": "before any scene names or shows the mayor"
+    },
+    {
+      "id": "mayor.character",
+      "question": "What sort of person the mayor of Kurose must be to want the job now, when everything might break loose, and what dark secrets they hide, is not decided.",
+      "status": "open",
+      "about": "The Mayor of Kurose",
+      "candidates": [
+        "The booster who needs a crowd: cheerful, and their power exists only while people live in Kurose, so they will fight an exodus",
+        "The heir to the bargain: descended from the village line that made the deal, guarding a clause the public never saw",
+        "The believer: sincere, wants the city together at the end, and is quietly building for it",
+        "Minkai's eyes: the court's watcher in a hardship posting, and the Directorate's polite rival"
+      ],
+      "decideBy": "before any scene shows the mayor"
+    },
+    {
+      "id": "mayor.allegiance",
+      "question": "Whether the mayor really works for Minkai, for themselves or for the people is not decided.",
+      "status": "open",
+      "about": "The Mayor of Kurose",
+      "candidates": [
+        "Themselves, with the city as the thing their position depends on",
+        "Minkai",
+        "The people",
+        "Different ones at different times, as the exodus forces the choice"
+      ],
+      "decideBy": "before the mayor's requests become orders"
     },
     {
       "id": "minkai.government",
@@ -812,7 +915,8 @@
       "about": "The second rift",
       "candidates": [
         "the Watcher uses it when it's cornered",
-        "it goes off by accident"
+        "it goes off by accident",
+        "someone strikes at the violet knot first and the Watcher fires back, which is what Manako fears"
       ],
       "decideBy": "before Chapter 15 is written"
     },
@@ -1005,6 +1109,17 @@
       "decideBy": "when the story first needs the silos opened"
     },
     {
+      "id": "watcher.how-sentient",
+      "question": "How the Watcher is sentient is not decided. Ingram's words are that Manako found it \"affectionate, trusting, certainly sentient and just watchful\", while the older pencil has a swarm that lost its organising layer, with no personality of its own, taking the shape of the strongest signal it could find.",
+      "status": "open",
+      "about": "The Watcher",
+      "candidates": [
+        "A self that formed around the one person who was kind to it: it learned to be sentient from Manako, which is why it is fond and trusting towards him, and why its objective never changes",
+        "Sentient from the start, as the ship's eyes always were: it has always known it was watching, and Manako was the first to notice"
+      ],
+      "decideBy": "before the Watcher's voice is written"
+    },
+    {
       "id": "watcher.eventual-public-knowledge",
       "question": "The group cannot defeat the problem on Golarion. By the end of the adventure, everyone will know the Watcher existed, whether they personally saw it or not. This is about what becomes PUBLICLY KNOWN, not about what happens to the Watcher itself -- its own final fate (dispersed, harmless, or taken home) stays open, per D041. Ingram's own hedge: \"that's how I see things going potentially\" -- a strong working direction, not locked the way this file's other facts are.",
       "status": "open",
@@ -1045,18 +1160,6 @@
         "cut it"
       ],
       "decideBy": "before Chapter 14 is written"
-    },
-    {
-      "id": "watcher.why-plotted-early",
-      "question": "In Episode Two three contacts appear on the plotting floor's board with no approach vector, and the log time-stamps the first plot before the alert that produced it. What that means, and what the plotting floor makes of it, is not decided. Nothing at the table in Episode Two names the Watcher; it is an anomaly in a log, seen by trainees.",
-      "status": "open",
-      "about": "The Watcher",
-      "candidates": [
-        "an equipment fault, written off for good, and only the party thinks it meant anything",
-        "the contacts didn't travel, so a board built around approach vectors records the arrival in the wrong order",
-        "the time stamp is right and the alert was late: something registered the contacts before the sensor meant to detect them"
-      ],
-      "decideBy": "before Episode Two is rebuilt"
     },
     {
       "id": "watcher.real-name",

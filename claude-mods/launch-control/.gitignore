@@ -5,3 +5,6 @@
 tests/preview/trees.out.txt
 tests/preview/preview.html
 tests/preview/dump.test.ts
+
+# The live snapshot, written for the preview of real data each time it runs.
+tests/fixtures/real-snapshot.ts

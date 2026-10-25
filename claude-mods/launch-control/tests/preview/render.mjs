@@ -142,7 +142,7 @@ const frames = (themeName) =>
   trees
     .map(({ label, tree }) => {
       const [width, view] = label.split(":");
-      const cols = width === "wide" ? 106 : width === "narrow" ? 52 : 100;
+      const cols = width === "wide" ? 106 : width === "mid" || width === "real91" ? 91 : width === "real106" ? 106 : width === "narrow" ? 52 : 100;
       return `<section class="frame" data-label="${esc(label)}" style="width:${Math.round(cols * CW + 28)}px"><header>${esc(label)} <small>${cols} columns</small></header><div class="body">${render(tree)}</div></section>`;
     })
     .join("\n");

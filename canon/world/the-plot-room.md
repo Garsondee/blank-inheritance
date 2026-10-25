@@ -2,6 +2,14 @@
 kind: place
 lane: directorate
 
+## the-plot-room.the-table
+The Plot Room is a long, warm room full of quiet voices, most of it one table: a map of the whole city and the sea around it, drawn to scale, where plotters in headsets push markers about with long wooden rakes, under a gallery that looks down on the whole picture.
+status: provisional · source: episode-c1e2--the-plot-room · known: some · told: in:episode-c1e2--the-plot-room
+
+## the-plot-room.cicada-chalked
+After the first fight, the Plot Room's table shows the three contacts off the island's point beside a violet chip for the stencil on the sea wall, reported the day before, and someone has chalked "Cicada?" next to it.
+status: provisional · source: episode-c1e2--the-plot-room · known: some · told: in:episode-c1e2--the-plot-room
+
 ## Pencil
 
 ## the-plot-room.what-it-is

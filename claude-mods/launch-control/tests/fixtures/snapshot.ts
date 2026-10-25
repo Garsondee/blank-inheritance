@@ -432,7 +432,15 @@ export const SNAPSHOT: any = {
      },
      "seams": {
       "state": "warn",
-      "why": "the plan row does not say where it leads (Next:)"
+      "why": "the plan row does not say where it leads (Next:)",
+      "items": [
+       {
+        "text": "the plan row does not say where it leads (Next:)",
+        "scene": null,
+        "state": "warn",
+        "file": "canon/scenes/episode-c1e1--from-up-here.json"
+       }
+      ]
      },
      "run": {
       "state": "todo",
@@ -492,7 +500,16 @@ export const SNAPSHOT: any = {
      "date": "2026-10-18",
      "state": "awaiting read"
     },
-    "card": null
+    "card": null,
+    "files": {
+     "plan": {
+      "path": "canon/plan/chapter-01.md",
+      "line": 24
+     },
+     "scene": "canon/scenes/episode-c1e1--from-up-here.json",
+     "reread": "canon/scenes/episode-c1e1--from-up-here.reread.md",
+     "place": null
+    }
    },
    {
     "id": "episode-c1e1--the-road-in",
@@ -583,7 +600,16 @@ export const SNAPSHOT: any = {
      "date": "2026-10-18",
      "state": "awaiting read"
     },
-    "card": null
+    "card": null,
+    "files": {
+     "plan": {
+      "path": "canon/plan/chapter-01.md",
+      "line": 25
+     },
+     "scene": "canon/scenes/episode-c1e1--the-road-in.json",
+     "reread": "canon/scenes/episode-c1e1--the-road-in.reread.md",
+     "place": "candidate-gate"
+    }
    },
    {
     "id": "episode-c1e1--assembly",
@@ -611,7 +637,23 @@ export const SNAPSHOT: any = {
      },
      "checks": {
       "state": "fail",
-      "why": "1 required check failing."
+      "why": "2 required checks failing.",
+      "items": [
+       {
+        "tag": "S1",
+        "pass": "seam",
+        "text": "opens with no locationRef and is not `scattered` -- every other state owes a real coordinate",
+        "state": "fail",
+        "file": "canon/scenes/episode-c1e1--assembly.json"
+       },
+       {
+        "tag": "P2",
+        "pass": "place",
+        "text": "marked approximate -- a guess recorded as a fact is how a map stops being trustworthy",
+        "state": "fail",
+        "file": "data/locations/the-drill-hall.json"
+       }
+      ]
      },
      "placed": {
       "state": "ok",
@@ -679,6 +721,15 @@ export const SNAPSHOT: any = {
      "id": "bi-bm3.12",
      "status": "open",
      "assignee": "Ingram Blakelock"
+    },
+    "files": {
+     "plan": {
+      "path": "canon/plan/chapter-01.md",
+      "line": 27
+     },
+     "scene": "canon/scenes/episode-c1e1--assembly.json",
+     "reread": "canon/scenes/episode-c1e1--assembly.reread.md",
+     "place": "the-drill-hall"
     }
    },
    {
@@ -715,7 +766,22 @@ export const SNAPSHOT: any = {
      },
      "seams": {
       "state": "fail",
-      "why": "silent hard cut into it: episode-c1e1--kit-issue has no location to arrive at"
+      "why": "silent hard cut into it: episode-c1e1--kit-issue has no location to arrive at",
+      "items": [
+       {
+        "text": "nobu → nobu.off-book: promised here, not told yet",
+        "scene": null,
+        "state": "warn",
+        "point": "nobu.off-book",
+        "file": "canon/world/nobu.md"
+       },
+       {
+        "text": "silent hard cut into it: episode-c1e1--kit-issue has no location to arrive at",
+        "scene": null,
+        "state": "fail",
+        "file": "canon/scenes/episode-c1e1--kit-issue.json"
+       }
+      ]
      },
      "run": {
       "state": "todo",
@@ -763,7 +829,7 @@ export const SNAPSHOT: any = {
      "notes": [
       {
        "state": "warn",
-       "why": "world/nobu → nobu.off-book: promised here, not told yet"
+       "why": "nobu → nobu.off-book: promised here, not told yet"
       },
       {
        "state": "fail",
@@ -781,6 +847,15 @@ export const SNAPSHOT: any = {
      "id": "bi-bm3.13",
      "status": "open",
      "assignee": "Ingram Blakelock"
+    },
+    "files": {
+     "plan": {
+      "path": "canon/plan/chapter-01.md",
+      "line": 29
+     },
+     "scene": "canon/scenes/episode-c1e1--kit-issue.json",
+     "reread": null,
+     "place": null
     }
    },
    {
@@ -817,7 +892,14 @@ export const SNAPSHOT: any = {
      },
      "seams": {
       "state": "na",
-      "why": "Not written yet."
+      "why": "Not written yet.",
+      "items": [
+       {
+        "text": "the plan row does not say where it leads (Next:)",
+        "scene": null,
+        "state": "warn"
+       }
+      ]
      },
      "run": {
       "state": "na",
@@ -872,7 +954,16 @@ export const SNAPSHOT: any = {
     "readAt": null,
     "changed": false,
     "reread": null,
-    "card": null
+    "card": null,
+    "files": {
+     "plan": {
+      "path": "canon/plan/chapter-01.md",
+      "line": 26
+     },
+     "scene": null,
+     "reread": null,
+     "place": null
+    }
    },
    {
     "id": "episode-c1e2--the-board",
@@ -958,7 +1049,13 @@ export const SNAPSHOT: any = {
     "readAt": null,
     "changed": false,
     "reread": null,
-    "card": null
+    "card": null,
+    "files": {
+     "plan": null,
+     "scene": null,
+     "reread": null,
+     "place": null
+    }
    }
   ],
   "totals": {

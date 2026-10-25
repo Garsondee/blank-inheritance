@@ -1,6 +1,10 @@
 # Sap
 kind: thing
 
+## sap.required
+Sap is required to make the Watcher's children appear. At the time of the first attack, in Episode Two, the players aren't even aware the chemical exists, or that it has anything to do with anything.
+status: decided · source: D089 · known: nobody · told: later
+
 ## Pencil
 
 ## sap.what-it-is

@@ -14,6 +14,9 @@ export const PANE = {
   props: { title: 'Launch Control', isFocused: true, bodyColumns: 64, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },
 } as const
 
+/** The pane as the Desktop app first drew it: 106 columns across the body, wide enough for the whole matrix. */
+export const PANE_WIDE = { ...PANE, props: { ...PANE.props, bodyColumns: 106 } } as const
+
 export const BAND = {
   plugin: 'launch-control',
   component: 'AbovePrompt',

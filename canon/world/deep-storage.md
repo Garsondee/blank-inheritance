@@ -2,7 +2,35 @@
 kind: place
 lane: directorate
 
+## deep-storage.vault-built
+The Directorate eventually built a deep, dungeon-like vault below its artificial island, with extreme security measures, to keep people from reaching the second vial, a potentially world-ending chemical. It is called the Cold Storage vault.
+status: decided · source: D096 · known: few · told: later
+
+## deep-storage.warning-stones
+Near the entrance to the deepest part of the Cold Storage vault stand huge granite blocks, carrying a warning written in several languages.
+status: decided · source: D096 · known: few · told: later
+
+## deep-storage.warning-words
+The warning on the granite blocks reads: "This place is a message... and part of a system of messages... pay attention to it! Sending this message was important to us. We considered ourselves to be a powerful culture. This place is not a place of honor... no highly esteemed deed is commemorated here... nothing valued is here. What is here was dangerous and repulsive to us. This message is a warning about danger. The danger is in a particular location... it increases towards a center... the center of danger is here... of a particular size and shape, and below us. The danger is still present, in your time, as it was in ours. The danger is to the body, and it can kill. The form of the danger is an emanation of energy. The danger is unleashed only if you substantially disturb this place physically. This place is best shunned and left uninhabited."
+status: decided · source: D096 · known: few · told: later
+
+## deep-storage.dungeon-dive
+Towards the halfway point of the adventure the players go down into the Cold Storage vault as a high-stakes dungeon dive. They discover that the chemical has been taken, which sets up the Second Impact.
+status: decided · source: D096 · known: nobody · told: later
+
 ## Pencil
+
+## deep-storage.dive-when
+When the party goes down into the Cold Storage vault is not decided. Ingram's words are "towards the half way point of the adventure"; the plan has it at Chapter 13 of 20, after the accusation of Manako.
+status: open · source: D096 · known: nobody · told: later · candidates: "Chapter 13, as planned, with the matter taken some chapters earlier so the loss has been growing unseen" | "Chapter 10 or 11, so the table knows for several chapters that the matter is gone and the Watcher has it" · decide-by: before Book III is written
+
+## deep-storage.vial-in-kurose
+Whether the Directorate knows that the second vial it keeps in Kurose, the city the prophecy names, is the likeliest source of the next rift, and who outside the founders knows the vial is there, is not decided. The Directorate told Minkai the truth about the prophecy and kept the vial under Minkai's harbour.
+status: open · source: D096 · known: nobody · told: later · candidates: "The founders put it there on purpose, to keep it under the strongest watch in the world, and the institution forgot why; Minkai was never told" | "Nobody ever put the two together: it is a blind spot nobody looks at, and Minkai was never told because nobody thought to" | "The Directorate knows, and the crown knows too, as a clause of the bargain that lets Minkai seal the city" · decide-by: before the vault dive is written
+
+## deep-storage.cold-storage
+Whether the Cold Storage vault is Deep Storage itself, its sealed lowest part, or a separate vault is not decided.
+status: open · source: D096 · known: few · told: later · candidates: "The sealed, cold lowest part of Deep Storage, where the second vial is kept" | "Another name for Deep Storage as a whole" | "A separate vault, deeper than and apart from Deep Storage" · decide-by: before any scene names the vault
 
 ## deep-storage.what-it-is
 Deep Storage is so called because it is a bunker warehouse where anything unusual is stored while it isn't being used: many underground floors, most of which need raised security clearance to reach.

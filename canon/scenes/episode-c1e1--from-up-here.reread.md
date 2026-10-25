@@ -133,3 +133,12 @@ Re-read against `canon/reread.md` version 4 · proposed by the QC bot, accepted 
 
 - **Founding Day: say whose supporters put up the painting.** Say "in the shop windows of some of the Directorate's supporters". Nothing else in the paragraph changes. Ingram: "Merged on Ingram's instruction (2026-10-14: 'if their improvements are sensible then merge them'): judged sensible by Claude, not yet read by her."
 - **The rift: it swallowed many of them, not all of them.** Say "It swallowed many of the most powerful clerics, wizards and sorcerers who went to stop it." Nothing else in the beat changes. Ingram: "Merged on Ingram's instruction (2026-10-14: 'if their improvements are sensible then merge them'): judged sensible by Claude, not yet read by her."
+
+## Revision 2026-10-24: the Directorate beat says what it told the country (D096)
+
+Re-read against `canon/reread.md` version 7 · by Claude · state: awaiting Ingram's read
+
+- **What changed.** The Directorate beat's last sentence said the Directorate had never said why it believes there will be a next time or why it crossed the world. Ingram's note on Kurose replaced that: the Directorate told Minkai the truth, that the next rift will open in Kurose, and it is known. The beat now says so in one sentence (the country let it stay for that one reason; the next one will open in that village and the city that has grown up around it), and keeps the two questions that stay open: how the Directorate can be so sure, and when. The Assembly says the rest, at length.
+- **R12, R19.** The table now hears where, not how: the gods' answer to Rupiah stays with the GM (`prophecy.asked`, `prophecy.answer`) for the drop around Episode 3 or 4. The beat cites `directorate.told-minkai`; `directorate.why-kurose-unexplained` now says only what is still unsaid.
+- **R21.** The new paragraph is full sentences. The camera is still high up, so it says "there", and the next beat names Kurose.
+- **For Ingram.** If you would rather Scene 0 kept the mystery whole and left all of this to the Assembly, drop the last two sentences of the Directorate beat and put `directorate.why-kurose-unexplained` back to its old words; the Assembly works either way.

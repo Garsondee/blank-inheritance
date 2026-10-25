@@ -2,6 +2,10 @@
 kind: group
 lane: crime
 
+## salt-dogs.dumped-the-crates
+At first light on the day the ferry recruit arrives, a Salt Dogs tug lies dark off the north-east point of the Directorate's island. When the island's patrol launch puts a searchlight on it, the crew tip three crates over the side and run for the harbour. One crate held canisters of the cult's Sap on their way through the smugglers. It broke on the rocks below the range, where the party fires on the third day.
+status: accepted · source: D090 · known: few · told: later
+
 ## Pencil
 
 ## salt-dogs.who

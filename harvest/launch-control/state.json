@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "today": {
+    "date": "",
+    "ids": [],
+    "done": []
+  },
+  "receipts": {},
+  "runs": {},
+  "parked": [],
+  "snoozed": {},
+  "briefs": [
+    {
+      "id": "b1",
+      "kind": "questions",
+      "title": "How does Launch Control look and feel on your screen?",
+      "ref": null,
+      "context": "I could not see the real pane in the Desktop app: only its tests and an HTML approximation have checked it, so your eyes are the only real check. Open this session (or any new session in this folder) so the pane draws, then answer in your own words; short is fine. What you say is the brief for fixing it.",
+      "questions": [
+        {
+          "key": "q1",
+          "text": "Does it draw cleanly: anything cut off, overlapping, too small or too big, hard to read in your theme, or a button that does nothing?",
+          "why": "This is the part I could not check. The tests only prove the pieces fit together."
+        },
+        {
+          "key": "q2",
+          "text": "Is Home the right first screen: is the one thing it puts first, your next move, what you want to see first?",
+          "why": "Home decides whether opening the panel lowers or raises your worry."
+        },
+        {
+          "key": "q3",
+          "text": "Which tab will you actually use every day, and which one do you expect to ignore?",
+          "why": "I will make the daily one faster and trim or fold away the one you ignore."
+        },
+        {
+          "key": "q4",
+          "text": "What is missing: something you are nervous about that this does not answer yet?",
+          "why": "The panel exists to answer your worries, so a missing one is the next thing to build."
+        }
+      ],
+      "status": "open",
+      "postedAt": "2026-10-20T00:41:00+01:00",
+      "answer": null
+    }
+  ],
+  "focus": null,
+  "handoff": [],
+  "worries": [],
+  "config": {}
+}

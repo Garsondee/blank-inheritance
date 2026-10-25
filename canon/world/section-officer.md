@@ -29,6 +29,14 @@ status: provisional · source: episode-c1e1--the-walk-down · known: few · told
 When the exercise at the end of Episode Two turns into real combat, Vetch tells Section Nine not to act. They are put where the only sensible or heroic thing to do is act, and they still get in trouble with Vetch for acting.
 status: decided · source: D084 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
+## section-officer.the-dressing-down
+After the first fight, Section Nine are given a dressing down, built to make the group hate Vetch more.
+status: decided · source: D088 · known: some · told: in:episode-c1e2--the-dressing-down
+
+## section-officer.his-book
+Vetch keeps a small book of candidates who catch his eye for the wrong reason. At Assembly, anyone who stares at him, refuses to stand, heckles or laughs at the wrong moment goes in it, and he hands the first one the docket at Kit Issue.
+status: provisional · source: episode-c1e1--assembly · known: some · told: in:episode-c1e1--assembly
+
 ## Pencil
 
 ## section-officer.voice

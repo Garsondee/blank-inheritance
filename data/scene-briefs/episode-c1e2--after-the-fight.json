@@ -1,0 +1,282 @@
+{
+  "$schema": "../schema/scene-brief.schema.json",
+  "id": "episode-c1e2--after-the-fight",
+  "type": "scene-brief",
+  "episodeRef": "episode-c1e2-scheduled-exercise",
+  "sceneRef": "after-the-fight",
+  "title": "After the Fight",
+  "summary": "The water goes still, the ferry cheers, the crews come running, the duty lance arrives late, and Vetch calls them in.",
+  "goal": "The players have been cheered, have treated anyone hurt, and have heard Vetch call them to the hangar.",
+  "howToPlay": "Let them enjoy it. **Keep it warm until Vetch speaks, then end at once.**",
+  "runsAbout": "10-15 minutes",
+  "mode": "social",
+  "intro": {
+    "where": "The shore below the bullet catcher, late in the morning.",
+    "readAloud": "The water off the point is flat and ordinary again. Out on the ferry, every passenger seems to be at the rail at once, and they are cheering. Up on the range, the crews are already running towards you, and somebody is waving a slate over their head.",
+    "landmark": "The ferry's rail, crowded with people.",
+    "carriesIn": [],
+    "position": {
+      "locationRef": "the-proving-ground",
+      "state": "converging",
+      "note": "On the shore below the bullet catcher."
+    }
+  },
+  "cast": [
+    {
+      "id": "comms-officer",
+      "npcRef": "comms-officer",
+      "label": "Wren Ashida",
+      "role": "On the net.",
+      "arrival": "quiet",
+      "brief": {
+        "wants": "To hear every one of their voices.",
+        "attitude": "friendly",
+        "opensWith": "\"Is everyone all right? Say your names, one at a time. I want to hear you.\"",
+        "willDiscuss": [
+          {
+            "topic": "How it looked from her board",
+            "note": "\"Like you'd done it before. You haven't, have you.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "What happens now",
+            "why": "\"That's above me. I'm sorry.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Warm, a little shaky, laughing off-mic.",
+          "samples": [
+            "\"Thank you. All of you. That's not on the net, by the way.\""
+          ]
+        },
+        "statblock": "Proposed: level 2, a signals officer, non-combat. Perception DC 18, Will DC 17, Deception DC 15."
+      }
+    },
+    {
+      "id": "the-young-one",
+      "npcRef": "the-young-one",
+      "label": "The Young One",
+      "role": "A pilot a year or two ahead of them, flying with the duty lance.",
+      "arrival": "announced",
+      "brief": {
+        "wants": "To see who did this.",
+        "attitude": "friendly",
+        "opensWith": "\"Section Nine? Not bad.\"",
+        "willDiscuss": [
+          {
+            "topic": "The fight",
+            "note": "\"You turned them. Nobody told you to do that. Good.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "What the things were",
+            "why": "\"No idea. Nobody has.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Easy and a little competitive.",
+          "samples": [
+            "\"We got harbour patrol. You got that. Rough.\""
+          ]
+        },
+        "statblock": "Proposed: level 3, a pilot, non-combat here. Perception DC 19, Will DC 18, Deception DC 20."
+      }
+    },
+    {
+      "id": "mizuno",
+      "npcRef": null,
+      "label": "Lieutenant Mizuno",
+      "role": "Commands the duty lance, twelve minutes late.",
+      "arrival": "announced",
+      "brief": {
+        "wants": "It on record that the lance came when it said it would.",
+        "attitude": "indifferent",
+        "opensWith": "\"Twelve minutes. I said twelve.\"",
+        "willDiscuss": [
+          {
+            "topic": "What the lance saw",
+            "note": "\"The end of it. Which was you.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "Why the lance was late",
+            "why": "\"We were twelve minutes out. We said so.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Stiff, honest, a little embarrassed.",
+          "samples": []
+        },
+        "statblock": "Proposed: level 4, a lance commander. Perception DC 20, Will DC 19, Deception DC 17."
+      }
+    },
+    {
+      "id": "tomoe",
+      "npcRef": "tomoe",
+      "label": "Tomoe Hashida and the crews",
+      "role": "Every crew chief, running down the range.",
+      "arrival": "quiet",
+      "walkOn": true,
+      "brief": {
+        "wants": "Their machines and their pilots back.",
+        "attitude": "friendly",
+        "voice": {
+          "register": "Tomoe taps the slate: the book's off, nobody had money on this.",
+          "samples": [
+            "\"Nobody had money on that. Nobody.\""
+          ]
+        }
+      }
+    },
+    {
+      "id": "section-officer",
+      "npcRef": "section-officer",
+      "label": "Section Officer Vetch",
+      "role": "A voice on the open net, from the tower.",
+      "arrival": "quiet",
+      "walkOn": true,
+      "brief": {
+        "wants": "Section Nine in front of him.",
+        "attitude": "unfriendly",
+        "voice": {
+          "register": "Four words, flat.",
+          "samples": [
+            "\"Section Nine. Hangar. Now.\""
+          ]
+        }
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "the-cheer",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "The ferry cheers, Soma whistles every tug signal he knows, and the crews come running down the range.",
+      "note": "If the ferry was hit: The cheer is ragged, and people are still being pulled out of the water.",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "say-your-names",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "each",
+      "npcRef": "comms-officer",
+      "text": "Wren asks each of them to say their name on the net, one at a time.",
+      "note": "If anyone thanks her: Write it down. She remembers.",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "treat-the-hurt",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "each",
+      "text": "If anyone was hurt, those who help can treat them: offer the check.",
+      "when": {
+        "condition": "someone was hurt in the fight"
+      },
+      "note": "Do: Anyone who took field medicine with Doctor Mordant adds +1.",
+      "challengeRef": "c1e2-after-the-fight",
+      "checkRef": "treat-the-hurt",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "the-lance",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "The duty lance arrives, late. Lieutenant Mizuno says so, and the Young One looks them over from his combat Frame. <trig id=\"lance-arrives\"/>",
+      "triggers": [
+        {
+          "id": "lance-arrives",
+          "kind": "npc-enter",
+          "npcRef": "the-young-one",
+          "label": "The duty lance arrives"
+        }
+      ],
+      "facts": [
+        "the-young-one.not-bad"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "the-waterline",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "solo",
+      "text": "If anyone goes down to the waterline where the slick drained, offer the check.",
+      "when": {
+        "condition": "someone looks where the slick went"
+      },
+      "challengeRef": "c1e2-after-the-fight",
+      "checkRef": "the-waterline",
+      "facts": [
+        "the-proving-ground.the-stave"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "vetch-calls",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "section-officer",
+      "text": "Vetch comes on the open net. Read it, and end the scene.",
+      "readAloud": "\"Section Nine. Hangar. Now.\"",
+      "facts": [],
+      "gmFacts": []
+    }
+  ],
+  "artefacts": [],
+  "handouts": [],
+  "gmModifiers": [],
+  "offers": [],
+  "outro": {
+    "endsWhen": "Vetch has spoken.",
+    "artefactRefs": [],
+    "tracks": [],
+    "transition": {
+      "mechanism": "ordered",
+      "line": "\"Section Nine. Hangar. Now.\"",
+      "scatterRisk": false
+    },
+    "onwards": "The Dressing Down, on the hangar apron.",
+    "writeDown": [
+      "Who thanked Wren.",
+      "Who found the stave."
+    ],
+    "position": {
+      "locationRef": "the-proving-ground",
+      "state": "together",
+      "note": "Heading back up the range."
+    }
+  },
+  "carryForward": [],
+  "temptations": [
+    {
+      "id": "a-name-for-the-machine",
+      "text": "A crew chief chalks a name on their machine's armour, the first it has had, and asks the pilot if it'll do."
+    }
+  ],
+  "reactionPrompts": [
+    {
+      "id": "the-cheer",
+      "text": "The cheer from the ferry."
+    },
+    {
+      "id": "vetch",
+      "text": "Vetch's four words."
+    }
+  ],
+  "notes": "The players should feel, for ten minutes, that they did something wonderful and everybody saw it, so that Vetch's call lands like a cold bucket. The Young One is likeable here on purpose. The stave is the GM's answer for a curious player: it is real, it is stamped, and it explains nothing yet."
+}

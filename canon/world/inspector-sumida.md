@@ -2,6 +2,10 @@
 kind: person
 lane: city
 
+## inspector-sumida.whose-waterfront
+On the evening after the first fight, Inspector Daigo Sumida of the Kurose police is waiting outside the Deputy Director's office, wanting to know what came across the channel at his waterfront, and why the police heard about it last.
+status: provisional · source: episode-c1e2--the-hammer · known: some · told: in:episode-c1e2--the-hammer
+
 ## Pencil
 
 ## inspector-sumida.the-inspector

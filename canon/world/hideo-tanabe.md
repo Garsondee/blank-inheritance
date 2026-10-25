@@ -14,7 +14,7 @@ status: sketch · by: claude · source: D085 · known: some · told: in:episode-
 
 ## hideo-tanabe.on-the-harbour-road-tram
 Tanabe is the conductor of the tram stopped at the old customs stop with forty people aboard when the three things appear, and he keeps his passengers calm.
-status: sketch · by: claude · source: D085 · known: some · told: in:episode-c1e2--first-contact
+status: cut · source: D085, D090 · known: some · told: in:episode-c1e2--first-contact · retire: the tram stopped at the old customs stop
 
 ## hideo-tanabe.one-of-the-faithful
 Tanabe is one of Cicada's Faithful: a well-educated, competent man who has chosen to be a conductor.

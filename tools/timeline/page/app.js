@@ -15,7 +15,7 @@ import { laneKeyOfThread, laneId } from "./core/timeline-lanes.mjs";
 import { renderInspector } from "./inspector.js";
 import { createViews } from "./views.js";
 import { createPlay } from "./play.js";
-import { decisionGroups } from "./core/timeline-views.mjs";
+import { decisionGroups, itemRef, itemTitle, VIEW_NAMES } from "./core/timeline-views.mjs";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -532,6 +532,7 @@ function select(id) {
   const box = $("#insp");
   // Selecting what is already open (after a save, say) keeps the panel where it was scrolled to.
   const keep = state.selected === id && !box.hidden ? box.scrollTop : 0;
+  if (state.selected !== id) reportViewing(id);
   state.selected = id;
   $("#work").classList.add("open");
   box.hidden = false;
@@ -563,6 +564,53 @@ function select(id) {
     if (id.startsWith("scene:")) playView.reveal(id.slice("scene:".length), $("#scroll"));
   }
 }
+// ---- pointing (design/narrative-agent.md §4): the address names what is open, Claude can put something in front of her,
+// and the live page tells the server what she has open, so "this one" in the chat can be looked up.
+const VIEWS = new Set(VIEW_NAMES);
+/** What a link, the address or Claude's pointer names, as the id select() opens (core: itemRef); null if canon has no such thing. */
+const refFor = (raw) => (snap ? itemRef(snap, raw) : null);
+const titleFor = (id) => itemTitle(snap, id);
+let pointerTimer = null;
+/** The pointer's card: Claude's few words, and, when she was busy typing, a button to go there instead of a jump. */
+function showPointer(note, { goId = null, title = "" } = {}) {
+  const box = $("#pointer");
+  if (!box) return;
+  box.innerHTML = "";
+  const body = el("div", "say");
+  body.append(el("span", "who", "Claude"), document.createTextNode(` ${note || (goId ? "is pointing at this:" : "")}`));
+  if (title) body.append(el("div", "what", title));
+  box.append(body);
+  if (goId) { const b = el("button", "go", "Show me"); b.addEventListener("click", () => { box.hidden = true; goTo(goId); }); box.append(b); }
+  const x = el("button", "x", "×"); x.setAttribute("aria-label", "Dismiss"); x.addEventListener("click", () => { box.hidden = true; }); box.append(x);
+  box.hidden = false;
+  clearTimeout(pointerTimer);
+  if (!goId) pointerTimer = setTimeout(() => { box.hidden = true; }, 15000);
+}
+/** Open what `raw` names (an id, a view, a record), as a link, the address bar or Claude's pointer asks. */
+function goTo(raw, note = "", { fromClaude = false } = {}) {
+  if (VIEWS.has(raw)) { setView(raw); if (note) showPointer(note); return true; }
+  const id = refFor(raw);
+  if (!id) {
+    if (fromClaude) showPointer(`pointed at “${raw}”, which canon doesn't have (merged or renamed?).`);
+    else $("#live").textContent = `the address names “${raw}”, which canon doesn't have`;
+    return false;
+  }
+  select(id);
+  reveal(id);
+  if (note) showPointer(note, { title: titleFor(id) });
+  return true;
+}
+let viewingTimer = null;
+function reportViewing(id) {
+  try { history.replaceState(null, "", id ? `#${encodeURIComponent(id)}` : location.pathname + location.search); } catch { /* a sandboxed copy may refuse */ }
+  if (!LIVE) return;
+  clearTimeout(viewingTimer);
+  viewingTimer = setTimeout(() => {
+    fetch("api/viewing", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id || "none" }) }).catch(() => {});
+  }, 300);
+}
+const busyTyping = () => Boolean((editing && editing.holding()) || document.activeElement?.matches?.("textarea, input, select, [contenteditable]"));
+
 function setView(view) {
   if (state.view === view && snap) return;
   state.view = view;
@@ -602,6 +650,7 @@ function reveal(id) {
   node?.scrollIntoView({ block: "nearest", inline: "center" });
 }
 function closeInspector() {
+  if (state.selected) reportViewing(null);
   state.selected = null;
   $("#insp").hidden = true;
   $("#work").classList.remove("open");
@@ -708,6 +757,7 @@ function wire() {
   $("#zoom-out").addEventListener("click", () => zoomTo(state.zoom / 1.5));
   $("#zoom-fit").addEventListener("click", () => { const w = $("#scroll").clientWidth - LABELS - 40; zoomTo((w / (axis.width / state.zoom)) || 1); });
   $("#health").addEventListener("click", () => select("health"));
+  window.addEventListener("hashchange", () => { const raw = decodeURIComponent(location.hash.slice(1)); if (raw && refFor(raw) !== state.selected) goTo(raw); });
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input, select, textarea")) return;
     if (e.key === "Escape") closeInspector();
@@ -758,6 +808,8 @@ async function load() {
   if (!inList) draw();
   search?.refresh();
   if (state.selected && !typing) select(state.selected);
+  // The first load opens what the address names (a link Claude gave, or one she copied).
+  if (!previous && location.hash.length > 1) goTo(decodeURIComponent(location.hash.slice(1)));
 }
 
 load().catch((e) => { $("#scroll").innerHTML = `<div class="empty-state">The timeline couldn't read canon: ${esc(e.message)}</div>`; });
@@ -772,6 +824,14 @@ if (LIVE && "EventSource" in window) {
     if (snap && news.hash === snap.canonHash && (news.notes ?? "") === (snap.timeline?.notesStamp ?? "")) return;
     live.textContent = `updated ${new Date().toLocaleTimeString("en-GB")}`;
     load().catch(() => {});
+  });
+  // Claude pointing at something: open it, unless she is typing, when it waits on a card with a button.
+  es.addEventListener("point", (e) => {
+    let p;
+    try { p = JSON.parse(e.data); } catch { return; }
+    if (!snap || !p?.id) return;
+    if (busyTyping()) showPointer(p.note || "is pointing at this:", { goId: p.id, title: refFor(p.id) ? titleFor(refFor(p.id)) : p.id });
+    else goTo(p.id, p.note || "is pointing at this.", { fromClaude: true });
   });
   es.onerror = () => { live.textContent = "not connected to canon; reload to try again"; };
 } else {

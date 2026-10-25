@@ -78,7 +78,14 @@ export function canon() {
       ["episode-c1e1--assembly", { version: 1, against: 4, date: "2026-10-18", state: "awaiting read", words: 600 }],
     ]),
     problems: [],
-    byScene: new Map([["episode-c1e1--kit-issue", [{ level: "warn", message: "world/nobu → nobu.off-book: promised here, not told yet" }]]]),
+    byScene: new Map([["episode-c1e1--kit-issue", [{ level: "warn", message: "nobu → nobu.off-book: promised here, not told yet" }]]]),
+    planAt: new Map([
+      ["episode-c1e1--from-up-here", { path: "canon/plan/chapter-01.md", line: 24 }],
+      ["episode-c1e1--the-road-in", { path: "canon/plan/chapter-01.md", line: 25 }],
+      ["episode-c1e1--assembly", { path: "canon/plan/chapter-01.md", line: 27 }],
+      ["episode-c1e1--kit-issue", { path: "canon/plan/chapter-01.md", line: 29 }],
+      ["episode-c1e1--way-in-ferry", { path: "canon/plan/chapter-01.md", line: 26 }],
+    ]),
     health: {
       horizon: 4,
       findings: [
@@ -97,9 +104,16 @@ export function canon() {
 }
 
 export function signoff() {
-  const row = (id, requiredFail, sited = true) => [id, { id, requiredFail, recommendedFail: 0, sited, offMap: null, live: false, inReview: false, blocked: false, stale: false, status: "drafted", passes: {} }];
+  const row = (id, requiredFail, sited = true, over = {}) => [id, { id, requiredFail, recommendedFail: 0, sited, offMap: null, live: false, inReview: false, blocked: false, stale: false, status: "drafted", passes: {}, locationRef: null, failing: [], ...over }];
+  const S1 = { id: "S1", pass: "seam", question: "Does the scene declare a real coordinate at each edge?", detail: "opens with no locationRef and is not `scattered` -- every other state owes a real coordinate" };
+  const P2 = { id: "P2", pass: "place", question: "Is the location an exact correspondence?", detail: "marked approximate -- a guess recorded as a fact is how a map stops being trustworthy" };
   return {
-    rows: new Map([row("episode-c1e1--from-up-here", 0), row("episode-c1e1--the-road-in", 0), row("episode-c1e1--assembly", 1), row("episode-c1e1--kit-issue", 0, false)]),
+    rows: new Map([
+      row("episode-c1e1--from-up-here", 0),
+      row("episode-c1e1--the-road-in", 0, true, { locationRef: "candidate-gate" }),
+      row("episode-c1e1--assembly", 2, true, { locationRef: "the-drill-hall", failing: [S1, P2] }),
+      row("episode-c1e1--kit-issue", 0, false),
+    ]),
     legs: new Map([["episode-c1e1--kit-issue", { cutFires: false, legitimate: false, reason: "episode-c1e1--kit-issue has no location to arrive at", from: "episode-c1e1--assembly" }]]),
     totals: {},
     checklistVersion: 7,

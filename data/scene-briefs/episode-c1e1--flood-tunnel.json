@@ -399,6 +399,17 @@
         "shucks.rand-signs",
         "shucks.rand-signs-whatever"
       ]
+    },
+    {
+      "id": "level-two",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "Everyone goes up to level 2: their characters and their machines, before the night's rest.",
+      "facts": [],
+      "gmFacts": [
+        "party.levels-fast"
+      ]
     }
   ],
   "artefacts": [],

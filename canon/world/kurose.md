@@ -65,7 +65,27 @@ status: decided · source: D048 · known: everyone · told: start
 Kurose's organised crime is a number of different gangs, each with its own fun thematic flavour that gives it a memorable edge. Part of the crime plot is there to add flavour to the city.
 status: decided · source: D084 · known: everyone · told: later
 
+## kurose.set-up-shop
+People from all over the world came to Kurose to set up shop.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.well-guarded
+Kurose is so well guarded that few have ever dared to threaten it, and nothing has threatened it in over a century.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.prosperous-traders
+That safety drew brave traders and brave workers, who grew prosperous in a city where goods were bought with the currency of nations from across Golarion.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.lives-with-it
+Kurose has lived with the prophecy for six generations. Some families keep a bag packed by the door, some think about it every day, and most do not. Every child has been told since they were small that it is coming, and every one has decided for themselves what to do about that.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
 ## Pencil
+
+## kurose.exodus-begins
+When the mass exodus begins is not decided. Ingram's vision has the city becoming "a mass of people heading for somewhere else" as soon as the next attack and the one after comes, while Book I is planned as a case played in a city that still goes to work.
+status: open · source: D096 · known: everyone · told: later · candidates: "In Chapter 2, after the next attack or two: Book I becomes a case played against a leaving city" | "A trickle from the first fight and a surge at the end of Book I, when the official line cracks and the duty lance rolls into the streets" | "Not until Book III, with the lens panic and the sirens" · decide-by: before Chapter 2 is written
 
 ## kurose.cicadas-revered
 The city treats cicadas as an almost-holy animal, because so much of its world is buried (the two ships, the technology dug out of them) and cicadas spend years underground before they emerge. A cicada statue is built into a wall, a dried cicada is pinned to someone's hat, a cicada is a graffiti tag or a careful stencil. Nobody connects this with the cult that uses the same symbol.

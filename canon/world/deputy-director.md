@@ -9,6 +9,14 @@ status: proposal · source: episode-c1e1--assembly · known: everyone · told: i
 The Deputy Director hears every refused order from a new intake himself, the same day, in his office.
 status: provisional · source: episode-c1e1--the-errand · known: some · told: in:episode-c1e1--the-errand
 
+## deputy-director.the-ruling
+At Section Nine's hearing the Deputy Director tells them they were wrong, that he would give the same order again, and that he is glad they are alive, and means all three. It goes on their files; if they turn out to have been right, that goes on too, in his hand. From the next day the Plot Room calls them.
+status: provisional · source: episode-c1e2--the-hammer · known: some · told: in:episode-c1e2--the-hammer
+
+## deputy-director.find-out-and-tell-me
+At Assembly the Deputy Director takes questions and answers plainly. A candidate who asks him a good question he can't answer is told "Good question. I don't know. Find out, and tell me," and he remembers their name.
+status: provisional · source: episode-c1e1--assembly · known: some · told: in:episode-c1e1--assembly
+
 ## Pencil
 
 ## deputy-director.reachable

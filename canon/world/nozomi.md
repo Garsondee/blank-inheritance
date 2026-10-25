@@ -5,7 +5,7 @@ kind: person
 
 ## nozomi.name-on-the-board
 Nozomi's name is struck through, in older chalk, on the Hangar Two board, under the six names.
-status: sketch · by: claude · source: D071, D044 · from: cb:cast.1.10, cb:plants.1, cb:ch01.find.8, cb:ch01.gm.6 · known: some · told: in:episode-c1e2--the-names-are-still-up
+status: sketch · by: claude · source: D071, D044 · from: cb:cast.1.10, cb:plants.1, cb:ch01.find.8, cb:ch01.gm.6 · known: some · told: in:episode-c2e1--the-detention-annex
 
 ## nozomi.the-interview
 Nozomi is detained and being questioned. At a Cicada show she was told she was working for the wrong side, and the next day she turned off her beeper and stopped answering. She tells the party she saw something at a show and couldn't get back in the machine. She gives them Cicada's argument, from someone they trust, before they have any answer to it.

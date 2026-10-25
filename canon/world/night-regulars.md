@@ -4,6 +4,10 @@ lane: city
 
 The people the party meets on its nights off, in the night rests, the Magic Show, the hospital and the canteen: the old notes' physical descriptions and ancestries, which the scenes' cast cards don't carry.
 
+## night-regulars.tomoe-runs-the-book
+On range days Tomoe Hashida, chief of Refit Crew Three, runs the crews' book on her chalk slate: odds on every new pilot, paid out in canteen tokens.
+status: provisional · source: episode-c1e2--the-walk-out · known: some · told: in:episode-c1e2--the-walk-out
+
 ## Pencil
 
 ## night-regulars.aucourt

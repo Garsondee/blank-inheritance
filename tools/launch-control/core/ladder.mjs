@@ -79,6 +79,14 @@ export function evaluateLadder(input) {
         ? R("warn", "Approved before changes were being watched. Mark it read to start watching.")
         : R("na", "Nothing to compare until you read it.");
 
+  // What exactly is wrong, where the records say: the failing checks in their own words, and each hand-off that does not hold.
+  const failing = signoff?.failing ?? [];
+  if (rungs.checks.state === "fail" && failing.length) rungs.checks.items = failing.map((f) => ({ tag: f.id, pass: f.pass, text: f.detail, state: "fail" }));
+  if (seam && rungs.seams.state !== "ok") {
+    const bad = [...(seam.ins || []), ...(seam.outs || []), ...(seam.notes || [])].filter((x) => x.state !== "ok");
+    if (bad.length) rungs.seams.items = bad.map((x) => ({ text: x.why, scene: x.id && !String(x.id).startsWith("group:") ? x.id : null, state: x.state }));
+  }
+
   // A rung that cannot be judged yet ("na": it waits on an earlier one) is not what is missing; the earlier one is.
   const missing = required.filter((k) => rungs[k]?.state !== "ok" && rungs[k]?.state !== "na");
   const ready = required.every((k) => rungs[k]?.state === "ok");

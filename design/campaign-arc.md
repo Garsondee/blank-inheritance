@@ -63,6 +63,13 @@ Stated directly, 2026-09-06, answering a specific balance question but reaching 
 
 **The corollary worth keeping in view for every future system:** this is exactly what a campaign built on opportunity cost should produce — some players sitting deliberately close to the edge because the payoff is worth it to them, others banking rest and buffs to stay comfortably clear of it, and neither approach being the "correct" one. Rest already pays real, chosen dividends (`design/downtime-activities.md`), and the Exhaustion track already works this way structurally — a live, recoverable state a player opts into by choosing to keep working rather than a fixed tax levied at character creation. **Checked against this principle and confirmed clean:** Frame damage's action caps and the Exhaustion track are both dynamic states a player actively manages turn to turn, never a permanent reduction to what's on a character's menu. The Day 1 pilot's slice-loss penalty, below, was the one place this campaign had actually built the wrong shape — see its resolution for what replaced it.
 
+## Design principle: fewer fights, each carrying story
+
+Ingram's standing request (2026-10-18, canon D094): fewer fights, each more impactful, with story happening in them.
+Not every fight does (the flood tunnel's centipedes do little for the story), but as a rule a fight has a story beat
+inside it, so it is never an aside or a distraction: someone arrives, something is learned, a choice is forced, a
+person in the world is put at risk. The re-read asks it of every fight (R39).
+
 ## Design pattern: player moments
 
 Stated directly by Ingram, 2026-09-24, while shaping The Road In:

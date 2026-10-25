@@ -33,7 +33,19 @@ status: decided · source: D045 · known: few · told: later
 Manako's tea house is on The Slope, the hillside district of the city where he has a lot of influence.
 status: decided · source: D046, D067 · known: some · told: in:episode-c1e1--the-errand
 
+## manako.saw-it-happen
+Manako watched the city kill one of the first representations of the Watcher and his wife or partner in the same moment.
+status: decided · source: D096 · known: few · told: later
+
+## manako.knows-it-means-no-harm
+Manako knows the Watcher means no harm. He has spent a lot of time studying it, and despite its worrying appearance it turned out to be affectionate, trusting, certainly sentient and just watchful.
+status: decided · source: D096 · known: nobody · told: later
+
 ## Pencil
+
+## manako.fears-the-city
+Manako presumably believes the exotic matter explosion will be a result of the people of the city misunderstanding the Watcher, assuming it is dangerous and then unleashing some terrible weapon.
+status: sketch · by: ingram · source: D096 · known: nobody · told: later
 
 ## manako.underworld-dealings
 Manako has dealings with the underworld: he provides the crime lords with things, and they give him the ways to get noticed.
@@ -56,8 +68,8 @@ About forty-four years ago Manako, a junior Directorate chemist, was given a she
 status: sketch · by: claude · source: D071, D039, D040, D073, D081 · from: cb:truth.4, cb:calls.1, cb:faces.0, d-cicada:the-fall-in-order, b-char:manako.what-s-established · known: few · told: later · when: about 44 years ago
 
 ## manako.the-fragment-that-stayed
-A fragment of the Watcher stayed near Manako and helped him work out how to make more Sap. He became its first supplier, and he thinks it is a god. He doesn't know what he is to it. For a while he believed he was cursed: the thing seemed to follow him wherever he went. In fact it was waiting to see whether more food turned up, the way a dog follows a man who once fed it.
-status: sketch · by: claude · source: D071, D073, D081 · from: cb:truth.4, cb:cast.3.0, d-cicada:the-fall-in-order · known: nobody · told: later
+A fragment of the Watcher stayed near Manako and helped him work out how to make more Sap. He became its first supplier, and he came to know it well. He doesn't know what he is to it. For a while he believed he was cursed: the thing seemed to follow him wherever he went. In fact it was waiting to see whether more food turned up, the way a dog follows a man who once fed it.
+status: sketch · by: claude · source: D071, D073, D081, D096 · from: cb:truth.4, cb:cast.3.0, d-cicada:the-fall-in-order · known: nobody · told: later
 
 ## manako.saw-the-sky
 About forty years ago Manako proved it to himself, privately: he learned to treat a lens and saw the whole sky full of it.
@@ -148,8 +160,8 @@ The Watcher wants what it wants on its own account, but it had no personality to
 status: sketch · by: claude · source: D073, D031, D081 · from: d-cicada:4-the-operator-reveal, b-char:manako.read-this-first, d-cicada:13-2-the-claimants-are-his-mood-ring · known: nobody · told: later · threads: the-watcher
 
 ## manako.the-echo
-Manako believes he is a faithful worshipper interpreting divine intent. There is nothing to interpret: every instruction he has received was his own grievance handed back to him, wrapped round an appetite that was never his. The sentence that breaks him: he was never believed, he was echoed. The thing that confirmed him never had an opinion of him. It had an objective, and he was useful to it, as its shape and as its supply. He can't be argued out of his belief. He can only be shown, by watching the Watcher take a different shape for someone else, in front of him. He spent his life demonstrating, and a demonstration is what defeats him.
-status: sketch · by: claude · source: D073, D081 · from: d-cicada:4-the-operator-reveal, d-cicada:the-sentence-that-breaks-him, b-char:manako.what-s-established · known: nobody · told: later
+Manako believes he is a student who has come to understand a gentle thing, and is interpreting its wishes. There is nothing to interpret: every instruction he has received was his own grievance handed back to him, wrapped round an appetite that was never his. The sentence that breaks him: he was never believed, he was echoed. The thing that confirmed him was fond of him, and gentle with him, and that was never a reason: it had an objective, and he was useful to it, as its shape and as its supply. He can't be argued out of his belief. He can only be shown, by watching the Watcher take a different shape for someone else, in front of him. He spent his life demonstrating, and a demonstration is what defeats him.
+status: sketch · by: claude · source: D073, D081, D096 · from: d-cicada:4-the-operator-reveal, d-cicada:the-sentence-that-breaks-him, b-char:manako.what-s-established · known: nobody · told: later
 
 ## manako.half-suspects
 Manako already half-suspects he was only ever echoed, and has spent forty years arranging his life so the question can't be asked: Cicada is partly a structure for not confirming it. He doesn't suspect the other half, that it has been feeding through him.

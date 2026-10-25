@@ -17,6 +17,10 @@ status: decided · source: D025, D048 · known: everyone · told: start
 Minkai's national pride is wounded.
 status: decided · source: D048 · known: everyone · told: start
 
+## minkai.cannot-answer-it
+Nobody in Minkai has been able to answer what the Directorate told them, which is why the harbour has stayed the Directorate's however loudly its generals and admirals complain.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
 ## Pencil
 
 ## minkai.government

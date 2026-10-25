@@ -1,4 +1,7 @@
 {
+  "env": {
+    "BEADS_ACTOR": "Claude"
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -59,6 +62,18 @@
           {
             "command": "node tools/story/session-start.mjs",
             "statusMessage": "Reading Ingram's edits and notes on the plot timeline…",
+            "timeout": 30,
+            "type": "command"
+          },
+          {
+            "command": "node tools/beads/board-line.mjs",
+            "statusMessage": "Reading the launch board…",
+            "timeout": 30,
+            "type": "command"
+          },
+          {
+            "command": "node tools/launch-control/lc.mjs session-start",
+            "statusMessage": "Reading Launch Control…",
             "timeout": 30,
             "type": "command"
           }

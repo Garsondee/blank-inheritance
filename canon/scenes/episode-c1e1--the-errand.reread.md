@@ -188,3 +188,8 @@ Ingram drew the two real buildings of The Slope the scene needs: **Workshop Supp
 - **The closing position** is now the tea house, because the scene ends "They leave the tea house with a plan, a part number and the time". The opening position is still open.
 - **Still without a place:** the Alley room.
 - **For Ingram.** The instrument maker's NPC file (`the-storekeeper`) still describes a storekeeper in a short-stocked shop, which is not the warm, laughing instrument maker this scene writes; the scene's own cast card wins at the table. "Manako's Tea House" is a working name (`open-questions.json#manakos-tea-house-name`).
+
+## R38 and R39 · 2026-10-18 · re-read version 6
+
+**R38.** Never reaching Manako, or coming back with nothing: The Train Back takes the docket or a receipt instead, Rand countersigns whatever goes in, and Episode Two's As Discussed returns it stamped "Received, one (1)". The hearing now also covers a walk-out at Assembly (edit, D094).
+**R39.** Not a fight.

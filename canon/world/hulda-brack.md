@@ -1,6 +1,14 @@
 # Hulda Brack
 kind: person
 
+## hulda-brack.the-simple-version
+At Familiarisation, Hulda Brack tells each pilot what their own machine does on its own, and promises that how to use the machines together will be taught at the combined drills after lunch.
+status: provisional · source: episode-c1e2--familiarisation · known: some · told: in:episode-c1e2--familiarisation
+
+## hulda-brack.takes-the-machines
+After the first fight, Hulda Brack is loudly furious at the dented machines, never at the pilots, and takes the machines off Vetch's hands in front of the crews: "Machines are mine now, Officer. You can have the children."
+status: provisional · source: episode-c1e2--the-dressing-down · known: some · told: in:episode-c1e2--the-dressing-down
+
 ## Pencil
 
 ## hulda-brack.the-shop-boss

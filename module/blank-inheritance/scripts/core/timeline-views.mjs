@@ -246,3 +246,61 @@ export function whenForCandidate(openWhen, candidates, index) {
   const options = String(openWhen || "").split("|").map((s) => s.trim()).filter(Boolean);
   return options.length > 1 && options.length === (candidates || []).length ? options[index] ?? "" : "";
 }
+
+// ---- pointing: what a link, the address bar or Claude's pointer names (design/narrative-agent.md §4)
+
+/** The page's four views, which a pointer may name instead of an item. */
+export const VIEW_NAMES = Object.freeze(["play", "strip", "entities", "decisions"]);
+const PANELS = new Set(["recent", "merges", "health", "review", "notes"]);
+// A bare id is tried against each kind in this order (a fact id wins, as the inspector's own links do).
+const BARE = [["fact", ""], ["scene", "scene:"], ["beat", "beat:"], ["chapter", "chapter:"], ["question", "question:"], ["idea", "idea:"], ["thread", "thread:"], ["entity", "entity:"], ["record", "record:"], ["book", "book:"]];
+
+function refSets(snap) {
+  const ids = (list) => new Set((list || []).map((x) => x.id));
+  return {
+    fact: ids(snap.facts), scene: ids(snap.scenes), beat: new Set((snap.chapters || []).flatMap((c) => (c.beats || []).map((b) => b.id))),
+    chapter: ids(snap.chapters), question: ids(snap.questions), idea: ids(snap.ideas), thread: ids(snap.threads),
+    entity: ids(snap.entities), record: ids(snap.decisions), book: ids(snap.books),
+  };
+}
+
+/**
+ * The id the page opens for what `raw` names: a fact, scene, beat, chapter, question, idea, thread, person or place,
+ * decision record or Book, bare or with its prefix (`scene:…`), or one of the page's views and panels. Null when canon
+ * has no such thing (a merged fact's old id, say).
+ */
+export function itemRef(snap, raw) {
+  const id = String(raw ?? "").trim();
+  if (!id) return null;
+  if (PANELS.has(id) || VIEW_NAMES.includes(id)) return id;
+  const sets = refSets(snap);
+  const m = id.match(/^([a-z]+):(.+)$/);
+  if (m) {
+    if (m[1] === "unplaced") return id;
+    const kind = m[1] === "event" || m[1] === "reveal" ? "fact" : m[1];
+    return sets[kind]?.has(m[2]) ? id : null;
+  }
+  for (const [kind, prefix] of BARE) if (sets[kind].has(id)) return `${prefix}${id}`;
+  return null;
+}
+
+/** A few words naming what `ref` (from itemRef) is, for the pointer's card and Claude's "what is she looking at". */
+export function itemTitle(snap, ref, { max = 90 } = {}) {
+  const clip = (s) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length > max ? `${t.slice(0, max - 1)}…` : t; };
+  if (!ref) return "";
+  if (VIEW_NAMES.includes(ref) || PANELS.has(ref)) return `the ${ref} view`;
+  const [kind, ...rest] = ref.includes(":") ? ref.split(":") : ["fact", ref];
+  const id = rest.join(":");
+  const find = (list) => (list || []).find((x) => x.id === id);
+  if (kind === "fact" || kind === "event" || kind === "reveal") {
+    const f = find(snap.facts);
+    return f ? `${(snap.entities || []).find((e) => e.id === f.entity)?.title || f.entity}: ${clip(f.text)}` : id;
+  }
+  if (kind === "chapter") { const c = find(snap.chapters); return c ? `Chapter ${c.n} · ${c.title}` : id; }
+  if (kind === "beat") { const b = (snap.chapters || []).flatMap((c) => c.beats || []).find((x) => x.id === id); return b ? clip(b.text) : id; }
+  if (kind === "idea") return clip(find(snap.ideas)?.text || id);
+  if (kind === "book") { const b = find(snap.books); return b ? `Book ${b.numeral} · ${b.title}` : id; }
+  if (kind === "record") { const d = find(snap.decisions); return d ? `${d.id} · ${d.title}` : id; }
+  const list = { scene: snap.scenes, question: snap.questions, thread: snap.threads, entity: snap.entities }[kind];
+  return clip((list || []).find((x) => x.id === id)?.title || id);
+}

@@ -7,21 +7,49 @@ status: decided · source: D043 · known: nobody · told: later
 
 ## watcher.three-unknown-things
 During an exercise at the end of Episode Two, three alien, completely unknown things appear out of thin air and start attacking things in the city.
-status: decided · source: D084 · known: nobody · told: in:episode-c1e2--first-contact
+status: decided · source: D084 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
 ## watcher.children-building-sized
 The Watcher's children are huge, building-sized enemies. The players fight them in Frames and vehicles, at Frame scale, and they can only be fought effectively with the special rules for that kind of combat.
-status: decided · source: D084 · known: nobody · told: in:episode-c1e2--first-contact
+status: decided · source: D084 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
 ## watcher.children-strange-and-flowing
 The Watcher's children are strange, flowing creatures that move in unusual ways, and they give the players a feeling of the unknown.
-status: decided · source: D085 · known: nobody · told: in:episode-c1e2--first-contact
+status: decided · source: D085 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
 ## watcher.children-are-nanomachines
 The Watcher's children are entirely composed of nanomachines. The players eventually learn this.
 status: decided · source: D085 · known: nobody · told: later
 
+## watcher.first-fight-an-alien-attack
+The players' first encounter with the Watcher's children is like an attack by aliens, in the spirit of the first fight in Evangelion and its scary angels: it is scary, and it is a sudden, unexpected fight. The children act in a way that makes the group want to attack them and defend the city, which the escalation needs.
+status: decided · source: D088 · known: nobody · told: in:episode-c1e2--first-contact
+
+## watcher.the-volley-makes-them-violent
+In Episode Two's live-fire exercise the party fires into the ocean, and the violence of it solidifies the children to act violently.
+status: decided · source: D089 · known: nobody · told: later
+
+## watcher.three-targets
+The three children go for three different targets, doing different things in different places not too far from each other: one moves towards the firing range, one towards a passenger boat and one towards the city. It forces the players to swing into action against a complex threat.
+status: decided · source: D090 · known: some · told: in:episode-c1e2--unidentified-contact
+
+## watcher.first-children-turn-on-blows
+Each of the first three children goes straight for its target and ignores everything in its way, until something hits it; then it turns on whatever hit it.
+status: provisional · source: episode-c1e2--unidentified-contact · known: few · told: in:episode-c1e2--unidentified-contact
+
+## watcher.the-slick-drains
+Whatever the party beats in the first fight comes apart into a dark slick that runs, every drop the same way, into the sea below the island's north-east point.
+status: provisional · source: episode-c1e2--first-contact · known: some · told: in:episode-c1e2--first-contact
+
+## watcher.the-ending-shape
+The adventure heads for maximum drama and a climactic final battle against impressive numbers of enemies, with a chance for the players to win without destroying the Watcher. The players choose how things resolve, and the consequences are a big driver of the choice: by then they define their own objectives, and the content is made so they can attempt them.
+status: decided · source: D094 · known: nobody · told: later
+
 ## Pencil
+
+## watcher.how-sentient
+How the Watcher is sentient is not decided. Ingram's words are that Manako found it "affectionate, trusting, certainly sentient and just watchful", while the older pencil has a swarm that lost its organising layer, with no personality of its own, taking the shape of the strongest signal it could find.
+status: open · source: D096 · known: nobody · told: later · candidates: "A self that formed around the one person who was kind to it: it learned to be sentient from Manako, which is why it is fond and trusting towards him, and why its objective never changes" | "Sentient from the start, as the ship's eyes always were: it has always known it was watching, and Manako was the first to notice" · decide-by: before the Watcher's voice is written
 
 ## watcher.unknown
 At the start, nobody knows the Watcher exists: not the Directorate, not the founders, not the party. The party must be the ones to find it -- this is a requirement, not a coincidence of pacing. It does not mean nothing in the fiction has ever shown anyone anything: three sightings happened before the party (see `watcher.sightings`), and Cicada already uses a version of the reveal to recruit (D002). What stays true is that none of those people understood or named what they saw as the Watcher.
@@ -113,7 +141,7 @@ status: sketch · by: claude · source: D071, D072, D081 · from: cb:generations
 
 ## watcher.g0
 G0, the first children (Episode Two): strange, flowing creatures that move in unusual ways, which nobody has seen before. It has learned nothing yet.
-status: sketch · by: claude · source: D071, D085 · from: cb:generations.0, cb:ch01.watcherShort · known: some · told: in:episode-c1e2--first-contact
+status: sketch · by: claude · source: D071, D085 · from: cb:generations.0, cb:ch01.watcherShort · known: some · told: later
 
 ## watcher.g1
 G1, the Watcher's first new kind of child (Chapters 2 and 3), learning that things that move are alive: cut, and still to design before Chapter 2 is written. Whatever it is, it forms only where Sap has been released, like everything in Book I.
@@ -164,12 +192,12 @@ The Watcher notices six people it can't explain, and opens a file on each, from 
 status: sketch · by: claude · source: D071 · from: cb:ch01.watcher, cb:voice.3 · known: nobody · told: later
 
 ## watcher.the-dogs-street
-The street the dogs won't use drops to the harbour road, where Cicada clashed with the police some weeks before intake and Sap was released, and where the three things appear in Episode Two. There the Watcher was "attacked", and the three things that form are its answer: violence for violence. It is the Envoy's lesson repeating small, not a second origin. The site carries real cult evidence the party has to find for themselves, and how quickly the link is revealed needs care.
-status: sketch · by: claude · source: D071, D043, D077, D081, D085 · from: cb:ch01.gm.7, cb:plants.8, oq:manifestation-site-identity, node:manifestation-site-identity · known: nobody · told: later
+The street the dogs won't use drops to the harbour road, where Cicada clashed with the police some weeks before intake and Sap was released. Nothing has formed there yet: the first children rise off the island instead (D090), and the harbour road waits for a later contact. The site carries real cult evidence the party has to find for themselves, and how quickly the link is revealed needs care.
+status: sketch · by: claude · source: D071, D043, D077, D081, D085, D090 · from: cb:ch01.gm.7, cb:plants.8, oq:manifestation-site-identity, node:manifestation-site-identity · known: nobody · told: later
 
 ## watcher.plotted-before-the-alert
 On the plotting floor, the instruments register a disturbance at the harbour road eight minutes before the three things appear there. The operators put it down to a fault, and the Comms Officer sees it on her board without knowing what it means.
-status: sketch · by: claude · source: D071, D085 · from: cb:ch01.find.4, cb:rules.2 · known: some · told: in:episode-c1e2--unidentified-contact
+status: cut · source: D071, D085, D090 · from: cb:ch01.find.4, cb:rules.2 · known: some · told: in:episode-c1e2--unidentified-contact · retire: eight minutes before the three things appeared
 
 ## watcher.stays
 After Second Impact the Watcher stays over Kurose as a perpetual threat: nothing has stopped its escalation, and it goes on probing the city's defences, without malice, keeping everything it learned from the party.
@@ -213,7 +241,7 @@ status: sketch · by: claude · source: D072 · from: d-observer:14-the-tell · 
 
 ## watcher.why-plotted-early
 In Episode Two three contacts appear on the plotting floor's board with no approach vector, and the log time-stamps the first plot before the alert that produced it. What that means, and what the plotting floor makes of it, is not decided. Nothing at the table in Episode Two names the Watcher; it is an anomaly in a log, seen by trainees.
-status: open · source: D072 · from: d-observer:arc-contacts-that-never-travelled-why-the-first-plot-is-time-stamped-before-the-alert · known: some · told: later · candidates: an equipment fault, written off for good, and only the party thinks it meant anything | the contacts didn't travel, so a board built around approach vectors records the arrival in the wrong order | the time stamp is right and the alert was late: something registered the contacts before the sensor meant to detect them · decide-by: before Episode Two is rebuilt
+status: cut · source: D072, D090 · from: d-observer:arc-contacts-that-never-travelled-why-the-first-plot-is-time-stamped-before-the-alert · known: some · told: later · retire: time-stamps the first plot before the alert
 
 ## watcher.real-name
 Whether the Watcher has a real name beyond "the Watcher" and the mitflits' "the Observer" is not decided: for instance, whatever its makers called the system.

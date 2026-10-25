@@ -24,7 +24,24 @@ export type QueueItem = {
   hint: string
 }
 
-export type Rung = { state: Mark; why: string }
+/** One thing that is wrong on a rung, in the records' own words, with where it can be mended. */
+export type RungItem = {
+  /** a check's id ("S1"), when the item is a failing check */
+  tag?: string
+  /** which pass of the Sign-Off the check belongs to */
+  pass?: string
+  text: string
+  /** how bad it is: a hand-off can be a warning where a check is a failure */
+  state?: Mark
+  /** the scene a hand-off points at */
+  scene?: string | null
+  /** the file it lives in */
+  file?: string
+  /** the item on the Timeline to open (a fact the scene promises and does not tell) */
+  point?: string
+}
+
+export type Rung = { state: Mark; why: string; items?: RungItem[] }
 
 export type SceneRow = {
   id: string
@@ -53,6 +70,8 @@ export type SceneRow = {
   changed: boolean
   reread: { against: number; date: string | null; state: string | null } | null
   card: { id: string; status: string; assignee: string | null } | null
+  /** where its pieces live: its row in the plan, its canon file, its re-read, and the place it is set */
+  files?: { plan: { path: string; line: number } | null; scene: string | null; reread: string | null; place: string | null }
 }
 
 export type Brief = {

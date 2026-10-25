@@ -42,6 +42,26 @@ status: provisional · source: episode-c1e1--the-tram-back · known: nobody · t
 Asked about his right hand, Shucks says it wandered off. He means it, and it sounds like a joke.
 status: provisional · source: episode-c1e1--intake-medicals · known: some · told: in:episode-c1e1--intake-medicals
 
+## shucks.a-private-word
+Before Section Nine's hearing, Doctor Mordant asks the Deputy Director for a private word, is let in at once ahead of everyone, and comes out smiling.
+status: provisional · source: episode-c1e2--the-hammer · known: some · told: in:episode-c1e2--the-hammer
+
+## shucks.animated-skeleton
+Shucks is literally an animated skeleton: an undead who has "lived" for a very long time by now.
+status: decided · source: D093 · known: everyone · told: in:episode-c1e1--intake-medicals
+
+## shucks.the-screen
+The intake screen is Shucks using magic to probe a candidate's DNA, and its objective is uncovering traces of mitflit DNA. A lie about a candidate's parents doesn't matter to it.
+status: decided · source: D093 · known: few · told: later
+
+## shucks.the-note-for-t
+On the morning of the intake medicals, Shucks's desk holds the sheet of the six irregular results, all Section Nine's, and a folded note for the Deputy Director: "T. Six of six. Keep them together. Talk to me before anyone talks to them. S."
+status: provisional · source: episode-c1e1--intake-medicals · known: few · told: in:episode-c1e1--intake-medicals
+
+## shucks.natural-ally
+Shucks, being a doctor, helps the group and is a natural ally. His right hand is somewhere in the city on its own mission, and the group eventually gets quests from both of them; the hand gives the players its quest through an elaborate game of charades.
+status: decided · source: D094 · known: few · told: later
+
 ## Pencil
 
 ## shucks.knows-the-marker

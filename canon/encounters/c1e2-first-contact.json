@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/encounter.schema.json",
+  "id": "c1e2-first-contact",
+  "type": "encounter",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "First Contact",
+  "description": "The campaign's first Frame-scale fight: three building-sized things that rose out of the sea off the island's north-east point, each heading for its own target (the range, the mainland ferry, the Old Landing's waterfront). An ordinary SF2E combat on the city map. Mechanically easy, narratively hard: the danger is to the people in their way.",
+  "partyLevel": 2,
+  "partySize": 6,
+  "intendedThreatLevel": "low",
+  "creatures": [
+    {
+      "creatureRef": null,
+      "name": "Track one, track two, track three",
+      "level": 1,
+      "count": 3,
+      "compendium": null,
+      "statline": "Not built yet: their numbers wait for the Frame-scale machine sheets. Keep the three a low threat for six level-2 pilots in their machines.",
+      "build": "Each one has a target and a clock: track one reaches the range in 3 rounds, track two the ferry in 4, track three the waterfront in 5. It moves straight for its target and ignores everything in its way until something hits it; then it turns on whatever hit it, and the clock stops while it fights. Strange and flowing: no face, a changing number of arms, and it moves like oil poured upwards. At 0 HP it doesn't die: it comes apart into a dark slick and drains into the sea below the point."
+    }
+  ],
+  "environment": "The campaign's city map: the firing range and the bullet catcher on the island's north-east edge, the water off the point where the mainland ferry is coming round with about sixty people aboard, and the channel to the Old Landing's waterfront. Machines on the island fight on land; reaching the ferry or the channel means wading the shallows, the causeway, or flying.",
+  "specialRules": [
+    "Target clocks: if a track reaches its target, people there are hurt (the range's crews, the ferry's passengers, the waterfront's stalls and the people at them). The fight goes on; write down who was hurt for After the Fight.",
+    "Turning: any hit pulls a track off its target and onto whoever hit it. This is the party's lever, and the reason a party that splits up can protect all three places.",
+    "Wren calls every track's position and age at the top of each round, and warns a round before anything lands.",
+    "Help in steps, only if it goes badly: the harbour battery ranges in on the tracks in the water; then the duty lance under Lieutenant Mizuno arrives early.",
+    "A party that obeyed Vetch and withdrew still fights: track one comes for the range, where they are."
+  ],
+  "roundLimit": null,
+  "rewards": "Milestone levelling: nobody is awarded XP.",
+  "relatedRefs": [
+    "episode-c1e2-scheduled-exercise",
+    "episode-c1e2--unidentified-contact",
+    "episode-c1e2--first-contact",
+    "c1e2-unidentified-contact"
+  ],
+  "notes": "Generous and mechanically easy, narratively hard if the players don't act effectively to help the people being attacked, so that they feel like heroes against an unknown alien foe. It runs on the city map, not on a stage. The creatures' statistics are the one part not built, because the Frame-scale machine sheets they are balanced against are not built either."
+}
