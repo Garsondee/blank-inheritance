@@ -195,5 +195,36 @@ Foundry (the playtest rig's, port 30100) with real clicks and takes the screensh
 
 ## 10. Not carried over yet
 
-The Runner's in-place edit sheet (her live scene edits) does not apply to Book pages yet; she would edit the Markdown.
-Haunts and rests still run in the Runner. The Approvals Desk does not read Book pages.
+Haunts, the night's rests and the Magic Show still run in the Runner, which is untouched; they are outside Episodes
+One and Two. The Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's automatic checklist
+(the board's Completeness checks) reads the old briefs; on a Book page the four passes are run in the conversation and
+recorded with the same commands.
+
+## 11. Her edits (design/scene-edits.md, her hard rule)
+
+Ingram rewrites scenes only on the live server, and nothing old may overwrite what she wrote. In the Book:
+
+- **Edit page** (a key on the header) opens the page itself, the Markdown it was built from, in a text box. The line
+  under the box says, as she types, whether it still reads as a page (and which line does not); **Save** is off until
+  it does. Typing never re-renders the window. Cancel with unsaved changes arms first, like every one-way action.
+- **Save** writes one immutable record into the module's `storage/` (`core/book/edits.mjs#makeEditRecord`): the page
+  as she left it, the page she started from, and a hash of each. A deploy never touches `storage/`.
+- **What the Book shows**: each compiled scene carries its page and its hash (`file`, `source`, `sourceHash`); her
+  latest record for a page is laid over it until the deployed page is hers (`overlayEdits`), and the header says
+  "Your edit · saved 12 min ago". A record the ledger calls settled is never laid over a page again.
+- **Home**: `npm run book:edits` (also step 0 of every deploy) pulls the records into `harvest/book-edits/` and merges
+  each three ways with `git merge-file`: her page word for word if the repo has not changed; both changes if the repo
+  changed elsewhere; a **clash** if it changed the same lines, which writes nothing and is settled her way with
+  `resolve <id> --hers`. Each merge prints her change line by line. The ledger is `data/book/edits.json`, written only
+  by the tool and deployed with the Book.
+- **The guard**: `npm run book:edits -- check`, a test, and every deploy fail while any line she wrote in a merged edit
+  is missing from its page (she may take her own lines back out; nothing else may).
+- Live check: `node tools/book/live-check.mjs` in the playtest rig (real clicks and typing; it cleans up after itself).
+
+## 12. The Sign-Off on a Book page
+
+A Book page is sealed with the Sign-Off's own commands and the same `seal()` decision (`node
+tools/scene-signoff/seal.mjs pass c1e1-assembly comprehension CLEAR` and so on). Its record lives beside the pages in
+`canon/book/reviews/<scene id>.json`, written only by `seal.mjs`; a seal sets the page's front-matter status to
+`live`, which takes the Draft mark off its header and its Go live key. The build refuses a page that says `status:
+live` without a sealed record behind it, so a status typed into a page (an edit included) cannot pass as a seal.

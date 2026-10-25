@@ -87,8 +87,11 @@ export function checkPage(text, scene) {
   try {
     const parsed = parseScene(text, { file: scene.file ?? "page.md", order: scene.order ?? null });
     if (parsed.id !== scene.id) return { ok: false, line: null, message: `The id must stay ${scene.id}.` };
-    const n = (k) => parsed[k]?.length ?? 0;
-    return { ok: true, line: null, message: `Reads as a page: ${n("levers")} cards, ${n("people")} people, ${n("landings")} endings.` };
+    const count = (k, one, many) => {
+      const n = parsed[k]?.length ?? 0;
+      return `${n} ${n === 1 ? one : many}`;
+    };
+    return { ok: true, line: null, message: `Reads as a page: ${count("levers", "card", "cards")}, ${count("people", "person", "people")}, ${count("landings", "ending", "endings")}.` };
   } catch (err) {
     if (err instanceof BookParseError) return { ok: false, line: err.line, message: `Line ${err.line}: ${err.message.replace(/^.*?:\d+: /, "")}` };
     return { ok: false, line: null, message: err?.message ?? String(err) };

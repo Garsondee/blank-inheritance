@@ -327,6 +327,9 @@ dialog#lb::backdrop { background: rgb(12 10 7 / 80%); }
     <figure><button class="plate" type="button" data-full="after/13-book-flood-tunnel-fight.webp"><img loading="lazy" src="after/13-book-flood-tunnel-fight.small.webp" alt="The fight card"><span class="tag after">After · the fight card</span></button><figcaption>The fight card: the day's choices that change it, named; how it can end, as a question for the table; and who is at stake (easy on the dice, hard on the story). Further down, Set up the fight is one-way.</figcaption></figure>
     <figure><button class="plate" type="button" data-full="after/14-book-flood-tunnel-land.webp"><img loading="lazy" src="after/14-book-flood-tunnel-land.small.webp" alt="Flood Tunnel's Land tab"><span class="tag after">After · Land</span></button><figcaption>Land: the ways it can end, what each makes true, what the players are told. You stamp one; nothing is final until you close the scene.</figcaption></figure>
   </div>
+  <div class="spread single">
+    <figure><button class="plate" type="button" data-full="after/24-book-first-contact-fight.webp"><img loading="lazy" src="after/24-book-first-contact-fight.small.webp" alt="First Contact's fight set up: the encounter tracker with Track one, two and three and the six characters"><span class="tag after">After · Episode Two's fight</span></button><figcaption>First Contact's fight, set up by its card: Track one, two and three (sf2e's own Ferrofluid Ooze, reskinned, called the way Wren calls them on the net) and all six characters, initiative rolled for the tracks only. Below the fight card: Help in steps, and one card for each place a track can reach.</figcaption></figure>
+  </div>
 </section>
 
 <section id="players">
@@ -372,9 +375,41 @@ dialog#lb::backdrop { background: rgb(12 10 7 / 80%); }
   </div>
 </section>
 
+<section id="edits">
+  <div class="sechead">
+    <span class="label">12 · Your edits</span>
+    <h2>Rewrite a page on the server, and nothing old overwrites it</h2>
+  </div>
+  <div class="measure stack">
+    <p>Your rule for the Runner holds for the Book: you rewrite scenes on the live server, and nothing old may overwrite what you wrote. <strong>Edit page</strong> on the header opens the page itself. The line under the box tells you, as you type, whether it still reads as a page. <strong>Save</strong> keeps your words in the module's storage, which no deploy touches, and the Book shows your version from that moment, through every reload and deploy, until it has been merged.</p>
+  </div>
+  <div class="more">
+    <figure><button class="plate" type="button" data-full="after/25-book-edit-page.webp"><img loading="lazy" src="after/25-book-edit-page.small.webp" alt="The Book's edit sheet: the page as Markdown in a large text box"><span class="tag after">Edit page</span></button><figcaption>The page as it is written, in a box the height of the Book. Typing never re-renders the window, so the caret stays where it is.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/26-book-edit-refused.webp"><img loading="lazy" src="after/26-book-edit-refused.small.webp" alt="The edit sheet refusing a broken page, with the line named"><span class="tag after">A page that no longer reads</span></button><figcaption>A change that breaks the page is named, with its line, and Save stays off until it reads again.</figcaption></figure>
+    <figure><button class="plate" type="button" data-full="after/27-book-edit-saved.webp"><img loading="lazy" src="after/27-book-edit-saved.small.webp" alt="The Book showing the edited page, marked Your edit, saved just now"><span class="tag after">Saved</span></button><figcaption>Saved: the Book shows your words at once, and the header says so ("Your edit · saved just now").</figcaption></figure>
+  </div>
+  <div class="cols2">
+    <ul class="why">
+      <li><code>npm run book:edits</code> brings your edits home and merges each one three ways. If nothing changed in the repo since you started, your page goes in word for word. If I had changed other lines, both changes are kept. If I had changed the same lines, it is a clash: nothing is written, both versions are reported, and it is settled your way unless you say otherwise.</li>
+      <li>It runs by itself as step 0 of every deploy, beside your Runner edits.</li>
+      <li>A guard fails the tests and refuses a deploy if any line you wrote ever goes missing from a page.</li>
+      <li>Tested live in the rig's Foundry with real clicks and typing: 14 checks, from Edit page to the merge. The merge prints your change line by line, like this:</li>
+    </ul>
+    <pre class="page-src" aria-label="What a merge prints">MERGED  canon/book/c1e1/09-the-train-back.md
+        Her page, word for word.
+        @@ -13,3 +13,3 @@ status: drafted
+
+        -The point: A quiet ride back across the causeway
+        +The point: A slow, quiet ride back across the causeway
+
+Rebuilt data/book.</pre>
+  </div>
+  <p class="note">The Sign-Off seals Book pages too, with the same five passes and the same seal. A page's record sits in <code>canon/book/reviews/</code>, and the build refuses a page marked live without one, so a status typed into a page cannot pass as a seal.</p>
+</section>
+
 <section id="scroll">
   <div class="sechead">
-    <span class="label">12 · The review's measure, taken again</span>
+    <span class="label">13 · The review's measure, taken again</span>
     <h2>How much scrolling Episode One costs now</h2>
   </div>
   <div class="measure stack">
@@ -482,7 +517,7 @@ dialog#lb::backdrop { background: rgb(12 10 7 / 80%); }
         <tr><td><span class="id">G13</span></td><td>A loud red STORY banner on every scene.</td><td>Gone. Each scene shows its own shape (speech, talk, choice, fight…) and length.</td><td><span class="st fixed">Fixed</span></td></tr>
         <tr><td><span class="id">G14</span></td><td>Admin and GM controls share one look.</td><td>The deck is unchanged. In the Book, one-way actions are hatched and arm before they act.</td><td><span class="st partly">Partly</span></td></tr>
         <tr><td><span class="id">M3</span> <span class="id">M9</span></td><td>Reading a scene also cues it for the table.</td><td>Reading never moves the table. Go live is its own one-way button; the header always says where the table is.</td><td><span class="st fixed">Fixed</span></td></tr>
-        <tr><td><span class="id">M4</span> <span class="id">PAT-1</span></td><td>Even compact, scenes run to several screens.</td><td>Less than the Runner with every beat shown (21 screens to scroll past at Comfortable, 17 at Wide, against 25), more than its compact view (9). See section 12.</td><td><span class="st partly">Partly</span></td></tr>
+        <tr><td><span class="id">M4</span> <span class="id">PAT-1</span></td><td>Even compact, scenes run to several screens.</td><td>Less than the Runner with every beat shown (21 screens to scroll past at Comfortable, 17 at Wide, against 25), more than its compact view (9). See section 13.</td><td><span class="st partly">Partly</span></td></tr>
         <tr><td><span class="id">M5</span></td><td>Check outcomes are one click deeper than the beat.</td><td>All four results on the card.</td><td><span class="st fixed">Fixed</span></td></tr>
         <tr><td><span class="id">M6</span></td><td>The running order changes width as you move.</td><td>Previous and next scenes by name at the foot; the Episode drawer lists every scene in full.</td><td><span class="st fixed">Fixed</span></td></tr>
         <tr><td><span class="id">M7</span></td><td>Ask the players works well.</td><td>Kept for every group choice, with the options also said aloud in Then say.</td><td><span class="st kept">Kept</span></td></tr>
@@ -543,7 +578,7 @@ success: They can work safely on her floor, and she shows them how a
     <li>Cut facts returning (article nine, a "hydraulic compensation" aside). The same test fails them.</li>
     <li>Payoffs for being in a room instead of succeeding there; a lie on Form 12-B that came back when canon says it stands unchecked; Nozomi named in more detail than canon allows; a refusal path with no card of its own.</li>
   </ul>
-  <p class="measure">The whole test suite passes: 5,371 tests, 54 of them the Book's own.</p>
+  <p class="measure">The whole test suite passes: 5,391 tests, 73 of them the Book's own. A live check in the rig's Foundry (<code>tools/book/live-check.mjs</code>) passes all 14 of its checks.</p>
 </section>
 
 <section id="open">
@@ -553,12 +588,11 @@ success: They can work safely on her floor, and she shows them how a
   </div>
   <ul class="plain">
     <li><strong>Nothing is on the live server.</strong> All of it lives on the branch <code>gm-book/reimagining</code> in a separate folder, so the auto-sync watcher never saw it. Whether the Book replaces the Runner for real is your call.</li>
-    <li><strong>Your scene edits.</strong> The Runner's edit sheet does not work on Book pages yet; today you would edit the Markdown, or I would build an edit sheet for the Book.</li>
     <li><strong>Haunts, rests and the Magic Show</strong> still run in the Scene Runner, which is untouched.</li>
-    <li><strong>The Sign-Off and the Approvals Desk</strong> do not read Book pages yet. Every page is drafted; none is graded.</li>
-    <li><strong>Pencil in play.</strong> A few people and details come from pencil, not ink: Shige, Kiku and the Paper Lantern's debt, Satoru the civics teacher, and the green-ink familiarisation order. Play material should never cite pencil, so these need your ink, or a swap, before the table.</li>
+    <li><strong>Every page is drafted.</strong> The Sign-Off can now seal a Book page, but none has been through it. The Sign-Off's automatic checklist still reads the old briefs, so on a Book page its passes are run in conversation. The Approvals Desk does not read Book pages.</li>
+    <li><strong>Episode Two is pencil,</strong> like everything past Episode One. Its people (Kiku and the Paper Lantern, Shige of the Salt Dogs, Satoru, Soma, Tomoe) are already pencil in canon, from canon's own plan for Episode Two, so the whole episode waits for your read. Episode One's pages cite only what canon already holds.</li>
     <li><strong>canon/scenes is untouched.</strong> The Book is a parallel rewrite of the same two episodes. If you want it, the next step is to decide whether Book pages become the canon form of these scenes.</li>
-    <li><strong>The three things in Episode Two</strong> have no creature statistics yet, since the Frame-scale machine sheets they are balanced against are not built either.</li>
+    <li><strong>First Contact's balance.</strong> The three things are sf2e's own Ferrofluid Ooze: three level-2 creatures, a Moderate fight for six level-2 pilots on their own sheets. The machine sheets that should make it easier are not built yet.</li>
     <li><strong>Outside the Book</strong>, Foundry's sidebar, the Director Bar, the chalk row and the player's deck are as they were.</li>
   </ul>
 </section>

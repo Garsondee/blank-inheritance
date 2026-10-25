@@ -90,5 +90,21 @@
   "23-player-story-so-far": {
     "caption": "A player's screen: The Story So Far, every read-aloud the GM read and every scene's outcome, kept where any player can read it again.",
     "player": "PT Player 1"
+  },
+  "24-book-first-contact-fight": {
+    "caption": "First Contact's fight, set up from its card: Track one, two and three (sf2e's Ferrofluid Ooze, reskinned) and all six characters. Taken by tools/book/live-check.mjs.",
+    "player": null
+  },
+  "25-book-edit-page": {
+    "caption": "Edit page: the page itself, as written, in a box the height of the Book. Taken by tools/book/live-check.mjs.",
+    "player": null
+  },
+  "26-book-edit-refused": {
+    "caption": "A change that breaks the page is named with its line, and Save stays off. Taken by tools/book/live-check.mjs.",
+    "player": null
+  },
+  "27-book-edit-saved": {
+    "caption": "Saved: the Book shows her words at once, marked as her edit. Taken by tools/book/live-check.mjs.",
+    "player": null
   }
 }
