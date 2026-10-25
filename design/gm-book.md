@@ -4,8 +4,8 @@
 the Scene Runner (the claude.ai doc *UI/UX review: Scene Runner and module interface*, kept at
 `reviews/ui-ux-review-2026-10-25.md`), then reimagine the GM's tool and rewrite Episodes One and Two together, "a UI with
 breathing space, slightly larger than current sized text and clarity", and "a story with some fun choices to make along
-the way, that have fun impacts". This document is the design; `reviews/gm-book-before-after.md` is the case for it, with
-the screenshots.
+the way, that have fun impacts". This document is the design; the case for it, with 32 screenshots, is the report
+`reviews/gm-book-shots/report.html` (published privately as https://claude.ai/artifact/Ud7KKQYX5VFk46TKr2SitJ).
 
 The Book replaces the Scene Runner for Episodes One and Two. The Runner stays in the module, untouched, for the haunts
 and the night's rests until they are rewritten the same way.
