@@ -374,13 +374,24 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The GM's key: one small pill at the top of the stage that unfolds the strips below it. Folded by default. */
-#stagecraft-stage .stagecraft-gm-toggle {
-  all: unset;
+/* The GM's own master row: the fold toggle, the table's health pill, the lighting key, and room for a future
+   dynamic-music key — one centred strip, deliberately not folded away by stagecraft-gm-open so the toggle itself
+   (and the lighting key, below) always has something to click (Ingram, 2026-10-25). */
+#stagecraft-stage .stagecraft-top-row {
   position: absolute;
   top: 54px;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 6;
+}
+
+/* The GM's key: one small pill that unfolds the strips below it. Folded by default. */
+#stagecraft-stage .stagecraft-gm-toggle {
+  all: unset;
+  box-sizing: border-box;
   padding: 3px 12px;
   border-radius: 999px;
   border: 1px solid rgba(230, 201, 141, 0.4);
@@ -389,7 +400,6 @@
   letter-spacing: 0.04em;
   color: #e8dcc4;
   cursor: pointer;
-  z-index: 6;
 }
 
 #stagecraft-stage .stagecraft-gm-toggle:hover {
@@ -401,29 +411,29 @@
   display: none !important;
 }
 
-/* chalk in hand: the strips and their key step aside, so every wall can be drawn on */
+/* chalk in hand: the strips, the top row's fold toggle and health pill, and the lighting key step aside, so every
+   wall can be drawn on — the toggle and health stay off entirely while chalk is in hand; the lighting key with
+   them, the same reasoning this row already applies to its own first two items. */
 #stagecraft-stage.stagecraft-chalk .stagecraft-bar,
 #stagecraft-stage.stagecraft-chalk .stagecraft-gm-toggle,
 #stagecraft-stage.stagecraft-chalk .stagecraft-health,
+#stagecraft-stage.stagecraft-chalk .stagecraft-light-key,
 #stagecraft-stage.stagecraft-chalk .stagecraft-wings,
 #stagecraft-stage.stagecraft-chalk .stagecraft-ghosts {
   display: none !important;
 }
 
 /*
- * How each screen at the table is coping (health.mjs), for the GM only: one pill beside the Stage key, folded away with the
- * strips, whose dot is green when everyone is fine, amber when someone is slow and red when someone is struggling; opened,
- * a list of every player and what they are drawing with.
+ * How each screen at the table is coping (health.mjs), for the GM only: one pill in the top row, beside the Stage
+ * toggle, folded away with the strips, whose dot is green when everyone is fine, amber when someone is slow and
+ * red when someone is struggling; opened, a list of every player and what they are drawing with.
  */
 #stagecraft-stage:not(.stagecraft-gm-open) .stagecraft-health {
   display: none;
 }
 
 #stagecraft-stage .stagecraft-health {
-  position: absolute;
-  top: 54px;
-  left: calc(50% + 56px);
-  z-index: 6;
+  position: relative; /* anchors .panel below, now that this is a plain flex child rather than its own absolute box */
   font: 600 12px/1.3 system-ui, "Segoe UI", sans-serif;
   color: #e8dcc4;
 }
@@ -1313,31 +1323,25 @@
 }
 
 /* ---------------------------------------------------------------- the lighting desk (foundry/light-desk.mjs)
-   The key is ever-present, up with the GM's other furniture, top-right so it never collides with the centred strips.
-   It shows a swatch of whatever the stage is lit by right now as its own background. The panel is a popover, like a
-   card's menu: on the page itself, not in the stage, over every window. */
+   The key is ever-present, up with the GM's other master furniture, in the centred top row (host.topRow) — it
+   used to float on its own, top-right, which sat it under Foundry's own UI there (Ingram, 2026-10-25). It shows a
+   swatch of whatever the stage is lit by right now as its own background. The panel is a popover, like a card's
+   menu: on the page itself, not in the stage, over every window. */
 
 #stagecraft-stage .stagecraft-light-key {
   all: unset;
-  position: absolute;
-  top: 54px;
-  right: 16px;
-  width: 30px;
-  height: 30px;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 2px solid rgba(230, 201, 141, 0.55);
   background: var(--swatch, #8c8c8c);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
   cursor: pointer;
-  z-index: 6;
 }
 
 #stagecraft-stage .stagecraft-light-key:hover {
   border-color: #f0c978;
-}
-
-#stagecraft-stage.stagecraft-chalk .stagecraft-light-key {
-  display: none !important;
 }
 
 #stagecraft-light-desk {

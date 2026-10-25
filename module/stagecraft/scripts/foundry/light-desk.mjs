@@ -1,10 +1,16 @@
 /**
  * The lighting desk's interface, for the GM alone (design/stagecraft/lighting.md). Two modes in one component, as
- * Ingram asked for: a small round key, up on the stage like the GM's other furniture, showing a swatch of whatever
- * the stage is lit by right now; and, on a click, a floating panel — type-to-summon first (a search box over every
- * look, built-in and the scene's own), the fade time, Record, and a strip slot other modules dock into (the music
- * desk's own strip). The panel is a popover on the page itself, the same reasoning a card's menu already uses
- * (card-menu.mjs): the stage sits under every window, so nothing here is drawn INTO it.
+ * Ingram asked for: a small round key, in host.topRow with the GM's other master furniture (the fold toggle, the
+ * table's health pill), showing a swatch of whatever the stage is lit by right now; and, on a click, a floating
+ * panel — type-to-summon first (a search box over every look, built-in and the scene's own), the fade time,
+ * Record, and a strip slot other modules dock into (the music desk's own strip). The panel is a popover on the
+ * page itself, the same reasoning a card's menu already uses (card-menu.mjs): the stage sits under every window,
+ * so nothing here is drawn INTO it.
+ *
+ * The key used to float top-right on its own, "so it never collides with the centred strips" — moved into the
+ * centred row instead (2026-10-25, Ingram: "bad positioning, it's under the Foundry VTT UI... put it in the
+ * Stagecraft general controls which are centered on the scene"), since that reasoning had it sitting under
+ * Foundry's own UI there, and the centred row is exactly where she wants a future dynamic-music key too.
  *
  * Not built yet, by design (ledger group W): a full fader/colour-wheel programmer, Blind preview before GO, and a cue
  * LIST (several looks queued in order) — the type-to-summon key is the primary surface Ingram asked for; these are
@@ -55,7 +61,7 @@ export class LightDesk {
     this.key.setAttribute("aria-haspopup", "true");
     this.key.setAttribute("aria-expanded", "false");
     this.key.addEventListener("click", () => this.toggle());
-    host.root.append(this.key);
+    (host.topRow ?? host.root).append(this.key);
     this.refresh();
   }
 

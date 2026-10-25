@@ -35,6 +35,15 @@ import { boxSpot, boxClear, DEFAULT_BOX } from "../core/chalk.mjs";
 import { homeLook, viewOf, clampLook, zoomAt, panBy, wheelFactor, tweenLook, sameLook } from "../core/look.mjs";
 import { marginsNow } from "./margins.mjs";
 
+/** flags.stage, but with the box of chalk's own spot zeroed out — #sceneChanged()'s own basis for "did anything
+ * OTHER than the box's spot change", since the box moves on its own and never needs the full redraw that answer
+ * triggers for everything else. Exported for its own test (host.test.mjs); the DOM side of the fix is proven live
+ * (tools/stagecraft/foundry-check.mjs). */
+export function stripBox(stageFlags) {
+  if (!stageFlags?.chalk) return stageFlags;
+  return { ...stageFlags, chalk: { ...stageFlags.chalk, box: null } };
+}
+
 export class StageHost {
   constructor({ scene, skins, anchor, services = {}, onFatal = null }) {
     this.scene = scene;
@@ -82,7 +91,7 @@ export class StageHost {
     }
     if (problems.length) console.warn(`${NS} | "${this.scene.name}" has notes:`, problems);
     this.description = description;
-    this.described = JSON.stringify(this.scene.flags?.[NS]?.stage ?? null);
+    this.described = JSON.stringify(stripBox(this.scene.flags?.[NS]?.stage ?? null));
     this.people = readCast(this.scene);
     // walks, routines and entrances run on the time every screen shares, so they agree everywhere
     // what the screen's own furniture covers (another module's deck along the bottom), so formations keep faces clear of it
@@ -131,7 +140,22 @@ export class StageHost {
       this.chalk.refresh();
       this.#placeBox();
     }
-    if (game.user.isGM) { this.bar = new StageBar(this); this.blocking = new BlockingBar(this); this.healthBoard = new HealthBoard(this); this.editor = new StageEditor(this); if (editorMemory.on) this.editor.toggle(true); this.lightKey = new LightDesk(this); this.#gmToggle(); }
+    if (game.user.isGM) {
+      // One centred row, the GM's own master furniture: the fold toggle, the table's health pill, and the lighting
+      // key — a floating badge of its own used to sit top-right instead (Ingram, 2026-10-25: "bad positioning,
+      // it's under the Foundry VTT UI... put it in the Stagecraft general controls which are centered on the
+      // scene"). Room for the dynamic-music desk's own key here too, the same reasoning.
+      this.topRow = document.createElement("div");
+      this.topRow.className = "stagecraft-top-row";
+      this.root.append(this.topRow);
+      this.#gmToggle();
+      this.bar = new StageBar(this);
+      this.blocking = new BlockingBar(this);
+      this.healthBoard = new HealthBoard(this);
+      this.editor = new StageEditor(this);
+      if (editorMemory.on) this.editor.toggle(true);
+      this.lightKey = new LightDesk(this);
+    }
     // the people who could still come on, for the GM alone: a tray under the strips and a faded card where each would stand
     if (game.user.isGM) this.wings = new Wings(this);
     this.#boardKey();
@@ -745,7 +769,7 @@ export class StageHost {
       show();
       this.wings?.place();                    // the tray stands under whatever strips are showing now
     });
-    this.root.append(button);
+    (this.topRow ?? this.root).append(button);
     show();
   }
 
@@ -864,8 +888,22 @@ export class StageHost {
   #sceneChanged() {
     if (!this.running && !this.root) return;
     this.pace.poke(performance.now());                // the scene changed under the stage: something is about to move
+    const stageFlags = this.scene.flags?.[NS]?.stage ?? null;
+
+    // The box of chalk's own authored spot (api.blocking.setChalkBox, "Box here" on the strip) moves on its own,
+    // cheaply — found live 2026-10-25 that nothing had ever actually done this: the flag wrote correctly, but the
+    // rendered box just stayed where it was (Ingram: "Box here button doesn't successfully summon chalk"; this.description
+    // is a one-time snapshot from start(), never otherwise refreshed except by the full rebuild below). Checked and
+    // moved before the heavier "did anything else change" comparison, so placing the box never needs one.
+    const newBox = stageFlags?.chalk?.box ?? null;
+    if (this.description && JSON.stringify(newBox) !== JSON.stringify(this.description.chalk?.box ?? null)) {
+      this.description = { ...this.description, chalk: { ...this.description.chalk, box: newBox } };
+      this.boxAt = null;
+      this.#placeBox();
+    }
+
     // the scene's description itself changed (a deploy: bigger cards, a new zone): the stage is drawn again from it
-    const described = JSON.stringify(this.scene.flags?.[NS]?.stage ?? null);
+    const described = JSON.stringify(stripBox(stageFlags));
     if (described !== this.described) {
       this.described = described;
       if (globalThis.canvas?.scene?.id === this.scene.id) globalThis.canvas.draw();

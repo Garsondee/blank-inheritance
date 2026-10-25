@@ -83,7 +83,7 @@ export class HealthBoard {
     this.el = document.createElement("div");
     this.el.className = "stagecraft-health";
     this.el.innerHTML = `<button type="button" class="pill" aria-expanded="false"><i class="dot"></i><span></span></button><div class="panel" hidden><p class="line"></p><ul></ul></div>`;
-    host.root.append(this.el);
+    (host.topRow ?? host.root).append(this.el);
     this.pill = this.el.querySelector(".pill");
     this.panel = this.el.querySelector(".panel");
     this.pill.addEventListener("click", this.#toggle);
