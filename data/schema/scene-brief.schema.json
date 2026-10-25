@@ -394,7 +394,7 @@
               "act": { "enum": ["give", "tick", "reveal", "strike", "close"], "description": "objective only. What the chip does to the objective (design/objectives.md): give it, tick or reveal or strike out one part, or close it." },
               "objectiveRef": { "type": "string", "description": "objective only. A canon/objectives/ id." },
               "partRef": { "type": "string", "description": "objective only, for tick, reveal and strike. A part id in that objective." },
-              "auto": { "type": "boolean", "description": "objective only. Set false and marking the beat done never fires this chip by itself (core/beat-autofire.mjs): for a part that depends on how it went, like being in by nineteen hundred or wearing the waders. Every other objective chip fires when its beat is marked done (on a pass, for a check) or, for a give, when the beat's handout is shown." },
+              "auto": { "type": "boolean", "description": "objective only. Set false and marking the beat done never fired this chip by itself (the Scene Runner's core/beat-autofire.mjs, retired 2026-10-25; the GM Book's chips are pressed by hand): for a part that depends on how it went, like being in by nineteen hundred or wearing the waders. Every other objective chip fires when its beat is marked done (on a pass, for a check) or, for a give, when the beat's handout is shown." },
               "solo": {
                 "type": "boolean"
               }
@@ -812,7 +812,7 @@
               "act": { "enum": ["give", "tick", "reveal", "strike", "close"], "description": "objective only. What the chip does to the objective (design/objectives.md): give it, tick or reveal or strike out one part, or close it." },
               "objectiveRef": { "type": "string", "description": "objective only. A canon/objectives/ id." },
               "partRef": { "type": "string", "description": "objective only, for tick, reveal and strike. A part id in that objective." },
-              "auto": { "type": "boolean", "description": "objective only. Set false and marking the beat done never fires this chip by itself (core/beat-autofire.mjs): for a part that depends on how it went, like being in by nineteen hundred or wearing the waders. Every other objective chip fires when its beat is marked done (on a pass, for a check) or, for a give, when the beat's handout is shown." },
+              "auto": { "type": "boolean", "description": "objective only. Set false and marking the beat done never fired this chip by itself (the Scene Runner's core/beat-autofire.mjs, retired 2026-10-25; the GM Book's chips are pressed by hand): for a part that depends on how it went, like being in by nineteen hundred or wearing the waders. Every other objective chip fires when its beat is marked done (on a pass, for a check) or, for a give, when the beat's handout is shown." },
               "solo": {
                 "type": "boolean"
               }
@@ -1565,7 +1565,7 @@
                 "act": { "enum": ["give", "tick", "reveal", "strike", "close"], "description": "objective only. What the chip does to the objective (design/objectives.md): give it, tick or reveal or strike out one part, or close it." },
                 "objectiveRef": { "type": "string", "description": "objective only. A canon/objectives/ id." },
                 "partRef": { "type": "string", "description": "objective only, for tick, reveal and strike. A part id in that objective." },
-                "auto": { "type": "boolean", "description": "objective only. Set false and marking the beat done never fires this chip by itself (core/beat-autofire.mjs): for a part that depends on how it went, like being in by nineteen hundred or wearing the waders. Every other objective chip fires when its beat is marked done (on a pass, for a check) or, for a give, when the beat's handout is shown." },
+                "auto": { "type": "boolean", "description": "objective only. Set false and marking the beat done never fired this chip by itself (the Scene Runner's core/beat-autofire.mjs, retired 2026-10-25; the GM Book's chips are pressed by hand): for a part that depends on how it went, like being in by nineteen hundred or wearing the waders. Every other objective chip fires when its beat is marked done (on a pass, for a check) or, for a give, when the beat's handout is shown." },
                 "solo": {
                   "type": "boolean",
                   "description": "reveal-handout / note only. Mirrors an ordinary beat's own delivery:\"solo\" — pushed to one player privately rather than the whole table."

@@ -34,9 +34,9 @@ Six player agents and one GM agent, each at its own browser seat in a real local
 
 | Seat | Foundry user | Agent | Job |
 |---|---|---|---|
-| GM | `Gamemaster` (her real window size, 2560 x 1271) | GM agent | Runs the Scene Runner, decks, check pills, handouts, The City. Speaks the narration. Improvises when the material gives nothing, and logs each improvisation. |
+| GM | `Gamemaster` (her real window size, 2560 x 1271) | GM agent | Runs the GM Book (pages, cards, check console, papers, haunts), The City. Speaks the narration. Improvises when the material gives nothing, and logs each improvisation. |
 | P1 to P6 | `PT Player 1` to `PT Player 6` | six player agents | Each makes a character at Induction, then plays it. |
-| none | none | **Scribe** | Never plays. Reads each scene's evidence next to the authored brief and files what nobody at the table noticed: *authored versus delivered* (the read-aloud the GM posted against the brief's `readAloud`, beats ticked against mandatory, the DC offered against the DC written, handouts given against handouts authored). |
+| none | none | **Scribe** | Never plays. Reads each scene's evidence next to the authored brief and files what nobody at the table noticed: *authored versus delivered* (the read-aloud the GM posted against the page's own, cards worked against cards offered, the DC offered against the DC written, papers given against papers authored). |
 | none | none | **Orchestrator** (Claude, this session) | Runs the rounds, holds the predictions, injects curveballs and stressors, triages blockers, owns the world. The only seat with `eval`. |
 | none | none | **Auditors** (after the run) | Contamination audit, coverage, clustering, the material cross-check (§8). Read everything. |
 
@@ -51,7 +51,7 @@ Six player agents and one GM agent, each at its own browser seat in a real local
 | P5 | QUIET ONE | never played, reads everything slowly | reduced motion on; 150 ms latency, 5 Mbit/s (a remote player) | every optional field left blank, no portrait | the reduced-motion opening; reconnect; the saved draft (reload mid-form); Papers |
 | P6 | CHAOS AGENT | any | 1920 x 1080 | a very long name with emoji; a real portrait upload as a plain Player (A-7) | Page 6's upload and crop; double clicks; browser Back; closing windows mid-action; chalk |
 
-The GM agent is competent, prepared and honest about gaps. It sees what the module gives a GM (the Runner, the console and palette, NPC cards, the intake whispers) and nothing from `design/`, `canon/` or the Casebook; a GM who has to leave Foundry to find something has found a gap. A second run can swap in a GM who never saw the module.
+The GM agent is competent, prepared and honest about gaps. It sees what the module gives a GM (the GM Book, the console and palette, NPC cards, the intake whispers) and nothing from `design/`, `canon/` or the Casebook; a GM who has to leave Foundry to find something has found a gap. A second run can swap in a GM who never saw the module.
 
 ## 4. The rig
 
@@ -71,12 +71,12 @@ The GM agent is competent, prepared and honest about gaps. It sees what the modu
 
 | Piece | What it is |
 |---|---|
-| **Seat daemon and CLI** (`tools/playtest/seat.mjs`) | One long-lived process per seat holds the browser context, logged in as that seat's user, and a thin command-line client talks to it, so an agent drives it from Bash. Verbs: `look` (visible windows, each control with a short ref, its label, value and state, toasts, and the stage's cards if it exposes them), `shot`, `click`, `type`, `key`, `scroll`, `drag`, `upload`, `wait`, `reload`; table verbs `say`, `do`, `whisper`, `read`; `note` (file a finding), `memory`; GM only: `read-aloud` (post the Runner's current line verbatim), `improv` (what I had to invent, and what the material lacked). **No `eval` on any seat**: an agent has the screen a person has. Pinned to `localhost:30000`; no navigation anywhere else. |
+| **Seat daemon and CLI** (`tools/playtest/seat.mjs`) | One long-lived process per seat holds the browser context, logged in as that seat's user, and a thin command-line client talks to it, so an agent drives it from Bash. Verbs: `look` (visible windows, each control with a short ref, its label, value and state, toasts, and the stage's cards if it exposes them), `shot`, `click`, `type`, `key`, `scroll`, `drag`, `upload`, `wait`, `reload`; table verbs `say`, `do`, `whisper`, `read`; `note` (file a finding), `memory`; GM only: `read-aloud` (post the read-aloud the GM Book is showing, verbatim), `improv` (what I had to invent, and what the material lacked). **No `eval` on any seat**: an agent has the screen a person has. Pinned to `localhost:30000`; no navigation anywhere else. |
 | **Telemetry** (always on, per seat) | Console errors and warnings, page errors, unhandled rejections, failed requests (the known-missing media shown, not hidden), Foundry notifications, socket drops, long tasks and frame times, heap over time, which windows were opened (application ids, so surface coverage is measured, not self-reported), every action with what it hit, and **dead clicks** (an action followed by no change in the page or the world). Each event is stamped against the last action: "this error came 120 ms after P3 pressed Continue on Page 5". |
 | **Detectors** (scene boundaries, and after any window opens or closes) | The invisible-box click sweep; occlusion (what is really at the centre of each visible control); controls off-screen, clipped or smaller than 24 px; horizontal page scroll; text cut off in its box; a Tab walk; **convergence** (the GM's and every player's view of shared state: check lights, the clock, objectives, who is on stage); **reload invariance** (reload a seat, compare); **leak scan** (strings from GM-only fields such as `gmFacts` against each player's page and client-side documents, with GitHub #212's known exposure as the baseline). |
 | **Table channel** (`table.jsonl`) | The voice of the table. Entries are public, a whisper to named seats, or GM-private. A player's `read` can never return a GM-private entry; a canary test guards that. |
 | **Findings log and validator** | `findings.jsonl`, schema in §7, rejects a finding with no evidence. |
-| **Coverage ledger** | Every authored beat, check by degree, choice point by option, handout and NPC topic (counted today from `data/scene-briefs`: 12 scenes, 76 beats of which 49 mandatory, 32 beats that open a check, 4 choice points, 1 combat beat) against what the run actually did (the Runner's own run state, roll messages carrying the Runner's tag, Papers). |
+| **Coverage ledger** | Every page, read-aloud, card, check by degree, question by answer, paper, landing and haunt event of the GM Book (`data/book`; counted 2026-10-25: Episode One 11 pages, 65 cards, 28 checks, 14 questions, 2 papers, 1 fight; the haunts 12 pages and 115 events) against what the run actually did (the Book's own `bookState`, the haunts' decks, roll messages carrying the card's key, Papers). Until 2026-10-25 it counted the Scene Runner's beats (bd bi-orp). |
 | **Persona briefs and agent definitions** | `tools/playtest/personas/*.md`, assembled into `.claude/agents/playtest-player.md`, `playtest-gm.md`, `playtest-scribe.md` with the narrowest tool lists the harness allows. |
 | **Contamination auditor** | Reads every agent's transcript after the run for any tool call a player or GM should not make (a `Read` or `Bash` outside the run folder and the CLI). A seat that did is marked tainted. |
 | **Seeded-defect patch set** | Four planted defects, applied to the frozen copy only (§6, Phase 1). |
@@ -129,8 +129,8 @@ Four acts, so no agent carries a whole episode of screenshots: **Act 1** Scenes 
 | Step | Who | What |
 |---|---|---|
 | 1. Predict | Orchestrator | Reads the scene, writes three to five falsifiable predictions and the curveball into `predictions.md`, and gives each persona a private scene hook ("you will refuse this beat"). |
-| 2. Prep | GM | Opens the scene in the Runner and reads it as a GM would. `note`s friction. Says its plan in the GM-private log. |
-| 3. Rounds | GM, then six players in parallel, then GM | The GM narrates a beat (`read-aloud` posts the Runner's own words verbatim) and presses what the beat asks. Each player reads the table, looks at its own seat, acts (rolls from its own window, chooses on The City, opens a handout, writes in the notebook) and says what it does. The GM adjudicates and `improv`s wherever the material gave nothing. Repeat until the exit beats are ticked, the GM reports "stuck", or the round cap (25) is hit. A cap hit is itself an S1: a naive GM could not finish the scene. |
+| 2. Prep | GM | Opens the page in the GM Book and reads it as a GM would. `note`s friction. Says its plan in the GM-private log. |
+| 3. Rounds | GM, then six players in parallel, then GM | The GM narrates (`read-aloud` posts the Book's own words verbatim) and presses what the card asks. Each player reads the table, looks at its own seat, acts (rolls from its own window, chooses on The City, opens a handout, writes in the notebook) and says what it does. The GM adjudicates and `improv`s wherever the material gave nothing. Repeat until the scene is landed and closed, the GM reports "stuck", or the round cap (25) is hit. A cap hit is itself an S1: a naive GM could not finish the scene. |
 | 4. Close | All | Each files a five-line debrief (confusion, friction, best moment, clarity 1 to 5, engagement 1 to 5). Detectors run. Coverage updates. Admin snapshot "end of scene N". The orchestrator scores the predictions. The Scribe reads the scene's evidence. The orchestrator also reads the cost meter and the findings count, and may stop. |
 
 The six players act at once on purpose: it exercises six simultaneous rolls, six notebook writers and six windows opening, which is the part of Foundry a single-user check never reaches.
@@ -280,9 +280,9 @@ All under `tools/playtest/` unless said otherwise. Every piece has its test in `
 | **Findings**: schema and validator ("no evidence, no finding"), clustering, severity tally, `rig` as a kind, `findings reclassify` (a correction is on the record with its reason, never a deletion) | `core/findings.mjs` |
 | **Telemetry** per seat, each event tied to the action before it, with a list of known noise that is shown, never hidden | `core/telemetry.mjs`, `browser/page-hooks.js` |
 | **Detectors**: invisible click-swallowers, covered controls, off-screen and tiny controls, sideways scroll, clipped text, unnamed controls. One finding across seats (it lists which seats) | `browser/detectors.js` |
-| **Probes**: convergence (do all seats agree on the clock, the Runner, the open check, the scene), reload invariance, the leak scan (each scene's `Secret:` lines against every player's page and documents), `peek`, `windows` | `browser/probes.js`, `hub/ops.mjs` |
+| **Probes**: convergence (do all seats agree on the clock, the GM Book's place, the open check, the scene), reload invariance, the leak scan (each Book page's secrets and each haunt's hold-in-reserve against every player's page and documents), `peek`, `windows` | `browser/probes.js`, `hub/ops.mjs` |
 | **The chargen oracle**: each made sheet's HP, saves and attributes against `tools/character-builder/derive.mjs`, who owns what, and the intake whisper | `core/oracle.mjs` |
-| **Coverage ledger**: every beat, check by degree, choice option and handout in the scene briefs against what the run did | `core/coverage.mjs` |
+| **Coverage ledger**: every page, read-aloud, card, check by degree, answer, paper, landing and haunt event in the GM Book against what the run did | `core/coverage.mjs` |
 | **Dice**: the sf2e degree rule, seeded generators per seat, forced rolls that go on a tape marked forced, an in-page governor | `core/dice.mjs`, `browser/dice-governor.js` |
 | **Scripted players** (bots): the whole Induction through the real UI with six chargen specs (the plain path, a non-terrestrial ancestry, Witchwarper's key attribute and a portrait upload, a rule-element background, every optional field blank, a very long name with emoji and a second portrait), the opening choice, a check roll, a choice prompt | `bots/` |
 | **Personas and rules**: seven briefs, the table's rules, the GM's rules; no story spoilers (a test holds a forbidden-word list) | `personas/` |
@@ -364,7 +364,7 @@ then her grades:
 |---|---|---|---|---|
 | 1. Gate | story check, scene audit, journeys, NPC check, the Sign-Off board, the test suite | `tools/episode-confidence/gate.mjs` | 5 min | what the repo's own checks already know |
 | 2. Desk read | four scene readers (three scenes each), an arc reader, a rules referee, in parallel, read-only | LLM agents, briefs in `tools/episode-confidence/briefs/` | 35–45 min | stalls, dead checks, unreadable read-aloud, reveals, continuity, wrong DCs |
-| 3. Scripted walk | every scene, beat, check, choice, handout and trigger pressed through the Scene Runner in a real Foundry, players as bots | `tools/playtest/bots/gm-walker.mjs` (`pt run start walk`, `pt walk`) | 20–30 min | what breaks in play: a beat not shown, a check nobody can roll, a choice that will not settle, page errors, leaks |
+| 3. Scripted walk | every page, read-aloud, card, check, question, paper, objective chip, stage cue and landing pressed through the GM Book in a real Foundry (and every haunt's night), players as bots | `tools/playtest/bots/gm-walker.mjs` (`pt run start walk`, `pt walk`) | 20–30 min | what breaks in play: a card not drawn, a check nobody can roll or record, a question that will not settle, a paper not filed, page errors, leaks |
 | 4. Table run | three scenes, one per kind of play (opening, the errand, the fight), GM and two players as agents | the rig, `main` roster | 75–90 min | confusion and friction a real table would meet |
 | Synthesis | merge, check every quoted line is really in its file, de-duplicate, grading page, report | `tools/episode-confidence/collect.mjs` | 30 min | |
 
@@ -390,7 +390,21 @@ the collector, the finding schema, the three briefs and the grading page templat
 
 **The dry run, graded (2026-10-06, `design/playtests/2026-10-07-c1e1-dryrun/`).** The gate and one Opus reader on The Road In gave 46 findings. Ingram graded every one: 41 useful, 4 "wrong" (rules and tests that needed changing, not false alarms), 1 already known (the violet mark echoing the rift is intentional). The scorecard row is in `design/playtests/copilot-scorecard.md`. What it changed (D065): the Sign-Off checker had four faults (M2 and M10 asked for words the house style folded away, M6 and M8 ignored `anySkill`, M7 read a cast id as a data id) and no way for an author to say a rule does not apply (now `exceptions`, design/scene-signoff.md section 5d); Episode One went from 37 failing required checks to the 5 that are the siting only she can do; temptations became twists; The Road In and four locations were rewritten from the reader's and her own notes. The grading page also lost her notes past 500 characters and mid-typing, which is fixed (4,000 characters, saved on blur).
 
-**Not yet proven live:** the walker has not yet walked Episode One in Foundry (the GPU was in use when it was built). Its first run
-is the first thing the first trigger does after the desk read; expect to fix the walker, not the game, the first time.
+**Ported to the GM Book (2026-10-25, bd bi-orp).** The Book replaced the Scene Runner, so the walker now walks Book pages: it opens
+each page through the admin's jump (`jumpToScene`), goes live, marks every read-aloud, works every card (the check console with
+the player bots rolling, the group question until it settles, the paper, the fight, the objective chips, the stage cues), stamps a
+landing and closes the scene; on a haunt it draws, records, plays, deals rumours, rests and closes the night. `pt walk
+--episode c1e1` (or `c1e2`, `haunts`; `--scenes flood-tunnel,canteen` for a few pages). The coverage ledger, the peek and
+convergence probes, the canaries and `read-aloud` read the Book too.
+
+**First live walks, 2026-10-25 (runs `book-walk-1` to `-4` in the rig).** As predicted, the first walk found walker bugs
+before game bugs. `book-walk-1` reached and closed all eleven pages of Episode One but recorded no check: giving The Road
+In's letter opens the Papers journal on the GM's own screen over the Book (Foundry's `Journal.show` renders it locally
+too; bd bi-1c9), and every press after it landed on the journal's contents. The walker now presses as a GM does
+(`press()`: a window over the key is shut with its own close key, or the check console dragged aside). `book-walk-3`
+then worked 61 of 65 cards and closed 24 of 28 checks with the six player bots rolling; the four left wait on an
+earlier choice the walk did not make, as they should. Two more walker faults were fixed from it: the walk put the fight's
+combat away while the setup was still rolling the creatures' initiative, and it counted a paper already filed by an
+earlier run as not filed.
 
 *Related: `design/scene-simulation-testing.md` (the narrated version, the personas and the predictions rule this builds on), `design/testing-strategy.md` (the tiers; §5 is stale), `design/admin-panel.md` (the reset, snapshots and autopilot this relies on), `design/launch-checklist.md` (the gates the verdict is written against), `design/induction-terminal.md` and `design/induction.md` (what Induction is), `canon/plan/chapter-01.md` (Episode One's scenes in play order), `design/scene-signoff.md` and `design/scene-edits.md` (what the run must not touch), `tools/overlay-check/` and `tools/check-console/live-check.mjs` (the harness idioms reused), the memory notes `live-server-testing`, `foundry-test-cleanup` and `scene-quality-ratchet`.*

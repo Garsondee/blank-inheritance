@@ -355,20 +355,6 @@
      right frame size is a function of how many people are in the room. */
   --bi-stage-gap: 18px;
 
-  /* The GM's scene runner — the script drawer down the left.
-
-     WIDENED 2026-09-24 (Ingram: "it needs to be wider to get more contents
-     on screen and so the actual 'scene' part will have to shrink for the GM
-     again"). It used to stop growing at 560px — a strip down a fifth of her
-     4K screen at 150% scaling (a 2560px-wide page) — because it was one
-     column of prose, and a single column is a measure of line length. It
-     is columns now (the script, the people, the kit), so its width is a
-     share of the screen: 43%, about 1100px on her display, never below a
-     readable 400px, and never so wide that the canvas beside it cannot hold
-     the deck at its smallest scale (the 880px). The GM can drag the edge;
-     foundry/scene-runner.mjs then writes their own choice over this one. */
-  --bi-runner-width: clamp(400px, 43vw, min(1560px, calc(100vw - 880px)));
-
   --bi-toprail-height: 54px;   /* scene status strip          */
   /* The session progress bar sits directly under the toprail, inside the
      SAME top layer (see .bi-console__top) — so the layer's own height is

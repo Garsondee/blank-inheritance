@@ -21,8 +21,8 @@ const num = (v, d) => (v === undefined || v === true || Number.isNaN(Number(v)) 
 
 export function formatCoverage(c) {
   const row = (name, g) => `  ${name.padEnd(18)} ${g.seen}/${g.total}`;
-  const lines = ["COVERAGE (what the material offers, against what this run did)", row("scenes entered", c.scenes), row("beats ticked", c.beats), row("mandatory beats", c.mandatoryBeats), row("check degrees", c.degrees), `  checks seen both ways ${c.checks.seenBothWays}/${c.checks.total}`, row("choice options", c.choices), row("handouts", c.handouts)];
-  if (c.gaps.mandatoryBeats.length) lines.push(`  mandatory beats not ticked: ${c.gaps.mandatoryBeats.slice(0, 12).join(", ")}${c.gaps.mandatoryBeats.length > 12 ? ` (+${c.gaps.mandatoryBeats.length - 12})` : ""}`);
+  const lines = ["COVERAGE (what the GM Book offers, against what this run did)", row("pages entered", c.scenes), row("read-aloud read", c.reads), row("cards worked", c.levers), row("check degrees", c.degrees), `  checks seen both ways ${c.checks.seenBothWays}/${c.checks.total}`, row("choice options", c.choices), row("papers given", c.handouts), row("scenes landed", c.landings), row("haunt events seen", c.events)];
+  if (c.gaps.scenesNotLanded.length) lines.push(`  scenes not landed: ${c.gaps.scenesNotLanded.slice(0, 12).join(", ")}${c.gaps.scenesNotLanded.length > 12 ? ` (+${c.gaps.scenesNotLanded.length - 12})` : ""}`);
   if (c.unread?.length) lines.push(`  (run-state fields the ledger could not read: ${c.unread.slice(0, 4).join("; ")})`);
   return lines.join("\n");
 }

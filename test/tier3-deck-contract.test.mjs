@@ -217,22 +217,19 @@ test("the fit writes the deck's full on-screen height to --bi-bar-height, which 
   assert.match(bridge, /#ui-bottom\s*\{[^}]*padding-bottom:\s*calc\(var\(--bi-bar-height\)/);
 });
 
-test("the scene runner drawer takes the whole screen height once it is actually open (regression: ~190px dead strip below it, 2026-09-20)", () => {
-  // FOUND LIVE 2026-09-20 at 1280x720: the open drawer's own bottom edge
-  // stopped at y=531 to clear the deck's height, but fitDeck's leftReserve
-  // (deck.mjs above, only set while the drawer is open) already pushes the
-  // deck's own left edge clear of the drawer's right edge by at least
-  // `margin` -- guaranteed by deckFit's own arithmetic (the same guarantee
-  // tier1-deck-layout.test.mjs's "never slide under Foundry's roster"
-  // checks, generalised to any leftReserve). So the reservation below only
-  // protects the CLOSED drawer's idle box; the OPEN drawer never needs it.
-  assert.match(rule(bridge, "body.bi-theme #bi-scene-runner"), /bottom:\s*calc\(var\(--bi-bar-height\)\s*\+\s*12px\)/,
-    "the closed drawer's own idle box must still clear the deck's corner");
-  assert.match(
-    rule(bridge, "body.bi-theme:has(#bi-scene-runner .bi-runner-shell--open) #bi-scene-runner"),
-    /bottom:\s*0/,
-    "the OPEN drawer must reach the bottom of the screen -- fitDeck already keeps the deck clear of it horizontally"
-  );
+test("the GM Book takes the whole screen height (regression: the Scene Runner's open drawer left a ~190px dead strip below it, 2026-09-20)", () => {
+  // FOUND LIVE 2026-09-20 at 1280x720: the Runner's open drawer stopped at
+  // y=531 to clear the deck's height, but fitDeck's leftReserve (deck.mjs
+  // above, only set while a drawer is open; foundry/drawer-edge.mjs says
+  // where it ends) already pushes the deck's own left edge clear of the
+  // drawer's right edge by at least `margin` -- guaranteed by deckFit's own
+  // arithmetic. The GM Book replaced the Runner (2026-10-25) and stands top
+  // to bottom; shut, it is only its spine, and its host lets the pointer
+  // through (test/tier3-book-click-through-contract.test.mjs).
+  const bookCss = stripComments(readFileSync(path.join(moduleRoot, "styles", "bi-book.css"), "utf8"));
+  const host = rule(bookCss, "#bi-book");
+  assert.match(host, /top:\s*0/, "the Book must start at the top of the screen");
+  assert.match(host, /bottom:\s*0/, "the Book must reach the bottom of the screen -- fitDeck already keeps the deck clear of it horizontally");
 });
 
 test("Foundry's roster and chat input stand on top of the deck instead of over it (regression: chat input over the right shoulder)", () => {

@@ -21,7 +21,6 @@ import { sceneRunnerState, temptationLogSubject } from "../module/blank-inherita
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
-const css = readFileSync(path.join(moduleRoot, "styles", "bi-components.css"), "utf8");
 const schema = JSON.parse(readFileSync(path.join(repoRoot, "data", "schema", "scene-brief.schema.json"), "utf8"));
 
 test("the schema documents a scene-level temptations[] array, not tied to any one beat", () => {
@@ -42,11 +41,6 @@ test("sceneRunnerState surfaces a brief's temptations unchanged, and defaults to
 
 test("temptationLogSubject is scene-scoped (no beatId prefix), unlike outcome/choice/trigger subjects", () => {
   assert.equal(temptationLogSubject("ask-nobu-for-more"), "temptation::ask-nobu-for-more");
-});
-
-test(".bi-runner__temptations is real, styled CSS, and is never given a foldable-section treatment", () => {
-  assert.match(css, /\.bi-runner__temptations\s*\{/);
-  assert.match(css, /\.bi-runner__temptation-use\s*\{/);
 });
 
 test("ChoiceInvented's siblings (Temptations/TemptationUsed/TemptationUsedHint) have real, non-empty localized text", () => {

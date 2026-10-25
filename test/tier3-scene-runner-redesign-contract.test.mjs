@@ -87,8 +87,8 @@ test("scene-close.hbs renders highlights only when there is one, with a fallback
 });
 
 test("every new class this pass introduces is real, styled CSS -- not markup pointing at a rule that doesn't exist", () => {
+  // (.bi-runner__theme-toggle went with the Scene Runner, 2026-10-25.)
   for (const selector of [
-    ".bi-runner__theme-toggle",
     ".bi-scene-close__recap",
     ".bi-scene-close__recap-title",
     ".bi-scene-close__highlight-tag",
@@ -100,9 +100,11 @@ test("every new class this pass introduces is real, styled CSS -- not markup poi
   }
 });
 
-test(".bi-runner and .bi-scene-close__body share one --sr-* token source, in both themes -- no forked copy of the palette", () => {
-  assert.match(css, /^\.bi-runner, \.bi-scene-close__body \{/m, "the light-theme token block is no longer shared between the two dialogues");
-  assert.match(css, /\.bi-runner\[data-bi-theme="dark"\], \.bi-scene-close__body\[data-bi-theme="dark"\] \{/, "the dark-theme override is no longer shared between the two dialogues");
+test(".bi-scene-close__body keeps the one --sr-* token source, in both themes (it shared it with the Scene Runner until the Runner was retired, 2026-10-25)", () => {
+  const light = css.match(/^\.bi-scene-close__body \{[\s\S]*?\n\}/m)?.[0] ?? "";
+  const dark = css.match(/^\.bi-scene-close__body\[data-bi-theme="dark"\] \{[\s\S]*?\n\}/m)?.[0] ?? "";
+  assert.match(light, /--sr-bg:/, "the light-theme token block is gone");
+  assert.match(dark, /--sr-bg:/, "the dark-theme override is gone");
 });
 
 test("en.json carries every localisation key this pass introduced", () => {

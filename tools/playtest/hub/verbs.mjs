@@ -26,14 +26,19 @@ export function listAssets() {
   return existsSync(ASSETS_DIR) ? readdirSync(ASSETS_DIR).filter((n) => /\.(png|jpe?g|webp|gif|txt|svg)$/i.test(n)).sort() : [];
 }
 
-/** Read the open beat's read-aloud text out of the Runner, in the page. */
+/**
+ * Read the read-aloud the GM is on out of the GM Book, in the page: an open card's own read-aloud first, else the first block of the
+ * Open not yet marked read, else the first one showing. Only its paragraphs, never the "Mark as read" key.
+ */
 const READ_ALOUD = `(() => {
   const visible = (el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
-  const all = [...document.querySelectorAll(".bi-runner__read")].filter(visible);
+  const all = [...document.querySelectorAll("#bi-book .bi-book__read")].filter(visible);
   if (!all.length) return null;
-  const now = all.find((el) => el.closest('[aria-current="step"]')) || all[0];
-  const li = now.closest("[data-beat-id]");
-  return { text: now.innerText.replace(/\\s+\\n/g, "\\n").trim(), beat: li ? li.dataset.beatId : null };
+  const now = all.find((el) => el.closest("article.bi-lever.is-focused")) || all.find((el) => !el.classList.contains("is-read")) || all[0];
+  const lever = now.closest("[data-lever-id]");
+  const mark = now.querySelector("[data-read-id]");
+  const text = [...now.querySelectorAll("p")].map((p) => p.innerText.trim()).filter(Boolean).join("\\n\\n");
+  return { text, beat: mark ? mark.dataset.readId : lever ? lever.dataset.leverId : null };
 })()`;
 
 export async function runSeatVerb(hub, seat, verb, { positionals = [], flags = {} } = {}) {
@@ -120,9 +125,9 @@ export async function runSeatVerb(hub, seat, verb, { positionals = [], flags = {
     }
     case "read-aloud": {
       const found = await seat.page.evaluate(READ_ALOUD).catch(() => null);
-      if (!found?.text) return fail("No read-aloud is open on the Runner. Open the beat (press its line) so its read-aloud shows, then try again.");
+      if (!found?.text) return fail("No read-aloud is showing in the GM Book. Open the page's Open tab, or open a card that has one, then try again.");
       const result = store.say({ seat: seat.id, kind: "gm", text: found.text, meta: { beat: found.beat, verbatim: true } });
-      return result.ok ? ok(`Posted to the table, verbatim${found.beat ? ` (beat ${found.beat})` : ""}:\n${found.text}`) : fail(result.error);
+      return result.ok ? ok(`Posted to the table, verbatim${found.beat ? ` (${found.beat})` : ""}:\n${found.text}`) : fail(result.error);
     }
     default:
       return fail(`There is no verb "${verb}".`);

@@ -23,11 +23,12 @@ const moduleRoot = path.join(repoRoot, "module", "blank-inheritance");
 const css = readFileSync(path.join(moduleRoot, "styles", "bi-components.css"), "utf8");
 const schema = JSON.parse(readFileSync(path.join(repoRoot, "data", "schema", "scene-brief.schema.json"), "utf8"));
 
-test(".bi-runner__stamp--tool is real, styled CSS, and distinct from the check/insight stamp colours", () => {
-  // 2026-09-19: migrated from a hardcoded --bi-cyan-dim (a dark teal that
-  // went near-illegible on the new dark theme) to the theme-aware --sr-info,
-  // retinted per theme the same way --sr-good/--sr-warn already are.
-  assert.match(css, /\.bi-runner__stamp--tool\s*\{[^}]*var\(--sr-info\)/);
+test("--sr-info, the tool colour, is defined in both themes", () => {
+  // 2026-09-19: the Runner's tool stamp migrated from a hardcoded
+  // --bi-cyan-dim (a dark teal that went near-illegible on the dark theme) to
+  // the theme-aware --sr-info, retinted per theme the same way
+  // --sr-good/--sr-warn already are. The stamp went with the Scene Runner
+  // (2026-10-25); the token is still what a tool chip is coloured with.
   assert.match(css, /--sr-info:\s*var\(--bi-cyan-dim\)/, "light theme's --sr-info is no longer defined");
   assert.match(css, /--sr-info:\s*var\(--bi-cyan\)/, "dark theme's --sr-info override is no longer defined");
 });

@@ -2,8 +2,8 @@
  * Canaries: strings that must never reach a player. Pure.
  *
  * The leak scan (browser/probes.js `leak`) searches each player's page, and the documents Foundry sent to that client, for them. They
- * come from what the authored material marks GM-only: the "Secret:" lines in a beat's note (the Runner tints and locks them so they are
- * never read out by mistake), and any string the caller adds. A canary shorter than 12 characters is dropped: a short phrase is not
+ * come from what the GM Book marks GM-only: a page's `## Secrets` (behind a deliberate press in the Book, never read out) and a
+ * haunt's `hold in reserve`, plus any string the caller adds. A canary shorter than 12 characters is dropped: a short phrase is not
  * distinctive enough to mean a leak, and a false S0 costs more trust than it earns.
  *
  * Two severities follow from where a canary is found: on the VISIBLE page it is a leak (S0, the player is reading the GM's page); only in
@@ -11,29 +11,24 @@
  * a browser), recorded for the report and not an S0.
  */
 
-const SECRET_LINE = /(^|\n)\s*Secret:\s*([^\n]+)/g;
-
-/** The GM-only lines of a set of briefs, each with where it came from. */
-export function secretLines(briefs) {
+/** The GM-only lines of a set of Book episodes (compiled, data/book/<id>.json), each with where it came from. */
+export function secretLines(books) {
   const out = [];
-  for (const brief of briefs) {
-    for (const beat of brief.beats ?? []) {
-      for (const field of ["note", "direction"]) {
-        const text = typeof beat[field] === "string" ? beat[field] : "";
-        for (const match of text.matchAll(SECRET_LINE)) out.push({ scene: brief.id, beat: beat.id, field, text: match[2].trim() });
-      }
+  for (const book of books) {
+    for (const page of book.scenes ?? []) {
+      for (const text of page.secrets ?? []) if (typeof text === "string") out.push({ scene: page.id, field: "secrets", text: text.trim() });
+      const reserve = page.placeNotes?.holdInReserve;
+      if (typeof reserve === "string") out.push({ scene: page.id, field: "hold in reserve", text: reserve.trim() });
     }
-    const notes = typeof brief.notes === "string" ? brief.notes : "";
-    for (const match of notes.matchAll(SECRET_LINE)) out.push({ scene: brief.id, beat: null, field: "notes", text: match[2].trim() });
   }
   return out;
 }
 
 /** Distinct, distinctive strings to search for: the opening of each secret line, long enough to mean something. */
-export function canaryStrings(briefs, extra = []) {
+export function canaryStrings(books, extra = []) {
   const seen = new Set();
   const out = [];
-  for (const line of [...secretLines(briefs).map((s) => s.text), ...extra]) {
+  for (const line of [...secretLines(books).map((s) => s.text), ...extra]) {
     const text = String(line).replace(/\s+/g, " ").trim().slice(0, 90);
     if (text.length < 12 || seen.has(text)) continue;
     seen.add(text);

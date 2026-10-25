@@ -1,24 +1,25 @@
 /**
  * The chargen oracle, the coverage ledger and the canaries (tools/playtest/core/oracle.mjs, coverage.mjs, canaries.mjs).
- * The coverage and canary tests run against the real Episode One files, so they also notice when the authored material grows a shape the
- * ledger cannot read.
+ * The coverage and canary tests run against the real GM Book (data/book: both episodes and the haunts), so they also notice when the
+ * Book grows a shape the ledger cannot read.
  */
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { checkCharacter, checkChoices, checkPlacement, judgeCharacters, live, resolved, skillOfSelection } from "../../tools/playtest/core/oracle.mjs";
-import { applyEvents, authoredItems, eventsFromRuns, eventsFromTape, summarize } from "../../tools/playtest/core/coverage.mjs";
+import { applyEvents, authoredItems, eventsFromBook, eventsFromTape, summarize } from "../../tools/playtest/core/coverage.mjs";
 import { canaryStrings, judgeLeaks, secretLines } from "../../tools/playtest/core/canaries.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const json = (...p) => JSON.parse(readFileSync(path.join(root, ...p), "utf8"));
-const episode = json("data", "episodes", "episode-c1e1-mothers-maiden-name.json");
-const briefs = [...episode.scenes].sort((a, b) => a.order - b.order).map((s) => json("data", "scene-briefs", `${s.briefRef}.json`));
-const challenges = Object.fromEntries(readdirSync(path.join(root, "data", "challenges")).filter((f) => f.endsWith(".json")).map((f) => [f.replace(/\.json$/, ""), json("data", "challenges", f)]));
+const books = json("data", "book", "index.json").episodes.map((e) => json("data", "book", `${e.id}.json`));
+const pages = books.flatMap((b) => b.scenes);
+const levers = pages.flatMap((p) => (p.levers ?? []).map((l) => ({ ...l, scene: p.id })));
+const withCheck = levers.find((l) => l.check);
 
 // A gnome / escaped experiment / operative, exactly as the first real smoke run made it and sf2e computed it.
 const dax = () => ({
@@ -109,59 +110,83 @@ test("placement: the right owner, the character set on its player, a token, and 
   assert.ok(v.failures[0].sheetProblems);
 });
 
-test("the ledger offers every beat, every degree of every check, every choice option and every handout, from the real episode", () => {
-  const items = authoredItems(briefs, challenges);
+test("the ledger offers every page, read-aloud, card, check degree, answer, paper, landing and haunt event, from the real Book", () => {
+  const items = authoredItems(books);
   const count = (type) => items.filter((i) => i.type === type).length;
-  const beats = briefs.flatMap((b) => b.beats);
-  assert.equal(count("scene"), briefs.length);
-  assert.equal(count("beat"), beats.length);
-  assert.equal(count("degree"), beats.filter((b) => b.challengeRef).length * 4);
-  const options = beats.filter((b) => b.choicePoint).reduce((n, b) => n + b.choicePoint.options.length + (b.choicePoint.allowsInventedOption ? 1 : 0), 0);
-  assert.equal(count("choice"), options);
-  assert.equal(count("handout"), briefs.reduce((n, b) => n + (b.handouts ?? []).length, 0));
+  assert.equal(count("scene"), pages.length);
+  assert.equal(count("read"), pages.reduce((n, p) => n + (p.open?.read ?? []).length, 0));
+  assert.equal(count("lever"), levers.length);
+  assert.equal(count("degree"), levers.filter((l) => l.check).length * 4);
+  assert.equal(count("choice"), levers.filter((l) => l.options?.length).reduce((n, l) => n + l.options.length + 1, 0), "every question also has the Book's Something else");
+  assert.equal(count("handout"), levers.filter((l) => l.handout).length);
+  assert.equal(count("landing"), pages.reduce((n, p) => n + (p.landings ?? []).length, 0));
+  assert.equal(count("event"), pages.reduce((n, p) => n + (p.events ?? []).length, 0));
+  assert.ok(count("event") > 50, "the haunts' decks are in the ledger");
   assert.ok(new Set(items.map((i) => i.id)).size === items.length, "item ids are unique");
-  assert.ok(items.filter((i) => i.type === "degree").every((d) => d.dc === null || Number.isFinite(d.dc)), "a check's DC is read from its challenge file");
+  assert.ok(items.filter((i) => i.type === "degree").every((d) => d.dc === null || Number.isFinite(d.dc)), "a check's DC is read from the card");
 });
 
-test("events from the Runner's run state mark what happened, and an unknown field is reported, not guessed", () => {
-  const items = authoredItems(briefs, challenges);
-  const scene = briefs[1].id;
-  const beat = briefs[1].beats[0].id;
-  const runs = { [scene]: { ticked: { [beat]: { at: "t", degree: "success" } }, results: { [beat]: { actor1: { degree: "failure" } } }, granted: ["h"], topics: {}, mystery: 1 } };
-  const { events, unread } = eventsFromRuns(runs);
-  assert.deepEqual(unread, [`${scene}: unread field "mystery"`]);
+test("events from the Book's run state mark what happened, and an unknown field is reported, not guessed", () => {
+  const items = authoredItems(books);
+  const page = pages.find((p) => (p.open?.read ?? []).length && (p.landings ?? []).length);
+  const read = page.open.read[0].id;
+  const landing = page.landings[0].id;
+  const choice = levers.find((l) => l.options?.length);
+  const haunt = pages.find((p) => p.kind === "haunt" && (p.events ?? []).length);
+  const state = {
+    live: page.id,
+    read: { [page.id]: [read, "lever:anything"] },
+    results: { [`${withCheck.scene}/${withCheck.id}`]: [{ who: "u1", degree: "fail" }, { who: "u2", degree: "crit" }, { who: "u3", degree: "mark" }] },
+    picks: { [`${choice.scene}/${choice.id}`]: { u1: choice.options[0].id } },
+    landings: { [page.id]: { id: landing, closed: true }, other: { id: "my-own", custom: true } },
+    mystery: 1
+  };
+  const decks = { [haunt.id]: { drawn: [], witnessed: [haunt.events[0].id] }, [`${haunt.id}#rumours`]: { witnessed: ["r"] } };
+  const { events, unread } = eventsFromBook(state, { decks, handouts: ["acceptance-letter"] });
+  assert.deepEqual(unread, ['unread field "mystery"']);
   const marked = applyEvents(items, events);
-  assert.equal(marked.find((i) => i.id === `${scene}#beat:${beat}`).seen, 1);
-  assert.equal(marked.find((i) => i.id === scene).seen, 1, "a scene is entered when any beat of it is ticked");
-  const withCheck = briefs.flatMap((b) => b.beats.filter((x) => x.challengeRef).map((x) => ({ scene: b.id, beat: x.id })))[0];
-  const tapeEvents = eventsFromTape([{ check: `beat:${withCheck.beat}`, degree: 2, forced: true }, { check: "beat:x", degree: null }], { briefOf: () => withCheck.scene });
-  const m2 = applyEvents(items, tapeEvents);
-  const hit = m2.find((i) => i.id === `${withCheck.scene}#check:${withCheck.beat}:success`);
+  const seen = (id) => marked.find((i) => i.id === id)?.seen;
+  assert.equal(seen(page.id) > 0, true, "the page the table is live on is entered");
+  assert.equal(seen(`${page.id}#read:${read}`), 1, "a read-aloud marked read is read; a card's own read mark is not a block of the Open");
+  assert.equal(seen(`${withCheck.scene}#lever:${withCheck.id}`) > 0, true);
+  assert.equal(seen(`${withCheck.scene}#check:${withCheck.id}:failure`), 1);
+  assert.equal(seen(`${withCheck.scene}#check:${withCheck.id}:criticalSuccess`), 1);
+  assert.equal(seen(`${withCheck.scene}#check:${withCheck.id}:success`), 0, "a mark with no degree counts for no degree");
+  assert.equal(seen(`${choice.scene}#choice:${choice.id}:${choice.options[0].id}`), 1);
+  assert.equal(seen(`${page.id}#landing:${landing}`), 1, "an authored landing stamped is seen; a GM's own landing is not an authored one");
+  assert.equal(seen(`${haunt.id}#event:${haunt.events[0].id}`), 1, "a haunt event the table saw is seen; the rumour mill's own deck is not a haunt's");
+  assert.equal(marked.find((i) => i.type === "handout" && i.handout === "acceptance-letter").seen, 1, "a paper filed in the journals is given");
+  const tapeEvents = eventsFromTape([{ check: withCheck.id, degree: 2, forced: true }, { check: "beat:x", degree: null }], { sceneOf: () => withCheck.scene });
+  const hit = applyEvents(items, tapeEvents).find((i) => i.id === `${withCheck.scene}#check:${withCheck.id}:success`);
   assert.equal(hit.seen, 1);
   assert.equal(hit.forced, 1, "a forced roll is counted as seen and as forced");
-  assert.deepEqual(eventsFromRuns({ x: 5 }).unread, ["x: run state is not an object"]);
+  assert.equal(applyEvents(items, eventsFromTape([{ check: `beat:${withCheck.id}`, degree: 0 }], { sceneOf: () => withCheck.scene })).find((i) => i.id === `${withCheck.scene}#check:${withCheck.id}:criticalFailure`).seen, 1, "a roll from the Runner's day still counts");
+  assert.deepEqual(eventsFromBook(5).unread, ["the Book's state is not an object"]);
+  assert.deepEqual(eventsFromBook({ results: { nocard: [] } }).unread, ['results: a key with no card, "nocard"']);
 });
 
-test("summarize says what was seen, which mandatory beats were not, and which checks went both ways", () => {
-  const items = authoredItems(briefs, challenges);
+test("summarize says what was seen, which scenes were not landed, and which checks went both ways", () => {
+  const items = authoredItems(books);
   const empty = summarize(applyEvents(items, []));
-  assert.equal(empty.beats.seen, 0);
-  assert.equal(empty.gaps.mandatoryBeats.length, empty.mandatoryBeats.total);
-  const withCheck = briefs.flatMap((b) => b.beats.filter((x) => x.challengeRef).map((x) => ({ scene: b.id, beat: x.id })))[0];
-  const both = summarize(applyEvents(items, [{ kind: "degree", ...withCheck, degree: "success" }, { kind: "degree", ...withCheck, degree: "failure" }]));
+  assert.equal(empty.levers.seen, 0);
+  assert.equal(empty.gaps.scenesNotLanded.length, empty.landings.total);
+  assert.equal(empty.gaps.readsNotRead.length, empty.reads.total);
+  const at = { scene: withCheck.scene, lever: withCheck.id };
+  const both = summarize(applyEvents(items, [{ kind: "degree", ...at, degree: "success" }, { kind: "degree", ...at, degree: "failure" }]));
   assert.equal(both.checks.seenBothWays, 1);
-  assert.ok(!both.gaps.checksNotSeenBothWays.includes(`${withCheck.scene}#${withCheck.beat}`));
-  const one = summarize(applyEvents(items, [{ kind: "degree", ...withCheck, degree: "success" }]));
+  assert.ok(!both.gaps.checksNotSeenBothWays.includes(`${at.scene}#${at.lever}`));
+  const one = summarize(applyEvents(items, [{ kind: "degree", ...at, degree: "success" }]));
   assert.equal(one.checks.seenBothWays, 0);
 });
 
-test("the GM-only lines are found in the real scenes, and a leak is judged by where it is found", () => {
-  const lines = secretLines(briefs);
-  assert.ok(lines.length >= 5, `the briefs carry GM-only 'Secret:' lines (${lines.length})`);
-  assert.ok(lines.some((l) => /maiden names/.test(l.text)), "Shucks's reason for form 12-B is among them");
-  const canaries = canaryStrings(briefs);
+test("the GM-only lines are found in the real Book, and a leak is judged by where it is found", () => {
+  const lines = secretLines(books);
+  assert.ok(lines.length >= 20, `the Book's pages carry GM-only secrets (${lines.length})`);
+  assert.ok(lines.some((l) => /heritable marker/.test(l.text)), "the reason for the six's blood tests is among them");
+  assert.ok(lines.some((l) => l.field === "hold in reserve"), "a haunt's hold-in-reserve is among them");
+  const canaries = canaryStrings(books);
   assert.ok(canaries.every((c) => c.length >= 12 && c.length <= 90));
-  assert.deepEqual(canaryStrings([{ id: "s", beats: [{ id: "b", note: "Secret: short" }] }]), [], "a short phrase is not distinctive enough to be a canary");
+  assert.deepEqual(canaryStrings([{ scenes: [{ id: "s", secrets: ["short"] }] }]), [], "a short phrase is not distinctive enough to be a canary");
   assert.equal(judgeLeaks({ ui: [{ canary: "x" }], documents: [] }).severity, "S0");
   assert.equal(judgeLeaks({ ui: [], documents: [{ canary: "x" }] }).severity, "S3");
   assert.equal(judgeLeaks({ ui: [], documents: [] }).severity, null);

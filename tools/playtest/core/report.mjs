@@ -71,8 +71,8 @@ export function buildReport(d) {
   out.push(table(["Seat", "User", "Persona", "Brain", "Screen", "Actions"], (d.roster?.seats ?? []).map((s) => [s.seat, s.user, s.persona ?? "", s.brain === "bot" ? `bot (${s.bot})` : s.brain, `${s.profile.viewport.join("x")}${s.profile.scale && s.profile.scale !== 1 ? ` @${s.profile.scale}` : ""}${s.profile.keyboardOnly ? " keyboard-only" : ""}${s.profile.reducedMotion ? " reduced-motion" : ""}${s.profile.network ? " slow-link" : ""}`, d.actions?.bySeat?.[s.seat] ?? 0])));
   if (d.coverage) {
     const c = d.coverage;
-    out.push(`**Coverage.** Scenes ${c.scenes.seen}/${c.scenes.total}; beats ${c.beats.seen}/${c.beats.total} (mandatory ${c.mandatoryBeats.seen}/${c.mandatoryBeats.total}); checks seen both ways ${c.checks.seenBothWays}/${c.checks.total}; choice options taken ${c.choices.seen}/${c.choices.total}; handouts ${c.handouts.seen}/${c.handouts.total}.`);
-    if (c.gaps.mandatoryBeats.length) out.push(`Mandatory beats never ticked: ${c.gaps.mandatoryBeats.join(", ")}.`);
+    out.push(`**Coverage.** Pages ${c.scenes.seen}/${c.scenes.total}; read-aloud read ${c.reads.seen}/${c.reads.total}; cards worked ${c.levers.seen}/${c.levers.total}; checks seen both ways ${c.checks.seenBothWays}/${c.checks.total}; answers taken ${c.choices.seen}/${c.choices.total}; papers given ${c.handouts.seen}/${c.handouts.total}; scenes landed ${c.landings.seen}/${c.landings.total}; haunt events seen ${c.events.seen}/${c.events.total}.`);
+    if (c.gaps.scenesNotLanded.length) out.push(`Scenes never landed: ${c.gaps.scenesNotLanded.join(", ")}.`);
   }
   if (d.dice) out.push(`**Dice.** ${d.dice.rolls} roll(s): ${d.dice.natural} natural, ${d.dice.forced} forced (every forced roll is marked in the tape); degrees ${Object.entries(d.dice.byDegree).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(", ") || "none"}.`);
   if (d.telemetry) out.push(`**Telemetry.** ${SEVERITIES.map((s) => `${s} ${d.telemetry.bySeverity[s]}`).join(", ")} classified events; known noise kept apart: ${Object.entries(d.telemetry.noisy).map(([k, n]) => `${k} ${n}`).join(", ") || "none"}.`);

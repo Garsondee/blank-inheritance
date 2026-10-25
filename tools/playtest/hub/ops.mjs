@@ -9,7 +9,7 @@
 
 import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { FOUNDRY_URL, REPO, RUNS_DIR, STATE_DIR, MODULE_DIR } from "../paths.mjs";
@@ -17,7 +17,7 @@ import { launchChrome, sleep } from "../browser/chrome.mjs";
 import { Seat } from "../browser/seat.mjs";
 import { foundryStatus } from "../foundry/launch.mjs";
 import { validateRoster } from "../core/roster.mjs";
-import { authoredItems, applyEvents, eventsFromRuns, eventsFromTape, summarize } from "../core/coverage.mjs";
+import { authoredItems, applyEvents, eventsFromBook, eventsFromTape, summarize } from "../core/coverage.mjs";
 import { canaryStrings, judgeLeaks } from "../core/canaries.mjs";
 import { judgeCharacters } from "../core/oracle.mjs";
 import { summarizeTape } from "../core/dice.mjs";
@@ -144,7 +144,8 @@ export class Hub {
         try {
           const peek = await seat.probe("peek");
           this.peeks.set(seat.id, peek);
-          if (seat.role === "gm" && peek?.runner?.brief) this.store.currentBrief = peek.runner.brief;
+          // The page the table is live on in the GM Book (the store's "currentBrief" keeps its old name; it holds a Book page id now).
+          if (seat.role === "gm" && peek?.book?.live) this.store.currentBrief = peek.book.live;
           const me = peek?.users?.find((u) => u.name === seat.user);
           if (me?.character) this.store.characters[seat.id] = me.character;
         } catch {
@@ -309,7 +310,7 @@ export class Hub {
   /** The state a table is supposed to agree on, with the per-client parts removed. */
   static agreed(peek) {
     if (!peek?.ready) return null;
-    return { moment: peek.moment, runner: peek.runner, check: peek.check, scene: peek.scene?.id ?? null, users: peek.users?.map((u) => `${u.name}|${u.character ?? ""}`).sort() };
+    return { moment: peek.moment, book: peek.book, check: peek.check, scene: peek.scene?.id ?? null, users: peek.users?.map((u) => `${u.name}|${u.character ?? ""}`).sort() };
   }
 
   async convergence() {
@@ -334,7 +335,7 @@ export class Hub {
       await sleep(2500);
       diffs = differences(await sample());
     }
-    if (!diffs.length) return "All seats agree on the shared state (clock, Runner, open check, scene, who is in).";
+    if (!diffs.length) return "All seats agree on the shared state (clock, GM Book, open check, scene, who is in).";
     for (const d of diffs) store.detectorFinding({ seat: "table", name: "convergence", severity: "S1", summary: `Seats disagree on "${d.key}" after a settling wait`, detail: d });
     return `DISAGREEMENT after a settling wait:\n${diffs.map((d) => `  ${d.key}: ${Object.entries(d.values).map(([id, v]) => `${id}=${String(v).slice(0, 80)}`).join("  ")}`).join("\n")}`;
   }
@@ -368,14 +369,12 @@ export class Hub {
     return [`${raws.length} character(s) in the world.`, ...verdict.lines, ...tokens, summary].join("\n");
   }
 
+  /** The GM Book as the module ships it (data/book): every episode and the haunts, in play order. */
   loadAuthored() {
     if (this.authored) return this.authored;
-    const episode = readJson(path.join(REPO, "data", "episodes", "episode-c1e1-mothers-maiden-name.json"));
-    const refs = [...(episode.scenes ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map((s) => s.briefRef).filter(Boolean);
-    const briefs = refs.map((id) => readJson(path.join(REPO, "data", "scene-briefs", `${id}.json`)));
-    const challenges = {};
-    for (const file of readdirSync(path.join(REPO, "data", "challenges"))) if (file.endsWith(".json")) challenges[file.replace(/\.json$/, "")] = readJson(path.join(REPO, "data", "challenges", file));
-    this.authored = { briefs, challenges, items: authoredItems(briefs, challenges), canaries: canaryStrings(briefs) };
+    const index = readJson(path.join(REPO, "data", "book", "index.json"));
+    const books = (index.episodes ?? []).map((e) => readJson(path.join(REPO, "data", "book", `${e.id}.json`)));
+    this.authored = { books, items: authoredItems(books), canaries: canaryStrings(books) };
     return this.authored;
   }
 
@@ -429,11 +428,20 @@ export class Hub {
     const store = this.requireRun();
     const { items } = this.loadAuthored();
     const gm = [...this.seats.values()].find((s) => s.role === "gm");
-    const runs = gm ? await gm.page.evaluate(() => JSON.parse(JSON.stringify(game.settings.get("blank-inheritance", "runnerRuns") ?? {}))).catch(() => ({})) : {};
-    const fromRuns = eventsFromRuns(runs);
-    const events = [...fromRuns.events, ...eventsFromTape(store.dice, { briefOf: () => store.currentBrief })];
+    // What the GM Book recorded, what the haunts' decks saw, and which papers were filed in the players' journals.
+    const world = gm
+      ? await gm.page
+          .evaluate(() => ({
+            state: JSON.parse(JSON.stringify(game.settings.get("blank-inheritance", "bookState") ?? {})),
+            decks: JSON.parse(JSON.stringify(game.settings.get("blank-inheritance", "runnerDecks") ?? {})),
+            handouts: [...new Set(game.journal.contents.flatMap((j) => [j.getFlag("blank-inheritance", "handout")?.id, ...j.pages.contents.map((p) => p.getFlag("blank-inheritance", "handout")?.id)]).filter(Boolean))]
+          }))
+          .catch(() => ({ state: {}, decks: {}, handouts: [] }))
+      : { state: {}, decks: {}, handouts: [] };
+    const fromBook = eventsFromBook(world.state, { decks: world.decks, handouts: world.handouts });
+    const events = [...fromBook.events, ...eventsFromTape(store.dice, { sceneOf: () => store.currentBrief })];
     const summary = summarize(applyEvents(items, events));
-    summary.unread = fromRuns.unread;
+    summary.unread = fromBook.unread;
     writeFileSync(path.join(this.runDir, "coverage.json"), `${JSON.stringify(summary, null, 2)}\n`);
     return summary;
   }
@@ -480,10 +488,11 @@ export class Hub {
   }
 
   /**
-   * The GM walker (bots/gm-walker.mjs): the whole episode, or the scenes named, run by script through the Scene Runner, with the player
-   * bots rolling and choosing in their own windows. Its findings go on the board under the "walker" channel; its full record is walk.json.
+   * The GM walker (bots/gm-walker.mjs): a whole episode of the GM Book (or the haunts), or the pages named, run by script through the
+   * Book's own buttons, with the player bots rolling and choosing in their own windows. `episode` is a Book id ("c1e1", "haunts") or an
+   * episode file's id. Its findings go on the board under the "walker" channel; its full record is walk.json.
    */
-  async startWalker({ episode = "episode-c1e1-mothers-maiden-name", scenes = [], rollDelayMs = 1500 } = {}) {
+  async startWalker({ episode = "c1e1", scenes = [], rollDelayMs = 1500 } = {}) {
     const store = this.requireRun();
     if (this.walk && !this.walk.result && !this.walk.error) return "A walk is already under way: `pt walk status`.";
     const spec = this.roster.seats.find((s) => s.brain === "walker");
@@ -495,11 +504,10 @@ export class Hub {
     if (!this.bots.size) await this.startBots();
     const { buildWalkPlan } = await import("../core/walk-plan.mjs");
     const { runGmWalker } = await import("../bots/gm-walker.mjs");
-    const data = (...p) => JSON.parse(readFileSync(path.join(REPO, "data", ...p), "utf8"));
-    const ep = data("episodes", `${episode}.json`);
-    const briefs = {};
-    for (const s of ep.scenes ?? []) if (existsSync(path.join(REPO, "data", "scene-briefs", `${s.briefRef}.json`))) briefs[s.briefRef] = data("scene-briefs", `${s.briefRef}.json`);
-    const plan = buildWalkPlan(ep, briefs, { scenes });
+    const { books } = this.loadAuthored();
+    const book = books.find((b) => b.episode?.id === episode || b.episode?.ref === episode);
+    if (!book) return `There is no Book episode "${episode}" (the Book has ${books.map((b) => b.episode?.id).join(", ")}).`;
+    const plan = buildWalkPlan(book, { scenes });
     const filed = new Set();
     const file = (f) => {
       if (filed.has(f.key)) return;
@@ -519,7 +527,7 @@ export class Hub {
         walk.error = error.message;
         store.addFinding({ kind: "rig", severity: "S1", summary: `The GM walker stopped: ${error.message.slice(0, 200)}`, evidence: ["actions.jsonl"] }, { channel: "orchestrator", seat: spec.seat });
       });
-    return `Walking ${plan.scenes.length} scene(s) of ${episode}${plan.missing.length ? ` (no brief shipped for ${plan.missing.join(", ")})` : ""}. \`pt walk status\` shows progress.`;
+    return `Walking ${plan.scenes.length} page(s) of ${book.episode.id}${plan.missing.length ? ` (no page in the Book for ${plan.missing.join(", ")})` : ""}. \`pt walk status\` shows progress.`;
   }
 
   walkStatus() {
@@ -527,7 +535,7 @@ export class Hub {
     const mins = Math.round((Date.now() - this.walk.startedAt) / 60000);
     if (this.walk.error) return `The walk stopped after ${mins} min: ${this.walk.error}`;
     if (this.walk.result) return `Done.\n${this.walk.result.summary}\n${this.walk.result.findings.length} finding(s) filed.`;
-    return `Walking, ${mins} min in, ${this.walk.progress.filter((l) => /^(walked|MISSED) /.test(l)).length}/${this.walk.plan.scenes.length} scenes done.\n${this.walk.progress.slice(-4).join("\n")}`;
+    return `Walking, ${mins} min in, ${this.walk.progress.filter((l) => /^(walked|MISSED) /.test(l)).length}/${this.walk.plan.scenes.length} pages done.\n${this.walk.progress.slice(-4).join("\n")}`;
   }
 
   // --- status for the control room ----------------------------------------------------------------------------------------------------------

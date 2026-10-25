@@ -23,6 +23,7 @@ import {
   LEVEL_DC,
   STANDARD_DC,
   allIn,
+  bankOrder,
   bankSlots,
   clearRoll,
   dcBandArcs,
@@ -310,6 +311,18 @@ test("the bank of lights has six slots: the first six people, then empty slots",
   assert.deepEqual(bankSlots(["a", "b"]), ["a", "b", null, null, null, null]);
   assert.deepEqual(bankSlots(["a", "b", "c", "d", "e", "f", "g"]), ["a", "b", "c", "d", "e", "f"]);
   assert.deepEqual(bankSlots(), [null, null, null, null, null, null]);
+});
+
+test("the GM's bank: a table that fits keeps its order; a bigger world shows who rolled, then who is asked", () => {
+  const six = ["p1", "p2", "p3", "p4", "p5", "p6"].map((id) => ({ id, asked: true, entry: null }));
+  six[4] = { ...six[4], entry: { at: 1 } };
+  assert.deepEqual(bankOrder(six).map((s) => s.id), ["p1", "p2", "p3", "p4", "p5", "p6"], "each light stays in its place at a table of six");
+  const eight = six.map((s) => ({ ...s, asked: false, entry: null }));
+  eight.push({ id: "a", asked: true, entry: null }, { id: "b", asked: false, entry: { at: 1 } });
+  assert.deepEqual(bankSlots(bankOrder(eight)).map((s) => s.id), ["b", "a", "p1", "p2", "p3", "p4"]);
+  const allAsked = eight.map((s) => ({ ...s, asked: true }));
+  assert.deepEqual(bankSlots(bankOrder(allAsked)).map((s) => s.id), ["b", "p1", "p2", "p3", "p4", "p5"], "with everyone asked, whoever has rolled is shown first");
+  assert.deepEqual(bankOrder(), []);
 });
 
 test("a way can have a DC of its own: the dial turns that way alone, the rest follow the check (2026-10-05)", () => {

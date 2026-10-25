@@ -28,7 +28,7 @@ export const SEAT_VERBS = {
   memory: { who: "any", usage: 'memory [--add "a line to remember"]', help: "Your own notes: what your character knows and wants. They are kept for the next stretch of play." },
   who: { who: "any", usage: "who", help: "Who you are at this table, and whether play is paused." },
   improv: { who: "gm", usage: 'improv "what I had to invent" --why "what the scene lacked" [--beat <id>]', help: "GM only. Log each time the material gave you nothing and you made something up. Counted by beat; a cluster is a hole in the scene." },
-  "read-aloud": { who: "gm", usage: "read-aloud", help: "GM only. Post the open beat's read-aloud text, exactly as the Runner shows it, to the table." }
+  "read-aloud": { who: "gm", usage: "read-aloud", help: "GM only. Post the read-aloud the GM Book is showing (an open card's own, else the Open's next unread block), word for word, to the table." }
 };
 
 export const ORCHESTRATOR_ONLY = ["run", "pause", "resume", "dice", "detect", "probe", "coverage", "findings", "eval", "table", "status", "shots", "bots", "walk", "predict", "brief-seat"];

@@ -1,69 +1,53 @@
 /**
- * The check console, checked live in the local Foundry (foundry/check-console.mjs, 2026-10-05), with a GM and two real
- * players in three browsers, and real pointer, wheel and key events: never by calling a window's handlers.
+ * The check console, checked live (foundry/check-console.mjs, 2026-10-05; driven from the GM Book since 2026-10-25, bd
+ * bi-orp), with a GM and two real players in three browsers, and real pointer, wheel and key events: never by calling a
+ * window's handlers.
  *
- *   node tools/check-console/live-check.mjs        (the local Foundry on port 30000, world blank-inheritance-kuuhaku-souzoku)
+ *   node tools/check-console/live-check.mjs        (the playtest rig's Foundry, port 30100; PT_FOUNDRY_PORT for another)
  *   node tools/check-console/live-check.mjs --keep (leave the test players and their characters in the world)
  *
+ * Run `node tools/book/push-rig.mjs` first, so the rig has this working tree's module.
+ *
  * What it proves:
- *   - a beat's check is a pill in the Scene Runner's prose, and the Runner has no check card left
- *   - pressing the pill opens the GM's console and a window on each player's screen, with every way the check offers
+ *   - a card's "Ask for the roll" in the GM Book opens the GM's console and a window on each player's screen, with
+ *     every way the card offers, and the card says the check is open on every screen
+ *   - the console names the check as the card does and shows the card's own result for each degree, best first
  *   - the DC knob turns by a click on either half, by the wheel and by the arrow keys; Show DC reaches the players
- *   - Results are called Results, a tab per way showing that way's own results; the DC's screen says how hard it is
- *     for the party's level (GM Core's DCs by level), and its scale is banded by difficulty
+ *   - the DC's screen says how hard it is for the party's level (GM Core's DCs by level), and its scale is banded
  *   - a way added on the spot from the dropdown arrives as a new key on the players' windows
  *   - the bank of six lights on both screens: lit in its colour by each result, purple for a blind roll on the
  *     players' screens, the GM's tagged hidden; Open and Blind as a lit switch, pressed for real
  *   - the main deck's skill keys carry a ribbed grip at each end (D063); a pill label on black has a dark shadow
- *   - a player's press rolls through their character's own statistic: their gem lights on every screen, and the beat
- *     keeps the result (the Runner's own record)
- *   - a result set by hand, a degree marked as the outcome (and cleared again), Ask again reopening a closed window
- *   - a check made up on the spot from the Runner's Check key, and from the GM deck's Ask keys (a second press adds
- *     another way to the same check)
+ *   - a player's press rolls through their character's own statistic, and their gem lights on every screen
+ *   - a degree marked as the outcome lands on the card at once (and the card's Undo takes it back); a result set by
+ *     hand lands on the card for that character at once; every other roll lands on the card when the check closes
+ *   - Ask again reopening a closed window; the deck's Ask keys making up a check (a second press adds another way)
  *   - Close and record clears every window and writes one line to the log
  *   - nothing logs an error
  *
- * Leaves the world as it found it: the Runner's position and the scene's run state put back, its own chat messages and
- * log lines removed, the test players and characters deleted (unless --keep).
+ * Leaves the world as it found it: the Book's state put back, its own chat messages and log lines removed, the test
+ * players and characters deleted (unless --keep).
  */
 
-import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
+import { joinFoundry, launchChrome, sleep } from "../playtest/browser/chrome.mjs";
+import { REPO, STORAGE_DIR } from "../playtest/paths.mjs";
 
-// RETIRED-RUNNER-GUARD: This live check of the check console drove the Scene Runner, which the GM Book replaced (bd bi-jrj). Porting it is bd bi-orp.
-if (!process.env.BI_RUN_RETIRED_RUNNER_TOOL) {
-  console.error("tools/check-console/live-check.mjs: This live check of the check console drove the retired Scene Runner and is being ported to the GM Book (bd bi-orp). Not run.");
-  process.exit(2);
-}
-
-
-const here = path.dirname(fileURLToPath(import.meta.url));
-const repo = path.join(here, "..", "..");
-const require = createRequire(path.join(repo, "module", "stagecraft", "package.json"));
-const puppeteer = require("puppeteer-core");
-const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const URL_ = "http://localhost:30000";
-const SHOTS = path.join(repo, "design", "ui", "shots", "check-console");
+const SHOTS = path.join(REPO, "design", "ui", "shots", "check-console");
 const KEEP = process.argv.includes("--keep");
 const PLAYERS = ["Console test player A", "Console test player B"];
-const EPISODE = "episode-c1e1-mothers-maiden-name";
-const BRIEF = "episode-c1e1--the-errand";
-const OPEN_BEAT = "the-store";       // diplomacy, deception or intimidation, DC 13, open, with a different result per skill
-const BLIND_BEAT = "the-mark-again"; // occultism, crafting or society, DC 17, rolled blind
+const EPISODE = "c1e1";
+const SCENE = "c1e1-the-errand";
+const OPEN_LEVER = "the-instrument-maker"; // diplomacy, deception or intimidation, DC 13, open
+const BLIND_LEVER = "the-mark-at-the-tram-stop"; // occultism, crafting or society, DC 17, rolled in secret
 const DEGREES = ["criticalFailure", "failure", "success", "criticalSuccess"];
-/** What the scene's own files call a beat's check: the console's title and the log's line both say it. */
-function checkName(beatId) {
-  const brief = JSON.parse(readFileSync(path.join(repo, "data", "scene-briefs", `${BRIEF}.json`), "utf8"));
-  const beat = brief.beats.find((b) => b.id === beatId);
-  const challenge = JSON.parse(readFileSync(path.join(repo, "data", "challenges", `${beat.challengeRef}.json`), "utf8"));
-  const found = challenge.checks.find((c) => c.id === (beat.checkRef ?? challenge.checks[0].id));
-  return found.name ?? found.id;
-}
-const OPEN_NAME = checkName(OPEN_BEAT);
-const BLIND_NAME = checkName(BLIND_BEAT);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const FROM_CONSOLE = { criticalSuccess: "crit", success: "success", failure: "fail", criticalFailure: "critfail" };
+const BOOK = JSON.parse(readFileSync(path.join(REPO, "data", "book", `${EPISODE}.json`), "utf8"));
+const leverOf = (id) => BOOK.scenes.find((p) => p.id === SCENE).levers.find((l) => l.id === id);
+const OPEN_NAME = leverOf(OPEN_LEVER).title;
+const BLIND_NAME = leverOf(BLIND_LEVER).title;
+const card = (id) => `#bi-book article.bi-lever:has([data-lever-id="${id}"])`;
 mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -78,28 +62,42 @@ const watch = (p, who) => {
     if (m.type() !== "error") return;
     const stacks = await Promise.all(m.args().map((a) => a.evaluate((v) => (v && typeof v === "object" && v.stack) || "").catch(() => "")));
     const t = [m.text(), ...stacks.filter(Boolean)].join("\n");
-    if (/favicon|\.mp3|\.ogg|\.webm|\.webp|\.png|Failed to load resource/i.test(t)) return; // missing media in the local test world
+    if (/favicon|\.mp3|\.ogg|\.webm|\.webp|\.png|Failed to load resource/i.test(t)) return; // missing media in a test world
     errors.push(`[${who}] ${t.slice(0, 900)}`);
   });
 };
 
 async function join(p, name) {
-  await p.goto(`${URL_}/join`, { waitUntil: "domcontentloaded" });
-  await p.waitForSelector('select[name="userid"], input[name="username"]', { timeout: 30000 });
-  if (await p.$('select[name="userid"]')) {
-    await p.evaluate((n) => {
-      const select = document.querySelector('select[name="userid"]');
-      const option = [...select.options].find((o) => o.textContent.trim() === n);
-      select.value = option?.value ?? "";
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    }, name);
-  } else {
-    await p.type('input[name="username"]', name);
-  }
-  await Promise.all([p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {}), p.$eval('button[name="join"]', (b) => b.click())]);
-  await p.waitForFunction(() => globalThis.game?.ready === true, { timeout: 120000 });
+  await joinFoundry(p, name);
   await sleep(2500);
-  await p.evaluate(() => { for (const app of foundry.applications.instances.values()) if (!["bi-command-bar", "bi-objectives", "bi-session-rail", "bi-scene-runner"].includes(app.id)) app.close?.(); });
+  await p.evaluate(() => { for (const app of foundry.applications.instances.values()) if (!["bi-command-bar", "bi-objectives", "bi-session-rail", "bi-book"].includes(app.id)) app.close?.(); });
+}
+
+/**
+ * If another window lies over the element (the console over the Book's next card, say), drag that window aside by its
+ * title bar, as a GM would, so the press lands where it is meant to.
+ */
+async function uncover(p, el) {
+  const cover = await el.evaluate((node) => {
+    const r = node.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    if (!hit || node === hit || node.contains(hit)) return null;
+    const app = hit.closest(".application, .app");
+    const header = app?.querySelector(":scope > .window-header, :scope > header");
+    if (!app || !header || app.contains(node)) return null;
+    const a = app.getBoundingClientRect();
+    const h = header.getBoundingClientRect();
+    return { target: { x: r.x, w: r.width }, app: { x: a.x, w: a.width }, grab: { x: h.x + Math.min(80, h.width / 3), y: h.y + h.height / 2 }, view: innerWidth };
+  });
+  if (!cover) return;
+  const right = cover.target.x + cover.target.w + 24;
+  const left = right + 300 <= cover.view ? right : Math.max(0, cover.target.x - cover.app.w - 24);
+  const dx = left - cover.app.x;
+  await p.mouse.move(cover.grab.x, cover.grab.y);
+  await p.mouse.down();
+  await p.mouse.move(cover.grab.x + dx, cover.grab.y, { steps: 12 });
+  await p.mouse.up();
+  await sleep(400);
 }
 
 /** A real click: the mouse moves to the element (or a point in it) and presses, so Foundry sees pointer events. */
@@ -108,6 +106,7 @@ async function click(p, selector, { timeout = 10000, at = null } = {}) {
     try {
       const el = await p.waitForSelector(selector, { visible: true, timeout });
       await el.evaluate((node) => node.scrollIntoView({ block: "center", inline: "center" }));
+      await uncover(p, el);
       if (at) {
         const box = await el.boundingBox();
         await p.mouse.click(box.x + box.width * at[0], box.y + box.height * at[1]);
@@ -123,17 +122,23 @@ async function click(p, selector, { timeout = 10000, at = null } = {}) {
   await sleep(450);
 }
 
-const check_ = () => ({ get: (p) => p.evaluate(() => game.settings.get("blank-inheritance", "checkConsole")?.session ?? null) });
-const sessionOf = (p) => check_().get(p);
+const sessionOf = (p) => p.evaluate(() => game.settings.get("blank-inheritance", "checkConsole")?.session ?? null);
 const lightStates = (p, root) => p.evaluate((r) => [...document.querySelectorAll(`${r} .bi-leds__slot:not(.is-empty) .bi-led`)].map((g) => g.dataset.state), root);
+const recorded = (p, lever) => p.evaluate((key) => game.settings.get("blank-inheritance", "bookState")?.results?.[key] ?? [], `${SCENE}/${lever}`);
+/** Open a card in the Book (a real press on its head) unless it is already the open one. */
+async function focus(p, lever) {
+  if (!(await p.$eval(card(lever), (e) => e.classList.contains("is-focused")).catch(() => false))) await click(p, `#bi-book [data-action="focusLever"][data-lever-id="${lever}"]`);
+  await p.waitForFunction((sel) => document.querySelector(sel)?.classList.contains("is-focused"), { timeout: 5000 }, card(lever));
+}
 const playerWindow = '[id^="bi-check-player-"]';
 const gmWindow = "#bi-check-console";
 
-const SESSION_LOG = path.join(repo, "module", "blank-inheritance", "storage", "sessions", `${new Date().toISOString().slice(0, 10)}.json`);
+const SESSION_LOG = path.join(STORAGE_DIR, "sessions", `${new Date().toISOString().slice(0, 10)}.json`);
 const logBefore = existsSync(SESSION_LOG) ? readFileSync(SESSION_LOG, "utf8") : null;
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--force-device-scale-factor=1", "--window-size=1920,1080"], defaultViewport: { width: 1920, height: 1080 } });
-const gm = await browser.newPage();
+const browser = await launchChrome();
+const gm = await (await browser.createBrowserContext()).newPage();
+await gm.setViewport({ width: 1920, height: 1080 });
 watch(gm, "gm");
 const players = [];
 let before = null;
@@ -145,9 +150,7 @@ try {
   before = await gm.evaluate(async (names) => {
     const out = {
       messages: game.messages.contents.map((m) => m.id),
-      runs: foundry.utils.deepClone(game.settings.get("blank-inheritance", "runnerRuns") ?? {}),
-      episode: game.settings.get("blank-inheritance", "runnerEpisode"),
-      brief: game.settings.get("blank-inheritance", "runnerBrief"),
+      book: foundry.utils.deepClone(game.settings.get("blank-inheritance", "bookState") ?? {}),
       users: [],
       actors: []
     };
@@ -162,12 +165,13 @@ try {
       await actor.update({ [`ownership.${user.id}`]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER });
       if (user.character?.id !== actor.id) await user.update({ character: actor.id });
       out.users.push({ id: user.id, made });
-      out.actors.push({ id: actor.id, made: madeActor });
+      out.actors.push({ id: actor.id, made: madeActor, name: actorName });
     }
     await game.settings.set("blank-inheritance", "checkConsole", { session: null });
     return out;
   }, PLAYERS);
   const [A, B] = before.users.map((u) => u.id);
+  const [nameA, nameB] = before.actors.map((a) => a.name);
 
   for (const name of PLAYERS) {
     const context = await browser.createBrowserContext();
@@ -179,61 +183,73 @@ try {
   }
   const [pa, pb] = players;
 
-  /* --- the pill in the Runner's prose ----------------------------------------------------------------------- */
-  await gm.evaluate((e, b) => game.modules.get("blank-inheritance").api.openSceneRunner(e, b), EPISODE, BRIEF);
-  await gm.waitForSelector(`.bi-chk[data-check-key="beat:${OPEN_BEAT}"]`, { timeout: 30000 });
-  const pill = await gm.evaluate((beat) => {
-    const el = document.querySelector(`.bi-chk[data-check-key="beat:${beat}"]`);
-    return { words: el?.querySelector(".bi-chk__words")?.textContent ?? "", dc: el?.querySelector(".bi-chk__dc")?.textContent?.trim() ?? "", inLine: Boolean(el?.closest(".bi-runner__beat-text")) };
-  }, OPEN_BEAT);
-  check("a beat's check is a pill in its own line, saying its ways and its DC", pill.inLine && /Diplomacy, Deception or Intimidation check/.test(pill.words) && pill.dc === "13", JSON.stringify(pill));
-  const blindPill = await gm.evaluate((beat) => document.querySelector(`.bi-chk[data-check-key="beat:${beat}"] .bi-chk__dc .fa-eye-slash`) !== null, BLIND_BEAT);
-  check("a blind check's pill carries the struck eye", blindPill);
-  const placed = await gm.evaluate((beat) => {
-    const text = document.querySelector(`.bi-chk[data-check-key="beat:${beat}"]`)?.closest(".bi-runner__beat-text")?.textContent ?? "";
-    return text.replace(/\s+/g, " ").trim();
-  }, BLIND_BEAT);
-  check("a pill stands where the line asks for the check", /Offer the Occultism, Crafting or Society check\s*17/.test(placed), placed);
-  check("no check card is left in the Runner", await gm.evaluate(() => !document.querySelector(".bi-runner__checkbox, [data-action='postCheck'], [data-action='recordOutcome']")));
-  await gm.screenshot({ path: path.join(SHOTS, "01-runner-pills.png") });
+  /* --- the card in the Book ----------------------------------------------------------------------------------- */
+  await gm.evaluate(async (e, s) => {
+    const state = game.settings.get("blank-inheritance", "bookState") ?? {};
+    await game.settings.set("blank-inheritance", "bookState", { ...state, version: 1, episode: e, reading: s, live: s, liveSince: Date.now(), results: {}, picks: {} });
+    const api = game.modules.get("blank-inheritance").api;
+    const b = foundry.applications.instances.get("bi-book") ?? api.toggleBook();
+    if (b && !b.isOpen) b.setOpen(true);
+    await api.openBook(e, s);
+  }, EPISODE, SCENE);
+  await gm.waitForSelector("#bi-book", { visible: true, timeout: 30000 });
+  await click(gm, '#bi-book [data-action="part"][data-part="play"]');
+  await focus(gm, OPEN_LEVER);
+  const line = await gm.evaluate((sel) => document.querySelector(`${sel} .bi-lever__checkline`)?.textContent?.replace(/\s+/g, " ").trim() ?? "", card(OPEN_LEVER));
+  check("the card says its ways and its DC", /Diplomacy.*Deception.*Intimidation/.test(line) && /DC 13/.test(line), line);
+  await gm.screenshot({ path: path.join(SHOTS, "01-book-card.png") });
 
-  /* --- the pill opens the console on every screen ------------------------------------------------------------ */
-  await click(gm, `.bi-chk[data-check-key="beat:${OPEN_BEAT}"]`);
+  /* --- Ask for the roll opens the console on every screen ------------------------------------------------------ */
+  await click(gm, `${card(OPEN_LEVER)} [data-action="askRoll"]`);
   await gm.waitForSelector(`${gmWindow} .bi-check--gm`, { timeout: 10000 });
   await Promise.all(players.map((p) => p.waitForSelector(`${playerWindow} .bi-check--player`, { timeout: 10000 })));
   let s = await sessionOf(gm);
+  check("the console's check belongs to the card", s?.source?.kind === "book" && s.source.sceneId === SCENE && s.source.leverId === OPEN_LEVER && s.key === OPEN_LEVER, JSON.stringify(s?.source));
+  await gm.waitForFunction((sel) => Boolean(document.querySelector(`${sel} .bi-lever__status`)), { timeout: 5000 }, card(OPEN_LEVER)).catch(() => {});
+  check("the card says the check is open on every screen", await gm.evaluate((sel) => /open on every screen/i.test(document.querySelector(`${sel} .bi-lever__status`)?.textContent ?? ""), card(OPEN_LEVER)));
   const gmView = await gm.evaluate((w) => ({
     title: document.querySelector(`${w} .bi-check__title`)?.textContent?.trim(),
     lcd: document.querySelector(`${w} .bi-check__lcd`)?.textContent?.trim(),
     ways: [...document.querySelectorAll(`${w} .bi-check__pills .bi-deck-pill.is-on .bi-deck-pill__label`)].map((n) => n.textContent.trim()),
-    tabs: [...document.querySelectorAll(`${w} .bi-check__tab`)].map((n) => n.dataset.slug),
-    note: document.querySelector(`${w} .bi-check__note`)?.textContent?.trim() ?? "",
     results: document.querySelector(`${w} .bi-check__results .bi-check__legend`)?.textContent?.trim(),
     difficulty: document.querySelector(`${w} .bi-check__difficulty`)?.textContent?.replace(/\s+/g, " ").trim() ?? "",
     lights: document.querySelectorAll(`${w} .bi-leds .bi-led`).length,
-    outcomes: [...document.querySelectorAll(`${w} .bi-check__outcome`)].map((n) => n.dataset.degree)
+    outcomes: [...document.querySelectorAll(`${w} .bi-check__outcome`)].map((n) => ({ degree: n.dataset.degree, text: n.textContent.replace(/\s+/g, " ").trim() }))
   }), gmWindow);
-  check("the GM's console names the check, as the scene's file does", gmView.title === OPEN_NAME, `${gmView.title} / ${OPEN_NAME}`);
+  check("the GM's console names the check as the card does", gmView.title === OPEN_NAME, `${gmView.title} / ${OPEN_NAME}`);
   check("the DC reads 13 on its screen, and every way is on", gmView.lcd === "13" && gmView.ways.length === 3, JSON.stringify(gmView.ways));
-  check("Results are called Results, with a tab per way and the way shown's own line before anyone rolls", gmView.results === "Results" && gmView.tabs.join(",") === "diplomacy,deception,intimidation" && /Diplomacy/.test(gmView.note), JSON.stringify([gmView.results, gmView.tabs, gmView.note]));
-  check("each degree's result reads best first", gmView.outcomes.join(",") === "criticalSuccess,success,failure,criticalFailure");
+  check("each degree's result reads best first", gmView.outcomes.map((o) => o.degree).join(",") === "criticalSuccess,success,failure,criticalFailure");
+  const cardSuccess = leverOf(OPEN_LEVER).outcomes.success.text.replace(/\s+/g, " ").trim().slice(0, 40);
+  check("Results are called Results, and say what the card says for each degree", gmView.results === "Results" && gmView.outcomes.find((o) => o.degree === "success")?.text.includes(cardSuccess), JSON.stringify([gmView.results, cardSuccess]));
   check("the DC's screen says how hard it is for a level-1 party: DC 13 is easy", /^Easy\s*-2 · Lv 1$/.test(gmView.difficulty), gmView.difficulty);
   check("the bank along the bottom has six lights", gmView.lights === 6, String(gmView.lights));
-  await click(gm, `${gmWindow} .bi-check__tab[data-slug="intimidation"]`);
-  await sleep(500);
-  const shownNote = await gm.evaluate((w) => document.querySelector(`${w} .bi-check__note`)?.textContent?.trim() ?? "", gmWindow);
-  check("a way's tab shows that way's own results", /^Intimidation/.test(shownNote), shownNote);
   check("the player's bank has six lights too", (await pa.evaluate((w) => document.querySelectorAll(`${w} .bi-leds .bi-led`).length, playerWindow)) === 6);
   const playerKeys = await pa.evaluate((w) => [...document.querySelectorAll(`${w} .bi-deck-key`)].map((k) => k.dataset.slug), playerWindow);
   check("each player's window offers every way as its own key", playerKeys.join(",") === "diplomacy,deception,intimidation", playerKeys.join(","));
   check("a player's window never names the check or what a degree means", await pa.evaluate((w, name) => !(document.querySelector(w)?.textContent ?? "").includes(name) && !document.querySelector(`${w} .bi-check__outcome`), playerWindow, OPEN_NAME));
 
   /* --- who is asked: anyone else at this (shared) world's table is taken off with a real press on their pill ----- */
-  const others = await gm.evaluate((w, ids) => [...document.querySelectorAll(`${w} .bi-leds__slot[data-user-id]`)].map((li) => li.dataset.userId).filter((id) => !ids.includes(id)), gmWindow, [A, B]);
-  for (const id of others) await click(gm, `${gmWindow} .bi-leds__slot[data-user-id="${id}"] [data-action="toggleAsked"]`);
-  await sleep(500);
+  // A world with more people than lights shows the asked ones first (core/check-console.mjs#bankOrder), so whoever is
+  // still asked is always on the bank to be taken off.
+  const takeOthersOff = async () => {
+    const off = [];
+    for (let n = 0; n < 16; n++) {
+      const id = await gm.evaluate((w, ids) => {
+        const asked = game.settings.get("blank-inheritance", "checkConsole")?.session?.asked ?? [];
+        return [...document.querySelectorAll(`${w} .bi-leds__slot[data-user-id]`)].map((li) => li.dataset.userId).find((u) => !ids.includes(u) && asked.includes(u)) ?? null;
+      }, gmWindow, [A, B]);
+      if (!id) break;
+      await click(gm, `${gmWindow} .bi-leds__slot[data-user-id="${id}"] [data-action="toggleAsked"]`);
+      off.push(id);
+    }
+    await sleep(500);
+    return off;
+  };
+  const others = await takeOthersOff();
   s = await sessionOf(gm);
-  check("the GM takes someone off the check with their Asked pill", others.every((id) => !s.asked.includes(id)) && s.asked.includes(A) && s.asked.includes(B), `${others.length} taken off`);
+  check("the GM takes someone off the check with their Asked pill", [...s.asked].sort().join(",") === [A, B].sort().join(","), `${others.length} taken off`);
+  const bankNow = await gm.evaluate((w) => [...document.querySelectorAll(`${w} .bi-leds__slot[data-user-id]`)].map((li) => li.dataset.userId), gmWindow);
+  check("and the two still asked have the first lights of the GM's bank", bankNow.slice(0, 2).sort().join(",") === [A, B].sort().join(","), `${bankNow.length} lights in use`);
   await gm.screenshot({ path: path.join(SHOTS, "02-gm-console.png") });
 
   /* --- the DC knob ------------------------------------------------------------------------------------------- */
@@ -268,7 +284,7 @@ try {
   check("an open check shows the players its DC as it changes", playerDc === "16", playerDc);
   await click(gm, `${gmWindow} [data-action="resetDc"]`);
   await sleep(500);
-  check("the reset key puts back the DC the scene sets", (await sessionOf(gm)).dc === 13);
+  check("the reset key puts back the DC the card sets", (await sessionOf(gm)).dc === 13);
 
   /* --- a way added on the spot --------------------------------------------------------------------------------- */
   const choices = await gm.evaluate((w) => [...document.querySelectorAll(`${w} select[data-bi-add-way] optgroup`)].map((g) => `${g.label}:${g.querySelectorAll("option").length}`), gmWindow);
@@ -297,40 +313,45 @@ try {
   const pbGems = await lightStates(pb, playerWindow);
   check("and on both players' windows", paGems.includes(rollA.degree) && pbGems.includes(rollA.degree), `${paGems} / ${pbGems}`);
   check("their keys are spent until the GM clears their result", await pa.evaluate((w) => [...document.querySelectorAll(`${w} .bi-deck-key`)].every((k) => k.disabled), playerWindow));
-  const runs = await gm.evaluate((b) => game.settings.get("blank-inheritance", "runnerRuns")?.[b] ?? {}, BRIEF);
-  const actorA = before.actors[0].id;
-  check("the beat keeps the result, as a roll from chat always did", runs.results?.[OPEN_BEAT]?.[actorA]?.degree === rollA.degree && runs.ticked?.[OPEN_BEAT]?.degree === rollA.degree, JSON.stringify(runs.ticked?.[OPEN_BEAT] ?? null));
   await pa.screenshot({ path: path.join(SHOTS, "03-player-rolled.png") });
   await click(pb, `${playerWindow} .bi-deck-key[data-slug="diplomacy"]`);
   await gm.waitForFunction((b) => game.settings.get("blank-inheritance", "checkConsole")?.session?.rolls?.[b], { timeout: 15000 }, B);
   await sleep(1500);
+  const rollB = (await sessionOf(gm)).rolls[B];
   const done = await gm.evaluate((w) => document.querySelector(`${w} .bi-check__count`)?.classList.contains("is-done"), gmWindow);
   check("with everyone in, the count says so", done);
-  const pillLights = await gm.evaluate((beat) => document.querySelectorAll(`.bi-chk[data-check-key="beat:${beat}"] .bi-led-mini`).length, OPEN_BEAT);
-  check("the Runner's pill carries a small light per result while it is open", pillLights === 2, String(pillLights));
+  check("while the check is open, nothing is written on the card yet", (await recorded(gm, OPEN_LEVER)).length === 0);
   await gm.screenshot({ path: path.join(SHOTS, "04-gm-results.png") });
 
-  /* --- a degree marked as the outcome, then cleared --------------------------------------------------------------- */
-  // Mark a degree the beat does not already hold: the first roll in sets the outcome, and pressing the degree that is
-  // already marked clears it (found 2026-10-05, when player A happened to roll a critical success).
-  const tickedOf = () => gm.evaluate((b, beat) => game.settings.get("blank-inheritance", "runnerRuns")?.[b]?.ticked?.[beat] ?? null, BRIEF, OPEN_BEAT);
-  const markedBefore = (await tickedOf())?.degree ?? null;
-  const markDegree = ["criticalSuccess", "criticalFailure"].find((d) => d !== markedBefore);
-  await click(gm, `${gmWindow} .bi-check__mark[data-degree="${markDegree}"]`);
-  await sleep(900);
-  let ticked = await tickedOf();
-  check("a degree marked in the console becomes the beat's outcome", ticked?.degree === markDegree, JSON.stringify(ticked));
-  await click(gm, `${gmWindow} .bi-check__mark[data-degree="${markDegree}"]`);
-  await sleep(900);
-  ticked = await gm.evaluate((b, beat) => game.settings.get("blank-inheritance", "runnerRuns")?.[b]?.ticked?.[beat] ?? null, BRIEF, OPEN_BEAT);
-  check("marking it again clears it", ticked === null, JSON.stringify(ticked));
+  /* --- a degree marked as the outcome, then taken back on the card ------------------------------------------------- */
+  await click(gm, `${gmWindow} .bi-check__mark[data-degree="criticalSuccess"]`);
+  await sleep(1200);
+  let onCard = await recorded(gm, OPEN_LEVER);
+  check("a degree marked in the console lands on the card at once, as the table's result", onCard.length === 1 && onCard[0].degree === "crit" && onCard[0].who === null, JSON.stringify(onCard));
+  await focus(gm, OPEN_LEVER);
+  await click(gm, `${card(OPEN_LEVER)} [data-action="undoResult"]`);
+  await sleep(1000);
+  check("the card's Undo takes it back", (await recorded(gm, OPEN_LEVER)).length === 0, JSON.stringify(await recorded(gm, OPEN_LEVER)));
 
   /* --- a blind check replaces it -------------------------------------------------------------------------------- */
-  await click(gm, `.bi-chk[data-check-key="beat:${BLIND_BEAT}"]`);
-  await gm.waitForFunction((beat) => game.settings.get("blank-inheritance", "checkConsole")?.session?.key === beat, { timeout: 10000 }, BLIND_BEAT);
-  await sleep(1200);
+  await focus(gm, BLIND_LEVER);
+  const blindLabel = await gm.evaluate((sel) => document.querySelector(`${sel} [data-action="askRoll"]`)?.textContent?.trim() ?? "", card(BLIND_LEVER));
+  check("a card rolled in secret says so on its key", /secret/i.test(blindLabel), blindLabel);
+  await click(gm, `${card(BLIND_LEVER)} [data-action="askRoll"]`);
+  await gm.waitForFunction((lever) => game.settings.get("blank-inheritance", "checkConsole")?.session?.key === lever, { timeout: 10000 }, BLIND_LEVER);
+  await sleep(2000);
   s = await sessionOf(gm);
-  check("another check's pill replaces the open one, which is closed and recorded", s.blind === true && Object.keys(s.rolls).length === 0);
+  check("another card's check replaces the open one", s.blind === true && Object.keys(s.rolls).length === 0);
+  await takeOthersOff();
+  onCard = await recorded(gm, OPEN_LEVER);
+  check(
+    "and the one it replaced is closed and written onto its card: each player's roll, by character",
+    onCard.length === 2 && onCard.some((r) => r.who === nameA && r.degree === FROM_CONSOLE[rollA.degree]) && onCard.some((r) => r.who === nameB && r.degree === FROM_CONSOLE[rollB.degree]),
+    JSON.stringify(onCard)
+  );
+  await focus(gm, OPEN_LEVER);
+  const shownOnCard = await gm.evaluate((sel) => [...document.querySelectorAll(`${sel} .bi-lever__results .bi-result`)].map((n) => n.textContent.trim()), card(OPEN_LEVER));
+  check("the card shows who rolled what", shownOnCard.length === 2 && shownOnCard.some((t) => t.startsWith(`${nameA}:`)), JSON.stringify(shownOnCard));
   const blindKeys = await pa.evaluate((w) => [...document.querySelectorAll(`${w} .bi-deck-key`)].map((k) => k.dataset.slug), playerWindow);
   check("the players' windows follow to the new check", blindKeys.join(",") === "occultism,crafting,society", blindKeys.join(","));
   check("a blind check never shows the players its DC", await pa.evaluate((w) => !/\b17\b/.test(document.querySelector(`${w} .bi-check__head`)?.textContent ?? ""), playerWindow));
@@ -356,12 +377,15 @@ try {
   await click(gm, `${gmWindow} .bi-leds__slot[data-user-id="${B}"] [data-action="setResult"][data-degree="success"]`);
   await sleep(1200);
   s = await sessionOf(gm);
-  const actorB = before.actors[1].id;
-  const handRuns = await gm.evaluate((b) => game.settings.get("blank-inheritance", "runnerRuns")?.[b] ?? {}, BRIEF);
   check("a result set by hand on a blind check is kept blind in the record", s.rolls[B]?.via === "gm" && s.rolls[B]?.rolled === true && !("degree" in s.rolls[B]), JSON.stringify(s.rolls[B]));
   const seatB = await gm.evaluate((w, b) => document.querySelector(`${w} .bi-leds__slot[data-user-id="${b}"] .bi-led`)?.dataset.state, gmWindow, B);
   check("the GM's light shows it", seatB === "success", seatB);
-  check("and the beat keeps it for that character", handRuns.results?.[BLIND_BEAT]?.[actorB]?.degree === "success", JSON.stringify(handRuns.results?.[BLIND_BEAT] ?? null));
+  onCard = await recorded(gm, BLIND_LEVER);
+  check("and it lands on the card at once, for that character", onCard.length === 1 && onCard[0].who === nameB && onCard[0].degree === "success", JSON.stringify(onCard));
+  const blindA = await gm.evaluate((a) => {
+    const session = game.settings.get("blank-inheritance", "checkConsole")?.session;
+    return session?.rolls?.[a] ?? null;
+  }, A);
 
   /* --- a window closed, and Ask again ---------------------------------------------------------------------------- */
   await click(pb, `${playerWindow} .window-header [data-action="close"]`);
@@ -373,51 +397,21 @@ try {
 
   /* --- Close and record ----------------------------------------------------------------------------------------- */
   await click(gm, `${gmWindow} [data-action="closeCheck"]`);
-  await sleep(1500);
+  await sleep(2000);
   check("Close and record clears the check", (await sessionOf(gm)) === null);
   check("every window closes with it", !(await gm.$(gmWindow)) && !(await pa.$(playerWindow)) && !(await pb.$(playerWindow)));
+  onCard = await recorded(gm, BLIND_LEVER);
+  check(
+    "the blind roll is written onto the card when it closes, and the hand-set one is not written twice",
+    onCard.length === 2 && onCard.filter((r) => r.who === nameB).length === 1 && onCard.some((r) => r.who === nameA && ["crit", "success", "fail", "critfail"].includes(r.degree)),
+    JSON.stringify([onCard, blindA])
+  );
   const lines = await gm.evaluate(async () => (await import("/modules/blank-inheritance/scripts/foundry/session-log.mjs")).currentEntries().filter((e) => /::check$/.test(e?.context?.subject ?? "")).map((e) => e.text));
   check(
     "the log keeps one line for each check closed, saying who rolled what",
     lines.some((t) => t.startsWith(`${OPEN_NAME} (DC 13): `) && /Intimidation/.test(t)) && lines.some((t) => t.startsWith(`${BLIND_NAME} (DC 17): `) && /Society/.test(t)),
     JSON.stringify(lines)
   );
-
-  /* --- a check made up on the spot ------------------------------------------------------------------------------- */
-  await click(gm, '[data-action="openAdhocCheck"]');
-  await gm.waitForSelector(`${gmWindow} .bi-check--gm`, { timeout: 10000 });
-  await sleep(800);
-  s = await sessionOf(gm);
-  check("the Runner's Check key opens one with no ways yet, at DC 15", s?.source?.kind === "adhoc" && s.skills.length === 0 && s.dc === 15, JSON.stringify(s?.skills));
-  await gm.select(`${gmWindow} select[data-bi-add-way]`, "athletics");
-  await sleep(800);
-  s = await sessionOf(gm);
-  check("the dropdown adds Athletics to the made-up check", s.skills.join(",") === "athletics", `${s.skills}`);
-  await click(gm, `${gmWindow} [data-action="setBlind"][data-value="1"]`);
-  await sleep(600);
-  check("pressing Blind makes it blind", (await sessionOf(gm)).blind === true);
-  check("and the players' DC switch can no longer be set", await gm.evaluate((w) => document.querySelector(`${w} [data-action="setShowDc"][data-value="1"]`)?.disabled === true, gmWindow));
-  await click(gm, `${gmWindow} [data-action="setBlind"][data-value="0"]`);
-  await sleep(600);
-  check("pressing Open makes it open again", (await sessionOf(gm)).blind === false);
-  await pa.waitForSelector(`${playerWindow} .bi-deck-key[data-slug="athletics"]`, { timeout: 8000 });
-  await click(pa, `${playerWindow} .bi-deck-key[data-slug="athletics"]`);
-  await gm.waitForFunction((a) => game.settings.get("blank-inheritance", "checkConsole")?.session?.rolls?.[a], { timeout: 15000 }, A);
-  await sleep(1500);
-  s = await sessionOf(gm);
-  check("a player rolls the made-up check, and their light comes on in its colour", DEGREES.includes(s.rolls[A]?.degree) && (await lightStates(pb, playerWindow)).includes(s.rolls[A]?.degree), JSON.stringify(s.rolls[A]));
-  await gm.screenshot({ path: path.join(SHOTS, "07-gm-adhoc.png") });
-  await pb.screenshot({ path: path.join(SHOTS, "08-other-player-adhoc.png") });
-  // Measured while the way's pill is on screen: a pill label on black (Ingram's "Perception") must carry a dark
-  // shadow, never the pale offset one a pill on the light plate has. No pill to measure is a failure, not a pass.
-  const pillShadow = await gm.evaluate((w) => {
-    const label = document.querySelector(`${w} .bi-check__pills .bi-deck-pill__label`);
-    return label ? getComputedStyle(label).textShadow : null;
-  }, gmWindow);
-  check("a pill's label on black has a dark shadow, not a light one", /^rgba\(0, 0, 0, 0\.7\)/.test(pillShadow ?? ""), String(pillShadow));
-  await click(gm, `${gmWindow} [data-action="closeCheck"]`);
-  await sleep(1200);
-  check("and it closes the same way", (await sessionOf(gm)) === null);
 
   /* --- the main deck: tactile skill keys (D062's nubs and ribs became D063's two grips) --------------------------- */
   // The whole of the deck's keys is checked by tools/deck-keys/live-check.mjs; this keeps the tactile part in view here.
@@ -428,20 +422,44 @@ try {
   });
   check("the deck's skill keys carry a ribbed grip at each end", deckLook.grips === 2, JSON.stringify(deckLook));
 
-  /* --- the deck's Ask keys: one press asks the table, a second adds another way -------------------------------- */
+  /* --- a check made up on the spot: the deck's Ask keys --------------------------------------------------------- */
   await gm.evaluate(() => canvas?.tokens?.releaseAll?.());
   const askKey = (slug) => `#bi-command-bar .bi-deck-key--ask[data-action="rollCheck"][data-slug="${slug}"]`;
-  const hasAsk = await gm.$(askKey("athletics"));
-  if (hasAsk) {
+  if (await gm.$(askKey("athletics"))) {
     await click(gm, askKey("athletics"));
     await gm.waitForFunction(() => game.settings.get("blank-inheritance", "checkConsole")?.session, { timeout: 8000 });
+    await sleep(800);
+    s = await sessionOf(gm);
+    check("the deck's Ask key puts a made-up check to the table at the standard DC", s?.source?.kind === "adhoc" && s.skills.join(",") === "athletics" && s.dc === 15, JSON.stringify([s?.skills, s?.dc]));
     await click(gm, askKey("acrobatics"));
     await sleep(900);
     s = await sessionOf(gm);
-    check("the deck's Ask keys put a check to the table, and a second press adds another way to it", s?.source?.kind === "adhoc" && s.skills.join(",") === "athletics,acrobatics", JSON.stringify(s?.skills));
+    check("and a second Ask key adds another way to it", s?.source?.kind === "adhoc" && s.skills.join(",") === "athletics,acrobatics", JSON.stringify(s?.skills));
     check("the players' windows open on it", Boolean(await pa.waitForSelector(`${playerWindow} .bi-deck-key[data-slug="acrobatics"]`, { timeout: 8000 }).catch(() => null)));
+    await click(gm, `${gmWindow} [data-action="setBlind"][data-value="1"]`);
+    await sleep(600);
+    check("pressing Blind makes it blind", (await sessionOf(gm)).blind === true);
+    check("and the players' DC switch can no longer be set", await gm.evaluate((w) => document.querySelector(`${w} [data-action="setShowDc"][data-value="1"]`)?.disabled === true, gmWindow));
+    await click(gm, `${gmWindow} [data-action="setBlind"][data-value="0"]`);
+    await sleep(600);
+    check("pressing Open makes it open again", (await sessionOf(gm)).blind === false);
+    await click(pa, `${playerWindow} .bi-deck-key[data-slug="athletics"]`);
+    await gm.waitForFunction((a) => game.settings.get("blank-inheritance", "checkConsole")?.session?.rolls?.[a], { timeout: 15000 }, A);
+    await sleep(1500);
+    s = await sessionOf(gm);
+    check("a player rolls the made-up check, and their light comes on in its colour", DEGREES.includes(s.rolls[A]?.degree) && (await lightStates(pb, playerWindow)).includes(s.rolls[A]?.degree), JSON.stringify(s.rolls[A]));
+    await gm.screenshot({ path: path.join(SHOTS, "07-gm-adhoc.png") });
+    await pb.screenshot({ path: path.join(SHOTS, "08-other-player-adhoc.png") });
+    // Measured while the way's pill is on screen: a pill label on black (Ingram's "Perception") must carry a dark
+    // shadow, never the pale offset one a pill on the light plate has. No pill to measure is a failure, not a pass.
+    const pillShadow = await gm.evaluate((w) => {
+      const label = document.querySelector(`${w} .bi-check__pills .bi-deck-pill__label`);
+      return label ? getComputedStyle(label).textShadow : null;
+    }, gmWindow);
+    check("a pill's label on black has a dark shadow, not a light one", /^rgba\(0, 0, 0, 0\.7\)/.test(pillShadow ?? ""), String(pillShadow));
     await click(gm, `${gmWindow} [data-action="closeCheck"]`);
-    await sleep(1000);
+    await sleep(1200);
+    check("and it closes the same way", (await sessionOf(gm)) === null);
   } else {
     check("the deck's Ask keys are on the GM's deck with nothing selected", false, "no Ask key for Athletics");
   }
@@ -465,9 +483,7 @@ try {
           return options.some((o) => String(o).startsWith("bi-check:")) || fromTest || syncCard;
         });
         if (mine.length) await ChatMessage.deleteDocuments(mine.map((m) => m.id));
-        await game.settings.set("blank-inheritance", "runnerRuns", b.runs);
-        await game.settings.set("blank-inheritance", "runnerEpisode", b.episode);
-        await game.settings.set("blank-inheritance", "runnerBrief", b.brief);
+        await game.settings.set("blank-inheritance", "bookState", b.book);
         if (!keep) {
           const actors = b.actors.filter((a) => a.made).map((a) => a.id).filter((id) => game.actors.get(id));
           const users = b.users.filter((u) => u.made).map((u) => u.id).filter((id) => game.users.get(id));
@@ -497,5 +513,5 @@ try {
 console.log(errors.length ? `\nErrors:\n${errors.join("\n")}` : "\nNo errors logged.");
 check("nothing logged an error", errors.length === 0);
 const failed = results.filter((r) => !r.pass).length;
-console.log(`\n${results.length - failed}/${results.length} passed. Screenshots in ${path.relative(repo, SHOTS)}`);
+console.log(`\n${results.length - failed}/${results.length} passed. Screenshots in ${path.relative(REPO, SHOTS)}`);
 process.exit(failed ? 1 : 0);

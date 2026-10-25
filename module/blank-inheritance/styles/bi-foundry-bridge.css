@@ -326,15 +326,14 @@ body.bi-theme #bi-command-bar.bi-deck {
    (2026-09-17, Ingram's own feedback against the real server) the Director's
    script — pill keys on its shoulders — so the floating round buttons those
    panels used to bring would be a second, detached way to do the same thing
-   bobbing above a panel that is meant to be one object. .bi-runner-toggle
-   still exists and still works (the fallback entry point if the deck ever
-   fails to mount — same reasoning as .bi-phone-btn/.bi-console-btn above),
-   it is just not shown twice. .bi-desk-btn joins the list 2026-09-18 for the
+   bobbing above a panel that is meant to be one object. The fallback entry
+   points still exist and still work if the deck ever fails to mount (the
+   GM Book's own spine needs no such rule: it is part of the Book), they
+   are just not shown twice. .bi-desk-btn joins the list 2026-09-18 for the
    identical reason, now the deck's own "Sound" pill (director-bar.mjs) opens
    the Sound Desk directly. */
 body.bi-theme:has(#bi-command-bar.bi-deck) .bi-phone-btn,
 body.bi-theme:has(#bi-command-bar.bi-deck) .bi-console-btn,
-body.bi-theme:has(#bi-command-bar.bi-deck) .bi-runner-toggle,
 body.bi-theme:has(#bi-command-bar.bi-deck) .bi-desk-btn,
 body.bi-theme:has(#bi-command-bar.bi-deck) .bi-demo-runner-btn {
   display: none;
@@ -572,140 +571,3 @@ body.bi-theme .bi-banner-lane .bi-banner { pointer-events: auto; }
   }
 }
 
-/* ==========================================================
-   THE SCENE RUNNER — where the GM's script sits
-   ---------------------------------------------------------
-   A full-height drawer down the LEFT, chosen over doctrine
-   §10.5's right-hand drawer column deliberately (2026-09-09):
-   the right belongs to Foundry's own sidebar, which sits at
-   --z-index-app and which this module has a standing policy
-   of not fighting.
-
-   Mounted as a direct child of #interface, the same idiom as
-   #bi-command-bar and #bi-stage -- not inside #ui-middle,
-   which is width:60% with pointer-events:none.
-
-   Unlike the bar and the stage, this one DOES move Foundry's
-   own furniture: a drawer that occupies a third of the screen
-   is genuinely taking that space rather than floating over it,
-   and #ui-left-column-1 holds both the scene controls and the
-   player roster (see the note above about v14 putting the
-   roster there rather than at the bottom of the window).
-   Leaving them underneath would bury two things the GM uses.
-   ========================================================== */
-
-body.bi-theme #bi-scene-runner {
-  position: absolute;
-  left: 0;
-  top: 0;
-  /* Stops where the deck starts WHILE CLOSED, so the drawer's own idle box
-     never sits underneath the deck's real footprint in that corner. */
-  bottom: calc(var(--bi-bar-height) + 12px);
-  width: var(--bi-runner-width);
-  /* Same band as the deck: above the canvas, below Foundry's own windows,
-     so a journal or a character sheet still opens on top of the script. */
-  z-index: calc(var(--z-index-app) - 1);
-  /* The host itself is never translated or hidden -- .bi-runner-toggle is
-     `position: fixed` and .bi-runner-shell (panel.hbs) does its own slide,
-     so the CLOSED drawer's box stays put rather than needing to move.
-     Nothing else reserves space for it while closed: every rule below is
-     scoped to :has(.bi-runner-shell--open).
-
-     That box is NOT doing nothing, though. It is a full-height strip down
-     the left of the screen (826 x 744 at 1920 x 1080), empty while closed,
-     and an empty box still wins the hit test: it swallowed every click,
-     drag and wheel turn meant for the canvas under it, so Foundry's own
-     board (and the Stagecraft stage, at the same layer) could not be
-     clicked, panned or zoomed there (found live 2026-10-01 with real
-     pointer events: elementFromPoint returned this host, not the board).
-     So the host is click-through, the same idiom as #bi-stage,
-     #bi-command-bar and #bi-session-rail, and the parts that take input opt
-     back in: .bi-runner-shell while open (bi-components.css) and
-     .bi-runner-toggle below. pointer-events is inherited, so this also
-     covers .bi-runner-frame, the display:contents wrapper between them. */
-  pointer-events: none;
-}
-
-/* FULL SCREEN HEIGHT while OPEN (found live 2026-09-20, at 1280x720: the
-   drawer stopped at y=531 while the deck had already been pushed to start
-   at x=412, clear of the drawer entirely -- a ~190px dead strip at the foot
-   of the script nothing ever painted into). The bottom reservation above
-   only makes sense while closed: foundry/deck.mjs#fitDeck reads whether the
-   drawer is open and, if so, measures the drawer's own right edge as
-   `leftReserve`, which core/deck-layout.mjs#deckFit's own arithmetic
-   guarantees keeps the deck's left edge at least `margin` (16px) clear of
-   it -- so once the drawer is open, the deck can never occupy this column
-   at any height, and reserving room for it here is stale defence against a
-   collision that state already rules out. */
-body.bi-theme:has(#bi-scene-runner .bi-runner-shell--open) #bi-scene-runner {
-  bottom: 0;
-}
-
-/* Slide Foundry's left column clear of the drawer, and reserve the deck's
-   own left edge, ONLY while the drawer is actually OPEN — a closed drawer
-   must give the screen back, not just visually (2026-09-17, following
-   Ingram's own "maximum vertical/horizontal page space" direction).
-   `:has()` rather than a body class set from a hook -- no state to desync,
-   and it cannot be missed on a first render (the same reasoning as the
-   sidebar gutter above).
-
-   --ui-scale is deliberately NOT applied to the #ui-left margin: #ui-left is
-   itself scaled, so a margin expressed in its own coordinate space already
-   scales with it, and multiplying would double-count.
-
-   MEASURED LIVE 2026-09-09 at 1600x1000, UI scale 1.0: drawer 496px wide,
-   #ui-left sitting at left:496. The arithmetic is exact at 100%. It has NOT
-   been checked at a non-100% UI scale -- if the column ever lands short or
-   long, that is the first thing to measure. */
-body.bi-theme:has(#bi-scene-runner .bi-runner-shell--open) #ui-left {
-  margin-left: var(--bi-runner-width);
-  transition: margin-left 250ms ease;
-}
-
-/* While the GM drags the drawer's edge (foundry/scene-runner.mjs#beginResize),
-   the left column must follow the pointer rather than easing a quarter of a
-   second behind it, and a drag across text must not select it. */
-body.bi-theme.bi-runner-resizing #ui-left { transition: none; }
-body.bi-theme.bi-runner-resizing { cursor: col-resize; user-select: none; }
-
-/* The theatre-of-the-mind stage lays its portraits out beside an open
-   drawer, not under it (2026-09-24). The stage used to span the whole
-   window with a 110px inset each side, so the moment someone stood on the
-   left of a scene they stood behind a 560px drawer — and the drawer is now
-   twice that. Only the GM ever has a drawer, so every player's stage is
-   untouched. */
-body.bi-theme:has(#bi-scene-runner .bi-runner-shell--open) #bi-stage.bi-stage {
-  padding-left: calc(var(--bi-runner-width) + clamp(16px, 2vw, 48px));
-}
-
-/* The console window floats centred on the deck; beside an open drawer it
-   must also fit the space the drawer leaves, or its left edge slides under
-   the drawer's right one. */
-body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-scene-runner .bi-runner-shell--open) .bi-console-window-standalone .bi-terminal {
-  width: min(1480px, calc(100vw - var(--bi-runner-width) - 96px));
-}
-
-/* foundry/deck.mjs#fitDeck reads the drawer's own real rendered edge (only
-   meaningful while it is open — a closed drawer's box reports 0 width
-   since nothing inside it is visible) to keep the deck itself clear, so
-   this needs no matching CSS reservation of its own; noted here so the two
-   halves of "the deck avoids the open drawer" are findable from either side. */
-
-/* The application root ApplicationV2 creates is not the sheet itself — the
-   sheet is panel.hbs's own root inside it (same arrangement as #bi-stage).
-   The host carries the position; .bi-runner-frame (display:contents) lets
-   .bi-runner-toggle and .bi-runner-shell act as its direct children. */
-body.bi-theme #bi-scene-runner { display: flex; }
-body.bi-theme #bi-scene-runner > .bi-runner-frame > .bi-runner-shell { flex: 1 1 auto; min-height: 0; }
-
-/* .bi-runner-toggle's fixed screen position: clear of Foundry's own vertical
-   scene-controls column (measured live, ~90px including its own padding)
-   and level with the deck's own pill row. */
-body.bi-theme .bi-runner-toggle {
-  left: 104px;
-  bottom: calc(var(--bi-bar-height) + 14px);
-  /* It inherits `none` from the click-through host above, and it must take
-     clicks while the drawer is closed: it is the way back in when the deck
-     has not mounted (see the rule hiding it while the deck is). */
-  pointer-events: auto;
-}

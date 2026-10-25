@@ -338,6 +338,20 @@ export function resultFor(check, skill, degree) {
 /** How many lights the bank has: one per player at a table of six. */
 export const BANK_SIZE = 6;
 
+/**
+ * The GM's bank in the order it is filled. A table that fits keeps its own order, so each person's light stays in its
+ * place. A world can hold more people with characters than the bank has lights (stand-ins, test accounts); then whoever
+ * has rolled comes first, then whoever the check is put to, then the rest, each group in its own order. Without this
+ * the six lights showed the first six users while the two who rolled had no light at all (found by the check console's
+ * live check in the playtest rig, 2026-10-25).
+ * @param {Array<{asked?: boolean, entry?: object|null}>} seats
+ */
+export function bankOrder(seats = [], size = BANK_SIZE) {
+  if (seats.length <= size) return [...seats];
+  const rank = (s) => (s?.entry ? 0 : s?.asked ? 1 : 2);
+  return [0, 1, 2].flatMap((r) => seats.filter((s) => rank(s) === r));
+}
+
 /** The bank's slots, in order: the first six people given, then empty slots to fill the row. */
 export function bankSlots(people = [], size = BANK_SIZE) {
   const filled = people.slice(0, size);

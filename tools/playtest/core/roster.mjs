@@ -7,7 +7,7 @@
  *   agent  an LLM agent driving the seat through the `pt` verbs (judgement, confusion, improvisation: the expensive part)
  *   bot    a script driving the seat through the same real clicks (routine behaviour, no judgement, no cost)
  *   idle   logged in and doing nothing (a quiet player; also what a seat is before its brain starts)
- *   walker the GM seat only: a script that runs a whole episode through the Scene Runner's buttons (bots/gm-walker.mjs), for the
+ *   walker the GM seat only: a script that runs a whole episode through the GM Book's buttons (bots/gm-walker.mjs), for the
  *          episode confidence run's cheap pass over every scene (design/playtest-process.md section 13)
  * Ingram, 2026-10-06: "we don't need an agent for every player and for every scene". So the knobs are per seat and per run, and the
  * recommended table ("main") gives agents only to the seats whose personas need judgement, bots to the rest.
@@ -52,7 +52,7 @@ export function validateRoster(roster, { personas = {} } = {}) {
     if (s.role === "gm") gms++;
     if (!BRAINS.includes(s.brain)) errors.push(`${where}: brain must be one of ${BRAINS.join(", ")}`);
     if (s.brain === "bot" && !BOTS.includes(s.bot)) errors.push(`${where}: a bot seat names its bot (${BOTS.join(", ")})`);
-    if (s.brain === "walker" && s.role !== "gm") errors.push(`${where}: only the GM seat can be a walker (it runs the Scene Runner)`);
+    if (s.brain === "walker" && s.role !== "gm") errors.push(`${where}: only the GM seat can be a walker (it runs the GM Book)`);
     if (s.persona && !personas[s.persona] && s.persona !== "gm") errors.push(`${where}: unknown persona ${s.persona}`);
     const p = s.profile ?? PROFILE_DEFAULTS;
     const [w, h] = p.viewport ?? [];

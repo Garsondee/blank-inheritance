@@ -1,12 +1,12 @@
-// Tier 1 — canon/decisions/D050.md's three systems, pure half:
-// the spectrum banner (core/scene-spectrum.mjs), the event deck
-// (core/event-deck.mjs) and a night's rest (core/rest.mjs).
-// The Scene Runner's wiring is pinned in tier3-rest-and-deck-contract.test.mjs.
+// Tier 1 — canon/decisions/D050.md's systems, pure half: the event deck
+// (core/event-deck.mjs) and a night's rest (core/rest.mjs). The spectrum
+// banner (core/scene-spectrum.mjs) was the Scene Runner's and went with it
+// (bd bi-orp); the GM Book draws a haunt's deck and rest itself.
+// The Foundry wiring is pinned in tier3-rest-and-deck-contract.test.mjs.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { SPECTRUM_IDS, spectrumOf } from "../module/blank-inheritance/scripts/core/scene-spectrum.mjs";
 import {
   deckIdFor,
   deckView,
@@ -18,18 +18,6 @@ import {
   witness
 } from "../module/blank-inheritance/scripts/core/event-deck.mjs";
 import { REST_GRADE_IDS, restHealing, restOf } from "../module/blank-inheritance/scripts/core/rest.mjs";
-
-/* ------------------------------------------------------------------ */
-/*  The banner                                                         */
-/* ------------------------------------------------------------------ */
-
-test("three bands, and a scene that says nothing is a story scene", () => {
-  assert.deepEqual(SPECTRUM_IDS, ["story", "mixed", "downtime"]);
-  assert.equal(spectrumOf({}).id, "story", "every scene written before D050 is a story scene");
-  assert.equal(spectrumOf({ spectrum: "downtime" }).id, "downtime");
-  assert.equal(spectrumOf({ spectrum: "nonsense" }).id, "story");
-  assert.equal(spectrumOf(null).id, "story");
-});
 
 /* ------------------------------------------------------------------ */
 /*  The deck                                                           */

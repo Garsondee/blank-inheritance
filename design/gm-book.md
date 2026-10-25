@@ -215,9 +215,15 @@ the admin panel's Jump and the opening titles all open the Book. Its window, tem
 settings `runnerEpisode`, `runnerBrief` and `runnerRuns` are no longer registered (a reset snapshot that still holds
 them skips them).
 
-Not yet: the playtest rig's GM walker, the check console's live check and the overlay click-through check drove the
-Runner's own buttons and refuse to run until they are ported (bd bi-orp, which also lists the Runner's dead styles and
-pure modules to clear out). The Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's
+The tools that drove the Runner drive the Book now (bd bi-orp, 2026-10-25): the playtest rig's GM walker walks every
+Book page and every haunt's night through the Book's own keys (`pt walk --episode c1e1`, `c1e2` or `haunts`), the
+coverage ledger, the probes and `read-aloud` read `bookState` and the Book's pages, the check console's live check
+(`tools/check-console/live-check.mjs`, in the rig) opens a check from a card's **Ask for the roll** and sees the rolls
+land on the card, and the click-through check (`tools/overlay-check/click-through.mjs`) measures `#bi-book`, shut and
+open. The Runner's styles (about 550 rules) and its last pure modules (beat-autofire, note-lines, runner-party,
+scene-edit-sheet, scene-spectrum) are gone with their tests.
+
+Not yet: the Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's
 automatic checklist (the board's Completeness checks) reads the old briefs; on a Book page the four passes are run in
 the conversation and recorded with the same commands. `canon/scenes/` still holds the old briefs, which the story tools
 read; the Book's pages have moved on from them (the Episode One rewrite, the prose pass), so the pages are the play

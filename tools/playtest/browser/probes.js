@@ -3,7 +3,7 @@
  * has the screen a person has and no console; design/playtest-process.md, section 5). Each is a function expression, called with its
  * arguments by browser/scripts.mjs. They only READ.
  *
- *   peek      the shared state a table is supposed to agree on: the clock, the Runner's place, the open check, The City, who is on stage.
+ *   peek      the shared state a table is supposed to agree on: the clock, the GM Book's place, the open check, The City, who is on stage.
  *             The convergence check compares one seat's peek with every other's; the reload-invariance check compares a seat with itself.
  *   windows   the ids of every open application and the module's HUD parts
  *   leak      searches the page, and the documents Foundry sent to this client, for strings that should be GM-only
@@ -24,19 +24,15 @@ const peek = () => {
   const session = (get("checkConsole") || {}).session || null;
   const city = get("cityState");
   const prompt = get("choicePrompt");
-  const runs = get("runnerRuns") || {};
-  const runSummary = {};
-  for (const [brief, run] of Object.entries(runs)) {
-    runSummary[brief] = {};
-    for (const [key, value] of Object.entries(run || {})) runSummary[brief][key] = value && typeof value === "object" ? Object.keys(value).length : value;
-  }
+  const book = get("bookState") || {};
+  const count = (v) => (v && typeof v === "object" ? Object.keys(v).length : 0);
   return {
     ready: true,
     user: g.user ? g.user.name : null,
     gm: !!(g.user && g.user.isGM),
     scene: window.canvas && canvas.scene ? { id: canvas.scene.id, name: canvas.scene.name } : null,
     moment: get("campaignMoment"),
-    runner: { episode: get("runnerEpisode"), brief: get("runnerBrief"), runs: runSummary },
+    book: { episode: book.episode || null, live: book.live || null, story: book.story || null, closed: Object.values(book.landings || {}).filter((l) => l && l.closed).length, results: count(book.results), picks: count(book.picks), flags: count(book.flags) },
     check: session ? { id: session.id, key: session.key, dc: session.dc, skills: session.skills, asked: session.asked, rolled: Object.keys(session.rolls || {}).length, blind: !!session.blind } : null,
     city: city ? { open: JSON.stringify(city).length } : null,
     prompt: prompt ? { open: JSON.stringify(prompt).length } : null,

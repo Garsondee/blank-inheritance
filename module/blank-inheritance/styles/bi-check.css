@@ -291,9 +291,6 @@
 .bi-chk__dc .fa-eye-slash { font-size: 10px; color: #b88cff; }
 .bi-chk__lights { display: inline-flex; gap: 2px; align-items: center; }
 
-/* A person's conversation check sits on its own line under the topic. */
-.bi-runner__topic-check .bi-chk { margin: 4px 0 0; }
-
 /* --- The console window ------------------------------------------------- */
 
 /* A window taller than the screen scrolls inside its own frame, rather than

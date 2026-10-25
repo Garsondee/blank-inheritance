@@ -26,6 +26,7 @@ import {
   DEGREES,
   STANDARD_DC,
   allIn,
+  bankOrder,
   bankSlots,
   clearRoll,
   consoleRollOptions,
@@ -171,7 +172,7 @@ let provideContext = null;
 let recordResult = null;
 
 /**
- * The Scene Runner plugs in here: `context(session)` resolves to { title, outcomes, bySkill, recordedDegree, tally, canMark }
+ * The GM Book plugs in here (foundry/book.mjs): `context(session)` resolves to { title, outcomes, bySkill, recordedDegree, tally, canMark }
  * for the GM's window, and `record({ kind: "hand" | "outcome", session, userId, actorId, degree })` keeps a result set
  * by hand, or a degree marked as the outcome, in the scene's own run state.
  */
@@ -765,7 +766,7 @@ class CheckConsoleWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const signed = (n) => (n > 0 ? `+${n}` : String(n));
 
     // Everyone at the table, as the bank of lights shows them: the GM sees every degree, even a blind one.
-    const seats = seatsFor(session).map((seat) => {
+    const seats = bankOrder(seatsFor(session)).map((seat) => {
       const result = gmResult(session, seat.userId);
       const entry = seat.entry;
       const state = entry ? ledState(entry, { gm: true, known: result?.degree ?? null }) : "waiting";

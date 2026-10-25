@@ -128,7 +128,8 @@ creation), read-only for players like a given one.
   check beat only on a pass; un-marking it undoes what that did (a tick or strike is unticked, a close reopened; a
   give or reveal stays, because the players have seen it). A chip whose part depends on how it went is authored
   `auto: false` and only fires when pressed (Episode One: the requisition and being in by nineteen hundred at the
-  hatch, wearing the waders). Entrances, name reveals and handouts never fire by a tick. `scripts/core/beat-autofire.mjs`.
+  hatch, wearing the waders). Entrances, name reveals and handouts never fire by a tick. `scripts/core/beat-autofire.mjs`
+  did this for the Scene Runner and went with it (2026-10-25, bd bi-orp): in the GM Book a chip is pressed on its card.
 - **Store**: one JournalEntry, "Objectives" (`sourceId: party-objectives`, no `sourceHash`, so world sync leaves it
   alone), default OWNER so players may add pages; one page per objective, its state in
   `flags.blank-inheritance.objective`, plus a readable copy for Foundry's own journal view. Given pages: OBSERVER.

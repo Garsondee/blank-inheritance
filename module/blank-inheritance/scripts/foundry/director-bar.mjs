@@ -183,7 +183,7 @@ export class DirectorBar extends CommandBar {
    * native door in alongside its own standalone toggle button.
    */
   static #onOpenRunner() {
-    // The deck's script key opens the GM Book (design/gm-book.md); the Scene Runner stays on the Console hub for the haunts.
+    // The deck's script key opens the GM Book (design/gm-book.md), which replaced the Scene Runner (bd bi-jrj).
     toggleBook();
   }
 

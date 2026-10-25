@@ -49,8 +49,10 @@ const closeMarkup = closeHbs.replace(/\{\{!--[\s\S]*?--\}\}/g, "");
 test("REGRESSION (2026-09-22, found live): the verdict row is the last thing in the body, and nothing above it can grow the dialogue past its cap", () => {
   // Three rows, middle one collapsible, hard max-height: the verdict footer
   // physically cannot be displaced.
-  const body = css.match(/^\.bi-scene-close__body \{[^}]*\}/m);
-  assert.ok(body, ".bi-scene-close__body has no rule at all");
+  // The layout rule, not the --sr-* token rule that shares the selector (since the Scene Runner's half of that token
+  // rule's selector list went with it, 2026-10-25, the token rule starts with the same text and comes first).
+  const body = [...css.matchAll(/^\.bi-scene-close__body \{[^}]*\}/gm)].find((m) => /display:/.test(m[0]));
+  assert.ok(body, ".bi-scene-close__body has no layout rule at all");
   assert.match(body[0], /display:\s*grid/, "the body must be a grid, so its rows can be capped independently");
   assert.match(body[0], /grid-template-rows:\s*auto minmax\(0, 1fr\) auto/, "head / columns / verdicts, with only the middle row allowed to shrink");
   assert.match(body[0], /max-height:/, "without a max-height the body grows until the verdict row leaves the screen -- the exact reported bug");

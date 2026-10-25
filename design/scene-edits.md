@@ -2,7 +2,10 @@
 
 *Built 2026-09-27, at Ingram's request. Code: `module/blank-inheritance/scripts/core/scene-edits.mjs`,
 `core/scene-edit-sheet.mjs`, `core/foundry-edits.mjs`, `foundry/scene-edits.mjs`, the edit sheet in
-`foundry/scene-runner.mjs` and `templates/runner/edit*.hbs`, and `tools/scene-edits/` on this side.*
+`foundry/scene-runner.mjs` and `templates/runner/edit*.hbs`, and `tools/scene-edits/` on this side. The Runner, its edit
+sheet and `core/scene-edit-sheet.mjs` were retired for the GM Book on 2026-10-25 (bd bi-jrj, bi-orp): the Book edits a
+page as Markdown (`design/gm-book.md`, Edit page; `npm run book:edits`), and this pipeline still merges the records the
+Runner left.*
 
 ## 0. The request
 
