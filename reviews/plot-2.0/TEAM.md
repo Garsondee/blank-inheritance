@@ -67,10 +67,14 @@ the last scene of a level, the level is counted against the checklist's Across a
   to 10; then the reaction pass; then Episodes Three and Four.
 - **A line, not a queue.** A scene moves on as soon as its stage is done, so several scenes are on the line at once,
   never two at the same stage. While one scene is in its mechanics pass, the next can be in its narrative pass.
-- **Paced by Ingram's usage.** Usually three agents are busy at once, and never more than four. The Boss reads her
-  plan's limits before every hand-over, and slows the line when the five-hour or the weekly window runs high.
-- **The dates.** Session 0, the Induction, is on 8 January 2027, and Session 1 on 5 February 2027. So the Induction is
-  aimed at 1 January, Episode One at 22 January and Episode Two at 29 January, each with a week to spare.
+- **Paced by Ingram's usage, at any hour.** "You may work whenever you like" (22 November), nights included. Usually
+  three agents are busy at once, and never more than four. The Boss reads her plan's limits before every hand-over,
+  and holds heavy work when the five-hour or the weekly window runs high, so that no session is cut off mid-task.
+- **Time to get it right.** The adventure starts no earlier than the end of January 2027 ("we have lots of time and
+  many weeks of usage to get this perfect"), with Session 0, the Induction, before it. The Induction and Episodes One
+  and Two come first, then the line goes on through Book One. The more is ready before play, the less she has to
+  write and set up during it: that pressure burned her out before. So the later Books' arcs are planned too, as far as
+  DEPTH.md's rule for them allows (D95).
 
 ## Talking to Ingram
 
