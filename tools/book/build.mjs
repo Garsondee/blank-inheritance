@@ -4,11 +4,17 @@
  *
  *   npm run book            build, stop on any error, print warnings
  *   npm run book -- check   the same checks, writing nothing
+ *   npm run book -- --rig   build every page, those still on the line included, into the playtest rig only
  *
  * Reads cast.md once and each episode folder (`_episode.md` and its scene pages, in file-name order), checks the whole
  * Book with core/book/validate.mjs against what exists elsewhere in the campaign (encounters, the scene briefs whose
  * Foundry scenes are the backdrops, soundscapes, handouts), and writes one compiled file per episode plus an index. The
  * output is deterministic: the same pages always give the same bytes.
+ *
+ * A page still on the line (reviews/plot-2.0/TEAM.md, stages 5 and 6) says `rig only: yes` in its front matter. data/book
+ * is what the auto-sync deploys to the live server, so the plain build leaves such a page out of it, and `--rig` writes
+ * the whole Book straight into the playtest rig's module instead, never touching data/book. The checks judge the whole
+ * Book; what fails only in the live part, because its other half is still on the line, is a warning there.
  */
 
 import { existsSync, readFileSync } from "node:fs";
@@ -19,10 +25,53 @@ import { parseCast, parseEpisode, parsePage, BookParseError } from "../../module
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
 import { hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
+import { MODULE_DIR as RIG_MODULE_DIR } from "../playtest/paths.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const BOOK_DIR = path.join(REPO, "canon", "book");
 export const OUT_DIR = path.join(REPO, "data", "book");
+/** Where the playtest rig's Foundry reads the Book from: what `--rig` writes, over the copy of data/book that push-rig made. */
+export const RIG_OUT_DIR = path.join(RIG_MODULE_DIR, "data", "campaign", "book");
+
+/**
+ * The front-matter line that keeps a page on the line: in the playtest rig, and not yet on the live server. "yes" is
+ * its only value; when the page goes live (TEAM.md, stage 7) the line is taken out. It is not called "stage:" because a
+ * page's `## Stage` is its Stagecraft cues.
+ */
+export const RIG_ONLY = "rig only: yes";
+
+/** A page's `rig only:` value and its line, from the front matter only, or null when it has none. */
+export function rigOnlyLine(text) {
+  const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+  if (lines[0]?.trim() !== "---") return null;
+  for (let i = 1; i < lines.length && lines[i].trim() !== "---"; i++) {
+    const m = /^rig only:\s*(.*?)\s*$/.exec(lines[i]);
+    if (m) return { value: m[1], line: i + 1 };
+  }
+  return null;
+}
+
+/**
+ * The Book the live server gets: every page except those still on the line. An episode with nothing but such pages is
+ * left out whole. A live page's `next:` (or a landing's) that names one is dropped, so that the live Book goes on to the
+ * next page in order instead of showing an id it cannot open. With no page on the line, the Book itself comes back.
+ */
+export function liveBooks(books) {
+  const onTheLine = new Set(books.flatMap((b) => b.files?.rig ?? []));
+  if (!onTheLine.size) return books;
+  const unlink = (s) => {
+    const landings = s.landings ?? [];
+    if (!onTheLine.has(s.next) && !landings.some((l) => onTheLine.has(l.next))) return s;
+    return { ...s, next: onTheLine.has(s.next) ? null : s.next, landings: landings.map((l) => (onTheLine.has(l.next) ? { ...l, next: null } : l)) };
+  };
+  const out = [];
+  for (const book of books) {
+    const scenes = book.scenes.filter((s) => !onTheLine.has(s.id));
+    if (!scenes.length && book.scenes.length) continue;
+    out.push({ ...book, scenes: scenes.map(unlink) });
+  }
+  return out;
+}
 
 /** A page's text with its front-matter status set to live, and nothing else changed: what a seal does to the page. */
 export function withLiveStatus(text) {
@@ -137,7 +186,8 @@ export async function readBook(dir = BOOK_DIR) {
     const episode = tryParse(() => parseEpisode(readFileSyncSafe(epFile), { file: rel(epFile) }));
     if (!episode) continue;
     const scenes = [];
-    const files = { episode: rel(epFile), scenes: {}, sources: {} };
+    // rig: the ids of the pages still on the line (`rig only: yes`), which only the playtest rig's Book has.
+    const files = { episode: rel(epFile), scenes: {}, sources: {}, rig: [] };
     const names = (await readdir(epDir)).filter((n) => /^\d{2}-.+\.md$/.test(n)).sort();
     for (const name of names) {
       const file = path.join(epDir, name);
@@ -147,6 +197,10 @@ export async function readBook(dir = BOOK_DIR) {
         scenes.push(scene);
         files.scenes[scene.id] = rel(file);
         files.sources[scene.id] = normalizeSource(text);
+        const mark = rigOnlyLine(text);
+        // A misspelt value must stop the build, never let the page through to the live Book.
+        if (mark && mark.value !== "yes") errors.push({ level: "error", file: rel(file), line: mark.line, message: `"rig only: ${mark.value}" is not a value: the line is "${RIG_ONLY}" while the page is on the line, and comes out when it goes live` });
+        else if (mark) files.rig.push(scene.id);
       }
     }
     books.push({ episode, scenes, cast: castList, files });
@@ -196,31 +250,62 @@ function* effectsIn(scene) {
 /** In a draft build, a flag set but not yet read (or read but not yet set) is a warning: the scene that pays it off is still to be written. */
 const DRAFT_SOFT = /is set but never read|is never set by any/;
 
-export async function buildBook({ write = true, draft = false } = {}) {
-  const { books, errors } = await readBook();
-  const findings = [...errors, ...validateBook(books, await knownIds())].map((f) => (draft && DRAFT_SOFT.test(f.message) ? { ...f, level: "warn" } : f));
-  findings.push(...unsealedLivePages(books));
-  for (const r of readBeforeSet(books)) findings.push({ level: "error", file: books.flatMap((b) => Object.entries(b.files.scenes)).find(([id]) => id === r.scene)?.[1] ?? r.scene, line: 0, message: `"${r.flag}" is read here before any scene could have set it` });
+/** Every check on one set of episodes: the validator, the seals, and no flag read before it can be set. */
+function judge(set, known, { draft, dir }) {
+  const found = validateBook(set, known).map((f) => (draft && DRAFT_SOFT.test(f.message) ? { ...f, level: "warn" } : f));
+  found.push(...unsealedLivePages(set, { dir }));
+  for (const r of readBeforeSet(set)) found.push({ level: "error", file: set.flatMap((b) => Object.entries(b.files.scenes)).find(([id]) => id === r.scene)?.[1] ?? r.scene, line: 0, message: `"${r.flag}" is read here before any scene could have set it` });
+  return found;
+}
+
+/**
+ * @param {object} [o]
+ * @param {boolean} [o.write]   write the compiled files (false: check only)
+ * @param {boolean} [o.draft]   a flag not yet paid off is a warning
+ * @param {boolean} [o.rig]     the whole Book, pages on the line included, into the playtest rig (else the live part into data/book)
+ * @param {string}  [o.dir]     the pages (canon/book)
+ * @param {string}  [o.outDir]  where to write (data/book, or the rig's copy of it with `rig`)
+ * @param {object}  [o.known]   what exists outside the Book (knownIds)
+ */
+export async function buildBook({ write = true, draft = false, rig = false, dir = BOOK_DIR, outDir, known } = {}) {
+  const { books, errors } = await readBook(dir);
+  known ??= await knownIds();
+  const findings = [...errors, ...judge(books, known, { draft, dir })];
+  const live = liveBooks(books);
+  if (live !== books) {
+    // The whole Book is judged above. What fails only in the live part fails because its other half is on the line.
+    const seen = new Set(findings.map((f) => `${f.file}|${f.line}|${f.message}`));
+    for (const f of judge(live, known, { draft, dir })) {
+      if (!seen.has(`${f.file}|${f.line}|${f.message}`)) findings.push({ ...f, level: "warn", message: `${f.message} (in the live Book only: the rest is on a page still on the line)` });
+    }
+  }
   const failed = findings.some((f) => f.level === "error");
+  const target = rig ? books : live;
+  const out = outDir ?? (rig ? RIG_OUT_DIR : OUT_DIR);
   if (write && !failed) {
-    await mkdir(OUT_DIR, { recursive: true });
-    for (const book of books) await writeFile(path.join(OUT_DIR, `${book.episode.id}.json`), JSON.stringify(compile(book), null, 2) + "\n");
+    if (rig && !outDir && !existsSync(RIG_MODULE_DIR)) throw new Error(`the playtest rig has no copy of the module at ${path.relative(REPO, RIG_MODULE_DIR)}: run \`node tools/playtest/pt.mjs build\` first`);
+    await mkdir(out, { recursive: true });
+    for (const book of target) await writeFile(path.join(out, `${book.episode.id}.json`), JSON.stringify(compile(book), null, 2) + "\n");
     await writeFile(
-      path.join(OUT_DIR, "index.json"),
-      JSON.stringify({ $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: books.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, kind: b.episode.kind, scenes: b.scenes.length })) }, null, 2) + "\n"
+      path.join(out, "index.json"),
+      JSON.stringify({ $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: target.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, kind: b.episode.kind, scenes: b.scenes.length })) }, null, 2) + "\n"
     );
   }
-  return { books, findings, failed };
+  return { books, live, findings, failed, out };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("check");
-  const { books, findings, failed } = await buildBook({ write: !check, draft: process.argv.includes("--draft") });
+  const rig = process.argv.includes("--rig");
+  const { books, live, findings, failed, out } = await buildBook({ write: !check, draft: process.argv.includes("--draft"), rig });
   for (const f of findings) console.log(`${f.level === "error" ? "ERROR" : "warn "} ${f.file}${f.line ? `:${f.line}` : ""}  ${f.message}`);
-  const scenes = books.reduce((n, b) => n + b.scenes.length, 0);
+  const count = (set) => set.reduce((n, b) => n + b.scenes.length, 0);
+  const target = rig ? books : live;
+  const onTheLine = count(books) - count(live);
   if (failed) {
     console.log(`\nThe Book has ${findings.filter((f) => f.level === "error").length} error(s); nothing written.`);
     process.exit(1);
   }
-  console.log(`${check ? "CHECKED" : "BUILT"}: ${books.length} episode(s), ${scenes} scene(s), ${findings.length} warning(s)${check ? "" : ` -> ${path.relative(REPO, OUT_DIR)}`}.`);
+  const line = onTheLine ? `; ${onTheLine} page(s) on the line (${RIG_ONLY}) ${rig ? "included" : "left out"}` : "";
+  console.log(`${check ? "CHECKED" : "BUILT"}${rig ? " FOR THE RIG" : ""}: ${target.length} episode(s), ${count(target)} scene(s), ${findings.length} warning(s)${line}${check ? "" : ` -> ${path.relative(REPO, out)}`}.`);
 }

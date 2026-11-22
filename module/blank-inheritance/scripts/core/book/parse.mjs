@@ -452,7 +452,8 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     notes: null
   };
   for (const key of Object.keys(front)) {
-    if (!["id", "title", "shape", "minutes", "where", "when", "backdrop", "sound", "cast", "next", "status"].includes(key)) {
+    // "rig only": a page still on the line, which the build keeps out of the live Book (tools/book/build.mjs).
+    if (!["id", "title", "shape", "minutes", "where", "when", "backdrop", "sound", "cast", "next", "status", "rig only"].includes(key)) {
       throw new BookParseError(file, 1, `"${key}" is not a front matter field of a scene`);
     }
   }
@@ -613,7 +614,7 @@ export const EVENT_KINDS = Object.freeze(["roll", "buff", "roleplay", "dilemma",
 export const REST_GRADES = Object.freeze(["quarter", "half", "three-quarters", "full"]);
 
 const HAUNT_SECTIONS = new Set(["open", "the place", "regulars", "levers", "deck", "rumours", "rest", "upgrades", "setbacks", "closing", "notes"]);
-const HAUNT_FRONT = new Set(["id", "kind", "title", "place", "where", "minutes", "backdrop", "sound", "discovery", "one time", "deck", "status"]);
+const HAUNT_FRONT = new Set(["id", "kind", "title", "place", "where", "minutes", "backdrop", "sound", "discovery", "one time", "deck", "status", "rig only"]);
 const PLACE_KEYS = new Set(["every visit", "changes", "first thing", "landmark", "hold in reserve"]);
 const REGULAR_KEYS = new Set(["is", "npc", "start", "faction", "walk on", "arrival", "wants", "opens", "voice", "statblock", ...ATTITUDES]);
 const EVENT_KEYS = new Set(["ask", "roll", "moves", "note", "foe", "press", "retreat", "surrender", "episodes", ...DEGREES]);

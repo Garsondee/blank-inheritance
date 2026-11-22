@@ -374,3 +374,31 @@ Code: `book.mjs` (`bindGrip`, `#onTextSize`, `#onAdmin`), `core/book/layout.mjs`
 The run state's `attitudes`, with a new `attitudeLog` and `attitudeRequests`, is the one place a person's attitude lives: the haunts'
 regulars and the Character Card read and write it too, and Claude changes it from the repo with requests the world sync applies once.
 See design/npc-agent.md, "Attitudes".
+
+## 16. Pages on the line: `rig only: yes` (2026-11-22, bd bi-a67.7)
+
+Since 22 November each 2.0 scene goes down a line (reviews/plot-2.0/TEAM.md): its Book page is built and played in the
+playtest rig (stages 5 and 6), and reaches the live server only at stage 7, when the Boss Agent puts it there and
+confirms it. But `npm run book` writes `data/book/`, and the auto-sync deploys `data/` to the live server within about a
+minute, while the deploy never builds the Book itself. So, until this, building a page put it live.
+
+- **The line.** A page on the line carries `rig only: yes` in its front matter (scene and haunt pages alike). It is not
+  called `stage:`, because a page's `## Stage` is its Stagecraft cues. Any other value stops the build and names the
+  line, so a typo can never let a page through; a misspelt key is already refused by the parser.
+- **The live build** (`npm run book`, into `data/book/`) leaves those pages out. An episode with nothing but such pages
+  is left out whole, and a live landing's `next:` that names one is dropped, so that the live Book goes on to the next
+  page in order. The page's own text is kept word for word.
+- **The rig build** (`npm run book -- --rig`) compiles every page straight into the rig's module copy
+  (`tools/playtest/foundry-data/Data/modules/blank-inheritance/data/campaign/book/`) and never touches `data/book/`.
+  `node tools/book/push-rig.mjs` copies `data/book/` as before and then runs the rig build over it.
+- **The checks** judge the whole Book, the pages on the line included, so errors there stop both builds. What fails only
+  in the live part (a flag set on a live page and paid off on a page still on the line, say) fails because its other
+  half is on the line, and is a warning there, marked "in the live Book only".
+- **Going live.** At stage 7 the Boss sends the Book Agent "go live <section id>"; the line comes out, `npm run book`
+  runs, and the auto-sync ships the page.
+- **Not yet.** `pt build` is the real deploy aimed at the rig, so it writes the live `data/book/` over the rig's Book.
+  After a `pt build`, run `node tools/book/push-rig.mjs` to put the pages on the line back (bd bi-a67.8).
+
+Code: `tools/book/build.mjs` (`rigOnlyLine`, `liveBooks`, `buildBook({ rig })`), `tools/book/push-rig.mjs`, the field in
+`core/book/parse.mjs`. Tests: `test/book/rig-only.test.mjs`; `test/book/corpus.test.mjs` holds `data/book/` to the live
+part.

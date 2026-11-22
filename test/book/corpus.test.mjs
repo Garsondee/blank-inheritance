@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readBook, knownIds, compile } from "../../tools/book/build.mjs";
+import { readBook, knownIds, compile, liveBooks } from "../../tools/book/build.mjs";
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -27,8 +27,8 @@ test("no flag is read before a scene that could set it", () => {
   assert.deepEqual(readBeforeSet(books), []);
 });
 
-test("data/book holds exactly what the pages compile to (run npm run book after editing a page)", () => {
-  for (const book of books) {
+test("data/book holds exactly what the pages compile to, the pages still on the line (rig only: yes) left out (run npm run book after editing a page)", () => {
+  for (const book of liveBooks(books)) {
     const built = JSON.parse(readFileSync(path.join(REPO, "data", "book", `${book.episode.id}.json`), "utf8"));
     assert.deepEqual(built, JSON.parse(JSON.stringify(compile(book))), `data/book/${book.episode.id}.json is stale`);
   }
