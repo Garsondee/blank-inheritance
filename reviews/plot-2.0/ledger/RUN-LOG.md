@@ -5,7 +5,31 @@
 
 ---
 
-## Latest: 22 November · the Boss Agent: the team, the line, her gates dropped (C67, D152 to D155)
+## Latest: 22 November · the machines, step 2 part 2: the vehicles' and the Frames' weapons (C66)
+
+**Asked.** She pressed "Go on to part 2".
+
+**Done.**
+
+- `tools/frame-scale.mjs` learns the vehicle and Frame scales (a vehicle's weapon loses half the toughness, a
+  Frame's none), squads of Frames, vehicles and recruits, and GM Core's creatures to level 10. Ten tests now.
+- `FRAME-SCALE.md`, step 2 part 2, on the mirror (◇: at Frame scale a fight runs on SF2E's own numbers, with
+  toughness the only new rule). In a severe fight for six against one foe four levels up:
+  - on foot, the six cannot win;
+  - in vehicles alone, they grind it down slowly;
+  - in Frames, it is an ordinary hard fight;
+  - split three and three, it drags, unless the vehicles' help (◇ leaving the foe off-guard) and moderate Hit
+    Points bring it to three to five rounds.
+- So a vehicle's heart is its abilities for the others, as her brief says.
+
+**Opened from outside this folder.** GM Core's creature bands for levels 9 and 10. Read only.
+
+**Not done.** Part 3, the foes' blows against the machines and anybody on foot. Nothing in `DEPTH.md` changed.
+All 80 tests pass, and the check passes.
+
+---
+
+## 22 November · the Boss Agent: the team, the line, her gates dropped (C67, D152 to D155)
 
 **Asked.** She made a new session the Boss Agent, boss of the agent sessions: understand why 2.0, remove whatever would
 stop the Boss doing its job, sweep the stale, look after both modules, introduce itself, decide on new agents and how

@@ -93,6 +93,16 @@ the last scene of a level, the level is counted against the checklist's Across a
 - **One writer for each file.** The ledger's C and D numbers are claimed by message before they are written.
 - **Rules questions** go to the Paizo Rules and Mechanics Agent, and its answer names its source.
 
+## The playtest rig
+
+The rig is one Foundry world on port 30100, with one Gamemaster seat, so it has one holder at a time.
+
+- **The Boss hands it out.** The holder tells the Boss when it takes the rig and when it lets it go.
+- **QA comes first.** From the moment QA is handed a scene until it reports, the rig is QA's: it may stop Foundry,
+  restore the clean "provisioned" world, build and play. Builders iterate in the local Foundry (port 30000) where they
+  can, and use the rig only between QA's runs.
+- **Never stop a Foundry another agent is using** without asking that agent first.
+
 ## Done (D153)
 
 A scene is done when stage 7 is over: it is on the live server, the Boss has seen it there, and it is stamped and

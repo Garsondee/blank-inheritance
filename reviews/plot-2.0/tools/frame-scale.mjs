@@ -156,6 +156,19 @@ export const mix = (frames, vehicles, onFoot = 0) => [
   ...(onFoot ? [{ scale: 'personnel', kind: 'gun', count: onFoot }] : []),
 ];
 
+/**
+ * Three Frames and three vehicles against one foe four levels above (a severe fight for six): the rounds it lasts when
+ * the vehicles only shoot, when a vehicle's ability leaves the foe off-guard (−2 AC, ◇), when the foe has GM Core's
+ * moderate Hit Points rather than high, and with both.
+ */
+export function splitFight(level) {
+  const red = toughness(proposedToughness(level));
+  const high = foe(level + 4);
+  const moderate = foe(level + 4, { hp: 'moderate' });
+  const r = (t) => squad(level, t, red, mix(3, 3)).rounds;
+  return [r(high), r({ ...high, ac: high.ac - 2 }), r(moderate), r({ ...moderate, ac: moderate.ac - 2 })];
+}
+
 // ---------------------------------------------------------------- the tables
 
 const f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : 'never');
@@ -187,6 +200,10 @@ export function tables() {
     const row = [mix(0, 0, 6), mix(0, 6), mix(3, 3), mix(4, 2), mix(6, 0)].map((m) => f1(squad(L, t, toughness(T), m).rounds));
     lines.push(`${L} | level ${L + 4}, AC ${t.ac}, HP ${t.hp} | ${T} | ${row.join(' | ')}`);
   }
+  lines.push('');
+  lines.push('D. Three Frames and three vehicles against the same foe: what the vehicles\' help and the foe\'s Hit Points change');
+  lines.push('level | they only shoot | ◇ a vehicle leaves it off-guard (−2 AC) | the foe has moderate HP | both');
+  for (let L = 1; L <= 6; L += 1) lines.push(`${L} | ${splitFight(L).map(f1).join(' | ')}`);
   return lines.join('\n');
 }
 

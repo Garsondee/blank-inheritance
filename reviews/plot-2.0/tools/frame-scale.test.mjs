@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
 import {
-  CREATURE_AC, CREATURE_HP, GRADE, dice, degrees, none, resistPhysical, toughness, strike, recruit, foe, sixOnFoot, tables,
+  CREATURE_AC, CREATURE_HP, GRADE, dice, degrees, none, resistPhysical, toughness, proposedToughness, strike, recruit, foe,
+  sixOnFoot, squad, mix, splitFight, tables,
 } from './frame-scale.mjs';
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
@@ -56,7 +57,7 @@ test("weapon grades by level, as Player Core's table gives them", () => {
 test("the creature numbers are GM Core's, wherever the extracted bands are present", { skip: !fs.existsSync(BANDS) }, () => {
   const b = JSON.parse(fs.readFileSync(BANDS, 'utf8'));
   const mid = (x) => (typeof x === 'number' ? x : (x.min + x.max) / 2);
-  for (let L = 0; L <= 9; L += 1) {
+  for (let L = 0; L <= 10; L += 1) {
     assert.equal(CREATURE_AC[L].moderate, b.armorClass.byLevel[L].moderate, `AC moderate at ${L}`);
     assert.equal(CREATURE_AC[L].high, b.armorClass.byLevel[L].high, `AC high at ${L}`);
     assert.equal(CREATURE_HP[L].moderate, mid(b.hitPoints.byLevel[L].moderate), `HP moderate at ${L}`);
@@ -72,4 +73,30 @@ test('toughness slows six recruits on foot more than physical resistance of the 
     assert.ok(tough > phys, `level ${L}: toughness ${tough} against physical ${phys}`);
   }
   assert.match(tables(), /^A\. /);
+});
+
+test("a vehicle's weapon loses half the toughness, and the proposal is 5 a damage die", () => {
+  const always10 = { bonus: 100, n: 1, die: 1, k: 9 };
+  near(strike({ ...always10, scale: 'vehicle' }, { ac: 0, reduce: toughness(5) }), (20 - 2) * 0.95 + (10 - 2) * 0.05, 1e-9);
+  assert.equal(proposedToughness(1), 5);
+  assert.equal(proposedToughness(3), 5);
+  assert.equal(proposedToughness(4), 10);
+});
+
+test('a severe fight for six: Frames beat vehicles, and vehicles beat the six on foot, at every level', () => {
+  for (let L = 1; L <= 6; L += 1) {
+    const t = foe(L + 4);
+    const red = toughness(proposedToughness(L));
+    const rounds = [mix(6, 0), mix(3, 3), mix(0, 6), mix(0, 0, 6)].map((m) => squad(L, t, red, m).rounds);
+    for (let i = 1; i < rounds.length; i += 1) assert.ok(rounds[i] > rounds[i - 1], `level ${L}: ${rounds.join(', ')}`);
+  }
+  near(squad(1, foe(5), none(), mix(6, 0)).perRound, 2 * squad(1, foe(5), none(), mix(3, 0)).perRound, 1e-9);
+});
+
+test("the vehicles' help and moderate Hit Points each shorten the split party's fight, and together most of all", () => {
+  for (let L = 1; L <= 6; L += 1) {
+    const [shoot, help, moderate, both] = splitFight(L);
+    assert.ok(help < shoot && moderate < shoot && both < help && both < moderate, `level ${L}`);
+    assert.ok(both >= 3 && both <= 5, `level ${L}: with both, ${both.toFixed(1)} rounds, an ordinary fight's length`);
+  }
 });

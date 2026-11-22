@@ -145,9 +145,56 @@ What it shows, in plain words:
 5. **A critical hit still gets through,** because it is doubled before the toughness comes off. A lucky shot always
    matters, which keeps a recruit on foot in the fight.
 
-**Next, part 2:** the vehicles' weapons (◇ a first thought: a vehicle's weapon loses half the toughness, so that a
-vehicle helps but does not carry the fight), the Frames' weapons (no toughness, sized so that a Frame-scale fight
-lasts as long as an ordinary one), and the other direction: what the foes' blows do to the six's machines.
+## Step 2 · part 2: the vehicles' and the Frames' weapons (22 November)
+
+**The mirror** (◇). At Frame scale a fight runs on SF2E's own numbers. A Frame's Strike is its pilot's own weapon and
+bonus at the bigger scale, and a Frame-scale foe is a GM Core creature of its level. So GM Core's encounter budget
+still holds, with the six's machines as the party, and toughness is the one new rule: the line between the two
+scales. A Frame's weapon is the "bigger weapon" of your brief because it ignores toughness. A vehicle's mounted
+weapon loses half of it (◇), and a recruit's own weapon all of it. The toughness here is my proposal from part 1,
+tied to the six's own weapons: 5 for each damage die their grade gives them (5 at levels 1 to 3, 10 at 4 to 6).
+
+**C. A severe fight for six:** one foe four levels above them (160 XP of foes, severe for six), with GM Core's
+moderate AC and high Hit Points. How many rounds it lasts:
+
+| Level | The foe | Six on foot | Six vehicles | Three Frames, three vehicles | Four Frames, two vehicles | Six Frames |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | level 5, AC 21, 94 HP | 13.4 | 7.3 | 5.2 | 4.8 | 4.1 |
+| 2 | level 6, AC 23, 119 HP | 17.0 | 9.2 | 6.6 | 6.0 | 5.2 |
+| 3 | level 7, AC 24, 144 HP | 20.6 | 11.1 | 8.0 | 7.3 | 6.2 |
+| 4 | level 8, AC 26, 169 HP | 15.9 | 8.7 | 6.5 | 6.0 | 5.2 |
+| 5 | level 9, AC 27, 194 HP | 14.6 | 7.3 | 5.3 | 4.8 | 4.1 |
+| 6 | level 10, AC 29, 219 HP | 18.3 | 9.5 | 7.0 | 6.4 | 5.5 |
+
+**D. Three Frames and three vehicles** against the same foe: what the vehicles' help, and the foe's Hit Points,
+change.
+
+| Level | The vehicles only shoot | ◇ A vehicle leaves the foe off-guard (−2 AC) | The foe has moderate Hit Points | Both |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 5.2 | 3.9 | 4.2 | 3.1 |
+| 2 | 6.6 | 4.9 | 5.3 | 3.9 |
+| 3 | 8.0 | 5.9 | 6.4 | 4.7 |
+| 4 | 6.5 | 4.6 | 5.2 | 3.7 |
+| 5 | 5.3 | 4.1 | 4.2 | 3.3 |
+| 6 | 7.0 | 5.2 | 5.6 | 4.2 |
+
+What it shows, in plain words:
+
+1. **The scales separate cleanly.** On foot the six cannot beat a big foe (thirteen rounds and more). In vehicles
+   alone they grind it down slowly (seven to eleven). In Frames it is an ordinary hard fight (four to six). Those are
+   your two groups, in numbers.
+2. **With the table split, three Frames and three vehicles, the fight drags** (five to eight rounds) if the vehicles
+   only shoot.
+3. **A vehicle's help matters more than its gun.** One ability that leaves the foe off-guard for everybody, such as
+   spotting its weak point (◇), cuts that fight by about a quarter. That is your "special ways they can modify and
+   help the player characters", and it should be the heart of every vehicle.
+4. **Frame-scale foes should take GM Core's moderate Hit Points, not high.** With that and the vehicles' help, the
+   split party's severe fight lasts three to five rounds, like an ordinary SF2E fight.
+5. ◇ **So, for step 4:** a vehicle's turn is mostly its abilities (scout, spot, carry, screen), with a weapon that
+   still counts; a Frame's turn is the fight.
+
+**Next, part 3:** the other direction. What the big foes' blows do to the six's Frames, to their vehicles, and to
+anybody on foot, with no death unless a player chooses it (D148).
 
 ---
 
@@ -171,10 +218,11 @@ lasts as long as an ordinary one), and the other direction: what the foes' blows
 ## The steps
 
 1. **What we start from.** Done, above.
-2. **The damage model, in raw numbers** (part 1 done: the six on foot; part 2 next). A script works out SF2E's own
-   damage by level (the six's weapons and spells, from levels 1 to 6) against resistance and hardness, for a
-   vehicle's weapons and a Frame's, so that a foe being very hard to hurt without a Frame's weapon becomes a number.
-   With its tests, and the numbers shown to you.
+2. **The damage model, in raw numbers** (parts 1 and 2 done: the six on foot, and the vehicles' and Frames'
+   weapons; part 3, the foes against the machines, next). A script works out SF2E's own damage by level (the six's
+   weapons and spells, from levels 1 to 6) against resistance and hardness, for a vehicle's weapons and a Frame's, so
+   that a foe being very hard to hurt without a Frame's weapon becomes a number. With its tests, and the numbers shown
+   to you.
 3. **The scale and the map.** The square, the round, and how a fight uses the painted city map, worked out with the
    Combat / Encounter Map Agent.
 4. **The two groups' turns.** The actions, the role actions for each tool, and the vehicles' special abilities.
