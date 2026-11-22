@@ -10,8 +10,8 @@
 
 - `DEPTH.md`: 114,205 words, 211 sections.
 - The ledger: 143 dated events, 42 secrets, 185 cards, 175 sections of story, 42 voices.
-- Your decisions: 151 locked. Open questions: 2.
-- Your notes: 118 logged, 5 open.
+- Your decisions: 155 locked. Open questions: 2.
+- Your notes: 119 logged, 5 open.
 
 ## Your reading
 

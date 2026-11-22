@@ -23,14 +23,14 @@
 export const CREATURE_AC = {
   0: { moderate: 15, high: 16 }, 1: { moderate: 15, high: 16 }, 2: { moderate: 17, high: 18 }, 3: { moderate: 18, high: 19 },
   4: { moderate: 20, high: 21 }, 5: { moderate: 21, high: 22 }, 6: { moderate: 23, high: 24 }, 7: { moderate: 24, high: 25 },
-  8: { moderate: 26, high: 27 }, 9: { moderate: 27, high: 28 },
+  8: { moderate: 26, high: 27 }, 9: { moderate: 27, high: 28 }, 10: { moderate: 29, high: 30 },
 };
 
 /** GM Core's creature Hit Points by level (the middle of the moderate and high bands), levels 0 to 9. */
 export const CREATURE_HP = {
   0: { moderate: 15, high: 18.5 }, 1: { moderate: 20, high: 25 }, 2: { moderate: 30, high: 38 }, 3: { moderate: 45, high: 56 },
   4: { moderate: 60, high: 75 }, 5: { moderate: 75, high: 94 }, 6: { moderate: 95, high: 119 }, 7: { moderate: 115, high: 144 },
-  8: { moderate: 135, high: 169 }, 9: { moderate: 155, high: 194 },
+  8: { moderate: 135, high: 169 }, 9: { moderate: 155, high: 194 }, 10: { moderate: 175, high: 219 },
 };
 
 /** Weapon grade by the party's level, 1 to 6 (Player Core pg. 253): damage dice and the tracking bonus to hit. */
@@ -76,8 +76,15 @@ export function degrees(bonus, dc) {
 export const none = () => (dmg) => dmg;
 /** Resistance to physical damage: only piercing, slashing and bludgeoning lose `r`. */
 export const resistPhysical = (r) => (dmg, { physical }) => (physical ? Math.max(0, dmg - r) : dmg);
-/** Toughness (ours): every hit from a personnel-scale source loses `t`, whatever its type; a Frame's loses nothing. */
-export const toughness = (t) => (dmg, { scale }) => (scale === 'frame' ? dmg : Math.max(0, dmg - t));
+/**
+ * Toughness (ours): every hit from a personnel-scale source loses `t`, whatever its type; a vehicle's mounted weapon
+ * loses half of it (◇), rounded down; a Frame's weapon loses nothing.
+ */
+export const toughness = (t) => (dmg, { scale }) => (scale === 'frame' ? dmg
+  : Math.max(0, dmg - (scale === 'vehicle' ? Math.floor(t / 2) : t)));
+
+/** ◇ A Frame-scale foe's toughness, tied to the six's own weapons: 5 for each damage die their grade gives them. */
+export const proposedToughness = (partyLevel) => 5 * GRADE(partyLevel).dice;
 
 /**
  * The expected damage of one Strike against a foe: each degree's damage, doubled on a critical hit, then reduced
@@ -125,6 +132,30 @@ export function sixOnFoot(level, target, reduce, { physicalShare = PHYSICAL_SHAR
   return { perRound, rounds: perRound > 0 ? target.hp / perRound : Infinity };
 }
 
+/**
+ * A squad against one foe: `members` is [{ scale, kind, count }], each member making two Strikes a turn (the second at
+ * −5) with the pilot's own weapon and bonus at that scale (◇ the mirror: at Frame scale a fight runs on SF2E's own
+ * numbers). Returns the expected damage a round and the rounds the foe lasts.
+ */
+export function squad(level, target, reduce, members, { physicalShare = PHYSICAL_SHARE } = {}) {
+  let perRound = 0;
+  for (const m of members) {
+    for (const physical of [true, false]) {
+      const share = physical ? physicalShare : 1 - physicalShare;
+      const s = { ...recruit(level, m.kind, physical), scale: m.scale };
+      perRound += m.count * share * (strike(s, { ac: target.ac, reduce }) + strike({ ...s, bonus: s.bonus - 5 }, { ac: target.ac, reduce }));
+    }
+  }
+  return { perRound, rounds: perRound > 0 ? target.hp / perRound : Infinity };
+}
+
+/** A squad of `frames` Frames (half with guns, half with melee weapons), `vehicles` vehicles and `onFoot` recruits. */
+export const mix = (frames, vehicles, onFoot = 0) => [
+  ...(frames ? [{ scale: 'frame', kind: 'gun', count: frames / 2 }, { scale: 'frame', kind: 'melee', count: frames / 2 }] : []),
+  ...(vehicles ? [{ scale: 'vehicle', kind: 'gun', count: vehicles }] : []),
+  ...(onFoot ? [{ scale: 'personnel', kind: 'gun', count: onFoot }] : []),
+];
+
 // ---------------------------------------------------------------- the tables
 
 const f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : 'never');
@@ -146,6 +177,15 @@ export function tables() {
     const t = foe(L + 2);
     const row = [none(), resistPhysical(5), resistPhysical(10), toughness(5), toughness(10), toughness(15)].map((r) => f1(sixOnFoot(L, t, r).rounds));
     lines.push(`${L} | ${t.hp} | ${row.join(' | ')}`);
+  }
+  lines.push('');
+  lines.push('C. A severe fight for six: one foe four levels above (moderate AC, high HP), ◇ toughness 5 a damage die: rounds');
+  lines.push('level | the foe | toughness | six on foot | six vehicles | 3 Frames, 3 vehicles | 4 Frames, 2 vehicles | six Frames');
+  for (let L = 1; L <= 6; L += 1) {
+    const t = foe(L + 4);
+    const T = proposedToughness(L);
+    const row = [mix(0, 0, 6), mix(0, 6), mix(3, 3), mix(4, 2), mix(6, 0)].map((m) => f1(squad(L, t, toughness(T), m).rounds));
+    lines.push(`${L} | level ${L + 4}, AC ${t.ac}, HP ${t.hp} | ${T} | ${row.join(' | ')}`);
   }
   return lines.join('\n');
 }

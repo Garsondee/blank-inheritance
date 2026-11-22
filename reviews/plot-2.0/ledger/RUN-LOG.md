@@ -5,7 +5,53 @@
 
 ---
 
-## Latest: 22 November · her four decisions (D148 to D151); the machines become a study of their own (C66)
+## Latest: 22 November · the Boss Agent: the team, the line, her gates dropped (C67, D152 to D155)
+
+**Asked.** She made a new session the Boss Agent, boss of the agent sessions: understand why 2.0, remove whatever would
+stop the Boss doing its job, sweep the stale, look after both modules, introduce itself, decide on new agents and how
+the team works, and bring its questions. It asked four, and she answered them (C67).
+
+**Done.** D152 to D155: the team under a Boss; a scene is done when the Boss calls it done, and her three gates are
+dropped; the old plot leaves the live server now; local commits, and a GM login for the Boss. D74 and D144 superseded
+in part, locked under C67. `TEAM.md` written: who owns what, the line for one scene, done, the live server, the old
+plot's retirement. PROTOCOL (summary 13, sections 1, 8, 14 and 15) and README brought into line. The agents' memories
+freed of the old limits (her stamp, never deploy, standby, the live map only on her word); twelve canon-era memories
+moved under "Old plot only". A checkpoint commit of the whole tree (a9f45b6), the first ever for this folder. Board:
+epic bi-a67, with six cards.
+
+**Opened from old material.** Nothing for the story. Read for the sweep: the project instructions file, the session
+hooks, and the module's world sync, to learn that it deletes whatever the build no longer has.
+
+**Not done.** The old plot's retirement (bi-a67.1); what every agent reads (bi-a67.2); the board re-based (bi-a67.3);
+her GM login for the Boss (bi-a67.4); the Book and QA agents (bi-a67.5); the QC bot and Launch Control (bi-a67.6). No
+scene has started down the line.
+
+**Check.** PASSED, 0 errors, 116 warnings (stale stamps, as before).
+
+## 22 November · the machines, step 2 part 1: the six on foot against a Frame-scale foe (C66)
+
+**Asked.** She pressed "Start step 2": the damage model in raw numbers.
+
+**Done.**
+
+- `tools/frame-scale.mjs`, the damage model, with seven tests in `tools/frame-scale.test.mjs`. It works out each
+  degree of success exactly, and doubles a critical hit before any reduction, as SF2E does. Its numbers are looked
+  up: the weapon grades, GM Core's creature AC and Hit Points, and the damage types of sf2e's 177 weapons. Two are
+  marked as mine until the classes are read.
+- `FRAME-SCALE.md`, step 2 part 1. Most of SF2E's guns are not physical (72 of 177 weapons), so physical
+  resistance barely slows six recruits on foot. Her toughness (taken off every personnel-scale hit) works, but has
+  to grow with the six. ◇ A first proposal: 5 for foes up to level 5, and 10 from level 6.
+
+**Opened from outside this folder.** The SRD mirror's weapons and equipment-grade articles; GM Core's creature
+bands, as tools/reference-extract holds them; and sf2e's equipment compendium, read with the project's own pack
+reader. All read only.
+
+**Not done.** Part 2: the vehicles' and Frames' weapons, and what the foes do to the machines. Nothing in
+`DEPTH.md` changed. All 77 tests pass, the self-test passes 26 of 26, and the check passes.
+
+---
+
+## 22 November · her four decisions (D148 to D151); the machines become a study of their own (C66)
 
 **Asked.** Her answers to the four questions of `RECOMMENDATIONS.md`, and a new task: the machines as a hybrid
 system of our own, for SF2E and for Foundry, researched, planned and tested in raw numbers, next.

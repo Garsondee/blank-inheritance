@@ -171,9 +171,10 @@ lasts as long as an ordinary one), and the other direction: what the foes' blows
 ## The steps
 
 1. **What we start from.** Done, above.
-2. **The damage model, in raw numbers** (part 1 done: the six on foot; part 2 next). A script works out SF2E's own damage by level (the six's weapons and spells,
-   from levels 1 to 6) against resistance and hardness, for a vehicle's weapons and a Frame's, so that a foe being
-   very hard to hurt without a Frame's weapon becomes a number. With its tests, and the numbers shown to you.
+2. **The damage model, in raw numbers** (part 1 done: the six on foot; part 2 next). A script works out SF2E's own
+   damage by level (the six's weapons and spells, from levels 1 to 6) against resistance and hardness, for a
+   vehicle's weapons and a Frame's, so that a foe being very hard to hurt without a Frame's weapon becomes a number.
+   With its tests, and the numbers shown to you.
 3. **The scale and the map.** The square, the round, and how a fight uses the painted city map, worked out with the
    Combat / Encounter Map Agent.
 4. **The two groups' turns.** The actions, the role actions for each tool, and the vehicles' special abilities.
@@ -185,4 +186,4 @@ lasts as long as an ordinary one), and the other direction: what the foes' blows
 8. **A worked fight:** First Contact, Episode Two's first machine scene, run in raw numbers and on paper, for your
    review.
 
-Each step ends with what it found, in plain word
+Each step ends with what it found, in plain words, and waits for your word before the next.

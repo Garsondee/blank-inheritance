@@ -22,6 +22,7 @@ are the rules that make that true. Where a habit of mine and a rule here disagre
 10. **She reads in the reader, and marks it** (C32). Her marks are her notes: numbered, answered, and never lost. A change to a section she has already read is shown to her (section 13).
 11. **Every place stands somewhere I have checked** (C35): one store, each place checked one at a time against `DEPTH.md` and the painted map (section 14).
 12. **Two layers, two passes** (D133). The plot has two separate domains to critique, improve and verify: the pure narrative, and the mechanics. When the main work is done, each gets a pass of its own (section 5).
+13. **A team under a Boss** (D152, D153, since 22 November). Agent sessions build 2.0 into Foundry one scene at a time, down the line in `TEAM.md`. The Boss Agent puts each scene on the live server, confirms it there, and stamps it.
 
 ---
 
@@ -38,6 +39,7 @@ are the rules that make that true. Where a habit of mine and a rule here disagre
 | `tools/` | `tools/plot.mjs`: check, build, brief, notes, marks, lock, validate, stamp, selftest. `tools/quotes.mjs`: every quotation in a review is real. `tools/edition/`: the scripts a new edition is made with | Claude |
 | `Read the plot.cmd`, `tools/reader/` | The reader (C32): `DEPTH.md` as a book in her browser, with the pictures of `ART.md`, a bookmark and three marker pens. Her reading and her marks are kept in `ledger/reader.json`, with an append-only `ledger/reader-log.jsonl` and the words of each section as she read it in `ledger/reader-snapshots.json`. Section 13 | Ingram reads and marks; Claude answers |
 | `archive/` | Every older document | Nobody, by default |
+| `TEAM.md` | How the agents work together (D152 to D155): who owns what, the line every scene goes down, done, the live server, the old plot's retirement | Every agent reads it; the Boss keeps it |
 
 **Order of authority.** Her decisions and notes (`ledger/decisions.md`, `ledger/notes.md`). Then `DEPTH.md`. Then
 the rest of the ledger, which is an index of `DEPTH.md` and must agree with it. There is no second view of the
@@ -163,11 +165,18 @@ ripples, and developed further than she suggested.
   scene stamped ready to play (D144, section 15) is validated in this way.
 - Everything else is a draft, and mine to improve.
 
-## 8. Standing limits (D74)
+## 8. Standing limits (D74, lifted by D152 on 22 November)
 
-Write only inside `reviews/plot-2.0/`, her rants archive and my own memory. Never edit `canon/`, `data/`,
-`module/` or `design/`. Never commit, push or deploy. One session, no other agents. When the rewrite is finished
-and she says so, the old plot is replaced by one built from this folder.
+Until 22 November the rule was: write only in this folder, never touch `canon/`, `data/`, `module/` or `design/`,
+never commit, push or deploy, one session, no other agents (D74). That time is over. 2.0 is now being built into
+Foundry by a team of agent sessions under the Boss Agent, by `TEAM.md`:
+
+- Each agent writes only the files it owns (`TEAM.md`, Who does what), and asks the owner for anything else.
+- The story is still written only in `DEPTH.md` and this ledger, and the Plot Agent holds the only pen on `DEPTH.md`.
+- Foundry content (the GM Book's pages, scenes, stages, people, places) is built from `DEPTH.md`, in `canon/book/`,
+  `data/` and `module/`, and reaches the live server through the auto-sync. The Boss confirms it there.
+- Only the Boss commits, on this machine, and nobody pushes (D155).
+- The old plot is retired, never deleted (D154). Old material stays a possible pathogen (section 2).
 
 ## 9. Before asking her anything (D89, D91, D93)
 
@@ -322,9 +331,10 @@ mind if this process takes time."
   a better building if it is wrong (the repo's Map Finder); check whatever else matters (its size, its district, its
   neighbours, the way there, what its scenes need of it); and only then call it valid, saying what was checked.
 - **A room is a point** inside its building, so that two places never stand on one building.
-- **Nothing here changes the live map** (section 8). A record names a building by its id, and the live map is built
-  from the store only when 2.0 replaces the old plot. Where the live map has the old plot's place on a building, the
-  record says so; her own sitings there are kept as yardsticks (section 9).
+- **The live map follows the line** (D152, D154). A record names a building by its id. A place reaches the live map
+  when its first scene is built (`TEAM.md`, stage 5), by the Map Agent. Where the live map still has the old plot's
+  place on a building, the record says so; the old place is retired with the old plot, and her own sitings there are
+  kept as yardsticks (section 9).
 - **A place of mine.** Since 22 November (C42) new places for Book One are mine to make, when they are "generically
   useful", "make logical sense" or "add story depth", each with an `about` that gives it character. Each is checked
   like any other and then valid; she sees them in the pictures and the report, and any she does not want goes.
@@ -342,7 +352,8 @@ She asked for `DEPTH.md` to be worked "a single scene at a time giving each scen
 for each scene, once the process is done and she has "a good in-depth description" of the work, to be "stamped for
 approval and ready to play (it can still be edited later, but we both agree it's gone through enough thought that
 it's good enough to play/run)" (C61). Before any of it, the other files of this folder were aligned with the
-checklist (C61).
+checklist (C61). Since 22 November (D153, C67) the stamp is the Boss Agent's, given once the scene is live and
+confirmed, and the steps below are stages 1 to 3 and 7 of the line in `TEAM.md`, which says who does each.
 
 **Once, before the first scene.**
 
@@ -388,11 +399,13 @@ the edition.
    and why; the checklist's verdict, question by question; the numbers for six; what it has in Foundry, and what is
    still asked of whom; what is still hers to decide, each with its brief; and where to look in the reader. It is
    kept in the scene's file too.
-6. **The stamp.** When she has read it and says the scene is ready, `validate <section> --note <her note>`, and the
-   stamp is written into the scene's file. `validate` refuses a scene that is not complete: one with anything still
-   to finish, or still open in Foundry (D145). From then on the scene's words change only with a new note of hers
-   (section 7): it can still be edited, and nothing in it changes silently. The reader shows the stamp as a seal,
-   Ready to play (the Plot Agent, 22 November).
+6. **The stamp** (D153). When the scene is on the live server and the Boss has seen it there (`TEAM.md`, stage 7),
+   the Boss runs `validate <section> --note C67`, and the stamp is written into the scene's file. Her stamp is no
+   longer needed: "I don't want anything to get in the way of you being able to call a scene done" (C67). `validate`
+   refuses a scene that is not complete: one with anything still to finish, or still open in Foundry (D145). From
+   then on the scene's words change only with a note: hers, or a finding from her reading of the scene, which she
+   still does for every scene before it is run at the table; nothing in it changes silently. The reader shows the
+   stamp as a seal, Ready to play (the Plot Agent, 22 November).
 
 **What a scene needs in Foundry** (D145, from C62). A scene is complete only with its place on the map, its
 background image, and a statblock for everybody and everything in it. Each is made by the agent whose job it is, and
@@ -403,8 +416,8 @@ asked for in the pass that finds it missing; each one still wanted is an open ta
   stands.
 - **Its picture:** the Midjourney Agent, once `ART.md` section 4 has been checked: the section id, the place, the
   time of day and what the scene needs of it; whether it is a stage picture (an open floor in the middle and front,
-  lamps that can be seen, no figure where the cards stand), what must not show, and what must be countable. She
-  picks every picture.
+  lamps that can be seen, no figure where the cards stand), what must not show, and what must be countable. The
+  Midjourney Agent and the Boss choose it (D153); she checks every image before the scene is run at the table.
 - **Its statblocks:** the NPC Agent: the section id, who or what each is, its level, its job (a fight, a talk, a
   hazard) and what it has to be able to do. Its gallery entry says *Wanted* until it is made.
 

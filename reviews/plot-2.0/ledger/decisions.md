@@ -528,6 +528,7 @@ topic: method
 from: C1
 in: doc:ledger/PROTOCOL.md
 status: fixed
+superseded-by: D152 (C67: a team of agent sessions under a Boss now builds 2.0 into canon, data, module and design, puts it on the live server, and commits locally)
 
 ## D75 · The six belong to their players
 says: The six player characters are the players' own. The plan builds the world, the people in it, and the pressures and hooks aimed at the six. It never plans their arcs or their choices.
@@ -1170,6 +1171,7 @@ topic: method
 from: C61
 in: pending, doc:ledger/PROTOCOL.md, doc:PAIZO-CONTENT-COMPLETE.md, doc:README.md, doc:HOUSE-STYLE.md
 status: fixed
+superseded-by: D153, for who stamps (C67: the Boss stamps a scene once it is live and confirmed; her reading no longer holds it up; the rest of D144 stands)
 
 ## D145 · A scene is complete only with its picture, and a statblock for every person, creature and hazard in it
 says: Every scene is asked one simple question for Foundry VTT: does it have a background image? If not, that is an open task, asked of the Midjourney Agent. And a scene is not complete while any NPC, creature or hazard in it has no statblock; those are made by the NPC Agent. With its place on the map (the Map Agent, PROTOCOL section 14), these are the scene's Foundry content. None of it is written twice: the picture is read from ART.md and the place from ledger/places.md, and each person, creature and hazard in the gallery says where its statblock is. The check shows what is still wanted as open tasks, scene by scene, and a scene is not stamped ready to play while any is open, since it is not complete. She has also named this session the Paizo Rules and Mechanics Agent: once the big 2.0 work begins, it researches and decides anything to do with the rules and mechanics of SF2E (and of PF2E, for the flashbacks), and doing things as Paizo would normally expect; other agents will call on it.
@@ -1218,4 +1220,34 @@ says: Frame-scale combat is the adventure's own system, built to work in SF2E an
 topic: method
 from: C66
 in: pending, doc:RECOMMENDATIONS.md, doc:FRAME-SCALE.md
+status: fixed
+
+# Decided on 22 November, with the Boss Agent (C67)
+
+## D152 · The Boss Agent runs the team, and 2.0 is built into Foundry and put live
+says: A Boss Agent is the boss of the agent sessions. It may change their operating instructions, decides whether new agents are needed and how they work, and is the one she brings issues and problems to. Plot 2.0 is now implemented: each scene is made or remade and validated one at a time, with a lot of care, built into Foundry, and the Boss is responsible for getting it onto the live server and confirming that it exists there. The Boss looks after both modules, Stagecraft and Blank Inheritance, and sweeps old, stale and outdated material out of the way, so that old things do not infect new. This lifts the limits of D74 for the team's work: canon, data, module and design may be changed, the work goes on in several sessions, and the Boss commits.
+topic: method
+from: C67
+in: doc:ledger/PROTOCOL.md, doc:TEAM.md, doc:README.md
+status: fixed
+
+## D153 · A scene is done when the Boss calls it done
+says: Her own three gates are dropped: her stamp after the in-depth description (D144), nothing moving on until she has read the history and Books One and Two, and her picking every picture. Nothing is to get in the way of the Boss calling a scene done: once a scene is built, on the live server and confirmed there, the Boss stamps it ready to play. She will still read every scene and check every image before it is run at the table, and what she finds reopens it. The Midjourney Agent and the Boss choose the pictures. Until play begins any scene may change; once it has begun, only the scenes the players have not reached.
+topic: method
+from: C67
+in: doc:ledger/PROTOCOL.md, doc:TEAM.md, doc:README.md
+status: fixed
+
+## D154 · The old plot leaves the live server now
+says: Everything of the old plot on the live server (its Episodes One and Two, the haunts, the people synced from it, its scenes, stages and places) is retired at once rather than replaced one by one: taken off the GM Book and out of the way, kept recoverable, never deleted. The GM Book fills with 2.0 scenes as each is done.
+topic: method
+from: C67
+in: doc:TEAM.md
+status: fixed
+
+## D155 · The Boss commits locally, and has a GM login on the live server
+says: The Boss commits a checkpoint on this machine after each finished scene and never pushes; the first was made on 22 November, before the 2.0 build began. She gives the Boss a Foundry user with GM rights on the live server, which she signs in herself in the app's browser pane, so that the Boss can open the world after a scene goes live and confirm it there; never while she is playing.
+topic: method
+from: C67
+in: doc:TEAM.md
 status: fixed

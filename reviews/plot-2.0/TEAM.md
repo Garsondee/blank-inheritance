@@ -1,0 +1,135 @@
+# The team
+
+*Plot 2.0 · how the agents build Book One into Foundry, one scene at a time · the Boss Agent's operating model (D152
+to D155, from C67) · written 22 November 2026*
+
+---
+
+## In one line
+
+Each scene of `DEPTH.md` goes down one line, from the plan to the live server, a stage at a time. It is done only when
+the Boss has seen it on the live server.
+
+## Why
+
+The first scenes made for Foundry were not the quality Ingram wanted. Since then the plot has been rewritten in
+`DEPTH.md`, Paizo's adventures and the GM Core have been studied, the checklist (`PAIZO-CONTENT-COMPLETE.md`) and the
+mechanics card (`SCENE-MECHANICS.md`) have been built, and the tools have grown. The line below puts all of that to work
+on every scene, in the same order every time, with one owner for each part. So no scene is rushed, and no two agents
+do one job two ways.
+
+## Who does what
+
+| Agent | Owns |
+| --- | --- |
+| **Boss** | The line: which scene is next and who works on it; Ingram's questions; the live server; both modules; the sweep of old material; the board; the commits |
+| **Plot** | `DEPTH.md` and the story's ledger, with the only pen on `DEPTH.md`; the narrative pass; every new edition; the reader |
+| **Paizo Rules and Mechanics** | The mechanics pass: each scene's card and the gallery entries it needs; every ruling on the rules, for the whole team; the machines (`FRAME-SCALE.md`) |
+| **Map** | `ledger/places.md`, and every place on the live map (the locations and the Atlas). Only the Map Agent sites anything |
+| **Midjourney** | Every picture, chosen with the Boss (`ART.md`), with its upscale and its repairs |
+| **NPC** | A statblock and a token for every person, creature and hazard; the attitude ledger |
+| **Stagecraft and Scene** | Each scene's Foundry scene and stage: the scene list, the stages, scene geometry, the cast on the stage and its animations; the Stagecraft module |
+| **SF2E Combat / Encounter Map** | Every top-down scene: its map, walls, light, foes, hazards and notes |
+| **Book** (new) | The GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives |
+| **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
+
+Each agent owns its files. An agent who needs something in another's files asks the owner.
+
+## The line, for one scene
+
+0. **Opened** (Boss). The scene's working file is made in the scenes folder, named by its section id, with this
+   checklist at its head, and the scene's card on the board is claimed.
+1. **Narrative pass** (Plot). PROTOCOL section 15, steps 1 and 2: gather, read, judge. Out: numbered findings with
+   their directions; small things decided; any new or moved place asked of the Map Agent; questions for Ingram sent
+   to the Boss.
+2. **Mechanics pass** (Paizo Rules and Mechanics). Section 15, step 3, written into the working file: the mechanics
+   card and the gallery entries it needs, with the numbers for six. Out: statblocks asked of the NPC Agent; a top-down
+   map asked of the Combat Map Agent wherever the card has a fight or keyed rooms.
+3. **Edition** (Plot). Section 15, step 4: the story's changes and the card go into `DEPTH.md` by script, and the check
+   passes.
+4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
+   (Midjourney, then Stagecraft and Scene). Its statblocks and tokens (NPC). Its top-down map (Combat Map).
+5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast; the handouts and objectives;
+   the way in and the way out. All of it in the playtest rig first.
+6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. Its page is read
+   against `DEPTH.md`. Every finding goes to its owner, who fixes it, and QA checks it again.
+7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
+   login so that the scene is seen there: its page, its stage, its people and its handouts. The in-depth description
+   is written in the working file, the scene is stamped (D153), a commit is made, its card on the board is closed, and
+   Ingram gets one line.
+
+After the last scene of an episode, the reaction pass (PROTOCOL section 12) runs before the next episode starts. After
+the last scene of a level, the level is counted against the checklist's Across a level.
+
+## How the scenes flow
+
+- **In play order.** The Induction (E0); then Episode One, the cold open and Scenes 1 to 11; then Episode Two, Scenes 1
+  to 10; then the reaction pass; then Episodes Three and Four.
+- **A line, not a queue.** A scene moves on as soon as its stage is done, so several scenes are on the line at once,
+  never two at the same stage. While one scene is in its mechanics pass, the next can be in its narrative pass.
+- **Paced by Ingram's usage.** Usually three agents are busy at once, and never more than four. The Boss reads her
+  plan's limits before every hand-over, and slows the line when the five-hour or the weekly window runs high.
+- **The dates.** Session 0, the Induction, is on 8 January 2027, and Session 1 on 5 February 2027. So the Induction is
+  aimed at 1 January, Episode One at 22 January and Episode Two at 29 January, each with a week to spare.
+
+## Talking to Ingram
+
+- **One voice.** Questions for her go to the Boss, with the context PROTOCOL section 9 asks for. The Boss asks her a
+  few at a time, each with its brief.
+- **She may talk to any agent.** That agent files her words as usual (the rants archive, and a C record) and tells the
+  Boss what she decided.
+- **Her reading** (D153). She reads every scene and checks every image before it is run at the table. Nothing waits for
+  that. When she finds something, by a mark in the reader or a word to anyone, the scene goes back on the line at the
+  stage that owns the problem.
+- **Where she sees it.** The board has a card for each scene, with its stage on it, and the Boss sends her one line
+  when a scene is done.
+
+## Between agents
+
+- **A hand-over** is a message to the next owner. Its first line says which scene, and what is wanted. The same
+  hand-over is written in the scene's working file (who, what, when), so that nothing lives only in a message.
+- **When your stage is done,** tell the Boss in one line. **When you are blocked,** tell the Boss at once, with what
+  would unblock you.
+- **One writer for each file.** The ledger's C and D numbers are claimed by message before they are written.
+- **Rules questions** go to the Paizo Rules and Mechanics Agent, and its answer names its source.
+
+## Done (D153)
+
+A scene is done when stage 7 is over: it is on the live server, the Boss has seen it there, and it is stamped and
+committed. Until play begins, a done scene may still change. Once play has begun, only the scenes the players have not
+reached are changed.
+
+## The live server and the modules
+
+- Every change reaches the server by itself within about a minute (the auto-sync). The Boss pauses it while a change
+  must not go out half-built (`npm run autosync -- pause`), and resumes it after.
+- The Boss looks at the live world with its own GM login (D155), never while Ingram is playing. The server restarts at
+  03:00 UTC, which may sign the login out.
+- Both modules, Blank Inheritance and Stagecraft, are the Boss's to keep healthy. Their tests pass before any scene
+  reaches stage 7 (`npm test`, and `npm run test:stagecraft`), and a failing test stops the line until it is fixed.
+
+## The old plot (D154)
+
+Everything of the old plot on the live server leaves it now, and nothing is deleted.
+
+- **On the live server.** The world sync deletes any document that the build no longer has, so the old plot cannot
+  simply be dropped from the build. Its documents are first moved into world folders named "Old plot (retired)" and
+  released from the sync. Only then do the old pages, scenes, stages, people, places, objectives and handouts leave
+  the build. It is all done in the playtest rig first.
+- **In the repo.** Old material moves into a quarantine folder, outside everything that is built or read by default,
+  and it stays in git's history. Plot 2.0's rule stands: old material is a possible pathogen (PROTOCOL section 2).
+  After the retirement, the GM Book's own folder (`canon/book/`) holds only 2.0 pages, and the rest of the old canon
+  is quarantined.
+- **First, what every agent reads.** The project's instructions file, the memory index, the session-start messages and
+  the slash commands are rewritten for 2.0 before anything else, because every agent reads them at the start of every
+  session.
+
+## Commits (D155)
+
+The Boss commits on this machine after each finished scene and after each larger step, and never pushes. The other
+agents do not commit.
+
+## New agents
+
+- **Book Agent** and **QA Agent**, above, started by Ingram from the Boss's proposals.
+- Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry.

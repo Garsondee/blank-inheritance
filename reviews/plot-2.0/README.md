@@ -36,10 +36,13 @@ Each note is numbered, applied across the whole story with its ripples, and take
 
 **To settle a section,** say that it is validated. Its words are then locked.
 
-**A scene at a time, to ready to play (D144).** From now on each scene of Book One is taken through on its own: the
-narrative pass, the mechanics pass with its card, and the checklist, then a new edition, and then a full description
-of the work for you. When you say it is ready, it is stamped (validated): it can still be edited, but only with a
-note of yours. PROTOCOL section 15 has the steps, and `scenes/` keeps each scene's record.
+**A scene at a time, from the plan to the table (D144, D152, D153).** Each scene of Book One is taken through on its
+own by a team of agent sessions under the Boss Agent: the narrative pass, the mechanics pass with its card, and the
+checklist; a new edition; what it needs in Foundry; the GM Book page and the stage; a play-through in the playtest rig;
+and then the live server. When the Boss has seen it there, it writes a full description of the work and stamps the
+scene ready to play. You read every scene and check every image before it is run at the table, and anything you find
+puts it back on the line. `TEAM.md` has the line and who does what, PROTOCOL section 15 has the passes, and the scenes
+folder keeps each scene's record.
 
 ## How the world answers
 
@@ -49,8 +52,10 @@ answer also says what your six can see of it, change in it and sway: nothing her
 have noticed. The answers are told in `DEPTH.md` under **The world answers**, and kept in `ledger/voices.md`. Argue
 with any of them as that person would.
 
-## Ten files beside it
+## Eleven files beside it
 
+- `TEAM.md` is how the agents work together (D152 to D155, 22 November): who owns what, the line every scene goes
+  down from the plan to the live server, when a scene is done, and how the old plot leaves the live server.
 - `HOUSE-STYLE.md` is my reading of what you respond to, built from your own notes. I read it before I write
   anything. Correct it whenever it is wrong.
 - `ART.md` is the pictures: the look, how each is made, and the chosen ones, each tied to its section of

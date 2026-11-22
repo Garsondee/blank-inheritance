@@ -73,3 +73,5 @@
 - 2026-11-22 · C65: milestone levelling only, XP never awarded · added D147 · changed none · removed none
 
 - 2026-11-22 · C66: the machines our own hybrid; no death without the player's choice; gear as promotion; unique backgrounds · added D148, D149, D150, D151 · changed none · removed none
+
+- 2026-11-22 · C67: the Boss Agent's brief and her four answers of 22 November: D152 to D155 added; D74 and D144 superseded in part · added D152, D153, D154, D155 · changed none · removed none
