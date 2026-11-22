@@ -7,7 +7,8 @@
 
 import * as THREE from "three";
 import { EMOTES } from "../../core/emotes.mjs";
-import { makeRig } from "../../core/rigspace.mjs";
+import { makeRig, REF } from "../../core/rigspace.mjs";
+import { pageFrame, FRAME_FEATHER } from "../../core/look.mjs";
 import { tierSettings, pixelRatioFor } from "../contract.mjs";
 import { Tracker, ImageCache, softDotTexture, canvasTexture, viewFor, aimCamera, BACKDROP_DEPTH } from "./support.mjs";
 import { World } from "./world.mjs";
@@ -24,8 +25,13 @@ import { paintingGrid } from "../grade.mjs";
 import { lightAt } from "../../core/grade.mjs";
 import { makeTitleBlock } from "../titleblock.mjs";
 import { ringCanvas, reticleCanvas, haloCanvas } from "../canvas-art.mjs";
+import { softenShadows } from "./soft-shadows.mjs";
 
 const COMPILE_WAIT = 4000;           // ms a stage waits for its shaders to be built before it shows itself anyway
+
+// Softer shadows (soft-shadows.mjs): patched into three's shadow shader once, before any material is built. A three.js that no
+// longer reads as expected keeps its own shadows and says so; soft-shadows.test.mjs fails in that case.
+try { softenShadows(THREE.ShaderChunk); } catch (err) { console.warn(err.message); }
 
 export class ThreeBackend {
   constructor({ images = new ImageCache(), onContextLost = null } = {}) {
@@ -90,6 +96,7 @@ export class ThreeBackend {
     this.height = h;
     this.ratio = pixelRatioFor(w, h, ratio, this.settings);
     this.view = viewFor(w, h);
+    this.#framed();
     this.renderer.setPixelRatio(this.ratio);
     this.renderer.setSize(w, h, false);
     if (this.rig) aimCamera(this.camera, this.rig, this.view);
@@ -105,7 +112,14 @@ export class ThreeBackend {
   setView(view) {
     if (this.disposed || !view) return;
     this.view = view;
+    this.#framed();
     if (this.rig) aimCamera(this.camera, this.rig, this.view);
+  }
+
+  /** The page on the window for this view (core/look.mjs pageFrame): only it is drawn, by the last pass or, without one, a scissor. */
+  #framed() {
+    this.frame = pageFrame(this.view, this.rig?.ref ?? REF);
+    this.post?.setFrame(this.frame, this.width, this.height, FRAME_FEATHER);
   }
 
   setQuality(tier) {
@@ -155,6 +169,7 @@ export class ThreeBackend {
     await Promise.all(people.map((p) => this.addCard(p)));
     if (this.settings.post) {
       this.post = new Post(this.renderer, this.scene, this.camera, { width: Math.round(this.width * this.ratio), height: Math.round(this.height * this.ratio), samples: this.settings.msaa });
+      this.#framed();
       this.post.setCalm(this.calm);
     }
     this.#upload(this.tracker);                           // and every picture, now, not at the first frame that shows it
@@ -170,15 +185,16 @@ export class ThreeBackend {
    * shadowing lamps) was first compiled at that moment: a stall of 0.6 s on a fast card and seconds on a slow one. `compile`
    * takes the materials of hidden objects too; it is told which scene the object is going to (its lamps change the shader);
    * and where the browser can compile in parallel, the main thread is not held at all. A shader is built for where it will
-   * be drawn: with post-processing the stage is drawn into the composer's target, not the screen, and the two are different
-   * programs (the colour space the output is written in), so the target is bound while the compile is begun. The wait is
-   * bounded: a driver that never says it is done must not keep a stage from starting; the shaders finish on their own.
+   * be drawn: with post-processing the stage is drawn into the composer's buffer, not the screen, and the two are different
+   * programs (the colour space the output is written in), so that buffer is bound while the compile is begun. It must be the one
+   * the chain draws into (`Post#drawTarget`): binding the composer's other buffer allocated it for nothing (audit 2026-11-21).
+   * The wait is bounded: a driver that never says it is done must not keep a stage from starting; the shaders finish on their own.
    */
   async #compileFor(object) {
     let timer = 0;
     try {
       const previous = this.renderer.getRenderTarget();
-      this.renderer.setRenderTarget(this.post?.target ?? null);
+      this.renderer.setRenderTarget(this.post?.drawTarget ?? null);
       let ready = null;
       try {
         if (this.renderer.compileAsync) ready = this.renderer.compileAsync(object, this.camera, this.scene);   // begins at once, finishes on its own
@@ -302,7 +318,28 @@ export class ThreeBackend {
     }
     this.renderer.info.reset();
     if (this.post) this.post.render(t);
-    else this.renderer.render(this.scene, this.camera);
+    else this.#renderFramed();
+  }
+
+  /**
+   * The lowest tier has no last pass to fade the frame in: the window is cleared to black and the stage drawn inside the page
+   * alone (a hard edge, the cheap way). With the page past every edge of the window, it is simply drawn.
+   */
+  #renderFramed() {
+    const r = this.renderer;
+    const f = this.frame;
+    const inside = !f || (f.left <= 0 && f.top <= 0 && f.right >= this.width && f.bottom >= this.height);
+    if (inside) { r.render(this.scene, this.camera); return; }
+    const x = Math.max(0, Math.floor(f.left));
+    const y = Math.max(0, Math.floor(this.height - f.bottom));
+    const w = Math.max(0, Math.min(this.width, Math.ceil(f.right)) - x);
+    const h = Math.max(0, Math.min(this.height, Math.ceil(this.height - f.top)) - y);
+    r.setScissorTest(false);
+    r.clear();
+    r.setScissor(x, y, w, h);
+    r.setScissorTest(true);
+    r.render(this.scene, this.camera);
+    r.setScissorTest(false);
   }
 
   /* ---------------------------------------------------------------- questions */

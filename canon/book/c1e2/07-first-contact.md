@@ -17,7 +17,7 @@ The point: Three things rise out of the sea where the shells landed and go three
 - if took-civil-defence: The real siren starts. Whoever took civil defence knows the tone at once: alert state three, not a test. They may act a round before anyone else, and say so on the net.
 - if noticed-the-gulls: Whoever noticed the gulls has been watching that patch of water all morning. They saw it stand up first: a round's warning.
 - if came-by-ferry @the-fight: The ferry coming round the point is the one that brought them in. The deckhand at the rail, whistling every passenger away from it, is Soma.
-- if took-history @size-them-up: Whoever sat page forty knows the Kortos accounts: nothing in them moves like this. Whatever these are, it isn't that.
+- if took-history @size-them-up: Whoever sat page forty knows the Kortos accounts, and can tell the table that the rift at Kortos never did anything like this: these are not a new rift opening.
 - if reported-everything: Wren, on the net: "The Plot Room had a chip on that water since yesterday. Your report." She sounds almost proud.
 
 ## Open
@@ -121,14 +121,14 @@ wants: Everyone on his ferry alive.
 opens: "Away from the rail! Everybody, other side!"
 
 ## Secrets
-- The three are the Watcher's children: eyes first, and now defenders of something. Nobody names them, now or later today, and nothing in this scene explains them.
+- The three are the Watcher's children. Every child is first an eye, built to watch; since the Envoy they also defend what the Watcher makes. These three condensed from the Sap in the crates the smugglers tipped off the island's north-east point. Nobody names them, now or later today, and nothing in this scene explains them.
 - The duty lance under Lieutenant Mizuno is twelve minutes out. Unless the fight goes badly (Help in steps), it arrives when the work is done.
 - Mechanically, the three are sf2e's own Ferrofluid Ooze (Alien Core), reskinned: Set up the fight brings them in as Track one, two and three, with the stat line on the encounter. AC 13 and Reflex +2 make every machine's simple ability land; their magnetic field puts -1 on tech items within 30 feet, so the machines' instruments flicker as one closes in, and fire makes one let go. Run them kind: generous on the dice, deadly only to bystanders.
 
 ## If they
 - all withdraw: Track one comes for the range anyway, so they fight it there. The ferry and the waterfront take the other two until Help in steps arrives: mark what was hit.
 - attack the tower: Nobody does this. If they do, Wren says, very calmly, "Don't."
-- flee the field: Their crew chiefs watch them go. The names on the board may not stay up.
+- flee the field: Their crew chiefs watch them go, and Tomoe Hashida may take their names off the hangar board, as for a pilot who did not come back (the GM's call).
 
 ## Landings
 
@@ -139,7 +139,7 @@ told: Three things rose out of the sea off the island's point and went for the r
 
 ### Some got through {#range-hurt}
 looks like: One or more tracks reached people before they were stopped (the hit cards are marked).
-becomes: Each place that was hit carries it into the rest of the episode.
+becomes: Every place that was hit is named again later in the episode: at the apron, at the hearing and on the names board.
 told: Three things rose out of the sea and went for the range, the ferry and the waterfront. Section Nine's machines fought them, but not every one was stopped in time, and people in their way were hurt.
 
 ### They withdrew {#withdrew}

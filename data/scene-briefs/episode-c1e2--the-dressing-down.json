@@ -1,0 +1,234 @@
+{
+  "$schema": "../schema/scene-brief.schema.json",
+  "id": "episode-c1e2--the-dressing-down",
+  "type": "scene-brief",
+  "episodeRef": "episode-c1e2-scheduled-exercise",
+  "sceneRef": "the-dressing-down",
+  "title": "The Dressing Down",
+  "summary": "On the hangar apron, in front of the crews who cheered them, Vetch charges Section Nine and reads them the manual page they were never taught. Brack takes the machines off him.",
+  "goal": "The players have been dressed down in public, have heard Brack take their side, and are being marched to the Deputy Director.",
+  "howToPlay": "Short and cold. Let Vetch be unanswerable. **End on \"Walk.\"**",
+  "runsAbout": "10 minutes",
+  "mode": "social",
+  "intro": {
+    "where": "The apron outside Hangar Two, at midday.",
+    "readAloud": "The machines stand in a row on the apron with the sea still drying on them. The crews who cheered you an hour ago have gone quiet and found things to do with their hands. Vetch is waiting in front of the hangar doors with a manual under his arm.",
+    "landmark": "Vetch, at the hangar doors, with the manual.",
+    "carriesIn": [],
+    "position": {
+      "locationRef": "main-mech-hangar",
+      "state": "together",
+      "note": "Lined up on the apron."
+    }
+  },
+  "cast": [
+    {
+      "id": "section-officer",
+      "npcRef": "section-officer",
+      "label": "Section Officer Vetch",
+      "role": "Section Nine's officer, with the charges.",
+      "arrival": "announced",
+      "brief": {
+        "wants": "It on record, in front of witnesses, that none of this was his order and all of it was their fault.",
+        "attitude": "unfriendly",
+        "opensWith": "\"Section Nine disobeyed a direct order.\"",
+        "willDiscuss": [
+          {
+            "topic": "The charges",
+            "note": "Disobeying a direct order, and engaging without clearance."
+          },
+          {
+            "topic": "The people they saved",
+            "note": "\"Not the question. The question is the order.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "What he'd have done",
+            "why": "\"I'd have followed procedure. As discussed.\""
+          }
+        ],
+        "coercible": [
+          {
+            "topic": "A point of procedure",
+            "how": "Argued correctly, on his own terms.",
+            "challengeRef": "c1e2-the-dressing-down",
+            "checkRef": "answer-back"
+          }
+        ],
+        "voice": {
+          "register": "Clipped and procedural. Passive about what went wrong, first person about anything that went right.",
+          "samples": [
+            "\"Paragraph three. A section engages on the order of its officer. Did it?\"",
+            "\"I was doing this when you were at school. I'm aware some of you still are.\""
+          ]
+        },
+        "statblock": "Proposed: level 3, an officer, non-combat. Perception DC 19, Will DC 19, Deception DC 19. Striking him ends in a hearing, not a fight."
+      }
+    },
+    {
+      "id": "shop-boss",
+      "npcRef": "shop-boss",
+      "label": "Hulda Brack",
+      "role": "Head of the machine shop, come to see her machines.",
+      "arrival": "announced",
+      "brief": {
+        "wants": "Her machines in the shop, now, and the pilots out of the shouting.",
+        "attitude": "friendly",
+        "opensWith": "\"Look at this. Look at it.\"",
+        "willDiscuss": [
+          {
+            "topic": "The damage",
+            "note": "At length, loudly, to the machines."
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "The charges",
+            "why": "\"Not my department. This is my department.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Furious at the machines, never at the pilots.",
+          "samples": [
+            "\"Machines are mine now, Officer. You can have the children.\""
+          ]
+        },
+        "statblock": "Proposed: level 4, a machinist, non-combat. Perception DC 19, Will DC 20, Deception DC 16."
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "the-charges",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "each",
+      "npcRef": "section-officer",
+      "text": "Vetch lists the charges in front of the crews, then reads aloud the manual's page on combined manoeuvres, paragraph by paragraph.",
+      "readAloud": "\"Section Nine disobeyed a direct order, and engaged without clearance, in machines it had been in for less than three hours.\" He opens the manual at a marked page. \"Combined Manoeuvres, section four. Paragraph one: a section engages as a section.\" He looks up. \"Did it?\" Then he reads the next paragraph, and the next, and after every one he tells you how you failed it.",
+      "note": "If nobody disobeyed: He reads it anyway, for the damage to the range and the time they took.\nPlant: The combined drills were this afternoon. Nobody has taught them this page.",
+      "facts": [
+        "section-officer.the-dressing-down"
+      ],
+      "gmFacts": [],
+      "choicePoint": {
+        "label": "Vetch is reading you the manual in front of everyone. How do you take it?",
+        "options": [
+          {
+            "id": "stand",
+            "label": "Stand and take it",
+            "blurb": "Say nothing.",
+            "consequence": "Nothing goes on the record but the charges, and the crews notice who kept their temper."
+          },
+          {
+            "id": "answer-back",
+            "label": "Answer back",
+            "blurb": "Argue it on his own ground.",
+            "consequence": "Offer the answer-back check: procedure is the one ground where he can be beaten, or can add a charge."
+          },
+          {
+            "id": "the-people",
+            "label": "Say who they saved",
+            "blurb": "Name the people on the ferry.",
+            "consequence": "\"Not the question.\" He writes it down as a remark, and the crews stop pretending to work."
+          }
+        ],
+        "allowsInventedOption": true
+      }
+    },
+    {
+      "id": "answer-back",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "solo",
+      "npcRef": "section-officer",
+      "text": "If a player answers back on a point of procedure, offer the check.",
+      "when": {
+        "condition": "a player argues procedure with him"
+      },
+      "challengeRef": "c1e2-the-dressing-down",
+      "checkRef": "answer-back",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "brack",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "shop-boss",
+      "text": "Brack walks out, is loudly furious at the dented machines, never at the pilots, and takes the machines off Vetch. <trig id=\"brack-comes-out\"/>",
+      "readAloud": "Hulda Brack comes out of the hangar at a walk that makes the crews step aside, and stops in front of the nearest machine. \"Look at this. Look at it.\" She lays a hand flat on a buckled panel as if it were a sick animal. Then, without looking at Vetch: \"Machines are mine now, Officer. You can have the children.\"",
+      "triggers": [
+        {
+          "id": "brack-comes-out",
+          "kind": "npc-enter",
+          "npcRef": "shop-boss",
+          "label": "Brack comes out"
+        }
+      ],
+      "facts": [
+        "hulda-brack.takes-the-machines"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "walk",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "section-officer",
+      "text": "Vetch tells them every refused order is heard by the Deputy Director the same day, and marches them off.",
+      "readAloud": "\"Every refused order is heard by the Deputy Director, the same day. Walk.\"",
+      "note": "If nobody refused: He takes them anyway, to give his report in person.",
+      "facts": [
+        "deputy-director.hears-refusals"
+      ],
+      "gmFacts": []
+    }
+  ],
+  "artefacts": [],
+  "handouts": [],
+  "gmModifiers": [],
+  "offers": [],
+  "outro": {
+    "endsWhen": "Vetch says \"Walk.\"",
+    "artefactRefs": [],
+    "tracks": [],
+    "transition": {
+      "mechanism": "ordered",
+      "line": "\"Walk.\"",
+      "scatterRisk": false
+    },
+    "onwards": "The Plot Room, on the way to the Deputy Director.",
+    "writeDown": [
+      "Who answered back, and how it went.",
+      "Any new charge."
+    ],
+    "position": {
+      "locationRef": "main-mech-hangar",
+      "state": "together",
+      "note": "Marching across the island."
+    }
+  },
+  "carryForward": [],
+  "temptations": [
+    {
+      "id": "the-wrong-page",
+      "text": "A player who reads over his shoulder can see the page is dated this year: the manual has never been used on anyone before."
+    }
+  ],
+  "reactionPrompts": [
+    {
+      "id": "vetch",
+      "text": "How much the table hates Vetch now."
+    },
+    {
+      "id": "brack",
+      "text": "Brack's line."
+    }
+  ],
+  "notes": "Vetch is never wrong in his own account, and the scolding is unfair in exactly the way paperwork is: he charges them with not following a page nobody taught them. Brack is the proof that the grown-ups on the shop floor see what they did. The scene makes the table hate Vetch; it never makes them doubt they were right."
+}

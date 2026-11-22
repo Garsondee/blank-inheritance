@@ -25,6 +25,8 @@
  * every login -- while never noticing a deploy that landed mid-session.
  */
 
+import { syncCodex } from "./codex.mjs";
+import { applyRepoAttitudeRequests, foldLegacyAttitudeStores } from "./attitude-ledger.mjs";
 import {
   BUILD_STAMP_PATH,
   changesSince,
@@ -36,7 +38,8 @@ import {
   orphanedSyncedDocuments,
   WATCH_INTERVAL_MS,
   worldSyncCardHtml,
-  worldSyncToast
+  worldSyncToast,
+  processedSourceIds
 } from "../core/world-sync.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
 import { journalEditedInFoundry, managedSourceIds, runRealContentSync } from "./sync.mjs";
@@ -182,6 +185,8 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
 
   const episodePaths = episodePathsFor(serverBuild);
   const content = await step("the content sync", () => runRealContentSync({ quiet: true, episodePaths }));
+  // The Codex: the GM-only journal canon builds, written only when canon has changed (design/linked-story.md).
+  const codex = await step("writing the Codex", () => syncCodex());
   const built = await step("building the scenes", () => buildSceneSet({ notify: false }));
   const orphans = await step("removing scenes the adventure no longer has", () => retireOrphanedScenes({ notify: false }));
   const temporary = await step("removing temporary scenes", () => retireTemporaryScenes({ notify: false }));
@@ -189,7 +194,13 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
   const strays = await step("setting aside stray scenes", () => quarantineStrayScenes({ notify: false }));
   const documents = await step("removing old documents", () => retireOrphanedDocuments(content, episodePaths));
   await step("updating the macro", () => ensureWorldSyncMacro());
+  // The attitude ledger (core/attitudes.mjs, 2026-11-22): the older copies folded in once, then Claude's requests from the repo,
+  // each applied exactly once, said on the card.
+  const folded = await step("carrying older attitudes into the ledger", () => foldLegacyAttitudeStores());
+  const attitudes = await step("applying attitude changes from Claude", () => applyRepoAttitudeRequests());
+  report.attitudes = { applied: attitudes?.applied ?? [], refused: attitudes?.refused ?? [], carried: folded ?? [] };
 
+  report.codex = codex ? { written: codex.skipped === false, pages: codex.pages ?? 0 } : null;
   report.audio = { created: audio?.created ?? [], updated: audio?.updated ?? [], removed: audio?.removed ?? [] };
   report.problems.push(...(audio?.problems ?? []));
 
@@ -254,7 +265,8 @@ async function retireOrphanedDocuments(content, episodePaths) {
   if (!content || content.fatalError || (content.results ?? []).some((r) => r.foundryType === "Case")) {
     return { removed: [], problems: ["old documents were left alone this time: the content sync did not finish cleanly"] };
   }
-  const live = managedSourceIds(episodePaths);
+  // the people, foes and hazards this run synced are live too (core/world-sync.mjs#processedSourceIds, 2026-11-22)
+  const live = managedSourceIds(episodePaths, processedSourceIds(content));
   const candidates = [...game.actors, ...game.journal].map((doc) => ({
     doc,
     id: doc.id,

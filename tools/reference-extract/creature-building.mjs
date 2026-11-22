@@ -34,17 +34,17 @@ export const TABLES = [
   { name: "spellDcAndAttack", article: "1014-spell-dc-and-spell-attack-modifier", heading: "Spell DC and Spell Attack Modifier", kind: "spell" }
 ];
 
-const readArticle = (id, root = repoRoot) => JSON.parse(readFileSync(path.join(root, "reference", "srd", "gm-core", `${id}.json`), "utf8"));
+export const readArticle = (id, root = repoRoot) => JSON.parse(readFileSync(path.join(root, "reference", "srd", "gm-core", `${id}.json`), "utf8"));
 
 /** A level cell: "-1" arrives as the glyph then 1. */
-function level(cell) {
+export function level(cell) {
   const m = /^([–−-])?(\d+)$/.exec(cell.trim());
   if (!m) throw new Error(`not a level: ${JSON.stringify(cell)}`);
   return (m[1] ? -1 : 1) * Number(m[2]);
 }
 
 /** A number cell: "+8", "20-17" with an en dash (a range, high first), "+2 to +1", or an em dash alone (no value). */
-function cell(raw) {
+export function cell(raw) {
   const t = raw.trim();
   if (t === NONE || t === "-" || t === DASH || t === "") return null;
   let m = /^\+?(\d+)\s*(?:to|–)\s*\+?(\d+)$/.exec(t);
@@ -59,14 +59,14 @@ function cell(raw) {
 }
 
 /** "1d6+1 (4)" -> { dice: "1d6+1", average: 4 }. */
-function damage(raw) {
+export function damage(raw) {
   const m = /^(\S+)\s*\((\d+)\)$/.exec(raw.trim());
   if (!m) throw new Error(`cannot read the damage ${JSON.stringify(raw)}`);
   return { dice: m[1], average: Number(m[2]) };
 }
 
 /** The table that follows `heading` in an article's text: header cells, then one row per level to the last numeric row. */
-function readTable(text, heading) {
+export function readTable(text, heading) {
   const lines = text.split("\n");
   const at = lines.findIndex((l, i) => l.trim() === heading && lines[i + 1]?.startsWith("Level\t"));
   if (at < 0) throw new Error(`no table headed "${heading}"`);

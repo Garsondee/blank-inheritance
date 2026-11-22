@@ -1,0 +1,75 @@
+// node --test reviews/plot-2.0/tools/frame-scale.test.mjs
+// The damage model of Frame-scale combat (FRAME-SCALE.md, step 2): its dice, its degrees of success, the order in
+// which a critical hit and a reduction apply, and SF2E's numbers as the SRD mirror and GM Core give them.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './lib.mjs';
+import {
+  CREATURE_AC, CREATURE_HP, GRADE, dice, degrees, none, resistPhysical, toughness, strike, recruit, foe, sixOnFoot, tables,
+} from './frame-scale.mjs';
+
+const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
+const mean = (dist) => dist.reduce((s, [v, p]) => s + v * p, 0);
+const BANDS = path.resolve(ROOT, '..', '..', 'tools', 'reference-extract', 'output', 'creature-building-math.json');
+
+test('dice: a distribution that sums to one, with the right mean', () => {
+  near(dice(1, 8).reduce((s, [, p]) => s + p, 0), 1);
+  near(mean(dice(1, 8)), 4.5);
+  near(mean(dice(2, 10)), 11);
+  near(mean(dice(1, 8, 4)), 8.5);
+});
+
+test('degrees of success, with a natural 20 and a natural 1 each moving one step', () => {
+  const d = degrees(7, 15);
+  near(d.criticalFailure, 0.05);
+  near(d.failure, 0.3);
+  near(d.success, 0.5);
+  near(d.criticalSuccess, 0.15);
+  const easy = degrees(100, 0);
+  near(easy.criticalSuccess, 0.95);
+  near(easy.success, 0.05, 1e-9);
+});
+
+test('a reduction is taken off after a critical hit is doubled', () => {
+  const always10 = { bonus: 100, n: 1, die: 1, k: 9 };
+  near(strike(always10, { ac: 0 }), 20 * 0.95 + 10 * 0.05);
+  near(strike(always10, { ac: 0, reduce: toughness(5) }), 15 * 0.95 + 5 * 0.05, 1e-9);
+});
+
+test('physical resistance leaves energy alone; toughness leaves a Frame alone', () => {
+  const r = recruit(1, 'gun', false);
+  near(strike(r, { ac: 15, reduce: resistPhysical(10) }), strike(r, { ac: 15, reduce: none() }));
+  const frame = { ...recruit(1, 'gun'), scale: 'frame' };
+  near(strike(frame, { ac: 15, reduce: toughness(10) }), strike(frame, { ac: 15 }));
+  assert.ok(strike(recruit(1, 'gun'), { ac: 15, reduce: toughness(10) }) < strike(recruit(1, 'gun'), { ac: 15 }));
+});
+
+test("weapon grades by level, as Player Core's table gives them", () => {
+  assert.deepEqual(GRADE(1), { name: 'commercial', dice: 1, tracking: 0 });
+  assert.deepEqual(GRADE(2), { name: 'tactical', dice: 1, tracking: 1 });
+  assert.deepEqual(GRADE(4), { name: 'advanced', dice: 2, tracking: 1 });
+  assert.deepEqual(GRADE(6), { name: 'advanced', dice: 2, tracking: 1 });
+});
+
+test("the creature numbers are GM Core's, wherever the extracted bands are present", { skip: !fs.existsSync(BANDS) }, () => {
+  const b = JSON.parse(fs.readFileSync(BANDS, 'utf8'));
+  const mid = (x) => (typeof x === 'number' ? x : (x.min + x.max) / 2);
+  for (let L = 0; L <= 9; L += 1) {
+    assert.equal(CREATURE_AC[L].moderate, b.armorClass.byLevel[L].moderate, `AC moderate at ${L}`);
+    assert.equal(CREATURE_AC[L].high, b.armorClass.byLevel[L].high, `AC high at ${L}`);
+    assert.equal(CREATURE_HP[L].moderate, mid(b.hitPoints.byLevel[L].moderate), `HP moderate at ${L}`);
+    assert.equal(CREATURE_HP[L].high, mid(b.hitPoints.byLevel[L].high), `HP high at ${L}`);
+  }
+});
+
+test('toughness slows six recruits on foot more than physical resistance of the same size, at every level', () => {
+  for (let L = 1; L <= 6; L += 1) {
+    const t = foe(L + 2);
+    const phys = sixOnFoot(L, t, resistPhysical(10)).rounds;
+    const tough = sixOnFoot(L, t, toughness(10)).rounds;
+    assert.ok(tough > phys, `level ${L}: toughness ${tough} against physical ${phys}`);
+  }
+  assert.match(tables(), /^A\. /);
+});

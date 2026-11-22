@@ -18,17 +18,24 @@ const { describeScene } = await import("../module/stagecraft/scripts/core/scene.
 
 /* ------------------------------------------------------------------ the file that says which scenes are stages */
 
+/** A scene's brief, or an empty cast for a test bed (a stage with no story behind it). */
+const briefOf = (scene) => scene.briefRef
+  ? JSON.parse(readFileSync(path.join(root, "data", "scene-briefs", `${scene.briefRef}.json`), "utf8"))
+  : { cast: [] };
+
 test("the stages file is where the bridge looks for it, and says what it is for", () => {
   assert.equal(path.join(root, "module", STAGES_PATH.replace(/^modules\//, "")), path.join(moduleDir, "stagecraft", "stages.json").replace(/\\/g, path.sep));
   assert.ok(Object.keys(stages.stages).length >= 3, "three scenes at least are stages (the centipede fight and two more)");
   assert.equal(stages.skin, "brass");
 });
 
-test("every stage is a built scene of Episode One or a haunt, and its painting is that scene's own art", () => {
+test("every stage is a built scene of Episode One, a haunt or a test bed, and its painting is that scene's own art", () => {
   for (const [id, entry] of Object.entries(stages.stages)) {
     const scene = sceneSet.scenes.find((s) => s.id === id);
     assert.ok(scene, `${id} is not in the scene set`);
-    assert.match(scene.briefRef, /^(episode-c1e1--|rest--|discovery--)/, `${id} is an Episode One scene or a haunt`);
+    // the test beds (Ingram, 2026-11-21): five paintings measured by scene geometry, in their own folder, with no story
+    if (scene.group === "stagecraft-tests") assert.equal(scene.briefRef, undefined, `${id} is a test bed and carries no story`);
+    else assert.match(scene.briefRef, /^(episode-c1e1--|rest--|discovery--)/, `${id} is an Episode One scene or a haunt`);
     assert.equal(entry.description.painting.src, `modules/blank-inheritance/assets/scenes/${scene.art}.webp`, `${id} paints with its own art`);
     assert.ok(existsSync(path.join(moduleDir, "assets", "scenes", `${scene.art}.webp`)), `${scene.art}.webp is not in the module`);
   }
@@ -65,7 +72,7 @@ test("the trigger that wakes the nest is really in the flood tunnel scene, so th
 test("anyone a stage entry names a place for is a person in that scene's cast, or a summon", () => {
   for (const [id, entry] of Object.entries(stages.stages)) {
     const scene = sceneSet.scenes.find((s) => s.id === id);
-    const brief = JSON.parse(readFileSync(path.join(root, "data", "scene-briefs", `${scene.briefRef}.json`), "utf8"));
+    const brief = briefOf(scene);
     const known = new Set([...brief.cast.map((c) => c.npcRef), ...Object.values(entry.onTrigger ?? {}).flatMap((t) => (t.summon ?? []).map((s) => s.id))]);
     for (const who of Object.keys(entry.places ?? {})) assert.ok(known.has(who), `${id}: ${who} is neither in the brief's cast nor summoned by a trigger`);
     for (const who of Object.keys(entry.life ?? {})) assert.ok(known.has(who), `${id}: ${who} has a routine but is not in the scene`);
@@ -81,7 +88,7 @@ test("every routine, moment and trigger in the stages file is one Stagecraft and
   const { GAITS } = await import("../module/stagecraft/scripts/core/walks.mjs");
   for (const [id, entry] of Object.entries(stages.stages)) {
     const scene = sceneSet.scenes.find((s) => s.id === id);
-    const brief = JSON.parse(readFileSync(path.join(root, "data", "scene-briefs", `${scene.briefRef}.json`), "utf8"));
+    const brief = briefOf(scene);
     const marks = new Set((entry.description.marks ?? []).map((m) => m.id));
     for (const [who, life] of Object.entries(entry.life ?? {})) {
       assert.ok(describeRoutine(life), `${id}: ${who}'s routine is not one Stagecraft runs`);
@@ -332,6 +339,14 @@ test("everything a scene places is fully on screen: its people wherever they go,
     for (const [mid, m] of Object.entries(entry.moments ?? {})) for (const [who, p] of Object.entries(m.places ?? {})) if (Array.isArray(p.at)) fits(`${who} in ${mid}`, p.at, sizeOf(who));
     for (const m of d.marks) fits(`mark ${m.id}`, m.at);
     for (let n = 0; n < (entry.partyRow?.of ?? 6); n++) fits(`the party's place ${n + 1}`, partySlot(entry, n));
+    // the party starts in the rack (module/stagecraft/scripts/core/rack.mjs), not the row above: found 2026-11-21, a
+    // real-scale scene passed this check while its outer rack card was a quarter off the window
+    for (const slot of s.rackSlots) {
+      const w = 280 * d.cardScale * s.grow(slot.Z);
+      const a = r.screenOf(slot.X - w / 2, 0, slot.Z);
+      const b = r.screenOf(slot.X + w / 2, 0, slot.Z);
+      if (a.x < -0.5 || b.x > W + 0.5) problems.push(`${id}: the party's rack place ${slot.id} is cut off by the ${a.x < 0 ? "left" : "right"} edge`);
+    }
     // what the page shows of the painting, in fractions of it
     const [x0, y0] = r.fractionOfScreen(0, 0);
     const [x1, y1] = r.fractionOfScreen(W, FLOOR);
@@ -766,4 +781,16 @@ test("an emote someone chose at the table (or cleared) is kept when the scene is
   assert.deepEqual(cleared[0].emote, { id: null, chosen: true }, "a habit cleared from the card's menu does not come back");
   const habitAgain = mirrorCards({ published: [member("summon-nobu")], existing: [{ ...cards[0], emote: { id: "sleep", t0: 1 } }], def: withHabit });
   assert.equal(habitAgain[0].emote.id, "music", "a habit the scene once gave is the scene's to change");
+});
+
+test("the dice chooser: every roll on a stage, thrown by the roller's card, the mood from SF2E's degree of success", async () => {
+  const { diceChoiceOf, DICE_MOOD_BY_OUTCOME } = await import("../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs");
+  const cards = [{ id: "pc-a", pc: true, actor: "A1" }, { id: "nobu", pc: false, actor: null }];
+  assert.equal(diceChoiceOf({ onStage: false }, cards), null, "no stage on screen: nothing thrown");
+  assert.deepEqual(diceChoiceOf({ onStage: true, speakerActorId: "A1", flags: { sf2e: { context: { outcome: "criticalSuccess" } } } }, cards), { from: "pc-a", mood: "delight" });
+  assert.deepEqual(diceChoiceOf({ onStage: true, authorCharacterId: "A1", flags: { sf2e: { context: { outcome: "failure" } } } }, cards), { from: "pc-a", mood: "annoyed" }, "a /roll typed by the player is thrown by their own character's card");
+  assert.deepEqual(diceChoiceOf({ onStage: true, speakerActorId: "X" }, cards), { from: null, mood: null }, "a GM's /roll is still thrown, by nobody's card, with no mood");
+  assert.equal(diceChoiceOf({ onStage: true, flags: { core: { RollTable: "t" } } }, cards), null, "a roll table's draw is not thrown");
+  assert.equal(diceChoiceOf({ onStage: true, flags: { "blank-inheritance": { stageDice: false } } }, cards), null);
+  assert.deepEqual(Object.values(DICE_MOOD_BY_OUTCOME).sort(), ["annoyed", "delight", "pleased", "upset"], "the four moods Stagecraft knows (api.dice.moods)");
 });

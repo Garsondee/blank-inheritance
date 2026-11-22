@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { describeScene } from "../scripts/core/scene.mjs";
-import { makeRig } from "../scripts/core/rigspace.mjs";
-import { rackSlots, slotForSeat, nearestFreeSlot, slotsTaken, RACK_PIXELS } from "../scripts/core/rack.mjs";
+import { makeRig, depthGrow } from "../scripts/core/rigspace.mjs";
+import { rackSlots, slotForSeat, nearestFreeSlot, slotsTaken, RACK_PIXELS, RACK_Y, rackLayout } from "../scripts/core/rack.mjs";
 import { RAW_SCENE } from "./fixture.mjs";
 
 const { scene } = describeScene(RAW_SCENE);
@@ -50,6 +50,35 @@ test("nearestFreeSlot finds the closest slot within reach, skips a taken one, an
 test("slotsTaken reads a card's own rackSlot, and only that", () => {
   const taken = slotsTaken([{ id: "a", rackSlot: "rack-left-0" }, { id: "b", rackSlot: null }, { id: "c" }]);
   assert.deepEqual(taken, new Set(["rack-left-0"]));
+});
+
+test("laid out for the scene's cards: every card of the party wholly on the page at any size, each face showing, the middle open", () => {
+  // found 2026-11-21 on a real-scale scene (card scale 1.32): the first-draft pixels cut the outer card a quarter off the window
+  const grow = (Z) => depthGrow(rig.cam, Z);
+  for (const cardScale of [0.5, 0.93, 1.32, 1.6]) {
+    const cardW = 280 * cardScale;
+    const out = rackSlots(rig, { cardW, grow });
+    assert.equal(out.length, 6, `${cardScale}: six slots`);
+    const edges = out.map((s) => {
+      const w = cardW * grow(s.Z);
+      return { s, a: rig.screenOf(s.X - w / 2, 0, s.Z).x, b: rig.screenOf(s.X + w / 2, 0, s.Z).x, mid: rig.screenOf(s.X, 0, s.Z).x };
+    });
+    for (const { s, a, b } of edges) assert.ok(a >= -0.5 && b <= 2560.5, `${cardScale}: ${s.id} wholly on the page (${Math.round(a)} to ${Math.round(b)})`);
+    for (const { s, mid } of edges.filter((e) => e.s.seat === 2)) assert.ok(mid <= 2560 * 0.3 + 1 || mid >= 2560 * 0.7 - 1, `${cardScale}: ${s.id} leaves the middle open`);
+    const left = edges.filter((e) => e.s.side === "left");
+    const width = left[0].b - left[0].a;
+    assert.ok(left[1].mid - left[0].mid > width * 0.15, `${cardScale}: the next card in shows more than a sliver of the one behind it`);
+  }
+});
+
+test("rackLayout: the outer card a margin and half a card in, cards overlapping by no more than 42% where there is room", () => {
+  const { left, right } = rackLayout(400);
+  assert.deepEqual(left.map((p) => p[0]), [224, 456, 688], "24 + 200, then steps of 58% of a card");
+  assert.deepEqual(right.map((p) => 2560 - p[0]), [224, 456, 688], "the right rack mirrors the left, outermost first");
+  assert.ok(left.every((p) => p[1] === RACK_Y));
+  const big = rackLayout(900);
+  assert.ok(big.left[0][0] - 450 >= 0, "a very big card is never pushed off the page");
+  assert.ok(big.left[2][0] <= 2560 * 0.3, "and the three close up rather than reach into the middle");
 });
 
 test("RACK_PIXELS: exactly three points a side, inside the 2560 x 1440 reference page", () => {

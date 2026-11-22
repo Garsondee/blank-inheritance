@@ -5,7 +5,7 @@ title: The cast of Episodes One and Two
 Everyone who recurs in the GM Book is written here once. A scene adds only what is particular to it (what they want
 here, their first line here); the rest comes from this page, so a person reads the same in every scene. `start:` is
 where they stand with the group before anything has happened; the Book tracks where they stand now. `knows:` is what
-they know that the table does not; `next:` is what they would do next of their own accord.
+they know that the table does not; `next:` is what they would do next, unprompted.
 
 ## Section Officer Vetch {#vetch}
 npc: section-officer
@@ -16,7 +16,7 @@ voice: Clipped and procedural. Surprised, he pauses one beat, then says it was t
 start: indifferent
 dc: Perception 19, Will 19, Deception 19
 knows: He sends every new section on a fool's errand because it was done to him. Someone well above him has taken an interest in Section Nine, and he does not know who.
-next: Finds the next tedious job for whoever annoyed him most today, and writes their name in his small book.
+next: What Vetch does next, unprompted: Finds the next tedious job for whoever annoyed him most today, and writes their name in his small book.
 
 ## Deputy Director Seiichi Takamine {#takamine}
 npc: deputy-director
@@ -27,7 +27,7 @@ voice: Measured and warm; pauses before the parts he cares about. Apologises for
 start: indifferent
 dc: Perception 26, Will 29, Deception 26
 knows: Doctor Mordant has asked him to keep the six together and to talk to Mordant before anyone talks to them.
-next: Remembers the name of anyone who asks him a good question.
+next: What Takamine does next, unprompted: Remembers the name of anyone who asks him a good question.
 
 ## Doctor Shucks Mordant {#shucks}
 npc: shucks-mordant
@@ -38,7 +38,7 @@ voice: Kind, brisk, a little absent. Says "other arm" in exactly the same tone f
 start: friendly
 dc: Perception 39, Will 36, Deception 37
 knows: All six of Section Nine carry the marker in their blood. Six in one intake has never happened before.
-next: Asks the Deputy Director for a private word about the six before anyone else gets to them.
+next: What Shucks does next, unprompted: Asks the Deputy Director for a private word about the six before anyone else gets to them.
 
 ## Hulda Brack {#brack}
 npc: shop-boss
@@ -49,7 +49,7 @@ voice: She has one laugh, much louder than the room allows, and cuts it off half
 start: indifferent
 dc: Perception 20, Will 22, Deception 14
 knows: Which machines are fit to go out; she has refused officers to their faces over it.
-next: Takes her machines back from anyone who has misused them, and watches the people who say they are handy.
+next: What Brack does next, unprompted: Takes her machines back from anyone who has misused them, and watches the people who say they are handy.
 
 ## Wren Ashida {#wren}
 npc: comms-officer
@@ -60,7 +60,7 @@ voice: On the net, calm, quick and warm; "Range, Ashida", then every pilot by th
 start: friendly
 dc: Perception 21, Will 20, Deception 16
 knows: Before any exercise or sortie she reads every name on the board, so she knows a pilot's name before they have met her.
-next: Puts herself outside procedure to protect somebody, and takes the consequence herself.
+next: What Wren does next, unprompted: Puts herself outside procedure to protect somebody, and takes the consequence herself.
 
 ## Taka {#taka}
 npc: taka
@@ -83,7 +83,7 @@ voice: Easy and pleased with himself. "Section Nine? Rough. We got harbour patro
 start: indifferent
 dc: Perception 18, Will 17, Deception 19
 knows: Nothing the table needs to know yet.
-next: Flies with the duty lance, and has an opinion about whatever Section Nine does.
+next: What the pilot-track lad does next, unprompted: Flies with the duty lance, and has an opinion about whatever Section Nine does.
 
 ## The records clerk {#clerk}
 npc: intake-medicals-clerk
@@ -103,7 +103,7 @@ voice: Harried and fast, in run-on sentences. Does the generous thing too quickl
 start: friendly
 dc: Perception 18, Will 18, Deception 17
 knows: Some of what he hands out is not Directorate stock: he buys it from the chandlers on the old town's waterfront, because issue never arrives on time.
-next: Closes the stores hatch at nineteen hundred sharp, and sends a vial requisition up to Medical without reading it.
+next: What Nobu does next, unprompted: Closes the stores hatch at nineteen hundred sharp, and sends a vial requisition up to Medical without reading it.
 
 ## Mister Ota {#ota}
 npc: school-history-teacher
@@ -151,7 +151,7 @@ voice: Unhurried and warm, an old teacher's voice. Handles a thing before he tal
 start: indifferent
 dc: Perception 24, Will 26, Deception 25
 knows: Far more than he says about what the Directorate keeps in its vaults. He gives his name freely.
-next: Waits to hear how it went. If someone was kind to him, he hopes they will message.
+next: What Manako does next, unprompted: Waits to hear how it went. If someone was kind to him, he hopes they will message.
 
 ## Lieutenant Mizuno {#mizuno}
 npc: mizuno
@@ -171,7 +171,7 @@ voice: Taps the slate. "Nobody had money on that. Nobody."
 start: friendly
 dc: Perception 17, Will 18, Deception 15
 knows: Names come off the hangar board when a pilot doesn't come back.
-next: Won't let anyone rub a name off the board.
+next: What Tomoe does next, unprompted: Won't let anyone rub a name off the board.
 
 ## The crew chiefs {#crew-chiefs}
 npc: crew-chiefs

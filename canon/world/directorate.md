@@ -1,17 +1,18 @@
 # The Directorate
 kind: group
+names: Directorate
 
 ## directorate.founded-after
 About five years after the rift, four of the people who had stood in front of it founded the Directorate, so that the response next time would be faster and more decisive.
-status: decided · source: S001, D024, D025 · known: everyone · told: start · when: about 5 years after rift.opened
+status: decided · source: S001, D024, D025, D108 · known: everyone · told: start · when: 4726 AR
 
 ## directorate.came-to-kurose
 About a hundred and fifty years ago, the Directorate crossed the world and settled in Kurose.
-status: decided · source: S001, D024, D025 · known: everyone · told: start · when: about 150 years ago
+status: decided · source: S001, D024, D025, D108 · known: everyone · told: start · when: 4771 AR
 
 ## directorate.why-kurose-unexplained
-The Directorate has never said publicly why it believes there will be another rift, or why it crossed the world to wait for it in a fishing village.
-status: decided · source: D048 · known: everyone · told: start
+The Directorate has never said how it knows the next rift will open at Kurose, or when it will come.
+status: decided · source: D048, D096 · known: everyone · told: start
 
 ## directorate.public-view
 Kurose sees the Directorate as both a grand mission against a disaster nobody expects to see and a heavy-work corps everybody relies on, and people joke about the gap.
@@ -157,10 +158,50 @@ status: decided · source: D065 · known: everyone · told: later
 Security on the island is extremely patchy at the start of the adventure, because the Directorate cannot afford to upset the people of Minkai or Kurose, so it allows an uneasy balance of formal borders and informal oversight.
 status: proposal · source: D065 · known: some · told: later
 
+## directorate.higher-command-moves-the-plot
+After the first fight, Section Nine's brush with higher command introduces more characters and moves the plot along, taking them to new locations to meet new people.
+status: decided · source: D088 · known: some · told: in:episode-c1e2--the-hammer
+
 ## Notes
 Ingram's own phrase for the armed-response team is "Magical SWAT Team" (D068). It stays in this note and out of anything the table hears. Missions against criminals and missions against cultists are the campaign's two main branches of personnel-level combat. The mayor's support for the Directorate is why such missions are joint with the police (`mayor.support-forces-cooperation`).
 
+## directorate.may-refuse-the-screen
+A candidate may leave the intake medical without the needle, the DNA test. What follows is adjusted later; it will be a long time before the party gets into Gen 2 Frames.
+status: decided · source: D093 · known: some · told: in:episode-c1e1--intake-medicals
+
+## directorate.told-minkai
+To be allowed to settle in Kurose, the Directorate told the people of Minkai the truth: that Kurose would be the site of the next rift, the next eruption of exotic matter.
+status: decided · source: D096 · known: everyone · told: start
+
+## directorate.watches-for-the-unusual
+The Directorate has watched for unusual events for its entire existence. If a sea monster bit someone on the shore, it would want to know.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## directorate.crime-rise-not-a-sign
+The Directorate once judged a rise in criminal activity unlikely to be a sign that the prophecy had come to pass.
+status: decided · source: D096 · known: some · told: later
+
+## directorate.funding-risks
+The Directorate's slipping funding makes it take poor decisions and risks, and the events of the story grow out of them.
+status: decided · source: D096 · known: nobody · told: later
+
+## directorate.reports-welcome
+Everyone in the Directorate is asked to report anything strange, and every report is read: ninety-nine in a hundred are nothing, and the hundredth is the reason the Directorate exists.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
+## directorate.delegations-visit
+Once a year, delegations from the nations that pay for the Directorate (Absalom, Katapesh, Taldor, Qadira, Cheliax and others) come to see what their money has built, and for weeks before they arrive the base is scrubbed.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
 ## Pencil
+
+## directorate.contact-doctrine
+The Directorate rates every sighting against the signs of a rift: a violet light with a black heart, and growth on whatever is near it. Anything else is a category it has never had to use, so nobody is sure who may order a response, and the first hour is slow. It also cannot afford to say that the prophecy has begun, which would empty the city and frighten its donors, so its official line is a crime, and a cult will do.
+status: sketch · by: claude · source: D096 · known: nobody · told: later
+
+## directorate.anthem-chant
+What the few words are that the Directorate anthem ends on, the chant a whole crowd can take up, is not decided.
+status: open · source: D096 · known: everyone · told: later · candidates: "Here we stand" | "Hold the harbour" | "We will be ready" · decide-by: before the first fight, when the city takes the anthem up
 
 ## directorate.under-arms
 The Directorate has a large number of people under arms and training.
@@ -171,16 +212,16 @@ The Directorate brings the party in, as a sort of magical armed-response team, f
 status: sketch · by: ingram · source: D068, D070 · known: few · told: later
 
 ## directorate.born-at-kortos
-The Directorate was born from a coalition of the organisations around Kortos, banded together to guard the opened ship, with the four at its heart. It had two jobs: keep the promise, and make sure the response would be faster next time. It was also founded to guard the broken ship and keep its technology from destabilising the world. Early work with the ship's technology frightened the four badly.
-status: sketch · by: claude · source: D071, D040, D072, D032, D081 · from: cb:truth.2, d-first-impact:10-the-founding-consequence, mt:the-history · known: few · told: later · when: about 195 years ago
+From the start the Directorate had two jobs: keep the founders' promise to be at the next rift, and make sure the response would be faster next time. Early work with the ship's technology frightened the four badly.
+status: sketch · by: claude · source: D071, D040, D072, D032, D081, D108, D116 · from: cb:truth.2, d-first-impact:10-the-founding-consequence, mt:the-history · known: few · told: later · when: 4726 AR
 
 ## directorate.clearance
-Rank in the Directorate is Clearance, from 0 to 5, and each rank lets its holders do more: 0, Recruits, do as they're told; 1, Cadets, choose their duty and sign for small things themselves; 2, Duty Section, send themselves to a contact and interview detainees; 3, Officers, direct other units and call on a city asset; 4, Command, overrule a decision once a chapter and open sealed records; 5, Prodigies, the city does what they say. It is being believed, made countable.
-status: sketch · by: claude · source: D071 · from: cb:words.4, cb:ladder-note, cb:ch11.gm.1 · known: everyone · told: later
+Rank in the Directorate is Clearance, from 0 to 5, and each rank lets its holders do more: 0, Recruits, do as they're told; 1, Cadets, choose their duty and sign for small things themselves; 2, Duty Section, send themselves to a contact and interview detainees; 3, Officers, direct other units and call on a city asset; 4, Command, overrule a decision once a chapter and open sealed records; 5, Prodigies, the city does what they say.
+status: sketch · by: claude · source: D071, D116 · from: cb:words.4, cb:ladder-note, cb:ch11.gm.1 · known: everyone · told: later
 
 ## directorate.response-roster
 The response roster is the list of units the plotting floor calls out when something appears in the city. The party is put on it at the end of Chapter 1.
-status: sketch · by: claude · source: D071 · from: cb:words.6, cb:ch01.leaves · known: everyone · told: in:episode-c1e2--the-hammer
+status: sketch · by: claude · source: D071 · from: cb:words.6, cb:ch01.leaves · known: everyone · told: in:episode-c2e1--the-morning-after
 
 ## directorate.contact
 "Contact" is the plotting floor's word for something appearing in the city, read out over the radio as a numbered track ("track forty-one"), and for the event itself.
@@ -188,27 +229,27 @@ status: sketch · by: claude · source: D071 · from: cb:words.19 · known: ever
 
 ## directorate.claimants
 The Directorate calls the things that appear Claimants, announced by code ("Claimant Three, contact confirmed") and never named. The first ones are called Proto-Claimants.
-status: sketch · by: claude · source: D071 · from: cb:words.20 · known: some · told: in:episode-c1e2--first-contact
+status: cut · source: D071, D119 · from: cb:words.20 · known: some · told: later · retire: The Directorate calls the things that appear Claimants
 
 ## directorate.first-gen-1
-When the Directorate came to Kurose it dug up the search ship's hull and built the first Gen 1 Frames: Golarion technology only, informed by what the Kortos site showed it, mechanical clankers with no living core. It dug to recover the ship's technology and lock it in deep storage vaults.
-status: sketch · by: claude · source: D072, D032 · from: mt:the-history · known: few · told: later · when: about 150 years ago
+After the Directorate came to Kurose and found the search ship under it, it built the first Gen 1 Frames: Golarion technology only, informed by what the Kortos site showed it, mechanical clankers with no living core.
+status: sketch · by: claude · source: D072, D032, D108, D116 · from: mt:the-history · known: few · told: later · when: 4771 AR
 
 ## directorate.reads-the-messages
-The Directorate reads trainees' messages under a clause of FORM 1-B, the Service Agreement they sign at induction: far too long to read, with things buried in it that come back later.
-status: sketch · by: claude · source: D071, D045 · from: cb:words.56, cb:words.12, cb:ch08.gm.1 · known: few · told: in:chapter-08
+The Directorate reads trainees' messages under a clause of FORM 1-B, the Service Agreement they sign at induction, handed over on day one with the forms that ask for mother's maiden name twice and get laughed at. It is far too long to read, with things buried in it that come back later.
+status: sketch · by: claude · source: D071, D045, D116 · from: cb:words.56, cb:words.12, cb:ch08.gm.1 · known: few · told: in:chapter-08
 
 ## directorate.two-readers
 Two readers have the party's messages, the Directorate and the Watcher, and neither knows about the other.
 status: sketch · by: claude · source: D071 · from: cb:ch07.gm.1, cb:ch08.table.5, cb:ch08.find.2, cb:ch08.learn, cb:roads.1 · known: nobody · told: in:chapter-08
 
 ## directorate.deepest-vault
-The deepest vault is the Directorate's most secure store, where the most dangerous things it recovers are locked away. Even Command can't open it.
-status: sketch · by: claude · source: D071, D032 · from: cb:words.54, cb:ch13.table.0 · known: few · told: in:chapter-13
+The deepest vault is the Directorate's most secure store, where the most dangerous things it recovers are locked away; even Command can't open it. The party may break in for the inventory the Transparency Advocate is refused and for what the Chapter 8 convoy brought in.
+status: sketch · by: claude · source: D071, D032, D116 · from: cb:words.54, cb:ch13.table.0 · known: few · told: in:chapter-13
 
 ## directorate.vault-inventory-refused
-The Transparency Advocate has asked three times for the inventory of what the Directorate keeps in deep storage, and been told it's held above their clearance.
-status: sketch · by: claude · source: D071, D044 · from: cb:gaps.9 · known: some · told: later
+The Transparency Advocate has asked three times for the inventory of what the Directorate keeps in deep storage, and been told each time it is held above his clearance. It is the one subject that makes him short.
+status: sketch · by: claude · source: D071, D044, D116 · from: cb:gaps.9 · known: some · told: later
 
 ## directorate.falls-to-the-six
 Losing the convoy's cargo breaks the Directorate's leadership: the people whose judgement failed resign and take full responsibility, and the Deputy Director, the founders and the city put their weight behind the six, who have shown the ability and judgement for it.
@@ -236,27 +277,27 @@ status: open · source: D077 · from: oq:third-npc-pole, node:third-npc-pole · 
 
 ## directorate.rite-of-passage
 A century and a half of Frames, a charter, a chain of command, an anthem and a maintenance budget, and no war: the Directorate is a rite of passage, mildly boring, faintly prestigious, and entirely untested.
-status: sketch · by: claude · source: D075 · from: ch1:3-the-premise · known: some · told: later
+status: cut · source: D075, D116 · from: ch1:3-the-premise · known: some · told: later · retire: A century and a half of Frames, a charter, a chain of command, an anthem and a maintenance budget, and no war: the Directorate is a rite of passage, mildly boring, faintly prestigious, and entirely un
 
 ## directorate.not-a-conspiracy
-The Directorate is not a conspiracy. It is an institution that has never been tested, can't admit it, and is slowly harming the city it was built to protect, mostly by doing its job exactly as written. Nobody at the top coordinates its faults: they are separate departments being ordinary. The people of the Directorate are, with real exceptions, decent, tired, fond of the children and bad at their jobs in ways they can't perceive: Shucks, Nobu, Taka, the repair chiefs and the bridge staff are warm, funny and on the children's side. The faults of the institution are none of their doing and mostly beyond their power.
-status: sketch · by: claude · source: D074, D081 · from: d-directorate:1-summary, d-directorate:4-what-this-is-not, d-directorate:6-running-notes · known: nobody · told: later
+The Directorate is not a conspiracy. It is an institution that has never been tested, can't admit it, and harms the city mostly by doing its job exactly as written, each department being ordinary on its own; nobody at the top coordinates its faults. Most of its people are decent, tired and fond of the candidates: Shucks, Nobu, Taka, the repair chiefs and the bridge staff are warm, funny and on their side.
+status: sketch · by: claude · source: D074, D081, D116 · from: d-directorate:1-summary, d-directorate:4-what-this-is-not, d-directorate:6-running-notes · known: nobody · told: later
 
 ## directorate.kortos-coalition
 The Directorate was born on Kortos about 195 years ago, when the organisations around the opened ship banded together to keep the site secure, prevent another rupture and stop the uncovered technology disrupting the world. The move to Kurose for the prophecy came later, and there it found the search ship.
-status: sketch · by: ingram · source: D074, D032 · from: d-directorate:1-summary, d-directorate:2-1-they-are-digging-up-what-draws-it-in-and-they-will-not-stop · known: few · told: later · when: about 195 years ago
+status: sketch · by: ingram · source: D074, D032, D108 · from: d-directorate:1-summary, d-directorate:2-1-they-are-digging-up-what-draws-it-in-and-they-will-not-stop · known: few · told: later · when: 4726 AR
 
 ## directorate.the-dig-is-public
 The dig under Kurose is not secret: it is a public-works programme with a budget line. That is why the biggest fault in the institution is the one nobody looks at.
-status: sketch · by: claude · source: D074 · from: d-directorate:2-1-they-are-digging-up-what-draws-it-in-and-they-will-not-stop · known: everyone · told: later
+status: cut · source: D074, D116 · from: d-directorate:2-1-they-are-digging-up-what-draws-it-in-and-they-will-not-stop · known: everyone · told: later · merged: directorate.unknowingly-calls-it
 
 ## directorate.unknowingly-calls-it
-The digging the Directorate does to keep the world safe is exactly what calls the Watcher. The institution can't see this, because it doesn't know the Watcher exists.
-status: sketch · by: claude · source: D074, D040 · from: d-directorate:2-1-they-are-digging-up-what-draws-it-in-and-they-will-not-stop, d-directorate:7-open-questions · known: nobody · told: later
+The dig under Kurose is not secret but a public-works programme with a budget line, and it is exactly what calls the Watcher. The Directorate can't see this, because it doesn't know the Watcher exists.
+status: sketch · by: claude · source: D074, D040, D116 · from: d-directorate:2-1-they-are-digging-up-what-draws-it-in-and-they-will-not-stop, d-directorate:7-open-questions · known: nobody · told: later
 
 ## directorate.secretive-not-evil
-The Directorate is very secretive, not evil. What it hides, it hides in deep storage: the players may rightly start to wonder what it is hiding, and be right that it hides things. The vaults themselves can be mentioned openly, and the redacted-document chain used to point at them. What must not surface for a long time is anything about the demon that lives in one of the four.
-status: sketch · by: claude · source: D074, D041, D033, D081 · from: d-directorate:2-2-cut, d-directorate:5-manako-s-warning-and-why-it-works, d-directorate:8-gm-only-the-deepest-vaults · known: nobody · told: later
+The Directorate is very secretive, not evil, and hides things in deep storage; the players may rightly wonder what it hides. The vaults can be mentioned openly, and a chain of redacted documents can point at them.
+status: sketch · by: claude · source: D074, D041, D033, D081, D116 · from: d-directorate:2-2-cut, d-directorate:5-manako-s-warning-and-why-it-works, d-directorate:8-gm-only-the-deepest-vaults · known: nobody · told: later
 
 ## directorate.who-decided-the-silence
 Who decided that candidates mustn't be told what the blood screen tests for is not decided.
@@ -272,15 +313,15 @@ status: sketch · by: claude · source: D074 · from: d-directorate:2-5-they-era
 
 ## directorate.leaves-it-lying
 The police court's hearing of Aoi's name never reached the Directorate, because the police and the Directorate distrust each other. Its line on the Envoy incident is only that a cultist was killed in a confrontation in which someone magically summoned a monster.
-status: sketch · by: claude · source: D074, D035 · from: d-directorate:2-5-they-erase-people · known: some · told: later
+status: cut · source: D074, D035, D116 · from: d-directorate:2-5-they-erase-people · known: some · told: later · merged: envoy.two-institutions
 
 ## directorate.consent-in-the-forms
 The consent for the Directorate to read trainees' messages is in the intake paperwork: the same forms, handed over on day one, that ask for mother's maiden name twice and get laughed at.
-status: sketch · by: claude · source: D074 · from: d-directorate:2-7-they-monitor-the-children-s-messages-and-the-children-agreed-to-it · known: some · told: later
+status: cut · source: D074, D116 · from: d-directorate:2-7-they-monitor-the-children-s-messages-and-the-children-agreed-to-it · known: some · told: later · merged: directorate.reads-the-messages
 
 ## directorate.acts-on-intercepts
-Later in the campaign the Directorate acts on what it has read: it moves on Manako or a cult site at a moment the party didn't choose, with information the party itself generated, and wrecks a plan they had. It is no individual's betrayal, only a clerk doing a filing job under a policy written decades ago by people who are dead, which is exactly what makes it one.
-status: sketch · by: claude · source: D074 · from: d-directorate:2-7-they-monitor-the-children-s-messages-and-the-children-agreed-to-it · known: nobody · told: later · threads: the-directorate
+Later in the campaign the Directorate acts on what it has read: it moves on Manako or a cult site at a moment the party didn't choose, using information the party itself generated, and wrecks a plan of theirs. Nobody betrays them: a clerk files under a policy written decades ago by people now dead.
+status: sketch · by: claude · source: D074, D116 · from: d-directorate:2-7-they-monitor-the-children-s-messages-and-the-children-agreed-to-it · known: nobody · told: later · threads: the-directorate
 
 ## directorate.who-wrote-the-policy
 Who wrote the policy under which trainee messages are read, how old it is, and whether anyone has read it this century, is not decided.
@@ -292,7 +333,7 @@ status: open · source: D074, D032 · from: d-directorate:7-open-questions · kn
 
 ## directorate.vault-goal
 What the party breaks into the deepest vault for is the inventory the Transparency Advocate is refused and what the Chapter 8 convoy brought in.
-status: sketch · by: claude · source: D074, D040 · from: d-directorate:8-gm-only-the-deepest-vaults · known: nobody · told: in:chapter-13
+status: cut · source: D074, D040, D116 · from: d-directorate:8-gm-only-the-deepest-vaults · known: nobody · told: in:chapter-13 · merged: directorate.deepest-vault
 
 ## directorate.pilots-roster
 A wide roster of NPC pilots exists when the campaign starts, beside the party's six. Over the campaign they drop out one by one, some through the GM's story beats and some through consequences the players create, until the six are the only pilots left. It should land as attrition, paced against real beats, not a body count.
@@ -301,6 +342,10 @@ status: sketch · by: claude · source: D074 · from: arc:supporting-cast-arc ·
 ## directorate.first-look-mix
 On first arrival the campus reads as a genuine, deliberate mix of military and school, and neither dominates. Both registers carry equal weight from the first look: the tonal dissonance is the point of the very first image, not something that reveals itself gradually.
 status: sketch · by: ingram · source: D078, D012 · from: ledger:12-the-campus-s-first-look-register · known: everyone · told: later
+
+## directorate.what-a-refusal-means
+What it means for a candidate who refused the screen at the intake medical, and what the Directorate does about it, is not decided. Until it is, their card still says Section Nine.
+status: open · source: D093 · known: few · told: later · candidates: nothing, until they sit in a Gen 2 and it won't take them | Shucks tests them quietly some other way | the Directorate asks again, by order, once they matter · decide-by: before Gen 2 is offered, in Chapter 4
 
 ## Cards
 
@@ -346,3 +391,7 @@ status: sketch · by: ingram · source: D078, D012 · from: ledger:12-the-campus
 - directorate.the-dig-is-public
 - directorate.unknowingly-calls-it
 - directorate.falls-to-the-six
+
+## directorate.word-for-the-children
+What the Directorate calls the Watcher's children, on the radio and in its paperwork.
+status: open · source: D119 · known: some · told: later · candidates: a word not yet proposed · decide-by: after Episode Two

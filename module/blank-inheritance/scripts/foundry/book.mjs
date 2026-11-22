@@ -12,8 +12,9 @@
  * - Reading is not cueing (M3). Opening a scene changes what the GM reads; only Go live moves the table.
  * - Nothing irreversible hides behind a modal or looks reversible (G7, PAT-4). One-way actions arm on the first press
  *   and act on the second, in place, and say what cannot be undone.
- * - No invisible stored state (G8, G9, PAT-5). The one preference kept per browser, the Book's width, is shown on its
- *   header with the current choice lit.
+ * - No invisible stored state (G8, G9, PAT-5). The two preferences kept per browser are on show: the Book's width is its own
+ *   edge, with a grip on it to drag (Ingram, 2026-11-21: "a way to shrink it's width"), and the size of its words is the
+ *   number between A- and A+ on its header ("a + / - set of buttons to change font size").
  *
  * And one rule from Ingram (design/scene-edits.md): she rewrites scenes on the live server, and nothing old may
  * overwrite what she wrote. The Edit key opens the page itself; a save is a record in storage/ (foundry/book-edits.mjs)
@@ -21,6 +22,7 @@
  */
 
 import { bookView, indexBook, TABS } from "../core/book/view.mjs";
+import { BOOK_WIDTH, bookWidthCss, clampBookWidth, stepTextSize, textSizeOf, textSizeView } from "../core/book/layout.mjs";
 import {
   clearLanding,
   closeScene,
@@ -39,8 +41,10 @@ import {
 } from "../core/book/state.mjs";
 import { FALLBACK_SKILL_SLUGS } from "../core/skills.mjs";
 import { needsTravel } from "../core/travel-trigger.mjs";
-import { fetchModuleJson } from "./io.mjs";
-import { checkConsoleProvider, currentCheck, openCheckConsole, sessionResults, setCheckConsoleProvider } from "./check-console.mjs";
+import { offMapLabel } from "../core/siting.mjs";
+import { departureFromPages, goerChips, goersFor, isEveryone, isSplit, toggleGoer, whereEveryoneIs } from "../core/book/party.mjs";
+import { fetchModuleJson, writeStorageJson } from "./io.mjs";
+import { checkConsoleProvider, currentCheck, openCheckConsole, partyLevel, sessionResults, setCheckConsoleProvider, standardDc } from "./check-console.mjs";
 import { closeChoicePrompt, currentChoicePrompt, openChoicePrompt } from "./choice-prompt.mjs";
 import { setUpFight } from "./fight-setup.mjs";
 import { fileHandout } from "./handouts.mjs";
@@ -49,7 +53,12 @@ import { primeStagePortraits, stagePortraitFor, summonDescriptorFor } from "./st
 import { applySoundscape } from "./audio-director.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { fileToStory, openStorySoFar } from "./story-so-far.mjs";
+import { openCodex } from "./codex.mjs";
 import { bookEditsState, checkPage, loadBookEdits, overlayEpisode, resetBookEditsCache, saveBookEdit, saveBookSeal } from "./book-edits.mjs";
+import { IMPROV_EPISODE, PLACE_FAMILIES, currentPlaceId, improvLogLine, improvState, improvisedBook, loadImprov, placeChoices, resetImprovCache, saveImprovSheet, saveImprovText, suggestBuilding } from "./book-improvise.mjs";
+import { SKILLS } from "../core/book/improvise.mjs";
+import { archetypeChoices, backdropChoices, backdropLabel, bringFromCompendium, bringOn, levelChoices, makeBackdropScene, makeSomeone, portraitChoices, searchCompendium, trackerState, updateTrackers, TRACKER_KINDS } from "./improv-kit.mjs";
+import { addTracker, endTracker, makeTracker, nudge as nudgeTracker, removeTracker, trackerView, updateTracker } from "../core/trackers.mjs";
 import { savedLabel } from "../core/book/edits.mjs";
 import { registerDeckSettings } from "./runner-rest-deck.mjs";
 import {
@@ -69,7 +78,7 @@ import {
   toggleHauntSetback,
   toggleHauntUpgrade
 } from "./book-haunts.mjs";
-import { arrivalFor, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
+import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
 import { isLaterMoment } from "../core/day-ring.mjs";
@@ -145,12 +154,8 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "blank-inheritance";
 const TEMPLATE = `modules/${MODULE_ID}/templates/book/book.hbs`;
 const SETTING_STATE = "bookState";
-const SETTING_SIZE = "bookSize";
-export const SIZES = Object.freeze([
-  { id: "narrow", label: "Narrow", width: "clamp(520px, 30vw, 760px)" },
-  { id: "comfortable", label: "Comfortable", width: "clamp(620px, 38vw, 1040px)" },
-  { id: "wide", label: "Wide", width: "clamp(760px, 50vw, 1400px)" }
-]);
+const SETTING_WIDTH = "bookWidth";
+const SETTING_TEXT = "bookTextSize";
 const DEGREE_FROM_CONSOLE = { criticalSuccess: "crit", success: "success", failure: "fail", criticalFailure: "critfail" };
 const DEGREE_TO_CONSOLE = { crit: "criticalSuccess", success: "success", fail: "failure", critfail: "criticalFailure" };
 const ARM_MS = 6000;
@@ -168,13 +173,24 @@ export function registerBookSettings() {
     default: emptyBookState(),
     onChange: () => refreshBook()
   });
-  game.settings.register(MODULE_ID, SETTING_SIZE, {
+  game.settings.register(MODULE_ID, SETTING_WIDTH, {
     scope: "client",
     config: false,
-    type: String,
-    default: "comfortable",
+    type: Number,
+    default: 0,
     onChange: () => {
       applyBookWidth();
+      relayout();
+    }
+  });
+  game.settings.register(MODULE_ID, SETTING_TEXT, {
+    scope: "client",
+    config: false,
+    type: Number,
+    default: 1,
+    onChange: () => {
+      applyBookWidth();
+      refreshBook();
       relayout();
     }
   });
@@ -197,24 +213,76 @@ export function updateBook(step) {
     const after = step(before);
     if (!after || after === before) return before;
     await game.settings.set(MODULE_ID, SETTING_STATE, after);
+    exportBookStateSoon(after);
     return after;
   });
   writing = run.catch(() => {});
   return run;
 }
 
-const sizeId = () => {
+let exportTimer = null;
+/** Copy the state into storage/ a moment after the last change, so the debrief gets the evening's flags and choices. */
+function exportBookStateSoon(state) {
+  clearTimeout(exportTimer);
+  exportTimer = setTimeout(() => {
+    const { filename, data } = bookStateExport(state, new Date().toISOString());
+    writeStorageJson("", filename, data).catch((e) => console.warn("Blank Inheritance | the Book's state was not saved for the harvest:", e));
+  }, 2000);
+}
+
+const setting = (key, fallback) => {
   try {
-    const id = game.settings.get(MODULE_ID, SETTING_SIZE);
-    return SIZES.some((s) => s.id === id) ? id : "comfortable";
+    return game.settings.get(MODULE_ID, key) ?? fallback;
   } catch {
-    return "comfortable";
+    return fallback;
   }
 };
 
+/** The Book's width and the size of its words, as kept in this browser, drawn: --bi-book-width and --bi-book-zoom. */
 function applyBookWidth() {
-  const size = SIZES.find((s) => s.id === sizeId()) ?? SIZES[1];
-  document.body.style.setProperty("--bi-book-width", size.width);
+  document.body.style.setProperty("--bi-book-width", bookWidthCss(setting(SETTING_WIDTH, 0), window.innerWidth));
+  document.body.style.setProperty("--bi-book-zoom", String(textSizeOf(setting(SETTING_TEXT, 1))));
+}
+
+/**
+ * The grip on the Book's edge: drag it to make the Book wider or narrower (the stage beside it refits as it goes, and the
+ * width is kept when it is let go), an arrow key moves it a step, and a double-click puts it back to its usual width.
+ */
+function bindGrip(grip) {
+  const keep = (px) => game.settings.set(MODULE_ID, SETTING_WIDTH, clampBookWidth(px, window.innerWidth));
+  const pageWidth = () => grip.closest("#bi-book")?.querySelector(".bi-book")?.getBoundingClientRect().width ?? 0;
+  grip.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const from = { x: event.clientX, w: pageWidth() };
+    let live = from.w;
+    let frame = null;
+    grip.setPointerCapture?.(event.pointerId);
+    grip.classList.add("is-dragging");
+    const move = (e) => {
+      live = clampBookWidth(from.w + e.clientX - from.x, window.innerWidth);
+      document.body.style.setProperty("--bi-book-width", `${live}px`);
+      frame ??= requestAnimationFrame(() => { frame = null; relayout({ settle: false }); });
+    };
+    const up = (e) => {
+      grip.releasePointerCapture?.(e.pointerId);
+      grip.classList.remove("is-dragging");
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      grip.removeEventListener("pointercancel", up);
+      if (Math.abs(live - from.w) >= 1) keep(live);
+    };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+    grip.addEventListener("pointercancel", up);
+  });
+  grip.addEventListener("dblclick", () => game.settings.set(MODULE_ID, SETTING_WIDTH, 0));
+  grip.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    keep(pageWidth() + step * BOOK_WIDTH.step);
+  });
 }
 
 /** Fit the deck, the session rail and the stage camera beside the Book's new edge (the Runner's own routine, shared). */
@@ -233,7 +301,26 @@ const episodes = new Map();
 
 async function loadIndex() {
   if (!index) index = await fetchModuleJson("data/campaign/book/index.json").catch(() => ({ episodes: [] }));
-  return index;
+  // The pages made at the table are their own part of the Book once there is one (design/improvised-scenes.md).
+  const made = await loadImprov().catch(() => null);
+  if (!made?.records?.length) return index;
+  const pages = new Set(made.records.map((r) => r.sceneId)).size;
+  return { ...index, episodes: [...(index.episodes ?? []).filter((e) => e.id !== IMPROV_EPISODE), { id: IMPROV_EPISODE, title: "Made at the table", number: null, kind: IMPROV_EPISODE, scenes: pages }] };
+}
+
+let improvCache = null;
+/** The pages made at the table as an episode, with every compiled episode's cast so a page can name anyone in it. */
+async function improvisedEpisode() {
+  const version = improvState().version;
+  if (improvCache?.version === version) return improvCache.book;
+  const cast = [];
+  for (const ep of (await loadIndex()).episodes ?? []) {
+    if (ep.id === IMPROV_EPISODE) continue;
+    cast.push(...((await loadEpisode(ep.id))?.cast ?? []));
+  }
+  const book = await improvisedBook(cast);
+  improvCache = { version: improvState().version, book };
+  return book;
 }
 
 const overlaid = new Map();
@@ -241,6 +328,7 @@ const overlaid = new Map();
 /** An episode as the Book shows it: the compiled pages with Ingram's unmerged edits laid over them. */
 async function loadEpisode(id) {
   if (!id) return null;
+  if (id === IMPROV_EPISODE) return improvisedEpisode();
   if (!episodes.has(id)) episodes.set(id, await fetchModuleJson(`data/campaign/book/${id}.json`).catch(() => null));
   await loadBookEdits().catch((err) => console.warn("Blank Inheritance | The Book could not read the saved edits:", err));
   const version = bookEditsState().version;
@@ -256,6 +344,8 @@ export function resetBookCache() {
   episodes.clear();
   overlaid.clear();
   resetBookEditsCache();
+  improvCache = null;
+  resetImprovCache();
 }
 
 /** Every Book scene across every episode, by id: to know which episode a scene id (or a backdrop) belongs to. */
@@ -273,6 +363,11 @@ async function allScenes() {
  * at the end of the episode the table is in, since a night's rest comes after the day.
  */
 async function storyPlace(scene) {
+  if (scene.kind === "improvised") {
+    const story = await loadEpisode(bookState().story ?? "c1e1");
+    const number = story?.episode?.number ?? 0;
+    return { sceneId: scene.id, n: number * 100 + 60 + (scene.order ?? 0), title: `E${number} · Made at the table · ${scene.title}` };
+  }
   if (scene.kind === "haunt") {
     const story = await loadEpisode(bookState().story ?? "c1e1");
     const number = story?.episode?.number ?? 0;
@@ -321,24 +416,122 @@ function backdropScene(briefRef) {
   return matches.find((s) => s.getFlag(MODULE_ID, "kind") !== "sub") ?? matches[0] ?? null;
 }
 
-/** Move the table to a Book scene: its backdrop (with the map journey if the place changed), its sound, and the record. */
-async function goLiveTo(scene) {
+/** The place a Book page happens: its backdrop scene's place on the map, or null (off the map, or not placed yet). */
+function placeOfPage(scene) {
+  return backdropScene(scene?.backdrop)?.getFlag(MODULE_ID, "locationRef") ?? null;
+}
+
+let offMapByBrief = null;
+
+/**
+ * Why a page is off the map on purpose, in words ("A view from above"), or null: the reason its Scene Set entry carries
+ * (core/siting.mjs OFF_MAP_REASONS, set in the Location Editor's Story tab). Read once from the shipped Scene Set.
+ */
+async function offMapOfPage(scene) {
+  if (!offMapByBrief) {
+    // The repo's data/ ships as the module's data/campaign/, so the Scene Set is data/campaign/campaign/ (as city-layer.mjs reads it).
+    const set = await fetchModuleJson("data/campaign/campaign/scene-set.json").catch(() => null);
+    offMapByBrief = new Map((set?.scenes ?? []).filter((e) => e.offMap?.reason && e.kind !== "sub").map((e) => [e.briefRef, e.offMap.reason]));
+  }
+  const reason = offMapByBrief.get(scene?.backdrop);
+  return reason ? offMapLabel(reason) : null;
+}
+
+const placeNames = new Map();
+
+/** A place's name, from its location file, for the party line ("Old landing" when the file has none). */
+async function placeNameFor(ref) {
+  if (!placeNames.has(ref)) {
+    const loc = await fetchModuleJson(`data/campaign/locations/${ref}.json`).catch(() => null);
+    placeNames.set(ref, loc?.name ?? String(ref).replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()));
+  }
+  return placeNames.get(ref);
+}
+
+/**
+ * The party while it is split (design/world-map-destinations.md §7: the Scene Runner's party block, restored in the
+ * Book). A choice still open on The City; or the groups being run one at a time, whose turn it is, and each player's
+ * destination, which the GM can still change; or, split by hand from Go live, who stands where. Null while the party
+ * is together.
+ */
+async function splitContext(city, roster, names) {
+  const st = city.cityState();
+  const dests = st.departure?.destinations ?? [];
+  if (st.queue?.length) {
+    const label = new Map(dests.map((d) => [d.id, d.label]));
+    return {
+      isQueue: true,
+      question: st.departure?.question ?? null,
+      groups: st.queue.map((e) => ({
+        label: e.destinationIds.map((id) => label.get(id) ?? id).join(" · "),
+        names: e.userIds.map((uid) => names[uid] ?? uid).join(", "),
+        isNow: e.key === st.currentKey,
+        done: e.done
+      })),
+      players: roster
+        .filter((m) => st.assignment?.[m.userId])
+        .map((m) => ({ userId: m.userId, name: names[m.userId], options: dests.map((d) => ({ id: d.id, label: d.label, selected: d.id === st.assignment[m.userId] })) }))
+    };
+  }
+  if (st.departure && st.departure.status !== "gone") {
+    const decided = new Set([...Object.keys(st.departure.picks ?? {}), ...Object.keys(st.departure.ready ?? {})]);
+    return { isChoosing: true, question: st.departure.question ?? null, decided: roster.filter((m) => decided.has(m.userId)).length, total: roster.length };
+  }
+  const groups = whereEveryoneIs(roster, st.pawns ?? {}, { names });
+  if (!isSplit(groups)) return null;
+  for (const g of groups) g.label = g.placeRef ? await placeNameFor(g.placeRef) : "Not on the map yet";
+  return { isWhere: true, groups: groups.map((g) => ({ label: g.label, names: g.names.join(", ") })) };
+}
+
+/**
+ * Move the table to a Book scene: its backdrop, its sound, and the record. `goers` is who goes (user ids), or the whole
+ * party when it is null (Ingram, 2026-11-22: everyone together, or who goes where).
+ *
+ * With the party on the map, each one going walks there from wherever their pawn stands, all at once, and the rest stay
+ * where they are: what the Scene Runner did before the Book replaced it, and how a split party comes back together when
+ * everyone goes. Before anyone has a pawn, a change of place plays the party's journey across the map. The same place,
+ * or a scene off the map on purpose (a view from above, a dream: core/siting.mjs OFF_MAP_REASONS), is a straight cut.
+ * A scene already on show only walks whoever is joining it.
+ */
+async function goLiveTo(scene, { goers = null } = {}) {
   const target = backdropScene(scene.backdrop);
+  const toRef = target?.getFlag(MODULE_ID, "locationRef") ?? null;
+  const city = await import("./city-state.mjs");
+  const roster = city.cityRoster();
+  const going = goers ?? roster.map((m) => m.userId);
+  const onMap = Boolean(toRef) && city.hasPawns();
   if (target && game.scenes.active?.id !== target.id) {
-    const { cueScene } = await import("./director-panel.mjs");
     const fromRef = game.scenes.active?.getFlag(MODULE_ID, "locationRef") ?? null;
-    const toRef = target.getFlag(MODULE_ID, "locationRef") ?? null;
-    if (needsTravel(fromRef, toRef)) {
+    if (onMap) await city.sendGoersTo(going, toRef, target.id);
+    else if (needsTravel(fromRef, toRef)) {
       const { runTravelSequence } = await import("./travel.mjs");
       await runTravelSequence(fromRef, toRef, target.id);
-    } else await cueScene(target.id);
+    } else {
+      const { cueScene } = await import("./director-panel.mjs");
+      await cueScene(target.id);
+    }
+  } else if (target && onMap) {
+    await city.sendGoersTo(going, toRef, target.id, { cueIt: false });
   }
   if (scene.sound) applySoundscape(scene.sound).catch((err) => console.warn("Blank Inheritance | The Book could not set the sound:", err));
   const episodeId = await episodeOf(scene.id);
-  await updateBook((s) => goLive(s, scene.id, Date.now(), { episodeId, isHaunt: scene.kind === "haunt" }));
+  const isHaunt = scene.kind === "haunt" || scene.kind === "improvised";
+  await updateBook((s) => {
+    // Who is in the scene now: the goers, joined to whoever was already in it; null when that is everyone.
+    const joined = goers && s.live === scene.id && Array.isArray(s.here) ? [...new Set([...s.here, ...goers])] : goers;
+    const here = joined && !isEveryone(roster, joined) ? joined : null;
+    return goLive(s, scene.id, Date.now(), { episodeId, isHaunt, here });
+  });
   await followDayRing(scene, episodeId).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   await recordLogEntry({ text: `Live: ${scene.title}.`, nowIso: new Date().toISOString(), scene: target?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
 }
+
+/** The City's record changed (a pick, Go, a group done, a player moved): the Book's party line follows it. */
+Hooks.on("updateSetting", (setting) => {
+  if (setting?.key !== `${MODULE_ID}.cityState`) return;
+  const app = foundry.applications.instances.get("bi-book");
+  if (app?.rendered) app.render();
+});
 
 /**
  * When the table's scene changes by any route, the Book follows it if that scene is one of its backdrops. When The City
@@ -358,8 +551,18 @@ Hooks.on("updateScene", async (doc, change) => {
   const follow = isHaunt || readingHaunt;
   await followDayRing(found.scene, found.episodeId).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   if (state.live === found.scene.id && (!follow || state.reading === found.scene.id)) return;
+  // When The City runs one group's scene after a split, the scene's people are that group.
+  let here;
+  try {
+    const city = await import("./city-state.mjs");
+    const st = city.cityState();
+    const entry = (st.queue ?? []).find((e) => e.key === st.currentKey && e.briefRef === briefRef);
+    if (entry?.userIds?.length) here = isEveryone(city.cityRoster(), entry.userIds) ? null : entry.userIds;
+  } catch (err) {
+    console.warn("Blank Inheritance | The Book could not ask The City who is in this scene:", err);
+  }
   await updateBook((s) => {
-    let next = goLive(s, found.scene.id, Date.now(), { episodeId: found.episodeId, isHaunt });
+    let next = goLive(s, found.scene.id, Date.now(), { episodeId: found.episodeId, isHaunt, here });
     if (follow) next = setReading(setEpisode(next, found.episodeId), found.scene.id);
     return next;
   });
@@ -527,7 +730,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       focusLever: GMBook.#onFocusLever,
       openScene: GMBook.#onOpenScene,
       drawer: GMBook.#onDrawer,
-      size: GMBook.#onSize,
+      textSize: GMBook.#onTextSize,
+      admin: GMBook.#onAdmin,
       goLive: GMBook.#onGoLive,
       readOut: GMBook.#onReadOut,
       readPage: GMBook.#onReadPage,
@@ -552,6 +756,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleFlag: GMBook.#onToggleFlag,
       note: GMBook.#onNote,
       storySoFar: GMBook.#onStorySoFar,
+      codex: GMBook.#onCodex,
       episode: GMBook.#onEpisode,
       editPage: GMBook.#onEditPage,
       saveEdit: GMBook.#onSaveEdit,
@@ -576,7 +781,30 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       clockNudge: GMBook.#onClockNudge,
       clockAuto: GMBook.#onClockAuto,
       stageCue: GMBook.#onStageCue,
-      locations: GMBook.#onLocations
+      locations: GMBook.#onLocations,
+      improvise: GMBook.#onImprovise,
+      improvSave: GMBook.#onImprovSave,
+      improvCancel: GMBook.#onImprovCancel,
+      improvAnother: GMBook.#onImprovAnother,
+      improvBackdropCat: GMBook.#onImprovBackdropCat,
+      improvBackdrop: GMBook.#onImprovBackdrop,
+      peopleTab: GMBook.#onPeopleTab,
+      peoplePortraitCat: GMBook.#onPeoplePortraitCat,
+      peoplePortrait: GMBook.#onPeoplePortrait,
+      peopleMake: GMBook.#onPeopleMake,
+      peopleSearch: GMBook.#onPeopleSearch,
+      peopleFromCompendium: GMBook.#onPeopleFromCompendium,
+      peopleBringOn: GMBook.#onPeopleBringOn,
+      trkAdd: GMBook.#onTrackerAdd,
+      trkNudge: GMBook.#onTrackerNudge,
+      trkEnd: GMBook.#onTrackerEnd,
+      trkRemove: GMBook.#onTrackerRemove,
+      goer: GMBook.#onGoer,
+      choose: GMBook.#onChoose,
+      choosePage: GMBook.#onChoosePage,
+      chooseKind: GMBook.#onChooseKind,
+      chooseCancel: GMBook.#onChooseCancel,
+      chooseOpen: GMBook.#onChooseOpen
     }
   };
 
@@ -598,9 +826,19 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   #focus = null;
   #shown = null;
   #moving = null;
+  /** Who goes when Go live is pressed: null for everyone, or the user ids lit on the chips (core/book/party.mjs). */
+  #goers = null;
+  /** Let them choose: { pages, kind, question } while the panel is open, else null. */
+  #choosing = null;
   /** The page being edited: { sceneId, text, check, saving, error }, or null. */
   #editing = null;
   #checkTimer = null;
+  /** The sheet for a scene made at the table (design/improvised-scenes.md), or null. */
+  #improvising = null;
+  /** The Bring on drawer (design/improv-kit.md §2): which way, what is picked, the last search. */
+  #people = { tab: "make", category: null, portraitId: null, name: "", is: "", archetype: null, level: null, query: "", results: null, busy: null, error: null };
+  /** The Trackers drawer's form (design/improv-kit.md §3). */
+  #trk = { kind: "progress", error: null };
 
   get isOpen() {
     return this.#open;
@@ -647,6 +885,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         this.#focus = null;
         this.#readOut = null;
         this.#armed = null;
+        this.#goers = null;
+        this.#choosing = null;
       }
       this.#shown = shown;
     }
@@ -663,12 +903,17 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         l.focused = this.#focus === l.id || l.promptOpen || l.checkOpen;
       }
     }
-    const size = sizeId();
     const page = view.empty ? null : book.scenes.find((s) => s.id === view.scene.id) ?? null;
     if (this.#editing && this.#editing.sceneId !== page?.id) this.#editing = null;
     const edit = page?.edit ?? null;
+    const party = await this.#partyContext(book, view, state);
     return {
+      ...party,
       open: this.#open,
+      improvising: await this.#improvContext(),
+      people: this.#drawer === "people" ? await this.#peopleContext() : null,
+      trackers: this.#drawer === "trackers" ? this.#trackersContext() : null,
+      showTabs: !this.#editing && !this.#improvising,
       view,
       tab: this.#tab,
       tabs: TABS.map((id, i) => ({
@@ -681,7 +926,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
           : id === "play" ? view.leverCounts?.available ?? 0 : id === "land" ? view.landings?.length ?? 0 : view.open?.read?.length ?? 0
       })),
       drawer: this.#drawer,
-      sizes: SIZES.map((s) => ({ ...s, on: s.id === size })),
+      textSize: textSizeView(setting(SETTING_TEXT, 1)),
+      adminOpen: Boolean(foundry.applications.instances.get("bi-admin")?.rendered),
       armedGoLive: this.#armed === "goLive",
       moving: this.#moving,
       armedClose: this.#armed === "close",
@@ -692,7 +938,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       editInfo: edit ? { ...edit, since: savedLabel(edit.at, Date.now()) } : null,
       editing: this.#editing ? { ...this.#editing, canSave: this.#editing.check.ok && this.#editing.text !== page?.source && !this.#editing.saving } : null,
       armedDiscard: this.#armed === "discardEdit",
-      canSeal: Boolean(page?.file && page?.sourceHash) && view.scene?.isDraft && !this.#editing,
+      canSeal: Boolean(page?.file && page?.sourceHash) && view.scene?.isDraft && !this.#editing && page?.kind !== "improvised",
       armedSeal: this.#armed === "seal",
       sealInfo: page?.sealPending ? { ...page.sealPending, since: savedLabel(page.sealPending.at, Date.now()) } : null
     };
@@ -701,6 +947,18 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender?.(context, options);
     this.element.classList.toggle("bi-book--open", this.#open);
+    // The party while split: each player's destination, which the GM can still change after Go.
+    for (const select of this.element.querySelectorAll("select[data-bi-reassign]")) {
+      select.addEventListener("change", async () => {
+        const { reassignCityPlayer } = await import("./city-state.mjs");
+        await reassignCityPlayer(select.dataset.userId, select.value);
+        this.render();
+      });
+    }
+    // Let them choose: the question is kept as it is typed, so a press elsewhere in the panel never loses it.
+    this.element.querySelector("[name='bi-choose-question']")?.addEventListener("input", (event) => {
+      if (this.#choosing) this.#choosing.question = event.target.value;
+    });
     const note = this.element.querySelector(".bi-book__note-input");
     note?.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
@@ -709,6 +967,14 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     });
     if (this.#readOut) this.element.querySelector(".bi-book__readout")?.focus();
+    // The sheet's Where and its kind of place change what it offers: read what is typed, find a building, draw again.
+    for (const el of this.element.querySelectorAll("[data-improv-refresh]")) {
+      el.addEventListener("change", () => this.#refreshImprov({ skip: 0 }));
+    }
+    if (this.#improvising && !this.#improvising.focused) {
+      this.#improvising.focused = true;
+      this.element.querySelector(".bi-improv__title")?.focus();
+    }
     const area = this.element.querySelector(".bi-book__edit-text");
     if (area && this.#editing) {
       // Typing never re-renders the window (the caret and the scroll stay where they are): the check under the box and
@@ -734,6 +1000,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         GMBook.#onReadPage.call(this, event, { dataset: { step: "-1" } });
       } else if (event.key === "Escape") GMBook.#onReadClose.call(this);
     });
+    const grip = this.element.querySelector(".bi-book__grip");
+    if (grip) bindGrip(grip);
+    // the stage's controls stand in the Stage drawer while it is open, and go where the Book now says whenever it is drawn
+    import("./stagecraft-bridge.mjs").then((m) => m.refreshStageControls?.()).catch(() => {});
   }
 
   /* ---------------------------------------------------------------- helpers */
@@ -834,22 +1104,33 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render();
   }
 
-  static async #onSize(event, target) {
-    if (SIZES.some((s) => s.id === target.dataset.size)) await game.settings.set(MODULE_ID, SETTING_SIZE, target.dataset.size);
-    this.render();
+  /** The Admin key on the Book's top line: the admin panel, open or put away (foundry/admin-button.mjs). */
+  static async #onAdmin() {
+    const { toggleAdminPanel } = await import("./admin-button.mjs");
+    await toggleAdminPanel();
+  }
+
+  /** A- and A+: the Book's words a step smaller or bigger (kept in this browser; the header shows the size). */
+  static async #onTextSize(event, target) {
+    await game.settings.set(MODULE_ID, SETTING_TEXT, stepTextSize(setting(SETTING_TEXT, 1), Number(target.dataset.step)));
   }
 
   /* ---------------------------------------------------------------- going live */
 
   static async #onGoLive() {
-    if (this.#moving || !this.#arm("goLive")) return;
+    if (this.#moving) return;
+    const { cityRoster } = await import("./city-state.mjs");
+    const goers = this.#goers === null ? null : goersFor(cityRoster(), this.#goers);
+    if (goers && !goers.length) return ui.notifications.warn("Nobody is going: light at least one player's chip.");
+    if (!this.#arm("goLive")) return;
     const { scene } = await this.#current();
     if (!scene) return;
     // A journey across the map takes half a minute: say so, and refuse a second press until it lands.
     this.#moving = scene.title;
     this.render();
     try {
-      await goLiveTo(scene);
+      await goLiveTo(scene, { goers });
+      this.#goers = null;
     } catch (err) {
       console.error("Blank Inheritance | The Book could not move the table:", err);
       ui.notifications.warn("The Book could not move the table to that scene. The scene is still open here.");
@@ -857,6 +1138,98 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#moving = null;
     }
     this.render();
+  }
+
+  /* ---------------------------------------------------------------- who goes where (core/book/party.mjs) */
+
+  /** One player's chip by Go live: lit, they go; dark, they stay where they are. */
+  static async #onGoer(event, target) {
+    const { cityRoster } = await import("./city-state.mjs");
+    this.#goers = toggleGoer(cityRoster(), this.#goers, target.dataset.userId);
+    if (this.#armed === "goLive") this.#armed = null;
+    this.render();
+  }
+
+  /** Let them choose: the panel opens with the page being read already on offer. */
+  static #onChoose() {
+    this.#choosing = { pages: this.#shown ? [this.#shown] : [], kind: "free", question: "" };
+    this.render();
+  }
+
+  static #onChoosePage(event, target) {
+    if (!this.#choosing) return;
+    const pages = new Set(this.#choosing.pages);
+    const id = target.dataset.pageId;
+    if (pages.has(id)) pages.delete(id);
+    else pages.add(id);
+    this.#choosing = { ...this.#choosing, pages: [...pages] };
+    this.render();
+  }
+
+  static #onChooseKind(event, target) {
+    if (!this.#choosing) return;
+    this.#choosing = { ...this.#choosing, kind: target.dataset.kind === "together" ? "together" : "free" };
+    this.render();
+  }
+
+  static #onChooseCancel() {
+    this.#choosing = null;
+    this.render();
+  }
+
+  /** Put the choice to the players: the pages on offer become a departure on The City, and the table goes there. */
+  static async #onChooseOpen() {
+    if (!this.#choosing) return;
+    const state = bookState();
+    const idx = await loadIndex();
+    const book = await loadEpisode(state.episode ?? idx.episodes?.[0]?.id ?? null);
+    const offered = (book?.scenes ?? []).filter((s) => this.#choosing.pages.includes(s.id));
+    const pages = await Promise.all(offered.map(async (s) => ({ id: s.id, title: s.title, placeRef: placeOfPage(s), briefRef: s.backdrop ?? null, offMap: await offMapOfPage(s) })));
+    const { departure, skipped } = departureFromPages(pages, { kind: this.#choosing.kind, question: this.#choosing.question });
+    if (!departure) return ui.notifications.warn("None of those pages has a place on the map to go to.");
+    const live = (book?.scenes ?? []).find((s) => s.id === state.live) ?? null;
+    const { openCityDeparture } = await import("./city-state.mjs");
+    await openCityDeparture(departure, { sourceBriefId: live?.backdrop ?? null });
+    this.#choosing = null;
+    if (skipped.length) ui.notifications.info(`Left out, with no place on the map to walk to: ${skipped.map((s) => s.title).join(", ")}.`);
+    this.render();
+  }
+
+  /** What the Book shows of the party: the chips by Go live, the choice panel, and the party while it is split. */
+  async #partyContext(book, view, state) {
+    const none = { whoGoes: null, choosing: null, party: null, liveWho: null };
+    if (view.empty || !game.user?.isGM) return none;
+    let city;
+    try {
+      city = await import("./city-state.mjs");
+    } catch (err) {
+      console.warn("Blank Inheritance | The Book could not reach The City:", err);
+      return none;
+    }
+    const roster = city.cityRoster();
+    const names = Object.fromEntries(roster.map((m) => [m.userId, m.characterName || m.name]));
+    const chips = goerChips(roster, this.#goers);
+    const going = chips.filter((c) => c.going);
+    return {
+      whoGoes: roster.length ? { chips, everyone: going.length === roster.length, names: going.map((c) => c.name).join(", ") } : null,
+      choosing: this.#choosing ? await this.#choosingContext(book) : null,
+      party: await splitContext(city, roster, names),
+      liveWho: Array.isArray(state.here) && state.here.length ? state.here.map((id) => names[id] ?? id).join(", ") : null
+    };
+  }
+
+  /**
+   * The pages of this Book that can be offered, each with its place. A page at a meta place (off the map on purpose)
+   * says why, in the Location Editor's words ("Meta place: A view from above"); one not placed yet says so. Neither can
+   * be walked to.
+   */
+  async #choosingContext(book) {
+    const pages = await Promise.all((book?.scenes ?? []).filter((s) => s.kind !== "haunt").map(async (s) => {
+      const real = Boolean(placeOfPage(s));
+      const offMap = real ? null : await offMapOfPage(s);
+      return { id: s.id, title: s.title, real, on: real && this.#choosing.pages.includes(s.id), why: real ? null : offMap ? `Meta place: ${offMap}` : "No place on the map yet" };
+    }));
+    return { together: this.#choosing.kind === "together", question: this.#choosing.question, pages, count: pages.filter((p) => p.on).length };
   }
 
   /* ---------------------------------------------------------------- the read-aloud */
@@ -1076,7 +1449,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onAttitude(event, target) {
     const { scene, book } = await this.#current();
     const person = castIndex(book)[target.dataset.personId];
-    await updateBook((s) => setAttitude(s, target.dataset.personId, target.dataset.step, { at: Date.now(), scene: scene?.id, name: person?.name ?? target.dataset.personId, why: "the GM's call" }));
+    // `from`: where they stood before, their cast start when the ledger has never moved them (design/npc-agent.md, Attitudes)
+    await updateBook((s) => setAttitude(s, target.dataset.personId, target.dataset.step, { at: Date.now(), scene: scene?.id, name: person?.name ?? target.dataset.personId, why: "the GM's call", by: "gm", from: person?.start ?? "indifferent" }));
   }
 
   /* ---------------------------------------------------------------- landings */
@@ -1139,6 +1513,370 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     ui.notifications.info("Noted.");
   }
 
+  /* ---------------------------------------------------------------- a scene made at the table */
+
+  /** What the sheet draws: the choices it offers and what has been typed so far. */
+  async #improvContext() {
+    const s = this.#improvising;
+    if (!s) return null;
+    const places = await placeChoices().catch(() => []);
+    const cast = [];
+    const seen = new Set();
+    for (const ep of (await loadIndex()).episodes ?? []) {
+      if (ep.id === IMPROV_EPISODE) continue;
+      for (const p of (await loadEpisode(ep.id))?.cast ?? []) if (!seen.has(p.id)) { seen.add(p.id); cast.push({ id: p.id, name: p.name, on: s.cast.includes(p.id) }); }
+    }
+    cast.sort((a, b) => a.name.localeCompare(b.name));
+    const looks = (game.scenes?.contents ?? [])
+      .filter((sc) => sc.getFlag(MODULE_ID, "briefRef") && sc.getFlag(MODULE_ID, "kind") !== "sub")
+      .map((sc) => ({ ref: sc.getFlag(MODULE_ID, "briefRef"), name: sc.name, on: sc.getFlag(MODULE_ID, "briefRef") === s.backdrop }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const here = currentPlaceId();
+    const hereName = here ? places.find((p) => p.id === here)?.name ?? here : null;
+    const shelf = await backdropChoices().catch((err) => { console.warn("Blank Inheritance | The backdrops could not be read:", err); return []; });
+    const category = shelf.find((c) => c.id === s.backdropCategory) ?? null;
+    return {
+      ...s,
+      shelf: shelf.map((c) => ({ id: c.id, label: c.label, count: c.items.length, on: c.id === s.backdropCategory })),
+      backdrops: category ? category.items.map((b) => ({ ...b, on: b.id === s.backdropId })) : [],
+      backdropLabel: s.backdropId ? await backdropLabel(s.backdropId).catch(() => s.backdropId) : null,
+      places,
+      cast,
+      looks,
+      hereName,
+      families: PLACE_FAMILIES.map((f) => ({ ...f, on: f.id === s.family })),
+      skills: SKILLS,
+      checks: s.checks.map((c, i) => ({ ...c, n: i + 1, skills: SKILLS.map((k) => ({ name: k, on: k === c.skill })) })),
+      whereLater: s.where === "later",
+      whereNear: s.where === "near",
+      wherePlace: s.where === "place",
+      // Typing never redraws the sheet, so the keys stay on while it is being filled; Make it says what is missing.
+      canSave: !s.saving
+    };
+  }
+
+  /** Read the sheet as typed into this.#improvising (typing never re-renders it). */
+  #readImprovForm() {
+    const s = this.#improvising;
+    const root = this.element?.querySelector(".bi-improv");
+    if (!s || !root) return s;
+    const val = (sel) => root.querySelector(sel)?.value ?? "";
+    s.title = val(".bi-improv__title");
+    s.where = root.querySelector("input[name=bi-improv-where]:checked")?.value ?? s.where;
+    s.family = val(".bi-improv__family") || s.family;
+    s.placeName = val(".bi-improv__place");
+    s.cast = [...(root.querySelector(".bi-improv__cast")?.selectedOptions ?? [])].map((o) => o.value);
+    s.newPeople = val(".bi-improv__people");
+    s.read = val(".bi-improv__read");
+    s.checks = s.checks.map((c, i) => ({
+      skill: val(`.bi-improv__skill[data-n="${i + 1}"]`),
+      dc: Number(val(`.bi-improv__dc[data-n="${i + 1}"]`)) || c.dc,
+      gets: val(`.bi-improv__gets[data-n="${i + 1}"]`)
+    }));
+    s.notes = val(".bi-improv__notes");
+    s.backdrop = val(".bi-improv__backdrop") || null;
+    return s;
+  }
+
+  static #onImprovBackdropCat(event, target) {
+    const s = this.#readImprovForm();
+    if (!s) return;
+    s.backdropCategory = s.backdropCategory === target.dataset.category ? null : target.dataset.category;
+    this.render();
+  }
+
+  static #onImprovBackdrop(event, target) {
+    const s = this.#readImprovForm();
+    if (!s) return;
+    s.backdropId = s.backdropId === target.dataset.backdrop ? null : target.dataset.backdrop;
+    this.render();
+  }
+
+  /* ---------------------------------------------------------------- someone to bring on (design/improv-kit.md §2) */
+
+  async #peopleContext() {
+    const p = this.#people;
+    const level = (() => { try { return partyLevel(); } catch { return 1; } })();
+    const [archetypes, portraits] = await Promise.all([archetypeChoices().catch(() => []), portraitChoices().catch(() => [])]);
+    if (!p.archetype && archetypes.length) p.archetype = archetypes[0].id;
+    if (p.level === null) p.level = level;
+    const cat = portraits.find((c) => c.id === p.category) ?? portraits[0] ?? null;
+    const made = game.actors.filter((a) => a.getFlag(MODULE_ID, "madeAtTheTable") || a.getFlag(MODULE_ID, "fromCompendium")).map((a) => ({ id: a.id, name: a.name, img: a.img, level: a.system?.details?.level?.value ?? null }));
+    return {
+      ...p,
+      make: p.tab === "make",
+      compendium: p.tab === "compendium",
+      archetypes: archetypes.map((a) => ({ ...a, on: a.id === p.archetype })),
+      levels: levelChoices(level).map((l) => ({ ...l, on: l.level === p.level })),
+      categories: portraits.map((c) => ({ id: c.id, label: c.label, count: c.items.length, on: c.id === cat?.id })),
+      portraits: (cat?.items ?? []).map((i) => ({ ...i, on: i.id === p.portraitId })),
+      made: made.reverse()
+    };
+  }
+
+  #readPeopleForm() {
+    const root = this.element?.querySelector(".bi-people");
+    if (!root) return this.#people;
+    const val = (sel) => root.querySelector(sel)?.value;
+    const p = this.#people;
+    if (val(".bi-people__name") !== undefined) p.name = val(".bi-people__name");
+    if (val(".bi-people__is") !== undefined) p.is = val(".bi-people__is");
+    if (val(".bi-people__archetype")) p.archetype = val(".bi-people__archetype");
+    if (val(".bi-people__level") !== undefined && val(".bi-people__level") !== "") p.level = Number(val(".bi-people__level"));
+    if (val(".bi-people__query") !== undefined) p.query = val(".bi-people__query");
+    return p;
+  }
+
+  static #onPeopleTab(event, target) {
+    this.#readPeopleForm();
+    this.#people.tab = target.dataset.tab;
+    this.#people.error = null;
+    this.render();
+  }
+
+  static #onPeoplePortraitCat(event, target) {
+    this.#readPeopleForm();
+    this.#people.category = target.dataset.category;
+    this.render();
+  }
+
+  static #onPeoplePortrait(event, target) {
+    this.#readPeopleForm();
+    this.#people.portraitId = this.#people.portraitId === target.dataset.portrait ? null : target.dataset.portrait;
+    this.render();
+  }
+
+  async #bring(actor) {
+    try {
+      await bringOn(actor);
+      await recordLogEntry({ text: `Brought on: ${actor.name}.`, nowIso: new Date().toISOString(), scene: game.scenes.active?.name ?? null, subject: "book:people" }).catch(() => {});
+      ui.notifications.info(`${actor.name} is on the stage.`);
+    } catch (err) {
+      console.error("Blank Inheritance | Could not bring someone on:", err);
+      this.#people.error = `${actor.name} was made, but could not be put on the stage: ${err?.message ?? err}`;
+    }
+  }
+
+  static async #onPeopleMake() {
+    const p = this.#readPeopleForm();
+    if (p.busy) return;
+    if (!String(p.name ?? "").trim()) { p.error = "Give them a name."; return this.render(); }
+    p.busy = "Making…";
+    p.error = null;
+    this.render();
+    try {
+      const actor = await makeSomeone({ name: p.name, is: p.is, archetype: p.archetype, level: p.level, portraitId: p.portraitId });
+      await recordLogEntry({ text: `Made at the table: ${actor.name}${p.is ? `, ${p.is}` : ""} (${p.archetype}, level ${p.level}).`, nowIso: new Date().toISOString(), subject: "book:people" }).catch(() => {});
+      await this.#bring(actor);
+      Object.assign(p, { name: "", is: "", portraitId: null });
+    } catch (err) {
+      console.error("Blank Inheritance | Could not make someone:", err);
+      p.error = `Not made: ${err?.message ?? err}`;
+    }
+    p.busy = null;
+    this.render();
+  }
+
+  static async #onPeopleSearch() {
+    const p = this.#readPeopleForm();
+    p.busy = "Searching…";
+    this.render();
+    try {
+      const level = (() => { try { return partyLevel(); } catch { return 1; } })();
+      p.results = (await searchCompendium({ query: p.query, party: level })).map((e) => ({ ...e, traits: (e.traits ?? []).slice(0, 4).join(", ") }));
+      p.error = p.results.length ? null : "Nothing in the compendium matches near the party's level.";
+    } catch (err) {
+      console.error("Blank Inheritance | The compendium could not be searched:", err);
+      p.error = `The compendium could not be searched: ${err?.message ?? err}`;
+    }
+    p.busy = null;
+    this.render();
+  }
+
+  static async #onPeopleFromCompendium(event, target) {
+    const p = this.#readPeopleForm();
+    if (p.busy) return;
+    p.busy = "Bringing them in…";
+    this.render();
+    try {
+      const actor = await bringFromCompendium(target.dataset.uuid);
+      await recordLogEntry({ text: `From the compendium: ${actor.name} (level ${actor.system?.details?.level?.value ?? "?"}).`, nowIso: new Date().toISOString(), subject: "book:people" }).catch(() => {});
+      await this.#bring(actor);
+    } catch (err) {
+      console.error("Blank Inheritance | Could not bring that creature in:", err);
+      p.error = `Not brought in: ${err?.message ?? err}`;
+    }
+    p.busy = null;
+    this.render();
+  }
+
+  static async #onPeopleBringOn(event, target) {
+    const actor = game.actors.get(target.dataset.actorId);
+    if (!actor) return;
+    await this.#bring(actor);
+    this.render();
+  }
+
+  /* ---------------------------------------------------------------- trackers (design/improv-kit.md §3) */
+
+  #trackersContext() {
+    const list = trackerState().list.map((t) => {
+      const v = trackerView(t);
+      const fields = t.kind === "chase" ? [["have", "Chase Points"], ["other", "The other side"]] : t.kind === "infiltration" ? [["awareness", "Awareness"], ["edge", "Edge"]] : t.kind === "countdown" ? [["filled", "Time gone"]] : [["points", "Points"]];
+      return { ...v, fields: fields.map(([field, label]) => ({ field, label })) };
+    });
+    return {
+      ...this.#trk,
+      kinds: Object.entries(TRACKER_KINDS).map(([id, k]) => ({ id, label: k.label, hint: k.hint, from: k.from, on: id === this.#trk.kind })),
+      kind: this.#trk.kind,
+      isProgress: this.#trk.kind === "progress",
+      isInfluence: this.#trk.kind === "influence",
+      isChase: this.#trk.kind === "chase",
+      isInfiltration: this.#trk.kind === "infiltration",
+      isCountdown: this.#trk.kind === "countdown",
+      hint: TRACKER_KINDS[this.#trk.kind].hint,
+      list,
+      any: list.length > 0
+    };
+  }
+
+  static async #onTrackerAdd(event, target) {
+    const root = this.element?.querySelector(".bi-trkform");
+    const kind = target.dataset.kind ?? root?.querySelector(".bi-trkform__kind")?.value ?? this.#trk.kind;
+    if (target.dataset.kind) { this.#trk.kind = kind; this.#trk.error = null; return this.render(); }
+    const val = (sel) => root?.querySelector(sel)?.value ?? "";
+    const thresholds = val(".bi-trkform__thresholds").split(/\n+/).map((line) => line.trim()).filter(Boolean).map((line) => {
+      const m = line.match(/^(\d+)\s*[:.\-–]?\s*(.*)$/);
+      return m ? { at: Number(m[1]), text: m[2] } : null;
+    }).filter(Boolean);
+    try {
+      const t = makeTracker(kind, {
+        name: val(".bi-trkform__name"), size: val(".bi-trkform__size") || undefined, goal: val(".bi-trkform__goal") || undefined,
+        thresholds: thresholds.length ? thresholds : undefined, person: val(".bi-trkform__name"),
+        count: val(".bi-trkform__count") || undefined, need: val(".bi-trkform__need") || undefined, lead: val(".bi-trkform__lead") || undefined,
+        max: val(".bi-trkform__max") || undefined, length: val(".bi-trkform__length") || undefined, unit: val(".bi-trkform__unit") || undefined, then: val(".bi-trkform__then") || undefined
+      }, { id: foundry.utils.randomID(8), at: new Date().toISOString() });
+      await updateTrackers((s) => addTracker(s, t));
+      await recordLogEntry({ text: `Tracker: ${trackerView(t).label} · ${t.name}.`, nowIso: new Date().toISOString(), subject: "book:trackers" }).catch(() => {});
+      this.#trk.error = null;
+    } catch (err) {
+      this.#trk.error = err?.message ?? String(err);
+    }
+    this.render();
+  }
+
+  static async #onTrackerNudge(event, target) {
+    const { id, field, delta } = target.dataset;
+    await updateTrackers((s) => updateTracker(s, id, (t) => nudgeTracker(t, field, Number(delta))));
+    this.render();
+  }
+
+  static async #onTrackerEnd(event, target) {
+    const t = trackerState().list.find((x) => x.id === target.dataset.id);
+    if (!t) return;
+    await updateTrackers((s) => updateTracker(s, t.id, (x) => endTracker(x, !x.ended)));
+    if (!t.ended) await recordLogEntry({ text: `Tracker ended: ${t.name} (${trackerView(t).line}).`, nowIso: new Date().toISOString(), subject: "book:trackers" }).catch(() => {});
+    this.render();
+  }
+
+  static async #onTrackerRemove(event, target) {
+    if (!this.#arm(`trkRemove:${target.dataset.id}`)) return this.render();
+    await updateTrackers((s) => removeTracker(s, target.dataset.id));
+    this.render();
+  }
+
+  async #refreshImprov({ skip }) {
+    const s = this.#readImprovForm();
+    if (!s) return;
+    s.skip = skip;
+    s.suggestion = null;
+    s.finding = null;
+    if (s.where === "near") {
+      if (!currentPlaceId()) s.finding = "The table's scene has no place on the map, so there is nothing to search round. Pick a place, or decide later.";
+      else {
+        s.finding = "Looking…";
+        this.render();
+        try {
+          s.suggestion = await suggestBuilding(s.family, { skip });
+          s.finding = s.suggestion ? null : skip ? "No more of that kind within 600 m." : "None of that kind within 600 m. Try another kind, or decide later.";
+        } catch (err) {
+          console.error("Blank Inheritance | The Book could not search the map:", err);
+          s.finding = "The map's buildings could not be read. Pick a place, or decide later.";
+        }
+      }
+    }
+    this.render();
+  }
+
+  static async #onImprovise() {
+    if (this.#improvising) return GMBook.#onImprovCancel.call(this);
+    if (this.#blockedByEdit()) return;
+    this.#drawer = null;
+    this.#readOut = null;
+    const dc = (() => { try { return standardDc(); } catch { return 15; } })();
+    this.#improvising = {
+      // D121: an improvised scene needs no place on the map. The finder stays for Claude's own tool (design/map-finder.md).
+      title: "", where: "later", family: "food", backdropCategory: null, backdropId: null, placeName: "", cast: [], newPeople: "", read: "",
+      checks: [0, 1, 2].map(() => ({ skill: "", dc, gets: "" })), notes: "", backdrop: null,
+      suggestion: null, skip: 0, finding: null, saving: false, error: null, focused: false
+    };
+    if (this.#improvising.where === "near") return this.#refreshImprov({ skip: 0 });
+    this.render();
+  }
+
+  static async #onImprovAnother() {
+    if (!this.#improvising) return;
+    await this.#refreshImprov({ skip: (this.#improvising.skip ?? 0) + 1 });
+  }
+
+  static #onImprovCancel() {
+    this.#improvising = null;
+    this.render();
+  }
+
+  static async #onImprovSave(event, target) {
+    const s = this.#readImprovForm();
+    if (!s || s.saving) return;
+    if (!s.title.trim()) { s.error = "Give it a title."; return this.render(); }
+    if (s.where === "near" && !s.suggestion) { s.error = "No building was found near here: pick a place the story has, or decide later."; return this.render(); }
+    const places = await placeChoices().catch(() => []);
+    let place = { kind: "later" };
+    if (s.where === "near" && s.suggestion) place = s.suggestion;
+    else if (s.where === "place") {
+      const name = s.placeName.trim().toLowerCase();
+      const hit = places.find((p) => p.name.toLowerCase() === name || p.id === name);
+      if (!hit) { s.error = s.placeName.trim() ? `No place is called "${s.placeName.trim()}". Pick one from the list, or decide later.` : "Pick a place from the list, or decide later."; return this.render(); }
+      place = { kind: "location", id: hit.id, name: hit.name };
+    }
+    const newPeople = s.newPeople.split(/\n+/).map((line) => line.trim()).filter(Boolean).map((line) => {
+      const [name, ...rest] = line.split(/\s*[:,–-]\s+/);
+      return { name: name.trim(), is: rest.join(", ").trim() };
+    });
+    s.saving = true;
+    s.error = null;
+    this.render();
+    try {
+      const record = await saveImprovSheet({ title: s.title, place, cast: s.cast, newPeople, read: s.read, checks: s.checks, notes: s.notes, backdrop: s.backdropId ? null : s.backdrop, backdropId: s.backdropId ?? null });
+      // A backdrop from the library becomes a scene of its own, a Stagecraft stage found by this page (design/improv-kit.md §1).
+      if (record.backdropId) await makeBackdropScene({ pageId: record.sceneId, title: record.title, backdropId: record.backdropId });
+      improvCache = null;
+      await recordLogEntry({ text: improvLogLine(record), nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${record.sceneId}` }).catch(() => {});
+      this.#improvising = null;
+      this.#tab = "open";
+      await updateBook((st) => setReading(setEpisode(st, IMPROV_EPISODE), record.sceneId));
+      ui.notifications.info(`Made: ${record.title}. It is in the Book under Made at the table.`);
+      if (target?.dataset?.live === "yes") {
+        const scene = (await loadEpisode(IMPROV_EPISODE))?.scenes?.find((x) => x.id === record.sceneId);
+        if (scene) await goLiveTo(scene);
+      }
+    } catch (err) {
+      console.error("Blank Inheritance | The Book could not keep the new scene:", err);
+      s.saving = false;
+      s.error = `Not kept: ${err?.message ?? err}. What you typed is still here; try again.`;
+    }
+    this.render();
+  }
+
   /* ---------------------------------------------------------------- editing the page */
 
   static async #onEditPage() {
@@ -1162,7 +1900,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#editing.error = null;
     this.render();
     try {
-      await saveBookEdit({ scene, episode: book.episode.id, text });
+      if (book.episode.id === IMPROV_EPISODE) await saveImprovText({ scene, text });
+      else await saveBookEdit({ scene, episode: book.episode.id, text });
       this.#editing = null;
       overlaid.clear();
       ui.notifications.info(`Saved: ${scene.title}. Your version is what the Book shows now.`);
@@ -1202,6 +1941,12 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #onStorySoFar() {
     openStorySoFar();
+  }
+
+  /** The Codex (design/linked-story.md): at a person's page when the key is on a person, at the top from the footer. */
+  static #onCodex(event, target) {
+    const castId = target?.dataset?.personId || null;
+    openCodex(castId ? { castId } : {});
   }
 
   /* ---------------------------------------------------------------- a haunt (book-haunts.mjs) */

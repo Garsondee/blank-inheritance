@@ -107,15 +107,14 @@ test("the strip says which facts it could not place, and how many each lane hold
   assert.deepEqual(unplacedGroups(SNAP, tl, "lane:cicada").map((g) => g.entity), ["manako"]);
 });
 
-test("decisions are grouped by how soon they are needed, soonest first", () => {
+test("decisions are grouped by how soon they are needed, soonest first; past this chapter is ethereal (D114)", () => {
   const g = Object.fromEntries(decisionGroups(SNAP).map((x) => [x.key, x]));
-  assert.deepEqual(Object.keys(g), ["now", "book", "later", "event", "none"]);
+  assert.deepEqual(Object.keys(g), ["now", "later", "event", "none"]);
   assert.deepEqual(g.event.items.map((d) => d.id), ["cicada.event"], "a deadline that is a moment in the story is not 'no deadline'");
   assert.deepEqual(g.now.items.map((d) => d.id), ["statue.material", "cicada.relied"], "due by Episode Two, and one a scene relies on");
-  assert.deepEqual(g.book.items.map((d) => d.id), ["manako.revenge"], "due before Chapter 3, inside Book I");
-  assert.deepEqual(g.later.items.map((d) => d.id), ["cicada.later"], "Book II is past the horizon");
+  assert.deepEqual(g.later.items.map((d) => d.id), ["manako.revenge", "cicada.later"], "Chapter 3 and Book II are past the horizon, the chapter the table is in");
   assert.deepEqual(g.none.items.map((d) => d.id), ["cicada.nodeadline"]);
-  assert.match(g.book.title, /Book I$/);
+  assert.match(g.later.title, /ethereal/);
   assert.equal(decisionGroups({ ...SNAP, facts: SNAP.facts.filter((f) => f.status !== "open") }).length, 0);
 });
 

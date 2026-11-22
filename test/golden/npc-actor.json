@@ -42,11 +42,19 @@
         "value": 0
       },
       "blurb": "Diagnostic Fixture",
-      "publicNotes": "<p>Diagnostic Fixture</p>"
+      "publicNotes": "<p>Diagnostic Fixture</p>",
+      "alliance": null
     }
   },
   "items": [],
   "prototypeToken": {
+    "actorLink": true,
+    "disposition": 0,
+    "displayName": 40,
+    "displayBars": 40,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
     "ring": {
       "enabled": true,
       "colors": {

@@ -57,10 +57,10 @@ critfail: They hear it as a play, and ask Taka what it's called.
 ### Look · Watch Vetch read the orders
 who: vetch
 check: Perception or Deception DC 15, blind
-gets: That he came to watch this one land.
+gets: That he looked up only for theirs: he came to see their faces when they heard it.
 If anyone watches Vetch rather than listening to him, roll it for them in secret.
 crit: As success, and the paper they handed in at the stores is clipped to his board. He is taking this one personally.
-success: He reads every other section without lifting his head, and looks up for theirs. He came to watch this one land.
+success: He reads every other section without lifting his head, and looks up for theirs. He came to see their faces when they heard it.
 fail: It sounds like a duty list.
 critfail: He reads it so evenly that they decide it's the easiest job on the list.
 
@@ -113,7 +113,7 @@ opens: "Section Nine? Rough. We got harbour patrol."
 ## Secrets
 - Vetch gives Section Nine the drains because of the vial requisition, or, if they came back empty-handed, for the laugh. He never says which.
 - The father on the radio is talking about Shinobu Kudo, detained without charge. Neither is named on air. Satoru, who teaches civics, has spent years trying to get her released.
-- The pilot-track candidate is more than he seems, much later. Play him as an ordinary, slightly smug classmate, nothing more.
+- The pilot-track candidate is the Young One, Cicada's source inside the Directorate, unmasked in Chapter 12. Here, play him as an ordinary, slightly smug classmate, nothing more.
 
 ## If they
 - start a fight with the next table: Taka is between them in a heartbeat, laughing, steering. Nobody's hurt; Vetch writes it down.
@@ -143,4 +143,4 @@ told: Vetch gave Section Nine the storm drains in front of the hall, and one of 
 
 ## Notes
 
-Taka's warmth is inclusion, never nicknames. The radio is a deliberate plant that nobody in the hall reacts to; it pays off in Episode Two with the civics teacher.
+Taka is friendly by pulling people into his table and his talk; he never gives anyone a nickname. The radio is a deliberate plant that nobody in the hall reacts to; it pays off in Episode Two with the civics teacher.

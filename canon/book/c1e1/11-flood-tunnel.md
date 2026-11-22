@@ -50,7 +50,7 @@ Ask each player what their character does with the ten minutes on the launch. Th
 ask: The job is in two places. Where does your character work?
 each: yes
 - The panels | Power the line from the platform, out of the water. | They work up on the platform, where the workshop's +2 applies, and when the nest wakes they are above it.
-- The feed | Down on the flooded floor, clearing the jam. | They work at the jam in dim light and standing water. When the nest wakes they are standing in it, and the base will hear about it. [+in-the-water]
+- The feed | Down on the flooded floor, clearing the jam. | They work at the jam in dim light and standing water. When the nest wakes they are standing in it. [+in-the-water]
 - The ladder | Wait at the ladder and watch. | They can come down any time. The job doesn't wait for them.
 
 ### Look · Read the water
@@ -142,7 +142,7 @@ opens: "Sit down. Section Officer Vetch says you refused a direct order. Tell me
 ## If they
 - refuse to go down: They are already standing at the hatch with the order given; refusing now is a refused order, heard tonight.
 - go for Vetch: Striking him ends in a hearing, not a fight.
-- carry a crate out: It is evidence of something; Vetch confiscates it at the top without looking inside. It reaches nobody.
+- carry a crate out: Vetch confiscates it at the top without looking inside, and it goes into the night lockup; nobody follows it up, and the players never see it again.
 - leave someone in the feed: Say plainly that the compactor is closing on them before the next turn.
 
 ## Landings

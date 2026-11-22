@@ -1,6 +1,6 @@
 {
   "$comment": "The module's public interface, exactly. test/api-contract.test.mjs fails if scripts/api.mjs or the hooks it raises differ from this file, so adding, renaming or removing anything is a deliberate act: change this file, API.md and the version together.",
-  "version": "0.18.0",
+  "version": "0.20.0",
   "api": {
     "version": "string",
     "skins": ["list", "register", "use"],
@@ -9,9 +9,11 @@
     "cards": ["setSpeaker", "setTurn", "setBadges", "setDown", "setEmote", "setCardActions"],
     "tokens": ["refresh", "setActorProvider"],
     "view": ["home", "setMargins"],
+    "controls": ["open", "refresh", "setHome", "state"],
     "wings": ["refresh", "setFinder", "setProvider"],
     "lights": ["blackout", "builtIn", "current", "of", "play", "record", "restore"],
     "desk": ["addStrip"],
+    "dice": ["kinds", "moods", "setChooser", "throw"],
     "stage": "function",
     "zoneKinds": "array",
     "chalkModes": "array",
@@ -38,6 +40,8 @@
     "stagecraft.settingsChanged",
     "stagecraft.bring",
     "stagecraft.light",
-    "stagecraft.keepLook"
+    "stagecraft.keepLook",
+    "stagecraft.controls",
+    "stagecraft.diceRest"
   ]
 }

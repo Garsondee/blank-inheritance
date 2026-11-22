@@ -1,0 +1,4 @@
+# Pictures are large and live on Ingram's disk, like artwork/. Only ART.md (one level up) and selection.json are kept.
+rounds/
+images/
+pages/

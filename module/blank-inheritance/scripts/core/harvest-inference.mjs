@@ -19,6 +19,11 @@
  * separate follow-up, not done here — see this file's own tests for the
  * exact contract the hint must satisfy when that day comes.
  *
+ * **That record exists now (2026-11-01, bi-lfb.12): the GM Book logs a "Live: <title>" line, subject
+ * `book:<scene id>`, every time the table goes live on a page** (foundry/book.mjs#goLiveTo), and a page's
+ * checks name their skills. `liveSceneAt` reads the first, `bookSkillsByScene` the second, and `inferSession`
+ * with `skillsForScene` checks each roll against the page that was live when it was made (and says which).
+ *
  * Tier 3 (bare links, no roll attached) needs no such data and is fully
  * real today. "No sentiment analysis of ordinary chat" (the doc's own rule,
  * stated twice there) — a message with neither a check nor a link is not a
@@ -98,13 +103,36 @@ export function classifyMessage(record, { expectedSkills = null } = {}) {
   return null;
 }
 
+/** The Book scene live at a moment: the last "Live:" log line (subject `book:<id>`) at or before `at`, or null. */
+export function liveSceneAt(gmLogEntries, at) {
+  let found = null;
+  for (const e of gmLogEntries) {
+    if ((e.at ?? "") > (at ?? "")) continue;
+    const m = String(e.context?.subject ?? e.subject ?? "").match(/^book:([a-z0-9-]+)$/);
+    if (m && /^Live: /.test(e.text ?? "") && (!found || (e.at ?? "") >= (found.at ?? ""))) found = { id: m[1], at: e.at };
+  }
+  return found?.id ?? null;
+}
+
+/** Each Book page's check skills, by page id, from compiled Book episodes (`{ scenes: [{ id, levers: [{ check: { ways } }] }] }`). */
+export function bookSkillsByScene(books = []) {
+  const out = new Map();
+  for (const book of books) {
+    for (const scene of book?.scenes ?? []) {
+      const ways = (scene.levers ?? []).flatMap((l) => l.check?.ways ?? []);
+      if (ways.length) out.set(scene.id, new Set(ways));
+    }
+  }
+  return out;
+}
+
 /**
  * A whole day's worth: the GM's own typed commentary (already Tier 1 —
  * "a human saying 'that mattered' beats any inference this document can
  * produce") plus every classified chat candidate, split into what's already
  * resolved and what needs a human answer.
  */
-export function inferSession({ chatRecords = [], gmLogEntries = [], expectedSkills = null } = {}) {
+export function inferSession({ chatRecords = [], gmLogEntries = [], expectedSkills = null, skillsForScene = null } = {}) {
   const highConfidence = gmLogEntries.map((entry) => ({
     tier: TIER.HIGH,
     kind: "gm-note",
@@ -115,7 +143,11 @@ export function inferSession({ chatRecords = [], gmLogEntries = [], expectedSkil
 
   const batch = [];
   for (const record of chatRecords) {
-    const classified = classifyMessage(record, { expectedSkills });
+    // A roll made while a Book page was live is checked against that page's own checks, and says which page it was.
+    const scene = skillsForScene && record.check ? liveSceneAt(gmLogEntries, record.at) : null;
+    const expected = scene && skillsForScene.has(scene) ? skillsForScene.get(scene) : expectedSkills;
+    const classified = classifyMessage(record, { expectedSkills: expected });
+    if (classified && !Array.isArray(classified) && scene) classified.scene = scene;
     if (!classified) continue;
     const candidates = Array.isArray(classified) ? classified : [classified];
     for (const candidate of candidates) {

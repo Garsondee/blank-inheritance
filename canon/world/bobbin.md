@@ -4,12 +4,12 @@ kind: person
 ## Pencil
 
 ## bobbin.elder
-Bobbin is a mitflit Elder.
-status: sketch · by: claude · source: D071 · from: cb:cast.4.2 · known: some · told: in:chapter-10
+Bobbin is a mitflit Elder. The founders freed him from Baldwin's workshop long ago, and he remembers Baldwin himself. He owes them his freedom, and now uses it to resist the institution they built.
+status: sketch · by: claude · source: D071, D116 · from: cb:cast.4.2 · known: some · told: in:chapter-10
 
 ## bobbin.debt-and-grievance
 The founders freed Bobbin from Baldwin's workshop, long ago. Bobbin was in the lord's workshop the founders liberated, so he owes them his freedom, and he is now resisting the institution they built with it. The debt and the grievance are the same debt.
-status: sketch · by: claude · source: D071, D078, D081 · from: cb:cast.4.2, v4:ties · known: few · told: later
+status: cut · source: D071, D078, D081, D116 · from: cb:cast.4.2, v4:ties · known: few · told: later · merged: bobbin.elder
 
 ## bobbin.the-sit-in
 Bobbin sits inside a Frame so that nobody can use it, and the mitflit workers strike. He can't be pulled out without being killed.
@@ -25,11 +25,11 @@ status: open · source: D077, D031, D032, D034 · from: oq:bobbin-sit-in-machine
 
 ## bobbin.remembers-him
 Bobbin remembers "the lord's workshop", and remembers Baldwin himself.
-status: sketch · by: claude · source: D075 · from: b-char:william-charles-baldwin.ties · known: nobody · told: later
+status: cut · source: D075, D116 · from: b-char:william-charles-baldwin.ties · known: nobody · told: later · merged: bobbin.elder
 
 ## bobbin.named-like-a-tool
 Bobbin is named like a tool, because that is what he was made into.
-status: sketch · by: claude · source: D078 · from: v4:2-cast · known: some · told: later
+status: cut · source: D078, D116 · from: v4:2-cast · known: some · told: later · merged: bobbin.elder
 
 ## bobbin.argues-with-anabala
 Bobbin and Anabala have had a two-century argument. She tried to save the mitflits and partly failed; her answer is to leave, and his is to refuse.
@@ -37,7 +37,7 @@ status: sketch · by: claude · source: D078 · from: v4:ties · known: few · t
 
 ## bobbin.party-opposed
 The sit-in is aimed squarely at the machines the party needs, which puts the party in direct opposition to people who are ethically in the right. Do not resolve that discomfort quickly.
-status: sketch · by: claude · source: D078 · from: v4:the-sit-in · known: nobody · told: later
+status: cut · source: D078, D116 · from: v4:the-sit-in · known: nobody · told: later · retire: The sit-in is aimed squarely at the machines the party needs, which puts the party in direct opposition to people who are ethically in the right.
 
 ## bobbin.peril
 Bobbin is not scheduled to die. A forced extraction from the sit-in would kill him, and the save is the party finding a third option, including simply asking him in his own language.

@@ -58,10 +58,11 @@ export function inkSet(model) {
   }
   for (const [id, reason] of Object.entries(EPISODE_ONE_EXTRA)) mark(id, reason);
   for (const [id, background] of Object.entries(INDUCTION_FACTS)) mark(id, `the induction: ${background}`);
-  // What she decides from D070 on is ink: stating it is going through it (D070, Claude's readings).
+  // What she decides from D070 on is ink: stating it is going through it (D070, Claude's readings). So is Claude's
+  // wording she accepts from D070 on: `accept` is her word too (canon/README.md, "Pencil becomes ink only by her word").
   const kindOf = new Map(model.decisions.map((d) => [d.id, d.kind || "decision"]));
   for (const e of model.world) for (const f of e.facts) {
-    if (f.status === "decided" && f.source.some((s) => /^D\d{3}$/.test(s) && s >= DECISION && kindOf.get(s) !== "import")) mark(f.id, "decided by Ingram from D070 on");
+    if (["decided", "accepted"].includes(f.status) && f.source.some((s) => /^D\d{3}$/.test(s) && s >= DECISION && kindOf.get(s) !== "import")) mark(f.id, `${f.status} by Ingram from D070 on`);
   }
   // The truth behind an ink belief is relied on too.
   const byId = new Map(model.world.flatMap((e) => e.facts.map((f) => [f.id, f])));

@@ -1,0 +1,26 @@
+{
+  "kind": "hazard",
+  "id": "npc-agent-fixture-rising-tide",
+  "name": "TEST FIXTURE — Rising Tide",
+  "authoring": { "status": "drafted" },
+  "designNotes": "TEST FIXTURE for the NPC Agent, shaped like SCENE-MECHANICS.md's worked example (a complex level 2 tide, the old panel worked with Crafting at 18). Not canon: the real tide is written in the mechanics pass (D133).",
+  "description": "Seawater pushes up a brick drain, a step higher every round, until someone opens the sluice.",
+  "build": {
+    "level": 2,
+    "complex": true,
+    "traits": ["environmental", "water"],
+    "size": "huge",
+    "stealth": { "band": "high", "rank": "none", "details": "to notice the water rising before it reaches the knee" },
+    "disable": [
+      { "skill": "crafting", "band": "high", "rank": "trained", "how": "to work the old panel; three successes open the sluice" },
+      { "skill": "athletics", "band": "high", "rank": "trained", "how": "to wrench the sluice gate up by hand; three successes open it" }
+    ],
+    "physical": false,
+    "saveDc": "high",
+    "abilities": [
+      { "name": "Surge", "actionCost": "reaction", "traits": ["water"], "trigger": "A creature in the drain fires a gun or makes a loud noise.", "effectText": "The water slaps back off the bricks: the triggering creature attempts a @Check[reflex|dc:{{saveDc}}] save or falls prone." }
+    ],
+    "routine": { "actions": 1, "text": "The water rises a step. Each creature standing in the drain takes @Damage[({{damage}})[bludgeoning]] damage with a @Check[reflex|dc:{{saveDc}}|basic] save; on a critical failure it is also knocked prone." },
+    "reset": "The tide comes back in twelve hours."
+  }
+}

@@ -286,6 +286,19 @@ export function nextSize(size) {
 export const shownSize = (size, { inCombat = false } = {}) => (inCombat ? "folded" : SIZES.includes(size) ? size : "lines");
 
 /**
+ * What the deck's left shoulder shows (Ingram, 2026-11-21: "move the 'Objectives' system and put it in the lower UI rather
+ * than having it floating. We could make it the default view instead of the 'Players / Cast' section at the bottom left"):
+ * "objectives", the default, or "other", the seat's own face there (the GM's cast board, a player's dossier). A fight shows
+ * the other face whatever was chosen (the turn order, or the character's armour and speed), and the choice comes back after,
+ * as the floating tracker folded itself in a fight.
+ */
+export const DECK_SHOULDER = Object.freeze(["objectives", "other"]);
+export function deckShoulder(choice, { fighting = false } = {}) {
+  if (fighting) return "other";
+  return DECK_SHOULDER.includes(choice) ? choice : "objectives";
+}
+
+/**
  * The objective the tracker leads with when the player has not chosen one: the section's soonest deadline, then
  * their own soonest, then the newest given.
  */

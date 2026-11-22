@@ -118,4 +118,4 @@ told: Section Officer Vetch called yesterday an initiative assessment; one of yo
 
 ## Notes
 
-The joke is the vial, and the joke is that nobody mentions it. It is a real, expensive, correctly issued object, and it sits on his desk for the rest of the campaign. Vetch is never cruel and never wins on the merits: he is small, and frightened of something above him.
+Nobody mentions the vial, and that is the joke: it is a real, expensive, correctly issued object, and it sits on his desk for the rest of the campaign. Vetch is never cruel and never wins on the merits: he is petty, and frightened of whoever signed as Rand.

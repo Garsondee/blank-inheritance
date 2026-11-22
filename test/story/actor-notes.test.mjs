@@ -250,20 +250,7 @@ test("REAL DATA: no data/npcs file still carries the retired `description` (D080
   assert.deepEqual(holders, [], "the old prose lives in quarantine/data/npc-descriptions.json; the Actor sheet's text is data/campaign/actor-notes.json");
 });
 
-test("REAL DATA: nothing was lost when the prose was stripped -- the old descriptions are kept untouched in quarantine/data/npc-descriptions.json", () => {
-  const file = path.join(ROOT, "quarantine", "data", "npc-descriptions.json");
-  assert.ok(fs.existsSync(file), "the old text of every NPC file's `description` is kept here (D080), searchable for ideas and never cited");
-  const old = JSON.parse(fs.readFileSync(file, "utf8"));
-  const entries = Object.entries(old);
-  assert.ok(entries.length >= 86, `86 descriptions were stripped on 2026-10-07; ${entries.length} are kept`);
-  for (const [id, text] of entries) assert.ok(typeof text === "string" && text.trim().length > 0, `${id}: an empty entry`);
-  const total = entries.reduce((n, [, text]) => n + text.length, 0);
-  assert.ok(total >= 68000, `68,530 characters were stripped; only ${total} are kept`);
-  // Each kept description belongs to an NPC file that is still there, so it can be found again by the person's id.
-  const live = new Set(realNpcs.map((n) => n.json.id));
-  assert.ok(entries.filter(([id]) => live.has(id)).length >= 86, "every stripped description belongs to an NPC file that is still there");
-});
-
+// The old descriptions were kept in quarantine/ until D116 deleted it, at Ingram's word, once canon held the story.
 test("REAL DATA: every NPC file states its canon link (an entity, entity.slug, or null), and it resolves", () => {
   const real = loadModel();
   const entities = new Map(real.world.map((e) => [e.id, e]));

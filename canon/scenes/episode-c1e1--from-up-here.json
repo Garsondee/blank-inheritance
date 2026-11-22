@@ -66,16 +66,17 @@
     {
       "id": "the-directorate",
       "kind": "action",
-      "text": "Four of them founded the Directorate, which crossed the world to Kurose and never said why.",
+      "text": "Four of them founded the Directorate, which crossed the world to a fishing village and told the country there why.",
       "mandatory": true,
       "delivery": "table",
-      "readAloud": "About five years afterwards, four of the people who had stood in front of it founded the Directorate. They promised that if anything like it ever happened again, the world would be ready, and would answer it faster and more decisively than anyone had managed on Kortos.\n\nThen, about a hundred and fifty years ago, the Directorate packed up everything it had, crossed the whole world, and settled in a tiny fishing village on the other side of it. Why it believes there will ever be a next time, and why it went so far to wait for one, it has never said.",
+      "readAloud": "About five years afterwards, four of the people who had stood in front of it founded the Directorate. They promised that if anything like it ever happened again, the world would be ready, and would answer it faster and more decisively than anyone had managed on Kortos.\n\nThen, about a hundred and fifty years ago, the Directorate packed up everything it had, crossed the whole world, and settled in a tiny fishing village on the other side of it. The country that owned that coast had no reason to welcome it, and let it stay for one reason only: the Directorate told the country the truth. The next time something like that opens in the air, it will open there, in that village, and in the city that has since grown up around it. How the Directorate can be so sure of that, it has never said, and when it will happen, nobody can tell.",
       "facts": [
         "founders.four",
         "founders.promise",
         "directorate.founded-after",
         "directorate.came-to-kurose",
-        "directorate.why-kurose-unexplained"
+        "directorate.why-kurose-unexplained",
+        "directorate.told-minkai"
       ],
       "gmFacts": [
         "prophecy.asked",
@@ -230,5 +231,5 @@
       "text": "The Frame and the crate of cabbage getting a laugh."
     }
   ],
-  "notes": "THE PICTURE. `artwork/scenes/episode-c1e1--from-up-here.png`: the world from very high up at golden hour, with the curve of the world, cumulus, the long bay and the city. The speech goes lower than the picture does, down to the docks, the island and the gate.\n\nHELD BACK FOR LATER. The founders' names, where the rift stopped, why the Directorate chose Kurose, and Cicada. Each comes out later, in play."
+  "notes": "THE PICTURE. `artwork/scenes/episode-c1e1--from-up-here.png`: the world from very high up at golden hour, with the curve of the world, cumulus, the long bay and the city. The speech goes lower than the picture does, down to the docks, the island and the gate.\n\nHELD BACK FOR LATER. The founders' names, where the rift stopped, how the Directorate knows the next rift will open at Kurose, and Cicada. Each comes out later, in play."
 }

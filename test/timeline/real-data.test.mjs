@@ -36,7 +36,19 @@ test("REAL DATA: every pencil item can be inked, in batches of 200 as the review
 test("REAL DATA: open decisions can be answered, whatever their shape (candidates with dates, candidates, none)", () => {
   const root = makeSandbox();
   try {
-    const all = [...itemIndex(loadModel(root)).values()].filter((e) => e.kind === "fact" && e.item.status === "open");
+    // Canon may have no open question with dated options left (D104 settled the last ones): then the scratch copy gets one, so the shape is still tried.
+    const openOf = () => [...itemIndex(loadModel(root)).values()].filter((e) => e.kind === "fact" && e.item.status === "open");
+    if (!openOf().some((e) => String(e.item.meta?.when || "").includes("|"))) {
+      const file = `${root}/canon/world/aoi.md`;
+      fs.appendFileSync(file, [
+        "",
+        "## aoi.sandbox-dated",
+        "When this happened is not decided.",
+        "status: open · source: D102 · known: nobody · told: later · when: about 1 year ago | about 2 years ago · candidates: a year ago | two years ago",
+        "",
+      ].join("\n"));
+    }
+    const all = openOf();
     const dated = all.filter((e) => String(e.item.meta?.when || "").includes("|"));
     const bare = all.filter((e) => !e.item.candidates?.length);
     const withCands = all.filter((e) => e.item.candidates?.length && !String(e.item.meta?.when || "").includes("|"));

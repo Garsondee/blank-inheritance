@@ -159,3 +159,12 @@ Ingram, grading the first episode confidence run: temptations "need to be fun or
 - **R3, R28.** No history or tool names; each twist is one or two sentences, 35 words or fewer.
 - **Conditional twists.** Some only apply if something is already true at the table (a player with a different number of arms, a player from the city, a section that filed its requisition loudly). The GM skips them otherwise.
 - **For Ingram.** These are a first attempt at what she described. Cut or rewrite any; the old lines are in this file's history (git) if one was better.
+
+## R38 and R39 · 2026-10-18 · re-read version 6
+
+**R38.** Abandoning the job: Vetch sends them back down. Refusing: the hearing, cut in between the panels and the fight. Handing in something other than a requisition: Rand's green ink is on its back. Nothing here can stop Episode Two starting.
+**R39.** The centipedes carry little story by design (Ingram, D094: "centipedes don't do much for the story"); the scene's story is in the same room, in the smuggled crates and the countersignature at the top.
+
+## Edit · 2026-10-18
+
+A one-line beat after the top of the ladder: everyone goes up to level 2, characters and machines, before the night's rest (D095).

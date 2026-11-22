@@ -67,6 +67,11 @@ class TestPlan(unittest.TestCase):
         items = crop_ring_subject.plan(REGISTRY)
         self.assertEqual(sorted(i.stable_id for i in items), ["contact-unclassified", "shucks-mordant"])
 
+    def test_a_hazard_portrait_is_planned_too(self):
+        # 2026-11-22, the NPC Agent: a trap or a haunt can carry a picture on its token
+        registry = {"assets": [{"id": "junction-box", "category": "character-portraits", "path": "j.png", "assignedTo": {"kind": "hazard", "ref": "junction-box"}}]}
+        self.assertEqual([i.stable_id for i in crop_ring_subject.plan(registry)], ["junction-box"])
+
     def test_a_scene_background_is_not_planned_as_a_ring_subject(self):
         items = crop_ring_subject.plan(REGISTRY)
         self.assertNotIn("episode-c1e1--the-road-in", [i.stable_id for i in items])

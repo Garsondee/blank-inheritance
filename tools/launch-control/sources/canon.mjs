@@ -78,6 +78,26 @@ export function readSceneDocs(model, root) {
   return docs;
 }
 
+/** Where each scene's row sits in the chapter plans: id -> { path, line } (line is 1-based), for pointing at the place to fix. */
+export function planRows(root) {
+  const out = new Map();
+  const dir = path.join(root, "canon", "plan");
+  let names = [];
+  try {
+    names = fs.readdirSync(dir).filter((f) => /^chapter-\d+\.md$/.test(f)).sort();
+  } catch {
+    return out;
+  }
+  for (const name of names) {
+    const lines = (readText(path.join(dir, name)) || "").split("\n");
+    lines.forEach((line, i) => {
+      const m = line.match(/^\|\s*\d+\s*\|[^|]*\|\s*`([^`]+)`\s*\|/);
+      if (m && !out.has(m[1])) out.set(m[1], { path: `canon/plan/${name}`, line: i + 1 });
+    });
+  }
+  return out;
+}
+
 export function readCanon(root) {
   const model = loadModel(root);
   const snap = snapshot(model, { root });
@@ -102,6 +122,7 @@ export function readCanon(root) {
     scenes: snap.scenes,
     docs,
     rereads,
+    planAt: planRows(root),
     problems,
     byScene: problemsByScene(problems),
     health: { horizon, findings },

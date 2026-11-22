@@ -1,0 +1,908 @@
+# Your words
+
+*Plot 2.0 · source · every note you have written, numbered, with what was done about it*
+
+**N** records are notes you wrote into a document, copied word for word. **C** records are messages you typed in
+the conversation: they are summarised here, and the words themselves are in the rants archive
+(`~/.claude/rants/Blank Inheritance.md`) under the heading given.
+
+`did` says what changed and where. `status` is one of: open, done, overruled, declined, question.
+A note is never deleted, and never edited. One exception: a player's name is left out of N046. The archive has it.
+
+# In the conversation
+
+## C1 · The Plot 2.0 job, and its ground rules
+when: 13 Nov 2026
+where: the conversation
+summary: Plan the whole plot again, in one folder, without touching the original. The six belong to their players. One session, no other agents. Nothing committed.
+words: 2026-11-13 · Plot 2.0: scope, deliverables, and the Core open to challenge (and the ten entries after it)
+did: The folder reviews/plot-2.0 exists and is quarantined. D74, D75.
+status: done
+
+## C2 · Third pass: the armoury, the stamp, an early threat, profiles
+when: 14 Nov 2026
+where: the conversation
+summary: The armoury and Baldwin's stamp, an early threat, character profiles in three parts, and the history between the two adventures.
+words: 2026-11-14 · Plot 2.0, third pass: the armoury and Baldwin's stamp, an early threat, character profiles, the history between the adventures
+did: D09, D10.
+status: done
+
+## C3 · The fourth sweep, and the overnight brief
+when: 15 Nov 2026
+where: the conversation
+summary: The taken are not dead. Sarenrae's arm. Baldwin's two modes. The gods' fear. The Rock and the sleepers. Evangeline. The first night as a theft. Evangeline steals the ship. Rewrite Episodes One and Two.
+words: 2026-11-15 · Plot 2.0, fourth sweep: the taken are not dead, Sarenrae's arm, Baldwin's two modes, the gods' fear, the Rock and the sleeping mitflits, an early mitflit (and the four entries after it)
+did: D01 to D08, D11 to D24.
+status: done
+
+## C4 · A timeline as the spine, and the long read twice as long
+when: 15 Nov 2026, afternoon
+where: the conversation
+summary: A dated timeline as a rigid spine. The long read by Book, chapter and scene, with levels, at least twice as long, with the reason for every mystery.
+words: 2026-11-15 (afternoon, after she had read and edited the long read as far as the Dawnflower bell)
+did: The timeline, and the second edition of the long read.
+status: done
+
+## C5 · How to make Claude a reliable co-writer; the Proof settled
+when: 16 Nov 2026
+where: the conversation
+summary: Research and propose a method. The Proof: the players are the first to learn the taken can be returned; Sarenrae and the council keep it quiet; the two join every later flashback. Resolve contradictions where I can and say what I chose; bring three that do not make sense. Keep my draft of the saying. Leave the weave. IB notes are how she will work.
+words: 2026-11-16 · Plot 2.0: research how to make Claude a reliable co-writer; the Proof contradiction settled; "find three things that don't make sense"; IB notes are how she will work
+did: The method proposal. The third edition. D46, D47, D48. Q01 to Q03.
+status: done
+
+## C6 · Implement the approach: two views, a strict method, the spine kept intact
+when: 16 Nov 2026
+where: the conversation
+summary: Implement the new approach. Change memory to make it strict. Depth in one file, overview in another. Keep the spine intact. When the rewrite is done, the old plot is replaced.
+words: 2026-11-16 · Plot 2.0: implement the new approach; change memory to make it strict; depth in one file, overview in another; keep the spine intact
+did: This structure: sources, two views, the check, PROTOCOL.md. D73.
+status: done
+
+## C7 · Why read the old files at all?
+when: 16 Nov 2026
+where: the conversation
+summary: Why read the old files at all? Get the whole story down in the smallest number of files first. There is no need to refer to the old plot. Is the clean new work about to be contaminated with old, outdated thinking?
+words: 2026-11-16 (sent while I was building the new structure) · Plot 2.0: why read the old files at all? the whole story in the fewest files first; do not contaminate the new work
+did: Every older document went into the archive. The working set is DEPTH.md, OVERVIEW.md and the ledger. The ledger was stripped of what it had borrowed. D76.
+status: done
+
+## C8 · Build on 2.0; old things are pathogens; rants ripple; a house style
+when: 16 Nov 2026
+where: the conversation
+summary: Build on 2.0. Old things may be referred to, but sceptically, like potential pathogens. Book One in great detail, and the rest in enough detail to prove the concept. Her rants are applied across the whole canon, with their ripples, and developed further than she says. Her feedback is tracked into a house style that is required reading. Memory is rewritten to fit the task.
+words: 2026-11-16 (sent while I was undoing it) · Plot 2.0: build on 2.0; old things are potential pathogens; Book One in great detail; rants ripple across the canon; a house style as required reading; "programming yourself correctly"
+did: HOUSE-STYLE.md, ledger/PROTOCOL.md, and memory rewritten. D76, D77, D78.
+status: done
+
+## C9 · Red team DEPTH.md; her answers to Q01 to Q13
+when: 16 Nov 2026
+where: the conversation
+summary: Red team DEPTH.md and change nothing in it; her worry is that the material is too slim per level. Answers to all thirteen open questions. "When I ask you to write plot I need you to square the circle." Small things are mine to decide. Before asking, find the notes she personally wrote.
+words: 2026-11-16 · Plot 2.0: red team DEPTH.md ("too slim per level"); her answers to Q01 to Q13; "square the circle"; "find the notes that I personally wrote"
+did: RED-TEAM.md: 92 numbered findings in nine parts, and a part on what her answers change. DEPTH.md was not changed by the red team. D79 to D93, locked, and carried into DEPTH.md as its fourth edition on her go-ahead (C11). Q01 to Q13 settled. ledger/golarion.md. PROTOCOL sections 9 and 10. HOUSE-STYLE.md, with section 9 from her story talk. tools/quotes.mjs.
+status: done
+
+## C10 · Her spelling may be changed; the country is Minkai
+when: 16 Nov 2026
+where: the conversation
+summary: She does not mind her spelling being changed. She may get a spelling wrong, and the meaning is obvious. The published name of the country is Minkai.
+words: 2026-11-16 · Plot 2.0: her spelling may be changed; "Menkai" means Minkai
+did: D94. tools/quotes.mjs accepts a quotation whose spelling has been tidied, lists it, and still fails one whose words were added, dropped or changed. HOUSE-STYLE.md quotes her with the spelling corrected. The Minkai card refuses the other spelling, so it cannot enter a view. ledger/golarion.md has Minkai. Her notes in this file, and the rants archive, stay word for word.
+status: done
+
+## C11 · Go-ahead to apply her thirteen answers
+when: 16 Nov 2026
+where: the conversation
+summary: She pressed "Yes, apply them" on the question "Shall I carry your thirteen answers into DEPTH.md now?"
+words: 2026-11-16 · Plot 2.0: go-ahead to apply her thirteen answers
+did: DEPTH.md, fourth edition: D79, D80, D81, D82, D83, D84, D86, D87, D88, D91 and D92 carried out, with their ripples. The third edition is kept in the archive, under editions. The ledger was changed first: the prehistory re-dated, five new events, four new secrets, three new cards, five corrections.
+status: done
+
+## C12 · First pass at the red team; Book One to full depth, the rest kept light
+when: 16 Nov 2026
+where: the conversation
+summary: Fix in the documents what can reasonably be fixed from the red team, and leave her the decisions that cannot be resolved. Nearly all attention goes to Book One, to the complexity a Paizo adventure would typically have. The later Books need only enough to record good ideas, to plan where things might go, and to give recent decisions a place for their payoffs: they are written in depth when the players are approaching them. No strict limit on the length of anything. Add characters, dilemmas, choices that have consequences, and chances to choose allies and make new enemies by their actions.
+words: 2026-11-16 · Plot 2.0: first pass at the red team; Book One to full depth, the rest light
+did: DEPTH.md, fifth edition. Book One rebuilt to play: a front part on how it is built, a card on every scene, eleven new scenes, new people, standing with eight groups, and a record of every choice. The later Books gained only short lists of what Book One hands them. D95. The red team's table of what has been answered. The fourth edition is kept in the archive, under editions.
+status: done
+
+## C13 · Her answers on length, the cold open and chosen ones; and the world answers
+when: 17 Nov 2026
+where: the conversation
+summary: The whole adventure should fit in about four to five years: they miss about five weeks a year, the group took about thirteen months over Prey for Death, and fights are slow with six. She loves a cold open of pure mystery, done entirely by the GM, perhaps with one old player prepared beforehand and a script on screen, ending on the discovery of something crucial before the story moves to Kurose. The two new players should not have to learn two characters each in a hurry, so perhaps theirs are made for them, with amnesia. There is nothing special about the six: many people carry the marker, it is a lucky coincidence, and she leans away from chosen ones. She says why the Gen Two machines failed, that the screening is new, and that the Young One, Evangeline and Baldwin can pilot one too. And a task: imagine the first two episodes played as planned, work out how public each event was and how every faction reacts, make the factions advocates for themselves, and use that to write and improve Episodes Three and Four. She hopes this becomes a big part of what Claude does, above all once play begins.
+words: 2026-11-17 · Plot 2.0: her answers on length, the cold open and "chosen ones"; the task of making every faction react
+did: D96 to D100, locked. Q14 to Q16 settled. A new ledger file of voices, ledger/voices.md, with a first reaction pass, R1, and section 12 of the protocol. DEPTH.md, sixth edition: Chapter 2 rebuilt as Episodes Three and Four out of the answers, with a part called The world answers; a cold open; the marker made common, and the clerk and the drawer struck; the Gen Two machines' history as she gave it. The fifth edition is kept in the archive, under editions.
+status: done
+
+## C14 · Can the players witness, change or influence each reaction?
+when: 17 Nov 2026
+where: the conversation
+summary: She quoted a line of my report back to me, that the Young One watching the birds was seen by nobody, and asked whether the players, in the scene of the event, get a chance to notice him: even by a hard Perception check, and even without knowing who he is. Even if they must not be able to prevent a thing, they should at least gain some information. So every reaction should at once be asked whether the players can witness it, change it, or influence the outcome by changing a choice or saying something. She said that it might change how the ripples are done from now on.
+words: 2026-11-17 · Plot 2.0: can the players witness, change or influence each reaction?
+did: D101, locked. The check now refuses a voice whose move the six cannot see at all. A second pass, R2, asked the three questions of all 42 voices. Eleven windows were opened in the story, in its seventh edition: two watchers on the range who can be noticed in the fight, one of whom can be hailed; a second book at the audit; a promise; a night in a hangar; full saucers; a boy with a brush; a dozen people on their knees the day before; five words at the shrine corner; a wire face up on a desk; a pencil line. Section 12 of the protocol has the new step. My sentence was wrong as well: the story had him in plain sight at the butts, and the landing that recorded who noticed was never read again.
+status: done
+
+## C15 · Evangeline made internally consistent
+when: 17 Nov 2026
+where: the conversation
+summary: A new conversation, on Evangeline alone. She ran the whole of DEPTH.md past another LLM, which said that Evangeline keeping the Gathering's register, so that arriving mitflits vanish into Baldwin's hidden workshop, makes her complicit in enslaving her own people, and that she breaks with Baldwin only over the stone and never over her kin. Her reading: Evangeline is a mitflit who treats other mitflits the way some CEO-level humans treat other humans, as a noisy and complex resource to be managed. She brings mitflits to work for Baldwin not to enslave or destroy them, but because to her the ends justify the means: reaching the ship below Kurose and going home, and perhaps going on to the mitflit homeworld to bring their weapons back to Golarion, to threaten to finish the fight the gods started. First: gather a full understanding of her and her role, report what was found, and work through it together.
+words: 2026-11-17 · Plot 2.0: Evangeline made internally consistent (a new conversation)
+did: First a full gathering and a report of where she did not hold together. Then, with C16 and C17, D103 and the eighth edition: she manages her own people as a resource, means to go home and perhaps to bring the makers' weapons back (Part One 13; the Gathering; the grey building; the rug; Chapter 17; Bell Street again).
+status: done
+
+## C16 · Baldwin does not cage the mitflits either
+when: 17 Nov 2026
+where: the conversation
+summary: Sent while the gathering for C15 was under way. Baldwin would not cage them either. He works by making mitflits think they are choosing to work for him: by really treating them with more kindness than random humans might, and by promising reliable protection to the elders who make the decisions.
+words: 2026-11-17 · Plot 2.0: Baldwin does not cage the mitflits either
+did: D102, with C17. The cages and the kidnappings are struck everywhere (X-cages, X-kidnapped): Flashback 2, the Gathering, the grey building, the Gifts, the exile, the scrapyard's script, the Benefactor's promise.
+status: done
+
+## C17 · Kindness as a cost of business; do not censor her; Anabala and Evangeline; the Gen Two trial; the nuns
+when: 17 Nov 2026
+where: the conversation
+summary: Her answer to my report on Evangeline. Baldwin's kindness is not real: outward kindness is a cost of doing business, and he cares only for his own ends. Mitflits may be taken in what would now be called coercion, but in this era they think they are being helped, even when helped without being asked or given options. They have no government protection, are badly treated by every legal system in Minkai, and are vastly misunderstood. Baldwin values them and never underestimates them; he might pay to defend one in court, as protecting company property; charming and sociable, he shows off his little mitflit enclaves as proof of his charity, in the condescending manner of an empire that says it is good for the natives. He is probably the least redeemable person in the story: power and profit above everything, always. I changed her wording of Evangeline's speech: she said "shit in a ditch", not "sleeps". She is not to be censored; her table are adults, and the adventure is about the fallout of artificial intelligence on society. Evangeline is a polite, good speaker who sometimes uses the exact slur or harsh word, like an autistic person with very little filter; the truth is harsh for her and for mitflits, and she says it even when it makes others uncomfortable. Anabala and Evangeline worked together for years before the adventure: Anabala welcomed a focused mitflit assistant, but the two clever women are bad at talking to each other; Anabala has a bad feeling and can prove nothing. The players may learn that Anabala is unhappy with her; only a very high Perception or Diplomacy finds the truth: Anabala fears Evangeline's ends-justify-means, and wrongly fears that she will do whatever the Directorate asks, because she is used to mitflits being coerced; a spy for Baldwin is too preposterous to occur to her. The Gen Two trial was a real event that the players can learn of: Evangeline, a very junior assistant, may have been asked by Anabala to try a machine; a machine only mitflits can pilot would see the Directorate make a pacifist people into warriors, so Anabala both started and ended the programme; Evangeline may have argued for mitflit pilots, which set the two in direct conflict. Anabala wants mitflits' gift for advanced technology kept as secret as possible, against people like Baldwin; that is why they are still thought primitive goblins; the Council knows, and so do some powerful people across Golarion. The hunters of 4721: Baldwin thinks gnolls subhuman. Hunting near Otari he killed one for sport; the nuns were accidental witnesses; he imprisoned them to wipe their memories; one escaped the wiping and is the sole reliable witness. Her day in court, meant to take him down in law, never came, because the old campaign ended too soon. Then: ripple it all, fix and improve, and come back with how it changes things, with plenty of context, and bring her any other areas to look at.
+words: 2026-11-17 · Plot 2.0: Baldwin's kindness is a cost of business; "don't censor me"; Anabala and Evangeline worked together; the Gen Two trial; the nuns
+did: D102 and D104 to D108, locked; the eighth edition of DEPTH.md. Her words restored at the stores audit (X-ditch). Baldwin's method, the Croglang Home, the lawyers and the civics ruling; the fitter's voice; twenty-five years with Anabala and the DC 33 check at the Gathering; the evening a Gen Two machine woke for her, the quarrel, and the head that turns at the tarp; Anabala's secret and the picture of the four; the gnoll, the nuns, and the one who got away, heard behind closed doors at the Sitting and sealed. The seventh edition is kept in the archive, under editions.
+status: done
+
+## C18 · The backups of the old Foundry worlds; the city does not know; a question without context; a choice, never forced
+when: 17 Nov 2026
+where: the conversation
+summary: Examine the backups of her old Foundry worlds, unpack them, look for tokens, journals and any documentation, and extract it into a new document that is a source file for the original adventure. It will contradict Plot 2.0 in places; the goal is to see what the original adventure was like, find background that would be fun to inject, and make the flashbacks reasonably consistent; the players have not been in this campaign for years, will not remember perfectly, and the story need not be a slave to the old plot. Then, sent while I was reading: only The Trouble with Mitflits is to be analysed; the other world was a normal Abomination Vaults run. Her answers to my report: (2) the city does not know that Anabala is a mitflit, nor that mitflits were an important part of First Impact, because if people across Golarion knew mitflits were tangentially responsible it might bring a wave of mistreatment for a problem they did not cause; any hint that mitflits can unlock powerful alien and ancient technology is kept secret to protect them too; the Council knows but shared little of the exact circumstances; the official history books' account is sanitized and very different from what happened. (3) My question on whether the fitter reaches the makers' home first was a perfect example of asking her to rule without enough context to understand any of it. (4) The split among the Gathering's elders is good: Anabala wants every mitflit to have the chance to go home, but even at the end it is a choice she offers, never forced, and some will choose to stay on Golarion; she and good mitflits will not force a "good decision" on a people so used to being pushed around for their own good.
+words: 2026-11-17 · Plot 2.0: the backups of the old Foundry worlds; the city does not know; "not enough context"; a choice, never forced
+did: sources/the-trouble-with-mitflits.md, built by tools/old-table/ from her Foundry world: the table, the campaign in order with dates, her log of every evening and her session plans word for word, every person she made, her handouts, how it sits against Plot 2.0, what to bring in, and questions. D109 to D111, locked. The ninth edition of DEPTH.md: what the history books say (the Gauntlight as the Council's cover), the two secrets Anabala keeps, her name in the camps, going home offered and never forced, and from the records Esther Williams, Regina Key, Peregrine, Inicrium, Té Uruk and Otari's mob at the siege. PROTOCOL section 1, 2 and 9.6 (never a bare question); the house style. The eighth edition is kept in the archive, under editions.
+status: done
+
+## C19 · Who was at the old table, why it ended, Esther Williams, and the chase in Book Five
+when: 17 Nov 2026
+where: the conversation
+summary: Her answers to the source file's questions. Thorn is Steve, who played Hyuck. Bigossim was a friend who joined only for a short time. Djarvik is Hyuck's brother, who was dead and was resurrected on entering the extraplanar adventure; he is not really part of the new plot. The Abadar scenes never happened: at the end of the Baldwin Manor and Croglang Keep section she meant Baldwin to accuse the four falsely and have them thrown into an Abadar prison, but they defended themselves so well that it never came. The plot lost cohesion and energy around the extraplanar part; she burned out badly, and they stopped at a complex room puzzle that did not connect well and was not a good session. The campaign ended without much resolution, disorganised in plot and too slow to level, because the stress of preparing material while being a new parent burned her to a crisp. Miriq and the other names were probably mitflits who fleshed out the camp at Gauntlight and other places: not critical, but they may appear as mitflits in flashbacks. The nun is Esther Williams, consistently; she is not alive in the modern setting, and died of natural causes long ago. And option C has no conflict: the six would not sensibly trust a mitflit who has been helping Baldwin get at mitflits, and the great antagonist would never put herself on the same ship as the group, who would simply overpower her. Instead the lack of a navigation system is a huge impairment to Evangeline, but not enough to stop her: the first thing she does is seek a replacement, which drives her to do something illegal, galactically speaking, because the ends justify the means and she needs to reach the homeworld. The six chase her, find evidence of a ship of blue people trying to steal or cobble together a navigation system, and get chances to meet her during the chase, to foil her plans, to negotiate, or to change the course of events.
+words: 2026-11-17 · Plot 2.0: who was at the old table, why it ended, Esther Williams, and the chase in Book Five
+did: D112 to D115, locked; X-no-deal. The tenth edition of DEPTH.md: Steve named in the cold open; Esther Williams long dead, her statement outliving her; Chapter 17 rebuilt as a chase along her trail of thefts, and who reaches home first left to the chase. The source file rebuilt with her answers and her account of how the old campaign ended. The house style: a chase made of the trail, where is the conflict, correction 16, and what happened last time. The ninth edition is kept in the archive, under editions.
+status: done
+
+## C20 · Scared, and adrift in too much information
+when: 17 Nov 2026
+where: the conversation
+summary: She is scared, and full of self-doubt. She does not know what good enough looks like, or whether the plot is a good one, or how she will know. She asks whether every Book and scene should be outlined in advance, and whether she could even hold that much in her head. Working with LLMs often leaves her feeling adrift in too much information.
+words: 2026-11-17 · Plot 2.0: "I'm scared. I don't know what good enough looks like"
+did: Answered in the conversation: what good enough is, what to have ready at each distance, and that she is not meant to hold it all. Her taste file now asks for short reports that lead with the one thing that matters.
+status: done
+
+## C21 · The new art is part of Plot 2.0, and the plan will be illustrated
+when: 21 Nov 2026
+where: the conversation, after the round 4 page of the new art
+summary: Earlier the same day she found the campaign's pictures generic, with that "concept art vibe", turned down print, woodblock, ink and gouache looks as "far too somber", and chose the early-1990s OVA cel look: "1990's OVAs are very precious to me because that was when I was growing up". The mood is to fit the character or the scene, not always be cheerful. After two rounds on the main cast she calls the approach good enough to be part of Plot 2.0: the new art style, the carefully chosen portraits and the improved scenes are the official selection for when the plot is revamped, and redoing the artwork is part of the plan. Part of the goal is a document, the 2.0 plan, that will eventually carry the whole of DEPTH.md, illustrated with images from the story, to help sell the world as a place; pictures of historical events serve as handout graphics or as flashback scenes. Improvements are very good across the board. Only Hulda is wrong, and will be hard to get right: keep her modest and not sexualised, but make her neck and hands more like a minotaur's. Keep making scene backgrounds, and bring the city to life. If Auntie Chalk is a mitflit and not a goblin she should be blue. An action shot of Agent Evangeline Bright, the same face in her dangerous agent mode. Major Hesk looks too like Takamine. Strange Children of the Watcher at human size and at Frame size. Weird and wacky Frames.
+words: 2026-11-21 · art facelift becomes part of Plot 2.0, and the four art entries before it that day
+did: D116. ART.md: the look, how a picture is made, what is checked before one is chosen, the official selection, and the illustrated plan. PROTOCOL section 1 lists ART.md and art/. HOUSE-STYLE section 10, Pictures. Auntie Chalk stays a goblin: DEPTH.md's Day Board makes her one, tired of being asked whether the little blue ones are her cousins. New pictures for her notes, and the first of the city, history, the Watcher's children and the Frames, are in ART.md section 4.
+status: done
+
+## C22 · Every new scene painting is measured by scene geometry first
+when: 21 Nov 2026
+where: the conversation, after the three contact sheets of the scene-geometry prototype
+summary: She calls the scene-geometry tool (tools/scene-geometry/: the painting's lines, vanishing points and horizon, its floor, the shapes standing on it and its lamps, measured by the machine, then corrected by eye with a reason for each change) "perfect", the tool needed to improve scenes visually in Stagecraft. It becomes part of the 2.0 process: every scene, when it gets new visuals (all of them will, in 2.0), is first carefully analysed by it to work out scale, perspective and the lighting positions; each scene deserves careful care and attention. Not now: the scene artwork is being recreated, so there is no point doing much yet. The tool and the approach are now a key part of making Stagecraft look really good.
+words: 2026-11-21 · scene geometry becomes part of the 2.0 process
+did: D117. ART.md section 2a, a scene painting's measure for the stage; section 6 and section 7. Stagecraft's idea ledger (design/stagecraft/ledger.md, X4 and X6) and scene-geometry.md say the same. Board card bi-yeu.8 waits for the new scene art.
+status: done
+
+## C23 · A part of each day is theirs: the haunts, and three nights in ten that turn
+when: 21 Nov 2026
+where: the conversation, a new brief for DEPTH.md
+summary: She asked for love and attention to the haunts, in Book One only. Each day has a part in which the players choose where to go, so as to split the party and give each of them little bits on their own, and make it feel less like a typical D&D adventure and more like people who are really trying to live in the city. An encounter can bring a mechanical benefit, be a chance for a little role-play, or let a player come up with a problem, work out how their character solves it, and roll to see how well it works. She has always liked haunts giving advantages to dice rolls, or improving somebody's attitude so that scenes are easier. I may look at the old ones, but the brief is a blank slate for 2.0. About seven in ten should matter little to the plot and be fun, interesting, or say something about the city; about three in ten are the plot in disguise, in which the players expect one kind of encounter and it turns dangerous or uncovers real plot. Her example: Manako needs to show people the Watcher, and Minkai has a thing for slightly frowned-upon illusion shows, so at some point the players are offered one, and instead of a benefit the next day they see one of Cicada's people, and see the Watcher. Write without knowing how many will come, perhaps a single player, and say what to do with more or fewer.
+words: 2026-11-21 · Plot 2.0: the haunts in Book One, reimagined
+did: D118 to D121, locked. DEPTH.md, eleventh edition: Liberty, and the haunts, in How Book One is built (when, how to run it, three kinds of night, boons on SF2E's own terms, regulars whose attitudes make named scenes easier, seven in ten and three in ten, however many come, alone at night, somewhere new, the wire, what the city is saying); The haunts of Kurose, ten places with three nights each, troubles the players invent and roll for, notes for one, a few or all six, and thirteen turns with windows, each a road into a scene that already exists, her magic show the basin among them; the first liberty after the drain; the Night Off; liberty in Episodes Three and Four and Chapters 3 and 4; Kiri's card; the Counting House; Granny Kame in the people; sixteen rows in the record. Old material opened, at her invitation: the old haunts' list, and her own words about the old night rests and haunts (canon decisions D050 to D052), marked with an origin line; nothing copied. HOUSE-STYLE sections 1, 5 and 9.
+status: done
+
+## C24 · Round 5 of the pictures: what is right, what to mend, and a page that only shows
+when: 21 Nov 2026
+where: the conversation, after the round 5 page of the pictures
+summary: Her pick for Hulda is great except the human ear and the torn shoulders. Hesk looks perfect. Evangeline is perfect, a massive improvement. Chalk looks great. Pip's hand looks a bit weird. Anabala looks very old in the sleepers. There were better takes of the four at the door in the rock, one showing a skeleton clearly. The hill of bells should be a wild mix of different religious buildings, in an anime style, because its gods come from across Golarion. Keep improving these, and keep working on the page, but she does not want to see the process: only scenes, people and things, neatly organised, to show off the chosen images. She enjoys the approach, which she sees as a great way to get the campaign's visuals right. Her Midjourney time is probably quite low.
+words: 2026-11-21 · art, her notes on round 5
+did: Hesk, Evangeline (both portraits) and Auntie Chalk marked approved in ART.md. The four at the door replaced by the take with the skeleton. Hulda, Pip and the sleepers mended by edits; the hill of bells redrawn as a clash of faiths. The page rebuilt as a gallery with no process on it. Her Midjourney time was 39 of 200 minutes. Nine jobs were spent where five were planned: Midjourney rewrites long prompts, so a script looking for the hill of bells by its words missed jobs that had run, and they were sent again. The house style and ART.md record both.
+status: done
+
+## C26 · Baldwin in pictures; the sleepers alien; the hill a Japanese mountain
+when: 21 Nov 2026
+where: the conversation, after the gallery of the chosen pictures
+summary: Manako is fine for the moment. She wants the focus on Baldwin: how he will be portrayed, and events from his history. The sleepers can just hint at bodies in the darkness, or lie in cryo-sarcophagi; the place must look alien, with perfectly cut stone passages, more science fiction and less fantasy, because the makers' technology is alien. The Hill of Twenty Temples is a great image, but its temples come right down to the water's edge; they should climb the side of a very steep, forested hill in the Japanese manner. The temple stairs are closer, but miss the rest of the Japanese landscape that would ground them. Under the crest does not look right at all: drop it for now.
+words: 2026-11-21 · art, Baldwin, the sleepers and the hill
+did: Baldwin drawn as one face across two hundred years (he stopped ageing at sixty-five in 4741): his portrait as Mr. Croglang, at home, and four moments of his history (the stone in 4696, the hunter at Otari in 4721, Whale Night's dawn in 4797, the Ban in 4808); ART.md has how he is drawn, marked as mine, and the gallery a Baldwin chapter. The sleepers redrawn as a cut-stone vault of cryo-sarcophagi. The hill redrawn with its temples up a steep, forested Japanese hill, and the temple stairs set in cedar forest. Under the crest dropped from the gallery. Nine jobs; her fast time went from 31 to 22 minutes, and another session was generating in her account at the same time.
+status: done
+
+## C27 · A masked Baldwin, and the same man unmasked
+when: 21 Nov 2026
+where: the conversation, after the gallery's Baldwin chapter
+summary: The same approach as Manako's pair, for Baldwin: a masked Baldwin in his criminal attire, still stylish and rich, and then the unmasked version.
+words: 2026-11-21 · art, a masked Baldwin
+did: Baldwin in his criminal guise, stylish and rich: a black coat with a sable collar, top hat, white silk cravat, a gold knuckle duster and the horse-head cane, with bodyguards and a car in the rain. Masked behind a smiling white okina mask, and the same picture unmasked; only the head and collar differ, so the two can be cut or faded between. In the gallery's Baldwin chapter, and in ART.md, marked as her idea: DEPTH.md gives him no mask yet. Two jobs; her fast time 22 to 20 minutes.
+status: done
+
+## C28 · Baldwin's criminal disguise: no cane, a dark warehouse, and street thugs
+when: 21 Nov 2026
+where: the conversation, after the masked and unmasked pair of Baldwin
+summary: In criminal mode he should not carry his horse-head cane. He needs to be in a darkened warehouse, and to look more menacing. He will be encountered in this disguise, surrounded by low-level street thugs.
+words: 2026-11-21 · art, Baldwin's criminal disguise
+did: D123, waiting to be carried into DEPTH.md. The pair redrawn: see ART.md, Baldwin.
+status: done
+
+## C29 · The Ban with Baldwin alone, the founders down a corridor, slow mode, her own pictures, and Pharasma
+when: 21 Nov 2026
+where: the conversation, after the gallery with Baldwin's criminal disguise (she did not take up the question whether to write that encounter into DEPTH.md)
+summary: The Ban is the weakest picture by far, because its prompt asked for a whole group of people at once: it needs Baldwin alone, not the four. The approved portrait of the founders is a problem, since a framed portrait always ends up with people standing in front of it; she does not mind the four hanging in a corridor, seen from further away, four tall portraits in a hallway. She now has a Standard subscription, so I can use slow (Relax) mode: she does not mind how long a picture takes, she wants it right. She has redone and downloaded pictures herself, to be used as replacements, and will keep doing that for the harder ones. For the picture of Pharasma: look at pictures of her, understand how she looks, and redo it with Pharasma alone defending her temple, as tall as the building she protects, and no other people, because they get mangled. She has also made the black island without its characters, in case it is needed.
+words: 2026-11-21 · art, The Ban alone, the founders in a corridor, slow mode, her own redone images, Pharasma
+did: Her nine pictures from her Downloads folder filed as replacements, through the colour pass, with the ones they replace kept (art/rounds/round10-hers): the Hill of Twenty Temples, the ferries, the Day Board, Behind the curtain, Sarenrae holds the rift, Baldwin at the stone and at Otari, Section Nine's digger (her edit with no gun; DEPTH.md still bolts a gun where the boom was), and the Rock with the four taken out, a new picture. The Ban redrawn with Baldwin alone, seen from the doorway where the four catch him, lit by their lanterns, the cradles as white stone caskets, smiling. The approved picture redrawn as four tall portraits on the end wall of an empty school corridor. Pharasma drawn alone, as tall as her temple, from Paizo's look for her; where she belongs in the story is asked, since DEPTH.md has the rift cut through her temple and only Sarenrae stand in the world. Eleven jobs, every one sent slow; her fast time went from 14h 53m to 14h 49m while another session also used the account. ART.md, the house style (section 10) and the gallery (version 8) updated.
+status: done
+
+## C31 · Crowds need care and her eye; the Ban rethought; every place of Episodes One and Two, one at a time; what needs upscaling
+when: 21 Nov 2026
+where: the conversation, after the gallery with her own pictures, the Ban alone, the founders' corridor and Pharasma (she did not answer whether Pharasma also stood in the world)
+summary: Whale Night's dawn must be rethought: a picture with a great many people in it is more than Midjourney can cope with, so it should show Baldwin alone, not a huge crowd. A standing rule: if I am tempted to make a scene with a crowd, be careful; it will most likely need a lot more work to get right, and she will need to check it herself. The Ban still fails: Baldwin looks heroic and happy, the scene has no drama, and the place feels wrong. She would rather it were concrete and darker, with Baldwin surrounded by strange arcane weapons in storage. She has downloaded a replacement for Sarenrae holds the rift; when I use a picture from her Downloads folder I may remove it. Next, every scene location in Episodes One and Two gets a new, better picture, one at a time and carefully: generate, critique what I can see, regenerate or pick, and keep doing that. And track which pictures are low resolution and will need upscaling.
+words: 2026-11-21 · art, Whale Night's dawn alone, a rule for crowds, The Ban rethought, every Episode One and Two location, upscale tracking
+did: The crowd rule is in ART.md section 2, the house style section 10 and the taste file; four pictures already chosen that show crowds are marked her check (the Whale Night festival, a noodle street, the fish market, Baldwin's masked pair). Her three new Downloads pictures filed (Pharasma, the founders' corridor, the Soldier) and sent to the Recycle Bin after the copies were checked. Whale Night's dawn redrawn with Baldwin alone on the quay, lifting his hat to cheers from beyond the picture. The Ban rethought: a dark concrete armoury, racks of arcane weapons on both sides, a cold and dangerous face. Every place of Episodes One and Two now has a new stage picture, twenty-one in all, each picked from at least eight takes against ART.md section 3, several mended by edit, the Plot Room's lamps cut to twenty by hand; in ART.md's table and in the gallery's new Episode One and Episode Two chapters (version 9). tools/art-sizes.mjs, with tests, writes ART.md section 8: 91 of 98 chosen pictures still need upscaling. Thirty-nine jobs, every one sent with --relax; her fast time went from 14h 49m to 14h 42m, so edits may still draw on fast time, or another session used some.
+status: done
+
+## C33 · An artificial island in the bay; the Black Rock larger; Sarenrae dropped; the lens and Whale Night rethought; upscale
+when: 21 Nov 2026
+where: the conversation, after the gallery with every place of Episodes One and Two, which asked whether to upscale the 21 stage pictures next
+summary: For the picture of Kurose's bay from very high up, try putting Kobe's Port Island in the description, which might give the island a truer shape; a picture from the map could be tried as a guide too, though she would not hold her breath. The bay picture may be as good as it gets, but its offshore island looks idyllic and forested, not artificial. She loves the Black Rock pictures, with the four and without them, but the island is far too small: take the waterline out of both so that they plainly stand on rock, not by the shore, then make a zoomed-out picture of the black rock island off the Japanese shore with only a tiny fishing village. Drop Sarenrae holds the rift: there is a better version of it now. The sky through a lens is not working and may not be possible to make look good; how it is done may need rethinking. Whale Night looks more like an eclipse than anything, and there is a big blob in the water: is that meant to be there? And yes: upscale the pictures.
+words: 2026-11-21 · art, Kurose's bay with an artificial island, the Black Rock larger, Sarenrae dropped, the lens and Whale Night, upscaling
+did: From Up Here redrawn with Kobe's Port Island named in the prompt: one flat artificial island on its bridges, the city under its mountains, the curve of the world; the map was not needed. The door in the rock remade with no waterline, the four on the black rock itself, and the empty Rock made from it by an edit, so the two line up; a faint distant city on the 4771 horizon and a leftover figure removed by hand. New: the Rock from the shore, the bare black island off a green coast with a tiny thatched fishing village and one boat rowing out. Sarenrae holds the rift dropped, so no picture now shows the moment DEPTH.md gives to Sarenrae. Whale Night: both shapes are in DEPTH.md (a black disc as wide as the bay, and something longer than the wharf), so they were made to read: a matte disc with no glow, dripping shadows on the waterfront, and a ridged back alongside the wharf. The lens rethought: a hand holds a lens to an ordinary night, and only through the glass is the sky full of eyes on stalks, two pictures composited by hand. The 21 stage pictures upscaled to 3072 x 1536, slow, the Plot Room's lamps mended again at the new size; 70 of 97 chosen pictures still at base size (ART.md section 8). Her default speed was set to Relax for the upscales and put back to Fast; her fast time stayed at 14h 42m. Gallery version 10.
+status: done
+
+# Written into the long read, first edition · 15 November 2026
+
+## C25 · Cards at real scale, a little big, placed to tell the story
+when: 21 Nov 2026
+where: the conversation, after the five Stagecraft test beds and the question whether to use each scene's measured card size
+summary: She would love every scene from now on to keep some semblance of real scale, erring slightly on the big side, and to use the scene-geometry process to make an attempt at the correct scale and at placing the cards to tell the story.
+words: 2026-11-21 · real scale for cards, from scene geometry
+did: D122. ART.md section 2a, step 2: real scale and story marks. The scene-geometry tool now sizes cards from the painter's eye height, 1.15 times life, capped where the party of six would not fit; judgements place named marks. The five test beds restaged that way.
+status: done
+
+## N001 · 1. The first night
+when: 15 Nov 2026
+where: the long read, first edition · 1. The first night · after "… to end the time out. Two gods have been in that side room ever since."
+> IB: The Mitflits could control their weapon systems when they were in orbit of Golarion and before they were attacked, they wasn't 'nobody left aboard' it was that the spaceship crashed and the people on the spaceship couldn't undue to the rift weapons effects whilst also plunging to the ground. The way I envision this whole event is that the Mitflits perhaps saw Golarion as a planet that could sustain life and travelled to live there, but they arrive in orbit and are spoken to by some of the early gods. The Mitflits ask if they can land, colonize and multiply - standard generation ship concept, with the Mitflits choosing to peacefully offer a wealth of technology and prosperity in return. But these ancient gods are witnessing first contact with aliens and do what mortals might do in the same circumstances, they panic, they dread the change and the alien. They want to steal the technology and not share it equally. The Mitflits defend themselves and the spaceship ends up crashing, leaving the two gods trapped with no functional systems on the spaceship to undo the trapping. Tens of thousands of Mitflits survive and crash land on the island of Kortos where they cling to their space faring ways for as long as they can whilst being battered by forces of primitive aggression that they aren't prepared for. When the ship is damaged it sends out an automatic distress signal which is picked up at the Mitflit homeworld and a rescue ship is quickly dispatched but will take a long time to arrive.
+did: The ship speaks with the gods first. Its crew are aboard and falling. Tens of thousands live. The call is automatic. D49; E-arrival, E-ship-falls.
+status: done
+
+## N002 · 2. The second ship, and the long dig
+when: 15 Nov 2026
+where: the long read, first edition · 2. The second ship, and the long dig · after "…ship with no eyes and no crew, calling for its sister."
+> **IB: The Mitflits on the rescue ship aren't killed but are powered down by the extreme heat, they become inert and powered down. The rescue ship has a smaller crew and does not carry a hold full of sleeping Mitflits.**
+did: The rescue crew are inert, few, and carry no sleepers. D50; E-crew-inert.
+status: done
+
+## N003 · 2. The second ship, and the long dig
+when: 15 Nov 2026
+where: the long read, first edition · 2. The second ship, and the long dig · after "…th no mind left to report to, watching a place where nothing happened."
+> **IB: This is important and wrong, you think that this is the origin of The Watcher but that actually happens later. The Watcher is torn loose from the generation ship during the rift of First Impact. At this point in history The Watcher is still integrated into the hull of the generation ship unable to do more than provide information about the situation around the spaceship. When the First Impact rift damages the Mitflit spaceship there are parts of that spaceship which aren't destroyed by that effect, instead simply knocked loose and allowed to self organise.**
+did: The Watcher is torn from the first ship at First Impact, and drifts to Kurose. D51; E-watcher-born.
+status: done
+
+## N004 · 3. A lord with his hand on a stone
+when: 15 Nov 2026
+where: the long read, first edition · 3. A lord with his hand on a stone · after "…workshops, alive, with their tools."
+> **IB: For this to make sense we need to establish two different branches of Mitflits at this point. One group are able to stay together, coordinate and who end up on The Rock digging down to the rescue ship. The other Mitflits get separated from the group, they get attacked by ancient Golarion magical monsters and scatter. They quickly fall from star faring species to desperate survivors with a verbal history that no one believes and which they rarely try to share, fearing more violent disagreements over technology. The Mitflits who** make it to The Rock are able to hold onto more of their technology and knowledge, but crossing the world without access to transportation and after hundreds of years of awaiting rescue leaves the two groups falling away from each other, one group would become Mitflits as far as normal Golarion canon is concerned, angry primitive goblinoids and the other survivors are more elf like, tall blue and elegant and use their remaining and dwindling tech to try and dig the tunnel to rescue which fails. We have an awfully but time jump in this part of the summary and perhaps some confusion about events and the timeline.
+did: Two branches: the Scattered, and the Company who walked, dug and sleep. D52; E-scattering, E-company-sets-out.
+status: done
+
+## N005 · 4. The four, and the first rift
+when: 15 Nov 2026
+where: the long read, first edition · 4. The four, and the first rift · after "…for them. It took her arm."
+> **IB: Let's be careful that we don't imply people were just wandering into a magical rift to stop it... they were trying to use their magic to contain a moving and rapidly evolving vortex and many get dragged into the vortex because they have to be close to apply their power. I don't want you to think it was from a lack of caution. Presumably Sarenrae's followers believe her, but the rest see no functional difference between someone being dead and someone being gone in a way that they can't be brought back or communicated with. Mitflit technology is more powerful than the gods, so gods cannot see into rifts themselves, they cannot detect The Watcher and they are too scared to directly fight The Watcher's children because they understand the technology is dangerous to them too.**
+did: The mages stood close because they had to. D53; E-rift-crosses.
+status: done
+
+## N006 · 4. The four, and the first rift
+when: 15 Nov 2026
+where: the long read, first edition · 4. The four, and the first rift · after "…alive."
+> **IB: They do know that the rift is their fault. This indicates a lack of understanding from you about the main event. Mitflits living near the spaceship asked the players to retrieve Mitflit technology which they would have used to power up the remaining systems of the Generation Ship which crashed in Kortos. The mission was meant to be simple, get the energy vial and get it home safely. They got the vial and during a fight they had the bright idea to throw the container. A pair of natural ones on the dice broke the container on the floor and out of it spilled the First Impact rift. The group knows THEY are responsible for causing the First Impact and they do NOT know that anyone is alive on the other side of the rift, though Sarenrae might tell them later on that those inside are not dead nor fully gone, that's fine for them to learn later on.**
+did: The four know the rift is their doing: the villagers asked for the vial. D54; E-first-impact. Its other half, that the four did not know the taken lived, was overruled by C5.
+status: done
+
+## N007 · 4. The four, and the first rift
+when: 15 Nov 2026
+where: the long read, first edition · 4. The four, and the first rift · after "…of a fourth answer, which was the makers' own: freely, evenly, slowly."
+> **IB: I bet some people suggested sharing the technology. At that point someone else would point out that if you evenly and carefully share technology with Cheliax or devil lords or long dead necromancers then the end result would be more and bloodier wars than Golarion had seen for a long time. These powers may have even worked harder to steal access to this technology because they would naturally assume that all people on Golarion would seek the potentially dangerous and powerful weapons and tools. Putting everything away in a safe distant location and then only releasing things which aren't generally war like technologies would be the compromise that would make those evil states less happy but which might preserve the peace. The Directorate would eventually build war like things too using the same technology, the Frames which were built to be the fighters against the Second Impact. This means that technology wise the enclave of The Directorate would have the best war fighting vehicles on the planet, enhanced by Mitflit technology and more powerful and dangerous than anything else in Golarion. That might be a useful pivot for later plot.**
+did: Sharing is proposed, and refused. The compromise builds a vault, and then an army. D55; E-sharing-refused.
+status: done
+
+## N008 · 5. Kurose
+when: 15 Nov 2026
+where: the long read, first edition · 5. Kurose · after "…ll is the cheapest place in the city to live, and nobody on it sleeps."
+> **IB: Did Hori hear the bells? Maybe Hori was new to the area and didn't understand the customs. But perhaps Hori never knew that the arrival of the Envoy is actually happening on a day with zero bells, so everyone is unusually calm. Manako's followers see it as proof of the lack of danger and that helps them decide to make the Envoy appear in public. The bells only ring AFTER the death of Aoi and they ring furiously for a while. This should be a fact hard to put together, but normally the bells ring early in the day or with odd patterns. But this day it was furious and scared for a moment. On the day of Aoi's death The Directorate would go to full alert as if the Second Impact were about to happen... then nothing would happen and eventually the whole Directorate would stand down cautiously. It would ripple through the politics, bringing the detractors of The Directorate into the forefront and basically weakening their position at the worst moment, a false alarm which was triggered by something very very bad happening. No one makes the connection between the bell ringing and the death until the players get to make that connection on their own.**
+did: The count was nought, the bells rang afterwards, the Directorate cried wolf. Hori heard one bell: the Dawnflower. D56; E-envoy-nought, E-nineteen.
+status: done
+
+## N009 · 5. Kurose
+when: 15 Nov 2026
+where: the long read, first edition · 5. Kurose · after "…n the banker's bell, which rings for fraud, and nobody understood why."
+> **IB: I love the detail that a bell of Abadar rings for that purpose and it suggests that some priests in this place would be more like statisticians, trying to piece together events and potential threats by 'reading' the clanging of bells. That's really interesting and fun world building.**
+did: The Readers work the bells like actuaries. D57.
+status: done
+
+## N010 · 5. Kurose
+when: 15 Nov 2026
+where: the long read, first edition · 5. Kurose · after "…died."
+> **IB: I propose a darker bargain. The players of the Flashback campaign uncover that Baldwin is behind the Whale night attack, they uncover his link to the terrible weapons of tyrants and they do all of this because the council that runs The Directorate (a multinational panel from most powerful countries of Golarion) tells the group to perform this task. When the group uncover Baldwin the only punishment which can be reached by this council is banishment, not imprisonment and the cruel twist is even though the players catch him red handed they are unable to stop him because Banishment doesn't prevent Baldwin from living in say Cheliax where he continues to make weapons in secret for dictators, tyrants and anarchists. The council refuses to remove the weapons that Baldwin provided because it fears they might be needed. It's important to bear in mind that the Council that does this do not have the historical information about the event which happened before First Impact, from the point of view of the Council two gods were killed by this Mitflit force, then a rift opened which swallowed a generation of magic users and caused huge damage and chaos. If Second Impact is as bad as the first then they would rather have the weapons and use them than give up the stain of working with Baldwin or Baldwins worst customers.**
+did: The Ban: the Council orders the case, can only banish him, and keeps the guns. D58; E-ban, E-guns-kept; flashback 7.
+status: done
+
+## N011 · 5. Kurose
+when: 15 Nov 2026
+where: the long read, first edition · 5. Kurose · after "…ding, with something that only one man in the world knows how to make."
+> **IB: So Baldwin is full of Mitflit nanotechnology at this point and that gives him a longer life. Okay, we can work with that.**
+did: Baldwin lives on the makers' machines; it is the only reason he is alive. D59; E-baldwin-medicine.
+status: done
+
+## N012 · 6. The man at the corner table
+when: 15 Nov 2026
+where: the long read, first edition · 6. The man at the corner table · after "…urner. The Directorate put it down to overwork and let him go, kindly."
+> **IB: We've missed the story relating to First Impact releasing The Watcher. We've also missed out how The Watcher, the generation ships navigation and sensor system, was atomised by the rift tearing it apart during First Impact before the rift started to move across Kortos. The idea is that the spaceships systems are so advanced that even under the most extreme types of destruction parts of it can reform, repair themselves and reorganise themselves into a functional unit. It's the most advanced technology imaginable and the system of sensors and navigation is so powerful that it is sentient just as a result of it's processing abilities and access to information. This system becomes detached from the generation ship on Kortos and when the Rescue ship is trapped deep within the earth it moves across Golarion to go to the place where it too may be rescued and given a new place to stay for the return home to the Mitflit homeworld. This entity has very little ability to effect the world, it is non-corporeal because it's a swarm of nanomachines rather than a distinct thing, it is invisible not just to normal eyes but because of it's level of technology it is transparent to the magic which gods use to see. Above Kurose it spreads out into a vast blob which sits above the city and watches everything that happens with a deep fascination but limited comprehension without Mitflits to guide processes. The Sap in the jar which Manako releases is a fuel/building agent for these nano machines and when the Sap touches the tendril with an eye on it already in the lab it makes it visible suddenly as the number of nanomachines multiplies rapidly into a range visible to the normal eye. Manako isn't a clumsy idiot who drops a sample, they are doing the experiment carefully but the Sap causes the tendril to become visible and the sudden sight of a tentacle with an eye on the end in the middle of a clean laboratory causes Manako to panic and lash out with fire thinking that he's under attack. Manako's lab assistant only sees part of what happens and isn't sure that what they saw was real because it can't be explained.**
+did: First Impact tears the ship's eyes loose (DEPTH P1.8, P1.10). Manako was careful, and what he burned was real. D51, D60.
+status: done
+
+## N013 · 6. The man at the corner table
+when: 15 Nov 2026
+where: the long read, first edition · 6. The man at the corner table · after "…hall decided it had been mass hysteria. He was ruined."
+> **IB: More details needed here.**
+did: More of Manako: the winter above the dye-house, the lens, the empty room, the congress. DEPTH P1.13.
+status: done
+
+## N014 · 6. The man at the corner table
+when: 15 Nov 2026
+where: the long read, first edition · 6. The man at the corner table · after "…for anyone who chose to look."
+> **IB: Worth bringing in the lore around 'Magic Shows' where essentially flashy magic is considered inappropriate and uncivilised by many people of this eras Menkai but many people go to magical illusion shows as a sort of guilty pleasure. Eventually Manako will use this same format as a way to reveal to people the existance of The Watcher. People expect to see an illusion, Manako proves that it's not an illusion but happening invisibly in order to bring more people into awareness of The Watcher.**
+did: Magic shows, and how Aoi used them. D61; E-ask-first.
+status: done
+
+## N015 · 6. The man at the corner table
+when: 15 Nov 2026
+where: the long read, first edition · 6. The man at the corner table · after "…ry batch goes up a pipe he has never seen, to keep his landlord young."
+> **IB: So Manako provides Baldwin with the Mitflit serum needed to keep his nanomachines alive and working, prolonging his life, Baldwin would have the interest in Mitflit technology and the money to help Manako's organisation grow. Baldwin could also potentially be a force to corrupt Manako and cause his Cicada to do things more aggressively since Baldwin doesn't really care if Cicada succeeds or fails, all Baldwin cares about is access to the serum that prolongs his life and Cicada brings chaos to the city which Baldwin sees as a way to sell weapons to all sides.**
+did: Manako has kept Baldwin alive for thirty-seven years, and Baldwin pays for the circle to grow. D59; E-standing-order, E-column.
+status: done
+
+## N016 · 6. The man at the corner table
+when: 15 Nov 2026
+where: the long read, first edition · 6. The man at the corner table · after "…a woman laughing, a cup of tea kept warm, and a folded paper umbrella."
+> **IB: Try to imagine Manako as a man who has seen The Watcher as an entity which stretches across the entire city. I think what they fear most is that The Directorate will discover this information themselves and immediately start using their vast armory to attack something which is both intangible and also which so vastly covers the city that it would be impossible to not think that the end result would be vast devastation for the people living in the city. It would turn the city into a battleground, a crater covered moonscape of a ruined city because this perceived threat would summon an equal and violent response.**
+did: What he fears: a city turned into craters by its own defenders. D62.
+status: done
+
+## N017 · 7. The city on the morning the letters go out
+when: 15 Nov 2026
+where: the long read, first edition · 7. The city on the morning the letters go out · after "…ng on, and a hiring hall on the waterfront sells them jobs by the day."
+> **IB: Our Kurose becomes a pressure pot. Angry, scared people ready for a fight and with no idea what the fight will look like. Saviors and mercenaries mixing with adventurers and criminals trying to take anything they can profit from. It means that a local scuffle can turn into street warfare since so many people are on hand so quickly. The players will end up disliking or having to deal with the problems that are created by too many volunteers for adventure being around at once.**
+did: The pressure pot, and why it filled this past year. D63; E-freelances.
+status: done
+
+## N018 · 7. The city on the morning the letters go out
+when: 15 Nov 2026
+where: the long read, first edition · 7. The city on the morning the letters go out · after "…ght forward, because the pilot who was meant to fly first has refused."
+> **IB: Evangeline would also have experienced how Mitflits were treated before The Directorate arrived. She knows that her kind were treated as invaders once, she's been called a goblin as an insult many times, people assume that she's a barely sentient monster or they treat her as a second class humanoid. The bad treatment plays into Baldwins hands, turns her into a bitter person based on lived experience. It doesn't make her want to kill the people of Kurose, it makes her want to prove herself vastly their superior and to forever remove the stain that Mitflits are considered a lesser folk.**
+did: Evangeline's life before the Directorate: the saucer, and then the insult. D64.
+status: done
+
+## N019 · 8. Book One: what is attacking the city? / The first day
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / The first day · after "… life, trusts nobody, and keeps the only honest archive on the island."
+> **IB: Don't forget the cute/fun thing which is that Rand is unable to talk, is an animated skeletal hand and is obsessed with trying to find and bring back Sarenrae's hand/arm from the rift, convinced that by returning this arm to Sarenrae then she will in turn help protect the city more directly and the gods will take some courage from it and actually help.**
+did: Rand cannot speak, wants the arm, and believes it will give the gods their courage. D65; S-arm.
+status: done
+
+## N020 · 8. Book One: what is attacking the city? / The third day
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / The third day · after "… life, trusts nobody, and keeps the only honest archive on the island."
+> **IB: We need to say more about the origin of the Frames in this. Anabala worked with the Council and the founding of The Directorate and part of her work was to take Mitflit technology and start building vehicles to be useful when the time of Second Impact comes. She built the Gen One of Frames, huge hulking mechs with a wide variety of shapes and forms, pilotable by anyone though clunky and horribly uncomfortable to drive. The best models would become combat models which are lead by the 'Duty Lance' which is a team of combat Frames designed to be the first response to Second Impact. The players are given early Gen One Frames with more utility equipment than combat equipment under the promise that later on they'd be given more to work with and better equipment. Anabala built Gen Two Frames but these proved impossible to pilot as they just didn't respond to anyone except Anabala using them, so the project gets shut down despite 6 frames of Gen Two being made. The missing component, Mitflit DNA in the six player characters allows those players to use the machines. This eventually gives them access to powerful machines which surpass the 'Duty Lance' entirely and gives their Frame scale combat room to grow.**
+did: The Frames: Anabala's first generation, the Duty Lance, and six that answered nobody. D66.
+status: done
+
+## N021 · 8. Book One: what is attacking the city? / The third day
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / The third day · after "…irm the count. There is a pause that is too long. The count is nought."
+> **IB: This encounter is critical. The best case scenario is that we just let the players do what they would naturally do when a combat encounter starts. We get them to roll initiative, we put targets in danger and the players respond as if this was a normal combat. The players bring the first attack against the Watcher's Children and this starts the cycle of escalation without the plot having to force it. It's important that we encourage the players to act violently and aggressively passively and then a lot of the rest of the plot falls out from this, another violent misunderstanding.**
+did: First Contact is played as an ordinary fight, and the players strike first. D67.
+status: done
+
+## N022 · 8. Book One: what is attacking the city? / The fortnight
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / The fortnight · after "…never found out who."
+> **IB: Good point. The distress signal that the Mitflits send out could have been heard by many in space, that would be reason enough for good and bad aliens to arrive.**
+did: The call was heard by many. D68; S-call.
+status: done
+
+## N023 · 8. Book One: what is attacking the city? / The fortnight
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / The fortnight · after "…ng a crowd still. The hardest people to hold still are the brave ones."
+> **IB: Your notes are so sparse here that the mystery cannot be penetrated. What attacks and why? These notes would be more helpful to me if I understood what was being hinted towards. You can always use parenthesis to show information which the GM knows and the players don't to preserve the mystery of the story as you write it.**
+did: The fish market is explained in full: what the things are, why stillness works, why there. DEPTH B1.C2.
+status: done
+
+## N024 · 8. Book One: what is attacking the city? / Noticed
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / Noticed · after "…yourselves why."
+> **IB: To which the powers that be in The Directorate would say, without being entirely wrong, that something about Mitflit technology makes it invisible to the Gods which means that the Unrung COULD be a threat that is just invisible to the early warning system. A classic case of failed communication and experimentation, the lack of alarm bells is used itself to justify a state of alarm by the city. It's not entirely wrong either, the Mitflit tech is impossible to scry by the gods and cannot be detected by magic or the presense of The Watcher would have been easy to find out and would have been public knowledge.**
+did: The Directorate's answer to NO BELL RANG. D69.
+status: done
+
+## N025 · 8. Book One: what is attacking the city? / Bell Street
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / Bell Street · after "…t the fitter will not sign for, because she does not sign for animals."
+> **IB: You use 'Fly' but the mechs aren't all flying vehicles, so pilot is probably a better verb.**
+did: Machines are piloted and walked. D70; X-fly.
+status: done
+
+## N026 · 8. Book One: what is attacking the city? / Bell Street
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / Bell Street · after "… a training walk, against Vetch's orders. She never mentions it again."
+> **IB: Could Evangeline setup the players to do something that would advantage her and Baldwin against Cicada. I know that Cicada and Manako help Baldwin but that doesn't mean that we can't have the group be manipulated by Evangeline into making this event pay off for Baldwin and against the interests of The Directorate and the city?**
+did: Bell Street is a trap set by two people: live rounds, and paid stewards. D71.
+status: done
+
+## N027 · 8. Book One: what is attacking the city? / Bell Street
+when: 15 Nov 2026
+where: the long read, first edition · 8. Book One: what is attacking the city? / Bell Street · after "…Slope an old man hears the hill answer for the first time in his life."
+> **IB: We need to make the Dawnflower into the least respected bell, as if everyone else is confused or cynical because it's a bell that doesn't ring out to call for a violent response. Locals probably think this bell is a stupid idea. It's not, the bell is the only one calling for calm and it gets ignored and laughed at as if Sarenrae didn't read the brief correctly.**
+did: The Dawnflower lost its standing on Whale Night, is not counted, and rings at every appearance of the Unrung. D72.
+status: done
+
+# Written into the long read, second edition · 16 November 2026
+
+## N028 · 1. The offer · the year −5293
+when: 16 Nov 2026
+where: the long read, second edition · 1. The offer · the year −5293 · after "…r, when the truth comes out in the week the city most needs its gods.)"
+> **IB: We don't need the whole pantheon of gods to act in unison or to all be in on things. Amaznen could act alone, guilty of coveting and stealing technology, causing the escalation from the spaceship because of a theft that the other gods were not aware of. Acavna's defense of Amaznen (when she lashes out at the spaceship) then reads as defensive, but it was in fact another escalation of violence based on suspicion and fear. That's very much the theme of the adventure after all, scared angry people making bad violent decisions and attacking things which actually pose no threat to them, making the situation worse for everyone.**
+did: The gods are divided. Amaznen acts alone. Acavna's strike is fear. D25; E-theft, E-offer.
+status: done
+
+## N029 · 1. The offer · the year −5293
+when: 16 Nov 2026
+where: the long read, second edition · 1. The offer · the year −5293 · after "…dark for a thousand years."
+> **IB: In the history books this doom fell on their version of Atlantis and crashed it below the waves. We need that to be a side effect of the battle, perhaps an early warning shot by the Mitflits is deflected by a god and lands instead on their version of Atlantis. The generation spaceship needs to land on Kortos which I don't think is near Golarion's equivalent of Atlantis. We need to do some research here to patch things up.**
+did: A warning shot, turned aside by Acavna's own ward, falls on Azlant. The ship falls on Kortos. D26; E-warning-shot. Open: Q01, Q02.
+status: done
+
+## N030 · 1. The offer · the year −5293
+when: 16 Nov 2026
+where: the long read, second edition · 1. The offer · the year −5293 · after "…blue skin. Half the world still says it, in nearly the same words."
+> **IB: I don't want to lose the note here that the alghollthu basically hate and plot against Mitflits because they understand Mitflits to be their potential superiors, more powerful and able to change the course of history. Maybe the alghollthu understood Mitflits enough to see them bringing Golarion into a utopia which would be a bad outcome for them. Any gods of war, vengence or horror would also perhaps sense this shift and would want to work against Mitflits as they were in their original form. Just like the gods fear being replaced or being overshadowed the alghollthu also fear the same and they choose to persecute the Mitflits instead of ignoring them.**
+did: The alghollthu saw their betters, and a peace with no room for masters. Gods of war, vengeance and horror work against mitflits. D27; E-boast.
+status: done
+
+## N031 · 1. The offer · the year −5293
+when: 16 Nov 2026
+where: the long read, second edition · 1. The offer · the year −5293 · after "…et two of their number be mourned as heroes who died saving the world."
+> **IB: The gods would tell their own versions of the story to their own followers, but each would likely keep their own versions of true events shrouded from all but their highest priests and that means that no one would hold the full accurate picture free from judgement except the original Mitflit generation ship crew/passengers. Another reason for background fear around Mitflits from ancient things and gods. Good or noble gods may have fallen prey to fear also, have made mistakes or been unable to convince other gods to take a less violent position. Whilst the gods debated Amaznen acted secretly forcing an end to the discussion openly continuing even as the gods themselves were left with a huge number of unanswered questions.**
+did: Each god tells its own version. Only the ship's people hold a fair account, and one of the sleepers was aboard. D28; E-gods-versions.
+status: done
+
+## N032 · 2. The Landing, and the Scattering · −5293 to −4294
+when: 16 Nov 2026
+where: the long read, second edition · 2. The Landing, and the Scattering · −5293 to −4294 · after "…ungle grow over them and report it to a mind that could no longer act."
+> **IB: A fun artefact for the players to find later before they understand what The Watcher is, a databank which Anabala gets access to. It's a report from The Watcher when it was still part of the hull of the generation ship. In this data back which would be effectively trillions of TBs of information The Watcher records the progress of a flowering growing, opening and wilting on the side of the spaceship. It records every drop of rain that falls upon it and how it responds to each drop, it records the visit of several insects in vivid detail. This is what a post-singularity AI from a space faring civilisation would have access to, something which is able to scan a huge amount of the planet at once to a level of detail that is incredibly rich in detail and precision. The only point that this artefact would be trying to make is that there is something in Golarion which is capable of reading the world/matter/space and time to such a degree of precision that even most other star faring species would not be able to hold the data which these scans produce let alone process this level of data into useful information. I could see Anabala getting access to rare alien technology from visitors and using that to gain access to the raw data but not being able to do anything very useful with it. It's more about understanding the scale of things.**
+did: A new scene: the record of one flower. D29; B2.C6/the-flower.
+status: done
+
+## N033 · 3. The second ship · −4294
+when: 16 Nov 2026
+where: the long read, second edition · 3. The second ship · −4294 · after "…ld, they are not prophesying. They remember where they put something.)"
+> **IB: Wonderful. This is perfect. Because when the gods say that the next disaster will happen in Kurose and leave out what they know we can slowly reveal the truth, that the gods knew where Second Impact would be because they again are guilty and responsible for causing it to happen there, but the Gods are not united or fair and so many of the gods stay quite on the how and why. The more good aligned gods might want to speak out about what happened, even try to fix it, but to do so would potentially bring them into conflict with the more aggressive or evil gods who wanted to remove a potential threat. If the Gods had stayed out of affairs or assisted then the Mitflits could have been rescued and removed from Golarion but since the gods stay quiet and stop the rescue attempt things don't get resolved and the situation remains bad. I like the theming of this and it gives information for players to uncover later on.**
+did: The gods named Kurose because some of them buried a ship there. The kinder gods keep quiet. D30; E-rescue-buried, E-rupiah-asks.
+status: done
+
+## N034 · 3. The second ship · −4294
+when: 16 Nov 2026
+where: the long read, second edition · 3. The second ship · −4294 · after "…thousand years."
+> **IB: Let's assume that after the failed rescue vessel crashes the Mitflits on the homeworld are forced to decide that another rescue attempt is too dangerous. This is why there is no further attempt at rescue. The Mitflits of Golarion are just considered lost or on their own.**
+did: Home never sends another ship. D31; E-home-gives-up.
+status: done
+
+## N035 · 3. The second ship · −4294
+when: 16 Nov 2026
+where: the long read, second edition · 3. The second ship · −4294 · after "…what they are told when they wake.)"
+> **IB: And we make Evangeline the one who gets there first so that she can prepare for her actions later.**
+did: She takes the fuel, opens the hull alone, and finds the crew. In Book IV she wakes them herself. D32; S-evangeline.
+status: done
+
+## N036 · 3. The second ship · −4294
+when: 16 Nov 2026
+where: the long read, second edition · 3. The second ship · −4294 · after "…cold and dry, on which nothing would grow."
+> **IB: This is a great detail and something we can build into Menkai's history. A rock that pushes out of the ground suddenly and violently, the displaced mass of the rescue ship, it's good I like that. We can build local legends on that, modern scientists would just say it was a primitive explanation for the island being volcanic. Maybe the energy of this displacement turned the rock around that area into a sort of obsidian which is why it's so hard and tough, perfect for a bunker island but that's just a side effect of the hyper space displacement disaster. A sudden volcanic obsidian island appearing in a violent eruption from the sea would likely be enough to make everyone in that area of Menkai treat it as a bad omen forbidden island and that means that when the Mitflits arrive and head straight for it and camp there then the people of Menkai can draw the wrong conclusions about evil and malice and cause / effect. Imagine how the local people might treat the arrival of a ton of goblinoids from across the world to a specific place which recently emerged in such a dramatic fashion, imagine what mistaken conclusions people would draw. It's not long before distrust turns fear to hatred and the locals start attacking the camp under those conditions.**
+did: The Rock is volcanic glass, born in one eruption, and a forbidden island. D33; E-rock-erupts, E-coast-war.
+status: done
+
+## N037 · 4. The long walk, and the long dig · −4290 to −3985
+when: 16 Nov 2026
+where: the long read, second edition · 4. The long walk, and the long dig · −4290 to −3985 · after "…ered, but the one place on Kortos where the old memory was still told."
+> **IB: We need to assume that some Mitflits from across Kortos come back to live in the ruins of the spaceship after the long walk has begun. These are the Mitflits or the descendants of the Mitflits who meet the four player characters in the original adventure and ask for a vial of fuel to be found, not understanding the risks and being unable to fight the fierce creatures between their settlement and the fuel. They were left behind without knowing it but they made a life in those ruins where the walls spoke to them and things felt right, unaware that others were trying to go home.**
+did: Scattered mitflits drift back to the ruins. Their descendants ask the four for the vial. D34; E-drift-back.
+status: done
+
+## N038 · 5. Ten thousand quiet years · −3985 to 4600
+when: 16 Nov 2026
+where: the long read, second edition · 5. Ten thousand quiet years · −3985 to 4600 · after "…ledge."
+> **IB: Maybe the locals wouldn't know about the Shaft. By the time the Mitflits arrive and start digging they have become secretive, they know not to share information with outsiders and they fear attack, looters and being enslaved. The presence of a camp is well known, but not what the Mitflits did inside that camp and presumably the top of their shaft would be covered with a doorway that is huge and sealed, forming the entrance to the mega dungeon. The players need to discover later on that the huge shaft under the main bunker isn't of The Directorates work but is from the original Mitflits. Only the final bit of digging, the last half, is Directorate work which should look relatively primitive by comparison.**
+did: One sealed door, unknown to the coast. The upper half of the Shaft is the makers'; the lower half is the Directorate's. D35; S-shaft.
+status: done
+
+## N039 · 6. A lord with his hand on a stone · 4612 to 4720
+when: 16 Nov 2026
+where: the long read, second edition · 6. A lord with his hand on a stone · 4612 to 4720 · after "…an alghollthu tablet at all, and a reason it told them only half.)"
+> **IB: This sounds an awful lot like we've got ourselves another interesting manipulative high level and powerful bad guy. They helped Baldwin but they could also be an alghollthu who is still alive in the present day and something which is trying to work against the interests of Mitflit in Menkai. They could be powerful, an alien chthonian like manipulator working from the shadows which isn't aligned with anyone except their own aims and hurting the Mitflit cause. They introduced the tablet to the Baldwin family specifically to do harm to the Mitflit cause, the tablet could have even been rewritten or prepared for this exact task. A partial truth, a promise of power or riches, a temptation which leaves only the alghollthu on top.**
+did: The keeper is a living alghollthu and the campaign's second great enemy. The tablet was prepared. D36; S-keeper.
+status: done
+
+## N040 · 6. A lord with his hand on a stone · 4612 to 4720
+when: 16 Nov 2026
+where: the long read, second edition · 6. A lord with his hand on a stone · 4612 to 4720 · after "… first ship's roots, by the first ship's own people, and nobody knew.)"
+> **IB: Croglang sounds much much more primitive than Baldwin. The people who built Croglang castle could have been a more primitive or violent people who enslaved Mitflits to mine and build for them, the Baldwins came along afterwards and did pretty much the same thing but through a gentrified and 'civilized' process to achieve the same ends. Again, a cynical statement on how the poor Mitflits cannot catch a break. Croglang could come first, village, castle, mining and primitive iron works. The people of Volkheed are humans that come and take the settlement later in history and bring the Baldwin family into the story and this is where we get our gentrified slavery happening.**
+did: Croglang first, then Volkheed and the Baldwins. D37; E-croglang, E-volkheed.
+status: done
+
+## N041 · 6. A lord with his hand on a stone · 4612 to 4720
+when: 16 Nov 2026
+where: the long read, second edition · 6. A lord with his hand on a stone · 4612 to 4720 · after "…It did not show him the offer, or the theft, or that nothing had died."
+> **IB: The fact that no one died should not be known to the alghollthu, some gods may have been able to detect that what went into a rift wasn't killed as such but the fact that things aren't killed is kept for later when the flashback group is successful and are surprised to get two allies out of nowhere. Even Sarenrae should not know about this until eventually her arm goes into a rift and afterwards she claims to still be able to feel her fingers. Followers of her believe her, others start asking if a 'phantom limb syndrome' could extend to gods, as it turns out she can still feel them because her fingers/arm isn't gone and the hope that what is gone isn't dead is a comfort to her cult and followers only since other religions don't hold out the same hope.**
+did: The alghollthu do not know that nothing died. Sarenrae can still feel her fingers. D38; E-sarenrae-arm.
+status: done
+
+## N042 · 6. A lord with his hand on a stone · 4612 to 4720
+when: 16 Nov 2026
+where: the long read, second edition · 6. A lord with his hand on a stone · 4612 to 4720 · after "…day tell him.)"
+> **IB: Very strong work here. Baldwin's family are puppets too. The alghollthu could use the power from this relationship very effectively - the Baldwin family must be able to convince themselves that they have been on top the entire time but they've been doing evil bidding in return for dark favours for generations. Perhaps even the alghollthu are greedy to have weapons and technology which is Mitflit made but their own aversion to Mitflits makes direct enslavement impossible.**
+did: The Baldwins have done the keeper's bidding for generations. D39; E-house-puppet.
+status: done
+
+## N043 · 6. A lord with his hand on a stone · 4612 to 4720
+when: 16 Nov 2026
+where: the long read, second edition · 6. A lord with his hand on a stone · 4612 to 4720 · after "…ive, and with their tools. He kept them in workshops, at good benches."
+> **IB: The Baldwin MO for Mitflits is that a Mitflit which is well fed, protected and given materials will naturally turn their minds towards building things. Most Mitflit communities would turn their energies to making weapons or defences to protect themselves or tools to improve their community. The Baldwin trained Mitflits aren't even indoctrinated much, they are basically just brought up in a clan structure where the elders understand that what they get is safety and food from the Baldwins. They exchange this protection for devices and weapons which they are proud to make. The Baldwins don't even need to coerce things because many things which are tools can be made into improvised weapons and many things which are weapons could be explained as being needed to protect the innocent/cities/civilisation.**
+did: A clan that is fed, safe and supplied builds of its own accord. D40; E-clan-settled.
+status: done
+
+## N044 · 7. The old campaign · spring and summer 4721
+when: 16 Nov 2026
+where: the long read, second edition · 7. The old campaign · spring and summer 4721 · after "…hunter's horse stolen and its hide made into armour."
+> **IB: Hyuck stole Baldwins own horse and had the leather turned into a coat by a dodgy leather worker in Otari. Hyuck being a gnoll barbarian had a mean idea of what a prank is. Baldwin may have owned many horses but he never forgave the personal slight when Hyuck could be seen wearing the same coat in future encounters.**
+did: Baldwin's own horse, made into a coat in Otari. D41; E-ayes-and-nays.
+status: done
+
+## N045 · 7. The old campaign · spring and summer 4721
+when: 16 Nov 2026
+where: the long read, second edition · 7. The old campaign · spring and summer 4721 · after "…ged it, because a curious mitflit child had built a battery too large."
+> **IB: The inicrium battery, the only purpose of this was to show that even Mitflit children had savant like levels of engineering know how because of their ancestry and origin. This was before the rest of the players other than Anabala understood the Mitflits to be space faring biological robots. **
+did: The battery showed that even a mitflit child is an engineer. D42; E-baldwin-manor.
+status: done
+
+## N046 · 7. The old campaign · spring and summer 4721
+when: 16 Nov 2026
+where: the long read, second edition · 7. The old campaign · spring and summer 4721 · after "…and walked into a starship."
+> **IB: To give you a rough idea of the intelligence of the group tackling that adventure and this one I had a hard question about DNA which was deliberately obscured by using medieval language and [a player] (Hyuck from the group) worked out the answer to the question and answered before I'd finished stating the question. The other questions were equally easy for this group. We will have to work very hard to make puzzles that will challenge them even slightly.**
+did: A note for the GM in DEPTH P1.7: mysteries are layered, and nothing rests on a puzzle. D43.
+status: done
+
+## N047 · 8. First Impact · 17 to 21 Sarenith, 4721
+when: 16 Nov 2026
+where: the long read, second edition · 8. First Impact · 17 to 21 Sarenith, 4721 · after "…The four have always known that it was their doing."
+> **IB: Please be aware that sentences like this one need removing eventually and replacing with a more logical one. Your sentence here is just a response to a different note or comment, but this line on it's own adds little that makes sense.**
+did: About thirty sentences that were only replies were replaced. It is rule 4 of PROTOCOL.md. D48.
+status: done
+
+## N048 · 8. First Impact · 17 to 21 Sarenith, 4721
+when: 16 Nov 2026
+where: the long read, second edition · 8. First Impact · 17 to 21 Sarenith, 4721 · after "…the yearly reading of their names bearable to listen to.)"
+> **IB: Presumably what you are talking about is that somewhere on Kortos (maybe in Absolom near the temple to Sarenrae) there will be a monument to the fallen with their names. There should also be one within the artificial island at Kurose. An honour guard speaks the names at the time of year that the disaster happens, it takes days to complete the ceremony because of the number of names.**
+did: Two walls of names, and an honour guard that reads them over days. D44; E-eleven-days; B2.C5/the-two-hundredth-reading.
+status: done
+
+## N049 · 8. First Impact · 17 to 21 Sarenith, 4721
+when: 16 Nov 2026
+where: the long read, second edition · 8. First Impact · 17 to 21 Sarenith, 4721 · after "…the yearly reading of their names bearable to listen to.)"
+> **IB: We do have an issue here that needs addressing, we need to increase the length of time that the portal/vortex rampaged across Kortos to give time for multiple things to be tried, for a Council to form to oversee it, for help to arrive. It doesn't need to be more than a month at most, but it needs to be a lot more than a few days to give us room to set parts of the Flashback story here if we decide to.**
+did: Seventeen days, from the 4th to the 21st of Sarenith. D45; E-rift-crosses.
+status: done
+
+## C30 · DEPTH.md is the one document of the plot; a reading viewer with a bookmark and three markers is coming
+when: 21 Nov 2026
+where: the conversation, opened with ONE-PAGE.md, OVERVIEW.md, DEPTH.md and RED-TEAM.md attached
+summary: Check ONE-PAGE.md, OVERVIEW.md and RED-TEAM.md for anything worth saving, and get rid of them: DEPTH.md should be the single source of truth for the plot of the new version, so there is one place to update and no set of documents to maintain. I may rename DEPTH.md. Not to act on yet: once her new images are done she will ask for the full plot with images, nicer fonts and an attractive way to read it, plus review tools: a bookmark to point at a line and say "this is where I am", and marker pens in three colours (green: plot she likes and wants encouraged; yellow: come back and discuss; red: problems), marked in the viewer for me to read and discuss. Her long-term goal: read at least the full history and all of Book One before she clears the adventure to start.
+words: 2026-11-21 · Plot 2.0: one document, and the reading tools to come
+did: The one page is now the front of DEPTH.md (with Q17 and Q18); the red team's standing findings are a "Still to build" list at the head of Books Two to Five, and its level budget is in PROTOCOL section 5; the three files are in archive/retired-2026-11-21/; tools/plot.mjs no longer builds OVERVIEW.md; README and PROTOCOL updated. The name DEPTH.md is kept for now. The viewer is not built.
+status: done
+
+## C32 · Build the readable plot now; she reads it, flags it, and we do not move on until Books One and Two are strong
+when: 21 Nov 2026
+where: the conversation, after DEPTH.md became the one plot document (D124)
+summary: Asked whether I feel ready to produce the highly readable version of the plot now, while the images are still being made. She knows she keeps reversing decisions; that is the process, and Plot 2.0 is working very nicely and raising her confidence, but she will keep changing her mind. Focus on the highly readable version we discussed: then her job is to read it and flag issues. Nice fonts and images have already helped her connect to things more easily. It will only ever be seen by her, the GM. We do not move on until this one source of truth is strong, and she has read it, for at least the first two Books, with strong artwork beside it.
+words: 2026-11-21 · Plot 2.0: build the readable version now
+did: The reader, tools/reader/ (Read the plot.cmd, http://localhost:4196): DEPTH.md as a book with the pictures of ART.md in place, the faces of each scene, asides tinted mine and yours, scene cards, level seals; a bookmark with progress towards Part One and Books One and Two; three marker pens and picture marks, with notes; changes to sections she has read shown to her as a diff. Marks are harvested as N records (notes harvest), listed in place (plot.mjs marks), answered with notes close. PROTOCOL section 13; README.
+status: done
+
+## C34 · Place the eight city haunts on the map
+when: 21 Nov 2026
+where: the conversation of the Atlas session (the map tool), after the Magic Show was moved off the island (canon's D124)
+summary: She pressed "Yes, place them" on the question "Shall I place Plot 2.0's eight city haunts on the map now?", asked after her first test drive of the Atlas, in which she said that a magic show in the middle of the militarized artificial island is silly and that a lot of the haunt locations should be in the city.
+words: 2026-11-21 · yes, place Plot 2.0's eight city haunts on the map
+did: Each city haunt of The haunts of Kurose stands on a real building of the Campaign Map, chosen by me (◇), drafted, and draggable in Foundry: the Day Board, the Counting House (a small shop across the street for the kiosk) and the post office on the old waterfront's warehouse quay; the Harbour Kinema in the new town's grid; the Tortoise Bath, the old dye-house (the basin's loft) and the temple line's terminus at the top of the hill, on the Slope; Shigure-an was already there. The Paper Lantern stays where she sited it on the Slope on 5 October, which canon kept (its D119), so this folder's "by the harbour" disagrees with her siting; hers stands until she says otherwise. Map entries only (data/locations, tagged plot-2.0, no story in them): nothing in canon/, DEPTH.md or the cards. RUN-LOG, 21 November (C34).
+status: done
+
+## C35 · New buildings on the island as a test; every location stored in this folder and checked one by one
+when: 22 Nov 2026
+where: the conversation of the Atlas session (the map tool), after the city haunts were placed (C34)
+summary: First she asked me to pick some buildings on the artificial island, show them as screenshots, decide what they are, and write them into DEPTH.md as locations, in a new list at the end, so that one document keeps the vision clear when we move to 2.0; then she took that back. What she needs: (1) a test of my ability to generate new buildings, with the screenshots, so that she can see my logic; (2) a way to store all our location data in this folder, going through each location carefully and one at a time: check what it is meant to be like, check where it is on the map, find a better one if it is wrong, do whatever else needs checking if it is fine, then validate it and put its location in this folder, so that every location made so far is correct and useful. She does not mind if it takes time.
+words: 2026-11-22 · a test of new buildings on the island; every location stored in the 2.0 folder and checked one by one
+did: The test: five new island buildings, each a dull workplace whose records know something (the Rule House, the Listening Post, the Pigeon Loft, the Mould Loft, the Coaling Stage), shown to her as pictures and kept as her call. The store: ledger/places.md, with `node tools/plot.mjs places` (list, show, look, set, valid), its check in plot.mjs check and the self-test, its tests in tools/places.test.mjs, and PROTOCOL section 14. After her go-ahead to carry on, every place was placed and checked: 72 in all, 58 checked and valid, 8 off the map, 6 her call (the five test buildings, and where Rand hides, after C38), none left to place. Nothing in the live map or canon changed.
+status: done
+
+## C36 · How many people, challenges and exposition scenes Book One has; a breakdown of it by kind
+when: 22 Nov 2026
+where: the conversation of a new session (Book 1 plot breakdown and analysis), opened with DEPTH.md named
+summary: How many characters are in Book One? She has a feeling it is probably too few. How many challenges are put in front of the group, and how many exposition scenes? She asks for a breakdown of Book One alone, with the different aspects of its plot sorted into kinds. Then, seeing my first count (63 of the 70 person cards named in Book One): it is very possible that she is just wrong, since 60 and more is a huge cast.
+words: 2026-11-22 · how many characters are in Book One; a breakdown of the book by kind; 2026-11-22 · maybe she is wrong: 60+ is a huge cast
+did: Answered in the conversation, from a full read of Book One; DEPTH.md unchanged. 64 named people (63 cards and Captain Brannoch), 56 in the people table, about 59 met in person, 8 who carry most scenes. Of 64 played scenes, 38 put something in front of the group and 11 are exposition, 7 of them on the first day. 7 fights are built to happen (one at each of levels 1 to 3, two at 4 and 5), and 9 more places can break into a fight. Where too few may be true: no named classmate of their own year, five of six crew chiefs and four Lance pilots unnamed, about a dozen recurring people without names. Her story talk (S002) was searched for what she said about NPCs. The counts were shared with the Kingmaker session (C37). Found on the way: notes close dropped the words of a record with no did line; fixed in tools/lib.mjs (closeRecordBlock), tested in tools/notes.test.mjs.
+status: done
+
+## N050 · The whole plot on one page
+when: 22 Nov 2026
+where: the reader · P0/the-whole-plot-on-one-page · red (Problem) on "…, and he never lies.…"
+mark: 580b7526-5404-46cc-9b7a-40998431bc01 · red
+> Manako lies if he needs to. Saying Manako never lies isn't right if we take that to extremes. It's a very pithy and confusing way to hint that he's actually correct about what he sees, that he's not trying to spread disinformation and so forth. Manako is not a typical lying bad guy.
+did: Done (D127). The one-page line now says that he is right about what he has seen and spreads nothing false about it, though he will lie to keep his people safe. The same now stands in his card, secret and voice, the Errand, the tea house again, home and the tea house, and the corner table. Mine, for you to strike: asked too early whether he leads Cicada, he says yes if they answered his own question honestly, and a kind no if they did not, which he owns at the corner table; he would rather give a true answer that names nobody; his one tell is a glance at her photograph; at his trial he lied only about the names of the guests at her evenings; and at the empty cradle his true no proves nothing. A correction keeps never lies out for him. The doctor's and the fitter's stand.
+status: done
+
+## C37 · What twenty levels look like: Paizo's Kingmaker analysed in depth, as a yardstick for our own adventure
+when: 22 Nov 2026
+where: the conversation of a new session (PF2E Kingmaker adventure analysis), opened with the folder third-party/pdfs named
+summary: She has the PF2E Kingmaker Adventure Path, which she believes runs from level 1 to 20, and asks for a very deep analysis of it: what twenty levels of questing look like, a way to measure our own adventure, and what producing an adventure like this involves at the correct level of complexity. It is PF2E, but SF2E is built to run practically beside it; serious research into SF2E comes later. The report goes in the Plot 2.0 folder. She does not plan any Kingmaker-style kingdom running.
+words: 2026-11-22 · Kingmaker (PF2E, levels 1 to 20): a deep analysis, to measure our own adventure against
+did: KINGMAKER.md, a review: Kingmaker's twenty levels are nineteen deeds; a level holds about ten fights on the main line and five in the wilds, three errands, six new people, two or three maps and about thirty written skill checks; at her table's pace (about a dozen evenings a level) Kingmaker would take about five years, her ceiling, so its density is our measure. Book One measured by count against it (C36's census): rich in people and talk, thin in fights (7 sure in five levels against 41), places keyed room by room (none against 168), errands and written checks. Ten findings with directions of mine (section 11) and a yardstick (section 10). DEPTH.md unchanged. HOUSE-STYLE section 4 gained Paizo is the measure; README lists the file.
+status: done
+
+## C38 · Rand is in the city, gone rogue, and the group has to find it
+when: 22 Nov 2026
+where: the conversation of the Atlas session, while I placed the island's places (C35)
+summary: She quoted my working line about putting Rand's archive in Medical, and corrected it. Rand should be in the main city. It is Shucks's hand, but it has gone rogue, and Shucks does not know where it is. The group should have to discover it.
+words: 2026-11-22 · Rand is in the city, gone rogue; the group has to find it
+did: D125. Rand's card and voice say it lives hidden in the city, with the archive it took with it, and crosses to the island at night on its kite; X-rand-at-home bans the old version. DEPTH.md: the people of Book One (the doctor and Rand on two rows), Intake Medicals (the doctor says, truly, that it went its own way and he does not know where it is), Flood Tunnel Clearance (who signs is easy, where it lives is for the six to find), the night ward (its kite goes towards the lights of the city), the bell-post (a kite under the eaves of Sarenrae's temple, mine), and A hand on a kite in Book Two (the six find it, and her charades stay). Rand's place in ledger/places.md moves from Medical into the city, as mine and her call.
+status: done
+
+## C39 · Influence encounters are fine; good roleplay is awarded the success, without a roll
+when: 22 Nov 2026
+where: the conversation of the Kingmaker analysis (C37), after I wrote that Kingmaker's opening feast is an influence contest of rolled checks, the victory-point style of talk she dislikes
+summary: She does not mind the idea of influence encounters. At her table she would award the players success for good roleplay, and not make them roll for it. So the structure of an influence encounter (a person, what moves them, what each step of regard gives) is welcome; the dice are what she replaces. My reading, written in PROTOCOL section 5, that talk is never counted in points went further than she meant.
+words: 2026-11-22 · influence encounters are fine; good RP is awarded the success, not rolled for
+did: PROTOCOL section 5 now says an influence encounter is welcome and its successes are awarded for good roleplay, never rolled for; HOUSE-STYLE section 9 (Talk is not a fight) carries her words; corrections.md has X-talk-in-points against the old line; KINGMAKER.md section 7 reads Kingmaker's influence sheets as a guide for her, not a meter for the players.
+status: done
+
+## C41 · Rand lives under the roof of Sarenrae's temple
+when: 22 Nov 2026
+where: the conversation of the Atlas session, after Rand was moved into the city (C38, D125)
+summary: She pressed "Yes, Sarenrae's roof" on the question "Shall Rand live under the roof of Sarenrae's temple on the hill?", which was my proposal for where the rogue hand lives in the city.
+words: 2026-11-22 · yes: Rand lives under the roof of Sarenrae's temple
+did: D128. DEPTH.md's A hand on a kite now gives the place as hers; the trail and the loft's details stay marked as mine. Rand's place in ledger/places.md is valid.
+status: done
+
+## C40 · Name the unnamed, with personalities and ancestries that lean away from human; PF2E open, SF2E hiding; a few new people for the gaps
+when: 22 Nov 2026
+where: the conversation of the Book One breakdown (C36), answering its question whether to name Book One's unnamed recurring people
+summary: Name the people without names, and give them personalities, quirks and interesting ancestries, leaning away from human. The PF2E ancestries are of this world ("non-alien"); the SF2E ancestries are people hiding who they are, whom the players can uncover. She is very worried that a huge amount of the cast are just humans, and wants a more interesting mix, so that it feels like a fantasy and science-fiction world. Also consider inventing new people for the gaps the breakdown found, without exploding a cast that is already large: the goal is interesting personalities and ancestries, especially people in the same scene who spark off each other, so that the cast is more memorable. Then, on names: not just Japanese names, but a mix of easier Japanese names, translated versions, names like "Tiso the Magnificent", and fun anime-style names. Too many Japanese names would be hard for her to work with, and less memorable than a colourful assortment. Then she pressed Yes, re-read them (the sections the card changes flagged), and asked that her art thread be told of the new characters and how to find them all.
+words: 2026-11-22 · name the unnamed, with personalities and ancestries that lean away from human; PF2E ancestries open, SF2E ones hiding; a few new people for the gaps; 2026-11-22 · names: a colourful mix, not just Japanese names; 2026-11-22 · yes, re-read the stamped sections; tell the art thread about the new characters
+did: Named every recurring person in Book One who had no name, gave them and nineteen named people whose people the story never said an ancestry that leans away from human, and added four new people for the gaps (Section Eight's Thunderclap Mitsu, Ren and Lark Ibuse; Brother Nine of the Ninth Hour). Names mix easy Japanese, translated, epithet and anime-style names. D126 carries her ruling (Pathfinder peoples of this world, Starfinder peoples hiding with a tell the players can find). DEPTH.md: The people of Book One rewritten with ancestries; two new parts, Who is from here, and who is hiding (D126) and Faces in the crowd (◇); a name or a people at the first mention in about forty places; the households at the reopening rally named. Ledger: 37 new cards, 22 cards given an ancestry, two plan records, HOUSE-STYLE (two rows, one bullet), ART.md (still to do). About 100 named people now, roughly a quarter of them human or not stated, fourteen hidden people from other worlds. Scripts in tools/edition/c40-*.mjs; old edition in archive/editions/DEPTH.eleventh-edition-before-C40.md. Afterwards: the cook was renamed Lady Ladle, because Mother is the first ship's mind and the story linked the two; the art session (NPC/Scene artwork visual direction) was told where every new person is and what each is; with her go-ahead, the 26 sections flagged only by these cards (or by these and Manako's, which the N050 session had checked) were read in full and stamped. 39 more are flagged by these cards and by other sessions' changes too (secrets, Rand, places), and are left for a re-read that covers both.
+status: done
+
+## C43 · Book One in depth beside Kingmaker; fewer fights, more plot-critical, and a lot harder; GM Core next, in its own document
+when: 22 Nov 2026
+where: the conversation of the Kingmaker analysis, after KINGMAKER.md (C37)
+summary: Wonderful work, she says, and she knew we would learn a lot this way. Now an in-depth study of just Book One, since we start with Book One: keep finding where the two adventures diverge, and find out how Paizo puts its material together. The goal is not a copy of a Paizo adventure, but it would not hurt to feel like one, and it would be smart to play into SF2E's strengths: a reasonable number of fights, fewer than Paizo's, each more plot-critical or interesting, and a lot harder (D129). The study is added to KINGMAKER.md. Next she will bring the SF2E GM Core, and its recommendations go in a document of their own.
+words: 2026-11-22 · Book One in depth beside Kingmaker; fewer fights, more plot-critical and a lot harder; GM Core in its own document
+did: KINGMAKER.md Part Two (sections 13 to 20): Kingmaker's levels 1 to 5 read room by room beside Book One; how Paizo builds a site, a fight (about a hundred fights counted: a named face in half the severe ones, a way out by talk in nearly half), people, small wants, a chain of clues, talk, safety nets, rumours and plants; where Book One parts from it (people, record, theme, liberty better; no threat, levels, ground, morale or DCs under its fights; no keyed places; no small wants). D129 recorded and locked, carried in PROTOCOL section 5 and section 16 of the report (two kinds of hard fight); a proposed Paizo layer for the cards (section 18); findings 11 to 18. HOUSE-STYLE sections 4 and 9 carry her words. DEPTH.md unchanged.
+status: done
+
+## C44 · The tanuki mayor and his kitsune secretary: recurring characters, fleshed out, as a proposal first
+when: 22 Nov 2026
+where: the conversation of the Book One breakdown and cast session (C36, C40)
+summary: She loves the pairing of Mayor Okabe, a tanuki, with Mr. Ibuki, his kitsune secretary, and calls it genius. She wants the two to be recurring characters, as a wonderfully fun and interesting pair. Flesh them out, talk to her about their role in the plot, think about how to make their dynamic interesting, and how their role in the story could be expanded. Tell her first; if she likes it, it can be made canon. Then, of my proposal's line about the tug yard: explain better. She has not read this plot, and nobody could have read all of it yet, so imagine that she does not know the mayor's arc, and explain what the mayor is doing and how that puts decisions in front of the players. Concise output sometimes works against being understood.
+words: 2026-11-22 · the tanuki mayor and his kitsune secretary: make them recurring; tell me first; 2026-11-22 · explain better: I haven't read this plot; concise output works against being understood
+did: Proposed on 22 November in two messages, the second explained from the ground up as she asked (who the two are, what the mayor does in secret, and what it puts in front of the players at the tug yard). She made it canon in C46: D130, and DEPTH.md's new part The mayor's lifeboat.
+status: done
+
+## C45 · The GM Core pass begins, split into steps and done one step at a time
+when: 22 Nov 2026
+where: the conversation of the Kingmaker analysis, after Part Two of KINGMAKER.md (C43)
+summary: She asks me to start the GM Core pass: the study of how Paizo intends a GM to work, from the SF2E GM Core she has now put in third-party/pdfs (beside Player Core, Alien Core, Galaxy Guide and the Murder in Metal City boxed set). Because it is such an important job, she suggests splitting it into several steps and doing a single step at a time. Its recommendations go in a document of their own (C43).
+words: 2026-11-22 · start the GM Core pass, in steps, one step at a time
+did: GM-CORE.md, complete in nine steps: the book mapped; running the game; downtime, checks, rewards and treasure; campaigns, adventures and variant rules; encounters, hazards and the environment; creatures, items, worlds and settlements; subsystems; Pathfinder and Starfinder at one table; and the whole, with the short version at the top and one register of 22 issues marked for their pass (D133). 52 directions; nothing in DEPTH.md changed.
+status: done
+
+## C42 · More places for Book One, with character: generically useful, logical, or adding story depth
+when: 22 Nov 2026
+where: the conversation of the Atlas session, answering whether my five test buildings on the island should join the story (C35)
+summary: Not just those five. Identify any other buildings or locations that might be useful for Book One, and create them: places that are generically useful, that make logical sense, or that add story depth, each with information about it. Enjoy the descriptions, and give the places character.
+words: 2026-11-22 · more places for Book One, with character; 2026-11-22 · yes, give the earlier places their character too
+did: ledger/places.md gained an about field (a place's character for the table) and forty new places, each sited on a real building, outline or point, drawn on the painted map, checked one at a time and valid: the twelve households of Mrs. Sen's book, each at an address (her laundry, Mr. Kaji's pawnshop over the Blue Pigeon, Mr. Ando's, Miss Nami's school, the bank where Honest Goro is night porter, Mrs. Kinu's, Tama's stall, Old Fuwa's lamp store, Tumbler's, Sprout's terraces, Mr. Zaa's wireless shop, the Second Helping's berth) and the hollow in the hills where her ship came down; the five temples DEPTH.md names on the hill (Abadar's, Pharasma's, Iomedae's, Desna's, Gozreh's); the harbour places it names without a site (the Harbour Office, the chandler's, the harbour square and the founder's statue, the shrine corner, the north bridge's police checkpoint); the three freelance companies' quarters (the Red Sashes' warehouse, the Ninth Hour's yard and its horse trough, the ward hall where the Second Dawn sleep); the trains (the city station, the causeway station); the city's civic places (city hall and the Mayor's Liaison Office, the newspaper building, the radio house, the general hospital, the fire station); the garrison's fort, the Redoubt; the scenes that had no place (the Sports Day course; the chemical warehouse and, read as the harbour square, the smaller square of Getting there first; the Deputy Director's and the administrator's offices); the island's outfall and a noodle shop by the Day Board. Her five test buildings are valid too, each with an about; the Rule House moved to the end pier at Slack Water, where its survey marks are. PROTOCOL section 14 says new places are mine to make. Then, on her yes, an about for each of the 59 places checked before, so that every place on the map now has one; a re-read against DEPTH.md mended four of my lines (no bell rung by hand is the only one, the Rock may show in more places than two, the Dawnflower rule dates from the year after Whale Night). Nothing in DEPTH.md changed.
+status: done
+
+## C46 · The Salt Dogs are run by a cat; Dry Jiro next; Okabe and Ibuki are canon
+when: 22 Nov 2026
+where: the conversation of the Book One cast session (C40, C44), answering whether to make the mayor and his secretary canon as proposed
+summary: The Salt Dogs being run by a cat is wonderfully silly writing, again. Dry Jiro deserves the next pass, thought about the same way as the mayor and his secretary were. Both Okabe and Ibuki are wonderful: add them into DEPTH.md. They are canon.
+words: 2026-11-22 · the Salt Dogs are run by a cat; Dry Jiro next; Okabe and Ibuki are canon
+did: Okabe and Ibuki made canon: D130 (locked); DEPTH.md's new part The mayor's lifeboat, after The landlord's broom; the tug yard (the mayor's line in the folder, the stamped tally, what each landing does to the lifeboat), the fish market, the Works Yard photograph, the rally, the record, and a paragraph each at Founding Day, the audit and the city empties; Book Two's list has the mayor's auction as an idea. Ledger: V-mayor, S-lifeboat, a plan record. Read back; two slips mended; the new part and the city empties stamped. Dry Jiro's pass given in the conversation as a proposal, explained from the ground up: not canon until she says.
+status: done
+
+## C47 · "Hold your hand" is not plain: say hold back
+when: 22 Nov 2026
+where: the conversation of the Atlas session, reading my report on the places' character lines
+summary: She did not understand "rings when someone can still be saved by holding your hand", quoted from my line for Sarenrae's temple. The idiom, to hold one's hand for to refrain from striking, reads as holding somebody's hand.
+words: 2026-11-22 · "holding your hand"... what?
+did: X-hold-back. The phrase is gone from everywhere it was used: DEPTH.md (the bells that night; what Hori heard, twice; the theme at the end of the plan), plan.md's theme, S-bells-blind, and Sarenrae's temple in ledger/places.md, each now saying hold back, not to strike, or not to shoot. HOUSE-STYLE section 6 has it as item 18. The new wording of S-bells-blind puts three more sections in the re-read queue (First Period, The Errand, Kiri's card and her show); none of them uses the phrase.
+status: done
+
+## C48 · The Dawnflower rings when someone could be saved: simple, open, and poignant, never the why
+when: 22 Nov 2026
+where: the conversation of the Atlas session, after C47 said the Dawnflower "rings when frightened people are about to strike at something that means them no harm, asking them to hold back"
+summary: She thought the logic was that the bell rings when someone could be saved. My version may be the subtext, but I announced it as text, and if the bell is known to ring for so specific a reason, that is a problem. It needs something simpler, more open and poignant, which does not reveal the plot.
+words: 2026-11-22 · the Dawnflower: "Someone could be saved", said simply, not the subtext
+did: D131, X-dawnflower-plain. DEPTH.md's The bells that night now says only: "Sarenrae's bell does not ring for danger. It rings when someone can still be saved. It has never once said who." The why stays in the brackets after it and in S-bells-blind, as before. Sarenrae's temple in ledger/places.md says the same. HOUSE-STYLE section 6 has it as item 19.
+status: done
+
+## C51 · Art: Sarenrae holds the rift, her Manako, the new faces of Book One, and ten more
+when: 22 Nov 2026
+where: the art session (bi-nqo), across several of her messages
+summary: Sarenrae holds the rift went through four concepts and was chosen; her own Manako (six fingers fixed) replaced mine; ten new faces of Book One were drawn. Then her notes: Sabine looked like a rider on a headless horse, Shimazu had no mouth and a wrench lying on his back, Granny Kame should be the mottled take, and Shimazu has human hands. Then: "Pick 10 more characters, ideally either important ones or ones in Book 1. Keep going."
+words: 2026-11-22 · the art: Sabine, Shimazu, Kame, Shimazu's hands, ten more
+did: Kame is now the mottled take; Shimazu is redone as a real water-buffalo head with a mouth, and his hands are being edited to bovine ones; Sabine as a centaur in side view, with her torso where the horse's neck would be. Ten more are being drawn: Reika Asano, Mr. Ibuki, Shinobu, Chief Marrow, Instructor Dreng, Advocate Kagami, O-Riku, Brother Calder, Mr. Nezu, Lieutenant Arima. Gallery version 14. Later: Dreng redrawn as a real PF2e hobgoblin from her pictures; Shimazu's hands made bovine, one fur colour, tall again; Dry Jiro drawn (D132). Her note that Anabala is no grandmother: DEPTH.md's one live line now says "the small blue woman who guides them", and the gallery calls her the mitflits' guide and protector; nowhere else in the live plot calls her mother or grandmother. The Road In's island is now a low flat sea fortress with the bridge kept; Sarenrae's body and head edited, still her check. Then she redid three herself (round20-hers): The Road In, Dame Sabine (a centaur knight in white armour walking down the shrine stairs) and Sarenrae; all three filed as her picks, mine kept in round20-hers/replaced/. She then put this session on standby for her Boss Agent.
+status: done
+
+## C49 · Dry Jiro's pass is canon
+when: 22 Nov 2026
+where: the conversation of the Book One cast session (C46), answering "Shall I make Dry Jiro's pass canon as proposed?"
+summary: She pressed Yes, make it canon, on my proposal for Dry Jiro: the cat who runs the Salt Dogs, his code, his people, whose tug tipped the crates, and the day he goes into the water.
+words: 2026-11-22 · Dry Jiro's pass is canon
+did: D132, V-jiro, S-crates. DEPTH.md: the tug yard (the umbrella and the oldest joke; who he is; why he does not thank them; his tug known again, and pressed), the Road In (whose tug, and why it ran), the Point (he admits it: report it, keep it, or use it), the report (the tug may be written in), the count book (The long shot), Faces in the crowd (Nib's tide tables, Tama's fish), the record (two rows), and the city empties (the day the cat gets wet). Six sections stamped.
+status: done
+
+## C52 · Two layers of analysis: the narrative and the mechanics, in separate passes
+when: 22 Nov 2026
+where: the conversation of the GM Core study (C45), answering "Shall I finish step 7 when your usage resets?"
+summary: She says yes, finish step 7, and adds a new, important and top-level consideration. When the 2.0 plot is enacted, its analysis needs two layers, because there are two separate domains to critique, to improve and to verify: the pure narrative, and the mechanics. When the main work is done later on, these are separate passes.
+words: 2026-11-22 · two layers of analysis, the pure narrative and the mechanics, as separate passes
+did: D133. PROTOCOL (summary item 12, and section 5) and HOUSE-STYLE section 4 say it; GM-CORE.md names itself and KINGMAKER.md as studies for the mechanics pass; taste file updated.
+status: done
+
+## C53 · Step 9 of the GM Core pass: a list of issues, and nothing changed yet; Murder in Metal City waits
+when: 22 Nov 2026
+where: the conversation of the GM Core study (C45), answering "Shall I do step 9, the whole study pulled together and applied to Book One?"
+summary: She says to do step 9, and reminds me that nothing is being changed yet: the studies are documents that list issues, or find what Paizo does, in relation to our adventure. Finalising GM-CORE.md is fine. After that she will ask me to study Murder in Metal City, so that I can see what a Paizo SF2E adventure looks like and find more of the potential issues in ours; not yet.
+words: 2026-11-22 · step 9, a list of issues, nothing changed yet; Murder in Metal City next, when she asks
+did: Step 9 written as a list of issues (the register) with GM Core's numbers for six players; nothing changed in DEPTH.md. Murder in Metal City waits for her word.
+status: done
+
+## C54 · Murder in Metal City, a "Paizo Content Complete" checklist for every scene, and recommendations on DEPTH.md
+when: 22 Nov 2026
+where: the conversation of the GM Core study, answering "Shall I study Murder in Metal City next?"
+summary: Murder in Metal City gets its own document, SF2E-ADVENTURE-COMPARISON.md. The goal is not to copy Paizo, but to see how Paizo formats and fleshes out its adventures and puts things together, so that before 2.0 is finished we understand how to flesh out a scene for roleplayers to investigate, and how to make use of skills. The ultimate goal of the whole pass is a series of recommendations, in a separate new document, that looks at DEPTH.md and works out what might be missing or potentially bad. The other thing needed is a checklist run against every scene, to decide whether it is 'Paizo Content Complete': whether it holds a good amount of ways to interact with it that involve SF2E mechanics. Her examples: are NPC attitudes tracked, and is it known what happens when they go up or down; is a critical success and a critical failure known for each check; are there several routes to do things; does the scene leave interesting breadcrumbs for other scenes; is there a clear route out into the next scene, or routes, if the party splits or chooses its path. They are only examples: she wants me to think much more clearly and for longer about the questions we should ask. Murder in Metal City and Kingmaker are held as very well-made adventures; Kingmaker is well regarded except for its kingdom-running, which many GMs avoid.
+words: 2026-11-22 · Murder in Metal City in its own document; how Paizo fleshes out a scene to investigate; recommendations on DEPTH.md; a 'Paizo Content Complete' checklist for every scene; think longer about the questions
+status: open
+
+## C55 · Go slow: one scene at a time, with scenes of DEPTH.md beside them for comparison
+when: 22 Nov 2026
+where: the conversation of the Murder in Metal City study (C54), sent while step 2 (Chapter 1, Cold Case, scene by scene) was being started
+summary: She says I can go slow, thinking about a single scene at a time. If I like, I can compare scenes in DEPTH.md with them, just as a way of comparison.
+words: 2026-11-22 · go slow, one scene at a time
+did: Step 2 of the Murder in Metal City study now goes one scene a turn: eight scenes listed in SF2E-ADVENTURE-COMPARISON.md, scene 1 (Missed Connection) read in full with a Book One scene beside it for comparison only; HOUSE-STYLE section 4 (A big job in steps) and the taste file say it; nothing changed in DEPTH.md.
+status: done
+
+## N051 · The offer
+when: 22 Nov 2026
+where: the reader · P1.1 · red (Problem) on "…To want it at all was a kind of fall for a god like him.…"
+mark: f76f06ac-90a3-4ee5-8e91-51bbbc71d8ba · red
+> It was anathema, but a god being tempted to bend their own rules in this way instead of a follower. What happens when a god goes against their own rules? It's also a god picking a fight with a spaceship and losing, which puts this spaceship as far more powerful than mere gods.
+did: Done. The word is anathema now: to want it at all was anathema to him. Two short notes of mine follow, for you to strike: what it costs a god to break his own anathema (nobody above him to lose favour with, so he loses part of what he is made of, which is why he told no other god), and why a god could not stand against the ship: it was not a contest of power. A god's power grips and binds, the makers' work is not magic, and so it sits outside the gods rather than above them, which is why they fear it. Section 8 no longer calls it stronger than the gods.
+status: done
+
+## N052 · The offer
+when: 22 Nov 2026
+where: the reader · P1.1 · red (Problem) on "…On the ninth night he chose something worse, and he chose it alone. He told no other god.…"
+mark: b75435d1-6ec2-4ac8-b826-955b979f184f · red
+> Ambiguous phrasing. Instead of saying this just say what he planned to do. It could have been "On the ninth night he chose to steal technology that he did not yet know was far beyond his powers."
+did: Done, in your words. The Offer now reads: On the ninth night he chose to steal technology that he did not yet know was far beyond his powers. He told no other god. (Part One, section 1.)
+status: done
+
+## C56 · The four founders: how history treated them, how two hundred years changed them, problems the six can help with, and the best ending; and an outside reader's four continuity questions
+when: 22 Nov 2026
+where: the main Plot 2.0 conversation, unprompted, after the reader opened in her browser
+summary: She wants to think very carefully about the four founders: how history would have treated them, how they would have changed over two hundred years, how to weave them into the plot and expand them a bit, and make them feel more interesting and alive. Anabala has a lot on her shoulders. Shucks is missing a hand. Hyuck is now so regularly soul-transferred that he has a crowd on his back and in his ears. Rupiah was of noble birth, but went adventuring in Otari to avoid being dragged back into an official role; she even planned for members of his family to send mercenaries to ruin his good time and bring him back into the fold. Her questions: how do we reveal their stories, how do their characters weave into the main plot, and how can the players have the chance to help each of them with a problem they have been having (several would be even better)? Turning all four into allies could unlock the best ending, in which the founders put the players in charge of the Directorate. Separately, she fed DEPTH.md to another LLM, which raised four continuity questions (pasted, not hers): the all-human founders painting against the gnoll harbour statue; Nobu's slips against Cicada's crates, and why Mordant never suspected Manako; who the Commander is; Bell Street's lanterns against Doctor Hirata's interview. She asks me to judge for myself whether each is valid, and to propose a fix where there is a real issue. If she likes the fixes, I apply them later.
+words: 2026-11-22 · the four founders, and an outside reader's continuity questions
+status: open
+
+## C57 · Rupiah is not chased home, and plays his instrument in the city at night; Abraxas comes in at the Starstone; she plays Anabala in the present; the fixes are approved; and a second outside list
+when: 22 Nov 2026
+where: the main Plot 2.0 conversation, answering the founders proposal (FOUNDERS.md) and its question whether to write it into DEPTH.md
+summary: Rupiah's search party made sense in the original adventure, when he was an itinerant adventurer on the run from family pressure to go home and take on official duties. Now he is of high rank and respected, he fell into the position and took up the responsibility, and mercenaries sent to drag him home would simply be arrested by the armed forces he can call on. That he escapes his official duties to play his instrument in the city at night, incognito, is a far stronger idea, and the story should lean into it. Abraxas should come into the plot when the group go for the Starstone, the ship's memory core, the ultimate prize: Anabala and others go with them to Absalom, and near the end Anabala is suddenly overpowered, and the group face Abraxas and see that one mitflit has been two entities the whole time; it can be a very dangerous high-level fight, a very tense negotiation, or Abraxas stealing the memory core so that the players must pursue it. Pippa plays Anabala only in the flashbacks; like everyone else she has a different character in the main adventure, and Ingram plays Anabala the rest of the time. The fixes look good. Then a second list from the outside reader (pasted, not hers), to be judged the same way, with fixes proposed before anything is changed.
+words: 2026-11-22 · Rupiah's night music, Abraxas at the Starstone, the fixes approved, and a second outside list
+status: open
+
+## C58 · DEPTH.md as the master plan, with each scene's mechanics in a syntax of our own that the reader shows; and the study read by lesson
+when: 22 Nov 2026
+where: the conversation of the Murder in Metal City study (C54), answering "Shall I read the rest by lesson, in about nine turns?"
+summary: When DEPTH.md is brought up to a Paizo standard of completeness, it probably needs a syntax of our own that works with the plot reader, so that the Paizo systems, the skill rolls, the attitudes of the people and everything else a scene needs to run can be seen in the main plot reader. The goal is that she can see the full version of every scene, with nothing left out: DEPTH.md is to be the master plan for how the adventure will work. She asks me to think about how I would do it, and to update the documents that track the work. Then the study goes on in the new way, by lesson; she had a feeling that the returns would diminish.
+words: 2026-11-22 · our own syntax in DEPTH.md for the mechanics, shown in the reader; and the study by lesson
+did: D139 recorded. SCENE-MECHANICS.md proposes the syntax: a second card per scene, The mechanics, after To run it (checks with their four results, people, fights with threat for six worked out, chases and subsystems, clues with roads counted, handouts, pays), a gallery near the head of Book One shown by the reader wherever a scene names it, numbers from GM Core's tables, and the checklist's machine questions run by plot.mjs; with the storm drain as a worked example, and three choices waiting for her. README, PROTOCOL sections 5 and 13, HOUSE-STYLE section 4 and the taste file say so; nothing is built and DEPTH.md is unchanged. The study now reads by lesson: lesson 1, the charging platform and the cache, is written.
+status: done
+
+## C59 · The opening as the start of a show: the mind's eye goes round the city, and every Book can open that way; only Pippa knew of Abraxas; and Anabala's young body
+when: 22 Nov 2026
+where: the main Plot 2.0 conversation, answering the second draft of FOUNDERS.md (two messages, one after the other)
+summary: The speech that brings the players in could be longer, and bring in lots of wonderful characters as if it were the start of a show. Instead of a single graphic and a long speech, a handful of scenes that show a glimpse of the city, who is there and what they are like: showing, rather than telling. The tanuki mayor is a perfect example: he and his secretary attend a rally in the fish market district, and he gets his catchphrase. The goal is to introduce the city through its inhabitants and their own small trials and tribulations, so that it feels real and interesting, and to give the players first glimpses of characters they will only see later. The players are not in these scenes: it is like a TV show, where the mind's eye goes anywhere in the city. It replaces the single View from Above scene. At the end the mind's eye wanders to the players, and they begin to see through their own eyes and act. A plan could be made to start each Book this way. On Anabala: only Pippa knew of Abraxas, who was meant to be revealed in the original adventure, and never was. Abraxas is a demon, so age is not an issue for it; Anabala is old, but still has a young body. Then, the better thought: the demon kept her young at first, until she worked out how to make the mitflit life-elongation serum, which removed Abraxas's power; that was good for her, and made the demon more desperate.
+words: 2026-11-22 · the opening as a show: the mind's eye goes round the city; Abraxas was Pippa's secret; Anabala's young body
+status: open
+
+## C60 · Her yes to my recommendations so far, for the syntax of the mechanics
+when: 22 Nov 2026
+where: the conversation of the Murder in Metal City study (C54), sent while lesson 2 was being started, after the proposal for the mechanics syntax (SCENE-MECHANICS.md) and the three choices it waited on
+summary: She is happy to go with my recommendations so far.
+words: 2026-11-22 · happy to go with my recommendations
+did: D143 recorded: SCENE-MECHANICS.md is the plan as recommended (the card The mechanics after To run it; the gallery inside DEPTH.md; every check's four results or which change nothing; attitudes by deeds and words, with a check where a person has one). SCENE-MECHANICS.md, README, PROTOCOL section 5, HOUSE-STYLE section 4, the study's question list and the taste file say so; nothing is built and DEPTH.md is unchanged.
+status: done
+
+## N053 · Induction
+when: 22 Nov 2026
+where: the reader · E0 · red (Problem) on "…A pilot called Nozomi was meant to walk first this spring.…"
+mark: 2388aa1c-33ba-485f-9e9d-b13c7be32c7d · red
+> "Walk first" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.
+> 
+> Also, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... 
+did: Done, in plain words. Nozomi was the best pilot of last year's intake and the leader of Section Four, and this spring she was to be the first of them in a fighting machine. She is not refusing a call-up: she answered hers a year ago, and after the magic show she handed in her brassard and walked out of a service she was already in. The notice now says REFUSED SERVICE. Mine, for you to strike: why one pilot leaving brings a whole intake forward. The island moved everybody up a rung to fill the gap: Section Four onto harbour patrol a year early, as the Canteen already has it, and the drains down to the next intake, which it now needs two weeks sooner. (Part One section 15, the Induction, and Episode Four, The one who said no.)
+status: done
+
+## C61 · Align the other files first; then one scene at a time, with lots of attention, ending in a stamp that it is ready to play
+when: 22 Nov 2026
+where: the conversation of the Murder in Metal City study (C54), after the checklist was written, answering "Shall I start the recommendations on DEPTH.md?"
+summary: Before anything is done that changes DEPTH.md, she wants a pass over the other files in reviews/plot-2.0, so that everything is aligned with the new work first: does GM-CORE.md agree with the checklist, and does the wisdom of KINGMAKER.md appear in it? I am to think carefully about how the process would actually be done on DEPTH.md, ideally working only a single scene at a time and giving each scene lots of attention and love. Once the process is finished on a scene and she has a good in-depth description of the work, that scene is finally stamped for approval and ready to play: it can still be edited later, but both agree that it has had enough thought to be good enough to play and run.
+words: 2026-11-22 · align the other files first; one scene at a time, with lots of attention; the stamp for approval
+did: The other files brought into line first: GM-CORE.md's 22 issues all placed in the checklist (15 as scene questions, 7 in its new part for a level and the Book); Kingmaker's missing wisdom added (keyed rooms, a fight's face, waves, the net, the prisoners' voice, small wants, cross purposes, accord, a want and place for every new name); an eleventh kind, the machine scene; SCENE-MECHANICS.md's eighth rule (point at the ledger, never repeat it); PROTOCOL section 5's level draft aligned with the studies. The one-scene process written as PROTOCOL section 15 (D144): once, the card built and RECOMMENDATIONS.md; then each scene in play order through gather, both passes, the edition and an in-depth description, stamped by validate when she says it is ready.
+status: done
+
+## C62 · Build the card; a scene is complete only with its picture and a statblock for everyone in it; this session is the Paizo Rules and Mechanics Agent
+when: 22 Nov 2026
+where: the conversation of the Paizo pass (C54), after the other files were aligned (C61) and new places were routed to the Map Agent, answering "Shall I start by building the card into the reader and the check, or with RECOMMENDATIONS.md?"
+summary: She chose the card first: build the mechanics card into the reader and the check. One final consideration, for Foundry VTT, a simple question asked of every scene: does it have a background image? If not, that is an open task that needs completing, and the Midjourney Agent can be asked to make one. Another agent, being set up as the NPC Agent, makes NPCs, hazards and creatures as statblocks for the adventure, and can be asked for them; a scene is not complete if it has NPCs or hazards without a statblock. And she has given this session an official named role, the Paizo Rules and Mechanics Agent: when the big 2.0 development begins, it researches and decides anything to do with making the adventure work well with the mechanics of SF2E (and of PF2E, for the flashbacks), its rules, and doing things as Paizo would normally expect. Other agents will call on it in future; there is nothing to do about that yet.
+words: 2026-11-22 · build the card; a scene's Foundry content (its background image, a statblock for every NPC and hazard); my named role, the Paizo Rules and Mechanics Agent
+did: The card built: in the check by me (tools/card.mjs with 16 tests; checks.mjs; plot.mjs card; validate refuses a carded scene that is not complete) and in the reader by the Plot Agent, from the same parser. Her Foundry rule recorded as D145, locked, and written into SCENE-MECHANICS.md, PAIZO-CONTENT-COMPLETE.md (In Foundry: three questions for every scene) and PROTOCOL section 15. The role recorded in the taste file, memory and D145. Two rulings in GM-CORE.md: the low budget for six, and elite and weak foes.
+status: done
+
+## C63 · The sewer fight is a top-down battle after a Stagecraft introduction; fights on the grid from now on; the maps are few
+when: 22 Nov 2026
+where: the Plot Agent's conversation, answering its closing note that the storm drain fight (B1.C1.E1.S11) overlapped the Stagecraft and Scene Agent and the new SF2E Combat / Encounter Map Agent, since the old Episode One staged it side-view
+summary: She asked that this only be noted for now. The overlap is real: the sewer fight in Episode One will be a top-down battle, with an introduction in Stagecraft. Both are used: the scene is introduced in Stagecraft, and the view changes to the top-down grid when the fight begins. This is standard practice from now on: SF2E works best with fights on top-down grid squares, so the campaign will not fight the system. Exploration and social play before a fight may be in Stagecraft, or top-down if a location is complex, with many things to investigate in separate rooms. The big limitation is a limited collection of maps: the plot or descriptions may have to be adjusted to fit the top-down map, and the Stagecraft pictures may have to be remade to fit the maps picked. She will give a big list of top-down battlemaps later.
+words: 2026-11-22 · the sewer fight: Stagecraft for the way in, the top-down grid for the fight
+did: Noted, as she asked: her words in the archive, a line in the taste file, D146, and the Stagecraft and Scene Agent and the SF2E Combat / Encounter Map Agent told. Nothing in DEPTH.md changes until her list of battlemaps comes.
+status: done
+
+## C64 · Can the Mind's Eye cut between its glimpses without the city map, and does every other scene show the way there?
+when: 22 Nov 2026
+where: the Plot Agent's conversation, a question after the Mind's Eye (C59) and D146
+summary: She asked two questions about the system that shows the players travelling between scenes on the city map. Is there an exception for the Mind's Eye, the slideshow of glimpses at the start, so that it can cut from one glimpse to the next without cutting to the city map? And are all the other scenes set up, by default, to show how the players get from the current scene to the next scene's place?
+words: 2026-11-22 · the Mind's Eye and the journeys between scenes
+did: Answered from the module's code (foundry/book.mjs goLiveTo, core/travel-trigger.mjs needsTravel). The GM Book walks the party across the city map only when the next scene has a place and it differs from the current one; a scene with no place, or at the same place, is cut to straight. Today's opening, From Up Here, is marked off the map on purpose ("a view from above", D065), so it has no locationRef and already cuts straight to The Road In; the Mind's Eye takes the same mark, as the Stagecraft and Scene Agent has been told. Every other scene shows the journey by default once it has its place, and the Map Agent has placed every scene of Book One. A Stagecraft introduction and its top-down fight (D146) should share one place, so that switching between them is a straight cut. One gap found: the Book's Go live walked the old single marker where the Runner had walked each player's pawn. Fixed the same evening at her word (bd bi-5a4): who goes, Let them choose and the party block, design/world-map-destinations.md section 15.
+status: done
+
+## C65 · Levelling is by milestone only; XP is a concept for understanding PF2E and SF2E
+when: 22 Nov 2026
+where: the conversation of the Paizo pass, while this session was on standby, after its note on the NPC Agent's report (people made neutral so that they do not count in Foundry's encounter XP)
+summary: XP is useful to know about as a concept, to get a rough idea of how PF2E and SF2E work, but the plan for this adventure is milestone levelling only.
+words: 2026-11-22 · XP is a concept to understand the systems by; the adventure levels by milestone only
+did: D147 recorded and locked: milestone levelling only, XP never awarded. DEPTH.md already levels only at its milestone lines. Aligned SCENE-MECHANICS.md (the Pays row), PAIZO-CONTENT-COMPLETE.md (core 11, finding 8) and GM-CORE.md (Rewards); the check refuses a card whose Pays names XP.
+status: done
+
+## C66 · The machines are a hybrid system of our own, researched next; no death without the player's choice; gear as promotion; unique backgrounds and Lore
+when: 22 Nov 2026
+where: the conversation of the Paizo pass, answering the four "Yours to decide" of RECOMMENDATIONS.md and the question "Shall the machines keep your September ruling?"
+summary: The machines: we will build our own hybrid system, one that works for SF2E and for Foundry, in its interface and its data. SF2E's vehicle rules are wrong for the purpose and far too restrictive, better for car chases than combat at the scale of a city: nobody works out acceleration or bounces into walls, and the scale is different too. The goal of Frame-scale combat is SF2E battles on the city map, with the Frames giving the player characters abilities that let them act at that scale. Players fall into two groups. Vehicles are quick and less powerful: they get their pilots to where they can help in a fight quickly, scout, and far outpace both the threats and their allies' Frames; they offer a good selection of special abilities and ways to modify and help the player characters, and players may change vehicles. Frames are much bigger, heavier and tougher, needed to stand toe to toe with the city's bigger threats. One way it could work: vehicles have weapons, but the Frame-scale foes have high resistance to physical damage, or toughness, so that they are very hard to hurt without the bigger weapon a Frame provides. She asks for research, investigation, a plan, and tests in raw numbers. She wants a range of Frames to choose from (all at first clunky utility frames, not combat models) and a range of vehicles across a wide spectrum; as the players level, they improve both their own equipment and their machines. This is the task to focus on next; the NPC Agent may be asked for statblocks. Her decisions: no player character dies unless it is the player's choice, and the non-lethal ways a fight can end are planned beforehand, so that she can adapt at the table. Gear: a set number of credits each level for new equipment, called promotion, and a player may ask their quartermaster for unusual equipment designed and built for them, a task for Claude (balanced and fair, or a reskin or modification of an existing item). The recruits: unique Lore and unique backgrounds with fun payoffs in the plot, picked in the system as part of the Induction, with what each background means explained and the adventure's own highlighted.
+words: 2026-11-22 · the machines: a hybrid system of our own (research it next); and her four decisions (when the party falls, gear as promotion, unique backgrounds and Lore)
+status: open

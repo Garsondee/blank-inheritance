@@ -10,10 +10,10 @@
   "pole": null,
   "affiliation": "directorate",
   "canon": "the-young-one",
-  "designNotes": "Promoted from a disposable Canteen walk-on 2026-09-19, at Ingram's direct instruction ('Promote and they are cicada involved, we'll build on it later'). Full established canon: quarantine/ideas/story/dossier-cicada.md #9 (the Cadre table) and its own dedicated 'THE YOUNG ONE' section -- 'the campaign's thesis running in a third generation' (Manako panicked in a lab, the Section Officer was hazed and passes it down, this boy panics in a warehouse and builds a belief on it). Nothing about tonight's Canteen scene may change or hint at any of this -- same discipline as Manako's own first-meeting rule. Name deliberately open; 'we'll build on it later' -- do not invent backstory or personality beyond what's already cited here without checking with Ingram first.\n\nANCESTRY AND PORTRAIT, 2026-09-30: Elf (a Golarion people, so no glamour needed). The portrait shows only what the table sees at the Canteen: a confident pilot-track student wearing the candidate tunic buttoned to the throat exactly as issued, neat hair, a level half-smile. Nothing in it hints at what he really is; the uniform worn perfectly is the visual of a man hiding behind conformity (D054).",
+  "designNotes": "Who this is, and their story, lives in canon: `node tools/story/story.mjs context the-young-one` (and `research the-young-one`). This file holds play mechanics only (the stat block, portraits, reveal triggers). The old design notes, which pointed at retired dossiers and bible files, are kept as old material in quarantine/data/npc-design-notes.json (D107): search them for ideas, never cite them.",
   "namingPlaceholderRef": "the-young-one-name",
   "openQuestionRefs": [],
-  "status": "placeholder name only; voice and canon established (dossier-cicada.md), first casual appearance wired into episode-c1e1--canteen.json 2026-09-19, not yet cast/played",
+  "status": "placeholder name only; first casual appearance in the canteen; play mechanics only, and the story lives in canon.",
   "ancestry": "Elf",
   "statblock": {
     "level": 3,
@@ -79,6 +79,39 @@
             "damageType": "bludgeoning"
           }
         ]
+      }
+    ]
+  },
+  "socialProfile": {
+    "attitude": "friendly",
+    "facts": [
+      {
+        "id": "a-little-competitive",
+        "text": "He is a year or two ahead of them and can't help measuring Section Nine against himself. His praise is real, and so is the dig that comes with it.",
+        "revealTrigger": {
+          "narrative": "Any conversation with him about flying, or about their assignment."
+        },
+        "revealed": false,
+        "revealedNote": null
+      },
+      {
+        "id": "noticed-how-they-turned-them",
+        "text": "He watched how they turned the three things off their targets, and noticed that nobody had taught them to. He wants to know how they knew.",
+        "revealTrigger": {
+          "narrative": "Talking to him after Episode Two's first fight."
+        },
+        "revealed": false,
+        "revealedNote": null
+      },
+      {
+        "id": "harbour-patrol",
+        "text": "His own duty is harbour patrol. He knows the water round the island, and the tug crews, by sight.",
+        "revealTrigger": {
+          "skill": "diplomacy",
+          "dc": 15
+        },
+        "revealed": false,
+        "revealedNote": null
       }
     ]
   }

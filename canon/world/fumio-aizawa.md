@@ -1,5 +1,6 @@
 # Mr. Fumio Aizawa
 kind: person
+names: Fumio Aizawa, Fumio, Aizawa
 lane: city
 
 ## Pencil

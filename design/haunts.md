@@ -151,3 +151,9 @@ Discovered places carry riskier and more powerful buffs, debuffs and encounters 
 that survives its first visit and isn't one-time becomes an eleventh (twelfth, ...) ordinary haunt going forward.
 The world-map wiring for offering "somewhere new" as a destination (`core/departures.mjs`'s `mystery` flag already
 exists for this) is not yet built — see `canon/plan/chapter-01.md`.
+
+## 2026-11-22: a regular's attitude lives in the attitude ledger
+
+Ingram chose one attitude per person, wherever they are met ("Yes, build it", design/npc-agent.md "Attitudes"). A regular's step is
+now kept in the GM Book's attitude ledger with everyone else's; a place keeps its own history, upgrades and setbacks, and a faction
+its own standing, as before. `npm run haunts` still brings the places and factions home; `npm run attitudes` shows each person's step.

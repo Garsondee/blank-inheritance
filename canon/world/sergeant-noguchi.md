@@ -1,5 +1,6 @@
 # Sergeant Noguchi
 kind: person
+names: Noguchi
 lane: city
 
 ## Pencil

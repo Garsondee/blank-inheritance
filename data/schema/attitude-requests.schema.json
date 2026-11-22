@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attitude-requests.schema.json",
+  "title": "Attitude requests",
+  "description": "data/campaign/attitude-requests.json: Claude's requests to change where a person stands with the group, written by `npm run attitudes -- set|shift` and applied once each by the world sync (module core/attitudes.mjs#applyAttitudeRequests; design/npc-agent.md, Attitudes). An applied request stays as the record; the GM Book's state remembers its id.",
+  "type": "object",
+  "required": ["requests"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "person", "why"],
+        "properties": {
+          "id": { "type": "string", "description": "Unique and never reused: <UTC stamp>-<n>." },
+          "person": { "type": "string", "description": "A GM Book cast id (vetch) or a data/npcs id (section-officer)." },
+          "to": { "enum": ["hostile", "unfriendly", "indifferent", "friendly", "helpful"] },
+          "shift": { "type": "integer", "description": "Whole steps up (+) or down (-), stopping at either end." },
+          "why": { "type": "string", "description": "Shown on her update card and kept in the ledger's log." },
+          "where": { "type": ["string", "null"] },
+          "at": { "type": "string" }
+        },
+        "oneOf": [{ "required": ["to"] }, { "required": ["shift"] }]
+      }
+    }
+  }
+}

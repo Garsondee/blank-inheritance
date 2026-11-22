@@ -1,12 +1,14 @@
 import { deriveFoundryId, contentHash } from "../core/ids.mjs";
 import { buildCreatureActorData } from "../core/generators/creature.mjs";
-import { buildNpcActorData } from "../core/generators/npc.mjs";
+import { buildNpcActorData, sideUpdate } from "../core/generators/npc.mjs";
 import { authoredProfileFromNpc } from "../core/authored-profile.mjs";
 import { authoredProfileFor, writeAuthoredProfile } from "./social-store.mjs";
 import { buildCharacterActorData } from "../core/generators/character.mjs";
 import { buildSceneData } from "../core/generators/scene.mjs";
 import { buildJournalEntryData, episodeToJournalSource } from "../core/generators/journal.mjs";
-import { validateActor, validateScene, validateJournalEntry } from "../core/validate.mjs";
+import { validateActor, validateBuiltActor, validateScene, validateJournalEntry } from "../core/validate.mjs";
+import { buildHazardActorData } from "../core/generators/hazard.mjs";
+import { buildReskinActorData } from "../core/generators/reskin.mjs";
 import { summarizeReport, reportToHtml, reportToClipboardText } from "../core/report.mjs";
 import { PROMOTABLE_STATUSES } from "../core/promote.mjs";
 import { FALLBACK_EPISODE_PATHS, sourceIdFromPath } from "../core/world-sync.mjs";
@@ -301,6 +303,58 @@ async function runRealCreatureCase(fetchPath, { tokenImage = null, portraitImage
 // (core/actor-notes.mjs): the GM-only text the sheet carries, made from canon. The
 // hash covers it, so a canon change that moves a fact rebuilds the Actor even though
 // the NPC file itself did not change.
+/**
+ * A foe or a hazard the NPC Agent made (data/creatures, data/hazards; design/npc-agent.md), synced as a GM-only Actor exactly as a
+ * person is (Ingram, 2026-11-22: "Yes, sync them"): no approval gate, because a GM-only sheet finalizes nothing a player sees; sf2e's
+ * own Actor creation gives it no player ownership. A reskin (a file with `base`) is built with its pf2e links mended against this
+ * world's sf2e packs (`relink`); a hazard and a made creature through their own generators. Same skip-by-hash, teardown and flags as
+ * every other case, so the world sync's clean-up knows it.
+ */
+export async function runRealFoeCase(fetchPath, { tokenImage = null, portraitImage = null, relink = null } = {}) {
+  const source = await fetchModuleJson(fetchPath);
+  const art = { tokenImage, portraitImage };
+  const data = source.base
+    ? await buildReskinActorData(source, { ...art, relink })
+    : source.type === "hazard" ? await buildHazardActorData(source, art) : await buildCreatureActorData(source, art);
+  const hash = await contentHash(source);
+  const label = source.base ? "reskin" : source.type;
+
+  const existing = game.actors.get(data._id);
+  if (shouldSkip(existing, hash)) return { ...validateBuiltActor(existing, data, source.id, label), skipped: true };
+
+  await teardown(game.actors, data._id);
+  const created = await Actor.create(data, { keepId: true });
+  if (created) {
+    await created.setFlag(FLAG_SCOPE, "sourceId", source.id);
+    await created.setFlag(FLAG_SCOPE, "sourceHash", hash);
+  }
+  return { ...validateBuiltActor(created, data, source.id, label), skipped: false };
+}
+
+/**
+ * A reskin's links into pf2e's packs, mended by name onto this world's sf2e packs (the same packs, and the same "Frightened 1" ->
+ * "Frightened" fallback, as tools/npc-agent/agent.mjs#relinkToSf2e uses at make time). Built once per sync from the packs' indexes.
+ */
+export async function sf2eRelinker() {
+  const byName = new Map();
+  for (const name of ["conditions", "spells", "actions", "bestiary-ability-glossary-srd", "other-effects", "spell-effects", "equipment", "feats"]) {
+    const pack = game.packs.get(`sf2e.${name}`);
+    if (!pack) continue;
+    try {
+      for (const entry of await pack.getIndex()) {
+        const key = String(entry.name ?? "").toLowerCase();
+        if (key && !byName.has(key)) byName.set(key, `Compendium.sf2e.${name}.Item.${entry._id}`);
+      }
+    } catch (err) {
+      console.warn(`Blank Inheritance | Could not read the sf2e.${name} index for reskin links:`, err);
+    }
+  }
+  return (uuid, label) => {
+    const key = String(label ?? "").trim().toLowerCase();
+    return byName.get(key) ?? byName.get(key.replace(/\s+\d+$/, "")) ?? null;
+  };
+}
+
 async function runRealNpcCase(fetchPath, { tokenImage = null, portraitImage = null, notes = null } = {}) {
   const source = await fetchModuleJson(fetchPath);
 
@@ -309,8 +363,11 @@ async function runRealNpcCase(fetchPath, { tokenImage = null, portraitImage = nu
 
   const existing = game.actors.get(data._id);
   if (shouldSkip(existing, hash)) {
+    // an unchanged person still takes their side from the file (people neutral by default, 2026-11-22), in place
+    const side = sideUpdate(existing._source, data);
+    if (side) await existing.update(side);
     await syncAuthoredProfile(source, data._id);
-    return { ...(await validateActor(existing, source, data._id, "npc")), skipped: true };
+    return { ...(await validateActor(existing, source, data._id, "npc")), skipped: true, ...(side ? { sideUpdated: true } : {}) };
   }
 
   await teardown(game.actors, data._id);
@@ -510,6 +567,9 @@ async function resolveArtForId(id, stagedTokenIds, stagedPortraitIds) {
 // content from a social NPC's blurb, and stays behind the Approvals Desk)
 // once a new, approved one exists.
 const NPC_DIR = "data/campaign/npcs";
+// The NPC Agent's foes and hazards (design/npc-agent.md), synced like people since 2026-11-22. Both folders ship through
+// tools/module-sync/stage-campaign-data.mjs's SYNCED_CAMPAIGN_DIRS; a folder that does not exist yet lists as empty.
+export const FOE_DIRS = [["creature", "data/campaign/creatures"], ["hazard", "data/campaign/hazards"]];
 // What each person's sheet says, generated from canon by `node tools/story/story.mjs build` (D080). Like every campaign
 // singleton it lands under the doubled data/campaign/campaign/ path. Read fresh: its URL stays the same while a deploy
 // changes it under a running page.
@@ -588,6 +648,16 @@ export async function runRealContentSync({ quiet = false, episodePaths = REAL_EP
     for (const id of npcIds) {
       const art = await resolveArtForId(id, stagedTokenIds, stagedPortraitIds);
       report.results.push(await runCase(`npc:${id}`, () => runRealNpcCase(`${NPC_DIR}/${id}.json`, { ...art, notes: actorNotes[id] ?? null })));
+    }
+    // foes and hazards (the NPC Agent's data/creatures and data/hazards): GM-only Actors, like people
+    let relink = null;
+    for (const [kind, dir] of FOE_DIRS) {
+      const ids = await listModuleJsonIds(dir);
+      if (ids.length && !relink) relink = await sf2eRelinker();
+      for (const id of ids) {
+        const art = await resolveArtForId(id, stagedTokenIds, stagedPortraitIds);
+        report.results.push(await runCase(`${kind}:${id}`, () => runRealFoeCase(`${dir}/${id}.json`, { ...art, relink })));
+      }
     }
     for (const path of episodePaths) {
       const label = path.split("/").pop().replace(/\.json$/, "");

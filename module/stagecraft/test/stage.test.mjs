@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { Stage, STEP, createStage } from "../scripts/core/stage.mjs";
 import { describeScene } from "../scripts/core/scene.mjs";
 import { FEEL } from "../scripts/core/puppets.mjs";
+import { acrossAt } from "../scripts/core/hand.mjs";
 import { RAW_SCENE, PEOPLE } from "./fixture.mjs";
 
 const { scene } = describeScene(RAW_SCENE);
@@ -249,15 +250,16 @@ test("a hop lifts the card and brings it back; a turned back is half a turn", ()
   assert.ok(Math.abs(s.snapshot().cards.find((c) => c.id === "bo").yaw - (card(s, "bo").yaw + 180)) < 4, "its back to the table");
 });
 
-test("the hand cannot take a card off the stage", () => {
+test("the hand cannot take a card off the stage: not past its front, not behind its back, not off the painting across", () => {
   const s = fresh();
   s.hold("di", "u1");
   s.setHand("di", { x: 99999, z: 99999 });
-  assert.equal(card(s, "di").hand.x, 1800);
-  assert.equal(card(s, "di").hand.z, 260);
+  assert.equal(card(s, "di").hand.z, 260, "the front, for anyone but a party card");
+  assert.equal(card(s, "di").hand.x, acrossAt(s.rig, 260)[1], "the painting's right edge at that depth");
   s.setHand("di", { x: -99999, z: -99999 });
-  assert.equal(card(s, "di").hand.x, -1800);
-  assert.equal(card(s, "di").hand.z, -2300);
+  assert.equal(card(s, "di").hand.z, s.floorReach.back);
+  assert.ok(s.floorReach.back <= -2300, "never shallower at the back than the stage's usual limit");
+  assert.equal(card(s, "di").hand.x, acrossAt(s.rig, s.floorReach.back)[0], "the painting's left edge at that depth");
 });
 
 test("the same inputs give the same stage, every time and at any chunking of time", () => {

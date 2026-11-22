@@ -32,15 +32,48 @@ export const RACK_PIXELS = Object.freeze({
   right: Object.freeze([[2460, 1250], [2300, 1250], [2140, 1250]])
 });
 
+/** The row of the page the rack stands on (RACK_PIXELS' own). */
+export const RACK_Y = 1250;
+
+/**
+ * The six slots' points of the page for party cards `cardW` page pixels wide where the rack stands: the outermost card a
+ * margin and its own half width in from the edge, so no card of the party is cut off by the window; each card overlapping
+ * the next by at most `overlap` of its width, so every face still shows; and the innermost card's middle no further in
+ * than `inner` of the page, so the middle stays open for the scene's own people (when three will not fit that way, they
+ * close up, never past the edge). Found 2026-11-21 on a real-scale scene: RACK_PIXELS, drawn up for smaller cards, cut
+ * the outer card a quarter off the screen and left the middle one's face as a sliver.
+ */
+export function rackLayout(cardW, { pageW = 2560, y = RACK_Y, margin = 24, overlap = 0.42, inner = 0.3 } = {}) {
+  const half = Math.max(0, Number(cardW) || 0) / 2;
+  const first = margin + half;
+  const innermost = pageW * inner;
+  let step = Math.max(half * 2 * (1 - overlap), 120);
+  if (first + 2 * step > innermost) step = Math.max(40, (innermost - first) / 2);
+  const xs = [first, first + step, first + 2 * step].map((x) => Math.round(x));
+  return { left: xs.map((x) => [x, y]), right: xs.map((x) => [pageW - x, y]) };
+}
+
+/** How wide a card `cardW` world units wide (before its depth's growth) is drawn on the page where the rack stands. */
+export function rackCardWidth(rig, cardW, grow = null) {
+  const p = unprojectFloor(rig.cam, rig.ref.W / 2, RACK_Y);
+  if (!p) return cardW;
+  const w = cardW * (typeof grow === "function" ? grow(p.z) : 1);
+  const X = p.x - rig.cam.cx;
+  return Math.abs(rig.screenOf(X + w / 2, 0, p.z).x - rig.screenOf(X - w / 2, 0, p.z).x);
+}
+
 /**
  * The rack's slots as floor positions, for one scene's own rig: `[{ id, side, seat, X, Z }]`, in seat order (the
  * left rack's own left-to-right, then the right rack's). A slot whose pixel would fall above the horizon — an
- * unusually flat rig — is left out rather than given a nonsense position; a scene need not have six.
+ * unusually flat rig — is left out rather than given a nonsense position; a scene need not have six. Given the scene's
+ * card width (`cardW`, world units at its card scale, and `grow` for its depth), the slots are laid out for cards that
+ * size (rackLayout); without it, the first-draft RACK_PIXELS.
  */
-export function rackSlots(rig) {
+export function rackSlots(rig, { cardW = null, grow = null } = {}) {
+  const pixels = Number.isFinite(cardW) && cardW > 0 ? rackLayout(rackCardWidth(rig, cardW, grow), { pageW: rig.ref.W }) : RACK_PIXELS;
   const out = [];
   for (const side of RACK_SIDES) {
-    RACK_PIXELS[side].forEach(([sx, sy], seat) => {
+    pixels[side].forEach(([sx, sy], seat) => {
       const p = unprojectFloor(rig.cam, sx, sy);
       if (!p) return;
       out.push({ id: `rack-${side}-${seat}`, side, seat, X: p.x - rig.cam.cx, Z: p.z });

@@ -49,6 +49,22 @@ function makeDocumentClass(collection, counter, { validateOnCreate, documentName
     constructor(data) {
       Object.assign(this, data);
       this.flags = {};
+      // a real document keeps what was stored in _source (the sync reads it, 2026-11-22: foundry/sync.mjs#runRealNpcCase's side
+      // update); here nothing is prepared, so the stored data is the data
+      Object.defineProperty(this, "_source", { value: JSON.parse(JSON.stringify({ ...data, flags: {} })), writable: true, enumerable: false });
+    }
+
+    /** Dotted-key updates, as Document#update takes them, applied to both the document and its _source. */
+    async update(changes = {}) {
+      for (const [key, value] of Object.entries(changes)) {
+        for (const target of [this, this._source]) {
+          const parts = key.split(".");
+          let cur = target;
+          for (const p of parts.slice(0, -1)) cur = cur[p] ??= {};
+          cur[parts.at(-1)] = value;
+        }
+      }
+      return this;
     }
 
     async setFlag(scope, key, value) {

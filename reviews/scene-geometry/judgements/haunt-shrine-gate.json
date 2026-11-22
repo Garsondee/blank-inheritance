@@ -1,0 +1,19 @@
+{
+ "stage": "haunt-shrine-gate",
+ "by": "claude",
+ "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "No camera measured, rightly: the painting is front-on, a street elevation with no lines running into it. Checked the hand horizon by size instead: the gate stands from 0.86 (its feet) to about 0.10 (its top beam); a gate of about 4.5 m makes a metre about 0.17 of the picture, so an eye 1.5 m above the paving sits near 0.61. The hand's 0.58 agrees within 0.03 and stands."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.906], [0.10, 0.902], [0.11, 0.866], [0.89, 0.866], [0.90, 0.902], [1.0, 0.906], [1.0, 1.0]]], "reason": "The machine took the lit lower wall right of the gate for floor (the lantern paints it the paving's colour). Redrawn by eye: the strip of paving in front of the shrine (0.866 to 0.90) and the road below it."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "The edge of the paving in shade: floor, not a shape."},
+  {"what": "shape", "id": "S2", "action": "reject", "reason": "The kerb on the right: floor, not a shape. Nothing in this painting stands in front of where a card stands; everything is behind the paving."},
+  {"what": "lamp", "id": "L1", "action": "adjust", "at": [0.752, 0.515], "reason": "The paper lantern; the machine's patch took in the wall it lights, so its centre fell low. Moved to the lantern itself (the hand light is at 0.75, 0.52)."},
+  {"what": "lamp", "id": "L2", "action": "reject", "reason": "The gate's post, lit by the lantern: a lit surface, not a source."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "The gate's post, lit by the lantern: a lit surface, not a source."},
+  {"what": "lamp", "id": "L4", "action": "reject", "reason": "The utility pole, lit by the lantern."},
+  {"what": "lamp", "id": "L6", "action": "reject", "reason": "The paper streamers on the gate's rope: bright, but they give no light."},
+  {"what": "lamp", "id": "L7", "action": "reject", "reason": "The wooden bucket on the basin, catching the light."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "A patch of sky through the trees."},
+  {"what": "lamp", "action": "add", "id": "street", "at": [0.5, 0.1], "colour": [140, 190, 210], "kind": "lamp", "reason": "Kept from the hand rig: a cool street lamp above the picture, which the painting shows only by the blue light on the road and the trees. The machine cannot see a light outside the frame."}
+ ]
+}

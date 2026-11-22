@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-counting-house",
+  "type": "location",
+  "tier": "site",
+  "name": "The Counting House",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "commercial",
+  "tags": [
+    "plot-2.0",
+    "haunt",
+    "old-waterfront"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.2045200529194,
+          34.688094273040086
+        ],
+        [
+          135.2044764484648,
+          34.68815739858605
+        ],
+        [
+          135.20477273975754,
+          34.68830605059857
+        ],
+        [
+          135.2048069452935,
+          34.688247506634426
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          5593,
+          5258
+        ],
+        [
+          5586,
+          5254
+        ],
+        [
+          5601,
+          5226
+        ],
+        [
+          5607,
+          5230
+        ]
+      ]
+    ],
+    "centroidPx": [
+      5596.6,
+      5242.27
+    ],
+    "cells": [
+      "C3·65",
+      "C3·75"
+    ],
+    "ref": "C3·65",
+    "areaM2": 240,
+    "withinRegionRef": "old-landing",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building c0c125c375369c87 (about 245 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "A narrow building at the corner of the old waterfront, with three brass plates on one door, and a kiosk across the street.",
+    "playerFacing": "",
+    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md: The Counting House; and The haunts of Kurose, The count book). Its story lives there, not in canon. The kiosk across the street is the small corner shop opposite (building 90e5f14c52907f1c)."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

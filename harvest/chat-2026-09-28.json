@@ -1,0 +1,50 @@
+{
+  "date": "2026-09-28",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "BSUpZR3IwxcwSSL8",
+      "at": "2026-09-28T12:53:28.681Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 28 Sep, 13:52), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "2ijh9p090j3f8pnu",
+      "at": "2026-09-28T14:53:28.540Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 28 Sep, 15:53), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "w5DZwPuZSu4N8LFn",
+      "at": "2026-09-28T15:17:28.471Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 28 Sep, 16:16), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "pFTAwK4jBgbvr46f",
+      "at": "2026-09-28T16:35:28.397Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 28 Sep, 17:34), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

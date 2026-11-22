@@ -40,7 +40,11 @@ const POSITIONS = Object.freeze(["intro", "outro"]);
  * is a real situation, not an excuse: a scene that happens nowhere the campaign
  * map can show is complete without a location, and saying WHY keeps "nowhere
  * on purpose" apart from "nobody has looked yet". Stored on the scene's own
- * Scene Set entry as `offMap: { reason }`.
+ * Scene Set entry as `offMap: { reason }`, and called a **meta place** wherever
+ * the GM reads it (Ingram, 2026-11-22: "Call it meta place"; she had asked for
+ * "a location designation which is meta" for dreams and out-of-character
+ * slideshows, "to make sure that people don't think that a scene has no valid
+ * location").
  */
 export const OFF_MAP_REASONS = Object.freeze([
   { id: "view-from-above", label: "A view from above", hint: "Narration over a picture; nobody stands anywhere." },
@@ -162,7 +166,7 @@ export function writeSlot(docs, target, locationId) {
  * `{ ok: false, error }`.
  */
 export function applySiting(docs, target, locationId, { note = null, date = null, locationName = null, offMap = null } = {}) {
-  if (offMap && (target.kind !== "scene" || locationId !== null || !isOffMapReason(offMap))) return { ok: false, error: `cannot mark ${targetKey(target)} off the map as ${JSON.stringify(offMap)}` };
+  if (offMap && (target.kind !== "scene" || locationId !== null || !isOffMapReason(offMap))) return { ok: false, error: `cannot make ${targetKey(target)} a meta place as ${JSON.stringify(offMap)}` };
   const wrote = writeSlot(docs, target, locationId);
   if (!wrote.ok) return wrote;
   if (target.kind !== "scene") return { ok: true, before: wrote.before, changed: [`brief:${target.briefRef}`] };
@@ -174,7 +178,7 @@ export function applySiting(docs, target, locationId, { note = null, date = null
   const trimmed = typeof note === "string" ? note.trim() : "";
   if (trimmed) entry.locationNote = trimmed;
   else if (offMap && wasOff !== offMap) {
-    entry.locationNote = `Marked off the map (${offMapLabel(offMap)}) in the Location Editor${date ? ` on ${date}` : ""}; it was ${wrote.before ?? "unplaced"}.`;
+    entry.locationNote = `Made a meta place (${offMapLabel(offMap)}) in the Location Editor${date ? ` on ${date}` : ""}; it was ${wrote.before ?? "unplaced"}.`;
   }
   else if (!offMap && wrote.before !== locationId) {
     const where = locationName ? `${locationName} (${locationId ?? "no place"})` : (locationId ?? "no place");

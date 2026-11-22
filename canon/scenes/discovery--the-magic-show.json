@@ -5,14 +5,14 @@
   "episodeRef": "episode-c1e1-mothers-maiden-name",
   "sceneRef": "magic-show",
   "title": "The Magic Show",
-  "summary": "Somewhere new, on the first night: a private magic show in the Market Hall after hours, where a travelling company fills the hall with illusions you sit inside. A quarter of maximum HP, a sharper eye in the morning, and a volunteer's gamble on stage that can pay better than any ordinary rest or leave its mark.",
+  "summary": "Somewhere new, on the first night: a private magic show in the Slope Market Hall after hours, where a travelling company fills the hall with illusions you sit inside. A quarter of maximum HP, a sharper eye in the morning, and a volunteer's gamble on stage that can pay better than any ordinary rest or leave its mark.",
   "goal": "Each player who chose somewhere new has watched the show in character, taken part in at least one moment of it, and leaves with a quarter of their HP back, the show's bonus or the volunteer's result, and half a ticket with their name in the performer's book.",
   "howToPlay": "A discovery, played once: a menu, not a script. The players chose it without knowing what it was, so let them find it. Set the door, give each player a turn to say where their character sits, then draw events from the deck while the show runs, one or two per player or as many as the table is enjoying. The finale is the gamble: one volunteer walks into the picture. The regulars' attitudes move with what happens, and each of them opens or closes something for the group as they do.",
   "runsAbout": "15-25 minutes",
   "mode": "downtime",
   "spectrum": "downtime",
   "haunt": {
-    "everyVisit": "The Market Hall after hours: the stalls pushed back against the walls and shuttered, rows of borrowed benches, a stove by the front row, and blankets pinned over the high windows so no light shows outside. At the back, on a scaffold, the Oddwater Company's brass lantern hums to itself. Under its light, the roof of the hall becomes whatever Tamsin Oddwater says it is.",
+    "everyVisit": "The Slope Market Hall after hours: the stalls pushed back against the walls and shuttered, rows of borrowed benches, a stove by the front row, and blankets pinned over the high windows so no light shows outside. At the back, on a scaffold, the Oddwater Company's brass lantern hums to itself. Under its light, the roof of the hall becomes whatever Tamsin Oddwater says it is.",
     "changes": "Each time the company comes back to Kurose, the city has changed and the show changes with it: bigger rooms, bigger audiences, more of them from far away, and a little more care about who sees the light under the door.",
     "discovery": true,
     "oneTime": true
@@ -22,9 +22,9 @@
     "buff": "Automatically, each character who watched the finale gains a +1 status bonus to Perception checks until their next rest: the world looks sharper after the show. The gamble is the volunteer. Tamsin asks for one volunteer to walk into the finale; any character can put a hand up, and she picks one (two if the table is enjoying it). The volunteer rolls a Will save at the level-based DC (15 at level 1), or Performance at the same DC if they play it to the crowd. Critical success: temporary Hit Points equal to twice their level, and a +1 status bonus to all saving throws, both until their next rest. Success: temporary Hit Points equal to twice their level until their next rest. Failure: the ordinary Perception bonus, and a round of applause. Critical failure: the picture stays with them, and the floor keeps tilting whenever they shut their eyes; they are Stupefied 1 until their next rest, and do not get the Perception bonus."
   },
   "intro": {
-    "where": "Somewhere new: a player chose it on The City without knowing what it was. Walking the island at night, they find a private magic show in the Market Hall, after hours.",
+    "where": "Somewhere new: a player chose it on The City without knowing what it was. Walking the back lanes of the Slope at night, they find a private magic show in the Slope Market Hall, after hours.",
     "firstThing": "Music from a building that ought to be shut, muffled by blankets over the windows.",
-    "readAloud": "Somewhere on the island's grid of dark offices, there is music coming from a building that ought to be shut: a fiddle and a little drum, muffled, as if someone has hung blankets over the windows. It's the Market Hall, the covered market, and its shutters are down for the night.\n\nIn the alley along its side, people in their good coats are waiting at a small door, one at a time. Each of them knocks twice, says something quietly, and goes in.\n\nWhen it's your turn, the door opens a hand's width, and a broad man in a stagehand's apron looks you up and down. \"Private show,\" he says. \"What's in your pocket is the ticket, and what you see stays in here.\"",
+    "readAloud": "Somewhere in the back lanes of the Slope, below the High Steps, there is music coming from a building that ought to be shut: a fiddle and a little drum, muffled, as if someone has hung blankets over the windows. It's the Slope Market Hall, the little covered market, and its shutters are down for the night.\n\nIn the alley along its side, people in their good coats are waiting at a small door, one at a time. Each of them knocks twice, says something quietly, and goes in.\n\nWhen it's your turn, the door opens a hand's width, and a broad man in a stagehand's apron looks you up and down. \"Private show,\" he says. \"What's in your pocket is the ticket, and what you see stays in here.\"",
     "carriesIn": [
       {
         "when": "A character arrives still wet or muddy from the night's duty",
@@ -34,7 +34,7 @@
     "holdInReserve": "Tamsin's book of names has a page for every town the company has played, going back more than a hundred years, and beside each name is the seat its owner sat in. Kurose's first page is from when it was a fishing village with one road in.",
     "landmark": "The brass lantern on its scaffold at the back of the hall, the size of a kitchen stove, which throws every illusion.",
     "position": {
-      "locationRef": "the-market-hall-456",
+      "locationRef": "the-slope-market-hall",
       "state": "together",
       "note": "Everyone who chose somewhere new is here together. They leave by the side door when the show ends."
     }
@@ -266,7 +266,7 @@
       "id": "mrs-handa",
       "npcRef": "mrs-handa",
       "label": "Mrs Chiyoko Handa",
-      "role": "keeps the pickle stall in the Market Hall, front row at every show",
+      "role": "keeps the pickle stall in the Slope Market Hall, front row at every show",
       "arrival": null,
       "brief": {
         "attitude": "indifferent",
@@ -286,7 +286,7 @@
           {
             "kind": "opens",
             "at": "helpful",
-            "text": "Her stall in the Market Hall becomes theirs to use: she keeps messages for them and passes them on, and gives them a jar of pickles every time they come by."
+            "text": "Her stall in the Slope Market Hall becomes theirs to use: she keeps messages for them and passes them on, and gives them a jar of pickles every time they come by."
           },
           {
             "kind": "closes",
@@ -296,7 +296,7 @@
           {
             "kind": "closes",
             "at": "hostile",
-            "text": "She tells the market. At any stall in the Market Hall, by day, nobody sells to them at the ordinary price."
+            "text": "She tells the market. At any stall in the Slope Market Hall, by day, nobody sells to them at the ordinary price."
           }
         ],
         "wants": "To see the dragon one more time from the front row, and for young people to learn to sit still through it.",
@@ -358,7 +358,7 @@
           },
           {
             "q": "What do you sell?",
-            "a": "\"Pickles. The best on the island. Plum, radish, ginger. Come by in the morning and I'll prove it.\""
+            "a": "\"Pickles. The best on the Slope. Plum, radish, ginger. Come by in the morning and I'll prove it.\""
           }
         ],
         "statblock": "Proposed: level -1, an elderly civilian with a sharp tongue and a sharper memory; non-combat. Made with Ingram."
@@ -625,7 +625,7 @@
     "tracks": [],
     "transition": {
       "mechanism": "scheduled",
-      "line": "Outside, the island is dark and quiet again, and the sky over it is the ordinary one.",
+      "line": "Outside, the Slope is dark and quiet again, and the sky over it is the ordinary one.",
       "scatterRisk": false
     },
     "onwards": "Morning.",
@@ -635,7 +635,7 @@
       "What the group said, if anything, about the man without his glamour."
     ],
     "position": {
-      "locationRef": "the-market-hall-456",
+      "locationRef": "the-slope-market-hall",
       "state": "together",
       "note": "They leave together by the side door and walk back to their bunks."
     }

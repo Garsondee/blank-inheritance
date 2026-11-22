@@ -1,0 +1,21 @@
+{
+ "stage": "e1-assembly",
+ "by": "claude",
+ "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "Horizon 0.803 kept from the machine: 125 lines (roof trusses, window sills, floor seams) meet at one point, and the sea's own horizon through the open doors sits at 0.80. The hand rig's 0.62 is 0.18 too high: it reads the back of the hall as nearer than it is, so a card walked to the doors is drawn too big."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.868], [0.33, 0.858], [0.45, 0.826], [0.55, 0.826], [0.70, 0.852], [1.0, 0.866], [1.0, 1.0]]], "reason": "The machine found only the sunlit part of the floor; the shaded bands are the same floor. Redrawn by eye: the whole floor up to the threshold of the doors (0.826), and up to the foot of the workbenches along each wall."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "A band of floor in shade, not a thing standing on it."},
+  {"what": "shape", "action": "add", "name": "left workbenches", "box": {"x": [0.0, 0.33], "top": 0.745, "base": 0.866, "depth": 320}, "reason": "Desks, cabinets and crates along the left wall: a card walked to the back left should stand in front of them, or be hidden behind them."},
+  {"what": "shape", "action": "add", "name": "right workbenches", "box": {"x": [0.70, 1.0], "top": 0.745, "base": 0.862, "depth": 320}, "reason": "The same along the right wall: lockers, a desk, the machinery."},
+  {"what": "lamp", "id": "L3", "action": "adjust", "kind": "window", "reason": "The open doors: daylight, matching the hand light the-doors."},
+  {"what": "lamp", "id": "L4", "action": "adjust", "at": [0.11, 0.38], "kind": "window", "reason": "The sunlit windows of the left wall, as one light. This is the strongest light in the painting: the sunbeams lie across the floor from the left, so this, not the doors, should be the one light that casts a shadow (the hand rig casts from the doors)."},
+  {"what": "lamp", "id": "L6", "action": "reject", "reason": "Another pane of the left windows (L4)."},
+  {"what": "lamp", "id": "L10", "action": "reject", "reason": "Another pane of the left windows (L4)."},
+  {"what": "lamp", "id": "L11", "action": "reject", "reason": "Another pane of the left windows (L4)."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "Sky through the glazed door panels: the same light as the doors (L3)."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "Sky through the glazed door panels: the same light as the doors (L3)."},
+  {"what": "lamp", "id": "L9", "action": "reject", "reason": "Sky through the glazed door panels: the same light as the doors (L3)."},
+  {"what": "lamp", "id": "L7", "action": "adjust", "kind": "window", "reason": "The lit lower windows of the right wall; the hand light windows-right is set higher, at 0.3, where the right wall's windows are in shade."}
+ ]
+}

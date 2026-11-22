@@ -98,8 +98,20 @@ export function flattenPaths(obj, prefix = "", out = []) {
 export function findInvalidActorFieldPaths(templateJson, actorType, systemData) {
   const resolved = resolveActorTemplate(templateJson, actorType);
   const checkedPaths = flattenPaths(systemData ?? {}).filter((p) => !p.startsWith("skills."));
-  return checkedPaths.filter((dottedPath) => !hasPath(resolved, dottedPath));
+  const beyond = actorType === "npc" ? NPC_FIELDS_BEYOND_TEMPLATE : [];
+  return checkedPaths.filter((dottedPath) => !hasPath(resolved, dottedPath) && !beyond.some((b) => dottedPath === b || dottedPath.startsWith(`${b}.`)));
 }
+
+/**
+ * Real npc fields that template.json does not declare (it is a partial contract). Added 2026-11-22 for the NPC Agent
+ * (design/npc-agent.md), when the Actor mapper started writing them: each is carried by sf2e 1.4.1's own shipped bestiary
+ * creatures (test/npc-agent.test.mjs checks every path the mapper writes against those) and was accepted by a real Foundry
+ * (tools/npc-agent/foundry-check.mjs, 36/36). details.alliance is the actor config's own field (sf2e.mjs about line 23507).
+ */
+export const NPC_FIELDS_BEYOND_TEMPLATE = Object.freeze([
+  "attributes.immunities", "attributes.resistances", "attributes.weaknesses", "attributes.speed.otherSpeeds",
+  "details.languages", "details.alliance"
+]);
 
 /**
  * Item-type counterpart to findInvalidActorFieldPaths. `price.value.` is

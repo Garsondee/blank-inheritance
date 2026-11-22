@@ -9,8 +9,12 @@ status: decided · source: D025 · known: few · told: later
 The gods said yes: in hundreds of years of time and thousands of miles of distance, in the tiny fishing village of Kurose in Minkai.
 status: decided · source: D025, D026, D048, D049 · known: few · told: later
 
+## prophecy.kurose-is-the-site
+Everyone in Kurose knows that the next rift will open there, and the city calls it the prophecy. It is the site of the next eruption of exotic matter.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
 ## Notes
-When it's revealed (around Episode 3 or 4, D048), it answers why the Directorate is in Kurose instead of Kortos. Ingram's own wording is the model: "And the gods said yes, but in hundreds of years of time and thousands of miles of distance. In the tiny fishing village of Kurose in (Golarion's equivalent of Japan)." The country is Minkai (D049).
+When the gods' answer is revealed (around Episode 3 or 4, D048), it answers how the Directorate knows the next rift will be at Kurose. That it will be there is known to everyone (D096). Ingram's own wording is the model: "And the gods said yes, but in hundreds of years of time and thousands of miles of distance. In the tiny fishing village of Kurose in (Golarion's equivalent of Japan)." The country is Minkai (D049).
 
 ## Pencil
 

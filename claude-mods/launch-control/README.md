@@ -97,6 +97,9 @@ script, nothing at all) still draws. They do not see pixels: the paint is the ho
   buttons came out white). A button holds its words as its `label`; a coloured dot, a tick or a dim aside goes beside it
   in a row (`Line` in `hooks/kit.tsx`). A test holds this for every tab.
 - The pane's own title bar already says "Launch Control"; the pane does not repeat it.
+- **Colour that must survive a button is an emoji.** The Scenes matrix's dots are 🟢🟡🔴⚪ because a coloured character's colour is flattened inside a button, an emoji's is not. Spaces (non-breaking) either side make each dot an easier target to press.
+- The docked pane's width changes with her window: the body was 106 columns, then 91. Lay out for both, and fall back (the compact rows) below 84.
+- The app draws the first 100,000 characters of what a pane draws. A row of the matrix is about three thousand, so it shows the first 18 and offers the rest.
 - The docked pane was 116 columns by 82 rows on the first real draw (body 106). The `state` tool's last line reports the
   size it was last drawn at, and any screen that failed to draw.
 

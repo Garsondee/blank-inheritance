@@ -5,6 +5,7 @@
 // save (tools/timeline/ops.mjs). It answers only on localhost: any other Host header is refused, so no other site can
 // read canon through a browser; a save also needs the page's own origin and the token this server put in the page it
 // served, so no other page can write.
+import { stampCore } from "../story/core.mjs";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -23,9 +24,9 @@ function readPublished(file) {
 export const DEFAULT_PORT = 4193;
 // What every copy of the page reads, and what only the live page loads: the copy for claude.ai has no way to write,
 // so it never even carries the editing code (tools/timeline/export.mjs).
-export const PAGE_FILES = Object.freeze(["app.js", "inspector.js", "views.js", "play.js"]);
+export const PAGE_FILES = Object.freeze(["app.js", "inspector.js", "views.js", "play.js", "links.js", "web.js", "history.js", "core.js", "reports.js"]);
 export const EDIT_FILES = Object.freeze(["editing.js", "review.js"]);
-export const CORE_FILES = Object.freeze(["timeline-model.mjs", "timeline-axis.mjs", "timeline-eras.mjs", "timeline-when.mjs", "timeline-health.mjs", "timeline-views.mjs", "timeline-lanes.mjs", "timeline-play.mjs"]);
+export const CORE_FILES = Object.freeze(["timeline-model.mjs", "timeline-axis.mjs", "timeline-eras.mjs", "timeline-when.mjs", "timeline-health.mjs", "timeline-views.mjs", "timeline-history.mjs", "timeline-lanes.mjs", "timeline-play.mjs", "story-links.mjs", "timeline-brief.mjs", "timeline-together.mjs"]);
 export const CORE_EDIT_FILES = Object.freeze(["timeline-edits.mjs"]);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8" };
 const MAX_BODY = 1024 * 1024;
@@ -44,6 +45,7 @@ export function notesStamp(root = ROOT) {
 
 /** The snapshot, plus what only the local page needs: her notes, what she has parked, the published copy. */
 export function liveSnapshot(root = ROOT, { sandbox = false } = {}) {
+  stampCore(root); // a line Claude wrote in the Core glows from the moment the page first sees it (D116)
   const model = loadModel(root);
   return {
     ...snapshot(model, { root }),
@@ -93,17 +95,57 @@ export function createTimelineServer({ root = ROOT, codeRoot = ROOT, token = cry
     return undefined;
   };
 
+  // Pointing (design/narrative-agent.md §4): Claude puts an item in front of her on every open page, and the page says
+  // what she has open, so "this one" in the chat can be looked up. Neither touches canon; both live only in memory.
+  const focus = { pointed: null, viewing: null };
+  const smallJson = (req, res, then) => {
+    if (!/^application\/json\b/.test(req.headers["content-type"] || "")) return json(res, 415, { ok: false, error: "JSON only" });
+    const chunks = [];
+    let size = 0;
+    req.on("data", (c) => { size += c.length; if (size > 4096) { json(res, 413, { ok: false, error: "too large" }); req.destroy(); return; } chunks.push(c); });
+    req.on("end", () => {
+      if (res.writableEnded) return;
+      let body;
+      try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return json(res, 400, { ok: false, error: "not JSON" }); }
+      const id = typeof body?.id === "string" ? body.id.trim() : "";
+      if (!id || id.length > 200 || /[\u0000-\u001f]/.test(id)) return json(res, 400, { ok: false, error: "an id is needed" });
+      const note = typeof body.note === "string" ? body.note.trim().slice(0, 300) : "";
+      then(id, note);
+    });
+    return undefined;
+  };
+  const point = (req, res, origins) => {
+    // From Claude's command line (no Origin) or the page itself; never from another site.
+    if (req.headers.origin && !origins.has(req.headers.origin)) return json(res, 403, { ok: false, error: "pointing comes from this PC" });
+    return smallJson(req, res, (id, note) => {
+      focus.pointed = { id, note, at: new Date().toISOString() };
+      for (const c of clients) c.write(`event: point\ndata: ${JSON.stringify(focus.pointed)}\n\n`);
+      json(res, 200, { ok: true, pages: clients.size });
+    });
+  };
+  const viewing = (req, res, origins) => {
+    if (!origins.has(req.headers.origin || "")) return json(res, 403, { ok: false, error: "only the page says what it shows" });
+    return smallJson(req, res, (id) => {
+      focus.viewing = id === "none" ? null : { id, at: new Date().toISOString() };
+      json(res, 200, { ok: true });
+    });
+  };
+
   const server = http.createServer((req, res) => {
     const port = server.address()?.port;
     const allowed = new Set([`localhost:${port}`, `127.0.0.1:${port}`]);
     if (!allowed.has(req.headers.host || "")) return send(res, 403, TYPES[".html"], "This server answers only on localhost.");
     const url = new URL(req.url, `http://${req.headers.host}`);
     const p = url.pathname;
-    if (req.method === "POST" && p === "/api/ops") return save(req, res, new Set([...allowed].map((h) => `http://${h}`)));
+    const origins = new Set([...allowed].map((h) => `http://${h}`));
+    if (req.method === "POST" && p === "/api/ops") return save(req, res, origins);
+    if (req.method === "POST" && p === "/api/point") return point(req, res, origins);
+    if (req.method === "POST" && p === "/api/viewing") return viewing(req, res, origins);
     if (req.method !== "GET") return send(res, 405, TYPES[".html"], "Not here.");
     try {
       if (p === "/" || p === "/index.html") return send(res, 200, TYPES[".html"], pageDocument(codeRoot, { token }));
       if (p === "/api/snapshot") return send(res, 200, TYPES[".json"], JSON.stringify(liveSnapshot(root, { sandbox })));
+      if (p === "/api/focus") return json(res, 200, { ...focus, pages: clients.size, sandbox });
       if (p === "/api/events") {
         res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
         res.write(`event: hello\ndata: ${JSON.stringify({ hash: lastHash || canonHash(root), notes: lastNotes ?? notesStamp(root) })}\n\n`);

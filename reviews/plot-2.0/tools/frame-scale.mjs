@@ -1,0 +1,153 @@
+// The damage model for Frame-scale combat (FRAME-SCALE.md, step 2; D151).
+//
+// How much of the six's own damage reaches a Frame-scale foe, under two ways of making that foe hard to hurt:
+//   - resistance to physical damage, which only touches piercing, slashing and bludgeoning;
+//   - toughness, a rule of our own: every hit from a personnel-scale source loses a set amount, whatever its type,
+//     and a Frame's weapon (a Frame-scale source) loses nothing.
+//
+// SF2E's numbers, looked up on 22 November 2026:
+//   - weapon grades (Player Core pg. 253): commercial, one damage die, no tracking; tactical at level 2, tracking +1;
+//     advanced at level 4, two dice, tracking +1;
+//   - GM Core's creature Armor Class and Hit Points by level (the SRD mirror's armour-class and hit-points articles,
+//     as tools/reference-extract/output/creature-building-math.json holds them);
+//   - degrees of success, with a natural 20 and a natural 1 each shifting one step (Player Core's checks);
+//   - resistance is taken off after a critical hit is doubled;
+//   - the damage types of sf2e's 177 weapons: 72 physical (piercing 31, slashing 30, bludgeoning 11), 105 not.
+// The recruits' proficiency and attribute are ASSUMPTIONS (◇), to be checked against the classes in step 4.
+//
+// Pure: no file access. `node tools/frame-scale.mjs` prints the tables.
+
+// ---------------------------------------------------------------- SF2E's numbers
+
+/** GM Core's creature AC by level (moderate, high), levels 0 to 9. */
+export const CREATURE_AC = {
+  0: { moderate: 15, high: 16 }, 1: { moderate: 15, high: 16 }, 2: { moderate: 17, high: 18 }, 3: { moderate: 18, high: 19 },
+  4: { moderate: 20, high: 21 }, 5: { moderate: 21, high: 22 }, 6: { moderate: 23, high: 24 }, 7: { moderate: 24, high: 25 },
+  8: { moderate: 26, high: 27 }, 9: { moderate: 27, high: 28 },
+};
+
+/** GM Core's creature Hit Points by level (the middle of the moderate and high bands), levels 0 to 9. */
+export const CREATURE_HP = {
+  0: { moderate: 15, high: 18.5 }, 1: { moderate: 20, high: 25 }, 2: { moderate: 30, high: 38 }, 3: { moderate: 45, high: 56 },
+  4: { moderate: 60, high: 75 }, 5: { moderate: 75, high: 94 }, 6: { moderate: 95, high: 119 }, 7: { moderate: 115, high: 144 },
+  8: { moderate: 135, high: 169 }, 9: { moderate: 155, high: 194 },
+};
+
+/** Weapon grade by the party's level, 1 to 6 (Player Core pg. 253): damage dice and the tracking bonus to hit. */
+export const GRADE = (level) => (level >= 4 ? { name: 'advanced', dice: 2, tracking: 1 }
+  : level >= 2 ? { name: 'tactical', dice: 1, tracking: 1 } : { name: 'commercial', dice: 1, tracking: 0 });
+
+/** Of sf2e's 177 weapons, the share that deals physical damage (72 of them). */
+export const PHYSICAL_SHARE = 72 / 177;
+
+/** ◇ ASSUMPTIONS, to check in step 4: key attribute +4 at levels 1 to 6; trained to level 4, expert from 5. */
+export const ASSUMED = { attribute: 4, proficiency: (level) => level + (level >= 5 ? 4 : 2) };
+
+// ---------------------------------------------------------------- dice and degrees
+
+/** The distribution of NdX + k, as [value, probability] pairs. */
+export function dice(n, die, k = 0) {
+  let dist = new Map([[0, 1]]);
+  for (let i = 0; i < n; i += 1) {
+    const next = new Map();
+    for (const [v, p] of dist) for (let f = 1; f <= die; f += 1) next.set(v + f, (next.get(v + f) || 0) + p / die);
+    dist = next;
+  }
+  return [...dist].map(([v, p]) => [v + k, p]);
+}
+
+/** The chance of each degree of success for d20 + bonus against a DC, with natural 20 and natural 1. */
+export function degrees(bonus, dc) {
+  const out = { criticalSuccess: 0, success: 0, failure: 0, criticalFailure: 0 };
+  const order = ['criticalFailure', 'failure', 'success', 'criticalSuccess'];
+  for (let roll = 1; roll <= 20; roll += 1) {
+    const total = roll + bonus;
+    let d = total >= dc + 10 ? 3 : total >= dc ? 2 : total <= dc - 10 ? 0 : 1;
+    if (roll === 20) d = Math.min(3, d + 1);
+    if (roll === 1) d = Math.max(0, d - 1);
+    out[order[d]] += 1 / 20;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- how a foe takes damage
+
+/** No reduction at all. */
+export const none = () => (dmg) => dmg;
+/** Resistance to physical damage: only piercing, slashing and bludgeoning lose `r`. */
+export const resistPhysical = (r) => (dmg, { physical }) => (physical ? Math.max(0, dmg - r) : dmg);
+/** Toughness (ours): every hit from a personnel-scale source loses `t`, whatever its type; a Frame's loses nothing. */
+export const toughness = (t) => (dmg, { scale }) => (scale === 'frame' ? dmg : Math.max(0, dmg - t));
+
+/**
+ * The expected damage of one Strike against a foe: each degree's damage, doubled on a critical hit, then reduced
+ * (resistance and toughness come off after the doubling).
+ */
+export function strike({ bonus, n, die, k = 0, physical = true, scale = 'personnel' }, { ac, reduce = none() }) {
+  const p = degrees(bonus, ac);
+  const dist = dice(n, die, k);
+  let hit = 0;
+  let crit = 0;
+  for (const [v, q] of dist) {
+    hit += q * reduce(Math.max(1, v), { physical, scale });
+    crit += q * reduce(Math.max(1, v) * 2, { physical, scale });
+  }
+  return p.success * hit + p.criticalSuccess * crit;
+}
+
+// ---------------------------------------------------------------- the recruits and the foes
+
+/** ◇ A recruit's Strike at a level: a melee weapon (d8, attribute to damage) or a gun (d10, no attribute). */
+export function recruit(level, kind = 'melee', physical = true) {
+  const g = GRADE(level);
+  const bonus = level + (ASSUMED.proficiency(level) - level) + ASSUMED.attribute + g.tracking;
+  return kind === 'melee'
+    ? { bonus, n: g.dice, die: 8, k: ASSUMED.attribute, physical }
+    : { bonus, n: g.dice, die: 10, k: 0, physical };
+}
+
+/** A Frame-scale foe at a level, with GM Core's AC and Hit Points for that level. */
+export function foe(level, { ac = 'moderate', hp = 'high' } = {}) {
+  return { level, ac: CREATURE_AC[level][ac], hp: CREATURE_HP[level][hp] };
+}
+
+/**
+ * Six recruits on foot, each making two Strikes a turn (the second at −5), against a foe, with a share of the party's
+ * weapons physical. Returns the expected damage a round and the rounds the foe lasts.
+ */
+export function sixOnFoot(level, target, reduce, { physicalShare = PHYSICAL_SHARE, kind = 'gun' } = {}) {
+  let perRound = 0;
+  for (const physical of [true, false]) {
+    const share = physical ? physicalShare : 1 - physicalShare;
+    const r = recruit(level, kind, physical);
+    perRound += 6 * share * (strike(r, { ac: target.ac, reduce }) + strike({ ...r, bonus: r.bonus - 5 }, { ac: target.ac, reduce }));
+  }
+  return { perRound, rounds: perRound > 0 ? target.hp / perRound : Infinity };
+}
+
+// ---------------------------------------------------------------- the tables
+
+const f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : 'never');
+
+export function tables() {
+  const lines = [];
+  lines.push('A. A recruit\'s Strike at their own level, against a moderate foe of the same level (◇ assumptions)');
+  lines.push('level | grade | bonus | gun: per Strike | melee: per Strike');
+  for (let L = 1; L <= 6; L += 1) {
+    const ac = CREATURE_AC[L].moderate;
+    const g = recruit(L, 'gun');
+    const m = recruit(L, 'melee');
+    lines.push(`${L} | ${GRADE(L).name} | +${g.bonus} | ${f1(strike(g, { ac }))} | ${f1(strike(m, { ac }))}`);
+  }
+  lines.push('');
+  lines.push('B. Six recruits on foot against a Frame-scale foe two levels above them (moderate AC, high HP): rounds it lasts');
+  lines.push('level | foe HP | no reduction | physical resistance 5 | 10 | toughness 5 | toughness 10 | toughness 15');
+  for (let L = 1; L <= 6; L += 1) {
+    const t = foe(L + 2);
+    const row = [none(), resistPhysical(5), resistPhysical(10), toughness(5), toughness(10), toughness(15)].map((r) => f1(sixOnFoot(L, t, r).rounds));
+    lines.push(`${L} | ${t.hp} | ${row.join(' | ')}`);
+  }
+  return lines.join('\n');
+}
+
+if (process.argv[1] && process.argv[1].endsWith('frame-scale.mjs')) console.log(tables());

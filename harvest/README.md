@@ -13,6 +13,11 @@ Read-only in that direction: nothing here is ever pushed back.
   subfolder — see that file's own header for the real, live-found Foundry bug
   this sidesteps), so it lands flat here too once pulled. Tracked in git for now,
   same reasoning as `sessions/` — reconsider if it turns out too voluminous.
+- **`book-state-<date>.json`** — the GM Book's run state (flags, choices, how each
+  scene landed, rolls, clocks, attitudes) as it stood at the end of that day, written
+  by `foundry/book.mjs` a moment after every change. A world setting never leaves the
+  server, so this is how a debrief learns what the evening set (design/session-cycle.md).
+  Flat under `storage/` for the same reason as the chat logs. Tracked.
 - **`scene-edits/`** — every edit Ingram makes in the Scene Runner's edit sheet,
   byte for byte as it came off the server (hash-checked), pulled and merged by
   `tools/scene-edits` (design/scene-edits.md). Tracked in git: the record of

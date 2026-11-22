@@ -1,0 +1,148 @@
+{
+ "version": 1,
+ "bookmark": {
+  "sec": "P0/the-whole-plot-on-one-page",
+  "k": "P0/the-whole-plot-on-one-page#20",
+  "text": "Q18 · Whether the two come out of the rift with their memories. If they remember, their players buil",
+  "at": "2026-11-22T00:52:36.264Z"
+ },
+ "furthest": {
+  "sec": "P0/the-whole-plot-on-one-page",
+  "k": "P0/the-whole-plot-on-one-page#20",
+  "text": "Q18 · Whether the two come out of the rift with their memories. If they remember, their players buil",
+  "at": "2026-11-22T00:52:36.264Z"
+ },
+ "history": [
+  {
+   "sec": "P0",
+   "k": "P0#h",
+   "at": "2026-11-22T00:43:13.506Z"
+  },
+  {
+   "sec": "P0/before-you-pour",
+   "k": "P0/before-you-pour#0",
+   "at": "2026-11-22T00:43:16.125Z"
+  },
+  {
+   "sec": "P0/the-whole-plot-on-one-page",
+   "k": "P0/the-whole-plot-on-one-page#20",
+   "at": "2026-11-22T00:52:36.264Z"
+  }
+ ],
+ "read": {
+  "P0": {
+   "hash": "9485f8f3e414",
+   "at": "2026-11-22T00:43:13.506Z"
+  },
+  "P0/before-you-pour": {
+   "hash": "3030906b5424",
+   "at": "2026-11-22T00:52:36.264Z"
+  }
+ },
+ "marks": [
+  {
+   "id": "580b7526-5404-46cc-9b7a-40998431bc01",
+   "n": 1,
+   "colour": "red",
+   "sec": "P0/the-whole-plot-on-one-page",
+   "k": "P0/the-whole-plot-on-one-page#10",
+   "exact": ", and he never lies.",
+   "prefix": " founded the cult the city fears",
+   "suffix": "Mr. Croglang, who is Baldwin. Ch",
+   "figure": null,
+   "sectionTitle": "The whole plot on one page",
+   "note": "Manako lies if he needs to. Saying Manako never lies isn't right if we take that to extremes. It's a very pithy and confusing way to hint that he's actually correct about what he sees, that he's not trying to spread disinformation and so forth. Manako is not a typical lying bad guy.",
+   "created": "2026-11-22T00:44:14.173Z",
+   "updated": "2026-11-22T00:45:47.449Z",
+   "status": "done",
+   "deleted": false,
+   "noteId": "N050",
+   "harvested": "2026-11-22T01:00:14.113Z",
+   "did": "Done (D127). The one-page line now says that he is right about what he has seen and spreads nothing false about it, though he will lie to keep his people safe. The same now stands in his card, secret and voice, the Errand, the tea house again, home and the tea house, and the corner table. Mine, for you to strike: asked too early whether he leads Cicada, he says yes if they answered his own question honestly, and a kind no if they did not, which he owns at the corner table; he would rather give a true answer that names nobody; his one tell is a glance at her photograph; at his trial he lied only about the names of the guests at her evenings; and at the empty cradle his true no proves nothing. A correction keeps never lies out for him. The doctor's and the fitter's stand.",
+   "closed": "2026-11-22T01:41:29.042Z",
+   "seen": {
+    "colour": "red",
+    "note": "Manako lies if he needs to. Saying Manako never lies isn't right if we take that to extremes. It's a very pithy and confusing way to hint that he's actually correct about what he sees, that he's not trying to spread disinformation and so forth. Manako is not a typical lying bad guy.",
+    "deleted": false
+   }
+  },
+  {
+   "id": "f76f06ac-90a3-4ee5-8e91-51bbbc71d8ba",
+   "n": 2,
+   "colour": "red",
+   "sec": "P1.1",
+   "k": "P1.1#7",
+   "exact": "To want it at all was a kind of fall for a god like him.",
+   "prefix": "s, with his name nowhere on it. ",
+   "suffix": " On the ninth night he chose som",
+   "figure": null,
+   "sectionTitle": "The offer",
+   "note": "It was anathema, but a god being tempted to bend their own rules in this way instead of a follower. What happens when a god goes against their own rules? It's also a god picking a fight with a spaceship and losing, which puts this spaceship as far more powerful than mere gods.",
+   "created": "2026-11-22T03:31:21.417Z",
+   "updated": "2026-11-22T03:32:37.406Z",
+   "status": "done",
+   "deleted": false,
+   "noteId": "N051",
+   "harvested": "2026-11-22T15:03:30.913Z",
+   "did": "Done. The word is anathema now: to want it at all was anathema to him. Two short notes of mine follow, for you to strike: what it costs a god to break his own anathema (nobody above him to lose favour with, so he loses part of what he is made of, which is why he told no other god), and why a god could not stand against the ship: it was not a contest of power. A god's power grips and binds, the makers' work is not magic, and so it sits outside the gods rather than above them, which is why they fear it. Section 8 no longer calls it stronger than the gods.",
+   "closed": "2026-11-22T16:16:10.828Z",
+   "seen": {
+    "colour": "red",
+    "note": "It was anathema, but a god being tempted to bend their own rules in this way instead of a follower. What happens when a god goes against their own rules? It's also a god picking a fight with a spaceship and losing, which puts this spaceship as far more powerful than mere gods.",
+    "deleted": false
+   }
+  },
+  {
+   "id": "b75435d1-6ec2-4ac8-b826-955b979f184f",
+   "n": 3,
+   "colour": "red",
+   "sec": "P1.1",
+   "k": "P1.1#7",
+   "exact": "On the ninth night he chose something worse, and he chose it alone. He told no other god.",
+   "prefix": "ind of fall for a god like him. ",
+   "suffix": " He went to the ship to take wha",
+   "figure": null,
+   "sectionTitle": "The offer",
+   "note": "Ambiguous phrasing. Instead of saying this just say what he planned to do. It could have been \"On the ninth night he chose to steal technology that he did not yet know was far beyond his powers.\"",
+   "created": "2026-11-22T03:32:55.615Z",
+   "updated": "2026-11-22T03:34:22.557Z",
+   "status": "done",
+   "deleted": false,
+   "noteId": "N052",
+   "harvested": "2026-11-22T15:03:30.913Z",
+   "did": "Done, in your words. The Offer now reads: On the ninth night he chose to steal technology that he did not yet know was far beyond his powers. He told no other god. (Part One, section 1.)",
+   "closed": "2026-11-22T16:16:10.625Z",
+   "seen": {
+    "colour": "red",
+    "note": "Ambiguous phrasing. Instead of saying this just say what he planned to do. It could have been \"On the ninth night he chose to steal technology that he did not yet know was far beyond his powers.\"",
+    "deleted": false
+   }
+  },
+  {
+   "id": "2388aa1c-33ba-485f-9e9d-b13c7be32c7d",
+   "n": 4,
+   "colour": "red",
+   "sec": "E0",
+   "k": "E0#1",
+   "exact": "A pilot called Nozomi was meant to walk first this spring.",
+   "prefix": "T FORWARD. Nothing explains it.\n",
+   "suffix": " She led Section Four, the best ",
+   "figure": null,
+   "sectionTitle": "Induction",
+   "note": "\"Walk first\" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.\n\nAlso, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... Plot inconsistency. We want there to be a mysterious gap in the roster, but what would happen to Nozomi if they refused to be a pilot? That's a court martial isn't it? Unless they disappear in which case they are AWOL. Both are interesting options.",
+   "created": "2026-11-22T17:43:20.151Z",
+   "updated": "2026-11-22T17:45:44.773Z",
+   "status": "done",
+   "deleted": false,
+   "noteId": "N053",
+   "harvested": "2026-11-22T17:44:55.010Z",
+   "did": "Done, in plain words. Nozomi was the best pilot of last year's intake and the leader of Section Four, and this spring she was to be the first of them in a fighting machine. She is not refusing a call-up: she answered hers a year ago, and after the magic show she handed in her brassard and walked out of a service she was already in. The notice now says REFUSED SERVICE. Mine, for you to strike: why one pilot leaving brings a whole intake forward. The island moved everybody up a rung to fill the gap: Section Four onto harbour patrol a year early, as the Canteen already has it, and the drains down to the next intake, which it now needs two weeks sooner. (Part One section 15, the Induction, and Episode Four, The one who said no.)",
+   "closed": "2026-11-22T17:46:53.384Z",
+   "seen": {
+    "colour": "red",
+    "note": "\"Walk first\" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.\n\nAlso, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... ",
+    "deleted": false
+   }
+  }
+ ]
+}

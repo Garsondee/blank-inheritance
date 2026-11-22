@@ -1,6 +1,6 @@
 /**
  * The timeline's health strip (design/plot-timeline.md §4, D070): what needs attention before the table gets there.
- * It counts only what lies inside the event horizon, the end of the Book the table is in, because past it answers wait
+ * It counts only what lies inside the event horizon, the chapter the table is in (D114), because past it answers wait
  * on purpose (D047: "we always have to leave a certain fluidity when scenes are an entire book away"). Pure, on the
  * snapshot that tools/story/snapshot.mjs makes.
  */
@@ -9,11 +9,13 @@ const CHAPTER_WORDS = /\bchapter (\d+)\b/i;
 const BOOK_WORDS = /\bbook (i{1,3}|iv|v)\b/i;
 const ROMAN = ["i", "ii", "iii", "iv", "v"];
 
-/** The last chapter the checks look ahead to: the end of the Book the table is in. */
+/**
+ * The last chapter the checks look ahead to: the chapter the table is in. Ingram, D114: "We should focus on history and
+ * content up to Episode 2 only, everything after Episode 2 is Ethereal". Chapter 1 is exactly Episodes One and Two;
+ * past it, answers wait on purpose (it looked to the end of the Book until then).
+ */
 export function horizonOf(snap) {
-  const now = snap.now?.chapter ?? 1;
-  const book = (snap.books || []).find((b) => now >= b.from && now <= b.to);
-  return book ? book.to : 4;
+  return snap.now?.chapter ?? 1;
 }
 
 /** The chapter a told/raised/answered place falls in (Infinity when it isn't placed yet). */

@@ -9,8 +9,8 @@ status: decided · source: D085 · known: few · told: in:episode-c1e1--flood-tu
 ## Pencil
 
 ## old-town-drains.what-is-in-the-crates
-The crates hold untaxed goods: cases of rice wine, cartons of cigarettes with no tax stamp, tins of lamp oil, and a bundle of blank customs forms that are already stamped. Every crate carries the Old Landing chandlers' stamp and a tally chalked on the lid, and they are packed in straw. They say that someone is smuggling and nothing more; no violet paint is in them.
-status: sketch · by: claude · source: D085 · known: few · told: later
+The crates hold untaxed goods: cases of rice wine, cartons of cigarettes with no tax stamp, tins of lamp oil, and a bundle of blank customs forms already stamped. Every crate carries the Old Landing chandlers' stamp and a tally chalked on the lid, and they are packed in straw.
+status: sketch · by: claude · source: D085, D116 · known: few · told: later
 
 ## old-town-drains.the-old-hatch
 Someone has cut the padlock on the old hatch in the quay and put on a newer one. The Directorate's night crews have not used this chamber for years, so a smuggler could store crates here and expect nobody to look.

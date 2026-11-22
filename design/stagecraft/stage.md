@@ -470,10 +470,12 @@ scene come to life with a bit of NPC movement."* What exists now, on the diorama
   scatter. Each moves the scene's own people by default, or whoever the GM has shift-clicked (party included); the
   people walk to their places, nobody crossing anybody; the close ones (huddle, gang-up, queue) are allowed to overlap.
   A queue runs back into the room, or sideways along a counter when the room has no floor behind it.
-- **The GM's blocking strip** (`foundry/blocking-bar.mjs`), under the chalk strip: Life, Board, the nine formations
-  (press one, then click the floor where they gather or a person; a double press uses the scene's own `focus`), Tidy
-  (everyone loose walks to the nearest free mark), Places (everyone moved walks back where the scene put them, and back
-  to what they were doing), and a row of the scene's **moments**.
+- **The GM's blocking** (`foundry/blocking-bar.mjs`), on the **Scene** section of the GM's controls since 2026-11-21 (`module.md`
+  §41; a strip along the top of the stage before): the scene's **moments** first, then its switches (Life, Board where
+  the scene has a fight board, Hands off), the formations (press one, then click the floor where they gather or a
+  person; a double press uses the scene's own `focus`), Tidy (everyone loose walks to the nearest free mark) and Places
+  (everyone moved walks back where the scene put them, and back to what they were doing). The cards the GM has
+  shift-clicked get the same formations on a small toolbar standing over them.
 - **Moments** are a scene's authored blocking (the adventure's `stages.json`, offered through
   `api.blocking.registerMoments`): "Tama brings a round", "Nobu comes round the bench", "They break for the grate". A
   moment moves the people it names, may run a formation, may put the fight board up or take it down, and a fired Scene
@@ -558,11 +560,12 @@ place them in characterful positions and angles, fully in view and in a way that
   for a few seconds on every screen, a line over it says who went where ("Etsuko · The grill / Look closer"), and the
   `stagecraft.visit` hook tells the adventure.
 
-The **host bench** (`tools/stagecraft/bench/host.html`) runs the module's real host and the GM's real strip against a small
-stand-in for Foundry, two pages sharing scene updates as a GM and a player; `npm run bench:stagecraft`
-(`host-check.mjs`) drives it with real clicks and proves: the strip is the GM's alone; a formation pressed and placed with
-the mouse walks out to the identical place on both screens; a moment does the same; an Alt-click gives someone the floor on
-both; Board and Life reach the player.
+The **host bench** (`tools/stagecraft/bench/host.html`) runs the module's real host and the GM's real controls against a
+small stand-in for Foundry, two pages sharing scene updates as a GM and a player; `npm run bench:stagecraft`
+(`host-check.mjs`) drives it with real clicks and proves: the GM's controls are the GM's alone, on the stage behind its Stage key or in a home of their own, each key shows its own section,
+and nothing on it is smaller than 14 px; a formation pressed and placed with the mouse walks out to the identical place on
+both screens; a moment does the same; an Alt-click gives someone the floor on both; Board, Life and Hands off reach the
+player; the cards the GM chooses get their own toolbar.
 
 Tested in `module/stagecraft/test/{walks,life,formations,blocking}.test.mjs`; seen working on the bench
 (`tools/stagecraft/bench/`, the real engine and renderer with the real stage entries in a plain page).
@@ -667,7 +670,7 @@ It follows the design above, with these settled details:
 - **Saving where it landed.** The acting GM's screen (the lowest-id active GM, so two GMs do not both write) writes each
   drop into the scene's published cast (`at`, `mark`, `yaw`), so a reload or a late joiner sees the card where it was put.
   If no GM has the scene open, the card is where it was put for as long as the session lasts and not after.
-- **Hands off** is a switch on the GM's strip, stored as `flags.stagecraft.live.handsOff`, so it needs no message and a late
+- **Hands off** is a switch on the Scene section of the GM's controls, stored as `flags.stagecraft.live.handsOff`, so it needs no message and a late
   joiner has it. A player carrying a card when it goes on puts it down.
 - **The cast follows the scene.** When the published cast changes, cards are added and removed; positions are never touched.
 

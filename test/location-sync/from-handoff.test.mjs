@@ -13,7 +13,7 @@ import { buildHandoff, serialiseHandoff } from "../../module/blank-inheritance/s
 import { decodeIndex } from "../../module/blank-inheritance/scripts/core/buildings-index.mjs";
 import { emptyFields } from "../../module/blank-inheritance/scripts/core/location-editor.mjs";
 import { sceneTarget } from "../../module/blank-inheritance/scripts/core/siting.mjs";
-import { fieldsFor, fromHandoff, linkIntoRegion, referencesTo, unlinkFromRegions } from "../../tools/location-sync/from-handoff.mjs";
+import { fieldsFor, fromHandoff, linkIntoRegion, referencesTo, resiteFromHandoff, unlinkFromRegions } from "../../tools/location-sync/from-handoff.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const python = process.env.BI_PYTHON || (process.platform === "win32" ? "python" : "python3");
@@ -23,9 +23,9 @@ const haveBuildings = existsSync(path.join(repo, "data", "map", "buildings-index
 const skipBuild = (!haveBridge && "shapely, pyproj and numpy are needed (python -m pip install shapely pyproj numpy)") || (!haveBuildings && "data/map/buildings-index.json has not been exported");
 
 /** A real, named-or-big building from the index, as the editor would hand it over (image px used as scene px: the calibration is not needed here). */
-function realHandoff(fields = null) {
+function realHandoff(fields = null, nth = 0) {
   const index = decodeIndex(JSON.parse(readFileSync(path.join(repo, "data", "map", "buildings-index.json"), "utf8")));
-  const b = index.buildings.filter((x) => x.area > 150 && x.area < 600 && x.ring.length >= 4).sort((a, c) => a.id.localeCompare(c.id))[0];
+  const b = index.buildings.filter((x) => x.area > 150 && x.area < 600 && x.ring.length >= 4).sort((a, c) => a.id.localeCompare(c.id))[nth];
   const item = { localId: "draft-9", tier: "site", locationId: null, geometry: { kind: "polygon", ringPx: b.ring, holesPx: [] }, source: { buildingId: b.id, kind: b.kind, areaM2: b.area } };
   return { b, text: serialiseHandoff(buildHandoff({ at: "2026-10-05T00:00:00Z", scene: { id: "s", name: "01. The City" }, items: [{ item, fields }], toImage: (p) => p, published: [], metresPerPixel: 0.5 })) };
 }
@@ -218,4 +218,52 @@ test("--retire refuses while anything names the old place, replaces it when noth
     assert.deepEqual(done.warnings, []);
     assert.match(fromHandoff({ text, id: "other", overrides: { fields }, within: "no-region", dataRoot: root }).error, /no such region/);
   } finally { rmSync(repo, { recursive: true, force: true }); }
+});
+
+test("text that is not ASCII crosses the Python bridge intact: a Japanese name, and m² in a note", { skip: skipBuild }, () => {
+  // Found 2026-11-21: on Windows the bridge read its stdin as cp1252, so a saved note said "243 mÂ²".
+  const root = scratch();
+  try {
+    const { text } = realHandoff();
+    const done = fromHandoff({ text, id: "the-paper-lantern", overrides: { name: "The Paper Lantern", nameJa: "紙提灯", note: "Made from a building of about 243 m²." }, dataRoot: root });
+    assert.equal(done.ok, true, done.error);
+    const doc = JSON.parse(readFileSync(path.join(root, "locations", "the-paper-lantern.json"), "utf8"));
+    assert.equal(doc.nameJa, "紙提灯");
+    assert.equal(doc.authoring.note, "Made from a building of about 243 m².");
+  } finally { rmSync(path.resolve(root, ".."), { recursive: true, force: true }); }
+});
+
+test("--resite moves a drafted place onto another building, keeping its id and its words; a promoted place, a region or a missing id is refused", { skip: skipBuild }, () => {
+  // Found on the Atlas's first test drive (2026-11-21): the Paper Lantern stood a kilometre up the Slope, and moving it meant a new id.
+  const root = scratch();
+  try {
+    const first = realHandoff();
+    const second = realHandoff(null, 1);
+    assert.notEqual(first.b.id, second.b.id);
+    const made = fromHandoff({ text: first.text, id: "the-paper-lantern", overrides: { name: "The Paper Lantern", tags: ["izakaya"], summary: "A side-street izakaya." }, dataRoot: root, date: "2026-10-05" });
+    assert.equal(made.ok, true, made.error);
+    const file = path.join(root, "locations", "the-paper-lantern.json");
+    const before = JSON.parse(readFileSync(file, "utf8"));
+
+    const dry = resiteFromHandoff({ text: second.text, id: "the-paper-lantern", dryRun: true, dataRoot: root });
+    assert.equal(dry.ok, true, dry.error);
+    assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), before, "a dry run moves nothing");
+
+    const moved = resiteFromHandoff({ text: second.text, id: "the-paper-lantern", note: "by the harbour", dataRoot: root, date: "2026-11-21" });
+    assert.equal(moved.ok, true, moved.error);
+    const after = JSON.parse(readFileSync(file, "utf8"));
+    assert.equal(after.id, "the-paper-lantern", "the id stays, so every link to it still holds");
+    assert.deepEqual([after.name, after.tags, after.lore, after.authoring.status], [before.name, before.tags, before.lore, "drafted"], "its words stay");
+    assert.notDeepEqual(after.derived.centroidPx, before.derived.centroidPx, "it stands somewhere else");
+    assert.notDeepEqual(after.geometry, before.geometry);
+    assert.equal(after.derived.promotedDate, before.derived.promotedDate);
+    assert.ok(after.authoring.note.startsWith(`${before.authoring.note} Moved on 2026-11-21 onto the real building ${second.b.id} (about `), after.authoring.note);
+    assert.ok(after.authoring.note.endsWith(" m²): by the harbour"), after.authoring.note);
+
+    writeFileSync(path.join(root, "locations", "promoted.json"), JSON.stringify({ ...after, id: "promoted", authoring: { ...after.authoring, status: "sound" } }));
+    assert.match(resiteFromHandoff({ text: first.text, id: "promoted", dataRoot: root }).error, /is sound: a promoted place is locked/);
+    writeFileSync(path.join(root, "locations", "edge.json"), regionText("edge", []));
+    assert.match(resiteFromHandoff({ text: first.text, id: "edge", dataRoot: root }).error, /is a region/);
+    assert.match(resiteFromHandoff({ text: first.text, id: "no-such-place", dataRoot: root }).error, /no location "no-such-place"/);
+  } finally { rmSync(path.resolve(root, ".."), { recursive: true, force: true }); }
 });

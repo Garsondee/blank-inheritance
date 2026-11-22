@@ -25,6 +25,7 @@
  */
 
 import { routerFor } from "../core/travel-route.mjs";
+import { applyGraphEdits } from "../core/travel-edits.mjs";
 import { travelLegsFor } from "../core/travel-trigger.mjs";
 import { sceneCalibration, toScenePoint } from "../core/travel-animation.mjs";
 import { hopPlan, totalDurationMs } from "../core/travel-speed.mjs";
@@ -45,6 +46,8 @@ const PARTY_PORTRAIT = "modules/blank-inheritance/assets/tokens/demo-party/party
 
 const MODULE_ID = "blank-inheritance";
 const TRAVEL_GRAPH_PATH = "data/campaign/map/travel-graph.json";
+/** The authored cuts and joins every reader applies to the generated graph (core/travel-edits.mjs, design/atlas.md section 7). */
+const TRAVEL_EDITS_PATH = "data/campaign/map/travel-edits.json";
 const CAMPAIGN_MAP_MANIFEST_PATH = "data/campaign/map/campaign-map.json";
 const LOCATION_PATH = (id) => `data/campaign/locations/${id}.json`;
 const HUB_SOURCE_ID = "the-city";
@@ -69,7 +72,13 @@ let graphCache = null;
 export async function loadTravelGraph() {
   if (graphCache) return graphCache;
   try {
-    graphCache = await fetchModuleJson(TRAVEL_GRAPH_PATH);
+    const raw = await fetchModuleJson(TRAVEL_GRAPH_PATH);
+    // No edits file (a server not yet deployed with one) means no edits: the generated graph as it is.
+    const edits = await fetchModuleJson(TRAVEL_EDITS_PATH).catch(() => null);
+    const { graph, results } = applyGraphEdits(raw, edits);
+    const unfit = results.filter((r) => !r.applied);
+    if (unfit.length) console.warn("Blank Inheritance | Some road edits no longer fit the travel graph and were not applied:", unfit);
+    graphCache = graph;
   } catch (err) {
     console.warn("Blank Inheritance | Could not load the travel graph — travel will fall back to a straight walk:", err);
     graphCache = { nodeXy: {}, wayNodes: {} };

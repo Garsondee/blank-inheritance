@@ -233,6 +233,20 @@ export async function remoteDirectoryExists({ remoteDir, keyPath, hostKey, remot
 }
 
 /**
+ * Runs ONE fixed script on the server and returns its stdout: how live-probe.mjs asks Foundry for its own status and for the
+ * bytes it serves, and asks the filesystem when the world was last written. The script is built and vetted there
+ * (assertReadOnlyScript refuses anything that could write, move, delete or start something) before it reaches this
+ * function, which only carries it, so a caller cannot send an arbitrary command through here by accident.
+ *
+ * READ-ONLY on the server, by the script's own vetting: nothing here uploads, deletes or rewrites.
+ */
+export async function runReadOnlyScript({ script, keyPath, hostKey, remoteHost }) {
+  if (typeof script !== "string" || !script || script.includes('"')) throw new Error("Refusing a script with a double quote: it would be re-quoted on the way through plink");
+  const { stdout } = await execFileAsync(PLINK, ["-ssh", "-i", keyPath, "-hostkey", hostKey, "-batch", remoteHost, script], { maxBuffer: 1 << 20, timeout: 90000 });
+  return stdout;
+}
+
+/**
  * Pulls every file named in remoteMap down into localDir, one at a time.
  *
  * The mirror of uploadDirectory, and file-by-file for the same reason: a

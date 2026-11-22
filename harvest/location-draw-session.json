@@ -1,0 +1,408 @@
+{
+  "kind": "location-draw-session",
+  "version": 1,
+  "nextLocalId": 10,
+  "items": {
+    "draft-1": {
+      "localId": "draft-1",
+      "tier": "site",
+      "geometry": {
+        "kind": "polygon",
+        "ringPx": [
+          [
+            7360.291923050225,
+            7496.213444174856
+          ],
+          [
+            7372.25101518517,
+            7480.63515935975
+          ],
+          [
+            7384.681705930018,
+            7490.17791568261
+          ],
+          [
+            7372.997840749583,
+            7505.397681319356
+          ]
+        ],
+        "holesPx": []
+      },
+      "name": "The Paper Lantern",
+      "locationId": null,
+      "locked": false,
+      "fields": {
+        "name": "The Paper Lantern",
+        "nameJa": null,
+        "kind": "",
+        "tags": [],
+        "rank": null,
+        "classification": null,
+        "depth": "named",
+        "lore": {
+          "summary": "",
+          "playerFacing": "",
+          "gmOnly": ""
+        },
+        "scene": {
+          "hooks": [],
+          "activities": []
+        },
+        "note": ""
+      }
+    },
+    "draft-3": {
+      "localId": "draft-3",
+      "tier": "site",
+      "geometry": {
+        "kind": "polygon",
+        "ringPx": [
+          [
+            7179,
+            8070
+          ],
+          [
+            7180,
+            8069
+          ],
+          [
+            7179,
+            8068
+          ],
+          [
+            7181,
+            8066
+          ],
+          [
+            7191,
+            8062
+          ],
+          [
+            7194,
+            8070
+          ],
+          [
+            7193,
+            8074
+          ],
+          [
+            7188,
+            8077
+          ]
+        ],
+        "holesPx": []
+      },
+      "name": "ドムズ北野",
+      "locationId": null,
+      "locked": false,
+      "fields": {
+        "name": "ドムズ北野",
+        "nameJa": null,
+        "kind": "",
+        "tags": [],
+        "rank": null,
+        "classification": null,
+        "depth": "named",
+        "lore": {
+          "summary": "",
+          "playerFacing": "",
+          "gmOnly": ""
+        },
+        "scene": {
+          "hooks": [],
+          "activities": []
+        },
+        "note": "A real retail building of the map (footprint 141 m2, store id abdf7d555bffcc64), adopted as it stands."
+      },
+      "source": {
+        "buildingId": "abdf7d555bffcc64",
+        "kind": "retail",
+        "areaM2": 141
+      }
+    },
+    "draft-4": {
+      "localId": "draft-4",
+      "tier": "site",
+      "geometry": {
+        "kind": "polygon",
+        "ringPx": [
+          [
+            6956,
+            8514
+          ],
+          [
+            6943,
+            8539
+          ],
+          [
+            6934,
+            8532
+          ],
+          [
+            6935,
+            8529
+          ],
+          [
+            6934,
+            8529
+          ],
+          [
+            6937,
+            8523
+          ],
+          [
+            6938,
+            8523
+          ],
+          [
+            6944,
+            8513
+          ],
+          [
+            6941,
+            8511
+          ],
+          [
+            6944,
+            8507
+          ],
+          [
+            6945,
+            8508
+          ],
+          [
+            6946,
+            8506
+          ]
+        ],
+        "holesPx": []
+      },
+      "name": null,
+      "locationId": null,
+      "locked": false,
+      "fields": {
+        "name": null,
+        "nameJa": null,
+        "kind": "",
+        "tags": [],
+        "rank": null,
+        "classification": null,
+        "depth": "named",
+        "lore": {
+          "summary": "",
+          "playerFacing": "",
+          "gmOnly": ""
+        },
+        "scene": {
+          "hooks": [],
+          "activities": []
+        },
+        "note": "A real building of the map (footprint 352 m2, store id 4651ec18a5be92a5), adopted as it stands."
+      },
+      "source": {
+        "buildingId": "4651ec18a5be92a5",
+        "kind": "yes",
+        "areaM2": 352
+      }
+    },
+    "draft-5": {
+      "localId": "draft-5",
+      "tier": "site",
+      "geometry": {
+        "kind": "polygon",
+        "ringPx": [
+          [
+            8799,
+            9084
+          ],
+          [
+            8803,
+            9081
+          ],
+          [
+            9038,
+            9318
+          ],
+          [
+            9034,
+            9321
+          ]
+        ],
+        "holesPx": []
+      },
+      "name": null,
+      "locationId": null,
+      "locked": false,
+      "fields": {
+        "name": null,
+        "nameJa": null,
+        "kind": "",
+        "tags": [],
+        "rank": null,
+        "classification": null,
+        "depth": "named",
+        "lore": {
+          "summary": "",
+          "playerFacing": "",
+          "gmOnly": ""
+        },
+        "scene": {
+          "hooks": [],
+          "activities": []
+        },
+        "note": "A real building of the map (footprint 1452 m2, store id 1f8286ae91b380dd), adopted as it stands."
+      },
+      "source": {
+        "buildingId": "1f8286ae91b380dd",
+        "kind": "yes",
+        "areaM2": 1452
+      }
+    },
+    "draft-7": {
+      "localId": "draft-7",
+      "tier": "site",
+      "geometry": {
+        "kind": "polygon",
+        "ringPx": [
+          [
+            6987,
+            8040
+          ],
+          [
+            6998,
+            8026
+          ],
+          [
+            7006,
+            8033
+          ],
+          [
+            6993,
+            8049
+          ],
+          [
+            6989,
+            8045
+          ],
+          [
+            6991,
+            8043
+          ]
+        ],
+        "holesPx": []
+      },
+      "name": "Workshop Supplies Company",
+      "locationId": null,
+      "locked": false,
+      "fields": {
+        "name": "Workshop Supplies Company",
+        "nameJa": null,
+        "kind": "",
+        "tags": [],
+        "rank": null,
+        "classification": null,
+        "depth": "named",
+        "lore": {
+          "summary": "",
+          "playerFacing": "",
+          "gmOnly": ""
+        },
+        "scene": {
+          "hooks": [],
+          "activities": []
+        },
+        "note": "A real building of the map (footprint 193 m2, store id 0a788daf37c377ad), adopted as it stands."
+      },
+      "source": {
+        "buildingId": "0a788daf37c377ad",
+        "kind": "yes",
+        "areaM2": 193
+      }
+    },
+    "draft-9": {
+      "localId": "draft-9",
+      "tier": "site",
+      "geometry": {
+        "kind": "polygon",
+        "ringPx": [
+          [
+            6971,
+            7938
+          ],
+          [
+            6979,
+            7944
+          ],
+          [
+            6976,
+            7948
+          ],
+          [
+            6977,
+            7949
+          ],
+          [
+            6976,
+            7951
+          ],
+          [
+            6975,
+            7952
+          ],
+          [
+            6974,
+            7953
+          ],
+          [
+            6973,
+            7952
+          ],
+          [
+            6972,
+            7952
+          ],
+          [
+            6966,
+            7948
+          ],
+          [
+            6967,
+            7948
+          ],
+          [
+            6964,
+            7946
+          ]
+        ],
+        "holesPx": []
+      },
+      "name": null,
+      "locationId": null,
+      "locked": false,
+      "fields": {
+        "name": null,
+        "nameJa": null,
+        "kind": "",
+        "tags": [],
+        "rank": null,
+        "classification": null,
+        "depth": "named",
+        "lore": {
+          "summary": "",
+          "playerFacing": "",
+          "gmOnly": ""
+        },
+        "scene": {
+          "hooks": [],
+          "activities": []
+        },
+        "note": "A real building of the map (footprint 118 m2, store id 0b95d637fdf37455), adopted as it stands."
+      },
+      "source": {
+        "buildingId": "0b95d637fdf37455",
+        "kind": "yes",
+        "areaM2": 118
+      }
+    }
+  }
+}

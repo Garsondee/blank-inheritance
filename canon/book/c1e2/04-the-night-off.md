@@ -109,11 +109,11 @@ told: At evening muster Vetch read out an order: from the end of the fortnight, 
 ### Trouble at the Lantern {#lantern}
 looks like: Things went badly with Shige, or someone was caught coming back over the wire.
 becomes: Vetch has curfew names on his board by morning.
-told: At evening muster Vetch read out the order lending Section Nine to the city. Some of you went over the wire to the Paper Lantern, and the night did not stay quiet.
+told: At evening muster Vetch read out the order lending Section Nine to the city. Some of you went over the wire to the Paper Lantern, and the Salt Dogs' collector came in while you were there.
 
 ## Threads
 - watching: an order from above Vetch's head, naming all six.
 
 ## Notes
 
-The evening teaches the shape of a candidate's free time: every choice here returns something real tomorrow. The Paper Lantern and Kiku are a haunt the table can come back to.
+Every choice here gives something concrete tomorrow. The Paper Lantern and Kiku are a haunt the table can come back to.

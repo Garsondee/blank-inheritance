@@ -14,7 +14,12 @@
         "type": { "const": "creature" },
         "authoring": { "$ref": "common/authoring.schema.json#/$defs/authoring" },
         "name": { "type": ["string", "null"] },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "token": { "$ref": "common/sf2e-common.schema.json#/$defs/prototypeToken" },
+        "designNotes": { "type": "string" },
+        "recipe": { "type": "object", "description": "The NPC Agent recipe this file was made from (tools/npc-agent/agent.mjs); the file is re-derived from it." },
+        "source": { "type": "object", "description": "A reskin's base: uuid, name, package, pack, license." },
+        "base": { "type": "object", "description": "A reskin's compendium Actor, copied whole: Paizo's numbers, rules and items, changed only as the recipe says." }
       }
     }
   ]

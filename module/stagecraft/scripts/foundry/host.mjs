@@ -13,12 +13,14 @@ import { ImageCache } from "../render/images.mjs";
 import { chooseBackend, hasWebGL, hasSoftwareWebGL } from "../render/choose.mjs";
 import { NS, readStage, readCast, canHold, handsOff, actingGM } from "./scene-data.mjs";
 import { openChannel } from "./socket.mjs";
+import { DiceDirector } from "./dice.mjs";
 import { chosenTier, tierSetting, isCalm, zoneSetting, powerSave, foundryCap } from "./settings.mjs";
 import { ChalkController } from "./chalk.mjs";
 import { ChalkKit } from "./chalk-kit.mjs";
 import { HealthMeter, HealthBoard } from "./health.mjs";
 import { SpeedTest } from "./speed.mjs";
-import { Pace, poseOf, moved } from "../core/pace.mjs";
+import { Pace, poseOf, moved, boostFor } from "../core/pace.mjs";
+import { displayInterval } from "../core/speed.mjs";
 import { titleKey } from "../core/titleblock.mjs";
 import { HoverTip } from "./hover-tip.mjs";
 import { CardMenu } from "./card-menu.mjs";
@@ -29,10 +31,11 @@ import { StageBar } from "./bar.mjs";
 import { LightDesk } from "./light-desk.mjs";
 import { BlockingBar } from "./blocking-bar.mjs";
 import { Wings } from "./wings.mjs";
+import { StageControls } from "./rail.mjs";
 import { sharedNow, serially, lifeOn, boardOn, speakerOf, setSpeaker, turnOf, setDown, coverShapes, coverOnPage } from "./blocking.mjs";
 import { lightCueOf, authoredLooksOf } from "./lighting.mjs";
 import { boxSpot, boxClear, DEFAULT_BOX } from "../core/chalk.mjs";
-import { homeLook, viewOf, clampLook, zoomAt, panBy, wheelFactor, tweenLook, sameLook } from "../core/look.mjs";
+import { homeLook, viewOf, clampLook, zoomAt, panBy, wheelFactor, tweenLook, sameLook, marginsMoved } from "../core/look.mjs";
 import { marginsNow } from "./margins.mjs";
 
 /** flags.stage, but with the box of chalk's own spot zeroed out — #sceneChanged()'s own basis for "did anything
@@ -122,6 +125,7 @@ export class StageHost {
       if (message?.type === "chalk") this.chalk?.receive(message, sender);
       else if (message?.type === "health") { this.health?.receive(message); this.healthBoard?.receive(message, sender); }
       else if (message?.type === "emote") this.menu?.receive(message, sender);
+      else if (message?.type === "dice") { if (message.scene === this.scene.id) this.dice?.receive(message, sender); }
       else this.sync.receive(message, sender);
     });
 
@@ -133,6 +137,7 @@ export class StageHost {
     // built before the picture, so it can see how fast the display refreshes while nothing of ours is drawing yet
     this.speed = new SpeedTest(this);
     await this.#buildBackend();
+    this.dice = new DiceDirector(this);       // Foundry's rolls thrown on this stage (dice.mjs); its layer follows the picture
     if (this.services.chalkStore) {
       this.chalk = new ChalkController({ host: this, store: this.services.chalkStore, send: (message) => this.channel?.send(message) });
       this.kit = new ChalkKit(this, this.chalk);
@@ -141,23 +146,20 @@ export class StageHost {
       this.#placeBox();
     }
     if (game.user.isGM) {
-      // One centred row, the GM's own master furniture: the fold toggle, the table's health pill, and the lighting
-      // key — a floating badge of its own used to sit top-right instead (Ingram, 2026-10-25: "bad positioning,
-      // it's under the Foundry VTT UI... put it in the Stagecraft general controls which are centered on the
-      // scene"). Room for the dynamic-music desk's own key here too, the same reasoning.
-      this.topRow = document.createElement("div");
-      this.topRow.className = "stagecraft-top-row";
-      this.root.append(this.topRow);
-      this.#gmToggle();
-      this.bar = new StageBar(this);
-      this.blocking = new BlockingBar(this);
-      this.healthBoard = new HealthBoard(this);
+      // The GM's controls (rail.mjs): one compact panel, a row of small keys along its top. It stands in a home another module
+      // gives it (the adventure's GM Book: Ingram, 2026-11-21, "a button inside that Scene Runner perhaps at the top to open
+      // it"), or opens from a small Stage key on the stage when nothing does.
+      this.rail = new StageControls(this);
+      this.bar = new StageBar(this, { mount: this.rail.section("chalk") });
+      this.blocking = new BlockingBar(this, { scene: this.rail.section("scene"), more: this.rail.section("more") });
+      this.healthBoard = new HealthBoard(this, { mount: this.rail.section("table") });
       this.editor = new StageEditor(this);
       if (editorMemory.on) this.editor.toggle(true);
-      this.lightKey = new LightDesk(this);
+      this.lightKey = new LightDesk(this, { key: this.rail.button("light"), mount: this.rail.section("light") });
+      // the people who could still come on: the controls' Cast section, and a faded card on the stage where each would stand
+      this.wings = new Wings(this, { mount: this.rail.section("cast") });
+      this.rail.refresh();
     }
-    // the people who could still come on, for the GM alone: a tray under the strips and a faded card where each would stand
-    if (game.user.isGM) this.wings = new Wings(this);
     this.#boardKey();
     this.health = new HealthMeter(this);        // how this screen is coping, told to the GM's board
     this.tip = new HoverTip(this);              // a card's full words, when the pointer rests on one that has more than its plate shows
@@ -173,6 +175,9 @@ export class StageHost {
     this.last = performance.now();
     this.pace.poke(this.last);              // a stage is at full rate for its first moments: it is new
     this.raf = requestAnimationFrame(this.#frame);
+    // the interface round the stage is watched on a clock of its own, four times a second: a still stage draws few frames (none
+    // at all while nothing moves), and a drawer dragged wider must refit it whether or not anything on the stage is moving
+    this.marginWatch = setInterval(() => { if (this.running) this.#watchMargins(); }, 250);
     this.speed.start();
     // whatever the scene was given while the picture was being built is taken up now; it would otherwise wait for the
     // scene's next change (found live 2026-10-03: a deploy's new layout, written as the GM's page loaded, landed while the
@@ -243,6 +248,7 @@ export class StageHost {
   async stop() {
     this.running = false;
     cancelAnimationFrame(this.raf);
+    clearInterval(this.marginWatch);
     for (const [target, type, fn, opts] of this.listeners) target.removeEventListener(type, fn, opts);
     this.listeners = [];
     for (const [name, id] of this.hooks) Hooks.off(name, id);
@@ -266,9 +272,12 @@ export class StageHost {
     this.bar?.dispose();
     this.blocking?.dispose();
     this.lightKey?.dispose();
+    this.rail?.dispose();
+    this.dice?.dispose();
+    this.dice = null;
     this.backend?.dispose();
     this.root?.remove();
-    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.backend = this.root = null;
+    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.rail = this.backend = this.root = null;
     this.targeting = false;
     this.hoverCard = null;
   }
@@ -299,21 +308,40 @@ export class StageHost {
       // paint made since the last frame is laid together once, now, so it is on the screen in this frame
       this.chalk?.wall?.flush?.();
       this.health?.frame(now, this.pace.scale(now));
+      this.dice?.frame();                    // the dice, as they are at the shared clock, drawn with the stage
       this.backend.draw(snap);
       this.wings?.frame();                   // the GM's faded cards stand where the picture now puts their places
+      this.rail?.frame();                    // the chosen cards' toolbar stands over them
       this.chalk?.afterDraw?.();             // a stroke that has ended is on the wall now: its wet ink (render/paint/wet.mjs) goes
       this.speed?.feed(now);                 // the start-up speed test times the pictures that are delivered (only a running test listens)
       this.frames++;
-      // what covers the stage can change without the window changing (the deck folded away): the box keeps clear of it
-      if (this.frames % 60 === 0) { this.#placeBox(); this.wings?.place(); }
+      // what covers the stage can change without the window changing (the deck folded away, the GM's drawer dragged wider):
+      // the box keeps clear of it (the view itself is refitted by the margins' own watch, #watchMargins)
+      if (this.frames % 60 === 0) { this.#placeBox(); this.wings?.place(); this.rail?.place(); }
       for (const e of this.stage.drain()) {
         if (e.type === "visit") this.#visitCaption(e);
         Hooks.callAll(`stagecraft.${e.type}`, e, this);
       }
     });
+    // something in this screen's hand is drawn as often as the display can show it (core/pace.mjs `boostFor`)
+    const holding = !!(this.dragging || this.chalk?.drawing || this.panning?.moved);
+    if (holding && !this.pace.holding) this.#boost();
+    this.pace.hold(holding);
     this.pace.drew(now);
     if (alive) this.raf = requestAnimationFrame(this.#frame);
   };
+
+  /**
+   * How fast something held is drawn on this screen (core/pace.mjs `boostFor`): the display's own refresh, as the speed test saw it
+   * while the stage was being built, on the lit stage of a computer it has not found slow. Worked out again each time something is
+   * taken in hand, so a display measured late, or a verdict reached since, is used.
+   */
+  #boost() {
+    const backend = this.backend;
+    const tier = backend?.name === "three" ? backend.tier : "flat";
+    const slow = ["slow", "very-slow"].includes(this.speed?.last?.verdict);
+    this.pace.boost = boostFor({ cap: this.pace.cap, display: displayInterval(this.speed?.gaps ?? []), tier, slow });
+  }
 
   /**
    * Is anything moving or being touched? Then the stage is at full rate for a moment (core/pace.mjs): a card walking, held,
@@ -460,10 +488,12 @@ export class StageHost {
       // a click on a card controls its token, as on Foundry's own canvas (a Shift-click adds, for a player; a GM's Shift-click chooses for a formation, above)
       this.tokens?.select(hit.id, { add: e.shiftKey });
       if (!this.sync.grab(hit.id)) return;          // not yours to hold, or someone has it already
-      // The hand is wherever the pointer's ray meets the plane through the point that was grabbed, so the card does not jump.
-      const at = this.backend.floorAt(p.x, p.y, hit.point.y);
+      // The card's foot stays under the hand on the screen, by however far from it the card was taken, so the card does not
+      // jump and pushing the hand up the screen always carries it back into the room (core/hand.mjs: in a painting seen from
+      // low down, a plane at the height it was taken by stood near the eye and sent it forward or sideways instead).
       const card = this.stage.cards.get(hit.id);
-      this.dragging = { id: hit.id, height: hit.point.y, offX: (at?.x ?? card.puppet.x) - card.puppet.x, offZ: (at?.z ?? card.Z) - card.Z };
+      const foot = this.backend.project({ X: card.puppet.x, Y: 0, Z: card.Z });
+      this.dragging = { id: hit.id, offX: foot.x - p.x, offY: foot.y - p.y };
       canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = "grabbing";
       e.preventDefault();
@@ -489,8 +519,9 @@ export class StageHost {
         return;
       }
       this.tip?.hide();
-      const at = this.backend.floorAt(p.x, p.y, this.dragging.height);
-      if (at) this.sync.move(this.dragging.id, at.x - this.dragging.offX, at.z - this.dragging.offZ);
+      const v = this.backend.view;
+      const at = this.stage.floorUnderHand(this.dragging.id, (p.x + this.dragging.offX) / v.s + v.ox, (p.y + this.dragging.offY) / v.s + v.oy);
+      this.sync.move(this.dragging.id, at.x, at.z);
     });
     const release = (e) => {
       this.pace.poke(performance.now());
@@ -498,8 +529,9 @@ export class StageHost {
         const click = this.panning.bare === true && !this.panning.moved && e.type === "pointerup";
         this.panning = null;
         canvas.style.cursor = "default";
-        // a click on the bare stage lets go of what was controlled (or, while aiming, of who was aimed at)
-        if (click) { if (this.targeting) this.tokens?.clearTargets(); else this.tokens?.release(); }
+        // a click on the bare stage lets go of what was controlled (or, while aiming, of who was aimed at), and puts the GM's
+        // open panel away
+        if (click) { if (this.targeting) this.tokens?.clearTargets(); else this.tokens?.release(); this.rail?.close(); }
         return;
       }
       if (this.chalk?.drawing) {
@@ -521,7 +553,7 @@ export class StageHost {
       this.tip?.hide();
       const p = this.#local(e);
       const { w, h } = this.#extent();
-      this.#setLook(zoomAt(this.lookNow(), w, h, p.x, p.y, wheelFactor(e.deltaY, e.deltaMode), marginsNow()));
+      this.#setLook(zoomAt(this.lookNow(), w, h, p.x, p.y, wheelFactor(e.deltaY, e.deltaMode), this.#margins()));
     }, { passive: false });
     // a double-click on the bare stage goes home: the whole stage back in view
     this.#on(canvas, "dblclick", (e) => {
@@ -534,11 +566,16 @@ export class StageHost {
     // the ring round the pointer goes when the pointer leaves the stage
     this.#on(canvas, "pointerleave", () => { this.hoverCard = null; this.tip?.hide(); if (this.chalk?.inHand && !this.chalk.drawing) this.chalk.hover(null); });
     // Escape throws away a stroke being painted, or puts the chalk back in the box. It is taken before Foundry sees it
-    // (capture phase), or the same press would also open Foundry's game menu over the stage.
-    this.#on(window, "keydown", (e) => {
+    // (capture phase), or the same press would also open Foundry's game menu over the stage (Foundry's KeyboardManager
+    // listens on the window as the key bubbles back up). It listens on the document, not the window: what opens over the
+    // stage for a moment (a card's menu, the wings' ways, a face being carried) listens on the window, capturing, and so
+    // hears Escape first and keeps it, so Escape closes the innermost thing and not, as well, the rail's panel under it.
+    this.#on(document, "keydown", (e) => {
       if (e.code !== "Escape") return;
       if (this.chalk?.drawing) this.chalk.cancel();
       else if (this.chalk?.inHand) this.chalk.putAway();
+      else if (this.blocking?.armed) this.blocking.disarm();
+      else if (this.rail?.close()) { /* the rail's open panel is put away */ }
       else if (this.healthBoard?.close()) { /* the table's list is put away */ }
       else if (this.blocking?.disarm()) { /* the waiting formation is put away */ }
       else if (this.targeting) this.#setTargeting(false);
@@ -607,10 +644,33 @@ export class StageHost {
     return { w: this.root?.clientWidth || window.innerWidth, h: this.root?.clientHeight || window.innerHeight };
   }
 
+  /**
+   * What this screen's view keeps clear of (margins.mjs): Foundry's own interface along the edges and whatever other modules
+   * keep there. Only the framing differs between screens; where people stand is the same on every one.
+   */
+  #margins() { return marginsNow(); }
+
+  /**
+   * The interface round the stage moved by more than a few pixels (Ingram, 2026-11-21: "if I pull the Scene Runner from one
+   * side and the Foundry UI from the other side in the camera needs to automatically frame itself to show as much of the
+   * scene as possible"): the view glides home to fit what is left. A look chosen by hand gives way too: moving the
+   * furniture is a choice about room, and a stage half under a drawer is the thing she asked never to see.
+   */
+  #watchMargins() {
+    const m = marginsNow();
+    if (!marginsMoved(m, this.homeMargins)) return;
+    const first = this.homeMargins === undefined;
+    this.homeMargins = m;
+    if (first) return;
+    this.home();
+    this.#placeBox();
+    this.wings?.place();
+  }
+
   /** The home look on this screen now: the whole stage, clear of whatever another module's interface takes (margins.mjs). */
   #home() {
     const { w, h } = this.#extent();
-    return homeLook(w, h, marginsNow());
+    return homeLook(w, h, this.#margins());
   }
 
   /** Where this screen is looking now: its own look, or home. */
@@ -654,7 +714,7 @@ export class StageHost {
     if (!pan.moved && Math.hypot(dx, dy) < 4) return;
     if (!pan.moved) { pan.moved = true; this.tip?.hide(); this.backend.canvas.style.cursor = "grabbing"; }
     const { w, h } = this.#extent();
-    this.#setLook(panBy(pan.look, dx, dy, w, h, marginsNow()));
+    this.#setLook(panBy(pan.look, dx, dy, w, h, this.#margins()));
   }
 
   /**
@@ -664,6 +724,7 @@ export class StageHost {
    */
   home({ animate = true } = {}) {
     if (!this.backend || !this.root) return false;
+    this.rail?.place();                       // the interface moved: the Stage key keeps clear of it
     const from = this.lookNow();
     const to = this.#home();
     this.panning = null;
@@ -743,34 +804,6 @@ export class StageHost {
     this.stage.setSpeaker(speakerOf(this.scene));
     this.stage.setTurn(turnOf(this.scene));
     this.tokens?.ensure();                  // everyone on the stage has a token on the scene, and nobody else of ours does
-  }
-
-  /**
-   * The GM's strips fold away behind one small key at the top of the stage, folded by default, so they never sit over a
-   * wall someone wants to draw on or a face (found 2026-10-03: Kit Issue's back wall lay under them, and a stroke there
-   * never reached the stage). They also step aside entirely while chalk is in hand (styles/stagecraft.css). The choice is
-   * remembered on this machine.
-   */
-  #gmToggle() {
-    const KEY = "stagecraft.gmOpen";
-    let open = false;
-    try { open = globalThis.localStorage?.getItem(KEY) === "1"; } catch { /* a private window: start folded */ }
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "stagecraft-gm-toggle";
-    const show = () => {
-      this.root?.classList.toggle("stagecraft-gm-open", open);
-      button.textContent = game.i18n.localize(open ? "STAGECRAFT.Gm.Hide" : "STAGECRAFT.Gm.Show");
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-    };
-    button.addEventListener("click", () => {
-      open = !open;
-      try { globalThis.localStorage?.setItem(KEY, open ? "1" : "0"); } catch { /* not kept: fine */ }
-      show();
-      this.wings?.place();                    // the tray stands under whatever strips are showing now
-    });
-    (this.topRow ?? this.root).append(button);
-    show();
   }
 
   /**
@@ -856,10 +889,11 @@ export class StageHost {
       this.rect = null;
       this.backend.resize(this.root.clientWidth, this.root.clientHeight, window.devicePixelRatio);
       // a look chosen by hand is kept where it can be; home is simply worked out again for the new size
-      if (this.look && !this.tween) { const { w, h } = this.#extent(); this.look = clampLook(this.look, w, h, marginsNow()); }
+      if (this.look && !this.tween) { const { w, h } = this.#extent(); this.look = clampLook(this.look, w, h, this.#margins()); }
       this.#applyLook();
       this.#placeBox();
       this.wings?.place();
+      this.rail?.place();
     };
     this.resizeObserver = new ResizeObserver(fit);
     this.resizeObserver.observe(this.root);
@@ -912,6 +946,7 @@ export class StageHost {
     this.chalk?.refresh();
     this.bar?.refresh();
     this.blocking?.refresh();
+    this.rail?.refresh();
     this.editor?.refresh();
     // flags.stage (and so the scene's own authored looks) is unchanged on this branch; only a live cue (GO,
     // blackout, restore) could have moved, so the authored list is kept and only the cue itself is re-read

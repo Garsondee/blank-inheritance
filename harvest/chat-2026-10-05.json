@@ -1,0 +1,281 @@
+{
+  "date": "2026-10-05",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "h4gXjopVBrtW2BBc",
+      "at": "2026-10-05T00:23:00.889Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 00:26 (build cc3bee43a23a52e9).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nScenes whose content changed: Assembly, Canteen, Intake Medicals, School: First Period, School: Second Period, The Errand\nAudio playlists rebuilt: Music — Relaxed\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "QHYin258lFcs487i",
+      "at": "2026-10-05T02:32:00.910Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 03:30), and it changes which stylesheets or scripts the module loads. Return to Setup and launch the world again; it will update itself as it loads.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "fEMYL2iL0Fu8WePE",
+      "at": "2026-10-05T07:46:36.500Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 03:30 (build 51f62a0514d7da73).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\nsyncing the audio playlists failed: You may not call PlaylistSound#_createSound until after game audio is unlocked.\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "FLOZlHKffXiSzWjG",
+      "at": "2026-10-05T08:28:36.613Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 09:27), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "v1ISKZA7Kf652paI",
+      "at": "2026-10-05T09:49:36.559Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 10:48), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "6ViaHLv3kyeDWV1b",
+      "at": "2026-10-05T10:48:15.928Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 10:48 (build 909282afba204bba).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "RN0vsegTVmrbQ3xc",
+      "at": "2026-10-05T10:56:56.693Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 11:55 (build dd31daf1f319c096).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "GcdQpg9DKgiPND8A",
+      "at": "2026-10-05T11:13:37.661Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 12:12), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "jCg3a3sQgO9jWrya",
+      "at": "2026-10-05T11:19:29.125Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 12:12 (build 544f44c3f9a372d2).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "WfAULwo1qH9RgkMo",
+      "at": "2026-10-05T11:38:59.211Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 12:38), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "bsxbZJe4SUKjHZuU",
+      "at": "2026-10-05T11:45:51.376Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 12:38 (build d93a124eddc25728).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "9QNBvcglaI61ZarX",
+      "at": "2026-10-05T11:47:21.508Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 12:47), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "IPjQxtIEdAr0Bsss",
+      "at": "2026-10-05T12:06:51.458Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 13:06), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "OP6reK68z54gW3R0",
+      "at": "2026-10-05T12:21:17.865Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 13:06 (build be0e4982712a55e5).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "2ElWUJr8Z00SvYSx",
+      "at": "2026-10-05T12:42:17.950Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 13:41), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "klXNhQKdU5j6ECLv",
+      "at": "2026-10-05T13:02:27.965Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 13:41 (build 6c5c31ad2d211712).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "1mYfNLZIUeiaXJCJ",
+      "at": "2026-10-05T13:05:28.878Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "@Check[nature|dc:16|options:bi-check:vn1ty47oaktvwkue,bi-way:null,bi-check:null,bi-way:nature] or @Check[acrobatics|dc:14|options:bi-check:vn1ty47oaktvwkue,bi-way:null,bi-check:null,bi-way:acrobatics]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "pU1b4rElZuv915dh",
+      "at": "2026-10-05T15:17:36.607Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 15:45 (build d8c48948b9bb8e73).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "j5kaZRwCYjQLGLik",
+      "at": "2026-10-05T16:08:36.721Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 17:08), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "nKWorKYPZY2fAvL3",
+      "at": "2026-10-05T16:46:22.971Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 17:45 (build ec540b46c9cc702d).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "iTEDrd52JZXGb7b3",
+      "at": "2026-10-05T17:05:53.093Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 18:04), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "pPc0h7BnNoBZRCBy",
+      "at": "2026-10-05T17:45:23.174Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 18:04 (build a1294863b5cf4adc).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "WPcWo8LztHGeMGgq",
+      "at": "2026-10-05T18:00:49.082Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 18:59 (build 6119e1e6da1d1973).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nThe scene list itself changed.\nPlaces changed: 1 location\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "AJbO2Sgs8aq5qBtI",
+      "at": "2026-10-05T18:29:18.743Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 19:27 (build 95bf499ca7980d30).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nScenes whose content changed: The Paper Lantern\nPlaces changed: 3 locations\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "0q8Pjn1xQKOozMab",
+      "at": "2026-10-05T18:39:23.230Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 5 Oct, 19:39), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

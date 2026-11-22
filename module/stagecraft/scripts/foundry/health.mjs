@@ -75,18 +75,25 @@ export class HealthMeter {
   }
 }
 
-/** The GM's board. */
+/**
+ * The GM's board. In the wing rail (rail.mjs, `mount`: its Table panel) the list is the panel and the rail's Table key carries
+ * the coloured dot; on its own it is a pill that opens the list.
+ */
 export class HealthBoard {
-  constructor(host) {
+  constructor(host, { mount = null } = {}) {
     this.host = host;
+    this.mounted = !!mount;
     this.table = new Map();                      // user id -> { report, at }
+    this.level = "ok";
     this.el = document.createElement("div");
-    this.el.className = "stagecraft-health";
-    this.el.innerHTML = `<button type="button" class="pill" aria-expanded="false"><i class="dot"></i><span></span></button><div class="panel" hidden><p class="line"></p><ul></ul></div>`;
-    (host.topRow ?? host.root).append(this.el);
+    this.el.className = mount ? "stagecraft-health-board" : "stagecraft-health";
+    this.el.innerHTML = mount
+      ? `<div class="panel"><p class="line"></p><ul></ul></div>`
+      : `<button type="button" class="pill" aria-expanded="false"><i class="dot"></i><span></span></button><div class="panel" hidden><p class="line"></p><ul></ul></div>`;
+    (mount ?? host.topRow ?? host.root).append(this.el);
     this.pill = this.el.querySelector(".pill");
     this.panel = this.el.querySelector(".panel");
-    this.pill.addEventListener("click", this.#toggle);
+    this.pill?.addEventListener("click", this.#toggle);
     this.timer = setInterval(() => this.render(), 5000);
     this.render();
   }
@@ -96,6 +103,13 @@ export class HealthBoard {
     this.pill?.removeEventListener("click", this.#toggle);
     this.el?.remove();
     this.el = null;
+  }
+
+  /** The Table panel was opened: everyone is asked to say how they are now. */
+  asked() {
+    this.host.channel?.send({ type: "health", op: "ask" });
+    this.host.health?.send();
+    this.render();
   }
 
   /** A report from `from` (the server's word for who sent it), or this GM's own. */
@@ -120,7 +134,7 @@ export class HealthBoard {
 
   /** Put the list away (Escape). Returns true if it was open, so the key is not also taken by something else. */
   close() {
-    if (!this.el || this.panel.hidden) return false;
+    if (!this.el || this.mounted || this.panel.hidden) return false;
     this.panel.hidden = true;
     this.pill.setAttribute("aria-expanded", "false");
     return true;
@@ -130,9 +144,13 @@ export class HealthBoard {
     if (!this.el) return;
     const people = game.users.filter((u) => u.active).map((u) => ({ id: u.id, name: u.name }));
     const b = board(people, this.table, Date.now());
-    this.pill.dataset.level = b.level;
-    this.pill.title = b.line;
-    this.pill.querySelector("span").textContent = t("Label", { n: b.chips.length - b.counts.stale, of: b.chips.length });
+    this.level = b.level;
+    this.host.rail?.setBadge("table", { level: b.level });
+    if (this.pill) {
+      this.pill.dataset.level = b.level;
+      this.pill.title = b.line;
+      this.pill.querySelector("span").textContent = t("Label", { n: b.chips.length - b.counts.stale, of: b.chips.length });
+    }
     if (this.panel.hidden) return;
     this.panel.querySelector(".line").textContent = b.line;
     const list = this.panel.querySelector("ul");

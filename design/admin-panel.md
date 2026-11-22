@@ -8,7 +8,7 @@
 > make sure they are working. ... this panel is primarily for doing unusual things to all the systems that we've
 > invented and added to Foundry."
 
-**Open it** with the big red **Admin key** on the main screen (below), from the Director's Palette ("Admin"), the
+**Open it** with the red **Admin key** on the GM Book's top line (below), from the Director's Palette ("Admin"), the
 Console's Hub tab, the macro *Blank Inheritance: Admin Panel*, or
 `game.modules.get("blank-inheritance").api.openAdminPanel()`.
 
@@ -18,22 +18,14 @@ Console's Hub tab, the macro *Blank Inheritance: Admin Panel*, or
 large a missile launching button, square with bevelled corners ... on the right side of the UI, to the right of the
 macro bar stuff but not where the chat toaster popups would appear)."
 
-A 96px red launch key: a chamfered-square cap on a steel plate with an amber hazard ring and an "ADMIN" legend. Press it
-to open the panel; press it again to put the panel away. While the panel is open the cap stays pressed in, darkened and
-glowing. GM-only: a player's client never constructs it (`mountAdminKey` returns at once for a non-GM).
-
-**Where it stands** is measured, not fixed (`core/admin-key.mjs`, fitted by `foundry/admin-button.mjs`, called at the
-end of every `fitDeck`, so it follows the deck, the Scene Runner and the sidebar):
-
-1. Home is the macro bar's own baseline, against the sidebar's left edge (collapsed or open): the right-hand end of
-   the macro bar's row. In Ingram's usual layout (Runner open, sidebar open) that is the gap between the macro bar's
-   right end and the sidebar, where she drew it.
-2. If the macro bar's right end would run under the key (a narrow window), the key lifts to stand just above the bar.
-3. It is never where chat toasts appear. Foundry pops them into a column the width of the sidebar
-   (`#chat-notifications`) that **ends above the macro bar row** (the foot of the column is the chat input; measured live at
-   2560x1440, 93px above the macro bar, and with five long toasts stacked the lowest ended at y=891 against the key's top
-   at y=1090). It is still checked rather than assumed: a short window, or a lift into the column's height, slides the key
-   left to stand beside the column.
+*Moved into the GM Book 2026-11-21:* "the admin button, could we move that into the Scene Runner too please. Make it big
+and bold, but it doesn't need to be square." It stands on the Book's top line, beside A- and A+: the same red launch key,
+its amber hazard ring and its "ADMIN" legend, drawn wide (128 by 40 pixels) instead of square. Press it to open the panel;
+press it again to put the panel away; while the panel is open the cap stays pressed in, darkened and glowing
+(`foundry/admin-button.mjs`: `toggleAdminPanel`, `watchAdminPanel`; `book.mjs`'s `admin` action). GM-only by
+construction: the Book is never mounted on a player's client. The square key that stood on its own at the macro bar's
+right-hand end, measured into place beside the sidebar and the chat pop-ups (`core/admin-key.mjs`), is retired with its
+code and its test.
 
 ## The window
 

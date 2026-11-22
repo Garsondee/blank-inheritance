@@ -8,19 +8,19 @@ If Pippa plays Anabala, Anabala stays hers when Abraxas gets out (D033).
 
 ## abraxas.what-she-is
 Abraxas is a female knowledge demon who lives in Anabala and feeds on information.
-status: sketch · by: claude · source: D071, D031, D032 · from: cb:cast.4.6, cb:cast.4.3, cb:truth.7 · known: nobody · told: later
+status: cut · source: D071, D031, D032, D116 · from: cb:cast.4.6, cb:cast.4.3, cb:truth.7 · known: nobody · told: later · retire: Abraxas is a female knowledge demon who lives in Anabala and feeds on information.
 
 ## abraxas.gets-out
-At the deepest vault Abraxas gets out, with Anabala there.
-status: sketch · by: claude · source: D071, D033 · from: cb:ch13.table.1, cb:weave.6 · known: nobody · told: in:chapter-13
+Abraxas may get loose at the deepest vault, with Anabala there, and after Second Impact be beside the Watcher over Kurose. Together they are a dangerous pair: she feeds on information and it exists to keep observing, so her hunger gives its surveillance a purpose.
+status: sketch · by: claude · source: D071, D033, D116 · from: cb:ch13.table.1, cb:weave.6 · known: nobody · told: in:chapter-13
 
 ## abraxas.dangerous-pair
-Once loose, Abraxas and the Watcher make a dangerous pair: a mind that wants to know everything gives it surveillance with a purpose. Abraxas and the Watcher are a naturally dangerous, aligned pair: one feeds on information, the other exists to keep observing. Whoever has either on the table should remember it.
-status: sketch · by: claude · source: D071, D074, D031, D032, D081 · from: cb:cast.4.6, cb:ch13.gm.0, cb:ch13.watcher, cb:books.3, d-directorate:8-gm-only-the-deepest-vaults · known: nobody · told: later
+Once loose, Abraxas and the Watcher make a naturally dangerous, aligned pair: one feeds on information, the other exists to keep observing, so a mind that wants to know everything gives the Watcher surveillance with a purpose. Whoever has either on the table should remember it.
+status: cut · source: D071, D074, D031, D032, D081, D113, D116 · from: cb:cast.4.6, cb:ch13.gm.0, cb:ch13.watcher, cb:books.3, d-directorate:8-gm-only-the-deepest-vaults · known: nobody · told: later · merged: abraxas.gets-out
 
 ## abraxas.beside-it
 After Second Impact, Abraxas is beside the Watcher over Kurose.
-status: sketch · by: claude · source: D071 · from: cb:ch15.table.3, cb:weave.6 · known: nobody · told: later
+status: cut · source: D071, D116 · from: cb:ch15.table.3, cb:weave.6 · known: nobody · told: later · merged: abraxas.gets-out
 
 ## abraxas.in-the-end
 Whether Abraxas is separated from the Watcher in the end is not decided.

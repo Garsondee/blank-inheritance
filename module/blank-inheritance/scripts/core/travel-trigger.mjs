@@ -21,6 +21,10 @@
  * never triggers travel: there is nowhere to plan a route FROM, or nothing
  * meaningfully happened if the location didn't change at all (a cut to a
  * same-location sub-room, e.g. Intake Medicals' own Examination Room).
+ *
+ * A scene marked off the map on purpose (core/siting.mjs OFF_MAP_REASONS: a
+ * view from above, a dream or vision, a memory, out of character) has no
+ * `locationRef`, so a cut to or from it is always straight.
  */
 export function needsTravel(fromLocationRef, toLocationRef) {
   return Boolean(fromLocationRef && toLocationRef && fromLocationRef !== toLocationRef);

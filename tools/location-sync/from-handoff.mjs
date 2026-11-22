@@ -203,6 +203,63 @@ export function fromHandoff({ text, itemIndex = 0, id, overrides = {}, target = 
   return { ok: true, locationId: id, doc, written: !dryRun, placed, tier, region, retired, warnings };
 }
 
+/**
+ * Move a drafted place onto a different real building, keeping its id and everything written about it: only the outline and what follows
+ * from it (centre, cells, area, region) change, so every scene, travel point, journey and canon file that names the place still points at it.
+ * Found on the Atlas's first test drive (2026-11-21, design/atlas.md section 8): the Paper Lantern stood a kilometre up the Slope while its own
+ * page and Plot 2.0 both put it by the harbour, and the only way to move it was a new id. The bridge never reshapes a site (a promoted site is
+ * locked), so the new outline is built as a fresh document and only its geometry is taken; a promoted place is refused here for the same reason.
+ * Returns `{ ok: true, locationId, doc, before, written, regionBefore, region, warnings }` or `{ ok: false, error }`.
+ */
+export function resiteFromHandoff({ text, itemIndex = 0, id, note = null, within = null, dryRun = false, dataRoot = DEFAULT_PATHS.dataRoot, date = null } = {}) {
+  const parsed = parseHandoff(text);
+  if (!parsed.ok) return { ok: false, error: parsed.error };
+  const item = parsed.handoff.items.find((i) => i.index === itemIndex) ?? parsed.handoff.items[itemIndex];
+  if (!item) return { ok: false, error: `the hand-off has no item ${itemIndex} (it has ${parsed.handoff.items.length})` };
+  if (item.saved) return { ok: false, error: `item ${itemIndex} is the existing location "${item.locationId}", not a building to move onto` };
+  const old = LOCATION_ID.test(id ?? "") ? readJsonFile(locationFilePath(dataRoot, id)) : null;
+  if (!old) return { ok: false, error: `there is no location ${JSON.stringify(id)} to move` };
+  const before = old.doc;
+  if (before.tier === "region") return { ok: false, error: `${id} is a region: a region's border is reshaped, never moved onto a building` };
+  const status = before.authoring?.status ?? "drafted";
+  if (status !== "drafted") return { ok: false, error: `${id} is ${status}: a promoted place is locked, so it is not moved` };
+
+  const geometry = before.tier === "point" && !item.geometry.point ? { rings: [], point: item.centreImagePx } : item.geometry;
+  const fields = fieldsFor({ name: before.name, fields: null }, { name: before.name, kind: before.kind ?? null, tags: before.tags ?? [], note: "moved" });
+  const fresh = runApplyGeometry({ op: "create", locationId: id, tier: before.tier, draftId: null, geometry, fields });
+
+  const doc = {
+    ...before,
+    geometry: fresh.geometry,
+    derived: {
+      ...fresh.derived,
+      containsRefs: before.derived?.containsRefs ?? [],
+      sourceSession: before.derived?.sourceSession ?? null,
+      sourceLocalId: before.derived?.sourceLocalId ?? null,
+      promotedDate: before.derived?.promotedDate ?? fresh.derived?.promotedDate ?? null
+    }
+  };
+  if (within) {
+    const region = readJsonFile(locationFilePath(dataRoot, within));
+    if (!region || region.doc.tier !== "region") return { ok: false, error: `--within ${within}: there is no such region` };
+    doc.derived.withinRegionRef = within;
+  }
+  const onto = item.adoptedFrom?.buildingId ? `the real building ${item.adoptedFrom.buildingId} (about ${Math.round(item.adoptedFrom.areaM2 ?? doc.derived.areaM2 ?? 0)} m²)` : "a new outline";
+  const moved = `Moved${date ? ` on ${date}` : ""} onto ${onto}${note ? `: ${note}` : "."}`;
+  doc.authoring = { ...(before.authoring ?? {}), note: [before.authoring?.note, moved].filter(Boolean).join(" ") };
+
+  const warnings = [];
+  if (!doc.derived.withinRegionRef) warnings.push("its centre now lies in no region (pass --within <region> if it belongs to one)");
+  const regionBefore = before.derived?.withinRegionRef ?? null;
+  if (!dryRun) writeJsonFile(locationFilePath(dataRoot, id), doc);
+  let region = doc.derived.withinRegionRef ?? null;
+  if (region !== regionBefore) {
+    unlinkFromRegions(id, { dataRoot, dryRun });
+    region = linkIntoRegion(doc, { dataRoot, dryRun });
+  }
+  return { ok: true, locationId: id, doc, before, written: !dryRun, regionBefore, region, warnings };
+}
+
 function targetFromArgs(values) {
   if (values.scene) return sceneTarget(values.scene);
   if (values.destination) {

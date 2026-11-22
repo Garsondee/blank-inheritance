@@ -1,5 +1,6 @@
 # The Watcher
 kind: thing
+names: Watcher, the swarm, the Watcher's Children, the Children
 
 ## watcher.animals
 Dogs, birds and other animals sense the Watcher's swarm, perhaps as a high buzzing that upsets them, and go anywhere else.
@@ -7,21 +8,53 @@ status: decided · source: D043 · known: nobody · told: later
 
 ## watcher.three-unknown-things
 During an exercise at the end of Episode Two, three alien, completely unknown things appear out of thin air and start attacking things in the city.
-status: decided · source: D084 · known: nobody · told: in:episode-c1e2--first-contact
+status: decided · source: D084 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
 ## watcher.children-building-sized
 The Watcher's children are huge, building-sized enemies. The players fight them in Frames and vehicles, at Frame scale, and they can only be fought effectively with the special rules for that kind of combat.
-status: decided · source: D084 · known: nobody · told: in:episode-c1e2--first-contact
+status: decided · source: D084 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
 ## watcher.children-strange-and-flowing
 The Watcher's children are strange, flowing creatures that move in unusual ways, and they give the players a feeling of the unknown.
-status: decided · source: D085 · known: nobody · told: in:episode-c1e2--first-contact
+status: decided · source: D085 · known: nobody · told: in:episode-c1e2--unidentified-contact
 
 ## watcher.children-are-nanomachines
 The Watcher's children are entirely composed of nanomachines. The players eventually learn this.
 status: decided · source: D085 · known: nobody · told: later
 
+## watcher.first-fight-an-alien-attack
+The players' first encounter with the Watcher's children is like an attack by aliens, in the spirit of the first fight in Evangelion and its scary angels: it is scary, and it is a sudden, unexpected fight. The children act in a way that makes the group want to attack them and defend the city, which the escalation needs.
+status: decided · source: D088 · known: nobody · told: in:episode-c1e2--first-contact
+
+## watcher.the-volley-makes-them-violent
+In Episode Two's live-fire exercise the party fires into the ocean, and the violence of it solidifies the children to act violently.
+status: decided · source: D089 · known: nobody · told: later
+
+## watcher.three-targets
+The three children go for three different targets, doing different things in different places not too far from each other: one moves towards the firing range, one towards a passenger boat and one towards the city. It forces the players to swing into action against a complex threat.
+status: decided · source: D090 · known: some · told: in:episode-c1e2--unidentified-contact
+
+## watcher.first-children-turn-on-blows
+Each of the first three children goes straight for its target and ignores everything in its way, until something hits it; then it turns on whatever hit it.
+status: provisional · source: episode-c1e2--unidentified-contact · known: few · told: in:episode-c1e2--unidentified-contact
+
+## watcher.the-slick-drains
+Whatever the party beats in the first fight comes apart into a dark slick that runs, every drop the same way, into the sea below the island's north-east point.
+status: provisional · source: episode-c1e2--first-contact · known: some · told: in:episode-c1e2--first-contact
+
+## watcher.the-ending-shape
+The adventure heads for maximum drama and a climactic final battle against impressive numbers of enemies, with a chance for the players to win without destroying the Watcher. The players choose how things resolve, and the consequences are a big driver of the choice: by then they define their own objectives, and the content is made so they can attempt them.
+status: decided · source: D094 · known: nobody · told: later
+
+## watcher.no-city-at-first
+When the Watcher's first threads arrived over the search ship there was no city: Kurose came later, with the Directorate.
+status: decided · source: D106, D107, D108 · known: nobody · told: later · when: 4721 to 4771 AR
+
 ## Pencil
+
+## watcher.how-sentient
+How the Watcher is sentient is not decided. Ingram's words are that Manako found it "affectionate, trusting, certainly sentient and just watchful", while the older pencil has a swarm that lost its organising layer, with no personality of its own, taking the shape of the strongest signal it could find.
+status: open · source: D096 · known: nobody · told: later · candidates: "A self that formed around the one person who was kind to it: it learned to be sentient from Manako, which is why it is fond and trusting towards him, and why its objective never changes" | "Sentient from the start, as the ship's eyes always were: it has always known it was watching, and Manako was the first to notice" · decide-by: before the Watcher's voice is written
 
 ## watcher.unknown
 At the start, nobody knows the Watcher exists: not the Directorate, not the founders, not the party. The party must be the ones to find it -- this is a requirement, not a coincidence of pacing. It does not mean nothing in the fiction has ever shown anyone anything: three sightings happened before the party (see `watcher.sightings`), and Cicada already uses a version of the reveal to recruit (D002). What stays true is that none of those people understood or named what they saw as the Watcher.
@@ -49,23 +82,23 @@ status: sketch · by: claude · source: D071, D031, D072, D081 · from: cb:truth
 
 ## watcher.reaches-down
 The Watcher hangs over Kurose and reaches down through the rock, around the ship that is calling it.
-status: sketch · by: claude · source: D071 · from: cb:truth.3, cb:horror-logic · known: nobody · told: later
+status: cut · source: D071, D116 · from: cb:truth.3, cb:horror-logic · known: nobody · told: later · retire: The Watcher hangs over Kurose and reaches down through the rock, around the ship that is calling it.
 
 ## watcher.children
-The Watcher builds bodies, its children, out of Sap. They are solid, so anyone can see them: the only part of it anyone can see unaided. They are condensations: local gatherings of the swarm, built into solid bodies. Nothing travels; a child condenses where it stands. Insect or behemoth is only a question of how much matter was gathered. Since nothing it makes is ever killed, the war can't be won by attrition, and the party should come to see that slowly. The pieces of a beaten child drain towards the dig, where the Watcher is thickest.
-status: sketch · by: claude · source: D071, D031, D072, D081 · from: cb:truth.3, cb:words.21, cb:horror-logic, cb:ch02.gm.2, d-observer:10-its-children-the-claimants, ant:claimant-guidelines · known: nobody · told: later
+The Watcher builds bodies, its children, out of Sap. They are solid, so anyone can see them: the only part of it anyone can see unaided. A child is a local gathering of the swarm condensed into a solid body where it stands; nothing travels, and insect or behemoth is only a question of how much matter was gathered. Since nothing it makes is ever killed, the war can't be won by attrition, and the party should come to see that slowly.
+status: sketch · by: claude · source: D071, D031, D072, D081, D116 · from: cb:truth.3, cb:words.21, cb:horror-logic, cb:ch02.gm.2, d-observer:10-its-children-the-claimants, ant:claimant-guidelines · known: nobody · told: later
 
 ## watcher.no-malice
 The Watcher has no malice, and nothing it does is personal. It isn't evil: it escalates, because it observes, adapts and responds. Once it kept a ship full of people on course; so long without the ship's mind to guide it, it escalates without understanding why, and has drifted from helpful to an accidental antagonist.
 status: sketch · by: claude · source: D071, D040, D081 · from: cb:truth.3, cb:words.23, cb:faces.1, cb:rules.8, cb:ch14.gm.0 · known: nobody · told: later
 
 ## watcher.drawn-by-the-call
-The Watcher came to Kurose because the search ship buried in Kurose's ground is still calling for its sister. The dig under Kurose is its nest.
-status: sketch · by: claude · source: D071, D031 · from: cb:truth.2, cb:faces.1, cb:ch08.gm.0, cb:questions.1 · known: nobody · told: in:chapter-11
+The Watcher came to Kurose because the search ship buried in Kurose's ground is still calling for its sister: over the centuries after First Impact the swarm drifted across the world to that one voice. It can't get in, because the ship lies inside the rock under several hundred feet of it. The dig under Kurose is its nest.
+status: sketch · by: claude · source: D071, D031, D116 · from: cb:truth.2, cb:faces.1, cb:ch08.gm.0, cb:questions.1 · known: nobody · told: in:chapter-11 · when: 4721 to 4771 AR
 
 ## watcher.drowning-instrument
-For most of its time since First Impact the swarm was a drowning instrument, with two injuries at once: it could no longer organise itself, and the world gave it infinite input. A sensor's only reflex is to perceive harder, and this one can't stop perceiving, so it grew organs: eyes on stalks, then more eyes, then ears, and filaments to listen with, and each one made the noise worse. It has no eyelids. On its own it would have taken centuries to become anything. It is strange and consistent, and nobody's god. At the table the Watcher's cause and origin stay a mystery until the party works them out.
-status: sketch · by: claude · source: D071, D036, D072, D031, D081 · from: cb:horror-logic, d-observer:6-what-it-has-become-four-stages, mt:the-history · known: nobody · told: later · when: 200 to 45 years ago
+The generation ship's navigation and sensor system was built to watch the empty void and find the way through it, reporting to the ship's mind, Mother. In the swarm every fragment keeps a shred of that function, but none keeps the organising layer that made them one system. For most of the time since First Impact it could not organise itself while the world gave it endless input; a sensor's only reflex is to perceive harder, so it grew organs (eyes on stalks, more eyes, ears, filaments) and each made the noise worse. On its own it would have taken centuries to become anything.
+status: sketch · by: claude · source: D071, D036, D072, D031, D081, D108, D116 · from: cb:horror-logic, d-observer:6-what-it-has-become-four-stages, mt:the-history · known: nobody · told: later · when: 4721 to 4879 AR
 
 ## watcher.how-it-looks
 Through a lens, the Watcher is a sky full of eyes on stalks and slow tentacles, always moving.
@@ -113,7 +146,7 @@ status: sketch · by: claude · source: D071, D072, D081 · from: cb:generations
 
 ## watcher.g0
 G0, the first children (Episode Two): strange, flowing creatures that move in unusual ways, which nobody has seen before. It has learned nothing yet.
-status: sketch · by: claude · source: D071, D085 · from: cb:generations.0, cb:ch01.watcherShort · known: some · told: in:episode-c1e2--first-contact
+status: sketch · by: claude · source: D071, D085 · from: cb:generations.0, cb:ch01.watcherShort · known: some · told: later
 
 ## watcher.g1
 G1, the Watcher's first new kind of child (Chapters 2 and 3), learning that things that move are alive: cut, and still to design before Chapter 2 is written. Whatever it is, it forms only where Sap has been released, like everything in Book I.
@@ -164,12 +197,12 @@ The Watcher notices six people it can't explain, and opens a file on each, from 
 status: sketch · by: claude · source: D071 · from: cb:ch01.watcher, cb:voice.3 · known: nobody · told: later
 
 ## watcher.the-dogs-street
-The street the dogs won't use drops to the harbour road, where Cicada clashed with the police some weeks before intake and Sap was released, and where the three things appear in Episode Two. There the Watcher was "attacked", and the three things that form are its answer: violence for violence. It is the Envoy's lesson repeating small, not a second origin. The site carries real cult evidence the party has to find for themselves, and how quickly the link is revealed needs care.
-status: sketch · by: claude · source: D071, D043, D077, D081, D085 · from: cb:ch01.gm.7, cb:plants.8, oq:manifestation-site-identity, node:manifestation-site-identity · known: nobody · told: later
+The street the dogs won't use drops to the harbour road, where Cicada clashed with the police some weeks before intake and Sap was released. Nothing has formed there yet: the first children rise off the island instead, and the harbour road waits for a later contact. The site carries real cult evidence the party has to find for themselves.
+status: sketch · by: claude · source: D071, D043, D077, D081, D085, D090, D116 · from: cb:ch01.gm.7, cb:plants.8, oq:manifestation-site-identity, node:manifestation-site-identity · known: nobody · told: later
 
 ## watcher.plotted-before-the-alert
 On the plotting floor, the instruments register a disturbance at the harbour road eight minutes before the three things appear there. The operators put it down to a fault, and the Comms Officer sees it on her board without knowing what it means.
-status: sketch · by: claude · source: D071, D085 · from: cb:ch01.find.4, cb:rules.2 · known: some · told: in:episode-c1e2--unidentified-contact
+status: cut · source: D071, D085, D090 · from: cb:ch01.find.4, cb:rules.2 · known: some · told: in:episode-c1e2--unidentified-contact · retire: eight minutes before the three things appeared
 
 ## watcher.stays
 After Second Impact the Watcher stays over Kurose as a perpetual threat: nothing has stopped its escalation, and it goes on probing the city's defences, without malice, keeping everything it learned from the party.
@@ -189,15 +222,15 @@ status: open · source: D071, D036 · from: cb:dilemma, cb:still-yours.0, cb:gap
 
 ## watcher.built-for-the-void
 The generation ship's navigation and sensor system was built to watch the void, a place where nothing happened, and to find the way through it, and it was very good at that. Its reports went to the ship's mind, Mother.
-status: sketch · by: claude · source: D072, D031, D032 · from: d-observer:3-what-it-was · known: nobody · told: later
+status: cut · source: D072, D031, D032, D116 · from: d-observer:3-what-it-was · known: nobody · told: later · merged: watcher.drowning-instrument
 
 ## watcher.no-organising-layer
 In the swarm every fragment keeps a shred of its old function and none keeps the organising layer that made them one system: the bus, the processor, and the mind they reported to. It is a machine smashed so finely that its dust kept working and lost all coherence.
-status: sketch · by: claude · source: D072, D031 · from: d-observer:4-what-happened-to-it, d-first-impact:5-what-s-actually-true-the-watcher-is-made · known: nobody · told: later
+status: cut · source: D072, D031, D116 · from: d-observer:4-what-happened-to-it, d-first-impact:5-what-s-actually-true-the-watcher-is-made · known: nobody · told: later · merged: watcher.drowning-instrument
 
 ## watcher.shaped-by-manako
 When Manako's accident fed a fragment of it, the swarm did what a system with no organising layer does: it took the shape of the strongest coherent signal it could find, which for decades was one bitter man. Its behaviour became a portrait of him: eyes and ears because he wanted to be seen and heard, loud gatherings because he was humiliated in a full hall, the reel because he can't bear to be underestimated twice.
-status: sketch · by: claude · source: D072, D031 · from: d-observer:6-what-it-has-become-four-stages · known: nobody · told: later · when: about 44 years ago
+status: sketch · by: claude · source: D072, D031, D106, D108, D116 · from: d-observer:6-what-it-has-become-four-stages · known: nobody · told: later · when: 4879 AR
 
 ## watcher.what-children-are-for
 Every child is an eye first, since every one is a sensor. Since the Envoy they are also defenders of what the Watcher makes; some are claim-stakers, pushing the edge of what it can see; and from the runaway, some are makers, producing Sap themselves.
@@ -213,27 +246,27 @@ status: sketch · by: claude · source: D072 · from: d-observer:14-the-tell · 
 
 ## watcher.why-plotted-early
 In Episode Two three contacts appear on the plotting floor's board with no approach vector, and the log time-stamps the first plot before the alert that produced it. What that means, and what the plotting floor makes of it, is not decided. Nothing at the table in Episode Two names the Watcher; it is an anomaly in a log, seen by trainees.
-status: open · source: D072 · from: d-observer:arc-contacts-that-never-travelled-why-the-first-plot-is-time-stamped-before-the-alert · known: some · told: later · candidates: an equipment fault, written off for good, and only the party thinks it meant anything | the contacts didn't travel, so a board built around approach vectors records the arrival in the wrong order | the time stamp is right and the alert was late: something registered the contacts before the sensor meant to detect them · decide-by: before Episode Two is rebuilt
+status: cut · source: D072, D090 · from: d-observer:arc-contacts-that-never-travelled-why-the-first-plot-is-time-stamped-before-the-alert · known: some · told: later · retire: time-stamps the first plot before the alert
 
 ## watcher.real-name
 Whether the Watcher has a real name beyond "the Watcher" and the mitflits' "the Observer" is not decided: for instance, whatever its makers called the system.
 status: open · source: D077, D031 · from: oq:the-watcher-name, node:the-watcher-name · known: nobody · told: later · candidates: none beyond those two | the name its makers gave the system, still to be chosen · decide-by: before anything in the fiction could say it
 
 ## watcher.drifted-to-kurose
-Over the centuries after First Impact the swarm drifted across the world to the one voice calling for it, the buried search ship. It can't get in: there is a city on top, and the city is screaming.
-status: sketch · by: claude · source: D072, D032 · from: d-observer:5-why-it-is-over-kurose, mt:the-history · known: nobody · told: later · when: about 200 to 150 years ago
+Over the centuries after First Impact the swarm drifted across the world to the one voice calling for it, the buried search ship. It can't get in: the ship lies inside the rock, under several hundred feet of it. When its first threads arrived there was no city; Kurose came later, with the Directorate, and now the city is screaming.
+status: cut · source: D072, D032, D106, D108, D116 · from: d-observer:5-why-it-is-over-kurose, mt:the-history · known: nobody · told: later · when: 4721 to 4771 AR · merged: watcher.drawn-by-the-call
 
 ## watcher.mass-clock
-The Mass Clock is not a timer but a state track that moves only when something happens: every use of Sap by anyone, the party included, every demonstration, the column running, and later its own children making more. Its thresholds are the mass-gated stages, and the last is the runaway. Show it to the party once they understand Sap: dread is fine, ambush is not.
-status: sketch · by: claude · source: D072, D031 · from: d-observer:16-the-mirror-and-the-mass-clock · known: nobody · told: later
+Every use of Sap makes the Watcher permanently bigger, and the Mass Clock tracks it. It is not a timer: it moves only when something happens (any use of Sap, the party's included, every demonstration, every day the column runs, and later its own children making more). Its thresholds are the Watcher's stages, the last being the runaway. Once the party knows what Sap is they can read roughly how fed the Watcher is; they reconstruct the Clock's position, the lens modifier and the Mirror's lean for themselves, and none of the three is ever confirmed to them.
+status: sketch · by: claude · source: D072, D031, D116 · from: d-observer:16-the-mirror-and-the-mass-clock · known: nobody · told: later
 
 ## watcher.hidden-numbers
 The party reconstructs the lens modifier, the Mirror's lean and the Mass Clock's position for themselves: none of the three is ever confirmed to them.
-status: sketch · by: claude · source: D072 · from: d-observer:16-the-mirror-and-the-mass-clock · known: nobody · told: later
+status: cut · source: D072, D116 · from: d-observer:16-the-mirror-and-the-mass-clock · known: nobody · told: later · merged: watcher.mass-clock
 
 ## watcher.mirror-lean
 How the party fights decides which Watcher they are training: a merciful party gets children that probe and look, a brutal one gets children built to kill, because that is what the record says works. The Mirror never changes its objective, only its method.
-status: sketch · by: claude · source: D072, D031 · from: d-observer:16-the-mirror-and-the-mass-clock · known: nobody · told: later
+status: cut · source: D072, D031, D116 · from: d-observer:16-the-mirror-and-the-mass-clock · known: nobody · told: later · retire: How the party fights decides which Watcher they are training: a merciful party gets children that probe and look, a brutal one gets children built to kill, because that is what the record says works.
 
 ## watcher.probing-cause
 Why the Watcher starts probing the city's defences when it does is not decided, and whether it is tied to Manako's own arc or is a separate, more independent escalation. Whatever the cause, nobody knows it exists until the party uncovers it.

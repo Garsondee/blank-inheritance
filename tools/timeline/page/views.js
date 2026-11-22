@@ -3,13 +3,16 @@
 // places", one page per entity), by what is still hers to decide ("Decisions"), by what the strip couldn't place ("Not
 // placed"), and by searching all of it. The read-only copy loads this file too; the editing hooks (answer a decision,
 // place a fact by typing its `when`) appear only when the live page hands in `editing`.
-import { entityGroups, entityPage, searchAll, unplacedGroups, decisionGroups, whenForCandidate, recentDecisions, recordPage, mergesPage, mergeFor, bucketOf, KIND_TITLE } from "./core/timeline-views.mjs";
+import { personFile, entityGroups, entityPage, searchAll, unplacedGroups, decisionGroups, whenForCandidate, recentDecisions, recordPage, mergesPage, mergeFor, bucketOf, KIND_TITLE } from "./core/timeline-views.mjs";
+import { linkedHtml, wireNames } from "./links.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const STATUS_VAR = { decided: "--s-decided", accepted: "--s-accepted", provisional: "--s-pending", proposal: "--s-pending", sketch: "--s-sketch", open: "--s-open", cut: "--s-cut" };
 const STATUS_WORD = { decided: "ink", accepted: "ink ✓", provisional: "ink (awaiting her read)", proposal: "ink (proposal)", sketch: "pencil", open: "open", cut: "cut" };
 const KIND_WORD = { fact: "fact", beat: "beat", idea: "idea", question: "question", thread: "thread", entity: "who or what", scene: "scene", chapter: "chapter" };
+
+const clipText = (t, n) => { const x = String(t ?? "").replace(/\s+/g, " ").trim(); return x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x; };
 
 /** Wrap each search term in <mark>, on text that is already escaped. */
 function marked(text, terms) {
@@ -116,6 +119,36 @@ export function createViews(ctx) {
   }
 
   // ---- one entity's page (in the side panel)
+  /**
+   * A person's file (Ingram, 2026-10-31; D101): who they are, at a glance. Near the top, how much the plot turns on them and what that asks of
+   * Claude; then a public side (what the table can find, guess or see) kept apart from a private side (what they should have a hard time
+   * uncovering); then what canon computes, and the questions that are hers to answer. Each row cites the facts that say it.
+   */
+  function dossier(snap, id) {
+    const pf = personFile(snap, id);
+    const d = el("section", "dossier");
+    const hand = !pf.filed ? "" : pf.status === "sketch" ? (pf.by === "ingram" ? "your pencil" : "Claude's draft from canon: yours to correct") : "your file";
+    const cite = (c) => `<a data-target="${esc(c)}">${esc(c.split(".").slice(1).join(".") || c)}</a>`;
+    const rows = (list) => list.map((r) => `<dt>${esc(r.label)}</dt><dd>${r.value ? esc(r.value) : `<span class="muted">${r.unfiled && pf.filed ? "not filed" : "not decided"}</span>`}${r.cites.length ? ` <span class="cites">${r.cites.map(cite).join(" ")}</span>` : ""}</dd>`).join("");
+    const b = pf.importance;
+    const rating = b
+      ? `<div class="dossier-rate"><div class="dossier-rate-top"><span class="dossier-rate-n">${b.n}<small>/10</small></span><span class="dossier-rate-label">Plot importance · ${esc(b.label)}</span>`
+        + `<span class="dossier-meter" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < b.n ? ' class="on"' : ""}></i>`).join("")}</span></div>`
+        + `<ul class="dossier-rate-says"><li><b>Get it right</b> ${esc(b.get)}</li><li><b>Defer</b> ${esc(b.defer)}</li><li><b>Secrets</b> ${esc(b.secrets)}</li></ul></div>`
+      : `<div class="dossier-rate dossier-rate--none"><span class="dossier-rate-label">Plot importance · not rated</span> <span class="muted">Say a number from 1 to 10: it tells Claude how hard to check, how far to defer, and how tightly to guard their secrets.</span></div>`;
+    const computed = [["First met", pf.firstMet || "not yet in play"], ["The table knows", `${pf.told} of ${pf.total} facts`], ["Held back", `${pf.held} facts told later`]];
+    const open = pf.openFacts.length
+      ? `<div class="dossier-open"><h4>Yours to decide <span>${pf.openFacts.length}</span></h4><ul>${pf.openFacts.map((q) => `<li><a data-target="${esc(q.id)}">${esc(q.id.split(".").slice(1).join("."))}</a> ${esc(q.text)}${q.candidates.length ? ` <span class="muted">Options: ${esc(q.candidates.join(" | "))}</span>` : ""}</li>`).join("")}</ul></div>`
+      : "";
+    d.innerHTML = `<div class="dossier-head"><span class="dossier-stamp">Personnel file</span>${hand ? `<span class="muted">${esc(hand)}</span>` : ""}</div>${rating}`
+      + (pf.filed
+        ? `<div class="dossier-side dossier-public"><h4>Public <span>what the table can find, guess or see</span></h4><dl class="dossier-rows">${rows(pf.publicRows)}</dl></div>`
+          + `<details class="dossier-side dossier-private" open><summary><h4>Private <span>GM only: what they should have a hard time uncovering</span></h4></summary><dl class="dossier-rows">${rows(pf.privateRows)}</dl></details>`
+        : '<p class="muted">No file yet: who this person is has not been filed. Ask Claude to draft it from canon.</p>')
+      + `<dl class="dossier-rows dossier-computed">${computed.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${open}`;
+    return d;
+  }
+
   function renderEntityPage(box, id, { close }) {
     const snap = ctx.getSnap();
     const page = entityPage(snap, id);
@@ -124,25 +157,35 @@ export function createViews(ctx) {
     const total = page.open.length + page.ink.length + page.pencil.length;
     box.innerHTML = `<header><h2>${esc(entity.title)}</h2><button class="x" aria-label="Close">×</button></header><div class="id">${esc(KIND_TITLE[entity.kind] || entity.kind)} · ${esc(entity.id)}</div>
       <div class="tags"><span class="tag">${page.ink.length} ink</span><span class="tag">${page.pencil.length} pencil</span>${page.open.length ? `<span class="tag open">${page.open.length} open</span>` : ""}${page.threads.map((t) => `<span class="tag th" style="--c:${ctx.threadColour(t.id)}"><a data-target="thread:${esc(t.id)}">${esc(t.title)}</a></span>`).join("")}</div>`;
+    if (entity.kind === "person") box.append(dossier(snap, entity.id));
     const actions = el("div", "ed-row");
     const lane = ctx.laneOf(entity.id) ? el("button", "btn", "On the timeline") : null;
     if (lane) { lane.title = "Find it on the strip"; lane.addEventListener("click", () => ctx.showLane(entity.id)); actions.append(lane); }
+    if (ctx.showWeb && (snap.web || {})[entity.id]) { const wb = el("button", "btn", "Its web"); wb.title = "Who and what it is linked to, and the facts that say so"; wb.addEventListener("click", () => ctx.showWeb(entity.id)); actions.append(wb); }
     box.append(actions);
     const filter = el("input");
     filter.type = "search";
     filter.placeholder = `Filter ${total} facts…`;
     filter.setAttribute("aria-label", "Filter this page");
     box.append(filter);
+    const key = el("div", "muted by-key");
+    key.innerHTML = `<span class="k you"></span> yours &nbsp; <span class="k joint"></span> joint &nbsp; <span class="k claude"></span> Claude's`;
+    box.append(key);
     const body = el("div", "ep-body");
     box.append(body);
 
+    // Who holds each fact (design/linked-story.md): a coloured left edge, yours or Claude's, so the arrangement is visible on every row.
+    const holder = (f) => (f.status === "decided" ? ["you", "your words"] : f.status === "accepted" ? ["joint", "Claude's, and you approved it"] : f.status === "open" ? ["you", "yours to decide"] : f.status === "sketch" ? (f.by === "ingram" ? ["you", "your pencil"] : ["claude", "Claude's pencil"]) : ["claude", "Claude's draft in a scene"]);
     const fact = (f) => {
       const li = el("li", "frow");
-      const meta = [f.known && f.known !== "nobody" ? `known: ${f.known}` : f.known === "nobody" ? "known to nobody" : null, f.when ? `when: ${f.when}` : null, f.told && f.told !== "later" ? `told: ${f.told === "start" ? "Scene 0" : f.told.replace(/^in:/, "")}` : null].filter(Boolean);
+      const [who, whoWord] = holder(f);
+      li.classList.add(`by-${who}`);
+      const meta = [whoWord, f.known && f.known !== "nobody" ? `known: ${f.known}` : f.known === "nobody" ? "known to nobody" : null, f.when ? `when: ${f.when}` : null, f.told && f.told !== "later" ? `told: ${f.told === "start" ? "Scene 0" : f.told.replace(/^in:/, "")}` : null].filter(Boolean);
       const merge = mergeFor(snap, f.id);
-      if (merge) meta.push(merge.accepted ? "merged · looks right" : `merged from ${merge.pieces.length}`);
-      li.innerHTML = `${chip(f.status, f.by)}<a data-target="${esc(f.id)}">${esc(f.text)}</a>${meta.length ? `<span class="fmeta">${esc(meta.join(" · "))}</span>` : ""}`;
+      if (merge) meta.push(merge.passedBy === "claude" ? "merged · passed by Claude" : merge.accepted ? "merged · looks right" : `merged from ${merge.pieces.length}`);
+      li.innerHTML = `${chip(f.status, f.by)}<a data-target="${esc(f.id)}">${linkedHtml(snap, f.text, { exclude: f.entity, as: "span" })}</a>${meta.length ? `<span class="fmeta">${esc(meta.join(" · "))}</span>` : ""}`;
       li.dataset.text = `${f.text} ${f.id}`.toLowerCase();
+      wireNames(li, ctx.select);
       return li;
     };
     const section = (title, list, { open = true, note = null } = {}) => {
@@ -158,6 +201,46 @@ export function createViews(ctx) {
     };
     section("Hers to decide", page.open, { note: "Open: the decisions view is where these are answered." });
     section("Ink", page.ink);
+    {
+      // What the story's links say about it (design/linked-story.md): who it is linked to, where it stands, what she has said.
+      const w = (snap.web || {})[id];
+      const byE = new Map((snap.entities || []).map((x) => [x.id, x]));
+      if (w && w.related.length) {
+        const d = el("details", "ep-sec");
+        remember(d, `${id}:linked`, true);
+        d.innerHTML = `<summary>Linked to <span class="n">${w.related.length}</span></summary>`;
+        d.append(el("p", "muted", "Who its facts name, who names it, and what they share. Click one to open it; Its web draws them."));
+        const ul = el("ul", "flist");
+        for (const r of w.related.slice(0, 12)) {
+          const o = byE.get(r.entity);
+          const why = [r.outN ? `its facts name it (${r.outN})` : "", r.inN ? `named by it (${r.inN})` : "", r.threads.length ? `thread${r.threads.length > 1 ? "s" : ""}: ${r.threads.slice(0, 2).join(", ")}` : "", r.questions.length ? `question: ${r.questions.slice(0, 1).join(", ")}` : "", r.pagesN ? `${r.pagesN} page${r.pagesN > 1 ? "s" : ""} together` : ""].filter(Boolean).join(" · ");
+          const li = el("li", "frow");
+          li.dataset.text = `${o?.title || r.entity} ${r.entity}`.toLowerCase();
+          li.innerHTML = `<a class="nm k-${esc(o?.kind || "thing")}" data-target="entity:${esc(r.entity)}">${esc(o?.title || r.entity)}</a><span class="fmeta">${esc(KIND_TITLE[o?.kind] || "")} · ${esc(why)}</span>`;
+          ul.append(li);
+        }
+        d.append(ul);
+        body.append(d);
+      }
+      if (w && (w.pages.length || w.scenes.length)) {
+        const pageBy = new Map((snap.pages || []).map((x) => [x.id, x]));
+        const d = el("details", "ep-sec");
+        remember(d, `${id}:onpage`, false);
+        d.innerHTML = `<summary>On the page <span class="n">${w.pages.length + w.scenes.length}</span></summary>`;
+        const ul = el("ul", "flist");
+        for (const x of w.pages) { const pg = pageBy.get(x.page); const li = el("li", "frow"); li.dataset.text = `${pg?.title || x.page} ${x.page}`.toLowerCase(); li.innerHTML = `<span>${({ stands: "stands on", set: "is where it is set:", named: "is named on" })[x.how]} <b>${esc(pg?.title || x.page)}</b></span><span class="fmeta">GM Book · ${esc(pg?.episode || "")}${pg?.status ? ` · ${esc(pg.status)}` : ""}${pg?.where ? ` · ${esc(clipText(pg.where, 80))}` : ""}</span>`; ul.append(li); }
+        for (const sc of w.scenes) { const li = el("li", "frow"); li.dataset.text = sc.toLowerCase(); li.innerHTML = `<a data-target="${esc(sc)}">the table is told something of it in ${esc(sc.replace(/^episode-/, "").replace(/--/g, " · "))}</a>`; ul.append(li); }
+        d.append(ul);
+        body.append(d);
+      }
+      if (w && w.words.length) {
+        const d = el("details", "ep-sec");
+        remember(d, `${id}:words`, false);
+        d.innerHTML = `<summary>Her words that name it <span class="n">${w.wordsTotal}</span></summary>${w.words.map((x) => `<blockquote><div class="muted">${esc(x.id)} · ${esc(x.date)} · ${esc(x.title)}${x.kind === "rant" ? " (her rants)" : ""}</div>${linkedHtml(snap, x.paras[0] || "", { exclude: id, as: "span" })}</blockquote>`).join("")}`;
+        wireNames(d, ctx.select);
+        body.append(d);
+      }
+    }
     if (page.cards.length) {
       const d = el("details", "ep-sec");
       remember(d, `${id}:Pencil`, true);
@@ -177,16 +260,23 @@ export function createViews(ctx) {
       body.append(d);
     } else section("Pencil", page.pencil, { open: page.ink.length + page.open.length < 6 || page.pencil.length <= 14 });
     if (page.cut.length) section("Cut", page.cut, { open: false });
-    if (page.ideas.length) {
-      const d = el("details", "ep-sec");
-      remember(d, `${id}:ideas`, true);
-      d.innerHTML = `<summary>Ideas that mention it <span class="n">${page.ideas.length}</span></summary>`;
-      const ul = el("ul", "flist");
-      for (const i of page.ideas.slice(0, 15)) { const li = el("li", "frow"); li.dataset.text = `${i.text} ${i.id}`.toLowerCase(); li.innerHTML = `${chip(i.status, i.by)}<a data-target="idea:${esc(i.id)}">${esc(i.text)}</a><span class="fmeta">${esc(i.state || "")}</span>`; ul.append(li); }
-      d.append(ul);
-      body.append(d);
+    {
+      // The ideas that name it by any of its names (the web), then any the old title match also found: ideas are pencil, never facts.
+      const named = (((snap.web || {})[id] || {}).ideas) || [];
+      const seen = new Set(named.map((i) => i.id));
+      const ideaRows = [...named, ...page.ideas.filter((i) => !seen.has(i.id))];
+      if (ideaRows.length) {
+        const d = el("details", "ep-sec");
+        remember(d, `${id}:ideas`, true);
+        d.innerHTML = `<summary>Ideas that name it <span class="n">${ideaRows.length}</span></summary>`;
+        d.append(el("p", "muted", "Pencil: possibilities, never facts. Click one to open it."));
+        const ul = el("ul", "flist");
+        for (const i of ideaRows.slice(0, 15)) { const li = el("li", "frow"); li.dataset.text = `${i.text} ${i.id}`.toLowerCase(); li.innerHTML = `${chip(i.status, i.by)}<a data-target="idea:${esc(i.id)}">${esc(clipText(i.text, 220))}</a><span class="fmeta">${esc(i.state || "")}${i.by ? ` · by ${esc(i.by)}` : ""}</span>`; ul.append(li); }
+        d.append(ul);
+        body.append(d);
+      }
     }
-    for (const [title, text] of Object.entries(entity.notes || {})) {
+    for (const [title, text] of Object.entries(entity.notes || {}).filter(([t]) => t !== "File")) {
       const d = el("details", "ep-sec");
       d.innerHTML = `<summary>${esc(title)}</summary><p class="text">${esc(text)}</p>`;
       body.append(d);
@@ -252,6 +342,7 @@ export function createViews(ctx) {
     const total = groups.reduce((n, g) => n + g.items.length, 0);
     const head = el("div", "lv-head");
     head.innerHTML = `<h2 class="lv-title">${total} decision${total === 1 ? "" : "s"} still yours</h2><p class="muted">Each is a question only Ingram can settle. Ink and pencil never decide these; ${editing ? "pick a candidate or write your own answer, then press Decide: your words are filed in today's record." : "this copy is read-only; answer them on the page served from the repo."}</p>`;
+    if (!editing) head.append(el("p", "muted", "This is the read-only copy, so nothing here is saved. Pick a candidate or write your own answer, press Copy my answer for Claude, and paste it into the chat. On the live Timeline the Decide button files it for you."));
     root.append(head);
     const wrap = el("div", "dv");
     for (const g of groups) {
@@ -269,13 +360,13 @@ export function createViews(ctx) {
     const due = d.usedInside ? "play material relies on it" : d.decideBy ? d.decideBy : "no deadline written";
     card.innerHTML = `<header><a data-target="entity:${esc(d.entity)}">${esc(d.entityTitle)}</a><span class="dd">${esc(due)}</span></header><p class="dq"><a data-target="${esc(d.id)}">${esc(d.text)}</a></p>`;
     if (d.uses.length) card.append(Object.assign(el("div", "uses"), { textContent: `Relied on by: ${[...new Set(d.uses.map((w) => w.file.replace(/^canon\/(scenes|objectives)\//, "").replace(/\.json$/, "")))].join(", ")}` }));
-    const answer = editing ? el("textarea", "ed-text") : null;
+    const answer = el("textarea", "ed-text");
     const when = editing && d.when ? el("input") : null;
     if (d.candidates.length) {
       const row = el("div", "cands");
       d.candidates.forEach((c, i) => {
-        const b = el(editing ? "button" : "span", editing ? "cand" : "cand ro", c);
-        if (editing) b.addEventListener("click", () => { answer.value = c; if (when) when.value = whenForCandidate(d.when, d.candidates, i); answer.focus(); answer.dispatchEvent(new Event("input", { bubbles: true })); });
+        const b = el("button", "cand", c);
+        b.addEventListener("click", () => { answer.value = c; if (when) when.value = whenForCandidate(d.when, d.candidates, i); answer.focus(); answer.dispatchEvent(new Event("input", { bubbles: true })); });
         row.append(b);
       });
       card.append(row);
@@ -301,6 +392,24 @@ export function createViews(ctx) {
       const note = el("button", "btn", "Note for Claude");
       note.addEventListener("click", () => ctx.select(d.id));
       row.append(decide, note);
+      card.append(row);
+    }
+    if (!editing) {
+      answer.rows = 2;
+      answer.placeholder = "Your answer, in your words…";
+      answer.setAttribute("aria-label", `Answer: ${d.id}`);
+      card.append(answer);
+      const row = el("div", "ed-row");
+      const copy = el("button", "btn primary", "Copy my answer for Claude");
+      const msg = el("span", "muted");
+      copy.addEventListener("click", async () => {
+        const t = answer.value.trim();
+        if (!t) { answer.focus(); return; }
+        const text = `My answer to ${d.id} (${d.entityTitle}): ${t}`;
+        try { await navigator.clipboard.writeText(text); msg.textContent = " Copied. Paste it into the chat."; }
+        catch { answer.value = text; answer.select(); msg.textContent = " Select and copy this text, then paste it into the chat."; }
+      });
+      row.append(copy, msg);
       card.append(row);
     }
     return card;
@@ -378,13 +487,13 @@ export function createViews(ctx) {
     const page = mergesPage(snap);
     const editing = ctx.editing();
     box.innerHTML = `<header><h2>Claude's merges</h2><button class="x" aria-label="Close">×</button></header><div class="id">${page.live} merged items stand for ${page.pieces} pencil pieces</div>`;
-    box.append(Object.assign(el("p", "muted"), { innerHTML: `Each merge made one item of pieces that were one thing, and kept every word. Open one to read the pieces it replaced, then say it <b>looks right</b>, <b>edit</b> it, or <b>undo</b> it. A merged item is still pencil. <b>${page.toCheck}</b> still to check${page.accepted ? `, ${page.accepted} you've passed` : ""}${page.undone ? `, ${page.undone} undone` : ""}.` }));
+    box.append(Object.assign(el("p", "muted"), { innerHTML: `Each merge made one item of pieces that were one thing, and kept every word. Open one to read the pieces it replaced, then say it <b>looks right</b>, <b>edit</b> it, or <b>undo</b> it. A merged item is still pencil. <b>${page.toCheck}</b> still to check${page.accepted ? `, ${page.accepted} passed${page.byClaude ? ` (${page.byClaude} by Claude on your word)` : ""}` : ""}${page.undone ? `, ${page.undone} undone` : ""}.` }));
     if (!page.live) box.append(el("p", "muted", "No merges yet."));
     page.groups.forEach((g, gi) => {
       const todo = g.merges.filter((m) => !m.accepted).length;
       const d = el("details", "ep-sec");
       d.open = gi < 2;
-      d.innerHTML = `<summary>${esc(g.title)} <span class="n">${todo ? `${todo} to check` : "all passed"}</span></summary><ul class="flist">${g.merges.map((m) => `<li class="frow${m.accepted ? " passed" : ""}"><a data-target="${esc(m.kept)}">${esc(m.text.length > 150 ? `${m.text.slice(0, 150)}…` : m.text)}</a><span class="fmeta">${m.pieces.length} pieces${m.accepted ? " · looks right" : ""}${m.edited ? " · edited since" : ""}</span></li>`).join("")}</ul>`;
+      d.innerHTML = `<summary>${esc(g.title)} <span class="n">${todo ? `${todo} to check` : "all passed"}</span></summary><ul class="flist">${g.merges.map((m) => `<li class="frow${m.accepted ? " passed" : ""}"><a data-target="${esc(m.kept)}">${esc(m.text.length > 150 ? `${m.text.slice(0, 150)}…` : m.text)}</a><span class="fmeta">${m.pieces.length} pieces${m.passedBy === "claude" ? " · passed by Claude" : m.accepted ? " · looks right" : ""}${m.edited ? " · edited since" : ""}</span></li>`).join("")}</ul>`;
       if (editing && todo) {
         // Everything in one file at once: one quoted line each in her day record, in saves of at most 150.
         const all = el("button", "btn small", `All ${todo} look right`);

@@ -59,8 +59,10 @@ export async function foundFor(scene, query) {
 let current = null;
 
 export class Wings {
-  constructor(host) {
+  /** `mount` is where the tray goes (the wing rail's Cast panel, rail.mjs); without one it stands on the stage itself, at the top. */
+  constructor(host, { mount = null } = {}) {
     this.host = host;
+    this.mount = mount;
     this.people = [];                  // everyone the providers name, on the stage or not
     this.ways = [];
     this.found = [];
@@ -143,7 +145,8 @@ export class Wings {
       });
     }
     this.tray = tray;
-    this.host.root.append(tray);
+    if (this.mount) tray.classList.add("docked");
+    (this.mount ?? this.host.root).append(tray);
 
     // the faded cards: one layer over the picture, under the GM's strips and the tray
     const layer = document.createElement("div");
@@ -210,6 +213,7 @@ export class Wings {
     const waiting = this.waiting();
     const key = JSON.stringify(waiting.map((p) => [p.id, p.name, p.portrait, this.coming.has(p.id)]));
     this.tray.querySelector(".wings-none").hidden = waiting.length > 0;
+    this.host.rail?.setBadge("cast", { count: waiting.filter((p) => !this.coming.has(p.id)).length });
     if (key === this.trayKey) return;
     this.trayKey = key;
     list.replaceChildren(...waiting.map((p) => this.#face(p, "wings-person", false)));
@@ -251,10 +255,10 @@ export class Wings {
 
   /* ---------------------------------------------------------------- where */
 
-  /** Stand the tray under whichever of the GM's strips are showing, in the middle of the part of the window that is free. */
+  /** Stand the tray under whichever of the GM's strips are showing, in the middle of the part of the window that is free. A tray in the wing rail's panel stays where the panel puts it. */
   place() {
     const root = this.host.root;
-    if (!root || !this.tray) return;
+    if (!root || !this.tray || this.mount) return;
     const r = root.getBoundingClientRect();
     const bottoms = [];
     for (const el of root.querySelectorAll(".stagecraft-bar, .stagecraft-gm-toggle")) {
@@ -527,4 +531,10 @@ export class Wings {
     const box = this.tray?.querySelector(".wings-found");
     if (box) { this.#hideFound(box); box.replaceChildren(); }
   }
+
+  /**
+   * The rail's Cast panel was put away (rail.mjs): what was typed in the finder, and the list of what it found (open in the
+   * browser's top layer), go with it, so the panel opens clean next time. Escape puts the whole panel away at once.
+   */
+  clearFind() { this.#clearFind(); }
 }

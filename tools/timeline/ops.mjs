@@ -11,6 +11,7 @@
 //   { op: "note",   id, text }                   a note for Claude
 //   { op: "mergeok", id, merge }                 a merge of Claude's looks right to her (the merged item's id, "D081#M3")
 //   { op: "unmerge", id, merge }                 put a merge's originals back, exactly as they were
+//   { op: "core", id: "core", before, value }    the whole of the Core (canon/core.md, D116) as she edited it
 //
 // Each operation is checked against what its file holds now, the rule of core/scene-edits.mjs#mergeRecord: merged,
 // already (the file already says it), clash (it changed since she looked) or refused. A save is all or nothing: one
@@ -28,9 +29,11 @@ import { mergesOf } from "../story/merges.mjs";
 import { unmergeFiles, markUndone } from "../story/merge.mjs";
 import { SAVES_LOG, readSaves } from "../story/timeline-state.mjs";
 import { writeFileAtomic, acquireLock } from "../scene-edits/store.mjs";
+import { CORE_FILE, coreDiff, stampCore } from "../story/core.mjs";
 
 export { readSaves };
-export const OPS = Object.freeze(["field", "text", "ink", "pencil", "reopen", "cut", "park", "note", "mergeok", "unmerge"]);
+export const OPS = Object.freeze(["field", "text", "ink", "pencil", "reopen", "cut", "park", "note", "mergeok", "unmerge", "core"]);
+const MAX_CORE = 60000;
 // Provenance and status have their own ways in: status and by through ink, pencil and cut; source and from never.
 const NOT_FIELDS = new Set(["status", "by", "source", "from"]);
 const MAX_OPS = 200;
@@ -93,6 +96,22 @@ function run(root, model, items, ops, decision, date) {
       files.set(recordRel, markUndone(text(recordRel), m, date));
       edits.push({ op: "unmerge", id: op.id, merge: m.ref });
       return say("merged", { restored: m.absorbed });
+    }
+
+    // The Core is one document, saved whole; her day record quotes the lines she added and took out (D116).
+    if (op.op === "core") {
+      if (op.id !== "core") return say("refused", { message: "the Core's id is core" });
+      const lfText = (v) => String(v ?? "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+      let cur;
+      try { cur = lfText(text(CORE_FILE)); } catch { return say("refused", { message: "there is no Core yet" }); }
+      const want = lfText(op.value);
+      if (!want) return say("refused", { message: "the Core needs its words" });
+      if (want.length > MAX_CORE) return say("refused", { message: `the Core is meant to be short: at most ${MAX_CORE} characters` });
+      if (cur === want) return say("already");
+      if (cur !== lfText(op.before)) return say("clash", { current: cur });
+      files.set(CORE_FILE, `${want}\n`);
+      for (const d of coreDiff(cur, want)) edits.push({ op: "core", id: "core", before: d.before, value: d.value });
+      return say("merged");
     }
 
     const hit = items.get(op.id);
@@ -264,6 +283,8 @@ export function applyOps(root, ops, { now = new Date() } = {}) {
       restore();
       return { ok: false, results: live.results, error: `nothing was saved: ${e.message}` };
     }
+    // Her lines in the Core glow as hers: stamped now, by her.
+    if (ops.some((o) => o?.op === "core")) { const st = stampCore(root, { by: "ingram", now }); if (st.stamped || st.dropped) originals.set("canon/core-ages.json", null); }
     const files = [...originals.keys()];
     logSave(root, { at: now.toISOString(), record: claim.id, files, rebuilt });
     return { ok: true, record: claim.id, results: live.results, files, rebuilt };

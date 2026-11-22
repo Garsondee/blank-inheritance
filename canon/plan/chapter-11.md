@@ -6,8 +6,8 @@ The party brings together everyone who was right and never believed, hears what 
 ## Beats
 
 ### beat--the-sceptics-dinner
-The sceptics. People who saw something and were never believed come forward in the lens panic, or turn up in Rand's archive: Doctor Rika, with thirty-eight years of notes, and others. The party brings them to one table for dinner, the first room in the campaign where everyone was right.
-status: sketch · by: claude · source: D071 · from: cb:ch11.table.0 · kind: event · pace: down · threads: manako-and-cicada
+The sceptics. People who saw something and were never believed come forward in the lens panic, or turn up in Rand's archive: Doctor Rika, with thirty-nine years of notes, and others. The party brings them to one table for dinner, the first room in the campaign where everyone was right.
+status: sketch · by: claude · source: D071, D106 · from: cb:ch11.table.0 · kind: event · pace: down · threads: manako-and-cicada
 
 ### beat--the-soldiers-arrest
 The Soldier arranges his own arrest. In custody he tells them his side of an old day: the Directorate cordon, a dead woman filed as "unidentified", and a thing he was told had been summoned.

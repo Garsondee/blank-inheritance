@@ -401,6 +401,17 @@
         "activeConditions": { "type": "array", "items": { "$ref": "#/$defs/activeCondition" }, "description": "Session state, not a fixed sheet field." }
       }
     },
+    "prototypeToken": {
+      "type": "object",
+      "description": "Optional overrides of the NPC Agent's token policy (module/blank-inheritance/scripts/core/generators/prototype-token.mjs, design/npc-agent.md): a person is linked and neutral (by alliance), a foe unlinked and hostile, a hazard unlinked and hostile with no bars; name and bars show to the GM only. Size is never set here: sf2e sizes a token from the actor's size.",
+      "additionalProperties": false,
+      "properties": {
+        "disposition": { "enum": ["secret", "hostile", "neutral", "friendly"] },
+        "actorLink": { "type": "boolean", "description": "true: every token is this one actor (a named person). false: each token is its own copy (six centipedes, six sets of hit points)." },
+        "displayName": { "enum": ["none", "control", "owner-hover", "hover", "owner", "always"] },
+        "displayBars": { "enum": ["none", "control", "owner-hover", "hover", "owner", "always"] }
+      }
+    },
     "combatStatblock": {
       "type": "object",
       "description": "The full SF2E monster/NPC stat block shape (GM Core creature-building rules), excluding identity fields (id/type/name) so it can be embedded (e.g. npc.schema.json's optional `statblock`) as well as used standalone (creature.schema.json). Distinct from pcStatblock: flat authored AC/skills instead of derived-from-proficiency, no ancestry/background/leveling chargen fields.",
@@ -432,6 +443,7 @@
         "abilities": { "type": "array", "items": { "$ref": "#/$defs/ability" }, "description": "Special/reactive abilities: active, free-action, reaction, constant/automatic, and skill abilities per GM Core's ability-design categories." },
         "activeConditions": { "type": "array", "items": { "$ref": "#/$defs/activeCondition" } },
         "flavorText": { "type": "string", "description": "Read-aloud/GM-facing description." },
+        "alliance": { "enum": ["party", "opposition", null], "description": "sf2e's details.alliance: who this creature fights beside (flanking, auras, the token's disposition when no `token` block says otherwise). null is neutral. Omitted: sf2e's own default. Added 2026-11-22 for the NPC Agent (design/npc-agent.md)." },
         "profileRef": {
           "type": ["string", "null"],
           "description": "Design doc §50 (Archetype Ladder Stage E) — OPTIONAL, battle-simulator-tooling-only. Unlike every other *Ref field in this schema, this does NOT point at another /data JSON file: it's the id of a real, already-tested AI profile object defined in tools/battle-simulator/personnel-engine/ai-profiles.mjs (BASELINE_V1, NO_MANEUVERS_V1) or archetypes.mjs (aggressive-v1/cautious-v1/flanker-v1/brawler-v1/mindless-v1/zealot-v1 — ALL_PROFILES is the live, authoritative registry; check there for the current real list, since new archetypes are expected to be added over time and this description will not be kept in lockstep). Deliberately NOT an enum: the profile's own real numbers (weights, competence, templates...) belong in exactly one place — the JS module that's already built, tested, and battle-verified — duplicating them into campaign JSON here would just be a second copy that could silently drift from the real one, the same 'frozen in name only' risk ai-profiles.mjs's own header already warns about for a DIFFERENT reason. Purely descriptive metadata for a human (or a future encounter-validation tool) to know 'when this creature needs to fight in the simulator, play it like THIS' — never read by the Foundry sync pipeline, which has no concept of AI weights at all."

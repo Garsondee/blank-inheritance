@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "travel-edits.schema.json",
+  "title": "Travel edits",
+  "description": "Authored changes to the generated road and rail network (travel-graph.json), applied on load by every reader through module core/travel-edits.mjs#applyGraphEdits (design/atlas.md section 7). The graph is generated and never hand-edited; this file is where the painting and the export are reconciled, one edit at a time, each with its reason. Written by the Atlas (tools/atlas, `npm run atlas -- road`), and by hand if need be.",
+  "type": "object",
+  "required": ["$schema", "kind", "version", "cuts", "joins"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "travel-edits" },
+    "version": { "const": 1 },
+    "note": { "type": "string" },
+    "cuts": {
+      "type": "array",
+      "description": "Stretches of ways taken out of the network.",
+      "items": {
+        "type": "object",
+        "required": ["id", "way", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "way": { "type": "string", "description": "The way id in travel-graph.json." },
+          "between": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2, "description": "Two node ids of the way: every edge between them is removed and the way splits in two. Omit with `all`." },
+          "all": { "type": "boolean", "description": "Remove the whole way." },
+          "reason": { "enum": ["sea", "not-painted", "closed", "other"], "description": "sea: the painting shows open water under it. not-painted: the painting has no road there. closed: the story closes it." },
+          "metres": { "type": "number", "description": "How long the cut stretch is, for the record." },
+          "seaMetres": { "type": "number", "description": "For a sea cut: how much of it the audit measured over painted open sea." },
+          "at": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "A point on the cut stretch (map px), so it can be found on the map." },
+          "note": { "type": "string" },
+          "by": { "type": "string" },
+          "date": { "type": "string" }
+        }
+      }
+    },
+    "joins": {
+      "type": "array",
+      "description": "Ways added to the network: a road painted by hand that no export has.",
+      "items": {
+        "type": "object",
+        "required": ["id", "points", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "class": { "type": "string", "description": "An OSM highway or railway class (footway when omitted)." },
+          "rail": { "type": "boolean" },
+          "points": { "type": "array", "minItems": 2, "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "description": "Map px; an end within 12 px of a graph node joins that node." },
+          "reason": { "enum": ["painted", "story", "other"] },
+          "note": { "type": "string" },
+          "by": { "type": "string" },
+          "date": { "type": "string" }
+        }
+      }
+    }
+  }
+}

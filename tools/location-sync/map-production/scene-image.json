@@ -1,0 +1,12 @@
+{
+  "note": "What module/blank-inheritance/assets/scenes/campaign-map.webp was made from (make_scene_image.py). Never hand-edited.",
+  "sources": {
+    "nw": "467c48dace5e2c620b9e201989bb6144de077459cdc07b4c28d85235fb9f7775",
+    "ne": "5d93fb4d2b737e71d28714d5b23fb2389197a88d2f634b7703317f295deb54f9",
+    "sw": "af5fcbc39cb5d13995065ca9072aac2090d8b0b22676a52a87fa4d6abc8bf72d",
+    "se": "49dbdc7eb01b2b89fb90ae32f9feabf71fe2cd0b8fa7a43d27ac971d8d8a4f2c"
+  },
+  "size": 6200,
+  "quality": 85,
+  "sha256": "bbd39f0b05dbf86aaa4efc6fab26207c8a64dff21283998123fb3003f70b308a"
+}

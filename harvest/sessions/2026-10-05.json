@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-05",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "at": "2026-10-05T00:28:57.582Z",
+      "tag": null,
+      "text": "The table learned that Doctor Mordant is Head of medical, doing the morning's screening himself..",
+      "context": {
+        "scene": "02. Intake Medicals",
+        "mode": null,
+        "subject": "name:shucks-mordant",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-05T00:42:22.258Z",
+      "tag": null,
+      "text": "Shucks glimpsed in the queue",
+      "context": {
+        "scene": "02. Intake Medicals",
+        "mode": null,
+        "subject": "intro::trigger::shucks-glimpsed",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-05T07:47:20.528Z",
+      "tag": null,
+      "text": "Shucks glimpsed in the queue",
+      "context": {
+        "scene": "02. Intake Medicals",
+        "mode": null,
+        "subject": "intro::trigger::shucks-glimpsed",
+        "author": "Gamemaster"
+      }
+    }
+  ]
+}

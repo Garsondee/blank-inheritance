@@ -18,7 +18,7 @@ const design = path.join(root, "design");
 const hub = path.join(design, "stagecraft");
 const read = (name) => readFileSync(path.join(hub, name), "utf8");
 
-const SYSTEM = ["README.md", "ledger.md", "stage.md", "diorama.md", "renderer.md", "feel.md", "chalk.md", "draft.md", "module.md", "scene-standard.md", "situation-scenes.md"];
+const SYSTEM = ["README.md", "ledger.md", "stage.md", "diorama.md", "renderer.md", "feel.md", "chalk.md", "dice.md", "draft.md", "module.md", "scene-standard.md", "situation-scenes.md"];
 const TEXTS = Object.fromEntries(SYSTEM.map((n) => [n, read(n)]));
 const headings = (text) => new Set([...text.matchAll(/^#{2,3} (\d+(?:\.\d+)?)[. ]/gm)].map((m) => m[1]));
 const HEADS = Object.fromEntries(SYSTEM.map((n) => [n, headings(TEXTS[n])]));

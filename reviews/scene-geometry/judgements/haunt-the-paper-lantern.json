@@ -1,0 +1,16 @@
+{
+ "stage": "haunt-the-paper-lantern",
+ "by": "claude",
+ "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "Horizon 0.69 and lens 1.17 kept from the machine. Two sets of lines (the counter's and the front benches' edges) meet far off either side at 0.67 and 0.70, a faint two-point view; the counter's top is seen only as a thin strip at 0.72, so the eye is just above it. The hand rig's 0.56 would put the eye at the shelves. The measured lens (1.17) agrees with the hand's 1.1 within 6%."},
+  {"what": "floor", "replace": [[[0.43, 1.0], [0.43, 0.905], [0.48, 0.888], [0.70, 0.882], [0.78, 0.862], [0.92, 0.862], [0.92, 0.9], [0.905, 0.915], [0.905, 1.0]]], "reason": "The machine took the counter's dark front and the doorway's wall for floor, both the floor's colour. Redrawn by eye: the boards in front of the stools from 0.88, the lit strip in the doorway on the right from 0.86; the benches bottom left and the crate bottom right are not floor."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "The doorway wall and its curtain on the right, behind the floor; nothing a card stands in front of or behind."},
+  {"what": "shape", "id": "S2", "action": "reject", "reason": "The top of the left-hand table only; replaced by the table and the benches as whole boxes below."},
+  {"what": "shape", "action": "add", "name": "counter", "box": {"x": [0.245, 0.70], "top": 0.725, "base": 0.885, "depth": 300}, "reason": "The bar counter, the room's main shape: a card at the bar stands in front of it, one serving stands behind it. The hand occluder covers the same span (0.235 to 0.728); its foot is set lower here (0.885 against the hand's 0.86), where the stools' feet show it meets the floor."},
+  {"what": "shape", "action": "add", "name": "left table", "box": {"x": [0.0, 0.39], "top": 0.765, "base": 0.87, "depth": 320}, "reason": "The long table front left, cut by the frame: no hand occluder has it, so today a card walks over it."},
+  {"what": "shape", "action": "add", "name": "front benches", "box": {"x": [0.0, 0.43], "top": 0.84, "base": 0.995, "depth": 200}, "reason": "The cushioned benches nearest the viewer, cut by the frame; a card behind them should lose its feet."},
+  {"what": "shape", "action": "add", "name": "crate", "box": {"x": [0.905, 1.0], "top": 0.9, "base": 0.998, "depth": 160}, "reason": "A crate in the bottom right corner, cut by the frame."},
+  {"what": "note", "reason": "Lamps: all twelve candidates are real lights (five match the hand lights; the rest are smaller lanterns and a pendant lamp). None corrected. For soft light only the two strongest should cast shadows; the rest can light the cards without shadows."}
+ ]
+}

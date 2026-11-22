@@ -8,10 +8,13 @@
  * (rigspace.mjs `REF`) that sits at the middle of the window. It belongs to one screen: it is never sent and never saved
  * in the scene. `viewOf` turns it into the `view` both backends draw through (the shape of rigspace.mjs `viewFor`).
  *
- * The home look is where a screen starts and where it goes back to. With nothing over the window it covers it, as the
- * stage always has (`viewFor`). With margins (what the host's own interface covers along each edge, in window pixels)
- * the whole width of the page is fitted into the band that is left and centred there: nothing of the stage is lost
- * behind the interface, at the price of a little floor or sky above and below.
+ * The home look is where a screen starts and where it goes back to: the WHOLE page, fitted inside what the interface leaves
+ * of the window (`margins`: what it covers along each edge, in window pixels) with a little breathing room round it, and
+ * centred there. Ingram, 2026-11-21: "if I pull the Scene Runner from one side and the Foundry UI from the other side in
+ * the camera needs to automatically frame itself to show as much of the scene as possible with a margin around the edge
+ * to give a little breathing room. If things are covered by the UI they become harder to use." Until then home covered a
+ * bare window (cropping the page's top and bottom), and with margins fitted only the page's width into the band, so its
+ * top and bottom still ran under whatever stood along those edges.
  */
 
 import { REF } from "./rigspace.mjs";
@@ -34,17 +37,42 @@ export function cleanMargins(m, vw, vh) {
   return { left, right, top, bottom };
 }
 
+/** The breathing room left round the stage at home: a share of what is left, never less than `least` nor more than `most` pixels. */
+export const BREATHE = Object.freeze({ share: 0.025, least: 14, most: 36 });
+
+/** The gap left round the stage at home in a band `bw` x `bh` (window pixels). */
+export const breathingRoom = (bw, bh) => clamp(Math.min(bw, bh) * BREATHE.share, BREATHE.least, BREATHE.most);
+
 /** The look a screen starts at and goes home to, for a window `vw` x `vh` with `margins` covered. */
 export function homeLook(vw, vh, margins = null, ref = REF) {
   const m = cleanMargins(margins, vw, vh);
   const bw = vw - m.left - m.right;
   const bh = vh - m.top - m.bottom;
-  const covered = m.left + m.right + m.top + m.bottom > 0;
-  const s = covered ? bw / ref.W : Math.max(vw / ref.W, vh / ref.H);
+  const gap = breathingRoom(bw, bh);
+  const s = Math.max(1e-3, Math.min((bw - 2 * gap) / ref.W, (bh - 2 * gap) / ref.H));
   // the page's middle goes to the band's middle; the look names the page point at the window's middle
   const bx = m.left + bw / 2;
   const by = m.top + bh / 2;
   return { s, cx: ref.W / 2 + (vw / 2 - bx) / s, cy: ref.H / 2 + (vh / 2 - by) / s };
+}
+
+/**
+ * Where the page lands in the window through a view (`viewOf`), in window pixels. The stage is drawn inside it and nothing
+ * outside it: the margin round the stage stays black, so the scene's own edges show and nothing of it runs on under the
+ * interface (Ingram, 2026-11-21: "show as much of the scene as possible with a margin around the edge to give a little
+ * breathing room"). Zoomed in past the window, the frame is past the window too, and the stage is drawn to every edge.
+ */
+export function pageFrame(view, ref = REF) {
+  return { left: (0 - view.ox) * view.s, top: (0 - view.oy) * view.s, right: (ref.W - view.ox) * view.s, bottom: (ref.H - view.oy) * view.s };
+}
+
+/** How far the frame's edge fades to black, in window pixels: soft enough not to look cut out with scissors. */
+export const FRAME_FEATHER = 6;
+
+/** Do two sets of margins differ by more than `px` along any edge (a drawer dragged, a sidebar folded)? */
+export function marginsMoved(a, b, px = 6) {
+  if (!a || !b) return a !== b;
+  return ["left", "right", "top", "bottom"].some((k) => Math.abs((a[k] ?? 0) - (b[k] ?? 0)) > px);
 }
 
 /** The view a backend draws through: `s`, the page point at the top left (`ox`, `oy`) and how much of the page shows. */

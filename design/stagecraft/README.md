@@ -28,6 +28,12 @@ strokes seen live on every screen, and Ctrl+Z for everyone.
 state, crossfaded over the shared clock; eleven built-ins, five effects, a lamp key on the stage and a type-to-
 summon panel to play or record one. The full fader programmer, a Blind preview and a cue list are named, on
 purpose, as not yet built.
+**Her look on the live server, 2026-11-21** (`module.md` §43, ledger group AA): the drag in a low painting mended, the GM's controls moved into the adventure's GM Book (a Stage key there opens them; `api.controls`), grain that boils, and each screen's view fitting the whole stage inside what the interface leaves, black round it.
+
+**The wing rail and a first pass over speed and shadows, 2026-11-21** (`module.md` §41, ledger group X; the rail itself moved into the Book in §43): the GM's
+controls moved off the top of the stage into a stack of six keys beside the GM's left drawer, each opening one panel;
+nothing smaller than 14 px; soft, faint shadows; smoother when cards are thrown about. Her perspective-first plan for
+light and shadow has a proposal of its own, not built: [scene-geometry.md](scene-geometry.md).
 **An end goal, recorded and not built:** [the Draft](draft.md), cards the GM draws in action scenes for the players to pick.
 The decisions that are Ingram's are collected in [§ Calls waiting](#calls-waiting-for-ingram).
 
@@ -43,6 +49,8 @@ The decisions that are Ingram's are collected in [§ Calls waiting](#calls-waiti
 | **[feel.md](feel.md)** | **What must never be lost.** The stick, the furious wiggle and the bang, as measurable requirements | 2026-10-01 |
 | **[chalk.md](chalk.md)** | **The box of chalk.** Players paint graffiti on the scene with a kit of tools; off in serious scenes, a GM override, and it persists between sessions | 2026-10-01, painted 2026-10-03 |
 | **[lighting.md](lighting.md)** | **The lighting desk.** A named, storable look played as a crossfade; a lamp key and a type-to-summon panel; eleven built-in looks, five effects | 2026-10-24 |
+| **[scene-geometry.md](scene-geometry.md)** | **Perspective first, then surfaces, shapes and soft light (a proposal).** A separate program reads each painting's lines, floor and lights, Claude judges it, Ingram approves it, and the stage reads one small file per painting | 2026-11-21 |
+| **[dice.md](dice.md)** | **Dice (a design, not built).** Foundry's own rolls thrown onto the stage: into a zone, off the cards, to rest on the floor, then up and turned to show the number; the same throw on every screen, secret rolls kept secret | 2026-11-21 |
 | **[draft.md](draft.md)** | **The Draft, an end goal (recorded only).** A row of draft cards for the GM in action scenes: draw a series, the players pick a face-down one, the group takes the result | 2026-10-01 |
 | **[module.md](module.md)** | **How it becomes a module of its own.** The boundary with the adventure, the layout, the interface, skins, packaging, and (§17) what is built | 2026-10-01 |
 | [`module/stagecraft/`](../../module/stagecraft/README.md) | **The module itself**, with its own tests, build and API contract (`API.md`) | 2026-10-01 |

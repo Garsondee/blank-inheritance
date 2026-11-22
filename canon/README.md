@@ -1,5 +1,7 @@
 # canon
 
+**The Core (`canon/core.md`, D116) comes first:** Ingram's short, sacred document of the story's critical decisions and how the plot is handled. Read it whole before any plot decision; where any file here disagrees with it, the Core wins and the file is fixed. She edits it on the Timeline's Core tab, where recent changes glow (`canon/core-ages.json`, kept by `tools/story/core.mjs`).
+
 The campaign's story, in one place. Everything the adventure holds about its world, its past and its plans is written
 here once; the Casebook, the timeline, Foundry's lore and Claude's context are all made from it. The designs are
 `design/story-data-refactor.md` (D047) and `design/plot-timeline.md` (D070).
@@ -39,6 +41,13 @@ brainstorming, lore discussions").
    back. (`story check`)
 7. **Brainstorms and discussions end filed.** A brainstorm ends with its ideas in `ideas/`, each with a state, and one
    line saying where everything went. A lore discussion ends with its decision record. (`/lore`)
+8. **Everything has its names, and every use of a name is a link** (D098). A world file's head says what the story calls the
+   thing (`names:`); a name belongs to one thing; any words that use it (a fact, a thread, a Book page, her rants) are linked to
+   it, and `story research` follows the links. A place a scene, a Book page or the siting file sets somewhere is a place in canon
+   (`world/<location id>.md`, `kind: place`). (`story check`; design/linked-story.md)
+9. **Nothing outside canon talks about the story unjudged** (D098). Every file elsewhere that names six or more of the story's
+   people, places, groups or things is in `loose.json` with what it is (craft, tooling, history, generated, runtime) or, if it holds story
+   still to move, with a card. A new one fails until someone says. (`test/story/sweep.test.mjs`)
 
 ## Ink and pencil
 
@@ -64,6 +73,13 @@ brainstorming, lore discussions").
 
 ## What lives here
 
+- **A person's rating and file (D101, design/linked-story.md).** A person's world file may carry `importance: N` (1 to 10) in its head, Ingram's rating of how much the plot turns on them; it tells Claude how hard to check, how far to defer to her and how tightly to guard their secrets (`story research` and `story context` print it first). Its `## File` section has a `### Public` side (what the table can always find, guess or see) and a `### Private` side (what they should have a very hard time uncovering), each row citing the facts that say it; a Public row may stand only on facts the world already knows or a scene tells. Never state a rating she has not given.
+- **The web (D098, design/linked-story.md).** Every world file's head carries `names:` (what the story calls the thing, besides its
+  title); a fact may carry `about:` (the entities it is about when its words do not name them). Names link words to things everywhere
+  canon and the GM Book are read: `story context`, `story research`, `story ripple`, the Timeline's Web, Episodes and Together views, and
+  the Foundry Codex. A place the story uses is a `kind: place` world file with the same id as its `data/locations` file (D099 brought the
+  twenty that had none, with the location files' lore as pencil); the NPC files' secrets and the GM Book cast's `knows:` lines came in
+  the same way. `loose.json` is the ledger of every file outside canon that talks about the story.
 - `decisions/`: one file per decision. D001 to D046 were split word for word from the old LEDGER on 2026-09-27, which
   is now frozen. New decisions start at D047 and have Ingram's words under `## Ingram` (quoted, verbatim), what they
   settle, and a `## Changes` list (below).
@@ -102,10 +118,19 @@ brainstorming, lore discussions").
   `data/campaign/open-decisions.json` (every open fact, for the Approvals Desk's count of what is still Ingram's: she
   answers them on the timeline's Decisions view, and the old `open-questions.json` keeps only design and mechanics
   questions, the story ones closed there with a pointer to the fact they became; D079) and
+  `data/campaign/codex.json` (the Codex's entries: every person, place, group, thing, thread and question with what is settled, what
+  is hers to decide, who it is linked to and where the GM Book stands on it; the Foundry module writes it as a GM-only journal; pencil
+  is counted, never shown) and
   `data/campaign/actor-notes.json` (what each NPC's Actor sheet says: the person's settled facts, told or held back, their
   open decisions flagged and a count of pencil never written out; an NPC file's `canon` field says which entity, or which
   person inside a group entity, is theirs; the NPC files carry no story prose since D080, and their old `description`s
   are in `quarantine/data/npc-descriptions.json`).
+- **Generated copies of what canon says, inside files the module still reads** (`story build` writes them, `story check` fails if one is
+  behind; `tools/story/copies.mjs`, bi-3cp): the `text` of an NPC file's `socialProfile` secret that a canon fact carries a
+  `from: npc:<npc>.<fact>` key for, and a Book cast line (`knows:` or `next:` in `canon/book/cast.md`) that a fact carries
+  `from: cast:<person>.<field>` for. Change the fact on the timeline; the copy follows at the next build, with the framing the import
+  gave the fact ("About X: ", "What X knows that the table does not: ") taken off, so nothing is lost. A fact joined by a merge, or
+  naming more than one copy, is left alone; an NPC file's reveal triggers are play mechanics and stay in the NPC file.
 - `scenes/<id>.reread.md`: the record of each scene's re-read: every question, the answer, and what changed.
 - `reread.md`: the questions every scene is re-read against. It grows whenever Ingram's reading finds something it
   should have caught.
@@ -295,6 +320,10 @@ node tools/story/story.mjs time              "yesterday", "this morning" etc. pe
 node tools/story/story.mjs digest <scene>    what a scene tells the table and relies on, with its hash
 node tools/story/story.mjs context <id>      everything canon holds about one thing: ink, open, pencil, her words,
                                              where it's used, what the table knows, what must never be said
+node tools/story/story.mjs research <id> [<id> ...]  one brief for a change: the things, what they link to, her words, what is sealed, what to read next
+node tools/story/story.mjs ripple <id>       everything that leans on a thing, written down and read from words, and the sealed pages a change reopens
+node tools/story/story.mjs names [suggest <id> | set <id> "A, B, -C" | seed]   what each thing is called
+node tools/story/story.mjs sweep [--new]     the files outside canon that talk about the story, and what each is (loose.json)
 node tools/story/story.mjs brief <chapter|scene>   what to tell, plant and hold back there, and what's still open
 node tools/story/story.mjs when              the whole timeline as text, era by era
 node tools/story/story.mjs health            what needs attention before the table reaches it

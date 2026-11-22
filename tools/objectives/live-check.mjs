@@ -1,4 +1,8 @@
 /**
+ * STALE SINCE 2026-11-21: the floating tracker this drives (#bi-objectives) was retired when the objectives moved onto the
+ * deck's left shoulder (design/objectives.md §3). Its tracker steps wait for a rewrite (bd card under bi-yeu: "Objectives
+ * live check: rewrite its tracker steps"); until then it fails at the first of them.
+ *
  * Objectives, checked live in the local Foundry (design/objectives.md, D057), with a GM and a real player in two
  * browsers and real pointer and key events: never by calling a window's handlers.
  *

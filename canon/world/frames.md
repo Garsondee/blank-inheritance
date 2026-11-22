@@ -1,5 +1,6 @@
 # Frames
 kind: thing
+names: frames, Frame
 
 ## frames.what-a-frame-is
 A Frame is a mech: a walking machine with a pilot inside it.
@@ -33,15 +34,27 @@ status: decided · source: D032 · known: few · told: later
 There is a second kind of Frame, Anabala's, built from actual mitflit technology.
 status: decided · source: D032 · known: few · told: later
 
+## frames.simple-to-pick-up
+The vehicles and Frames offered to the players have abilities that are understandable and not overly complex. Players pick them up quickly, though their first fight still brings confusion and suboptimal plays.
+status: decided · source: D088 · known: some · told: in:episode-c1e2--familiarisation
+
+## frames.first-fight-on-the-city-map
+The first Frame-scale fight, Episode Two's First Contact, is an SF2E combat on the city map. The other scenes around it are theatre of the mind.
+status: decided · source: D091 · known: nobody · told: later
+
+## frames.the-tarp
+Through a gap in Hangar Four's shutter, a tarp covers something the size of a Frame.
+status: provisional · source: episode-c1e2--familiarisation · known: some · told: in:episode-c1e2--familiarisation
+
 ## Pencil
 
 ## frames.gen-1-diggers
 Gen 1 Frames are Golarion-made clankers, many of them converted diggers: hard to work, and anyone trained can drive one.
-status: sketch · by: claude · source: D071, D032 · from: cb:words.15, cb:truth.8 · known: everyone · told: later
+status: cut · source: D071, D032, D116 · from: cb:words.15, cb:truth.8 · known: everyone · told: later · retire: Gen 1 Frames are Golarion-made clankers, many of them converted diggers: hard to work, and anyone trained can drive one.
 
 ## frames.gen-2-living
 Gen 2 Frames are Anabala's: living flesh melded with the generation ship's technology.
-status: sketch · by: claude · source: D071, D032, D034 · from: cb:words.16, cb:truth.8 · known: nobody · told: in:chapter-04
+status: cut · source: D071, D032, D034, D116 · from: cb:words.16, cb:truth.8 · known: nobody · told: in:chapter-04 · retire: Gen 2 Frames are Anabala's: living flesh melded with the generation ship's technology.
 
 ## frames.gen-2-inside
 Inside a Gen 2 it feels like being inside a giant body, and the seat reshapes itself to the pilot's true form, which is uncomfortable for anyone in disguise. Whether and when to show the others that true form is each player's choice.
@@ -49,23 +62,23 @@ status: sketch · by: claude · source: D071, D005, D033 · from: cb:words.16, c
 
 ## frames.prototype-under-the-tarp
 A Gen 2 prototype sits under a tarp in Hangar Four, glimpsed through the shutter in Episode Two's Familiarisation.
-status: sketch · by: claude · source: D071, D044 · from: cb:ch01.find.9, cb:ch04.gm.3, cb:plants.2 · known: few · told: in:episode-c1e2--familiarisation
+status: sketch · by: claude · source: D071, D044 · from: cb:ch01.find.9, cb:ch04.gm.3, cb:plants.2 · known: few · told: in:episode-c4e1--the-tarp
 
 ## frames.frame-sickness
-Frame Sickness: a pilot's first fight in each Gen 2 is under slowed 1 for the whole fight. Only Anabala and the senior staff know it exists until Gen 2 is offered.
-status: sketch · by: claude · source: D071, D023 · from: cb:words.18, cb:ch05.table.0 · known: few · told: in:chapter-04
+Only Anabala and the senior staff know Frame Sickness exists until Gen 2 is offered.
+status: sketch · by: claude · source: D071, D023, D116 · from: cb:words.18, cb:ch05.table.0 · known: few · told: in:chapter-04
 
 ## frames.catalogue
 The catalogue the party picks its machines from is visibly built for construction work, not war: converted diggers, a crane rig, decommissioned army trucks, one inexplicable sports car and a helicopter. Every pilot may take a Frame and may take a vehicle; the two do different jobs and neither is the better choice.
 status: sketch · by: claude · source: D077, D023 · from: ep:episode-c1e2-scheduled-exercise · known: some · told: later
 
 ## frames.repair-crews
-Each pilot has their own repair crew chief, met for the first time at Familiarisation. The crews are always working round the clock, so a baseline of repair happens whatever the pilot does; a pilot who works alongside the crew gets more, and one who treats them well, going out drinking with them, may get an unasked-for night shift.
-status: sketch · by: claude · source: D077 · from: oq:repair-crew-relationship, node:repair-crew-relationship, ep:episode-c1e2-scheduled-exercise · known: some · told: later
+Each of the six pilots has the head of their own repair crew, first met at Familiarisation: six lesser people who may grow into bigger roles later. The crews maintain the pilot's vehicle alongside the Frame, competing for the same technician-day allocation, and answer to Hulda Brack. They work round the clock, so a baseline of repair happens whatever the pilot does; a pilot who works alongside them gets more, and one who treats them well, going out drinking with them, may get an unasked-for night shift. Their names and personalities are open.
+status: sketch · by: claude · source: D077, D116 · from: oq:repair-crew-relationship, node:repair-crew-relationship, ep:episode-c1e2-scheduled-exercise · known: some · told: later
 
 ## frames.gen-1-clank-grace
 The party's idea of what a Frame is comes from Gen 1: clanky, horrible-to-drive machines where you can see the pilot working, every movement a correction of the one before. That baseline is what lets a first sight of a Gen 2's grace land; soften the clank and the contrast is lost.
-status: sketch · by: claude · source: D077, D032 · from: node:arc-gen1-baseline-inverted-by-gen2 · known: some · told: later
+status: cut · source: D077, D032, D116 · from: node:arc-gen1-baseline-inverted-by-gen2 · known: some · told: later · retire: The party's idea of what a Frame is comes from Gen 1: clanky, horrible-to-drive machines where you can see the pilot working, every movement a correction of the one before.
 
 ## frames.gen-2-name
 What people call the second-generation Frames is not decided: a name that works as Directorate paperwork and as something a pilot would say out loud. "Gen 2" and "second-generation" are working labels.
@@ -81,7 +94,7 @@ status: sketch · by: ingram · source: D074, D021 · from: d-gen2:2-where-the-r
 
 ## frames.first-gen-1
 The first Gen 1 Frames were built about a hundred and fifty years ago, after the Directorate came to Kurose.
-status: sketch · by: claude · source: D074 · from: d-gen2:2-where-the-real-distinction-comes-from-rewritten-2026-09-24-ledger-31-then-32 · known: some · told: later · when: about 150 years ago
+status: cut · source: D074, D108, D116 · from: d-gen2:2-where-the-real-distinction-comes-from-rewritten-2026-09-24-ledger-31-then-32 · known: some · told: later · when: 4771 AR · retire: The first Gen 1 Frames were built about a hundred and fifty years ago, after the Directorate came to Kurose.
 
 ## frames.status-ladder
 Frame service has a status ladder of its own. The base's combat-Frame corps is the prestige track; utility duty (construction, disaster response, heavy lifting) is where candidates not yet thought skilled enough for harder work are sent. It is the same undervaluing the party meets on foot in Episode One, in a machine.
@@ -132,12 +145,12 @@ Gen 2 is a real choice, not an upgrade. A heavily upgraded Gen 1 can be better i
 status: sketch · by: ingram · source: D074, D021 · from: d-gen2:1-summary, d-gen2:7-what-this-changes-concretely · known: nobody · told: in:chapter-04
 
 ## frames.look-of-gen-1
-Gen 1 Frames look like an army of the 1950s got hold of something and did its level best. Riveted plate and boiler technology; catwalks and ladders, because human crews have to get up there; a radar dish, because they saw a sensory organ they could not comprehend and rendered it as the only remote-sensing device they knew how to build; roundels and a flag on a pole, because these are state assets and procurement insisted. The original they copied can look like anything: blue, organic, wrong, nothing like its children.
-status: sketch · by: claude · source: D078, D032 · from: v4:gen-1-golarion-machines · known: some · told: later
+Gen 1 Frames look like an army of the 1950s got hold of something and did its level best: riveted plate and boiler technology; catwalks and ladders, because human crews have to climb them; a radar dish, because the builders saw a sensory organ they could not comprehend and rendered it as the only remote-sensing device they knew how to build; roundels and a flag on a pole, because these are state assets and procurement insisted.
+status: sketch · by: claude · source: D078, D032, D116 · from: v4:gen-1-golarion-machines · known: some · told: later
 
 ## frames.mitflit-fits-the-seat
 A mitflit in a Gen 2 seat is not overriding anything: they are simply sitting in a seat built for them. That is how the city learns it may not need the children at all, and it will not concede for one second that what they gave was ever worth anything.
-status: sketch · by: claude · source: D078 · from: v4:when-a-mitflit-takes-the-seat · known: nobody · told: later
+status: cut · source: D078, D116 · from: v4:when-a-mitflit-takes-the-seat · known: nobody · told: later · retire: A mitflit in a Gen 2 seat is not overriding anything: they are simply sitting in a seat built for them.
 
 ## frames.gen-2-when
 When the first Gen 2 was built is not dated. "Decades ago", used for the flashback of Anabala deciding what the Directorate will be told about the core, is Claude's estimate, and nothing fixes it.

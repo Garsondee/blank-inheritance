@@ -17,6 +17,14 @@ export type UiState = {
   scene: string | null
   /** what the opened scene shows */
   view: 'ladder' | 'read' | 'changes'
+  /** the rung of the opened scene she pressed, so the panel is about that one */
+  rung: string | null
+  /** which scenes the matrix shows: all, the ones waiting on her, on Claude, or the broken ones */
+  show: 'all' | 'you' | 'claude' | 'broken'
+  /** the scenes not written yet are listed */
+  unwritten: boolean
+  /** the matrix shows every scene of the group, not the first screenful */
+  allRows: boolean
   /** a note to show under the header after an action */
   notice: string | null
   /** a link to show beside the note, when there is one */

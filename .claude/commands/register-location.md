@@ -42,6 +42,9 @@ first), and retires the old place after proving nothing else names it. Siting a 
 
 ## 4. The rest of the work
 
+- **A place the story sets a scene in is a place in canon** (D099; `story check` refuses it otherwise): `canon/world/<new-id>.md`, `# Name`,
+  `kind: place`, `names:` if a scene calls it something else, and the location's own `lore` as pencil (`status: sketch · by: claude`, `from: loc:<id>.summary`)
+  or as ink when she stated it. Run `node tools/story/import/old-stores.mjs` to see what would come in, `--write` to bring a location's lore in as pencil.
 - A decision she stated (what a place IS) goes in `canon/decisions/` the same turn, her words verbatim (next free `D0nn`).
 - Something stale that named the old state (a plan line, a registry note, a scene-set blurb): fix it. Anything that changed a canon scene needs the
   re-read (`canon/reread.md`, `<scene>.reread.md`) and `node tools/story/story.mjs build`.

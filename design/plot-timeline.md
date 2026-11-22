@@ -256,8 +256,8 @@ wins wherever the two differ.*
   - **Held by:** `test/tier1-timeline-play.test.mjs` (the arrangement, on small cases and on the real plan: every row has a
     Kind, every `After:` resolves, the six Ways In share a column and the Gate follows them, the rests are one pile of twelve,
     every later chapter's beat names its scene), `story check` (a bad `After:`, a cycle, a beat's scene in another chapter),
-    and `test/tier1-timeline-model.test.mjs`. The page was driven in the app's browser pane with real clicks. **Not
-    republished** to the claude.ai copy yet.
+    and `test/tier1-timeline-model.test.mjs`. The page was driven in the app's browser pane with real clicks. The claude.ai copy was republished on 2026-10-31
+    with this view and the Web, Episodes and Together views of the linked story (design/linked-story.md).
 
 **Ingram's answers in planning (2026-10-07):**
 - host: a page on this PC, served from the repo, with a read-only copy on claude.ai;

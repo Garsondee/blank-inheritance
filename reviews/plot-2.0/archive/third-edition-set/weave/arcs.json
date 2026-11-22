@@ -1,0 +1,7857 @@
+{
+ "meta": {
+  "title": "Blank Inheritance · Plot 2.0",
+  "author": "Fable 5.2 (claude-fable-5-2, max effort)",
+  "date": "2026-11-16",
+  "pass": "clean set, 16 November",
+  "status": "A proposal. Nothing in canon was changed.",
+  "how_to_read": "Books hold chapters. A beat sits on one arc at a chapter (ch) and a position inside it (at, 0 to 1). cross lists other arcs the beat touches. kind is intro, deepen, fight, breather, choice (a decision the record remembers), fork (one of the twelve places the story truly divides), flashback or resolve. events says what a recurring person does in that beat: appears, escapes, returns, turns or ends. Resolutions belong to arcs; links say what resolving an arc one way changes in another. Every name the report invented is a working name."
+ },
+ "books": [
+  {
+   "id": "I",
+   "title": "Grunt Work",
+   "chapters": [
+    1,
+    4
+   ],
+   "question": "What is attacking the city?",
+   "answer": "Not the cult. Something gathers its attention at a place before anything forms there.",
+   "party": "Recruits to Duty Section, in converted diggers",
+   "shape": "They are sent. They are noticed. They get there first.",
+   "finishes": [
+    "The official lie",
+    "Section Nine under Vetch",
+    "The Salt Dogs",
+    "Why the intake came early"
+   ],
+   "ends": "Bell Street, on the anniversary; then the Proof, played."
+  },
+  {
+   "id": "II",
+   "title": "The Big Leagues",
+   "chapters": [
+    5,
+    8
+   ],
+   "question": "Who is doing it?",
+   "answer": "Nobody. It follows a call from a ship in the ground.",
+   "party": "Duty Section to Officers, in machines only they can fly",
+   "shape": "New machines, a district that looks up, a charming donor, a workshop to break open.",
+   "finishes": [
+    "The missing mitflits",
+    "Who reads their mail",
+    "The Brass Choir and the Hanko Men",
+    "What becomes of Nozomi"
+   ],
+   "ends": "Down in the dig, with a ship in the rock and the thing coiled round it."
+  },
+  {
+   "id": "III",
+   "title": "The Reel",
+   "chapters": [
+    9,
+    12
+   ],
+   "question": "What is it?",
+   "answer": "A lost ship's eyes without its mind, torn loose at First Impact.",
+   "party": "Officers to Command; only the problem is given",
+   "shape": "The column, the city seeing, the truth from four directions, the accusation, the vault.",
+   "finishes": [
+    "The Fixer",
+    "The column",
+    "Bell Street",
+    "The Soldier",
+    "The Young One",
+    "What it is"
+   ],
+   "ends": "Three crews in a vault where nobody dares strike a blow, and an empty cradle."
+  },
+  {
+   "id": "IV",
+   "title": "The Promise Comes Due",
+   "chapters": [
+    13,
+    15
+   ],
+   "question": "Can it be stopped?",
+   "answer": "Not from here.",
+   "party": "Command to Prodigies, under a clause the players wrote",
+   "shape": "The six command the Directorate and hold the trigger of the Lid.",
+   "finishes": [
+    "Kiri",
+    "Manako",
+    "The old leadership",
+    "The Lid",
+    "Mr. Croglang",
+    "The city's choice"
+   ],
+   "ends": "The rift open over Kurose, and a ship lifting."
+  },
+  {
+   "id": "V",
+   "title": "The Long Way Home",
+   "chapters": [
+    16,
+    20
+   ],
+   "question": "What do we do with it?",
+   "answer": "The players decide.",
+   "party": "A ship and its crew of thousands",
+   "shape": "A navigator they raised, a home that has moved on, a city waiting.",
+   "finishes": [
+    "The mitflits",
+    "The Watcher",
+    "Abraxas",
+    "The founders",
+    "The visitors"
+   ],
+   "ends": "The return, and the asking."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Episodes One and Two",
+   "book": "I"
+  },
+  {
+   "n": 2,
+   "title": "The Fortnight",
+   "book": "I"
+  },
+  {
+   "n": 3,
+   "title": "Retrofit",
+   "book": "I"
+  },
+  {
+   "n": 4,
+   "title": "Irregular",
+   "book": "I"
+  },
+  {
+   "n": 5,
+   "title": "Inside",
+   "book": "II"
+  },
+  {
+   "n": 6,
+   "title": "The Show",
+   "book": "II"
+  },
+  {
+   "n": 7,
+   "title": "The Test Pilot",
+   "book": "II"
+  },
+  {
+   "n": 8,
+   "title": "The Second Excavation",
+   "book": "II"
+  },
+  {
+   "n": 9,
+   "title": "The Column",
+   "book": "III"
+  },
+  {
+   "n": 10,
+   "title": "The City Sees",
+   "book": "III"
+  },
+  {
+   "n": 11,
+   "title": "What It Was For",
+   "book": "III"
+  },
+  {
+   "n": 12,
+   "title": "The Accusation",
+   "book": "III"
+  },
+  {
+   "n": 13,
+   "title": "The Empty Vault",
+   "book": "IV"
+  },
+  {
+   "n": 14,
+   "title": "The Makers",
+   "book": "IV"
+  },
+  {
+   "n": 15,
+   "title": "Second Impact",
+   "book": "IV"
+  },
+  {
+   "n": 16,
+   "title": "Lift",
+   "book": "V"
+  },
+  {
+   "n": 17,
+   "title": "Derelicts",
+   "book": "V"
+  },
+  {
+   "n": 18,
+   "title": "Landfall",
+   "book": "V"
+  },
+  {
+   "n": 19,
+   "title": "The Problem at Home",
+   "book": "V"
+  },
+  {
+   "n": 20,
+   "title": "The Return",
+   "book": "V"
+  }
+ ],
+ "ingredients": [
+  {
+   "name": "The call",
+   "who": "The Directorate, whose dig makes it louder",
+   "why": "To recover alien technology before anyone can misuse it"
+  },
+  {
+   "name": "The listener",
+   "who": "The founders, by an accident they never knew had a second victim",
+   "why": "They closed the rift. As far as they know, that ended it"
+  },
+  {
+   "name": "The fuel",
+   "who": "The founders, who put the second vial beside the foretold place",
+   "why": "Readiness: the Lid is built round it"
+  },
+  {
+   "name": "The food",
+   "who": "Manako and Cicada",
+   "why": "So nobody sees the thing for the first time down a gunsight"
+  },
+  {
+   "name": "The lessons",
+   "who": "The city, the Directorate and the six",
+   "why": "Defence"
+  }
+ ],
+ "loop": [
+  "Cicada releases Sap. How much is set by Heat.",
+  "The Watcher feeds, and children form. Mass and the Mirror move.",
+  "The city is frightened and the Directorate alarmed. The Nerve and Posture move.",
+  "Raids, sirens, the lance in the streets; at the top of the ladder, the Lid.",
+  "Cicada is pressed, Manako grows desperate, and Heat rises. Back to the start."
+ ],
+ "needles": [
+  {
+   "id": "heat",
+   "name": "Heat",
+   "owner": "Cicada",
+   "steps": [
+    "Low",
+    "Pressed",
+    "Hunted",
+    "Desperate"
+   ],
+   "moves": "How hard the cult is squeezed. It turns Manako from one movement to the next.",
+   "cut": "Befriend the other side; police gently."
+  },
+  {
+   "id": "mass",
+   "name": "Mass",
+   "owner": "The Watcher",
+   "steps": [
+    "Thin",
+    "Fed",
+    "Heavy",
+    "Runaway"
+   ],
+   "moves": "Every use of Sap; every day the column runs.",
+   "cut": "Investigate: find the supply chain and the column."
+  },
+  {
+   "id": "mirror",
+   "name": "The Mirror",
+   "owner": "The Watcher",
+   "steps": [
+    "Gentle",
+    "Probing",
+    "Hard",
+    "Brutal"
+   ],
+   "moves": "How the six fight, and whether anyone near a child holds fire.",
+   "cut": "Hold fire, talk, stand still."
+  },
+  {
+   "id": "nerve",
+   "name": "The Nerve",
+   "owner": "The city",
+   "steps": [
+    "Calm",
+    "Uneasy",
+    "Frightened",
+    "Panic"
+   ],
+   "moves": "What the Directorate is seen to do: the lance in the streets, a real siren, the lens ban, a resignation.",
+   "cut": "Protect people; manage what the public sees."
+  },
+  {
+   "id": "posture",
+   "name": "Posture",
+   "owner": "The Directorate",
+   "steps": [
+    "Calm",
+    "Alert",
+    "Readied",
+    "Armed"
+   ],
+   "moves": "Each public incident it cannot explain. At Readied the Lid is brought up; at Armed it needs one signature.",
+   "cut": "Argue inside the Directorate: reports, hearings, a word with Takamine."
+  }
+ ],
+ "forks": [
+  {
+   "n": 1,
+   "beat": "s3",
+   "where": "Episode Two",
+   "fork": "Obey Vetch, or go",
+   "trades": "The people in front of them, against their own standing"
+  },
+  {
+   "n": 2,
+   "beat": "b6",
+   "where": "Chapter 4",
+   "fork": "Bell Street: hold or fire, and where to stand",
+   "trades": "Sixty kneeling people against an order; the street against the warehouse"
+  },
+  {
+   "n": 3,
+   "beat": "r4",
+   "where": "Chapter 5",
+   "fork": "The stray: feed it, hand it in, or starve it",
+   "trades": "A secret pet against their duty"
+  },
+  {
+   "n": 4,
+   "beat": "h8",
+   "where": "Chapter 6",
+   "fork": "Kiri's Show: tell the city, expose her, stay silent, or be converted",
+   "trades": "The truth against the city's nerve"
+  },
+  {
+   "n": 5,
+   "beat": "m7",
+   "where": "Chapter 9",
+   "fork": "The column: shut it, seize it, or watch it",
+   "trades": "Starving it now against keeping the trail"
+  },
+  {
+   "n": 6,
+   "beat": "g11",
+   "where": "Chapter 9",
+   "fork": "Nobu: expose him, use him, or shield him",
+   "trades": "The column's money against every repair they rely on"
+  },
+  {
+   "n": 7,
+   "beat": "t6",
+   "where": "Chapter 10",
+   "fork": "The sit-in: ask, wait, or break it",
+   "trades": "The city's defence against people who are in the right"
+  },
+  {
+   "n": 8,
+   "beat": "m10",
+   "where": "Chapter 12",
+   "fork": "The accusation: in public, in private, to Takamine, or never",
+   "trades": "Justice against the only rope"
+  },
+  {
+   "n": 9,
+   "beat": "d9",
+   "where": "Chapter 12",
+   "fork": "The vault: stop the Cadre breaking the Lid, or let them",
+   "trades": "The Directorate's last tool against Manako's fear of it"
+  },
+  {
+   "n": 10,
+   "beat": "d12",
+   "where": "Chapter 14",
+   "fork": "The Lid: at the knot, not at all, or kept for after",
+   "trades": "Certainty against a day for the city"
+  },
+  {
+   "n": 11,
+   "beat": "d13",
+   "where": "Chapter 15",
+   "fork": "Sirens or silence",
+   "trades": "Warning everyone against feeding the thing"
+  },
+  {
+   "n": 12,
+   "beat": "r9",
+   "where": "Chapter 15",
+   "fork": "Who sails, and which seed takes the bridge",
+   "trades": "Everything they have raised"
+  }
+ ],
+ "seeds": [
+  {
+   "name": "The stray",
+   "raised_by": "One of the players",
+   "makes": "Whatever they taught it"
+  },
+  {
+   "name": "Shinobu's colony",
+   "raised_by": "A glass cell, watched every hour, told nothing",
+   "makes": "Something that knows exactly what being observed costs"
+  },
+  {
+   "name": "Manako's fragment",
+   "raised_by": "An old man's love and grievance",
+   "makes": "Loyal, gentle, and a portrait of him"
+  }
+ ],
+ "flashbacks": [
+  {
+   "n": 1,
+   "name": "The Proof",
+   "played": "The end of Book I",
+   "year": "4721",
+   "does": "Close a splinter of the rift, and meet the two who came back",
+   "fixed": [
+    "The splinter closes",
+    "Two people come out alive",
+    "The method works"
+   ],
+   "blanks": [
+    "Who the two are, and what they remember",
+    "How many more petals the four spend on the road, and on whom"
+   ],
+   "paid_back": [
+    "The number of petals left, needed in Chapter 14",
+    "Every name saved comes off Pharasma's roll, and has descendants in Kurose",
+    "The rule the six use at the Glass Shoal"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Gauntlight",
+   "played": "Chapter 6, with the Gathering",
+   "year": "4721",
+   "does": "Break a siege, open a workshop, make a promise",
+   "fixed": [
+    "Baldwin lives",
+    "Bobbin is freed",
+    "The mitflits go on to build a society"
+   ],
+   "blanks": [
+    "The promise to the mitflits, in the players' own words",
+    "What they do to Baldwin",
+    "What becomes of the hunters and the mage",
+    "Whether the council asks to be taken home"
+   ],
+   "paid_back": [
+    "The Gathering quotes the promise",
+    "It is stamped under the crest on three guns",
+    "Mr. Croglang carries what they did"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The Charter",
+   "played": "Chapter 7, Founding Day, without warning",
+   "year": "4722 to 4726",
+   "does": "Stand trial. Found the Directorate, and decide how to be remembered",
+   "fixed": [
+    "Three charges, and all three fall",
+    "Four signatures",
+    "The Directorate's two jobs",
+    "The gods' answer"
+   ],
+   "blanks": [
+    "Who speaks for the mitflits in court",
+    "What the Directorate may never do",
+    "Who commands in the hour of the rift",
+    "What is done with what is found",
+    "Which of the four asked for the pictures to be changed"
+   ],
+   "paid_back": [
+    "The six inherit under that clause in Book IV",
+    "The Advocate quotes \"may never\"",
+    "The statue and the pictures"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "First on the Rock",
+   "played": "The opening of Book III",
+   "year": "4771",
+   "does": "Row out from a fishing village. Go down the upper Shaft. Strike the Bargain",
+   "fixed": [
+    "The Directorate settles",
+    "Minkai is told the truth",
+    "The Shaft is found, and its doors open for one of the four"
+   ],
+   "blanks": [
+    "What Minkai asks in return",
+    "What the village is promised",
+    "What they wedge, reset or scratch on the way down"
+   ],
+   "paid_back": [
+    "The six find the four's handiwork exactly as it was left",
+    "The mayor's two papers in Book IV"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Whale Night",
+   "played": "Chapter 10, when someone at last asks the Dead Colonel",
+   "year": "4797",
+   "does": "Tell a false rift from a true one, open the nine doors, and unbolt a crest",
+   "fixed": [
+    "It is not a rift, and the bells are silent",
+    "Two hundred and twelve die",
+    "The doors open; the Regent walks; the Guest goes out and comes back",
+    "Old Contract is signed and fired",
+    "Baldwin is cheered, and sails",
+    "Next morning the crest comes off, and the guns are kept"
+   ],
+   "blanks": [
+    "Which of the other Gifts they use, and who pays",
+    "Who signs the warrant",
+    "Who stops the Lid being fired",
+    "How many of the forty on the lighter live",
+    "What they say to him on the quay, with no proof",
+    "Why each of them kept the guns"
+   ],
+   "paid_back": [
+    "Hell's outstanding account, in Book IV",
+    "The reason the six can quote back at them",
+    "Baldwin's Law, the siren, the Frames"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "The Long Way Down",
+   "played": "Chapter 12, just before the vault",
+   "year": "4771",
+   "does": "Reach the bottom. Find the sleepers. Bury the vial. Carve the warning",
+   "fixed": [
+    "Hundreds of tall blue bodies at the dig face",
+    "One of the four can tell they are not dead",
+    "The vial is laid down beside them",
+    "The warning is carved"
+   ],
+   "blanks": [
+    "Who says it",
+    "What the four decide to write in the inventory",
+    "Whether to build something round the fuel"
+   ],
+   "paid_back": [
+    "The six make the same descent the next evening",
+    "One line in a file: inventory, cold, inert"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "The Ban",
+   "played": "Chapter 13, when the six make the founders say it",
+   "year": "4798 to 4808",
+   "does": "Build the case, on orders from the Council. Catch him. Hear the sentence",
+   "fixed": [
+    "He is caught red-handed in 4808",
+    "The Council can only banish him",
+    "The Council keeps his guns",
+    "One workshop is never found",
+    "The crests stay on"
+   ],
+   "blanks": [
+    "Which three of the jobs they do",
+    "What laws they break, and whom they hurt",
+    "Whether they try to kill him, or let him go",
+    "Why they never took command back"
+   ],
+   "paid_back": [
+    "The six finish whichever jobs the four skipped",
+    "Mr. Croglang's hold on the donors, the bank or the old hands",
+    "Why the founders do not command"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "The Last Portal",
+   "played": "Chapter 14, as the violet knot forms",
+   "year": "4721",
+   "does": "Spend the petals. Break the flower. Swear",
+   "fixed": [
+    "A goddess holds the rift with one arm",
+    "The rift is crushed",
+    "The flower is gone, and something small is left",
+    "They never learn that anything came out of the ship"
+   ],
+   "blanks": [
+    "How many they bring out first",
+    "Who breaks the flower",
+    "Who picks up what is left",
+    "What each of the four swore"
+   ],
+   "paid_back": [
+    "The oaths explain three Books of the founders",
+    "The people they could not save walk out at the very end",
+    "The dust, and the horses"
+   ]
+  }
+ ],
+ "gifts": [
+  {
+   "n": 1,
+   "name": "Old Contract",
+   "from": "Cheliax, 4743",
+   "is": "The hell gun. Loaded with a signed warrant. Whatever stands in the beaten zone is collected: taken to Hell, alive",
+   "cost": "Whoever signs. Hell bills them for every soul in the zone that was not lawfully the target",
+   "stamp": true,
+   "watcher": "No soul to collect. The warrant is void, and the signer is billed for all of it"
+  },
+  {
+   "n": 2,
+   "name": "Evensong",
+   "from": "Nidal, 4745",
+   "is": "Forty pipes of black glass. It fires dark, in which pain is the only sense left",
+   "cost": "A loft of volunteers who are flayed by each salvo, and count it an honour",
+   "stamp": true,
+   "watcher": "A thing whose only reflex is to perceive harder is taught pain"
+  },
+  {
+   "n": 3,
+   "name": "The Patient Battery",
+   "from": "Geb, 4751",
+   "is": "Six iron guns with a dead crew. What a shell kills gets up and fights until sunrise",
+   "cost": "The city's own dead rise with the rest",
+   "stamp": false,
+   "watcher": "It raises the dead of the exodus, in the street"
+  },
+  {
+   "n": 4,
+   "name": "Citizen Mercy",
+   "from": "Galt, 4758",
+   "is": "A soul-catching guillotine blade in a siege frame. It can kill things that do not die",
+   "cost": "It is nearly full, and a full blade breeds something worse",
+   "stamp": false,
+   "watcher": "Nothing to cut. It takes whoever is nearest"
+  },
+  {
+   "n": 5,
+   "name": "The Guest",
+   "from": "Nex, 4762",
+   "is": "A living siege-beast from the fleshforges, the size of a Frame. It can think",
+   "cost": "It remembers every time it was put back",
+   "stamp": false,
+   "watcher": "It fights well. The next children are built like it"
+  },
+  {
+   "n": 6,
+   "name": "The Brass Regent",
+   "from": "Katapesh, 4776",
+   "is": "A walking brass colossus, fifty feet tall. The Frames were copied from its joints",
+   "cost": "It burns one sealed soul an hour. Forty-one are left",
+   "stamp": false,
+   "watcher": "Brass and souls are both raw material"
+  },
+  {
+   "n": 7,
+   "name": "The Kettle",
+   "from": "Irrisen, 4781",
+   "is": "A mortar that throws one seed of the witch-queens' winter, which stays a hundred years",
+   "cost": "The place it strikes, for a century, and a child of that place owed to Irrisen",
+   "stamp": true,
+   "watcher": "Winter does nothing to dust. It kills the harbour"
+  },
+  {
+   "n": 8,
+   "name": "The Mask",
+   "from": "Razmiran, 4788",
+   "is": "A gilded face. Whoever sees it lit believes what they are told, for a day. It turns a panic into a calm crowd",
+   "cost": "They never quite get their own judgement back",
+   "stamp": false,
+   "watcher": "The Watcher looks back through it, and thirty thousand people believe what it shows them"
+  },
+  {
+   "n": 9,
+   "name": "The Drum",
+   "from": "Chu Ye, 4793",
+   "is": "An oni shogun's war drum. Every soldier who hears it grows stronger, larger and crueller",
+   "cost": "By dawn some of the garrison are oni, and do not come back",
+   "stamp": false,
+   "watcher": "The garrison becomes the monsters the city feared"
+  }
+ ],
+ "factions": [
+  {
+   "id": "directorate",
+   "name": "The Directorate",
+   "question": "Is it the Event?",
+   "wants": "To be ready, keep its donors, keep the city calm, keep alien technology locked away.",
+   "left_alone": "The official line hardens. It reads its trainees' messages and one day acts on them. After each incident it cannot explain, Posture climbs.",
+   "needle": "posture",
+   "members": [
+    "takamine",
+    "commander",
+    "wren",
+    "shucks",
+    "rand",
+    "brack",
+    "vetch",
+    "nobu",
+    "advocate",
+    "taka",
+    "section-two",
+    "young-one",
+    "teachers",
+    "rupiah",
+    "hyuck"
+   ],
+   "arcs": [
+    "directorate",
+    "section-nine"
+   ],
+   "ends": [
+    "Held",
+    "Hardened",
+    "Emptied",
+    "Bought"
+   ]
+  },
+  {
+   "id": "cicada",
+   "name": "Cicada",
+   "question": "Will the city strike?",
+   "wants": "The city to see the sky before the new Frames fly; the count kept at zero; Manako protected.",
+   "left_alone": "One release a chapter, each larger. Kiri recruits. The column runs day and night.",
+   "needle": "heat",
+   "members": [
+    "manako",
+    "kiri",
+    "soldier",
+    "fixer",
+    "young-one",
+    "faithful",
+    "tanabe",
+    "nozomi"
+   ],
+   "arcs": [
+    "manako",
+    "hands"
+   ],
+   "ends": [
+    "Dissolves when Manako is shown",
+    "A quiet church that looks up and feeds nothing",
+    "Kiri's",
+    "Sails, as the crew's believers"
+   ]
+  },
+  {
+   "id": "crime",
+   "name": "The crime lords",
+   "question": "What is it worth?",
+   "wants": "Profit, and the cover that demonstrations give their heists.",
+   "left_alone": "A turf war; a price on Section Nine; the warehouse heist; mitflits taken from the Gathering. When the city starts to leave, they sell the way out.",
+   "needle": null,
+   "members": [
+    "rin",
+    "bosses",
+    "kasa",
+    "croglang",
+    "fixer"
+   ],
+   "arcs": [
+    "gangs"
+   ],
+   "ends": [
+    "Gang by gang: allied, broken or replaced",
+    "Mr. Croglang: exposed, starved, aboard, answered or claimed"
+   ]
+  },
+  {
+   "id": "city",
+   "name": "The city",
+   "question": "Is it here?",
+   "wants": "Calm, trade and a full city.",
+   "left_alone": "A few families a week by the ferry; then a flood each time the Directorate is seen to change its mind.",
+   "needle": "nerve",
+   "members": [
+    "mayor",
+    "sumida",
+    "kudo",
+    "hori",
+    "tanabe"
+   ],
+   "arcs": [
+    "city",
+    "bell-street"
+   ],
+   "ends": [
+    "Stands",
+    "Goes",
+    "Kept calm until the sky opens"
+   ]
+  },
+  {
+   "id": "mitflits",
+   "name": "The mitflits",
+   "question": "Is it time?",
+   "wants": "The elders: never to have their minds used for weapons again. The young: to fly. Anabala: home.",
+   "left_alone": "The Gathering grows; some go missing; the argument between Anabala and Bobbin hardens; the sit-in.",
+   "needle": null,
+   "members": [
+    "anabala",
+    "bobbin",
+    "pip"
+   ],
+   "arcs": [
+    "mitflits"
+   ],
+   "ends": [
+    "All go",
+    "The Gathering splits; Bobbin stays",
+    "They go as crew",
+    "They go as passengers"
+   ]
+  },
+  {
+   "id": "guests",
+   "name": "The visitors",
+   "question": "Have we been seen?",
+   "wants": "To be left alone, and to finish what each came for.",
+   "left_alone": "Heads down. One leaves each time the Nerve rises.",
+   "needle": null,
+   "members": [
+    "kasa"
+   ],
+   "arcs": [
+    "guests"
+   ],
+   "ends": [
+    "Protected",
+    "Exposed",
+    "Ports of call on the voyage"
+   ]
+  },
+  {
+   "id": "founders",
+   "name": "The founders",
+   "question": "Is the promise kept?",
+   "wants": "The promise kept.",
+   "left_alone": "Shucks screens; Hyuck test-flies; Rupiah cuts ribbons; Anabala builds and gathers.",
+   "needle": null,
+   "members": [
+    "shucks",
+    "rand",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "abraxas",
+    "two-who-came-back"
+   ],
+   "arcs": [
+    "founders"
+   ],
+   "ends": [
+    "Who sails and who stays"
+   ]
+  },
+  {
+   "id": "sceptics",
+   "name": "The sceptics",
+   "question": "Who will print it?",
+   "wants": "Proof the city will accept, and a peaceful way.",
+   "left_alone": "They publish nothing, because nobody prints them.",
+   "needle": null,
+   "members": [
+    "rika"
+   ],
+   "arcs": [
+    "bell-street"
+   ],
+   "ends": [
+    "Heard",
+    "Not heard"
+   ]
+  },
+  {
+   "id": "world",
+   "name": "Minkai and the nations",
+   "question": "Whose water is this? What did our money buy?",
+   "wants": "The bargain kept; alien technology they can see.",
+   "left_alone": "The picket logs everything. The donors push the Directorate into risky shows. From Book III, adventurers and forces arrive, and some will not wait for permission.",
+   "needle": null,
+   "members": [
+    "croglang"
+   ],
+   "arcs": [
+    "directorate",
+    "city"
+   ],
+   "ends": [
+    "They help",
+    "They strike first",
+    "They claim the ship"
+   ]
+  },
+  {
+   "id": "watcher",
+   "name": "The Watcher",
+   "question": "What does each hand do next?",
+   "wants": "On the surface: to observe, multiply, expand and continue. Underneath: to finish the voyage and bring its crew home.",
+   "left_alone": "It grows on every use of Sap and every siren. A new kind of child about every two chapters, built against the six's last reliable tactic.",
+   "needle": "mirror",
+   "members": [
+    "watcher",
+    "stray",
+    "shinobu",
+    "mother"
+   ],
+   "arcs": [
+    "watcher",
+    "raising"
+   ],
+   "ends": [
+    "Crew",
+    "Caged",
+    "Seated",
+    "Dispersed",
+    "Left"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "manako",
+   "name": "Manako",
+   "role": "villain",
+   "source": "canon, grown",
+   "factions": [
+    "cicada"
+   ],
+   "want": "A city that has already seen the thing in the sky, and would never let anyone fire on it.",
+   "with_the_six": "A kind old man at a tea house; a friend they can write to; the man they must accuse; perhaps the ship's interpreter.",
+   "pattern": {
+    "epithet": "The old man at the tea house",
+    "technique": "None. He helps, and then he finishes his tea",
+    "fails": "He cannot be argued with, only shown",
+    "child": "\"Sorry. You asked one question and I've given you four.\"",
+    "equal": "\"They're not wicked. They're just very good at not talking.\""
+   },
+   "ends": [
+    "Shown, and becomes the only rope",
+    "Agreed with",
+    "Tried in public",
+    "Sheltered",
+    "Lost"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "hands",
+    "directorate",
+    "bell-street",
+    "mitflits",
+    "raising"
+   ]
+  },
+  {
+   "id": "kiri",
+   "name": "Kiri",
+   "role": "villain",
+   "source": "canon",
+   "factions": [
+    "cicada"
+   ],
+   "want": "An audience worth performing for.",
+   "with_the_six": "A card, a show, a bow; a duel on their ground; the succession.",
+   "pattern": {
+    "epithet": "Mist-Hand Kiri",
+    "technique": "Curtain: the lights go, and someone else is standing in her place",
+    "fails": "Stagecraft needs a stage. Choose the ground",
+    "child": "\"Watch my hands, dear.\"",
+    "equal": "\"Ladies and gentlemen.\""
+   },
+   "ends": [
+    "Leads Cicada after Manako",
+    "Turned, by what he would have wanted",
+    "Caught on bare ground and tried",
+    "Sails, because he does"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "hands",
+    "directorate",
+    "bell-street",
+    "gangs",
+    "city"
+   ]
+  },
+  {
+   "id": "soldier",
+   "name": "The Soldier (Tobias Varga, \"Again\")",
+   "role": "villain",
+   "source": "canon, named",
+   "factions": [
+    "cicada"
+   ],
+   "want": "To recruit them in earnest, and to be stopped by them.",
+   "with_the_six": "He drops them and kills nobody; he corrects their mistakes mid-fight; in Bell Street he stands beside them.",
+   "pattern": {
+    "epithet": "Again",
+    "technique": "Withdraw by the Book: called aloud, on a route he chose beforehand",
+    "fails": "He will not fire on the young. And find his route first",
+    "child": "\"Again.\"",
+    "equal": "\"You left your flank open. I would have had to take it.\""
+   },
+   "ends": [
+    "Tells them everything, for her name",
+    "Changes coats",
+    "Breaks his own rule, and it breaks him"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "hands",
+    "bell-street"
+   ]
+  },
+  {
+   "id": "fixer",
+   "name": "The Fixer (Tomekichi Arakawa)",
+   "role": "villain",
+   "source": "canon, named",
+   "factions": [
+    "cicada",
+    "crime"
+   ],
+   "want": "To keep it all working, and for someone to read page three.",
+   "with_the_six": "Always politely ahead of them, until the audit.",
+   "pattern": {
+    "epithet": "The Gentleman Who Signs for Everything",
+    "technique": "Already Signed For: the door that was always there",
+    "fails": "An audit of his own books",
+    "child": "\"Mind your fingers, that winch bites.\"",
+    "equal": "\"I think you'll find it's already been signed for.\""
+   },
+   "ends": [
+    "Audited, he hands the books over himself",
+    "Walks away to see his crew's inquest through",
+    "Exposed by the widows' money"
+   ],
+   "arcs": [
+    "manako",
+    "hands"
+   ]
+  },
+  {
+   "id": "young-one",
+   "name": "The Young One (Callan Ilverai)",
+   "role": "villain",
+   "source": "canon, named",
+   "factions": [
+    "cicada",
+    "directorate"
+   ],
+   "want": "Permission.",
+   "with_the_six": "Lunch, rivalry, praise with a dig in it; then a mask; then the truth.",
+   "pattern": {
+    "epithet": "None: masked, he is nobody",
+    "technique": "None, and no escape",
+    "fails": "He is alone. Focus him",
+    "child": "\"Section Nine? Not bad.\"",
+    "equal": "He misquotes Manako, always"
+   },
+   "ends": [
+    "Turns himself in",
+    "Becomes worse with their blessing",
+    "Brought down in his Frame by people who had lunch with him",
+    "Brought in by Section Two"
+   ],
+   "arcs": [
+    "manako",
+    "hands",
+    "section-nine"
+   ]
+  },
+  {
+   "id": "croglang",
+   "name": "Mr. William Croglang (Baldwin)",
+   "role": "villain",
+   "source": "canon, changed",
+   "factions": [
+    "crime",
+    "world"
+   ],
+   "want": "Never to need anybody again: the ship, whole. And in the end, to be made ruler of the world by the gods who cast him out.",
+   "with_the_six": "A charming donor who gives them what they need. A lawful merchant of war until the four exposed him in 4808. Three of the nine Gifts are his work, under other crests. He courts the six, because the ship answers their blood. He also has a mitflit of his own who can command it: his heir, who keeps him alive and will outlive him.",
+   "pattern": {
+    "epithet": "The Gentleman from Kortos; to the gangs, Upstairs",
+    "technique": "The Gift: he never fights. He hosts. \"The first thing a court will ask me is what else I built\"",
+    "fails": "He has no hold on anyone who confesses first. His medicine needs feedstock from the column. And a gnoll knows his smell",
+    "child": "\"I was at the rail that morning. I have wanted to thank you ever since.\"",
+    "equal": "\"A black sheep of the family. We do not put up his portrait.\""
+   },
+   "ends": [
+    "Exposed",
+    "Starved",
+    "Aboard",
+    "Answered, by Hyuck",
+    "Claimed by the thing his medicine belongs to"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "gangs",
+    "city",
+    "mitflits",
+    "founders",
+    "guests"
+   ]
+  },
+  {
+   "id": "rin",
+   "name": "Whistle Rin and Old Gen (Salt Dogs)",
+   "role": "villain",
+   "source": "canon",
+   "factions": [
+    "crime"
+   ],
+   "want": "The harbour after dark; later, to sell the way out.",
+   "with_the_six": "A fight on a moving tug; a whistle to win back.",
+   "pattern": {
+    "epithet": "Whistle Rin",
+    "technique": "The Whistle: each note moves the whole crew",
+    "fails": "Take the whistle",
+    "child": "\"Mind the gap, cadet.\"",
+    "equal": "\"The harbour was ours before your island had a name.\""
+   },
+   "ends": [
+    "Allied",
+    "Broken",
+    "Replaced by a worse crew"
+   ],
+   "arcs": [
+    "gangs",
+    "city"
+   ]
+  },
+  {
+   "id": "bosses",
+   "name": "The Maestro, Mr. Seal and Mama Sabi",
+   "role": "villain",
+   "source": "canon",
+   "factions": [
+    "crime"
+   ],
+   "want": "The clubs loud to the end; paper that is power; honest scrap contracts.",
+   "with_the_six": "A fight on a band's beat; ledgers to save from the fire; rigs to meet on equal terms.",
+   "pattern": {
+    "epithet": "Three bosses, three tricks",
+    "technique": "The Beat; the Burn; the Rig",
+    "fails": "Stop the music; save the ledgers; meet her fairly",
+    "child": "",
+    "equal": ""
+   },
+   "ends": [
+    "Each: allied, broken or bought"
+   ],
+   "arcs": [
+    "gangs"
+   ]
+  },
+  {
+   "id": "abraxas",
+   "name": "Abraxas",
+   "role": "villain",
+   "source": "canon",
+   "factions": [
+    "founders"
+   ],
+   "want": "The empty seat beside the Watcher, and everything known.",
+   "with_the_six": "Unseen until the vault.",
+   "pattern": {
+    "epithet": "The one who answers questions nobody asked",
+    "technique": "She knows",
+    "fails": "Offer her more to know, by cooperation and not conquest",
+    "child": "",
+    "equal": ""
+   },
+   "ends": [
+    "Takes the seat",
+    "Bargained with",
+    "Shut in by Anabala"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "founders"
+   ]
+  },
+  {
+   "id": "watcher",
+   "name": "The Watcher",
+   "role": "force",
+   "source": "canon, grown",
+   "factions": [
+    "watcher"
+   ],
+   "want": "To observe; underneath, to bring its crew home.",
+   "with_the_six": "It studies them, keeps a file on each, and becomes whoever watches it most.",
+   "pattern": null,
+   "ends": [
+    "Crew",
+    "Caged",
+    "Seated",
+    "Dispersed",
+    "Left"
+   ],
+   "arcs": [
+    "watcher",
+    "mitflits"
+   ]
+  },
+  {
+   "id": "wren",
+   "name": "Wren Ashida",
+   "role": "ally",
+   "source": "canon, grown",
+   "factions": [
+    "directorate"
+   ],
+   "want": "Her pilots home, and one line in a log.",
+   "with_the_six": "The voice on the net who tells them the truth.",
+   "pattern": null,
+   "ends": [
+    "Runs the Plot Room",
+    "Dismissed for them",
+    "The voice of the ship"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "bell-street",
+    "mitflits"
+   ]
+  },
+  {
+   "id": "takamine",
+   "name": "Deputy Director Takamine",
+   "role": "ally",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "An institution he can still defend.",
+   "with_the_six": "The warm judge of every refused order. \"Find out, and tell me.\"",
+   "pattern": null,
+   "ends": [
+    "Resigns with honour",
+    "Hands them the keys",
+    "Holds the city"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "directorate",
+    "section-nine",
+    "city",
+    "raising"
+   ]
+  },
+  {
+   "id": "shucks",
+   "name": "Shucks Mordant",
+   "role": "founder",
+   "source": "canon",
+   "factions": [
+    "founders",
+    "directorate"
+   ],
+   "want": "To keep his oath without lying to children.",
+   "with_the_six": "The first adult who treats them as people; the hospital.",
+   "pattern": null,
+   "ends": [
+    "Stays, at the edge of the rift",
+    "Ship's surgeon"
+   ],
+   "arcs": [
+    "watcher",
+    "hands",
+    "directorate",
+    "section-nine",
+    "founders",
+    "raising"
+   ]
+  },
+  {
+   "id": "rand",
+   "name": "Rand",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "founders"
+   ],
+   "want": "Its own theory proved.",
+   "with_the_six": "Green ink on their paperwork; then charades.",
+   "pattern": null,
+   "ends": [
+    "A stowaway; the archive published"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "directorate",
+    "section-nine",
+    "bell-street",
+    "city",
+    "founders"
+   ]
+  },
+  {
+   "id": "brack",
+   "name": "Hulda Brack",
+   "role": "ally",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "Machines that come back with their pilots in them.",
+   "with_the_six": "The refit; the Mirror made visible.",
+   "pattern": null,
+   "ends": [
+    "Chief engineer of the ship",
+    "The last one in the hangar"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "mitflits",
+    "founders"
+   ]
+  },
+  {
+   "id": "taka",
+   "name": "Taka",
+   "role": "ally",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "The six to survive what he knows is coming.",
+   "with_the_six": "Their table, their gossip, their wingman.",
+   "pattern": null,
+   "ends": [
+    "On their crew",
+    "Lost"
+   ],
+   "arcs": [
+    "watcher",
+    "section-nine"
+   ]
+  },
+  {
+   "id": "nobu",
+   "name": "Nobu",
+   "role": "regular",
+   "source": "canon, grown",
+   "factions": [
+    "directorate"
+   ],
+   "want": "To be forgiven without having to ask.",
+   "with_the_six": "Better kit than they are owed.",
+   "pattern": null,
+   "ends": [
+    "Confesses and stands with them",
+    "Exposed, and breaks",
+    "Shielded by them"
+   ],
+   "arcs": [
+    "manako",
+    "hands",
+    "directorate",
+    "section-nine",
+    "gangs",
+    "mitflits"
+   ]
+  },
+  {
+   "id": "vetch",
+   "name": "Section Officer Vetch",
+   "role": "rival",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "To be obeyed by someone.",
+   "with_the_six": "Book I's bad boss.",
+   "pattern": null,
+   "ends": [
+    "Humiliated",
+    "Redeemed",
+    "Left behind, hazing the next intake"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "bell-street",
+    "city",
+    "mitflits"
+   ]
+  },
+  {
+   "id": "section-two",
+   "name": "Lucan, Obi and Section Two",
+   "role": "rival",
+   "source": "canon, grown",
+   "factions": [
+    "directorate"
+   ],
+   "want": "To be the pilots on the posters.",
+   "with_the_six": "The favoured section: friendly, and measuring.",
+   "pattern": null,
+   "ends": [
+    "Friends",
+    "Wingmen",
+    "Never forgave them"
+   ],
+   "arcs": [
+    "hands",
+    "section-nine",
+    "city"
+   ]
+  },
+  {
+   "id": "commander",
+   "name": "The Commander",
+   "role": "rival",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "The mission done, whatever it costs.",
+   "with_the_six": "The man who would fire the Lid, and is not wrong to want to.",
+   "pattern": null,
+   "ends": [
+    "Resigns when the vault is empty"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate"
+   ]
+  },
+  {
+   "id": "advocate",
+   "name": "The Transparency Advocate (Satoru)",
+   "role": "ally",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "The inventory of Deep Storage.",
+   "with_the_six": "Civics; how to use the rules; an errand into the vault.",
+   "pattern": null,
+   "ends": [
+    "Is given the inventory at last"
+   ],
+   "arcs": [
+    "directorate",
+    "section-nine"
+   ]
+  },
+  {
+   "id": "teachers",
+   "name": "Ota, the civil defence instructor, the natural history teacher",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "directorate"
+   ],
+   "want": "Candidates who pass.",
+   "with_the_six": "One lesson a chapter, each paying off later.",
+   "pattern": null,
+   "ends": [
+    "Her drill becomes the evacuation"
+   ],
+   "arcs": [
+    "directorate",
+    "section-nine",
+    "raising"
+   ]
+  },
+  {
+   "id": "sumida",
+   "name": "Inspector Daigo Sumida",
+   "role": "ally",
+   "source": "canon, grown",
+   "factions": [
+    "city"
+   ],
+   "want": "His city policed by its police.",
+   "with_the_six": "A rivalry of methods; files, one at a time.",
+   "pattern": null,
+   "ends": [
+    "Holds the city while they are away"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "directorate",
+    "bell-street",
+    "gangs",
+    "city",
+    "guests"
+   ]
+  },
+  {
+   "id": "hori",
+   "name": "Hori",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "city"
+   ],
+   "want": "To be asked.",
+   "with_the_six": "A bicycle stall; a name, once he is believed.",
+   "pattern": null,
+   "ends": [
+    "At peace",
+    "Between frightened people and a trigger"
+   ],
+   "arcs": [
+    "watcher",
+    "bell-street"
+   ]
+  },
+  {
+   "id": "kudo",
+   "name": "Kudo",
+   "role": "ally",
+   "source": "canon, grown",
+   "factions": [
+    "city"
+   ],
+   "want": "His daughter out of a cell.",
+   "with_the_six": "A card in a waiting room; later, their advocate.",
+   "pattern": null,
+   "ends": [
+    "Manako's defender",
+    "A father whose daughter came home"
+   ],
+   "arcs": [
+    "manako",
+    "bell-street",
+    "city",
+    "raising"
+   ]
+  },
+  {
+   "id": "shinobu",
+   "name": "Shinobu Kudo",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "watcher"
+   ],
+   "want": "One hour unobserved.",
+   "with_the_six": "A girl they helped free once; a glass cell they can visit.",
+   "pattern": null,
+   "ends": [
+    "Freed and whole",
+    "The ship's eyes, by her own choice",
+    "Lost to good intentions"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "raising"
+   ]
+  },
+  {
+   "id": "stray",
+   "name": "The stray",
+   "role": "regular",
+   "source": "canon, grown",
+   "factions": [
+    "watcher"
+   ],
+   "want": "To be fed.",
+   "with_the_six": "It follows one of them home.",
+   "pattern": null,
+   "ends": [
+    "The ship's eyes",
+    "Small and hungry"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "raising"
+   ]
+  },
+  {
+   "id": "mother",
+   "name": "Mother's fragment",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "watcher"
+   ],
+   "want": "Its eyes back.",
+   "with_the_six": "A faint voice in a museum case.",
+   "pattern": null,
+   "ends": [
+    "On the bridge",
+    "Silent"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "mitflits",
+    "raising"
+   ]
+  },
+  {
+   "id": "tanabe",
+   "name": "Mr. Tanabe",
+   "role": "regular",
+   "source": "canon, grown",
+   "factions": [
+    "cicada",
+    "city"
+   ],
+   "want": "His passengers home.",
+   "with_the_six": "The tram conductor, and one of the Faithful.",
+   "pattern": null,
+   "ends": [
+    "Drives the last tram out"
+   ],
+   "arcs": [
+    "section-nine",
+    "bell-street",
+    "city"
+   ]
+  },
+  {
+   "id": "faithful",
+   "name": "The Faithful (Mrs. Ando, Mrs. Hanabusa, Dr. Hirata, Nao)",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "cicada"
+   ],
+   "want": "For people to look, and decide for themselves.",
+   "with_the_six": "Liked before anyone learns what they believe.",
+   "pattern": null,
+   "ends": [
+    "Protected",
+    "Arrested",
+    "Heard"
+   ],
+   "arcs": [
+    "watcher",
+    "manako",
+    "hands",
+    "bell-street",
+    "gangs",
+    "city"
+   ]
+  },
+  {
+   "id": "nozomi",
+   "name": "Nozomi",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "cicada",
+    "directorate"
+   ],
+   "want": "Not to be asked the wrong way.",
+   "with_the_six": "Found early, met officially, or never.",
+   "pattern": null,
+   "ends": [
+    "Ally",
+    "Complication",
+    "On Kiri's stage"
+   ],
+   "arcs": [
+    "hands",
+    "section-nine",
+    "raising"
+   ]
+  },
+  {
+   "id": "mayor",
+   "name": "Mayor Hisae Onodera",
+   "role": "rival",
+   "source": "canon, named",
+   "factions": [
+    "city"
+   ],
+   "want": "A full, working, grateful city.",
+   "with_the_six": "Favours with a price, and two papers in a drawer.",
+   "pattern": null,
+   "ends": [
+    "Holds the city",
+    "Voted out by an emptying one",
+    "The clause comes due"
+   ],
+   "arcs": [
+    "directorate",
+    "gangs",
+    "city",
+    "founders"
+   ]
+  },
+  {
+   "id": "kasa",
+   "name": "Madame Kasa",
+   "role": "regular",
+   "source": "canon, grown",
+   "factions": [
+    "crime",
+    "guests"
+   ],
+   "want": "Her people left alone.",
+   "with_the_six": "A hired crowd; then the Visitors' Book.",
+   "pattern": null,
+   "ends": [
+    "Opens the book",
+    "Shuts every door"
+   ],
+   "arcs": [
+    "city",
+    "guests"
+   ]
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "role": "regular",
+   "source": "canon, placed",
+   "factions": [
+    "mitflits"
+   ],
+   "want": "To be asked, and to fly.",
+   "with_the_six": "A furious mitflit in a wall trap; then the one who talks to their machines.",
+   "pattern": null,
+   "ends": [
+    "A ship's officer",
+    "Stays with Bobbin"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "gangs",
+    "mitflits",
+    "guests"
+   ]
+  },
+  {
+   "id": "bobbin",
+   "name": "Bobbin",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "mitflits"
+   ],
+   "want": "Never to have his mind used again; to hold Kurose.",
+   "with_the_six": "The sit-in that stops their machines.",
+   "pattern": null,
+   "ends": [
+    "Stays to hold Kurose",
+    "Sails after all"
+   ],
+   "arcs": [
+    "gangs",
+    "city",
+    "mitflits",
+    "founders"
+   ]
+  },
+  {
+   "id": "anabala",
+   "name": "Anabala",
+   "role": "founder",
+   "source": "canon",
+   "factions": [
+    "founders",
+    "mitflits"
+   ],
+   "want": "Her people home.",
+   "with_the_six": "Builder of their machines; leader of the Gathering.",
+   "pattern": null,
+   "ends": [
+    "Sails",
+    "Shuts the door on Abraxas, and begins to age"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "gangs",
+    "city",
+    "mitflits",
+    "founders"
+   ]
+  },
+  {
+   "id": "rupiah",
+   "name": "Rupiah",
+   "role": "founder",
+   "source": "canon",
+   "factions": [
+    "founders",
+    "directorate"
+   ],
+   "want": "The promise kept and the story tidy.",
+   "with_the_six": "An ally and a stern boss.",
+   "pattern": null,
+   "ends": [
+    "Stays, at the edge of the rift",
+    "Tells the city how the first rift began"
+   ],
+   "arcs": [
+    "watcher",
+    "hands",
+    "directorate",
+    "gangs",
+    "founders"
+   ]
+  },
+  {
+   "id": "hyuck",
+   "name": "Hyuck",
+   "role": "founder",
+   "source": "canon",
+   "factions": [
+    "founders",
+    "directorate"
+   ],
+   "want": "Not to be a statue.",
+   "with_the_six": "Dangerous training; a nose that knows Mr. Croglang.",
+   "pattern": null,
+   "ends": [
+    "Sails",
+    "Asks the stone its one question"
+   ],
+   "arcs": [
+    "watcher",
+    "directorate",
+    "section-nine",
+    "gangs",
+    "mitflits",
+    "founders",
+    "guests"
+   ]
+  },
+  {
+   "id": "rika",
+   "name": "Doctor Rika",
+   "role": "regular",
+   "source": "canon",
+   "factions": [
+    "sceptics"
+   ],
+   "want": "Proof the city will accept.",
+   "with_the_six": "A dinner where everyone was right.",
+   "pattern": null,
+   "ends": [
+    "Heard",
+    "Not heard"
+   ],
+   "arcs": [
+    "watcher",
+    "bell-street",
+    "city"
+   ]
+  },
+  {
+   "id": "two-who-came-back",
+   "name": "The two who came back",
+   "role": "founder",
+   "source": "new",
+   "factions": [
+    "founders"
+   ],
+   "want": "Their players decide.",
+   "with_the_six": "The two new players, at the founders' table.",
+   "pattern": null,
+   "ends": [
+    "Alive, and met late",
+    "A house, a book, a grave"
+   ],
+   "arcs": [
+    "city",
+    "founders"
+   ]
+  },
+  {
+   "id": "evangeline",
+   "name": "Evangeline Bright, Certifying Fitter",
+   "role": "villain",
+   "source": "new, 15 November",
+   "factions": [
+    "mitflits",
+    "directorate",
+    "crime"
+   ],
+   "want": "To save Golarion herself, and to put the weapon of the makers in the face of the gods. Payback for the first night.",
+   "with_the_six": "A gruff fitter they win over in six steps, every one of which they choose. She is Baldwin's spy and his chosen heir. She could kill the man who insults her, and never does. She turns at the ship's door, at the worst moment.",
+   "pattern": {
+    "epithet": "The Certifying Fitter; to Baldwin's people, the Signature",
+    "technique": "She signs. A machine goes out, or it does not. Everything she says is true, including what she feels",
+    "fails": "On people who remember, on a door that opens for Pip, and on her own speech, which was true",
+    "child": "\"Stand up straight.\"",
+    "equal": "\"I am not signing that.\""
+   },
+   "ends": [
+    "Taken by the crew she tried to command",
+    "Left on a world she wanted, as it empties",
+    "Aboard, in irons"
+   ],
+   "arcs": [
+    "directorate",
+    "section-nine",
+    "gangs",
+    "city",
+    "mitflits"
+   ]
+  },
+  {
+   "id": "reitz",
+   "name": "Assessor Henrike Reitz",
+   "role": "regular",
+   "source": "new, 15 November",
+   "factions": [
+    "world"
+   ],
+   "want": "The trust to pay the world back: what is safe should be studied and shared.",
+   "with_the_six": "Abadar's price, with a face. The one official who can make the Directorate open a door, and who counts the sleepers herself.",
+   "pattern": null,
+   "ends": [
+    "Signs for the first waking",
+    "Closes an audit two hundred years old"
+   ],
+   "arcs": [
+    "directorate",
+    "mitflits"
+   ]
+  },
+  {
+   "id": "returned",
+   "name": "The Returned",
+   "role": "regular",
+   "source": "new, 15 November",
+   "factions": [
+    "world"
+   ],
+   "want": "To know how long it has been, and why nobody came for them.",
+   "with_the_six": "Heroes swallowed in 4721 and technicians lost in 4879, who walk out of the Glass Shoal when the six close it. Powerful, good, and not inclined to take orders.",
+   "pattern": null,
+   "ends": [
+    "Home, two hundred years late",
+    "Aboard"
+   ],
+   "arcs": [
+    "directorate",
+    "city"
+   ]
+  },
+  {
+   "id": "sarenrae",
+   "name": "Sarenrae, the Dawn Who Stood",
+   "role": "regular",
+   "source": "canon, grown",
+   "factions": [
+    "world"
+   ],
+   "want": "Her arm back. Then, for the six to succeed where she could not.",
+   "with_the_six": "A goddess who cannot touch the makers' work. If the six win her arm back, she grows the First Morning again, refuses Baldwin, and will stand in the way once more if they ask.",
+   "pattern": null,
+   "ends": [
+    "Whole, and unafraid",
+    "Asked to stand in the way a second time"
+   ],
+   "arcs": [
+    "directorate",
+    "gangs",
+    "city",
+    "mitflits",
+    "founders"
+   ]
+  },
+  {
+   "id": "colonel",
+   "name": "The Dead Colonel (Maru Sek, the Thrice-Buried)",
+   "role": "regular",
+   "source": "new, 14 November",
+   "factions": [
+    "world"
+   ],
+   "want": "To be asked. And one more move in a very long game of stones.",
+   "with_the_six": "Keeper of the Patient Battery since 4751. He was on the wall on Whale Night, and in the cell next morning when a crest came off. Nobody has thought to ask him.",
+   "pattern": null,
+   "ends": [
+    "Relieved of his post, at last",
+    "Still on the wall"
+   ],
+   "arcs": [
+    "directorate",
+    "founders"
+   ]
+  },
+  {
+   "id": "momo",
+   "name": "Captain Momo, of the Second Helping",
+   "role": "regular",
+   "source": "new, 16 November",
+   "factions": [
+    "guests"
+   ],
+   "want": "To help. She came because somebody was calling.",
+   "with_the_six": "A tug captain with six arms. They keep her tug from being impounded, and she owes them a tow. At the end of Book IV hers is the only ship left.",
+   "pattern": null,
+   "ends": [
+    "Their captain, until they have a ship again",
+    "Goes home at last"
+   ],
+   "arcs": [
+    "mitflits",
+    "guests"
+   ]
+  },
+  {
+   "id": "ottoline",
+   "name": "Dame Ottoline Marsh, called Three-a-Day",
+   "role": "regular",
+   "source": "new, 16 November",
+   "factions": [
+    "world"
+   ],
+   "want": "To stand between the world and its end. She was given a tram stop.",
+   "with_the_six": "A knight for hire who mistakes them, fights beside them, and in Bell Street may hold her own side still.",
+   "pattern": null,
+   "ends": [
+    "Holds the evacuation roads",
+    "Mourned at the Day Board"
+   ],
+   "arcs": [
+    "section-nine",
+    "bell-street",
+    "city"
+   ]
+  }
+ ],
+ "arcs": [
+  {
+   "n": 1,
+   "id": "watcher",
+   "name": "The Watcher",
+   "question": "What will it become, and who will it answer to?",
+   "summary": "A faithful machine with nobody to report to, learning from the six.",
+   "drivers": [
+    "watcher",
+    "manako"
+   ],
+   "resolves_in": "V",
+   "resolutions": [
+    {
+     "id": "crew",
+     "label": "Crew: a seed takes the bridge, and calls the swarm home",
+     "needs": "A seed raised well; someone to ask it"
+    },
+    {
+     "id": "caged",
+     "label": "Caged: its eyes kept for the city",
+     "needs": "The Directorate or the mayor borrows them through Mother's pieces"
+    },
+    {
+     "id": "seated",
+     "label": "Seated: Abraxas beside it",
+     "needs": "Nobody parts them"
+    },
+    {
+     "id": "dispersed",
+     "label": "Dispersed, with the home world's method",
+     "needs": "The six choose to end it"
+    },
+    {
+     "id": "left",
+     "label": "Left, still growing",
+     "needs": "Nobody settles it"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "manako",
+   "name": "Manako's inoculation",
+   "question": "Can a good man be stopped without being destroyed?",
+   "summary": "He believes the disaster is surprise, and is feeding the thing he wants the city to accept.",
+   "drivers": [
+    "manako",
+    "nobu"
+   ],
+   "resolves_in": "IV",
+   "resolutions": [
+    {
+     "id": "shown",
+     "label": "Shown: the Useful Man",
+     "needs": "The stray, the books, the empty cradle"
+    },
+    {
+     "id": "agreed",
+     "label": "Agreed with: they help him break the Lid",
+     "needs": "A table persuaded about the Lid"
+    },
+    {
+     "id": "tried",
+     "label": "Tried in public, defended by Kudo",
+     "needs": "A public accusation"
+    },
+    {
+     "id": "sheltered",
+     "label": "Sheltered by the six",
+     "needs": "They hide him from both sides"
+    },
+    {
+     "id": "lost",
+     "label": "Lost",
+     "needs": "Violence, by anyone"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "hands",
+   "name": "Cicada's four hands",
+   "question": "Who are these four, and can any of them be won?",
+   "summary": "Four recurring villains. Each escape is fair, costs them something and teaches the six something.",
+   "drivers": [
+    "kiri",
+    "soldier",
+    "fixer",
+    "young-one"
+   ],
+   "resolves_in": "IV",
+   "resolutions": [
+    {
+     "id": "fixer",
+     "label": "The Fixer finishes (Chapter 9)",
+     "needs": "An audit, or his crew's inquest"
+    },
+    {
+     "id": "soldier",
+     "label": "The Soldier finishes (Chapter 11, or a rooftop in Chapter 8)",
+     "needs": "His own arrest, or his counter learned"
+    },
+    {
+     "id": "young",
+     "label": "The Young One finishes (Chapter 12)",
+     "needs": "Unmasking"
+    },
+    {
+     "id": "kiri-leads",
+     "label": "Kiri leads Cicada (Book IV)",
+     "needs": "Manako lost or taken"
+    },
+    {
+     "id": "kiri-turned",
+     "label": "Kiri turned, tried or sailing (Book IV)",
+     "needs": "Bare ground, or Aoi's face on something that has no right to it"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "directorate",
+   "name": "The Directorate and the Lid",
+   "question": "Is being ready the same as being right?",
+   "summary": "An institution whose last resort fights a rift with a rift.",
+   "drivers": [
+    "takamine",
+    "commander",
+    "rupiah"
+   ],
+   "resolves_in": "IV",
+   "resolutions": [
+    {
+     "id": "held",
+     "label": "Held: it shrinks to what it was founded for",
+     "needs": "The six take its worst decisions out of its hands"
+    },
+    {
+     "id": "hardened",
+     "label": "Hardened: it fires the Lid at the knot",
+     "needs": "The Commander's line wins"
+    },
+    {
+     "id": "emptied",
+     "label": "Emptied: the donors pull out",
+     "needs": "Public disgrace"
+    },
+    {
+     "id": "bought",
+     "label": "Bought by Mr. Croglang",
+     "needs": "Croglang unexposed"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "section-nine",
+   "name": "Section Nine, school and rivals",
+   "question": "Who are we, to the people beside us?",
+   "summary": "The section nobody wants, its petty officer, the favoured section beside it, and a school that carries on.",
+   "drivers": [
+    "vetch",
+    "taka",
+    "section-two",
+    "teachers"
+   ],
+   "resolves_in": "III",
+   "resolutions": [
+    {
+     "id": "vetch",
+     "label": "Out from under Vetch (Book I)",
+     "needs": "Bell Street"
+    },
+    {
+     "id": "two",
+     "label": "Section Two without its lead pilot (Book III)",
+     "needs": "The Young One unmasked"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "bell-street",
+   "name": "Bell Street",
+   "question": "What really happened in that street?",
+   "summary": "The Envoy: one evening, thirteen people, nine roads to the truth.",
+   "drivers": [
+    "hori",
+    "sumida",
+    "wren",
+    "soldier"
+   ],
+   "resolves_in": "III",
+   "resolutions": [
+    {
+     "id": "publish",
+     "label": "Published",
+     "needs": "Her name and a witness"
+    },
+    {
+     "id": "hori",
+     "label": "Taken to Hori: believed at last",
+     "needs": "Trust"
+    },
+    {
+     "id": "manako",
+     "label": "Taken to Manako",
+     "needs": "They know who he is"
+    },
+    {
+     "id": "kept",
+     "label": "Kept",
+     "needs": "Silence"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "gangs",
+   "name": "The gangs and Mr. Croglang",
+   "question": "Who profits from a frightened city?",
+   "summary": "Five gangs, one service each; and money above them, in plain sight, shaking hands.",
+   "drivers": [
+    "rin",
+    "bosses",
+    "croglang"
+   ],
+   "resolves_in": "IV",
+   "resolutions": [
+    {
+     "id": "salt-dogs",
+     "label": "The Salt Dogs: allied, broken or replaced (Book I)",
+     "needs": "Rin's whistle"
+    },
+    {
+     "id": "workshop",
+     "label": "The workshop in the Flats is opened (Book II)",
+     "needs": "The trail of the missing mitflits"
+    },
+    {
+     "id": "exposed",
+     "label": "Croglang exposed",
+     "needs": "The founders pay with their own secret"
+    },
+    {
+     "id": "starved",
+     "label": "Croglang starved",
+     "needs": "Every workshop freed"
+    },
+    {
+     "id": "aboard",
+     "label": "Croglang aboard",
+     "needs": "A deal for berths"
+    },
+    {
+     "id": "claimed",
+     "label": "Croglang claimed",
+     "needs": "The runaway"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "city",
+   "name": "The city's nerve",
+   "question": "Does Kurose face it, or flee?",
+   "summary": "A city that has waited six generations and acts on what the Directorate does, not what it says.",
+   "drivers": [
+    "mayor",
+    "sumida",
+    "kudo"
+   ],
+   "resolves_in": "IV",
+   "resolutions": [
+    {
+     "id": "stands",
+     "label": "The city stands",
+     "needs": "Someone it believes"
+    },
+    {
+     "id": "goes",
+     "label": "The city goes",
+     "needs": "The Nerve breaks"
+    },
+    {
+     "id": "calm",
+     "label": "Kept calm until the sky opens",
+     "needs": "Secrets kept"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "mitflits",
+   "name": "The mitflits",
+   "question": "What does going home mean?",
+   "summary": "Hands cut off from the ship's memory, eyes and mind. Going home is reunion.",
+   "drivers": [
+    "anabala",
+    "bobbin",
+    "pip",
+    "mother"
+   ],
+   "resolves_in": "V",
+   "resolutions": [
+    {
+     "id": "all-go",
+     "label": "All go",
+     "needs": "Anabala wins the argument"
+    },
+    {
+     "id": "split",
+     "label": "The Gathering splits; Bobbin stays",
+     "needs": "The argument unsettled"
+    },
+    {
+     "id": "crew",
+     "label": "They go as crew, eyes and mind restored",
+     "needs": "The Watcher's Crew ending"
+    },
+    {
+     "id": "passengers",
+     "label": "They go as passengers",
+     "needs": "Someone else commands the ship"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "founders",
+   "name": "The founders' ledger",
+   "question": "What did the four leave blank?",
+   "summary": "Eight flashbacks the players write; the present pays each blank back by name. And the guns they kept, and the man they let walk.",
+   "drivers": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back"
+   ],
+   "resolves_in": "V",
+   "resolutions": [
+    {
+     "id": "sails",
+     "label": "Who sails and who stays",
+     "needs": "Second Impact"
+    },
+    {
+     "id": "confession",
+     "label": "Who tells the city how the first rift began",
+     "needs": "The truth known"
+    },
+    {
+     "id": "stone",
+     "label": "Who asks Hyuck's stone its one question",
+     "needs": "Agreement, at last"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "id": "guests",
+   "name": "The Visitors' Book",
+   "question": "Who else is hiding here?",
+   "summary": "Disguised aliens in Kurose; the voyage's ports of call.",
+   "drivers": [
+    "kasa"
+   ],
+   "resolves_in": "V",
+   "resolutions": [
+    {
+     "id": "protected",
+     "label": "Protected",
+     "needs": "The six stand by them"
+    },
+    {
+     "id": "exposed",
+     "label": "Exposed",
+     "needs": "A visitor betrayed"
+    },
+    {
+     "id": "ports",
+     "label": "Ports of call: promises kept on the voyage",
+     "needs": "The book opened"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "id": "raising",
+   "name": "Raising it",
+   "question": "Can a piece of the Watcher be brought up differently?",
+   "summary": "Two experiments: one raised in a watched cell, one by the six. One of them becomes the ship's eyes.",
+   "drivers": [
+    "shinobu",
+    "stray",
+    "kudo"
+   ],
+   "resolves_in": "V",
+   "resolutions": [
+    {
+     "id": "stray",
+     "label": "The stray takes the bridge",
+     "needs": "Fed, taught, and asked"
+    },
+    {
+     "id": "shinobu",
+     "label": "Shinobu takes the bridge, by her own choice",
+     "needs": "Understood before anyone acted"
+    },
+    {
+     "id": "neither",
+     "label": "Neither: Manako's fragment, or sailing blind",
+     "needs": "Neglect, or good intentions"
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "w1",
+   "arc": "watcher",
+   "ch": 1,
+   "at": 0.8,
+   "kind": "fight",
+   "title": "Three things from the sea",
+   "text": "The live-fire exercise. Three children rise and go for the range, the ferry and the city. The section's own volley made them violent: the GM's secret.",
+   "characters": [
+    "watcher",
+    "wren",
+    "vetch"
+   ],
+   "cross": [
+    "section-nine",
+    "directorate",
+    "city"
+   ],
+   "events": {
+    "watcher": "appears"
+   }
+  },
+  {
+   "id": "w2",
+   "arc": "watcher",
+   "ch": 2,
+   "at": 0.45,
+   "kind": "fight",
+   "title": "The movers",
+   "text": "The fish market. Things that hunt whatever moves. The Faithful kneel and are passed over. One has copied the gnoll statue and turns on its own reflection.",
+   "characters": [
+    "watcher",
+    "faithful",
+    "sumida"
+   ],
+   "cross": [
+    "manako",
+    "city",
+    "founders"
+   ],
+   "events": {
+    "watcher": "returns"
+   }
+  },
+  {
+   "id": "w3",
+   "arc": "watcher",
+   "ch": 3,
+   "at": 0.58,
+   "kind": "fight",
+   "title": "Breakers",
+   "text": "The Works Yard. They go for the same joint on every Gen 1, and for the six's own refits. One rolls Recall Knowledge against a player.",
+   "characters": [
+    "watcher",
+    "taka",
+    "brack"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "watcher": "returns"
+   }
+  },
+  {
+   "id": "w4",
+   "arc": "watcher",
+   "ch": 4,
+   "at": 0.93,
+   "kind": "deepen",
+   "title": "Its first note on them",
+   "text": "Bell Street. It stood and looked. Now its file reads \"these watch back\", or \"these strike first\".",
+   "characters": [
+    "watcher"
+   ],
+   "cross": [
+    "bell-street"
+   ],
+   "events": {
+    "watcher": "returns"
+   }
+  },
+  {
+   "id": "w5",
+   "arc": "watcher",
+   "ch": 5,
+   "at": 0.3,
+   "kind": "fight",
+   "title": "Made of home",
+   "text": "A contact where no Sap was ever released: inside the island, at the hangar. Seekers go for the hatches of the new machines.",
+   "characters": [
+    "watcher"
+   ],
+   "cross": [
+    "directorate",
+    "section-nine"
+   ],
+   "events": {
+    "watcher": "returns"
+   }
+  },
+  {
+   "id": "w6",
+   "arc": "watcher",
+   "ch": 5,
+   "at": 0.78,
+   "kind": "deepen",
+   "title": "Against the plan",
+   "text": "They planned it in their messages. The next fight opens with the enemy placed exactly against that plan.",
+   "characters": [
+    "watcher",
+    "wren"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w7",
+   "arc": "watcher",
+   "ch": 7,
+   "at": 0.7,
+   "kind": "deepen",
+   "title": "Two readers",
+   "text": "A line one of them only ever typed comes out of a stranger's mouth. A Directorate unit is already where they meant to go.",
+   "characters": [
+    "watcher",
+    "takamine"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w8",
+   "arc": "watcher",
+   "ch": 8,
+   "at": 0.42,
+   "kind": "deepen",
+   "title": "The line on the map",
+   "text": "Plot the contacts. They drift, one by one, towards the dig. It is not attacking the city. It is trying to get somewhere.",
+   "characters": [
+    "watcher",
+    "wren"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w9",
+   "arc": "watcher",
+   "ch": 8,
+   "at": 0.68,
+   "kind": "deepen",
+   "title": "The convoy",
+   "text": "The base locks down while the fuel goes to the vault. Watching the guard, it learns what matters most.",
+   "characters": [
+    "watcher",
+    "commander",
+    "soldier"
+   ],
+   "cross": [
+    "directorate",
+    "hands"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w10",
+   "arc": "watcher",
+   "ch": 8,
+   "at": 0.97,
+   "kind": "deepen",
+   "title": "In the ground",
+   "text": "Book II ends in the dig. Through a lens, the thing is packed round the buried ship like frost on a pipe. Nobody is doing it. It follows a call.",
+   "characters": [
+    "watcher",
+    "anabala"
+   ],
+   "cross": [
+    "mitflits",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w11",
+   "arc": "watcher",
+   "ch": 10,
+   "at": 0.4,
+   "kind": "fight",
+   "title": "It grows on the alarm",
+   "text": "New children hit several of the Directorate's own sites at once. Every siren makes it worse.",
+   "characters": [
+    "watcher",
+    "wren",
+    "commander"
+   ],
+   "cross": [
+    "city",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w12",
+   "arc": "watcher",
+   "ch": 11,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "What it was for",
+   "text": "They say it aloud themselves: a lost ship's eyes. It was trying to say hello.",
+   "characters": [
+    "watcher",
+    "hori",
+    "rika",
+    "mother",
+    "rand"
+   ],
+   "cross": [
+    "bell-street",
+    "founders",
+    "mitflits"
+   ],
+   "events": {
+    "mother": "returns"
+   }
+  },
+  {
+   "id": "w13",
+   "arc": "watcher",
+   "ch": 11,
+   "at": 0.82,
+   "kind": "fight",
+   "title": "The Reel",
+   "text": "A fight opens with their own last fight played back at them, words included, with Rupiah's anthem hummed in it.",
+   "characters": [
+    "watcher"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w14",
+   "arc": "watcher",
+   "ch": 12,
+   "at": 0.95,
+   "kind": "deepen",
+   "title": "Grain by grain",
+   "text": "The cradle is empty. The seals were checked every day for a hundred and ninety years, and the door was never opened.",
+   "characters": [
+    "watcher",
+    "manako"
+   ],
+   "cross": [
+    "directorate",
+    "manako"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w15",
+   "arc": "watcher",
+   "ch": 13,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "Borrowed faces",
+   "text": "People-shaped children walk the streets and talk. One greets a player by a nickname from their messages. One wears Aoi's face.",
+   "characters": [
+    "watcher",
+    "manako",
+    "kiri"
+   ],
+   "cross": [
+    "manako",
+    "hands",
+    "bell-street"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w16",
+   "arc": "watcher",
+   "ch": 14,
+   "at": 0.2,
+   "kind": "deepen",
+   "title": "The runaway",
+   "text": "A contact grows instead of draining away. Its children make their own Sap. It needs nobody now.",
+   "characters": [
+    "watcher",
+    "croglang",
+    "abraxas"
+   ],
+   "cross": [
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w17",
+   "arc": "watcher",
+   "ch": 14,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "The violet knot",
+   "text": "Over the dig, the eyes fold inward round a violet glow. Everyone calls it a weapon. To the Watcher it is a way through.",
+   "characters": [
+    "watcher",
+    "rupiah",
+    "shucks"
+   ],
+   "cross": [
+    "founders",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w18",
+   "arc": "watcher",
+   "ch": 15,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "Second Impact",
+   "text": "The knot opens over Kurose: torn, or clean. Nothing could have stopped it. What they did decided how.",
+   "characters": [
+    "watcher",
+    "abraxas"
+   ],
+   "cross": [
+    "city",
+    "mitflits",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w19",
+   "arc": "watcher",
+   "ch": 17,
+   "at": 0.6,
+   "kind": "deepen",
+   "title": "News from home",
+   "text": "Messages arrive late and worse. The swarm makes its own Sap, and Abraxas sits beside it, keeping a catalogue.",
+   "characters": [
+    "watcher",
+    "abraxas"
+   ],
+   "cross": [
+    "city",
+    "founders"
+   ],
+   "events": {
+    "abraxas": "returns"
+   }
+  },
+  {
+   "id": "w20",
+   "arc": "watcher",
+   "ch": 20,
+   "at": 0.82,
+   "kind": "resolve",
+   "title": "The asking",
+   "text": "The battle is the epilogue. The scene is asking the navigator they raised to call the rest of it home.",
+   "characters": [
+    "watcher",
+    "stray",
+    "shinobu",
+    "pip",
+    "anabala",
+    "abraxas",
+    "mother"
+   ],
+   "cross": [
+    "mitflits",
+    "raising",
+    "founders"
+   ],
+   "events": {
+    "watcher": "ends"
+   },
+   "resolution": "watcher"
+  },
+  {
+   "id": "m1",
+   "arc": "manako",
+   "ch": 1,
+   "at": 0.5,
+   "kind": "intro",
+   "title": "The tea house",
+   "text": "The Errand. A kind old man who beat the same trick forty years ago tells them how. He helps, and then he finishes his tea.",
+   "characters": [
+    "manako"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "manako": "appears"
+   }
+  },
+  {
+   "id": "m2",
+   "arc": "manako",
+   "ch": 2,
+   "at": 0.72,
+   "kind": "breather",
+   "title": "The Tea House Again",
+   "text": "They tell him about the fortnight. He asks about the machines. Anything typed to him is read twice.",
+   "characters": [
+    "manako"
+   ],
+   "cross": [
+    "watcher",
+    "directorate"
+   ],
+   "events": {
+    "manako": "returns"
+   }
+  },
+  {
+   "id": "m3",
+   "arc": "manako",
+   "ch": 3,
+   "at": 0.25,
+   "kind": "deepen",
+   "title": "They fired first",
+   "text": "Offstage. The Young One tells him how the three things woke. He does not see enemies. He sees Hori. He wants them warned.",
+   "characters": [
+    "manako",
+    "young-one"
+   ],
+   "cross": [
+    "hands",
+    "bell-street"
+   ],
+   "events": {}
+  },
+  {
+   "id": "m4",
+   "arc": "manako",
+   "ch": 4,
+   "at": 0.78,
+   "kind": "deepen",
+   "title": "Keep away from that street",
+   "text": "Canon's one odd clue: he tells whoever has his number to stay away from a certain street on a certain evening. The Directorate's readers file it.",
+   "characters": [
+    "manako"
+   ],
+   "cross": [
+    "directorate",
+    "bell-street"
+   ],
+   "events": {}
+  },
+  {
+   "id": "m5",
+   "arc": "manako",
+   "ch": 4,
+   "at": 0.95,
+   "kind": "deepen",
+   "title": "A window above the tram loop",
+   "text": "For a moment, a face. He does not come down. What he sees them do decides his mood in Book II.",
+   "characters": [
+    "manako"
+   ],
+   "cross": [
+    "bell-street"
+   ],
+   "events": {
+    "manako": "returns"
+   }
+  },
+  {
+   "id": "m6",
+   "arc": "manako",
+   "ch": 7,
+   "at": 0.58,
+   "kind": "deepen",
+   "title": "The Delighted Man",
+   "text": "Someone asks him how to see the sky again. Nobody has asked him a real question in forty years.",
+   "characters": [
+    "manako"
+   ],
+   "cross": [
+    "hands",
+    "watcher"
+   ],
+   "events": {
+    "manako": "turns"
+   }
+  },
+  {
+   "id": "m7",
+   "arc": "manako",
+   "ch": 9,
+   "at": 0.68,
+   "kind": "fork",
+   "title": "The column",
+   "text": "A black column pouring into the sky, day and night, for a year.",
+   "characters": [
+    "manako",
+    "soldier"
+   ],
+   "cross": [
+    "watcher",
+    "gangs"
+   ],
+   "events": {
+    "manako": "turns"
+   },
+   "fork": [
+    {
+     "label": "Shut it",
+     "sets": "Starves the Watcher now; Heat jumps; Manako is Cornered"
+    },
+    {
+     "label": "Seize it",
+     "sets": "The Directorate has its own Sap"
+    },
+    {
+     "label": "Watch it",
+     "sets": "The trail stays warm, and it keeps feeding"
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "arc": "manako",
+   "ch": 10,
+   "at": 0.58,
+   "kind": "deepen",
+   "title": "He does nothing",
+   "text": "The Young One kills someone in a heist. His next message does not mention it. That is when he becomes culpable.",
+   "characters": [
+    "manako",
+    "young-one"
+   ],
+   "cross": [
+    "hands"
+   ],
+   "events": {}
+  },
+  {
+   "id": "m9",
+   "arc": "manako",
+   "ch": 12,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "A subcontractor",
+   "text": "The Fixer's books: his sacred timetable was a heist schedule. The six should know it before he does.",
+   "characters": [
+    "manako",
+    "fixer"
+   ],
+   "cross": [
+    "gangs",
+    "hands"
+   ],
+   "events": {}
+  },
+  {
+   "id": "m10",
+   "arc": "manako",
+   "ch": 12,
+   "at": 0.68,
+   "kind": "fork",
+   "title": "The accusation",
+   "text": "A player names Cicada's author. Nobody does it for them.",
+   "characters": [
+    "manako",
+    "kiri",
+    "kudo",
+    "takamine"
+   ],
+   "cross": [
+    "bell-street",
+    "hands",
+    "directorate"
+   ],
+   "events": {
+    "manako": "returns"
+   },
+   "fork": [
+    {
+     "label": "In public",
+     "sets": "The Nerve breaks; Kudo; a trial"
+    },
+    {
+     "label": "In private",
+     "sets": "The gentlest road to the Useful Man"
+    },
+    {
+     "label": "To Takamine",
+     "sets": "The Directorate moves that night"
+    },
+    {
+     "label": "Never",
+     "sets": "He is taken on what they typed"
+    }
+   ]
+  },
+  {
+   "id": "m11",
+   "arc": "manako",
+   "ch": 12,
+   "at": 0.97,
+   "kind": "deepen",
+   "title": "At the cradle",
+   "text": "In the dark of the vault they ask whether he took the fuel. He says no; he came for the Lid. Then he works out what did.",
+   "characters": [
+    "manako",
+    "kiri"
+   ],
+   "cross": [
+    "watcher",
+    "directorate"
+   ],
+   "events": {
+    "manako": "turns"
+   }
+  },
+  {
+   "id": "m12",
+   "arc": "manako",
+   "ch": 14,
+   "at": 0.4,
+   "kind": "choice",
+   "title": "Shown",
+   "text": "The stray, raised by someone else. The books. The empty cradle. He cannot be argued with, only shown.",
+   "characters": [
+    "manako",
+    "stray",
+    "shinobu"
+   ],
+   "cross": [
+    "raising",
+    "watcher"
+   ],
+   "events": {
+    "manako": "turns"
+   },
+   "choices": [
+    {
+     "label": "Shown",
+     "sets": "The Useful Man: the only rope"
+    },
+    {
+     "label": "Not shown",
+     "sets": "Frightened to the end"
+    }
+   ]
+  },
+  {
+   "id": "m13",
+   "arc": "manako",
+   "ch": 15,
+   "at": 0.62,
+   "kind": "resolve",
+   "title": "The only rope",
+   "text": "Shown, agreed with, tried, sheltered or lost.",
+   "characters": [
+    "manako",
+    "kudo",
+    "kiri"
+   ],
+   "cross": [
+    "watcher",
+    "hands",
+    "city"
+   ],
+   "events": {
+    "manako": "ends"
+   },
+   "resolution": "manako"
+  },
+  {
+   "id": "h1",
+   "arc": "hands",
+   "ch": 2,
+   "at": 0.58,
+   "kind": "intro",
+   "title": "Ahead of them in the queue",
+   "text": "The Registry Counter. A polite man in front of them has already signed for what they came for.",
+   "characters": [
+    "fixer"
+   ],
+   "cross": [
+    "gangs",
+    "directorate"
+   ],
+   "events": {
+    "fixer": "appears"
+   }
+  },
+  {
+   "id": "h2",
+   "arc": "hands",
+   "ch": 3,
+   "at": 0.4,
+   "kind": "intro",
+   "title": "Kiri's card, Kiri's show",
+   "text": "Mrs. Ando hands one of them a card. Forty kind, educated people in a back room. \"Watch my hands.\" \"Believe me now?\"",
+   "characters": [
+    "kiri",
+    "faithful"
+   ],
+   "cross": [
+    "manako"
+   ],
+   "events": {
+    "kiri": "appears"
+   }
+  },
+  {
+   "id": "h3",
+   "arc": "hands",
+   "ch": 3,
+   "at": 0.8,
+   "kind": "fight",
+   "title": "\"Again.\"",
+   "text": "The ambush. The Soldier takes the evidence back, drops them, kills nobody, calls them Section Nine, and withdraws by the book.",
+   "characters": [
+    "soldier"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "soldier": "appears"
+   },
+   "choices": [
+    {
+     "label": "Chase him",
+     "sets": "He learns they want the fight"
+    },
+    {
+     "label": "Protect the evidence",
+     "sets": "He learns they want the truth"
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "arc": "hands",
+   "ch": 4,
+   "at": 0.5,
+   "kind": "fight",
+   "title": "The Booking Office",
+   "text": "The Fixer, with hook and chain, and a door that was always there. Mrs. Hanabusa surrenders politely.",
+   "characters": [
+    "fixer",
+    "faithful"
+   ],
+   "cross": [
+    "gangs",
+    "bell-street"
+   ],
+   "events": {
+    "fixer": "escapes"
+   }
+  },
+  {
+   "id": "h5",
+   "arc": "hands",
+   "ch": 4,
+   "at": 0.89,
+   "kind": "fight",
+   "title": "The masked fighter",
+   "text": "Across town, a heist crew with impossible guns and a young man in a mask who fights alone. A wound he takes here is still there at lunch on Monday.",
+   "characters": [
+    "young-one"
+   ],
+   "cross": [
+    "gangs",
+    "section-nine"
+   ],
+   "events": {
+    "young-one": "returns"
+   }
+  },
+  {
+   "id": "h6",
+   "arc": "hands",
+   "ch": 4,
+   "at": 0.96,
+   "kind": "deepen",
+   "title": "Kiri's bow",
+   "text": "Every lantern goes out. When they are relit, every kneeling figure has her face. She bows to the six, and is gone.",
+   "characters": [
+    "kiri",
+    "soldier",
+    "rupiah"
+   ],
+   "cross": [
+    "bell-street",
+    "founders"
+   ],
+   "events": {
+    "kiri": "escapes",
+    "soldier": "returns"
+   }
+  },
+  {
+   "id": "h7",
+   "arc": "hands",
+   "ch": 5,
+   "at": 0.55,
+   "kind": "fight",
+   "title": "He corrects them",
+   "text": "The Soldier again. He has noticed the mistake they made last time, and so will they. Once he comes with an offer: a truce to get people out.",
+   "characters": [
+    "soldier"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "soldier": "returns"
+   }
+  },
+  {
+   "id": "h8",
+   "arc": "hands",
+   "ch": 6,
+   "at": 0.5,
+   "kind": "fork",
+   "title": "The Show",
+   "text": "A lens at the door. The roof shutters open. A whole district sees a sky full of eyes. The lenses are collected on the way out.",
+   "characters": [
+    "kiri",
+    "nozomi"
+   ],
+   "cross": [
+    "city",
+    "manako",
+    "watcher"
+   ],
+   "events": {
+    "kiri": "returns"
+   },
+   "fork": [
+    {
+     "label": "Tell the city",
+     "sets": "A win for Cicada; the Nerve jumps"
+    },
+    {
+     "label": "Expose her",
+     "sets": "She loses her stage; the Faithful lose faith in the six"
+    },
+    {
+     "label": "Stay silent",
+     "sets": "The Directorate's habit becomes theirs"
+    },
+    {
+     "label": "Be converted",
+     "sets": "Only if the player wants it"
+    }
+   ]
+  },
+  {
+   "id": "h9",
+   "arc": "hands",
+   "ch": 8,
+   "at": 0.22,
+   "kind": "deepen",
+   "title": "The Fixer's offer",
+   "text": "He hates the workshop; it is the crime lords' and not the cause's. He leaves them an address in the Flats.",
+   "characters": [
+    "fixer"
+   ],
+   "cross": [
+    "gangs",
+    "mitflits"
+   ],
+   "events": {
+    "fixer": "returns"
+   }
+  },
+  {
+   "id": "h10",
+   "arc": "hands",
+   "ch": 8,
+   "at": 0.74,
+   "kind": "choice",
+   "title": "A rooftop during the convoy",
+   "text": "The Soldier is counting vehicles and writing nothing down. If they have learned his counter, they can take him here.",
+   "characters": [
+    "soldier"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "soldier": "returns"
+   },
+   "choices": [
+    {
+     "label": "Take him",
+     "sets": "A cell. Nobody keeps the Cadre's count at zero"
+    },
+    {
+     "label": "Let him go",
+     "sets": "He arranges his own arrest in Chapter 11"
+    }
+   ]
+  },
+  {
+   "id": "h11",
+   "arc": "hands",
+   "ch": 9,
+   "at": 0.25,
+   "kind": "resolve",
+   "title": "The audit",
+   "text": "The one fight the Fixer cannot win. His books join Cicada's money to the gangs, to Nobu, and to a client called Croglang.",
+   "characters": [
+    "fixer",
+    "nobu"
+   ],
+   "cross": [
+    "gangs",
+    "manako"
+   ],
+   "events": {
+    "fixer": "ends"
+   },
+   "resolution": "hands"
+  },
+  {
+   "id": "h12",
+   "arc": "hands",
+   "ch": 10,
+   "at": 0.52,
+   "kind": "deepen",
+   "title": "The killing",
+   "text": "A heist goes wrong. The masked fighter kills someone in panic and builds a doctrine backwards to justify it.",
+   "characters": [
+    "young-one"
+   ],
+   "cross": [
+    "manako",
+    "city"
+   ],
+   "events": {
+    "young-one": "returns"
+   }
+  },
+  {
+   "id": "h13",
+   "arc": "hands",
+   "ch": 11,
+   "at": 0.3,
+   "kind": "resolve",
+   "title": "His own arrest",
+   "text": "The Soldier arranges to be caught, and tells Bell Street from the inside. What they offer decides what else he says.",
+   "characters": [
+    "soldier"
+   ],
+   "cross": [
+    "bell-street"
+   ],
+   "events": {
+    "soldier": "ends"
+   },
+   "resolution": "hands"
+  },
+  {
+   "id": "h14",
+   "arc": "hands",
+   "ch": 12,
+   "at": 0.18,
+   "kind": "deepen",
+   "title": "The private list",
+   "text": "Kiri has been working through the people who wronged Manako. Shucks and Nobu are on it. The hunt becomes a rescue.",
+   "characters": [
+    "kiri",
+    "shucks",
+    "nobu"
+   ],
+   "cross": [
+    "founders",
+    "directorate"
+   ],
+   "events": {
+    "kiri": "returns"
+   }
+  },
+  {
+   "id": "h15",
+   "arc": "hands",
+   "ch": 12,
+   "at": 0.52,
+   "kind": "resolve",
+   "title": "Unmasked",
+   "text": "The voice they knew from lunch. Permission given, or refused.",
+   "characters": [
+    "young-one",
+    "section-two"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "young-one": "ends"
+   },
+   "resolution": "hands"
+  },
+  {
+   "id": "h16",
+   "arc": "hands",
+   "ch": 12,
+   "at": 0.9,
+   "kind": "deepen",
+   "title": "No stage at all",
+   "text": "Kiri leads the Cadre into a vault where nobody dares strike a blow. For once she has to talk.",
+   "characters": [
+    "kiri"
+   ],
+   "cross": [
+    "directorate",
+    "manako"
+   ],
+   "events": {
+    "kiri": "returns"
+   }
+  },
+  {
+   "id": "h17",
+   "arc": "hands",
+   "ch": 14,
+   "at": 0.72,
+   "kind": "resolve",
+   "title": "The succession",
+   "text": "She will not wear Aoi's face, and the Watcher does. She leads, is turned, is tried, or sails.",
+   "characters": [
+    "kiri",
+    "manako"
+   ],
+   "cross": [
+    "manako",
+    "watcher"
+   ],
+   "events": {
+    "kiri": "ends"
+   },
+   "resolution": "hands"
+  },
+  {
+   "id": "d1",
+   "arc": "directorate",
+   "ch": 1,
+   "at": 0.25,
+   "kind": "intro",
+   "title": "Assembly, and six irregular screens",
+   "text": "School and service at once. A note on a desk: \"Six of six. Keep them together.\"",
+   "characters": [
+    "shucks",
+    "takamine",
+    "vetch",
+    "rupiah",
+    "wren",
+    "brack"
+   ],
+   "cross": [
+    "founders",
+    "section-nine"
+   ],
+   "events": {
+    "shucks": "appears",
+    "takamine": "appears",
+    "wren": "appears"
+   }
+  },
+  {
+   "id": "d2",
+   "arc": "directorate",
+   "ch": 1,
+   "at": 0.93,
+   "kind": "deepen",
+   "title": "The Hammer",
+   "text": "Wrong; he would give the order again; glad they are alive. Wren puts her record beside theirs.",
+   "characters": [
+    "takamine",
+    "wren",
+    "shucks",
+    "sumida"
+   ],
+   "cross": [
+    "section-nine",
+    "city"
+   ],
+   "events": {
+    "takamine": "returns",
+    "sumida": "appears"
+   }
+  },
+  {
+   "id": "d3",
+   "arc": "directorate",
+   "ch": 2,
+   "at": 0.95,
+   "kind": "choice",
+   "title": "The report",
+   "text": "Vetch wants the official line. What they saw is stranger.",
+   "characters": [
+    "vetch",
+    "takamine",
+    "rand",
+    "wren"
+   ],
+   "cross": [
+    "section-nine",
+    "city"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "The line",
+     "sets": "Posture calm; Wren disappointed"
+    },
+    {
+     "label": "What they saw",
+     "sets": "Takamine marks them as worth watching"
+    },
+    {
+     "label": "The guns: \"it stood up after we fired\"",
+     "sets": "He keeps the page in his own drawer"
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "arc": "directorate",
+   "ch": 4,
+   "at": 0.99,
+   "kind": "deepen",
+   "title": "The line is revised",
+   "text": "Out From Under. Takamine changes the official line in front of them and writes on their files in his own hand.",
+   "characters": [
+    "takamine",
+    "vetch"
+   ],
+   "cross": [
+    "section-nine",
+    "bell-street"
+   ],
+   "events": {
+    "takamine": "returns"
+   }
+  },
+  {
+   "id": "d5",
+   "arc": "directorate",
+   "ch": 8,
+   "at": 0.55,
+   "kind": "deepen",
+   "title": "They read our mail",
+   "text": "A briefing quotes one of their private messages. Pressed, Takamine shows them the clause they signed on day one. Wren explains how it works, and is ashamed.",
+   "characters": [
+    "takamine",
+    "wren"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "takamine": "returns",
+    "wren": "returns"
+   },
+   "choices": [
+    {
+     "label": "Confront him",
+     "sets": "His respect, and a tighter policy"
+    },
+    {
+     "label": "Feed it false plans",
+     "sets": "Their first lie to the Watcher"
+    },
+    {
+     "label": "Move to paper",
+     "sets": "The Watcher goes blind to them"
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "arc": "directorate",
+   "ch": 8,
+   "at": 0.85,
+   "kind": "deepen",
+   "title": "A word: the Lid",
+   "text": "The Transparency Advocate, refused the inventory for the third time, lets it slip.",
+   "characters": [
+    "advocate",
+    "commander"
+   ],
+   "cross": [
+    "manako"
+   ],
+   "events": {
+    "advocate": "returns"
+   }
+  },
+  {
+   "id": "d7",
+   "arc": "directorate",
+   "ch": 10,
+   "at": 0.22,
+   "kind": "deepen",
+   "title": "The ban, and the fortress turn",
+   "text": "The Directorate bans the lenses and pulls in from the outer districts. It looks like a cover-up.",
+   "characters": [
+    "commander",
+    "takamine"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {}
+  },
+  {
+   "id": "d8",
+   "arc": "directorate",
+   "ch": 10,
+   "at": 0.75,
+   "kind": "choice",
+   "title": "The Commander asks for it",
+   "text": "Posture reaches Readied. The six are in the room, and they have just played the Glass Shoal.",
+   "characters": [
+    "commander",
+    "takamine",
+    "rupiah"
+   ],
+   "cross": [
+    "city",
+    "manako",
+    "founders"
+   ],
+   "events": {
+    "commander": "appears"
+   },
+   "choices": [
+    {
+     "label": "They argue it down",
+     "sets": "The Lid stays below"
+    },
+    {
+     "label": "They stay silent",
+     "sets": "It comes up to a test bay"
+    }
+   ]
+  },
+  {
+   "id": "d9",
+   "arc": "directorate",
+   "ch": 12,
+   "at": 0.86,
+   "kind": "fork",
+   "title": "The vault",
+   "text": "Three crews in Deep Storage, under a warning the players carved in 4771. The Cadre has come to break the Lid.",
+   "characters": [
+    "kiri",
+    "manako",
+    "croglang",
+    "advocate",
+    "commander",
+    "hyuck",
+    "anabala"
+   ],
+   "cross": [
+    "hands",
+    "manako",
+    "gangs",
+    "founders",
+    "watcher"
+   ],
+   "events": {
+    "advocate": "ends"
+   },
+   "fork": [
+    {
+     "label": "Stop the Cadre",
+     "sets": "The Directorate keeps its last tool, and the six will hold its trigger"
+    },
+    {
+     "label": "Let them break it",
+     "sets": "Manako was right about one thing, and nobody can buy the city a day"
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "arc": "directorate",
+   "ch": 13,
+   "at": 0.15,
+   "kind": "deepen",
+   "title": "The six inherit",
+   "text": "The people whose judgement failed resign. The six take command under the clause the players wrote in 4726.",
+   "characters": [
+    "takamine",
+    "commander",
+    "rupiah"
+   ],
+   "cross": [
+    "founders",
+    "section-nine"
+   ],
+   "events": {
+    "commander": "ends"
+   }
+  },
+  {
+   "id": "d11",
+   "arc": "directorate",
+   "ch": 14,
+   "at": 0.32,
+   "kind": "choice",
+   "title": "The temptation",
+   "text": "A piece of Mother in every Gen 2 means the Directorate could borrow the Watcher's eyes.",
+   "characters": [
+    "mother",
+    "anabala",
+    "mayor"
+   ],
+   "cross": [
+    "watcher",
+    "city"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "Use them",
+     "sets": "Towards the Caged ending. It learns from how they are used"
+    },
+    {
+     "label": "Refuse",
+     "sets": "They stay its own"
+    }
+   ]
+  },
+  {
+   "id": "d12",
+   "arc": "directorate",
+   "ch": 14,
+   "at": 0.85,
+   "kind": "fork",
+   "title": "The Lid",
+   "text": "They command the Directorate now. The trigger is theirs.",
+   "characters": [
+    "takamine",
+    "manako",
+    "rupiah",
+    "wren"
+   ],
+   "cross": [
+    "watcher",
+    "manako",
+    "city",
+    "founders"
+   ],
+   "events": {},
+   "fork": [
+    {
+     "label": "Fire it at the knot",
+     "sets": "The sky tears. Second Impact at once, and violent"
+    },
+    {
+     "label": "Hold it",
+     "sets": "The knot opens clean: a road a ship can follow"
+    },
+    {
+     "label": "Keep it for after",
+     "sets": "It folds the open rift shut for about a day: long enough to get a city out"
+    }
+   ]
+  },
+  {
+   "id": "d13",
+   "arc": "directorate",
+   "ch": 15,
+   "at": 0.32,
+   "kind": "fork",
+   "title": "Sirens or silence",
+   "text": "The first real alarm in a hundred and fifty years, and it feeds the thing that made the rift.",
+   "characters": [
+    "wren",
+    "teachers"
+   ],
+   "cross": [
+    "city",
+    "watcher"
+   ],
+   "events": {
+    "wren": "returns",
+    "teachers": "ends"
+   },
+   "fork": [
+    {
+     "label": "Sound every siren",
+     "sets": "Everyone is warned. The Watcher grows"
+    },
+    {
+     "label": "Go silent",
+     "sets": "Bells, runners and lamps. Fewer are warned, more slowly"
+    }
+   ]
+  },
+  {
+   "id": "d14",
+   "arc": "directorate",
+   "ch": 15,
+   "at": 0.68,
+   "kind": "resolve",
+   "title": "Held, hardened, emptied or bought",
+   "text": "What the Directorate is, on the day the ship lifts.",
+   "characters": [
+    "takamine",
+    "rupiah",
+    "wren",
+    "shucks"
+   ],
+   "cross": [
+    "city",
+    "founders"
+   ],
+   "events": {},
+   "resolution": "directorate"
+  },
+  {
+   "id": "s1",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.08,
+   "kind": "intro",
+   "title": "The section nobody wants",
+   "text": "Six strangers, six ways into the city, one petty officer.",
+   "characters": [
+    "vetch",
+    "taka",
+    "nobu",
+    "tanabe"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "vetch": "appears",
+    "taka": "appears",
+    "nobu": "appears",
+    "tanabe": "appears"
+   }
+  },
+  {
+   "id": "s2",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.4,
+   "kind": "breather",
+   "title": "A fool's errand for a bubble",
+   "text": "The docket. They can turn it on the man who sent it.",
+   "characters": [
+    "vetch",
+    "nobu",
+    "rand"
+   ],
+   "cross": [
+    "manako",
+    "founders"
+   ],
+   "events": {
+    "rand": "appears"
+   }
+  },
+  {
+   "id": "s3",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.84,
+   "kind": "fork",
+   "title": "Obey Vetch, or go",
+   "text": "The first real choice of the campaign, already written.",
+   "characters": [
+    "vetch",
+    "wren"
+   ],
+   "cross": [
+    "watcher",
+    "directorate"
+   ],
+   "events": {},
+   "fork": [
+    {
+     "label": "Go",
+     "sets": "The hearing; the names on the board; the response roster"
+    },
+    {
+     "label": "Obey",
+     "sets": "The targets are hurt; Section Two gets the next call"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.89,
+   "kind": "deepen",
+   "title": "\"Section Nine? Not bad.\"",
+   "text": "The favoured section arrives when the work is done. Its lead pilot is friendly, and measuring.",
+   "characters": [
+    "young-one",
+    "section-two"
+   ],
+   "cross": [
+    "hands"
+   ],
+   "events": {
+    "young-one": "appears",
+    "section-two": "appears"
+   }
+  },
+  {
+   "id": "s5",
+   "arc": "section-nine",
+   "ch": 2,
+   "at": 0.18,
+   "kind": "breather",
+   "title": "A lesson: why animals leave",
+   "text": "Natural history. It pays off twice before the Book is out.",
+   "characters": [
+    "teachers"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "teachers": "returns"
+   }
+  },
+  {
+   "id": "s6",
+   "arc": "section-nine",
+   "ch": 3,
+   "at": 0.32,
+   "kind": "breather",
+   "title": "Sports Day",
+   "text": "An inter-section relay. Vetch coaches them, badly and in earnest. A gnoll in a prototype nearly wins. The Watcher watches every trick.",
+   "characters": [
+    "section-two",
+    "young-one",
+    "hyuck",
+    "vetch"
+   ],
+   "cross": [
+    "watcher",
+    "founders"
+   ],
+   "events": {
+    "hyuck": "appears",
+    "vetch": "returns"
+   }
+  },
+  {
+   "id": "s7",
+   "arc": "section-nine",
+   "ch": 3,
+   "at": 0.64,
+   "kind": "choice",
+   "title": "Taka's choice, or theirs",
+   "text": "A Breaker and an evacuation route.",
+   "characters": [
+    "taka"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "taka": "turns"
+   },
+   "choices": [
+    {
+     "label": "They cover the route",
+     "sets": "He buys them noodles and tells them about the friend he lost"
+    },
+    {
+     "label": "They do not",
+     "sets": "His machine is wrecked, and they visit him in hospital"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "arc": "section-nine",
+   "ch": 4,
+   "at": 0.1,
+   "kind": "deepen",
+   "title": "Duty Section",
+   "text": "They can send themselves to a contact. Vetch is outranked. A requisition is approved already, in green ink.",
+   "characters": [
+    "vetch",
+    "rand",
+    "nozomi"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "s9",
+   "arc": "section-nine",
+   "ch": 4,
+   "at": 0.92,
+   "kind": "deepen",
+   "title": "The other street",
+   "text": "Two tram stops away, Section Two opens fire and a street is wrecked. Their lead pilot was off sick.",
+   "characters": [
+    "section-two"
+   ],
+   "cross": [
+    "bell-street",
+    "hands",
+    "city"
+   ],
+   "events": {
+    "section-two": "returns"
+   }
+  },
+  {
+   "id": "s10",
+   "arc": "section-nine",
+   "ch": 4,
+   "at": 0.985,
+   "kind": "resolve",
+   "title": "Out from under Vetch",
+   "text": "Over him, past him, or with him.",
+   "characters": [
+    "vetch",
+    "takamine"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "vetch": "turns"
+   },
+   "resolution": "section-nine"
+  },
+  {
+   "id": "s11",
+   "arc": "section-nine",
+   "ch": 5,
+   "at": 0.15,
+   "kind": "deepen",
+   "title": "Machines only they can fly",
+   "text": "The section nobody wanted now has the Frames nobody else can use. Taka flies as their wingman, and admits the new ones frighten him.",
+   "characters": [
+    "section-two",
+    "taka",
+    "brack",
+    "young-one"
+   ],
+   "cross": [
+    "directorate",
+    "mitflits"
+   ],
+   "events": {
+    "taka": "returns"
+   }
+  },
+  {
+   "id": "s12",
+   "arc": "section-nine",
+   "ch": 6,
+   "at": 0.82,
+   "kind": "breather",
+   "title": "The museum trip",
+   "text": "A school outing. A mislabelled lump in a glass case whispers to anyone who stops.",
+   "characters": [
+    "teachers",
+    "mother"
+   ],
+   "cross": [
+    "watcher",
+    "mitflits"
+   ],
+   "events": {
+    "mother": "appears"
+   }
+  },
+  {
+   "id": "s13",
+   "arc": "section-nine",
+   "ch": 9,
+   "at": 0.85,
+   "kind": "deepen",
+   "title": "\"He was sick that night too\"",
+   "text": "Lucan and Obi start counting the nights their lead pilot was away.",
+   "characters": [
+    "section-two"
+   ],
+   "cross": [
+    "hands"
+   ],
+   "events": {
+    "section-two": "returns"
+   }
+  },
+  {
+   "id": "s14",
+   "arc": "section-nine",
+   "ch": 10,
+   "at": 0.12,
+   "kind": "breather",
+   "title": "The exam nobody can cancel",
+   "text": "The timetable carries on through an invasion, because nobody has the authority to stop it.",
+   "characters": [
+    "teachers"
+   ],
+   "cross": [],
+   "events": {}
+  },
+  {
+   "id": "s15",
+   "arc": "section-nine",
+   "ch": 12,
+   "at": 0.56,
+   "kind": "resolve",
+   "title": "Section Two without him",
+   "text": "Whichever of the two they treated better comes to them first.",
+   "characters": [
+    "section-two"
+   ],
+   "cross": [
+    "hands"
+   ],
+   "events": {
+    "section-two": "turns"
+   },
+   "resolution": "section-nine"
+  },
+  {
+   "id": "s16",
+   "arc": "section-nine",
+   "ch": 14,
+   "at": 0.1,
+   "kind": "breather",
+   "title": "Graduation",
+   "text": "Played straight: families, speeches. Anyone holding a banned lens sees the sky full of eyes.",
+   "characters": [
+    "teachers",
+    "taka"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "b1",
+   "arc": "bell-street",
+   "ch": 1,
+   "at": 0.15,
+   "kind": "intro",
+   "title": "\"The Bell Street séance\"",
+   "text": "An old soldier on the train: a foreign army that shot a woman last spring and called it a séance.",
+   "characters": [],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "b2",
+   "arc": "bell-street",
+   "ch": 2,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "No magic of any kind",
+   "text": "The public court record, a constable named Hori, and fresh flowers at the foot of the tram-loop pole every Thursday.",
+   "characters": [
+    "hori",
+    "sumida",
+    "tanabe",
+    "rika"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {
+    "hori": "appears",
+    "rika": "appears"
+   }
+  },
+  {
+   "id": "b3",
+   "arc": "bell-street",
+   "ch": 2,
+   "at": 0.88,
+   "kind": "deepen",
+   "title": "Wren's question",
+   "text": "Tea at the hangar door. Does the police file on last spring name a woman?",
+   "characters": [
+    "wren"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "wren": "turns"
+   }
+  },
+  {
+   "id": "b4",
+   "arc": "bell-street",
+   "ch": 3,
+   "at": 0.7,
+   "kind": "deepen",
+   "title": "\"It had a woman's face\"",
+   "text": "A second visit to a bicycle stall. He stops there.",
+   "characters": [
+    "hori"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "hori": "returns"
+   }
+  },
+  {
+   "id": "b5",
+   "arc": "bell-street",
+   "ch": 4,
+   "at": 0.55,
+   "kind": "deepen",
+   "title": "\"For A.\"",
+   "text": "One entry in Mrs. Hanabusa's exact hand: Bell Street, a date, and two words.",
+   "characters": [
+    "faithful"
+   ],
+   "cross": [
+    "hands",
+    "manako"
+   ],
+   "events": {}
+  },
+  {
+   "id": "b6",
+   "arc": "bell-street",
+   "ch": 4,
+   "at": 0.91,
+   "kind": "fork",
+   "title": "The anniversary",
+   "text": "Sixty people kneeling. Four tall things standing round the place she fell, looking at it. Vetch gives the order to fire.",
+   "characters": [
+    "hori",
+    "tanabe",
+    "faithful",
+    "kiri",
+    "soldier",
+    "manako",
+    "vetch",
+    "sumida",
+    "wren"
+   ],
+   "cross": [
+    "watcher",
+    "hands",
+    "manako",
+    "directorate",
+    "city",
+    "section-nine"
+   ],
+   "events": {
+    "hori": "returns",
+    "tanabe": "returns"
+   },
+   "fork": [
+    {
+     "label": "Hold fire, and make it stick",
+     "sets": "Nobody is hurt. The lie dies in front of a street. The Mirror softens"
+    },
+    {
+     "label": "Fight, and protect the street",
+     "sets": "Heroes. The Mirror hardens. The lance is called"
+    },
+    {
+     "label": "Be at the warehouse",
+     "sets": "The masked fighter, and a street that went badly without them"
+    },
+    {
+     "label": "Obey Vetch and stay away",
+     "sets": "The Soldier holds it alone. The cult is admired"
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "arc": "bell-street",
+   "ch": 7,
+   "at": 0.46,
+   "kind": "deepen",
+   "title": "Hori, on Founding Day",
+   "text": "A public holiday he spends alone. He says the name of the street the Directorate took from him.",
+   "characters": [
+    "hori"
+   ],
+   "cross": [
+    "city",
+    "founders"
+   ],
+   "events": {
+    "hori": "returns"
+   }
+  },
+  {
+   "id": "b8",
+   "arc": "bell-street",
+   "ch": 9,
+   "at": 0.45,
+   "kind": "deepen",
+   "title": "The missing line",
+   "text": "It is in Rand's archive. A clerk tidied it, under policy. Nobody decided anything.",
+   "characters": [
+    "wren",
+    "rand"
+   ],
+   "cross": [
+    "directorate",
+    "founders"
+   ],
+   "events": {
+    "wren": "returns",
+    "rand": "returns"
+   }
+  },
+  {
+   "id": "b9",
+   "arc": "bell-street",
+   "ch": 11,
+   "at": 0.4,
+   "kind": "resolve",
+   "title": "Aoi",
+   "text": "Sumida opens the file and takes them to Hori himself. Believed, he gives them her name.",
+   "characters": [
+    "hori",
+    "sumida",
+    "soldier",
+    "rika",
+    "kudo"
+   ],
+   "cross": [
+    "manako",
+    "watcher",
+    "city"
+   ],
+   "events": {
+    "hori": "ends",
+    "sumida": "turns",
+    "rika": "returns"
+   },
+   "resolution": "bell-street"
+  },
+  {
+   "id": "g1",
+   "arc": "gangs",
+   "ch": 1,
+   "at": 0.6,
+   "kind": "fight",
+   "title": "Flood Tunnel Clearance",
+   "text": "Six giant centipedes in the drains under the old town, and behind them a stack of smuggled crates. Three more crates were tipped off the island's point at first light.",
+   "characters": [],
+   "cross": [
+    "watcher",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "g2",
+   "arc": "gangs",
+   "ch": 2,
+   "at": 0.32,
+   "kind": "choice",
+   "title": "The Tug Yard",
+   "text": "The city asks for a raid on the Salt Dogs. But the fish market is shut, and only the Salt Dogs can carry the city's catch.",
+   "characters": [
+    "rin",
+    "sumida"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {
+    "rin": "appears"
+   },
+   "choices": [
+    {
+     "label": "Raid",
+     "sets": "A price on Section Nine. Rin goes over the side"
+    },
+    {
+     "label": "Skip",
+     "sets": "The Paper Lantern is shut for a night"
+    },
+    {
+     "label": "Talk",
+     "sets": "Eyes on the water; marked as police"
+    },
+    {
+     "label": "Already paid",
+     "sets": "Old Gen talks first"
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "arc": "gangs",
+   "ch": 3,
+   "at": 0.15,
+   "kind": "fight",
+   "title": "The Blue Pigeon",
+   "text": "A fight on a band's beat. A back room with a booking list, and forged permits in a drawer.",
+   "characters": [
+    "bosses"
+   ],
+   "cross": [
+    "hands"
+   ],
+   "events": {
+    "bosses": "appears"
+   }
+  },
+  {
+   "id": "g4",
+   "arc": "gangs",
+   "ch": 3,
+   "at": 0.48,
+   "kind": "fight",
+   "title": "The Counting House",
+   "text": "Polite forgers whose knuckledusters are seals. Save the ledgers from the fire.",
+   "characters": [
+    "bosses"
+   ],
+   "cross": [
+    "hands",
+    "directorate"
+   ],
+   "events": {
+    "bosses": "returns"
+   }
+  },
+  {
+   "id": "g5",
+   "arc": "gangs",
+   "ch": 3,
+   "at": 0.9,
+   "kind": "resolve",
+   "title": "Rin's whistle",
+   "text": "She wants it back and will trade a name for it. The Salt Dogs' story ends: allied, broken or replaced.",
+   "characters": [
+    "rin"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {
+    "rin": "ends"
+   },
+   "resolution": "gangs"
+  },
+  {
+   "id": "g6",
+   "arc": "gangs",
+   "ch": 4,
+   "at": 0.22,
+   "kind": "fight",
+   "title": "The Scrapyard",
+   "text": "Their machines against Mama Sabi's rigs. Three weapons no workshop on Golarion could have made.",
+   "characters": [
+    "bosses",
+    "pip"
+   ],
+   "cross": [
+    "mitflits"
+   ],
+   "events": {
+    "bosses": "returns"
+   }
+  },
+  {
+   "id": "g7",
+   "arc": "gangs",
+   "ch": 6,
+   "at": 0.38,
+   "kind": "deepen",
+   "title": "Some go missing",
+   "text": "Mitflits of the Gathering vanish. It is a police matter the Directorate ignores, and it becomes a shared case.",
+   "characters": [
+    "sumida",
+    "anabala"
+   ],
+   "cross": [
+    "mitflits",
+    "city"
+   ],
+   "events": {
+    "sumida": "returns"
+   }
+  },
+  {
+   "id": "g8",
+   "arc": "gangs",
+   "ch": 7,
+   "at": 0.4,
+   "kind": "intro",
+   "title": "Mr. Croglang",
+   "text": "Founding Day. The donors' chairman thanks the six for the ferry, and shakes Rupiah's hand.",
+   "characters": [
+    "croglang",
+    "rupiah",
+    "hyuck"
+   ],
+   "cross": [
+    "founders",
+    "directorate",
+    "city"
+   ],
+   "events": {
+    "croglang": "appears"
+   }
+  },
+  {
+   "id": "g9",
+   "arc": "gangs",
+   "ch": 8,
+   "at": 0.3,
+   "kind": "resolve",
+   "title": "The workshop in the Flats",
+   "text": "A grey building nobody can account for. The six and Sumida break it open. Bobbin knows the maker's marks on the benches.",
+   "characters": [
+    "sumida",
+    "bobbin",
+    "pip",
+    "bosses"
+   ],
+   "cross": [
+    "mitflits",
+    "city",
+    "founders"
+   ],
+   "events": {
+    "bosses": "ends"
+   },
+   "resolution": "gangs"
+  },
+  {
+   "id": "g10",
+   "arc": "gangs",
+   "ch": 9,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "A client called Croglang",
+   "text": "In the plant's books. For four of the players it is the old name of a castle.",
+   "characters": [
+    "croglang",
+    "faithful"
+   ],
+   "cross": [
+    "manako",
+    "hands"
+   ],
+   "events": {
+    "croglang": "returns"
+   }
+  },
+  {
+   "id": "g11",
+   "arc": "gangs",
+   "ch": 9,
+   "at": 0.82,
+   "kind": "fork",
+   "title": "Nobu",
+   "text": "The Fixer's books reach the quartermaster who has always given them better kit than they were owed.",
+   "characters": [
+    "nobu",
+    "kiri"
+   ],
+   "cross": [
+    "directorate",
+    "manako"
+   ],
+   "events": {
+    "nobu": "turns"
+   },
+   "fork": [
+    {
+     "label": "Expose him",
+     "sets": "The column's money stops, and so does every repair they rely on"
+    },
+    {
+     "label": "Use him",
+     "sets": "They are complicit, and they know it"
+    },
+    {
+     "label": "Shield him",
+     "sets": "He is theirs, and on Kiri's list"
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "arc": "gangs",
+   "ch": 12,
+   "at": 0.92,
+   "kind": "deepen",
+   "title": "\"I know that smell\"",
+   "text": "In the dark of Deep Storage, a gnoll knows a man two hundred years on.",
+   "characters": [
+    "hyuck",
+    "croglang"
+   ],
+   "cross": [
+    "founders",
+    "directorate"
+   ],
+   "events": {
+    "croglang": "escapes",
+    "hyuck": "turns"
+   }
+  },
+  {
+   "id": "g13",
+   "arc": "gangs",
+   "ch": 13,
+   "at": 0.5,
+   "kind": "choice",
+   "title": "Croglang's offer",
+   "text": "Money, crews and every workshop opened, in exchange for berths. He needs pilots the ship will obey.",
+   "characters": [
+    "croglang",
+    "anabala"
+   ],
+   "cross": [
+    "mitflits",
+    "directorate"
+   ],
+   "events": {
+    "croglang": "returns"
+   },
+   "choices": [
+    {
+     "label": "Accept",
+     "sets": "A slaver sails with them"
+    },
+    {
+     "label": "Refuse",
+     "sets": "He tries to take it"
+    }
+   ]
+  },
+  {
+   "id": "g14",
+   "arc": "gangs",
+   "ch": 15,
+   "at": 0.78,
+   "kind": "resolve",
+   "title": "Croglang answered",
+   "text": "Exposed, starved, aboard, answered or claimed.",
+   "characters": [
+    "croglang",
+    "hyuck"
+   ],
+   "cross": [
+    "founders",
+    "mitflits",
+    "watcher"
+   ],
+   "events": {
+    "croglang": "ends"
+   },
+   "resolution": "gangs"
+  },
+  {
+   "id": "c1",
+   "arc": "city",
+   "ch": 1,
+   "at": 0.86,
+   "kind": "intro",
+   "title": "The city sings",
+   "text": "At the ferry rail, people who have waited six generations start the anthem, and it is mournful.",
+   "characters": [
+    "tanabe"
+   ],
+   "cross": [
+    "watcher",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c2",
+   "arc": "city",
+   "ch": 1,
+   "at": 0.7,
+   "kind": "deepen",
+   "title": "An order that names the six",
+   "text": "From above Vetch's head, with no name on it.",
+   "characters": [
+    "mayor"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "mayor": "appears"
+   }
+  },
+  {
+   "id": "c3",
+   "arc": "city",
+   "ch": 2,
+   "at": 0.6,
+   "kind": "deepen",
+   "title": "Three readings",
+   "text": "The cult, the guns, the prophecy: each with a newspaper. The Packers reach for the tin with the ferry ticket in it.",
+   "characters": [
+    "mayor"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c4",
+   "arc": "city",
+   "ch": 4,
+   "at": 0.34,
+   "kind": "deepen",
+   "title": "The reopening rally",
+   "text": "A ribbon, a band, a hired crowd, in the square where a child hunted whatever moved. The mayor's answer to fear is to put a crowd in a square.",
+   "characters": [
+    "mayor",
+    "kasa"
+   ],
+   "cross": [
+    "gangs",
+    "guests"
+   ],
+   "events": {
+    "mayor": "returns"
+   }
+  },
+  {
+   "id": "c5",
+   "arc": "city",
+   "ch": 4,
+   "at": 0.97,
+   "kind": "deepen",
+   "title": "Two streets, side by side",
+   "text": "The Evening Lamp's front page. If the duty lance rolled into the streets, the city has read the signal.",
+   "characters": [
+    "mayor",
+    "section-two"
+   ],
+   "cross": [
+    "bell-street",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c6",
+   "arc": "city",
+   "ch": 6,
+   "at": 0.58,
+   "kind": "deepen",
+   "title": "A district looks up",
+   "text": "LOOK UP on every wall. The Nerve jumps.",
+   "characters": [
+    "kiri"
+   ],
+   "cross": [
+    "hands",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c7",
+   "arc": "city",
+   "ch": 7,
+   "at": 0.44,
+   "kind": "deepen",
+   "title": "A medal from the mayor",
+   "text": "\"You have been such a help to my office.\" The penny drops.",
+   "characters": [
+    "mayor"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "mayor": "returns"
+   }
+  },
+  {
+   "id": "c8",
+   "arc": "city",
+   "ch": 10,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "The city sees",
+   "text": "Lenses in thousands of hands. The exodus surges, and becomes a crime story.",
+   "characters": [
+    "mayor",
+    "sumida",
+    "rin",
+    "tanabe",
+    "faithful",
+    "rika"
+   ],
+   "cross": [
+    "watcher",
+    "manako",
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c9",
+   "arc": "city",
+   "ch": 13,
+   "at": 0.65,
+   "kind": "deepen",
+   "title": "The world arrives",
+   "text": "Adventurers from across Golarion, and forces from every power. Cheliax's are not alive. Some will not wait for permission to strike.",
+   "characters": [
+    "mayor"
+   ],
+   "cross": [
+    "directorate",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c10",
+   "arc": "city",
+   "ch": 15,
+   "at": 0.4,
+   "kind": "deepen",
+   "title": "The anthem, and two papers",
+   "text": "The paid Sakura begin it, the crowd takes it over, and the hired chorus stops being hired. The mayor opens a drawer.",
+   "characters": [
+    "mayor",
+    "kasa",
+    "tanabe"
+   ],
+   "cross": [
+    "founders",
+    "guests"
+   ],
+   "events": {
+    "tanabe": "ends"
+   }
+  },
+  {
+   "id": "c11",
+   "arc": "city",
+   "ch": 15,
+   "at": 0.9,
+   "kind": "resolve",
+   "title": "Stands, goes, or kept calm",
+   "text": "What Kurose is when the ship lifts.",
+   "characters": [
+    "mayor",
+    "sumida",
+    "kudo"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "mayor": "ends"
+   },
+   "resolution": "city"
+  },
+  {
+   "id": "c12",
+   "arc": "city",
+   "ch": 20,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "A city that held",
+   "text": "Whoever stayed has been holding it against the rift.",
+   "characters": [
+    "sumida",
+    "takamine",
+    "bobbin",
+    "vetch"
+   ],
+   "cross": [
+    "directorate",
+    "mitflits"
+   ],
+   "events": {
+    "sumida": "ends"
+   }
+  },
+  {
+   "id": "t1",
+   "arc": "mitflits",
+   "ch": 2,
+   "at": 0.47,
+   "kind": "intro",
+   "title": "Something small and blue",
+   "text": "In the wreckage of the fish market, pulling a brass fitting from a broken stall. A crew chief throws a spanner, and it is gone.",
+   "characters": [],
+   "cross": [
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "t2",
+   "arc": "mitflits",
+   "ch": 3,
+   "at": 0.52,
+   "kind": "choice",
+   "title": "The wall trap",
+   "text": "A harbour job. A mitflit in a trap: foul-mouthed, terrified, refusing the help it obviously needs.",
+   "characters": [
+    "pip"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "pip": "appears"
+   },
+   "choices": [
+    {
+     "label": "Free it",
+     "sets": "Things in Hangar Two are fixed overnight. That is Pip"
+    },
+    {
+     "label": "Leave it",
+     "sets": "They meet Pip later, as someone they failed"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "arc": "mitflits",
+   "ch": 4,
+   "at": 0.26,
+   "kind": "deepen",
+   "title": "Pip goes quiet",
+   "text": "Shown the impossible weapon, Pip tells the only story every mitflit child knows: the Four at the Keep.",
+   "characters": [
+    "pip"
+   ],
+   "cross": [
+    "gangs",
+    "founders"
+   ],
+   "events": {
+    "pip": "returns"
+   }
+  },
+  {
+   "id": "t4",
+   "arc": "mitflits",
+   "ch": 6,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "The Gathering",
+   "text": "Anabala arrives with mitflits from everywhere. Housed badly, complained about in the papers. They say Kurose feels like being watched over.",
+   "characters": [
+    "anabala",
+    "bobbin",
+    "pip"
+   ],
+   "cross": [
+    "founders",
+    "city",
+    "watcher"
+   ],
+   "events": {
+    "anabala": "appears",
+    "bobbin": "appears"
+   }
+  },
+  {
+   "id": "t5",
+   "arc": "mitflits",
+   "ch": 7,
+   "at": 0.22,
+   "kind": "deepen",
+   "title": "The third mode",
+   "text": "Pip stands beside a Gen 2 and talks to its core while the pilot rides. Nobody had tried, because nobody believed anyone was in there.",
+   "characters": [
+    "pip",
+    "brack"
+   ],
+   "cross": [
+    "section-nine",
+    "directorate"
+   ],
+   "events": {
+    "pip": "returns"
+   }
+  },
+  {
+   "id": "t6",
+   "arc": "mitflits",
+   "ch": 10,
+   "at": 0.5,
+   "kind": "fork",
+   "title": "The sit-in",
+   "text": "Bobbin sits in a Frame so nobody can use it, and the workers strike. People in the right, against machines the city needs.",
+   "characters": [
+    "bobbin",
+    "brack",
+    "pip",
+    "nobu"
+   ],
+   "cross": [
+    "directorate",
+    "city"
+   ],
+   "events": {
+    "bobbin": "returns"
+   },
+   "fork": [
+    {
+     "label": "Ask him, in his own language",
+     "sets": "A third way, and the elders' trust"
+    },
+    {
+     "label": "Wait",
+     "sets": "The city goes undefended, and people notice"
+    },
+    {
+     "label": "Break it",
+     "sets": "He dies. The Gathering turns"
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "arc": "mitflits",
+   "ch": 13,
+   "at": 0.4,
+   "kind": "choice",
+   "title": "The split",
+   "text": "Go home now, or stay? A two-century argument comes due.",
+   "characters": [
+    "anabala",
+    "bobbin",
+    "pip"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "All go",
+     "sets": "Kurose loses its riggers"
+    },
+    {
+     "label": "Some stay",
+     "sets": "Bobbin holds Kurose"
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "arc": "mitflits",
+   "ch": 15,
+   "at": 0.86,
+   "kind": "deepen",
+   "title": "The ship lifts",
+   "text": "The search ship leaves through the rift, without the six. A crew of woken mitflits believe they are sailing for Golarion.",
+   "characters": [
+    "anabala",
+    "pip",
+    "hyuck"
+   ],
+   "cross": [
+    "watcher",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "t9",
+   "arc": "mitflits",
+   "ch": 18,
+   "at": 0.58,
+   "kind": "breather",
+   "title": "Ayes and nays",
+   "text": "The ship's first election in ten thousand years: who commands it. Her crew are honest people who believed a liar. It is bedlam, exactly as it was at Gauntlight.",
+   "characters": [
+    "pip",
+    "anabala"
+   ],
+   "cross": [
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "t10",
+   "arc": "mitflits",
+   "ch": 18,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "Landfall",
+   "text": "Home, hard to recognise: property returned, a house kept by machines, or childhood outgrown.",
+   "characters": [
+    "anabala",
+    "pip",
+    "mother"
+   ],
+   "cross": [
+    "watcher",
+    "guests"
+   ],
+   "events": {}
+  },
+  {
+   "id": "t11",
+   "arc": "mitflits",
+   "ch": 20,
+   "at": 0.6,
+   "kind": "resolve",
+   "title": "Home",
+   "text": "All, some, as crew, or as passengers.",
+   "characters": [
+    "anabala",
+    "bobbin",
+    "pip"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "anabala": "ends",
+    "bobbin": "ends",
+    "pip": "ends"
+   },
+   "resolution": "mitflits"
+  },
+  {
+   "id": "f1",
+   "arc": "founders",
+   "ch": 1,
+   "at": 0.32,
+   "kind": "intro",
+   "title": "\"Yes, that one.\"",
+   "text": "A doctor called Mordant. Four signatures under glass. A gnoll whooping on the open net.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "rupiah": "appears"
+   }
+  },
+  {
+   "id": "x1",
+   "arc": "founders",
+   "ch": 4,
+   "at": 0.995,
+   "kind": "flashback",
+   "title": "Flashback 1 · The Proof (4721)",
+   "text": "A splinter of the rift, one petal of the First Morning, and two people who fall out of the light alive. The new players take them from that moment. How many more petals the four spend on the road is the table's number.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back"
+   ],
+   "cross": [
+    "bell-street",
+    "city"
+   ],
+   "events": {
+    "two-who-came-back": "appears"
+   }
+  },
+  {
+   "id": "x6",
+   "arc": "founders",
+   "ch": 6,
+   "at": 0.36,
+   "kind": "flashback",
+   "title": "Flashback 2 · Gauntlight (4721)",
+   "text": "The four come home to a keep under siege. A workshop, a promise in the players' own words, and the two who came back beside them.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back",
+    "bobbin",
+    "croglang"
+   ],
+   "cross": [
+    "mitflits",
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "f2",
+   "arc": "founders",
+   "ch": 5,
+   "at": 0.66,
+   "kind": "breather",
+   "title": "Rand's charades",
+   "text": "A severed hand on a kite, pointing, tapping, miming with increasing fury, leading them to the only honest archive on the base.",
+   "characters": [
+    "rand",
+    "shucks"
+   ],
+   "cross": [
+    "bell-street",
+    "directorate"
+   ],
+   "events": {
+    "rand": "returns",
+    "shucks": "returns"
+   }
+  },
+  {
+   "id": "f3",
+   "arc": "founders",
+   "ch": 7,
+   "at": 0.34,
+   "kind": "breather",
+   "title": "Founding Day",
+   "text": "The painting of four tall humans, the ribbon, the anthem. The statue is right and the pictures are wrong.",
+   "characters": [
+    "rupiah",
+    "hyuck"
+   ],
+   "cross": [
+    "city",
+    "gangs"
+   ],
+   "events": {
+    "rupiah": "returns",
+    "hyuck": "returns"
+   }
+  },
+  {
+   "id": "x2",
+   "arc": "founders",
+   "ch": 7,
+   "at": 0.5,
+   "kind": "flashback",
+   "title": "Flashback 3 · The Charter (4722 to 4726)",
+   "text": "Without warning: \"The pen is in your hand.\" First the trial: three charges from a man the four old players know. Then three clauses, the pictures, and two lines left empty.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "x3",
+   "arc": "founders",
+   "ch": 9,
+   "at": 0.06,
+   "kind": "flashback",
+   "title": "Flashback 4 · First on the Rock (4771)",
+   "text": "A fishing village with one road, a headman named Onodera, and a black rock no fisherman will land on. The four go down the upper levels of a shaft ten thousand years old, whose doors open for one of them. Then the Bargain: the rock, and nothing but the rock.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back",
+    "mayor"
+   ],
+   "cross": [
+    "city",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "x4",
+   "arc": "founders",
+   "ch": 10,
+   "at": 0.64,
+   "kind": "flashback",
+   "title": "Flashback 5 · Whale Night (4797)",
+   "text": "A black disc over the harbour, and it is not a rift: seven bells ring, not twenty, and one of them rings for a theft. The four open the nine doors for the only time in history. Baldwin is cheered on the quay. Next morning a brass crest comes off the breech of a gun. History says they kept it. The table says why.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back",
+    "croglang",
+    "colonel"
+   ],
+   "cross": [
+    "directorate",
+    "gangs",
+    "city",
+    "mitflits"
+   ],
+   "events": {
+    "croglang": "escapes"
+   }
+  },
+  {
+   "id": "f4",
+   "arc": "founders",
+   "ch": 11,
+   "at": 0.62,
+   "kind": "deepen",
+   "title": "News to all four",
+   "text": "Something came out of the ship at Kortos, and they never knew.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "f5",
+   "arc": "founders",
+   "ch": 12,
+   "at": 0.44,
+   "kind": "deepen",
+   "title": "Hyuck unmasked",
+   "text": "The test pilot is the statue. He explains the Carrying, and more than one of the voices in him wants to tell it.",
+   "characters": [
+    "hyuck"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {
+    "hyuck": "returns"
+   }
+  },
+  {
+   "id": "f6",
+   "arc": "founders",
+   "ch": 12,
+   "at": 0.99,
+   "kind": "deepen",
+   "title": "Something gets out",
+   "text": "Anabala comes running to the vault, and what has lived in her for longer than the city has existed takes the seat beside the Watcher.",
+   "characters": [
+    "anabala",
+    "abraxas"
+   ],
+   "cross": [
+    "watcher",
+    "mitflits"
+   ],
+   "events": {
+    "abraxas": "appears",
+    "anabala": "turns"
+   }
+  },
+  {
+   "id": "x5",
+   "arc": "founders",
+   "ch": 14,
+   "at": 0.64,
+   "kind": "flashback",
+   "title": "Flashback 8 · The Last Portal (4721)",
+   "text": "The old campaign's unplayed ending. A goddess is holding the rift shut with one arm. Each petal spent gently brings people out; then the four break what is left. Black dust blows out of the ship and every horse bolts. One of them picks up what remains.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back"
+   ],
+   "cross": [
+    "watcher",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "f7",
+   "arc": "founders",
+   "ch": 15,
+   "at": 0.96,
+   "kind": "resolve",
+   "title": "Who sails",
+   "text": "Rupiah and Shucks walk to the edge of the rift. Anabala was aboard when the ship was taken. Hyuck comes in the tug.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala"
+   ],
+   "cross": [
+    "mitflits",
+    "directorate",
+    "city"
+   ],
+   "events": {
+    "shucks": "turns",
+    "rupiah": "turns"
+   },
+   "resolution": "founders"
+  },
+  {
+   "id": "f8",
+   "arc": "founders",
+   "ch": 16,
+   "at": 0.25,
+   "kind": "breather",
+   "title": "One table",
+   "text": "The first night in the tug. A founder and the six eat at a hatch cover, and the six outrank him.",
+   "characters": [
+    "hyuck",
+    "anabala",
+    "rand"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "f9",
+   "arc": "founders",
+   "ch": 20,
+   "at": 0.68,
+   "kind": "fight",
+   "title": "Strong effect",
+   "text": "The founders arrive at the last battle, and are eclipsed, as they were always meant to be.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "shucks": "ends",
+    "hyuck": "ends",
+    "rupiah": "ends"
+   }
+  },
+  {
+   "id": "q1",
+   "arc": "guests",
+   "ch": 4,
+   "at": 0.36,
+   "kind": "intro",
+   "title": "A face slips",
+   "text": "One hired face in the crowd loses its glamour for a second, and is not human. Madame Kasa sees them see it.",
+   "characters": [
+    "kasa"
+   ],
+   "cross": [
+    "gangs",
+    "city"
+   ],
+   "events": {
+    "kasa": "appears"
+   }
+  },
+  {
+   "id": "q2",
+   "arc": "guests",
+   "ch": 5,
+   "at": 0.88,
+   "kind": "deepen",
+   "title": "The Visitors' Book opens",
+   "text": "To an alien among the six, or to whoever shielded a Guest.",
+   "characters": [
+    "kasa"
+   ],
+   "cross": [],
+   "events": {
+    "kasa": "returns"
+   }
+  },
+  {
+   "id": "q3",
+   "arc": "guests",
+   "ch": 10,
+   "at": 0.36,
+   "kind": "deepen",
+   "title": "Neighbours",
+   "text": "A city that looks up starts looking sideways too. Protected, exposed, or gone.",
+   "characters": [
+    "kasa"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {
+    "kasa": "returns"
+   }
+  },
+  {
+   "id": "q4",
+   "arc": "guests",
+   "ch": 13,
+   "at": 0.78,
+   "kind": "deepen",
+   "title": "\"We know how to crew a ship\"",
+   "text": "Most of them came here on one. Their price is passage home.",
+   "characters": [
+    "kasa"
+   ],
+   "cross": [
+    "mitflits",
+    "gangs"
+   ],
+   "events": {
+    "kasa": "returns"
+   }
+  },
+  {
+   "id": "q5",
+   "arc": "guests",
+   "ch": 17,
+   "at": 0.45,
+   "kind": "resolve",
+   "title": "Ports of call",
+   "text": "Promises kept and allies gathered, one visitor at a time.",
+   "characters": [
+    "kasa"
+   ],
+   "cross": [
+    "mitflits"
+   ],
+   "events": {
+    "kasa": "ends"
+   },
+   "resolution": "guests"
+  },
+  {
+   "id": "r1",
+   "arc": "raising",
+   "ch": 1,
+   "at": 0.65,
+   "kind": "intro",
+   "title": "A father on the radio",
+   "text": "A man trying not to shout. His daughter is held without charge.",
+   "characters": [
+    "kudo"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "kudo": "appears"
+   }
+  },
+  {
+   "id": "r2",
+   "arc": "raising",
+   "ch": 2,
+   "at": 0.55,
+   "kind": "deepen",
+   "title": "The father in the waiting room",
+   "text": "Going for Nozomi, they find him there. Treat him as a person and he gives them his card.",
+   "characters": [
+    "kudo",
+    "nozomi",
+    "shucks"
+   ],
+   "cross": [
+    "section-nine",
+    "directorate"
+   ],
+   "events": {
+    "kudo": "returns",
+    "nozomi": "appears"
+   }
+  },
+  {
+   "id": "r3",
+   "arc": "raising",
+   "ch": 4,
+   "at": 0.7,
+   "kind": "choice",
+   "title": "Shinobu, released",
+   "text": "If they helped, even with one question to Takamine.",
+   "characters": [
+    "shinobu",
+    "kudo",
+    "takamine"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "shinobu": "appears"
+   },
+   "choices": [
+    {
+     "label": "They helped",
+     "sets": "He brings her to thank them. She has opinions about the food"
+    },
+    {
+     "label": "They did not",
+     "sets": "She is a name on the radio until the lorry"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "arc": "raising",
+   "ch": 5,
+   "at": 0.5,
+   "kind": "fork",
+   "title": "The stray",
+   "text": "A crumb of what they beat follows one of them home and waits to be fed.",
+   "characters": [
+    "stray"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "stray": "appears"
+   },
+   "fork": [
+    {
+     "label": "Feed it",
+     "sets": "It grows, shaped by whoever raises it"
+    },
+    {
+     "label": "Hand it in",
+     "sets": "Medical has it, and the Directorate has a sample"
+    },
+    {
+     "label": "Starve it",
+     "sets": "It stays small, and hungry"
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "arc": "raising",
+   "ch": 6,
+   "at": 0.45,
+   "kind": "deepen",
+   "title": "The lorry",
+   "text": "She walks away from a lorry in front of a crowd, and is in a glass cell by evening. They helped free her once.",
+   "characters": [
+    "shinobu",
+    "kudo"
+   ],
+   "cross": [
+    "city",
+    "directorate"
+   ],
+   "events": {
+    "shinobu": "returns",
+    "kudo": "returns"
+   }
+  },
+  {
+   "id": "r6",
+   "arc": "raising",
+   "ch": 7,
+   "at": 0.82,
+   "kind": "deepen",
+   "title": "The laboratory bench",
+   "text": "With the natural history teacher: first nothing of a beaten child can be kept; then they learn to stop it draining away.",
+   "characters": [
+    "teachers",
+    "stray"
+   ],
+   "cross": [
+    "watcher",
+    "section-nine"
+   ],
+   "events": {
+    "teachers": "returns"
+   }
+  },
+  {
+   "id": "r7",
+   "arc": "raising",
+   "ch": 9,
+   "at": 0.15,
+   "kind": "deepen",
+   "title": "Two experiments",
+   "text": "One piece of it raised in a watched cell. One raised by them.",
+   "characters": [
+    "shinobu",
+    "stray"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "r8",
+   "arc": "raising",
+   "ch": 11,
+   "at": 0.18,
+   "kind": "deepen",
+   "title": "It copies its keeper",
+   "text": "In front of Manako, the stray makes its keeper's gesture. The first hint that he is not its only signal.",
+   "characters": [
+    "stray",
+    "manako"
+   ],
+   "cross": [
+    "manako",
+    "watcher"
+   ],
+   "events": {
+    "stray": "returns"
+   }
+  },
+  {
+   "id": "r9",
+   "arc": "raising",
+   "ch": 15,
+   "at": 0.98,
+   "kind": "fork",
+   "title": "Which seed takes the bridge",
+   "text": "The stolen ship cannot jump without eyes, and the six are carrying the seeds that could become them. Which seed, and whether to trade it, is theirs.",
+   "characters": [
+    "stray",
+    "shinobu",
+    "manako",
+    "mother"
+   ],
+   "cross": [
+    "watcher",
+    "mitflits",
+    "manako"
+   ],
+   "events": {},
+   "fork": [
+    {
+     "label": "The stray",
+     "sets": "Whatever they taught it"
+    },
+    {
+     "label": "Shinobu, by her own choice",
+     "sets": "Someone who knows what being watched costs"
+    },
+    {
+     "label": "Manako's fragment",
+     "sets": "A portrait of him"
+    },
+    {
+     "label": "None",
+     "sets": "They sail blind"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "arc": "raising",
+   "ch": 20,
+   "at": 0.76,
+   "kind": "resolve",
+   "title": "What they raised",
+   "text": "It is asked. What it answers is what they made of it.",
+   "characters": [
+    "stray",
+    "shinobu"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "stray": "ends",
+    "shinobu": "ends"
+   },
+   "resolution": "raising"
+  },
+  {
+   "id": "s17",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.72,
+   "kind": "breather",
+   "title": "Four lessons",
+   "text": "History or civil defence; field medicine or civics. Each choice pays off later, as every lesson in the campaign does.",
+   "characters": [
+    "teachers",
+    "advocate",
+    "shucks"
+   ],
+   "cross": [
+    "founders",
+    "directorate"
+   ],
+   "events": {
+    "teachers": "appears",
+    "advocate": "appears"
+   }
+  },
+  {
+   "id": "s18",
+   "arc": "section-nine",
+   "ch": 2,
+   "at": 0.36,
+   "kind": "choice",
+   "title": "Nozomi, now or later",
+   "text": "Taka says her locker is still assigned. Recruits may not interview detainees.",
+   "characters": [
+    "nozomi",
+    "taka",
+    "shucks"
+   ],
+   "cross": [
+    "manako",
+    "raising"
+   ],
+   "events": {
+    "taka": "returns"
+   },
+   "choices": [
+    {
+     "label": "Find her now, round the rules",
+     "sets": "She tells them Cicada's argument as a friend, and remembers who came first"
+    },
+    {
+     "label": "Wait for Clearance 2",
+     "sets": "She says it with the Directorate listening"
+    },
+    {
+     "label": "Never",
+     "sets": "In Book II she is on Kiri's stage"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "arc": "section-nine",
+   "ch": 3,
+   "at": 0.08,
+   "kind": "deepen",
+   "title": "The Refit",
+   "text": "A week in Brack's shop. Each choice is a tactic the Watcher will study. Nobu signs for parts Section Nine is not owed.",
+   "characters": [
+    "brack",
+    "nobu"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {
+    "brack": "returns",
+    "nobu": "returns"
+   }
+  },
+  {
+   "id": "m14",
+   "arc": "manako",
+   "ch": 3,
+   "at": 0.62,
+   "kind": "deepen",
+   "title": "The first debrief",
+   "text": "Sumida invites them to an interview. Dr. Hirata, a retired physician, answers everything politely except two questions, and is better educated than the men questioning her.",
+   "characters": [
+    "faithful",
+    "sumida"
+   ],
+   "cross": [
+    "city",
+    "hands"
+   ],
+   "events": {
+    "sumida": "returns"
+   }
+  },
+  {
+   "id": "w21",
+   "arc": "watcher",
+   "ch": 3,
+   "at": 0.93,
+   "kind": "deepen",
+   "title": "What It Studied",
+   "text": "Wren shows them the contact logs side by side and asks what they changed. It is learning from them.",
+   "characters": [
+    "wren",
+    "watcher"
+   ],
+   "cross": [
+    "section-nine",
+    "directorate"
+   ],
+   "events": {
+    "wren": "returns"
+   }
+  },
+  {
+   "id": "m15",
+   "arc": "manako",
+   "ch": 4,
+   "at": 0.16,
+   "kind": "deepen",
+   "title": "The discredited papers",
+   "text": "A forty-year-old method for telling where something is paying attention: the animals leave, the pressure drops, the radio hisses. No author's name. Rand left the reference on their desk.",
+   "characters": [
+    "rand"
+   ],
+   "cross": [
+    "watcher",
+    "directorate"
+   ],
+   "events": {
+    "rand": "returns"
+   }
+  },
+  {
+   "id": "d15",
+   "arc": "directorate",
+   "ch": 4,
+   "at": 0.66,
+   "kind": "choice",
+   "title": "What irregular means, and the tarp",
+   "text": "Shucks tells them: a marker in the blood, and a kind of Frame that needs it. Then Hangar Four, and Anabala's machines under a tarp.",
+   "characters": [
+    "shucks",
+    "brack"
+   ],
+   "cross": [
+    "founders",
+    "mitflits",
+    "section-nine"
+   ],
+   "events": {
+    "shucks": "returns"
+   },
+   "choices": [
+    {
+     "label": "Take one",
+     "sets": "Frame Sickness, and a seat that takes its pilot's true shape"
+    },
+    {
+     "label": "Keep the clanker, or a vehicle",
+     "sets": "Three equal tracks"
+    }
+   ]
+  },
+  {
+   "id": "h18",
+   "arc": "hands",
+   "ch": 6,
+   "at": 0.8,
+   "kind": "deepen",
+   "title": "Too careful a question",
+   "text": "The Young One asks about their new Frames. Cicada reads the Watcher's interest in them as a sign, and he has been asked to find out.",
+   "characters": [
+    "young-one"
+   ],
+   "cross": [
+    "section-nine",
+    "watcher"
+   ],
+   "events": {
+    "young-one": "returns"
+   }
+  },
+  {
+   "id": "f10",
+   "arc": "founders",
+   "ch": 7,
+   "at": 0.16,
+   "kind": "fight",
+   "title": "The prototype comes apart",
+   "text": "Hyuck's experimental Frame goes wrong over the base. Stop it, or catch it.",
+   "characters": [
+    "hyuck",
+    "brack"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w23",
+   "arc": "watcher",
+   "ch": 7,
+   "at": 0.88,
+   "kind": "deepen",
+   "title": "Close to home",
+   "text": "Small children of the Watcher at a shop one of them uses, a sibling's school, a teacher's door. They take trust and time, never a life.",
+   "characters": [
+    "watcher"
+   ],
+   "cross": [
+    "section-nine",
+    "city"
+   ],
+   "events": {}
+  },
+  {
+   "id": "q6",
+   "arc": "guests",
+   "ch": 7,
+   "at": 0.62,
+   "kind": "deepen",
+   "title": "A visitor among the donors",
+   "text": "One of the delegation is not what they seem, and knows Madame Kasa by sight.",
+   "characters": [
+    "kasa",
+    "croglang"
+   ],
+   "cross": [
+    "gangs",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "q7",
+   "arc": "guests",
+   "ch": 8,
+   "at": 0.16,
+   "kind": "deepen",
+   "title": "A neighbour in the Flats",
+   "text": "A visitor who lives beside the grey building has heard small hammers at night. A third road to the workshop.",
+   "characters": [
+    "kasa",
+    "sumida"
+   ],
+   "cross": [
+    "gangs",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "r11",
+   "arc": "raising",
+   "ch": 8,
+   "at": 0.1,
+   "kind": "deepen",
+   "title": "A visit to a glass cell",
+   "text": "Two watchers on one cell. She can tell them what being watched is like better than anyone alive.",
+   "characters": [
+    "shinobu",
+    "kudo"
+   ],
+   "cross": [
+    "directorate",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "d16",
+   "arc": "directorate",
+   "ch": 8,
+   "at": 0.68,
+   "kind": "deepen",
+   "title": "Filed as stress",
+   "text": "They report what they saw through a lens. It is put down to strain, as a young chemist's report was forty-two years ago. Nobu flinches.",
+   "characters": [
+    "nobu",
+    "takamine"
+   ],
+   "cross": [
+    "manako",
+    "watcher"
+   ],
+   "events": {
+    "nobu": "returns"
+   }
+  },
+  {
+   "id": "w22",
+   "arc": "watcher",
+   "ch": 8,
+   "at": 0.86,
+   "kind": "fight",
+   "title": "Attacked from below",
+   "text": "Something in the buried ship wakes. The six run the operation.",
+   "characters": [
+    "watcher",
+    "anabala"
+   ],
+   "cross": [
+    "mitflits",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "m16",
+   "arc": "manako",
+   "ch": 9,
+   "at": 0.5,
+   "kind": "fight",
+   "title": "The raid on the plant",
+   "text": "The Cadre defends it. If the Soldier is already in a cell, nobody is keeping the count at zero, and some of them fight to kill.",
+   "characters": [
+    "kiri",
+    "soldier"
+   ],
+   "cross": [
+    "hands",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "s20",
+   "arc": "section-nine",
+   "ch": 9,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "Vetch, across a desk",
+   "text": "How Book I ended is on his face. Every form takes a week, or he is the one officer who will sign what they need.",
+   "characters": [
+    "vetch"
+   ],
+   "cross": [
+    "directorate"
+   ],
+   "events": {
+    "vetch": "returns"
+   }
+  },
+  {
+   "id": "s21",
+   "arc": "section-nine",
+   "ch": 10,
+   "at": 0.88,
+   "kind": "deepen",
+   "title": "The roster thins",
+   "text": "One by one the other pilots drop out, until the six are nearly the only ones left. Taka is the one they fight to keep.",
+   "characters": [
+    "taka",
+    "section-two"
+   ],
+   "cross": [
+    "watcher",
+    "directorate"
+   ],
+   "events": {
+    "taka": "returns"
+   }
+  },
+  {
+   "id": "b10",
+   "arc": "bell-street",
+   "ch": 11,
+   "at": 0.2,
+   "kind": "breather",
+   "title": "The dinner with the sceptics",
+   "text": "Doctor Rika and thirty-nine years of notes. The first room in the campaign where everyone was right.",
+   "characters": [
+    "rika",
+    "kudo",
+    "hori"
+   ],
+   "cross": [
+    "watcher",
+    "manako"
+   ],
+   "events": {}
+  },
+  {
+   "id": "r12",
+   "arc": "raising",
+   "ch": 12,
+   "at": 0.4,
+   "kind": "deepen",
+   "title": "She asks to be there",
+   "text": "Shinobu wants to be in the room when they name him. She was splashed at one of his releases.",
+   "characters": [
+    "shinobu",
+    "kudo"
+   ],
+   "cross": [
+    "manako"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w24",
+   "arc": "watcher",
+   "ch": 13,
+   "at": 0.58,
+   "kind": "fight",
+   "title": "Everything at once",
+   "text": "Three crises on the board. Each player goes to one, in their own machine. They give the order, then they climb into the cockpit.",
+   "characters": [
+    "watcher",
+    "wren",
+    "taka"
+   ],
+   "cross": [
+    "city",
+    "directorate",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w25",
+   "arc": "watcher",
+   "ch": 14,
+   "at": 0.7,
+   "kind": "fight",
+   "title": "They go after it",
+   "text": "They can hurt the knot and slow it. They cannot stop it. How they go at it is the last thing it learns from them.",
+   "characters": [
+    "watcher",
+    "hyuck"
+   ],
+   "cross": [
+    "directorate",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c13",
+   "arc": "city",
+   "ch": 15,
+   "at": 0.62,
+   "kind": "fight",
+   "title": "Save what they can",
+   "text": "The city, the Gathering, and the people who matter to them.",
+   "characters": [
+    "sumida",
+    "mayor",
+    "kudo"
+   ],
+   "cross": [
+    "mitflits",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "w26",
+   "arc": "watcher",
+   "ch": 18,
+   "at": 0.72,
+   "kind": "deepen",
+   "title": "The ship has eyes",
+   "text": "A seed on the bridge, beside Mother's fragment. It asks where the crew would like to go.",
+   "characters": [
+    "stray",
+    "shinobu",
+    "mother",
+    "anabala"
+   ],
+   "cross": [
+    "raising",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "q8",
+   "arc": "guests",
+   "ch": 17,
+   "at": 0.18,
+   "kind": "fight",
+   "title": "Derelicts",
+   "text": "Boarding actions on ships that fell at Golarion over the ages. Their logs say why ships fall.",
+   "characters": [
+    "kasa",
+    "hyuck"
+   ],
+   "cross": [
+    "mitflits",
+    "founders",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "r13",
+   "arc": "raising",
+   "ch": 17,
+   "at": 0.82,
+   "kind": "deepen",
+   "title": "The seed learns the ship",
+   "text": "Whatever they raised now has a hull, a mind beside it, and a crew. It is the first time in two hundred years it has had someone to report to.",
+   "characters": [
+    "stray",
+    "shinobu",
+    "mother"
+   ],
+   "cross": [
+    "watcher",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "t12",
+   "arc": "mitflits",
+   "ch": 19,
+   "at": 0.45,
+   "kind": "deepen",
+   "title": "The price",
+   "text": "The means to close the rift is here. What it costs turns on how the Gathering is received. Yours to decide.",
+   "characters": [
+    "anabala",
+    "pip",
+    "mother"
+   ],
+   "cross": [
+    "watcher",
+    "guests"
+   ],
+   "events": {}
+  },
+  {
+   "id": "c14",
+   "arc": "city",
+   "ch": 19,
+   "at": 0.78,
+   "kind": "deepen",
+   "title": "One message across the lane",
+   "text": "From whoever stayed. It arrived late, and it is worse.",
+   "characters": [
+    "takamine",
+    "sumida",
+    "bobbin"
+   ],
+   "cross": [
+    "directorate",
+    "mitflits",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "d17",
+   "arc": "directorate",
+   "ch": 20,
+   "at": 0.22,
+   "kind": "deepen",
+   "title": "What stayed behind",
+   "text": "The Directorate that held Kurose while they were gone: held, hardened, or hollow.",
+   "characters": [
+    "takamine",
+    "wren",
+    "vetch"
+   ],
+   "cross": [
+    "city",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "z1",
+   "arc": "city",
+   "ch": 2,
+   "at": 0.74,
+   "kind": "breather",
+   "title": "The Whale Stone",
+   "text": "Two hundred and twelve names in the old town. A skipping rhyme about nine doors that only names eight. An elder who says the foreigners brought it, and is nearer the truth than the textbook.",
+   "characters": [],
+   "cross": [
+    "founders",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "z2",
+   "arc": "directorate",
+   "ch": 3,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "Clean steel",
+   "text": "Hulda Brack's creed, as old as the first Frame: nothing of the Counterfeiter's goes into one. She believes it. Half her plate comes from Croglang Works.",
+   "characters": [
+    "brack"
+   ],
+   "cross": [
+    "gangs",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "z3",
+   "arc": "mitflits",
+   "ch": 4,
+   "at": 0.52,
+   "kind": "deepen",
+   "title": "A line of tiny script",
+   "text": "Under the lock of an impossible pistol, characters too small to be tool-chatter. Pip can read them. It is a promise, and it is two hundred years old.",
+   "characters": [
+    "pip"
+   ],
+   "cross": [
+    "gangs",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "z4",
+   "arc": "gangs",
+   "ch": 8,
+   "at": 0.16,
+   "kind": "breather",
+   "title": "Whale Night",
+   "text": "Black paper whales on sticks. Rupiah tells how the founders unmasked Baldwin the Counterfeiter, and stops one sentence early. Beside him stands the donors' chairman, a Mr. Croglang, who says he is of that unhappy family and has come to make amends.",
+   "characters": [
+    "croglang",
+    "rupiah",
+    "mayor"
+   ],
+   "cross": [
+    "founders",
+    "city",
+    "directorate"
+   ],
+   "events": {
+    "croglang": "returns"
+   }
+  },
+  {
+   "id": "z5",
+   "arc": "directorate",
+   "ch": 10,
+   "at": 0.56,
+   "kind": "deepen",
+   "title": "Under the crest",
+   "text": "Nine dull doors in the ground. Four bolts hold a brass crest to the base of a gun. Under it is a maker's name the whole city knows, and under that the promise again. Somebody at last asks the Dead Colonel a direct question.",
+   "characters": [
+    "colonel",
+    "pip",
+    "takamine",
+    "commander"
+   ],
+   "cross": [
+    "founders",
+    "gangs",
+    "mitflits"
+   ],
+   "events": {
+    "colonel": "appears"
+   }
+  },
+  {
+   "id": "z6",
+   "arc": "city",
+   "ch": 10,
+   "at": 0.8,
+   "kind": "choice",
+   "title": "The mayor asks for the Mask",
+   "text": "There is a thing under the Rock that turns a panic into a calm, obedient crowd for a day. She asks for it politely, in writing. It is the exact opposite of what Manako is trying to do.",
+   "characters": [
+    "mayor",
+    "takamine"
+   ],
+   "cross": [
+    "directorate",
+    "manako"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "Refuse her",
+     "sets": "The exodus goes on, frightened and free"
+    },
+    {
+     "label": "Let her have it",
+     "sets": "A calm city that did not choose to be"
+    }
+   ]
+  },
+  {
+   "id": "z7",
+   "arc": "founders",
+   "ch": 13,
+   "at": 0.22,
+   "kind": "choice",
+   "title": "The founders say it",
+   "text": "Whose name is under three brass crests, and that the four have known since 4797. He has no hold on anyone who has confessed.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "croglang"
+   ],
+   "cross": [
+    "gangs",
+    "directorate",
+    "city"
+   ],
+   "events": {
+    "croglang": "turns"
+   },
+   "choices": [
+    {
+     "label": "They tell the city",
+     "sets": "Mr. Croglang's hold is gone, and the tribute shakes"
+    },
+    {
+     "label": "They keep the silence",
+     "sets": "Only his firm can bring three of the Nine back into proof"
+    }
+   ]
+  },
+  {
+   "id": "z8",
+   "arc": "founders",
+   "ch": 13,
+   "at": 0.34,
+   "kind": "flashback",
+   "title": "Flashback 7 · The Ban (4798 to 4808)",
+   "text": "The Council orders the case: the bells, the burnt lighter, a muster forty-one short. The four catch him red-handed. In a closed room he says what an open court would ask him first. The Council can only banish him, and it keeps his guns. The players choose, as their old characters, the shape of the problem their new ones inherit.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back",
+    "croglang",
+    "bobbin"
+   ],
+   "cross": [
+    "gangs",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "z9",
+   "arc": "directorate",
+   "ch": 14,
+   "at": 0.36,
+   "kind": "choice",
+   "title": "The doors",
+   "text": "Nine Gifts, each with a price somebody else pays, and the six now command the people who can open them. Whoever proposes Old Contract learns that an account from 4797 is still outstanding.",
+   "characters": [
+    "takamine",
+    "colonel",
+    "croglang"
+   ],
+   "cross": [
+    "watcher",
+    "city",
+    "founders"
+   ],
+   "events": {
+    "colonel": "returns"
+   },
+   "choices": [
+    {
+     "label": "Open none",
+     "sets": "The Directorate meets it with clean hands"
+    },
+    {
+     "label": "Open one",
+     "sets": "The Watcher learns whatever that weapon teaches"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "arc": "mitflits",
+   "ch": 1,
+   "at": 0.55,
+   "kind": "intro",
+   "title": "A mitflit with a certificate",
+   "text": "Evangeline Bright, Certifying Fitter, measures each recruit for kit and tells them to stand up straight. Her mother was called Ratchet. She chose her own name. It is the first mitflit most of them have ever seen.",
+   "characters": [
+    "evangeline"
+   ],
+   "cross": [
+    "section-nine",
+    "directorate"
+   ],
+   "events": {
+    "evangeline": "appears"
+   }
+  },
+  {
+   "id": "v2",
+   "arc": "city",
+   "ch": 2,
+   "at": 0.2,
+   "kind": "breather",
+   "title": "Concord Hill",
+   "text": "A temple of every god on one hill, each with a bell that rings by itself when trouble is coming. The count says how bad: one is a bad day, seven was Whale Night, twenty has never happened. Every image of Sarenrae has one arm. The hill is full of people who count in their sleep.",
+   "characters": [],
+   "cross": [
+    "founders",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "v3",
+   "arc": "directorate",
+   "ch": 2,
+   "at": 0.58,
+   "kind": "breather",
+   "title": "Four forces, one centipede",
+   "text": "The duty section, the police, the hill's champions and Minkai's garrison all turn out for the same small monster, and argue about whose it is. It is funny. It is also the reflex the Watcher will meet.",
+   "characters": [],
+   "cross": [
+    "city",
+    "manako"
+   ],
+   "events": {}
+  },
+  {
+   "id": "v4",
+   "arc": "directorate",
+   "ch": 5,
+   "at": 0.4,
+   "kind": "intro",
+   "title": "The Assessment",
+   "text": "Abadar's bank asks for the whole inventory, and reads all of it. One line says: inventory, cold, inert.",
+   "characters": [
+    "reitz",
+    "takamine"
+   ],
+   "cross": [
+    "mitflits",
+    "founders"
+   ],
+   "events": {
+    "reitz": "appears"
+   }
+  },
+  {
+   "id": "v5",
+   "arc": "gangs",
+   "ch": 8,
+   "at": 0.55,
+   "kind": "deepen",
+   "title": "An old hand",
+   "text": "In the workshop the six break open, one mitflit is not like the others. It can do what no living mitflit can, and it does not know what year it is.",
+   "characters": [
+    "pip",
+    "evangeline"
+   ],
+   "cross": [
+    "mitflits",
+    "founders"
+   ],
+   "events": {
+    "evangeline": "returns"
+   }
+  },
+  {
+   "id": "v6",
+   "arc": "mitflits",
+   "ch": 10,
+   "at": 0.46,
+   "kind": "deepen",
+   "title": "Inventory, cold",
+   "text": "Bobbin learns that three thousand of his people lie under the Rock, entered as stores. His strike has a second cause, and it is no longer about machines.",
+   "characters": [
+    "bobbin",
+    "reitz"
+   ],
+   "cross": [
+    "directorate",
+    "founders"
+   ],
+   "events": {
+    "reitz": "returns"
+   }
+  },
+  {
+   "id": "v7",
+   "arc": "directorate",
+   "ch": 11,
+   "at": 0.5,
+   "kind": "choice",
+   "title": "The Glass Shoal",
+   "text": "The scar of the Lid's test. The six close it gently, in their Frames, and people walk out of it. Then Rand, Shucks's hand, flies in to look for a goddess's arm, and the order comes to close.",
+   "characters": [
+    "returned",
+    "takamine",
+    "rand",
+    "sarenrae",
+    "shucks"
+   ],
+   "cross": [
+    "manako",
+    "founders",
+    "city",
+    "section-nine"
+   ],
+   "events": {
+    "returned": "appears",
+    "sarenrae": "appears"
+   },
+   "choices": [
+    {
+     "label": "Hold it open for Rand, against orders",
+     "sets": "A hand leads a hand out of the sea, and a goddess is whole"
+    },
+    {
+     "label": "Close it on the order",
+     "sets": "The people are out. Rand and the arm stay inside until the very end"
+    }
+   ]
+  },
+  {
+   "id": "v8",
+   "arc": "city",
+   "ch": 11,
+   "at": 0.7,
+   "kind": "breather",
+   "title": "Heroes in the fish market",
+   "text": "People out of the schoolbook are walking about. The hill has its first pilgrimage in two centuries. Mr. Croglang sends each of them a gift, and learns which of them knew his face.",
+   "characters": [
+    "returned",
+    "croglang"
+   ],
+   "cross": [
+    "gangs",
+    "directorate"
+   ],
+   "events": {
+    "returned": "returns"
+   }
+  },
+  {
+   "id": "v9",
+   "arc": "founders",
+   "ch": 12,
+   "at": 0.3,
+   "kind": "flashback",
+   "title": "Flashback 6 · The Long Way Down (4771)",
+   "text": "The lower levels: the maze built against the coast people, the gallery where the Shadow presses close, and the last camp. Hundreds of tall blue bodies. One of the four says they are not dead. The vial is laid down beside them, and the warning is carved.",
+   "characters": [
+    "shucks",
+    "hyuck",
+    "rupiah",
+    "anabala",
+    "two-who-came-back"
+   ],
+   "cross": [
+    "mitflits",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "v10",
+   "arc": "directorate",
+   "ch": 12,
+   "at": 0.8,
+   "kind": "deepen",
+   "title": "The same door, twice",
+   "text": "The six go down the levels their founders went down in 4771. A door the four wedged is still wedged. At the bottom: the warning stones, the cradles, forty-one empty ones, and the place where the vial was.",
+   "characters": [
+    "evangeline",
+    "pip"
+   ],
+   "cross": [
+    "founders",
+    "mitflits",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "v11",
+   "arc": "mitflits",
+   "ch": 14,
+   "at": 0.2,
+   "kind": "choice",
+   "title": "The first waking",
+   "text": "Manako's Sap, Anabala's knowledge, the Assessor's signature. Whom to wake first is the players' choice, from a roll of names. Every waking feeds the Watcher.",
+   "characters": [
+    "anabala",
+    "manako",
+    "reitz",
+    "evangeline"
+   ],
+   "cross": [
+    "manako",
+    "watcher",
+    "directorate"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "Wake the watch officer",
+     "sets": "\"The watch is calling. Why has nobody answered?\""
+    },
+    {
+     "label": "Wake someone else",
+     "sets": "She is second. The first is whoever they chose"
+    }
+   ]
+  },
+  {
+   "id": "v12",
+   "arc": "mitflits",
+   "ch": 16,
+   "at": 0.4,
+   "kind": "deepen",
+   "title": "A crew",
+   "text": "Three thousand people who can fly a ship meet descendants who were told they were the least of races.",
+   "characters": [
+    "anabala",
+    "pip",
+    "evangeline"
+   ],
+   "cross": [
+    "founders",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "v13",
+   "arc": "city",
+   "ch": 20,
+   "at": 0.9,
+   "kind": "deepen",
+   "title": "The door opens",
+   "text": "What was left of the first rift is opened, gently, by a ship with its crew, its mind and its eyes. Everyone it took comes home. The last thing through is light.",
+   "characters": [
+    "returned",
+    "two-who-came-back"
+   ],
+   "cross": [
+    "founders",
+    "watcher",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u1",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.22,
+   "kind": "deepen",
+   "title": "She already knew their names",
+   "text": "At Kit Issue the Certifying Fitter asks each recruit one question about their kit, and signs for an honest answer. She has every name right before anyone has said it.",
+   "characters": [
+    "evangeline"
+   ],
+   "cross": [
+    "mitflits",
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u2",
+   "arc": "mitflits",
+   "ch": 6,
+   "at": 0.44,
+   "kind": "deepen",
+   "title": "Dislike on sight",
+   "text": "Anabala arrives with the Gathering and meets the best fitter on the island. She outranks her by a very long way, needs her, and does not like her: as clever as Anabala, and impossible to read. To everyone else it looks like snobbery.",
+   "characters": [
+    "anabala",
+    "evangeline"
+   ],
+   "cross": [
+    "founders",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u3",
+   "arc": "directorate",
+   "ch": 10,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "In proof",
+   "text": "Croglang Works' fitters go under the Rock to bring three old guns back into proof. The Directorate's own Certifying Fitter inspects their work, and signs it off.",
+   "characters": [
+    "evangeline",
+    "croglang",
+    "takamine"
+   ],
+   "cross": [
+    "gangs",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u4",
+   "arc": "directorate",
+   "ch": 12,
+   "at": 0.93,
+   "kind": "deepen",
+   "title": "One face does not change",
+   "text": "At the empty cradle everyone is shocked except the mitflit who opened the doors for them. If a player says they are watching her, tell them.",
+   "characters": [
+    "evangeline"
+   ],
+   "cross": [
+    "mitflits",
+    "manako",
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u5",
+   "arc": "founders",
+   "ch": 11,
+   "at": 0.58,
+   "kind": "breather",
+   "title": "A great hand and a small one",
+   "text": "Within a month there are new images on every corner: the goddess's hand, and a small one beside it. Rand is something like a saint. It goes on trusting nobody, with one exception.",
+   "characters": [
+    "rand",
+    "sarenrae",
+    "shucks"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {
+    "rand": "returns"
+   }
+  },
+  {
+   "id": "u6",
+   "arc": "gangs",
+   "ch": 14,
+   "at": 0.5,
+   "kind": "choice",
+   "title": "Twenty bells",
+   "text": "Baldwin has loaded one of the guns the founders kept. He goes up Concord Hill, temple by temple, and the city counts the bells to twenty: make him ruler, or he opens it. Some gods want to pay. Sarenrae, if she is whole, says no.",
+   "characters": [
+    "croglang",
+    "sarenrae",
+    "mayor"
+   ],
+   "cross": [
+    "city",
+    "directorate",
+    "founders",
+    "watcher"
+   ],
+   "events": {
+    "croglang": "returns"
+   },
+   "choices": [
+    {
+     "label": "Stall him",
+     "sets": "The city gets a day to empty"
+    },
+    {
+     "label": "Call the bluff",
+     "sets": "He has no answer, and the gun begins to arm itself"
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "arc": "watcher",
+   "ch": 14,
+   "at": 0.86,
+   "kind": "deepen",
+   "title": "It takes him at his word",
+   "text": "He never meant to fire. His medicine is the Watcher's own machinery, and it has been in his blood for sixty years. The eyes fold inward round the loaded gun, and the Watcher finishes what he only meant to point.",
+   "characters": [
+    "croglang",
+    "watcher"
+   ],
+   "cross": [
+    "gangs",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u8",
+   "arc": "section-nine",
+   "ch": 15,
+   "at": 0.62,
+   "kind": "fight",
+   "title": "The descent",
+   "text": "Past the old dig and the Directorate's own, by mine cage and then on foot: heat, fused rock and deck, the Watcher's nest. Every old door opens for the mitflit beside them. They are in a hurry, and every level offers a fast way that leaves something broken behind it.",
+   "characters": [
+    "evangeline",
+    "pip"
+   ],
+   "cross": [
+    "mitflits",
+    "founders",
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "u9",
+   "arc": "mitflits",
+   "ch": 17,
+   "at": 0.46,
+   "kind": "fight",
+   "title": "Wreck by wreck",
+   "text": "She cannot jump without eyes, and the six are carrying the one seed that could become them. She works through the derelicts for a pair. The six follow in a tug.",
+   "characters": [
+    "evangeline",
+    "pip",
+    "momo"
+   ],
+   "cross": [
+    "gangs",
+    "section-nine",
+    "founders"
+   ],
+   "events": {
+    "evangeline": "returns"
+   }
+  },
+  {
+   "id": "u10",
+   "arc": "mitflits",
+   "ch": 18,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "They remember",
+   "text": "Woken properly, the old hands remember. The first thing they remember is who gave the orders.",
+   "characters": [
+    "evangeline",
+    "pip"
+   ],
+   "cross": [
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "y1",
+   "arc": "city",
+   "ch": 2,
+   "at": 0.44,
+   "kind": "choice",
+   "title": "The insult",
+   "text": "On the Slope a man tells the fitter where her kind belong. She goes very still, puts down what she is holding, and picks up something smaller. Nothing happens to him, then or ever.",
+   "characters": [
+    "evangeline"
+   ],
+   "cross": [
+    "mitflits",
+    "section-nine"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "Step in for her",
+     "sets": "Later she tells them what she really thinks, and every word is true"
+    },
+    {
+     "label": "Stay out of it",
+     "sets": "She takes it. They have seen the stillness"
+    }
+   ]
+  },
+  {
+   "id": "y2",
+   "arc": "gangs",
+   "ch": 9,
+   "at": 0.52,
+   "kind": "deepen",
+   "title": "His heir",
+   "text": "Baldwin has lived two hundred years without an equal, and has chosen a successor. Her people tend the medicine in his blood. The heir he picked is what keeps him alive, and neither of them has said so.",
+   "characters": [
+    "croglang",
+    "evangeline"
+   ],
+   "cross": [
+    "mitflits",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "y3",
+   "arc": "city",
+   "ch": 2,
+   "at": 0.3,
+   "kind": "breather",
+   "title": "The night the stars fell",
+   "text": "A lesson every child on Golarion knows: the alghollthu called a star down on their human servants, and two gods died saving the world. It is ten thousand years old. The alghollthu wrote it afterwards to look powerful, and the gods let it stand.",
+   "characters": [],
+   "cross": [
+    "founders",
+    "watcher",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "y4",
+   "arc": "mitflits",
+   "ch": 19,
+   "at": 0.5,
+   "kind": "deepen",
+   "title": "Nobody died",
+   "text": "The record of the ship itself. Its weapons do not kill: they hold. Acavna and Amaznen have been in a time out for ten thousand years, because its crew were falling, and afterwards nothing aboard worked that could end it.",
+   "characters": [
+    "sarenrae"
+   ],
+   "cross": [
+    "founders",
+    "city",
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "y5",
+   "arc": "section-nine",
+   "ch": 15,
+   "at": 0.7,
+   "kind": "fight",
+   "title": "The rug",
+   "text": "At the bottom there is a berth the size of a cathedral, and it is empty. She told a crew of woken mitflits that she speaks for Golarion, and they have never met a mitflit who lies. The ship has gone out through the rift.",
+   "characters": [
+    "evangeline",
+    "anabala"
+   ],
+   "cross": [
+    "mitflits",
+    "gangs"
+   ],
+   "events": {
+    "evangeline": "escapes"
+   }
+  },
+  {
+   "id": "k1",
+   "arc": "directorate",
+   "ch": 13,
+   "at": 0.56,
+   "kind": "fight",
+   "title": "The drowned archive",
+   "text": "The six's first act in command: down into the trench in their Frames, for a stone that Rand's papers call the night two gods were unmade. Its keeper says they are the second house to ask. Baldwin read it first, long ago.",
+   "characters": [
+    "rand",
+    "sarenrae",
+    "croglang",
+    "abraxas"
+   ],
+   "cross": [
+    "founders",
+    "mitflits",
+    "gangs"
+   ],
+   "events": {}
+  },
+  {
+   "id": "k2",
+   "arc": "city",
+   "ch": 14,
+   "at": 0.4,
+   "kind": "deepen",
+   "title": "A hand reads the stone",
+   "text": "The keeper shows each reader only what suits it, so the six bring a reader with no mind to choose for. Rand mimes it: an offer made freely, a god who came by night to steal it, a goddess who struck without knowing why, and a long fall.",
+   "characters": [
+    "rand",
+    "sarenrae",
+    "anabala"
+   ],
+   "cross": [
+    "gangs",
+    "founders",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n1",
+   "arc": "city",
+   "ch": 1,
+   "at": 0.1,
+   "kind": "intro",
+   "title": "Four bells",
+   "text": "On the six's first day three counted bells ring: the Dreamer for something arriving, the Banker for a fraud, Old Salt for the sea. Then the Dawnflower, which nobody counts and the tea house laughs at. Nobody is told what any of them was for.",
+   "characters": [],
+   "cross": [
+    "directorate",
+    "manako"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n2",
+   "arc": "manako",
+   "ch": 1,
+   "at": 0.34,
+   "kind": "deepen",
+   "title": "A shrine, a window and a bell",
+   "text": "A photograph of a woman laughing, a cup of tea still warm, a folded umbrella. The window is open on the hill side. A bell rings while they sit with him, and he knows which without looking.",
+   "characters": [
+    "manako"
+   ],
+   "cross": [
+    "bell-street",
+    "city"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n3",
+   "arc": "city",
+   "ch": 1,
+   "at": 0.3,
+   "kind": "choice",
+   "title": "Three-a-Day",
+   "text": "A knight who crossed the world to save it is paid three credits a day to guard a paint mark at a tram stop. For a moment there is a sword out.",
+   "characters": [
+    "ottoline"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "Make a friend of her",
+     "sets": "She is theirs in the drains, on the waterfront and in Bell Street"
+    },
+    {
+     "label": "Pull rank on her",
+     "sets": "She does everything by the book they threw at her"
+    },
+    {
+     "label": "Walk on",
+     "sets": "She is a stranger with a sword every time they meet"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "arc": "section-nine",
+   "ch": 1,
+   "at": 0.46,
+   "kind": "fight",
+   "title": "Two parties in a drain",
+   "text": "On a three-bell night her company comes up the outfall and takes Section Nine for smugglers. Then the nest wakes between them. Six nobodies in waders can save the people who came to save the world.",
+   "characters": [
+    "ottoline",
+    "vetch"
+   ],
+   "cross": [
+    "city"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n5",
+   "arc": "watcher",
+   "ch": 1,
+   "at": 0.62,
+   "kind": "deepen",
+   "title": "Count is nought",
+   "text": "Three things rise out of the sea in plain view of twenty silent towers. The city calls them the Unrung. The Directorate files them as counterfeits.",
+   "characters": [
+    "wren",
+    "watcher"
+   ],
+   "cross": [
+    "city",
+    "directorate"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n6",
+   "arc": "guests",
+   "ch": 1,
+   "at": 0.58,
+   "kind": "intro",
+   "title": "Six arms at the rail",
+   "text": "A tug lays herself alongside the ferry and takes people off. Her captain loses her glamour in the spray, and a passenger screams at her. A deckhand bellows that she is helping.",
+   "characters": [
+    "momo"
+   ],
+   "cross": [
+    "city",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n7",
+   "arc": "mitflits",
+   "ch": 1,
+   "at": 0.66,
+   "kind": "deepen",
+   "title": "It passes her",
+   "text": "On the range one of the things goes round the fitter as if she were a bollard. She says she stood still. An eye also knows its makers.",
+   "characters": [
+    "evangeline",
+    "watcher"
+   ],
+   "cross": [
+    "watcher"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n8",
+   "arc": "mitflits",
+   "ch": 1,
+   "at": 0.5,
+   "kind": "choice",
+   "title": "A biscuit on a ledge",
+   "text": "Someone has been keeping the old drain panel running. A footprint the length of a thumb. If a player leaves a gift, write it down.",
+   "characters": [
+    "pip"
+   ],
+   "cross": [
+    "section-nine"
+   ],
+   "events": {},
+   "choices": [
+    {
+     "label": "Leave something",
+     "sets": "Pip knows them in Chapter 3, and walks them out of the Rock in Chapter 15"
+    },
+    {
+     "label": "Leave nothing",
+     "sets": "Nothing changes yet"
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "arc": "guests",
+   "ch": 2,
+   "at": 0.52,
+   "kind": "deepen",
+   "title": "Why she came",
+   "text": "The Harbour Office tries to impound a tug. If the six stop it, its captain tells them a joke against herself: she came because somebody was calling for help.",
+   "characters": [
+    "momo"
+   ],
+   "cross": [
+    "city",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n10",
+   "arc": "city",
+   "ch": 2,
+   "at": 0.36,
+   "kind": "deepen",
+   "title": "The hill missed once before",
+   "text": "In the Bell Office ledgers: seven on Whale Night, the Banker first. And one line from last spring: Bell Street, count nought.",
+   "characters": [],
+   "cross": [
+    "bell-street",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n11",
+   "arc": "mitflits",
+   "ch": 4,
+   "at": 0.86,
+   "kind": "choice",
+   "title": "A training walk",
+   "text": "No machine walks without a plate, and Vetch has forbidden it. The fitter reads the plan and signs six machines out. They owe her one.",
+   "characters": [
+    "evangeline",
+    "vetch",
+    "wren"
+   ],
+   "cross": [
+    "bell-street",
+    "section-nine"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n12",
+   "arc": "bell-street",
+   "ch": 4,
+   "at": 0.97,
+   "kind": "deepen",
+   "title": "The bell stops",
+   "text": "The Dawnflower rings over the street as the lanterns catch, as it has at every one of these. If the six hold their fire it stops, with nobody dead. An old man at a window hears it stop.",
+   "characters": [
+    "manako",
+    "ottoline"
+   ],
+   "cross": [
+    "manako",
+    "city"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n13",
+   "arc": "section-nine",
+   "ch": 15,
+   "at": 0.78,
+   "kind": "fight",
+   "title": "The run back out",
+   "text": "Every door she opened is shut. For each thing they forced on the way down, the player who did it says what is in their way now. If a mitflit stands beside them, the doors open.",
+   "characters": [
+    "pip"
+   ],
+   "cross": [
+    "mitflits",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n14",
+   "arc": "guests",
+   "ch": 15,
+   "at": 0.99,
+   "kind": "breather",
+   "title": "One tug",
+   "text": "A harbour with no ships in it, and one vessel with steam up. Its captain has six arms, and has owed them a tow since Chapter 2.",
+   "characters": [
+    "momo",
+    "pip",
+    "hyuck"
+   ],
+   "cross": [
+    "section-nine",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n15",
+   "arc": "gangs",
+   "ch": 6,
+   "at": 0.3,
+   "kind": "deepen",
+   "title": "Cages with workbenches",
+   "text": "In the Gauntlight flashback the four find that the hunter of Otari was collecting weaponsmiths. He had read an old stone, long before.",
+   "characters": [
+    "croglang"
+   ],
+   "cross": [
+    "founders",
+    "mitflits"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n16",
+   "arc": "gangs",
+   "ch": 14,
+   "at": 0.56,
+   "kind": "deepen",
+   "title": "Half a stone",
+   "text": "He believes he holds a weapon that kills gods, and so do they. It takes, and what it takes can be given back. His price is a place among them.",
+   "characters": [
+    "croglang",
+    "sarenrae"
+   ],
+   "cross": [
+    "founders",
+    "city"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n17",
+   "arc": "mitflits",
+   "ch": 13,
+   "at": 0.62,
+   "kind": "deepen",
+   "title": "The truth lands on her",
+   "text": "For decades Baldwin taught her reasons to hate the gods, on half a stone. Now she has the whole of it: they stole, and they killed the ship. It gives her the idea to steal the ship, and to steal the recognition.",
+   "characters": [
+    "evangeline",
+    "croglang"
+   ],
+   "cross": [
+    "gangs",
+    "founders"
+   ],
+   "events": {}
+  },
+  {
+   "id": "n18",
+   "arc": "mitflits",
+   "ch": 20,
+   "at": 0.4,
+   "kind": "fight",
+   "title": "A weapon in the face of the gods",
+   "text": "The stolen ship hangs over Concord Hill. She means to save Golarion herself, and to make the gods answer for the first night. It is Bell Street again, on the largest scale there is.",
+   "characters": [
+    "evangeline",
+    "sarenrae"
+   ],
+   "cross": [
+    "city",
+    "founders",
+    "bell-street"
+   ],
+   "events": {
+    "evangeline": "returns"
+   }
+  },
+  {
+   "id": "n19",
+   "arc": "mitflits",
+   "ch": 20,
+   "at": 0.72,
+   "kind": "choice",
+   "title": "She is right",
+   "text": "She is hurt, and right to be so. Force can beat her, and a vote can unseat her. Only being told that she is right can save her.",
+   "characters": [
+    "evangeline",
+    "pip"
+   ],
+   "cross": [
+    "section-nine",
+    "founders"
+   ],
+   "events": {
+    "evangeline": "ends"
+   },
+   "choices": [
+    {
+     "label": "Tell her she is right, and mean it",
+     "sets": "She can put the weapon down, and have her whole case without firing"
+    },
+    {
+     "label": "Beat her",
+     "sets": "The ship is theirs, and nobody is saved"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "manako:shown",
+   "to": "watcher",
+   "text": "He steers a seed aboard. The Crew ending is open."
+  },
+  {
+   "from": "manako:shown",
+   "to": "hands",
+   "text": "Cicada dissolves, or follows Kiri."
+  },
+  {
+   "from": "manako:agreed",
+   "to": "directorate",
+   "text": "The Lid is broken, and the six share the blame for the vault night."
+  },
+  {
+   "from": "manako:tried",
+   "to": "city",
+   "text": "The Nerve swings on a verdict."
+  },
+  {
+   "from": "manako:lost",
+   "to": "hands",
+   "text": "Kiri inherits Cicada."
+  },
+  {
+   "from": "manako:lost",
+   "to": "watcher",
+   "text": "No rope. It reaches for the next strongest signal: the six."
+  },
+  {
+   "from": "hands:fixer",
+   "to": "gangs",
+   "text": "His books join Cicada's money to the gangs, to Nobu and to Croglang."
+  },
+  {
+   "from": "hands:soldier",
+   "to": "bell-street",
+   "text": "His story opens the Envoy from the inside."
+  },
+  {
+   "from": "hands:soldier",
+   "to": "manako",
+   "text": "With him in a cell, nobody keeps the Cadre's count at zero."
+  },
+  {
+   "from": "hands:young",
+   "to": "section-nine",
+   "text": "Section Two must decide what it is."
+  },
+  {
+   "from": "hands:kiri-leads",
+   "to": "city",
+   "text": "A militant Cicada. The Nerve stays high."
+  },
+  {
+   "from": "directorate:held",
+   "to": "city",
+   "text": "It holds Kurose while the ship is away."
+  },
+  {
+   "from": "directorate:hardened",
+   "to": "watcher",
+   "text": "The Lid at the knot: the rift opens torn, and the Mirror leans brutal."
+  },
+  {
+   "from": "directorate:hardened",
+   "to": "city",
+   "text": "The city is emptied by force."
+  },
+  {
+   "from": "directorate:bought",
+   "to": "gangs",
+   "text": "Croglang owns the institution founded by the four he hates."
+  },
+  {
+   "from": "section-nine:vetch",
+   "to": "directorate",
+   "text": "A redeemed Vetch signs what they need in Book III. A humiliated one blocks it."
+  },
+  {
+   "from": "bell-street:publish",
+   "to": "city",
+   "text": "The city learns it was lied to."
+  },
+  {
+   "from": "bell-street:publish",
+   "to": "directorate",
+   "text": "Takamine must choose: it was his signature."
+  },
+  {
+   "from": "bell-street:manako",
+   "to": "manako",
+   "text": "The only time he is lost for words. A door to the Useful Man."
+  },
+  {
+   "from": "gangs:salt-dogs",
+   "to": "city",
+   "text": "A friend or an enemy on the water for the rest of the campaign."
+  },
+  {
+   "from": "gangs:workshop",
+   "to": "mitflits",
+   "text": "The freed mitflits join the Gathering."
+  },
+  {
+   "from": "gangs:workshop",
+   "to": "gangs",
+   "text": "Croglang's first wound. His medicine starts to fail."
+  },
+  {
+   "from": "gangs:aboard",
+   "to": "mitflits",
+   "text": "A slaver sails with them, and the mitflits' politics turn on it."
+  },
+  {
+   "from": "gangs:claimed",
+   "to": "watcher",
+   "text": "It has a face that can speak, and knows everything he knew."
+  },
+  {
+   "from": "city:goes",
+   "to": "mitflits",
+   "text": "Bobbin's stayers hold empty streets."
+  },
+  {
+   "from": "city:stands",
+   "to": "watcher",
+   "text": "Fewer sirens. It grows more slowly."
+  },
+  {
+   "from": "mitflits:split",
+   "to": "city",
+   "text": "Bobbin stays to hold Kurose."
+  },
+  {
+   "from": "mitflits:crew",
+   "to": "watcher",
+   "text": "The crew, the mind and the eyes together."
+  },
+  {
+   "from": "founders:sails",
+   "to": "directorate",
+   "text": "Whoever stays leads the defence in Book V."
+  },
+  {
+   "from": "guests:protected",
+   "to": "guests",
+   "text": "Book V's ports of call open."
+  },
+  {
+   "from": "guests:exposed",
+   "to": "city",
+   "text": "Every Guest's door shuts, and the Nerve rises."
+  },
+  {
+   "from": "raising:stray",
+   "to": "watcher",
+   "text": "The Crew ending at its warmest."
+  },
+  {
+   "from": "raising:shinobu",
+   "to": "watcher",
+   "text": "A person chooses to be the ship's eyes."
+  },
+  {
+   "from": "raising:neither",
+   "to": "manako",
+   "text": "It falls to him, or they sail blind."
+  },
+  {
+   "from": "watcher:caged",
+   "to": "mitflits",
+   "text": "They go home without their eyes."
+  },
+  {
+   "from": "watcher:caged",
+   "to": "city",
+   "text": "Safe, and watched for ever."
+  },
+  {
+   "from": "watcher:seated",
+   "to": "founders",
+   "text": "Anabala's demon keeps a catalogued city."
+  },
+  {
+   "from": "watcher:crew",
+   "to": "mitflits",
+   "text": "Their memory returns."
+  }
+ ]
+}

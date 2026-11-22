@@ -13,12 +13,16 @@ import { createApi } from "./api.mjs";
 import { registerKeys } from "./foundry/keys.mjs";
 import { ChalkStore } from "./foundry/chalk-store.mjs";
 import { hideChalkJournal } from "./foundry/journal-tidy.mjs";
+import { registerDiceSettings } from "./foundry/dice-settings.mjs";
+import { installDice } from "./foundry/dice.mjs";
 
 const skins = new SkinRegistry();
 const services = { chalkStore: null };       // shared by every stage this client draws
 
 Hooks.once("init", () => {
   registerSettings();
+  registerDiceSettings();
+  installDice(() => current.host);          // Foundry's rolls, thrown on the stage on screen (dice.md); inert until a chooser is set
   registerKeys(() => current.host);
   services.chalkStore = new ChalkStore();
   hideChalkJournal();

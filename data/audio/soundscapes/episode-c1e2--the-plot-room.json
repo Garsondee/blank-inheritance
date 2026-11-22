@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "episode-c1e2--the-plot-room",
+  "type": "audio-soundscape",
+  "title": "S2 · The Plot Room",
+  "note": "A long, warm room of quiet voices, a map table and rakes. Briefing pool. Radio chatter very low, the sound of the room's whole job.",
+  "music": {
+    "pool": "briefing"
+  },
+  "ambience": [
+    {
+      "track": "swat-team-radio-chatter-5",
+      "level": -24
+    }
+  ],
+  "fade": 3500
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-temple-line-terminus",
+  "type": "location",
+  "tier": "site",
+  "name": "The Temple Line Terminus",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "transport",
+  "tags": [
+    "plot-2.0",
+    "haunt",
+    "tram",
+    "temple-hill"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.1896238869395,
+          34.70178058984363
+        ],
+        [
+          135.1896986237909,
+          34.701796508087874
+        ],
+        [
+          135.18972344447695,
+          34.70174254919002
+        ],
+        [
+          135.18963376031076,
+          34.70172344731033
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          3646,
+          4644
+        ],
+        [
+          3651,
+          4639
+        ],
+        [
+          3656,
+          4643
+        ],
+        [
+          3650,
+          4649
+        ]
+      ]
+    ],
+    "centroidPx": [
+      3650.82,
+      4643.82
+    ],
+    "cells": [
+      "B3·72"
+    ],
+    "ref": "B3·72",
+    "areaM2": 49.5,
+    "withinRegionRef": "slope",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building 00c2e022bbc0e573 (about 50 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "The last stop of the temple line: the top of the hill above the Slope, beside a temple.",
+    "playerFacing": "",
+    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: The night tram). Its story lives there, not in canon. The tram line is not among the map's roads, so a token rides the streets up the hill."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

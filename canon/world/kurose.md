@@ -65,7 +65,35 @@ status: decided · source: D048 · known: everyone · told: start
 Kurose's organised crime is a number of different gangs, each with its own fun thematic flavour that gives it a memorable edge. Part of the crime plot is there to add flavour to the city.
 status: decided · source: D084 · known: everyone · told: later
 
+## kurose.set-up-shop
+People from all over the world came to Kurose to set up shop.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.well-guarded
+Kurose is so well guarded that few have ever dared to threaten it, and nothing has threatened it in over a century.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.prosperous-traders
+That safety drew brave traders and brave workers, who grew prosperous in a city where goods were bought with the currency of nations from across Golarion.
+status: decided · source: D096 · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.lives-with-it
+Kurose has lived with the prophecy for six generations. Some families keep a bag packed by the door, some think about it every day, and most do not. Every child has been told since they were small that it is coming, and every one has decided for themselves what to do about that.
+status: provisional · source: episode-c1e1--assembly · known: everyone · told: in:episode-c1e1--assembly
+
+## kurose.no-show-on-the-island
+A magic show is not put on in the middle of the Directorate's militarized artificial island: placed there, it would be silly.
+status: decided · source: D124 · known: everyone · told: later
+
+## kurose.haunts-in-the-city
+A lot of the haunts, the places the group goes on a night off, are in the city, not on the island.
+status: decided · source: D124 · known: everyone · told: later
+
 ## Pencil
+
+## kurose.exodus-begins
+When the mass exodus begins is not decided. Ingram's vision has the city becoming "a mass of people heading for somewhere else" as soon as the next attack and the one after comes, while Book I is planned as a case played in a city that still goes to work.
+status: open · source: D096 · known: everyone · told: later · candidates: "In Chapter 2, after the next attack or two: Book I becomes a case played against a leaving city" | "A trickle from the first fight and a surge at the end of Book I, when the official line cracks and the duty lance rolls into the streets" | "Not until Book III, with the lens panic and the sirens" · decide-by: before Chapter 2 is written
 
 ## kurose.cicadas-revered
 The city treats cicadas as an almost-holy animal, because so much of its world is buried (the two ships, the technology dug out of them) and cicadas spend years underground before they emerge. A cicada statue is built into a wall, a dried cicada is pinned to someone's hat, a cicada is a graffiti tag or a careful stencil. Nobody connects this with the cult that uses the same symbol.
@@ -81,15 +109,15 @@ status: sketch · by: ingram · source: D068, D032, D070 · known: few · told: 
 
 ## kurose.old-customs-hall
 At the Old Landing, the city's original waterfront where every road still ends up, a customs hall older than the Directorate stands among the ferry stages and chandlers, its brass plaque brighter than the building. The Directorate politely ignores it.
-status: sketch · by: claude · source: D076 · from: loc:old-landing · known: everyone · told: later
+status: cut · source: D076, D116 · from: loc:old-landing · known: everyone · told: later · merged: old-landing.what-it-is
 
 ## kurose.showy-magic-frowned-on
 Showy public magic is frowned on in Kurose.
-status: sketch · by: claude · source: D071 · from: cb:calls.7 · known: everyone · told: later
+status: cut · source: D071, D116 · from: cb:calls.7 · known: everyone · told: later · retire: Showy public magic is frowned on in Kurose.
 
 ## kurose.small-signs
-Everyday Kurose, in small signs. Someone mends a window with a cantrip and apologises for it. A shopkeeper blames a caster because a preservation charm doesn't hold like it used to, and is wrong. Sail-rigged traders tie up alongside coal cranes. Cliff-top red tile stands against the smokestack tenement line. A hand-lettered notice asks anyone who spots a mitflit to report it to the Harbour Office, not handle it themselves. Draft paperwork has a queue for every form.
-status: sketch · by: claude · source: D075 · from: ch1:4-show-never-tell · known: everyone · told: later
+Everyday Kurose, in small signs. Someone mends a window with a cantrip and apologises for it. Sail-rigged traders tie up alongside coal cranes. Cliff-top red tile stands against the smokestack tenement line. A hand-lettered notice asks anyone who spots a mitflit to report it to the Harbour Office, not handle it themselves. Draft paperwork has a queue for every form.
+status: sketch · by: claude · source: D075, D116 · from: ch1:4-show-never-tell · known: everyone · told: later
 
 ## kurose.magic-shows
 Showy magic is frowned on in Kurose except in an emergency, so people go to little back-street shows where highly powerful illusionists cast spells around them, the equivalent of a three-dimensional immersive film. It is a guilty pleasure, but most people in the city have been to at least one in their lifetime, and some religious-themed shows are put on publicly during high religious holidays.

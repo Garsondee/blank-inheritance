@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hazard.schema.json",
+  "title": "Hazard",
+  "description": "An SF2E hazard (GM Core, Building Hazards pp. 113-115): a trap, an environmental hazard or a haunt, simple or complex. The numbers are built from bands by module/blank-inheritance/scripts/core/npc-generator/hazard.mjs (GM Core's tables, tools/reference-extract/output/hazard-building-math.json) and become an sf2e 'hazard' Actor through core/generators/hazard.mjs. One file per hazard, in data/hazards/. Added 2026-11-22 for the NPC Agent (design/npc-agent.md).",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "authoring"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "const": "hazard"
+    },
+    "name": {
+      "type": "string"
+    },
+    "authoring": {
+      "$ref": "common/authoring.schema.json#/$defs/authoring"
+    },
+    "designNotes": {
+      "type": "string",
+      "description": "Where the hazard comes from (the scene, DEPTH.md), what is a guess. Never shown at the table."
+    },
+    "level": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 24
+    },
+    "complex": {
+      "type": "boolean",
+      "description": "A complex hazard has a routine each round and rolls initiative; a simple one acts once, on its trigger."
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "sf2e hazard traits: trap, environmental, haunt, mechanical, magical, tech, and damage or element traits (fire, water, electricity...). A rarity (uncommon, rare, unique) is lifted out into sf2e's rarity."
+    },
+    "size": {
+      "enum": [
+        "tiny",
+        "small",
+        "medium",
+        "large",
+        "huge",
+        "gargantuan"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "What it is, for the GM. Plain text or HTML."
+    },
+    "stealth": {
+      "type": "object",
+      "required": [
+        "dc"
+      ],
+      "properties": {
+        "dc": {
+          "type": "integer",
+          "description": "The Stealth DC. sf2e stores the modifier (dc - 10); the generator converts."
+        },
+        "rank": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The proficiency needed to find it. null: obvious, found without Searching."
+        },
+        "details": {
+          "type": "string",
+          "description": "e.g. 'to notice the water rising'."
+        }
+      }
+    },
+    "disable": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "skill",
+          "dc"
+        ],
+        "properties": {
+          "skill": {
+            "type": "string",
+            "description": "One of the 18 skills, or a Lore as '<name>-lore' (civil-engineering-lore)."
+          },
+          "dc": {
+            "type": "integer"
+          },
+          "rank": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "how": {
+            "type": "string",
+            "description": "What this way of disabling it is: 'to work the old panel and open the sluice'."
+          }
+        }
+      }
+    },
+    "defenses": {
+      "type": "object",
+      "description": "Only for a hazard with a physical part someone could break.",
+      "required": [
+        "ac",
+        "fortitude",
+        "reflex",
+        "hardness",
+        "hitPoints",
+        "brokenThreshold"
+      ],
+      "properties": {
+        "ac": {
+          "type": "integer"
+        },
+        "fortitude": {
+          "type": "integer"
+        },
+        "reflex": {
+          "type": "integer"
+        },
+        "hardness": {
+          "type": "integer"
+        },
+        "hitPoints": {
+          "type": "integer"
+        },
+        "brokenThreshold": {
+          "type": "integer"
+        }
+      }
+    },
+    "immunities": {
+      "type": "array",
+      "items": {
+        "$ref": "common/sf2e-common.schema.json#/$defs/immunity"
+      }
+    },
+    "resistances": {
+      "type": "array",
+      "items": {
+        "$ref": "common/sf2e-common.schema.json#/$defs/resistance"
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "$ref": "common/sf2e-common.schema.json#/$defs/weakness"
+      }
+    },
+    "strikes": {
+      "type": "array",
+      "items": {
+        "$ref": "common/sf2e-common.schema.json#/$defs/strike"
+      }
+    },
+    "saveDc": {
+      "type": "integer",
+      "description": "The DC its effects ask a save against; {{saveDc}} in an ability's text is replaced by it."
+    },
+    "damage": {
+      "type": "string",
+      "description": "Its damage expression from GM Core's table; {{damage}} in an ability's text is replaced by it."
+    },
+    "abilities": {
+      "type": "array",
+      "items": {
+        "$ref": "common/sf2e-common.schema.json#/$defs/ability"
+      },
+      "description": "Its actions and reactions; a simple hazard's trigger is a reaction."
+    },
+    "routine": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "actions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "description": "A complex hazard's routine each round."
+    },
+    "reset": {
+      "type": "string"
+    },
+    "emitsSound": {
+      "enum": [
+        "encounter",
+        true,
+        false
+      ]
+    },
+    "token": {
+      "$ref": "common/sf2e-common.schema.json#/$defs/prototypeToken"
+    },
+    "base": {
+      "type": "object",
+      "description": "A reskin's compendium Actor, copied whole (tools/npc-agent/agent.mjs, kind reskin): Paizo's numbers, rules and items, changed only as the recipe says."
+    },
+    "source": {
+      "type": "object",
+      "description": "Where a reskin's base came from: uuid, name, package, pack, license."
+    },
+    "recipe": {
+      "type": "object",
+      "description": "The recipe this file was made from (tools/npc-agent/agent.mjs); the file is re-derived from it."
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "level",
+        "stealth",
+        "disable"
+      ]
+    },
+    {
+      "required": [
+        "base",
+        "source",
+        "recipe"
+      ]
+    }
+  ]
+}

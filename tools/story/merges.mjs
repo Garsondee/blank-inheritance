@@ -127,3 +127,26 @@ export function parseWas(block) {
   const meta = lines[lines.length - 1] || "";
   return { id, text: lines.slice(1, -1).join(" ").replace(/\s+/g, " ").trim(), meta };
 }
+
+// Ingram handed the merge review to Claude (D113, 2026-10-31): "I'd like you to take over that process." A decision in
+// her words may carry a "## Merges reviewed" section, one line per merge Claude read on her behalf:
+//
+//   ## Merges reviewed
+//   - `D081#M3` · looks right
+//   - `D081#M22` · edited · the column is a year old (D110), not five
+//
+// "looks right" and "edited" pass the merge; "undone" records an undo made with `merge.mjs undo`. Her own "looks right"
+// on the timeline still counts, and the page says which of them passed it.
+export const REVIEW_VERDICTS = ["looks right", "edited", "undone"];
+
+/** Every merge Claude reviewed on her word: Map(ref → { record, verdict, why }). A later record wins. */
+export function reviewsOf(model) {
+  const out = new Map();
+  for (const d of model.decisions || []) {
+    const block = (lf(d.text || "").split(/^## Merges reviewed$/m)[1] || "").split(/^## /m)[0];
+    for (const m of block.matchAll(/^- `(D\d{3}#M\d+)` · (looks right|edited|undone)(?: · (.+))?$/gm)) {
+      out.set(m[1], { record: d.id, verdict: m[2], why: (m[3] || "").trim() });
+    }
+  }
+  return out;
+}

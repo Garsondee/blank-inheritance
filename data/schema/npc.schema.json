@@ -43,6 +43,7 @@
         { "type": "null" }
       ]
     },
+    "token": { "$ref": "common/sf2e-common.schema.json#/$defs/prototypeToken" },
     "socialProfile": {
       "description": "Persistent, learnable social intel for the Character Card — see design/npc-social-intel.md. Optional; only worth authoring for recurring NPCs the party will meet more than once.",
       "type": ["object", "null"],

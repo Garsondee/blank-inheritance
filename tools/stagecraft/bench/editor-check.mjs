@@ -3,6 +3,8 @@
  * corners of the zones become handles over the painting, and dragging them writes the new places into the scene's description.
  *
  *   - a player never has the button or the handles;
+ *   - Edit stage is on the wing rail's More panel; pressed, the panel steps out of the handles' way and the More key keeps a
+ *     dot while editing is on;
  *   - Edit stage shows a ring for each mark, a square for each corner, a dot for each zone, a diamond for each edge;
  *   - dragging a ring moves that mark, and only that mark, to where the pointer let go (the written place is the one the
  *     handle is now drawn at);
@@ -18,6 +20,7 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromeArgs, openPanel, panelOpen, railKey } from "./kit.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..", "..");
@@ -35,9 +38,20 @@ for (let i = 0; i < 50 && !(await up()); i++) await sleep(200);
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: "new",
-  args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--window-size=1920,1080"],
+  args: chromeArgs(),
   defaultViewport: { width: 1920, height: 1080 }
 });
+
+const EDIT = '#stagecraft-panel-more [data-act="edit"]';
+/** Edit stage, pressed as a GM presses it: the rail's More key, then the button, with the real mouse. */
+async function pressEdit(page) {
+  const opened = await openPanel(page, "more");
+  const at = opened ? await centre(page, EDIT) : null;
+  if (at) { await page.mouse.click(at.x, at.y); await sleep(500); }
+  return !!at;
+}
+/** The More key's dot: shown, and of what level. */
+const moreDot = (page) => page.evaluate((sel) => { const b = document.querySelector(`${sel} .rail-badge`); return { shown: !!b && !b.hidden, level: b?.dataset.level ?? null }; }, railKey("more"));
 
 const errors = [];
 async function open(stage, { seat = "gm" } = {}) {
@@ -71,15 +85,16 @@ const stageFlags = (page) => page.evaluate(() => { const s = window.bench.scene.
 try {
   /* ------------------------------------------------ a player has none of it */
   const player = await open("e1-kit-issue", { seat: "player" });
-  check("a player has no Edit stage button and no handles", (await player.evaluate(() => !document.querySelector('[data-act="edit"]') && !document.querySelector(".stagecraft-editor"))));
+  check("a player has no Edit stage button, no Stage key and no handles", (await player.evaluate(() => !document.querySelector('[data-act="edit"]') && !document.querySelector(".stagecraft-stagekey") && !document.querySelector(".stagecraft-editor"))));
   await player.close();
 
   /* ------------------------------------------------ the GM */
   const gm = await open("e1-kit-issue");
-  check("the GM's strip has Edit stage, and the handles are off to begin with", (await gm.$('[data-act="edit"]')) !== null && (await gm.$(".stagecraft-editor")) === null);
+  check("the GM's More panel has Edit stage, and the handles are off to begin with", (await gm.$(EDIT)) !== null && (await gm.$(".stagecraft-editor")) === null && !(await moreDot(gm)).shown);
   const before = await stageFlags(gm);
-  await gm.$eval('[data-act="edit"]', (b) => b.click());
-  await sleep(500);
+  check("Edit stage can be pressed with the mouse, on the More panel", await pressEdit(gm));
+  const dotOn = await moreDot(gm);
+  check("pressed, the panel steps out of the way of the handles, and the More key keeps a dot while editing is on", !(await panelOpen(gm, "more")) && dotOn.shown && dotOn.level === "on", JSON.stringify(dotOn));
   const counts = await gm.evaluate(() => ({
     marks: document.querySelectorAll(".stagecraft-editor .handle.mark").length,
     corners: document.querySelectorAll(".stagecraft-editor .handle.vertex").length,
@@ -90,7 +105,7 @@ try {
   const wantCorners = before.zones.reduce((n, z) => n + z.shape.length, 0);
   check("Edit stage shows a ring per mark, a square per corner, a dot per zone, a diamond per edge, and an outline per zone",
     counts.marks === before.marks.length && counts.corners === wantCorners && counts.zones === before.zones.length && counts.edges === wantCorners && counts.outlines === before.zones.length, JSON.stringify(counts));
-  check("and the button says it is pressed", await gm.evaluate(() => document.querySelector('[data-act="edit"]').getAttribute("aria-pressed") === "true"));
+  check("and the button says it is pressed", await gm.evaluate((sel) => document.querySelector(sel).getAttribute("aria-pressed") === "true", EDIT));
 
   /* a mark: dragged somewhere else */
   const mark0 = await centre(gm, '.stagecraft-editor .handle.mark[data-id="counter-1"]');
@@ -144,9 +159,8 @@ try {
   check("but a zone keeps three corners", (await stageFlags(gm)).zones[0].shape.length === 3);
 
   /* off again */
-  await gm.$eval('[data-act="edit"]', (b) => b.click());
-  await sleep(300);
-  check("pressing Edit stage again puts the handles away", (await gm.$(".stagecraft-editor")) === null);
+  await pressEdit(gm);
+  check("pressing Edit stage again puts the handles away, and the More key's dot", (await gm.$(".stagecraft-editor")) === null && !(await moreDot(gm)).shown);
   check("and the page threw no errors", errors.length === 0, errors.join(" | "));
   await gm.close();
 } finally {

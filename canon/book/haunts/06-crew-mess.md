@@ -155,13 +155,13 @@ critfail: The keg goes all the way down, through the cellar door, and bursts. Th
 Petr pulls a stool round, sits on it backwards, and asks one character to tell him their whole day. He means it, and he listens.
 ask: Petr wants to hear your whole day, from the moment you woke up. What was the best part? What was the worst, and what did you do about it? Take a moment first.
 moves: [petr +1]
-note: Press Petr's button if the story lands. There is nothing to roll.
+note: Press Petr's button if the story is a real one, with something specific from the character's own day in it. There is nothing to roll.
 
 ### Dilemma · The petition {#the-petition}
 Petr has a sheet of paper, soft from being folded, with forty signatures on it. The office wants new machines to do the refits: faster, cheaper, and needing no welders. The crews are asking for the old way to stay. He asks the group to sign. Ren, at the next table, rolls his eyes: he thinks the new machines are the best thing that's happened to the dock.
 ask: Petr holds out the pen. Ren is watching. Do you sign?
 moves: [petr +1] [ren -1]
-note: Signing: Petr up, Ren down. Refusing, or arguing for the machines: press the reverse by hand (Petr down, Ren up). Either answer is a fair one: the change is coming either way, and somebody loses by it. This comes back as the city keeps changing.
+note: Signing: Petr up, Ren down. Refusing, or arguing for the machines: press the reverse by hand (Petr down, Ren up). Either answer is a fair one, and somebody loses by each.
 
 ### Roll · Name the part {#name-the-part}
 Tomoe slaps a greasy piece of metal on the bar, the size of a loaf, with a joint at one end. "Buy the next round, or tell me what that is."

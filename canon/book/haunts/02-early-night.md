@@ -26,7 +26,7 @@ Ask each player, one at a time: "Top bunk or bottom? What's the one thing your c
 ## The place
 
 every visit: Row C, Block 3 is the first-term overflow block, at the landing end of the island, and the beds were issued long before the furniture. Packing crates stand in for nightstands, the walls between rooms are plywood, and one radiator serves the whole corridor and knocks like somebody at the door. The Wash House is next door, so the block hears every laundry-day argument on the row, and the last train of the night rattles along the causeway just after lights-out.
-changes: New furniture arrives a room at a time, in grey steel, and the old crates go out to be burned. Every term the block is a little tidier and a little more like every other block on the island, and a little less like itself.
+changes: New furniture arrives a room at a time, in grey steel, and the old crates go out to be burned. Every term the block loses another of its oddities and gains standard issue.
 first thing: The warden in the doorway with a torch and a clipboard, counting them in.
 landmark: The warden's lit window, and the radiator at the end of the corridor.
 hold in reserve: On the underside of the top bunk in the group's room, where only the person on the bottom bunk would ever see it, somebody from an earlier intake has drawn a map of the island's rooftops in pencil. A ladder in Row E is marked with a star and the words "nobody locks it".
@@ -213,7 +213,7 @@ success: The names are saved.
 fail: Half the names are saved before the porters want to go home.
 critfail: The porters take everything, lid and all, and leave the docket unsigned, so nobody gets the lockers tonight.
 moves: [haru -1] [morishita +1]
-note: Taking the lockers: Haru down, Mrs Morishita up, since she has asked for them for six years. Keeping the crates: press the reverse by hand, Haru up and Mrs Morishita down. Either answer is a fair one: the island is getting new things faster than it knows what to do with the old ones, and somebody loses by it every time. This comes back as the city keeps changing.
+note: Taking the lockers: Haru down, Mrs Morishita up, since she has asked for them for six years. Keeping the crates: press the reverse by hand, Haru up and Mrs Morishita down. Either answer is a fair one, and somebody loses by each.
 
 ### Informant · At the window {#second-termer}
 Just after midnight, Sachi Nomura, a second-termer from Block 7 further down the row, comes back from the Wash House with a basket of warm washing, because midnight is the only time all the dryers are free. She sees a torch on in the group's room, taps on the window, and props her basket on the sill to talk.

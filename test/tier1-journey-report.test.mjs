@@ -76,7 +76,7 @@ test("a continuous episode with nothing to report says so plainly", () => {
 test("the count line and the main road line are the same words in the report and on the panel, with plurals right", () => {
   const base = { scenes: 1, legs: 1, routed: 1, same: 0, offmap: 0, errors: 0, warns: 0, infos: 0, main: { legs: 0 } };
   assert.equal(summaryLine(base), "1 scene · 1 journey (1 routed) · 0 errors · 0 warnings · 0 notes");
-  assert.equal(summaryLine({ ...base, scenes: 12, legs: 29, routed: 27, same: 1, offmap: 1, errors: 1, warns: 2, infos: 11 }), "12 scenes · 29 journeys (27 routed, 1 at one place, 1 off the map) · 1 error · 2 warnings · 11 notes");
+  assert.equal(summaryLine({ ...base, scenes: 12, legs: 29, routed: 27, same: 1, offmap: 1, errors: 1, warns: 2, infos: 11 }), "12 scenes · 29 journeys (27 routed, 1 at one place, 1 at a meta place) · 1 error · 2 warnings · 11 notes");
   assert.equal(mainRoadLine(base), null);
   assert.equal(mainRoadLine({ main: { legs: 1, metres: 900, seconds: 7, realMinutes: 0.4 } }), "1 journey · 900 m · 7 s to watch · about 1 min in the story");
   assert.equal(mainRoadLine({ main: { legs: 8, metres: 18286, seconds: 153.7, realMinutes: 60.2 } }), "8 journeys · 18.3 km · 2 min 34 s to watch · about 60 min in the story");

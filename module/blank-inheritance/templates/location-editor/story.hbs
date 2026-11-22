@@ -4,6 +4,7 @@
         <p class="bi-story__summary">{{#if story.summary}}{{story.summary}}{{else}}&nbsp;{{/if}}</p>
         <div class="bi-story__tools">
             {{#if story.journeysReady}}<label class="bi-story__check"><input type="checkbox" data-action="toggleRoutes" {{#if story.showRoutes}}checked{{/if}}> {{localize "BLANKINHERITANCE.LocationEditor.Story.Routes"}}</label>{{/if}}
+            <label class="bi-story__check" title="{{localize 'BLANKINHERITANCE.LocationEditor.Story.DotsHint'}}"><input type="checkbox" data-action="toggleDots" {{#if story.showDots}}checked{{/if}}> {{localize "BLANKINHERITANCE.LocationEditor.Story.Dots"}}</label>
             <label class="bi-story__check"><input type="checkbox" data-action="toggleOnlyGaps" {{#if story.onlyGaps}}checked{{/if}}> {{localize "BLANKINHERITANCE.LocationEditor.Story.OnlyGaps"}}</label>
             <button type="button" class="bi-story__icon" data-action="refreshStory" title="{{localize 'BLANKINHERITANCE.LocationEditor.Refresh'}}"><i class="fa-solid fa-rotate"></i></button>
         </div>

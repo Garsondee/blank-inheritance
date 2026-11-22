@@ -39,6 +39,8 @@ import { fetchModuleJson } from "./io.mjs";
 import { hubCalibration } from "./location-published.mjs";
 import { buildStoryView, loadStoryInputs, resetStoryCache, storyOverrides } from "./location-story.mjs";
 import { ensureStylesheet } from "./late-style.mjs";
+import { sceneDots, severityBySlot } from "../core/atlas/scene-dots.mjs";
+import { loadBookGroups } from "./atlas-dots.mjs";
 import { LocationJourneys } from "./location-journeys.mjs";
 import { LocationPin } from "./location-pin.mjs";
 import { LocationPlaces } from "./location-places.mjs";
@@ -86,6 +88,7 @@ function writeStoryUi(state) {
 export class LocationEditorApplication extends HandlebarsApplicationMixin(ApplicationV2) {
   #tab = "story"; // "story": the episodes and haunts, scene by scene. "journeys": the paths the tokens walk between them. "places": which places the story uses. "map": the drawing tools.
   #showRoutes = true; // the way between scenes drawn in the Story list
+  #showDots = true; // the GM Book's scenes as dots on the map, draggable to another building (design/atlas.md section 8)
   #journeys = new LocationJourneys(this.#bridge());
   #places = new LocationPlaces(this.#bridge());
   #pin = new LocationPin(this.#bridge());
@@ -185,6 +188,7 @@ export class LocationEditorApplication extends HandlebarsApplicationMixin(Applic
       toggleGroup: LocationEditorApplication.#onToggleGroup,
       toggleScene: LocationEditorApplication.#onToggleScene,
       toggleOnlyGaps: LocationEditorApplication.#onToggleOnlyGaps,
+      toggleDots: LocationEditorApplication.#onToggleDots,
       refreshStory: LocationEditorApplication.#onRefreshStory,
       focusSlot: LocationEditorApplication.#onFocusSlot,
       editSlot: LocationEditorApplication.#onEditSlot,
@@ -431,6 +435,7 @@ export class LocationEditorApplication extends HandlebarsApplicationMixin(Applic
     const root = this.element;
     if (this.#tab === "story" && !this.#storyInputs && !this.#storyLoading && !this.#storyError) queueMicrotask(() => this.#loadStory());
     else if (this.#storyInputs) queueMicrotask(() => this.#journeys.ensure());
+    queueMicrotask(() => this.#refreshDots().catch((err) => console.warn("Blank Inheritance | The scene dots could not be drawn:", err)));
     this.#journeys.bindDom(root);
     this.#places.bindDom(root);
     this.#pin.bindDom(root);
@@ -791,6 +796,7 @@ export class LocationEditorApplication extends HandlebarsApplicationMixin(Applic
       this.#openRows = new Set(saved.rows ?? []);
       this.#onlyGaps = Boolean(saved.onlyGaps);
       this.#showRoutes = saved.routes !== false;
+      this.#showDots = saved.dots !== false;
       return;
     }
     const flagged = story.groups.filter((g) => g.counts.gaps > 0 || g.counts.optionGaps > 0);
@@ -798,11 +804,11 @@ export class LocationEditorApplication extends HandlebarsApplicationMixin(Applic
   }
 
   #persistStoryUi() {
-    writeStoryUi({ groups: [...this.#openGroups], rows: [...this.#openRows], onlyGaps: this.#onlyGaps, routes: this.#showRoutes });
+    writeStoryUi({ groups: [...this.#openGroups], rows: [...this.#openRows], onlyGaps: this.#onlyGaps, routes: this.#showRoutes, dots: this.#showDots });
   }
 
   #storyContext(layer) {
-    const base = { loading: this.#storyLoading, error: this.#storyError, lines: [], summary: "", onlyGaps: this.#onlyGaps, showRoutes: this.#showRoutes, journeysReady: Boolean(this.#journeys.result), problems: [], pendingCount: 0, armed: null, editor: null };
+    const base = { loading: this.#storyLoading, error: this.#storyError, lines: [], summary: "", onlyGaps: this.#onlyGaps, showRoutes: this.#showRoutes, showDots: this.#showDots, journeysReady: Boolean(this.#journeys.result), problems: [], pendingCount: 0, armed: null, editor: null };
     const view = this.#storyView();
     if (!view) return base;
     this.#seedStoryUi(view.story);
@@ -964,6 +970,68 @@ export class LocationEditorApplication extends HandlebarsApplicationMixin(Applic
     if (this.#openRows.has(key)) this.#openRows.delete(key);
     else this.#openRows.add(key);
     this.#persistStoryUi();
+    this.render();
+  }
+
+  static #onToggleDots(event, target) {
+    this.#showDots = Boolean(target.checked);
+    this.#persistStoryUi();
+    this.render();
+  }
+
+  /**
+   * The GM Book's scenes as dots on the map (core/atlas/scene-dots.mjs): where each scene's tokens will stand, the GM's waiting placements included,
+   * ringed red or amber when the Story or the journeys find fault with it. Drag one onto a building or a pin to move the scene there; press one to
+   * open its place here.
+   */
+  async #refreshDots() {
+    const layer = canvas.locationDraw;
+    if (!layer?.setSceneDots) return;
+    const view = this.#showDots ? this.#storyView() : null;
+    if (!view) {
+      layer.setSceneDots(null);
+      return;
+    }
+    const book = await loadBookGroups();
+    const index = slotIndex(view.story);
+    const severity = severityBySlot(view.story, this.#journeys.result?.analysis ?? null);
+    const locations = this.#storyInputs?.locations ?? {};
+    const dots = sceneDots({
+      book,
+      sceneSet: this.#storyInputs?.docs?.sceneSet,
+      slotOf: (key) => index.get(key) ?? null,
+      standOf: (id) => {
+        const c = locations[id]?.centroidPx;
+        return Array.isArray(c) ? { x: c[0], y: c[1] } : null;
+      },
+      severityOf: (key) => severity.get(key) ?? null
+    });
+    layer.setSceneDots(dots, { onDrop: (dot, pick) => this.#onDotDrop(dot, pick), onClick: (dot) => this.#openSlotEditor(dot.key) });
+  }
+
+  /** A dot let go over a place: exactly what "Pick on the map" does with a click there -- staged, its journeys judged, nothing written until Save. */
+  #onDotDrop(dot, pick) {
+    const view = this.#storyView();
+    const entry = view ? slotIndex(view.story).get(dot.key) : null;
+    if (!entry) {
+      ui.notifications.warn(game.i18n.format("BLANKINHERITANCE.LocationEditor.Dots.NoSlot", { label: dot.label }));
+      return;
+    }
+    this.#tab = "story";
+    this.#openGroups.add(entry.group.id);
+    this.#openRows.add(entry.row.key);
+    this.#persistStoryUi();
+    this.#editing = entry.slot.key;
+    this.#pickTarget = "places";
+    this.#scrollToEditor = true;
+    this.#search = "";
+    this.#staged = null;
+    this.#journeys.tabChanged();
+    if (pick.building) this.#adoptFromStory(entry, pick.building);
+    else {
+      this.#stagePlace(entry, { locationId: pick.locationId, name: pick.name, tier: pick.tier });
+      canvas.locationDraw?.focusLocation(pick.locationId, { label: entry.row.title, pan: false });
+    }
     this.render();
   }
 

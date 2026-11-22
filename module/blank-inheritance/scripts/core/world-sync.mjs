@@ -195,6 +195,17 @@ export const sourceIdFromPath = (p) => String(p).split("/").pop().replace(/\.jso
  * @param {Array<{id: string, name: string, sourceId?: string, sourceHash?: string}>} documents
  * @param {Set<string>} liveSourceIds  every source the content sync manages now
  */
+/**
+ * Every source the content sync handled this run (made, rebuilt or skipped as unchanged), read off its report: the people, foes and
+ * hazards it synced. These are live, and must be in the clean-up's live set. Until 2026-11-22 the world sync passed only the episode
+ * paths, so every synced person (and every foe the NPC Agent made) counted as an orphan and was deleted straight after being synced
+ * (found while adding foes and hazards to the sync; test/npc-agent.test.mjs holds it). A failed case reports its label, never an id,
+ * and the clean-up already refuses to run after a failed case.
+ */
+export function processedSourceIds(content) {
+  return (content?.results ?? []).filter((r) => r && r.foundryType !== "Case" && typeof r.sourceId === "string").map((r) => r.sourceId);
+}
+
 export function orphanedSyncedDocuments(documents, liveSourceIds) {
   return (documents ?? []).filter(
     (doc) =>
@@ -286,6 +297,12 @@ export function worldSyncCardHtml(report) {
     changes?.people?.length ? listLine("People changed", changes.people) : null,
     changes?.places ? `<li><strong>Places changed:</strong> ${plural(changes.places, "location")}</li>` : null,
     changes?.video?.length ? listLine("Videos changed", changes.video) : null,
+    // The Codex (design/linked-story.md): said only when this sync wrote it, so a login that left it alone adds nothing to read.
+    report.codex?.written ? `<li><strong>The Codex was rewritten</strong> (${plural(report.codex.pages ?? 0, "page")}): the Codex key in the GM Book opens it. GM only.</li>` : null,
+    // the attitude ledger (core/attitudes.mjs): what Claude moved from the repo, said with the reason, and what was refused
+    report.attitudes?.applied?.length ? `<li><strong>Attitudes changed by Claude:</strong> ${report.attitudes.applied.map((a) => `${escapeHtml(a.name)} ${escapeHtml(a.from)} &rarr; ${escapeHtml(a.to)}${a.why ? ` (${escapeHtml(a.why)})` : ""}`).join("; ")}</li>` : null,
+    report.attitudes?.refused?.length ? `<li><strong>Attitude changes not applied:</strong> ${report.attitudes.refused.map((r) => `${escapeHtml(r.person ?? r.id)}: ${escapeHtml(r.why)}`).join("; ")}</li>` : null,
+    report.attitudes?.carried?.length ? `<li><strong>Attitudes carried into the one ledger:</strong> ${report.attitudes.carried.map((c) => `${escapeHtml(c.person)} ${escapeHtml(c.step)}`).join(", ")}</li>` : null,
     changes?.code ? "<li><strong>Module code changed.</strong> Anyone who had Foundry open before this update should reload it (F5).</li>" : null
   ].filter(Boolean);
 

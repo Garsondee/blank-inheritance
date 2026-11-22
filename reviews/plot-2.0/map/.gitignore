@@ -1,0 +1,3 @@
+# Pictures of the places on the painted map, drawn by `node tools/plot.mjs places look`. Large, and remade at will.
+*.png
+*.json

@@ -1,5 +1,10 @@
 # Harvest Inference
 
+> **2026-11-01 (bi-lfb.12):** the GM Book now logs which page went live (`Live: <title>`, subject `book:<id>`), so
+> `core/harvest-inference.mjs` checks each roll against that page's own checks (`liveSceneAt`, `bookSkillsByScene`,
+> `inferSession({ skillsForScene })`); `review-harvest.mjs` passes the compiled Book. The Scene Runner text below is history.
+
+
 *Written 2026-09-09. How to turn a raw Foundry chat log into an educated guess about what actually
 happened at the table — closing #42, and the reason the whole Foundry-integration bet pays off.*
 

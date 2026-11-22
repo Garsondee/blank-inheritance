@@ -13,8 +13,9 @@
  *   - the party's characters are given cards, held by their players;
  *   - a fired trigger can summon more people (the nest wakes: six centipedes);
  *   - on a scene Stagecraft draws, the older overlay of portrait frames is not mounted (stage.mjs asks `stagecraftDraws`);
- *   - the Scene Runner's drawer is a margin down the left of the GM's window: each screen's home view fits the stage into
- *     what is left, and opening, shutting or dragging the drawer glides the view there (Ingram, 2026-10-04);
+ *   - the adventure's furniture (the GM Book down the left, the session rail across the top, the deck along the bottom) is
+ *     reported as margins: each screen's home view fits the whole stage into what is left, with breathing room, and moving
+ *     any of it (or Foundry's own sidebar) glides the view there (Ingram, 2026-10-04 and 2026-11-21);
  *   - the stage's wings, on the GM's screen (Ingram, 2026-10-04: "Could scenes start with NPCs already in place, then reveal
  *     them in the main scene viewer content?"): everyone the scene's brief names who is not on the stage waits there, with
  *     a faded card where each would stand, and the GM brings them on from the stage itself (a click, a way, or a drop on
@@ -37,7 +38,7 @@ import { brass } from "./stagecraft-brass-skin.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
-import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId } from "../core/stagecraft-bridge.mjs";
+import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId, diceChoiceOf } from "../core/stagecraft-bridge.mjs";
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
 Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
@@ -48,14 +49,29 @@ Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
 Hooks.once("stagecraft.ready", (api) => {
   api?.blocking?.registerMoments?.((scene) => momentButtons(scene));
   api?.blocking?.setCover?.(() => deckOnScreen());
-  // the drawer covers the left of the GM's window (0 when shut, and always 0 for a player): home fits the stage beside it
-  api?.view?.setMargins?.(() => ({ left: drawerInset() }));
+  // what the adventure's own furniture covers along the edges (the Book, the session rail, the deck): every screen's home fits
+  // the whole stage into what is left, and refits the moment any of it moves (Stagecraft counts Foundry's own by itself)
+  api?.view?.setMargins?.(() => furnitureMargins());
+  // the GM's stage controls stand in the Book (Ingram, 2026-11-21: "a button inside that Scene Runner perhaps at the top to
+  // open it"): its Stage key opens a drawer they stand in, and no key of Stagecraft's own stands on the stage
+  api?.controls?.setHome?.(() => stageControlsHome());
   // the wings (Stagecraft 0.13.0): who waits, anyone else, and the GM's own things on a card's menu
   api?.wings?.setProvider?.((scene) => wingsOf(scene));
   api?.wings?.setFinder?.((scene, query) => findAnyone(scene, query));
   api?.cards?.setCardActions?.((scene, cardId, card) => cardActions(scene, cardId, card));
   // every card has a token on its scene (Stagecraft 0.14.0): a click controls it and a T aims at one. Who it stands for: a creature that already has a statblock (the centipedes), else the person's real actor, else a basic figure (stage-figures.mjs).
   api?.tokens?.setActorProvider?.((scene, card) => actorForCard(scene, card));
+  // the dice (Stagecraft 0.20.0, design/stagecraft/dice.md): every roll made while a stage is on screen is thrown on it, by
+  // the card of whoever rolled, and that card reacts to SF2E's degree of success (Ingram, 2026-11-21)
+  api?.dice?.setChooser?.((message) => {
+    const scene = canvas?.scene;
+    return diceChoiceOf({
+      onStage: !!(scene && api.scenes?.isStage?.(scene)),
+      flags: message.flags ?? {},
+      speakerActorId: message.speaker?.actor ?? null,
+      authorCharacterId: message.author?.character?.id ?? null
+    }, scene?.flags?.[NS]?.published?.cards ?? []);
+  });
 });
 
 /**
@@ -225,6 +241,59 @@ export async function placePresent(scene) {
   }
 }
 
+/* ---------------------------------------------------------------- the stage's controls, in the Book */
+
+/**
+ * Where the GM's stage controls stand (Stagecraft's `api.controls.setHome`): in the Book's Stage drawer while it is open; put
+ * away while the Book is there with the drawer shut (its Stage key is the way in); and, with no Book on this screen at all,
+ * Stagecraft's own small key on the stage.
+ */
+export function stageControlsHome(doc = document) {
+  const book = doc.getElementById("bi-book");
+  if (!book) return undefined;
+  return book.querySelector("[data-stage-dock]") ?? null;
+}
+
+/** The Book has been drawn afresh, or its Stage drawer opened or shut: the controls go where it now says, and its key shows their call. */
+export function refreshStageControls() {
+  const api = game.modules.get(NS)?.api;
+  api?.controls?.refresh?.();
+  markStageKey(api?.controls?.state?.());
+}
+
+/** The Book's Stage key wears what the controls call for: a dot when a screen is struggling, or a mode such as Edit stage is on. */
+function markStageKey(state) {
+  const key = document.querySelector('#bi-book [data-action="drawer"][data-drawer="stage"]');
+  if (!key) return;
+  if (state?.attention) key.dataset.attention = state.attention;
+  else delete key.dataset.attention;
+}
+
+Hooks.on("stagecraft.controls", (state) => markStageKey(state));
+
+/** An element's box while it is on the screen (drawn, with some size), else null. */
+function onScreen(el) {
+  const r = el?.getBoundingClientRect?.();
+  return r && r.width > 0 && r.height > 0 ? r : null;
+}
+
+/**
+ * What the adventure's own furniture covers along each edge of this window, in window pixels (Ingram, 2026-11-21: "if I pull
+ * the Scene Runner from one side and the Foundry UI from the other side in the camera needs to automatically frame itself to
+ * show as much of the scene as possible with a margin around the edge to give a little breathing room"): the GM Book down the
+ * left (0 when shut, and on a player's screen), the session rail across the top, and the deck's faceplate along the bottom.
+ * The orb rising out of the deck's middle is not counted along the whole edge; formations keep faces clear of it (the cover).
+ */
+export function furnitureMargins() {
+  const vh = window.innerHeight;
+  const out = { left: drawerInset() };
+  const rail = onScreen(document.getElementById("bi-session-rail"));
+  if (rail && rail.top < vh / 3) out.top = rail.bottom;
+  const plate = onScreen(document.querySelector("#bi-command-bar.bi-deck"));
+  if (plate && plate.bottom > vh / 2) out.bottom = Math.max(0, vh - plate.top);
+  return out;
+}
+
 /** The deck's faceplate and its orb as they are on this screen now, in window pixels (nothing while it is not shown). */
 function deckOnScreen() {
   const shapes = [];
@@ -232,24 +301,19 @@ function deckOnScreen() {
   if (plate?.width > 0 && plate?.height > 0) shapes.push({ rect: [plate.left, plate.top, plate.right, plate.bottom] });
   const orb = document.querySelector("#bi-command-bar .bi-orb")?.getBoundingClientRect();
   if (orb?.width > 0 && orb?.height > 0) shapes.push({ circle: [orb.left + orb.width / 2, orb.top + orb.height / 2, orb.width / 2] });
-  // the objectives tracker, top right (design/objectives.md): no face stands behind it, whatever size it is folded to
-  for (const el of document.querySelectorAll("#bi-objectives .bi-obj > *")) {
-    const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) shapes.push({ rect: [r.left, r.top, r.right, r.bottom] });
-  }
   return shapes;
 }
 
 /**
- * The stage's own controls along the top of the screen (the GM strip, the blocking strip, the health pill, their toggle),
- * as they are on this screen now. The objectives tracker drops below any of them it would otherwise cover (found
- * 2026-10-04: its header sat over the GM strip's Hide wall at 1920 wide). The stage element itself, for whoever
- * needs to watch it change.
+ * The stage's own controls in the top of the screen, as they are on this screen now: its Stage key and open panel when they
+ * stand on the stage (Stagecraft on its own; in the adventure they stand in the Book), the hint line and the chosen cards'
+ * toolbar. Whatever floats at the top keeps below any of them it would otherwise cover (found 2026-10-04: the objectives
+ * tracker's header sat over the GM strip's Hide wall at 1920 wide). The stage element itself, for whoever needs to watch it change.
  */
 export function stageTopControls() {
   const stage = document.getElementById("stagecraft-stage");
   const rects = [];
-  for (const el of stage?.querySelectorAll(".stagecraft-bar, .stagecraft-health, .stagecraft-gm-toggle, .stagecraft-wings") ?? []) {
+  for (const el of stage?.querySelectorAll(".stagecraft-stagekey, .stagecraft-panel, .stagecraft-hint, .stagecraft-seltool") ?? []) {
     if (el.hidden) continue;
     const r = el.getBoundingClientRect();
     if (r.width > 0 && r.height > 0 && r.top < window.innerHeight / 3) rects.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });

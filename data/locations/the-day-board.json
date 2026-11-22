@@ -1,0 +1,104 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-day-board",
+  "type": "location",
+  "tier": "site",
+  "name": "The Day Board",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "commercial",
+  "tags": [
+    "plot-2.0",
+    "haunt",
+    "old-waterfront",
+    "hiring-hall"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.20552463186988,
+          34.68666248935395
+        ],
+        [
+          135.20576791846196,
+          34.68687884662063
+        ],
+        [
+          135.20621442472074,
+          34.68654603280685
+        ],
+        [
+          135.20597113790544,
+          34.68632967641724
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          5753,
+          5348
+        ],
+        [
+          5760,
+          5316
+        ],
+        [
+          5814,
+          5327
+        ],
+        [
+          5807,
+          5359
+        ]
+      ]
+    ],
+    "centroidPx": [
+      5783.5,
+      5337.5
+    ],
+    "cells": [
+      "C3·75",
+      "C3·85"
+    ],
+    "ref": "C3·75",
+    "areaM2": 1805,
+    "withinRegionRef": "old-landing",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building df5cd4f8b74b41eb (about 1795 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "The hiring hall on the old waterfront, where freelances are hired by the day; after the last job is chalked up it is a bar.",
+    "playerFacing": "",
+    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md: Episode Four, The Day Board; and The haunts of Kurose). Its story lives there, not in canon. A hall on the warehouse quay, facing the transit sheds; the Counting House is at the quay's corner."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

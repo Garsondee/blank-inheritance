@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-18",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "oLLf0GXPiuK62Uxh",
+      "at": "2026-10-18T11:56:58.010Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 05:21 (build 58e7216cfcdc5d42).\nNew scenes: 11. The Walk Out, 15. After the Fight, 16. The Dressing Down, 17. The Plot Room\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nScenes whose content changed: After the Fight, Familiarisation, First Contact, From Up Here, The Dressing Down, The Exercise, The Hammer, The Names Are Still Up and 3 more\nEpisodes changed: episode-c1e2-scheduled-exercise\nThe scene list itself changed.\nSoundscapes changed: episode-c1e2--after-the-fight, episode-c1e2--first-contact, episode-c1e2--the-dressing-down, episode-c1e2--the-exercise, episode-c1e2--the-names-are-still-up, episode-c1e2--the-plot-room, episode-c1e2--the-walk-out, episode-c1e2--unidentified-contact\nPeople changed: the-young-one\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nThis world was last updated too long ago to list every change.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "7cldibYmYrW4LX6f",
+      "at": "2026-10-18T12:34:55.667Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 13:34 (build 10c18db588ec98f2).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\n50 scenes checked against the latest content.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "BZnz22C4euAxPXjV",
+      "at": "2026-10-18T12:38:01.950Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 13:36 (build ca07640e3e03dfc8).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nScenes whose content changed: Assembly, Familiarisation, Intake Medicals, Kit Issue, The Hammer, The Plot Room\n50 scenes checked against the latest content.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "5e7oipygXPkMfIFj",
+      "at": "2026-10-18T12:39:25.749Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 13:38 (build 90d9a49f99eb0fd3).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nScenes whose content changed: Intake Medicals\n50 scenes checked against the latest content.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "45TKlp6GzYOKxle4",
+      "at": "2026-10-18T12:40:54.512Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 13:40 (build 3b7656b9015bec71).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\n50 scenes checked against the latest content.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "1Q5032ACMBxeyCOV",
+      "at": "2026-10-18T15:15:55.999Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 16:08 (build 2045e6ab32c5b229).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nScenes whose content changed: Assembly, The Errand, The Hammer\n50 scenes checked against the latest content.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "tVxpeNMD29c5vzXD",
+      "at": "2026-10-18T15:21:36.461Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 18 Oct, 16:13 (build b29675b63dab6e41).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nScenes whose content changed: Assembly, The Errand, The Walk Out\n50 scenes checked against the latest content.\nNeeds a look:\nsoundscape episode-c1e2--the-plot-room ambience[0]: \"swat-team-radio-chatter-5\" is voice, expected ambience\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

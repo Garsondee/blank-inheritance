@@ -132,7 +132,7 @@ test("old documents are left alone whenever the content sync did not finish clea
   const deleteIndex = body.indexOf(".delete()");
   assert.ok(guardIndex > -1 && deleteIndex > guardIndex, "the fail-safe must come before any delete");
   assert.match(body, /orphanedSyncedDocuments\(candidates, live\)/, "which documents go is core/world-sync.mjs's decision, not an inline guess");
-  assert.match(body, /const live = managedSourceIds\(episodePaths\);/);
+  assert.match(body, /const live = managedSourceIds\(episodePaths, processedSourceIds\(content\)\);/, "the people, foes and hazards this run synced are live (they were once retired straight after being synced)");
 });
 
 test("the stamp is fetched fresh every time, never from a cache", () => {

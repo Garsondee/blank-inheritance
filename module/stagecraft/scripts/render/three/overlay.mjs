@@ -5,41 +5,129 @@
  */
 
 import * as THREE from "three";
-import { zoneKey, drawZoneOutlines, markCanvas, labelCanvas, boardLabelCanvas, boardLabelPoint } from "../canvas-art.mjs";
+import { zoneKey, drawZoneOutlines, zoneBox, zoneDashBox, drawZoneDashes, markCanvas, labelCanvas, boardLabelCanvas, boardLabelPoint } from "../canvas-art.mjs";
 import { canvasTexture, paintingPlane } from "./support.mjs";
 import { depthGrow } from "../../core/rigspace.mjs";
+import { outlineStrength } from "../../core/zones.mjs";
 
-/** Dashed outlines of every zone, on one canvas laid just in front of the painting. */
+/** A canvas picture that is shown at about its own size and redrawn often: no mipmaps to make again at every upload. */
+const flatTexture = (canvas) => {
+  const tex = canvasTexture(canvas, { anisotropy: 1 });
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+  return tex;
+};
+
+/**
+ * Every zone's dashed outline and name, each on a small canvas of its own laid just in front of the painting over just that
+ * zone; and, when the fight board is up, the board (its positions' washes and outlines, the range bands between them) on one
+ * painting-sized canvas, with a lit position's marching dashes on a small canvas of their own over it.
+ *
+ * Until the 2026-11-21 audit all of it was one painting-sized canvas (1920 x 960 for most scenes), drawn afresh and sent to
+ * the graphics card, about 7 MB a time with its mipmaps made again, twenty times a second while a card was over a zone and
+ * at every zone a dragged card came near or left. Now a zone that changes redraws only itself, a few tens of KB, and the big
+ * canvas exists only on a scene with a fight board and changes only when the board does.
+ */
 export class ZoneOutlines {
   constructor({ scene, rig, zones, tracker }) {
     this.zones = zones;
     this.rig = rig;
+    this.scene = scene;
+    this.T = tracker;
     const [iw, ih] = rig.size;
     this.cw = Math.min(2048, iw);
     this.ch = Math.round((this.cw * ih) / iw);
-    this.canvas = document.createElement("canvas");
-    this.canvas.width = this.cw;
-    this.canvas.height = this.ch;
-    this.ctx = this.canvas.getContext("2d");
-    this.tex = tracker.add(canvasTexture(this.canvas, { anisotropy: 4 }));
-    const mesh = tracker.mesh(paintingPlane(rig, new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthWrite: false }), 20));
-    mesh.renderOrder = 3;
-    scene.add(mesh);
-    this.mesh = mesh;
-    this.key = "";
-    mesh.visible = zones.length > 0;
+    this.geometry = tracker.add(new THREE.PlaneGeometry(1, 1));
+    const scratch = document.createElement("canvas").getContext("2d");
+    const measure = (text, font) => { if (!scratch?.measureText) return text.length * 18; scratch.font = font; return scratch.measureText(text)?.width ?? text.length * 18; };
+    this.layers = new Map(zones.map((z) => [z.id, this.#layer(zoneBox(z, this.cw, this.ch, measure), 20)]));
+    this.board = zones.some((z) => z.kind === "area") ? this.#layer({ x: 0, y: 0, w: this.cw, h: this.ch }, 19) : null;
+    if (this.board) this.board.mesh.visible = false;
+    this.lives = new Map();            // a lit board position's marching dashes: zone id -> layer
   }
 
-  /** Redraw only when something changed: a state, the player's setting, or (while a card is over one) the marching dashes. */
+  /** A canvas over `box` of the painting-sized one, and a plane laid over just that part of the painting, `inFront` of it. */
+  #layer(box, inFront) {
+    const canvas = document.createElement("canvas");
+    canvas.width = box.w;
+    canvas.height = box.h;
+    const tex = this.T.add(flatTexture(canvas));
+    const material = this.T.add(new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    const part = { x0: box.x / this.cw, y0: box.y / this.ch, x1: (box.x + box.w) / this.cw, y1: (box.y + box.h) / this.ch };
+    const mesh = paintingPlane(this.rig, material, inFront, part, this.geometry);
+    mesh.renderOrder = 3;
+    mesh.visible = false;
+    this.scene.add(mesh);
+    return { box, canvas, ctx: canvas.getContext("2d"), tex, material, mesh, key: null };
+  }
+
+  /** Redraw only what changed: a zone whose state changed redraws itself; a lit one marches twenty times a second; the board when it changes. */
   update(states, setting, t, board = null) {
     if (!this.zones.length) return;
-    const key = zoneKey(this.zones, states, setting, t, board);
-    if (key === this.key) return;
-    this.key = key;
-    // the board's labels stand up in front of the cards (BoardLabels), so they are not drawn on the painting here
-    drawZoneOutlines(this.ctx, this.cw, this.ch, this.zones, states, setting, t, board, { boardLabels: false });
-    this.tex.needsUpdate = true;
+    const tick = Math.floor(t * 20);
+    const onBoard = !!board && !!this.board;
+    for (const z of this.zones) {
+      const layer = this.layers.get(z.id);
+      const st = states[z.id] ?? "rest";
+      const a = outlineStrength(z, st, setting);
+      // a position on the fight board is drawn by the board
+      const show = a > 0.01 && !(onBoard && z.kind === "area");
+      if (layer.mesh.visible !== show) layer.mesh.visible = show;
+      if (!show) { layer.key = null; continue; }
+      const key = `${st}:${a.toFixed(2)}:${st === "target" ? tick : ""}`;
+      if (key === layer.key) continue;
+      layer.key = key;
+      // drawn as on the whole canvas, moved so its own rectangle lands on its own small canvas
+      layer.ctx.save();
+      layer.ctx.translate(-layer.box.x, -layer.box.y);
+      drawZoneOutlines(layer.ctx, this.cw, this.ch, [z], states, setting, t);
+      layer.ctx.restore();
+      layer.tex.needsUpdate = true;
+    }
+    if (this.board) this.#board(onBoard ? board : null, states, setting, t, tick);
   }
+
+  /** The fight board: its painting-sized canvas when it changes, and the marching dashes of a lit position over it. */
+  #board(board, states, setting, t, tick) {
+    const layer = this.board;
+    if (layer.mesh.visible !== !!board) layer.mesh.visible = !!board;
+    const lit = board ? this.zones.filter((z) => z.kind === "area" && (states[z.id] ?? "rest") === "target") : [];
+    const live = new Set(lit.map((z) => z.id));
+    if (board) {
+      const areas = this.zones.filter((z) => z.kind === "area");
+      const key = zoneKey(areas, states, setting, t, board, { timed: false });
+      if (key !== layer.key) {
+        layer.key = key;
+        // only the board, without its labels (they stand up in front of the cards: BoardLabels), and without a lit position's dashes
+        drawZoneOutlines(layer.ctx, this.cw, this.ch, areas, states, setting, t, board, { boardLabels: false, skipDashes: live });
+        layer.tex.needsUpdate = true;
+      }
+    } else {
+      layer.key = null;
+    }
+    for (const [id, dash] of this.lives) if (!live.has(id)) { this.#drop(dash); this.lives.delete(id); }
+    for (const z of lit) {
+      let dash = this.lives.get(z.id);
+      if (!dash) {
+        dash = this.#layer(zoneDashBox(z, this.cw, this.ch, board), 21);
+        dash.mesh.visible = true;
+        this.lives.set(z.id, dash);
+      }
+      if (dash.key === tick) continue;
+      dash.key = tick;
+      drawZoneDashes(dash.ctx, z, this.zones, { cw: this.cw, ch: this.ch, box: dash.box, t, board, setting });
+      dash.tex.needsUpdate = true;
+    }
+  }
+
+  #drop(layer) {
+    layer.mesh.parent?.remove(layer.mesh);
+    this.T.release(layer.material);
+    this.T.release(layer.tex);
+  }
+
+  /** How many board positions have marching dashes of their own now (for the tests and the bench). */
+  get liveCount() { return this.lives.size; }
 }
 
 /**

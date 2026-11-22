@@ -727,3 +727,49 @@ test("two ideas in different files that are one idea merge into the file the new
     assert.deepEqual({ i: read(root, "canon/ideas/i.md"), j: read(root, "canon/ideas/j.md") }, before);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+
+// D113 (2026-10-31): she handed the merge review to Claude. A decision in her words lists the merges Claude read for
+// her under "## Merges reviewed"; a merge marked "looks right" or "edited" counts as passed, and the page says by whom.
+import { reviewsOf } from "../../tools/story/merges.mjs";
+
+test("Claude passes a merge on her word: a decision's Merges reviewed line passes it, and the page says Claude did", () => {
+  const root = scratch();
+  try {
+    merged(root);
+    const world = read(root, "canon/world/a.md");
+    fs.writeFileSync(path.join(root, "canon/decisions/D004.md"), [
+      "# D004 · 2026-10-04 · Claude reviews the merges",
+      "", "## Ingram", "", "> \"Take over that process.\"", "",
+      "## Merges reviewed", "", "- `D003#M1` · edited · the pieces said one thing twice", "",
+    ].join("\n"));
+    const model = loadModel(root);
+    assert.deepEqual(reviewsOf(model).get("D003#M1"), { record: "D004", verdict: "edited", why: "the pieces said one thing twice" });
+    const m = snapshot(model, { root }).merges[0];
+    assert.equal(m.accepted, true);
+    assert.equal(m.passedBy, "claude");
+    assert.equal(mergesPage(snapshot(model, { root })).byClaude, 1);
+    assert.equal(read(root, "canon/world/a.md"), world, "a review line changes no item");
+    assert.deepEqual(freshErrors(root), []);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test("an undone line does not pass a merge, and her own looks-right is still hers", () => {
+  const root = scratch();
+  try {
+    merged(root);
+    fs.writeFileSync(path.join(root, "canon/decisions/D004.md"), "# D004 · 2026-10-04 · Reviews\n\n## Ingram\n\n> \"Yes.\"\n\n## Merges reviewed\n\n- `D003#M1` · undone · not one thing\n");
+    assert.equal(snapshot(loadModel(root), { root }).merges[0].accepted, false);
+    assert.equal(page(root, [{ op: "mergeok", id: "a.the-mine", merge: "D003#M1" }]).ok, true);
+    const m = snapshot(loadModel(root), { root }).merges[0];
+    assert.equal(m.passedBy, "ingram");
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test("real canon: every merge Claude reviewed exists, and the page and inspector say who passed it", () => {
+  const model = loadModel();
+  const refs = new Set(mergesOf(model).map((m) => m.ref));
+  for (const ref of reviewsOf(model).keys()) assert.ok(refs.has(ref), `${ref} is reviewed but is no merge`);
+  const src = (rel) => fs.readFileSync(new URL(`../../${rel}`, import.meta.url), "utf8");
+  assert.match(src("tools/timeline/page/inspector.js"), /Claude passed this on your word/);
+  assert.match(src("tools/timeline/page/views.js"), /passed by Claude/);
+});

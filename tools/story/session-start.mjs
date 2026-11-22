@@ -40,7 +40,7 @@ export function summary(root) {
   const snap = snapshot(model, { root });
   const merges = (snap.merges || []).filter((m) => m.state === "live");
   const toCheck = merges.filter((m) => !m.accepted);
-  if (toCheck.length) lines.push(`Plot timeline: ${plural(toCheck.length, "merge")} of Claude's waiting for Ingram to say it looks right, edit it or undo it (\`node tools/story/merge.mjs list\`); ${merges.length - toCheck.length} passed. Never merge a piece she has acted on, and never reword her own words.`);
+  if (toCheck.length) lines.push(`Plot timeline: ${plural(toCheck.length, "merge")} of Claude's not yet reviewed: Claude reviews its own merges on her word (D113), passing each in a decision's "## Merges reviewed" list (\`node tools/story/merge.mjs list\`); ${merges.length - toCheck.length} passed. Never merge a piece she has acted on, and never reword her own words.`);
   const published = readPublished(path.join(root, "tools/timeline/published.json"));
   const { horizon, findings } = health(snap, { publishedHash: published?.canonHash || null });
   const counts = {};

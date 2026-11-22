@@ -141,7 +141,9 @@ test("the panel is reachable: API, macro, the Director's Palette and the Console
 /* ------------------------------------------------------------------ */
 
 const keySource = read("scripts/foundry/admin-button.mjs");
-const keyTemplate = read("templates/admin/key.hbs");
+const bookTemplate = read("templates/book/book.hbs");
+const bookSource = read("scripts/foundry/book.mjs");
+const bookCss = read("styles/bi-book.css");
 const deckSource = read("scripts/foundry/deck.mjs");
 const components = read("styles/bi-components.css");
 const bridge = read("styles/bi-foundry-bridge.css");
@@ -156,47 +158,38 @@ function rule(css, selector) {
   return lines.slice(start + 1, end).join("\n");
 }
 
-test("the admin key mounts only for a GM, on load and on every scene change, and the deck keeps it fitted", () => {
-  assert.match(keySource, /export function mountAdminKey\(\) \{\s*if \(!game\.user\?\.isGM\) return null;/, "a player's client could construct the key");
-  assert.match(entry, /import \{ mountAdminKey \} from "\.\/foundry\/admin-button\.mjs";/);
-  const mounts = entry.match(/^\s*mountAdminKey\(\);$/gm) ?? [];
-  assert.equal(mounts.length, 2, "the key is mounted once on ready and re-asserted on canvasReady");
-  assert.match(entry, /Hooks\.on\("canvasReady"[\s\S]*?mountAdminKey\(\);[\s\S]*?Could not re-assert the admin key/);
-  // deck.mjs refits it with the deck, on the early exit (no deck) and at the end of a real fit.
-  assert.match(deckSource, /import \{ fitAdminKey \} from "\.\/admin-button\.mjs";/);
-  const fits = code(deckSource).match(/\bfitAdminKey\(\);/g) ?? [];
-  assert.equal(fits.length, 2, "fitDeck refits the key on both of its exits");
+test("the Admin key stands on the GM Book's top line, wide and bold, and the square key by the macro bar is gone (2026-11-21)", () => {
+  // Ingram: "the admin button, could we move that into the Scene Runner too please. Make it big and bold, but it doesn't need to
+  // be square."
+  const corner = bookTemplate.slice(bookTemplate.indexOf('<span class="bi-book__corner">'), bookTemplate.indexOf('<span class="bi-book__tools">'));
+  assert.match(corner, /<span class="bi-akey__body bi-akey--wide">\s*<button type="button" class="bi-akey__button bi-book__admin[^"]*" data-action="admin"/, "on the top line, beside A- and A+");
+  assert.match(corner, /bi-akey__face[^>]*><b>\{\{localize "BLANKINHERITANCE\.Admin\.Key\.Legend"\}\}<\/b>/, "it says what it is");
+  assert.match(bookCss, /#bi-book \.bi-akey--wide \{ width: 128px; height: 40px; \}/, "wide, not square");
+  assert.match(bookSource, /admin: GMBook\.#onAdmin,/);
+  assert.match(bookSource, /static async #onAdmin\(\) \{\s*const \{ toggleAdminPanel \} = await import\("\.\/admin-button\.mjs"\);/);
+  // the Book is GM-only by construction, so the key is too; the old key, its placing and its mount are gone
+  for (const [name, src] of [["the entry point", entry], ["the deck", deckSource], ["the bridge stylesheet", bridge], ["the key's file", keySource]]) {
+    assert.doesNotMatch(src, /mountAdminKey|fitAdminKey|#bi-admin-key/, `${name} still has the floating key`);
+  }
+  assert.match(entry, /import \{ watchAdminPanel \} from "\.\/foundry\/admin-button\.mjs";/);
+  assert.match(entry, /watchAdminPanel\(\);/);
+  assert.match(keySource, /export function watchAdminPanel\(\) \{\s*if \(!game\.user\?\.isGM \|\| hooked\) return;/, "a player's client never watches the panel");
 });
 
-test("the key never imports the panel statically: deck.mjs imports the key, and the panel pulls in the deck's own world", () => {
-  assert.doesNotMatch(code(keySource), /import[^;]*from\s+"\.\/admin-panel\.mjs"/, "a static import would make deck.mjs -> admin-button.mjs -> admin-panel.mjs a cycle");
+test("the key never imports the panel statically: the panel pulls in most of the admin tooling, loaded on the first press", () => {
+  assert.doesNotMatch(code(keySource), /import[^;]*from\s+"\.\/admin-panel\.mjs"/);
   assert.match(keySource, /await import\("\.\/admin-panel\.mjs"\)/);
 });
 
 test("pressing the key opens the panel, or puts it away; the id and the hook names are the panel's own", () => {
-  const buttons = new Set([...keyTemplate.matchAll(/data-action="(\w+)"/g)].map((m) => m[1]));
-  const handlers = new Set([...keySource.matchAll(/(\w+): AdminKey\.#on\w+/g)].map((m) => m[1]));
-  assert.deepEqual([...buttons], ["toggleAdmin"]);
-  assert.deepEqual([...handlers], ["toggleAdmin"]);
   const panelId = panel.match(/id: "(bi-[\w-]+)",\s*classes: \["bi-admin"/)?.[1];
   assert.equal(panelId, "bi-admin");
   assert.match(keySource, new RegExp(`const PANEL_ID = "${panelId}";`), "the key looks for a different window than the one the panel opens");
+  assert.ok(bookSource.includes(`adminOpen: Boolean(foundry.applications.instances.get("${panelId}")?.rendered)`), "the Book draws the key lit while the panel is open");
   assert.match(panel, /export class AdminPanel extends/, "Foundry names its render/close hooks after the class: renderAdminPanel, closeAdminPanel");
   assert.match(keySource, /Hooks\.on\("renderAdminPanel", \(\) => showOpen\(true\)\);/);
   assert.match(keySource, /Hooks\.on\("closeAdminPanel", \(\) => showOpen\(false\)\);/);
-});
-
-test("the key's position is the two properties the bridge stylesheet reads, on a fixed element", () => {
-  for (const prop of ["--bi-akey-right", "--bi-akey-bottom"]) {
-    assert.match(keySource, new RegExp(`"${prop}"`), `admin-button.mjs does not write ${prop}`);
-    assert.ok(bridge.includes(`var(${prop}`), `bi-foundry-bridge.css does not read ${prop}`);
-  }
-  const host = rule(bridge, "body.bi-theme #bi-admin-key");
-  assert.match(host, /position:\s*fixed/);
-  assert.match(host, /pointer-events:\s*none/, "the empty host must not swallow clicks meant for the canvas");
-  assert.match(rule(bridge, "body.bi-theme #bi-admin-key .bi-akey__button"), /pointer-events:\s*auto/);
-  // Under Foundry's own windows like the deck and the macro bar, so the panel it opens always stands over it.
-  assert.match(host, /z-index:\s*calc\(var\(--z-index-app\) - 1\)/);
+  assert.match(keySource, /document\.querySelector\("#bi-book \.bi-book__admin"\)/, "and it lights the Book's key, not a key of its own");
 });
 
 test("the panel scrolls: the body is the scroller, the frame is not, and the sections flow into columns", () => {

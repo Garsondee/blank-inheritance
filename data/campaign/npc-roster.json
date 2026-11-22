@@ -1017,6 +1017,7 @@
       "npcId": "tug-hand",
       "archetype": "brawler",
       "level": 1,
+      "alliance": "opposition",
       "skills": [
         {
           "skill": "athletics",
@@ -1106,6 +1107,7 @@
       "npcId": "lenders-man",
       "archetype": "brawler",
       "level": 1,
+      "alliance": "opposition",
       "skills": [
         {
           "skill": "intimidation",

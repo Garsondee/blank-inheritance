@@ -336,14 +336,14 @@ const PLANS = {
     },
     {
       name: "book-hearing-wide",
-      caption: "The same scene at the Wide size: three columns of cards, and further down, people with attitude dials. The width is one of three visible choices on the header, never a hidden drag.",
+      caption: "The same scene with the Book drawn wide: three columns of cards, and further down, people with attitude dials. The width is the Book's own edge, dragged by the grip on it (a double-click puts it back).",
       state: "c1e2-the-hearing",
       run: async (page) => {
         await book.openOn(page, "c1e2", "c1e2-the-hearing");
         await book.part(page, "play");
-        await book.click(page, "[data-action='size'][data-size='wide']");
+        await page.evaluate(async () => game.settings.set("blank-inheritance", "bookWidth", Math.round(window.innerWidth * 0.5)));
       },
-      after: async (page) => book.click(page, "[data-action='size'][data-size='comfortable']")
+      after: async (page) => page.evaluate(async () => game.settings.set("blank-inheritance", "bookWidth", 0))
     },
     {
       name: "book-secrets",
@@ -394,7 +394,7 @@ const book = {
   async reset(page) {
     await page.evaluate(async () => {
       await game.settings.set("blank-inheritance", "bookState", { version: 1, episode: "c1e1", reading: null, live: null, liveSince: null, flags: {}, picks: {}, attitudes: {}, landings: {}, results: {}, read: {}, threads: {}, events: [] });
-      await game.settings.set("blank-inheritance", "bookSize", "comfortable");
+      await game.settings.set("blank-inheritance", "bookWidth", 0);
     });
     await sleep(500);
   },

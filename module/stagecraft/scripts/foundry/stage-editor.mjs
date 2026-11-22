@@ -40,6 +40,8 @@ export class StageEditor {
     this.on = !!on && !!this.host.backend?.rig;
     editorMemory.on = this.on;
     if (this.on) this.#build(); else this.#teardown();
+    // the rail's More key, where Edit stage is, carries a dot while the handles are on: the way back to switch them off
+    this.host.rail?.setBadge("more", { level: this.on ? "on" : null });
     return this.on;
   }
 

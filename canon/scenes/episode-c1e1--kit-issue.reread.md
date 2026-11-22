@@ -128,3 +128,12 @@ Ingram, grading the first episode confidence run: temptations "need to be fun or
 - **R3, R28.** No history or tool names; each twist is one or two sentences, 35 words or fewer.
 - **Conditional twists.** Some only apply if something is already true at the table (a player with a different number of arms, a player from the city, a section that filed its requisition loudly). The GM skips them otherwise.
 - **For Ingram.** These are a first attempt at what she described. Cut or rewrite any; the old lines are in this file's history (git) if one was better.
+
+## Edit · 2026-10-18
+
+If anyone is in Vetch's book from Assembly, he hands them the docket instead of the nearest (D093). One note line; nothing else in the scene changed.
+
+## R38 and R39 · 2026-10-18 · re-read version 6
+
+**R38.** Refusing the docket goes to The Errand's hearing; the rest of the section still carries it. Nothing bought here is needed later.
+**R39.** Not a fight.

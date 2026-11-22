@@ -5,52 +5,42 @@
   "authoring": {
     "status": "drafted"
   },
-  "name": "First Contact -- the harbour road",
-  "description": "Three unidentified contacts on a harbour road, forty civilians behind a stopped tram, and six machines issued two hours earlier. The objective is the road being empty of people, not the contacts being destroyed. Written as a situation, a map and a set of behaviours rather than as stat blocks -- build the three from existing creatures at the table.",
-  "partyLevel": 1,
+  "name": "First Contact",
+  "description": "The campaign's first Frame-scale fight: three building-sized things that rose out of the sea off the island's north-east point, each heading for its own target (the range, the mainland ferry, the Old Landing's waterfront). An ordinary SF2E combat on the city map. Mechanically easy, narratively hard: the danger is to the people in their way.",
+  "partyLevel": 2,
   "partySize": 6,
-  "intendedThreatLevel": "severe",
+  "intendedThreatLevel": "moderate",
   "creatures": [
     {
       "creatureRef": null,
-      "name": "Proto-Claimant, the heavy one (reskin: Cephalaspis Corpse, Starfinder Society bestiary)",
+      "name": "Ferrofluid Ooze",
+      "called": [
+        "Track one",
+        "Track two",
+        "Track three"
+      ],
       "level": 2,
-      "count": 1,
-      "build": "AC 17, HP 35, land speed 5, best Strike +10. Armored Deflection, Grab, Pummeling Loop, and a charge. Immune to bleed, death effects, disease, mental, paralysis, poison and unconscious -- it does not die the way an animal dies, which this encounter needs and which saves an argument at the table. The slowest thing on the road and the one that ends a Frame's turn if it gets hold of it. Reskin the crest and jaws as unfinished plating and a closing mechanism; keep every number."
-    },
-    {
-      "creatureRef": null,
-      "name": "Proto-Claimant, the one that scatters (reskin: String-of-Bombs, rulebook bestiary)",
-      "level": 2,
-      "count": 1,
-      "build": "AC 17, HP 30, land speed 10, best Strike +9 -- the poorest accuracy of the three, which is the point. Volatile Pods and Pod Panic give it real area damage without aiming, and Explosive Pod is a ranged Strike. Immune to mental, olfactory and visual: it has no senses to fool, so nothing the party does to distract it works. This is the one that makes the road dangerous to stand on and the reason the tram matters."
-    },
-    {
-      "creatureRef": null,
-      "name": "Proto-Claimant, the one that sprays (reskin: Lumocantha, Alien Core bestiary)",
-      "level": 2,
-      "count": 1,
-      "build": "AC 17, HP 30, land speed 10, best Strike +11. Laser Bloom, Burning Spines and Dye Splatter. The dye is worth keeping literally -- something marked by it stays marked after the fight, which is a free hook and costs nothing. Its Laser Spine Strike is ranged, so it is the one that can reach the seaward wall and the side streets without moving."
+      "count": 3,
+      "compendium": "Compendium.sf2e.alien-core-bestiary.Actor.w5PKiJr1qb36mH2d",
+      "statline": "AC 13 · HP 60 · Fort +11, Ref +2, Will +4 · Perception +8, magnetic sense · Speed 20, climb 20 (metal only) · Pseudopod +10, 1d8+4 bludgeoning · resists physical 3, electricity 3; immune to critical hits, precision and visual effects",
+      "build": "Ships with the system, in Alien Core's bestiary (numbers read from the shipped pack), reskinned. At the table they are the three things out of the sea, called Track one, two and three the way Wren calls them; nobody names them, and nothing on the stat line should be read out. Chosen because it is black liquid that rises into shifting spikes, which is the read-aloud's \"oil poured upwards\" that keeps changing its mind about how many arms it has, and because its numbers are kind where the scene needs kindness: AC 13 and Reflex +2 mean every machine's simple ability lands, and 60 HP means plenty of hits that turn a track before it comes apart.\n\nIts own abilities, as the scene uses them. Magnetic Field (30 feet): tech items inside take a -1 circumstance penalty, so the machines' instruments flicker as one closes in. Attach and Magnetic Leap: it clings to a creature carrying tech and moves with it, so it can climb onto a machine. Fire damage switches the field off and makes it let go until the end of its next turn. Mindless, so no morale: it stops only when it comes apart.\n\nThe scene's own rules sit on top: each track walks straight for its target and ignores everything until something hits it, then turns on whatever hit it; at 0 HP it comes apart into a dark slick and drains into the sea."
     }
   ],
-  "environment": "A straight harbour road below the old town, about two hundred yards of usable length. Tram tracks down the centre; the tram itself stopped broadside two-thirds along, doors open. LANDWARD SIDE: warehouse frontage -- loading bays, roller doors, stacked crates. Cover, corners, and partitions a Frame can shoulder through. SEAWARD SIDE: a low harbour wall, then a twenty-foot drop into deep water, with bollards and mooring gear along it. A machine survives going over; a person does not. TWO SIDE STREETS climb towards the old town, both narrow enough that a Frame fills one and a bike does not. Poor footing everywhere: wet setts, tram rails, and spilled cargo once anything starts hitting the warehouse frontage.",
+  "environment": "The campaign's city map: the firing range and the bullet catcher on the island's north-east edge, the water off the point where the mainland ferry is coming round with about sixty people aboard, and the channel to the Old Landing's waterfront. Machines on the island fight on land; reaching the ferry or the channel means wading the shallows, the causeway, or flying.",
   "specialRules": [
-    "THE WIN CONDITION IS THE ROAD BEING EMPTY OF CIVILIANS. Not the contacts being destroyed. A party that evacuates the tram and withdraws has completed this encounter successfully and the fiction should say so out loud.",
-    "NOTHING DIES. A beaten contact comes apart -- structure failing, pieces going still, the remainder going elsewhere. No corpses, no salvage, no trophies. Do not allow looting and do not describe a body.",
-    "THE THREE DO NOT COORDINATE. They arrived together and behave independently. A party that works this out (see the what-are-they check) can split them, and splitting them is the single biggest tactical swing available.",
-    "THEY GO FOR MOVEMENT, NOT FOR PEOPLE. They attack the largest moving thing nearby. A machine deliberately drawing attention genuinely works, and is how a party protects a crowd without standing in front of it.",
-    "THEY DO NOT LOOK UP. Anything above about fifteen feet is effectively unnoticed until it acts. The crane rig, warehouse roofs and the upper windows of the old-town streets are all real advantages.",
-    "EACH HAS ONE UNFINISHED PLACE. On each of the three there is a patch where the surface has not finished forming, and it is somewhere different on each. Attacks there land properly; attacks elsewhere feel like hitting a building. A player who finds one has found it for that contact only.",
-    "THE HARBOUR WALL IS A REAL ANSWER. A contact that follows a machine over the wall goes into deep water and stops being a problem. This is discoverable from the terrain description and should be allowed to work the first time somebody tries it.",
-    "ENVIRONMENTAL DAMAGE IS CONSTANT AND MOSTLY UNAIMED. They are clumsy. They break the road, the frontage and the crates around them without meaning to, and that is where much of the danger to civilians actually comes from."
+    "Target clocks: if a track reaches its target, people there are hurt (the range's crews, the ferry's passengers, the waterfront's stalls and the people at them). The fight goes on; write down who was hurt for After the Fight.",
+    "Turning: any hit pulls a track off its target and onto whoever hit it. This is the party's lever, and the reason a party that splits up can protect all three places.",
+    "Wren calls every track's position and age at the top of each round, and warns a round before anything lands.",
+    "Help in steps, only if it goes badly: the harbour battery ranges in on the tracks in the water; then the duty lance under Lieutenant Mizuno arrives early.",
+    "A party that obeyed Vetch and withdrew still fights: track one comes for the range, where they are."
   ],
   "roundLimit": null,
-  "rewards": "Full standard encounter XP for resolving the situation, awarded identically whether the contacts were destroyed, driven into the water, outlasted until the response arrived, or simply held off while forty people got clear. Do not discount the award for a party that solved it without killing anything.",
+  "rewards": "Milestone levelling: nobody is awarded XP.",
   "relatedRefs": [
     "episode-c1e2-scheduled-exercise",
-    "episode-c1e2--first-contact",
     "episode-c1e2--unidentified-contact",
-    "c1e2-the-exercise"
+    "episode-c1e2--first-contact",
+    "c1e2-unidentified-contact"
   ],
-  "notes": "WHAT TO BUILD THEM FROM. Reskin three existing level-2 creatures rather than authoring new ones -- the design intent is three moderately-dangerous, clumsy, oddly-built things, not one boss. Single-target fights at this level are swingy and give both sides less room. What they look like matters far more than what they are built from, and no player will ever see the sheet.\n\nTHREE ARE NAMED IN `creatures` ABOVE, WITH THEIR REAL NUMBERS. They were chosen against four properties -- high AC, poor accuracy, a strong area effect, low mobility -- by reading the shipped sf2e bestiary packs directly rather than from memory. Of the fifty-one level-2 creatures in those packs, four have a land speed of 15 or less, and three of those four are on brief.\n\nUSE DIFFERENT ONES IF YOU PREFER, but use three DIFFERENT ones. The encounter's own rule is that the three do not coordinate and that a party who works this out can split them, and that is far easier to run and far more legible from the road when the three do visibly different things: one grabs and will not let go, one makes the ground unsafe without aiming at anybody, one reaches across the road without moving.\n\nWHY THEY ARE WRONG-LOOKING. Whatever made these has not done it before, and these are early attempts. They walk as though solving the problem fresh each step. Their surfaces are unfinished in places. They are dangerous by accident rather than by design. None of that is explained this episode and no character can explain it.\n\nDIFFICULTY. Severe by budget, against six players in machines that amplify them substantially. It should be frightening and it should be winnable, and the evacuation objective gives a struggling party a way to win without winning the fight. If it is going badly, the arriving Directorate response comes sooner -- that is a scene-ending device, not a difficulty dial, and it should never be used to rob a winning party of the finish.\n\nDO NOT KILL A CIVILIAN TO RAISE STAKES. Injury, entrapment under the tram, panic, and people who are simply too slow are all available and all sufficient.\n\nNO STAT BLOCKS IN THIS FILE, DELIBERATELY. This encounter is a situation, a map and a set of behaviours. The numbers are whichever three level-2 creatures the GM reaches for, and the reskin is the whole of the work."
+  "notes": "Threat. Three level-2 creatures against six level-2 pilots is a 120 XP budget, Moderate for six (Low is 100, Moderate 120, Severe 180) on the pilots' own sheets. The machines are meant to make it easier still (PC-grade sheets that amplify the pilot, which are not built yet), so until they exist it is a Moderate fight, softened by the turning rule (no track hits anyone who is not fighting it) and by Help in steps. The XP only measures how dangerous the fight is; nobody is awarded it.\n\nGenerous and mechanically easy, narratively hard if the players don't act effectively to help the people being attacked, so that they feel like heroes against an unknown alien foe. It runs on the city map, not on a stage."
 }

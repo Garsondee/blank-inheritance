@@ -1,0 +1,75 @@
+# Changes to what is locked
+
+*Every time a decision of hers is added, changed or removed, with the note that allowed it. Written by the tools.*
+
+- 2026-11-16 · C6: the first lock, of every decision she has made so far · added D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D42, D43, D44, D45, D46, D47, D48, D49, D50, D51, D52, D53, D54, D55, D56, D57, D58, D59, D60, D61, D62, D63, D64, D65, D66, D67, D68, D69, D70, D71, D72, D73, D74, D75, D76, D77, D78 · changed none · removed none
+
+- 2026-11-16 · C6: relocked after the lock was narrowed to her words only · added none · changed D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D42, D43, D44, D45, D46, D47, D48, D49, D50, D51, D52, D53, D54, D55, D56, D57, D58, D59, D60, D61, D62, D63, D64, D65, D66, D67, D68, D69, D70, D71, D72, D73, D74, D75, D76, D77, D78 · removed none
+
+- 2026-11-16 · C9: her answers to the thirteen questions, D79 to D93 · added D79, D80, D81, D82, D83, D84, D85, D86, D87, D88, D89, D90, D91, D92, D93 · changed none · removed none
+
+- 2026-11-16 · C10: her spelling may be corrected, and the country is Minkai (D94) · added D94 · changed none · removed none
+
+- 2026-11-16 · C12: Book One at full complexity, the later Books kept light (D95) · added D95 · changed none · removed none
+
+- 2026-11-17 · C13: the six are not chosen, the Gen Two history, the campaign's length, the cold open, and the world answers (D96 to D100) · added D96, D97, D98, D99, D100 · changed none · removed none
+
+- 2026-11-17 · C14: every reaction is asked what the players can witness, change or influence · added D101 · changed none · removed none
+
+- 2026-11-17 · C15, C16, C17: her decisions on Baldwin's method, Evangeline's management and voice, Anabala and the fitter, the Gen Two evening, the secret of mitflits' gift, and the nun · added D102, D103, D104, D105, D106, D107, D108 · changed none · removed none
+
+- 2026-11-17 · C18: the city does not know and the history is sanitized; going home is a choice; the old table's records are a source, not a law · added D109, D110, D111 · changed none · removed none
+
+- 2026-11-17 · C19: the old table's players, how the old campaign ended, Esther Williams long dead, and Book Five's chase · added D112, D113, D114, D115 · changed none · removed none
+
+- 2026-11-21 · C21: redoing the artwork is part of the plan; the new art style, portraits and scenes are the official selection for the revamp · added D116 · changed none · removed none
+
+- 2026-11-21 · C22: she made scene geometry part of the 2.0 process · added D117 · changed none · removed none
+
+- 2026-11-21 · C23: her brief on the haunts in Book One: a part of each day is theirs, what a night can give, three in ten turn, the magic show (D118 to D121) · added D118, D119, D120, D121 · changed none · removed none
+
+- 2026-11-21 · C25: she asked for real scale, a little big, placed to tell the story · added D122 · changed none · removed none (a first lock, made while this decision was wrongly numbered D118, briefly took the haunts' D118 as changed; put back the same hour, its words never edited)
+
+- 2026-11-21 · C28: Baldwin is encountered in a criminal disguise, masked, without his horse-head cane, surrounded by low-level street thugs · added D123 · changed none · removed none
+
+- 2026-11-21 · C30: DEPTH.md is the one document of the plot; the one page, the overview and the red team folded into it; D73's two views superseded · added D124 · changed none · removed none
+
+- 2026-11-22 · C38: Rand is in the city, gone rogue, and the group has to find it (D125) · added D125 · changed none · removed none
+
+- 2026-11-22 · C41: Rand lives under the roof of Sarenrae's temple (D128) · added D128 · changed none · removed none
+
+- 2026-11-22 · C40: her ruling of 22 November on ancestries, and that the cast should lean away from human · added D126 · changed none · removed none
+
+- 2026-11-22 · N050: Manako lies if he needs to; he is right about what he sees and spreads no disinformation (D127) · added D127 · changed none · removed none
+
+- 2026-11-22 · C43: her ruling of 22 November, a reasonable number of fights, fewer than a Paizo adventure has, each more plot-critical or interesting and a lot harder · added D129 · changed none · removed none
+
+- 2026-11-22 · C46: she made Mayor Okabe and Mr. Ibuki canon as proposed · added D130 · changed none · removed none
+
+- 2026-11-22 · C48: the Dawnflower rings when someone can still be saved, said simply; the why stays subtext · added D131 · changed none · removed none
+
+- 2026-11-22 · C49: she made Dry Jiro's pass canon as proposed · added D132 · changed none · removed none
+
+- 2026-11-22 · C49: the read-back made D132 plain ('maker' is the ancients' word, so the official line gets a culprit) and named where it is written · added none · changed D132 · removed none
+
+- 2026-11-22 · C52: her two-pass rule, narrative and mechanics, recorded as she gave it · added D133 · changed none · removed none
+
+- 2026-11-22 · C54: her rule that every scene is run against a 'Paizo Content Complete' checklist, recorded as she gave it · added D134 · changed none · removed none
+
+- 2026-11-22 · C57: her rulings of 22 November on Rupiah's night music, Abraxas at the Starstone, who plays Anabala in the present, and the approved fixes to the outside reader's four questions · added D135, D136, D137, D138 · changed none · removed none
+
+- 2026-11-22 · C58: she asks that DEPTH.md, brought to Paizo completeness, carry each scene's mechanics in a syntax of our own that the reader shows, with nothing left out · added D139 · changed none · removed none
+
+- 2026-11-22 · C59: her rulings of 22 November: the opening as the start of a show, and each Book opened that way; only Pippa knew of Abraxas; the demon kept Anabala young until her serum took its power · added D140, D141, D142 · changed none · removed none
+
+- 2026-11-22 · C60: she is happy to go with my recommendations so far for the syntax of the mechanics · added D143 · changed none · removed none
+
+- 2026-11-22 · C61: she decides that DEPTH.md is worked one scene at a time, each ending in an in-depth description and a stamp that it is ready to play · added D144 · changed none · removed none
+
+- 2026-11-22 · C62: a scene is complete only with its picture and a statblock for everyone in it · added D145 · changed none · removed none
+
+- 2026-11-22 · C63: fights on Foundry's top-down grid after a Stagecraft introduction, standard from now on; the maps are few · added D146 · changed none · removed none
+
+- 2026-11-22 · C65: milestone levelling only, XP never awarded · added D147 · changed none · removed none
+
+- 2026-11-22 · C66: the machines our own hybrid; no death without the player's choice; gear as promotion; unique backgrounds · added D148, D149, D150, D151 · changed none · removed none

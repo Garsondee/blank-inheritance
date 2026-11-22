@@ -133,7 +133,12 @@ test("buildNpcActorData: statblock branch produces the IDENTICAL {system, items}
   };
   const npcData = await buildNpcActorData({ id: "npc-parity-check", name: "NPC Parity Check", statblock });
   const creatureData = await buildCreatureActorData({ id: "creature-parity-check", name: "NPC Parity Check", ...statblock });
-  assert.deepEqual(npcData.system, creatureData.system);
+  // the one deliberate difference (2026-11-22, Ingram: "Yes, make them neutral"): a person is neutral unless their file says
+  // otherwise; a creature keeps sf2e's own default. Everything else must stay identical.
+  assert.equal(npcData.system.details.alliance, null);
+  assert.ok(!("alliance" in creatureData.system.details));
+  const { alliance, ...npcDetails } = npcData.system.details;
+  assert.deepEqual({ ...npcData.system, details: npcDetails }, creatureData.system);
   assert.deepEqual(npcData.items, creatureData.items);
 });
 

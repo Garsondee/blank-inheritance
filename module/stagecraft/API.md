@@ -3,8 +3,13 @@
 Everything here is reached through `game.modules.get("stagecraft").api`, or is a hook. Anything else may change
 without notice. `api.schema.json` lists exactly this, and a test fails if the code and that file disagree.
 
-**Version 0.18.0.** Early: the interface will grow, and while the major version is 0 it may also change. **0.18.0 is a
-breaking change**, found while reviewing the whole module with an eye to releasing it: `api.blocking` had become six
+**Version 0.20.0.** Early: the interface will grow, and while the major version is 0 it may also change. 0.20.0 added the dice (`api.dice`, design/stagecraft/dice.md): Foundry's own rolls thrown as dice on the stage on every screen, off the cards and onto the floor, then risen and turned to show their numbers; nothing is thrown until a module sets a chooser, and the numbers are always Foundry's; and the `stagecraft.diceRest` hook. 0.19.0 gave the
+GM's controls a home of their own (`api.controls`: another module says where the panel stands, as the adventure's GM Book
+does with a Stage key on its top row; with no home given, a small Stage key on the stage opens it) and the
+`stagecraft.controls` hook; and `api.view.setMargins` now asks for every edge in earnest: a screen's home fits the WHOLE
+stage inside what is left, with a little breathing room, Foundry's own sidebar, scene controls and hotbar are counted without
+being asked, and the view glides home by itself whenever any of it moves (Ingram, 2026-11-21: "If things are covered by the
+UI they become harder to use"). **0.18.0 was a breaking change**, found while reviewing the whole module with an eye to releasing it: `api.blocking` had become six
 different things in one noun (vocabulary, movement, whole-stage switches, per-card state, staging tools and three
 extension points). Split it in two: the whole-stage switches (`setLife`, `setBoard`) joined `api.scenes`; the
 per-card state and the card menu's own extension point (`setSpeaker`, `setTurn`, `setBadges`, `setDown`, `setEmote`,
@@ -42,9 +47,9 @@ published card whose `home` changes now goes about its routine round the new one
 | `api.blocking.backToPlaces(scene)` | GM only. Everyone moved walks back to their `home` and takes up their routine again |
 | `api.blocking.keepPlaces(scene, ids?)` | GM only. Where the cards stand now (or just `ids`) becomes where the scene puts them: their `home`, which `backToPlaces` returns them to. Resolves to how many cards' homes changed |
 | `api.blocking.setChalkBox(scene, [fx, fy])` | GM only. Put the box of chalk at a point of the painting: written into the scene's description (`chalk.box`) and the stage drawn again. The `stagecraft.keepBox` hook says so. Resolves to whether it was written |
-| `api.blocking.editStage(scene, edit)` | GM only. Stage by hand: `{ mark: { id, at } }`, `{ vertex: { id, index, at } }` (a corner of a zone), `{ zone: { id, dx, dy } }` (the whole zone, kept inside the painting), `{ addVertex: { id, after, at? } }` or `{ removeVertex: { id, index } }` (a zone keeps three). Points are fractions of the painting. Written into the scene's description and the stage drawn again; the `stagecraft.keepStage` hook says what the marks and zones are now. Resolves to whether anything was written. The GM's strip has the hands for it: **Edit stage** |
+| `api.blocking.editStage(scene, edit)` | GM only. Stage by hand: `{ mark: { id, at } }`, `{ vertex: { id, index, at } }` (a corner of a zone), `{ zone: { id, dx, dy } }` (the whole zone, kept inside the painting), `{ addVertex: { id, after, at? } }` or `{ removeVertex: { id, index } }` (a zone keeps three). Points are fractions of the painting. Written into the scene's description and the stage drawn again; the `stagecraft.keepStage` hook says what the marks and zones are now. Resolves to whether anything was written. The GM's hands for it are **Edit stage**, on the wing rail's More panel |
 | `api.blocking.tidy(scene)` | GM only. Every loose card walks to its nearest free mark |
-| `api.blocking.registerMoments(provider)` | Offer a scene's authored blocking as buttons on the GM's strip: `provider(scene)` returns `[{ id, label, tip?, run(scene) }]`. Returns a function that takes it away |
+| `api.blocking.registerMoments(provider)` | Offer a scene's authored blocking as buttons at the top of the GM's Scene panel (the wing rail): `provider(scene)` returns `[{ id, label, tip?, run(scene) }]`. Returns a function that takes it away |
 | `api.blocking.setCover(provider)` | Say what your own interface covers over the stage (a deck of controls along the bottom, a dial rising out of it): `provider()` returns shapes in window pixels as they are now, `{ rect: [x0, y0, x1, y1] }` or `{ circle: [cx, cy, r] }`. Formations then keep everyone clear of it: no more than the bottom 15% of a card under it, a card moved back up the stage if need be. Returns a function that takes it away |
 | `api.cards.setSpeaker(scene, id)` | GM only. Give someone the floor (a card's id, or `null` to take it back): a pool of light at their feet, and everyone else on the stage turns to look at them. The GM can also Alt-click a card |
 | `api.cards.setTurn(scene, id)` | GM only. Light a card as the one whose turn it is (a card's id, or `null` to put the light out): the pool of light of the speaker, but nobody else turns to look |
@@ -57,8 +62,12 @@ published card whose `home` changes now goes about its routine round the new one
 | `api.tokens.setActorProvider(provider)` | Say who a card's token stands for: `provider(scene, card)` returns (or resolves to) an Actor, an actor id, `{ id, link: false }` (the token is its own copy of that actor, with its own hit points: a pack of the same creature), or `null`. Asked of the acting GM's screen when a card needs a token (a card that has its own `actor` is never asked) and again when its name changes; the first provider whose answer is an actor of the world wins; a card nobody answers for gets a token that stands for no actor. Returns a function that takes it away |
 | `api.tokens.refresh()` | Make the tokens of the stage on screen agree with its cards, now (your own actors changed while the cards did not). Resolves when done |
 | `api.wings.refresh()` | Ask the providers again, now (your own story changed while the scene did not). Resolves when the tray has been drawn again |
-| `api.view.setMargins(provider)` | Say what your own interface takes along the window's edges (a drawer down the left, say): `provider()` returns `{ left?, right?, top?, bottom? }` in window pixels as things are now. A screen's home view then fits the whole width of the stage into what is left, centred there, instead of covering the window. Returns a function that takes it away |
+| `api.view.setMargins(provider)` | Say what your own interface takes along the window's edges (a drawer down the left, a bar across the top, a deck along the bottom): `provider()` returns `{ left?, right?, top?, bottom? }` in window pixels as things are now. A screen's home view fits the whole stage into what is left, with a little breathing room, centred there; Foundry's own scene controls, sidebar and hotbar are counted without being asked. The view glides home by itself when any margin moves by more than a few pixels. Returns a function that takes it away |
 | `api.view.home({ animate })` | Glide this screen's view home: the whole stage in sight, clear of the margins. Call it when your interface opened, shut or changed size (`animate: false` jumps). Each screen's view is its own and is never sent: everyone pans (a drag on the bare stage, a right- or middle-drag) and zooms (the wheel, about the pointer) as they like, and goes home with a double-click on the bare stage or the Home key. Returns whether a stage was there |
+| `api.controls.setHome(provider)` | Give the GM's controls a home of your own: `provider()` returns an element (the panel stands in it, in a wrapper of its own, `#stagecraft-dock`, with a section always showing), `null` (your home is shut: the panel is put away and no key of Stagecraft's own stands on the stage, because you have the way in) or `undefined` (no home now: the small Stage key on the stage opens it). Returns a function that takes it away |
+| `api.controls.refresh()` | Ask the home again, now: call it when your home opened, shut or was drawn afresh |
+| `api.controls.open(key)` | Show one section of the controls: `"scene"`, `"cast"`, `"light"`, `"chalk"`, `"table"` or `"more"`. Returns whether it showed |
+| `api.controls.state()` | What the controls' keys show now: `{ attention, mode, open, keys }` (`attention` is the most urgent mark of any key, `"bad"`, `"warn"` or `"on"`, or null; `mode` is `"docked"`, `"parked"` or `"floating"`), or null with no stage on this GM's screen |
 | `api.lights.builtIn` | The looks every stage starts with, by id (eleven: `as-painted`, `dusk`, `night`, `moonlight`, `lamplight`, `noir`, `emergency`, `memory`, `storm`, `neon`, `blackout`) |
 | `api.lights.of(scene)` | A scene's own looks, over the built-in library: `[{ id, label, look }]` |
 | `api.lights.current(scene)` | The live cue now (`{ from, to, t0, fade, rev }`), or `null` if nothing has ever been played: the stage is simply "as painted" |
@@ -66,8 +75,11 @@ published card whose `home` changes now goes about its routine round the new one
 | `api.lights.blackout(scene, { fade })` | Every light out, instantly unless told otherwise |
 | `api.lights.restore(scene, { fade })` | Back to the painting as painted |
 | `api.lights.record(scene, id, label, look)` | Keep a look under a name of its own, written into the scene's description (where a scene's author would have put it), so it comes home the same way a kept place does (`stagecraft.keepLook`). The same id again overwrites it in place. Resolves to whether it was written. (GM only) |
+| `api.dice.setChooser(fn)` | Turn the dice on: `fn(message)` is asked about each new chat message that has rolls, on every screen, and returns `null` (do not throw it) or `{ from?, mood? }`: `from` is the card that threw it (its band takes that card's colour, and it reacts), `mood` one of `api.dice.moods` (`delight`, `pleased`, `annoyed`, `upset`). The first chooser that answers decides; with none set, nothing is thrown. Returns a function that takes it away. Who sees what is Foundry's: a roll this screen may not read is thrown as pale glass with no number, a roll it may not see at all is not thrown |
+| `api.dice.throw(scene, spec)` | Throw dice of your own on the stage on this screen: `{ id, dice: [{ faces, result, kept? }], total?, from?, mood?, look?: "solid" | "ethereal" }`. The numbers are yours; the same `id` throws the same way on every screen. Resolves to whether they were thrown |
+| `api.dice.kinds`, `api.dice.moods` | The kinds of die that can be thrown (`d4` … `d20`, `d100` as two d10s) and the moods a card can show |
 | `api.desk.addStrip(provider)` | Add your own strip to the lighting desk's panel (the music desk's own, say): `provider()` returns an HTMLElement, or a promise of one, mounted every time the desk opens. Returns a function that takes it away |
-| `api.stage()` | The stage on screen now as `{ stage, backend }`, or `null` |
+| `api.stage()` | The stage on screen now as `{ stage, backend, dice }`, or `null` (`dice` is its dice, for checks: `dice.layer.rolls` holds what is out) |
 | `api.zoneKinds` | The zone kinds the module knows. Any other kind is treated as a trigger |
 | `api.chalkModes` | `off`, `zones`, `anywhere` |
 | `api.chalkTools` | The tools in the chalk kit: `chalk`, `magic`, `pencil`, `brush`, `spray`, `smudge`, `eraser`, `fill` |
@@ -99,6 +111,8 @@ Raised with `Hooks.callAll`. The first argument is the event; the second is the 
 | `stagecraft.settingsChanged` | A player changed one of their Stagecraft settings; the argument is its name |
 | `stagecraft.light` | The GM played a look (`api.lights.play`, `blackout`, `restore`): `{ scene, to, fade, rev }`. Raised once, on the GM's screen |
 | `stagecraft.keepLook` | The GM recorded a look (`api.lights.record`): `{ scene, looks }`, the scene's whole list of its own looks as it is now. Raised once, on the GM's screen |
+| `stagecraft.diceRest` | A roll's dice have come up and turned to the table: `{ id, results, t }` (`id` the chat message's, `results` the numbers on this screen, or null where it may not read them, `t` the shared clock). Raised on every screen that threw it |
+| `stagecraft.controls` | What the GM's controls call for has changed (`api.controls.state()`): a screen at the table began to struggle, or recovered; a mode such as Edit stage went on or off. Raised on the GM's screen, for a home's own key to show |
 
 ## A stage scene
 
@@ -164,7 +178,7 @@ token to reach (no GM has opened the scene) the stage still answers, on that scr
 
 ## The wings
 
-On the GM's screen only, while a stage scene is up, a tray stands along the top of the stage, under the GM's strips: a face
+On the GM's screen only, while a stage scene is up, a tray (the wing rail's Cast panel, whose key counts who is waiting) has a face
 for everyone `api.wings.setProvider` says is still waiting, and a box to find anyone else (`api.wings.setFinder`). For
 someone with a place, a faded card stands there too, at the size their card would be. On a face, a faded card or something
 found: a **click** brings them on their own way, a **right-click** asks how (the provider's `ways`), and a **drag** onto the
@@ -190,7 +204,7 @@ point, same as any other, so every skin, every backend and every existing hit-te
 
 A stage scene's `chalk` field says who may draw on it: `{ mode: "off" | "zones" | "anywhere", lock, box }`. `zones` means
 only inside zones of kind `chalk`; `lock` keeps the wall and takes the chalk away; `box` is where the box of chalk stands
-(fractions of the painting). A GM can override the mode and the lock from the strip along the top of the stage, which
+(fractions of the painting). A GM can override the mode and the lock from the wing rail's Chalk panel, which
 writes `flags.stagecraft.live.chalk = { mode, locked }`; `flags.stagecraft.live.chalkHidden` hides the wall.
 
 Chalk is painted in pixels. Paint is kept in one world journal entry, `Stagecraft chalk`, which every player owns, with a

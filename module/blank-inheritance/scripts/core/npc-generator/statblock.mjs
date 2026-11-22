@@ -122,6 +122,7 @@ export function buildStatblock(spec, { tables, archetypes }) {
       strikeType: strike.strikeType ?? "melee",
       attackBonus: statAt(tables, "strikeAttackBonus", level, strike.attack),
       traits: strike.traits ?? [],
+      ...(Number.isInteger(strike.rangeIncrement) ? { rangeIncrement: strike.rangeIncrement } : {}),
       damage: [{ ...dmg, damageType: strike.damageType ?? "bludgeoning" }]
     }];
   }

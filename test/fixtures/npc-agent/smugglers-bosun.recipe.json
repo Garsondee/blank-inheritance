@@ -1,0 +1,17 @@
+{
+  "kind": "reskin",
+  "id": "npc-agent-fixture-smugglers-bosun",
+  "name": "TEST FIXTURE — Smuggler's Bosun",
+  "authoring": { "status": "drafted" },
+  "designNotes": "TEST FIXTURE for the NPC Agent: a reskin of Pathfinder NPC Core's Pirate (pf2e), made Weak, re-worded as a harbour smuggler. Not canon.",
+  "from": "Compendium.pf2e.pathfinder-npc-core.Actor.55Hb1FTqRGtoGuJt",
+  "adjustment": "weak",
+  "rename": { "Cutlass": "Boathook", "Boarding Action": "Over the Gunwale", "Sailing Lore": "Harbour Lore" },
+  "replace": { "pirate": "bosun", "pirates": "smugglers", "boat": "barge" },
+  "notes": { "publicNotes": "<p>The bosun keeps a barge crew honest by keeping them scared, and knows which customs launch is asleep on which night.</p>" },
+  "add": {
+    "abilities": [
+      { "name": "Douse the Lamp", "actionCost": "single", "traits": ["manipulate"], "frequency": "once per day", "effectText": "The bosun snuffs the nearest lantern: the area within 10 feet becomes dim light until someone relights it." }
+    ]
+  }
+}

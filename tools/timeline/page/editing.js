@@ -373,6 +373,9 @@ export function createEditing(ctx) {
   return {
     save,
     run,
+    // The shared rules, for History's in-place edit (the read-only copy never loads them).
+    editOps,
+    isInk,
     answer,
     failure,
     decorate,

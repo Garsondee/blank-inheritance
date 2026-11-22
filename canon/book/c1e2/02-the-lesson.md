@@ -33,7 +33,7 @@ The point: They are still students: each player picks one of four lessons (histo
 ### Choice · Which room?
 ask: Which lesson does your character go to?
 each: yes
-- History | Mister Ota and page forty: First Impact. | The approved story of Kortos. Pays off tomorrow: they will know nothing in the Kortos accounts moves like what they meet. [+took-history]
+- History | Mister Ota and page forty: First Impact. | The approved story of Kortos. Pays off tomorrow: when the three things rise, they can say that nothing in the Kortos accounts moved like this. [+took-history]
 - Civil defence | Sirens, shelters and the four alert states. | The most boring lesson on the timetable. Pays off tomorrow: they will know a test siren from a real one, and move first. [+took-civil-defence]
 - Field medicine | Doctor Mordant, and the eleven minutes. | Keeping someone alive until help comes. Pays off tomorrow: +2 to treat the hurt after the fight. [+took-field-medicine]
 - Civics | Satoru, the charter, and how a hearing runs. | Their rights and duties, precisely. Pays off tomorrow: +2 when they make their case at a hearing. [+took-civics]
@@ -45,7 +45,7 @@ check: Society or Academia Lore DC 16
 gets: The approved account of Kortos, and the gap in it.
 Ota is a different teacher here: he reads from the approved book, carefully. "Page forty. It is always page forty. Two hundred years ago a rift opened on the island of Kortos, and grew, and would not be stopped by ordinary means. At the last, four stood against it: Hyuck, Rupiah, Anabala and Shucks Mordant." A boy argues with the dates and is set extra work for it. Then whoever engages may roll.
 crit: As success, and they notice the account never says what the rift moved like, only how big it got, and Ota, asked, says plainly: "I don't know. It isn't in the book." [ota +1]
-success: They know the approved story well enough to know what isn't in it.
+success: They know the approved story by heart, and notice that it says how big the rift grew but never how it began.
 fail: Page forty, twice. They copy it out.
 critfail: They argue with the dates too, and get the same extra work as the boy.
 

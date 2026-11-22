@@ -41,6 +41,15 @@ export type Mark = 'ok' | 'warn' | 'fail' | 'todo' | 'na'
 
 export const MARK: Record<Mark, string> = { ok: '●', warn: '◐', fail: '✕', todo: '○', na: '·' }
 
+/**
+ * A coloured dot for a state, for the cells she can press. The app draws the text inside a button in the button's own
+ * colour, but an emoji keeps its own, so the colour has to live in the glyph.
+ */
+export const DOT: Record<Mark, string> = { ok: '🟢', warn: '🟡', fail: '🔴', todo: '⚪', na: '·' }
+
+/** What a state is called, in a sentence. */
+export const STATE_WORD: Record<Mark, string> = { ok: 'done', warn: 'look', fail: 'broken', todo: 'not yet', na: 'waiting' }
+
 /** Theme colour keys for a state, so the pane follows the person's theme. */
 export const LIGHT_COLOR: Record<Light, string> = { green: 'success', amber: 'warning', red: 'error', grey: 'inactive' }
 export const MARK_COLOR: Record<Mark, string> = { ok: 'success', warn: 'warning', fail: 'error', todo: 'inactive', na: 'subtle' }

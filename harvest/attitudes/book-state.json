@@ -1,0 +1,26 @@
+{
+  "from": "ubuntu@132.145.38.144:/home/ubuntu/foundrydata/Data/modules/blank-inheritance/storage",
+  "file": "book-state-2026-11-14.json",
+  "savedAt": "2026-11-14T19:42:55.756Z",
+  "state": {
+    "version": 1,
+    "episode": "c1e1",
+    "reading": "c1e1-flood-tunnel",
+    "live": "c1e1-flood-tunnel",
+    "liveSince": 1794685373685,
+    "flags": {},
+    "picks": {},
+    "attitudes": {},
+    "landings": {},
+    "results": {},
+    "read": {},
+    "threads": {},
+    "events": [],
+    "story": "c1e1",
+    "haunts": {},
+    "clocks": {},
+    "met": {},
+    "attitudeLog": [],
+    "attitudeRequests": []
+  }
+}

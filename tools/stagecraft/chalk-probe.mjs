@@ -1,7 +1,7 @@
 /**
  * The chalk probe: how the live check (foundry-check.mjs) sees and handles the box of chalk since chalk was painted
  * (2026-10-03, interface 0.5.0; chalk.md §11). It reads what the bench's chalk check reads (bench/chalk-check.mjs): the
- * wall's own pixels, the kit, the box, and here also the chalk journal and the GM's strip.
+ * wall's own pixels, the kit, the box, and here also the chalk journal and the GM's Chalk panel (on the wing rail).
  *
  * `probe` is put into every page before Foundry's own scripts run (`installProbe`, page.evaluateOnNewDocument). It keeps
  * the stage's host, which the documented `stagecraft.stageReady` hook hands out (Foundry draws a scene before "ready", so a
@@ -216,8 +216,10 @@ export function probe() {
     const shown = (el) => !!el && !el.closest("[hidden]") && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0;
     const kit = root?.querySelector(".stagecraft-kit");
     const hint = root?.querySelector(".stagecraft-chalk-hint");
-    const bar = root?.querySelector(".stagecraft-bar:not(.stagecraft-blocking)");
-    const key = root?.querySelector(".stagecraft-gm-toggle");
+    // the GM's chalk controls: the wing rail's Chalk panel, and the rail's key that opens it
+    const bar = root?.querySelector(".stagecraft-chalk-tools");
+    const key = document.querySelector('.stagecraft-tabs .rail-key[data-key="chalk"]');
+    const pressed = bar ? [...bar.querySelectorAll('[data-act="mode"]')].find((b) => b.getAttribute("aria-checked") === "true") : null;
     const entry = globalThis.game?.journal?.find((e) => e.getFlag("stagecraft", "chalk") === true);
     return {
       backend: b?.name ?? null,
@@ -231,7 +233,8 @@ export function probe() {
       composite: c ? [...c.wall.composite.keys()].sort() : [],
       live: c ? c.wall.liveStrokes().map((s) => s.by) : [],
       policy: c?.policy() ?? null, override: h.scene?.flags?.stagecraft?.live?.chalk?.mode ?? null,
-      strip: { buttons: bar ? [...bar.querySelectorAll("button")].map((x) => x.textContent) : [], shown: shown(bar), key: !!key, keyShown: shown(key) },
+      // who may draw, as the panel shows it: the pressed mode ("" is as the scene says) and what that button says
+      panel: { buttons: bar ? [...bar.querySelectorAll("button")].map((x) => x.textContent) : [], shown: shown(bar), key: !!key, keyShown: shown(key), mode: pressed?.dataset.mode ?? null, sceneLabel: bar?.querySelector('[data-act="mode"][data-mode=""]')?.textContent ?? null },
       journal: !!entry, ownership: entry?.ownership?.default ?? null,
       menu: globalThis.ui?.menu?.rendered === true
     };

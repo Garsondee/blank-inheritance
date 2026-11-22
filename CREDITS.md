@@ -103,6 +103,15 @@ All of these permit embedding in rendered output, so rendering them into a video
 - **Pinned on purpose:** an exact version, upgraded deliberately behind the golden-image test
   (`design/stagecraft/renderer.md` §6.6).
 
+### Shippori Mincho Bold, the numerals on the dice (`design/stagecraft/dice.md` §8)
+
+- **Author:** The Shippori Mincho Project Authors ([github.com/fontdasu/ShipporiMincho](https://github.com/fontdasu/ShipporiMincho)).
+- **Obtained:** already in this project (`tools/font-pipeline/`, from Google Fonts); cut down on 2026-11-21 with fontTools
+  `pyftsubset` to the ten digits and `+ - = ?`: `module/stagecraft/fonts/dice-numerals.woff`, 2.3 KB.
+- **License:** SIL Open Font License 1.1, no Reserved Font Name. The licence travels beside the file
+  (`module/stagecraft/fonts/OFL.txt`) and the module's `LICENSE` names it. Embedding and modifying are permitted; the font
+  is never sold by itself.
+
 ## Session and scene music (`design/audio-system.md`)
 
 ### Source material: private table use only

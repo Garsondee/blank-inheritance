@@ -1,0 +1,6 @@
+{
+  "description": "Extra Foundry Data folders the NPC Agent's compendium library reads, after sf2e (gamesystems/sf2e) and the local Foundry's own Data folder. Only pf2e-family packages are taken; a folder that is not on this machine is skipped. The backup below holds paid pf2e modules (Mercenary Marketplace's NPCs among them). tools/npc-agent/compendium.mjs index.",
+  "roots": [
+    "D:/EMERGENCY SERVER BACKUP/foundrydata/Data"
+  ]
+}

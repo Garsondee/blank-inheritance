@@ -234,7 +234,7 @@ export async function stageNpcArt(repoRoot, log) {
   // The scene stager is here too (added 2026-10-01): a new Scene's backdrop is
   // read from the asset registry like a portrait, and without this step it only
   // reached the server if someone remembered to run it by hand.
-  for (const script of ["token-ring/crop_ring_subject.py", "token-ring/stage_npc_portraits.py", "stage-scenes/stage_scenes.py"]) {
+  for (const script of ["token-ring/crop_ring_subject.py", "token-ring/stage_npc_portraits.py", "stage-scenes/stage_scenes.py", "stage-scenes/stage_backdrops.py"]) {
     const scriptPath = path.join(repoRoot, "tools", script);
     const { stdout } = await execFileAsync("python", [scriptPath], { cwd: repoRoot });
     for (const line of stdout.trim().split("\n").filter(Boolean)) log(`  ${line}`);

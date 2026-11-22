@@ -1,0 +1,29 @@
+{
+ "stage": "test-bed-atrium", "by": "claude", "date": "2026-11-21",
+ "corrections": [
+  {"what": "horizon", "value": 0.8, "reason": "The machine's 0.837 cannot be: the floor at the back of the hall reaches 0.82, above it, and floor always lies below the eye. A small figure stands at the back of the hall with their head near 0.79, and a standing eye sees standing heads on the horizon: 0.80."},
+  {"what": "floorFront", "value": 0.94, "reason": "The painting has black bars top and bottom; the floor ends at 0.945, where the bottom bar begins, so the stage's front is there and not in the black."},
+  {"what": "note", "reason": "Vanishing point 0.397 kept: the floor's seams and reflections meet left of the middle. The second point is the stair's slant, not a wall at right angles, so no lens is read from it (the tool now refuses a lens when a point is near the middle)."},
+  {"what": "floor", "replace": [[[0.0, 0.945], [0.0, 0.88], [0.13, 0.87], [0.15, 0.84], [0.95, 0.82], [1.0, 0.82], [1.0, 0.945]]], "reason": "The machine stopped at the front columns. The floor is the whole polished hall from the bottom bar back to the foot of the columns and the stair."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "The front-left column's foot, replaced by the whole column below."},
+  {"what": "shape", "id": "S2", "action": "reject", "reason": "The front-right column's foot, replaced by the whole column below."},
+  {"what": "shape", "action": "add", "name": "front left column", "box": {"x": [0.0, 0.125], "top": 0.05, "base": 0.88, "depth": 200, "riser": false}, "reason": "The column nearest us on the left: a card behind it is hidden, as behind a pillar. Its foot is at 0.88, where its lit face meets the floor (the floor outline above says so too); below that is its reflection in the polished floor. Judged at 0.945 at first, the bottom of the picture, it stood at the very front, and a card could be put in front of it only in a strip a few pixels deep (Ingram, 2026-11-21: \"The pillar on the left makes it hard to place a card in front of it, but I love that I can partially hide a card behind it\")."},
+  {"what": "shape", "action": "add", "name": "left column", "box": {"x": [0.155, 0.245], "top": 0.05, "base": 0.84, "depth": 200, "riser": false}, "reason": "A column, hiding whoever walks behind it."},
+  {"what": "shape", "action": "add", "name": "middle column", "box": {"x": [0.375, 0.44], "top": 0.05, "base": 0.83, "depth": 180, "riser": false}, "reason": "A column, hiding whoever walks behind it."},
+  {"what": "shape", "action": "add", "name": "right column", "box": {"x": [0.795, 0.895], "top": 0.05, "base": 0.86, "depth": 220, "riser": false}, "reason": "The big column on the right, hiding whoever walks behind it."},
+  {"what": "lamp", "id": "L4", "action": "adjust", "key": true, "below": 0.88, "reason": "The high window: the shafts of daylight that cross the columns and lie on the floor come down from it. The key light, the one shadow."},
+  {"what": "lamp", "id": "L3", "action": "adjust", "intensity": 0.6, "below": 0.9, "reason": "The tall windows on the right, a cool daylight fill."},
+  {"what": "lamp", "id": "L1", "action": "reject", "reason": "Sun on the right column."},
+  {"what": "lamp", "id": "L2", "action": "reject", "reason": "Sun on the left column."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "Sun on the gallery's curve."},
+  {"what": "lamp", "id": "L6", "action": "reject", "reason": "Sun on the left column."},
+  {"what": "lamp", "id": "L7", "action": "reject", "reason": "Another pane of the right-hand windows (L3)."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "Sun on the middle column."},
+  {"what": "lamp", "id": "L9", "action": "reject", "reason": "Sun on the middle column."},
+  {"what": "lamp", "id": "L10", "action": "reject", "reason": "Sun lying on the floor by the middle column."},
+  {"what": "lamp", "id": "L11", "action": "reject", "reason": "A small window high in the corner: the same daylight as the high window."},
+  {"what": "mark", "id": "foot-of-the-stair", "at": [0.68, 0.835], "label": "at the foot of the stair", "reason": "Where the stair comes down into the hall: an entrance, from above."},
+  {"what": "mark", "id": "between-the-columns", "at": [0.3, 0.86], "label": "between the columns", "reason": "Half hidden among the columns, in their shadow."},
+  {"what": "mark", "id": "in-the-light", "at": [0.58, 0.885], "label": "in the light", "reason": "In the shaft of daylight on the polished floor: the open middle of the hall."}
+ ]
+}

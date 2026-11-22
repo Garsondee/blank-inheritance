@@ -865,7 +865,7 @@ test("the hard-coding scan finds a canon id in source, and only whole ids", () =
 
 test("build.mjs and its parts read no hand-written content: nothing imports content/, quarantine or the old outline", () => {
   assert.ok(!fs.existsSync(path.join(ROOT, "tools/casebook/content")), "the hand-written outline is retired");
-  assert.ok(fs.existsSync(path.join(ROOT, "quarantine/casebook/content/content.mjs")), "to quarantine, where only the coverage proof reads it");
+  assert.ok(!fs.existsSync(path.join(ROOT, "quarantine")), "the quarantine is deleted (D116)");
   for (const file of CASEBOOK_SOURCES) {
     const src = fs.readFileSync(file, "utf8");
     const specs = [...src.matchAll(/(?:from\s+|import\s*\(\s*)["']([^"']+)["']/g)].map((m) => m[1]);

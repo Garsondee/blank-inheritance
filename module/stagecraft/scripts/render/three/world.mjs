@@ -19,6 +19,20 @@ const SPOT = 3.2e6;          // candela per unit of a light's authored intensity
 const AMBIENT_COLOUR = 0xffd2a0;    // the room's own authored ambient colour, restored whenever a look has no opinion
 const DUST_OPACITY = 0.9;           // the dust's own authored opacity; a look's haze.dust scales it
 
+/**
+ * Shadows, made quieter by the 2026-11-21 audit (L1 to L5). Ingram: "I would rather that shadows were subtle than obviously
+ * wrong looking." A lamp's shadow now darkens at most this share of what it did (three's per-light shadow intensity: the floor
+ * and wall darken by opacity x intensity where a lamp is wholly blocked), its edge is spread over a wider radius (in shadow-map
+ * texels; soft-shadows.mjs takes sixteen samples across it), and its view reaches well past the back wall, so no shadow is cut
+ * off in a straight line where the view used to end (2800 and 3000 units, nearer than the wall in some rooms).
+ */
+export const SHADOWS = Object.freeze({
+  lamp: Object.freeze({ intensity: 0.55, radius: 9, far: 7000 }),
+  foot: Object.freeze({ intensity: 0.35, radius: 12, far: 7000 }),
+  footHeight: 210,           // the footlights stand this high: at 26 they lay every card's shadow along the floor as a long spike
+  footAim: 360              // and aim at this height on the back of the stage
+});
+
 export class World {
   constructor({ scene, rig, tracker, softDot, settings }) {
     this.description = scene;
@@ -152,9 +166,10 @@ export class World {
       spot.castShadow = true;
       spot.shadow.mapSize.set(1024, 1024);
       spot.shadow.bias = -0.0004;
-      spot.shadow.radius = 5;
+      spot.shadow.radius = SHADOWS.lamp.radius;
+      spot.shadow.intensity = SHADOWS.lamp.intensity;
       spot.shadow.camera.near = 30;
-      spot.shadow.camera.far = 3000;
+      spot.shadow.camera.far = SHADOWS.lamp.far;
     }
     this.group.add(spot, spot.target);
     this.lights.push(spot);
@@ -168,22 +183,27 @@ export class World {
     }
   }
 
-  /** Footlights: two low warm lights in front of the stage, throwing every card's shadow up the wall behind. */
+  /**
+   * Footlights: two warm lights low in front of the stage, throwing every card's shadow softly up the wall behind. They stood at
+   * 26 units until the 2026-11-21 audit, which laid each card's shadow along the floor as a long spike and threw a giant one up
+   * the wall, cut off where their view ended (L1, L2); now they stand a little higher and their shadows are faint and soft.
+   */
   #footlights() {
     const { T } = this;
     for (const sx of [-1, 1]) {
       const spot = new THREE.SpotLight(0xffc27a, 0, 0, 0.66, 0.75, 2);
-      spot.position.set(sx * 640, 26, 360);
-      spot.target.position.set(sx * 140, 340, -420);
+      spot.position.set(sx * 640, SHADOWS.footHeight, 360);
+      spot.target.position.set(sx * 140, SHADOWS.footAim, -420);
       spot.userData = { base: 2.3e6 };
       spot.visible = false;
       if (this.settings.shadows) {
         spot.castShadow = true;
         spot.shadow.mapSize.set(1024, 1024);
         spot.shadow.bias = -0.0005;
-        spot.shadow.radius = 4;
+        spot.shadow.radius = SHADOWS.foot.radius;
+        spot.shadow.intensity = SHADOWS.foot.intensity;
         spot.shadow.camera.near = 40;
-        spot.shadow.camera.far = 2800;
+        spot.shadow.camera.far = SHADOWS.foot.far;
       }
       this.group.add(spot, spot.target);
       this.foot.push(spot);

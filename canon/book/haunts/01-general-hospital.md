@@ -188,13 +188,13 @@ note: Something the table can use later: the hospital is told to make ready befo
 At three in the morning, Mr Aucourt is wide awake in his pulleys, waiting for a tide he can't go out on. He sees one character awake too, and whispers them over. He wants company, and he wants to hear something that isn't about his knee.
 ask: Mr Aucourt asks you one thing: when it was hardest today, what kept you going? Take a moment before you answer him.
 moves: [aucourt +1]
-note: If the answer lands, he tells them about his knee and the harbour office's letter in return. There is nothing to roll.
+note: If the answer is a real one, specific to the character, he tells them about his knee and the harbour office's letter in return. There is nothing to roll.
 
 ### Roleplay · Mrs Imai's question {#when-youre-my-age}
 Mrs Imai can't sleep either, and she has decided one of the new ones is going to keep her company. She puts her knitting down, which she never does.
 ask: Mrs Imai wants to know: what did you see today that you'll still remember when you're my age? Take a moment first.
 moves: [imai +1]
-note: Press her button if the story lands. She will repeat it, slightly wrong, to every nurse on the ward for a week.
+note: Press her button if the story is a real one, with something specific from the character's own day in it. She will repeat it, slightly wrong, to every nurse on the ward for a week.
 
 ### Dilemma · The cut hand {#the-cut-hand}
 A young cleaner, Aiko Mori, is working the sluice room with one hand held stiffly, favouring it without ever quite stopping. She's not saying anything about it, and she'd rather nobody noticed. The cleaning went out this year to a firm from the city, and the firm sends home anyone hurt on shift and doesn't have them back. She has a little brother to feed, which is not something she offers -- it's just why she's still working.
@@ -204,7 +204,7 @@ crit: A neat, tight dressing that will hold until Aiko can see a doctor in the c
 success: A solid dressing. The hand will heal cleanly, and Aiko finishes her shift able to use it.
 fail: A workable dressing -- not neat, but it holds. The hand heals the ordinary way, a little slower than it might have.
 critfail: The dressing is wrong for the cut, and it worsens before it's caught -- the only outcome here where things actually get worse.
-note: Do: Helping her never costs her the job. The only risk is the Medicine roll itself. Plant: The city firm that sends hurt cleaners home comes back as the city changes.
+note: Do: Helping her never costs her the job. The only risk is the Medicine roll itself.
 
 ### Roll · After visiting hours {#the-new-father}
 Long after visiting hours, a young man in a dockworker's jacket comes up the back stairs from the loading bay with a bunch of wilted chrysanthemums. His wife had their first baby this afternoon on the maternity ward, the toy department in the shop's day, and he missed visiting hours by a whole shift. He catches a character's eye across the landing and puts his finger to his lips.

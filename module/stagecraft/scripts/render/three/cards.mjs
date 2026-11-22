@@ -4,7 +4,7 @@
  *
  *   root (the grip, on the floor)
  *   └ leanG   the stick swings about the grip
- *     ├ rod     the stick: grip, end cap, collar, lip, and the hand ring in the holder's colour
+ *     ├ rod     the stick: grip, end cap, collar, lip, and a lacquered band in the owner's colour
  *     └ hinge   the collar; the card swings a little further than the stick
  *       └ yawG    facing and pitch
  *         └ card    body, face, back, foot, enamel   (scaled to the card's size)
@@ -16,8 +16,15 @@ import { DEG, canvasTexture } from "./support.mjs";
 import { faceOf } from "../badges.mjs";
 import { easeLight } from "../../core/grade.mjs";
 import { EMOTE_PIVOT } from "../../core/emotes.mjs";
+import { STICK, gripRadius } from "../stick.mjs";
 
 const GAMMA = 1.5;
+
+/** How much of its own colour the owner's band gives off: enough to be read in a dark scene, too little to glow. */
+export const BAND_GLOW = 0.22;
+
+/** The brass of the ring and outline round a card this user controls (Foundry's border round a controlled token). */
+export const CONTROL_GOLD = 0xe9cf8f;
 
 export class CardView {
   /**
@@ -115,12 +122,13 @@ export class CardView {
     this.blob.renderOrder = 2;
 
     // the card's token is the one this user controls: a gold ring round its feet, on the floor, that stays put as the card is lifted
-    this.ring = T.mesh(new THREE.Mesh(this.#shared("plane:1:1", () => new THREE.PlaneGeometry(1, 1)), new THREE.MeshBasicMaterial({ map: ctx.ringTexture(), color: 0xffd45a, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })));
+    // drawn over the picture, not added to its light, so it reads as brass on the floor and not a glow (2026-11-21)
+    this.ring = T.mesh(new THREE.Mesh(this.#shared("plane:1:1", () => new THREE.PlaneGeometry(1, 1)), new THREE.MeshBasicMaterial({ map: ctx.ringTexture(), color: CONTROL_GOLD, transparent: true, opacity: 0.8, depthWrite: false })));
     this.ring.rotation.x = -Math.PI / 2;
     this.ring.renderOrder = 3;
     this.ring.visible = false;
     // and a gold outline round the card itself, behind it so only the margin shows (Foundry's border round a controlled token); it turns with the card
-    this.halo = T.mesh(new THREE.Mesh(this.#shared(`plane:${W + 24}:${H + 24}`, () => new THREE.PlaneGeometry(W + 24, H + 24)), new THREE.MeshBasicMaterial({ map: ctx.haloTexture(W, H), color: 0xffd45a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+    this.halo = T.mesh(new THREE.Mesh(this.#shared(`plane:${W + 24}:${H + 24}`, () => new THREE.PlaneGeometry(W + 24, H + 24)), new THREE.MeshBasicMaterial({ map: ctx.haloTexture(W, H), color: CONTROL_GOLD, transparent: true, opacity: 0.85, depthWrite: false })));
     this.halo.position.set(0, H / 2, -(skin.thickness / 2 + 1.5));
     this.halo.visible = false;
     this.card.add(this.halo);
@@ -177,11 +185,24 @@ export class CardView {
     const lip = T.mesh(new THREE.Mesh(this.#shared(`lip:${size}`, () => new THREE.TorusGeometry(12 * s, 2.2 * s, 8, 28)), metal));
     lip.rotation.x = Math.PI / 2;
     lip.position.y = len - collarH;
-    const hand = T.mesh(new THREE.Mesh(this.#shared("hand", () => new THREE.TorusGeometry(21, 3.6, 10, 36)), new THREE.MeshStandardMaterial({ color: colour, emissive: colour, emissiveIntensity: 1.6, roughness: 0.4 })));
-    hand.rotation.x = Math.PI / 2;
-    hand.position.y = 8;
     for (const mesh of [grip, end, collar, lip]) mesh.castShadow = true;
-    this.rod.add(grip, end, collar, lip, hand);
+    this.rod.add(grip, end, collar, lip);
+    // The owner's mark: a band of lacquer round the stick where the hand holds it, in the owner's colour, painted on and not
+    // lit up (Ingram, 2026-11-21: "the neon donuts aren't a great fit for the visuals"; a glowing ring stood here before).
+    // The enamel strip on the card's foot says the same. A card with no owner has neither.
+    this.band = null;
+    if (this.person.colour) {
+      const run = len - collarH;
+      const [b0, b1] = STICK.band.map((y) => Math.min(y * s, run));
+      const band = T.mesh(new THREE.Mesh(
+        this.#shared(`band:${size}`, () => new THREE.CylinderGeometry(gripRadius(b1, run, s) + 0.6 * s, gripRadius(b0, run, s) + 0.6 * s, Math.max(0.1, b1 - b0), 24)),
+        new THREE.MeshPhysicalMaterial({ color: colour, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.14, emissive: colour.clone().multiplyScalar(BAND_GLOW), emissiveIntensity: 1 })
+      ));
+      band.position.y = (b0 + b1) / 2;
+      band.castShadow = true;
+      this.rod.add(band);
+      this.band = band;
+    }
     this.rod.visible = false;
     this.leanG.add(this.rod);
     void brass;

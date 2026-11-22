@@ -30,7 +30,7 @@
       },
       "Power": {
         "Name": "Save power when nothing moves",
-        "Hint": "Draws the stage 30 times a second while nothing on it is moving, and at full speed the moment anything does. It spares your computer's fan and battery over a long evening. Foundry's own Maximum Framerate setting is always obeyed."
+        "Hint": "Draws the stage 20 times a second while nothing on it is moving, and at full speed the moment anything does. It spares your computer's fan and battery over a long evening. Foundry's own Maximum Framerate setting is obeyed, except that a card you are holding is drawn as often as your display can show it, on a computer that can afford it."
       },
       "Calm": {
         "Name": "Calm mode",
@@ -49,16 +49,12 @@
     "Bar": {
       "Label": "Stage controls",
       "Mode": {
-        "Scene": "Chalk: {mode} (scene)",
-        "Set": "Chalk: {mode}",
-        "Tip": "Who may draw on this scene. Click to go round: as the scene says, off, in chalk zones only, anywhere.",
-        "off": "off",
-        "zones": "zones only",
-        "anywhere": "anywhere"
-      },
-      "Hands": {
-        "Label": "Hands off",
-        "Tip": "Only a GM can move cards: for a hearing, a speech, a death. A player carrying a card puts it down."
+        "Label": "Who may draw",
+        "scene": "As the scene: {mode}",
+        "Tip": "Who may draw on this scene: as the scene says, nobody, in its chalk zones only, or anywhere. For everyone at once.",
+        "off": "Off",
+        "zones": "Zones only",
+        "anywhere": "Anywhere"
       },
       "Freeze": {
         "Label": "Freeze",
@@ -69,23 +65,24 @@
         "Tip": "Take the newest stroke off the wall, whoever drew it."
       },
       "Wipe": {
-        "Label": "Wipe",
-        "Tip": "Clear everything drawn on this scene.",
-        "Title": "Wipe the chalk wall",
-        "Ask": "Clear everything drawn on this scene? This cannot be undone."
+        "Label": "Wipe…",
+        "Tip": "Clear everything drawn on this scene. It cannot be undone, so it asks for a second press.",
+        "Confirm": "Press again to wipe the wall"
       },
       "WipeOne": {
         "Label": "Wipe one…",
         "Tip": "Clear what one person has drawn, and leave the rest.",
-        "Title": "Wipe one person's chalk",
-        "Ask": "Whose chalk should go? Everyone else's stays.",
         "Who": "{name} ({tiles} pieces)",
-        "Cancel": "Cancel",
-        "None": "Nobody has drawn on this scene."
+        "None": "Nobody has drawn on this scene.",
+        "Confirm": "Press again: wipe {name}'s chalk"
       },
       "Hide": {
         "Label": "Hide wall",
         "Tip": "Put the drawings out of sight for everyone without losing them."
+      },
+      "Box": {
+        "Label": "Box here",
+        "Tip": "Then click the floor: the box of chalk stands there, for everyone."
       }
     },
     "Light": {
@@ -117,17 +114,50 @@
       },
       "Form": {
         "How": "Then click the floor where they gather, or a person. Double-click to use the scene's own spot. It moves the people you have shift-clicked, or else everyone of the scene's own (the party stays put).",
-        "Line": { "Label": "Line", "Tip": "Everyone in a row, facing the table." },
-        "Huddle": { "Label": "Huddle", "Tip": "Heads together: close, turned in, leaning in." },
-        "Talk": { "Label": "Talk", "Tip": "Two people facing each other; anyone else listens a step back. Click the one who speaks first." },
-        "Gangup": { "Label": "Gang-up", "Tip": "Everyone closes round one person. Click the one they gang up on." },
-        "Panel": { "Label": "Panel", "Tip": "A row to answer to: a hearing, a board, the night crew at the counter." },
-        "Standoff": { "Label": "Stand-off", "Tip": "Two sides facing each other across a gap." },
-        "Circle": { "Label": "Circle", "Tip": "Round a table, a fire or a body on the floor, the near side left open." },
-        "Queue": { "Label": "Queue", "Tip": "One behind another, going back from where you click: a counter, a door." },
-        "Scatter": { "Label": "Scatter", "Tip": "Everyone to a place of their own across the floor: a fight breaking out." },
-        "Audience": { "Label": "Audience", "Tip": "Everyone in a shallow arc facing where you click: a stage, a platform, a speaker." },
-        "Position": { "Label": "Position", "Tip": "Click a zone: everyone chosen spreads out into free places in it. One press per side sets up a fight." }
+        "Line": {
+          "Label": "Line",
+          "Tip": "Everyone in a row, facing the table."
+        },
+        "Huddle": {
+          "Label": "Huddle",
+          "Tip": "Heads together: close, turned in, leaning in."
+        },
+        "Talk": {
+          "Label": "Talk",
+          "Tip": "Two people facing each other; anyone else listens a step back. Click the one who speaks first."
+        },
+        "Gangup": {
+          "Label": "Gang-up",
+          "Tip": "Everyone closes round one person. Click the one they gang up on."
+        },
+        "Panel": {
+          "Label": "Panel",
+          "Tip": "A row to answer to: a hearing, a board, the night crew at the counter."
+        },
+        "Standoff": {
+          "Label": "Stand-off",
+          "Tip": "Two sides facing each other across a gap."
+        },
+        "Circle": {
+          "Label": "Circle",
+          "Tip": "Round a table, a fire or a body on the floor, the near side left open."
+        },
+        "Queue": {
+          "Label": "Queue",
+          "Tip": "One behind another, going back from where you click: a counter, a door."
+        },
+        "Scatter": {
+          "Label": "Scatter",
+          "Tip": "Everyone to a place of their own across the floor: a fight breaking out."
+        },
+        "Audience": {
+          "Label": "Audience",
+          "Tip": "Everyone in a shallow arc facing where you click: a stage, a platform, a speaker."
+        },
+        "Position": {
+          "Label": "Position",
+          "Tip": "Click a zone: everyone chosen spreads out into free places in it. One press per side sets up a fight."
+        }
       },
       "Tidy": {
         "Label": "Tidy",
@@ -142,29 +172,32 @@
         "Tip": "Show the marks and the corners of the zones as handles you can drag. Drag a ring to move a mark, a square to reshape a zone, a dot to move the whole zone; double-click a square to take a corner away, a diamond to add one."
       },
       "Box": {
-        "Label": "Box here",
-        "Tip": "Press, then click the floor where the box of chalk should stand in this scene.",
         "Armed": "Box of chalk: click the floor where it goes"
       },
       "Keep": {
         "Label": "Keep places",
         "Tip": "Where they stand now (the selected cards, or everyone) is where the scene puts them from now on, and where Places sends them back to.",
-        "Title": "Keep these places",
-        "AskAll": "Make where everyone stands now the places the scene puts them?",
-        "AskSome": "Make where the {n} selected cards stand now the places the scene puts them?",
         "Done": "{n} places kept."
+      },
+      "Moments": "This scene",
+      "NoMoments": "No moments are written for this scene.",
+      "Switches": "Switches",
+      "GatherAll": "Gather everyone",
+      "GatherChosen": "Gather the {n} chosen",
+      "GatherHow": "Press one, then click the floor where they gather, or a person. Double-click: the scene's own spot. Shift-click people on the stage to choose who.",
+      "PrepHow": "Set-up between sessions. Keep places makes where people stand now the scene's own places.",
+      "KeepConfirm": "Press again to keep places",
+      "Hands": {
+        "Label": "Hands off",
+        "Tip": "Only a GM can move cards: for a hearing, a speech, a death. A player carrying a card puts it down."
       }
     },
     "Editor": {
-      "Note": "Editing the stage: drag the handles. Nothing here is seen by the players until you let go.",
+      "Note": "Editing the stage: drag the handles. The players see nothing until you let go. To finish, press More, then Edit stage.",
       "Mark": "Mark",
       "Corner": "Corner",
       "Zone": "Zone",
       "EdgeTip": "Double-click to add a corner here"
-    },
-    "Gm": {
-      "Show": "Stage ▾",
-      "Hide": "Stage ▴"
     },
     "Wings": {
       "Label": "Waiting in the wings",
@@ -255,6 +288,65 @@
       "Unchoose": "Unchoose",
       "Sheet": "Open their sheet",
       "NoGM": "An emote is put on a card by the game master's screen, and no game master is on."
+    },
+    "Rail": {
+      "Label": "Stage controls",
+      "stageName": "Stage",
+      "sceneName": "Scene",
+      "sceneTip": "This scene's moments, its switches, and gathering people",
+      "castName": "Cast",
+      "castTip": "Who could still come on, and anyone else by name",
+      "lightName": "Light",
+      "lightTip": "The lighting desk: looks by name, the fade, Record",
+      "chalkName": "Chalk",
+      "chalkTip": "Who may draw, and the wall",
+      "tableName": "Table",
+      "tableTip": "How every screen at the table is coping",
+      "moreName": "More",
+      "moreTip": "Set-up between sessions: Keep places, Edit stage",
+      "ChosenLabel": "What to do with the people you chose",
+      "ChosenCount": "{n} chosen",
+      "ChosenDown": "Down",
+      "ChosenKeep": "Keep here",
+      "ChosenClear": "Clear"
+    },
+    "Dice": {
+      "Menu": {
+        "Name": "Dice on the stage",
+        "Label": "Dice",
+        "Hint": "How Foundry's rolls are thrown as dice on a stage scene: shown or not, their size and finish, and the table's own choices.",
+        "Save": "Save",
+        "Table": "(the table)"
+      }
+    },
+    "DiceSettings": {
+      "dice_Name": "Show dice on the stage",
+      "dice_Hint": "Rolls are thrown as dice on a stage scene on your screen. Off, they appear only in the chat.",
+      "diceSize_Name": "Dice size",
+      "diceSize_Hint": "How big the dice are on your screen.",
+      "diceSize_normal": "Normal",
+      "diceSize_small": "Small",
+      "diceSize_large": "Large",
+      "diceFinish_Name": "Finish (on my screen)",
+      "diceFinish_Hint": "What the dice are made of on your screen. A player's own colour shows as a band.",
+      "diceFinish_house": "Black lacquer and brass",
+      "diceFinish_red": "Red lacquer and gold",
+      "diceFinish_ivory": "Ivory and ink",
+      "diceFinish_glass": "Smoked glass",
+      "diceHold_Name": "Wait for the dice before showing a roll in chat",
+      "diceHold_Hint": "A thrown roll's card appears in the chat once its dice have come to rest and turned to you (five seconds at most).",
+      "diceLook_Name": "Cards look at the dice and react",
+      "diceLook_Hint": "People on the stage turn to watch a throw, and the roller reacts to the result. Off, only on your screen.",
+      "diceTable_Name": "Dice on stage scenes",
+      "diceTable_Hint": "The table's master switch: rolls are thrown on stage scenes for everyone.",
+      "diceMost_Name": "Most dice thrown in one roll",
+      "diceMost_Hint": "A bigger pool shows this many dice (the kept ones first) and the total on its plate.",
+      "diceNumerals_Name": "Numerals",
+      "diceNumerals_Hint": "The lettering on the dice, for everyone.",
+      "diceNumerals_shippori": "Shippori Mincho",
+      "diceNumerals_signika": "Signika",
+      "diceReact_Name": "Cards react to results",
+      "diceReact_Hint": "The roller's card is delighted, pleased, annoyed or upset at a check's result. A player can still turn reactions off on their own screen."
     }
   }
 }

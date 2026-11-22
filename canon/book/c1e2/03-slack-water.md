@@ -69,7 +69,7 @@ critfail: They throw a bit of sandwich at the gulls and are mobbed.
 ### Choice · What goes in the report?
 ask: You write the job report for Vetch. What goes in it?
 each: no
-- Everything | The stencil, the crate and the slick. | Vetch passes it up with a sigh; the Plot Room logs a violet chip for the stencil and a second for the crate. Tomorrow they will matter. [+reported-everything]
+- Everything | The stencil, the crate and the slick. | Vetch passes it up with a sigh; the Plot Room logs a violet chip for the stencil and a second for the crate. Tomorrow, after the first fight, both chips are on the Plot Room's table when Section Nine is judged. [+reported-everything]
 - Just the stencil | The paint, since it was on the job. | The stencil goes on the Plot Room's table as a violet chip. That is all.
 - A clean wall | Nothing but the paintwork. | Vetch finds the stencil himself at fourteen hundred with his thumbnail and reports it under his own name. The crate and the slick are theirs alone. [+reported-nothing] [vetch +1]
 
@@ -110,4 +110,4 @@ told: Section Nine tried to paint the sea wall before the tide came in, and the 
 
 ## Notes
 
-Six people, one job and a falling window of time, which makes them a section. Every find here pays off tomorrow: the slick is where the three things rise, the stencil is on the Plot Room's table when they are judged, and the crate is the police inspector's business.
+This is the first job the six do together against a deadline (the tide); play it for teamwork. Every find here pays off tomorrow: the slick is where the three things rise, the stencil is on the Plot Room's table when they are judged, and the crate is the police inspector's business.

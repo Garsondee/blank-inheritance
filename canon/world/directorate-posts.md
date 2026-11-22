@@ -4,6 +4,14 @@ lane: directorate
 
 The people who hold the island's working posts, mostly unnamed: what each runs and what they are in a position to know. None is a character yet; names and manner are left to be built through play.
 
+## directorate-posts.range-safety-officer-asked
+The Range Safety Officer explains what he is watching for, in full and patiently, to any pilot who asks before their run.
+status: provisional · source: episode-c1e2--the-walk-out · known: some · told: in:episode-c1e2--the-walk-out
+
+## directorate-posts.duty-officer-aboard
+On the morning of the first attack the island's duty officer is aboard the mainland ferry, coming back from the city, and out of radio reach.
+status: provisional · source: episode-c1e2--unidentified-contact · known: some · told: in:episode-c1e2--unidentified-contact
+
 ## Pencil
 
 ## directorate-posts.canteen-manager
@@ -27,8 +35,8 @@ Goods Inwards Officer, The Bonded Store: Signs for everything that comes onto th
 status: sketch · by: claude · source: D075 · from: npc:goods-inwards-officer · known: some · told: later
 
 ## directorate-posts.hospital-chief-of-staff
-Chief of Staff, The General Hospital: Runs The General Hospital day to day, wards, staff, and who is actually allowed to see whom. The hospital nominally answers to Shucks Mordant as the Directorate's Chief Medical Officer, but he is never there in person; this is the person a party actually deals with.
-status: sketch · by: claude · source: D075 · from: npc:hospital-chief-of-staff · known: some · told: later
+Chief of Staff, The General Hospital: runs the hospital day to day (wards, staff, who is allowed to see whom) and decides what a visitor can reach, hear about or get away with there. This is the person a party actually deals with at the hospital.
+status: sketch · by: claude · source: D075, D116 · from: npc:hospital-chief-of-staff · known: some · told: later
 
 ## directorate-posts.landing-end-duty-nco
 Duty NCO, The Landing End: Whoever is standing duty NCO for the Landing End on a given watch, covers the maintenance log, the drain-cover checks after a high tide, and whatever else turns up on a quiet night shift that technically isn't in anyone's job description.
@@ -39,12 +47,12 @@ Supervisor, The Plot Room: Runs the plotting floor: the table, the markers, the 
 status: sketch · by: claude · source: D075 · from: npc:plot-room-supervisor · known: some · told: later
 
 ## directorate-posts.range-safety-officer
-Range Safety Officer, The Proving Ground: Runs live-fire and manoeuvre qualification at The Proving Ground, the Frame- and vehicle-scale range east of the Gatehouse, not to be confused with The Butts (personnel small arms). Calls the line hot or safe from Range Control, and nothing fires without that call. The one person on the base whose 'no' on a Frame or a pilot is not really arguable in the moment, whatever the reason turns out to be.
-status: sketch · by: claude · source: D075 · from: npc:range-safety-officer · known: some · told: later
+Range Safety Officer, The Proving Ground: runs live-fire and manoeuvre qualification at the Frame- and vehicle-scale range east of the Gatehouse (not The Butts, the personnel small-arms range). He calls the line hot or safe from Range Control, and nothing fires without that call. His call on a machine or a pilot is final, and arguing with it is the one thing that gets a trainee pulled off the ground. Nobody ever asks his criteria before their run, and he has noticed.
+status: sketch · by: claude · source: D075, D116 · from: npc:range-safety-officer · known: some · told: later
 
 ## directorate-posts.range-safety-officer-his-call-is-not-arguable
 The Range Safety Officer's call on a machine or a pilot is final. Arguing with it is the single thing that will get a trainee pulled off the ground, and it is not personal when it happens. He will explain his criteria in full, patiently, to anybody who asks before their run. Nobody ever asks before, and he has noticed.
-status: sketch · by: claude · source: D075, D081 · from: npc:range-safety-officer · known: nobody · told: later
+status: cut · source: D075, D081, D116 · from: npc:range-safety-officer · known: nobody · told: later · merged: directorate-posts.range-safety-officer
 
 ## directorate-posts.registry-clerk
 Registry Clerk, The Registry: Works the records floor and the print room where every Directorate document is typed once per clearance level. Has read every version of everything and holds no clearance rung worth the name, an institutional absurdity nobody above them has ever noticed.
@@ -59,16 +67,16 @@ Clerk, The Time Office: Keeps the clocking-in cards for the whole strip. Holds, 
 status: sketch · by: claude · source: D075 · from: npc:time-office-clerk · known: some · told: later
 
 ## directorate-posts.the-rock-research-director
-Research Director, The Rock: Runs the laboratory side of The Rock, what is actually being studied, and why it needs a prison next to it rather than an ordinary research floor. What that research is remains an open question by design; this NPC is the person who knows the answer, not a vehicle for deciding it here.
-status: sketch · by: claude · source: D075 · from: npc:the-rock-research-director · known: some · told: later
+Research Director, The Rock: runs the laboratory side of The Rock: what is being studied there, and why it needs a prison beside it rather than an ordinary research floor. What that research is has not been decided.
+status: sketch · by: claude · source: D075, D116 · from: npc:the-rock-research-director · known: some · told: later
 
 ## directorate-posts.the-rock-warden
-Warden, The Rock: Runs the prison side of The Rock, who is held in which of the nine cells, on whose authority, and under what conditions. Deliberately not one of the Directorate's three visible poles (Commander/Caretaker/Transparency Advocate): The Rock is classified Omega-Zero specifically because most Directorate staff don't know it exists, and giving it a publicly-known face would undercut that.
-status: sketch · by: claude · source: D075 · from: npc:the-rock-warden · known: some · told: later
+Warden, The Rock: runs the prison side of The Rock: who is held in which of the nine cells, on whose authority and under what conditions. The Rock is classified Omega-Zero because most Directorate staff don't know it exists, so the warden has no public face.
+status: sketch · by: claude · source: D075, D116 · from: npc:the-rock-warden · known: some · told: later
 
 ## directorate-posts.vermilion-block-custodian
-Reagent Stores Custodian, The Vermilion Block: Signs for every delivery into the six fenced silos north-west of the Block and every draw back out of them, the one paper trail that actually exists for what has come in from across Golarion in bulk. Not a spellcaster, by design: a custodian who could use what they store would be a security problem the Directorate would rather not create. Knows exactly how much is in each silo and exactly nothing about what any of it is eventually used for, which is precisely the arrangement their superiors want.
-status: sketch · by: claude · source: D075 · from: npc:vermilion-block-custodian · known: some · told: later
+Reagent Stores Custodian, The Vermilion Block: signs for every delivery into, and every draw out of, the six fenced silos north-west of the Block: the one paper trail for what comes in from across Golarion in bulk. Not a spellcaster, so they cannot use what they store. They know exactly how much is in each silo and nothing about what it is eventually used for, which is how their superiors want it.
+status: sketch · by: claude · source: D075, D116 · from: npc:vermilion-block-custodian · known: some · told: later
 
 ## directorate-posts.vermilion-block-director
 Officer in Charge, The Vermilion Block: Runs the Directorate's own magic-using department out of the black-and-red building on Island Centre marked with a red diamond hazard placard. Extremely high proficiency as a spellcaster themself, and the one person on staff whose sign-off actually means something when a reagent shipment, a test, or a request for magical support from another department needs approving. Most staff know the Block exists; almost none of them know this person's day-to-day work, only that requests go through them and answers come back slowly, if at all.
@@ -84,7 +92,7 @@ status: sketch · by: claude · source: D075 · from: npc:school-registrar · kn
 
 ## directorate-posts.school-civil-defence-instructor
 Civil defence instructor, Main School Complex: Teaches shelter procedure, muster points and the four alert states, and has done for eleven years. A serving NCO rather than a teacher, which shows: she drills rather than explains, makes people repeat things back, and is entirely unhurried about doing it again. Nothing she teaches has ever been used, not once in a hundred and fifty years, and she will say so herself without it denting her conviction in the slightest. What she actually wants is not in the lesson. She has applied four times to have the alert-state drill reinstated as a real base-wide exercise rather than a classroom subject, and been refused four times, on cost. Her class is the only place the material still gets said out loud by anybody, and she knows it.
-status: sketch · by: claude · source: D075 · from: npc:school-civil-defence-instructor · known: some · told: later
+status: cut · source: D075, D116 · from: npc:school-civil-defence-instructor · known: some · told: later · merged: school-civil-defence-instructor.drills
 
 ## directorate-posts.intake-medicals-clerk
 Records clerk, Intake Medicals: Runs Records at the Intake Medicals counter on the combined campus: flat, patient, entirely without irony, and has already explained today's form to more candidates than she's counting. Wants exactly one thing from each of them, the form filled in correctly, and has no other ambitions today. Hands out Form 12-B, whose box four and box nineteen both ask for a mother's maiden name, one copy for Records and one for Welfare, because the two departments haven't spoken since the flood; she isn't embarrassed by this, and explains it the same way every time. Answers the question she was asked and then stops talking. Short and solidly built behind the counter, sleeves rolled to the elbow; nothing about her reads as anything but a career civil servant who has been doing this exact job for a long time. She is a dwarf.
@@ -92,7 +100,11 @@ status: sketch · by: claude · source: D075 · from: npc:intake-medicals-clerk 
 
 ## directorate-posts.repair-chiefs
 Each of the six pilots has the head of their own standing repair crew: six lesser people who may grow into bigger, more interesting roles later. The crews also maintain the pilot's vehicle alongside the Frame, competing for the same technician-day allocation, and they answer to Hulda Brack. Names, personalities and how each relates to their pilot are open.
-status: sketch · by: claude · source: D075 · from: npc:repair-chief-ishikawa, npc:repair-chief-kaneda, npc:repair-chief-kimura, npc:repair-chief-nakamura, npc:repair-chief-sato, npc:repair-chief-watanabe · known: some · told: later
+status: cut · source: D075, D116 · from: npc:repair-chief-ishikawa, npc:repair-chief-kaneda, npc:repair-chief-kimura, npc:repair-chief-nakamura, npc:repair-chief-sato, npc:repair-chief-watanabe · known: some · told: later · merged: frames.repair-crews
+
+## directorate-posts.range-officer-knows
+What the range officer knows that the table does not: Exactly what he watches for, and he will explain it in full to anyone who asks before their run.
+status: cut · source: D099, D115, D116 · from: cast:range-officer.knows · known: nobody · told: later · merged: directorate-posts.range-safety-officer
 
 ## Cards
 

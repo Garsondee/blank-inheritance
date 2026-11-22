@@ -250,7 +250,7 @@ test("RULE (Ingram, 2026-09-26): typing comes first; pen notes and stamps go aro
   for (const { file, handout } of handouts) {
     for (const page of renderedPages(handout)) {
       for (const [block] of page.content.matchAll(/<(p|li)\b[^>]*>[\s\S]*?<\/\1>/g)) {
-        assert.doesNotMatch(block, /(bi-stamp|bi-paper__note|bi-paper__seal)(?![\w-])/, `${file} ${handout.id} puts a stamp or a pen note inside typed text: ${block.slice(0, 120)}`);
+        assert.doesNotMatch(block, /\b(bi-stamp|bi-paper__note|bi-paper__seal)(?![\w-])/, `${file} ${handout.id} puts a stamp or a pen note inside typed text: ${block.slice(0, 120)}`);
       }
     }
   }

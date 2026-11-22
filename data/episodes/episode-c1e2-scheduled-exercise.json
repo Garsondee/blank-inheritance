@@ -158,7 +158,7 @@
         "status": "drafted"
       },
       "title": "Familiarisation",
-      "description": "The hangar, 0700. A terminal like the induction one, and a catalogue that is not what anybody was promised: converted diggers, a crane rig, decommissioned army trucks, one inexplicable sports car, a helicopter. Every player may take a Frame; every player may take a vehicle; the two do different jobs and neither is the better choice. Each pilot meets their own repair crew chief here for the first time.",
+      "description": "Hangar Two at seven: each pilot meets their machine and their crew chief, and Hulda Brack gives them the simple version, with the rest promised for after lunch.",
       "briefRef": "episode-c1e2--familiarisation",
       "challengeRefs": [
         "c1e2-familiarisation"
@@ -168,12 +168,27 @@
     },
     {
       "order": 11,
+      "id": "the-walk-out",
+      "authoring": {
+        "status": "drafted"
+      },
+      "title": "The Walk Out",
+      "description": "Each pilot walks or drives their machine the length of the range to the bullet catcher, badly, while the crews bet on them and Wren Ashida keeps them in order on the radio.",
+      "briefRef": "episode-c1e2--the-walk-out",
+      "challengeRefs": [
+        "c1e2-the-walk-out"
+      ],
+      "day": 3,
+      "quarter": "morning"
+    },
+    {
+      "order": 12,
       "id": "the-exercise",
       "authoring": {
         "status": "drafted"
       },
       "title": "The Exercise",
-      "description": "A routine manoeuvre qualification on the proving ground, run by the Range Safety Officer, whose call on a Frame or a pilot is not arguable. Cones, checkpoints, a siren test as part of the drill. Deliberately safe and deliberately dull -- this is the scene that teaches the sheets while nothing is at stake.",
+      "description": "Live fire from the island's north-east edge at targets moored out at sea, scored on Tomoe's slate, until a target float takes a hit and doesn't sink.",
       "briefRef": "episode-c1e2--the-exercise",
       "challengeRefs": [
         "c1e2-the-exercise"
@@ -182,13 +197,13 @@
       "quarter": "morning"
     },
     {
-      "order": 12,
+      "order": 13,
       "id": "unidentified-contact",
       "authoring": {
         "status": "drafted"
       },
       "title": "Unidentified Contact",
-      "description": "Short scene, the turn. Three contacts appear on the plotting floor's board that did not travel there -- no approach vector, and the first plot is time-stamped before the alert. The Comms Officer reads their designations over the radio and tells the party to hold position and stay clear, because she is frightened for them. Then civilians come into it, in view, at distance the party can close.",
+      "description": "Three things rise out of the sea where the shells landed and go three ways. Vetch orders Section Nine to withdraw; Wren disagrees, can't get a better answer, and gives them everything she has.",
       "briefRef": "episode-c1e2--unidentified-contact",
       "challengeRefs": [
         "c1e2-unidentified-contact"
@@ -197,44 +212,86 @@
       "quarter": "morning"
     },
     {
-      "order": 13,
+      "order": 14,
       "id": "first-contact",
       "authoring": {
         "status": "drafted"
       },
       "title": "First Contact",
-      "description": "The campaign's first Frame-scale fight: three Proto-Claimants, a deliberately hard encounter by real XP budget, built by reskinning three interesting creatures rather than statting new ones. They are strange and inefficient because the thing that made them does not yet know what it is doing. Nothing here dies -- what is beaten comes apart and goes elsewhere. Written on the assumption the party engages; the obey-orders branch is authored too, and is worse for everyone.",
+      "description": "The first real fight, an SF2E combat on the city map: three things heading for the range, the ferry and the waterfront, and Section Nine the only machines close enough to stop them.",
       "briefRef": "episode-c1e2--first-contact",
-      "challengeRefs": [
-        "c1e2-first-contact"
-      ],
       "encounterRef": "c1e2-first-contact",
       "day": 3,
       "quarter": "morning"
     },
     {
-      "order": 14,
+      "order": 15,
+      "id": "after-the-fight",
+      "authoring": {
+        "status": "drafted"
+      },
+      "title": "After the Fight",
+      "description": "The water goes still, the ferry cheers, the crews come running, the duty lance arrives late, and Vetch calls them in.",
+      "briefRef": "episode-c1e2--after-the-fight",
+      "challengeRefs": [
+        "c1e2-after-the-fight"
+      ],
+      "day": 3,
+      "quarter": "morning"
+    },
+    {
+      "order": 16,
+      "id": "the-dressing-down",
+      "authoring": {
+        "status": "drafted"
+      },
+      "title": "The Dressing Down",
+      "description": "On the hangar apron, in front of the crews who cheered them, Vetch charges Section Nine and reads them the manual page they were never taught. Brack takes the machines off him.",
+      "briefRef": "episode-c1e2--the-dressing-down",
+      "challengeRefs": [
+        "c1e2-the-dressing-down"
+      ],
+      "day": 3,
+      "quarter": "afternoon"
+    },
+    {
+      "order": 17,
+      "id": "the-plot-room",
+      "authoring": {
+        "status": "drafted"
+      },
+      "title": "The Plot Room",
+      "description": "On the way to the Deputy Director, Vetch stops at the Plot Room for the contact report. The party meets Wren Ashida in person, and sees the morning on the map table, with \"Cicada?\" chalked beside it.",
+      "briefRef": "episode-c1e2--the-plot-room",
+      "challengeRefs": [
+        "c1e2-the-plot-room"
+      ],
+      "day": 3,
+      "quarter": "afternoon"
+    },
+    {
+      "order": 18,
       "id": "the-hammer",
       "authoring": {
         "status": "drafted"
       },
       "title": "The Hammer",
-      "description": "The Section Officer escalates the party's disobedience as far up as he can reach, and gets them marched in front of the Deputy Director expecting the hammer to fall. It is a genuinely frightening room. Then Shucks arrives, asks for a private word, gets it, and the room turns over -- the party leaves with something that is not a punishment. Nobody explains why. GM-ONLY: Shucks has known what their blood screens mean since Episode One's intake.",
+      "description": "The waiting room outside the Deputy Director's office, full of people who want something from this morning; then the hearing, where Wren comes to bat for them and the Deputy Director gives his ruling.",
       "briefRef": "episode-c1e2--the-hammer",
       "challengeRefs": [
-        "c1e2-the-hammer"
+        "c1e1-the-hearing"
       ],
       "day": 3,
       "quarter": "evening"
     },
     {
-      "order": 15,
+      "order": 19,
       "id": "the-names-are-still-up",
       "authoring": {
         "status": "drafted"
       },
       "title": "The Names Are Still Up",
-      "description": "Hangar Two after dark, an hour after the Deputy Director's office, and the only room in two episodes with no adult in it. The chalk board from that morning still has their names on it, one to a machine. The party is alone with three facts and no answers, and somebody has added a second line to the board in a hand none of them recognise.",
+      "description": "Hangar Two after dark: the crews are mending the machines, and the morning's names are still chalked on the board by the door. The episode ends here.",
       "briefRef": "episode-c1e2--the-names-are-still-up",
       "day": 3,
       "quarter": "night"

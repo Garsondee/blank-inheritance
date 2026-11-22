@@ -1,0 +1,135 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-slope-market-hall",
+  "type": "location",
+  "tier": "site",
+  "name": "The Slope Market Hall",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "commercial",
+  "tags": [
+    "slope",
+    "market",
+    "night",
+    "haunt"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.18709875686588,
+          34.6996825901023
+        ],
+        [
+          135.1871987867209,
+          34.69959198943351
+        ],
+        [
+          135.1870591928577,
+          34.69950300756592
+        ],
+        [
+          135.1870365356582,
+          34.69952451264338
+        ],
+        [
+          135.18701049712246,
+          34.69950580019075
+        ],
+        [
+          135.18694638063855,
+          34.699557970865136
+        ],
+        [
+          135.18698736604074,
+          34.69957986730327
+        ],
+        [
+          135.18696470880158,
+          34.69960137236655
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          3565,
+          4962
+        ],
+        [
+          3578,
+          4966
+        ],
+        [
+          3572,
+          4981
+        ],
+        [
+          3569,
+          4980
+        ],
+        [
+          3568,
+          4983
+        ],
+        [
+          3560,
+          4981
+        ],
+        [
+          3562,
+          4977
+        ],
+        [
+          3559,
+          4976
+        ]
+      ]
+    ],
+    "centroidPx": [
+      3568.07,
+      4972.4
+    ],
+    "cells": [
+      "B3·63"
+    ],
+    "ref": "B3·63",
+    "areaM2": 245.5,
+    "withinRegionRef": "slope",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building 7849cee865840884 (about 243 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "A small covered market on a back lane high on the Slope, below the High Steps: a dozen stalls under one roof, busy in the morning and shuttered by early afternoon. Once a month, after hours, a travelling company puts on a private magic show there behind blankets.",
+    "playerFacing": "A narrow covered market on a back lane below the High Steps: a dozen stalls under one roof, an iron pillar in the middle, high windows, and the smell of pickles that never quite goes.",
+    "gmOnly": "Where the Oddwater Company's private magic show is held (the GM Book's Magic Show, D124). The shows move around the city's back streets (kurose.magic-shows); this is the one the group finds."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

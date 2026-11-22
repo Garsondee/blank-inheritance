@@ -44,8 +44,8 @@ Mrs. Etsuko Ando, who sat near one of them on the way into Kurose, hands that pl
 status: sketch · by: claude · source: D071, D085 · from: cb:ch03.table.4 · kind: event · pace: lateral · threads: the-lieutenants · scene: c3e1--kiris-card
 
 ### beat--recall-slip
-The first "how did it know?" moment: a Claimant rolls Recall Knowledge against one of the party, and it reads as a GM slip.
-status: sketch · by: claude · source: D071 · from: cb:ch03.gm.4, cb:how.0 · kind: event · threads: the-watcher · scene: c3e1--the-works-yard
+The first "how did it know?" moment: one of the Watcher's children rolls Recall Knowledge against one of the party, and it reads as a GM slip.
+status: sketch · by: claude · source: D071, D119 · from: cb:ch03.gm.4, cb:how.0 · kind: event · threads: the-watcher · scene: c3e1--the-works-yard
 
 ### beat--flashback-baldwin-manor
 Between chapters, an optional flashback for the founders' players: Baldwin Manor and the shadow siege, the grudge, and the hunter's horse Hyuck stole and made into armour.

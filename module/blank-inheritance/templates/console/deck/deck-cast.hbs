@@ -1,26 +1,41 @@
 {{!--
-    The Director's left shoulder: everyone in this scene, on a black screen
-    inset into the silver, one shallow row each — a BOARD. Six rows a page,
-    paged with hardware keys; never scrolled (the deck's one rule).
+    The Director's left shoulder: the objectives by default, or everyone in this scene. Ingram, 2026-11-21: "We could make it
+    the default view instead of the 'Players / Cast' section at the bottom left and give the GM only a button to either show
+    the 'Players / Cast' or show objectives." The switch is in the header; O does the same (foundry/objectives-deck.mjs).
 
-    In a fight (2026-09-23) the same board becomes the turn order: each row
-    leads with its initiative, the current combatant is marked, the defeated
-    are struck through, and the page follows the turn by itself
-    (foundry/deck.mjs#deckCastFor). Every row, fight or not, carries a
+    The cast is a black screen inset into the silver, one shallow row each — a BOARD. Six rows a page, paged with hardware
+    keys; never scrolled (the deck's one rule). In a fight (2026-09-23) the same board becomes the turn order, and shows
+    whatever the switch says: each row leads with its initiative, the current combatant is marked, the defeated are struck
+    through, and the page follows the turn by itself (foundry/deck.mjs#deckCastFor). Every row, fight or not, carries a
     hairline HP gauge — who is hurt, readable from across the room.
 
-    Clicking a row selects that token, which is what the key banks and the
-    central instrument read. GM-only by construction: a player's client never
-    instantiates DirectorBar, so this partial is never reached there.
+    Clicking a row selects that token, which is what the key banks and the central instrument read. GM-only by
+    construction: a player's client never instantiates DirectorBar, so this partial is never reached there.
 --}}
-<div class="bi-deck-shoulder bi-deck-cast" data-fighting="{{#if cast.fighting}}1{{else}}0{{/if}}">
+<div class="bi-deck-shoulder bi-deck-cast" data-fighting="{{#if fighting}}1{{else}}0{{/if}}" data-face="{{#if showObjectives}}objectives{{else}}cast{{/if}}">
     <div class="bi-deck-shoulder__head">
         <span class="bi-deck__grille bi-deck__grille--mini" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="bi-deck__engraved">{{#if cast.fighting}}{{localize "BLANKINHERITANCE.Deck.Initiative"}}{{else}}{{localize "BLANKINHERITANCE.Deck.Cast"}}{{/if}}</span>
+        {{#if fighting}}
+        <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Deck.Initiative"}}</span>
+        {{else}}
+        <span class="bi-deck-face" role="group" aria-label="{{localize 'BLANKINHERITANCE.Deck.FaceLabel'}}">
+            <button type="button" class="bi-deck-face__key{{#if showObjectives}} is-on{{/if}}" data-action="deckShoulder" data-face="objectives" aria-pressed="{{#if showObjectives}}true{{else}}false{{/if}}" title="{{localize 'BLANKINHERITANCE.Deck.FaceTip'}}">{{localize "BLANKINHERITANCE.Objectives.Title"}}{{#if objectives.lit}}<i class="bi-deck-face__lamp" aria-hidden="true"></i>{{/if}}</button>
+            <button type="button" class="bi-deck-face__key{{#unless showObjectives}} is-on{{/unless}}" data-action="deckShoulder" data-face="other" aria-pressed="{{#if showObjectives}}false{{else}}true{{/if}}" title="{{localize 'BLANKINHERITANCE.Deck.FaceTip'}}">{{localize "BLANKINHERITANCE.Deck.Cast"}}</button>
+        </span>
+        {{/if}}
         <span class="bi-deck-shoulder__readouts">
+            {{#if showObjectives}}
+            {{#if objectives.hasPrev}}<button type="button" class="bi-deck-obj__step" data-action="objectivesPage" data-step="-1" aria-label="{{localize 'BLANKINHERITANCE.Deck.Prev'}}">‹</button>{{/if}}
+            <span class="bi-deck-cast__count">{{#if objectives.hasNext}}{{objectives.label}}{{else}}{{#if objectives.hasPrev}}{{objectives.label}}{{else}}{{objectives.count}}{{/if}}{{/if}}</span>
+            {{#if objectives.hasNext}}<button type="button" class="bi-deck-obj__step" data-action="objectivesPage" data-step="1" aria-label="{{localize 'BLANKINHERITANCE.Deck.Next'}}">›</button>{{/if}}
+            {{else}}
             <span class="bi-deck-cast__count">{{cast.summaryText}}</span>
+            {{/if}}
         </span>
     </div>
+    {{#if showObjectives}}
+    {{> "modules/blank-inheritance/templates/console/deck/deck-objectives.hbs"}}
+    {{else}}
     <div class="bi-deck__well bi-deck-cast__well">
         <ol class="bi-deck__screen bi-deck-cast__rows">
             {{#each cast.slots}}
@@ -57,4 +72,5 @@
             <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Next"}}</span>
         </span>
     </div>
+    {{/if}}
 </div>

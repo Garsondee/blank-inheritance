@@ -1,0 +1,167 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-harbour-kinema",
+  "type": "location",
+  "tier": "site",
+  "name": "The Harbour Kinema",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "commercial",
+  "tags": [
+    "plot-2.0",
+    "haunt",
+    "new-town",
+    "cinema"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.19683963642282,
+          34.69071791162812
+        ],
+        [
+          135.1971915611354,
+          34.69071386238349
+        ],
+        [
+          135.19719202838863,
+          34.690661300133584
+        ],
+        [
+          135.19726121059682,
+          34.69066944985327
+        ],
+        [
+          135.19725537299232,
+          34.69048389062286
+        ],
+        [
+          135.19719173715214,
+          34.690483504698385
+        ],
+        [
+          135.197192204401,
+          34.69043094244649
+        ],
+        [
+          135.1968347347092,
+          34.6904272278975
+        ],
+        [
+          135.19683812051227,
+          34.69046744527067
+        ],
+        [
+          135.19677448469102,
+          34.69046705912852
+        ],
+        [
+          135.19677092173987,
+          34.690657199424514
+        ],
+        [
+          135.19683455770658,
+          34.69065758557053
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          4839,
+          5365
+        ],
+        [
+          4867,
+          5349
+        ],
+        [
+          4870,
+          5354
+        ],
+        [
+          4875,
+          5350
+        ],
+        [
+          4885,
+          5368
+        ],
+        [
+          4880,
+          5371
+        ],
+        [
+          4883,
+          5376
+        ],
+        [
+          4855,
+          5393
+        ],
+        [
+          4853,
+          5389
+        ],
+        [
+          4848,
+          5392
+        ],
+        [
+          4837,
+          5374
+        ],
+        [
+          4842,
+          5371
+        ]
+      ]
+    ],
+    "centroidPx": [
+      4860.96,
+      5370.85
+    ],
+    "cells": [
+      "C3·35"
+    ],
+    "ref": "C3·35",
+    "areaM2": 1281.5,
+    "withinRegionRef": "old-landing",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building 95d93f21d6cac9ee (about 1291 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "A picture house on the high street of the new town.",
+    "playerFacing": "",
+    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: The Harbour Kinema). Its story lives there, not in canon. A large hall in the grid of the new town, near the park."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

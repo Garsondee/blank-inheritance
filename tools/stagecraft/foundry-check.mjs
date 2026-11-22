@@ -33,7 +33,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { installProbe, stageHost, chalkState } from "./chalk-probe.mjs";
 import { CAST, DESCRIPTION } from "./check-stage.mjs";
-import { gmChalk, wallNow, afterRebuild, afterReload, playerArrives, twoScreens, flatChalk, clickBar } from "./chalk-checks.mjs";
+import { gmChalk, wallNow, afterRebuild, afterReload, playerArrives, twoScreens, flatChalk, pressPanel } from "./chalk-checks.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..");
@@ -325,16 +325,7 @@ try {
   const t = {
     check, gm: page, player: null, scene: ids.stage, gmId: me, playerId: null,
     shot: (name, p) => grab(`foundry-${name}`, p),
-    trace,
-    /** The wipe asks first, in Foundry's own dialog: answer it with a real click. */
-    answerWipe: async (p) => {
-      try { await p.waitForSelector('dialog.application [data-action="yes"]', { timeout: 10000 }); } catch { return false; }
-      await sleep(300);
-      await grab("foundry-15-chalk-wipe-asks", p);
-      const yes = await p.evaluate(() => { const b = document.querySelector('dialog.application [data-action="yes"]'); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
-      await p.mouse.click(yes.x, yes.y);
-      return true;
-    }
+    trace
   };
   await stageHost(page);
   const journal = await page.evaluate(() => { const e = game.journal.find((x) => x.getFlag("stagecraft", "chalk") === true); return { made: !!e, ownership: e?.ownership?.default ?? null }; });
@@ -479,9 +470,12 @@ try {
 
     // hands off
     await page.bringToFront();
-    await clickBar(page, "hands");
+    await pressPanel(page, "scene", '[data-act="hands"]');
     await sleep(700);
-    check("the GM's strip can switch hands off", (await chalkState(page)).strip.buttons[0] === "Hands off" && (await sceneFlags(page))?.handsOff === true, JSON.stringify(await sceneFlags(page)));
+    const handsKey = await page.evaluate(() => document.querySelector('#stagecraft-panel-scene [data-act="hands"]')?.getAttribute("aria-pressed"));
+    check("the GM's Scene panel can switch hands off", handsKey === "true" && (await sceneFlags(page))?.handsOff === true, JSON.stringify({ pressed: handsKey, flags: await sceneFlags(page) }));
+    await page.keyboard.press("Escape");                       // the panel put away, so it covers no card the GM reaches for
+    await sleep(200);
     await pp.bringToFront();
     const tamaP = await whereOn(pp, "tama");
     await pp.mouse.move(tamaP.x, tamaP.y);
@@ -501,9 +495,11 @@ try {
     await page.mouse.up();
     await sleep(1200);
     check("but the GM still can", gmHolds.holder === me, JSON.stringify(gmHolds));
-    await clickBar(page, "hands");
+    await pressPanel(page, "scene", '[data-act="hands"]');
     await sleep(700);
     check("and hands come back on with one more press", (await sceneFlags(page))?.handsOff === false);
+    await page.keyboard.press("Escape");
+    await sleep(200);
 
     // ---- two people reach for the same card at the same moment: the screens must agree on who has it
     const both = { g: await whereOn(page, "hiroshi"), p: await whereOn(pp, "hiroshi") };

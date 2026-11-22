@@ -70,6 +70,12 @@ The paper register (visual-identity.md §1b): the Book is a document a person wr
   There is no hidden drag handle and no invisible stored state (PAT-5, G8, G9). The Book never collapses its layout
   silently: below its smallest size it says so.
 
+**Short windows (bi-305, 2026-10-31).** The look is drawn for a tall window (2560 x 1271). Under 860px tall the header and footer used to keep their
+natural height and leave the page no room: a 527px-high window showed no body at all. A rule for short windows now caps the header at 36% of the
+height and lets it scroll inside itself with the Open / Play / Land tabs pinned at its foot, and caps the footer at 28%; type sizes do not move, and a
+taller window is untouched. Measured in a real Foundry (the playtest rig), body space before and after: 564x527 0 to 190px, 1024x768 217 to 343px,
+1280x720 169 to 312px, 1366x768 217 to 343px, 1280x1000 449 to 449px. `test/tier1-book-short-window.test.mjs` holds the rule's shape.
+
 ## 4. Reading is not cueing
 
 The old Runner fused "open this scene's script" and "show this scene to the table" into one click (M3), and gated every
@@ -331,3 +337,40 @@ to the story, a Book still on a haunt follows it. Code: `core/book/parse.mjs#par
   quarter, from its episode file (an episode page's `ref:` names it); never backwards.
 - **First entrances**: a cast card's `arrival:` (quiet, announced, splash) is how they come on the stage the first time
   they are brought on; after that they come on quietly. The Book remembers who it has met (`met`; a reset forgets).
+- **Who goes where** (2026-11-22, bd bi-5a4; design/world-map-destinations.md §15): by Go live, a chip per player (a
+  dark one stays where they are), and Go live walks each goer's pawn once the party is on the map, as the Runner did;
+  Let them choose puts a choice between ticked pages to the players on The City; and while the party is split, the
+  Runner's party block is back under the live line, with each player's destination the GM can change. A scene at a
+  meta place (off the map on purpose: core/siting.mjs OFF_MAP_REASONS) is a straight cut and says why. Live check:
+  `node tools/book/party-check.mjs --port 30100 [--move]` in the playtest rig.
+
+## 15. The Book's own room: the stage's controls, its width, its words, the Admin key (2026-11-21)
+
+Ingram, looking at the live server: "The Stagecraft UI needs to be smaller and when I said it should be attached to the
+scene runner I meant it should be a button inside that Scene Runner perhaps at the top to open it"; "The Scene Runner needs a
+way to shrink it's width and it would be nice to include a + / - set of buttons to change font size"; "The + / - means
+we're losing height on the Scene Runner and adding a whole row with very little on it"; "the admin button, could we move that
+into the Scene Runner too please. Make it big and bold, but it doesn't need to be square."
+
+- **Stage**, the first key on the tools row, opens the Stage drawer: Stagecraft's own controls stand in it (its compact
+  panel, a row of small keys: Scene, Cast, Light, Chalk, Table, More), given a home there through Stagecraft's
+  `api.controls.setHome` (`stagecraft-bridge.mjs#stageControlsHome`). Off the stage, under nothing. The key wears a dot
+  when the controls call for the GM's eye (a screen at the table struggling, Edit stage left on). With no stage up, the
+  drawer says so.
+- **The width** is the Book's own edge: a grip on it (a brass handle high on the edge, clear of the spine) drags it
+  between 360 pixels and six tenths of the window, arrow keys step it, a double-click puts back its usual width. Kept in this
+  browser (`bookWidth`); the stage beside it refits as it goes. The three widths it had (all wide: the narrowest was 760
+  pixels on her window) are gone.
+- **A- and A+** step the size of the Book's words, 70% to 135%, the size shown between them (`bookTextSize`): the whole
+  page is zoomed, its width held, so every card keeps its proportions. They stand on the **top line**, beside the
+  episode's name, so they add no row.
+- **The Admin key** stands there too: the red launch key, wide and bold (`design/admin-panel.md`).
+
+Code: `book.mjs` (`bindGrip`, `#onTextSize`, `#onAdmin`), `core/book/layout.mjs`, `book.hbs`, `bi-book.css`. Tests:
+`test/book/layout.test.mjs`, `test/book/foundry-contract.test.mjs`, `test/tier3-admin-contract.test.mjs`.
+
+## 2026-11-22: the Book's attitudes are the one attitude ledger
+
+The run state's `attitudes`, with a new `attitudeLog` and `attitudeRequests`, is the one place a person's attitude lives: the haunts'
+regulars and the Character Card read and write it too, and Claude changes it from the repo with requests the world sync applies once.
+See design/npc-agent.md, "Attitudes".

@@ -72,7 +72,7 @@ here: Under the machines, singing badly.
 wants: Their pilots to come back and help.
 
 ## Secrets
-- Wren will take the consequence of speaking at the hearing herself, whatever it turns out to be. She doesn't mention it.
+- Wren may be disciplined for speaking at the hearing. She doesn't mention it.
 
 ## If they
 - leave early: The names stay up anyway.

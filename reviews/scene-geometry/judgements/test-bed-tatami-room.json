@@ -1,0 +1,28 @@
+{
+ "stage": "test-bed-tatami-room", "by": "claude", "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "The machine's camera stands: one vanishing point at (0.39, 0.58), found from the receding rails of the shoji wall on the right and the boards of the floor, with the back wall seen straight on. The horizon sits a little above the window sill and well above the low table's top, a standing person's eye; the default eye height (1.55 m) stands. Lens: not measurable from one point; default."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.885], [0.1, 0.88], [0.26, 0.86], [0.3, 0.8], [0.68, 0.79], [0.7, 0.835], [0.82, 0.835], [0.86, 0.86], [0.93, 0.885], [1.0, 0.915], [1.0, 1.0]]], "reason": "The machine missed the floor in the shade on the left and took the lower shoji panels on the right for floor. The floor is the boards and the rug from the rug's back edge (about 0.79, behind the low table) to the front, cut on the left by the armchair and the cabinet, and on the right by the potted plants and the foot of the screens."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "One strip across the whole room: the machine merged the armchair, the low table, the shelves under the window and the plants. Replaced by the two shapes people stand behind."},
+  {"what": "shape", "action": "add", "name": "low-table", "box": {"x": [0.305, 0.525], "top": 0.735, "base": 0.85, "depth": 220, "hideAtMost": 0.25}, "reason": "The low table in the middle of the room: whoever kneels or stands behind it has a little of their legs hidden by it, no more than a quarter, as a low table hides a person."},
+  {"what": "shape", "action": "add", "name": "armchair", "box": {"x": [0.1, 0.26], "top": 0.62, "base": 0.86, "depth": 300}, "reason": "The armchair and the cabinet at the left, standing on the floor: someone walking behind them is hidden by them."},
+  {"what": "lamp", "action": "add", "id": "sun", "at": [0.97, 0.47], "colour": [255, 196, 130], "kind": "window", "key": true, "below": 0.9, "intensity": 1.1, "reason": "The key light is the low evening sun from the right, through the open shoji: it lights the screens' panels and lays long streaks across the floor from right to left. The one light that casts a shadow, so a card's shadow falls to the left, as the painting's own do."},
+  {"what": "lamp", "id": "L2", "action": "adjust", "at": [0.45, 0.42], "colour": [205, 226, 214], "kind": "window", "intensity": 0.45, "below": 0.79, "reason": "The back windows, as a soft, cool daylight fill: the garden's green light. The machine's patch was the sunlit frosted pane."},
+  {"what": "lamp", "id": "L1", "action": "reject", "reason": "A pool of sun on the floor, lit by the key light already."},
+  {"what": "lamp", "id": "L3", "action": "reject", "reason": "The frosted pane of the left window, catching the sun."},
+  {"what": "lamp", "id": "L4", "action": "reject", "reason": "The same pane."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "The same pane."},
+  {"what": "lamp", "id": "L6", "action": "reject", "reason": "The sunlit post at the left edge."},
+  {"what": "lamp", "id": "L7", "action": "reject", "reason": "A pool of light on the rug, lit by the key light already."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "The frosted pane of the left window."},
+  {"what": "lamp", "id": "L9", "action": "reject", "reason": "Light through the leaves, part of the window fill."},
+  {"what": "lamp", "id": "L10", "action": "reject", "reason": "The plant's pot, catching the light."},
+  {"what": "lamp", "id": "L11", "action": "reject", "reason": "A sunlit panel of the screens, lit by the key light."},
+  {"what": "lamp", "id": "L12", "action": "reject", "reason": "The sunlit post at the left edge."},
+  {"what": "mark", "id": "at-the-table", "at": [0.415, 0.815], "label": "at the low table", "reason": "Where the host kneels: behind the low table, facing the room, the table hiding a little of them."},
+  {"what": "mark", "id": "in-the-sun", "at": [0.6, 0.9], "label": "in the sunlight", "reason": "The brightest place in the room, the long streak of sun on the boards: where someone stands to be seen. In the open middle of the stage, clear of the party's rack at the front corners."},
+  {"what": "mark", "id": "by-the-window", "at": [0.5, 0.8], "label": "by the window", "reason": "Deep in the room, by the window and the potted palm: someone looking out at the garden, half turned from the room. In the open middle, so it shows while the party waits in the rack, and left of the sunlight mark (at 0.555 it stood straight behind whoever was in the sun, seen in the first pictures); the table's end hides a little of them."},
+  {"what": "mark", "id": "by-the-armchair", "at": [0.25, 0.93], "label": "by the armchair", "reason": "In the shade on the left, by the armchair: someone keeping back, listening. Behind the party's rack while the party waits there, as the GM may want; the middle marks are the ones that always show."},
+  {"what": "mark", "id": "at-the-screens", "at": [0.85, 0.925], "label": "at the open screens", "reason": "Where a visitor comes in, through the sliding screens on the right, out of the sun. Kept in from the screens themselves (0.9 cut a card off at the right edge of the stage, found by the bridge's on-screen check)."}
+ ]
+}

@@ -1,0 +1,167 @@
+import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
+
+/**
+ * A reskin: a creature from a Paizo compendium (sf2e's own, or pf2e's, which shares its data model) with its numbers kept and its
+ * words changed to fit the story (the NPC Agent, design/npc-agent.md; Ingram 2026-11-22: "the same or similar statblocks but changed
+ * wording to make them fit the requirements").
+ *
+ * The base is the compendium Actor as stored (system + embedded items, read from the pack by tools/npc-agent/compendium.mjs), so
+ * everything Paizo wrote survives: rule elements, spells, auras, attack effects. What changes is only what the reskin names:
+ *   name, adjustment ("elite" | "weak": sf2e's own field system.attributes.adjustment, whose +2/-2 and hit points sf2e applies
+ *   itself, sf2e.mjs NPCPF2e#prepareDerivedData and getHpAdjustment), traits added or removed, size, the GM's notes, items dropped,
+ *   items renamed, words replaced throughout the item texts ("goblin" -> "dock rat"), and abilities, strikes or Lore added in the
+ *   same shapes a made creature uses.
+ *
+ * Pure: no Foundry globals, no file reads. Images that point into another system (systems/pf2e/...) are swapped for the matching
+ * path in sf2e when the caller says that file exists (`hasSf2eFile`), else for sf2e's default icon of the kind, so nothing breaks.
+ */
+
+const DEFAULT_ICONS = {
+  actor: "systems/sf2e/icons/default-icons/npc.svg",
+  hazard: "systems/sf2e/icons/default-icons/hazard.svg",
+  melee: "systems/sf2e/icons/default-icons/melee.svg",
+  action: "systems/sf2e/icons/actions/Passive.webp",
+  lore: "systems/sf2e/icons/default-icons/lore.svg",
+  spellcastingEntry: "systems/sf2e/icons/default-icons/spellcastingEntry.svg"
+};
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Replace whole words, keeping a leading capital ("Goblin" -> "Dock rat" when the rule is goblin -> dock rat). */
+export function replaceWords(text, replacements = {}) {
+  let out = String(text ?? "");
+  for (const [from, to] of Object.entries(replacements)) {
+    out = out.replace(new RegExp(`\\b${escape(from)}\\b`, "gi"), (m) => (m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? to[0].toUpperCase() + to.slice(1) : to));
+  }
+  return out;
+}
+
+function swapImage(path, kind, hasSf2eFile) {
+  if (!path || !/^systems\/(?!sf2e\/)[^/]+\//.test(path)) return path;
+  const sf2ePath = path.replace(/^systems\/[^/]+\//, "systems/sf2e/");
+  return hasSf2eFile?.(sf2ePath) ? sf2ePath : DEFAULT_ICONS[kind] ?? DEFAULT_ICONS.actor;
+}
+
+/**
+ * A link into another system's compendium cannot resolve in an sf2e world. `relink(uuid, label)` (the caller's: the agent maps by
+ * name onto sf2e's own conditions, spells, actions and ability glossary) gives the sf2e uuid, or null, and then the link becomes its
+ * own label as plain text, so the reader still sees the word.
+ */
+export function relinkText(text, relink = null) {
+  return String(text ?? "").replace(/@UUID\[(Compendium\.([^.\]]+)\.[^\]]+)\](\{([^}]*)\})?/g, (whole, uuid, pkg, braces, label) => {
+    if (pkg === "sf2e") return whole;
+    const name = label ?? uuid.split(".").pop();
+    const to = relink?.(uuid, label ?? null) ?? null;
+    return to ? `@UUID[${to}]{${name}}` : label ?? whole;
+  });
+}
+
+/** Every string inside an item's system that is prose (descriptions, GM text), with the replacements and the relinking applied. */
+function replaceInProse(value, replacements, relink, key = "") {
+  if (typeof value === "string") return /description|value|gm|details|notes|blurb/i.test(key) ? relinkText(replaceWords(value, replacements), relink) : value;
+  if (Array.isArray(value)) return value.map((v) => replaceInProse(v, replacements, relink, key));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, replaceInProse(v, replacements, relink, k === "value" ? key : k)]));
+  return value;
+}
+
+/**
+ * @param base  the compendium Actor: { name, type, img?, system, items: [...] }
+ * @param reskin  { name, adjustment?, traits?: { add?, remove? }, size?, notes?: { blurb?, publicNotes?, privateNotes? },
+ *                  drop?: [item name], rename?: { old item name: new }, replace?: { word: word }, add?: { abilities?, strikes?, lore? },
+ *                  from? (the compendium uuid, recorded in a flag) }
+ * @param options  { hasSf2eFile?, relink? (see relinkText) }
+ * @returns { name, type, img, system, items, flags } ready for the caller to give an _id and a prototype token
+ */
+export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } = {}) {
+  if (!base?.system || !Array.isArray(base.items)) throw new Error("a reskin needs the compendium Actor with its items (system and items)");
+  if (!reskin?.name) throw new Error("a reskin needs a new name");
+  if (!["npc", "hazard"].includes(base.type)) throw new Error(`only an npc or a hazard can be reskinned, not a "${base.type}"`);
+  const system = clone(base.system);
+  const replace = reskin.replace ?? {};
+  const SIZES = { tiny: "tiny", small: "sm", medium: "med", large: "lg", huge: "huge", gargantuan: "grg" };
+
+  if (reskin.adjustment !== undefined) {
+    if (base.type !== "npc") throw new Error("only a creature takes an elite or weak adjustment");
+    if (![null, "elite", "weak"].includes(reskin.adjustment)) throw new Error(`an adjustment is "elite", "weak" or null, not "${reskin.adjustment}"`);
+    system.attributes.adjustment = reskin.adjustment;
+  }
+  if (reskin.traits) {
+    const drop = new Set(reskin.traits.remove ?? []);
+    system.traits.value = [...new Set([...(system.traits.value ?? []).filter((t) => !drop.has(t)), ...(reskin.traits.add ?? [])])];
+  }
+  if (reskin.size) system.traits.size = { value: SIZES[reskin.size] ?? reskin.size };
+  // the words of the creature itself: its notes, rewritten or kept with the replacements applied
+  const details = system.details ?? {};
+  for (const k of ["blurb", "publicNotes", "privateNotes", "description"]) {
+    if (k in details && typeof details[k] === "string") details[k] = relinkText(replaceWords(details[k], replace), relink);
+  }
+  for (const [k, v] of Object.entries(reskin.notes ?? {})) details[k] = v;
+  if (base.type === "hazard") {
+    for (const k of ["disable", "routine", "reset"]) if (typeof details[k] === "string") details[k] = relinkText(replaceWords(details[k], replace), relink);
+  }
+
+  const dropItems = new Set(reskin.drop ?? []);
+  const missing = [...dropItems, ...Object.keys(reskin.rename ?? {})].filter((n) => !base.items.some((i) => i.name === n));
+  if (missing.length) throw new Error(`the base has no item called ${missing.map((m) => `"${m}"`).join(", ")} (its items: ${base.items.map((i) => i.name).join(", ")})`);
+
+  const items = base.items.filter((i) => !dropItems.has(i.name)).map((item) => {
+    const copy = clone(item);
+    delete copy._stats;
+    delete copy.folder;
+    delete copy.ownership;
+    if (reskin.rename?.[item.name]) copy.name = reskin.rename[item.name];
+    else copy.name = replaceWords(copy.name, replace);
+    copy.system = replaceInProse(copy.system, replace, relink);
+    copy.img = swapImage(copy.img, copy.type, hasSf2eFile);
+    return copy;
+  });
+
+  const added = buildCombatStatblockSystemData({ abilities: reskin.add?.abilities, strikes: reskin.add?.strikes, skills: { lore: reskin.add?.lore ?? [] } }).items;
+
+  return {
+    name: reskin.name,
+    type: base.type,
+    img: swapImage(base.img ?? DEFAULT_ICONS[base.type === "hazard" ? "hazard" : "actor"], base.type === "hazard" ? "hazard" : "actor", hasSf2eFile),
+    system,
+    items: [...items, ...added],
+    flags: { "blank-inheritance": { reskinOf: reskin.from ?? null } }
+  };
+}
+
+/** What in a reskinned Actor still points into another system: links left in rules, unmendable links, foreign images. */
+export function foreignReferences(actor) {
+  const found = new Set();
+  const walk = (v, where) => {
+    if (typeof v === "string") { for (const m of v.matchAll(/Compendium\.(?!sf2e\.)([^.\s\]"]+)\.[^\s\]"}]+/g)) found.add(`${where}: ${m[0]}`); if (/^systems\/(?!sf2e\/)/.test(v)) found.add(`${where}: ${v}`); return; }
+    if (Array.isArray(v)) return v.forEach((x) => walk(x, where));
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "flags" && k !== "_stats") walk(x, where);
+  };
+  walk({ img: actor.img, system: actor.system }, actor.name);
+  for (const i of actor.items ?? []) walk(i, i.name);
+  return [...found];
+}
+
+/** The level sf2e shows for an adjusted creature (sf2e.mjs NPCPF2e#prepareBaseData, about line 34754). */
+export function adjustedLevel(base, adjustment) {
+  if (adjustment === "elite") return base < 1 ? base + 2 : base + 1;
+  if (adjustment === "weak") return base === 1 ? base - 2 : base - 1;
+  return base;
+}
+
+/**
+ * A reskin file (data/creatures or data/hazards, with `base` and `recipe`, made by tools/npc-agent/agent.mjs) -> Actor data, with
+ * the NPC Agent's token policy and the staged art, as every other generator gives.
+ */
+export async function buildReskinActorData(entity, { tokenImage = null, portraitImage = null, hasSf2eFile = null, relink = null } = {}) {
+  const { deriveFoundryId } = await import("../ids.mjs");
+  const { buildPrototypeToken } = await import("./prototype-token.mjs");
+  const data = applyReskin(entity.base, { ...entity.recipe, name: entity.name, from: entity.source?.uuid ?? null }, { hasSf2eFile, relink });
+  const kind = entity.base.type === "hazard" ? "hazard" : "creature";
+  return {
+    _id: await deriveFoundryId(entity.id),
+    ...data,
+    ...(portraitImage ? { img: portraitImage } : {}),
+    prototypeToken: buildPrototypeToken(kind, { ...entity, traits: data.system.traits?.value ?? [] }, { tokenImage })
+  };
+}

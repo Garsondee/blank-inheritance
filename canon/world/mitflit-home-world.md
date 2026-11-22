@@ -1,5 +1,6 @@
 # The mitflit home world
 kind: place
+names: mitflit home world
 
 ## Pencil
 
@@ -13,7 +14,7 @@ status: open · source: D071 · from: cb:ch19.table.0, cb:ch19.line, cb:still-yo
 
 ## mitflit-home-world.seeds
 Seeds for the home world's problem, any or none: the home world lost ships too, and knows what an eye without a mind becomes; the High mitflits don't want the wild ones back; the gods' reason for felling ships becomes clear; a ship's mind has a name at home, and Mother's is known.
-status: sketch · by: claude · source: D071 · from: cb:ch19.table.1 · known: nobody · told: later
+status: cut · source: D071, D116 · from: cb:ch19.table.1 · known: nobody · told: later · retire: Seeds for the home world's problem, any or none: the home world lost ships too, and knows what an eye without a mind becomes; the High mitflits don't want the wild ones back; the gods' reason for fell
 
 ## mitflit-home-world.why-ships-fall
 Ships fall at Golarion, and have done over the ages. The logs of the derelicts the party boards on the voyage explain why.

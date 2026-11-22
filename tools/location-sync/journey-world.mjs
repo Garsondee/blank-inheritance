@@ -15,6 +15,7 @@ import { buildJourneyModel } from "../../module/blank-inheritance/scripts/core/j
 import { analyseJourneys } from "../../module/blank-inheritance/scripts/core/journey-checks.mjs";
 import { createRouter } from "../../module/blank-inheritance/scripts/core/travel-route.mjs";
 import { decodeLandGrid } from "../../module/blank-inheritance/scripts/core/land-grid.mjs";
+import { applyGraphEdits } from "../../module/blank-inheritance/scripts/core/travel-edits.mjs";
 
 export const DEFAULT_REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -40,12 +41,14 @@ export function loadJourneyInputs({ repo = DEFAULT_REPO } = {}) {
       centroidPx: Array.isArray(doc.derived?.centroidPx) && doc.derived.centroidPx.length === 2 ? [Number(doc.derived.centroidPx[0]), Number(doc.derived.centroidPx[1])] : null
     };
   }
-  const graph = readJson(path.join(data, "map", "travel-graph.json"));
+  // The generated graph with the authored cuts and joins applied, exactly as foundry/travel.mjs#loadTravelGraph does (design/atlas.md section 7).
+  const editsFile = path.join(data, "map", "travel-edits.json");
+  const { graph, results: editResults } = applyGraphEdits(readJson(path.join(data, "map", "travel-graph.json")), fs.existsSync(editsFile) ? readJson(editsFile) : null);
   const landFile = path.join(data, "map", "land-grid.json");
   const landGrid = fs.existsSync(landFile) ? decodeLandGrid(readJson(landFile)) : null;
   const manifest = readJson(path.join(data, "map", "campaign-map.json"));
   const metresPerPixel = Number.isFinite(Number(manifest.metresPerPixel)) && Number(manifest.metresPerPixel) > 0 ? Number(manifest.metresPerPixel) : 1;
-  return { docs, locations, graph, landGrid, metresPerPixel };
+  return { docs, locations, graph, landGrid, metresPerPixel, editResults };
 }
 
 /** A token's stand-point for a place: where the Foundry travel code puts it (the location's `derived.centroidPx`). */

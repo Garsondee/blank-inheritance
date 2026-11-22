@@ -13,6 +13,14 @@ status: decided · source: D027, D028 · known: everyone · told: in:episode-c1e
 The harbour statue is Hyuck as he was: a gnoll.
 status: decided · source: D043 · known: few · told: later
 
+## hyuck.the-trainer
+Hyuck is the batshit crazy mech pilot: he puts the player pilots on a fast track to being better combat pilots, but his style and skills make his training dangerous. His backstory is the spiritual transfer he has been going through for two hundred years, and there will be quests involving him and gnolls.
+status: decided · source: D094 · known: few · told: later
+
+## hyuck.on-the-range
+On the morning of Section Nine's first walk down the range, a ridiculous prototype Frame tears past the other way at a dead run, with a gnoll whooping over the open net, and the Range Safety Officer orders it off his range. Nobody names its pilot.
+status: accepted · source: episode-c1e2--the-walk-out, D095 · known: some · told: in:episode-c1e2--the-walk-out
+
 ## Pencil
 
 ## hyuck.the-carrying
@@ -24,8 +32,8 @@ Hyuck is alive through the Carrying. He has been carried from body to body for t
 status: sketch · by: claude · source: D071, D041 · from: cb:truth.7, cb:words.41, cb:cast.4.4, cb:ch07.gm.0 · known: nobody · told: in:chapter-12
 
 ## hyuck.unnamed-until-12
-The gnoll test pilot in the ridiculous prototype is Hyuck. Nobody names him until Chapter 12, when the party learns that the harbour statue was always him.
-status: sketch · by: claude · source: D071, D043 · from: cb:ch07.gm.0, cb:ch12.table.7, cb:weave.7 · known: nobody · told: in:chapter-12
+The gnoll test pilot in the ridiculous prototype is Hyuck. In the world nobody connects him with the hero of the harbour statue until Chapter 12; at the table, the players know their old ally on sight.
+status: sketch · by: claude · source: D071, D043, D094, D116 · from: cb:ch07.gm.0, cb:ch12.table.7, cb:weave.7 · known: nobody · told: in:chapter-12
 
 ## hyuck.protocol
 Hyuck's protocol, a Gen 2 thing still to be pinned down.
@@ -33,15 +41,15 @@ status: open · source: D071 · from: cb:plants.7 · known: nobody · told: late
 
 ## hyuck.bonebox
 In the old campaign he was Hyuck Bonebox, a spirit-instinct barbarian who carried his elder brother's skull and consulted it. Gnolls carry their great dead's skulls to keep their spirits close.
-status: sketch · by: claude · source: D075, D041 · from: b-char:hyuck, b-char:hyuck.read-this-first · known: few · told: later · when: about 200 years ago
+status: sketch · by: claude · source: D075, D041, D108, D109 · from: b-char:hyuck, b-char:hyuck.read-this-first · known: few · told: later
 
 ## hyuck.how-to-play
-Hyuck is spiritual without being religious, a gnoll who stumbles through life and simply never quite falls down: too dim to be argued out of a belief, loyal to friends, committed to everything he does, fast and violent when action is called for, and lucky in a pinch. His old player's own list of traits that make him himself. Hyuck is loud, lucky, loyal and impossible to argue with: too stubborn to change his mind, fast and violent in a fight, with a talent for offending everyone eventually. He is a crowd, not a split personality: now and then another voice answers for him, argues with him mid-sentence, or remembers something from a life he didn't live. He brags that he has never lost, which is also the saddest fact about him, since every win pushed somebody to the back.
-status: sketch · by: claude · source: D077, D028, D075, D041, D081 · from: ie:hyuck-origin-and-directorate-fate, b-char:hyuck.how-to-play-him · known: few · told: later
+Hyuck is spiritual without being religious, a gnoll who stumbles through life and simply never quite falls down. His old player's own list of what makes him himself: too dim to be argued out of a belief, loyal to friends, committed to everything he does, fast and violent when action is called for, and lucky in a pinch. At the table he is loud and impossible to argue with, with a talent for offending everyone eventually. He is a crowd, not a split personality: now and then another voice answers for him, argues with him mid-sentence, or remembers something from a life he didn't live. He brags that he has never lost, which is also the saddest fact about him, since every win pushed somebody to the back.
+status: sketch · by: claude · source: D077, D028, D075, D041, D081, D113 · from: ie:hyuck-origin-and-directorate-fate, b-char:hyuck.how-to-play-him · known: few · told: later
 
 ## hyuck.statue-as-described
-The harbour statue is a fearsome gnoll barbarian, posed on guard. If the stone were flesh, its face would be foaming at the mouth, tongue lolling between oversized teeth; yet a great deal of sculptural effort has gone into giving that feral face some dignity, and the guard stance and the formal presentation are doing real work against what the face is doing. Whether the statue succeeds at being dignified is for the players to decide. It is described with the guard pose and the feral face given equal weight, and no narration or NPC settles it; a passer-by may shrug or give a personal opinion, never the city's. The statue stands in the harbour square as ordinary civic furniture, not a hushed monument: kids climb it and pigeons sit on it. Asked about it, most people say it has always been there.
-status: sketch · by: claude · source: D076, D081 · from: b-loc:the-gnoll-statue, b-loc:the-gnoll-statue.read-this-first, b-loc:the-gnoll-statue.what-s-established, b-loc:the-gnoll-statue.tone-and-register-what-not-to-do · known: everyone · told: later
+The harbour statue is a fearsome gnoll barbarian posed on guard: in flesh its face would be foaming, tongue lolling between oversized teeth, but the sculptor worked hard to give it dignity, and the guard stance and formal presentation pull against the face. Describe both equally: whether it is dignified is for the players to decide, and no narration or NPC settles it. It is ordinary civic furniture in the harbour square: kids climb it, pigeons sit on it, and most people say it has always been there.
+status: sketch · by: claude · source: D076, D081, D116 · from: b-loc:the-gnoll-statue, b-loc:the-gnoll-statue.read-this-first, b-loc:the-gnoll-statue.what-s-established, b-loc:the-gnoll-statue.tone-and-register-what-not-to-do · known: everyone · told: later
 
 ## hyuck.statue-an-earlier-body
 The statue shows one of Hyuck's earlier bodies: it is him, but not the face he wears now. The statue, the older printing's memorial plate and the test pilot all point at Hyuck, and a player may put them together; no scene hands the connection over. If a player says it aloud, the GM writes it down rather than confirming it.
@@ -57,15 +65,15 @@ status: sketch · by: claude · source: D076 · from: b-loc:the-gnoll-statue.fro
 
 ## hyuck.old-campaign-portrait
 In the old campaign Hyuck's constant quest was to find his father by scent, with intentions best described as unclear. He was convinced he could follow the trail alone, and found how many strange places his father had gone, always one step ahead. His trunk of ancestral bones held no mementoes of his father. Hyuck was superstitious even for a gnoll: he muttered to unseen ancestral spirits, especially his grandmother, left a space beside him when he sat, and kept a trunk of his ancestors' bones and five tiny white skulls on a cord. He paused before entering rooms and sniffed the air as if afraid, and his fur never grew properly round his right shoulder.
-status: sketch · by: claude · source: D074, D029, D082 · from: sm:the-trouble-with-mitflits-player-characters-hyuck-bonebox, sm:briefing-for-an-llm · known: nobody · told: later · when: 4721 AR
+status: sketch · by: claude · source: D074, D029, D082, D109 · from: sm:the-trouble-with-mitflits-player-characters-hyuck-bonebox, sm:briefing-for-an-llm · known: nobody · told: later
 
 ## hyuck.abadars-mark
-Hyuck bore Abadar's Minor Curse, which marks his crimes on his skin, and after the four met Abadar he took on reactions of guilt and redemption, a glimpse of redemption beside the weight of it.
-status: sketch · by: claude · source: D074, D029 · from: sm:the-trouble-with-mitflits-player-characters-hyuck-bonebox, sm:the-trouble-with-mitflits-campaign-timeline · known: nobody · told: later · when: 4721 AR
+Hyuck bore Abadar's Minor Curse, which marks his crimes on his skin; after the four met Abadar he began to show guilt and seek redemption.
+status: sketch · by: claude · source: D074, D029, D109, D116 · from: sm:the-trouble-with-mitflits-player-characters-hyuck-bonebox, sm:the-trouble-with-mitflits-campaign-timeline · known: nobody · told: later
 
 ## hyuck.haruspex-stone
 A tiefling haruspex, Arun, read Hyuck's fortune in a pig's entrails, told him to "pick your companions well", and gave him a stone that answers one more question.
-status: sketch · by: claude · source: D074, D029 · from: sm:the-trouble-with-mitflits-journals-arun-male-dark-red-skin-tiefling, sm:the-trouble-with-mitflits-npcs-other-neutrals · known: nobody · told: later · when: 4721 AR
+status: sketch · by: claude · source: D074, D029, D110 · from: sm:the-trouble-with-mitflits-journals-arun-male-dark-red-skin-tiefling, sm:the-trouble-with-mitflits-npcs-other-neutrals · known: nobody · told: later · when: Pharast 4721 AR
 
 ## hyuck.fathers-portrait
 A gnoll called Ulthak was made for the old campaign, and his portrait file is named "dad". Whether he is Hyuck's father, whom Hyuck hunts by scent, is not confirmed.
@@ -73,7 +81,7 @@ status: open · source: D074, D029 · from: sm:the-trouble-with-mitflits-npcs-un
 
 ## hyuck.fratricide
 Hyuck was a second son who killed his brother. Nothing else confirms it; the skull of his elder brother is the one he carried in the old campaign.
-status: sketch · by: claude · source: D078 · from: v4:14-the-old-party · known: nobody · told: later
+status: cut · source: D078, D116 · from: v4:14-the-old-party · known: nobody · told: later · retire: Hyuck was a second son who killed his brother.
 
 ## Cards
 

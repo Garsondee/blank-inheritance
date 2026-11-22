@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/challenge.schema.json",
+  "id": "c1e2-the-dressing-down",
+  "type": "challenge",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "The Dressing Down",
+  "description": "Answering Vetch back on his own ground: procedure.",
+  "levelContext": 2,
+  "checks": [
+    {
+      "id": "answer-back",
+      "name": "Answer back on procedure",
+      "skillOptions": [
+        "society",
+        "diplomacy"
+      ],
+      "dc": {
+        "value": 18,
+        "basis": "level 2, one step hard: procedure is the one thing he's good at",
+        "adjustment": "hard"
+      },
+      "outcomes": {
+        "criticalSuccess": "He has to concede the point aloud, in front of the crews, and calls it what he intended all along.",
+        "success": "He has no answer to it, and moves on to the next paragraph.",
+        "failure": "He reads out the clause that proves them wrong.",
+        "criticalFailure": "He adds insolence to the charges, and writes it down slowly."
+      },
+      "bySkill": {
+        "society": "They quote the regulation back at him.",
+        "diplomacy": "They make the crews laugh, and he can't stop them."
+      },
+      "repeatable": false
+    }
+  ],
+  "resolutionMode": "narrative-only",
+  "participants": [
+    "Any of the six"
+  ],
+  "relatedRefs": [
+    "episode-c1e2-scheduled-exercise",
+    "episode-c1e2--the-dressing-down"
+  ],
+  "notes": "Nothing here changes the hearing that follows, except a new charge on a critical failure."
+}

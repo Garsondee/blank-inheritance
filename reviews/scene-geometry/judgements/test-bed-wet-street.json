@@ -1,0 +1,21 @@
+{
+ "stage": "test-bed-wet-street", "by": "claude", "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "Horizon 0.508 and vanishing point 0.405 kept from the machine: 50 lines, the rails above all, meet there. The street climbs the hill beyond, so its lamps rise above the horizon; the rails on the flat quay are what the stage's floor is."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.86], [0.12, 0.78], [0.36, 0.56], [0.43, 0.53], [0.48, 0.6], [0.48, 0.69], [0.7, 0.69], [0.72, 0.62], [1.0, 0.72], [1.0, 1.0]]], "reason": "The machine took in only the wet cobbles on the right. The floor is the whole street between the warehouse wall on the left and the quay's edge on the right, back to where the rails go up the hill, and not the tram."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "The warehouse wall in shadow, not a thing on the street."},
+  {"what": "shape", "action": "add", "name": "tram", "box": {"x": [0.48, 0.7], "top": 0.26, "base": 0.69, "depth": 1400, "riser": false}, "reason": "The tram: a card that walks behind it is hidden, not lifted into view as behind a counter."},
+  {"what": "shape", "action": "add", "name": "crates", "box": {"x": [0.0, 0.085], "top": 0.63, "base": 0.83, "depth": 160}, "reason": "Crates against the warehouse wall, front left."},
+  {"what": "lamp", "id": "L4", "action": "adjust", "kind": "lamp", "key": true, "colour": [255, 228, 185], "below": 0.75, "reason": "The tram's headlight: the brightest light, and the reflections down the rails come from it. The machine called it a pool because it sits low over the floor. The key light, the one shadow."},
+  {"what": "lamp", "id": "L3", "action": "adjust", "intensity": 0.55, "below": 0.72, "reason": "The tram's lit windows, a warm glow on whoever stands beside it."},
+  {"what": "lamp", "id": "L7", "action": "adjust", "intensity": 0.35, "below": 0.6, "reason": "A street lamp up the hill."},
+  {"what": "lamp", "action": "add", "id": "harbour-sky", "at": [0.86, 0.3], "colour": [120, 150, 172], "kind": "window", "intensity": 0.35, "below": 0.8, "reason": "The cold glow of the harbour and the rainy sky on the right: a cool fill against the tram's warm light."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "A reflection on the wet road."},
+  {"what": "lamp", "id": "L10", "action": "reject", "reason": "A reflection on the wet road."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "Another of the tram's windows (L3)."},
+  {"what": "lamp", "id": "L9", "action": "reject", "reason": "A lamp far up the hill: too far to light anyone on the quay."},
+  {"what": "mark", "id": "in-the-headlight", "at": [0.6, 0.77], "label": "in the headlight", "reason": "On the rails in front of the tram, lit by its headlight: the moment someone is caught in the light."},
+  {"what": "mark", "id": "by-the-crates", "at": [0.17, 0.88], "label": "by the crates", "reason": "Against the warehouse wall by the crates, out of the rain and the light."},
+  {"what": "mark", "id": "at-the-quay", "at": [0.86, 0.79], "label": "at the quay's edge", "reason": "By the bollards at the water's edge, looking out at the harbour."}
+ ]
+}

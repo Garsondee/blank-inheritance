@@ -1,20 +1,22 @@
 /**
  * The live check's chalk checks (foundry-check.mjs), since chalk was painted (2026-10-03, interface 0.5.0; chalk.md §11).
  * In a real Foundry they are the proof that chalk works there: the world's journal keeps the paint, a second player in
- * another browser paints with the GM, a reload brings it all back, and the GM's strip is clicked like a person would.
+ * another browser paints with the GM, a reload brings it all back, and the GM's controls (the wing rail's Chalk panel,
+ * since 2026-11-21) are pressed like a person would.
  * The bench runs the same checks on the same stage (bench/live-chalk-check.mjs), with the module's real host, kit and
  * painted wall and a stand-in for the journal, so they can be proved, and kept up with the module, without a licensed
  * Foundry. What only Foundry can do or has (a reload, a deleted scene, the journal's ownership, the Journal list) stays in
  * foundry-check.mjs; `afterReload` here checks what a reload brought back.
  *
  * Every step is given `t`: { check(name, pass, detail), shot(name, page), trace(label, page), gm, player, scene, gmId,
- * playerId, answerWipe(page) -> was the GM asked first }. Paint is read from the wall's own pixels (chalk-probe.mjs), as
+ * playerId }. Paint is read from the wall's own pixels (chalk-probe.mjs), as
  * bench/chalk-check.mjs reads it. Every place below is inside or outside the stage's chalk zone, "The back wall"
  * (check-stage.mjs): x 0.52 to 0.88 and y 0.2 to 0.6 of the painting.
  */
 
 import { PALETTE, COLOURS, wallGrid } from "../../module/stagecraft/scripts/core/chalk.mjs";
 import { DESCRIPTION } from "./check-stage.mjs";
+import { showControls } from "./bench/kit.mjs";
 import {
   stroke, takeFromBox, boxPoint, clickOn, chord, focusStage, viewportOf, ink, painted, pages, mismatch, chalkState,
   keptCount, waitKept, settle, until, ringNear, colourNear, sameSet
@@ -45,7 +47,8 @@ export const PLACES = Object.freeze({
   flat: { stroke: [[0.56, 0.35], [0.8, 0.35]], at: [0.68, 0.35] }
 });
 
-const STRIP = "#stagecraft-stage .stagecraft-bar:not(.stagecraft-blocking)";
+const railKey = (key) => `:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key[data-key="${key}"]`;
+const panelOf = (key) => `#stagecraft-panel-${key}`;
 const brief = (s) => JSON.stringify(s);
 const tilesOf = (layers) => JSON.stringify(Object.fromEntries(layers.map((l) => [l.by, l.tiles])));
 const inZone = (b) => !!b && b.x0 >= 0.515 && b.x1 <= 0.885 && b.y0 >= 0.195 && b.y1 <= 0.605;
@@ -53,19 +56,29 @@ const inZone = (b) => !!b && b.x0 >= 0.515 && b.x1 <= 0.885 && b.y0 >= 0.195 && 
 // so the soft edges of magic chalk count a couple of percent differently afterwards. A missing tile is far more than that.
 const close = (a, b) => Math.abs(a.inked - b.inked) <= Math.max(3, b.inked * 0.03);
 
-/** The GM's strips, unfolded with a real click on their key if they are folded. */
-export async function openStrips(page) {
-  const s = await chalkState(page);
-  if (s?.strip.shown) return { reachable: true, already: true };
-  return clickOn(page, "#stagecraft-stage .stagecraft-gm-toggle");
+/**
+ * One of the controls' sections (scene, cast, light, chalk, table, more), opened with real clicks if it is shut: the controls
+ * shown first (the Stage key on the stage, or the GM Book's Stage key in Foundry with the adventure), then the section's key.
+ */
+export async function openPanel(page, key) {
+  const open = await page.evaluate((sel) => { const p = document.querySelector(sel); return !!p && !p.hidden; }, panelOf(key));
+  if (open) return { reachable: true, already: true };
+  await showControls(page);
+  return clickOn(page, railKey(key));
 }
 
-/** A real click on one of the GM's strip buttons (the strip steps aside while chalk is in hand, so the chalk is put down first). */
-export async function clickBar(page, act) {
+/**
+ * A real click on a control in one of the controls' sections: `pressPanel(page, "scene", '[data-act="hands"]')`. The controls
+ * step aside on the stage while chalk is in hand, so the chalk is put down first.
+ */
+export async function pressPanel(page, key, selector) {
   if ((await chalkState(page))?.tool) { await page.keyboard.press("Escape"); await sleep(200); }
-  await openStrips(page);
-  return clickOn(page, `${STRIP} button[data-act="${act}"]`);
+  await openPanel(page, key);
+  return clickOn(page, `${panelOf(key)} ${selector}`);
 }
+
+/** A button of the Chalk panel; for who may draw, the `mode` too ("" as the scene says, "off", "zones", "anywhere"). */
+export const pressChalk = (page, act, mode = null) => pressPanel(page, "chalk", mode === null ? `button[data-act="${act}"]` : `button[data-act="${act}"][data-mode="${mode}"]`);
 
 /** Can every stick, the magic stick and the eraser be clicked? The ones that cannot, and what covers them. */
 async function unreachable(page) {
@@ -86,14 +99,14 @@ async function kept(page, points, options) {
 
 /* ------------------------------------------------------------------ the GM alone */
 
-/** The box of chalk on the GM's screen: the strip's key, the box, the kit, painting, the zone's edge, the eraser, undo, colours. */
+/** The box of chalk on the GM's screen: the rail's Chalk key and panel, the box, the kit, painting, the zone's edge, the eraser, undo, colours. */
 export async function gmChalk(t) {
   const { check, gm } = t;
   let s = await chalkState(gm);
-  check("the GM's strips start folded behind one small key", s.strip.key && s.strip.keyShown && !s.strip.shown, brief(s.strip));
-  const key = await openStrips(gm);
+  check("the GM's Chalk section starts shut, behind the controls' Chalk key", s.panel.key && !s.panel.shown, brief(s.panel));
+  const key = await openPanel(gm, "chalk");
   s = await chalkState(gm);
-  check("a real click on the key unfolds the GM's strip: seven buttons", !!key?.reachable && s.strip.shown && s.strip.buttons.length === 7, brief({ key, buttons: s.strip.buttons }));
+  check("a real click on the Chalk key opens the panel: four for who may draw, Freeze, Hide, Undo, Box, Wipe and Wipe one", !!key?.reachable && s.panel.shown && s.panel.buttons.length === 10, brief({ key, buttons: s.panel.buttons }));
   check("the box of chalk is out on the stage (this scene lets players chalk its back wall)", s.box === true);
   const blocked = await unreachable(gm);
   check("every stick in the box, the magic stick and the eraser can be reached by a real click", blocked.length === 0, blocked.join("; "));
@@ -102,7 +115,7 @@ export async function gmChalk(t) {
   const took = await takeFromBox(gm, "yellow");
   s = await chalkState(gm);
   check("a real click on a stick of chalk puts it in hand, and the kit of tools comes out", !!took?.ok && s.tool === "chalk" && s.colour === PALETTE.yellow && s.kit && s.inHand, brief({ took, tool: s.tool, colour: s.colour, kit: s.kit }));
-  check("the GM's strips and their key step aside while chalk is in hand", !s.strip.shown && !s.strip.keyShown);
+  check("the GM's rail and its panel step aside while chalk is in hand", !s.panel.shown && !s.panel.keyShown);
 
   const off = await viewportOf(gm, ...PLACES.off);
   await gm.mouse.move(off.x, off.y, { steps: 6 });
@@ -224,20 +237,20 @@ export async function afterReload(t, before) {
 
 /* ------------------------------------------------------------------ two people at the table */
 
-/** A player has just arrived on the stage: they see the GM's paint, have the box, and no GM's strip. */
+/** A player has just arrived on the stage: they see the GM's paint, have the box, and none of the GM's controls. */
 export async function playerArrives(t, before) {
   const { check, player: pl } = t;
   const ok = await settle(pl, t.scene, 30000);
   const now = await wallNow(pl);
   check("a player arriving on the stage sees the GM's paint", ok && sameSet(now.painted, before.painted) && close(now.wave, before.wave), brief({ settled: ok, tiles: `${now.painted.length} of ${before.painted.length}`, wave: [now.wave.inked, before.wave.inked] }));
   const s = await chalkState(pl);
-  check("a player has no GM's strip, nor its key", s.strip.buttons.length === 0 && !s.strip.key);
+  check("a player has no Chalk panel, nor the rail's key for it", s.panel.buttons.length === 0 && !s.panel.key);
   check("a player has the box of chalk", s.box === true);
 }
 
 /**
- * The GM and a player paint together: live strokes, kept pages, each other's paint, erasers, Ctrl+Z, and the GM's strip
- * (chalk off, anywhere, back to the scene, freeze, hide, undo, wipe), every press a real click.
+ * The GM and a player paint together: live strokes, kept pages, each other's paint, erasers, Ctrl+Z, and the GM's Chalk
+ * panel (chalk off, anywhere, back to the scene, freeze, hide, undo, wipe), every press a real click.
  */
 export async function twoScreens(t) {
   const { check, gm, player: pl } = t;
@@ -299,13 +312,12 @@ export async function twoScreens(t) {
   // the GM closes chalk: the player's box goes, the wall stays
   await gm.bringToFront();
   const wall0 = await painted(pl);
-  const off = await clickBar(gm, "mode");                                    // as the scene says -> off
+  const off = await pressChalk(gm, "mode", "off");
   const gone = await until(pl, () => globalThis.__chalkProbe.state()?.box === false, [], 5000);
   let s = await chalkState(gm);
-  check("closing chalk from the GM's strip (a real click) takes the box away from the player at once, and the wall stays", !!off?.reachable && gone && sameSet(await painted(pl), wall0), brief({ off, gone }));
-  check("and the strip says so", s.strip.buttons[1] === "Chalk: off", s.strip.buttons[1]);
-  await clickBar(gm, "mode");                                                // zones only
-  await clickBar(gm, "mode");                                                // anywhere
+  check("closing chalk from the GM's Chalk panel (a real click) takes the box away from the player at once, and the wall stays", !!off?.reachable && gone && sameSet(await painted(pl), wall0), brief({ off, gone }));
+  check("and the panel says so: Off is the one pressed", s.panel.mode === "off", brief(s.panel.mode));
+  await pressChalk(gm, "mode", "anywhere");
   const back = await until(pl, () => globalThis.__chalkProbe.state()?.box === true, [], 5000);
   check("opening it to anywhere brings the box back", back);
   await pl.bringToFront();
@@ -315,10 +327,10 @@ export async function twoScreens(t) {
   const white = await until(gm, (b) => globalThis.__chalkProbe.ink(b).inked > 400, [PLACES.outside.box]);
   check("with chalk open anywhere a player can paint outside the zone, and the GM sees it", keptWhite && white, brief(await ink(gm, PLACES.outside.box)));
   await gm.bringToFront();
-  await clickBar(gm, "mode");                                                // back to as the scene says
-  await until(gm, () => globalThis.__chalkProbe.state()?.strip.buttons[1] === "Chalk: zones only (scene)", [], 5000);
+  await pressChalk(gm, "mode", "");                                          // as the scene says
+  await until(gm, () => globalThis.__chalkProbe.state()?.panel.mode === "", [], 5000);
   s = await chalkState(gm);
-  check("one more press hands the decision back to the scene", s.override === null && s.strip.buttons[1] === "Chalk: zones only (scene)", brief({ override: s.override, label: s.strip.buttons[1] }));
+  check("'as the scene says' hands the decision back to the scene, and names what the scene says", s.override === null && s.panel.mode === "" && /zones/i.test(s.panel.sceneLabel ?? ""), brief({ override: s.override, mode: s.panel.mode, label: s.panel.sceneLabel }));
 
   // freeze: the wall is kept and the chalk is taken out of every hand
   await pl.bringToFront();
@@ -326,28 +338,28 @@ export async function twoScreens(t) {
   const holding = (await chalkState(pl)).tool === "chalk";
   const wall1 = await painted(pl);
   await gm.bringToFront();
-  await clickBar(gm, "freeze");
+  await pressChalk(gm, "freeze");
   const frozen = await until(pl, () => { const x = globalThis.__chalkProbe.state(); return x?.box === false && x.tool === null; }, [], 5000);
   check("freezing keeps the wall and takes the chalk away from everyone, out of a player's hand too", holding && frozen && sameSet(await painted(pl), wall1), brief({ holding, frozen }));
-  await clickBar(gm, "freeze");
+  await pressChalk(gm, "freeze");
   await until(pl, () => globalThis.__chalkProbe.state()?.box === true, [], 5000);
 
   // hide: out of sight for everyone, and nothing lost
   layers = await pages(gm, t.scene);
-  await clickBar(gm, "hide");
+  await pressChalk(gm, "hide");
   const hidden = await until(pl, () => globalThis.__chalkProbe.state()?.hidden === true, [], 5000);
   await t.shot("14-chalk-hidden", pl);
   check("hiding the wall puts it out of sight for everyone without losing it", hidden && tilesOf(await pages(gm, t.scene)) === tilesOf(layers), brief({ hidden }));
-  await clickBar(gm, "hide");
+  await pressChalk(gm, "hide");
   await until(pl, () => globalThis.__chalkProbe.state()?.hidden === false, [], 5000);
 
-  // the strip's Undo: the newest stroke on the whole wall, whoever painted it (the player's, outside the zone)
+  // the panel's Undo: the newest stroke on the whole wall, whoever painted it (the player's, outside the zone)
   const white0 = await ink(pl, PLACES.outside.box);
-  await clickBar(gm, "undo");
+  await pressChalk(gm, "undo");
   const unpainted = (await until(pl, (b) => globalThis.__chalkProbe.ink(b).inked === 0, [PLACES.outside.box])) && (await until(gm, (b) => globalThis.__chalkProbe.ink(b).inked === 0, [PLACES.outside.box]));
-  check("the strip's Undo takes the newest stroke off the wall for everyone, whoever painted it", white0.inked > 400 && unpainted, `${white0.inked} pixels of the player's stroke, then ${(await ink(pl, PLACES.outside.box)).inked}`);
+  check("the Chalk panel's Undo takes the newest stroke off the wall for everyone, whoever painted it", white0.inked > 400 && unpainted, `${white0.inked} pixels of the player's stroke, then ${(await ink(pl, PLACES.outside.box)).inked}`);
 
-  // a GM's eraser takes anyone's paint, and the strip's Undo puts it back
+  // a GM's eraser takes anyone's paint, and the panel's Undo puts it back
   await takeFromBox(gm, "eraser");
   const theirs0 = await ink(pl, PLACES.gmRubOfGreen.band);
   const keptGmRub = await kept(gm, PLACES.gmRubOfGreen.stroke);
@@ -355,17 +367,38 @@ export async function twoScreens(t) {
   const rubbedThere = await until(pl, (b, k) => globalThis.__chalkProbe.ink(b).inked <= k, [PLACES.gmRubOfGreen.band, Math.ceil(theirs0.inked * 0.05)]);
   const steps = (await pages(gm, t.scene)).find((l) => l.by === t.playerId)?.steps ?? [];
   check("a GM's eraser rubs out a player's paint too, on the player's screen, kept on the player's page as the GM's step", keptGmRub && theirs0.inked > 40 && rubbedThere && steps.at(-1)?.who === t.gmId, brief({ before: theirs0.inked, after: (await ink(pl, PLACES.gmRubOfGreen.band)).inked, newest: steps.at(-1)?.who === t.gmId ? "the GM's" : steps.at(-1)?.who }));
-  await clickBar(gm, "undo");
+  await pressChalk(gm, "undo");
   const restored = await until(pl, (b, k) => globalThis.__chalkProbe.ink(b).inked >= k, [PLACES.gmRubOfGreen.band, Math.floor(theirs0.inked * 0.99)]);
-  check("and the strip's Undo puts it back", restored, brief(await ink(pl, PLACES.gmRubOfGreen.band)));
+  check("and the panel's Undo puts it back", restored, brief(await ink(pl, PLACES.gmRubOfGreen.band)));
 
-  // wipe
-  await clickBar(gm, "wipe");
-  const asked = await t.answerWipe(gm);
+  // wipe: the first press only asks for a second (no dialog: foundry/arm.mjs), the second clears the wall. The second press
+  // must come within the few seconds the first one waits, and on a slow renderer every look this script takes at the page
+  // costs time, so the two presses go back to back at the same point (the button only grows to ask), and what the button
+  // said in between, and how much paint was kept then, are written down in the page as it happens.
+  const WIPE = `${panelOf("chalk")} button[data-act="wipe"]`;
+  if ((await chalkState(gm))?.tool) { await gm.keyboard.press("Escape"); await sleep(200); }
+  await openPanel(gm, "chalk");
+  const at = await gm.evaluate((sel, id) => {
+    const b = document.querySelector(sel);
+    const tiles = () => globalThis.__chalkProbe.pages(id).reduce((n, l) => n + Object.keys(l.tiles).length, 0);
+    const before = tiles();
+    window.__wipeAsked = null;
+    const watch = new MutationObserver(() => {
+      if (!window.__wipeAsked && b.classList.contains("arming")) { window.__wipeAsked = { text: b.textContent, before, then: tiles() }; watch.disconnect(); }
+    });
+    watch.observe(b, { attributes: true, childList: true, characterData: true, subtree: true });
+    const r = b.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }, WIPE, t.scene);
+  await gm.mouse.click(at.x, at.y);
+  await sleep(300);
+  await gm.mouse.click(at.x, at.y);
+  const asked = await gm.evaluate(() => window.__wipeAsked);
   const cleared = await until(gm, (id) => globalThis.__chalkProbe.pages(id).every((l) => !Object.keys(l.tiles).length && !l.steps.length), [t.scene]);
   const emptyHere = await until(gm, () => globalThis.__chalkProbe.painted().length === 0);
   const emptyThere = await until(pl, () => globalThis.__chalkProbe.painted().length === 0);
-  check("wipe asks first, and then clears every layer, and its history, for everyone", asked && cleared && emptyHere && emptyThere, brief({ asked, cleared, gm: emptyHere, player: emptyThere }));
+  check("wipe asks for a second press first, and the first wipes nothing", !!asked && /again/i.test(asked.text) && asked.before > 0 && asked.then === asked.before, brief(asked));
+  check("and the second clears every layer, and its history, for everyone", cleared && emptyHere && emptyThere, brief({ cleared, gm: emptyHere, player: emptyThere }));
 }
 
 /* ------------------------------------------------------------------ the plain picture */

@@ -2,17 +2,24 @@
 // to trust it: the words, the status and who set it, who in the world knows it and when the table hears it, the
 // decisions behind it with Ingram's words, every place that uses it, and what must never come back.
 import { health } from "./core/timeline-health.mjs";
-import { mergeFor } from "./core/timeline-views.mjs";
+import { mergeFor, quoteParts } from "./core/timeline-views.mjs";
 import { parseSceneNote } from "./core/timeline-play.mjs";
+import { linkedHtml } from "./links.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const STATUS_VAR = { decided: "--s-decided", accepted: "--s-accepted", provisional: "--s-pending", proposal: "--s-pending", sketch: "--s-sketch", open: "--s-open", cut: "--s-cut" };
 const STATUS_WORD = { decided: "ink · decided", accepted: "ink · accepted", provisional: "ink · awaiting her read", proposal: "ink · Claude's proposal", sketch: "pencil", open: "open", cut: "cut" };
 const STOP = new Set(["the", "and", "that", "this", "with", "from", "they", "them", "their", "have", "about", "into", "what", "when", "which", "where", "there", "were", "will", "would", "been", "only", "than", "then", "also", "some", "more"]);
 
+/** One passage of her words: whole paragraphs, never cut mid-sentence, the rest one click away (D115, quoteParts). */
+function quoteHtml(q) {
+  const { head, rest } = quoteParts(q);
+  return `<blockquote>${esc(head)}${rest ? `<details class="more-words"><summary>The rest of her words</summary>${esc(rest)}</details>` : ""}</blockquote>`;
+}
+
 /** What a merged item was made from: the pieces as they were, and where it stands with her (Claude's merge, D080). */
 export function mergedHtml(mg) {
-  const state = mg.accepted ? "You said this looks right." : mg.edited ? "Edited since it was merged." : "Claude made this merge: read the pieces and say if it reads as one thing.";
+  const state = mg.passedBy === "claude" ? `Claude passed this on your word (${mg.review.record})${mg.review.verdict === "edited" ? `, after an edit: ${mg.review.why}` : ""}.` : mg.accepted ? "You said this looks right." : mg.edited ? "Edited since it was merged." : "Claude made this merge: read the pieces and say if it reads as one thing.";
   const why = String(mg.why || "Pieces of one thing").trim().replace(/^./, (c) => c.toUpperCase()).replace(/[.!?]*$/, ".");
   const piece = (p) => `<li><span class="pid">${esc(p.id)}</span> ${esc(p.text)}${p.known || p.told ? ` <span class="muted">(${[p.known ? `known: ${p.known}` : "", p.told ? `told: ${p.told}` : ""].filter(Boolean).join(" · ")})</span>` : ""}</li>`;
   return `<section class="merged"><h3>Merged from ${mg.pieces.length} pieces · ${esc(mg.ref)}</h3><div class="muted">${esc(why)} ${esc(state)}</div><ul class="pieces">${mg.pieces.map(piece).join("")}</ul></section>`;
@@ -30,7 +37,7 @@ export function wordsHtml(index, sources, keys) {
     out.push(`<div class="dec"><b>${esc(d.id)}</b> · ${esc(d.date)} · ${esc(d.title)}</div>`);
     if (!d.quotes.length) out.push('<div class="muted">No quoted words in this record.</div>');
     else if (!hits.length) out.push(`<div class="muted">Her words here don't name it directly (${d.quotes.length} quoted passage${d.quotes.length === 1 ? "" : "s"} in the record).</div>`);
-    for (const q of hits.slice(0, 3)) out.push(`<blockquote>${esc(q.length > 900 ? `${q.slice(0, 900)}…` : q)}</blockquote>`);
+    for (const q of hits.slice(0, 3)) out.push(quoteHtml(q));
   }
   return out.length ? out.join("") : '<div class="muted">No decision behind it yet.</div>';
 }
@@ -94,7 +101,7 @@ export function renderInspector(box, ctx, target) {
     html += head(e ? e.title : f.entity, f.id, "fact");
     html += `<div class="id"><a data-go="entity:${esc(f.entity)}">Everything about ${esc(e ? e.title : f.entity)}</a></div>`;
     html += `<div class="tags">${tags(f).join("")}<span class="tag">known: ${esc(f.known)}</span>${f.when ? `<span class="tag">when: ${esc(f.when)}</span>` : ""}</div>`;
-    html += `<p class="text">${esc(f.text)}</p>`;
+    html += `<p class="text">${linkedHtml(snap, f.text, { exclude: f.entity })}</p>`;
     const merged = mergeFor(snap, f.id);
     if (merged) html += mergedHtml(merged);
     html += `<dl class="kv"><dt>The table hears it</dt><dd>${place(f.told)}${revealBeat && f.told === "later" ? `; planned in ${link(revealBeat.id, `a beat in Chapter ${revealBeat.n}`)}` : ""}</dd>`;

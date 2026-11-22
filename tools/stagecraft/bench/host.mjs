@@ -228,3 +228,10 @@ if (params.get("midbuild")) {
 const ok = await starting;
 document.getElementById("seat").textContent = `${seat === "gm" ? "Gamemaster" : "Player"} · ${which}${ok ? "" : " · could not start"}`;
 window.bench = { host, scene, ready: ok, titled: titled?.id ?? null };
+// ?dice: the dice prototype on this stage (dice-bench.mjs, design/stagecraft/dice.md)
+if (ok && params.get("dice")) {
+  const { attachBenchDice } = await import("./dice-bench.mjs");
+  const dice = await attachBenchDice({ host, me, users });
+  window.bench.dice = dice;
+  window.bench.roll = dice.roll;
+}

@@ -365,3 +365,49 @@ scene build deletes any Note it made on the hub (14 on the live world). The "The
 **Not built yet:** phase 4 (the downtime board on the map); unlocking places over the campaign (§13.4 — the
 departures offer only what each scene authors, which already hides everything else); room-scale choices inside one
 place.
+
+## 15. The Book's hand (2026-11-22, bd bi-5a4)
+
+Ingram, when the Scene Runner's departures had to be found again in the GM Book: "I want the ability to have players
+either choose to all go to the next scene together, I want to be able to select who goes where in the Scene Runner (or
+Book as you call it) and we should allow for the party splitting or being given choices of where to go, splitting,
+recombining etc etc. If this used to be functionality but isn't present any more then that's what we need."
+
+**What the Book had lost when the Runner was retired (bd bi-jrj), and has again.**
+
+- **Pawns walk on an ordinary move.** Once the party is on the map, the Runner walked every pawn from wherever it
+  stood; the Book had gone back to the old single party marker. Go live now walks each goer's own pawn, all at once
+  (`city-state.mjs#sendGoersTo`, the arithmetic in `core/book/party.mjs#moveGoers`). Before anyone has a pawn, a change
+  of place still plays the party's journey; the same place, or a scene at a meta place, is a straight cut.
+- **The party block.** While a choice's groups are being run (§7): the question, each group with its players, which is
+  on now and which are done, and every player's destination in a drop-down the GM can change after Go. It sits under
+  the Book's live line, and follows The City's record as it changes.
+
+**New in the Book.**
+
+- **Who goes.** By Go live, one chip per player, all lit. A dark chip stays where they are, and Go live says who goes
+  ("Go live with" and the names of those going). That is how the GM sends some of the party and leaves the rest, and how a split
+  party comes back together: Go live with everyone, and every pawn walks to one place. The Book remembers who is in the
+  live scene (its state's `here`), and says so on the live line; a group The City sends is remembered the same way.
+- **Let them choose.** Beside Go live: tick the scenes on offer, "as one" (a together departure) or "each their own"
+  (free: the party may split), an optional question, and Open The City. From there it is §5 to §7, unchanged: they pick,
+  the GM presses Go, the groups are run in turn. A scene at a meta place cannot be walked to, so it is listed, not
+  offered, with its reason.
+
+**Scenes nobody travels to.** In the same message she asked for "a location designation which is meta and designed to
+allow for things like dreams, out of character slide shows etc etc in order to make sure that people don't think that
+a scene has no valid location". It already existed: a scene is marked off the map on purpose, with a reason
+(`core/siting.mjs` `OFF_MAP_REASONS`: a view from above, a dream or vision, a memory or flashback, out of character, a
+menu or a montage, and more), set in the Location Editor's Story tab and stored on its Scene Set entry as
+`offMap: { reason }`; the Atlas check accepts it as placed on purpose. Asked which name the editors should use, she
+chose **meta place** ("Call it meta place"), so that is what every screen now says (design/location-editor.md §12.1);
+the stored names did not change. Episode One's opening scene has been "a view from above" since 6 October (D065). The
+Book reads the reason and shows it wherever a place would be ("Meta place: A view from above"). The new plot's opening
+takes the same mark when it is built.
+
+**Proof.** `test/tier1-book-party.test.mjs` (who goes, the walks, who is where, a choice from pages, the Book's `here`),
+`test/tier3-book-party-contract.test.mjs` (the wiring), and the live check `node tools/book/party-check.mjs --port 30100
+[--move]` in the playtest rig (`node tools/book/push-rig.mjs` first): the chips, the choice panel and its off-map
+wording; with `--move`, Go live with one player held back (five pawns walk, one stays), a choice opened from the Book,
+Go, and a player moved in the party block, which splits the party in two; then it puts everything back. 26 of 26 on
+2026-11-22.

@@ -1,5 +1,6 @@
 # Mr. Kishimoto
 kind: person
+names: Kishimoto
 lane: city
 
 ## Pencil

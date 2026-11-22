@@ -137,3 +137,27 @@ test("inferSession: empty input is safe and produces empty lists", () => {
   assert.deepEqual(inferSession({}), { highConfidence: [], batch: [] });
   assert.deepEqual(inferSession(), { highConfidence: [], batch: [] });
 });
+
+// bi-lfb.12 (2026-11-01): the GM Book logs which page went live, so a roll is checked against that page's own checks.
+import { bookSkillsByScene, inferSession as inferWithBook, liveSceneAt } from "../module/blank-inheritance/scripts/core/harvest-inference.mjs";
+
+test("a roll is checked against the Book page that was live when it was made, and says which", () => {
+  const log = [
+    { at: "2027-02-08T19:00:00Z", text: "Live: The Road In.", context: { subject: "book:c1e1-the-road-in" } },
+    { at: "2027-02-08T19:10:00Z", text: "Gave: The acceptance letter.", context: { subject: "book:c1e1-the-road-in/letter" } },
+    { at: "2027-02-08T19:30:00Z", text: "Live: Assembly.", context: { subject: "book:c1e1-assembly" } }
+  ];
+  assert.equal(liveSceneAt(log, "2027-02-08T18:59:00Z"), null);
+  assert.equal(liveSceneAt(log, "2027-02-08T19:20:00Z"), "c1e1-the-road-in");
+  assert.equal(liveSceneAt(log, "2027-02-08T19:45:00Z"), "c1e1-assembly");
+  const skills = bookSkillsByScene([{ scenes: [{ id: "c1e1-the-road-in", levers: [{ check: { ways: ["society"] } }] }, { id: "c1e1-assembly", levers: [{ kind: "choice" }] }] }]);
+  assert.deepEqual([...skills.get("c1e1-the-road-in")], ["society"]);
+  assert.equal(skills.has("c1e1-assembly"), false, "a page with no checks expects nothing");
+  const roll = (at, slug) => ({ at, author: "Pip", speaker: "Aoi", text: "", links: [], check: { slug, outcome: "success", dc: 15 } });
+  const { highConfidence, batch } = inferWithBook({ gmLogEntries: log, chatRecords: [roll("2027-02-08T19:20:00Z", "society"), roll("2027-02-08T19:21:00Z", "athletics"), roll("2027-02-08T19:40:00Z", "athletics")], skillsForScene: skills });
+  const society = highConfidence.find((c) => c.kind === "check" && /Society/.test(c.summary));
+  assert.equal(society.scene, "c1e1-the-road-in");
+  assert.equal(batch.length, 1, "Athletics on The Road In is not one of its checks");
+  assert.equal(batch[0].scene, "c1e1-the-road-in");
+  assert.ok(highConfidence.some((c) => c.kind === "check" && c.scene === "c1e1-assembly"), "Assembly has no checks of its own, so its rolls are trusted");
+});

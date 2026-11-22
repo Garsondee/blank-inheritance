@@ -1,0 +1,30 @@
+{
+  "kind": "creature",
+  "id": "npc-agent-fixture-dock-tough",
+  "name": "TEST FIXTURE — Dock Tough",
+  "authoring": { "status": "drafted" },
+  "designNotes": "TEST FIXTURE for the NPC Agent (test/npc-agent.test.mjs, tools/npc-agent/foundry-check.mjs). Not a person in the story, not canon. A GM Core soldier road map with a reaction, a Lore, a language and a ranged second strike.",
+  "build": {
+    "archetype": "roadmap-soldier",
+    "level": 1,
+    "traits": ["human", "humanoid"],
+    "size": "medium",
+    "skills": [
+      { "skill": "athletics", "band": "high" },
+      { "skill": "intimidation", "band": "moderate" }
+    ],
+    "strike": { "name": "Boathook", "strikeType": "melee", "attack": "high", "damage": "high", "damageType": "piercing", "traits": ["reach-10", "trip"] }
+  },
+  "add": {
+    "languages": ["common"],
+    "lore": [{ "name": "Dock Lore", "band": "high" }],
+    "strikes": [
+      { "name": "Thrown Hook", "strikeType": "ranged", "attackBonus": 7, "rangeIncrement": 20, "traits": ["thrown"], "damage": [{ "dice": "1d6", "bonus": 2, "damageType": "piercing" }] }
+    ],
+    "abilities": [
+      { "name": "Reactive Strike", "actionCost": "reaction", "traits": [], "trigger": "A creature within reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.", "effectText": "The dock tough makes a melee Strike against the triggering creature." },
+      { "name": "Haul In", "actionCost": "double", "traits": ["attack"], "frequency": "1/round", "effectText": "The dock tough Strikes with its boathook. On a hit, the target is pulled 5 feet toward it." }
+    ],
+    "alliance": "opposition"
+  }
+}

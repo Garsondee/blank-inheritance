@@ -40,6 +40,7 @@ import { registerPaletteKeybinding, registerPaletteSettings, toggleDirectorPalet
 import { announceCastChange, primeStingCache } from "./foundry/sting.mjs";
 import { checkForSplash, forceDismissSplash, primeSplashCache, registerSplashSettings } from "./foundry/splash.mjs";
 import { mountBook, openBook, refreshBook, registerBookSettings, resetBookCache, toggleBook } from "./foundry/book.mjs";
+import { drawTrackers, registerTrackerSettings } from "./foundry/improv-kit.mjs";
 import { openStorySoFar } from "./foundry/story-so-far.mjs";
 import {
   cancelCityDeparture,
@@ -81,7 +82,7 @@ import { createApprovalsDeskMacroIfMissing, openApprovalsDesk } from "./foundry/
 import { registerAdminSettings } from "./foundry/admin-actions.mjs";
 import { registerAutopilotHooks, registerAutopilotSettings } from "./foundry/admin-autopilot.mjs";
 import { createAdminMacroIfMissing, openAdminPanel, refreshAdminPanel } from "./foundry/admin-panel.mjs";
-import { mountAdminKey } from "./foundry/admin-button.mjs";
+import { watchAdminPanel } from "./foundry/admin-button.mjs";
 import { registerSceneCloseSettings, openSceneCloseDialogue } from "./foundry/scene-close.mjs";
 import { registerChatExportHooks } from "./foundry/chat-export.mjs";
 import { installAudioEngine, registerAudioSettings, registerAudioSocket } from "./foundry/audio-engine.mjs";
@@ -282,6 +283,8 @@ Hooks.once("init", () => {
   // about the campaign, not about one browser.
   // The GM Book's run state and its one visible per-browser preference, its width (design/gm-book.md §3, §6).
   registerBookSettings();
+  // Trackers (design/improv-kit.md §3): one world setting the GM writes and every screen draws as a strip.
+  registerTrackerSettings();
 
   // Departures on The City: the one GM-written world setting every screen
   // redraws from, and the guards that stop a player moving a pawn by hand
@@ -556,12 +559,12 @@ Hooks.once("ready", async () => {
     console.error("Blank Inheritance | Could not mount the session rail:", err);
   }
 
-  // The admin key: the big red button that opens the admin panel (2026-10-01).
-  // GM-only is enforced inside mountAdminKey. Its own try, like every mount here.
+  // The admin key is on the GM Book's top line (2026-11-21; it stood on its own by the macro bar from 2026-10-01): it lights
+  // while the panel is open. GM-only is enforced inside watchAdminPanel.
   try {
-    mountAdminKey();
+    watchAdminPanel();
   } catch (err) {
-    console.error("Blank Inheritance | Could not mount the admin key:", err);
+    console.error("Blank Inheritance | Could not watch the admin panel:", err);
   }
 
   // The GM Book, the GM's script (it replaced the Scene Runner). Its own try: a panel that fails to mount must not stop
@@ -571,6 +574,13 @@ Hooks.once("ready", async () => {
     mountBook();
   } catch (err) {
     console.error("Blank Inheritance | Could not mount the GM Book:", err);
+  }
+
+  // The trackers' strip, on every client (players see what the GM is keeping score of). Its own try, like every mount here.
+  try {
+    drawTrackers();
+  } catch (err) {
+    console.error("Blank Inheritance | Could not draw the trackers:", err);
   }
 
   // The personal comm device. Every client -- unlike the GM Book, both
@@ -763,11 +773,6 @@ Hooks.on("canvasReady", () => {
     console.error("Blank Inheritance | Could not re-assert the objectives tracker:", err);
   }
 
-  try {
-    mountAdminKey();
-  } catch (err) {
-    console.error("Blank Inheritance | Could not re-assert the admin key:", err);
-  }
 
   // The stage, and where a staged scene's camera starts (framed beside the
   // GM Book if it is open). Both are no-ops on an ordinary scene. The

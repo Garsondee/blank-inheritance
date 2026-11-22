@@ -38,6 +38,9 @@ the scene says. The statblocks are derived: change the roster, not the files.
 - **The DCs the scenes already told the GM stay true:** Vetch Perception 19 / Will 19 / Deception 19, the Deputy Director 26 / 29 / 26, Shucks
   39 / 36 / 37, Taka and Nobu 18 / 18 / 17 are what the roster generates (a test holds them). Shucks is level 15 with the founders (D047).
 
+**A person's side (2026-11-22):** everyone is neutral (`alliance: null`) unless their roster row gives `alliance`; the lender's men and
+the tug-hands are `opposition`. See `design/npc-agent.md`.
+
 ## Who has one (57 people)
 
 Episode One's fourteen (Mordant, the records clerk, the Deputy Director, Vetch, Hulda Brack, the comms officer, Mister Ota, Nobu, the natural

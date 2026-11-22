@@ -99,3 +99,12 @@ test("names are listed the way a person says them", () => {
   assert.equal(S.listNames(["Aiko", "Ren"]), "Aiko and Ren");
   assert.equal(S.listNames(["Aiko", "Ren", "Mei"]), "Aiko, Ren and Mei");
 });
+
+test("the Book's state is exported for the harvest, one file per evening (design/session-cycle.md §3)", () => {
+  const state = S.emptyBookState();
+  const { filename, data } = S.bookStateExport({ ...state, flags: { "went-left": { by: "s1/door", at: "x", who: [] } } }, "2027-02-08T21:14:00.000Z");
+  assert.equal(filename, "book-state-2027-02-08.json");
+  assert.equal(data.savedAt, "2027-02-08T21:14:00.000Z");
+  assert.ok(data.state.flags["went-left"], "the flags come home");
+  assert.throws(() => S.bookStateExport(state, "not a time"));
+});

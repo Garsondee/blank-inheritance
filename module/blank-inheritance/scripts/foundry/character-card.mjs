@@ -15,6 +15,7 @@
 
 import { ATTITUDES, SOCIAL_ACTIONS, attitudeLabelKey, buildCard } from "../core/social-intel.mjs";
 import { authoredProfileFor, readSocial, revealFact, setAttitude } from "./social-store.mjs";
+import { attitudeNow, recordAttitudeChange } from "./attitude-ledger.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -57,7 +58,11 @@ export class CharacterCard extends HandlebarsApplicationMixin(ApplicationV2) {
     const actor = this.actor;
     if (!actor) return { missing: true, attitudes: [], actions: [] };
 
-    const { attitude, revealedIds } = readSocial(actor);
+    const { attitude: flagged, revealedIds } = readSocial(actor);
+    // where they stand comes from the attitude ledger (the GM Book's state, design/npc-agent.md "Attitudes") for anyone the
+    // content sync made; the Actor flag is the old store, still read for an Actor the sync did not make
+    const sourceId = actor.getFlag(MODULE_ID, "sourceId");
+    const attitude = sourceId ? await attitudeNow(sourceId) : flagged;
 
     // The authored side is only trusted to a GM's view: a player's client does
     // hold the vault (verified live 2026-09-29), so buildCard's redaction, not
@@ -93,7 +98,9 @@ export class CharacterCard extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onSetAttitude(event, target) {
     const actor = this.actor;
     if (!actor) return;
-    await setAttitude(actor, target.dataset.attitude);
+    const sourceId = actor.getFlag(MODULE_ID, "sourceId");
+    if (sourceId) await recordAttitudeChange(sourceId, target.dataset.attitude, { by: "card", why: "set on the Character Card" });
+    else await setAttitude(actor, target.dataset.attitude);
     this.render();
   }
 

@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-old-dye-house",
+  "type": "location",
+  "tier": "site",
+  "name": "The Old Dye-House",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "industrial",
+  "tags": [
+    "plot-2.0",
+    "haunt",
+    "slope",
+    "dye-house"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.1859644279149,
+          34.69905256105651
+        ],
+        [
+          135.1860596540333,
+          34.69907942987917
+        ],
+        [
+          135.18614785114926,
+          34.69884806864477
+        ],
+        [
+          135.1859573994426,
+          34.69879433106822
+        ],
+        [
+          135.1859265570264,
+          34.69889308694803
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          3511,
+          5075
+        ],
+        [
+          3517,
+          5068
+        ],
+        [
+          3537,
+          5086
+        ],
+        [
+          3525,
+          5100
+        ],
+        [
+          3517,
+          5092
+        ]
+      ]
+    ],
+    "centroidPx": [
+      3522.83,
+      5084.03
+    ],
+    "cells": [
+      "B3·64"
+    ],
+    "ref": "B3·64",
+    "areaM2": 416,
+    "withinRegionRef": "slope",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building 6cc104d43e3b8cc8 (about 407 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "An old dye-house on the Slope, by the stream under the hill, with a drying loft over it.",
+    "playerFacing": "",
+    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: A back-street show, The basin). Its story lives there, not in canon. The loft is the basin's room; the shows move, and the Slope Market Hall is another of their rooms."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

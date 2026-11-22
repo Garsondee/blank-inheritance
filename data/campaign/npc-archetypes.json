@@ -113,6 +113,58 @@
       "perception": "high",
       "attributes": { "str": "moderate", "dex": "moderate", "con": "high", "int": "high", "wis": "high", "cha": "high" },
       "strike": { "name": "Strike", "strikeType": "melee", "attack": "high", "damage": "high", "damageType": "bludgeoning", "traits": [] }
+    },
+    "roadmap-brute": {
+      "label": "GM Core road map: a brute",
+      "description": "GM Core's Base Road Map (Building Creatures): a big, tough creature like an ogre. Low Perception; high Strength, high Constitution, low Dexterity and mind; moderate armour; high Fortitude, low Reflex and Will; high hit points; high attack and high damage (the book's first choice; its other is moderate attack and extreme damage). For foes, made by the NPC Agent (design/npc-agent.md); a recipe sets the traits.",
+      "size": "large",
+      "ac": "moderate",
+      "hp": "high",
+      "saves": { "fortitude": "high", "reflex": "low", "will": "low" },
+      "perception": "low",
+      "attributes": { "str": "high", "dex": "low", "con": "high", "int": "low", "wis": "low", "cha": "low" },
+      "strike": { "name": "Slam", "strikeType": "melee", "attack": "high", "damage": "high", "damageType": "bludgeoning", "traits": [] }
+    },
+    "roadmap-skirmisher": {
+      "label": "GM Core road map: a skirmisher",
+      "description": "GM Core's Base Road Map: a darting enemy. High Dexterity; low Fortitude, high Reflex; a higher Speed than typical (the book gives no number: 35 feet here, 10 more than a typical 25); everything the book does not name is moderate.",
+      "speed": 35,
+      "ac": "moderate",
+      "hp": "moderate",
+      "saves": { "fortitude": "low", "reflex": "high", "will": "moderate" },
+      "perception": "moderate",
+      "attributes": { "str": "moderate", "dex": "high", "con": "moderate", "int": "moderate", "wis": "moderate", "cha": "moderate" },
+      "strike": { "name": "Blade", "strikeType": "melee", "attack": "moderate", "damage": "moderate", "damageType": "slashing", "traits": ["agile", "finesse"] }
+    },
+    "roadmap-sniper": {
+      "label": "GM Core road map: a sniper",
+      "description": "GM Core's Base Road Map: high Perception; high Dexterity; low Fortitude, high Reflex; moderate hit points (the book: moderate to low); a ranged strike with high attack and high damage (its melee is weaker, so it carries none here: a recipe adds one).",
+      "ac": "moderate",
+      "hp": "moderate",
+      "saves": { "fortitude": "low", "reflex": "high", "will": "moderate" },
+      "perception": "high",
+      "attributes": { "str": "moderate", "dex": "high", "con": "moderate", "int": "moderate", "wis": "moderate", "cha": "moderate" },
+      "strike": { "name": "Rifle", "strikeType": "ranged", "attack": "high", "damage": "high", "damageType": "piercing", "traits": [], "rangeIncrement": 60 }
+    },
+    "roadmap-soldier": {
+      "label": "GM Core road map: a soldier",
+      "description": "GM Core's Base Road Map: high Strength; high armour (the book: high to extreme); high Fortitude; high attack and high damage; Reactive Strike or another tactical ability, which a recipe adds.",
+      "ac": "high",
+      "hp": "moderate",
+      "saves": { "fortitude": "high", "reflex": "moderate", "will": "moderate" },
+      "perception": "moderate",
+      "attributes": { "str": "high", "dex": "moderate", "con": "moderate", "int": "moderate", "wis": "moderate", "cha": "moderate" },
+      "strike": { "name": "Weapon", "strikeType": "melee", "attack": "high", "damage": "high", "damageType": "slashing", "traits": [] }
+    },
+    "roadmap-skill-paragon": {
+      "label": "GM Core road map: a skill paragon",
+      "description": "GM Core's Base Road Map: a high attribute matching its best skills (Charisma here: a recipe moves it with bands.attributes); high Reflex and low Fortitude (the book: high Reflex or Will); many skills at moderate or high, one or two extreme, which a recipe lists; at least one special ability that uses a skill in a fight, which a recipe adds.",
+      "ac": "moderate",
+      "hp": "moderate",
+      "saves": { "fortitude": "low", "reflex": "high", "will": "moderate" },
+      "perception": "moderate",
+      "attributes": { "str": "moderate", "dex": "moderate", "con": "moderate", "int": "moderate", "wis": "moderate", "cha": "high" },
+      "strike": { "name": "Strike", "strikeType": "melee", "attack": "moderate", "damage": "moderate", "damageType": "bludgeoning", "traits": [] }
     }
   }
 }

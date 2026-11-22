@@ -11,6 +11,9 @@
 import { citations, factIndex, itemIndex, playOrder } from "./lib.mjs";
 import { mergedInto, resolveAlias } from "./merges.mjs";
 import { snapshot, quotesOf } from "./snapshot.mjs";
+import { entityWeb, linkGraph } from "./links.mjs";
+import { entityNames } from "../../module/blank-inheritance/scripts/core/story-links.mjs";
+import { importanceBand } from "../../module/blank-inheritance/scripts/core/timeline-views.mjs";
 import { buildTimeline, tableKnows } from "../../module/blank-inheritance/scripts/core/timeline-model.mjs";
 import { health, chapterOfPlace } from "../../module/blank-inheritance/scripts/core/timeline-health.mjs";
 import { ERAS } from "../../module/blank-inheritance/scripts/core/timeline-eras.mjs";
@@ -67,6 +70,40 @@ function usedBy(cites, ids) {
   return out;
 }
 
+/** The entity's place in the web (design/linked-story.md): who it is linked to, where it stands, and her words that name it. */
+function webLines(model, id, shown = new Set()) {
+  const web = entityWeb(model, id, { relatedLimit: 12 });
+  const by = new Map(model.world.map((e) => [e.id, e]));
+  const out = [];
+  out.push(`## Linked (${web.related.length}): what its facts name and what names it, strongest first`);
+  if (!web.related.length) out.push("(nothing yet)");
+  for (const r of web.related) {
+    const e = by.get(r.entity);
+    const bits = [];
+    if (r.out.length) bits.push(`it names it: ${r.out.slice(0, 3).join(", ")}${r.out.length > 3 ? `, +${r.out.length - 3}` : ""}`);
+    if (r.in.length) bits.push(`named by it: ${r.in.slice(0, 3).join(", ")}${r.in.length > 3 ? `, +${r.in.length - 3}` : ""}`);
+    if (r.threads.length) bits.push(`threads: ${r.threads.join(", ")}`);
+    if (r.questions.length) bits.push(`questions: ${r.questions.join(", ")}`);
+    if (r.pages.length) bits.push(`pages: ${r.pages.slice(0, 3).join(", ")}${r.pages.length > 3 ? `, +${r.pages.length - 3}` : ""}`);
+    out.push(`- ${r.entity} (${e?.kind || "?"}, ${e?.facts.length ?? 0} facts) · ${bits.join(" · ")}`);
+  }
+  out.push("");
+  const places = web.pages.map((p) => `- ${({ stands: "stands on", set: "is the place of", named: "is named on" })[p.how]} ${p.page}${p.title ? ` · ${p.title}` : ""}${p.episode ? ` (${p.episode}${p.status ? `, ${p.status}` : ""})` : ""}`);
+  const told = web.scenes.map((sc) => `- the table is told something of it in ${sc}`);
+  out.push(`## On the page (${places.length + told.length}): the GM Book and the scenes`, ...(places.length + told.length ? [...places, ...told] : ["(nowhere yet)"]), "");
+  const ideas = web.ideas.filter((i) => i.state !== "rejected");
+  out.push(`## Ideas that name it (${ideas.length}): pencil, never facts`, ...(ideas.length ? ideas.map((i) => `- ${i.id} [${i.state}${i.by ? `, by ${i.by}` : ""}] as "${i.via}": ${i.text}`) : ["(none)"]), "");
+  const words = web.words.filter((w) => !shown.has(w.id));
+  out.push(`## Her words that name it (${web.wordsTotal})${words.length < web.words.length ? ": decisions already shown above are left out" : ""}`);
+  if (!words.length) out.push("(none beyond the above)");
+  for (const w of words) {
+    out.push(`### ${w.id} · ${w.date} · ${w.title}${w.kind === "rant" ? " (her rants)" : ""} · as "${w.via}"`);
+    for (const para of w.paras) out.push(para.text.split(/\n/).map((l) => `> ${l}`).join("\n"));
+    out.push("");
+  }
+  return out;
+}
+
 /** The context pack for one id. An id that was merged into another gives that one's pack, and says so. */
 export function contextPack(model, id, { all = false } = {}) {
   const moved = mergedInto(model, id);
@@ -74,7 +111,7 @@ export function contextPack(model, id, { all = false } = {}) {
   const cites = citations(model);
   const facts = factIndex(model);
   const items = itemIndex(model);
-  const snap = snapshot(model);
+  const snap = snapshot(model, { web: false });
   const lines = [];
   let pool = []; // facts in the pack
   let keys = [id];
@@ -83,6 +120,11 @@ export function contextPack(model, id, { all = false } = {}) {
   const entity = model.world.find((e) => e.id === id);
   if (entity) {
     header = `# ${entity.title} (${entity.kind || "entity"}) · canon/world/${entity.id}.md`;
+    lines.push(`also called: ${entityNames(entity).join(" · ")}`);
+    const rate = importanceBand(entity.importance);
+    if (rate) lines.push(`plot importance ${rate.n}/10 (${rate.label}): ${rate.get} ${rate.defer} ${rate.secrets}`);
+    else if (entity.kind === "person") lines.push("plot importance: not rated (ask Ingram for 1 to 10; until then treat as Major)");
+    lines.push("");
     pool = entity.facts;
     keys = [entity.id, entity.title, ...entity.title.split(/\s+/)];
   } else if (facts.has(id)) {
@@ -163,6 +205,7 @@ export function contextPack(model, id, { all = false } = {}) {
   out.push("## Her words", ...wordsFor(model, [...sources, ...itemSource.filter((s) => /^D\d{3}$/.test(s))], keys));
   const uses = usedBy(cites, [id, ...pool.map((f) => f.id)]);
   out.push(`## Used by (${uses.length})`, ...(uses.length ? uses : ["(nothing yet)"]), "");
+  if (entity) out.push(...webLines(model, entity.id, new Set([...sources, ...itemSource])));
   // What the table knows of these by the end of Episode One (the last scene in Chapter 1's plan).
   const lastEpisodeOne = [...model.plan].filter((r) => /^Episode One/.test(r.episode || "")).pop();
   if (lastEpisodeOne && pool.length) {
@@ -255,7 +298,7 @@ export function whenReport(model) {
 
 /** The health strip as text. */
 export function healthReport(model, opts = {}) {
-  const snap = snapshot(model);
+  const snap = snapshot(model, { web: false });
   const { horizon, findings } = health(snap, opts);
   const out = [`# Health, up to the end of chapter ${horizon} (the event horizon)`, ""];
   if (!findings.length) out.push("Nothing needs attention inside the horizon.");
@@ -264,5 +307,27 @@ export function healthReport(model, opts = {}) {
   for (const [check, list] of Object.entries(groups)) {
     out.push(`## ${check} (${list.length})`, ...list.map((f) => `- ${f.id}: ${f.message}`), "");
   }
+  out.push(...webHealth(model));
   return out.join("\n");
+}
+
+/**
+ * The web's own health (design/linked-story.md): what the links say is wrong or missing. Nothing here fails the check; each is
+ * something a person should look at before the story grows over it.
+ */
+export function webHealth(model) {
+  const { G, book } = linkGraph(model);
+  const out = [];
+  const linked = (e) => {
+    const node = G.adj.get(`entity:${e.id}`);
+    if ((node?.in || []).some((x) => x.type !== "says" && x.type !== "cites") || (node?.out || []).length) return true;
+    return (G.factsByEntity.get(e.id) || []).some((f) => (G.adj.get(`fact:${f}`)?.out || []).some((x) => x.type === "mentions" || x.type === "about" || x.type === "thread"));
+  };
+  const alone = model.world.filter((e) => !linked(e));
+  if (alone.length) out.push(`## nothing links to them (${alone.length})`, ...alone.map((e) => `- ${e.id}: no fact, thread, scene or page names it and its facts name nothing: give it a names: line, or link it from a thread`), "");
+  const extras = book.cast.filter((c) => !c.entity);
+  if (extras.length) out.push(`## Book cast with no entity (${extras.length})`, ...extras.map((c) => `- ${c.id}: no NPC file's canon link and no name stands for ${c.name}`), "");
+  const unplaced = book.pages.filter((p) => !p.place && p.kind === "scene");
+  if (unplaced.length) out.push(`## Book pages set nowhere (${unplaced.length})`, ...unplaced.map((p) => `- ${p.id}: no place, so it cannot appear under one in the Codex`), "");
+  return out;
 }

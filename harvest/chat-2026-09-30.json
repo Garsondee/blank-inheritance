@@ -1,0 +1,292 @@
+{
+  "date": "2026-09-30",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "Px3sGEgZyKFiF1J6",
+      "at": "2026-09-30T18:32:13.200Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 30 Sep, 15:04 (build 9d36e68b4a07cdd7).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nScenes whose content changed: Canteen, School: Period Two, The Long Afternoon, The Night Off, The Override, The Road In, discovery--the-magic-show, rest--bathhouse and 10 more\nEpisodes changed: episode-c1e1-mothers-maiden-name, episode-c1e2-scheduled-exercise\nThe scene list itself changed.\nPeople changed: aucourt, chiyo, daisuke, faruq, gennai, genzo, grenna, hachi and 32 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n34 scenes checked against the latest content, 14 old map pins removed.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "idKLmO8aiFcbcSJP",
+      "at": "2026-09-30T18:36:24.806Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Athletics Check\nStrength +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 13
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "XCCfN3jg8dpTH06l",
+      "at": "2026-09-30T18:36:30.384Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Occultism Check\nIntelligence +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 16
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "iPyvcg9X1U2KVcay",
+      "at": "2026-09-30T18:36:39.244Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Reflex Saving Throw\nDexterity +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 18
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "qi3lhUIFxEvYCP3u",
+      "at": "2026-09-30T18:36:41.296Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Religion Check\nWisdom +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 19
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "JVkbrOqNGowYELNz",
+      "at": "2026-09-30T18:36:46.841Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Perception Check\nWisdom +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 18
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "o0vIu3neMqRg5DWD",
+      "at": "2026-09-30T18:38:18.121Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Reflex check.\n@Check[reflex]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "0WZkRWnylw25l1uS",
+      "at": "2026-09-30T18:38:23.453Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Religion check.\n@Check[religion]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "EuvQulitv9mXA8Cs",
+      "at": "2026-09-30T18:38:42.031Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Religion check.\n@Check[religion]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "3RKrTBV6AdrTWwVq",
+      "at": "2026-09-30T18:38:50.242Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Piloting Check\nDexterity +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 4
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "TSP6jRjmLjNRp8by",
+      "at": "2026-09-30T18:38:58.201Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Nature check.\n@Check[nature]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "jOfywIRJhkVlaUpi",
+      "at": "2026-09-30T18:39:03.685Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Nature Check\nWisdom +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 4
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "DJbFF4pVnfumXh3M",
+      "at": "2026-09-30T18:39:08.979Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Piloting check.\n@Check[piloting]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "AgdpzqyZC3xpQDtD",
+      "at": "2026-09-30T18:39:38.900Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Thievery check.\n@Check[thievery]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "uHEtamjQz5gQICgy",
+      "at": "2026-09-30T18:45:26.201Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Athletics check.\n@Check[athletics]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "LbXfFEmHit7MNZ9C",
+      "at": "2026-09-30T18:46:36.920Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Acrobatics check.\n@Check[acrobatics|dc:44]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "blRzan3d7jIAPA0V",
+      "at": "2026-09-30T18:46:44.345Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Acrobatics Check\n\n    acrobatics DC 44\n\n    Result: Critical Failure by -33\n\n\nDexterity +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 11
+        }
+      ],
+      "check": {
+        "type": "skill-check",
+        "slug": "acrobatics",
+        "outcome": "criticalFailure",
+        "dc": 44
+      },
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "ds2ekKNJdhvqWIlA",
+      "at": "2026-09-30T18:47:14.831Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Nature Check\nWisdom +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 15
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "F2rmxBzSTFPELeaM",
+      "at": "2026-09-30T18:47:19.112Z",
+      "author": "Gamemaster",
+      "speaker": "Candidate 4",
+      "text": "Deception Check\nCharisma +0Untrained +0",
+      "rolls": [
+        {
+          "formula": "1d20",
+          "total": 15
+        }
+      ],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "Zft5bKVrMLDTX1jX",
+      "at": "2026-09-30T18:55:24.696Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Shucks Mordant check.\n@Check[perception]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "Dq1tYAVIFu8MBWx4",
+      "at": "2026-09-30T19:03:13.625Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a The Deputy Director check.\n@Check[perception]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

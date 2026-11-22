@@ -1,0 +1,41 @@
+{
+ "$comment": "Paintings measured from scratch as test beds for scene geometry and for Stagecraft in general (Ingram, 2026-11-21: five scenes, a good variety, in their own Stagecraft folder on the server). Each is a scene of the scene set's group stagecraft-tests; `python tools/scene-geometry/run.py <id> --stage` writes its stage into stages.json. No story, no cast.",
+ "beds": [
+  {
+   "id": "test-bed-office",
+   "art": "episode-c1e2--the-hammer",
+   "name": "Test bed: the office",
+   "why": "a small room seen straight on, a big desk in front of where people stand, a window and a desk lamp"
+  },
+  {
+   "id": "test-bed-warehouse",
+   "art": "episode-c1e2--the-long-afternoon",
+   "name": "Test bed: the warehouse",
+   "why": "a deep room in one-point perspective, a shaft of afternoon sun"
+  },
+  {
+   "id": "test-bed-wet-street",
+   "art": "episode-c1e2--first-contact",
+   "name": "Test bed: the wet street",
+   "why": "outdoors at night, rails running away into the distance, one strong headlight, reflections on a wet road"
+  },
+  {
+   "id": "test-bed-neon-front",
+   "art": "episode-c1e2--the-night-off",
+   "name": "Test bed: the neon front",
+   "why": "outdoors at night, a building seen almost straight on, many small coloured lights"
+  },
+  {
+   "id": "test-bed-atrium",
+   "art": "directorate-headquarters--atrium",
+   "name": "Test bed: the atrium",
+   "why": "cool daylight on concrete, stairs and tall columns: a different palette, and the likeliest to have tilted uprights"
+  },
+  {
+   "id": "test-bed-tatami-room",
+   "art": "stagecraft-test--tatami-room",
+   "name": "Test bed: the tatami room",
+   "why": "a sunlit tatami room seen straight on: open floor at several depths, a low table to stand behind, low sun through the windows and a paper lamp; staged with care to look at Stagecraft as a whole (from the improv backdrop homes-09)"
+  }
+ ]
+}

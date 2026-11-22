@@ -1,6 +1,6 @@
 import { deriveFoundryId } from "../ids.mjs";
 import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
-import { resolveTokenRing } from "./token-ring.mjs";
+import { buildPrototypeToken } from "./prototype-token.mjs";
 
 /**
  * creature.schema.json (combatStatblock) -> sf2e "npc" Actor.
@@ -38,10 +38,7 @@ export async function buildCreatureActorData(source, { tokenImage = null, portra
     type: "npc",
     system,
     items,
-    prototypeToken: {
-      ring: resolveTokenRing("creature", source),
-      ...(tokenImage ? { texture: { src: tokenImage } } : {})
-    },
+    prototypeToken: buildPrototypeToken("creature", source, { tokenImage }),
     ...(portraitImage ? { img: portraitImage } : {})
   };
 }

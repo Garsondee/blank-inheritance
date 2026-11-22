@@ -1,0 +1,83 @@
+{
+  "date": "2026-09-27",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "eWF9hYmLtVK4fGdp",
+      "at": "2026-09-27T14:57:35.370Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 27 Sep, 15:38 (build 8ed8a3fdb8684cba).\nNew scenes: 00. From Up Here\nRemoved old documents: Contact, Unclassified (actor), Contact, Unclassified (journal), Mother's Maiden Name (Again) (journal), Second Contact (journal), The Squeeze (journal)\nThe scene list itself changed.\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n33 scenes checked against the latest content, 14 pins on the map.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "oUSBiJ7g1l6TDOno",
+      "at": "2026-09-27T16:32:58.339Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 27 Sep, 17:31), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "MC8cy5Z68oi8DHhn",
+      "at": "2026-09-27T16:35:42.786Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 27 Sep, 17:31 (build 9de468c84e83524d).\nScenes whose content changed: As Discussed, Assembly, Canteen, Familiarisation, First Contact, Intake Medicals, Kit Issue, School: Period One and 9 more\nEpisodes changed: episode-c1e1-mothers-maiden-name, episode-c1e2-scheduled-exercise\nThe scene list itself changed.\nPeople changed: deputy-director, manako, nobu, section-officer, shop-boss, transparency-advocate\nPlaces changed: 2 locations\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n34 scenes checked against the latest content, 14 pins on the map.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "StdCEqyrmw4qF1Aq",
+      "at": "2026-09-27T20:16:59.785Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 27 Sep, 21:16 (build 8c6303c2c808f4c2).\nScenes whose content changed: As Discussed, Assembly, From Up Here, Intake Medicals, The Errand\nEpisodes changed: episode-c1e1-mothers-maiden-name\n34 scenes checked against the latest content, 14 pins on the map.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "7nObzHQifV7ZMbPR",
+      "at": "2026-09-27T20:51:59.770Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 27 Sep, 21:51 (build 7fc5a3ce77309bb0).\nSoundscapes changed: episode-c1e1--from-up-here\n34 scenes checked against the latest content, 14 pins on the map.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "s1TCqW1hZp43se61",
+      "at": "2026-09-27T21:00:54.967Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 27 Sep, 22:00), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "Qa30hMieNN5Imr5C",
+      "at": "2026-09-27T21:03:58.467Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 27 Sep, 22:00 (build 868e181ed9541e81).\nAudio playlists rebuilt: Music — Moment Of Cool, Music — Battle, Music — Briefing, Music — Mystery, Music — Playful, Music — Relaxed, Music — Thoughtful, Music — Reserved and 5 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n34 scenes checked against the latest content, 14 pins on the map.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-07",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "at": "2026-10-07T02:12:38.067Z",
+      "tag": null,
+      "text": "night of day 1.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 1 evening",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-07T02:12:40.819Z",
+      "tag": null,
+      "text": "Day 2 begins — morning.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 1 night",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-07T02:12:43.829Z",
+      "tag": null,
+      "text": "afternoon of day 2.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 2 morning",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-07T02:12:44.994Z",
+      "tag": null,
+      "text": "evening of day 2.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 2 afternoon",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-07T02:12:46.274Z",
+      "tag": null,
+      "text": "night of day 2.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 2 evening",
+        "author": "Gamemaster"
+      }
+    }
+  ]
+}

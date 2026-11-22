@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-01",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "at": "2026-10-01T00:40:22.513Z",
+      "tag": null,
+      "text": "Admin: the world was reset to the start of Mother's Maiden Name (Again). Undo is available from the admin panel.",
+      "context": {
+        "scene": "00. From Up Here",
+        "mode": null,
+        "subject": null,
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-01T01:12:40.629Z",
+      "tag": null,
+      "text": "afternoon of day 1.",
+      "context": {
+        "scene": "00. From Up Here",
+        "mode": "theatre",
+        "subject": "day 1 morning",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-01T01:12:48.040Z",
+      "tag": null,
+      "text": "evening of day 1.",
+      "context": {
+        "scene": "00. From Up Here",
+        "mode": "theatre",
+        "subject": "day 1 afternoon",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-01T01:25:37.665Z",
+      "tag": null,
+      "text": "Scene closed -- went well.",
+      "context": {
+        "scene": "From Up Here",
+        "mode": "social",
+        "subject": "episode-c1e1--from-up-here",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-01T01:28:48.555Z",
+      "tag": null,
+      "text": "criticalSuccess on Recognise the mark.",
+      "context": {
+        "scene": "01. The Road In",
+        "mode": null,
+        "subject": "a-mark-at-head-height::outcome::criticalSuccess",
+        "author": "Gamemaster"
+      }
+    }
+  ]
+}

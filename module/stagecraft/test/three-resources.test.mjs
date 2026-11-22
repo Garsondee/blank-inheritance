@@ -6,9 +6,35 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as THREE from "three";
 import { Tracker } from "../scripts/render/three/support.mjs";
-import { CardView } from "../scripts/render/three/cards.mjs";
+import { CardView, BAND_GLOW, CONTROL_GOLD } from "../scripts/render/three/cards.mjs";
+import { STICK } from "../scripts/render/stick.mjs";
 import { ShadowWatch, STEPS } from "../scripts/render/three/shadows.mjs";
 import { pixelRatioFor, tierSettings } from "../scripts/render/contract.mjs";
+import { Post, gradeSource, GRAIN, grainHash, grainSeed } from "../scripts/render/three/post.mjs";
+
+/* ---------------------------------------------------------------- one full-size buffer, not two (audit 2026-11-21, P1) */
+
+test("the post-processing chain draws every frame into one buffer, so the composer's other full-size one is never allocated", () => {
+  // A stand-in renderer that records every buffer bound. A WebGL buffer is only allocated the first time it is bound, so a buffer
+  // never bound costs nothing; left to the default, the last pass swapped the two and frames took turns between them.
+  const bound = [];
+  let current = null;
+  const renderer = {
+    autoClear: true, autoClearColor: true, autoClearDepth: true, autoClearStencil: true,
+    getPixelRatio: () => 1, getRenderTarget: () => current, setRenderTarget: (t) => { current = t; bound.push(t); },
+    getClearColor: (c) => c, setClearColor() {}, getClearAlpha: () => 1, clear() {}, clearDepth() {}, render() {},
+    state: { buffers: { stencil: { setTest() {} } } }
+  };
+  const post = new Post(renderer, new THREE.Scene(), new THREE.PerspectiveCamera(), { width: 64, height: 32, samples: 4 });
+  for (let f = 0; f < 5; f++) post.render(f * 0.05);
+  const { renderTarget1, renderTarget2 } = post.composer;
+  const used = post.drawTarget;
+  const other = used === renderTarget1 ? renderTarget2 : renderTarget1;
+  assert.equal(post.grain.needsSwap, false, "the last pass draws to the screen and hands nothing on");
+  assert.ok(bound.includes(used), "the stage is drawn into the buffer drawTarget names");
+  assert.equal(bound.filter((t) => t === other).length, 0, "the other full-size buffer is never bound, over five frames");
+  assert.equal(bound.filter((t) => t === null).length >= 5, true, "every frame ends on the screen");
+});
 
 /* ---------------------------------------------------------------- scoped tracking */
 
@@ -96,6 +122,96 @@ test("a card that leaves frees its own pictures, shapes and materials, and none 
   assert.equal(root.size, bare, "a card that comes and goes leaves nothing behind, however often");
 });
 
+test("a lighting look grades the stage and leaves the black round it black: every colour push waits on light", () => {
+  // seen 2026-11-21: Dusk turned the black under the painting into a red slab, Night into a navy one
+  const src = gradeSource();
+  const pushes = src.split("\n").filter((l) => /c\.rgb \+=/.test(l) && !/hash\(/.test(l));
+  assert.ok(pushes.length >= 3, "warmth and tint, the shadow colour and the highlight colour");
+  assert.ok(pushes.every((l) => /\blit \*/.test(l)), `every push is scaled by lit:\n${pushes.join("\n")}`);
+  assert.match(src, /float lit = smoothstep\(0\.0, 0\.004, max\(max\(c\.r, c\.g\), c\.b\)\);/, "lit is 0 only where nothing was drawn");
+  assert.match(src, /mix\(c\.rgb, \(c\.rgb - 0\.5\) \* uContrast \+ 0\.5, lit\)/, "a contrast below 1 does not lift that black to grey either");
+});
+
+/* ---------------------------------------------------------------- the grain boils, it does not scroll (2026-11-21) */
+
+/** The grain field the shader draws for one seed, over a patch of pixels (the JavaScript twin of its hash13). */
+const grainField = (seed, w = 48, h = 48, at = [0, 0]) => {
+  const out = new Float64Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const px = at[0] + x, py = at[1] + y;
+    out[y * w + x] = grainHash(px, py, seed) + grainHash(px + 17, py + 17, seed + 3.1) - 1;
+  }
+  return out;
+};
+
+/** How alike two fields are with the second moved by (dx, dy): Pearson's r over the pixels both cover. */
+function likeness(a, b, dx, dy, w = 48, h = 48) {
+  const xs = [], ys = [];
+  for (let y = 8; y < h - 8; y++) for (let x = 8; x < w - 8; x++) { xs.push(a[y * w + x]); ys.push(b[(y + dy) * w + (x + dx)]); }
+  const mean = (v) => v.reduce((s, n) => s + n, 0) / v.length;
+  const mx = mean(xs), my = mean(ys);
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < xs.length; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+  return sxy / Math.sqrt(sxx * syy);
+}
+
+test("each frame of grain is drawn afresh, not the last frame slid over (Ingram: 'more like a scrolling texture than evolving grain')", () => {
+  const frame = 1 / GRAIN.rate;
+  // the top left of the window, and a patch far across a big one, where single precision bites hardest
+  for (const at of [[0, 0], [3700, 1800]]) {
+    const a = grainField(grainSeed(10 * frame + 0.001), 48, 48, at);
+    const b = grainField(grainSeed(11 * frame + 0.001), 48, 48, at);
+    let worst = 0;
+    for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) worst = Math.max(worst, Math.abs(likeness(a, b, dx, dy)));
+    assert.ok(worst < 0.12, `at ${at}: the next frame's grain matches no shift of this one (worst r ${worst.toFixed(3)})`);
+    assert.ok(Math.abs(likeness(a, a, 1, 0)) < 0.12 && Math.abs(likeness(a, a, 0, 1)) < 0.12, `at ${at}: a grain is not like its neighbour`);
+    assert.ok(likeness(a, a, 0, 0) > 0.999, "(the measure itself: a field is like itself)");
+    const spread = Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length);
+    assert.ok(spread > 0.3 && spread < 0.5, `at ${at}: two hashes make a soft triangle of spread about 0.41 (${spread.toFixed(3)})`);
+  }
+});
+
+test("the grain changes once a frame of film and holds between, and the shader seeds it per pixel, never through a sine of the time", () => {
+  const frame = 1 / GRAIN.rate;
+  assert.equal(grainSeed(3 * frame + 0.002), grainSeed(3 * frame + 0.03), "one frame of film, one seed");
+  assert.notEqual(grainSeed(3 * frame + 0.002), grainSeed(4 * frame + 0.002), "the next frame, another");
+  const src = gradeSource();
+  assert.doesNotMatch(src, /sin\(/, "no sine-of-time hash, which moves the whole pattern when the time changes");
+  assert.match(src, /hash13\(vec3\(px, uSeed\)\)/, "the seed is a third coordinate of the hash");
+  assert.match(src, /c\.rgb \+= lit \* g \* uAmount/, "and the grain is kept off the black round the stage");
+  assert.ok(src.indexOf("c.rgb = mix(lo, hi") < src.indexOf("float g = hash13"), "it is added after the output transform, in the light the eye sees");
+});
+
+test("the ring and outline round a card its player controls are brass drawn over the picture, not a glow added to its light", async () => {
+  // 2026-11-21: added to the light, under bloom, the ring read as another of the "neon donuts"
+  const { make } = crowd();
+  const card = await make("held", "#44aadd");
+  for (const [name, part] of [["ring", card.ring], ["outline", card.halo]]) {
+    assert.equal(part.material.blending, THREE.NormalBlending, `the ${name} is drawn over the picture`);
+    assert.equal(part.material.color.getHex(), CONTROL_GOLD, `the ${name} is brass`);
+    assert.ok(part.material.opacity < 0.9, `the ${name} is not at full strength`);
+  }
+});
+
+test("an owner's card is marked by a band of lacquer round its stick in their colour, not by a glowing ring", async () => {
+  // Ingram, 2026-11-21: "the neon donuts aren't a great fit for the visuals"
+  const { make } = crowd();
+  const card = await make("owned", "#44aadd");
+  assert.ok(card.band, "an owner's card has the band");
+  assert.ok(card.band.parent === card.rod, "on the stick, so it shows only while the stick is out");
+  const colour = new THREE.Color("#44aadd");
+  assert.equal(card.band.material.color.getHex(), colour.getHex(), "in the owner's own colour");
+  const glow = card.band.material.emissive;
+  assert.ok(glow.r <= colour.r * BAND_GLOW + 1e-6 && glow.g <= colour.g * BAND_GLOW + 1e-6 && glow.b <= colour.b * BAND_GLOW + 1e-6 && card.band.material.emissiveIntensity <= 1, "painted on: it gives off a little of its colour, never a glow");
+  const p = card.band.geometry.parameters;
+  assert.ok(p.radiusTop <= STICK.top + 1 && p.radiusBottom <= STICK.top + 1, "and it hugs the stick rather than standing out round it");
+  const meshes = [];
+  card.rod.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  assert.ok(meshes.every((m) => (m.material.emissiveIntensity ?? 0) <= 1), "nothing on the stick glows");
+  const nobody = await make("npc", null);
+  assert.equal(nobody.band, null, "a card nobody owns carries no band");
+});
+
 test("an emote that is replaced frees its material; a card that goes with an emote up frees it too", async () => {
   const { root, make } = crowd();
   const card = await make("a");
@@ -163,10 +279,13 @@ test("a window is drawn at the display's own scale, up to the cap and the pixel 
   const high = tierSettings("high");
   const px = (w, h, r) => w * h * r * r;
   assert.equal(pixelRatioFor(1280, 720, 1, high), 1);
-  assert.equal(pixelRatioFor(2560, 1271, 1.5, high), 1.5, "the bench's own window (7.3 million pixels) is untouched");
-  assert.equal(pixelRatioFor(1920, 1080, 2, high), 2, "full HD at twice is 8.3 million: within the budget");
+  const hers = pixelRatioFor(2560, 1271, 1.5, high);
+  assert.ok(hers > 1.3 && hers < 1.32, `Ingram's window (7.3 million pixels at 1.5) is drawn at about 1.31, within the 5.6 million budget: ${hers}`);
+  assert.ok(px(2560, 1271, hers) <= high.maxPixels + 1);
+  assert.equal(pixelRatioFor(1920, 1080, 1.25, high), 1.25, "full HD at 1.25 is 3.2 million: untouched");
+  assert.equal(pixelRatioFor(2560, 1440, 1, high), 1, "a 1440p window at its own scale is untouched");
   const crowded = pixelRatioFor(2560, 1440, 2, high);
-  assert.ok(crowded < 2 && crowded > 1.4, `a 1440p window on a display scaled to 2 comes down to ${crowded.toFixed(2)}`);
+  assert.ok(crowded < 2 && crowded > 1.2, `a 1440p window on a display scaled to 2 comes down to ${crowded.toFixed(2)}`);
   assert.ok(px(2560, 1440, crowded) <= high.maxPixels + 1, "and lands within the budget");
   assert.equal(pixelRatioFor(2560, 1440, 3, high), crowded, "the cap of 2 applies before the budget");
   assert.equal(pixelRatioFor(5120, 2880, 1, high), 1, "a window already over the budget is not drawn at less than one to one");
@@ -174,4 +293,25 @@ test("a window is drawn at the display's own scale, up to the cap and the pixel 
   assert.equal(pixelRatioFor(1280, 720, undefined, high), 1, "and one that says nothing gets one to one");
   const low = tierSettings("low");
   assert.equal(pixelRatioFor(2560, 1440, 2, low), 1, "the light stage never draws above one to one");
+});
+
+test("only the page is drawn: the last pass blacks out the margin round it, softly, with no grain there, and the vignette is the picture's own", () => {
+  // Ingram, 2026-11-21: "show as much of the scene as possible with a margin around the edge to give a little breathing room"
+  const src = gradeSource();
+  assert.match(src, /c\.rgb \*= framed;/, "outside the page, nothing");
+  assert.match(src, /lit \*= framed;/, "and no grain on the margin");
+  assert.match(src, /vec2 d = \(vUv - \(uFrame\.xy \+ uFrame\.zw\) \* 0\.5\) \/ max\(uFrame\.zw - uFrame\.xy/, "the vignette darkens towards the picture's own edges");
+  assert.match(src, /float a = lo <= 0\.0 \? 1\.0 : smoothstep\(lo, lo \+ f, v\);/, "an edge at or past the window's is not faded");
+  const renderer = {
+    autoClear: true, autoClearColor: true, autoClearDepth: true, autoClearStencil: true,
+    getPixelRatio: () => 1, getRenderTarget: () => null, setRenderTarget() {}, getClearColor: (c) => c, setClearColor() {},
+    getClearAlpha: () => 1, clear() {}, clearDepth() {}, render() {}, state: { buffers: { stencil: { setTest() {} } } }
+  };
+  const post = new Post(renderer, new THREE.Scene(), new THREE.PerspectiveCamera(), { width: 64, height: 32, samples: 0 });
+  post.setFrame({ left: 300, top: 40, right: 1900, bottom: 940 }, 2000, 1000, 6);
+  const f = post.grain.uniforms.uFrame.value;
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  assert.ok(near(f.x, 0.15) && near(f.y, 0.06) && near(f.z, 0.95) && near(f.w, 0.96), `the page in the pass's own coordinates, 0 at the bottom: ${f.toArray()}`);
+  const e = post.grain.uniforms.uFeather.value;
+  assert.ok(near(e.x, 0.003) && near(e.y, 0.006), "the soft edge, six pixels each way");
 });

@@ -1,7 +1,7 @@
 /**
  * The live check's chalk checks (tools/stagecraft/chalk-checks.mjs), run on the bench: the module's real host, kit and
  * painted wall (host.html, its store a stand-in for the world journal that the page's tabs share, as Foundry shares a
- * journal), put onto the live check's own stage (check-stage.mjs) and driven in headless Chrome with a real graphics card,
+ * journal), put onto the live check's own stage (check-stage.mjs) and driven in headless Chrome (on SwiftShader, kit.mjs),
  * real strokes, real clicks and real keys, as a GM and as a player. It proves the checks themselves, and the probe they
  * read the stage with (chalk-probe.mjs), so the live check can be kept up with the module without a licensed Foundry. The
  * live check in Foundry stays the proof that chalk works there; what only Foundry has (the journal's ownership, a reload,
@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { installProbe, stageHost, chalkState } from "../chalk-probe.mjs";
 import { DESCRIPTION, CAST } from "../check-stage.mjs";
 import { gmChalk, wallNow, afterRebuild, playerArrives, twoScreens, flatChalk } from "../chalk-checks.mjs";
+import { chromeArgs } from "./kit.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..", "..");
@@ -41,7 +42,7 @@ for (let i = 0; i < 50 && !(await up()); i++) await sleep(200);
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: "new",
-  args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--window-size=1920,1080"],
+  args: chromeArgs(),
   defaultViewport: { width: 1920, height: 1080 }
 });
 const errors = [];
@@ -54,15 +55,14 @@ async function open(seat, { tier = null } = {}) {
   await installProbe(page);
   await page.goto(`http://127.0.0.1:${PORT}/tools/stagecraft/bench/host.html?stage=haunt-the-paper-lantern${seat === "player" ? "&seat=player" : ""}${tier ? `&tier=${tier}` : ""}`);
   await page.waitForFunction(() => window.bench?.ready === true, { timeout: 30000 });
-  // what Foundry has and the bench does not: the module's api, the chalk journal (the bench's store, in the shape Foundry
-  // keeps it: one page per scene and painter), and a wipe that remembers it asked
+  // what Foundry has and the bench does not: the module's api, and the chalk journal (the bench's store, in the shape Foundry
+  // keeps it: one page per scene and painter). Wipe asks with a second press now (foundry/arm.mjs), not a dialog.
   await page.evaluate(() => {
     const store = window.benchChalkStore;
     const pageOf = (key, p) => ({ id: key, getFlag: (ns, k) => (ns === "stagecraft" && k === "chalk" ? { v: 2, scene: key.split("|")[0], by: p.by, since: p.since, tiles: p.tiles, history: p.history } : undefined) });
     const entry = { ownership: { default: 3 }, getFlag: (ns, k) => (ns === "stagecraft" && k === "chalk" ? true : undefined), get pages() { return [...store.pages].map(([key, p]) => pageOf(key, p)); } };
     game.journal = [entry];
     game.modules = new Map([["stagecraft", { api: { stage: () => (window.bench.host?.backend ? { stage: window.bench.host.stage, backend: window.bench.host.backend } : null) } }]]);
-    foundry.applications.api.DialogV2.confirm = async () => { window.askedToWipe = true; return true; };
   });
   // the live check's stage in place of the bench's own
   const ok = await page.evaluate(async (description, cast) => {
@@ -86,8 +86,7 @@ try {
   const t = {
     check, gm, player, scene: "bench-scene", gmId: "gm", playerId: "p1",
     shot: (name, page) => page.screenshot({ path: path.join(SHOTS, `live-${name}.jpg`), type: "jpeg", quality: 85 }),
-    trace: async (label, page) => { if (verbose) console.log(`  [${label}]`, JSON.stringify(await chalkState(page), (k, v) => (k === "composite" || k === "tiles3d" ? v?.length : v))); },
-    answerWipe: (page) => page.evaluate(() => window.askedToWipe === true)
+    trace: async (label, page) => { if (verbose) console.log(`  [${label}]`, JSON.stringify(await chalkState(page), (k, v) => (k === "composite" || k === "tiles3d" ? v?.length : v))); }
   };
 
   await gm.bringToFront();

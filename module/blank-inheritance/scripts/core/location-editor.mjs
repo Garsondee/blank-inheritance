@@ -457,8 +457,8 @@ export function validateRecord(record) {
     if (record.beforeVia !== null && typeof record.beforeVia !== "string") problems.push('op "site" beforeVia must be a record id or null');
     if (record.offMap !== null && record.offMap !== undefined) {
       if (!isOffMapReason(record.offMap)) problems.push(`op "site" offMap ${JSON.stringify(record.offMap)} is not a known reason`);
-      if (record.locationId || record.viaRecord) problems.push('op "site" is either placed at a location or off the map, not both');
-      if (record.target?.kind !== "scene") problems.push('only a scene can be marked off the map');
+      if (record.locationId || record.viaRecord) problems.push('op "site" is either placed at a location or a meta place, not both');
+      if (record.target?.kind !== "scene") problems.push('only a scene can be made a meta place');
     }
     if (record.geometry !== null) problems.push('op "site" must have geometry null');
     if (record.fields !== null) problems.push('op "site" must have fields null');

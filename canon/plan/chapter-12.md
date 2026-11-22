@@ -18,8 +18,8 @@ The accusation. Nothing in the fiction names Manako as the author for them. When
 status: sketch · by: claude · source: D071, D040 · from: cb:ch12.table.2, cb:rules.5 · kind: event · pace: up · threads: manako-and-cicada
 
 ### beat--the-revenge-list
-Manako's revenge list surfaces, with two names on it: Shucks and Nobu. The hunt turns into protecting them.
-status: sketch · by: claude · source: D071 · from: cb:ch12.table.3 · kind: event · pace: up · threads: manako-and-cicada
+The pattern behind Cicada's actions surfaces: some of its targets are people who wronged Manako, Shucks and Nobu among them. The hunt turns into protecting them.
+status: sketch · by: claude · source: D071, D106 · from: cb:ch12.table.3 · kind: event · pace: up · threads: manako-and-cicada
 
 ### beat--manako-accepts
 Manako learns, from the Fixer's books or from the party, that his "sacred" demonstrations were timed by the crime lords to cover their heists, and he accepts what he has become.

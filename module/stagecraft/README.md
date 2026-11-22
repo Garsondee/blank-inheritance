@@ -9,7 +9,7 @@ chalk** for graffiti that stays on the wall between sessions. Where a scene is a
 three.js instead of Foundry's canvas; Foundry keeps drawing everything that is not the scene.
 
 **Status: early.** Version 0.1.0. Foundry v14 only. Works today: the takeover of a flagged scene, the lit stage, picking
-up and moving your own card, the wiggle and the bang, zones, marks, the box of chalk with a GM strip, held cards moving on everyone's screen, and a flat stage (a plain 2D canvas) for machines that cannot draw the 3D one. Not yet: the adventure's bridge file, and any deploy.
+up and moving your own card, the wiggle and the bang, zones, marks, the box of chalk, the GM's controls (a small Stage key, or a home another module gives them), held cards moving on everyone's screen, and a flat stage (a plain 2D canvas) for machines that cannot draw the 3D one. Not yet: the adventure's bridge file, and any deploy.
 
 ## Working on it
 
@@ -32,8 +32,9 @@ Foundry** (a new module folder is only discovered at start), enable it in a worl
 - **Cards**: click and hold a card to pick it up by its stick; move the pointer to carry it; let go to put it down. Space
   hops, N nods, B bows, X shakes its head, T turns its back (rebindable in Foundry's controls).
 - **Chalk**: where a scene allows it, a small box of chalk stands on the floor. Click a stick (or the felt eraser) and draw;
-  Escape, a right click or the same stick again puts it back. A GM gets a strip along the top: chalk off or on for this
-  scene whatever the scene says, freeze the wall, undo, wipe, hide it.
+  Escape, a right click or the same stick again puts it back. A GM gets the Chalk section of their controls: who may draw on
+  this scene whatever the scene says, freeze the wall, undo, wipe (a second press, never a dialog), hide it.
+- **The GM's controls** (the GM's only, `foundry/rail.mjs`): one compact panel with a row of small keys along its top, Scene, Cast, Light, Chalk, Table and More, each showing one section. Another module gives the panel a home of its own (`api.controls.setHome`; the adventure stands it in its GM Book's Stage drawer); with none, a small Stage key on the stage opens it under the key. Until 2026-11-21 it was the wing rail, six keys beside the GM's left drawer (module.md §41, §43).
 - **Settings** (each player's own): picture quality, how visible zone outlines are at rest, calm mode (no flashes, sparks or
   grain; also on when Foundry's Photosensitive Mode or the system's reduced-motion setting is).
 

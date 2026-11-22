@@ -13,12 +13,12 @@ It was built as two institutions on adjoining plots, an ordinary secondary schoo
 status: sketch · by: claude · source: D076 · from: loc:main-school-complex, b-loc:main-school-complex.what-s-established · known: some · told: later
 
 ## main-school-complex.the-real-archive
-Every student's placement test is scored here before the results reach their family. The registrar's office on the second floor keeps the real archive, the underlying test data rather than the grades handed back, and almost nobody in the building has been told what the Directorate does with it.
-status: sketch · by: claude · source: D076 · from: loc:main-school-complex, b-loc:main-school-complex.what-s-established · known: few · told: later
+Every student's placement test is scored here before the results reach their family. The registrar's office on the second floor keeps the real archive, the underlying test data rather than the grades handed back, and almost nobody in the building knows what the Directorate does with it. It is where several unusual results in one cohort would first show on paper, if anyone compared notes across sections; nobody does yet.
+status: sketch · by: claude · source: D076, D116 · from: loc:main-school-complex, b-loc:main-school-complex.what-s-established · known: few · told: later
 
 ## main-school-complex.nobody-compares
 The registrar's office is where several unusual results in one cohort would first show on paper, if anyone there compared notes across sections. Nobody does yet; whether and when somebody starts is for the table.
-status: sketch · by: claude · source: D076 · from: loc:main-school-complex, b-loc:main-school-complex.what-s-established, b-loc:main-school-complex.open · known: nobody · told: later
+status: cut · source: D076, D116 · from: loc:main-school-complex, b-loc:main-school-complex.what-s-established, b-loc:main-school-complex.open · known: nobody · told: later · merged: main-school-complex.the-real-archive
 
 ## Cards
 

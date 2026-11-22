@@ -33,7 +33,8 @@ export const SHAPES = Object.freeze({
   montage: { label: "Everyone's moment", icon: "fa-users" },
   breather: { label: "Breather", icon: "fa-mug-hot" },
   journey: { label: "Journey", icon: "fa-route" },
-  ending: { label: "Ending", icon: "fa-flag-checkered" }
+  ending: { label: "Ending", icon: "fa-flag-checkered" },
+  improvised: { label: "Made at the table", icon: "fa-plus" }
 });
 
 export const LEVER_STYLE = Object.freeze({

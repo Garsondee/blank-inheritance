@@ -177,7 +177,7 @@ export function createPlay(ctx) {
     for (const n of play.nodes) {
       const p = g.pos.get(n.id);
       const isStack = Boolean(n.members);
-      const card = el("div", ["pl-card", `k-${n.kind}`, `s-${n.state}`, p.chip ? "chip" : "", isStack ? "stack" : "", n.fight ? "fight" : ""].filter(Boolean).join(" "));
+      const card = el("div", ["pl-card", `k-${n.kind}`, `s-${n.state}`, p.chip ? "chip" : "", isStack ? "stack" : "", n.fight ? "fight" : "", n.played ? "played" : ""].filter(Boolean).join(" "));
       card.style.left = `${p.x}px`;
       card.style.top = `${p.y}px`;
       card.style.width = `${p.w}px`;
@@ -198,7 +198,7 @@ export function createPlay(ctx) {
       }
       card.innerHTML = html.join("");
       const needs = play.edges.filter((e) => e.to === n.id).map((e) => play.byId.get(e.from)?.title).filter(Boolean);
-      card.title = [n.title, `${KIND_WORD[n.kind]} · ${STATE_WORD[n.state] || n.state}${n.fight ? " · a fight" : ""}`, metaOf(n), said.length ? said.join(" · ") : "", needs.length ? `follows: ${needs.join(", ")}` : ""].filter(Boolean).join("\n");
+      card.title = [n.title, `${KIND_WORD[n.kind]} · ${STATE_WORD[n.state] || n.state}${n.fight ? " · a fight" : ""}${n.played ? ` · played (${n.played})` : ""}`, metaOf(n), said.length ? said.join(" · ") : "", needs.length ? `follows: ${needs.join(", ")}` : ""].filter(Boolean).join("\n");
       const activate = (ev) => { ev.stopPropagation(); if (isStack) { ctx.state.stacks.add(n.id); ctx.redraw(); } else ctx.select(card.dataset.id); };
       card.addEventListener("click", activate);
       card.tabIndex = 0;

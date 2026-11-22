@@ -65,7 +65,7 @@ try {
   const openOn = async (episode, scene) => {
     await page.evaluate(async (e, s) => {
       await game.settings.set("blank-inheritance", "bookState", { version: 1, episode: e, reading: s, live: s, liveSince: Date.now() - 14 * 60000, flags: {}, picks: {}, attitudes: {}, landings: {}, results: {}, read: {}, threads: {}, events: [] });
-      await game.settings.set("blank-inheritance", "bookSize", "comfortable");
+      await game.settings.set("blank-inheritance", "bookWidth", 0);
       const api = game.modules.get("blank-inheritance").api;
       const b = foundry.applications.instances.get("bi-book") ?? api.toggleBook();
       if (b && !b.isOpen) b.setOpen(true);

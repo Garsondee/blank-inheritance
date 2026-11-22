@@ -1,5 +1,6 @@
 # A treated lens
 kind: thing
+names: the lens, treated lens, treated lenses, lens, lenses
 
 ## Pencil
 
@@ -24,8 +25,8 @@ There are three ways to get a lens of their own: ask Manako, who explains how to
 status: sketch · by: claude · source: D071 · from: cb:ch07.table.1, cb:ch07.choices.0 · known: few · told: in:chapter-07
 
 ## lens.flood
-Cicada gets treated lenses into thousands of hands, and within days crowds all over the city are looking up at the sky full of eyes. The Directorate bans the lenses and starts confiscating them, which looks like a cover-up and makes Cicada look right. It calls the sightings a hallucinogen on the glass, as the convention decided 38 years ago.
-status: sketch · by: claude · source: D071, D081 · from: cb:horror.2, cb:ch10.table.0, cb:ch10.table.1, cb:ch10.gm.1 · known: everyone · told: in:chapter-10
+Cicada gets treated lenses into thousands of hands, and within days crowds all over the city are looking up at the sky full of eyes. The Directorate bans the lenses and starts confiscating them, which looks like a cover-up and makes Cicada look right. It calls the sightings a hallucinogen on the glass, as the science conference decided in 4882 AR.
+status: sketch · by: claude · source: D071, D081, D113 · from: cb:horror.2, cb:ch10.table.0, cb:ch10.table.1, cb:ch10.gm.1 · known: everyone · told: in:chapter-10
 
 ## lens.feeds-it
 Every lens in the city is also a little Sap, and every one of them feeds the Watcher.

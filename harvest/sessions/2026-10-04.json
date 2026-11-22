@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-04",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "at": "2026-10-04T00:00:56.139Z",
+      "tag": null,
+      "text": "Scene closed -- went well.",
+      "context": {
+        "scene": "Assembly",
+        "mode": "social",
+        "subject": "episode-c1e1--assembly",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-04T11:42:38.170Z",
+      "tag": null,
+      "text": "The Bathhouse: Kazue Tsurumi is now friendly (shifted by hand).",
+      "context": {
+        "scene": "The Bathhouse",
+        "mode": null,
+        "subject": null,
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-04T11:42:41.896Z",
+      "tag": null,
+      "text": "The Bathhouse: Kazue Tsurumi is now helpful (shifted by hand).",
+      "context": {
+        "scene": "The Bathhouse",
+        "mode": null,
+        "subject": null,
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-04T11:42:49.815Z",
+      "tag": null,
+      "text": "The Bathhouse: Kazue Tsurumi is now friendly (shifted by hand).",
+      "context": {
+        "scene": "The Bathhouse",
+        "mode": null,
+        "subject": null,
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-10-04T11:42:50.630Z",
+      "tag": null,
+      "text": "The Bathhouse: Kazue Tsurumi is now indifferent (shifted by hand).",
+      "context": {
+        "scene": "The Bathhouse",
+        "mode": null,
+        "subject": null,
+        "author": "Gamemaster"
+      }
+    }
+  ]
+}

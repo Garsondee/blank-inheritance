@@ -1,0 +1,362 @@
+#!/usr/bin/env node
+// The one command for the Plot 2.0 folder.
+//
+//   node tools/plot.mjs check                         every check; exits 1 if any error
+//   node tools/plot.mjs build                         writes ledger/STATE.md
+//   node tools/plot.mjs brief <name or id> ...        everything the ledger holds about those things
+//   node tools/plot.mjs notes harvest                 numbers any new IB note in DEPTH.md or the house style, and every new mark made in the reader
+//   node tools/plot.mjs marks [--all]                 her marks from the reader, with the words around each, and how far she has read
+//   node tools/plot.mjs notes close N050 --did "..."  closes a note, and takes it out of the view
+//   node tools/plot.mjs notes list                    notes that are still open
+//   node tools/plot.mjs lock --because "C7: why"      accepts the decisions as they now stand
+//   node tools/plot.mjs validate <section> --note N   records that she has validated a section of DEPTH.md
+//   node tools/plot.mjs stamp <section|all>           records that a section was re-read against the ledger
+//   node tools/plot.mjs selftest                      proves that the checks catch what they should
+//   node tools/plot.mjs places [show|look|set|valid]  where each place stands on the map, checked one by one (C35)
+//   node tools/plot.mjs card <section>                a scene's mechanics card: its numbers for six, and what is missing (D145)
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  ROOT, read, write, exists, hash, list, alternatives, loadLedger, recordHash, decisionHash, depthSections, findNotes,
+  LEDGER, NOTED, closeRecordBlock,
+} from './lib.mjs';
+import { runChecks, sectionRefs, cardNameTests, norm, noteKey, cardContextFor } from './checks.mjs';
+import { parseCard, judgeCard, stillMissing } from './card.mjs';
+import { buildOverview, whereIs } from './overview.mjs';
+import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
+import { harvestMarks, answerMark, describeMarks, readingSummary } from './reader/ledger.mjs';
+import { cmdPlaces } from './places.mjs';
+
+const args = process.argv.slice(2);
+const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : null; };
+const today = () => new Date().toISOString().slice(0, 10);
+
+function printResult(r) {
+  const group = (items) => {
+    const by = new Map();
+    for (const it of items) by.set(it.code, [...(by.get(it.code) || []), it.msg]);
+    return by;
+  };
+  for (const [code, msgs] of group(r.errors)) { console.log(`\nERROR · ${code} (${msgs.length})`); msgs.slice(0, 25).forEach((m) => console.log(`  ${m}`)); if (msgs.length > 25) console.log(`  ... and ${msgs.length - 25} more`); }
+  for (const [code, msgs] of group(r.warnings)) { console.log(`\nwarning · ${code} (${msgs.length})`); msgs.slice(0, 12).forEach((m) => console.log(`  ${m}`)); if (msgs.length > 12) console.log(`  ... and ${msgs.length - 12} more`); }
+  const infos = group(r.info);
+  if (infos.size) console.log(`\nnoted: ${[...infos].map(([c, m]) => `${c} ${m.length}`).join(' · ')}`);
+  console.log(`\n${r.errors.length ? 'FAILED' : 'PASSED'}: ${r.errors.length} errors, ${r.warnings.length} warnings`);
+}
+
+function buildState(root, r) {
+  const { L, sections } = r;
+  const lock = exists(root, 'ledger/lock.json') ? JSON.parse(read(root, 'ledger/lock.json')) : { decisions: {}, validated: {} };
+  const count = (code, arr) => arr.filter((x) => x.code === code).length;
+  const lines = ['# State', '', `*Plot 2.0 · where the rewrite stands · written by the tools on ${today()}. Do not edit it by hand.*`, ''];
+  lines.push('## The check', '', `**${r.errors.length ? 'FAILING' : 'Passing'}:** ${r.errors.length} errors, ${r.warnings.length} warnings.`, '');
+  if (r.errors.length) lines.push(...r.errors.slice(0, 40).map((e) => `- ${e.code}: ${e.msg}`), '');
+  lines.push('## What there is', '');
+  lines.push(`- \`DEPTH.md\`: ${read(root, 'DEPTH.md').split(/\s+/).length.toLocaleString('en-GB')} words, ${sections.length} sections.`);
+  lines.push(`- The ledger: ${L.byFile.spine.length} dated events, ${L.byFile.secrets.length} secrets, ${L.byFile.cards.length} cards, ${L.byFile.plan.length - 1} sections of story, ${(L.byFile.voices || []).filter((v) => v.id.startsWith('V-')).length} voices.`);
+  const ds = L.byFile.decisions;
+  lines.push(`- Your decisions: ${ds.filter((d) => d.id.startsWith('D')).length} locked. Open questions: ${ds.filter((d) => d.id.startsWith('Q') && d.fields.status === 'open').length}.`);
+  const ns = L.byFile.notes;
+  lines.push(`- Your notes: ${ns.length} logged, ${ns.filter((n) => n.fields.status === 'open' || n.fields.status === 'question').length} open.`, '');
+  lines.push('## Your reading', '', ...readingSummary(root), '');
+  const validated = Object.keys(lock.validated || {});
+  lines.push('## What you have validated', '', validated.length ? validated.map((id) => `- ${id} (${lock.validated[id].note}, ${lock.validated[id].on})`).join('\n')
+    : 'Nothing yet. Every section of `DEPTH.md` is a draft until you say otherwise. Say "validated" for a section, and its words are locked.', '');
+  lines.push('## Sections of DEPTH.md to re-read', '');
+  lines.push(r.stale.length ? r.stale.map((s) => `- ${s.id} · ${s.title}: ${s.changed.join(', ')} changed`).join('\n') : 'None: every section has been stamped against the ledger as it stands.', '');
+  const outside = r.warnings.filter((w) => w.code === 'not-in-story' || w.code === 'untold');
+  lines.push('## In the ledger, and not in the story', '', 'Facts the ledger holds that `DEPTH.md` does not tell. Each is to be told in the story or dropped. Nothing here is trusted until then.', '');
+  lines.push(outside.length ? outside.map((w) => `- ${w.msg}`).join('\n') : 'None.', '');
+  const pending = r.warnings.filter((w) => w.code === 'pending');
+  lines.push('## Decided, and not yet in the story', '', 'Decisions of hers that `DEPTH.md` does not carry yet.', '', pending.length ? pending.map((w) => `- ${w.msg}`).join('\n') : 'None.', '');
+  const imports = [...L.all.values()].filter((x) => x.fields.origin);
+  lines.push('## Brought in from older material', '', 'Records marked with an `origin`: taken from the old plot or the archive. They are suspect until you have seen them.', '');
+  lines.push(imports.length ? imports.map((x) => `- ${x.id} · ${x.title} (from ${x.fields.origin})`).join('\n') : 'None.', '');
+  const unused = r.info.filter((i) => i.code === 'unused-name');
+  if (unused.length) lines.push('## Cards the story never names', '', unused.map((i) => `- ${i.msg}`).join('\n'), '');
+  lines.push(`*Other warnings: ${['reveal-order', 'note-left-in', 'unstamped'].map((c) => `${c} ${count(c, r.warnings)}`).join(' · ')}.*`, '');
+  return lines.join('\n');
+}
+
+function cmdBuild(root) {
+  const r = runChecks(root);
+  write(root, 'ledger/STATE.md', buildState(root, r));
+  console.log('written  ledger/STATE.md');
+  return r;
+}
+
+function cmdLock(root) {
+  const why = flag('because');
+  if (!why || !/\b(C\d+|N\d{3})\b/.test(why)) { console.log('A lock needs a reason that names one of her notes: --because "C7: what she decided"'); process.exit(1); }
+  const L = loadLedger(root);
+  const lock = exists(root, 'ledger/lock.json') ? JSON.parse(read(root, 'ledger/lock.json')) : { decisions: {}, validated: {} };
+  const now = Object.fromEntries(L.byFile.decisions.filter((d) => d.id.startsWith('D')).map((d) => [d.id, decisionHash(d)]));
+  const added = Object.keys(now).filter((id) => !(id in lock.decisions));
+  const changed = Object.keys(now).filter((id) => id in lock.decisions && lock.decisions[id] !== now[id]);
+  const removed = Object.keys(lock.decisions).filter((id) => !(id in now));
+  lock.decisions = now;
+  write(root, 'ledger/lock.json', `${JSON.stringify(lock, null, 2)}\n`);
+  const log = exists(root, 'ledger/changes.md') ? read(root, 'ledger/changes.md') : '# Changes to what is locked\n\n*Every time a decision of hers is added, changed or removed, with the note that allowed it. Written by the tools.*\n';
+  write(root, 'ledger/changes.md', `${log.trimEnd()}\n\n- ${today()} · ${why} · added ${added.join(', ') || 'none'} · changed ${changed.join(', ') || 'none'} · removed ${removed.join(', ') || 'none'}\n`);
+  console.log(`locked ${Object.keys(now).length} decisions: ${added.length} added, ${changed.length} changed, ${removed.length} removed`);
+}
+
+function cmdValidate(root) {
+  const note = flag('note');
+  const ids = args.slice(1).filter((a) => !a.startsWith('--') && a !== note);
+  if (!note || !ids.length) { console.log('usage: validate <section id> ... --note <note id>'); process.exit(1); }
+  const secs = new Map(depthSections(read(root, 'DEPTH.md')).map((s) => [s.id, s]));
+  const lock = JSON.parse(read(root, 'ledger/lock.json'));
+  lock.validated = lock.validated || {};
+  for (const id of ids) {
+    if (!secs.has(id)) { console.log(`no such section: ${id}`); process.exit(1); }
+    // D145: a scene with a mechanics card is stamped ready to play only when it is complete: nothing to finish, and
+    // nothing waiting on another agent (its place, its picture, a statblock).
+    const card = parseCard(secs.get(id).text);
+    if (card) {
+      const ctx = cardContextFor(root, [...secs.values()], loadLedger(root).byFile.cards);
+      const blocking = judgeCard(card, ctx, id).filter((f) => f.severity !== 'warning');
+      if (blocking.length) {
+        console.log(`${id} is not complete, so it is not stamped ready to play (D145):`);
+        for (const f of blocking) console.log(`  ${f.severity === 'open' ? 'open' : 'to finish'} · ${f.msg}${f.agent ? ` (the ${f.agent})` : ''}`);
+        process.exit(1);
+      }
+    }
+    lock.validated[id] = { text: hash(norm(secs.get(id).text)), note, on: today() };
+  }
+  write(root, 'ledger/lock.json', `${JSON.stringify(lock, null, 2)}\n`);
+  console.log(`validated: ${ids.join(', ')}`);
+}
+
+/** One scene: where it stands, its picture, and its mechanics card with its numbers and what is missing (D145). */
+function cmdCard(root) {
+  const id = args[1];
+  if (!id) { console.log('usage: card <section id>'); process.exit(1); }
+  const sections = depthSections(read(root, 'DEPTH.md'));
+  const s = sections.find((x) => x.id === id);
+  if (!s) { console.log(`no such section: ${id}`); process.exit(1); }
+  const ctx = cardContextFor(root, sections, loadLedger(root).byFile.cards);
+  console.log(`${s.id} · ${s.title}\n`);
+  const places = ctx.places.get(s.id) || [];
+  console.log(`where:   ${places.length ? places.map((p) => `${p.id} (${p.status})`).join(', ') : 'no place in ledger/places.md names it (the Map Agent)'}`);
+  const pics = (ctx.pictures.get(s.id) || []).filter((a) => !a.dropped);
+  console.log(`picture: ${pics.length ? pics.map((a) => `${a.file} (${(a.status || 'no status').slice(0, 60)})`).join(', ') : 'none in ART.md (the Midjourney Agent)'}`);
+  const c = parseCard(s.text);
+  if (!c) { console.log('\nNo mechanics card yet.'); return; }
+  console.log(`\nThe mechanics: ${c.kind} · level ${c.level} · ${c.players} players · ${c.system}`);
+  for (const p of c.pieces) {
+    let n = '';
+    if (p.kind === 'Check' && p.check) n = ` · DC ${p.check.dc}${p.check.word ? `, ${p.check.word} at level ${p.check.level}` : ''}`;
+    if (p.kind === 'Fight' && p.threat) n = ` · ${p.threat.xp} XP, ${p.threat.name} for ${p.threat.players}${p.threat.foundry ? ` (Foundry says ${p.threat.foundry})` : ''}`;
+    if (p.kind === 'Clue' && p.roads != null) n = ` · ${p.roads} road${p.roads === 1 ? '' : 's'}`;
+    console.log(`  ${p.label}${n}`);
+  }
+  const f = judgeCard(c, ctx, s.id);
+  const tag = { error: 'to finish', open: 'open', warning: 'look at' };
+  for (const sev of ['error', 'open', 'warning']) for (const x of f.filter((y) => y.severity === sev)) console.log(`  ${tag[sev]} · ${x.msg}${x.agent ? ` (the ${x.agent})` : ''}`);
+  console.log(`\n${stillMissing(f) || 'Nothing is missing.'}`);
+}
+
+function cmdStamp(root) {
+  const which = args[1];
+  if (!which) { console.log('usage: stamp <section id | all>'); process.exit(1); }
+  const L = loadLedger(root);
+  const tests = cardNameTests(L.byFile.cards);
+  const stamps = exists(root, 'ledger/stamps.json') ? JSON.parse(read(root, 'ledger/stamps.json')) : {};
+  let n = 0;
+  for (const s of depthSections(read(root, 'DEPTH.md'))) {
+    if (which !== 'all' && which !== s.id) continue;
+    stamps[s.id] = { refs: sectionRefs(s, L, tests), on: today(), how: flag('how') || (which === 'all' ? 'baseline' : 're-read') };
+    n += 1;
+  }
+  write(root, 'ledger/stamps.json', `${JSON.stringify(stamps, null, 1)}\n`);
+  console.log(`stamped ${n} sections`);
+}
+
+function cmdNotes(root) {
+  const sub = args[1];
+  const L = loadLedger(root);
+  const notes = L.byFile.notes;
+  if (sub === 'list') {
+    const open = notes.filter((n) => n.fields.status === 'open' || n.fields.status === 'question');
+    console.log(open.length ? open.map((n) => `${n.id} · ${n.title}\n  ${n.quote.join(' ').slice(0, 200)}`).join('\n') : 'no open notes');
+    return;
+  }
+  if (sub === 'harvest') {
+    const logged = new Set(notes.filter((n) => n.quote.length).map((n) => noteKey(n.quote.join('\n'))));
+    let next = Math.max(0, ...notes.map((n) => (/^N(\d{3})$/.exec(n.id) ? Number(n.id.slice(1)) : 0))) + 1;
+    let text = read(root, 'ledger/notes.md').trimEnd();
+    let found = 0;
+    for (const f of NOTED) {
+      if (!exists(root, f)) continue;
+      const src = read(root, f);
+      const fresh = findNotes(src).filter((n) => !logged.has(noteKey(n.raw)));
+      if (!fresh.length) continue;
+      write(root, `archive/notes/${f.replace('.md', '')}.${today()}.with-your-notes.md`, src);
+      for (const n of fresh) {
+        const id = `N${String(next).padStart(3, '0')}`;
+        next += 1;
+        found += 1;
+        logged.add(noteKey(n.raw));
+        const quote = n.raw.split('\n').map((l) => `> ${l.replace(/^\s*>\s?/, '')}`).join('\n');
+        text += `\n\n## ${id} · ${n.heading}\nwhen: ${today()}\nwhere: ${f} · ${n.heading} · after "…${n.before}"\n${quote}\ndid:\nstatus: open`;
+        console.log(`${id} · ${f} · ${n.heading}`);
+      }
+    }
+    if (found) write(root, 'ledger/notes.md', `${text}\n`);
+    console.log(found ? `${found} new notes numbered. A copy of each annotated file is in archive/notes/.` : 'no new notes');
+    const marks = harvestMarks(root, { next, today: today() });
+    for (const line of marks.lines) console.log(line);
+    console.log(marks.added || marks.changed ? `${marks.added} new marks from the reader numbered, ${marks.changed} changed. \`node tools/plot.mjs marks\` shows them in context.` : 'no new marks from the reader');
+    return;
+  }
+  if (sub === 'close') {
+    const id = args[2];
+    const did = flag('did');
+    const status = flag('status') || 'done';
+    const n = notes.find((x) => x.id === id);
+    if (!n || !did) { console.log('usage: notes close N050 --did "what changed, and where" [--status done|overruled|declined|question]'); process.exit(1); }
+    let text = read(root, 'ledger/notes.md');
+    const at = text.indexOf(`## ${id} · `);
+    const end = text.indexOf('\n## ', at + 1);
+    let block = text.slice(at, end < 0 ? text.length : end);
+    block = closeRecordBlock(block, did, status);
+    write(root, 'ledger/notes.md', text.slice(0, at) + block + (end < 0 ? '' : text.slice(end)));
+    for (const f of NOTED) {
+      if (!exists(root, f)) continue;
+      const lines = read(root, f).split('\n');
+      const hit = findNotes(lines.join('\n')).find((x) => noteKey(x.raw) === noteKey(n.quote.join('\n')));
+      if (!hit) continue;
+      const cut = hit.to + 1 < lines.length && lines[hit.to + 1].trim() === '' ? hit.to + 1 : hit.to;
+      lines.splice(hit.from, cut - hit.from + 1);
+      write(root, f, lines.join('\n'));
+      console.log(`${id} taken out of ${f}`);
+    }
+    if (n.fields.mark) { answerMark(root, n.fields.mark.split(' ')[0], { status, did }); console.log(`${id} answered in the reader: she sees "${did}"`); }
+    console.log(`${id} closed as ${status}`);
+    return;
+  }
+  console.log('usage: notes harvest | list | close <id> --did "..."');
+}
+
+function cmdBrief(root) {
+  const terms = args.slice(1);
+  if (!terms.length) { console.log('usage: brief <name or id> ...'); process.exit(1); }
+  const L = loadLedger(root);
+  const sections = depthSections(read(root, 'DEPTH.md'));
+  const secMap = new Map(sections.map((s) => [s.id, s]));
+  const cards = [];
+  const direct = new Set();
+  for (const t of terms) {
+    if (L.all.has(t)) { direct.add(t); if (L.all.get(t).file === 'ledger/cards.md') cards.push(L.all.get(t)); continue; }
+    const hit = L.byFile.cards.filter((c) => alternatives(c.fields.names).some((n) => n.toLowerCase() === t.toLowerCase()) || c.title.toLowerCase().includes(t.toLowerCase()));
+    if (hit.length) hit.forEach((c) => { cards.push(c); direct.add(c.id); }); else console.log(`(nothing in the ledger is called "${t}")`);
+  }
+  const tests = cardNameTests(cards);
+  const mentions = (text) => tests.some(([re]) => re.test(text)) || [...direct].some((id) => new RegExp(`(?<![\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(text));
+  const flat = (r) => `${r.title}\n${Object.values(r.fields).join('\n')}\n${r.quote.join('\n')}`;
+  const show = (r, keys) => console.log(`\n## ${r.id} · ${r.title}\n${keys.filter((k) => r.fields[k]).map((k) => `${k}: ${r.fields[k]}`).join('\n')}`);
+  console.log(`# Brief: ${terms.join(', ')}\n\nRead HOUSE-STYLE.md and ledger/PROTOCOL.md first. Everything below is from the ledger. Anything you use that is not here is new, and is marked ◇.`);
+  console.log('\n# Cards');
+  [...direct].map((id) => L.all.get(id)).filter(Boolean).forEach((r) => show(r, Object.keys(r.fields)));
+  console.log('\n# Decisions of hers that touch them');
+  L.byFile.decisions.filter((d) => mentions(flat(d))).forEach((d) => show(d, ['says', 'asks', 'options', 'recommend', 'status']));
+  console.log('\n# Secrets');
+  L.byFile.secrets.filter((s) => mentions(flat(s))).forEach((s) => console.log(`\n## ${s.id} · ${s.title}\ntruth: ${s.fields.truth}\nholders: ${s.fields.holders}\nplayers learn: ${whereIs(s.fields.table, secMap)} · the six learn: ${whereIs(s.fields.six, secMap)}`));
+  console.log('\n# Voices: what each of these wants, would never do, and does next; and what the six can see, change and sway');
+  (L.byFile.voices || []).filter((v) => v.id.startsWith('V-') && mentions(flat(v))).forEach((v) => show(v, ['speaks', 'wants', 'fears', 'never', 'knows', 'says', 'next', 'see', 'change', 'sway', 'at', 'as-of']));
+  console.log('\n# Events, in order');
+  L.byFile.spine.filter((e) => mentions(flat(e))).forEach((e) => console.log(`- ${e.id} · ${(e.fields.when.split(' | ')[1] || '').trim()} · ${e.fields.what}`));
+  console.log('\n# Sections of DEPTH.md that name them (read these before writing)');
+  console.log(sections.filter((s) => mentions(s.text)).map((s) => `- ${s.id} · ${s.title} (line ${s.line})`).join('\n') || '- none');
+  console.log('\n# Her last notes that name them');
+  L.byFile.notes.filter((n) => mentions(flat(n))).slice(-6).forEach((n) => console.log(`- ${n.id}: ${n.quote.join(' ').slice(0, 260) || n.fields.summary}`));
+}
+
+// ---------------------------------------------------------------- self-test: the checks must catch what they claim to
+function cmdSelftest() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plot-selftest-'));
+  const put = (rel, s) => write(dir, rel, s);
+  const depth = (extra = '') => `# The long read\n\n# Part Two · The story\n\n## Episode 0 · Induction\n\nIt is 4921.\n\n# Book One · Test\n\n## Chapter 1\n\nA bell called Old Salt rings.${extra}\n\n**The six reach level 2.**\n`;
+  const base = () => {
+    fs.rmSync(path.join(dir, 'HOUSE-STYLE.md'), { force: true });
+    fs.rmSync(path.join(dir, 'ledger/places.md'), { force: true });
+    put('DEPTH.md', depth());
+    put('ledger/spine.md', '# S\n\n## E-a · First\nwhen: 4920 | 4920\nwhat: A thing happens in 4920.\ntold: E0\n\n## E-b · Second\nwhen: 4921 | 4921\nwhat: The story begins.\ntold: E0\n');
+    put('ledger/secrets.md', '# S\n\n## S-a · A secret\ntruth: It is so.\ncover: It is not.\nholders: nobody\ntable: E0\nsix: B1.C1\nworld: never\nroads: E0\nrests: E-a\n');
+    put('ledger/decisions.md', '# D\n\n## D01 · A decision\nsays: It is decided.\nfrom: C1\nin: E-a\nstatus: fixed\n');
+    put('ledger/notes.md', '# N\n\n## C1 · A message\nwhen: today\nwhere: the conversation\nsummary: She said so.\nstatus: done\n');
+    put('ledger/cards.md', '# C\n\n## old-salt · Old Salt\nkind: thing\nnames: Old Salt\nis: A bell.\nnot: the Tide\n\n## anna · Anna\nkind: person\nnames: Anna\nborn: 4900\nages: 21@4921\nis: A person.\n');
+    put('ledger/plan.md', '# P\n\n## story · Test\npremise: A.\nidea: B.\ntheme: C.\n\n## E0 · Episode 0 · Induction\nkind: episode\n\n## B1 · Book One · Test\nkind: book\nquestion: Q?\nanswer: A.\nlevels: 1 to 2\nsummary: S.\n\n## B1.C1 · Chapter 1\nkind: chapter\nlevel-after: 2\n');
+    put('ledger/corrections.md', '# X\n\n## X-a · A correction\nbad: taken minutes\nwhy: C1\n');
+    put('ledger/voices.md', '# V\n\n## R1 · After a test\nwhen: today\ncovers: E0\nfound: Things.\n\n## V-a · A force\nspeaks: Anna\nwants: W.\nnever: N.\nknows: K.\nnext: X.\nsee: S.\nchange: C.\nsway: Y.\nat: E0\nas-of: R1\n');
+    const L = loadLedger(dir);
+    put('ledger/lock.json', JSON.stringify({ decisions: { D01: decisionHash(L.all.get('D01')) }, validated: {} }));
+  };
+  const codes = () => new Set(runChecks(dir).errors.map((e) => e.code));
+  const results = [];
+  const expect = (name, breakIt, code) => {
+    base();
+    breakIt();
+    const got = codes();
+    results.push([name, code === null ? got.size === 0 : got.has(code), code === null ? [...got].join(',') : '']);
+  };
+  expect('a clean folder passes, apart from the level it cannot reach', () => {}, 'level');
+  expect('a wrong name that comes back', () => put('DEPTH.md', depth(' Some call it the Tide.')), 'banned');
+  expect('a corrected phrase split across two lines', () => put('DEPTH.md', depth(' They were taken\nminutes before.')), 'banned');
+  expect('a year the ledger does not have', () => put('DEPTH.md', depth(' In 4885 something else happened.')), 'year');
+  expect('an early year the ledger does not have', () => put('DEPTH.md', depth(' In the year 62 they arrived.')), 'year');
+  expect('an age that does not add up', () => put('ledger/cards.md', read(dir, 'ledger/cards.md').replace('21@4921', '25@4921')), 'age');
+  expect('a decision of hers changed without a note', () => put('ledger/decisions.md', read(dir, 'ledger/decisions.md').replace('It is decided.', 'It is decided otherwise.')), 'lock');
+  expect('a decision of hers deleted', () => put('ledger/decisions.md', '# D\n'), 'lock');
+  expect('a heading in the story that the plan does not have', () => put('DEPTH.md', `${depth()}\n## Chapter 2 · New\n\nText.\n`), 'plan-depth');
+  expect('a note of hers left unnumbered', () => put('DEPTH.md', depth('\n\n**IB: I do not like this.**')), 'note-unlogged');
+  expect('a note of hers left unnumbered in the house style', () => put('HOUSE-STYLE.md', '# House style\n\n**IB: Not quite.**\n'), 'note-unlogged');
+  expect('a secret that points at a scene that does not exist', () => put('ledger/secrets.md', read(dir, 'ledger/secrets.md').replace('roads: E0', 'roads: B9.C99')), 'ref');
+  expect('events out of order', () => put('ledger/spine.md', read(dir, 'ledger/spine.md').replace('when: 4921 | 4921', 'when: 4000 | 4000')), 'order');
+  expect('a voice with nothing that it would never do', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('never: N.\n', '')), 'required');
+  expect('a voice worked out by a pass that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('as-of: R1', 'as-of: R9')), 'ref');
+  expect('a move that the six can see nothing of', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('see: S.', 'see: No. It happens far away.')), 'shut');
+  expect('a window in a scene that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('at: E0', 'at: B9.C99')), 'ref');
+  expect('a place on a building the map does not have', () => put('ledger/places.md', '# Places\n\n## at-x · X\nmeant: A place.\nstands: building 0000000000000000\nstatus: to check\n'), 'place-stands');
+  expect('a place called valid with nothing said of what was checked', () => put('ledger/places.md', '# Places\n\n## at-x · X\nmeant: A place.\nstands: off the map\nstatus: valid\n'), 'place-checked');
+  const card = (piece) => `\n\n**The mechanics.** A talk · level 1 · six players\n\n${piece}`;
+  expect('a mechanics card whose DC is not GM Core\'s', () => put('DEPTH.md', depth(card('- **Check · The bell.** Athletics, hard (18) · anyone · in the open\n  - **Critical success, success, failure and critical failure.** As it says.'))), 'card-dc');
+  expect('a mechanics card that names somebody the gallery does not have', () => put('DEPTH.md', depth(card('- **Person · Anna.** She wants the bell back.'))), 'card-gallery');
+  expect('a validated section whose words changed', () => {
+    const lock = JSON.parse(read(dir, 'ledger/lock.json'));
+    lock.validated = { E0: { text: 'not-the-hash', note: 'C1', on: 'today' } };
+    put('ledger/lock.json', JSON.stringify(lock));
+  }, 'validated');
+  fs.rmSync(dir, { recursive: true, force: true });
+
+  // the quotation check (tools/quotes.mjs): her spelling may be tidied (D94); her words may not be changed
+  const said = 'We have an awfully but time jump in this part of the summary. Could Evangeline setup the players to do something? Nobody in that dark dares strike a blow.';
+  const hers = { name: 'test', text: quoteNorm(said), skel: skeleton(said) };
+  results.push(['a quotation with her spelling tidied', foundIn(hers, piecesOf('We have an awfully big time jump in this part of the summary')) === 2, '', 'allows']);
+  results.push(['a quotation with only a space moved', foundIn(hers, piecesOf('Could Evangeline set up the players to do something')) === 0, '', 'allows']);
+  results.push(['a quotation with words dropped', foundIn(hers, piecesOf('Nobody dares strike a blow')) === null, '']);
+  results.push(['a quotation with a word changed', foundIn(hers, piecesOf('Nobody in that room dares strike a blow')) === null, '']);
+
+  let ok = true;
+  for (const [name, pass, , verb] of results) { console.log(`${pass ? 'ok  ' : 'FAIL'}  ${verb || 'catches'}: ${name}`); if (!pass) ok = false; }
+  console.log(ok ? `\nself-test passed: ${results.length} of ${results.length}` : '\nSELF-TEST FAILED');
+  if (!ok) process.exit(1);
+}
+
+const cmd = args[0];
+if (cmd === 'check') { const r = runChecks(ROOT); printResult(r); if (r.errors.length) process.exit(1); }
+else if (cmd === 'build') { const r = cmdBuild(ROOT); printResult(r); if (r.errors.length) process.exit(1); }
+else if (cmd === 'lock') cmdLock(ROOT);
+else if (cmd === 'validate') cmdValidate(ROOT);
+else if (cmd === 'stamp') cmdStamp(ROOT);
+else if (cmd === 'notes') cmdNotes(ROOT);
+else if (cmd === 'brief') cmdBrief(ROOT);
+else if (cmd === 'marks') console.log(describeMarks(ROOT, { all: args.includes('--all') }));
+else if (cmd === 'selftest') cmdSelftest();
+else if (cmd === 'places') cmdPlaces(ROOT, args.slice(1), { cards: loadLedger(ROOT).byFile.cards });
+else if (cmd === 'card') cmdCard(ROOT);
+else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+void LEDGER; void list; void recordHash;

@@ -4,11 +4,51 @@
   "type": "campaign-map",
   "description": "The campaign map is a hand-finished Photoshop raster. The vector pipeline that produced its base is retired as a renderer (2026-09-11) but survives as geometry and as ground truth: data/map/frames/kurose-12km.json still says where the page is and how it is turned, and data/map/kurose.gpkg still holds 230,061 real features under it. This manifest is what joins the picture to both.",
   "image": {
-    "path": "artwork/in-tray/campaign-map.png",
     "width": 12400,
     "height": 12400,
-    "sha256": "990701f31aed26bb15d4b277d4e288ca74770ab83e4e8f5ee2d65f9c672a01ee",
-    "note": "Maintained by hand in Photoshop. Still sitting in the in-tray; it wants a permanent home under artwork/ and an asset-registry entry, which is a decision about where, not a technical blocker."
+    "parts": [
+      {
+        "id": "nw",
+        "path": "artwork/in-tray/campaign-map-nw.png",
+        "x": 0,
+        "y": 0,
+        "width": 6200,
+        "height": 6200,
+        "sha256": "467c48dace5e2c620b9e201989bb6144de077459cdc07b4c28d85235fb9f7775",
+        "served": { "path": "assets/campaign-map-nw.webp", "sha256": "265832e65f143cfb8964a65c4a0724c1c301ce87c82cdc2f932f769ffc254a19" }
+      },
+      {
+        "id": "ne",
+        "path": "artwork/in-tray/campaign-map-ne.png",
+        "x": 6200,
+        "y": 0,
+        "width": 6200,
+        "height": 6200,
+        "sha256": "5d93fb4d2b737e71d28714d5b23fb2389197a88d2f634b7703317f295deb54f9",
+        "served": { "path": "assets/campaign-map-ne.webp", "sha256": "f33f1bed1a7a969cf5587a1eee45aa4a05539c881665fa71f439f080d742a471" }
+      },
+      {
+        "id": "sw",
+        "path": "artwork/in-tray/campaign-map-sw.png",
+        "x": 0,
+        "y": 6200,
+        "width": 6200,
+        "height": 6200,
+        "sha256": "af5fcbc39cb5d13995065ca9072aac2090d8b0b22676a52a87fa4d6abc8bf72d",
+        "served": { "path": "assets/campaign-map-sw.webp", "sha256": "849d9ed7944551d009a94c64cd16b95ff67bfe7b3edb14f7ac742f7a6ae14e52" }
+      },
+      {
+        "id": "se",
+        "path": "artwork/in-tray/campaign-map-se.png",
+        "x": 6200,
+        "y": 6200,
+        "width": 6200,
+        "height": 6200,
+        "sha256": "49dbdc7eb01b2b89fb90ae32f9feabf71fe2cd0b8fa7a43d27ac971d8d8a4f2c",
+        "served": { "path": "assets/campaign-map-se.webp", "sha256": "ca1e6f9308d3d46eba5aea1329a704fcb0ebdbc26c32fa64c590bd2036821f4b" }
+      }
+    ],
+    "note": "The picture of record (bi-s1l, design/atlas.md section 2): Ingram's four quarter tiles, hand-finished in Photoshop. The live Campaign Map scene shows their WebP copies, served from the Foundry data root's assets/ (`served`); checked 2026-11-21 by downloading them, they match these masters pixel for pixel apart from compression. Every tool reads the painting through tools/location-sync/core/picture.py. The single export artwork/in-tray/campaign-map.png (2026-09-14) is older than her edits of 17 and 22 September and no tool reads it. Her Photoshop master is artwork/in-tray/Kurose_World_Map.webp, a .psb despite its name. When she repaints a quarter: put the new PNG in place, re-hash it here, and upload its WebP."
   },
   "border": {
     "px": 200
@@ -96,13 +136,6 @@
       }
     ]
   },
-  "tiles": {
-    "dir": "tools/gazetteer/_tiles",
-    "tileSize": 512,
-    "maxZoom": 5,
-    "format": "webp",
-    "builtFromSha256": "990701f31aed26bb15d4b277d4e288ca74770ab83e4e8f5ee2d65f9c672a01ee",
-    "builtDate": "2026-09-11"
-  },
+  "tiles": null,
   "openQuestionRefs": []
 }

@@ -32,8 +32,22 @@
         "max": 215
       },
       "speed": {
-        "value": 25
-      }
+        "value": 25,
+        "otherSpeeds": [
+          {
+            "type": "fly",
+            "value": 40
+          }
+        ]
+      },
+      "resistances": [
+        {
+          "type": "fire",
+          "value": 10,
+          "exceptions": [],
+          "doubleVs": []
+        }
+      ]
     },
     "perception": {
       "mod": 22
@@ -99,6 +113,13 @@
     }
   ],
   "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
     "ring": {
       "enabled": true,
       "colors": {

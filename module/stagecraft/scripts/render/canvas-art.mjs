@@ -13,7 +13,7 @@ import { outlineStrength } from "../core/zones.mjs";
  * What the zone outlines look like right now, as a short string: the outlines are only redrawn when it changes (a state,
  * the player's setting, or, while a card is over one, the marching dashes).
  */
-export function zoneKey(zones, states, setting, t, board = null) {
+export function zoneKey(zones, states, setting, t, board = null, { timed = true } = {}) {
   const parts = [];
   let marching = false;
   for (const z of zones) {
@@ -22,7 +22,80 @@ export function zoneKey(zones, states, setting, t, board = null) {
     parts.push(`${z.id}:${st}:${outlineStrength(z, st, setting).toFixed(2)}`);
   }
   if (board) parts.push(`B${Object.entries(board.counts ?? {}).map(([id, n]) => `${id}=${n}/${board.downs?.[id] ?? 0}`).join(",")}`);
-  return parts.join("|") + (marching ? `|t${Math.floor(t * 20)}` : "");
+  return parts.join("|") + (marching && timed ? `|t${Math.floor(t * 20)}` : "");
+}
+
+/** Is `id` one of the zones whose dashes are drawn elsewhere (an id, a Set of them, or null)? */
+const skipped = (skip, id) => (skip instanceof Set ? skip.has(id) : skip === id);
+
+/**
+ * The rectangle a lit zone's marching dashes need, in pixels of a `cw` x `ch` canvas, whole and inside it: the zone's outline
+ * (on the fight board, its floor) with room for the widest stroke. The three.js stage draws only this much afresh twenty
+ * times a second while a card is over the zone, on a canvas of its own, instead of the whole painting's worth (audit
+ * 2026-11-21: about 7 MB uploaded at every one of those redraws).
+ */
+export function zoneDashBox(zone, cw, ch, board = null, pad = 8) {
+  const pts = (board && zone.kind === "area" ? zone.floor ?? zone.shape : zone.shape).map(([x, y]) => [x * cw, y * ch]);
+  const x0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p[0])) - pad));
+  const y0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p[1])) - pad));
+  const x1 = Math.min(cw, Math.ceil(Math.max(...pts.map((p) => p[0])) + pad));
+  const y1 = Math.min(ch, Math.ceil(Math.max(...pts.map((p) => p[1])) + pad));
+  return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+}
+
+/**
+ * The rectangle one zone's own drawing needs on a `cw` x `ch` canvas (`drawZoneOutlines` of just that zone): its outline with
+ * room for the widest stroke, and the name and hint written above it when a card comes near. `measure(text, font)` gives a
+ * text's width (a 2D context's measureText; a guess of 0.62 of the size a letter where there is none). Whole and inside the
+ * canvas. The three.js stage gives every zone a canvas this size of its own, so a zone that lights up or goes quiet redraws
+ * only itself (audit 2026-11-21).
+ */
+export function zoneBox(zone, cw, ch, measure = null) {
+  const outline = zoneDashBox(zone, cw, ch);
+  if (!zone.name) return outline;
+  const pts = zone.shape.map(([x, y]) => [x * cw, y * ch]);
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const top = Math.min(...pts.map((p) => p[1])) - 10;
+  const width = (text, size, font) => (measure ? measure(text, font) : text.length * size * 0.62) + 16;
+  const nameW = width(zone.name, 30, '600 30px "Shippori Mincho", "Hiragino Mincho ProN", serif');
+  const hintW = zone.hint ? width(zone.hint.toUpperCase(), 20, "600 20px sans-serif") : 0;
+  const half = Math.max(nameW, hintW) / 2;
+  const x0 = Math.max(0, Math.floor(Math.min(outline.x, cx - half)));
+  const y0 = Math.max(0, Math.floor(Math.min(outline.y, top - 34)));
+  const x1 = Math.min(cw, Math.ceil(Math.max(outline.x + outline.w, cx + half)));
+  const y1 = Math.min(ch, Math.ceil(Math.max(outline.y + outline.h, top + 34)));
+  return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+}
+
+/**
+ * Only the marching dashes of one lit zone, on a canvas covering `box` of the whole `cw` x `ch` one (`zoneDashBox`); cleared
+ * first. Drawn exactly as `drawZoneOutlines` (or, on the fight board, `drawBoard`) draws that zone's lit outline, so the
+ * two layers together look as the one canvas did.
+ */
+export function drawZoneDashes(ctx, zone, zones, { cw, ch, box, t = 0, board = null, setting = "faint" }) {
+  ctx.clearRect(0, 0, box.w, box.h);
+  ctx.save();
+  ctx.translate(-box.x, -box.y);
+  ctx.lineJoin = "round";
+  if (board && zone.kind === "area") {
+    const areas = zones.filter((z) => z.kind === "area");
+    const [r, g, b] = zone.colour ?? BOARD_COLOURS[Math.max(0, areas.indexOf(zone)) % BOARD_COLOURS.length];
+    const pts = (zone.floor ?? zone.shape).map(([x, y]) => [x * cw, y * ch]);
+    const path = () => { ctx.beginPath(); pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+    ctx.setLineDash([18, 9]);
+    ctx.lineDashOffset = -t * 60;
+    path(); ctx.strokeStyle = "rgba(16,10,5,0.6)"; ctx.lineWidth = 7; ctx.stroke();
+    path(); ctx.strokeStyle = `rgba(${r},${g},${b},0.95)`; ctx.lineWidth = 4.5; ctx.stroke();
+  } else {
+    const a = outlineStrength(zone, "target", setting);
+    const pts = zone.shape.map(([x, y]) => [x * cw, y * ch]);
+    const path = () => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+    ctx.setLineDash([14, 11]);
+    ctx.lineDashOffset = -t * 60;
+    path(); ctx.strokeStyle = `rgba(20,12,6,${0.55 * a})`; ctx.lineWidth = 6; ctx.stroke();
+    path(); ctx.strokeStyle = `rgba(255,150,70,${a})`; ctx.lineWidth = 4; ctx.stroke();
+  }
+  ctx.restore();
 }
 
 /** The washes of the fight board's positions, in order, when a zone does not choose its own. */
@@ -48,7 +121,7 @@ export function boardLabelPoint(zone) {
  * zones. A backend that can stand the labels up in front of the cards (three.js) passes `labels: false` and draws them
  * itself (`boardLabelCanvas`); the flat one draws them here.
  */
-export function drawBoard(ctx, cw, ch, zones, board, states, t, { labels = true } = {}) {
+export function drawBoard(ctx, cw, ch, zones, board, states, t, { labels = true, skipDashes = null } = {}) {
   const areas = zones.filter((z) => z.kind === "area");
   const centre = new Map();
   areas.forEach((z, i) => {
@@ -58,11 +131,14 @@ export function drawBoard(ctx, cw, ch, zones, board, states, t, { labels = true 
     const path = () => { ctx.beginPath(); pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
     ctx.save();
     path(); ctx.fillStyle = `rgba(${r},${g},${b},${lit ? 0.3 : 0.17})`; ctx.fill();
-    ctx.lineJoin = "round";
-    ctx.setLineDash([18, 9]);
-    ctx.lineDashOffset = lit ? -t * 60 : 0;
-    path(); ctx.strokeStyle = "rgba(16,10,5,0.6)"; ctx.lineWidth = 7; ctx.stroke();
-    path(); ctx.strokeStyle = `rgba(${r},${g},${b},0.95)`; ctx.lineWidth = lit ? 4.5 : 3.2; ctx.stroke();
+    // a lit position's marching dashes may be drawn on a canvas of their own (`drawZoneDashes`)
+    if (!skipped(skipDashes, z.id)) {
+      ctx.lineJoin = "round";
+      ctx.setLineDash([18, 9]);
+      ctx.lineDashOffset = lit ? -t * 60 : 0;
+      path(); ctx.strokeStyle = "rgba(16,10,5,0.6)"; ctx.lineWidth = 7; ctx.stroke();
+      path(); ctx.strokeStyle = `rgba(${r},${g},${b},0.95)`; ctx.lineWidth = lit ? 4.5 : 3.2; ctx.stroke();
+    }
     ctx.restore();
     centre.set(z.id, labelPoint(pts));
   });
@@ -153,9 +229,9 @@ function pill(ctx, x, y, text, size, ink, fill) {
 }
 
 /** Dashed outlines of every zone on a canvas `cw` x `ch` (cleared first): hairlines at rest, brighter near a held card. */
-export function drawZoneOutlines(ctx, cw, ch, zones, states, setting, t, board = null, { boardLabels = true } = {}) {
+export function drawZoneOutlines(ctx, cw, ch, zones, states, setting, t, board = null, { boardLabels = true, skipDashes = null } = {}) {
   ctx.clearRect(0, 0, cw, ch);
-  if (board) drawBoard(ctx, cw, ch, zones, board, states, t, { labels: boardLabels });
+  if (board) drawBoard(ctx, cw, ch, zones, board, states, t, { labels: boardLabels, skipDashes });
   for (const z of zones) {
     if (board && z.kind === "area") continue;   // the board has drawn the positions already
     const st = states[z.id] ?? "rest";
@@ -164,11 +240,14 @@ export function drawZoneOutlines(ctx, cw, ch, zones, states, setting, t, board =
     const pts = z.shape.map(([x, y]) => [x * cw, y * ch]);
     const path = () => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
     const lit = st === "target";
-    ctx.lineJoin = "round";
-    ctx.setLineDash([14, 11]);
-    ctx.lineDashOffset = lit ? -t * 60 : 0;
-    path(); ctx.strokeStyle = `rgba(20,12,6,${0.55 * a})`; ctx.lineWidth = 6; ctx.stroke();
-    path(); ctx.strokeStyle = lit ? `rgba(255,150,70,${a})` : `rgba(255,222,170,${0.9 * a})`; ctx.lineWidth = lit ? 4 : 2.4; ctx.stroke();
+    // a lit zone's marching dashes may be drawn on a canvas of their own (`drawZoneDashes`); its name stays here
+    if (!skipped(skipDashes, z.id)) {
+      ctx.lineJoin = "round";
+      ctx.setLineDash([14, 11]);
+      ctx.lineDashOffset = lit ? -t * 60 : 0;
+      path(); ctx.strokeStyle = `rgba(20,12,6,${0.55 * a})`; ctx.lineWidth = 6; ctx.stroke();
+      path(); ctx.strokeStyle = lit ? `rgba(255,150,70,${a})` : `rgba(255,222,170,${0.9 * a})`; ctx.lineWidth = lit ? 4 : 2.4; ctx.stroke();
+    }
     ctx.setLineDash([]);
     if (a >= 0.8 && z.name) {
       const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
@@ -247,19 +326,18 @@ export function markCanvas() {
   return c;
 }
 
-/** The ring a controlled card stands in: a soft white ellipse outline, tinted by whoever draws it. */
+/**
+ * The ring a controlled card stands in: a slim white ellipse with a little softness, tinted by whoever draws it. A ring of
+ * brass let into the floor, not a glow: until 2026-11-21 it was a broad, blurred stroke added to the light, and read as one
+ * of the "neon donuts" (Ingram: they "aren't a great fit for the visuals").
+ */
 export function ringCanvas() {
   const c = makeCanvas(512, 256);
   const ctx = c.getContext("2d");
   ctx.strokeStyle = "#fff";
-  ctx.shadowColor = "rgba(255,255,255,0.95)";
-  ctx.shadowBlur = 22;
-  ctx.lineWidth = 22;
-  ctx.beginPath();
-  ctx.ellipse(256, 128, 220, 90, 0, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-  ctx.lineWidth = 8;
+  ctx.shadowColor = "rgba(255,255,255,0.55)";
+  ctx.shadowBlur = 6;
+  ctx.lineWidth = 7;
   ctx.beginPath();
   ctx.ellipse(256, 128, 220, 90, 0, 0, Math.PI * 2);
   ctx.stroke();

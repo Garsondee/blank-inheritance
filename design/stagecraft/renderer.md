@@ -206,7 +206,7 @@ means plate 38 already shows it.
 |---|---|---|---|
 | **Cards with thickness**: a brass body, glass over the portrait, a brass back, a foot with the player's colour in enamel | Presence | S | Spike |
 | **Reflections** of the room in the brass and the glass, taken from the painting itself | The cards belong to the room | S | Spike |
-| **The stick as an object** that grows out as the card lifts, hinges at the collar, and carries a glowing ring in the player's colour where the hand is | `feel.md` §2 | S | Spike |
+| **The stick as an object** that grows out as the card lifts, hinges at the collar, and carries a band of lacquer in the owner's colour where the hand is (a glowing ring until 2026-11-21, `module.md` §41) | `feel.md` §2 | S | Spike |
 | **A real flash and sparks on a bang** | `feel.md` §4 | S | Spike |
 | **Passing in front is a step in depth**, not a trick of ordering | A card in a hand moves past one it hit, and both are lit and shadowed correctly | S | Spike |
 | **Paper bend and flutter**: a card bows when swung and curls a little when lifted | The wiggle gets a body | M | A small vertex shader |
@@ -663,7 +663,7 @@ proved by `module/stagecraft/test/three-resources.test.mjs` and, on a real graph
   changes, a card comes or goes, the box of chalk moves or the footlights change. A card in a hand, on a walk or hopping is a
   new shadow at every frame, as before; a still stage draws its maps in about one draw in ten (live check: 8 of 75, 6 of 60).
 - **A card that leaves frees what it made.** `CardView` makes its things through a scope of the backend's tracker
-  (`support.mjs` `Tracker#scoped`), and `dispose` frees the scope: its face and back pictures, blob, enamel, hand ring and any
+  (`support.mjs` `Tracker#scoped`), and `dispose` frees the scope: its face and back pictures, blob, enamel, owner's band and any
   emote sprite. Before, they stayed in video memory until the scene changed, so a long scene with people coming and going
   (the wings, reveals) grew without end. What every card has the same of (the brass, the lacquer, the collar metal, the shape
   of the body, the face plane, the stick) is made once and shared (`backend.mjs#shared`). The fight board's and the marks'
@@ -671,9 +671,18 @@ proved by `module/stagecraft/test/three-resources.test.mjs` and, on a real graph
 - **Pictures are sent to the graphics card at load**, beside the shaders (`backend.mjs#upload`, `initTexture`): the painting,
   the cut-outs' fades and every card's face and back, not at the first draw that shows them; and for a card that arrives later, before it is added.
 - **A pixel budget** (`contract.mjs` `pixelRatioFor`, `tierSettings().maxPixels`): the picture is drawn at the display's own
-  scale up to the cap of 2 and no more than 8.5 million pixels (a 4K screen at its own scale; a 1440p window on a display
-  scaled to 2 was 14.7 million, with a multisampled half-float target to match), never under one picture pixel to a page
-  pixel. A window of 2560 by 1271 at 1.5 (7.3 million) is untouched.
+  scale up to the cap of 2 and no more than 5.6 million pixels (8.5 million until the 2026-11-21 audit: the paintings are 1920
+  pixels wide, so drawing much past twice that only sharpens the cards a little; a 1440p window on a display scaled to 2 was
+  14.7 million, with a multisampled half-float target to match), never under one picture pixel to a page pixel. A window of
+  2560 by 1271 at 1.5 (7.3 million) is drawn at about 1.31, a quarter fewer pixels.
+- **One full-size buffer, not two** (2026-11-21 audit, P1; `post.mjs`): the last pass draws to the screen, so it no longer swaps the
+  composer's two buffers, and the second (about 410 MB at that window) is never allocated (`three-resources.test.mjs`).
+- **Zone outlines a zone at a time** (2026-11-21; `overlay.mjs` `ZoneOutlines`): each zone has a small canvas of its own, so a zone a
+  dragged card comes near redraws only itself; the painting-sized canvas is kept for the fight board alone. A fast drag over a
+  floor of zones sends about a sixth of what it did to the graphics card (`zone-outlines.test.mjs`).
+- **Idle at 20, a held card at the display's pace** (2026-11-21; `core/pace.mjs`): a still stage draws 20 times a second (it was 30);
+  a card in this screen's hand is drawn as often as the display shows, at most 120 a second, on the lit stage of a computer not
+  found slow (`boostFor`, `pace.test.mjs`).
 - **Less made at every step.** The 120 Hz physics step no longer makes an array of the held cards or a set of the pairs it
   met, and does not filter the list of recent bonks when it is empty; picking reuses its list of what can be hit; the wings'
   faded cards are looked up from a map and placed only when the view, the cast or the providers' answer has changed (they

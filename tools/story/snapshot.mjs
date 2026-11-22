@@ -11,32 +11,26 @@
 //   chapters:  [{ id, n, title, book, rank, text, status, by, source, beats: [{ id, text, status, by, source, kind, pace, threads, when }] }]
 //   threads, questions, ideas: as tools/story/plot.mjs reads them, without line numbers
 //   citations: { id: [{ file, at, as }] }
+//   web:       { entityId: { related, links, pages, scenes, words, wordsTotal } }   the story's links (design/linked-story.md)
+//   pages, book, rants   the GM Book's pages and cast, and Ingram's rants, so the page can say where things stand and what she said
 //   order:     { id: seq }   play order across the campaign (lib.mjs#playOrder)
 // }
 import fs from "node:fs";
+import { reportsView } from "./reports.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 
 import { loadModel, citations, playOrder, NOW_CHAPTER, ROOT } from "./lib.mjs";
-import { parseMeta } from "./format.mjs";
+import { parseMeta, quotesOf } from "./format.mjs";
 import { formatMeta } from "./edit.mjs";
 import { allEdits } from "./daybook.mjs";
-import { mergesOf, parseWas, itemHash, resolveAlias } from "./merges.mjs";
+import { mergesOf, parseWas, itemHash, resolveAlias, reviewsOf } from "./merges.mjs";
+import { coreView } from "./core.mjs";
 import { PRESENT_YEAR } from "../../module/blank-inheritance/scripts/core/timeline-when.mjs";
+import { neighbourhood } from "../../module/blank-inheritance/scripts/core/story-links.mjs";
+import { entityWeb, linkGraph } from "./links.mjs";
 
-/** Her words in a decision record: every quoted paragraph ("> ..."), joined line by line. */
-export function quotesOf(text) {
-  const out = [];
-  let cur = null;
-  for (const line of String(text).replace(/\r\n/g, "\n").split("\n")) {
-    if (line.startsWith(">")) {
-      const words = line.replace(/^>\s?/, "");
-      if (!cur) { cur = []; out.push(cur); }
-      cur.push(words);
-    } else cur = null;
-  }
-  return out.map((p) => p.join("\n").trim()).filter(Boolean);
-}
+export { quotesOf };
 
 /**
  * What an import record says it kept out or softened, one string per bullet in its "## Conflicts" section, so the
@@ -71,6 +65,7 @@ export function bulletsOf(text, heading) {
  */
 export function mergesView(model) {
   const looksRight = new Set(allEdits(model).filter((e) => e.op === "mergeok").map((e) => e.merge));
+  const reviews = reviewsOf(model);
   const facts = new Map(model.world.flatMap((e) => e.facts.map((f) => [f.id, f])));
   const ideas = new Map((model.ideas || []).map((i) => [i.id, i]));
   return mergesOf(model).map((m) => {
@@ -86,7 +81,10 @@ export function mergesView(model) {
         try { meta = parseMeta(w.meta); } catch { /* the original's meta line is shown as is */ }
         return { id, text: w.text, by: meta.by || null, known: meta.known || null, told: meta.told || null, when: meta.when || null, state: meta.state || null };
       }),
-      accepted: looksRight.has(m.ref),
+      // Passed by her on the timeline, or by Claude on her word (D113): the page says which.
+      accepted: looksRight.has(m.ref) || ["looks right", "edited"].includes(reviews.get(m.ref)?.verdict),
+      passedBy: looksRight.has(m.ref) ? "ingram" : ["looks right", "edited"].includes(reviews.get(m.ref)?.verdict) ? "claude" : null,
+      review: reviews.get(m.ref) || null,
       edited: Boolean(hit) && now !== m.after,
       gone: !hit,
     };
@@ -124,18 +122,55 @@ export function cardsView(model) {
   return out;
 }
 
-export function snapshot(model = loadModel(), { root = ROOT } = {}) {
+
+const cut = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t; };
+
+/** One entity's place in the web, trimmed for the page: strongest links first, a few facts of evidence each, and her words that name it. */
+export function webOf(model, entityId, { limit = 24 } = {}) {
+  const { G } = linkGraph(model);
+  const w = entityWeb(model, entityId, { relatedLimit: limit, wordsLimit: 8 });
+  const n = neighbourhood(G, entityId, { limit: 14 });
+  return {
+    related: w.related.map((r) => ({ entity: r.entity, strength: r.strength, out: r.out.slice(0, 6), in: r.in.slice(0, 6), outN: r.out.length, inN: r.in.length, threads: r.threads, questions: r.questions, pages: r.pages.slice(0, 8), pagesN: r.pages.length, scenes: r.scenes.slice(0, 6) })),
+    links: n.links.map((l) => [l.a, l.b, l.weight]),
+    pages: w.pages.map((p) => ({ page: p.page, how: p.how })),
+    scenes: w.scenes,
+    words: w.words.map((x) => ({ id: x.id, kind: x.kind, date: x.date, title: x.title, via: x.via, paras: x.paras.slice(0, 2).map((q) => cut(q.text, 420)) })),
+    wordsTotal: w.wordsTotal,
+    ideas: w.ideas.slice(0, 8).map((i) => ({ id: i.id, state: i.state, status: i.status, by: i.by, via: i.via, text: cut(i.text, 200) })),
+    ideasTotal: w.ideasTotal,
+  };
+}
+
+/** The GM Book as the page needs it: each page's place in play, and the cast with the entity each stands for. */
+export function bookView(model) {
+  const { book, rants } = linkGraph(model);
+  return {
+    pages: book.pages.map((p) => ({ id: p.id, title: p.title, episode: p.episode, folder: p.folder, status: p.status, kind: p.kind, where: p.where, when: p.when, point: p.point, minutes: p.minutes, cast: p.cast, castEntities: p.castEntities, threads: p.threads, place: p.place, backdrop: p.backdrop })),
+    book: { episodes: book.episodes, cast: book.cast.map((c) => ({ id: c.id, name: c.name, short: c.short, entity: c.entity, is: c.is })) },
+    rants: rants.map((r) => ({ id: r.id, date: r.date, title: r.title, answering: r.answering, first: cut(r.quotes[0] || "", 320), n: r.quotes.length })),
+  };
+}
+
+export function snapshot(model = loadModel(), { root = ROOT, web = true } = {}) {
   const { order } = playOrder(model);
   const cardOf = new Map(cardsView(model).flatMap((c) => c.members.map((id) => [id, c.id])));
   const cites = citations(model);
   const canonScenes = new Map(model.scenes.map((s) => [s.id, s]));
+  // A scene a session report covers has been played (D119): the first report that names it.
+  const playedIn = new Map();
+  for (const r of [...(model.reports || [])].sort((a, b) => a.played.localeCompare(b.played))) for (const id of r.scenes) if (!playedIn.has(id)) playedIn.set(id, r.id);
   return {
     version: 1,
     presentYear: PRESENT_YEAR,
     now: { chapter: NOW_CHAPTER },
+    // Session reports (D119): what happened at the table, newest last.
+    reports: reportsView(model),
+    // The Core (D116): the short document of the story's critical decisions, each line with its age and author.
+    core: coreView(root),
     canonHash: canonHash(root),
     books: (model.books || []).map(strip),
-    entities: model.world.map((e) => ({ id: e.id, title: e.title, kind: e.kind, lane: e.lane || null, notes: e.notes })),
+    entities: model.world.map((e) => ({ id: e.id, title: e.title, kind: e.kind, lane: e.lane || null, importance: e.importance ?? null, notes: e.notes, names: e.names || [], dropNames: e.dropNames || [] })),
     cards: cardsView(model),
     facts: model.world.flatMap((e) => e.facts.map((f) => ({
       id: f.id, entity: f.entity, text: f.text, status: f.status, by: f.by || null, source: f.source, known: f.known, told: f.told,
@@ -148,7 +183,7 @@ export function snapshot(model = loadModel(), { root = ROOT } = {}) {
       const s = canonScenes.get(r.scene);
       return {
         id: r.scene, title: r.title, episode: r.episode, chapter: Number((r.file.match(/^chapter-(\d+)\.md$/) || [])[1]) || null,
-        day: r.day, time: r.time, state: r.state, note: r.note || "", inCanon: Boolean(s),
+        day: r.day, time: r.time, state: r.state, note: r.note || "", inCanon: Boolean(s), played: playedIn.get(r.scene) || null,
         beats: s ? (s.json.beats || []).map((b) => ({ id: b.id, title: b.title || null, facts: b.facts || [], gmFacts: b.gmFacts || [] })) : [],
       };
     }),
@@ -158,5 +193,6 @@ export function snapshot(model = loadModel(), { root = ROOT } = {}) {
     ideas: (model.ideas || []).map(strip),
     citations: Object.fromEntries([...cites.entries()]),
     order: Object.fromEntries(order),
+    ...(web ? { web: Object.fromEntries(model.world.map((e) => [e.id, webOf(model, e.id)])), ...bookView(model) } : {}),
   };
 }

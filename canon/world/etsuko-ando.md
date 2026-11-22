@@ -1,5 +1,6 @@
 # Mrs. Etsuko Ando
 kind: person
+names: Etsuko Ando, Etsuko, Ando
 lane: cicada
 
 ## Pencil

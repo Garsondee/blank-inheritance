@@ -21,7 +21,7 @@ import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { availableDates, defaultDate, formatReport } from "./harvest-report.mjs";
-import { inferSession } from "../../module/blank-inheritance/scripts/core/harvest-inference.mjs";
+import { bookSkillsByScene, inferSession } from "../../module/blank-inheritance/scripts/core/harvest-inference.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..", "..");
@@ -76,9 +76,18 @@ async function main() {
   const sessionFile = await readJsonIfExists(path.join(sessionsDir, `${date}.json`));
   const chatFile = await readJsonIfExists(path.join(harvestDir, `chat-${date}.json`));
 
+  // The GM Book's pages, so each roll is checked against the page that was live when it was made (bi-lfb.12).
+  const bookDir = path.join(repoRoot, "data", "book");
+  const books = [];
+  for (const name of await readdir(bookDir).catch(() => [])) {
+    if (!/^c\d+e\d+\.json$|^haunts\.json$/.test(name)) continue;
+    const book = await readJsonIfExists(path.join(bookDir, name));
+    if (book) books.push(book);
+  }
   const { highConfidence, batch } = inferSession({
     gmLogEntries: Array.isArray(sessionFile?.entries) ? sessionFile.entries : [],
-    chatRecords: Array.isArray(chatFile?.entries) ? chatFile.entries : []
+    chatRecords: Array.isArray(chatFile?.entries) ? chatFile.entries : [],
+    skillsForScene: bookSkillsByScene(books)
   });
 
   console.log(formatReport({ date, highConfidence, batch }));

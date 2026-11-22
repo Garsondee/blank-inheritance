@@ -26,6 +26,7 @@
         "archetype": { "type": "string", "description": "A key of data/campaign/npc-archetypes.json." },
         "level": { "type": "integer", "minimum": -1, "maximum": 25, "description": "Combat level." },
         "nonCombatLevel": { "type": "integer", "minimum": -1, "maximum": 25 },
+        "alliance": { "enum": ["party", "opposition", null], "description": "Which side sf2e puts them on. Omitted: neutral, as every person is by default (Ingram, 2026-11-22). opposition: only for someone who is a foe wherever they appear." },
         "skills": {
           "type": "array",
           "items": {

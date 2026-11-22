@@ -248,6 +248,16 @@ test("worldSyncCardHtml: names new and removed scenes, what changed, and anythin
   assert.match(html, /Audio playlists removed \(their whole pool is gone\):<\/strong> Playful/);
 });
 
+test("worldSyncCardHtml: says when the Codex was rewritten, and nothing when it was left alone or is not part of the report", () => {
+  const base = { trigger: "login", build: stamp(), scenes: {}, documents: {} };
+  const written = worldSyncCardHtml({ ...base, codex: { written: true, pages: 172 } });
+  assert.match(written, /The Codex was rewritten/);
+  assert.match(written, /172 pages/);
+  assert.match(worldSyncCardHtml({ ...base, codex: { written: true, pages: 1 } }), /1 page\)/);
+  assert.doesNotMatch(worldSyncCardHtml({ ...base, codex: { written: false, pages: 172 } }), /Codex/);
+  assert.doesNotMatch(worldSyncCardHtml(base), /Codex/);
+});
+
 test("worldSyncCardHtml: a relaunch notice is spelled out", () => {
   const html = worldSyncCardHtml({ trigger: "login", build: stamp(), scenes: {}, documents: {}, notice: "relaunch" });
   assert.match(html, /Relaunch the world/);

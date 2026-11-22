@@ -3,18 +3,26 @@
  *
  * Left alone the stage draws at the display's refresh rate, whatever it is (144 times a second on a fast monitor), and
  * draws just as hard when nothing on it is moving. A table's evening is long, and a laptop's fan and battery are felt.
- * Two rules, both the player's to turn off:
+ * Three rules:
  *
  *   - **The player's own cap.** Foundry has a Maximum Framerate setting (10 to 60, and none at all in its Maximum
- *     performance mode); the stage obeys it, and never goes past 60 unless Foundry has been told to be uncapped.
+ *     performance mode); the stage obeys it, and never goes past 60 unless Foundry has been told to be uncapped, or a card
+ *     is in this screen's hand (the third rule).
  *   - **Easing off when still.** While nothing on the stage moves (no card walking or held, nobody painting or touching the
- *     pointer, no bang) the stage draws at half that, 30 a second, which the lamps' flicker and the drifting dust do not
- *     need more than; the moment anything moves it is back to full rate, and stays there for a moment after.
+ *     pointer, no bang) the stage draws at 20 a second (30 until the 2026-11-21 audit), which the lamps' flicker and the
+ *     drifting dust do not need more than; the moment anything moves it is back to full rate, and stays there for a moment
+ *     after. The player's Power setting turns this off.
+ *   - **A card in the hand keeps up with the hand.** While this screen holds something (a card, a stroke of chalk, the view
+ *     being dragged) the stage may draw at the display's own refresh, at most 120 a second, so a dragged card moves as often
+ *     as the pointer does on a 120 or 144 Hz display (Ingram, 2026-11-21: "FPS and slight lag when rapidly moving the
+ *     characters around"). Only on the lit stage of a computer not found slow, and never for a player who has set Foundry's
+ *     cap below 60, which is their word for how hard their computer may work (`boostFor`).
  */
 
 export const PACE = Object.freeze({
   cap: 60,             // frames a second when Foundry says nothing
-  idle: 30,            // frames a second when nothing moves
+  idle: 20,            // frames a second when nothing moves
+  boost: 120,          // the most a held card is ever drawn at, a second
   wake: 1500,          // ms at full rate after the last movement
   walking: 0.5,        // how far a card must have gone between two frames to count as walking, in the stage's units (a unit is under a pixel)
   still: 0.02,         // how far a stick's grip or a fall (both 0 to 1) must change between two frames to count as moving
@@ -28,12 +36,28 @@ export function capFrom({ fps, mode = null, max = null } = {}) {
   return Math.max(10, Math.min(60, set));
 }
 
+/**
+ * How fast a held card may be drawn on this screen, a second (0: never past the cap). Up to the display's own refresh (`display`,
+ * its interval in ms, core/speed.mjs `displayInterval`) and never past PACE.boost; only on the lit stage (`tier` "high") of a
+ * computer the speed test has not found slow; never when Foundry's cap is below 60 (the player asked for less) or already
+ * uncapped (there is nothing to lift).
+ */
+export function boostFor({ cap = PACE.cap, display = null, tier = "high", slow = false } = {}) {
+  if (tier !== "high" || slow) return 0;
+  if (!Number.isFinite(cap) || cap < 60) return 0;
+  const hz = Number(display) > 0 ? 1000 / Number(display) : 0;
+  const rate = Math.min(PACE.boost, Math.round(hz));
+  return rate > cap ? rate : 0;
+}
+
 export class Pace {
-  constructor({ cap = PACE.cap, idle = PACE.idle, wake = PACE.wake, easing = true } = {}) {
+  constructor({ cap = PACE.cap, idle = PACE.idle, wake = PACE.wake, easing = true, boost = 0 } = {}) {
     this.cap = cap;
     this.idle = idle;
     this.wake = wake;
     this.easing = easing;       // false: never ease off (the player turned it off)
+    this.boost = boost;         // frames a second while something is held (`boostFor`); 0: never past the cap
+    this.holding = false;       // something is in this screen's hand now (`hold`)
     this.awakeUntil = -Infinity;
     this.next = -Infinity;      // when the next frame is due
   }
@@ -43,14 +67,20 @@ export class Pace {
     this.awakeUntil = Math.max(this.awakeUntil, now + this.wake);
   }
 
+  /** Is something in this screen's hand (a card, a stroke of chalk, the view)? The host says so at every frame. */
+  hold(on) {
+    this.holding = !!on;
+  }
+
   /** Is the stage at full rate at `now`? */
   active(now) {
-    return !this.easing || now < this.awakeUntil;
+    return !this.easing || now < this.awakeUntil || this.holding;
   }
 
   /** The ms between frames at `now` (0: as fast as the display goes). */
   gap(now) {
-    const rate = this.active(now) ? this.cap : Math.min(this.cap, this.idle);
+    let rate = this.active(now) ? this.cap : Math.min(this.cap, this.idle);
+    if (this.holding && this.boost > rate) rate = this.boost;
     return rate === Infinity ? 0 : 1000 / rate;
   }
 
@@ -68,12 +98,13 @@ export class Pace {
 
   /**
    * What to multiply the time between two drawn frames by to read it as a frame rate against the full rate: easing off
-   * draws every 33 ms by choice, which is not a slow computer. 1 at full rate.
+   * draws every 50 ms by choice, which is not a slow computer. 1 at full rate, and 1 while a held card is boosted past it: a
+   * boosted frame is read as it is, so a computer that manages 80 of the 120 asked for is not taken for a slow one.
    */
   scale(now) {
     const full = this.cap === Infinity ? 0 : 1000 / this.cap;
     const g = this.gap(now);
-    return full && g ? full / g : 1;
+    return full && g ? full / Math.max(g, full) : 1;
   }
 }
 

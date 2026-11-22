@@ -14,6 +14,8 @@ then file your best reading as pencil and say so.
 
 - `node tools/story/story.mjs show <entity>` for every person, place, group or thing her words touch, and
   `node tools/story/story.mjs where <fact>` for any fact they change.
+- `node tools/story/story.mjs research <id> ...` for everything her words touch: the neighbourhood of what she said, so the facts you
+  file agree with what is linked to it, and her earlier rants about it (which are in the same brief) are not forgotten.
 - Old material outside `canon/` may be searched for ideas. It is never cited, and never edited to match.
 - Look for conflicts with ink. Her newest words win over her older ones only when they plainly mean to replace them;
   otherwise ask. Claude's earlier wording always gives way to hers.
@@ -46,12 +48,14 @@ then file your best reading as pencil and say so.
   thing later, so every piece you split off is work for it. Never reword or merge facts of hers (`by: ingram`) yourself.
 - **Never** put a story fact in `CLAUDE.md`, memory, a design document, `ideas/entries/` or a code comment. A memory may
   point at canon.
-- A new person, place, group or thing gets its own `canon/world/<id>.md` (`# Title`, `kind:`), never a paragraph in
-  someone else's file.
+- A new person, place, group or thing gets its own `canon/world/<id>.md` (`# Title`, `kind:`, and `names:` for what else the story
+  calls it: `story names suggest <id>`), never a paragraph in someone else's file. A place is `kind: place` with the id of its
+  `data/locations` file if it has one (`story check` refuses a scene set in a place canon has not got).
 
 ## 4. Check and finish
 
 - `node tools/story/story.mjs check` must show 0 errors; `node --test test/canon.test.mjs` must pass.
+- `node tools/story/story.mjs ripple <id>` for each item you changed or added, and say what leans on it.
 - If a canon scene changed, re-read it (`canon/reread.md`, `<scene>.reread.md`) and run `story build`.
 - If anything under `data/` changed, run the tests and `npm run deploy` (Ingram: deploy at the end, don't ask).
 - Offer to update the Casebook.

@@ -55,7 +55,7 @@ critfail: They decide it's a tram company mark, and say so with confidence.
 
 ### Talk · Manako and his story
 who: manako
-gets: Who he is, freely, and why he wants to help.
+gets: A little of who he is, and why he wants to help.
 He reads the docket before they finish explaining: "May I? Ah. They've sent you for the bubble." Then, once they are sitting:
 - "They did this to me, you know. Forty-odd years ago. I came back with nothing, and they laughed, and I've had a long time to think about what I should have done."
 - On himself: "Manako. I was a chemist, a long time ago. For them, as it happens."
@@ -132,7 +132,7 @@ opens: "That's not a thing. I've been here nineteen years and that's not a thing
 
 ## Secrets
 - Manako founded Cicada, the people behind the violet marks. The Directorate has never linked the tea-house owner to the cult, and both halves of that discovery belong to the players, much later. Nothing here hints at it.
-- Every line of Manako's is checked for leaks: he talks freely about everything except the marks and why he left, and he never lies.
+- Every line of Manako's is checked for leaks: he is a book that takes a long time to open. He will say he was a chemist and worked for the Directorate, and that it ended badly; he says nothing about Sap, the Watcher, Hori, Aoi or the violet marks, and he never lies.
 - The same errand was done to Vetch, and to Manako before him: the institution hands the joke down "like a watch".
 
 ## If they

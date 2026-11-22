@@ -4,12 +4,19 @@
 // full read. Everything outside canon/ is old until it is rebuilt here. This module reads the tree into one
 // model (loadModel) and checks it (checkModel). checkModel is pure: the tests hand it small synthetic models.
 import fs from "node:fs";
+import { loadReports, checkReports } from "./reports.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { QUARTER_IDS } from "../../module/blank-inheritance/scripts/core/day-ring.mjs";
 import { resolveAll, DEFAULT_BOOKS } from "../../module/blank-inheritance/scripts/core/timeline-when.mjs";
 import { buildPlay, parseSceneNote } from "../../module/blank-inheritance/scripts/core/timeline-play.mjs";
+import { parseNames } from "../../module/blank-inheritance/scripts/core/story-links.mjs";
+import { checkNames } from "./links-check.mjs";
+import { checkPlaces } from "./places.mjs";
+import { codexFile, codexText } from "./codex.mjs";
+import { copyFiles } from "./copies.mjs";
+import { checkFiles } from "./files-check.mjs";
 
 import { checkObjectives } from "./objectives.mjs";
 import { lf, csv, bars, parseMeta, sections, itemBody } from "./format.mjs";
@@ -83,6 +90,11 @@ export function parseWorld(text, id) {
   const kind = ((text.match(/^kind: (.+)$/m) || [])[1] || "").trim();
   // Screen layout only: which strand of the timeline the entity is drawn in (core/timeline-lanes.mjs). Read from the head, above the first fact.
   const lane = (text.split(/^## /m)[0].match(/^lane: (.+)$/m) || [])[1]?.trim() || null;
+  // What the story calls it besides its title (design/linked-story.md): the names that link words to this entity.
+  const { add: names, drop: dropNames } = parseNames((text.split(/^## /m)[0].match(/^names: (.+)$/m) || [])[1]);
+  // How much the story turns on a person, 1 to 10 (D101): Ingram's rating, kept in the head so every tool can read it. Null when not rated.
+  const ratingText = (text.split(/^## /m)[0].match(/^importance: (.+)$/m) || [])[1]?.trim() ?? null;
+  const importance = ratingText === null ? null : /^\d+$/.test(ratingText) ? Number(ratingText) : ratingText;
   const facts = [];
   const notes = {};
   let zone = "ink";
@@ -118,6 +130,7 @@ export function parseWorld(text, id) {
       when: meta.when || null,
       payoff: meta.payoff || null,
       threads: csv(meta.threads),
+      about: csv(meta.about),
       origin: meta.from || null,
       retire: bars(meta.retire),
       candidates: bars(meta.candidates),
@@ -127,7 +140,7 @@ export function parseWorld(text, id) {
       meta,
     });
   }
-  return { id, title, kind, lane, facts, notes, pencilLine, cards, cardProblems };
+  return { id, title, kind, lane, importance, names, dropNames, facts, notes, pencilLine, cards, cardProblems };
 }
 
 // A decision record: "# D047 · date · title". A record split from the old log says so on its "source:" line and
@@ -171,13 +184,15 @@ const listFiles = (dir, ext) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter
 
 export function loadModel(root = ROOT) {
   const c = (p) => path.join(root, "canon", p);
-  const model = { root, decisions: [], sources: [], world: [], plan: [], scenes: [], challenges: [], objectives: [], encounters: [], subsystems: [], built: {}, problems: [] };
+  const model = { root, decisions: [], sources: [], reports: [], world: [], plan: [], scenes: [], challenges: [], objectives: [], encounters: [], subsystems: [], built: {}, problems: [] };
   // Source records: material Ingram gave as a whole document (S001...), kept beside the decisions.
   for (const f of listFiles(c("sources"), ".md")) {
     const head = lf(fs.readFileSync(c("sources/" + f), "utf8")).split("\n")[0].match(/^# (S\d{3}) · ([^·]+?) · (.+)$/);
     if (!head) { model.problems.push({ level: "error", where: "sources/" + f, message: 'the first line must be "# Snnn · date · title"' }); continue; }
     model.sources.push({ id: head[1], file: f, title: head[3].trim() });
   }
+  // Session reports (D119): what happened at the table, with her words; a fact filed from one is Finished.
+  { const r = loadReports(root); model.reports = r.reports; model.problems.push(...r.problems); }
   for (const f of listFiles(c("decisions"), ".md")) {
     try { model.decisions.push(parseDecision(fs.readFileSync(c("decisions/" + f), "utf8"), f)); }
     catch (e) { model.problems.push({ level: "error", where: "decisions/" + f, message: e.message }); }
@@ -239,6 +254,23 @@ export function loadModel(root = ROOT) {
     const built = path.join(root, where);
     model.built[where] = { source: actorNotesFile(model, root), copy: fs.existsSync(built) ? fs.readFileSync(built, "utf8") : null };
   }
+  // The Codex: every person, place, thread and question as one entry the GM opens at the table, with what is settled and what it is
+  // linked to (design/linked-story.md, tools/story/codex.mjs). Built on first read: it needs the whole web, which is the costly step.
+  {
+    const where = "data/campaign/codex.json";
+    const built = path.join(root, where);
+    const entry = { copy: fs.existsSync(built) ? fs.readFileSync(built, "utf8") : null };
+    let cached = null;
+    Object.defineProperty(entry, "source", { enumerable: true, get: () => (cached ??= codexText(codexFile(model, root))) });
+    model.built[where] = entry;
+  }
+  // The old copies of what canon says: an NPC file's secrets and the GM Book's cast lines, which the module still reads. Canon is
+  // the home, so each copy is written from its fact (less the import's framing) and `check` fails when one is behind (tools/story/copies.mjs).
+  {
+    const { built, problems } = copyFiles(model, root);
+    Object.assign(model.built, built);
+    model.problems.push(...problems);
+  }
   // Live play data outside canon, scanned only for retired wording. CLAUDE.md is read at the start of every
   // conversation, so retired wording may not come back there either (canon/README.md, filing rule 6).
   model.liveText = {};
@@ -247,6 +279,12 @@ export function loadModel(root = ROOT) {
   }
   if (fs.existsSync(path.join(root, "CLAUDE.md"))) model.liveText["CLAUDE.md"] = fs.readFileSync(path.join(root, "CLAUDE.md"), "utf8");
   model.oldScenes = new Set(listFiles(path.join(root, "data/scene-briefs"), ".json").map((f) => f.replace(/\.json$/, "")));
+  model.npcCanon = new Map();
+  for (const f of listFiles(path.join(root, "data/npcs"), ".json")) {
+    try { const j = JSON.parse(fs.readFileSync(path.join(root, "data/npcs", f), "utf8")); if (j.canon) model.npcCanon.set(j.id, String(j.canon)); } catch { /* the NPC tests report a file that does not parse */ }
+  }
+  // What each thing is called, and what a fact says it is about (design/linked-story.md): the web's cheap rules.
+  model.problems.push(...checkNames(model), ...checkPlaces(model), ...checkFiles(model));
   return model;
 }
 
@@ -385,18 +423,31 @@ export function citations(model) {
   return out;
 }
 
+/**
+ * The canon entity a scene's `npcRef` stands for: the NPC file's `canon` link (an entity, or entity.person inside a group),
+ * else an entity of the same id. Null when it stands for none. (design/linked-story.md)
+ */
+export function npcEntity(model, ref) {
+  const linked = String((model.npcCanon && model.npcCanon.get(ref)) || "").split(".")[0];
+  const ids = new Set((model.world || []).map((e) => e.id));
+  if (linked && ids.has(linked)) return linked;
+  return ids.has(ref) ? ref : null;
+}
+
 export function checkModel(model) {
   const problems = [...(model.problems || [])];
   const err = (where, message) => problems.push({ level: "error", where, message });
   const warn = (where, message) => problems.push({ level: "warn", where, message });
   const decisions = new Map(model.decisions.map((d) => [d.id, d]));
   const sources = new Map((model.sources || []).map((s) => [s.id, s]));
+  const reports = new Map((model.reports || []).map((r) => [r.id, r]));
   const scenes = new Map(model.scenes.map((s) => [s.id, s]));
   const facts = new Map();
   const { order, planned } = playOrder(model);
   // Her words: a decision record that isn't an import, or a source record. Only these make anything ink.
-  const isAuthority = (s) => (/^D\d{3}$/.test(s) && decisions.has(s) && !["import", "merge"].includes(decisions.get(s).kind || "decision")) || (/^S\d{3}$/.test(s) && sources.has(s));
-  const isSource = (s) => (/^D\d{3}$/.test(s) ? decisions.has(s) : /^S\d{3}$/.test(s) ? sources.has(s) : scenes.has(s));
+  const isAuthority = (s) => (/^D\d{3}$/.test(s) && decisions.has(s) && !["import", "merge"].includes(decisions.get(s).kind || "decision")) || (/^S\d{3}$/.test(s) && sources.has(s))
+    || (/^R\d{3}$/.test(s) && reports.has(s) && reports.get(s).quotes > 0); // a session report holding her words (D119)
+  const isSource = (s) => (/^D\d{3}$/.test(s) ? decisions.has(s) : /^S\d{3}$/.test(s) ? sources.has(s) : /^R\d{3}$/.test(s) ? reports.has(s) : scenes.has(s));
   const placeOf = (told) => (told === "start" ? -1 : /^in:/.test(told || "") && order.has(told.slice(3)) ? order.get(told.slice(3)) : Infinity);
 
   // Decisions
@@ -436,6 +487,7 @@ export function checkModel(model) {
       for (const s of f.source) {
         if (/^D\d{3}$/.test(s)) { if (!decisions.has(s)) err(at, `source ${s} is not a decision record`); }
         else if (/^S\d{3}$/.test(s)) { if (!sources.has(s)) err(at, `source ${s} is not a source record`); }
+        else if (/^R\d{3}$/.test(s)) { if (!reports.has(s)) err(at, `source ${s} is not a session report`); }
         else if (!scenes.has(s)) err(at, `source ${s} is not a decision, a source record, or a scene in canon`);
       }
       if (["decided", "accepted", "cut"].includes(f.status) && !f.source.some(isAuthority)) err(at, `a ${f.status} fact must cite the decision or source record that made it so (an import record is not one)`);
@@ -456,7 +508,8 @@ export function checkModel(model) {
         if (!TRUTH.includes(f.isTrue)) err(at, `a belief needs "true: yes | no | partly"`);
         if (f.isTrue !== "yes" && !f.truth) err(at, "a belief that isn't simply true must link to the truth");
       }
-      if (f.status === "cut" && f.retire.length === 0) warn(at, "a cut fact should list the wording that must not come back (retire)");
+      // A fact merged into another (D116) lives on there, so it retires nothing; it names where it went instead.
+      if (f.status === "cut" && f.retire.length === 0 && !f.meta?.merged) warn(at, "a cut fact should list the wording that must not come back (retire), or say where it was merged (merged: <id>)");
       for (const t of f.threads || []) if (!(model.threads || []).some((x) => x.id === t)) warn(at, `thread ${t} is not in canon/threads`);
     }
   }
@@ -528,17 +581,21 @@ export function checkModel(model) {
         } else if (k === "encounterRef" || k === "subsystemRef") {
           const kind = k === "encounterRef" ? "encounters" : "subsystems";
           if (!(model[kind] || []).some((d) => d.id === v)) warn(at, `${k} ${v} is not in canon yet`);
+        } else if (k === "npcRef") {
+          if (!npcEntity(model, v)) warn(at, `npcRef ${v} stands for no canon entity: its data/npcs file has no "canon" link, or there is none (link it, or use a canon entity id)`);
         } else warn(at, `${k} ${v} is not in canon yet`);
       }
     }
-    for (const c of s.json.cast || []) if (c.npcRef) warn(`scenes/${s.file}`, `cast npcRef ${c.npcRef} is not in canon yet`);
-    if (s.json.intro?.position?.locationRef) warn(`scenes/${s.file}`, `locationRef ${s.json.intro.position.locationRef} is not in canon yet`);
+    for (const c of s.json.cast || []) if (c.npcRef && !npcEntity(model, c.npcRef)) warn(`scenes/${s.file}`, `cast npcRef ${c.npcRef} stands for no canon entity: its data/npcs file has no "canon" link, or there is none`);
   }
 
   problems.push(...checkObjectives(model, { scenes, facts, order }));
   for (const o of model.objectives || []) for (const id of o.json?.facts || []) {
     if (facts.get(id)?.status === "sketch" && sealed(o.json)) err(`objectives/${o.file}`, `cites ${id}, which is pencil: a sealed objective never cites pencil, so ask Ingram to ink it`);
   }
+
+  // Session reports and their Finished facts (D119, tools/story/reports.mjs).
+  problems.push(...checkReports(model, { facts, scenesKnown: planned }));
 
   // The plot's own files: threads, questions, ideas, the Books and the chapters' beats
   {

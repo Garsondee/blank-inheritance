@@ -1,0 +1,23 @@
+{
+  "kind": "hazard",
+  "id": "npc-agent-fixture-junction-box",
+  "name": "TEST FIXTURE — Live Junction Box",
+  "authoring": { "status": "drafted" },
+  "designNotes": "TEST FIXTURE for the NPC Agent. Not canon. A simple level 1 tech trap with a physical part (AC, saves, Hardness, HP and Broken Threshold from GM Core's table) and a reaction that asks a save.",
+  "description": "A cracked junction box hums behind a loose panel. Touch the wrong wire and it arcs.",
+  "build": {
+    "level": 1,
+    "traits": ["electricity", "mechanical", "tech", "trap"],
+    "size": "small",
+    "stealth": { "band": "high", "rank": "trained", "details": "to spot the scorched panel" },
+    "disable": [
+      { "skill": "thievery", "band": "high", "how": "to pull the fuse without touching the live wire" },
+      { "skill": "computers", "band": "low", "how": "to cut the power from the substation's panel" }
+    ],
+    "physical": { "ac": "high", "fortitude": "high", "reflex": "low" },
+    "saveDc": "high",
+    "abilities": [
+      { "name": "Arc", "actionCost": "reaction", "traits": ["electricity"], "trigger": "A creature touches the box or the panel.", "effectText": "The box arcs: the triggering creature takes @Damage[({{damage}})[electricity]] damage with a @Check[reflex|dc:{{saveDc}}|basic] save." }
+    ]
+  }
+}

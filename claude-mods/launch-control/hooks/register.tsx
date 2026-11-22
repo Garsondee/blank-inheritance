@@ -4,11 +4,12 @@ import type { Register } from 'claude-code'
 import type { Actions, Draft, FindHit } from './actions'
 import { contextLine } from './context'
 import { ELSEWHERE, lc, lcAct, repoRoot } from './engine'
-import { agoText, minutesText } from './format'
+import { STATE_WORD, agoText, minutesText } from './format'
+import type { Mark } from './format'
 import { makeKit } from './kit'
 import { parseSnap } from './model'
 import type { SceneDetail, SceneRow, Snap } from './model'
-import { briefMeText, looksRightText, needsWorkText, nextText, sayText, startCardText, stopReportText, talkAboutText, toolLabel } from './prompts'
+import { briefMeText, fixText, looksRightText, needsWorkText, nextText, sayText, showFileText, startCardText, stopReportText, talkAboutText, toolLabel } from './prompts'
 import { Band } from './screens/band'
 import { Board } from './screens/board'
 import { Header } from './screens/chrome'
@@ -24,7 +25,7 @@ import type { Run, Tab, UiState } from '../types'
 const PANE = 'launch-control'
 const TABS: Tab[] = ['home', 'queue', 'scenes', 'plot', 'board', 'notes']
 
-const DEFAULT_UI: UiState = { tab: 'home', open: null, filter: 'all', more: false, brief: null, group: null, scene: null, view: 'ladder', notice: null, href: null, light: null }
+const DEFAULT_UI: UiState = { tab: 'home', open: null, filter: 'all', more: false, brief: null, group: null, scene: null, view: 'ladder', rung: null, show: 'all', unwritten: false, allRows: false, notice: null, href: null, light: null }
 const DEFAULT_RUN: Run = { isRunning: false, startedAt: null, tools: 0, last: '', lastMs: null, usage: null, context: null }
 const DEFAULT_DRAFT: Draft = { reason: '', note: '', say: '', find: '', card: '', brief: '' }
 
@@ -226,10 +227,32 @@ function actionsFor($: any, found: FindHit[] = []): Actions {
     },
 
     openScene: async id => {
-      await patch({ scene: id, view: 'ladder' })
+      await patch({ scene: id, rung: null, view: 'ladder' })
       await update($, detail, () => null)
       if (id) await loadDetail($, id)
     },
+    focusRung: async (id, rung) => {
+      const now = await read($, ui)
+      if (now.scene === id && now.rung === rung) {
+        await patch({ scene: null, rung: null })
+        return
+      }
+      const view = rung === 'read' ? 'read' : rung === 'unchanged' ? 'changes' : 'ladder'
+      await patch({ scene: id, rung, view })
+      if (now.scene !== id || view !== 'ladder') {
+        await update($, detail, () => null)
+        await loadDetail($, id)
+      }
+    },
+    goTo: async id => {
+      const s = parseSnap(await read($, snapshot))
+      const row = s?.scenes.rows.find(r => r.id === id)
+      await patch(row ? { group: row.ep, scene: id, rung: null, view: 'ladder' } : { scene: id, rung: null, view: 'ladder' })
+      await update($, detail, () => null)
+      await loadDetail($, id)
+    },
+    fixWith: (row, rung, label) => quiet(ask(fixText(row, rung, label, STATE_WORD[(row.rungs[rung]?.state ?? 'na') as Mark]), `Sent to Claude: ${label} of ${row.title}, with exactly what is wrong.`)),
+    showFile: (row, path, line) => quiet(ask(showFileText(row, path, line), 'Asked Claude to open it for you.')),
     markRead: async (row: SceneRow) => {
       const r = await act('read-scene', { id: row.id }, `Marked read: ${row.title}. I will tell you if it changes.`)
       if (r.ok) await loadDetail($, row.id)
@@ -289,6 +312,8 @@ async function noteRender($: any, e: any, tab: string): Promise<void> {
   const note = { surface: e.surface ?? null, columns: e.viewport?.columns ?? null, rows: e.viewport?.rows ?? null, bodyColumns: e.props?.bodyColumns ?? null, placement: e.props?.placement ?? null, tab }
   const bad: any = await $.store.get('renderError')
   if (bad && bad.tab === tab) await $.store.delete('renderError') // it drew this time: the old failure no longer stands
+  const tabs: any = (await $.store.get('tabs')) ?? {} // which of the six tabs have ever drawn on a real surface, and when
+  if (!tabs[tab] || now - tabs[tab].at > 600_000) await $.store.set('tabs', { ...tabs, [tab]: { at: now, columns: note.columns, rows: note.rows } })
   const before: any = await $.store.get('render')
   if (before) {
     const { at, ...was } = before
@@ -308,6 +333,13 @@ async function paneNote($: any): Promise<string> {
     const lines = ['PANE (the real thing, as last drawn):']
     if (!d) lines.push('  never drawn yet: nobody has had it open since it was installed.')
     else lines.push(`  ${d.surface} surface, ${d.columns ?? '?'} columns by ${d.rows ?? '?'} rows (body ${d.bodyColumns ?? '?'} wide, ${d.placement ?? 'placement unknown'}), tab ${d.tab}, ${agoText(d.at, now)}.`)
+    if (d) {
+      const tabs: any = (await $.store.get('tabs')) ?? {}
+      const order = ['home', 'queue', 'scenes', 'plot', 'board', 'notes']
+      const seen = order.filter(t => tabs[t])
+      const never = order.filter(t => !tabs[t])
+      lines.push(`  tabs drawn on the real surface: ${seen.length ? seen.map(t => `${t} (${agoText(tabs[t].at, now)})`).join(', ') : 'none since this was recorded'}${never.length ? `; never drawn: ${never.join(', ')}` : '; all six'}.`)
+    }
     if (bad) lines.push(`  last draw failure on the ${bad.tab} tab: ${bad.message} (${agoText(bad.at, now)})`)
     return lines.join('\n')
   } catch {

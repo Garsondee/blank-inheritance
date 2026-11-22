@@ -91,7 +91,8 @@
             "\"It's a screen. Screens flag things. You're fine.\""
           ]
         },
-        "statblock": "A founder, level 15 (D047). Not built: nothing here is a fight. Perception DC 39, Will DC 36, Deception DC 37: nobody lies to him and gets away with it."
+        "statblock": "A founder, level 15 (D047). Not built: nothing here is a fight. Perception DC 39, Will DC 36, Deception DC 37: nobody lies to him and gets away with it.",
+        "attitude": "friendly"
       }
     },
     {
@@ -170,6 +171,18 @@
       ]
     },
     {
+      "id": "the-lies",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "each",
+      "text": "Ask each player whether their character writes anything untrue on the form. Write down what.",
+      "note": "Secret: The screen reads their blood by magic. A lie changes nothing in their result.",
+      "facts": [],
+      "gmFacts": [
+        "shucks.the-screen"
+      ]
+    },
+    {
       "id": "study-the-form",
       "kind": "check",
       "mandatory": false,
@@ -215,8 +228,39 @@
       "note": "If they're disguised or alien: He already knows: \"Yes, I know. Sit down.\" He asks how long they can hold it, and if it hurts.\nIf they're what they appear to be: Ask what they left behind, or about an old injury he can see.\nWatch for: Craig played Shucks in the old campaign. Give his character's turn with the doctor room.",
       "facts": [
         "shucks.head-of-medical",
-        "shucks.revealed-early"
+        "shucks.revealed-early",
+        "shucks.animated-skeleton"
       ],
+      "gmFacts": []
+    },
+    {
+      "id": "refuse-the-needle",
+      "kind": "action",
+      "mandatory": false,
+      "delivery": "table",
+      "npcRef": "shucks-mordant",
+      "text": "If a player refuses the needle, Shucks lets them go untested: \"Your choice. The door's open if you change your mind.\"",
+      "when": {
+        "condition": "a player refuses the blood test"
+      },
+      "note": "Do: Write it down. Their card still says Section Nine.",
+      "facts": [
+        "directorate.may-refuse-the-screen"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "something-real",
+      "kind": "action",
+      "mandatory": false,
+      "delivery": "table",
+      "npcRef": "shucks-mordant",
+      "text": "If a player brings Shucks something real (an old injury, food they need, a body they hide), he gives them one concrete thing.",
+      "when": {
+        "condition": "a player tells him something true they need"
+      },
+      "note": "Do: A remedy, a note to the canteen, or his word. His attitude to them rises a step.",
+      "facts": [],
       "gmFacts": []
     },
     {
@@ -273,6 +317,52 @@
       "facts": [],
       "gmFacts": [
         "directorate.the-marker"
+      ]
+    },
+    {
+      "id": "the-faint",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "shucks-mordant",
+      "text": "As the last of the six comes out, a candidate faints at the needle. Shucks steps out to them, leaving his door open.",
+      "readAloud": "Somebody in the queue says \"oh\" in a small voice and folds up onto the floor. Doctor Mordant is out of his room before anyone else has moved. \"Feet up. Somebody hold the feet.\" Behind him, his door stands open, and his desk is right there.",
+      "note": "Do: Ask who holds the feet, and who looks at the desk.",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "hold-the-feet",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "table",
+      "npcRef": "shucks-mordant",
+      "text": "If a player helps with the fainted candidate, offer the check.",
+      "when": {
+        "condition": "someone helps"
+      },
+      "challengeRef": "c1e1-the-medical",
+      "checkRef": "hold-the-feet",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "the-desk",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "table",
+      "text": "If a player slips into his room to look at the desk, offer the check.",
+      "when": {
+        "condition": "someone goes to the desk"
+      },
+      "challengeRef": "c1e1-the-medical",
+      "checkRef": "the-desk",
+      "note": "Secret: T is the Deputy Director, Takamine. Shucks takes him the note today.",
+      "facts": [
+        "shucks.the-note-for-t"
+      ],
+      "gmFacts": [
+        "directorate.carriers-streamed"
       ]
     },
     {
@@ -366,9 +456,9 @@
     },
     "onwards": "Assembly, in the drill hall.",
     "writeDown": [
-      "The order the six saw Shucks in.",
-      "What each told him, and who he took to.",
-      "Who noticed the hand, the search or the name."
+      "The order the six saw Shucks in, and who he took to.",
+      "Who wrote a lie on the form, and who refused the needle.",
+      "Who held the feet, and who read the note."
     ],
     "position": {
       "locationRef": "intake-infirmary",
@@ -378,10 +468,6 @@
   },
   "carryForward": [],
   "temptations": [
-    {
-      "id": "holding-the-feet",
-      "text": "A candidate ahead of them faints at the sight of the needle. Shucks steps out, says \"Feet up,\" and leaves the nearest player holding the feet."
-    },
     {
       "id": "other-arm",
       "text": "If a player has more than two arms, or fewer, Shucks's \"Other arm\" meets its match. He counts, says \"Right,\" and carries on in exactly the same tone."
@@ -398,8 +484,8 @@
       "scaleNote": "0 = nobody compared, 10 = they worked it out unprompted."
     },
     {
-      "id": "the-screen",
-      "text": "Players pushing on what the screen is for."
+      "id": "the-faint",
+      "text": "The faint: who helped, and who went for the desk."
     }
   ],
   "notes": "The section is the six: candidates who carry the marker are streamed into one section after the screen, which is why the cards come out in the corridor and not before. Shucks's private moments are played in front of the whole table, as every private conversation in this campaign is; only the flag is solo. The founders' names come out here only as Shucks's own (his badge and a free roll), and all four come out in the first school period."

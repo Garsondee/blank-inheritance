@@ -1,5 +1,6 @@
 # Glamour
 kind: thing
+names: glamour, glamoured
 
 ## glamour.cheap
 Magic that lets someone disguise an unusual appearance is cheap and everywhere: glamoured clothes are sold on the high street.

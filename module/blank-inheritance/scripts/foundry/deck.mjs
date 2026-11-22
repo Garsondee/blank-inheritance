@@ -54,7 +54,6 @@ import { currentMoment, segmentContext } from "./campaign-state.mjs";
 import { castForScene } from "./cast.mjs";
 import { currentEntries, localClock } from "./session-log.mjs";
 import { directorState } from "./audio-director.mjs";
-import { fitAdminKey } from "./admin-button.mjs";
 import { leftDrawerEdge } from "./drawer-edge.mjs";
 
 const MODULE_ID = "blank-inheritance";
@@ -875,7 +874,6 @@ export function fitDeck() {
       "--bi-deck-scale", "--bi-deck-left", "--bi-bar-height", "--bi-orb-center",
       "--bi-hotbar-left-w", "--bi-hotbar-right-w"
     ]) style.removeProperty(prop);
-    fitAdminKey();
     return null;
   }
   escapeHotbarFromUiMiddle();
@@ -911,7 +909,6 @@ export function fitDeck() {
   style.setProperty("--bi-hotbar-right-w", `${rightControls}px`);
   // The admin key stands at the right-hand end of the macro bar's row, so it
   // is fitted last: the hotbar's own position was just written above.
-  fitAdminKey();
   return fit;
 }
 

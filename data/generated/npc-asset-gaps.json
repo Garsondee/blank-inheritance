@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-10-07T01:40:58.273Z",
+  "generatedAt": "2026-10-18T04:16:27.376Z",
   "generatedBy": "tools/npc-gaps/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
     "total": 86,
     "missingPortrait": 24,
-    "missingFacts": 54,
+    "missingFacts": 53,
     "placeholderName": 40
   },
   "missingPortraitIds": [
@@ -82,7 +82,6 @@
     "technical-track-student",
     "the-rock-research-director",
     "the-rock-warden",
-    "the-young-one",
     "time-office-clerk",
     "tug-hand",
     "vermilion-block-custodian",
@@ -897,8 +896,8 @@
       "name": null,
       "role": "Pilot-track student, a year or two ahead of Section Nine -- GM-ONLY: a Cicada Cadre member and a Directorate Frame pilot",
       "hasPortrait": true,
-      "hasSocialProfile": false,
-      "factCount": 0,
+      "hasSocialProfile": true,
+      "factCount": 3,
       "nameIsPlaceholder": true,
       "namingPlaceholderRef": "the-young-one-name"
     },

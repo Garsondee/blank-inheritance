@@ -73,7 +73,8 @@
         "attack": { "enum": ["extreme", "high", "moderate", "low"] },
         "damage": { "enum": ["extreme", "high", "moderate", "low"] },
         "damageType": { "type": "string" },
-        "traits": { "type": "array", "items": { "type": "string" } }
+        "traits": { "type": "array", "items": { "type": "string" } },
+        "rangeIncrement": { "type": "integer", "minimum": 5, "description": "Feet, for a ranged strike (2026-11-22, the GM Core road maps)." }
       }
     }
   }

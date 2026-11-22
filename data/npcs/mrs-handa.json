@@ -74,7 +74,7 @@
     "facts": [
       {
         "id": "who-in-the-market-to-trust",
-        "text": "Friendly or better, and a Diplomacy check at her Will DC; or buy a jar of pickles and ask nicely.",
+        "text": "To learn from Mrs Handa who in the market to trust: Friendly or better, and a Diplomacy check at her Will DC; or buy a jar of pickles and ask nicely.",
         "revealTrigger": {
           "narrative": "Friendly or better, and a Diplomacy check at her Will DC; or buy a jar of pickles and ask nicely."
         },

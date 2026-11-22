@@ -38,7 +38,7 @@ export function chipOf(slot) {
     case "pending-new": return make(slot.state, `${slot.location?.name ?? "New place"} (new)`, tier, true);
     case "gap": return make(slot.state, "No place yet", null, slot.pending);
     case "broken": return make(slot.state, `${slot.locationId} (no such location)`, null, slot.pending);
-    case "offmap": return make(slot.state, slot.offMapReason && slot.offMapReason !== "scattered" ? `Off the map: ${offMapLabel(slot.offMapReason)}` : "Off the map", null, slot.pending);
+    case "offmap": return make(slot.state, slot.offMapReason && slot.offMapReason !== "scattered" ? `Meta place: ${offMapLabel(slot.offMapReason)}` : "Meta place", null, slot.pending);
     default: return make(slot.state, slot.location?.name ?? slot.locationId, tier, slot.pending);
   }
 }

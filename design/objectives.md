@@ -54,26 +54,34 @@ table's).
 
 ---
 
-## 3. The tracker
+## 3. On the deck (the tracker, until 2026-11-21)
 
-On every screen, top right, left of the sidebar and of the chat pop-up column (the session rail's edge rule), and for
-the GM under the rail. Three sizes, by its switch, a click on its title, or **O**:
+Ingram, 2026-11-21: "I think we need to move the 'Objectives' system and put it in the lower UI rather than having it
+floating. We could make it the default view instead of the 'Players / Cast' section at the bottom left and give the GM only
+a button to either show the 'Players / Cast' or show objectives. For players just show the objectives there."
 
-- **Folded**: a tab: a lamp, OBJECTIVES, how many are open, the tracked one's deadline.
-- **One line each**: mark, title, progress pips (required parts only), deadline chip.
-- **Explained**: each one with its giver, their quoted words, every part with what is needed, and a direct order's
-  cost.
+The objectives are on every screen's deck, its **left shoulder, by default**: one line each on the deck's black screen
+(mark, title, progress pips for the required parts, deadline chip), six a page, paged from the shoulder's header, never
+scrolled (the deck's rule). A line opens the Journal on that objective, which holds what the tracker's Explained size used
+to (the giver, their quoted words, every part, a direct order's cost). The header carries a **switch**, engraved like the
+legend it replaced: on the GM's deck, Objectives or the Cast board; on a player's, Objectives or their **Dossier**. A
+player's left shoulder held the dossier (armour, speed, Perception DC, hero and focus points, the Spells and Gear keys),
+not a list of players, so the switch keeps it a press away rather than taking it off every player's deck; the keys along
+the bottom stay on either face. **O** switches the face; **J** opens the Journal.
 
-It shows **the section's objectives and the player's own character's**; everyone else's are in the Journal. The GM's
-tracker shows all of them. **One tracked**, amber, first: the player's choice (click a line, or T in the Journal), else
-the section's soonest deadline. **New things glow, nothing pops up**: the lamp lights and up to two ribbons say what
-happened (new, updated, done), for twelve seconds, then the player has seen it (doctrine Law 14). **A fight folds it to
-the tab** and the chosen size comes back after (Laws 6, 13). **Deadlines run on the world's clock** (the orb's Day N ·
-quarter): the chip turns solid when that quarter arrives (Law 19). **Movable** (2026-10-04): a six-dot grip on the tab and in the header drags it anywhere (real pointer events, captured so a fast drag is not lost); arrow keys nudge it (Shift for more); a double-click or Home puts it back to the automatic place. The spot is each player's own client setting (`objectivesPlace`), is clamped so the whole tracker stays on screen however the window changes, and beats every automatic rule (the sidebar, the rail, the stage's controls). Hidden until the first objective exists. Each
-player's size, tracked objective and last look are client settings, so they are their own and a reset never touches
-them. Stagecraft keeps cards clear of it (the bridge's cover list).
+It shows **the section's objectives and the player's own character's**; the GM's shows all of them. **One tracked**, amber
+down its edge: the player's choice (T in the Journal), else the section's soonest deadline, first. **New things glow,
+nothing pops up**: a lamp on the Objectives key lights, and twelve seconds of the list on show counts as seen (doctrine Law
+14). **A fight shows the shoulder's other face** (the turn order, the dossier) whatever was chosen, and the choice comes
+back after (Laws 6, 13). **Deadlines run on the world's clock**: the chip turns solid when that quarter arrives (Law 19).
+Each player's face, tracked objective and last look are client settings, so they are their own and a reset never touches
+them.
 
-Code: `scripts/foundry/objectives-tracker.mjs`, `templates/objectives/tracker.hbs`, `styles/bi-objectives.css`.
+The floating tracker (top right, three sizes, a grip to drag it, kept below the stage's controls) is retired with its code:
+it floated over the stage, which is what she asked never to see.
+
+Code: `scripts/foundry/objectives-deck.mjs`, `templates/console/deck/deck-objectives.hbs` (inside `deck-cast.hbs` and
+`deck-ident.hbs`), `core/objectives.mjs#deckShoulder`, `styles/bi-objectives.css`.
 
 ---
 

@@ -1,12 +1,12 @@
 /**
- * The lighting desk check: the lamp key and its summon menu (foundry/light-desk.mjs), with the module's real host on
- * the bench (tools/stagecraft/bench/host.html), driven in headless Chrome with real mouse and keyboard presses, as a
- * GM and a player sharing scene updates (the same bench two-tab pattern menu-check.mjs already uses). Proves that the
- * key shows a swatch of whatever is live, that a click opens the panel with every built-in look, that typing filters
- * it, that picking a look writes a crossfading cue both screens end up showing the same way, that Blackout and the
- * fade presets work, that Record keeps the look showing now under a name of its own (and that name is then itself
- * summonable), and that Escape and a press elsewhere close the panel. The live check against the real Foundry
- * (foundry-check.mjs) remains the proof that it works in Foundry itself.
+ * The lighting desk check: the Light key of the GM's controls and the desk in its section (foundry/light-desk.mjs, foundry/rail.mjs),
+ * with the module's real host on the bench (tools/stagecraft/bench/host.html), driven in headless Chrome with real mouse
+ * and keyboard presses, as a GM and a player sharing scene updates (the same bench two-tab pattern menu-check.mjs already
+ * uses). Proves that the key shows a swatch of whatever is live, that a press opens the Light panel with every built-in
+ * look, that typing filters it, that picking a look writes a crossfading cue both screens end up showing the same way, that
+ * Blackout and the fade presets work, that Record keeps the look showing now under a name of its own (and that name is then
+ * itself summonable), and that Escape and a click on the bare stage close the panel. The live check against the real
+ * Foundry (foundry-check.mjs) remains the proof that it works in Foundry itself.
  *
  *   node tools/stagecraft/bench/light-desk-check.mjs           (starts its own little web server on port 4199)
  */
@@ -15,6 +15,7 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromeArgs, railKey, bareSpot, showControls, openPanel } from "./kit.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..", "..");
@@ -32,16 +33,17 @@ for (let i = 0; i < 50 && !(await up()); i++) await sleep(200);
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: "new",
-  args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--window-size=1920,1080"],
+  args: chromeArgs(),
   defaultViewport: { width: 1920, height: 1080 }
 });
 
-const keyBox = (page) => page.evaluate(() => { const r = document.querySelector(".stagecraft-light-key").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+const KEY = railKey("light");
+const keyBox = (page) => page.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, KEY);
 const click = async (page, at) => { await page.bringToFront(); await page.mouse.click(at.x, at.y); await sleep(150); };
 const panel = (page) => page.evaluate(() => {
   const el = document.getElementById("stagecraft-light-desk");
   if (!el) return null;
-  return { open: true, options: [...el.querySelectorAll("[data-id]")].map((b) => b.dataset.id), current: el.querySelector('[aria-selected="true"]')?.dataset.id ?? null };
+  return { open: true, docked: !!el.closest("#stagecraft-panel-light") && !!el.getClientRects().length, options: [...el.querySelectorAll("[data-id]")].map((b) => b.dataset.id), current: el.querySelector('[aria-selected="true"]')?.dataset.id ?? null };
 });
 const pressOption = async (page, id) => {
   // the list scrolls (max-height, overflow-y: auto): a real press scrolls an option into view first, or it may sit
@@ -60,7 +62,8 @@ const pressOption = async (page, id) => {
 };
 const liveTo = (page) => page.evaluate(() => window.bench.scene.flags.stagecraft.live?.light?.to ?? null);
 const shownLook = (page) => page.evaluate(() => window.bench.host.stage.snapshot().lighting.look);
-const swatch = (page) => page.evaluate(() => getComputedStyle(document.querySelector(".stagecraft-light-key")).backgroundColor);
+// the Light key's lamp is drawn in the colour of whatever is live (its --swatch)
+const swatch = (page) => page.evaluate((sel) => getComputedStyle(document.querySelector(`${sel} svg path`)).fill, KEY);
 
 try {
   const url = (seat) => `http://127.0.0.1:${PORT}/tools/stagecraft/bench/host.html?stage=haunt-the-paper-lantern&seat=${seat}`;
@@ -73,15 +76,16 @@ try {
   for (const p of [gm, player]) { await p.bringToFront(); await p.waitForFunction(() => window.bench?.ready === true, { timeout: 30000 }); }
   await sleep(1000);
 
-  check("the GM has a lamp key", !!(await gm.$(".stagecraft-light-key")));
-  check("a player has none of this: lighting is the GM's own", !(await player.$(".stagecraft-light-key")));
+  check("the GM's controls have the Light key", !!(await gm.$(KEY)));
+  check("a player has none of this: lighting is the GM's own", !(await player.$(".stagecraft-stagekey, .stagecraft-light-key, #stagecraft-light-desk")));
   const asPaintedSwatch = await swatch(gm);
 
-  const key = await keyBox(gm);
   check("nothing is open yet", (await panel(gm)) === null);
-  await click(gm, key);
+  // the controls are shown first (the Stage key on the stage), then the Light key among them is pressed
+  await showControls(gm);
+  await click(gm, await keyBox(gm));
   let p = await panel(gm);
-  check("a click opens the panel, listing every built-in look", p?.open === true && p.options.length === 11, JSON.stringify(p?.options));
+  check("a press opens the desk in the controls' Light section, listing every built-in look", p?.open === true && p.docked && p.options.length === 11, JSON.stringify(p?.options));
   check("'As painted' is selected: nothing has been played yet", p.current === "as-painted");
 
   await gm.type(".light-desk-search", "night");
@@ -102,11 +106,12 @@ try {
   await sleep(150);
   check("Escape closes the panel", (await panel(gm)) === null);
 
-  await click(gm, key);
-  await click(gm, { x: 40, y: 1040 });                 // a press well outside the panel
-  check("a press elsewhere closes it too", (await panel(gm)) === null);
+  await openPanel(gm, "light");
+  const bare = await bareSpot(gm);                     // a click on the bare stage, well away from the panel
+  if (bare) await click(gm, bare);
+  check("a click on the bare stage closes it too", !!bare && (await panel(gm)) === null, JSON.stringify(bare));
 
-  await click(gm, key);
+  await openPanel(gm, "light");
   const foundBlackout = await pressOption(gm, "blackout");
   await sleep(300);
   check("the blackout option was there to press", foundBlackout);
@@ -115,7 +120,7 @@ try {
 
   await gm.keyboard.press("Escape");           // the panel is still open from picking blackout; close it before reopening
   await sleep(150);
-  await click(gm, key);
+  await openPanel(gm, "light");
   await gm.evaluate(() => document.querySelector('[data-fade="60"]').click());
   const fadeN = await gm.$eval(".light-desk-fade-n", (el) => el.value);
   check("the Sneak preset fills the fade field", fadeN === "60");

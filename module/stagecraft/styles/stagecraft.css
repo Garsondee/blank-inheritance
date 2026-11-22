@@ -38,7 +38,7 @@
  * the fill and the dropper, struck through where chalk would leave no mark. Small elements moved with a transform, over
  * the stage and under the kit, never in the way of a click. `--r` is the ring's radius, `--c` the colour in hand.
  */
-#stagecraft-stage .stagecraft-chalk-cursor {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor {
   --r: 4px;
   --c: #f2ecdc;
   position: absolute;
@@ -51,17 +51,17 @@
   will-change: transform;
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor i {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor i {
   position: absolute;
   display: block;
   pointer-events: none;
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor .ring {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .ring {
   left: calc(-1 * var(--r));
   top: calc(-1 * var(--r));
   width: calc(2 * var(--r));
@@ -72,15 +72,15 @@
   box-shadow: 0 0 0 1px rgba(10, 8, 6, 0.75), inset 0 0 0 1px rgba(10, 8, 6, 0.5);
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor.erase .ring {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.erase .ring {
   border-style: dashed;
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor.blocked .ring {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.blocked .ring {
   border-color: rgba(200, 190, 175, 0.7);
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor .dot {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .dot {
   left: calc(var(--r) + 4.5px);
   top: calc(var(--r) + 4.5px);
   width: 9px;
@@ -90,23 +90,23 @@
   box-shadow: 0 0 0 1.5px rgba(10, 8, 6, 0.8);
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor.exact .dot {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.exact .dot {
   left: 9px;
   top: 9px;
   width: 14px;
   height: 14px;
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor.nodot .dot,
-#stagecraft-stage .stagecraft-chalk-cursor.exact .ring,
-#stagecraft-stage .stagecraft-chalk-cursor .cross,
-#stagecraft-stage .stagecraft-chalk-cursor .tick,
-#stagecraft-stage .stagecraft-chalk-cursor .strike {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.nodot .dot,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.exact .ring,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .cross,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .tick,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .strike {
   display: none;
 }
 
 /* the fine cross, for the exact point a fill or the dropper takes */
-#stagecraft-stage .stagecraft-chalk-cursor.exact .cross {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.exact .cross {
   display: block;
   left: -9px;
   top: -9px;
@@ -119,12 +119,12 @@
 }
 
 /* a small tip: ticks round the ring, outside it, so the exact spot stays clear */
-#stagecraft-stage .stagecraft-chalk-cursor.small .tick {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.small .tick {
   display: block;
   filter: drop-shadow(0 0 1px rgba(10, 8, 6, 0.9));
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor .tick.across {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .tick.across {
   left: calc(-1 * var(--r) - 8px);
   top: -0.7px;
   width: calc(2 * var(--r) + 16px);
@@ -132,7 +132,7 @@
   background: linear-gradient(to right, rgba(255, 250, 238, 0.95) 0 6px, transparent 6px calc(100% - 6px), rgba(255, 250, 238, 0.95) calc(100% - 6px));
 }
 
-#stagecraft-stage .stagecraft-chalk-cursor .tick.down {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor .tick.down {
   left: -0.7px;
   top: calc(-1 * var(--r) - 8px);
   width: 1.4px;
@@ -141,7 +141,7 @@
 }
 
 /* struck through: chalk would leave no mark here */
-#stagecraft-stage .stagecraft-chalk-cursor.blocked .strike {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-cursor.blocked .strike {
   display: block;
   left: calc(-0.75 * var(--r) - 2px);
   top: -0.7px;
@@ -156,7 +156,7 @@
  * The chalk kit: a rail of tools that comes out with the chalk, in two columns, which can be dragged by its grip. The same
  * dark glass and brass as the GM's strips, so it reads as part of the stage, not of Foundry.
  */
-#stagecraft-stage .stagecraft-kit {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -172,17 +172,17 @@
   font: 600 12px/1.3 system-ui, "Segoe UI", sans-serif;
 }
 
-#stagecraft-stage .stagecraft-kit[hidden],
-#stagecraft-stage .stagecraft-kit .kit-pop[hidden],
-#stagecraft-stage .stagecraft-kit .kit-group[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit[hidden],
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-pop[hidden],
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-group[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-kit canvas {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit canvas {
   cursor: crosshair;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-grip {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-grip {
   height: 14px;
   display: flex;
   justify-content: center;
@@ -193,17 +193,17 @@
   touch-action: none;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-grip svg {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-grip svg {
   width: 22px;
   height: 22px;
   transform: rotate(90deg);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-grip:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-grip:hover {
   background: rgba(230, 201, 141, 0.14);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-group {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-group {
   display: grid;
   grid-template-columns: repeat(2, 34px);
   gap: 3px;
@@ -211,12 +211,12 @@
   border-top: 1px solid rgba(230, 201, 141, 0.22);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-grip + .kit-group {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-grip + .kit-group {
   border-top: 0;
   padding-top: 0;
 }
 
-#stagecraft-stage .stagecraft-kit button {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button {
   all: unset;
   box-sizing: border-box;
   position: relative;
@@ -230,32 +230,32 @@
   color: #e8dcc4;
 }
 
-#stagecraft-stage .stagecraft-kit button svg {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button svg {
   width: 22px;
   height: 22px;
 }
 
-#stagecraft-stage .stagecraft-kit button:hover:not(:disabled) {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button:hover:not(:disabled) {
   background: rgba(230, 201, 141, 0.18);
 }
 
-#stagecraft-stage .stagecraft-kit button:focus-visible {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button:focus-visible {
   outline: 2px solid #f0c978;
   outline-offset: 1px;
 }
 
-#stagecraft-stage .stagecraft-kit button.on {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button.on {
   background: #e6c98d;
   color: #1b1208;
 }
 
-#stagecraft-stage .stagecraft-kit button:disabled {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button:disabled {
   opacity: 0.3;
   cursor: default;
 }
 
 /* the colour in hand, and the size of the tip, each as a dot */
-#stagecraft-stage .stagecraft-kit .kit-well span {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-well span {
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -263,14 +263,14 @@
   box-shadow: 0 0 0 2px rgba(14, 10, 6, 0.9), 0 0 0 3px rgba(242, 236, 220, 0.75);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-size span {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-size span {
   width: var(--d, 8px);
   height: var(--d, 8px);
   border-radius: 50%;
   background: #e8dcc4;
 }
 
-#stagecraft-stage .stagecraft-kit button b {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit button b {
   position: absolute;
   right: 3px;
   bottom: 1px;
@@ -278,7 +278,7 @@
 }
 
 /* what a button opens, beside the rail (on the other side when the rail is on the right of the stage) */
-#stagecraft-stage .stagecraft-kit .kit-pop {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-pop {
   position: absolute;
   left: calc(100% + 8px);
   display: flex;
@@ -291,30 +291,30 @@
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
 }
 
-#stagecraft-stage .stagecraft-kit.kit-right .kit-pop {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit.kit-right .kit-pop {
   left: auto;
   right: calc(100% + 8px);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-sv {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-sv {
   width: 176px;
   height: 120px;
   border-radius: 6px;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-hue {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-hue {
   width: 176px;
   height: 14px;
   border-radius: 7px;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-row {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-row {
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-hex {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-hex {
   width: 92px;
   padding: 4px 8px;
   border-radius: 6px;
@@ -326,7 +326,7 @@
   -webkit-user-select: text;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-now {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-now {
   flex: 1;
   height: 24px;
   border-radius: 6px;
@@ -334,18 +334,18 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-swatches,
-#stagecraft-stage .stagecraft-kit .kit-recent {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-swatches,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-recent {
   display: grid;
   grid-template-columns: repeat(5, 28px);
   gap: 6px;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-recent:empty {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-recent:empty {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-swatch {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-swatch {
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -353,22 +353,22 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-swatch:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-swatch:hover {
   background: var(--c);
   transform: scale(1.12);
 }
 
-#stagecraft-stage .stagecraft-kit .kit-pop-size {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-pop-size {
   flex-direction: row;
   align-items: center;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-range {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-range {
   width: 160px;
   accent-color: #e6c98d;
 }
 
-#stagecraft-stage .stagecraft-kit .kit-size-n {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-kit .kit-size-n {
   min-width: 46px;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -377,7 +377,7 @@
 /* The GM's own master row: the fold toggle, the table's health pill, the lighting key, and room for a future
    dynamic-music key — one centred strip, deliberately not folded away by stagecraft-gm-open so the toggle itself
    (and the lighting key, below) always has something to click (Ingram, 2026-10-25). */
-#stagecraft-stage .stagecraft-top-row {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-top-row {
   position: absolute;
   top: 54px;
   left: 50%;
@@ -389,7 +389,7 @@
 }
 
 /* The GM's key: one small pill that unfolds the strips below it. Folded by default. */
-#stagecraft-stage .stagecraft-gm-toggle {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-gm-toggle {
   all: unset;
   box-sizing: border-box;
   padding: 3px 12px;
@@ -402,7 +402,7 @@
   cursor: pointer;
 }
 
-#stagecraft-stage .stagecraft-gm-toggle:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-gm-toggle:hover {
   background: rgba(40, 28, 16, 0.85);
 }
 
@@ -419,7 +419,11 @@
 #stagecraft-stage.stagecraft-chalk .stagecraft-health,
 #stagecraft-stage.stagecraft-chalk .stagecraft-light-key,
 #stagecraft-stage.stagecraft-chalk .stagecraft-wings,
-#stagecraft-stage.stagecraft-chalk .stagecraft-ghosts {
+#stagecraft-stage.stagecraft-chalk .stagecraft-ghosts,
+#stagecraft-stage.stagecraft-chalk .stagecraft-stagekey,
+#stagecraft-stage.stagecraft-chalk .stagecraft-panel,
+#stagecraft-stage.stagecraft-chalk .stagecraft-seltool,
+#stagecraft-stage.stagecraft-chalk .stagecraft-hint {
   display: none !important;
 }
 
@@ -432,13 +436,13 @@
   display: none;
 }
 
-#stagecraft-stage .stagecraft-health {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health {
   position: relative; /* anchors .panel below, now that this is a plain flex child rather than its own absolute box */
   font: 600 12px/1.3 system-ui, "Segoe UI", sans-serif;
   color: #e8dcc4;
 }
 
-#stagecraft-stage .stagecraft-health .pill {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill {
   all: unset;
   display: inline-flex;
   align-items: center;
@@ -451,28 +455,28 @@
   cursor: pointer;
 }
 
-#stagecraft-stage .stagecraft-health .pill:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill:hover {
   background: rgba(40, 28, 16, 0.85);
 }
 
-#stagecraft-stage .stagecraft-health .pill:focus-visible {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill:focus-visible {
   outline: 2px solid #f0c978;
   outline-offset: 1px;
 }
 
-#stagecraft-stage .stagecraft-health .dot {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: #7d7466;
 }
 
-#stagecraft-stage .stagecraft-health .pill[data-level="ok"] .dot { background: #7fd48a; }
-#stagecraft-stage .stagecraft-health .pill[data-level="plain"] .dot { background: #8fc0e0; }
-#stagecraft-stage .stagecraft-health .pill[data-level="warn"] .dot { background: #f0b84a; }
-#stagecraft-stage .stagecraft-health .pill[data-level="bad"] .dot { background: #f06a5a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill[data-level="ok"] .dot { background: #7fd48a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill[data-level="plain"] .dot { background: #8fc0e0; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill[data-level="warn"] .dot { background: #f0b84a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .pill[data-level="bad"] .dot { background: #f06a5a; }
 
-#stagecraft-stage .stagecraft-health .panel {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .panel {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -484,24 +488,24 @@
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
 }
 
-#stagecraft-stage .stagecraft-health .panel[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .panel[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-health .line {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health .line {
   margin: 0 0 6px;
   font-size: 11px;
   letter-spacing: 0.04em;
   color: #f0c98a;
 }
 
-#stagecraft-stage .stagecraft-health ul {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-#stagecraft-stage .stagecraft-health li {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li {
   display: flex;
   justify-content: space-between;
   gap: 18px;
@@ -510,7 +514,7 @@
   cursor: help;
 }
 
-#stagecraft-stage .stagecraft-health li::before {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -521,20 +525,20 @@
   background: #7d7466;
 }
 
-#stagecraft-stage .stagecraft-health li[data-level="ok"]::before { background: #7fd48a; }
-#stagecraft-stage .stagecraft-health li[data-level="plain"]::before { background: #8fc0e0; }
-#stagecraft-stage .stagecraft-health li[data-level="warn"]::before { background: #f0b84a; }
-#stagecraft-stage .stagecraft-health li[data-level="bad"]::before { background: #f06a5a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li[data-level="ok"]::before { background: #7fd48a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li[data-level="plain"]::before { background: #8fc0e0; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li[data-level="warn"]::before { background: #f0b84a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li[data-level="bad"]::before { background: #f06a5a; }
 
-#stagecraft-stage .stagecraft-health li span {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li span {
   color: #cdbf9f;
   font-variant-numeric: tabular-nums;
 }
 
-#stagecraft-stage .stagecraft-health li[data-level="stale"] { opacity: 0.55; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health li[data-level="stale"] { opacity: 0.55; }
 
 /* The GM's strip: small, along the top just under the key, out of the way of the cards. */
-#stagecraft-stage .stagecraft-bar {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar {
   position: absolute;
   top: 84px;
   left: 50%;
@@ -549,11 +553,11 @@
   z-index: 5;
 }
 
-#stagecraft-stage .stagecraft-bar[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-bar button {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar button {
   all: unset;
   box-sizing: border-box;
   padding: 3px 10px;
@@ -565,27 +569,27 @@
   white-space: nowrap;
 }
 
-#stagecraft-stage .stagecraft-bar button:hover:not(:disabled) {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar button:hover:not(:disabled) {
   background: rgba(230, 201, 141, 0.18);
 }
 
-#stagecraft-stage .stagecraft-bar button:focus-visible {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar button:focus-visible {
   outline: 2px solid #f0c978;
   outline-offset: 1px;
 }
 
-#stagecraft-stage .stagecraft-bar button.on {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar button.on {
   background: #e6c98d;
   color: #1b1208;
 }
 
-#stagecraft-stage .stagecraft-bar button:disabled {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-bar button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
 /* The GM's blocking strip: under the chalk strip, two rows at most, and a line saying what a press is waiting for. */
-#stagecraft-stage .stagecraft-blocking {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking {
   top: 118px;
   flex-direction: column;
   align-items: center;
@@ -594,31 +598,31 @@
   max-width: calc(100vw - 420px);
 }
 
-#stagecraft-stage .stagecraft-blocking .row {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking .row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px;
 }
 
-#stagecraft-stage .stagecraft-blocking .row[hidden],
-#stagecraft-stage .stagecraft-blocking .hint[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking .row[hidden],
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking .hint[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-blocking .moments button {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking .moments button {
   color: #f3c983;
   font-style: italic;
 }
 
-#stagecraft-stage .stagecraft-blocking .sep {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking .sep {
   width: 1px;
   align-self: stretch;
   margin: 2px 3px;
   background: rgba(230, 201, 141, 0.35);
 }
 
-#stagecraft-stage .stagecraft-blocking .hint {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-blocking .hint {
   font: 600 11px/1.3 system-ui, "Segoe UI", sans-serif;
   letter-spacing: 0.04em;
   color: #ffb36b;
@@ -626,7 +630,7 @@
 }
 
 /* Beside the stick of chalk, while it would leave no mark: where chalk does go in this scene. */
-#stagecraft-stage .stagecraft-chalk-hint {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-hint {
   position: absolute;
   padding: 3px 10px;
   border-radius: 999px;
@@ -639,12 +643,12 @@
   z-index: 6;
 }
 
-#stagecraft-stage .stagecraft-chalk-hint[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-chalk-hint[hidden] {
   display: none;
 }
 
 /* Who has gone to a door or a thing to look at, for a few seconds over the place (host.mjs #visitCaption). */
-#stagecraft-stage .stagecraft-visit {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-visit {
   position: absolute;
   transform: translate(-50%, -100%);
   display: flex;
@@ -662,11 +666,11 @@
   animation: stagecraft-visit 4.2s ease forwards;
 }
 
-#stagecraft-stage .stagecraft-visit b {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-visit b {
   font: 600 17px/1.25 "Shippori Mincho", "Hiragino Mincho ProN", serif;
 }
 
-#stagecraft-stage .stagecraft-visit span {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-visit span {
   font: 700 11px/1.3 system-ui, "Segoe UI", sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -681,11 +685,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #stagecraft-stage .stagecraft-visit { animation: none; }
+  :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-visit { animation: none; }
 }
 
 /* Aiming (T): a small line at the top of the stage while a click on a card aims at it instead of taking hold of it. */
-#stagecraft-stage .stagecraft-targeting {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-targeting {
   position: absolute;
   top: 14px;
   left: 50%;
@@ -702,7 +706,7 @@
 }
 
 /* The fight board's key: for everyone, small, at the top of the stage while the board is up. */
-#stagecraft-stage .stagecraft-board-key {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-board-key {
   position: absolute;
   top: 168px;
   left: 50%;
@@ -721,13 +725,13 @@
   z-index: 4;
 }
 
-#stagecraft-stage .stagecraft-board-key b {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-board-key b {
   color: #f3c983;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
-#stagecraft-stage .stagecraft-board-key i {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-board-key i {
   display: inline-block;
   width: 22px;
   margin-right: 6px;
@@ -735,12 +739,12 @@
   border-top: 3px solid #ffe9c4;
 }
 
-#stagecraft-stage .stagecraft-board-key i.engaged { border-top-style: solid; }
-#stagecraft-stage .stagecraft-board-key i.near { border-top-style: dashed; }
-#stagecraft-stage .stagecraft-board-key i.far { border-top-style: dotted; opacity: 0.6; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-board-key i.engaged { border-top-style: solid; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-board-key i.near { border-top-style: dashed; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-board-key i.far { border-top-style: dotted; opacity: 0.6; }
 
 /* The full words of a card, when the pointer rests on one that has more to say than its plate shows (foundry/hover-tip.mjs). */
-#stagecraft-stage .stagecraft-tip {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tip {
   position: fixed;
   z-index: 9;
   max-width: min(360px, 80vw);
@@ -757,21 +761,21 @@
   transition: opacity 120ms ease, transform 120ms ease, visibility 0s linear 120ms;
 }
 
-#stagecraft-stage .stagecraft-tip.shown {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tip.shown {
   visibility: visible;
   opacity: 1;
   transform: none;
   transition-delay: 0s;
 }
 
-#stagecraft-stage .stagecraft-tip .tip-name {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tip .tip-name {
   font: 700 16px/1.25 var(--font-primary, "Signika"), system-ui, sans-serif;
   letter-spacing: 0.02em;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
-#stagecraft-stage .stagecraft-tip .tip-text {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tip .tip-text {
   margin-top: 5px;
   font: 500 14px/1.4 var(--font-primary, "Signika"), system-ui, sans-serif;
   color: #e3d5b6;
@@ -780,7 +784,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #stagecraft-stage .stagecraft-tip { transition: none; transform: none; }
+  :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tip { transition: none; transform: none; }
 }
 
 /* ---------------------------------------------------------------- a card's menu: a right-click on a card (foundry/card-menu.mjs)
@@ -956,28 +960,28 @@
 
 /* ---------------------------------------------------------------- Edit stage: handles over the painting (stage-editor.mjs) */
 
-#stagecraft-stage .stagecraft-editor {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 6;
 }
-#stagecraft-stage .stagecraft-editor .outlines {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .outlines {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-#stagecraft-stage .stagecraft-editor .outline {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .outline {
   fill: rgba(255, 214, 120, 0.1);
   stroke: rgba(255, 214, 120, 0.95);
   stroke-width: 2;
   stroke-dasharray: 7 5;
 }
-#stagecraft-stage .stagecraft-editor .outline.chalk { stroke: rgba(150, 230, 255, 0.95); fill: rgba(150, 230, 255, 0.1); }
-#stagecraft-stage .stagecraft-editor .handles { position: absolute; inset: 0; }
-#stagecraft-stage .stagecraft-editor .handle {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .outline.chalk { stroke: rgba(150, 230, 255, 0.95); fill: rgba(150, 230, 255, 0.1); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handles { position: absolute; inset: 0; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: auto;
@@ -985,33 +989,33 @@
   cursor: grab;
   box-sizing: border-box;
 }
-#stagecraft-stage .stagecraft-editor .handle.held { cursor: grabbing; }
-#stagecraft-stage .stagecraft-editor .handle.mark {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle.held { cursor: grabbing; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle.mark {
   width: 26px; height: 26px; border-radius: 50%;
   border: 3px solid #ffd678; background: rgba(20, 14, 6, 0.55);
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55);
 }
-#stagecraft-stage .stagecraft-editor .handle.vertex {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle.vertex {
   width: 16px; height: 16px;
   border: 2px solid #fff; background: #e0902a;
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55);
 }
-#stagecraft-stage .stagecraft-editor .handle.zone {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle.zone {
   width: 20px; height: 20px; border-radius: 50%;
   border: 2px solid #fff; background: rgba(224, 144, 42, 0.9);
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55);
 }
-#stagecraft-stage .stagecraft-editor .handle.edge {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle.edge {
   width: 11px; height: 11px; transform: translate(-50%, -50%) rotate(45deg);
   border: 2px solid rgba(255, 255, 255, 0.85); background: rgba(40, 28, 10, 0.7); cursor: copy;
 }
-#stagecraft-stage .stagecraft-editor .handle:hover,
-#stagecraft-stage .stagecraft-editor .handle:focus-visible { filter: brightness(1.3); }
-#stagecraft-stage .stagecraft-editor .note {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle:hover,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .handle:focus-visible { filter: brightness(1.3); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-editor .note {
   position: absolute;
   left: 50%; top: 8px; transform: translateX(-50%);
   padding: 5px 12px; border-radius: 14px;
-  background: rgba(24, 16, 8, 0.85); color: #fff4d6; font-size: 13px;
+  background: rgba(24, 16, 8, 0.85); color: #fff4d6; font-size: 14px;
   pointer-events: none;
 }
 /* ---------------------------------------------------------------- the wings, for the GM (wings.mjs)
@@ -1019,7 +1023,7 @@
  * waiting, the key that shows them on the stage, and a box to find anyone else. And, over the picture, a faded card where
  * each of them would stand. Dashed edges throughout: nothing here is on the table's screens. */
 
-#stagecraft-stage .stagecraft-wings {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings {
   position: absolute;
   top: 84px;
   left: 50%;
@@ -1038,7 +1042,7 @@
   z-index: 5;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-label {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-label {
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1046,14 +1050,14 @@
   white-space: nowrap;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-people {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-people {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   min-width: 0;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-none {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-none {
   padding: 0 4px;
   font-weight: 500;
   font-style: italic;
@@ -1061,12 +1065,12 @@
   white-space: nowrap;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-none[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-none[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-person,
-#stagecraft-stage .stagecraft-wings .wings-hit {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-person,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-hit {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -1082,30 +1086,30 @@
   user-select: none;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-person:hover,
-#stagecraft-stage .stagecraft-wings .wings-hit:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-person:hover,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-hit:hover {
   border-style: solid;
   background: rgba(230, 201, 141, 0.2);
 }
 
-#stagecraft-stage .stagecraft-wings .wings-person:focus-visible,
-#stagecraft-stage .stagecraft-wings .wings-hit:focus-visible,
-#stagecraft-stage .stagecraft-wings .wings-eye:focus-visible {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-person:focus-visible,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-hit:focus-visible,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-eye:focus-visible {
   outline: 2px solid #f0c978;
   outline-offset: 1px;
 }
 
-#stagecraft-stage .stagecraft-wings .coming {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .coming {
   opacity: 0.35;
   pointer-events: none;
 }
 
-#stagecraft-stage .stagecraft-wings .carried {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .carried {
   opacity: 0.4;
 }
 
-#stagecraft-stage .stagecraft-wings img,
-#stagecraft-stage .stagecraft-wings .wings-initial {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings img,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-initial {
   flex: none;
   width: 26px;
   height: 26px;
@@ -1114,7 +1118,7 @@
   object-position: 50% 15%;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-initial {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-initial {
   display: grid;
   place-items: center;
   background: rgba(230, 201, 141, 0.22);
@@ -1122,14 +1126,14 @@
   font-weight: 700;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-name {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-name {
   max-width: 150px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-eye {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-eye {
   all: unset;
   box-sizing: border-box;
   padding: 3px 10px;
@@ -1138,20 +1142,20 @@
   cursor: pointer;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-eye:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-eye:hover {
   background: rgba(230, 201, 141, 0.18);
 }
 
-#stagecraft-stage .stagecraft-wings .wings-eye.on {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-eye.on {
   background: #e6c98d;
   color: #1b1208;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-finder {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-finder {
   position: relative;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-find {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-find {
   box-sizing: border-box;
   width: 160px;
   height: 26px;
@@ -1166,12 +1170,12 @@
   outline: none;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-find:focus {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-find:focus {
   border-color: #f0c978;
 }
 
 /* in the browser's top layer (a popover), placed under the box by wings.mjs */
-#stagecraft-stage .stagecraft-wings .wings-found {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-found {
   position: fixed;
   inset: auto;
   margin: 0;
@@ -1189,17 +1193,17 @@
   z-index: calc(var(--z-index-notification, 99999) + 1);
 }
 
-#stagecraft-stage .stagecraft-wings .wings-found[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-found[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-hit {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-hit {
   width: 100%;
   border-color: transparent;
   background: transparent;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-note {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-note {
   margin-left: auto;
   padding-left: 12px;
   font-size: 11px;
@@ -1208,14 +1212,14 @@
   white-space: nowrap;
 }
 
-#stagecraft-stage .stagecraft-wings .wings-nohit {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings .wings-nohit {
   padding: 4px 8px;
   font-weight: 500;
   font-style: italic;
   color: #b9ab8e;
 }
 
-#stagecraft-stage .stagecraft-ghosts {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghosts {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -1223,11 +1227,11 @@
   z-index: 3;
 }
 
-#stagecraft-stage .stagecraft-ghosts[hidden] {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghosts[hidden] {
   display: none;
 }
 
-#stagecraft-stage .stagecraft-ghost {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost {
   position: absolute;
   box-sizing: border-box;
   border: 2px dashed rgba(255, 214, 120, 0.85);
@@ -1240,7 +1244,7 @@
   transition: opacity 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 
-#stagecraft-stage .stagecraft-ghost img {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1252,7 +1256,7 @@
   pointer-events: none;
 }
 
-#stagecraft-stage .stagecraft-ghost .ghost-name {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost .ghost-name {
   position: absolute;
   left: 50%;
   top: calc(100% + 4px);
@@ -1267,8 +1271,8 @@
   pointer-events: none;
 }
 
-#stagecraft-stage .stagecraft-ghost:hover,
-#stagecraft-stage .stagecraft-ghost:focus-visible {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost:hover,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost:focus-visible {
   opacity: 1;
   border-style: solid;
   border-color: #ffd678;
@@ -1276,18 +1280,18 @@
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 214, 120, 0.35);
 }
 
-#stagecraft-stage .stagecraft-ghost:hover img,
-#stagecraft-stage .stagecraft-ghost:focus-visible img {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost:hover img,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost:focus-visible img {
   opacity: 0.85;
   filter: none;
 }
 
-#stagecraft-stage .stagecraft-ghost.coming {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost.coming {
   opacity: 0.25;
   pointer-events: none;
 }
 
-#stagecraft-stage .stagecraft-ghost.carried {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-ghost.carried {
   opacity: 0.3;
 }
 
@@ -1328,7 +1332,7 @@
    swatch of whatever the stage is lit by right now as its own background. The panel is a popover, like a card's
    menu: on the page itself, not in the stage, over every window. */
 
-#stagecraft-stage .stagecraft-light-key {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-light-key {
   all: unset;
   box-sizing: border-box;
   width: 26px;
@@ -1340,7 +1344,7 @@
   cursor: pointer;
 }
 
-#stagecraft-stage .stagecraft-light-key:hover {
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-light-key:hover {
   border-color: #f0c978;
 }
 
@@ -1492,3 +1496,308 @@
 #stagecraft-light-desk .light-desk-strips:empty {
   display: none;
 }
+
+/* ------------------------------------------------------------------ the GM's controls (foundry/rail.mjs), 2026-11-21 */
+
+/*
+ * The GM's controls: one compact panel, a row of small keys along its top, each showing one section. Ingram, 2026-11-21:
+ * "The Stagecraft UI needs to be smaller and when I said it should be attached to the scene runner I meant it should be a
+ * button inside that Scene Runner perhaps at the top to open it." Another module gives the panel a home (#stagecraft-dock,
+ * in the adventure's GM Book); with none, a small Stage key on the stage opens it under the key. Text at 14 px and up ("It
+ * could go as small as 14 px").
+ */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey {
+  all: unset;
+  position: absolute;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(230, 201, 141, 0.42);
+  background: rgba(14, 10, 6, 0.86);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  color: #e8dcc4;
+  font: 600 14px/1 system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+  z-index: 7;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey[hidden] { display: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey svg { width: 20px; height: 20px; flex: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey:hover { background: rgba(44, 32, 16, 0.94); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey:focus-visible { outline: 2px solid #f0c978; outline-offset: 1px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey.on { background: #e6c98d; color: #1b1208; }
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel {
+  position: absolute;
+  width: 340px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 8px 12px 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 201, 141, 0.42);
+  background: rgba(16, 11, 6, 0.95);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color: #ecdfc6;
+  font: 500 14px/1.35 system-ui, "Segoe UI", sans-serif;
+  z-index: 7;
+}
+
+/* in a home of its own: as wide as the home, as tall as it needs (the home scrolls), and no shadow over the page round it */
+#stagecraft-dock { display: block; }
+#stagecraft-dock .stagecraft-panel {
+  position: static;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  box-shadow: none;
+  z-index: auto;
+  box-sizing: border-box;
+  padding: 8px 12px 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 201, 141, 0.42);
+  background: rgb(22, 16, 9);
+  color: #ecdfc6;
+  font: 500 14px/1.35 system-ui, "Segoe UI", sans-serif;
+  text-align: left;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel[hidden],
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .panel-body[hidden],
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel [hidden] { display: none; }
+
+/* the keys: a row of small tabs along the panel's top, the one showing lit */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 -4px 10px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(230, 201, 141, 0.22);
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border-radius: 16px;
+  color: #e8dcc4;
+  font: 600 14px/1 system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key[hidden] { display: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key svg { width: 18px; height: 18px; flex: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key:hover { background: rgba(230, 201, 141, 0.16); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key:focus-visible { outline: 2px solid #f0c978; outline-offset: 1px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key.on { background: #e6c98d; color: #1b1208; }
+
+/* the Light key wears the colour of the light on the stage now (light-desk.mjs sets --swatch on it) */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-tabs .rail-key[data-key="light"] svg path { fill: var(--swatch, currentColor); }
+
+/* a key's mark: a number in a small pill, or a dot for something that needs the GM's eye */
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge {
+  display: inline-block;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: #e6c98d;
+  color: #1b1208;
+  font: 700 14px/18px system-ui, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[hidden] { display: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .rail-key.on .rail-badge,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey.on .rail-badge { background: #1b1208; color: #e6c98d; }
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[data-level="warn"],
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[data-level="bad"],
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[data-level="on"] { min-width: 10px; width: 10px; height: 10px; padding: 0; }
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[data-level="warn"] { background: #f0b84a; }
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[data-level="bad"] { background: #f06a5a; }
+/* a mode that is on (Edit stage): the panel's own gold, with a ring so it does not read as a warning */
+:is(#stagecraft-stage, #stagecraft-dock) .rail-badge[data-level="on"] { background: #e6c98d; box-shadow: 0 0 0 2px rgba(27, 18, 8, 0.9); }
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .tools-sec { display: grid; gap: 8px; margin: 0 0 16px; }
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .sec-head {
+  all: unset;
+  display: block;
+  font: 600 14px/1.2 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b9a882;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .row { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .col { display: grid; gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .who { display: grid; gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .how,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .none { margin: 0; font-size: 14px; line-height: 1.35; color: #b9a882; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .none { font-style: italic; }
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 201, 141, 0.3);
+  font: 600 15px/1.2 system-ui, "Segoe UI", sans-serif;
+  color: #ecdfc6;
+  text-align: center;
+  cursor: pointer;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button:hover:not(:disabled) { background: rgba(230, 201, 141, 0.16); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button:focus-visible { outline: 2px solid #f0c978; outline-offset: 1px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button.on { background: #e6c98d; border-color: #e6c98d; color: #1b1208; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button:disabled { opacity: 0.4; cursor: default; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button.danger { border-color: rgba(240, 106, 90, 0.55); }
+
+/* a one-way press waits for its second press (arm.mjs): it says so, in red */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button.arming,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool button.arming { background: #f06a5a; border-color: #f06a5a; color: #1b0d0a; }
+
+/* the scene's own moments: what a GM runs most, so the biggest */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .moments { display: grid; gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel .moments button {
+  justify-content: flex-start;
+  min-height: 44px;
+  font-size: 16px;
+  text-align: left;
+  border-color: rgba(230, 201, 141, 0.5);
+  background: rgba(230, 201, 141, 0.08);
+}
+
+/* the wings, docked in the Cast panel */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked {
+  position: static;
+  transform: none;
+  display: grid;
+  gap: 10px;
+  max-width: none;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  font-size: 15px;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-label { display: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-none { font-size: 14px; padding: 0; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-person .wings-name,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-eye,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-find { font-size: 14px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-eye { justify-self: start; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-finder { display: block; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-wings.docked .wings-find { width: 100%; box-sizing: border-box; min-height: 36px; }
+
+/* the lighting desk, docked in the Light panel */
+#stagecraft-light-desk.docked {
+  position: static;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  z-index: auto;
+  font-size: 15px;
+}
+
+#stagecraft-light-desk.docked button,
+#stagecraft-light-desk.docked input,
+#stagecraft-light-desk.docked label { font-size: 15px; }
+#stagecraft-light-desk.docked .light-desk-list { max-height: 46vh; }
+
+/* how every screen at the table is coping, docked in the Table panel */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board .line { margin: 0 0 10px; font-size: 14px; color: #b9a882; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li { display: grid; grid-template-columns: 12px 1fr; gap: 2px 8px; align-items: center; font-size: 15px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #8fc0e0; grid-row: span 2; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li[data-level="ok"]::before { background: #7fd48a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li[data-level="warn"]::before { background: #f0b84a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li[data-level="bad"]::before { background: #f06a5a; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li[data-level="stale"] { opacity: 0.55; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-health-board li span { grid-column: 2; font-size: 14px; color: #b9a882; }
+
+/* the chosen cards' own toolbar, standing over them (rail.mjs moves it with a transform) */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 2px;
+  max-width: 840px;
+  padding: 6px 8px;
+  border-radius: 22px;
+  border: 1px solid rgba(230, 201, 141, 0.55);
+  background: rgba(14, 10, 6, 0.9);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  font: 600 14px/1.2 system-ui, "Segoe UI", sans-serif;
+  color: #ecdfc6;
+  will-change: transform;
+  z-index: 8;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool[hidden] { display: none; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool .seltool-acts,
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool .seltool-forms { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool .seltool-forms { padding-top: 2px; border-top: 1px solid rgba(230, 201, 141, 0.25); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool .chosen { padding: 0 8px 0 6px; color: #f0c98a; white-space: nowrap; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool button {
+  all: unset;
+  box-sizing: border-box;
+  padding: 7px 11px;
+  border-radius: 16px;
+  font: 600 14px/1.2 system-ui, "Segoe UI", sans-serif;
+  color: #ecdfc6;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool button:hover { background: rgba(230, 201, 141, 0.16); }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool button:focus-visible { outline: 2px solid #f0c978; outline-offset: 1px; }
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-seltool button.on { background: #e6c98d; color: #1b1208; }
+
+/* what a press is waiting for ("Huddle: click the floor where they gather"), at the top of the stage */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 40px);
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 201, 141, 0.6);
+  background: rgba(14, 10, 6, 0.88);
+  color: #f6e6c4;
+  font: 600 14px/1.3 system-ui, "Segoe UI", sans-serif;
+  text-align: center;
+  pointer-events: none;
+  z-index: 8;
+}
+
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-hint[hidden] { display: none; }
+
+/* a thrown roll's chat card waits until its dice are up (foundry/dice.mjs, dice.md §7) */
+.chat-message.stagecraft-dice-wait { display: none !important; }
+#stagecraft-dice-settings .scope { opacity: 0.6; font-size: 0.85em; }

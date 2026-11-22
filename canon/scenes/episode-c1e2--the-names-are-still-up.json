@@ -1,0 +1,169 @@
+{
+  "$schema": "../schema/scene-brief.schema.json",
+  "id": "episode-c1e2--the-names-are-still-up",
+  "type": "scene-brief",
+  "episodeRef": "episode-c1e2-scheduled-exercise",
+  "sceneRef": "the-names-are-still-up",
+  "title": "The Names Are Still Up",
+  "summary": "Hangar Two after dark: the crews are mending the machines, and the morning's names are still chalked on the board by the door. The episode ends here.",
+  "goal": "The players have seen the names still on the board, and the episode ends there.",
+  "howToPlay": "Quiet and short. **End the episode on the board.**",
+  "runsAbout": "10 minutes",
+  "mode": "downtime",
+  "intro": {
+    "where": "Hangar Two, after dark, an hour after the office.",
+    "readAloud": "Hangar Two is lit again, and loud with the crews working on the machines you brought back: welding sparks, a radio playing, somebody singing along badly. By the door, the chalk board still has this morning's names on it, one to a machine, and nobody has rubbed them off.",
+    "landmark": "The chalk board by the door, the names still on it.",
+    "carriesIn": [],
+    "position": {
+      "locationRef": "main-mech-hangar",
+      "state": "together",
+      "note": "Just inside the door, by the board."
+    }
+  },
+  "cast": [
+    {
+      "id": "tomoe",
+      "npcRef": "tomoe",
+      "label": "Tomoe Hashida",
+      "role": "Chief of Refit Crew Three, who won't let anyone wipe the board.",
+      "arrival": "quiet",
+      "brief": {
+        "wants": "The names to stay up.",
+        "attitude": "friendly",
+        "opensWith": "\"Leave it. You earned the chalk.\"",
+        "willDiscuss": [
+          {
+            "topic": "The board",
+            "note": "\"Names come off when a pilot doesn't come back. Yours stay up.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "Whose names came off before",
+            "why": "\"Not tonight.\" She taps the slate and goes back to work."
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Short, dry, never unkind. Taps the slate when she makes a point.",
+          "samples": []
+        },
+        "statblock": "Proposed: level 2, a crew chief, non-combat. Perception DC 18, Will DC 17, Deception DC 15."
+      }
+    },
+    {
+      "id": "comms-officer",
+      "npcRef": "comms-officer",
+      "label": "Wren Ashida",
+      "role": "Off duty, at the hangar door.",
+      "arrival": "quiet",
+      "brief": {
+        "wants": "To see them once more with nobody shouting.",
+        "attitude": "friendly",
+        "opensWith": "\"I brought tea. I didn't know how many of you, so I brought seven cups.\"",
+        "willDiscuss": [
+          {
+            "topic": "Tomorrow",
+            "note": "\"The Plot Room calls you from tomorrow. It'll be me calling.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "What it cost her",
+            "why": "\"Nothing I wasn't happy to pay. Drink your tea.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Tired, warm, funny.",
+          "samples": []
+        },
+        "statblock": "Proposed: level 2, a signals officer, non-combat. Perception DC 18, Will DC 17, Deception DC 15."
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "the-board",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "Show them the board. If anyone moves to wipe it, Tomoe stops them.",
+      "facts": [
+        "main-mech-hangar.the-names-stay-up"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "the-crews",
+      "kind": "action",
+      "mandatory": false,
+      "delivery": "each",
+      "text": "Each player can spend a while helping their own crew mend their machine.",
+      "note": "If a player helps for an hour: Their crew chief's attitude goes up a step. Write it down.",
+      "facts": [],
+      "gmFacts": [],
+      "when": {
+        "condition": "a player wants to help their crew"
+      }
+    },
+    {
+      "id": "tea",
+      "kind": "action",
+      "mandatory": false,
+      "delivery": "table",
+      "npcRef": "comms-officer",
+      "text": "If anyone stays late, Wren comes to the hangar door off duty, with a flask of tea and seven cups.",
+      "when": {
+        "condition": "someone stays late"
+      },
+      "facts": [
+        "comms-officer.tea-at-the-door"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "the-end",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "End the episode on the names on the board.",
+      "facts": [],
+      "gmFacts": []
+    }
+  ],
+  "artefacts": [],
+  "handouts": [],
+  "gmModifiers": [],
+  "offers": [],
+  "outro": {
+    "endsWhen": "The players are done in the hangar.",
+    "artefactRefs": [],
+    "tracks": [],
+    "transition": {
+      "mechanism": "scheduled",
+      "line": "Reveille, and the Plot Room's first call.",
+      "scatterRisk": false
+    },
+    "onwards": "Chapter 2: The Morning After.",
+    "writeDown": [
+      "Each crew chief's attitude now.",
+      "Who stayed for Wren's tea."
+    ],
+    "position": {
+      "locationRef": "main-mech-hangar",
+      "state": "together",
+      "note": "In Hangar Two."
+    }
+  },
+  "carryForward": [],
+  "temptations": [],
+  "reactionPrompts": [
+    {
+      "id": "the-board",
+      "text": "The names still on the board."
+    }
+  ],
+  "notes": "The episode ends with the people who saw what they did, not with the people who punished them for it. Tomoe keeps the names up, and Wren comes back once more, unasked."
+}

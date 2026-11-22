@@ -86,14 +86,14 @@ critfail: "Insolence. Noted." A second charge, for the hearing.
 
 ### Do · The charges
 who: vetch
-gets: The scolding, unfair in exactly the way paperwork is.
+gets: The charges read out in front of the crews, by the book, with nothing in them about the people they saved.
 Vetch lists the charges in front of the crews, then reads aloud the manual's page on combined manoeuvres, paragraph by paragraph: the drills scheduled for after lunch.
 - "Section Nine disobeyed a direct order, and engaged without clearance, in machines it had been in for less than three hours."
 - "Combined Manoeuvres, section four. Paragraph one: a section engages as a section." He looks up. "Did it?"
 
 ### Do · Brack takes the machines
 who: brack
-gets: Proof that the grown-ups on the shop floor saw what they did.
+gets: Brack taking the machines off Vetch in front of the crews, on their side without saying so.
 > Hulda Brack comes out of the hangar at a walk that makes the crews step aside, and stops in front of the nearest machine. "Look at this. Look at it." She lays a hand flat on a buckled panel as if it were a sick animal. Then, without looking at Vetch: "Machines are mine now, Officer. You can have the children."
 
 ### Do · Walk
@@ -154,4 +154,4 @@ told: For ten minutes you were heroes. Then Vetch dressed Section Nine down on t
 
 ## Notes
 
-The players should feel, for ten minutes, that they did something wonderful and everybody saw it, so that Vetch's call lands like a cold bucket. The Young One is likeable here on purpose. Vetch is never cruel, only small; Brack is the proof that the grown-ups on the shop floor saw.
+The players should feel, for ten minutes, that they did something wonderful and everybody saw it, before Vetch calls them in, so the dressing-down is a sudden drop. The Young One is likeable here on purpose. Vetch is never cruel, only petty; Brack taking the machines shows the six that the people on the shop floor saw what they did.

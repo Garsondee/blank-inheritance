@@ -134,6 +134,59 @@
         "criticalFailure": "They're certain it's an anaemia screen."
       },
       "repeatable": false
+    },
+    {
+      "id": "hold-the-feet",
+      "name": "Help the fainted candidate",
+      "skillOptions": [
+        "medicine",
+        "athletics",
+        "diplomacy"
+      ],
+      "dc": {
+        "value": 13,
+        "basis": "level 1, one step easy",
+        "adjustment": "easy"
+      },
+      "outcomes": {
+        "criticalSuccess": "As success, and Shucks asks their name a second time, and writes it down.",
+        "success": "Feet up, head down, and the candidate comes round. Shucks comes back and says \"Good hands.\" His attitude to them goes up a step.",
+        "failure": "The candidate comes round anyway, no thanks to them.",
+        "criticalFailure": "They go a bit grey themselves, and Shucks has two to see to."
+      },
+      "bySkill": {
+        "medicine": "They know what to do.",
+        "athletics": "They hold the feet up, steadily, for as long as it takes.",
+        "diplomacy": "They keep the candidate calm while they come round."
+      },
+      "repeatable": false
+    },
+    {
+      "id": "the-desk",
+      "name": "Look at his desk",
+      "skillOptions": [
+        "stealth",
+        "thievery",
+        "perception"
+      ],
+      "dc": {
+        "value": 15,
+        "basis": "level 1, no adjustment",
+        "adjustment": "none"
+      },
+      "insight": true,
+      "outcomes": {
+        "criticalSuccess": "As success, and they are back in the queue before he turns round.",
+        "success": "The morning's sheet: six names ticked IRREGULAR, all of them theirs. On top, a folded note: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\" They're out as he comes back.",
+        "failure": "He comes back while they're still in the room: \"Sit down. I'd have shown you if you'd asked. No, I wouldn't.\" He writes something on their file.",
+        "criticalFailure": "As failure, and they knock the sheet off the desk in front of him and the clerk."
+      },
+      "bySkill": {
+        "stealth": "They slip in while everyone watches the faint.",
+        "thievery": "They have the note open and folded again in a breath.",
+        "perception": "They read it upside down from the doorway."
+      },
+      "repeatable": false
     }
   ],
   "resolutionMode": "narrative-only",

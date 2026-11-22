@@ -15,7 +15,7 @@ hand-written manifest (unlike tools/stage-assets/, which predates the
 registry's use for this purpose) -- an npc/creature's assigned portrait IS
 the input, and asset-registry.json is already the one durable record of that
 assignment (CLAUDE.md). Only entries with category "character-portraits" and
-an assignedTo.kind of "npc" or "creature" are in scope; kid/Frame portraits
+an assignedTo.kind of "npc", "creature" or "hazard" are in scope; kid/Frame portraits
 aren't assigned yet (data/characters/ is still draft).
 
 The output id is the assignedTo.ref -- an npc/creature's own repo id -- so
@@ -83,7 +83,8 @@ DEFAULT_OUT = os.path.join(REPO_ROOT, "module", "blank-inheritance", "assets", "
 
 # assignedTo.kind values this tool stages a ring subject for. Anything else
 # (a "scene"/"location"/"moment" asset-registry entry) is out of scope.
-ELIGIBLE_ASSIGNED_KINDS = {"npc", "creature"}
+# "hazard" added 2026-11-22 for the NPC Agent (design/npc-agent.md): a trap or a haunt can have a picture too.
+ELIGIBLE_ASSIGNED_KINDS = {"npc", "creature", "hazard"}
 
 
 @dataclass(frozen=True)

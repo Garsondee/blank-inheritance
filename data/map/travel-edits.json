@@ -1,0 +1,1301 @@
+{
+  "$schema": "../schema/travel-edits.schema.json",
+  "kind": "travel-edits",
+  "version": 1,
+  "note": "Authored changes to the generated road and rail network (travel-graph.json), applied on load by every reader (design/atlas.md section 7). Written by `npm run atlas -- road`.",
+  "cuts": [
+    {
+      "id": "sea-1",
+      "way": "-170545419239278",
+      "between": [
+        "3778020589",
+        "-20442232205569"
+      ],
+      "reason": "sea",
+      "metres": 1418.6,
+      "seaMetres": 701.3,
+      "at": [
+        6653.7,
+        5064.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-2",
+      "way": "gap-c79a20cbc6d2395d",
+      "between": [
+        "1437167596",
+        "-17"
+      ],
+      "reason": "sea",
+      "metres": 1345.6,
+      "seaMetres": 697.8,
+      "at": [
+        6646.5,
+        5071.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-3",
+      "way": "gap-1ec2d1c64bf2b1cd",
+      "between": [
+        "-26",
+        "-27"
+      ],
+      "reason": "sea",
+      "metres": 1228.2,
+      "seaMetres": 687,
+      "at": [
+        6637,
+        5085
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-4",
+      "way": "gap-5865e1242794f06a",
+      "between": [
+        "-70",
+        "-71"
+      ],
+      "reason": "sea",
+      "metres": 681.4,
+      "seaMetres": 681.4,
+      "at": [
+        7305.8,
+        10041.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-5",
+      "way": "gap-57ded7f3c0600e93",
+      "between": [
+        "-68",
+        "-69"
+      ],
+      "reason": "sea",
+      "metres": 651.8,
+      "seaMetres": 651.8,
+      "at": [
+        6628.1,
+        10092.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-6",
+      "way": "-200175413407755",
+      "between": [
+        "-43200380029858",
+        "-55717267257734"
+      ],
+      "reason": "sea",
+      "metres": 569.6,
+      "seaMetres": 367.7,
+      "at": [
+        7991.9,
+        3417.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-7",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-41",
+        "-42"
+      ],
+      "reason": "sea",
+      "metres": 364.8,
+      "seaMetres": 346.9,
+      "at": [
+        7057.4,
+        4870.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-8",
+      "way": "gap-6f55d918c208872c",
+      "between": [
+        "-76",
+        "-77"
+      ],
+      "reason": "sea",
+      "metres": 342.2,
+      "seaMetres": 342.2,
+      "at": [
+        6343.3,
+        9693.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-9",
+      "way": "gap-e597f1e72379b4bb",
+      "between": [
+        "-90",
+        "-91"
+      ],
+      "reason": "sea",
+      "metres": 322.9,
+      "seaMetres": 322.9,
+      "at": [
+        10117.7,
+        1252
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-10",
+      "way": "gap-beb1fa516a3917ef",
+      "between": [
+        "-84",
+        "-85"
+      ],
+      "reason": "sea",
+      "metres": 319.5,
+      "seaMetres": 319.5,
+      "at": [
+        10112.2,
+        1259.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-11",
+      "way": "gap-98d496cf1fc6b11f",
+      "between": [
+        "-55",
+        "-56"
+      ],
+      "reason": "sea",
+      "metres": 332.6,
+      "seaMetres": 276.8,
+      "at": [
+        7849.8,
+        5548
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-12",
+      "way": "gap-ef13dcd6e552a3d1",
+      "between": [
+        "-49",
+        "-50"
+      ],
+      "reason": "sea",
+      "metres": 354.5,
+      "seaMetres": 251,
+      "at": [
+        7848.4,
+        5562.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-13",
+      "way": "-257941581598237",
+      "between": [
+        "-49094835291099",
+        "-239094342545404"
+      ],
+      "reason": "sea",
+      "metres": 264.2,
+      "seaMetres": 250.3,
+      "at": [
+        7660.7,
+        5535.3
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-14",
+      "way": "gap-d67ef37fd5f58626",
+      "between": [
+        "-112",
+        "-239094342545404"
+      ],
+      "reason": "sea",
+      "metres": 212.3,
+      "seaMetres": 212.3,
+      "at": [
+        7651.5,
+        5551.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-15",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-39",
+        "-40"
+      ],
+      "reason": "sea",
+      "metres": 182.5,
+      "seaMetres": 182.5,
+      "at": [
+        6995.4,
+        4445.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-16",
+      "way": "gap-5865e1242794f06a",
+      "between": [
+        "-72",
+        "-73"
+      ],
+      "reason": "sea",
+      "metres": 180.3,
+      "seaMetres": 180.3,
+      "at": [
+        7726.7,
+        9849.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-17",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-40",
+        "-41"
+      ],
+      "reason": "sea",
+      "metres": 170,
+      "seaMetres": 170,
+      "at": [
+        6996.3,
+        4621.3
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-18",
+      "way": "gap-beb1fa516a3917ef",
+      "between": [
+        "-83",
+        "-84"
+      ],
+      "reason": "sea",
+      "metres": 145.3,
+      "seaMetres": 145.3,
+      "at": [
+        9942,
+        1137.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-19",
+      "way": "gap-e597f1e72379b4bb",
+      "between": [
+        "-91",
+        "-92"
+      ],
+      "reason": "sea",
+      "metres": 144.8,
+      "seaMetres": 144.8,
+      "at": [
+        9946.9,
+        1127.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-20",
+      "way": "gap-e597f1e72379b4bb",
+      "between": [
+        "-89",
+        "-90"
+      ],
+      "reason": "sea",
+      "metres": 141.3,
+      "seaMetres": 141.3,
+      "at": [
+        10217.6,
+        1450.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-21",
+      "way": "gap-beb1fa516a3917ef",
+      "between": [
+        "-85",
+        "-86"
+      ],
+      "reason": "sea",
+      "metres": 138.2,
+      "seaMetres": 138.2,
+      "at": [
+        10210.2,
+        1454.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-22",
+      "way": "gap-ebd52db1ab666cf1",
+      "between": [
+        "-63",
+        "-64"
+      ],
+      "reason": "sea",
+      "metres": 210.5,
+      "seaMetres": 131.1,
+      "at": [
+        6201.2,
+        9858.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-23",
+      "way": "gap-ea801a65341fe069",
+      "between": [
+        "-105",
+        "-106"
+      ],
+      "reason": "sea",
+      "metres": 130,
+      "seaMetres": 130,
+      "at": [
+        8233.2,
+        3491.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-24",
+      "way": "gap-978321bb2bcd5561",
+      "between": [
+        "-113",
+        "-114"
+      ],
+      "reason": "sea",
+      "metres": 130,
+      "seaMetres": 130,
+      "at": [
+        7580.3,
+        5788.8
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-25",
+      "way": "gap-a8323a527f7a005c",
+      "between": [
+        "-74",
+        "-75"
+      ],
+      "reason": "sea",
+      "metres": 221.4,
+      "seaMetres": 129.6,
+      "at": [
+        6202.2,
+        9849.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-26",
+      "way": "gap-beb1fa516a3917ef",
+      "between": [
+        "-82",
+        "-83"
+      ],
+      "reason": "sea",
+      "metres": 195.6,
+      "seaMetres": 125.7,
+      "at": [
+        9828.9,
+        1093.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-27",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-38",
+        "-39"
+      ],
+      "reason": "sea",
+      "metres": 123.3,
+      "seaMetres": 123.3,
+      "at": [
+        7026.2,
+        4297.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-28",
+      "way": "gap-6f55d918c208872c",
+      "between": [
+        "-80",
+        "-81"
+      ],
+      "reason": "sea",
+      "metres": 101.2,
+      "seaMetres": 101.2,
+      "at": [
+        6510.9,
+        9465.3
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-29",
+      "way": "gap-98d496cf1fc6b11f",
+      "between": [
+        "-60",
+        "-61"
+      ],
+      "reason": "sea",
+      "metres": 187.8,
+      "seaMetres": 95.9,
+      "at": [
+        8268.5,
+        5256.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-30",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-36",
+        "-37"
+      ],
+      "reason": "sea",
+      "metres": 95.5,
+      "seaMetres": 95.5,
+      "at": [
+        7076.8,
+        4105.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-31",
+      "way": "gap-aa90dfa031034d70",
+      "between": [
+        "-65",
+        "-66"
+      ],
+      "reason": "sea",
+      "metres": 94,
+      "seaMetres": 94,
+      "at": [
+        6279.1,
+        9940.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-32",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-37",
+        "-38"
+      ],
+      "reason": "sea",
+      "metres": 92.7,
+      "seaMetres": 92.7,
+      "at": [
+        7064.4,
+        4197.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-33",
+      "way": "gap-ea801a65341fe069",
+      "between": [
+        "-106",
+        "-107"
+      ],
+      "reason": "sea",
+      "metres": 90,
+      "seaMetres": 90,
+      "at": [
+        8154.7,
+        3482.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-34",
+      "way": "gap-ea801a65341fe069",
+      "between": [
+        "-110",
+        "-105"
+      ],
+      "reason": "sea",
+      "metres": 90,
+      "seaMetres": 90,
+      "at": [
+        8252.1,
+        3568.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-35",
+      "way": "gap-978321bb2bcd5561",
+      "between": [
+        "-114",
+        "-115"
+      ],
+      "reason": "sea",
+      "metres": 90,
+      "seaMetres": 90,
+      "at": [
+        7511.7,
+        5749.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-36",
+      "way": "gap-978321bb2bcd5561",
+      "between": [
+        "-118",
+        "-113"
+      ],
+      "reason": "sea",
+      "metres": 90,
+      "seaMetres": 90,
+      "at": [
+        7567.6,
+        5866.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-37",
+      "way": "gap-1ec2d1c64bf2b1cd",
+      "between": [
+        "-30",
+        "-31"
+      ],
+      "reason": "sea",
+      "metres": 89.9,
+      "seaMetres": 89.9,
+      "at": [
+        7727.4,
+        5595.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-38",
+      "way": "gap-e597f1e72379b4bb",
+      "between": [
+        "-92",
+        "-93"
+      ],
+      "reason": "sea",
+      "metres": 87.3,
+      "seaMetres": 87.3,
+      "at": [
+        9846.2,
+        1097.8
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-39",
+      "way": "gap-c79a20cbc6d2395d",
+      "between": [
+        "-21",
+        "-22"
+      ],
+      "reason": "sea",
+      "metres": 80.2,
+      "seaMetres": 80.2,
+      "at": [
+        7724.2,
+        5582.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-40",
+      "way": "gap-c79a20cbc6d2395d",
+      "between": [
+        "-23",
+        "-24"
+      ],
+      "reason": "sea",
+      "metres": 80,
+      "seaMetres": 80,
+      "at": [
+        7829,
+        5483.8
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-41",
+      "way": "gap-1ec2d1c64bf2b1cd",
+      "between": [
+        "-32",
+        "-33"
+      ],
+      "reason": "sea",
+      "metres": 78.8,
+      "seaMetres": 78.8,
+      "at": [
+        7842,
+        5491.3
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-42",
+      "way": "gap-1ec2d1c64bf2b1cd",
+      "between": [
+        "-31",
+        "-32"
+      ],
+      "reason": "sea",
+      "metres": 78.1,
+      "seaMetres": 78.1,
+      "at": [
+        7796.9,
+        5555
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-43",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-35",
+        "-36"
+      ],
+      "reason": "sea",
+      "metres": 77.9,
+      "seaMetres": 77.9,
+      "at": [
+        7059.8,
+        4021.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-44",
+      "way": "149513508",
+      "between": [
+        "1624773891",
+        "1624773886"
+      ],
+      "reason": "sea",
+      "metres": 99.6,
+      "seaMetres": 71.7,
+      "at": [
+        10264.9,
+        718.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-45",
+      "way": "gap-c79a20cbc6d2395d",
+      "between": [
+        "-22",
+        "-23"
+      ],
+      "reason": "sea",
+      "metres": 70.4,
+      "seaMetres": 70.4,
+      "at": [
+        7786.3,
+        5545.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-46",
+      "way": "409702401",
+      "between": [
+        "1624773891",
+        "1607354528"
+      ],
+      "reason": "sea",
+      "metres": 241.2,
+      "seaMetres": 63.8,
+      "at": [
+        10263.8,
+        723
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-47",
+      "way": "gap-1ec2d1c64bf2b1cd",
+      "between": [
+        "-29",
+        "-30"
+      ],
+      "reason": "sea",
+      "metres": 62.3,
+      "seaMetres": 62.3,
+      "at": [
+        7656.1,
+        5593.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-48",
+      "way": "gap-6f55d918c208872c",
+      "between": [
+        "-78",
+        "-79"
+      ],
+      "reason": "sea",
+      "metres": 61.9,
+      "seaMetres": 61.9,
+      "at": [
+        6420.6,
+        9481.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-49",
+      "way": "gap-ef13dcd6e552a3d1",
+      "between": [
+        "-53",
+        "-54"
+      ],
+      "reason": "sea",
+      "metres": 205.3,
+      "seaMetres": 61.8,
+      "at": [
+        8288.4,
+        5246.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-50",
+      "way": "gap-ea801a65341fe069",
+      "between": [
+        "-108",
+        "-109"
+      ],
+      "reason": "sea",
+      "metres": 60,
+      "seaMetres": 60,
+      "at": [
+        8167,
+        3566.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-51",
+      "way": "gap-978321bb2bcd5561",
+      "between": [
+        "-116",
+        "-117"
+      ],
+      "reason": "sea",
+      "metres": 60,
+      "seaMetres": 60,
+      "at": [
+        7490,
+        5831.8
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-52",
+      "way": "gap-c79a20cbc6d2395d",
+      "between": [
+        "-20",
+        "-21"
+      ],
+      "reason": "sea",
+      "metres": 52.9,
+      "seaMetres": 52.9,
+      "at": [
+        7661.9,
+        5580.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-53",
+      "way": "gap-5865e1242794f06a",
+      "between": [
+        "-71",
+        "-72"
+      ],
+      "reason": "sea",
+      "metres": 42.6,
+      "seaMetres": 42.6,
+      "at": [
+        7649.1,
+        9927.9
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-54",
+      "way": "gap-0063248f7882e416",
+      "between": [
+        "-34",
+        "-35"
+      ],
+      "reason": "sea",
+      "metres": 59.2,
+      "seaMetres": 39.5,
+      "at": [
+        7027.6,
+        3975.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-55",
+      "way": "gap-d88e94fe3d1ce389",
+      "between": [
+        "-65",
+        "-76"
+      ],
+      "reason": "sea",
+      "metres": 37.6,
+      "seaMetres": 37.6,
+      "at": [
+        6294.7,
+        9876.7
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-56",
+      "way": "gap-ea801a65341fe069",
+      "between": [
+        "-107",
+        "-108"
+      ],
+      "reason": "sea",
+      "metres": 36.4,
+      "seaMetres": 36.4,
+      "at": [
+        8134.7,
+        3531.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-57",
+      "way": "gap-ea801a65341fe069",
+      "between": [
+        "-109",
+        "-110"
+      ],
+      "reason": "sea",
+      "metres": 36.4,
+      "seaMetres": 36.4,
+      "at": [
+        8205.9,
+        3594.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-58",
+      "way": "gap-978321bb2bcd5561",
+      "between": [
+        "-115",
+        "-116"
+      ],
+      "reason": "sea",
+      "metres": 36.4,
+      "seaMetres": 36.4,
+      "at": [
+        7474.1,
+        5786.8
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-59",
+      "way": "gap-978321bb2bcd5561",
+      "between": [
+        "-117",
+        "-118"
+      ],
+      "reason": "sea",
+      "metres": 36.4,
+      "seaMetres": 36.4,
+      "at": [
+        7515,
+        5872.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-60",
+      "way": "gap-d6dd962d1863de41",
+      "between": [
+        "-66",
+        "-67"
+      ],
+      "reason": "sea",
+      "metres": 35.7,
+      "seaMetres": 35.7,
+      "at": [
+        6274.1,
+        10002.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-61",
+      "way": "gap-e597f1e72379b4bb",
+      "between": [
+        "-93",
+        "6403201100"
+      ],
+      "reason": "sea",
+      "metres": 73.1,
+      "seaMetres": 35.6,
+      "at": [
+        9810.8,
+        1048.3
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-62",
+      "way": "gap-aa90dfa031034d70",
+      "between": [
+        "-64",
+        "-65"
+      ],
+      "reason": "sea",
+      "metres": 34,
+      "seaMetres": 34,
+      "at": [
+        6278.1,
+        9884
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-63",
+      "way": "gap-d88e94fe3d1ce389",
+      "between": [
+        "-64",
+        "-65"
+      ],
+      "reason": "sea",
+      "metres": 34,
+      "seaMetres": 34,
+      "at": [
+        6278.1,
+        9884
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-64",
+      "way": "gap-a8323a527f7a005c",
+      "between": [
+        "-75",
+        "-76"
+      ],
+      "reason": "sea",
+      "metres": 33.1,
+      "seaMetres": 33.1,
+      "at": [
+        6282,
+        9860.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-65",
+      "way": "gap-d88e94fe3d1ce389",
+      "between": [
+        "-76",
+        "-75"
+      ],
+      "reason": "sea",
+      "metres": 33.1,
+      "seaMetres": 33.1,
+      "at": [
+        6282,
+        9860.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-66",
+      "way": "gap-57ded7f3c0600e93",
+      "between": [
+        "-67",
+        "-68"
+      ],
+      "reason": "sea",
+      "metres": 33,
+      "seaMetres": 33,
+      "at": [
+        6293.6,
+        10029.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-67",
+      "way": "gap-1ec2d1c64bf2b1cd",
+      "between": [
+        "-28",
+        "-29"
+      ],
+      "reason": "sea",
+      "metres": 87,
+      "seaMetres": 31.6,
+      "at": [
+        7619.3,
+        5567
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-68",
+      "way": "gap-5865e1242794f06a",
+      "between": [
+        "-69",
+        "-70"
+      ],
+      "reason": "sea",
+      "metres": 31.5,
+      "seaMetres": 31.5,
+      "at": [
+        6965.4,
+        10145
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-69",
+      "way": "gap-6f55d918c208872c",
+      "between": [
+        "-77",
+        "-78"
+      ],
+      "reason": "sea",
+      "metres": 28.1,
+      "seaMetres": 28.1,
+      "at": [
+        6392.8,
+        9514.8
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-70",
+      "way": "gap-3df7a58597412e81",
+      "between": [
+        "-96",
+        "-97"
+      ],
+      "reason": "sea",
+      "metres": 26.7,
+      "seaMetres": 26.7,
+      "at": [
+        10223.4,
+        1586.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-71",
+      "way": "gap-3df7a58597412e81",
+      "between": [
+        "-98",
+        "-99"
+      ],
+      "reason": "sea",
+      "metres": 26.4,
+      "seaMetres": 26.4,
+      "at": [
+        10260.1,
+        1570.6
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-72",
+      "way": "gap-3df7a58597412e81",
+      "between": [
+        "-99",
+        "-100"
+      ],
+      "reason": "sea",
+      "metres": 25.7,
+      "seaMetres": 25.7,
+      "at": [
+        10259.1,
+        1546.1
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-73",
+      "way": "gap-3df7a58597412e81",
+      "between": [
+        "-95",
+        "-96"
+      ],
+      "reason": "sea",
+      "metres": 23.8,
+      "seaMetres": 23.8,
+      "at": [
+        10207.6,
+        1569.2
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-74",
+      "way": "gap-c79a20cbc6d2395d",
+      "between": [
+        "-19",
+        "-20"
+      ],
+      "reason": "sea",
+      "metres": 80.1,
+      "seaMetres": 23.4,
+      "at": [
+        7631.7,
+        5559.4
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-75",
+      "way": "gap-3df7a58597412e81",
+      "between": [
+        "-87",
+        "-95"
+      ],
+      "reason": "sea",
+      "metres": 23.1,
+      "seaMetres": 23.1,
+      "at": [
+        10209.9,
+        1548
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "sea-76",
+      "way": "gap-3df7a58597412e81",
+      "between": [
+        "-97",
+        "-98"
+      ],
+      "reason": "sea",
+      "metres": 22.3,
+      "seaMetres": 22.3,
+      "at": [
+        10245.9,
+        1587.5
+      ],
+      "by": "Claude (atlas cut-sea)",
+      "date": "2026-11-21"
+    }
+  ],
+  "joins": []
+}

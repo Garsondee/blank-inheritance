@@ -14,8 +14,8 @@ The power bills lead to a plant in the city that draws far more than it should.
 status: sketch · by: claude · source: D071 · from: cb:ch09.table.1 · kind: reveal · pace: lateral · threads: manako-and-cicada
 
 ### beat--the-black-column
-Through a lens, a black column pours from the plant into the sky, day and night. It has been running for about five years.
-status: sketch · by: claude · source: D071 · from: cb:ch09.table.2 · kind: reveal · pace: up · threads: the-watcher, manako-and-cicada
+Through a lens, a black column pours from the plant into the sky, day and night. It has been running for about a year, since the Envoy.
+status: sketch · by: claude · source: D071, D107 · from: cb:ch09.table.2 · kind: reveal · pace: up · threads: the-watcher, manako-and-cicada
 
 ### beat--the-raid-on-the-plant
 The raid. The Cadre defends the plant, and for the first time some of its people fight to kill.

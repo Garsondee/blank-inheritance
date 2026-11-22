@@ -9,7 +9,7 @@
   </button>
 
   {{#if open}}
-  <article class="bi-book" aria-label="The GM Book">
+  <article class="bi-book" {{#if improvising}}data-improvising{{/if}} aria-label="The GM Book">
     {{#if view.empty}}
       <div class="bi-book__empty">
         <h2>No episode loaded</h2>
@@ -20,15 +20,32 @@
     {{!-- ======================================================== header --}}
     <header class="bi-book__head">
       <div class="bi-book__topline">
-        <span class="bi-book__episode">{{#if view.episode.isHaunts}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{view.episode.title}}{{else}}Episode {{view.episode.number}} · {{view.episode.title}}{{/if}}</span>
+        <span class="bi-book__episode">{{#if view.episode.isHaunts}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{view.episode.title}}{{else if view.episode.number}}Episode {{view.episode.number}} · {{view.episode.title}}{{else}}<i class="fa-solid fa-plus" aria-hidden="true"></i> {{view.episode.title}}{{/if}}</span>
+        <span class="bi-book__corner">
+            <span class="bi-book__sizes bi-book__textsize" role="group" aria-label="Size of the Book's words">
+              <button type="button" class="bi-book__size" data-action="textSize" data-step="-1" title="Smaller words" aria-label="Smaller words" {{#unless textSize.canDown}}disabled{{/unless}}>A−</button>
+              <span class="bi-book__size bi-book__textsize-now" title="The size of the Book's words, kept in this browser">{{textSize.label}}</span>
+              <button type="button" class="bi-book__size" data-action="textSize" data-step="1" title="Bigger words" aria-label="Bigger words" {{#unless textSize.canUp}}disabled{{/unless}}>A+</button>
+            </span>
+            <span class="bi-akey__body bi-akey--wide">
+              <button type="button" class="bi-akey__button bi-book__admin{{#if adminOpen}} is-open{{/if}}" data-action="admin" aria-pressed="{{#if adminOpen}}true{{else}}false{{/if}}" title="{{localize 'BLANKINHERITANCE.Admin.Key.Tip'}}" aria-label="{{localize 'BLANKINHERITANCE.Admin.Key.Tip'}}">
+                <span class="bi-akey__bezel" aria-hidden="true"></span>
+                <span class="bi-akey__hazard" aria-hidden="true"></span>
+                <span class="bi-akey__well" aria-hidden="true"></span>
+                <span class="bi-akey__cap" aria-hidden="true"></span>
+                <span class="bi-akey__face" aria-hidden="true"><b>{{localize "BLANKINHERITANCE.Admin.Key.Legend"}}</b></span>
+              </button>
+            </span>
+        </span>
         <span class="bi-book__tools">
+          <button type="button" class="bi-book__tool bi-book__stagekey {{#if (eq drawer 'stage')}}is-on{{/if}}" data-action="drawer" data-drawer="stage" aria-pressed="{{#if (eq drawer 'stage')}}true{{else}}false{{/if}}" title="The stage's controls: this scene's moments, who could still come on, the light, the chalk, how every screen is coping, and set-up"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Stage</button>
           <button type="button" class="bi-book__tool {{#if (eq drawer 'episode')}}is-on{{/if}}" data-action="drawer" data-drawer="episode" aria-pressed="{{#if (eq drawer 'episode')}}true{{else}}false{{/if}}"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Episode</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'people')}}is-on{{/if}}" data-action="drawer" data-drawer="people" aria-pressed="{{#if (eq drawer 'people')}}true{{else}}false{{/if}}" title="Make someone, or bring one in from the compendium, and put them on the stage"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Bring on</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'trackers')}}is-on{{/if}}" data-action="drawer" data-drawer="trackers" aria-pressed="{{#if (eq drawer 'trackers')}}true{{else}}false{{/if}}" title="Keep score of any task: progress, influence, a chase, an infiltration, a countdown"><i class="fa-solid fa-bars-progress" aria-hidden="true"></i> Trackers</button>
           <button type="button" class="bi-book__tool {{#if (eq drawer 'record')}}is-on{{/if}}" data-action="drawer" data-drawer="record" aria-pressed="{{#if (eq drawer 'record')}}true{{else}}false{{/if}}"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record</button>
           <button type="button" class="bi-book__tool" data-action="locations" title="The Location Editor on the Campaign Map: place a scene, draw a building or a pin"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Map</button>
+          <button type="button" class="bi-book__tool {{#if improvising}}is-on{{/if}}" data-action="improvise" aria-pressed="{{#if improvising}}true{{else}}false{{/if}}" title="The table went somewhere nobody planned: make a page for it now"><i class="fa-solid fa-plus" aria-hidden="true"></i> New scene</button>
           {{#if canEdit}}<button type="button" class="bi-book__tool {{#if editing}}is-on{{/if}}" data-action="editPage" aria-pressed="{{#if editing}}true{{else}}false{{/if}}" title="Rewrite this page. Your words are kept on the server the moment you save."><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit page</button>{{/if}}
-          <span class="bi-book__sizes" role="group" aria-label="Book width">
-            {{#each sizes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="size" data-size="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" title="{{label}}">{{label}}</button>{{/each}}
-          </span>
         </span>
       </div>
 
@@ -49,18 +66,67 @@
       <div class="bi-book__live {{#if view.live.isLive}}is-live{{else}}is-ahead{{/if}}">
         {{#if view.live.isLive}}
           <span class="bi-book__live-lamp" aria-hidden="true"></span>
-          <span class="bi-book__live-text"><strong>Live</strong> · the table is here · {{view.live.since}}</span>
+          <span class="bi-book__live-text"><strong>Live</strong> · the table is here · {{view.live.since}}{{#if liveWho}} · <span class="bi-book__live-who">with {{liveWho}}</span>{{/if}}</span>
         {{else}}
           <span class="bi-book__live-text">Reading ahead{{#if view.live.title}} · the table is on <strong>{{view.live.title}}</strong>{{/if}}</span>
           {{#if moving}}<span class="bi-book__moving"><span class="bi-book__live-lamp" aria-hidden="true"></span> Moving the table to {{moving}}…</span>{{else}}
+          {{#if whoGoes}}<button type="button" class="bi-book__mini bi-book__choose" data-action="choose" title="Put a choice of where to go to the players, on The City"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> Let them choose…</button>{{/if}}
           <button type="button" class="bi-book__oneway bi-book__golive {{#if armedGoLive}}is-armed{{/if}}" data-action="goLive">
-            {{#if armedGoLive}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: show <em>{{view.scene.title}}</em> to everyone{{else}}<i class="fa-solid fa-play" aria-hidden="true"></i> Go live{{#if view.scene.isDraft}} <span class="bi-book__golive-note">draft</span>{{/if}}{{/if}}
+            {{#if armedGoLive}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: {{#if whoGoes}}{{#if whoGoes.everyone}}show <em>{{view.scene.title}}</em> to everyone{{else}}send {{whoGoes.names}} to <em>{{view.scene.title}}</em>{{/if}}{{else}}show <em>{{view.scene.title}}</em> to everyone{{/if}}{{else}}<i class="fa-solid fa-play" aria-hidden="true"></i> Go live{{#if whoGoes}}{{#unless whoGoes.everyone}} <span class="bi-book__golive-who">with {{whoGoes.names}}</span>{{/unless}}{{/if}}{{#if view.scene.isDraft}} <span class="bi-book__golive-note">draft</span>{{/if}}{{/if}}
           </button>
+          {{#if whoGoes}}
+          <div class="bi-book__whogoes" role="group" aria-label="Who goes">
+            <span class="bi-book__whogoes-label">Who goes</span>
+            {{#each whoGoes.chips}}<button type="button" class="bi-book__goer {{#if going}}is-going{{/if}}" data-action="goer" data-user-id="{{userId}}" aria-pressed="{{#if going}}true{{else}}false{{/if}}" title="{{#if going}}Going: press to leave {{name}} where they are{{else}}Staying: press to send {{name}} too{{/if}}">{{name}}</button>{{/each}}
+          </div>
+          {{/if}}
           {{/if}}
         {{/if}}
       </div>
 
-      {{#unless editing}}
+      {{!-- The party while it is split: a choice open on The City, the groups being run in turn (the Scene Runner's
+            party block, restored), or who stands where after a split by hand (core/book/party.mjs). --}}
+      {{#if party}}
+      <section class="bi-book__party" aria-label="Where the party is">
+        {{#if party.isChoosing}}
+          <p class="bi-book__party-line"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> <strong>Choosing on The City</strong>{{#if party.question}} · {{party.question}}{{/if}} · {{party.decided}} of {{party.total}} decided</p>
+        {{/if}}
+        {{#if party.isQueue}}
+          <p class="bi-book__party-line"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> <strong>The party is split</strong>{{#if party.question}} · {{party.question}}{{/if}}</p>
+          <ol class="bi-book__party-queue">
+            {{#each party.groups}}<li class="bi-book__party-group {{#if done}}is-done{{/if}} {{#if isNow}}is-now{{/if}}">{{#if isNow}}<span class="bi-book__party-now">Now</span>{{/if}}<b>{{label}}</b> <span>{{names}}</span>{{#if done}} <span class="bi-book__party-done">done</span>{{/if}}</li>{{/each}}
+          </ol>
+          <ul class="bi-book__party-players">
+            {{#each party.players}}<li><span class="bi-book__party-name">{{name}}</span><select data-bi-reassign data-user-id="{{userId}}" aria-label="Move {{name}}">{{#each options}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}</select></li>{{/each}}
+          </ul>
+        {{/if}}
+        {{#if party.isWhere}}
+          <p class="bi-book__party-line"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i> <strong>The party is split</strong> {{#each party.groups}}<span class="bi-book__party-at"><b>{{label}}</b>: {{names}}</span>{{/each}}</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{!-- Let them choose: the scenes on offer become a choice on The City (core/book/party.mjs#departureFromPages). --}}
+      {{#if choosing}}
+      <section class="bi-book__choose-panel" aria-label="Let them choose where to go">
+        <h3 class="bi-book__choose-title"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> Let them choose where to go</h3>
+        <p class="bi-book__gmnote">Tick the scenes on offer. The City opens with your question, everyone picks, and you press Go there. Each group's scene then runs in turn, and the party line here shows whose turn it is.</p>
+        <div class="bi-book__choose-kind" role="group" aria-label="How they choose">
+          <button type="button" class="bi-book__mini {{#if choosing.together}}is-on{{/if}}" data-action="chooseKind" data-kind="together" aria-pressed="{{#if choosing.together}}true{{else}}false{{/if}}">As one</button>
+          <button type="button" class="bi-book__mini {{#unless choosing.together}}is-on{{/unless}}" data-action="chooseKind" data-kind="free" aria-pressed="{{#if choosing.together}}false{{else}}true{{/if}}">Each their own: they may split</button>
+        </div>
+        <label class="bi-book__choose-question">The question <input type="text" name="bi-choose-question" value="{{choosing.question}}" placeholder="Where does everyone go next?"></label>
+        <ul class="bi-book__choose-pages">
+          {{#each choosing.pages}}<li>{{#if real}}<button type="button" class="bi-book__choose-page {{#if on}}is-on{{/if}}" data-action="choosePage" data-page-id="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"><i class="fa-regular {{#if on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i> {{title}}</button>{{else}}<span class="bi-book__choose-page is-off"><i class="fa-solid fa-ban" aria-hidden="true"></i> {{title}} <em>{{why}}</em></span>{{/if}}</li>{{/each}}
+        </ul>
+        <div class="bi-book__choose-go">
+          <button type="button" class="bi-book__button" data-action="chooseCancel">Cancel</button>
+          <button type="button" class="bi-book__button bi-book__button--primary" data-action="chooseOpen" {{#unless choosing.count}}disabled{{/unless}}><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Open The City for their choice{{#if choosing.count}} ({{choosing.count}}){{/if}}</button>
+        </div>
+      </section>
+      {{/if}}
+
+      {{#if showTabs}}
       <nav class="bi-book__tabs" role="tablist" aria-label="Scene parts">
         {{#each tabs}}
           <button type="button" role="tab" class="bi-book__tab {{#if on}}is-on{{/if}}" aria-selected="{{#if on}}true{{else}}false{{/if}}" data-action="part" data-part="{{id}}">
@@ -68,12 +134,41 @@
           </button>
         {{/each}}
       </nav>
-      {{/unless}}
+      {{/if}}
     </header>
 
     {{!-- ======================================================== body --}}
     <div class="bi-book__body {{#if editing}}bi-book__body--edit{{/if}}">
-      {{#if editing}}
+      {{#if improvising}}
+      <section class="bi-book__part bi-improv" aria-label="A scene made at the table">
+        <h2 class="bi-improv__heading"><i class="fa-solid fa-plus" aria-hidden="true"></i> A new scene, made at the table</h2>
+        <p class="bi-book__edit-lead">The table has gone somewhere nobody planned. Fill in what you need; only the title is required. <strong>Make it</strong> keeps the page on the server at once, under <em>Made at the table</em>, and the debrief turns it into canon.</p>
+        <div class="bi-improv__backdrops">
+          <span class="bi-improv__label">The picture: an unused backdrop{{#if improvising.backdropLabel}} · <strong>{{improvising.backdropLabel}}</strong>{{/if}}</span>
+          <p class="bi-improv__shelf">{{#each improvising.shelf}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="improvBackdropCat" data-category="{{id}}">{{label}} <span class="bi-improv__count">{{count}}</span></button>{{/each}}</p>
+          {{#if improvising.backdrops.length}}
+          <div class="bi-improv__thumbs">{{#each improvising.backdrops}}<button type="button" class="bi-improv__thumb {{#if on}}is-on{{/if}}" data-action="improvBackdrop" data-backdrop="{{id}}" title="{{label}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"><img src="{{thumb}}" alt="" loading="lazy"><span>{{label}}</span></button>{{/each}}</div>
+          {{/if}}
+        </div>
+        <label class="bi-improv__field"><span>Title</span><input type="text" class="bi-improv__title" value="{{improvising.title}}" placeholder="The noodle cart"></label>
+        <label class="bi-improv__field"><span>Who, from the cast <em>(Ctrl-click for more than one)</em></span>
+          <select multiple class="bi-improv__cast" size="6">{{#each improvising.cast}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        <label class="bi-improv__field"><span>New people, one a line: <em>Name: what they are</em></span><textarea class="bi-improv__people" rows="2" placeholder="Old Lin: keeps the noodle cart">{{improvising.newPeople}}</textarea></label>
+        <label class="bi-improv__field"><span>They see (read aloud)</span><textarea class="bi-improv__read" rows="3">{{improvising.read}}</textarea></label>
+        <div class="bi-improv__checks"><span class="bi-improv__label">Checks</span>
+          {{#each improvising.checks}}
+          <div class="bi-improv__check">
+            <select class="bi-improv__skill" data-n="{{n}}" aria-label="Check {{n}}: skill"><option value="">—</option>{{#each skills}}<option value="{{name}}" {{#if on}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+            <label>DC <input type="number" class="bi-improv__dc" data-n="{{n}}" value="{{dc}}" min="1" max="60"></label>
+            <input type="text" class="bi-improv__gets" data-n="{{n}}" value="{{gets}}" placeholder="What success gives" aria-label="Check {{n}}: what success gives">
+          </div>
+          {{/each}}
+        </div>
+        <label class="bi-improv__field"><span>Notes, for you</span><textarea class="bi-improv__notes" rows="2">{{improvising.notes}}</textarea></label>
+        <label class="bi-improv__field"><span>Or borrow a scene's look (when no backdrop is picked)</span>
+          <select class="bi-improv__backdrop"><option value="">Keep the table where it is</option>{{#each improvising.looks}}<option value="{{ref}}" {{#if on}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      </section>
+      {{else if editing}}
       <section class="bi-book__part bi-book__edit" aria-label="Edit this page">
         <p class="bi-book__edit-lead">This is the page itself, as it is written. Change anything; <strong>Save</strong> keeps your words on the server at once, and nothing old will overwrite them. The Book shows your version from then on.</p>
         <textarea class="bi-book__edit-text" spellcheck="true" aria-label="The page, as Markdown">{{editing.text}}</textarea>
@@ -469,6 +564,7 @@
                 {{#if is}}<p class="bi-person__is">{{is}}</p>{{/if}}
               </div>
               <button type="button" class="bi-book__mini" data-action="stage" data-person-id="{{id}}" title="Put {{name}} on the stage">Bring on</button>
+              <button type="button" class="bi-book__mini" data-action="codex" data-person-id="{{id}}" title="Open {{name}} in the Codex">Codex</button>
             </header>
             <div class="bi-dial" role="group" aria-label="{{name}}'s attitude to the group">
               {{#each steps}}<button type="button" class="bi-dial__step {{#if on}}is-on{{/if}}" data-action="attitude" data-person-id="{{../id}}" data-step="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
@@ -696,13 +792,112 @@
       {{/if}}
 
       {{!-- ====================================================== drawers --}}
+      {{#if (eq drawer "stage")}}
+      <aside class="bi-book__drawer bi-stagedrawer" aria-label="The stage">
+        <header class="bi-book__drawerhead">
+          <h2><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> The stage</h2>
+          <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="stage">Close</button>
+        </header>
+        <div class="bi-stagedrawer__dock" data-stage-dock></div>
+        <p class="bi-stagedrawer__none">No stage is up on this screen. These are the controls of a scene the stage draws: its moments, who could still come on, the light, the chalk, and how every screen at the table is coping.</p>
+      </aside>
+      {{/if}}
+
+      {{#if (eq drawer "people")}}
+      <aside class="bi-book__drawer bi-people" aria-label="Bring someone on">
+        <header class="bi-book__drawerhead">
+          <h2>Bring someone on</h2>
+          <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="people">Close</button>
+        </header>
+        <p class="bi-book__episodes">
+          <button type="button" class="bi-book__size {{#if people.make}}is-on{{/if}}" data-action="peopleTab" data-tab="make"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Make someone</button>
+          <button type="button" class="bi-book__size {{#if people.compendium}}is-on{{/if}}" data-action="peopleTab" data-tab="compendium"><i class="fa-solid fa-book" aria-hidden="true"></i> From the compendium</button>
+        </p>
+        {{#if people.error}}<p class="bi-book__edit-error" role="alert">{{people.error}}</p>{{/if}}
+        {{#if people.make}}
+        <div class="bi-improv">
+          <label class="bi-improv__field"><span>Name</span><input type="text" class="bi-people__name" value="{{people.name}}" placeholder="Old Lin"></label>
+          <label class="bi-improv__field"><span>What they are</span><input type="text" class="bi-people__is" value="{{people.is}}" placeholder="keeps the noodle cart"></label>
+          <div class="bi-improv__check">
+            <label class="bi-improv__field"><span>Kind (GM Core's numbers)</span><select class="bi-people__archetype">{{#each people.archetypes}}<option value="{{id}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="bi-improv__field"><span>Level</span><select class="bi-people__level">{{#each people.levels}}<option value="{{level}}" {{#if on}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+          </div>
+          <span class="bi-improv__label">Portrait (optional)</span>
+          <p class="bi-improv__shelf">{{#each people.categories}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="peoplePortraitCat" data-category="{{id}}">{{label}} <span class="bi-improv__count">{{count}}</span></button>{{/each}}</p>
+          <div class="bi-improv__thumbs bi-people__portraits">{{#each people.portraits}}<button type="button" class="bi-improv__thumb {{#if on}}is-on{{/if}}" data-action="peoplePortrait" data-portrait="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"><img src="{{thumb}}" alt="" loading="lazy"></button>{{/each}}</div>
+          <p><button type="button" class="bi-book__button bi-book__button--primary" data-action="peopleMake" {{#if people.busy}}disabled{{/if}}>{{#if people.busy}}{{people.busy}}{{else}}<i class="fa-solid fa-user-plus" aria-hidden="true"></i> Make them and bring them on{{/if}}</button></p>
+        </div>
+        {{/if}}
+        {{#if people.compendium}}
+        <div class="bi-improv">
+          <div class="bi-improv__check bi-people__search">
+            <input type="text" class="bi-people__query" value="{{people.query}}" placeholder="A name or a trait: guard, robot, human…" aria-label="Search the compendium">
+            <button type="button" class="bi-book__button" data-action="peopleSearch" {{#if people.busy}}disabled{{/if}}><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> {{#if people.busy}}{{people.busy}}{{else}}Search{{/if}}</button>
+          </div>
+          <p class="bi-improv__hint">Levels from two below the party to three above, nearest the party's first.</p>
+          <ul class="bi-people__results">
+            {{#each people.results}}<li><span class="bi-people__lvl">{{level}}</span><span class="bi-people__nm">{{name}}<small>{{traits}} · {{pack}}</small></span><button type="button" class="bi-book__mini" data-action="peopleFromCompendium" data-uuid="{{uuid}}">Bring on</button></li>{{/each}}
+          </ul>
+        </div>
+        {{/if}}
+        {{#if people.made.length}}
+        <h3 class="bi-book__heading">Made or brought in at the table</h3>
+        <ul class="bi-people__results">{{#each people.made}}<li>{{#if img}}<img src="{{img}}" alt="" class="bi-people__face">{{/if}}<span class="bi-people__nm">{{name}}{{#if level}}<small>level {{level}}</small>{{/if}}</span><button type="button" class="bi-book__mini" data-action="peopleBringOn" data-actor-id="{{id}}">Bring on again</button></li>{{/each}}</ul>
+        {{/if}}
+      </aside>
+      {{/if}}
+
+      {{#if (eq drawer "trackers")}}
+      <aside class="bi-book__drawer bi-trkdrawer" aria-label="Trackers">
+        <header class="bi-book__drawerhead">
+          <h2>Trackers</h2>
+          <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="trackers">Close</button>
+        </header>
+        {{#each trackers.list}}
+        <div class="bi-trkctl {{#if ended}}is-ended{{/if}}">
+          <p class="bi-trkctl__head"><i class="fa-solid {{icon}}" aria-hidden="true"></i> <strong>{{name}}</strong> <span class="bi-improv__count">{{label}}</span></p>
+          <p class="bi-trkctl__line">{{line}}</p>
+          <p class="bi-trkctl__keys">
+            {{#each fields}}<span class="bi-trkctl__field">{{label}} <button type="button" class="bi-book__mini" data-action="trkNudge" data-id="{{../id}}" data-field="{{field}}" data-delta="-1" aria-label="{{label}} down">−</button><button type="button" class="bi-book__mini" data-action="trkNudge" data-id="{{../id}}" data-field="{{field}}" data-delta="1" aria-label="{{label}} up">+</button></span>{{/each}}
+            <button type="button" class="bi-book__mini" data-action="trkEnd" data-id="{{id}}">{{#if ended}}Show again{{else}}End{{/if}}</button>
+            <button type="button" class="bi-book__mini" data-action="trkRemove" data-id="{{id}}">Remove</button>
+          </p>
+        </div>
+        {{/each}}
+        {{#unless trackers.any}}<p class="bi-improv__hint">No tracker is running. The table sees each one you add as a strip at the top of their screen.</p>{{/unless}}
+        <h3 class="bi-book__heading">Add a tracker</h3>
+        <p class="bi-improv__shelf">{{#each trackers.kinds}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="trkAdd" data-kind="{{id}}" title="{{from}}">{{label}}</button>{{/each}}</p>
+        <div class="bi-improv bi-trkform">
+          <input type="hidden" class="bi-trkform__kind" value="{{trackers.kind}}">
+          <p class="bi-improv__hint">{{trackers.hint}}</p>
+          <label class="bi-improv__field"><span>{{#if trackers.isInfluence}}Who{{else}}What it is{{/if}}</span><input type="text" class="bi-trkform__name" placeholder="{{#if trackers.isInfluence}}Old Lin{{else if trackers.isChase}}After the courier{{else if trackers.isCountdown}}The tide comes in{{else if trackers.isInfiltration}}Into the depot{{else}}Fix the pump{{/if}}"></label>
+          {{#if trackers.isProgress}}
+          <label class="bi-improv__field"><span>How long (GM Core's guide)</span><select class="bi-trkform__size"><option value="quick">A quick scene: 4 points</option><option value="long">A long scene: 8 points</option><option value="session">Most of a session: 20 points</option></select></label>
+          <label class="bi-improv__field"><span>Or a goal of your own</span><input type="number" class="bi-trkform__goal" min="1" max="60"></label>
+          {{/if}}
+          {{#if trackers.isInfluence}}<label class="bi-improv__field"><span>Points to win them over</span><input type="number" class="bi-trkform__goal" min="1" max="30" value="6"></label>{{/if}}
+          {{#if (or trackers.isProgress trackers.isInfluence)}}<label class="bi-improv__field"><span>Thresholds, one a line: <em>2: what they give</em></span><textarea class="bi-trkform__thresholds" rows="2"></textarea></label>{{/if}}
+          {{#if trackers.isChase}}
+          <div class="bi-improv__check"><label class="bi-improv__field"><span>Obstacles</span><input type="number" class="bi-trkform__count" value="5" min="2" max="12"></label><label class="bi-improv__field"><span>Points each</span><input type="number" class="bi-trkform__need" value="3" min="1" max="12"></label><label class="bi-improv__field"><span>The other side starts ahead by</span><input type="number" class="bi-trkform__lead" value="1" min="-6" max="6"></label></div>
+          {{/if}}
+          {{#if trackers.isInfiltration}}<label class="bi-improv__field"><span>Awareness at which they are found out</span><input type="number" class="bi-trkform__max" value="20" min="4" max="60"></label>{{/if}}
+          {{#if trackers.isCountdown}}
+          <div class="bi-improv__check"><label class="bi-improv__field"><span>How long</span><input type="number" class="bi-trkform__length" value="6" min="1" max="60"></label><label class="bi-improv__field"><span>Of</span><select class="bi-trkform__unit"><option value="rounds">rounds</option><option value="minutes">minutes</option><option value="">steps</option></select></label></div>
+          <label class="bi-improv__field"><span>Then what happens</span><input type="text" class="bi-trkform__then" placeholder="the tunnel floods"></label>
+          {{/if}}
+          {{#if trackers.error}}<p class="bi-book__edit-error" role="alert">{{trackers.error}}</p>{{/if}}
+          <p><button type="button" class="bi-book__button bi-book__button--primary" data-action="trkAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i> Show it to the table</button></p>
+        </div>
+      </aside>
+      {{/if}}
+
       {{#if (eq drawer "episode")}}
       <aside class="bi-book__drawer" aria-label="The episode">
         <header class="bi-book__drawerhead">
           <h2>{{view.episode.title}}</h2>
           <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="episode">Close</button>
         </header>
-        {{#if episodes.length}}<p class="bi-book__episodes">{{#each episodes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="episode" data-episode-id="{{id}}">{{#if number}}Episode {{number}} · {{title}}{{else}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{title}}{{/if}}</button>{{/each}}</p>{{/if}}
+        {{#if episodes.length}}<p class="bi-book__episodes">{{#each episodes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="episode" data-episode-id="{{id}}">{{#if number}}Episode {{number}} · {{title}}{{else if (eq kind "improvised")}}<i class="fa-solid fa-plus" aria-hidden="true"></i> {{title}}{{else}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{title}}{{/if}}</button>{{/each}}</p>{{/if}}
         {{#if view.episode.point}}<p class="bi-book__point"><span class="bi-book__label">The point</span>{{view.episode.point}}</p>{{/if}}
         <ol class="bi-book__order">
           {{#each view.order}}
@@ -768,7 +963,16 @@
     </div>
 
     {{!-- ======================================================== footer --}}
-    {{#if editing}}
+    {{#if improvising}}
+    <footer class="bi-book__foot bi-book__foot--edit">
+      {{#if improvising.error}}<p class="bi-book__edit-error" role="alert">{{improvising.error}}</p>{{else}}<p class="bi-book__edit-status">A page in the Book's own shape: a card for each check, the people, two endings.</p>{{/if}}
+      <span class="bi-book__nav">
+        <button type="button" class="bi-book__button" data-action="improvCancel">Cancel</button>
+        <button type="button" class="bi-book__button" data-action="improvSave" {{#unless improvising.canSave}}disabled{{/unless}}>{{#if improvising.saving}}Keeping…{{else}}<i class="fa-solid fa-plus" aria-hidden="true"></i> Make it{{/if}}</button>
+        <button type="button" class="bi-book__button bi-book__button--primary" data-action="improvSave" data-live="yes" {{#unless improvising.canSave}}disabled{{/unless}}><i class="fa-solid fa-play" aria-hidden="true"></i> Make it and go live</button>
+      </span>
+    </footer>
+    {{else if editing}}
     <footer class="bi-book__foot bi-book__foot--edit">
       <p class="bi-book__edit-status {{#if editing.check.ok}}is-ok{{else}}is-bad{{/if}}" aria-live="polite">{{editing.check.message}}</p>
       {{#if editing.error}}<p class="bi-book__edit-error" role="alert">{{editing.error}}</p>{{/if}}
@@ -784,10 +988,12 @@
         {{#if view.prev}}<button type="button" class="bi-book__button" data-action="openScene" data-scene-id="{{view.prev.id}}" title="Read {{view.prev.title}} (the table does not move)"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{view.prev.title}}</button>{{/if}}
         {{#if view.next}}<button type="button" class="bi-book__button" data-action="openScene" data-scene-id="{{view.next.id}}" title="Read {{view.next.title}} (the table does not move)">{{view.next.title}} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>{{/if}}
         <button type="button" class="bi-book__mini" data-action="storySoFar" title="What the players can read">The Story So Far</button>
+        <button type="button" class="bi-book__mini" data-action="codex" title="The Codex: every person, place, thread and question, linked (GM only)">The Codex</button>
       </span>
     </footer>
     {{/if}}
     {{/if}}
   </article>
+  <div class="bi-book__grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="The Book's edge: drag to make it wider or narrower, or press the arrow keys; double-click for its usual width" title="Drag to make the Book wider or narrower · double-click for its usual width"></div>
   {{/if}}
 </div>

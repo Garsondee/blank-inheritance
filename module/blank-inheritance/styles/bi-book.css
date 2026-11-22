@@ -55,6 +55,7 @@
 }
 
 #bi-book .bi-book-frame {
+  position: relative;
   display: flex;
   flex-direction: row;
   height: 100%;
@@ -89,12 +90,62 @@
 #bi-book .bi-book__spine i { font-size: 18px; }
 #bi-book .bi-book__spine-label { writing-mode: vertical-rl; transform: rotate(180deg); }
 
+/* ---------------------------------------------------------------- the grip: the Book's edge, to drag (2026-11-21) */
+
+#bi-book .bi-book__grip {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--bi-book-width, clamp(620px, 38vw, 1040px));
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 3;
+}
+#bi-book .bi-book__grip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: transparent;
+  transition: background 120ms ease;
+}
+/* the handle: a short brass bar with three dots, high on the edge, clear of the spine in the middle */
+#bi-book .bi-book__grip::after {
+  content: "";
+  position: absolute;
+  top: 132px;
+  left: 1px;
+  width: 8px;
+  height: 46px;
+  border-radius: 0 5px 5px 0;
+  background:
+    radial-gradient(circle, #f3e7c6 1.5px, transparent 1.9px) center 8px / 8px 12px repeat-y,
+    #6b5530;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.35);
+}
+#bi-book .bi-book__grip:hover::before,
+#bi-book .bi-book__grip.is-dragging::before,
+#bi-book .bi-book__grip:focus-visible::before { background: var(--book-brass); }
+#bi-book .bi-book__grip:hover::after,
+#bi-book .bi-book__grip.is-dragging::after { background-color: var(--book-brass); }
+#bi-book .bi-book__grip:focus-visible { outline: none; }
+
 /* ---------------------------------------------------------------- the page */
 
+/*
+ * The page is drawn at the width kept for it (--bi-book-width, dragged on its edge) and its words at the size kept for them
+ * (--bi-book-zoom, A- and A+): the whole page is zoomed, so a step smaller keeps every card, label and gap in proportion, and
+ * its width is divided by the zoom so the page stays exactly as wide on the screen whatever the size of its words.
+ */
 #bi-book .bi-book {
   pointer-events: auto;
   order: 1;
-  width: var(--bi-book-width, clamp(620px, 38vw, 1040px));
+  width: calc(var(--bi-book-width, clamp(620px, 38vw, 1040px)) / var(--bi-book-zoom, 1));
+  zoom: var(--bi-book-zoom, 1);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -145,13 +196,41 @@
   border-bottom: 1px solid var(--book-rule-2);
 }
 
+/*
+ * The top line: the episode (cut short if it must be), and at its right A- / A+ and the Admin key; the tools on the next line,
+ * the whole width. Ingram, 2026-11-21: "The + / - means we're losing height on the Scene Runner and adding a whole row with
+ * very little on it", and "the admin button, could we move that into the Scene Runner too please. Make it big and bold, but it
+ * doesn't need to be square."
+ */
 #bi-book .bi-book__topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   flex-wrap: wrap;
 }
+#bi-book .bi-book__topline .bi-book__episode { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#bi-book .bi-book__corner { order: 2; flex: none; display: inline-flex; align-items: center; gap: 12px; }
+#bi-book .bi-book__topline .bi-book__tools { order: 3; flex: 1 0 100%; }
+
+/* the Admin key: the old launch key's red face and hazard ring (bi-components.css), drawn wide and short */
+#bi-book .bi-akey--wide { width: 128px; height: 40px; }
+#bi-book .bi-book__admin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+}
+#bi-book .bi-akey--wide .bi-akey__bezel { --c: 10px; }
+#bi-book .bi-akey--wide .bi-akey__hazard { --c: 8px; inset: 3px; }
+#bi-book .bi-akey--wide .bi-akey__well { --c: 6px; inset: 6px; }
+#bi-book .bi-akey--wide .bi-akey__cap { --c: 5px; inset: 8px; }
+#bi-book .bi-akey--wide .bi-akey__face { --c: 5px; inset: 8px 8px 10px; }
+#bi-book .bi-akey--wide .bi-akey__face b { font-size: 16px; letter-spacing: 0.22em; }
+#bi-book .bi-book__admin:active .bi-akey__face,
+#bi-book .bi-book__admin.is-open .bi-akey__face { transform: translateY(2px); }
 #bi-book .bi-book__episode {
   font: 600 15px/1.2 var(--book-label);
   letter-spacing: 0.14em;
@@ -182,6 +261,32 @@
 #bi-book .bi-book__sizes .bi-book__size { border-radius: 0; margin-left: -1px; }
 #bi-book .bi-book__sizes .bi-book__size:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
 #bi-book .bi-book__sizes .bi-book__size:last-child { border-radius: 0 999px 999px 0; }
+#bi-book .bi-book__textsize .bi-book__size { min-width: 2.6em; text-align: center; }
+#bi-book .bi-book__textsize .bi-book__size:disabled { opacity: 0.4; cursor: default; }
+#bi-book .bi-book__textsize-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--book-mono);
+  color: var(--book-ink-2);
+  cursor: default;
+}
+
+/* the Stage key: what the stage's controls call for, a dot (a screen at the table struggling, or Edit stage left on) */
+#bi-book .bi-book__stagekey { position: relative; }
+#bi-book .bi-book__stagekey[data-attention]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--book-card);
+}
+#bi-book .bi-book__stagekey[data-attention="warn"]::after { background: #d98e00; }
+#bi-book .bi-book__stagekey[data-attention="bad"]::after { background: var(--book-red); }
+#bi-book .bi-book__stagekey[data-attention="on"]::after { background: var(--book-brass); }
 
 #bi-book .bi-book__titleline { display: flex; align-items: baseline; gap: 14px; margin-top: 8px; }
 #bi-book .bi-book__title {
@@ -790,6 +895,11 @@
   z-index: 2;
 }
 #bi-book .bi-book__drawerhead { display: flex; align-items: center; justify-content: space-between; }
+/* the stage's drawer: the stage's own controls stand in it, a dark console on the page (Stagecraft's, docked) */
+#bi-book .bi-stagedrawer { gap: 12px; }
+#bi-book .bi-stagedrawer__dock:empty { display: none; }
+#bi-book .bi-stagedrawer__dock:not(:empty) + .bi-stagedrawer__none { display: none; }
+#bi-book .bi-stagedrawer__none { color: var(--book-ink-2); font-style: italic; }
 #bi-book .bi-book__drawerhead h2 { font-size: 26px; font-weight: 700; }
 #bi-book .bi-book__episodes { display: flex; gap: 8px; flex-wrap: wrap; }
 #bi-book .bi-book__order { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -920,6 +1030,121 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 /* ---------------------------------------------------------------- small parts the template names */
 
 #bi-book .bi-book__golive { margin-left: auto; }
+
+/* ---------------------------------------------------------------- who goes where (core/book/party.mjs)
+   Ingram, 2026-11-22: everyone to the next scene together, or who goes where; the party splitting, choosing and
+   coming back together. A chip is lit while that player goes; a dark one stays where they are. */
+#bi-book .bi-book__choose { margin-left: auto; }
+#bi-book .bi-book__choose + .bi-book__golive { margin-left: 0; }
+#bi-book .bi-book__golive-who,
+#bi-book .bi-book__live-who { font-weight: 600; }
+#bi-book .bi-book__whogoes { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0 2px; }
+#bi-book .bi-book__whogoes-label { margin-right: 4px; font: 600 13px/1 var(--book-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--book-ink-3); }
+#bi-book .bi-book__goer {
+  width: auto;
+  margin: 0;
+  padding: 4px 13px;
+  border: 1px dashed var(--book-rule-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--book-ink-3);
+  font-size: 15px;
+}
+#bi-book .bi-book__goer.is-going { border-style: solid; border-color: var(--book-green); background: var(--book-green-bg); color: var(--book-green); font-weight: 600; }
+#bi-book .bi-book__goer:hover { color: var(--book-ink); }
+#bi-book .bi-book__goer:focus-visible { outline: 3px solid var(--book-amber); outline-offset: 2px; }
+#bi-book .bi-book__mini.is-on { border-color: var(--book-ink); background: var(--book-ink); color: var(--book-paper); }
+
+/* The party, split: the Scene Runner's party block, restored in the Book. */
+#bi-book .bi-book__party {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--book-rule);
+  border-left: 4px solid var(--book-blue);
+  border-radius: var(--book-radius);
+  background: var(--book-blue-bg);
+  color: var(--book-ink);
+  font-size: 16px;
+}
+#bi-book .bi-book__party-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0; }
+#bi-book .bi-book__party-queue { margin: 6px 0 0; padding-left: 22px; }
+#bi-book .bi-book__party-group { margin: 3px 0; }
+#bi-book .bi-book__party-group.is-done { color: var(--book-ink-3); }
+#bi-book .bi-book__party-group.is-now b { color: var(--book-blue); }
+#bi-book .bi-book__party-now {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--book-blue);
+  color: #fff;
+  font: 600 12px/1.7 var(--book-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#bi-book .bi-book__party-done { color: var(--book-ink-3); font-size: 14px; }
+#bi-book .bi-book__party-players { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; padding: 0; list-style: none; }
+#bi-book .bi-book__party-players li { display: inline-flex; align-items: center; gap: 6px; }
+#bi-book .bi-book__party-name { font-weight: 600; }
+#bi-book .bi-book__party-players select {
+  width: auto;
+  height: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--book-rule-2);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--book-ink);
+  font: 400 15px/1.3 var(--book-font);
+}
+#bi-book .bi-book__party-at { white-space: nowrap; }
+
+/* Let them choose: which scenes are on offer, and how they choose. */
+#bi-book .bi-book__choose-panel {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--book-rule-2);
+  border-radius: var(--book-radius);
+  background: var(--book-card);
+}
+#bi-book .bi-book__choose-title { margin: 0 0 4px; font: 700 19px/1.3 var(--book-font); border: 0; }
+#bi-book .bi-book__choose-panel .bi-book__gmnote { margin: 0 0 10px; font-size: 16px; }
+#bi-book .bi-book__choose-kind { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+#bi-book .bi-book__choose-question { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 600; white-space: nowrap; }
+/* The Book's paper, not Foundry's dark field: the question reads as part of the page. */
+#bi-book .bi-book__choose-question input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: 7px 11px;
+  border: 1px solid var(--book-rule-2);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--book-ink);
+  font: 400 16px/1.3 var(--book-font);
+}
+#bi-book .bi-book__choose-question input::placeholder { color: var(--book-ink-3); }
+#bi-book .bi-book__choose-question input:focus { outline: 3px solid var(--book-amber); outline-offset: 1px; }
+#bi-book .bi-book__choose-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 14px; margin: 0 0 12px; padding: 0; list-style: none; }
+#bi-book .bi-book__choose-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--book-ink-2);
+  font-size: 16px;
+  text-align: left;
+}
+#bi-book button.bi-book__choose-page:hover { background: var(--book-paper-2); color: var(--book-ink); }
+#bi-book .bi-book__choose-page.is-on { color: var(--book-ink); font-weight: 600; }
+#bi-book .bi-book__choose-page.is-off { color: var(--book-ink-3); }
+#bi-book .bi-book__choose-page.is-off em { font-size: 14px; }
+#bi-book .bi-book__choose-go { display: flex; justify-content: flex-end; gap: 10px; }
+
 #bi-book .bi-book__part--open,
 #bi-book .bi-book__part--play,
 #bi-book .bi-book__part--land { min-height: 100%; }
@@ -1152,3 +1377,94 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-book .bi-clock__now { color: #842718; font-weight: 600; }
 #bi-book .bi-regular[data-attitude="hostile"] { border-color: #e3afa5; }
 #bi-book .bi-regular[data-attitude="helpful"] { border-color: #a8d3b5; }
+
+/* ---------------------------------------------------------------- a short window (bi-305)
+   The header (title, chips, the Reading-ahead banner, the tabs) and the footer keep their natural height, so a short window left the
+   page no room at all (a 527px-high window showed no body). Here the header is capped to a third of the window and scrolls inside
+   itself with the Open / Play / Land tabs pinned at its foot, and the footer scrolls if it must; type sizes stay as they are, because
+   the Book is read at arm's length. A window taller than this is untouched. */
+@media (max-height: 860px) {
+  #bi-book .bi-book__head { max-height: 36vh; overflow-y: auto; overscroll-behavior: contain; }
+  #bi-book .bi-book__tabs { position: sticky; bottom: 0; z-index: 1; padding-top: 6px; background: var(--book-paper-2); }
+  #bi-book .bi-book__foot { max-height: 28vh; overflow-y: auto; padding-top: 6px; padding-bottom: 6px; gap: 8px; }
+}
+
+/* A scene made at the table (design/improvised-scenes.md): the sheet that stands in for the page. */
+#bi-book .bi-improv { display: grid; gap: 14px; }
+#bi-book .bi-improv__field { display: grid; gap: 6px; font-size: 16px; }
+#bi-book .bi-improv__field > span, #bi-book .bi-improv__label, #bi-book .bi-improv__where legend { font-size: 14px; font-weight: 600; color: var(--book-ink-2); }
+#bi-book .bi-improv input[type=text], #bi-book .bi-improv textarea, #bi-book .bi-improv select, #bi-book .bi-improv input[type=number] {
+  font: inherit; font-size: 16px; padding: 6px 10px; border-radius: 6px; height: auto; min-height: 38px;
+  border: 1px solid var(--book-rule-2); background: #fff; color: var(--book-ink);
+}
+#bi-book .bi-improv input::placeholder, #bi-book .bi-improv textarea::placeholder { color: var(--book-ink-2); opacity: .7; }
+#bi-book .bi-improv :is(input, textarea, select):focus-visible { outline: 3px solid var(--book-amber); outline-offset: 1px; }
+#bi-book .bi-improv select[multiple] { min-height: 9.5em; padding: 4px; }
+#bi-book .bi-improv select[multiple] option { padding: 3px 6px; }
+#bi-book .bi-improv input[type=radio] { accent-color: var(--book-ink); width: 18px; height: 18px; }
+#bi-book .bi-improv__heading { margin: 0; font-size: 26px; }
+/* While the sheet is open, the page it stands in for is not the one on show: its title, its facts and its Go live go. */
+#bi-book .bi-book[data-improvising] .bi-book__titleline, #bi-book .bi-book[data-improvising] .bi-book__meta, #bi-book .bi-book[data-improvising] .bi-book__live { display: none; }
+#bi-book .bi-improv__family, #bi-book .bi-improv__place { width: 100%; min-width: 0; }
+#bi-book .bi-improv__cast, #bi-book .bi-improv__people, #bi-book .bi-improv__read, #bi-book .bi-improv__notes, #bi-book .bi-improv__backdrop { width: 100%; }
+#bi-book .bi-improv__skill, #bi-book .bi-improv__gets { width: 100%; min-width: 0; }
+#bi-book .bi-improv__dc { width: 4.5em; text-align: center; }
+#bi-book .bi-improv__title { font-size: 20px !important; }
+#bi-book .bi-improv__where { display: grid; grid-template-columns: max-content 1fr; gap: 8px 10px; align-items: center; border: 1px solid var(--book-rule, rgba(0,0,0,.2)); border-radius: 8px; padding: 10px 14px; }
+#bi-book .bi-improv__where label { display: inline-flex; gap: 6px; align-items: center; font-size: 16px; }
+#bi-book .bi-improv__found { grid-column: 1 / -1; margin: 0; font-size: 16px; }
+#bi-book .bi-improv__checks { display: grid; gap: 8px; }
+#bi-book .bi-improv__check { display: grid; grid-template-columns: minmax(140px, 1fr) max-content minmax(0, 2fr); gap: 8px; align-items: center; }
+#bi-book .bi-improv__check input[type=number] { width: 4.5em; }
+
+/* The improv kit (design/improv-kit.md): the backdrop picker, Bring on, and the Trackers drawer. */
+#bi-book .bi-improv__backdrops { display: grid; gap: 8px; }
+#bi-book .bi-improv__shelf { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+#bi-book .bi-improv__count { font-size: 12px; opacity: .7; margin-left: 2px; }
+#bi-book .bi-improv__hint { margin: 0; font-size: 14px; color: var(--book-ink-2); }
+#bi-book .bi-improv__thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; padding: 2px; }
+#bi-book .bi-improv__thumb { display: grid; gap: 4px; padding: 4px; border: 2px solid transparent; border-radius: 8px; background: #fff; text-align: left; font-size: 12px; line-height: 1.25; color: var(--book-ink); cursor: pointer; }
+#bi-book .bi-improv__thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; border: 0; }
+#bi-book .bi-improv__thumb.is-on { border-color: var(--book-amber); box-shadow: 0 0 0 2px var(--book-amber-bg); }
+#bi-book .bi-people__portraits { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+#bi-book .bi-people__portraits img { aspect-ratio: 3 / 4; object-position: top; }
+#bi-book .bi-people__name, #bi-book .bi-people__is, #bi-book .bi-people__archetype, #bi-book .bi-people__level, #bi-book .bi-people__query { width: 100%; min-width: 0; }
+#bi-book .bi-people__search { grid-template-columns: 1fr max-content; }
+#bi-book .bi-people__results { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+#bi-book .bi-people__results li { display: grid; grid-template-columns: max-content 1fr max-content; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--book-rule); border-radius: 8px; background: #fff; }
+#bi-book .bi-people__lvl { font: 700 18px var(--book-mono, monospace); min-width: 2ch; text-align: center; }
+#bi-book .bi-people__nm { display: grid; font-size: 16px; } #bi-book .bi-people__nm small { font-size: 12px; color: var(--book-ink-2); }
+#bi-book .bi-people__face { width: 36px; height: 36px; object-fit: cover; object-position: top; border-radius: 50%; border: 0; }
+#bi-book .bi-trkdrawer, #bi-book .bi-people { gap: 12px; }
+#bi-book .bi-trkctl { padding: 10px 14px; border: 1px solid var(--book-rule-2); border-radius: 8px; background: #fff; display: grid; gap: 6px; }
+#bi-book .bi-trkctl.is-ended { opacity: .55; }
+#bi-book .bi-trkctl__head, #bi-book .bi-trkctl__line, #bi-book .bi-trkctl__keys { margin: 0; }
+#bi-book .bi-trkctl__line { font-size: 16px; }
+#bi-book .bi-trkctl__keys { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#bi-book .bi-trkctl__field { display: inline-flex; gap: 4px; align-items: center; padding-right: 8px; border-right: 1px solid var(--book-rule); }
+#bi-book .bi-trkform { padding-top: 4px; }
+#bi-book .bi-trkform__kind { display: none; }
+#bi-book .bi-trkform__name, #bi-book .bi-trkform__size, #bi-book .bi-trkform__goal, #bi-book .bi-trkform__thresholds, #bi-book .bi-trkform__then, #bi-book .bi-trkform__unit { width: 100%; }
+#bi-book .bi-trkform__count, #bi-book .bi-trkform__need, #bi-book .bi-trkform__lead, #bi-book .bi-trkform__max, #bi-book .bi-trkform__length { width: 6em; }
+
+/* The trackers' strip, on every screen (foundry/improv-kit.mjs#drawTrackers): what the table is keeping score of. */
+#bi-trackers { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: min(1100px, 70vw); pointer-events: none; font-family: var(--bi-font-body, "Signika", sans-serif); }
+#bi-trackers[hidden] { display: none; }
+#bi-trackers .bi-trk { display: grid; gap: 4px; min-width: 220px; max-width: 340px; padding: 8px 12px; border-radius: 10px; background: rgba(20, 16, 10, .86); color: #f1e6cc; border: 1px solid rgba(240, 178, 74, .55); box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
+#bi-trackers .bi-trk.is-done { border-color: #8fd19e; }
+#bi-trackers .bi-trk__name { font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+#bi-trackers .bi-trk__line { font-size: 13px; color: #d9cba8; }
+#bi-trackers .bi-trk__bar { position: relative; display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .14); overflow: visible; }
+#bi-trackers .bi-trk__fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: #f0b24a; transition: width .4s ease; }
+#bi-trackers .bi-trk--infiltration .bi-trk__fill { background: #e8654a; }
+#bi-trackers .bi-trk__tick { position: absolute; top: -3px; width: 2px; height: 16px; background: #f1e6cc; opacity: .6; }
+#bi-trackers .bi-trk__tick.is-passed { background: #8fd19e; opacity: 1; }
+#bi-trackers .bi-trk__clock { display: flex; gap: 3px; }
+#bi-trackers .bi-trk__clock i { flex: 1; height: 10px; border-radius: 3px; background: rgba(255, 255, 255, .14); }
+#bi-trackers .bi-trk__clock i.is-filled { background: #e8654a; }
+#bi-trackers .bi-trk__road { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+#bi-trackers .bi-trk__road li { position: relative; flex: 1; height: 16px; border-radius: 4px; background: rgba(255, 255, 255, .14); display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 11px; }
+#bi-trackers .bi-trk__road li.is-cleared { background: rgba(143, 209, 158, .55); }
+#bi-trackers .bi-trk__road li.is-current { outline: 2px solid #f0b24a; }
+#bi-trackers .bi-trk__us { color: #f0b24a; } #bi-trackers .bi-trk__other { color: #e8654a; }
+@media (prefers-reduced-motion: reduce) { #bi-trackers .bi-trk__fill { transition: none; } }

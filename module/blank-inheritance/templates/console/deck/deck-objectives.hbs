@@ -1,0 +1,27 @@
+{{!--
+    The objectives on the deck's left shoulder (foundry/objectives-deck.mjs), the same on both seats. Ingram, 2026-11-21:
+    "move the 'Objectives' system and put it in the lower UI rather than having it floating." One line each on the black
+    screen, six a page, paged from the shoulder's header and never scrolled (the deck's rule); a line opens the Journal on
+    that objective (its giver, their words, every part, what it costs).
+--}}
+<div class="bi-deck__well bi-deck-obj__well">
+    {{#if objectives.empty}}
+    <span class="bi-deck__plate bi-deck-obj__none">{{localize "BLANKINHERITANCE.Objectives.NothingOpen"}}</span>
+    {{else}}
+    <ol class="bi-deck__screen bi-deck-obj__rows">
+        {{#each objectives.slots}}
+        <li class="bi-deck-obj__slot">
+            {{#if this}}
+            <button type="button" class="bi-deck-obj__row{{#if this.isTracked}} is-tracked{{/if}}{{#if this.isNew}} is-new{{/if}}{{#if this.isUpdated}} is-updated{{/if}}" data-action="openObjective" data-objective-id="{{this.id}}"
+                data-preview-title="{{this.title}}" data-preview-value="{{this.progress.done}}/{{this.progress.total}}" data-preview-sub="{{#if this.giver.name}}{{localize 'BLANKINHERITANCE.Objectives.From'}} {{this.giver.name}}{{/if}}">
+                <span class="bi-stamp-mark bi-deck-obj__mark" data-kind="{{this.kind}}" aria-hidden="true">{{this.kindMark}}</span>
+                <span class="bi-deck-obj__title">{{this.title}}</span>
+                <span class="bi-deck-obj__pips" aria-label="{{this.progress.done}} / {{this.progress.total}}">{{#each this.pips}}<i{{#if this.done}} class="is-done"{{/if}}></i>{{/each}}</span>
+                {{#if this.deadline.label}}<span class="bi-obj__due bi-deck-obj__due{{#if this.dueUrgent}} is-urgent{{/if}}">{{this.deadline.label}}</span>{{/if}}
+            </button>
+            {{/if}}
+        </li>
+        {{/each}}
+    </ol>
+    {{/if}}
+</div>

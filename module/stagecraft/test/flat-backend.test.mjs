@@ -110,15 +110,19 @@ test("a card turned right round shows its back, and the face is not drawn", asyn
   t.dom.restore();
 });
 
-test("a held card is drawn on its stick, with a ring in the holder's colour, and a card at rest is not", async () => {
-  const t = await table();
-  t.backend.draw(t.snapshot());
+test("a held card is drawn on its stick, an owner's with a band of their colour painted round it, and a card at rest is not", async () => {
+  // the band replaced a glowing ring round the stick's foot (Ingram, 2026-11-21: "the neon donuts aren't a great fit")
+  const people = PEOPLE.map((p) => (p.id === "ana" ? { ...p, colour: "#44aadd" } : p));
+  const t = await table({ people });
+  const bands = () => calls(t.screen(), "fill").filter((e) => e.with?.fillStyle === "#44aadd");
   const rings = () => calls(t.screen(), "ellipse").filter((e) => e.args[0] === 0 && e.args[1] === 0 && e.args[2] === 21);
-  assert.equal(rings().length, 0, "nobody is holding anything");
+  t.backend.draw(t.snapshot());
+  assert.equal(bands().length, 0, "nobody is holding anything: no stick, so no band");
   t.stage.hold("ana", "u1");
   for (let i = 0; i < 40; i++) t.stage.step(STEP);
   t.backend.draw(t.snapshot());
-  assert.equal(rings().length, 1, "one card is held");
+  assert.equal(bands().length, 1, "Ana's card is held: its stick carries her band");
+  assert.equal(rings().length, 0, "and no ring is drawn round the stick");
   t.dom.restore();
 });
 
@@ -415,14 +419,15 @@ test("an emote is drawn with its motion: a waving hand is turned, and in the cal
 });
 
 test("a screen that pans and zooms sees the stage through its own view: picking and projecting follow it", async () => {
-  const { homeLook, zoomAt, viewOf } = await import("../scripts/core/look.mjs");
+  const { zoomAt, viewOf } = await import("../scripts/core/look.mjs");
   const t = await table();
   t.backend.draw(t.snapshot());
   const id = PEOPLE[0].id;
   const before = t.winOf(id);
   assert.equal(t.backend.pick(before.x, before.y)?.id, id);
-  // twice as close, about the window's middle: the card's middle moves twice as far from it
-  const look = zoomAt(homeLook(1280, 720), 1280, 720, 640, 360, 2);
+  // twice as close as the view it was drawn through, about the window's middle: the card's middle moves twice as far from it
+  const v = t.backend.view;
+  const look = zoomAt({ s: v.s, cx: v.ox + v.visW / 2, cy: v.oy + v.visH / 2 }, 1280, 720, 640, 360, 2);
   t.backend.setView(viewOf(1280, 720, look));
   t.backend.draw(t.snapshot());
   const after = t.winOf(id);
@@ -454,5 +459,25 @@ test("the lighting desk's look is approximated with a CSS filter and a gel overl
   t.stage.setLightCue(null);
   t.backend.draw(t.snapshot());
   assert.equal(t.backend.gelEl.style.backgroundColor, "rgba(255,255,255,0)", "back to no gel at all once the cue is cleared");
+  t.dom.restore();
+});
+
+test("only the page is drawn: zoomed out, the margin round it is painted black, and the gel is clipped to it (2026-11-21)", async () => {
+  const { homeLook, viewOf, pageFrame } = await import("../scripts/core/look.mjs");
+  const t = await table();
+  const view = viewOf(1280, 720, homeLook(1280, 720, { left: 300, top: 40, bottom: 120 }));
+  t.backend.setView(view);
+  t.backend.setLook({ ...(await import("../scripts/core/looks.mjs")).identityLook(), grade: { ...(await import("../scripts/core/looks.mjs")).identityLook().grade, gelStrength: 0.3 } });
+  t.backend.draw(t.snapshot());
+  const f = pageFrame(view);
+  const black = calls(t.screen(), "fillRect").filter((e) => e.with?.fillStyle === "#000");
+  const painted = (px, py) => black.some((e) => { const [x, y, w, h] = e.args; return px >= x && px <= x + w && py >= y && py <= y + h; });
+  const midX = (f.left + f.right) / 2, midY = (f.top + f.bottom) / 2;
+  assert.ok(f.left > 1 && painted(f.left / 2, midY) && painted(f.left / 2, 2) && painted(f.left / 2, 718), "the margin on the left, top to bottom");
+  assert.ok(f.right >= 1279 || painted((f.right + 1280) / 2, midY), "on the right");
+  assert.ok(f.top <= 1 || painted(midX, f.top / 2), "above");
+  assert.ok(f.bottom >= 719 || painted(midX, (f.bottom + 720) / 2), "below");
+  assert.ok(!black.some((e) => { const [x, y, w, h] = e.args; return x < (f.left + f.right) / 2 && x + w > (f.left + f.right) / 2 && y < (f.top + f.bottom) / 2 && y + h > (f.top + f.bottom) / 2; }), "and nothing over the page itself");
+  if (t.backend.gelEl) assert.match(t.backend.gelEl.style.clipPath ?? "", /^inset\(/, "the gel tints the page alone");
   t.dom.restore();
 });

@@ -267,7 +267,7 @@ export const STATUS_TEXT = Object.freeze({
   unplaced: "cannot be walked: a scene has no place yet",
   "no-point": "cannot be walked: a place has no point on the map",
   same: "the same place: nobody walks",
-  offmap: "off the map: nothing to walk",
+  offmap: "a meta place: nothing to walk",
   routed: ""
 });
 

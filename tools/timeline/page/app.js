@@ -15,7 +15,12 @@ import { laneKeyOfThread, laneId } from "./core/timeline-lanes.mjs";
 import { renderInspector } from "./inspector.js";
 import { createViews } from "./views.js";
 import { createPlay } from "./play.js";
-import { decisionGroups } from "./core/timeline-views.mjs";
+import { createWeb } from "./web.js";
+import { createHistory } from "./history.js";
+import { renderCore } from "./core.js";
+import { renderReports } from "./reports.js";
+import { waitingOf } from "./core/timeline-together.mjs";
+import { decisionGroups, itemRef, itemTitle, VIEW_NAMES } from "./core/timeline-views.mjs";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -37,7 +42,7 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 // "view-v2": the Timeline is the first view now, so a browser that last left the old strip open starts on the new one.
 const state = { pace: false, zoom: store("zoom") || 1, view: store("view-v2") || "play", density: store("density") || "comfortable", group: store("group") || "scene", stacks: new Set(), folded: new Set(store("folded") || []), expanded: new Set(), status: false, ideas: false, tableAt: null, query: "", selected: null, flash: new Set() };
 
-let snap = null, tl = null, axis = null, index = null;
+let snap = null, tl = null, axis = null, index = null, web = null;
 let editing = null, review = null, flashTimer = null, views = null, search = null;
 
 // ---- text width, for stacking chips without overlap
@@ -64,6 +69,7 @@ function laneColour(lane) {
 }
 
 // The Timeline view, which draws "At the table" as a flow with the strands under it (play.js).
+const historyView = createHistory({ snap: () => snap, tl: () => tl, select: (id) => select(id), query: () => state.query, unplaced: () => tl?.unplaced?.length || 0, editing: () => editing });
 const playView = createPlay({
   snap: () => snap,
   index: () => index,
@@ -232,10 +238,19 @@ function draw() {
     scroll.innerHTML = "";
     const root = el("div", "listview");
     scroll.append(root);
-    if (state.view === "entities") views.renderEntities(root); else views.renderDecisions(root);
+    if (state.view === "entities") views.renderEntities(root);
+    else if (state.view === "web") web.renderWeb(root);
+    else if (state.view === "episodes") web.renderEpisodes(root);
+    else if (state.view === "together") web.renderTogether(root);
+    else if (state.view === "core") renderCore(root, { snap, editing, redraw: () => draw() });
+    else if (state.view === "reports") renderReports(root, { snap, redraw: () => draw() });
+    else views.renderDecisions(root);
     return;
   }
-  drawStrip(scroll);
+  // History (D107): the lore before Episode 0 on one line, public above and secret below. The older strip (drawStrip) is kept
+  // for the editing it carries, and is no longer drawn here.
+  historyView.draw(scroll);
+  if (state.selected) highlight(state.selected);
 }
 
 /** A thread's rise and fall: one bar per chapter along the chapter columns, as tall as that chapter's intensity (0 to 5). */
@@ -408,7 +423,7 @@ function drawStrip(scroll) {
         dot.style.setProperty("--sc", `var(${STATUS_VAR[cl.its[0].status] || "--s-sketch"})`);
         if (cl.its.length > 1) dot.append(el("span", "n", String(cl.its.length)));
         dot.dataset.id = cl.its.length === 1 ? cl.its[0].id : `cluster:${cl.its.map((d) => d.ref).join(",")}`;
-        dot.title = cl.its.length === 1 ? `Where the table learns: ${cl.its[0].title}` : `${cl.its.length} things the table learns here`;
+        dot.title = cl.its.length === 1 ? `Where the table learns: ${cl.its[0].title}` : `${cl.its.length} things the table learns here:\n${cl.its.map((d) => `• ${d.title}`).join("\n")}`;
         dot.addEventListener("click", (ev) => { ev.stopPropagation(); select(dot.dataset.id); });
         dot.tabIndex = 0;
         dot.setAttribute("role", "button");
@@ -461,8 +476,15 @@ function updateBar() {
   hb.hidden = !h.findings.length;
   hb.textContent = `${h.findings.length} to look at`;
   $("#sub").textContent = `Blank Inheritance · present year ${snap.presentYear} AR · canon ${snap.canonHash}`;
+  const w = waitingOf(snap);
+  const ho = $("#handoff");
+  ho.hidden = !w.countYou && !w.countClaude;
+  ho.querySelector(".ho-you").innerHTML = `<b>${w.countYou}</b> for you`;
+  ho.querySelector(".ho-claude").innerHTML = `<b>${w.countClaude}</b> for Claude`;
   const open = decisionGroups(snap).reduce((n, g) => n + g.items.length, 0);
   $("#decisions-n").textContent = open ? String(open) : "";
+  const drafts = (snap.reports || []).filter((r) => r.state !== "confirmed").length;
+  if ($("#reports-n")) $("#reports-n").textContent = drafts ? String(drafts) : "";
   const mb = $("#merges");
   const live = (snap.merges || []).filter((m) => m.state === "live");
   const toCheck = live.filter((m) => !m.accepted).length;
@@ -473,17 +495,17 @@ function updateBar() {
   ub.hidden = !np;
   ub.textContent = `Not placed in time · ${np}`;
   for (const [id, view] of VIEW_TABS) $(`#${id}`).setAttribute("aria-selected", String(state.view === view));
-  const onTime = state.view === "play" || state.view === "strip";
+  const onTime = state.view === "play";
   $("#shared-controls").hidden = !onTime;
-  $("#strip-controls").hidden = state.view !== "strip";
+  $("#strip-controls").hidden = true;
   $("#play-controls").hidden = state.view !== "play";
   $("#legend-play").hidden = state.view !== "play";
-  $("#legend-strip").hidden = state.view !== "strip";
+  $("#legend-strip").hidden = true;
   $("#play-density").value = state.density;
   $("#play-group").value = state.group;
 }
 
-const VIEW_TABS = [["view-play", "play"], ["view-strip", "strip"], ["view-entities", "entities"], ["view-decisions", "decisions"]];
+const VIEW_TABS = [["view-core", "core"], ["view-play", "play"], ["view-strip", "strip"], ["view-entities", "entities"], ["view-web", "web"], ["view-episodes", "episodes"], ["view-decisions", "decisions"], ["view-together", "together"], ["view-reports", "reports"]];
 
 /** The episodes and chapters the Timeline can jump to, filled each time it is drawn. */
 function fillJump() {
@@ -532,6 +554,7 @@ function select(id) {
   const box = $("#insp");
   // Selecting what is already open (after a save, say) keeps the panel where it was scrolled to.
   const keep = state.selected === id && !box.hidden ? box.scrollTop : 0;
+  if (state.selected !== id) reportViewing(id);
   state.selected = id;
   $("#work").classList.add("open");
   box.hidden = false;
@@ -563,6 +586,53 @@ function select(id) {
     if (id.startsWith("scene:")) playView.reveal(id.slice("scene:".length), $("#scroll"));
   }
 }
+// ---- pointing (design/narrative-agent.md §4): the address names what is open, Claude can put something in front of her,
+// and the live page tells the server what she has open, so "this one" in the chat can be looked up.
+const VIEWS = new Set(VIEW_NAMES);
+/** What a link, the address or Claude's pointer names, as the id select() opens (core: itemRef); null if canon has no such thing. */
+const refFor = (raw) => (snap ? itemRef(snap, raw) : null);
+const titleFor = (id) => itemTitle(snap, id);
+let pointerTimer = null;
+/** The pointer's card: Claude's few words, and, when she was busy typing, a button to go there instead of a jump. */
+function showPointer(note, { goId = null, title = "" } = {}) {
+  const box = $("#pointer");
+  if (!box) return;
+  box.innerHTML = "";
+  const body = el("div", "say");
+  body.append(el("span", "who", "Claude"), document.createTextNode(` ${note || (goId ? "is pointing at this:" : "")}`));
+  if (title) body.append(el("div", "what", title));
+  box.append(body);
+  if (goId) { const b = el("button", "go", "Show me"); b.addEventListener("click", () => { box.hidden = true; goTo(goId); }); box.append(b); }
+  const x = el("button", "x", "×"); x.setAttribute("aria-label", "Dismiss"); x.addEventListener("click", () => { box.hidden = true; }); box.append(x);
+  box.hidden = false;
+  clearTimeout(pointerTimer);
+  if (!goId) pointerTimer = setTimeout(() => { box.hidden = true; }, 15000);
+}
+/** Open what `raw` names (an id, a view, a record), as a link, the address bar or Claude's pointer asks. */
+function goTo(raw, note = "", { fromClaude = false } = {}) {
+  if (VIEWS.has(raw)) { setView(raw); if (note) showPointer(note); return true; }
+  const id = refFor(raw);
+  if (!id) {
+    if (fromClaude) showPointer(`pointed at “${raw}”, which canon doesn't have (merged or renamed?).`);
+    else $("#live").textContent = `the address names “${raw}”, which canon doesn't have`;
+    return false;
+  }
+  select(id);
+  reveal(id);
+  if (note) showPointer(note, { title: titleFor(id) });
+  return true;
+}
+let viewingTimer = null;
+function reportViewing(id) {
+  try { history.replaceState(null, "", id ? `#${encodeURIComponent(id)}` : location.pathname + location.search); } catch { /* a sandboxed copy may refuse */ }
+  if (!LIVE) return;
+  clearTimeout(viewingTimer);
+  viewingTimer = setTimeout(() => {
+    fetch("api/viewing", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id || "none" }) }).catch(() => {});
+  }, 300);
+}
+const busyTyping = () => Boolean((editing && editing.holding()) || document.activeElement?.matches?.("textarea, input, select, [contenteditable]"));
+
 function setView(view) {
   if (state.view === view && snap) return;
   state.view = view;
@@ -602,6 +672,7 @@ function reveal(id) {
   node?.scrollIntoView({ block: "nearest", inline: "center" });
 }
 function closeInspector() {
+  if (state.selected) reportViewing(null);
   state.selected = null;
   $("#insp").hidden = true;
   $("#work").classList.remove("open");
@@ -694,6 +765,7 @@ function wire() {
   $("#unplaced").addEventListener("click", () => select("unplaced:all"));
   $("#recent").addEventListener("click", () => select("recent"));
   $("#merges").addEventListener("click", () => select("merges"));
+  $("#handoff").addEventListener("click", () => setView("together"));
   for (const where of ["past", "now", "ahead"]) $(`#jump-${where}`).addEventListener("click", () => jumpTo(where));
   $("#table-at").addEventListener("change", (e) => {
     state.tableAt = e.target.value || null;
@@ -708,6 +780,7 @@ function wire() {
   $("#zoom-out").addEventListener("click", () => zoomTo(state.zoom / 1.5));
   $("#zoom-fit").addEventListener("click", () => { const w = $("#scroll").clientWidth - LABELS - 40; zoomTo((w / (axis.width / state.zoom)) || 1); });
   $("#health").addEventListener("click", () => select("health"));
+  window.addEventListener("hashchange", () => { const raw = decodeURIComponent(location.hash.slice(1)); if (raw && refFor(raw) !== state.selected) goTo(raw); });
   document.addEventListener("keydown", (e) => {
     if (e.target.matches("input, select, textarea")) return;
     if (e.key === "Escape") closeInspector();
@@ -737,8 +810,10 @@ async function load() {
   if (!views) {
     views = createViews({
       getSnap: () => snap, getTimeline: () => tl, select, reveal, laneOf, showLane, threadColour, editing: () => editing,
+      showWeb: (id) => { web.state.centre = id; try { localStorage.setItem("tl-web-centre", id); } catch { /* no storage */ } setView("web"); },
       setQuery: (q) => { state.query = q; if (snap && (state.view === "strip" || state.view === "play")) render(); },
     });
+    web = createWeb({ getSnap: () => snap, select, setView, close: closeInspector, refreshBar: () => updateBar() });
     wire();
   }
   if (LIVE && TOKEN && !editing) await startEditing();
@@ -758,6 +833,8 @@ async function load() {
   if (!inList) draw();
   search?.refresh();
   if (state.selected && !typing) select(state.selected);
+  // The first load opens what the address names (a link Claude gave, or one she copied).
+  if (!previous && location.hash.length > 1) goTo(decodeURIComponent(location.hash.slice(1)));
 }
 
 load().catch((e) => { $("#scroll").innerHTML = `<div class="empty-state">The timeline couldn't read canon: ${esc(e.message)}</div>`; });
@@ -773,7 +850,45 @@ if (LIVE && "EventSource" in window) {
     live.textContent = `updated ${new Date().toLocaleTimeString("en-GB")}`;
     load().catch(() => {});
   });
+  // Claude pointing at something: open it, unless she is typing, when it waits on a card with a button.
+  es.addEventListener("point", (e) => {
+    let p;
+    try { p = JSON.parse(e.data); } catch { return; }
+    if (!snap || !p?.id) return;
+    if (busyTyping()) showPointer(p.note || "is pointing at this:", { goId: p.id, title: refFor(p.id) ? titleFor(refFor(p.id)) : p.id });
+    else goTo(p.id, p.note || "is pointing at this.", { fromClaude: true });
+  });
   es.onerror = () => { live.textContent = "not connected to canon; reload to try again"; };
 } else {
   document.querySelector("#live").textContent = "a copy: read-only";
 }
+
+// The inspector can be dragged wider or narrower by its left edge, and the width is remembered on this browser (Ingram, 2026-10-31: "this
+// panel is too thin and narrow and can't be made wider").
+(() => {
+  const work = document.getElementById("work");
+  if (!work) return;
+  const grip = document.createElement("div");
+  grip.className = "insp-grip";
+  grip.title = "Drag to make the panel wider or narrower";
+  grip.setAttribute("role", "separator");
+  grip.setAttribute("aria-orientation", "vertical");
+  work.append(grip);
+  const set = (w) => { const px = Math.max(320, Math.min(Math.round(w), Math.round(window.innerWidth * 0.85))); work.style.setProperty("--insp-w", `${px}px`); return px; };
+  try { const saved = Number(localStorage.getItem("timeline-insp-w")); if (saved) set(saved); } catch { /* no storage: the default width */ }
+  grip.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    grip.setPointerCapture(e.pointerId);
+    grip.classList.add("dragging");
+    let last = null;
+    const move = (ev) => { last = set(work.getBoundingClientRect().right - ev.clientX); };
+    const up = () => {
+      grip.classList.remove("dragging");
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      if (last) { try { localStorage.setItem("timeline-insp-w", String(last)); } catch { /* not remembered */ } }
+    };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+  });
+})();

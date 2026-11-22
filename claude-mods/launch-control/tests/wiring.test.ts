@@ -170,6 +170,10 @@ test('the state tool says how the pane was last drawn, or that nobody has opened
   const after = await $.tool.call({ tool: 'mcp__launch-control__state' })
   expect(String(after.result)).toContain('PANE (the real thing, as last drawn):')
   expect(String(after.result)).toContain('desktop surface, 110 columns by 40 rows (body 64 wide, dock), tab home')
+  // every tab she opens is noted, so Claude can tell which ones have really drawn
+  expect(String(after.result)).toContain('tabs drawn on the real surface: home (')
+  expect(String(after.result)).toContain('queue (')
+  expect(String(after.result)).toContain('never drawn: scenes, plot, board, notes')
   expect(String(after.result)).not.toContain('last draw failure')
 })
 

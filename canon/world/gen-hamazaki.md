@@ -1,5 +1,6 @@
 # Captain Gen Hamazaki
 kind: person
+names: Gen Hamazaki
 lane: crime
 
 ## Pencil

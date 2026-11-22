@@ -1,0 +1,27 @@
+{
+  "kind": "creature",
+  "id": "npc-agent-fixture-harbour-crab",
+  "name": "TEST FIXTURE — Harbour Crab",
+  "authoring": { "status": "drafted" },
+  "designNotes": "TEST FIXTURE for the NPC Agent. Not canon. A GM Core brute road map, Large (its token must come out 2 by 2), with a swim Speed, a sense, a resistance, a weakness, an immunity and a two-action ability with an inline check.",
+  "build": {
+    "archetype": "roadmap-brute",
+    "level": 2,
+    "traits": ["animal", "amphibious"],
+    "size": "large",
+    "speed": 20,
+    "skills": [{ "skill": "athletics", "band": "high" }],
+    "strike": { "name": "Claw", "strikeType": "melee", "attack": "high", "damage": "high", "damageType": "bludgeoning", "traits": ["reach-10"] }
+  },
+  "add": {
+    "speed": { "swim": 30 },
+    "senses": [{ "name": "low-light vision" }, { "name": "tremorsense", "acuity": "imprecise", "range": 30 }],
+    "resistances": [{ "damageType": "piercing", "value": 3 }],
+    "weaknesses": [{ "damageType": "electricity", "value": 3 }],
+    "immunities": [{ "name": "inhaled" }],
+    "languages": ["none"],
+    "abilities": [
+      { "name": "Crushing Grip", "actionCost": "double", "traits": [], "requirements": "The crab has a creature grabbed.", "effectText": "The crab squeezes: the grabbed creature takes @Damage[2d6+4[bludgeoning]] damage with a @Check[fortitude|dc:18|basic] save." }
+    ]
+  }
+}

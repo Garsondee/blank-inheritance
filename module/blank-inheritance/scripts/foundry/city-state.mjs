@@ -39,6 +39,7 @@ import {
   resolutionQueue,
   STATUS
 } from "../core/departures.mjs";
+import { moveGoers } from "../core/book/party.mjs";
 import { ensureDowntimeVault } from "./campaign-state.mjs";
 import { convergeTokensOnHub, hubScene, scenePointFor } from "./travel.mjs";
 import { ensurePawns, pawnFor, pawnSize } from "./city-pawns.mjs";
@@ -423,6 +424,26 @@ export async function sendPartyTo(placeRef, sceneId) {
     await writeState({ ...cityState(), pawns: Object.fromEntries(roster.map((m) => [m.userId, { placeRef }])) });
   }
   await cue(sceneId);
+}
+
+/**
+ * The GM Book's Go live, with the party on the map (Ingram, 2026-11-22): the players going walk from wherever their
+ * pawns stand to the scene's place, each on their own way, all at once; everyone else stays where they are. When every
+ * player goes, a split party comes back together this way. Then the scene starts, unless it is already on show (more
+ * of the party joining a scene in progress). A scene with no place on the map walks nobody.
+ */
+export async function sendGoersTo(userIds, placeRef, sceneId, { cueIt = true } = {}) {
+  if (!game.user?.isGM) return;
+  const state = cityState();
+  const hub = await hubScene();
+  if (hub && placeRef && userIds.length) {
+    const { legs, pawns } = moveGoers(state.pawns ?? {}, userIds, placeRef);
+    await ensurePawns(hub, Object.fromEntries(userIds.map((userId) => [userId, state.pawns?.[userId]?.placeRef ?? placeRef])));
+    await walk(hub, legs);
+    await settlePawns(hub, Object.fromEntries(userIds.map((userId) => [userId, placeRef])));
+    await writeState({ ...cityState(), pawns });
+  }
+  if (cueIt && sceneId) await cue(sceneId);
 }
 
 /**

@@ -1,7 +1,7 @@
 import { deriveFoundryId } from "../ids.mjs";
 import { sheetNotes } from "../actor-notes.mjs";
 import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
-import { resolveTokenRing } from "./token-ring.mjs";
+import { buildPrototypeToken } from "./prototype-token.mjs";
 
 /**
  * npc.schema.json -> sf2e "npc" Actor.
@@ -74,12 +74,14 @@ import { resolveTokenRing } from "./token-ring.mjs";
  */
 export async function buildNpcActorData(source, { tokenImage = null, portraitImage = null, notes = null } = {}) {
   const id = await deriveFoundryId(source.id);
-  const prototypeToken = {
-    ring: resolveTokenRing("npc", source),
-    ...(tokenImage ? { texture: { src: tokenImage } } : {})
-  };
+  // disposition, linking, name and bars as well as the ring and the art: prototype-token.mjs (bi-my1.3)
+  const prototypeToken = buildPrototypeToken("npc", source, { tokenImage });
 
   const { system, items } = buildCombatStatblockSystemData(source.statblock ?? {});
+  // A person is neutral unless their file says otherwise (Ingram, 2026-11-22: "Yes, make them neutral"). Left unset, sf2e treats a
+  // non-player actor as opposition (sf2e.mjs about line 23507), so every talk-only person counted as an enemy in its encounter XP
+  // window (xpFromEncounter, about 25953). `statblock.alliance` or a top-level `alliance` of "opposition" or "party" overrides.
+  if (!("alliance" in system.details)) system.details.alliance = source.alliance ?? null;
   applySheetNotes(system.details, sheetNotes(source, notes));
 
   return {
@@ -102,4 +104,21 @@ function applySheetNotes(details, { blurb, publicNotes, privateNotes }) {
   if (!details.blurb && blurb) details.blurb = blurb;
   if (!details.publicNotes && publicNotes) details.publicNotes = publicNotes;
   if (privateNotes) details.privateNotes = privateNotes;
+}
+
+/**
+ * What an existing synced person needs so their side matches the file, without rebuilding them: the sync skips an unchanged person,
+ * so the neutral default of 2026-11-22 would otherwise reach only people whose files change. Only the alliance and the prototype
+ * token's disposition are touched (a rebuild would drop whatever the GM has done to the sheet in play); null when nothing differs.
+ */
+export function sideUpdate(existingSource, data) {
+  const update = {};
+  const want = data?.system?.details?.alliance ?? null;
+  // null (neutral) and unset (opposition) are different answers in sf2e, so the key's presence is what is compared
+  const details = existingSource?.system?.details ?? {};
+  const have = "alliance" in details ? details.alliance : undefined;
+  if (have !== want) update["system.details.alliance"] = want;
+  const disposition = data?.prototypeToken?.disposition;
+  if (disposition !== undefined && existingSource?.prototypeToken?.disposition !== disposition) update["prototypeToken.disposition"] = disposition;
+  return Object.keys(update).length ? update : null;
 }

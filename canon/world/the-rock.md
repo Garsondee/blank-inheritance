@@ -18,7 +18,7 @@ status: sketch · by: claude · source: D076 · from: loc:the-rock, b-loc:the-ro
 
 ## the-rock.what-the-cells-hold
 What, if anything, is held in the nine cells.
-status: open · source: D076 · from: loc:the-rock, b-loc:the-rock.tone-and-register-what-not-to-do, b-loc:the-rock.open-questions · known: few · told: later · candidates: nothing yet | Claimants | something else
+status: open · source: D076, D119 · from: loc:the-rock, b-loc:the-rock.tone-and-register-what-not-to-do, b-loc:the-rock.open-questions · known: few · told: later · candidates: nothing yet | some of the Watcher's children | something else
 
 ## the-rock.when-it-was-cut
 Whether The Rock was cut before Central, alongside it, or later, once the Directorate had something it needed to hold.

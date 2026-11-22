@@ -324,9 +324,11 @@ test("sceneSetPlan: the real Episode One scenes carry the exact ordering prefix 
   assert.equal(byId["e1-flood-tunnel"].data.name, "11. Flood Tunnel Clearance");
   assert.equal(byId["e1-flood-tunnel-generator"].data.name, "11a. Flood Tunnel — The Generator Room");
   assert.equal(byId["e1-flood-tunnel-machine"].data.name, "11b. Flood Tunnel — The Machine Room");
-  // A different group (episode-two, now fifteen beats) restarts its own count.
+  // A different group (episode-two) restarts its own count. It grew from fifteen beats to nineteen when its first fight
+  // was split into focused scenes (D090, D091): The Walk Out, After the Fight, The Dressing Down and The Plot Room.
   assert.equal(byId["e2-as-discussed"].data.name, "01. As Discussed");
-  assert.equal(byId["e2-the-names-are-still-up"].data.name, "15. The Names Are Still Up");
+  assert.equal(byId["e2-the-walk-out"].data.name, "11. The Walk Out");
+  assert.equal(byId["e2-the-names-are-still-up"].data.name, "19. The Names Are Still Up");
 });
 
 test("sceneSetPlan: cleanName is never prefixed — a player-facing pin/journal must not show GM bookkeeping", () => {
@@ -357,6 +359,9 @@ test("a proposed location match is labelled as proposed rather than asserted", (
   // the Flood Tunnel's two rooms) are flagged approximate and the Location
   // Editor's Story tab counts them. Each is tracked by an open request in
   // data/map/gazetteer-requests.json (req-7 to req-9).
+  // Episode Two's first fight moved from the harbour road to the island's own range (D089, D090); until Ingram draws its
+  // places, five of its scenes stand in at the Proving Ground or Hangar Two, each tracked by req-12 to req-14.
   const flagged = manifest.scenes.filter((s) => s.approximate).map((s) => s.id).sort();
-  assert.deepEqual(flagged, ["e1-flood-tunnel", "e1-flood-tunnel-generator", "e1-flood-tunnel-machine", "e1-the-walk-down"]);
+  assert.deepEqual(flagged, ["e1-flood-tunnel", "e1-flood-tunnel-generator", "e1-flood-tunnel-machine", "e1-the-walk-down",
+    "e2-after-the-fight", "e2-first-contact", "e2-the-dressing-down", "e2-the-exercise", "e2-the-walk-out", "e2-unidentified-contact"]);
 });

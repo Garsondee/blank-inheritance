@@ -1,8 +1,13 @@
 # The night regulars
 kind: group
+names: Basile Aucourt, Chiyo Nakamura, Daisuke Kanno, Faruq Sallah, Gennai, Genzō Amemiya, Grenna Hollowmark, Hachirō Mase, Hana Kurogane, Haru Ishikawa, Setsuko Imai, Isamu Hamada, Joji Mabuchi, Kaede Ishimori, Kazue Tsurumi, Kiku Enomoto, Shuhei Kuroki, Lucan Farrow, Michiru Arai, Mira Kostel, Aiko Mori, Fumiko Morishita, Chiyoko Handa, Ueda, Nadi Obasi, Nkiru Oduya, Obiajulu Eze, Petr Vasko, Ren Saeki, Sanzo, Sayo Iwamura, Sigrun Halvard, Tama, Tamsin Oddwater, Tokuji Tsuruta, Tomoe Hashida, Haruko Tsubaki, Tomoe, Kiku, the regulars
 lane: city
 
 The people the party meets on its nights off, in the night rests, the Magic Show, the hospital and the canteen: the old notes' physical descriptions and ancestries, which the scenes' cast cards don't carry.
+
+## night-regulars.tomoe-runs-the-book
+On range days Tomoe Hashida, chief of Refit Crew Three, runs the crews' book on her chalk slate: odds on every new pilot, paid out in canteen tokens.
+status: provisional · source: episode-c1e2--the-walk-out · known: some · told: in:episode-c1e2--the-walk-out
 
 ## Pencil
 
@@ -95,8 +100,8 @@ Mrs Fumiko Morishita (Human): Block warden, Row C Block 3. The block warden of R
 status: sketch · by: claude · source: D075 · from: npc:morishita · known: some · told: later
 
 ## night-regulars.mrs-handa
-Mrs Chiyoko Handa (Human): Keeps the pickle stall in the Market Hall, front row at every show. Keeps the pickle stall in the Market Hall and has the front-row seat at every show: a small, brisk woman with her hair in a tight bun, a floral apron over a cardigan, and a jar of pickles usually tucked under one arm. She draws herself up an inch before she tells anyone off, so you always get a moment to reconsider, and she pats the arm of whoever she is talking to. Fond and bossy, and she talks to the young as if they were her grandchildren whether they are or not.
-status: sketch · by: claude · source: D075 · from: npc:mrs-handa · known: some · told: later
+Mrs Chiyoko Handa (Human): Keeps the pickle stall in the Slope Market Hall, front row at every show. Keeps the pickle stall in the Slope Market Hall and has the front-row seat at every show: a small, brisk woman with her hair in a tight bun, a floral apron over a cardigan, and a jar of pickles usually tucked under one arm. She draws herself up an inch before she tells anyone off, so you always get a moment to reconsider, and she pats the arm of whoever she is talking to. Fond and bossy, and she talks to the young as if they were her grandchildren whether they are or not.
+status: sketch · by: claude · source: D075, D124 · from: npc:mrs-handa · known: some · told: later
 
 ## night-regulars.mrs-ueda
 Mrs. Ueda (Halfling): The block's night warden, Row B Block 8. The night warden of Row B, Block 8: a tiny, round old halfling woman with white hair in curlers under a headscarf and a quilted dressing gown, carrying a torch like a candle. She is so gentle with everybody that it takes a while to notice she is counting them, and she knocks twice on the door before she comes in, and never on anything else. Slow, amused and unimpressed.
@@ -157,6 +162,94 @@ status: sketch · by: claude · source: D075 · from: npc:tsubaki · known: some
 ## night-regulars.technical-track-student
 The technical-track student (Talphi): Technical-track student at the Canteen, easier to talk to. A young Talphi, small and soft-furred, with a pink snub nose, tiny kind eyes behind thick round spectacles and broad clever hands, sitting back in a chair with the sleeves of a technical-track uniform rolled and the tunic hung over the chair behind. Quiet, warm and unhurried, the easiest person in the room to end up next to. Asks a real follow-up question instead of talking about themself, and is honest, a little tired, and not glamorous about what repair crew work is actually like: mostly waiting for the part to actually break.
 status: sketch · by: claude · source: D075 · from: npc:technical-track-student · known: some · told: later
+
+## night-regulars.daisuke-whether-he-means-to-see-his-family
+Daisuke Kanno — whether he means to see his family: he does, and he's frightened of it, and he'd go if somebody walked him to the end of the street.
+status: sketch · by: claude · source: D099 · from: npc:daisuke.whether-he-means-to-see-his-family · known: nobody · told: later
+
+## night-regulars.faruq-what-the-last-tune-is
+Faruq Sallah — what the last tune is: it was his mother's, he has lost the end of it, and he has been trying to find it again for a year.
+status: sketch · by: claude · source: D099 · from: npc:faruq.what-the-last-tune-is · known: nobody · told: later
+
+## night-regulars.genzo-the-date-his-watch-ends
+Genzō Amemiya — the date his watch ends: the end of the season, if the drum passes its trial. He says it to the barometer rather than to them.
+status: sketch · by: claude · source: D099 · from: npc:genzo.the-date-his-watch-ends · known: nobody · told: later
+
+## night-regulars.hachi-what-pilots-do-that-breaks-a-frame-s-feet
+Hachirō Mase — what pilots do that breaks a frame's feet: new pilots turn on the heel, and the heel is where a Frame's foot cracks. Turn on the ball of the foot, he says, and the fitters will love you.
+status: sketch · by: claude · source: D099 · from: npc:hachi.what-pilots-do-that-breaks-a-frame-s-feet · known: nobody · told: later
+
+## night-regulars.hana-the-notebook-s-came-true-column
+To read the came-true column of Hana's notebook: Friendly or better and a Diplomacy check at her Will DC; or trade her something she hasn't heard.
+status: sketch · by: claude · source: D099, D115 · from: npc:hana.the-notebook-s-came-true-column · known: nobody · told: later
+
+## night-regulars.isamu-when-the-office-will-next-inspect-the-block
+Isamu Hamada — when the office will next inspect the block: he tells them the day, to nobody in particular, while looking at the ceiling.
+status: sketch · by: claude · source: D099 · from: npc:isamu.when-the-office-will-next-inspect-the-block · known: nobody · told: later
+
+## night-regulars.kaede-what-the-office-thinks-of-her-shift
+Kaede Ishimori — what the office thinks of her shift: the office has asked her twice this year how the shop would manage without a night shift at all, and she has told them, twice, that it wouldn't.
+status: sketch · by: claude · source: D099 · from: npc:kaede.what-the-office-thinks-of-her-shift · known: nobody · told: later
+
+## night-regulars.kazue-the-offer
+Kazue Tsurumi — the offer: she turns the letter over. The housing office will pay well, give her a new flat with its own hot water, and pull the bathhouse down for a block of rooms.
+status: sketch · by: claude · source: D099 · from: npc:kazue.the-offer · known: nobody · told: later
+
+## night-regulars.kiku-what-she-thinks-of-the-base-growing-into-the-quarter
+Kiku Enomoto, on the base growing into the entertainment quarter: more uniforms every season, more sweeps after curfew, and she isn't sure how much longer she can keep the Paper Lantern the way it's always been.
+status: sketch · by: claude · source: D099, D116 · from: npc:kiku.what-she-thinks-of-the-base-growing-into-the-quarter · known: nobody · told: later
+
+## night-regulars.lucan-why-he-s-jumpy-tonight
+Lucan Farrow — why he's jumpy tonight: he owes money in the city to a harbour gang called the Ninth Pier, and they know where he sleeps.
+status: sketch · by: claude · source: D099 · from: npc:lucan.why-he-s-jumpy-tonight · known: nobody · told: later
+
+## night-regulars.michiru-what-her-favours-are-for
+Michiru Arai — what her favours are for: she tells them the favours are for Chiyo, and asks them to keep it to themselves.
+status: sketch · by: claude · source: D099 · from: npc:michiru.what-her-favours-are-for · known: nobody · told: later
+
+## night-regulars.morishita-what-the-card-says
+Mrs Fumiko Morishita — what the card says: she writes "in", "late" or "out" beside every name. Nobody has ever been in trouble for "late" in the first week, but "out" gets somebody asked about it before breakfast.
+status: sketch · by: claude · source: D099 · from: npc:morishita.what-the-card-says · known: nobody · told: later
+
+## night-regulars.mrs-handa-who-in-the-market-to-trust
+To learn from Mrs Handa who in the market to trust: Friendly or better, and a Diplomacy check at her Will DC; or buy a jar of pickles and ask nicely.
+status: sketch · by: claude · source: D099, D115 · from: npc:mrs-handa.who-in-the-market-to-trust · known: nobody · told: later
+
+## night-regulars.nadi-the-day-clerk-s-post
+Nadi Obasi — the day clerk's post: she's been offered it, she wants it, and she feels terrible about it.
+status: sketch · by: claude · source: D099 · from: npc:nadi.the-day-clerk-s-post · known: nobody · told: later
+
+## night-regulars.sayo-the-star-she-has-never-shown-anybody
+Sayo Iwamura — the star she has never shown anybody: a little curl of five faint stars she has named Grandmother's Comb, drawn in the corner of the chart and covered by her thumb whenever anybody looks.
+status: sketch · by: claude · source: D099 · from: npc:sayo.the-star-she-has-never-shown-anybody · known: nobody · told: later
+
+## night-regulars.tamsin-where-the-company-is-going-next
+Tamsin Oddwater — where the company is going next: along the coast, town by town, and back to Kurose when it can. She never says when, because private shows are safer unannounced.
+status: sketch · by: claude · source: D099 · from: npc:tamsin.where-the-company-is-going-next · known: nobody · told: later
+
+## night-regulars.tokuji-the-letter
+Tokuji Tsuruta — the letter: he takes the letter out and asks for help with it. This opens the letter event if it hasn't been drawn.
+status: sketch · by: claude · source: D099 · from: npc:tokuji.the-letter · known: nobody · told: later
+
+## night-regulars.tomoe-why-the-crews-are-nervous-this-month
+Tomoe Hashida — why the crews are nervous this month: new machines are coming in, and the old crews think they are next to be moved on.
+status: sketch · by: claude · source: D099 · from: npc:tomoe.why-the-crews-are-nervous-this-month · known: nobody · told: later
+
+## night-regulars.tsubaki-the-postcard-drawer
+About Haruko Tsubaki: Her bottom desk drawer is full of postcards from patients who went home, and she keeps every one.
+status: sketch · by: claude · source: D099 · from: npc:tsubaki.the-postcard-drawer · known: nobody · told: later
+
+## night-regulars.tsubaki-she-did-not-write-the-soldiers-card
+The soldier in the next bed has a card that says he fell. She didn't write it, and she knows it isn't true -- but she keeps her own counsel about what actually happened to him.
+status: sketch · by: claude · source: D099 · from: npc:tsubaki.she-did-not-write-the-soldiers-card · known: nobody · told: later
+
+## night-regulars.tomoe-knows
+What Tomoe knows that the table does not: Names come off the hangar board when a pilot doesn't come back.
+status: cut · source: D099, D116 · from: cast:tomoe.knows · known: nobody · told: later · retire: What Tomoe knows that the table does not: Names come off the hangar board when a pilot doesn't come back.
+
+## night-regulars.tomoe-next
+What Tomoe does next, unprompted: Won't let anyone rub a name off the board.
+status: cut · source: D099, D115, D116 · from: cast:tomoe.next · known: nobody · told: later · retire: What Tomoe does next, unprompted: Won't let anyone rub a name off the board.
 
 ## Cards
 

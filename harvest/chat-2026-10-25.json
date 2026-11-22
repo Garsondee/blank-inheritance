@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-25",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "l0oatefTDOotenbW",
+      "at": "2026-10-25T00:32:09.584Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 25 Oct, 01:08), and it changes which stylesheets or scripts the module loads. Return to Setup and launch the world again; it will update itself as it loads.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "B6SCTncJEBrRl51s",
+      "at": "2026-10-25T00:41:53.020Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 25 Oct, 01:08), and it changes which stylesheets or scripts the module loads. Return to Setup and launch the world again; it will update itself as it loads.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

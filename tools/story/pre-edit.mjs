@@ -56,9 +56,13 @@ export function canonNames(root = repoRoot) {
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md"))) {
     const id = f.replace(/\.md$/, "");
     if (GENERIC.has(id)) continue;
-    const title = (fs.readFileSync(path.join(dir, f), "utf8").match(/^# (.+)$/m) || [])[1];
+    const text = fs.readFileSync(path.join(dir, f), "utf8");
+    const title = (text.match(/^# (.+)$/m) || [])[1];
     const name = (title || "").replace(/^The /, "").trim();
     if (name.length >= 4) names.add(name);
+    // What else the story calls it (`names:` in the file's head, design/linked-story.md): the same names the web links on.
+    const listed = (text.split(/^## /m)[0].match(/^names: (.+)$/m) || [])[1];
+    for (const n of (listed || "").split(",").map((s) => s.trim())) if (n.length >= 4 && !n.startsWith("-") && /^\p{Lu}/u.test(n)) names.add(n);
   }
   return [...names];
 }

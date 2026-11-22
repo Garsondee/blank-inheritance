@@ -61,7 +61,12 @@ export class DirectorBar extends CommandBar {
   /** @override */
   async _decorateZone(zone) {
     if (zone.id === "cast") {
-      zone.cast = deckCastFor(this.#castMemory);
+      // the objectives by default; the switch in the header (or a fight) shows the cast board (foundry/objectives-deck.mjs)
+      this._decorateShoulder(zone);
+      if (!zone.showObjectives || zone.fighting) {
+        zone.showObjectives = false;
+        zone.cast = deckCastFor(this.#castMemory);
+      }
       return;
     }
     if (zone.id === "director") {

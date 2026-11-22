@@ -60,7 +60,7 @@
       "status": "resolved",
       "resolution": "Resolved 2026-09-19, plainly, no elaboration requested: \"Left to emerge from play.\" No authored guarantee that any specific Frame goes down for good at a scripted moment. If a permanent loss happens, it happens because of what actually occurs at the table.",
       "relatedRefs": [
-        "design/campaign-arc.md#the-8-level-arc"
+        "quarantine/design/campaign-arc.md#the-8-level-arc"
       ]
     },
     {
@@ -78,7 +78,7 @@
       "resolution": "Anabala/Mitflit-adjacent: tied to whatever happened in the unfinished prior campaign — Anabala and/or the Mitflits know something concrete about it, making her a literal, in-fiction source of the answer rather than unexplained lore. The discovery vector is now locked too: character creation includes a mandatory DNA test as part of Civil Defence Force clearance, which flags 'irregularities' in affected PCs — hard to explain, not disqualifying (the character is still cleared for active duty). Exact mechanism (what actually happened, why the DNA reads irregular, and how Anabala/the Mitflits' knowledge connects to it) still to be worked out together — the direction and discovery vector are locked, the underlying explanation isn't.",
       "relatedRefs": [
         "design/campaign-arc.md#character-creation-the-ancestry-reveal-mechanic",
-        "ideas/entries/mitflits-and-anabala.json",
+        "quarantine/ideas/entries/mitflits-and-anabala.json",
         "ideas/entries/character-creation-intake-form.json"
       ]
     },
@@ -862,7 +862,7 @@
       "relatedRefs": [
         "quarantine/ideas/story/bible/LEDGER.md#31",
         "quarantine/ideas/story/bible/species/mitflits.md",
-        "ideas/entries/antagonist-structure-cicada-org-moral-complexity.json",
+        "quarantine/ideas/entries/antagonist-structure-cicada-org-moral-complexity.json",
         "quarantine/ideas/story/dossier-first-impact.md"
       ],
       "resolution": "MOVED TO CANON (2026-10-07, D079): this question now lives in canon as `mitflit-home-world.who-fells-ships`, where the plot timeline's Decisions view answers it. The entry stays only so references to its id still resolve; do not answer it here.",
@@ -1045,7 +1045,7 @@
         "quarantine/ideas/story/bible/LEDGER.md#32",
         "quarantine/ideas/story/bible/characters/anabala.md",
         "quarantine/ideas/story/bible/species/mitflits.md",
-        "ideas/entries/mitflits-and-anabala.json",
+        "quarantine/ideas/entries/mitflits-and-anabala.json",
         "quarantine/ideas/story/bible/LEDGER.md#33"
       ],
       "resolution": "MOVED TO CANON (2026-10-07, D079): this question now lives in canon as `anabala.as-a-student`, where the plot timeline's Decisions view answers it. The entry stays only so references to its id still resolve; do not answer it here.",

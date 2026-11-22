@@ -16,16 +16,16 @@ Kiri runs Cicada's recruiting shows: her shows are where Cicada recruits.
 status: sketch · by: claude · source: D071 · from: cb:cast.3.4, cb:ch03.gm.3, cb:weave.2 · known: few · told: in:chapter-06
 
 ## kiri.loves-manako
-Kiri loves Manako and would kill for him, not for the cause. She is inner circle: combat-capable, and she volunteers for the missions where Manako settles old scores.
-status: sketch · by: claude · source: D071, D073, D081 · from: cb:cast.3.4, d-cicada:9-personnel · known: nobody · told: later
+Kiri loves Manako and would kill for him, not for the cause. She is inner circle: combat-capable, and she volunteers for the missions aimed at the people who wronged him or refused to believe him.
+status: sketch · by: claude · source: D071, D073, D081, D113 · from: cb:cast.3.4, d-cicada:9-personnel · known: nobody · told: later
 
 ## kiri.succession
-Kiri knows Manako is dying, and nobody else in the Cadre has done the arithmetic. She is quietly planning who takes over from him: what she is building to outlast him is entirely loyal and also a betrayal in embryo, and if the party works it out, they have a lever on the most dangerous person in the organisation.
-status: sketch · by: claude · source: D071, D073, D081 · from: cb:cast.3.4, cb:calls.7, cb:ch12.gm.1, cb:roads.2, cb:weave.2, cb:gaps.4, d-cicada:the-four-in-full · known: nobody · told: in:chapter-12
+Kiri is quietly planning who takes over from Manako if he is taken or killed: he has no heir, and nobody else in the Cadre has thought it through. What she builds to outlast him is loyal to him and could also become a betrayal; if the party works it out, they have a lever on the most dangerous person in the organisation.
+status: sketch · by: claude · source: D071, D073, D081, D113, D116 · from: cb:cast.3.4, cb:calls.7, cb:ch12.gm.1, cb:roads.2, cb:weave.2, cb:gaps.4, d-cicada:the-four-in-full · known: nobody · told: in:chapter-12
 
 ## kiri.how-she-met-him
-Kiri was a working illusionist on the guilty-pleasure circuit when Manako came to one of her shows. Afterwards he showed her the lens and asked her to look, and she looked: a professional deceiver shown something real by a man who had told the truth for forty years and been called a liar for it. Like all four lieutenants, she isn't a believer in the ordinary sense: she is a witness, who couldn't un-see what she was shown.
-status: sketch · by: claude · source: D073 · from: d-cicada:the-four-in-full, d-cicada:9-personnel · known: nobody · told: later
+Kiri was a working illusionist on the guilty-pleasure circuit when Manako came to one of her shows. Afterwards he showed her the lens and asked her to look, and she looked: a professional deceiver shown something real by a man who had told the truth for forty years and been called a liar for it.
+status: sketch · by: claude · source: D073, D116 · from: d-cicada:the-four-in-full, d-cicada:9-personnel · known: nobody · told: later
 
 ## kiri.wants-good-shows
 Kiri wants the shows to be good. She is the only person in Cicada who cares about the craft, and she is quietly insulted that the movement treats her work as a recruitment tool rather than a performance that happens to be true.
@@ -40,8 +40,8 @@ Kiri addresses everybody as an audience: "ladies and gentlemen" to six teenagers
 status: sketch · by: claude · source: D073, D081 · from: d-cicada:the-four-in-full · known: nobody · told: later
 
 ## kiri.shares-a-teacher
-Kiri, stage name (it means mist), has a dull real name in a Directorate file somewhere. She shares a craft, and possibly a teacher, with Rupiah, who can identify her technique from a witness's description: the Directorate's public face is useful, and it implicates his own past. Kiri is the cleanest case in the cast that the Faithful/Cadre line runs through people, not only through groups.
-status: sketch · by: claude · source: D073 · from: d-cicada:9-personnel · known: nobody · told: later
+Kiri is a stage name (it means mist); her dull real name is in a Directorate file somewhere. She shares a craft, and possibly a teacher, with Rupiah, who can identify her technique from a witness's description, which implicates his own past.
+status: sketch · by: claude · source: D073, D116 · from: d-cicada:9-personnel · known: nobody · told: later
 
 ## Cards
 

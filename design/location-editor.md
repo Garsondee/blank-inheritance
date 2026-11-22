@@ -588,8 +588,8 @@ muster, or a departure-level `placeRef`) in the scene brief; a travel point is `
 brief. Nothing invents a slot: a scene that wrote no travel points is not given any.
 
 **Gaps.** A scene with no place; a place that names a location that does not exist; an option or travel point left
-empty; an episode scene with no Foundry scene yet. A deliberately off-map scene (the view from above) is shown
-"Off the map" and is not a gap. A proposal flagged `approximate` is shown amber.
+empty; an episode scene with no Foundry scene yet. A deliberately off-map scene (the view from above) is shown as a
+**meta place** ("Meta place: A view from above"; §12.1) and is not a gap. A proposal flagged `approximate` is shown amber.
 
 **Changing a place.** Click the target icon on a row, then: **Pick on the map** (the next click on a building or pin;
 Shift-click takes the area), **Draw a building** or **Drop a pin** (over to Map tools with the right tool; Save, and the
@@ -617,9 +617,16 @@ the scene itself has no place; it is the one real gap in the campaign today.
 `test/tier3-location-editor-contract.test.mjs`, focus/assign in `test/tier4-location-draw-layer.test.mjs`. Driven live
 with real pointer events: accordion, search, pick-on-map by a real click, draw-then-place, a second change chaining.
 
-### 12.1 Off the map: scenes that need no place (2026-10-01)
+### 12.1 Meta places: scenes that need no place (2026-10-01; named "meta place" 2026-11-22)
 
-A scene may honestly have no place on the Campaign Map. In the Story tab, editing a scene's own place offers **Off the map...**,
+**What the GM reads calls it a meta place** (Ingram, 2026-11-22, choosing between the two names: "Call it meta place").
+She had asked for "a location designation which is meta and designed to allow for things like dreams, out of character
+slide shows etc etc in order to make sure that people don't think that a scene has no valid location". This section's
+mark was already exactly that, so only its words changed: the Story tab's button, chip and confirm card, the Atlas and
+journey checks, the sign-off board, the GM Book. The data keeps its names (`offMap`, `OFF_MAP_REASONS`), so nothing
+stored changed.
+
+A scene may honestly have no place on the Campaign Map. In the Story tab, editing a scene's own place offers **Meta place...**,
 which lists eighteen reasons (`OFF_MAP_REASONS` in `core/siting.mjs`): a view from above, in transit, everywhere, separate
 places, players choose, remote (call/message/broadcast), virtual, memory, vision, off-world, another map, at sea, underground,
 unknown, everyone knows it as, within a parent place, out of character, abstract. Choosing one stages a confirm card and writes
@@ -765,6 +772,12 @@ The **Places** tab (`core/places-index.mjs`, `foundry/location-places.mjs`) list
 ### 16.7 Pin on the map: one card
 
 The chooser's **Pin on the map** (`foundry/location-pin.mjs`) replaces the long way (pin tool, Map tab, a form that insists on a note, Save, back to the Story, confirm): press it, move the cursor (the routes the tokens would walk to and from that spot, and whether it is somewhere a token can stand, show as it moves; *Stand on the nearest street or rail* snaps the pin onto the network), click, name it if you like, **Place pin**. It writes the same records the long way does: one `"create"` (a point, in map-image pixels, with the note filled in) and one `"site"` per slot pointing at it. A place that is an **area** says so in the chooser ("tokens go to its middle"). Escape, another tool, or closing the editor ends the wait.
+
+### 16.7a Scene dots: drag a scene to another building (2026-11-21)
+
+Every GM Book page that stands somewhere is a dot on the map where its tokens will stand; drag one onto a building or a pin and the move is staged
+exactly as *Pick on the map* stages it (journeys judged, one Save); press one to open its place in the Story; the Story tab's **Scene dots** switch
+hides them. Part of the Atlas: **[design/atlas.md](atlas.md) section 8** has the whole of it, and its tests and live check.
 
 ### 16.8 Held by
 

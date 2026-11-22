@@ -44,10 +44,16 @@ test("a staged scene's camera is never pinned: it is only framed (beside the dra
   assert.match(camera, /export function syncCameraToScene\(\) \{[\s\S]*?canvas\.pan\(frame\)/);
 });
 
-test("a Stagecraft scene learns the drawer's width as a margin, and glides home beside it when the drawer moves", () => {
+test("a Stagecraft scene learns the drawer's width, the session rail and the deck as margins, and glides home beside them when they move", () => {
+  // Ingram, 2026-11-21: "if I pull the Scene Runner from one side and the Foundry UI from the other side in the camera needs to
+  // automatically frame itself to show as much of the scene as possible with a margin around the edge"
   const sc = read("scripts", "foundry", "stagecraft-bridge.mjs");
   assert.match(sc, /import \{ drawerInset \} from "\.\/stage-camera\.mjs"/);
-  assert.match(sc, /api\?\.view\?\.setMargins\?\.\(\(\) => \(\{ left: drawerInset\(\) \}\)\)/);
+  assert.match(sc, /api\?\.view\?\.setMargins\?\.\(\(\) => furnitureMargins\(\)\)/);
+  const margins = sc.match(/export function furnitureMargins\(\) \{[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(margins, /const out = \{ left: drawerInset\(\) \};/, "the Book down the left");
+  assert.match(margins, /getElementById\("bi-session-rail"\)[\s\S]*out\.top = rail\.bottom;/, "the session rail across the top");
+  assert.match(margins, /#bi-command-bar\.bi-deck[\s\S]*out\.bottom = Math\.max\(0, vh - plate\.top\);/, "the deck's faceplate along the bottom");
   assert.match(sc, /export function fitStageBesideRunner\(\) \{\s*return game\.modules\.get\(NS\)\?\.api\?\.view\?\.home\?\.\(\) === true;/);
 });
 

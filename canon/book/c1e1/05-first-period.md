@@ -60,7 +60,7 @@ mark: A player asks him a question he can't answer, and doesn't let it go. "I do
 
 ### Do · Thirty seconds in the corridor
 gets: A moment to compare notes before the stores.
-The bell goes. Give them about thirty seconds in the corridor to compare what they have, then send them to the stores. If anyone says "irregular" here, let it land.
+The bell goes. Give them about thirty seconds in the corridor to compare what they have, then send them to the stores. If anyone says "irregular" here, pause and let the others answer before the bell moves them on: anyone else who was told the same can say so.
 
 ## People
 

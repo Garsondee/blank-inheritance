@@ -1,5 +1,6 @@
 # The Fixer
 kind: person
+names: Fixer
 
 ## Pencil
 
@@ -8,12 +9,12 @@ The Fixer is Cicada's logistics man, who fights with a hook, a chain and a crowb
 status: sketch · by: claude · source: D071 · from: cb:cast.3.5, cb:ch04.table.1, cb:weave.2 · known: some · told: in:chapter-04
 
 ## the-fixer.his-dead-crew
-The Fixer's crew died in an industrial accident on the waterfront, signed off and filed by the Directorate within a fortnight, and nobody read the file. He spent years seeking an inquest through the correct channels, with no reply. Then a shabby old chemist read all of it, start to finish, in one sitting, and asked three questions about the third page: "He's the first man who ever read my paperwork." That man was Manako. The Fixer has been quietly diverting Cicada's money to the families of his dead crew for years, through routes he built and audits himself. Manako doesn't know. It will look appalling when it surfaces, probably at the worst moment, to people inclined to sympathy until they see the numbers.
-status: sketch · by: claude · source: D071, D073, D081 · from: cb:cast.3.5, d-cicada:the-four-in-full · known: nobody · told: later
+The Fixer's crew died in an industrial accident on the waterfront, signed off and filed by the Directorate within a fortnight, and nobody read the file. He spent years seeking an inquest through the correct channels, with no reply. Then a shabby old chemist read all of it, start to finish, in one sitting, and asked three questions about the third page: "He's the first man who ever read my paperwork." That man was Manako. Ever since Cicada has had money, the Fixer has been quietly diverting some of it to the families of his dead crew, through routes he built and audits himself. Manako doesn't know. It will look appalling when it surfaces, probably at the worst moment, to people inclined to sympathy until they see the numbers.
+status: sketch · by: claude · source: D071, D073, D081, D113 · from: cb:cast.3.5, d-cicada:the-four-in-full · known: nobody · told: later
 
 ## the-fixer.audit
-The way to beat the Fixer is an audit: the one fight he can't win. Beating him with bookkeeping unravels his whole network without a fight, and that is a legitimate way to win: tell the players so. An audit that unravels his network would also start a paper trail into the crime lords' organisation.
-status: sketch · by: claude · source: D071, D073, D081 · from: cb:cast.3.5, cb:ch09.table.0, d-cicada:the-four-in-full, d-cicada:the-four-who-actually-turn-up · known: nobody · told: in:chapter-09
+The way to beat the Fixer is an audit, the one fight he can't win: unravelling his books takes his whole network apart without a blow, and players may be told this is a legitimate way to win. It also starts a paper trail into the crime lords' organisation.
+status: sketch · by: claude · source: D071, D073, D081, D116 · from: cb:cast.3.5, cb:ch09.table.0, d-cicada:the-four-in-full, d-cicada:the-four-who-actually-turn-up · known: nobody · told: in:chapter-09
 
 ## the-fixer.books
 The Fixer's books show Cicada's money running through the crime lords and back into the Directorate's own procurement, to Nobu. The cult thread and the crime thread meet in them.
@@ -28,8 +29,8 @@ The Fixer is twenty-five years of moving heavy things, and fights like it: a car
 status: sketch · by: claude · source: D073, D019 · from: d-cicada:the-four-in-full · known: nobody · told: later
 
 ## the-fixer.exits
-The Fixer leaves through a door that was always going to be there: no trick, he knows the building. He left an hour ago.
-status: sketch · by: claude · source: D073 · from: d-cicada:the-four-in-full, d-cicada:the-four-who-actually-turn-up · known: nobody · told: later
+The Fixer escapes through a door that was always there: no trick, he simply knows the building better than anyone, and is long gone by the time anyone looks.
+status: sketch · by: claude · source: D073, D116 · from: d-cicada:the-four-in-full, d-cicada:the-four-who-actually-turn-up · known: nobody · told: later
 
 ## the-fixer.voice
 The Fixer is unfailingly polite, faintly apologetic and unhurried even mid-fight. He knows everybody's name, asks after their families, and means it. He is the only person in the campaign who has read the regulations, all of them. His line, about anything he has arranged, is "It's already been signed for", and it is usually true.

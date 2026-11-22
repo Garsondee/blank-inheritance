@@ -373,7 +373,7 @@
       "kind": "check",
       "mandatory": false,
       "delivery": "table",
-      "text": "If someone refused the docket, the Deputy Director hears them in his office while the others are in the city. Cut between the two.",
+      "text": "If someone refused the docket or walked out of Assembly, the Deputy Director hears them while the others are in the city. Cut between.",
       "when": {
         "condition": "someone refused the docket"
       },
@@ -457,5 +457,5 @@
       "text": "The table settling quietly or loudly on its own."
     }
   ],
-  "notes": "Manako's scenes need care: every line is checked for leaks. He talks freely about everything except the Watcher, gives his real name, and is openly bitter about the Directorate and fatherly to recruits (D045). The Directorate has never linked the tea-house owner to Cicada, and both halves of that discovery belong to the players (D017, D034). The workshop and the tea house wait for Ingram's siting; the district is one where he has influence (D046)."
+  "notes": "Manako's scenes need care: every line is checked for leaks. He hints at his past and says nothing about his secrets (Sap, the Watcher, Hori, Aoi), gives his real name, and is openly bitter about the Directorate and fatherly to recruits (D045). The Directorate has never linked the tea-house owner to Cicada, and both halves of that discovery belong to the players (D017, D034). The workshop and the tea house wait for Ingram's siting; the district is one where he has influence (D046)."
 }

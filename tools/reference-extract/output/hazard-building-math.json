@@ -1,0 +1,1329 @@
+{
+  "id": "hazard-building-math",
+  "type": "reference-table",
+  "description": "GM Core's hazard-building statistics by level (Building Hazards, GM Core pp. 113-115): Stealth and Disable DCs (extreme, high, low), Hazard Defenses (AC and saves at extreme, high and low; Hardness; HP, whose Broken Threshold is usually half), Hazard Offense (attack bonus and damage for a simple and for a complex hazard, extreme and high DCs) and Minimum Proficiency by level band. Extracted by tools/reference-extract/hazard-building.mjs from reference/srd/gm-core/979-building-hazards.json (never edited by hand: rerun it). A cell is a number or { min, max } where the book gives a range. A complex hazard's Stealth modifier is its Stealth DC minus 10. Pure SF2E; the NPC Agent's hazard builder reads it.",
+  "sourceArticles": [
+    {
+      "article": "979-building-hazards",
+      "page": "Source GM Core pg. 113",
+      "url": "https://2e.aonsrd.com/rules/979-building-hazards"
+    }
+  ],
+  "levels": {
+    "min": -1,
+    "max": 24
+  },
+  "stealthDisable": {
+    "byLevel": {
+      "0": {
+        "extreme": 19,
+        "high": 16,
+        "low": {
+          "min": 12,
+          "max": 13
+        }
+      },
+      "1": {
+        "extreme": 20,
+        "high": 17,
+        "low": {
+          "min": 13,
+          "max": 14
+        }
+      },
+      "2": {
+        "extreme": 21,
+        "high": 18,
+        "low": {
+          "min": 14,
+          "max": 15
+        }
+      },
+      "3": {
+        "extreme": 23,
+        "high": 20,
+        "low": {
+          "min": 15,
+          "max": 17
+        }
+      },
+      "4": {
+        "extreme": 25,
+        "high": 22,
+        "low": {
+          "min": 17,
+          "max": 18
+        }
+      },
+      "5": {
+        "extreme": 26,
+        "high": 23,
+        "low": {
+          "min": 18,
+          "max": 20
+        }
+      },
+      "6": {
+        "extreme": 28,
+        "high": 25,
+        "low": {
+          "min": 19,
+          "max": 21
+        }
+      },
+      "7": {
+        "extreme": 30,
+        "high": 27,
+        "low": {
+          "min": 21,
+          "max": 23
+        }
+      },
+      "8": {
+        "extreme": 31,
+        "high": 28,
+        "low": {
+          "min": 22,
+          "max": 24
+        }
+      },
+      "9": {
+        "extreme": 33,
+        "high": 30,
+        "low": {
+          "min": 23,
+          "max": 26
+        }
+      },
+      "10": {
+        "extreme": 35,
+        "high": 32,
+        "low": {
+          "min": 25,
+          "max": 27
+        }
+      },
+      "11": {
+        "extreme": 36,
+        "high": 33,
+        "low": {
+          "min": 26,
+          "max": 29
+        }
+      },
+      "12": {
+        "extreme": 38,
+        "high": 35,
+        "low": {
+          "min": 27,
+          "max": 30
+        }
+      },
+      "13": {
+        "extreme": 40,
+        "high": 37,
+        "low": {
+          "min": 29,
+          "max": 32
+        }
+      },
+      "14": {
+        "extreme": 41,
+        "high": 38,
+        "low": {
+          "min": 30,
+          "max": 33
+        }
+      },
+      "15": {
+        "extreme": 43,
+        "high": 40,
+        "low": {
+          "min": 31,
+          "max": 35
+        }
+      },
+      "16": {
+        "extreme": 45,
+        "high": 42,
+        "low": {
+          "min": 33,
+          "max": 36
+        }
+      },
+      "17": {
+        "extreme": 46,
+        "high": 43,
+        "low": {
+          "min": 34,
+          "max": 38
+        }
+      },
+      "18": {
+        "extreme": 48,
+        "high": 45,
+        "low": {
+          "min": 35,
+          "max": 39
+        }
+      },
+      "19": {
+        "extreme": 50,
+        "high": 47,
+        "low": {
+          "min": 37,
+          "max": 41
+        }
+      },
+      "20": {
+        "extreme": 51,
+        "high": 48,
+        "low": {
+          "min": 38,
+          "max": 42
+        }
+      },
+      "21": {
+        "extreme": 53,
+        "high": 50,
+        "low": {
+          "min": 39,
+          "max": 44
+        }
+      },
+      "22": {
+        "extreme": 55,
+        "high": 52,
+        "low": {
+          "min": 41,
+          "max": 45
+        }
+      },
+      "23": {
+        "extreme": 56,
+        "high": 53,
+        "low": {
+          "min": 42,
+          "max": 46
+        }
+      },
+      "24": {
+        "extreme": 58,
+        "high": 55,
+        "low": {
+          "min": 43,
+          "max": 48
+        }
+      },
+      "-1": {
+        "extreme": 18,
+        "high": 15,
+        "low": {
+          "min": 11,
+          "max": 12
+        }
+      }
+    }
+  },
+  "defenses": {
+    "byLevel": {
+      "0": {
+        "ac": {
+          "extreme": 19,
+          "high": 16,
+          "low": 13
+        },
+        "save": {
+          "extreme": 10,
+          "high": 9,
+          "low": 3
+        },
+        "hardness": {
+          "min": 3,
+          "max": 5
+        },
+        "hitPoints": {
+          "min": 15,
+          "max": 17
+        }
+      },
+      "1": {
+        "ac": {
+          "extreme": 19,
+          "high": 16,
+          "low": 13
+        },
+        "save": {
+          "extreme": 11,
+          "high": 10,
+          "low": 4
+        },
+        "hardness": {
+          "min": 5,
+          "max": 7
+        },
+        "hitPoints": {
+          "min": 23,
+          "max": 25
+        }
+      },
+      "2": {
+        "ac": {
+          "extreme": 21,
+          "high": 18,
+          "low": 15
+        },
+        "save": {
+          "extreme": 12,
+          "high": 11,
+          "low": 5
+        },
+        "hardness": {
+          "min": 7,
+          "max": 9
+        },
+        "hitPoints": {
+          "min": 30,
+          "max": 34
+        }
+      },
+      "3": {
+        "ac": {
+          "extreme": 22,
+          "high": 19,
+          "low": 16
+        },
+        "save": {
+          "extreme": 14,
+          "high": 12,
+          "low": 6
+        },
+        "hardness": {
+          "min": 10,
+          "max": 12
+        },
+        "hitPoints": {
+          "min": 42,
+          "max": 46
+        }
+      },
+      "4": {
+        "ac": {
+          "extreme": 24,
+          "high": 21,
+          "low": 18
+        },
+        "save": {
+          "extreme": 15,
+          "high": 14,
+          "low": 8
+        },
+        "hardness": {
+          "min": 11,
+          "max": 13
+        },
+        "hitPoints": {
+          "min": 46,
+          "max": 50
+        }
+      },
+      "5": {
+        "ac": {
+          "extreme": 25,
+          "high": 22,
+          "low": 19
+        },
+        "save": {
+          "extreme": 17,
+          "high": 15,
+          "low": 9
+        },
+        "hardness": {
+          "min": 12,
+          "max": 14
+        },
+        "hitPoints": {
+          "min": 50,
+          "max": 54
+        }
+      },
+      "6": {
+        "ac": {
+          "extreme": 27,
+          "high": 24,
+          "low": 21
+        },
+        "save": {
+          "extreme": 18,
+          "high": 17,
+          "low": 11
+        },
+        "hardness": {
+          "min": 13,
+          "max": 15
+        },
+        "hitPoints": {
+          "min": 54,
+          "max": 58
+        }
+      },
+      "7": {
+        "ac": {
+          "extreme": 28,
+          "high": 25,
+          "low": 22
+        },
+        "save": {
+          "extreme": 20,
+          "high": 18,
+          "low": 12
+        },
+        "hardness": {
+          "min": 14,
+          "max": 16
+        },
+        "hitPoints": {
+          "min": 58,
+          "max": 62
+        }
+      },
+      "8": {
+        "ac": {
+          "extreme": 30,
+          "high": 27,
+          "low": 24
+        },
+        "save": {
+          "extreme": 21,
+          "high": 19,
+          "low": 13
+        },
+        "hardness": {
+          "min": 15,
+          "max": 17
+        },
+        "hitPoints": {
+          "min": 62,
+          "max": 66
+        }
+      },
+      "9": {
+        "ac": {
+          "extreme": 31,
+          "high": 28,
+          "low": 25
+        },
+        "save": {
+          "extreme": 23,
+          "high": 21,
+          "low": 15
+        },
+        "hardness": {
+          "min": 16,
+          "max": 18
+        },
+        "hitPoints": {
+          "min": 66,
+          "max": 70
+        }
+      },
+      "10": {
+        "ac": {
+          "extreme": 33,
+          "high": 30,
+          "low": 27
+        },
+        "save": {
+          "extreme": 24,
+          "high": 22,
+          "low": 16
+        },
+        "hardness": {
+          "min": 17,
+          "max": 19
+        },
+        "hitPoints": {
+          "min": 70,
+          "max": 74
+        }
+      },
+      "11": {
+        "ac": {
+          "extreme": 34,
+          "high": 31,
+          "low": 28
+        },
+        "save": {
+          "extreme": 26,
+          "high": 24,
+          "low": 18
+        },
+        "hardness": {
+          "min": 19,
+          "max": 21
+        },
+        "hitPoints": {
+          "min": 78,
+          "max": 82
+        }
+      },
+      "12": {
+        "ac": {
+          "extreme": 36,
+          "high": 33,
+          "low": 30
+        },
+        "save": {
+          "extreme": 27,
+          "high": 25,
+          "low": 19
+        },
+        "hardness": {
+          "min": 20,
+          "max": 22
+        },
+        "hitPoints": {
+          "min": 82,
+          "max": 86
+        }
+      },
+      "13": {
+        "ac": {
+          "extreme": 37,
+          "high": 34,
+          "low": 31
+        },
+        "save": {
+          "extreme": 29,
+          "high": 26,
+          "low": 20
+        },
+        "hardness": {
+          "min": 21,
+          "max": 23
+        },
+        "hitPoints": {
+          "min": 86,
+          "max": 90
+        }
+      },
+      "14": {
+        "ac": {
+          "extreme": 39,
+          "high": 36,
+          "low": 33
+        },
+        "save": {
+          "extreme": 30,
+          "high": 28,
+          "low": 22
+        },
+        "hardness": {
+          "min": 22,
+          "max": 24
+        },
+        "hitPoints": {
+          "min": 90,
+          "max": 94
+        }
+      },
+      "15": {
+        "ac": {
+          "extreme": 40,
+          "high": 37,
+          "low": 34
+        },
+        "save": {
+          "extreme": 32,
+          "high": 29,
+          "low": 23
+        },
+        "hardness": {
+          "min": 23,
+          "max": 25
+        },
+        "hitPoints": {
+          "min": 94,
+          "max": 98
+        }
+      },
+      "16": {
+        "ac": {
+          "extreme": 42,
+          "high": 39,
+          "low": 36
+        },
+        "save": {
+          "extreme": 33,
+          "high": 30,
+          "low": 25
+        },
+        "hardness": {
+          "min": 25,
+          "max": 27
+        },
+        "hitPoints": {
+          "min": 101,
+          "max": 107
+        }
+      },
+      "17": {
+        "ac": {
+          "extreme": 43,
+          "high": 40,
+          "low": 37
+        },
+        "save": {
+          "extreme": 35,
+          "high": 32,
+          "low": 26
+        },
+        "hardness": {
+          "min": 27,
+          "max": 29
+        },
+        "hitPoints": {
+          "min": 109,
+          "max": 115
+        }
+      },
+      "18": {
+        "ac": {
+          "extreme": 45,
+          "high": 42,
+          "low": 39
+        },
+        "save": {
+          "extreme": 36,
+          "high": 33,
+          "low": 27
+        },
+        "hardness": {
+          "min": 29,
+          "max": 31
+        },
+        "hitPoints": {
+          "min": 117,
+          "max": 123
+        }
+      },
+      "19": {
+        "ac": {
+          "extreme": 46,
+          "high": 43,
+          "low": 40
+        },
+        "save": {
+          "extreme": 38,
+          "high": 35,
+          "low": 29
+        },
+        "hardness": {
+          "min": 31,
+          "max": 33
+        },
+        "hitPoints": {
+          "min": 125,
+          "max": 131
+        }
+      },
+      "20": {
+        "ac": {
+          "extreme": 48,
+          "high": 45,
+          "low": 42
+        },
+        "save": {
+          "extreme": 39,
+          "high": 36,
+          "low": 30
+        },
+        "hardness": {
+          "min": 33,
+          "max": 35
+        },
+        "hitPoints": {
+          "min": 133,
+          "max": 139
+        }
+      },
+      "21": {
+        "ac": {
+          "extreme": 49,
+          "high": 46,
+          "low": 43
+        },
+        "save": {
+          "extreme": 41,
+          "high": 38,
+          "low": 32
+        },
+        "hardness": {
+          "min": 36,
+          "max": 38
+        },
+        "hitPoints": {
+          "min": 144,
+          "max": 152
+        }
+      },
+      "22": {
+        "ac": {
+          "extreme": 51,
+          "high": 48,
+          "low": 45
+        },
+        "save": {
+          "extreme": 43,
+          "high": 39,
+          "low": 33
+        },
+        "hardness": {
+          "min": 39,
+          "max": 41
+        },
+        "hitPoints": {
+          "min": 156,
+          "max": 164
+        }
+      },
+      "23": {
+        "ac": {
+          "extreme": 52,
+          "high": 49,
+          "low": 46
+        },
+        "save": {
+          "extreme": 44,
+          "high": 40,
+          "low": 34
+        },
+        "hardness": {
+          "min": 44,
+          "max": 46
+        },
+        "hitPoints": {
+          "min": 168,
+          "max": 176
+        }
+      },
+      "24": {
+        "ac": {
+          "extreme": 54,
+          "high": 51,
+          "low": 48
+        },
+        "save": {
+          "extreme": 46,
+          "high": 42,
+          "low": 36
+        },
+        "hardness": {
+          "min": 46,
+          "max": 50
+        },
+        "hitPoints": {
+          "min": 180,
+          "max": 188
+        }
+      },
+      "-1": {
+        "ac": {
+          "extreme": 18,
+          "high": 15,
+          "low": 12
+        },
+        "save": {
+          "extreme": 9,
+          "high": 8,
+          "low": 2
+        },
+        "hardness": {
+          "min": 2,
+          "max": 4
+        },
+        "hitPoints": {
+          "min": 11,
+          "max": 13
+        }
+      }
+    }
+  },
+  "offense": {
+    "byLevel": {
+      "0": {
+        "attack": {
+          "simple": 11,
+          "complex": 8
+        },
+        "damage": {
+          "simple": {
+            "dice": "2d6+3",
+            "average": 10
+          },
+          "complex": {
+            "dice": "1d6+2",
+            "average": 5
+          }
+        },
+        "dc": {
+          "extreme": 19,
+          "high": 16
+        }
+      },
+      "1": {
+        "attack": {
+          "simple": 13,
+          "complex": 9
+        },
+        "damage": {
+          "simple": {
+            "dice": "2d6+5",
+            "average": 12
+          },
+          "complex": {
+            "dice": "1d6+3",
+            "average": 6
+          }
+        },
+        "dc": {
+          "extreme": 20,
+          "high": 17
+        }
+      },
+      "2": {
+        "attack": {
+          "simple": 14,
+          "complex": 11
+        },
+        "damage": {
+          "simple": {
+            "dice": "2d10+7",
+            "average": 18
+          },
+          "complex": {
+            "dice": "1d10+4",
+            "average": 9
+          }
+        },
+        "dc": {
+          "extreme": 22,
+          "high": 18
+        }
+      },
+      "3": {
+        "attack": {
+          "simple": 16,
+          "complex": 12
+        },
+        "damage": {
+          "simple": {
+            "dice": "2d10+13",
+            "average": 24
+          },
+          "complex": {
+            "dice": "1d10+6",
+            "average": 12
+          }
+        },
+        "dc": {
+          "extreme": 23,
+          "high": 20
+        }
+      },
+      "4": {
+        "attack": {
+          "simple": 17,
+          "complex": 14
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d8+10",
+            "average": 28
+          },
+          "complex": {
+            "dice": "2d8+5",
+            "average": 14
+          }
+        },
+        "dc": {
+          "extreme": 25,
+          "high": 21
+        }
+      },
+      "5": {
+        "attack": {
+          "simple": 19,
+          "complex": 15
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d8+14",
+            "average": 32
+          },
+          "complex": {
+            "dice": "2d8+7",
+            "average": 16
+          }
+        },
+        "dc": {
+          "extreme": 26,
+          "high": 22
+        }
+      },
+      "6": {
+        "attack": {
+          "simple": 20,
+          "complex": 17
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d8+18",
+            "average": 36
+          },
+          "complex": {
+            "dice": "2d8+9",
+            "average": 18
+          }
+        },
+        "dc": {
+          "extreme": 27,
+          "high": 24
+        }
+      },
+      "7": {
+        "attack": {
+          "simple": 22,
+          "complex": 18
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d10+18",
+            "average": 40
+          },
+          "complex": {
+            "dice": "2d10+9",
+            "average": 20
+          }
+        },
+        "dc": {
+          "extreme": 29,
+          "high": 25
+        }
+      },
+      "8": {
+        "attack": {
+          "simple": 23,
+          "complex": 20
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d10+22",
+            "average": 44
+          },
+          "complex": {
+            "dice": "2d10+11",
+            "average": 22
+          }
+        },
+        "dc": {
+          "extreme": 30,
+          "high": 26
+        }
+      },
+      "9": {
+        "attack": {
+          "simple": 25,
+          "complex": 21
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d10+26",
+            "average": 48
+          },
+          "complex": {
+            "dice": "2d10+13",
+            "average": 24
+          }
+        },
+        "dc": {
+          "extreme": 32,
+          "high": 28
+        }
+      },
+      "10": {
+        "attack": {
+          "simple": 26,
+          "complex": 23
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d12+26",
+            "average": 52
+          },
+          "complex": {
+            "dice": "2d12+13",
+            "average": 26
+          }
+        },
+        "dc": {
+          "extreme": 33,
+          "high": 29
+        }
+      },
+      "11": {
+        "attack": {
+          "simple": 28,
+          "complex": 24
+        },
+        "damage": {
+          "simple": {
+            "dice": "4d12+30",
+            "average": 56
+          },
+          "complex": {
+            "dice": "2d12+15",
+            "average": 28
+          }
+        },
+        "dc": {
+          "extreme": 34,
+          "high": 30
+        }
+      },
+      "12": {
+        "attack": {
+          "simple": 29,
+          "complex": 26
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d10+27",
+            "average": 60
+          },
+          "complex": {
+            "dice": "3d10+14",
+            "average": 30
+          }
+        },
+        "dc": {
+          "extreme": 36,
+          "high": 32
+        }
+      },
+      "13": {
+        "attack": {
+          "simple": 31,
+          "complex": 27
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d10+31",
+            "average": 64
+          },
+          "complex": {
+            "dice": "3d10+16",
+            "average": 32
+          }
+        },
+        "dc": {
+          "extreme": 37,
+          "high": 33
+        }
+      },
+      "14": {
+        "attack": {
+          "simple": 32,
+          "complex": 29
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d10+35",
+            "average": 68
+          },
+          "complex": {
+            "dice": "3d10+18",
+            "average": 34
+          }
+        },
+        "dc": {
+          "extreme": 39,
+          "high": 34
+        }
+      },
+      "15": {
+        "attack": {
+          "simple": 34,
+          "complex": 30
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d12+33",
+            "average": 72
+          },
+          "complex": {
+            "dice": "3d12+17",
+            "average": 36
+          }
+        },
+        "dc": {
+          "extreme": 40,
+          "high": 36
+        }
+      },
+      "16": {
+        "attack": {
+          "simple": 35,
+          "complex": 32
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d12+35",
+            "average": 74
+          },
+          "complex": {
+            "dice": "3d12+18",
+            "average": 37
+          }
+        },
+        "dc": {
+          "extreme": 41,
+          "high": 37
+        }
+      },
+      "17": {
+        "attack": {
+          "simple": 37,
+          "complex": 33
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d12+37",
+            "average": 76
+          },
+          "complex": {
+            "dice": "3d12+19",
+            "average": 38
+          }
+        },
+        "dc": {
+          "extreme": 43,
+          "high": 38
+        }
+      },
+      "18": {
+        "attack": {
+          "simple": 38,
+          "complex": 35
+        },
+        "damage": {
+          "simple": {
+            "dice": "6d12+41",
+            "average": 80
+          },
+          "complex": {
+            "dice": "3d12+20",
+            "average": 40
+          }
+        },
+        "dc": {
+          "extreme": 44,
+          "high": 40
+        }
+      },
+      "19": {
+        "attack": {
+          "simple": 40,
+          "complex": 36
+        },
+        "damage": {
+          "simple": {
+            "dice": "8d10+40",
+            "average": 84
+          },
+          "complex": {
+            "dice": "4d10+20",
+            "average": 42
+          }
+        },
+        "dc": {
+          "extreme": 46,
+          "high": 41
+        }
+      },
+      "20": {
+        "attack": {
+          "simple": 41,
+          "complex": 38
+        },
+        "damage": {
+          "simple": {
+            "dice": "8d10+44",
+            "average": 88
+          },
+          "complex": {
+            "dice": "4d10+22",
+            "average": 44
+          }
+        },
+        "dc": {
+          "extreme": 47,
+          "high": 42
+        }
+      },
+      "21": {
+        "attack": {
+          "simple": 43,
+          "complex": 39
+        },
+        "damage": {
+          "simple": {
+            "dice": "8d10+48",
+            "average": 92
+          },
+          "complex": {
+            "dice": "4d10+24",
+            "average": 46
+          }
+        },
+        "dc": {
+          "extreme": 48,
+          "high": 44
+        }
+      },
+      "22": {
+        "attack": {
+          "simple": 44,
+          "complex": 41
+        },
+        "damage": {
+          "simple": {
+            "dice": "8d10+52",
+            "average": 96
+          },
+          "complex": {
+            "dice": "4d10+26",
+            "average": 48
+          }
+        },
+        "dc": {
+          "extreme": 50,
+          "high": 45
+        }
+      },
+      "23": {
+        "attack": {
+          "simple": 46,
+          "complex": 42
+        },
+        "damage": {
+          "simple": {
+            "dice": "8d12+48",
+            "average": 100
+          },
+          "complex": {
+            "dice": "4d12+24",
+            "average": 50
+          }
+        },
+        "dc": {
+          "extreme": 51,
+          "high": 46
+        }
+      },
+      "24": {
+        "attack": {
+          "simple": 47,
+          "complex": 44
+        },
+        "damage": {
+          "simple": {
+            "dice": "8d12+52",
+            "average": 104
+          },
+          "complex": {
+            "dice": "4d12+26",
+            "average": 52
+          }
+        },
+        "dc": {
+          "extreme": 52,
+          "high": 48
+        }
+      },
+      "-1": {
+        "attack": {
+          "simple": 10,
+          "complex": 8
+        },
+        "damage": {
+          "simple": {
+            "dice": "2d4+1",
+            "average": 6
+          },
+          "complex": {
+            "dice": "1d4+1",
+            "average": 3
+          }
+        },
+        "dc": {
+          "extreme": 19,
+          "high": 16
+        }
+      }
+    }
+  },
+  "minimumProficiency": [
+    {
+      "min": -1,
+      "max": 0,
+      "high": {
+        "rank": "untrained"
+      },
+      "moderate": {
+        "rank": "untrained"
+      }
+    },
+    {
+      "min": 1,
+      "max": 4,
+      "high": {
+        "rank": "trained",
+        "perception": "expert"
+      },
+      "moderate": {
+        "rank": "trained"
+      }
+    },
+    {
+      "min": 5,
+      "max": 8,
+      "high": {
+        "rank": "expert"
+      },
+      "moderate": {
+        "rank": "trained"
+      }
+    },
+    {
+      "min": 9,
+      "max": 18,
+      "high": {
+        "rank": "master"
+      },
+      "moderate": {
+        "rank": "expert"
+      }
+    },
+    {
+      "min": 19,
+      "max": 24,
+      "high": {
+        "rank": "legendary"
+      },
+      "moderate": {
+        "rank": "master"
+      }
+    }
+  ]
+}

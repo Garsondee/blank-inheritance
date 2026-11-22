@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-tortoise-bath",
+  "type": "location",
+  "tier": "site",
+  "name": "The Tortoise Bath",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "civic",
+  "tags": [
+    "plot-2.0",
+    "haunt",
+    "slope",
+    "bathhouse"
+  ],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.1889718305016,
+          34.698100136815526
+        ],
+        [
+          135.18914902713223,
+          34.69817079473257
+        ],
+        [
+          135.18924783416375,
+          34.69800752147195
+        ],
+        [
+          135.18908003851647,
+          34.69793228326026
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          3802,
+          5026
+        ],
+        [
+          3812,
+          5011
+        ],
+        [
+          3829,
+          5022
+        ],
+        [
+          3820,
+          5037
+        ]
+      ]
+    ],
+    "centroidPx": [
+      3815.67,
+      5024.02
+    ],
+    "cells": [
+      "B3·84"
+    ],
+    "ref": "B3·84",
+    "areaM2": 367,
+    "withinRegionRef": "slope",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-21"
+  },
+  "authoring": {
+    "note": "Made from the real building 9bf861332c86d28b (about 353 m²), found and adopted as it stands with the Map Finder on 2026-11-21.",
+    "status": "drafted"
+  },
+  "lore": {
+    "summary": "A public bath on the Slope, behind a curtain with a tortoise painted on it.",
+    "playerFacing": "",
+    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: The Tortoise Bath). Its story lives there, not in canon. Where several lanes meet in the old quarter."
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

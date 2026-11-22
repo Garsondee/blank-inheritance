@@ -134,6 +134,9 @@ module/blank-inheritance/assets/stage/
 # regenerable, pushed to the server from disk. Regenerate with
 # python tools/token-ring/crop_ring_subject.py
 module/blank-inheritance/assets/tokens/
+# The backdrop library, staged from artwork/in-tray by tools/stage-scenes/stage_backdrops.py (design/improv-kit.md)
+module/blank-inheritance/assets/backdrops/
+module/blank-inheritance/assets/people/
 
 # Harvested from the live server by tools/module-sync/sync-harvest.mjs.
 # The session logs ARE kept -- they are the record of what actually happened
@@ -224,3 +227,11 @@ harvest/timeline/.merge.lock
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# The Map Finder: the painted map cut into tiles, and its pictures (design/map-finder.md)
+tools/map-finder/_tiles/
+tools/map-finder/out/
+
+# The Atlas's pictures (tools/atlas, design/atlas.md): drawn on demand, never kept.
+tools/atlas/out/
+tools/npc-agent/output/

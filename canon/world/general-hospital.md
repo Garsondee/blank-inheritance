@@ -10,7 +10,7 @@ status: sketch · by: claude · source: D076, D081 · from: loc:general-hospital
 
 ## general-hospital.chief-of-staff
 A Chief of Staff runs the hospital day to day, and decides what a visitor can reach, hear about or get away with there.
-status: sketch · by: claude · source: D076 · from: loc:general-hospital, b-loc:general-hospital.what-s-established · known: some · told: later
+status: cut · source: D076, D116 · from: loc:general-hospital, b-loc:general-hospital.what-s-established · known: some · told: later · merged: directorate-posts.hospital-chief-of-staff
 
 ## general-hospital.who-oversees-it
 Who the hospital answers to. Claude proposed Shucks Mordant, as head of medical, who staffs the intake infirmary in person and has never set foot in the hospital; Ingram has not confirmed it.

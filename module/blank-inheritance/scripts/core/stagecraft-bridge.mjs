@@ -543,3 +543,26 @@ export const isBasicActor = (actor) => (typeof actor?.getFlag === "function" ? a
 export function basicFace(card) {
   return { name: basicName(card), img: typeof card?.portrait === "string" && card.portrait ? card.portrait : null };
 }
+
+/** SF2E's degree of success (a chat message's `flags.sf2e.context.outcome`) as one of Stagecraft's dice moods (dice.md §7.1). */
+export const DICE_MOOD_BY_OUTCOME = Object.freeze({ criticalSuccess: "delight", success: "pleased", failure: "annoyed", criticalFailure: "upset" });
+
+/**
+ * Should Stagecraft throw a roll message as dice on the stage, and whose throw is it (Stagecraft's api.dice chooser;
+ * design/stagecraft/dice.md §12)? Every roll while a stage is on screen, except a roll table's draw and a roll the
+ * adventure made by itself (marked `flags["blank-inheritance"].stageDice === false`). The thrower's card is the party
+ * member's of the message's speaker (its actor, else the author's own character); the mood is SF2E's outcome, and a
+ * natural 20 or 1 on a check with no outcome leaves it moodless (the glint says that, not a face).
+ *
+ * @param m  { onStage, flags, speakerActorId, authorCharacterId }
+ * @param cards  the stage's published cards
+ * @returns null or { from, mood }
+ */
+export function diceChoiceOf({ onStage = false, flags = {}, speakerActorId = null, authorCharacterId = null } = {}, cards = []) {
+  if (!onStage) return null;
+  if (flags?.core?.RollTable) return null;
+  if (flags?.["blank-inheritance"]?.stageDice === false) return null;
+  const card = (speakerActorId && cardOfActor(cards, speakerActorId)) || (authorCharacterId && cardOfActor(cards, authorCharacterId)) || null;
+  const mood = DICE_MOOD_BY_OUTCOME[flags?.sf2e?.context?.outcome] ?? DICE_MOOD_BY_OUTCOME[flags?.pf2e?.context?.outcome] ?? null;
+  return { from: card?.id ?? null, mood };
+}

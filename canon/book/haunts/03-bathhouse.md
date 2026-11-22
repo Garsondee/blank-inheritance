@@ -215,7 +215,7 @@ note: Something the table can use later: the island is growing faster than it ca
 In the big pool, the dockworkers compare the marks their work has left on them, one story each: a crate hook, a winch cable, a rope burn from a ship that wouldn't wait. Sigrun shows the long white line on her shoulder where a crane chain caught her in her first winter. Then everyone turns to the candidates.
 ask: Sigrun has told the story of her shoulder, and now the whole pool is looking at you. What mark did today leave on your character, and how did they get it? Take a moment first.
 moves: [sigrun +1]
-note: A bruise from the flood tunnel counts, and so does a blister from new boots. Press Sigrun's button if the story lands. There is nothing to roll.
+note: A bruise from the flood tunnel counts, and so does a blister from new boots. Press Sigrun's button if the story is a real one, with something specific from the character's own day in it. There is nothing to roll.
 
 ## Rest
 

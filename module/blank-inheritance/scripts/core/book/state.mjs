@@ -8,6 +8,12 @@
  *               player, so a later page can say who did it.
  * - `picks`     each player's answer to a question: { "<scene>/<lever>": { userId: optionId } }
  * - `attitudes` where each person stands with the group now, as a step name; a person never touched is at their start.
+ *               THE attitude ledger (design/npc-agent.md, "Attitudes"; Ingram 2026-11-22): the one place a person's attitude
+ *               lives. The Book's buttons and outcomes, the haunts' regulars and the Character Card all read and write it here.
+ * - `attitudeLog` every change to `attitudes`: { at, person, name, from, to, why, by, where }, newest last, capped. `by` says
+ *               who moved it: "gm" (a button), "outcome" (a page's result), "haunt", "card", "claude" (a request from the repo).
+ * - `attitudeRequests` the ids of the repo's requests (data/campaign/attitude-requests.json) already applied, so each is
+ *               applied exactly once (core/attitudes.mjs#applyAttitudeRequests).
  * - `landings`  how each scene landed: { scene: { id, title, custom, at, closed } }. Provisional until the scene closes.
  * - `results`   the rolls the GM has recorded on a lever: { "<scene>/<lever>": [{ who, degree, at }] }
  * - `read`      the read-aloud blocks already read: { scene: [readId] }
@@ -32,6 +38,9 @@ export function emptyBookState() {
     reading: null,
     live: null,
     liveSince: null,
+    // Who is in the live scene, by user id, when only some of the party went there (core/book/party.mjs); null when
+    // everyone did, or nobody has said.
+    here: null,
     flags: {},
     picks: {},
     attitudes: {},
@@ -43,7 +52,9 @@ export function emptyBookState() {
     story: null,
     haunts: {},
     clocks: {},
-    met: {}
+    met: {},
+    attitudeLog: [],
+    attitudeRequests: []
   };
 }
 
@@ -113,10 +124,15 @@ export function setReading(state, sceneId) {
  * The table is now on this scene (the GM pressed Go live, or the active Foundry scene is this scene's backdrop). A
  * story scene also says which episode the table is in, which the haunts read their rumour sets and events by.
  */
-export function goLive(state, sceneId, at, { episodeId = null, isHaunt = false } = {}) {
+export function goLive(state, sceneId, at, { episodeId = null, isHaunt = false, here = undefined } = {}) {
   const story = !isHaunt && episodeId && episodeId !== state.story ? episodeId : state.story;
-  if (state.live === sceneId && story === state.story) return state;
-  return { ...state, live: sceneId, liveSince: state.live === sceneId ? state.liveSince : at, story };
+  // `here` unsaid keeps who is here on the same scene (the table-follow hook says nothing about it) and clears it on a
+  // new one; said, it is the players in the scene, and an empty or missing list means everyone.
+  const said = here !== undefined;
+  const who = said ? (Array.isArray(here) && here.length ? [...here] : null) : state.live === sceneId ? state.here ?? null : null;
+  const sameWho = JSON.stringify(who) === JSON.stringify(state.here ?? null);
+  if (state.live === sceneId && story === state.story && sameWho) return state;
+  return { ...state, live: sceneId, liveSince: state.live === sceneId ? state.liveSince : at, story, here: who };
 }
 
 /* ------------------------------------------------------------------ a night at a haunt */
@@ -196,11 +212,20 @@ export function attitudeOf(state, personId, cast = {}) {
   return ATTITUDES.includes(start) ? start : "indifferent";
 }
 
-export function setAttitude(state, personId, step, { at = null, scene = null, name = personId, why = null } = {}) {
+export const MAX_ATTITUDE_LOG = 600;
+
+export function setAttitude(state, personId, step, { at = null, scene = null, name = personId, why = null, by = "gm", where = null, from: start = null } = {}) {
   if (!ATTITUDES.includes(step)) return state;
   const before = state.attitudes[personId];
   if (before === step) return state;
-  const next = { ...state, attitudes: { ...state.attitudes, [personId]: step } };
+  // the log keeps an ISO time whatever the caller passed (the Book's buttons pass Date.now(), found by the live check)
+  const when = typeof at === "number" ? new Date(at).toISOString() : at ?? null;
+  const entry = { at: when, person: personId, name, from: before ?? start ?? null, to: step, why: why ?? null, by, where: where ?? scene ?? null };
+  const next = {
+    ...state,
+    attitudes: { ...state.attitudes, [personId]: step },
+    attitudeLog: [...(state.attitudeLog ?? []), entry].slice(-MAX_ATTITUDE_LOG)
+  };
   return withEvent(next, at, scene, `${name} is now ${step}${why ? ` (${why})` : ""}.`);
 }
 
@@ -208,7 +233,7 @@ export function setAttitude(state, personId, step, { at = null, scene = null, na
 export function shiftAttitude(state, personId, steps, cast = {}, opts = {}) {
   const from = ATTITUDES.indexOf(attitudeOf(state, personId, cast));
   const to = Math.max(0, Math.min(ATTITUDES.length - 1, from + steps));
-  return setAttitude(state, personId, ATTITUDES[to], { name: cast[personId]?.name ?? personId, ...opts });
+  return setAttitude(state, personId, ATTITUDES[to], { name: cast[personId]?.name ?? personId, from: ATTITUDES[from], ...opts });
 }
 
 /**
@@ -228,7 +253,7 @@ export function applyEffects(state, effects = [], { source = null, who = [], at 
       delete flags[effect.flag];
       next = { ...next, flags };
     } else if (effect.type === "attitude") {
-      next = shiftAttitude(next, effect.person, effect.steps, cast, { at, scene, why });
+      next = shiftAttitude(next, effect.person, effect.steps, cast, { at, scene, why, by: "outcome" });
     } else if (effect.type === "thread") {
       const had = next.threads[effect.thread] ?? { touched: [], answered: false, answer: null };
       next = {
@@ -371,4 +396,16 @@ export function listNames(names = []) {
   const list = names.filter(Boolean);
   if (list.length <= 1) return list[0] ?? "";
   return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
+}
+
+/**
+ * The Book's state as a file for the harvest (design/session-cycle.md §3): `storage/book-state-<day>.json`, one per
+ * evening, the last write of the day winning. A world setting never leaves the server, so without this the flags,
+ * choices, landings and clocks a session set would never come home for the debrief. Straight into storage/ itself with
+ * a name prefix, not a subfolder: Foundry's createDirectory is unreliable there (foundry/io.mjs, writeStorageFile).
+ */
+export function bookStateExport(state, nowIso) {
+  const day = String(nowIso ?? "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`Expected an ISO timestamp, got ${JSON.stringify(nowIso)}.`);
+  return { filename: `book-state-${day}.json`, data: { savedAt: nowIso, state: normalizeBookState(state) } };
 }

@@ -2,8 +2,8 @@
 id: discovery--the-magic-show
 kind: haunt
 title: The Magic Show
-place: the-market-hall-456
-where: Somewhere new: a player chose it on The City without knowing what it was. Walking the island at night, they find a private magic show in the Market Hall, after hours.
+place: the-slope-market-hall
+where: Somewhere new: a player chose it on The City without knowing what it was. Walking the back lanes of the Slope at night, they find a private magic show in the Slope Market Hall, after hours.
 minutes: 15-25
 backdrop: discovery--the-magic-show
 discovery: yes
@@ -15,7 +15,7 @@ The point: Each player who chose somewhere new has watched the show in character
 
 ## Open
 
-> Somewhere on the island's grid of dark offices, there is music coming from a building that ought to be shut: a fiddle and a little drum, muffled, as if someone has hung blankets over the windows. It's the Market Hall, the covered market, and its shutters are down for the night.
+> Somewhere in the back lanes of the Slope, below the High Steps, there is music coming from a building that ought to be shut: a fiddle and a little drum, muffled, as if someone has hung blankets over the windows. It's the Slope Market Hall, the little covered market, and its shutters are down for the night.
 >
 > In the alley along its side, people in their good coats are waiting at a small door, one at a time. Each of them knocks twice, says something quietly, and goes in.
 >
@@ -29,7 +29,7 @@ Ask each player, one at a time: "Where in the hall does your character sit, and 
 
 ## The place
 
-every visit: The Market Hall after hours: the stalls pushed back against the walls and shuttered, rows of borrowed benches, a stove by the front row, and blankets pinned over the high windows so no light shows outside. At the back, on a scaffold, the Oddwater Company's brass lantern hums to itself. Under its light, the roof of the hall becomes whatever Tamsin Oddwater says it is.
+every visit: The Slope Market Hall after hours: the stalls pushed back against the walls and shuttered, rows of borrowed benches, a stove by the front row, and blankets pinned over the high windows so no light shows outside. At the back, on a scaffold, the Oddwater Company's brass lantern hums to itself. Under its light, the roof of the hall becomes whatever Tamsin Oddwater says it is.
 changes: Each time the company comes back to Kurose, the city has changed and the show changes with it: bigger rooms, bigger audiences, more of them from far away, and a little more care about who sees the light under the door.
 first thing: Music from a building that ought to be shut, muffled by blankets over the windows.
 landmark: The brass lantern on its scaffold at the back of the hall, the size of a kitchen stove, which throws every illusion.
@@ -109,7 +109,7 @@ statblock: Proposed: level 1, a strong stagehand used to heavy rigging; no fight
 - Asked: Is this allowed? | "It's private. Private's allowed. Mostly."
 
 ### Mrs Chiyoko Handa {#mrs-handa}
-is: keeps the pickle stall in the Market Hall, front row at every show
+is: keeps the pickle stall in the Slope Market Hall, front row at every show
 start: indifferent
 wants: To see the dragon one more time from the front row, and for young people to learn to sit still through it.
 opens: "You're sitting in Mr Obata's seat. He died in the spring. You can have it if you're quiet."
@@ -121,9 +121,9 @@ friendly: Offers them a ginger sweet from a paper twist, and tells them to watch
 helpful: Tells everyone near her that these are good young people, and saves them the front row next to her.
 statblock: Proposed: level -1, an elderly civilian with a sharp tongue and a sharper memory; non-combat. Made with Ingram.
 - Opens at friendly: She whispers what is coming in each act, which she knows by heart: a +1 circumstance bonus to any check during the show that knowing what comes next would help, such as keeping their seat when the dragon comes.
-- Opens at helpful: Her stall in the Market Hall becomes theirs to use: she keeps messages for them and passes them on, and gives them a jar of pickles every time they come by.
+- Opens at helpful: Her stall in the Slope Market Hall becomes theirs to use: she keeps messages for them and passes them on, and gives them a jar of pickles every time they come by.
 - Closes at unfriendly: She shushes them, loudly, every time they speak, and the rows around them turn to look: any Deception or Stealth check they make during the show is at +2 DC.
-- Closes at hostile: She tells the market. At any stall in the Market Hall, by day, nobody sells to them at the ordinary price.
+- Closes at hostile: She tells the market. At any stall in the Slope Market Hall, by day, nobody sells to them at the ordinary price.
 - Tells: Every show she has ever seen | She has been to every show the Oddwater Company has played in Kurose for thirty years, and describes each one, in order, if allowed.
 - Tells: The market | Who sells what, who cheats on weight, and which stallholders have taken a second job at the Directorate since the island filled up.
 - Tells: Good manners | A glamour in public is good manners, the same as a clean collar. She says it without malice and means it.
@@ -138,7 +138,7 @@ statblock: Proposed: level -1, an elderly civilian with a sharp tongue and a sha
 - Asked: What's the best part? | "The dragon. Don't tell her I said so. She thinks it's the whale."
 - Asked: Who's the little boy? | "My great-grandson, Kenta. Six. His first show. He'll either love it or cry, and I've brought a handkerchief for both."
 - Asked: Why is it so secret? | "It isn't secret, it's private. My mother came to these. Everybody's been to one. You just don't talk about it at the tram stop."
-- Asked: What do you sell? | "Pickles. The best on the island. Plum, radish, ginger. Come by in the morning and I'll prove it."
+- Asked: What do you sell? | "Pickles. The best on the Slope. Plum, radish, ginger. Come by in the morning and I'll prove it."
 
 ## Levers
 
@@ -231,7 +231,7 @@ buff: Automatically, each character who watched the finale gains a +1 status bon
 
 Tamsin stands at the side door and shakes every hand on the way out. She asks each character their name and where to send word, writes both in her book, and tears each of them half a ticket: "Keep your half. When there's a next performance, the other half comes to you, and that's your invitation." Apply the rest.
 
-> Outside, the island is dark and quiet again, and the sky over it is the ordinary one.
+> Outside, the Slope is dark and quiet again, and the sky over it is the ordinary one.
 
 ends when: Tamsin has shaken the last hand at the side door.
 onwards: Morning.

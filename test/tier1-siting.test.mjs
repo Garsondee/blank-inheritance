@@ -601,7 +601,7 @@ test("a scene marked off the map is not a gap, and says why; placing it later dr
   assert.equal(row.place.state, "offmap");
   assert.equal(row.place.offMapReason, "in-transit");
   assert.equal(row.sceneGap, false);
-  assert.equal(chipOf(row.place).text, "Off the map: On the move");
+  assert.equal(chipOf(row.place).text, "Meta place: On the move");
   applySiting(docs, sceneTarget("e1-rest"), "hall");
   assert.equal("offMap" in docs.sceneSet.scenes.find((s) => s.id === "e1-rest"), false);
 });
@@ -623,6 +623,6 @@ test("a waiting off-map choice shows over the deployed place, and the From Above
   const story = buildStory(fixture(), { locations: LOCATIONS, overrides: { [key]: { locationId: null, offMap: "remote", recordId: "r" } } });
   assert.equal(story.groups[0].rows[1].place.state, "offmap");
   assert.equal(story.groups[0].rows[1].place.pending, true);
-  assert.equal(chipOf(buildStory(fixture(), { locations: LOCATIONS }).groups[0].rows[0].place).text, "Off the map: A view from above");
+  assert.equal(chipOf(buildStory(fixture(), { locations: LOCATIONS }).groups[0].rows[0].place).text, "Meta place: A view from above");
   assert.equal(overridesFromRecords([{ id: "z", op: "site", target: sceneTarget("e1-road"), locationId: null, offMap: "remote" }])[key].offMap, "remote");
 });

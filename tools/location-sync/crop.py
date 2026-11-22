@@ -28,7 +28,13 @@ import os
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _REPO_ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
-DEFAULT_IMAGE = os.path.join(_REPO_ROOT, "artwork", "in-tray", "campaign-map.png")
+# The painting is read as the picture of record (core/picture.py): the four quarter tiles the live scene shows.
+from core import picture  # noqa: E402
+
+
+def picture_available():
+    """True when the picture of record is on this disk (the artwork tree is gitignored)."""
+    return picture.available()
 
 #: Context around the item's own bounding box, as a fraction of its longest
 #: side. 0.6 puts roughly the surrounding block or two in frame -- enough to
@@ -96,23 +102,34 @@ def render(item, *, image_path=None, output_px=OUTPUT_PX,
     item has no usable geometry -- never returns a blank image silently."""
     from PIL import Image, ImageDraw
 
-    path = image_path or DEFAULT_IMAGE
-    if not os.path.exists(path):
+    if image_path is not None and not os.path.exists(image_path):
         raise CropError(
             "no painted map at %s -- it is gitignored and a fresh clone does "
-            "not have it" % path)
+            "not have it" % image_path)
+    if image_path is None and not picture.available():
+        raise CropError(
+            "the picture of record is not on this disk (%s) -- the artwork "
+            "tree is gitignored and a fresh clone does not have it"
+            % ", ".join(picture.missing()))
 
     bbox = bounds_for_item(item)
     x0, y0, x1, y1 = window_for_bounds(bbox)
 
     Image.MAX_IMAGE_PIXELS = None
-    with Image.open(path) as full:
-        width, height = full.size
-        cx0, cy0 = max(0, int(x0)), max(0, int(y0))
-        cx1, cy1 = min(width, int(x1)), min(height, int(y1))
-        if cx1 <= cx0 or cy1 <= cy0:
-            raise CropError("crop window falls entirely outside the sheet")
-        cropped = full.crop((cx0, cy0, cx1, cy1)).convert("RGB")
+    if image_path is None:
+        width, height = picture.size()
+    else:
+        with Image.open(image_path) as probe:
+            width, height = probe.size
+    cx0, cy0 = max(0, int(x0)), max(0, int(y0))
+    cx1, cy1 = min(width, int(x1)), min(height, int(y1))
+    if cx1 <= cx0 or cy1 <= cy0:
+        raise CropError("crop window falls entirely outside the sheet")
+    if image_path is None:
+        cropped = picture.crop((cx0, cy0, cx1, cy1))
+    else:
+        with Image.open(image_path) as full:
+            cropped = full.crop((cx0, cy0, cx1, cy1)).convert("RGB")
 
     scale = output_px / max(cropped.size)
     out_size = (max(1, round(cropped.size[0] * scale)),

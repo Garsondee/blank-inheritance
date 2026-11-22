@@ -54,7 +54,7 @@ statblock: Proposed: level 2, a working adult, non-combat. Made with Ingram once
 - Tells: The bar and how it runs | Everyone drinks together here, dock and desk and whatever the group is. She built it that way on purpose.
 - Tells: The quarter | "This street's older than the base. It'll be here after it too, one way or another."
 - Tells: Sanzo | "He tells everyone he's leaving in the spring. He's been leaving in the spring for longer than I've owned this place."
-- Never: Her husband | He went out to the causeway digs years ago and didn't come back. She built this place afterward, and she doesn't talk about why. "Ask me something useful."
+- Never: Her husband | He was killed in a collapse on the causeway digs years ago. She opened this place with the Directorate's compensation, and won't say so, because she dislikes being the Directorate's widow. "Ask me something useful."
 - Never: Directorate business | She keeps out of it on principle, and she'd like the group to do the same while they're under her roof. "Leave it at the door."
 - Pushed: What she really thinks of the base growing into the quarter | Friendly or better, and a Diplomacy check at her Will DC: more uniforms every season, more sweeps after curfew, and she isn't sure how much longer she can keep this room the way it's always been.
 - Tic: Wipes the counter when she's deciding what to say.
@@ -81,12 +81,12 @@ friendly: Waves them over, and the story gets better the closer they sit.
 helpful: Drops the performance and tells them something true, and puts in a word for them with someone he knows down the road.
 statblock: Proposed: level 1, an elderly civilian, non-combat. Made with Ingram once the NPC generator exists.
 - Opens at friendly: Road gossip: whatever he's picked up passing through the rest of the island lately, worth a +1 circumstance bonus to one Society check about somewhere off the base before their next rest.
-- Opens at helpful: A word down the road: once, he puts in a good word with someone he knows elsewhere on the island, opening a door that would otherwise want an introduction.
+- Opens at helpful: A word down the road: once, he writes a note to a stallholder he knows in the Market Hall, which gets the group seen and believed there without an introduction.
 - Closes at unfriendly: The good stories: he keeps them for the regulars, and neither his song nor his gossip is on offer for the group this visit.
 - Tells: Where he's been | Everywhere on the island at least twice, by his own account, and several places that may not exist.
 - Tells: The shamisen | He plays it badly and knows it. Kiku's is the good one; his own is held together with wire.
 - Tells: What he's heard lately | Real, small, useful things, buried in a lot of colour: which road is out, which office is hiring, who's arguing with whom.
-- Never: Why he never actually leaves | He says he's leaving every spring, and every spring he's still here. He changes the subject with a song before it gets uncomfortable, for him or for anyone else.
+- Never: Why he never actually leaves | There is no hidden reason: he likes this room and is afraid of starting again somewhere else. He says he's leaving every spring, and every spring he's still here. He changes the subject with a song before it gets uncomfortable, for him or for anyone else.
 - Tic: Starts a true story exactly the same way he starts a false one.
 - Tic: Tunes the shamisen between sentences, whether or not it needs it.
 - Sample: "Now, this part is true. The part after it, less so."
@@ -111,12 +111,12 @@ friendly: Lingers at their table asking what it's like out there, wherever 'out 
 helpful: Saves them the good skewer off the grill, and tells them everything she's overheard that night without being asked.
 statblock: Proposed: level 0, a young civilian, non-combat. Made with Ingram once the NPC generator exists.
 - Opens at friendly: What she overhears: she's in and out of every table in the room all night, and passes on one useful thing she caught before the group's next rest.
-- Opens at helpful: The good cut: she saves them the best of whatever's on the grill, and Kiku's tab for the group runs a little kinder without either of them saying why.
-- Closes at unfriendly: Her ear: she stops passing anything along, and the next thing worth overhearing in the room happens at a table she isn't at.
+- Opens at helpful: The good cut: she saves them the best of whatever's on the grill, and the group's drinks cost half price while she is serving.
+- Closes at unfriendly: Her ear: she stops passing anything along to them.
 - Tells: The bar | She's worked here since she was old enough to carry a tray, and keeps Kiku's books straight on the quiet nights.
 - Tells: Wanting out | She's never once been past the checkpoint onto Directorate ground, let alone off the island. She asks a lot of questions about both.
 - Tells: The regulars | She knows everyone's usual order and most of their business, whether they meant to tell her or not.
-- Never: Why she hasn't just left | There isn't a good reason, and she knows it, which is worse. "I will. I'm just -- not yet."
+- Never: Why she hasn't just left | She has never been off the island and is afraid to go alone, and she knows that is not a good enough reason. "I will. I'm just -- not yet."
 - Tic: Asks a second question before the first one's answered.
 - Tic: Balances the tray on one hand without seeming to notice she's doing it.
 - Sample: "Is it true you can see the whole harbour from a Frame? Properly see it?"
@@ -145,7 +145,7 @@ note: A round for the counter costs a few credits; the price is whatever feels r
 Sanzo puts the shamisen down, pulls a stool round, and says he's got a good one tonight -- about the time he nearly drowned, or didn't, or maybe it was someone else. He wants an audience.
 ask: Sanzo leans in. "Tell me something first -- what's the strangest thing that's happened to you since you got here?" Take a moment before you answer him.
 moves: [sanzo +1]
-note: Press his button if the story lands. He trades it for one of his own, and nobody at the table is ever quite sure how much of his is true.
+note: Press his button if the story is a real one, with something specific from the character's own day in it. He trades it for one of his own, and nobody at the table is ever quite sure how much of his is true.
 
 ### Buff · Sanzo plays one everyone knows {#the-song}
 Sanzo starts a song the whole room seems to know, badly in tune and completely committed to it. Half the counter joins in on the chorus.
@@ -172,7 +172,7 @@ note: Curfew is a minor offence: even a critical failure costs an awkward mornin
 Two of the counter's regulars are arguing, not for the first time, about the base creeping further into the quarter every season -- more patrols, more curfew sweeps, more nights like this one. Neither is right or wrong exactly, and both look over at the group as the newest uniforms in the room.
 ask: One of them turns to your table. "You're one of them. Go on then -- is it worth what it's costing this street?" What do you say?
 moves: [kiku +1]
-note: There's no wrong answer and nothing to roll. Kiku is listening from the counter either way, and presses her button by hand if the answer is thoughtful rather than dismissive. This comes back as the quarter keeps changing.
+note: There's no wrong answer and nothing to roll. Kiku is listening from the counter either way, and presses her button by hand if the answer is thoughtful rather than dismissive.
 
 ### Informant · A loose tongue at the counter {#the-loose-tongue}
 A dockhand two stools down, well into his cups, is telling anyone who'll listen that the harbour office is quietly moving cargo out of the old sheds at night, no manifest, no explanation. He doesn't know why. He just knows the schedule doesn't add up.

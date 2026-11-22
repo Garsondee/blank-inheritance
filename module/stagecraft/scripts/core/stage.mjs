@@ -18,6 +18,7 @@ import { idle, cheatOut, yawTo } from "./diorama.mjs";
 import { createPuppet, stepPuppet, collide, box, perform, verbPose, FEEL } from "./puppets.mjs";
 import { makeRig, depthGrow } from "./rigspace.mjs";
 import { rackSlots, nearestFreeSlot, slotsTaken } from "./rack.mjs";
+import { floorReach, floorUnder, acrossAt } from "./hand.mjs";
 import { resolveMarks, nearestFree, visibleMarks, markPose, tidy } from "./marks.mjs";
 import { zonesAt, zoneChanges, outlineStates, rangeBands, zoneSlots } from "./zones.mjs";
 import { planWalk, walkAt, entrancePoint, floorDistance } from "./walks.mjs";
@@ -79,7 +80,11 @@ export class Stage {
     this.clock = typeof opts.clock === "function" ? opts.clock : () => this.time;
     this.coverFn = typeof opts.cover === "function" ? opts.cover : null;
     this.rig = makeRig(scene.painting, scene.rig);
-    this.rackSlots = rackSlots(this.rig);   // the party's own rack (stage.md §4.2): fixed, not scene-authored
+    // the party's own rack (stage.md §4.2): not scene-authored, but laid out for this scene's cards, so a real-scale card is
+    // never cut off by the window (core/rack.mjs#rackLayout)
+    this.rackSlots = rackSlots(this.rig, { cardW: this.opts.card.w * (scene.cardScale ?? 1), grow: (Z) => this.grow(Z) });
+    // how deep and how far forward a hand may carry a card here (core/hand.mjs): as deep as the scene's own marks and cut-outs
+    this.floorReach = floorReach(this.rig, scene, { limits: this.opts.limits, rackSlots: this.rackSlots });
     const placed = resolveMarks(scene.marks, this.rig);
     this.marks = placed.marks;
     this.problems = placed.dropped.map((id) => `mark "${id}" is above the horizon and cannot be stood on`);
@@ -359,6 +364,41 @@ export class Stage {
     }
   }
 
+  /**
+   * A die struck a card (dice.md §6): it jolts and spins a little, the way a bang does (feel.md §4), and never leaves its
+   * place. `dir` is the way the die was going across the stage (-1 left to 1 right), `speed` its closing speed in px/s.
+   */
+  knock(id, { dir = 0, speed = 200 } = {}) {
+    const c = this.cards.get(id);
+    if (!c || c.holder !== null || c.downTo) return false;
+    const p = c.puppet;
+    const k = Math.min(1, speed / 900);
+    p.jv += dir * 260 * k;
+    p.leanV += -dir * 70 * k;
+    p.turnV += dir * 40 * k;
+    return true;
+  }
+
+  /** A card turns its head to a point of the floor until a moment on the shared clock (the dice, dice.md §7.1). */
+  lookAt(id, at, until) {
+    const c = this.cards.get(id);
+    if (!c || c.holder !== null || c.downTo || !at) return false;
+    c.attention = { at: { X: at.X, Z: at.Z }, until };
+    return true;
+  }
+
+  /**
+   * A card shows an emote once, on this screen only, from a moment on the shared clock (the dice, dice.md §7.1): nothing is
+   * written to the scene, because each screen that may read the roll's number reacts to it at the same shared moment, and a
+   * screen that may not shows nothing. It never replaces an emote the table gave the card; it shows over it for a while.
+   */
+  react(id, emote, t0) {
+    const c = this.cards.get(id);
+    if (!c || !EMOTES[emote]) return false;
+    c.reaction = { id: emote, t0, once: true };
+    return true;
+  }
+
   /** Who has the floor (a card's id, or null): they are lit, and the people on the stage turn their heads to them. */
   setSpeaker(id) { this.speaker = id && this.cards.has(id) ? id : null; }
 
@@ -415,13 +455,27 @@ export class Stage {
     return true;
   }
 
-  /** Where the hand is, in floor coordinates. */
+  /**
+   * Where the hand is, in floor coordinates: kept between the floor's back and front for this scene (a party card may come
+   * down as far as its rack) and, at that depth, on the painting across (core/hand.mjs).
+   */
   setHand(id, { x, z }) {
     const c = this.cards.get(id);
     if (!c || c.holder === null) return;
-    const L = this.opts.limits;
-    c.hand.x = clamp(x, L.x[0], L.x[1]);
-    c.hand.z = clamp(z, L.z[0], L.z[1]);
+    const R = this.floorReach;
+    c.hand.z = clamp(z, R.back, c.person?.pc === true ? R.rack : R.front);
+    const [x0, x1] = acrossAt(this.rig, c.hand.z);
+    c.hand.x = clamp(x, x0, x1);
+  }
+
+  /**
+   * The place on the floor for a held card's foot to be under a point of the reference page (px, py), for the screen that
+   * holds it: the floor there, stopped at the back and the front along the screen's own line (core/hand.mjs#floorUnder).
+   */
+  floorUnderHand(id, px, py) {
+    const c = this.cards.get(id);
+    const R = this.floorReach;
+    return floorUnder(this.rig, px, py, R.back, c?.person?.pc === true ? R.rack : R.front);
   }
 
   /**
@@ -453,7 +507,7 @@ export class Stage {
       c.puppet.home = "stage";
       c.puppet.scaleTo = FEEL.held;
       if (mark) this.#settle(c, mark, false);
-      else { c.puppet.restX = L.X; c.restZ = clamp(L.Z, this.opts.limits.z[0], this.opts.limits.z[1]); c.mark = null; }
+      else { c.puppet.restX = L.X; c.restZ = clamp(L.Z, this.floorReach.back, this.floorReach.front); c.mark = null; }
     }
     const result = { type: "drop", card: id, by, t: this.time, mark: mark?.id ?? null, rack: L.rack ?? null, X: c.puppet.restX, Z: c.restZ };
     this.events.push(result);
@@ -487,7 +541,7 @@ export class Stage {
     if (dock) return { X: dock.X, Z: dock.Z, mark: null, rack: null };
     // let go where the screen's own furniture would hide it (the deck's dial), it steps back up the stage until it is seen;
     // the holder's screen decides, and every other screen puts it where the holder's did
-    const free = { X: x, Z: clamp(z, this.opts.limits.z[0], this.opts.limits.z[1]) };
+    const free = { X: x, Z: clamp(z, this.floorReach.back, this.floorReach.front) };
     const seen = mark ? free : this.clearOfCover(free, c);
     return { X: seen.X, Z: seen.Z, mark: mark?.id ?? null, rack: null };
   }
@@ -689,8 +743,14 @@ export class Stage {
   #lookTo(c, held, now) {
     const L = this.opts.look;
     let target = null;
-    if (c.attention && c.attention.until > now) target = this.cards.get(c.attention.id) ?? null;
-    else c.attention = null;
+    if (c.attention && c.attention.until > now) {
+      if (c.attention.at) {
+        const at = c.attention.at;
+        const want = cheatOut(yawTo(c.puppet.x, c.Z, at.X, at.Z), { share: 0.8, max: 60 });
+        return clamp(want - c.yaw, -L.most, L.most);
+      }
+      target = this.cards.get(c.attention.id) ?? null;
+    } else c.attention = null;
     if (!target) {
       let best = L.reach;
       for (const h of held) {
@@ -873,7 +933,10 @@ export class Stage {
   }
 
   #emote(c, t) {
-    const e = c.person.emote;
+    const r = c.reaction;
+    const fresh = r && t >= r.t0 && t - r.t0 <= EMOTE_SHOWN;
+    if (r && !fresh && t - r.t0 > EMOTE_SHOWN) c.reaction = null;
+    const e = fresh ? r : c.person.emote;
     if (!e?.id) return null;
     // a habit comes round every few seconds for as long as the card has it; a reaction (`once`) is shown once and is gone
     const since = t - (e.t0 ?? 0);

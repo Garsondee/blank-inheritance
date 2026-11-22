@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-06",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "eAfpekjxzKYo9q6o",
+      "at": "2026-10-06T00:01:51.275Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 5 Oct, 19:39 (build 644269c86d0f2794).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 78 more\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n46 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

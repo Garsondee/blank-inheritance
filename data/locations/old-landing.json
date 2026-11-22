@@ -567,7 +567,12 @@
     "ref": "C2·98",
     "areaM2": 3143035.1,
     "withinRegionRef": null,
-    "containsRefs": [],
+    "containsRefs": [
+      "the-counting-house",
+      "the-day-board",
+      "the-harbour-kinema",
+      "the-waterfront-post-office"
+    ],
     "neighbourRefs": [],
     "sourceSession": "session-20260911-144323",
     "sourceLocalId": "item-181",

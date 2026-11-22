@@ -336,3 +336,83 @@ are named below as what she asked for and this build does not yet give her.
 | W4 | Record the look showing right now under a name of its own, filed where the scene's own author would have put it | lighting.md | bench |
 | W5 | A strip slot on the desk's own panel for another module to dock into (the dynamic-music desk's own strip) | lighting.md | bench |
 | W6 | **Not yet built, by her own request**: a larger UI mode with full fader/colour-wheel control, a Blind preview before GO, and a cue list — named here so they are not lost, waiting on her own use of the one mode that exists first | lighting.md | none |
+
+## X. Her twentieth and twenty-first messages: the audit, and her five answers (2026-11-21)
+
+She asked for a report on performance, the interface and the light, and three ways to rearrange the GM's controls
+(`reviews/stagecraft-audit-2026-11-21.md`), then answered it. Her words, from `~/.claude/rants/Blank Inheritance.md`:
+
+> There is a module for Foundry VTT associated with this project called 'StageCraft' - the module is fairly good but it has performance issues. It could also potentially do with having improved shadow and light rendering designed to avoid at all costs sharp pixel line shadows and instead make lighting a good deal more diffuse generally. It also has a UI but the UI has grown very large and it's a long way from ideal, investigate what exists and then offer me three different ways we could rearrange it to make it compact and better at doing the things a GM would want in a hurry.
+
+> 1.) I prefer wingrail and I'd like it to sit on the side of the Scene Runner itself in the Blank Inheritance module. 2.) It could go as small as 14 px. 3.) In general I'd like to do a pass over improving the lighting and shadows in general. [...] I would rather that shadows were subtle than obviously wrong looking. [...] 4.) FPS and slight lag when rapidly moving the characters around. I can tell it's not performance optimized very easily. 5.) No need. I know the performance isn't great because we've not spent much time on improving it. The goal is just any improvement at all. Please do the best job you can generally.
+
+The Scene Runner was retired on 2026-10-25; the GM Book, its successor, is the drawer the rail stands beside. Built the
+same day (`module.md` §41), except X4, which is a proposal of its own.
+
+| # | Idea | Where | Plates |
+|---|---|---|---|
+| X1 | The GM's controls compact, for what a GM wants in a hurry: the wing rail, six keys standing against the edge of the GM's left drawer, each opening one panel, one at a time. **Built, then moved into the GM Book the same day (AA2)**: she meant a key inside the Book, and the rail stood where an open Book pushes Foundry's own controls | module.md §41 | bench |
+| X2 | Nothing the GM's controls show is smaller than 14 px | module.md §41 | bench |
+| X3 | Light more diffuse, no sharp pixel-line shadows, and shadows subtle rather than obviously wrong | module.md §41 | bench |
+| X4 | **Prototype built (passes 1 and 2), adopted as Z1**: perspective first (vanishing points), then surfaces (a room's box), then simple 3D shapes with depth, then diffuse light and soft shadows, made for each painting by a separate program that runs many passes over it | scene-geometry.md | none |
+| X5 | Smoother, with less lag, when cards are moved about quickly; any improvement at all | module.md §41 | bench |
+
+## Y. Her twenty-second message: dice, and the owners' marks (2026-11-21)
+
+Sent while the wing rail was being finished. Her words, from `~/.claude/rants/Blank Inheritance.md`:
+
+> I would like you to add dice rolling into Stage Craft. The dice roll into the 3D zone we decide, it bounces off the cards of players and NPCs, it comes to rest on the ground floor, then rises up and reveals it's number to the players by turning the upper face to show them. We are not random number generating ourselves, we're taking Foundry VTT's numbers and displaying them as thrown dice. I'd like the dice to have an elegant appearance with an easy to read attractive font. It will need to be able to be high performance when lots of dice are being rolled at the same time.
+>
+> Also, can we find a nicer more subtle way to show which card is owned by what player, the neon donuts aren't a great fit for the visuals.
+
+| # | Idea | Where | Plates |
+|---|---|---|---|
+| Y1 | **Built and live (Stagecraft 0.20.0, 2026-11-21; dice.md §15)**: Foundry's rolls thrown on every stage scene on every screen, cards react by mood; not yet on the flat stage, no natural 20 glint, no per-scene switch. The idea: dice thrown onto the stage, into the zone the table decides, off the cards, coming to rest on the floor, then rising and turning the face that came up to the players; Foundry's own numbers, never ours; elegant, with an easy to read face; fast with many at once | dice.md | none |
+| Y2 | Which card is whose, shown quietly: a band of lacquer in the owner's colour painted round the stick, instead of a glowing ring | module.md §41 | bench |
+| Y3 | **Later, not built**: effects for the four degrees of success shown to the players as effects, and bigger effects of their own for natural 1s and 20s; cards that react to a roll come first, in the dice build | dice.md §7.2 | none |
+| Y4 | **Not yet built**: a proper set of settings for Stagecraft as a whole, as for the dice: how it looks, performance tiers, per player in most cases, per world for the GM's own choices | dice.md §12.1 | none |
+
+## Z. Her twenty-third message: scene geometry is part of 2.0 (2026-11-21)
+
+Sent after the three contact sheets of the scene-geometry prototype (`reviews/scene-geometry/`). Her words, from
+`~/.claude/rants/Blank Inheritance.md`:
+
+> This is perfect. This is the tool that we need to improve scenes visually in Stagecraft. For now I just want you to make this part of the 2.0 process, record it all formally, every scene when it gets new visuals (which all scenes will do when we go 2.0) will need to be carefully analysed by this system first to work out scale, perspective and the lighting positions and generally each scene deserves careful care and attention. You don't have to undertake this work now however because we're in the process of recreating the scene artwork, no point in doing much work yet but don't forget this tool and approach are now a key part of making Stage Craft look really good in Blank Inheritance.
+
+Recorded as Plot 2.0's D117 (`reviews/plot-2.0/ART.md` section 2a). Waits for the new scene art.
+
+| # | Idea | Where | Plates |
+|---|---|---|---|
+| Z1 | **Adopted, waiting for the new art**: every scene painting, when it gets new visuals in 2.0, is measured by scene geometry first (scale, perspective, where the lights are), with careful attention, before it goes on the stage | scene-geometry.md §7 | none |
+| Z2 | **Built**: five test beds, paintings with no story measured from scratch by scene geometry and staged in their own folder, "Stagecraft tests", for testing the new approach and Stagecraft in general (the office, the warehouse, the wet street, the neon front, the atrium; and a sixth the same day, the tatami room, for the last visual pass, module.md §42) | scene-geometry.md §8 | none |
+| Z3 | **Built for the test beds, the rule for every scene from now on**: cards at "some semblance of real scale", erring "slightly on the big side" (1.15 times life, sized from how high the painter's eye was; no bigger than lets the party of six stand in the wings), and marks placed "to tell the story" (Plot 2.0 D122) | scene-geometry.md §8 | none |
+
+## AA. Her twenty-fourth to twenty-seventh messages: Stagecraft on the live server (2026-11-21)
+
+Sent after she looked at the test beds on the live server, and three more in the minutes after. Her words, from
+`~/.claude/rants/Blank Inheritance.md`:
+
+> When I drag a card towards the back of the 'the atrium' scene instead of going towards the back it ends up moving right. The pillar on the left makes it hard to place a card in front of it, but I love that I can partially hide a card behind it which looks pretty good.
+>
+> The Stagecraft UI needs to be smaller and when I said it should be attached to the scene runner I meant it should be a button inside that Scene Runner perhaps at the top to open it.
+>
+> The grain is currently very wrong, it's more like a scrolling texture than evolving grain.
+>
+> I think we need to move the 'Objectives' system and put it in the lower UI rather than having it floating.
+>
+> if I pull the Scene Runner from one side and the Foundry UI from the other side in the camera needs to automatically frame itself to show as much of the scene as possible with a margin around the edge to give a little breathing room. If things are covered by the UI they become harder to use.
+>
+> The Scene Runner needs a way to shrink it's width and it would be nice to include a + / - set of buttons to change font size.
+>
+> The + / - means we're losing height on the Scene Runner and adding a whole row with very little on it, can we adjust for that please?
+>
+> Also, the admin button, could we move that into the Scene Runner too please. Make it big and bold, but it doesn't need to be square.
+
+| # | Idea | Where | Plates |
+|---|---|---|---|
+| AA1 | **Built**: a card carried by hand goes where the hand goes on the screen, as deep as the scene's own marks and behind its last pillar, never sideways; a card can stand in front of a pillar as well as half hidden behind it | module.md §43 | bench |
+| AA2 | **Built**: the GM's controls smaller, a row of small keys on one panel, opened from a Stage key at the top of the GM Book and standing in its drawer; a small Stage key on the stage when nothing gives them a home | module.md §43 | bench |
+| AA3 | **Built**: grain that boils, a fresh field every frame of film, not a texture sliding | module.md §43 | none |
+| AA4 | **Built**: the camera fits the whole scene in what the interface leaves, with breathing room, and refits by itself when the Book or Foundry's own interface moves; only the scene is drawn, black round it | module.md §43 | bench |
+| AA5 | **Built (the adventure)**: the objectives on the deck's left shoulder by default, a switch to the cast for the GM (and to the dossier for a player, whose shoulder it is); the floating tracker retired | module.md §43 | none |
+| AA6 | **Built (the adventure)**: the GM Book drawn narrower or wider by a grip on its edge; A- and A+ for its words, on its top line so they add no row; the Admin key there too, wide and bold | module.md §43 | none |

@@ -11,21 +11,34 @@
 //   node tools/story/story.mjs digest <scene>    what a scene says and relies on, compactly
 //   node tools/story/story.mjs context <id> [--all]   everything canon holds about one thing (read before writing about it)
 //   node tools/story/story.mjs brief <chapter|scene>  what is due there
+//   node tools/story/story.mjs research <id> [<id> ...]   one brief for a change: the things, the web around them, her words, what is sealed
+//   node tools/story/story.mjs ripple <id>       everything that leans on a thing, including sealed play material
+//   node tools/story/story.mjs sweep [--new]    the files outside canon that talk about the story, and what each is (canon/loose.json)
+//   node tools/story/story.mjs names [suggest <id> | set <id> "A, B, -C" | seed]   what each thing is called (links words to things)
 //   node tools/story/story.mjs when              the whole timeline as text
 //   node tools/story/story.mjs health            what needs attention before the table gets there
+//   node tools/story/story.mjs history               the lore before Episode 0, oldest first, public and SECRET (D107): the one version to retell
+//   node tools/story/story.mjs horizon [--full]  the whole plot near, middle and far, for a conversation about it (narrative-agent.md)
 //   node tools/story/story.mjs edit <id> <field> <value...>      change one detail (or `text`); never the status
 //   node tools/story/story.mjs ink <id> <Dnnn> decide|accept     pencil to ink, by a decision in Ingram's words
 //   node tools/story/story.mjs pencil <id> <Dnnn> ingram|claude  ink to pencil, by a decision
 //   node tools/story/story.mjs note [Nn --reply "..." | --done]  Ingram's notes from the timeline, and answering them
 //   node tools/story/story.mjs restore           put back what she set on the timeline wherever older words came back
+import { stampCore } from "./core.mjs";
 import path from "node:path";
 
-import { loadModel, checkModel, citations, factIndex, itemIndex, build, syncQuarters, timeReport, sceneHash } from "./lib.mjs";
+import { loadModel, checkModel, citations, factIndex, itemIndex, build, syncQuarters, timeReport, sceneHash, ROOT } from "./lib.mjs";
 import { contextPack, brief, whenReport, healthReport } from "./context.mjs";
 import { mergedInto } from "./merges.mjs";
 import { applyToFile, setField, setText, ink, pencil } from "./edit.mjs";
 import { notesOf, readNotesState, setNoteState, findTimelineReversions } from "./daybook.mjs";
 import { readPublished } from "../timeline/export.mjs";
+import { horizonReport } from "./horizon.mjs";
+import { historyText } from "../../module/blank-inheritance/scripts/core/timeline-history.mjs";
+import { snapshot } from "./snapshot.mjs";
+import { runNames } from "./names.mjs";
+import { researchBrief, ripple } from "./research.mjs";
+import { sweepReport } from "./sweep.mjs";
 
 const [cmd, arg, ...rest] = process.argv.slice(2);
 const model = loadModel();
@@ -85,6 +98,9 @@ switch (cmd) {
     process.exit(printProblems(mine) ? 1 : 0);
   }
   case "build": {
+    // New lines in the Core are stamped as Claude's the first time a build sees them (D116).
+    const stamp = stampCore(ROOT);
+    if (stamp.stamped) console.log(`the Core: ${stamp.stamped} new line(s) stamped`);
     const changed = build(model);
     console.log(changed.length ? changed.map((c) => "wrote " + c).join("\n") : "Everything in data/ already matches canon.");
     break;
@@ -116,11 +132,35 @@ switch (cmd) {
   case "brief":
     console.log(brief(model, arg));
     break;
+  case "research":
+    if (!arg) { console.log("Usage: story.mjs research <id> [<id> ...]   one brief for a change: the things, the web around them, her words, what is sealed, what to read next"); process.exit(1); }
+    console.log(researchBrief(model, [arg, ...rest].filter((x) => !x.startsWith("--"))));
+    break;
+  case "ripple":
+    if (!arg) { console.log("Usage: story.mjs ripple <id>   everything that leans on a thing, including sealed play material"); process.exit(1); }
+    console.log(ripple(model, arg));
+    break;
+  case "sweep":
+    console.log(sweepReport(model, undefined, { onlyNew: [arg, ...rest].includes("--new") }));
+    break;
+  case "names":
+    console.log(runNames(model, [arg, ...rest].filter((x) => x !== undefined)));
+    break;
   case "when":
     console.log(whenReport(model));
     break;
   case "health":
     console.log(healthReport(model, { publishedHash: readPublished()?.canonHash || null }));
+    break;
+  case "history": {
+    const { events, lines } = historyText(snapshot(model));
+    console.log(`# History: the lore before Episode 0 (${events.length} events, oldest first). Public is what the world knows; SECRET is what few or nobody do.
+`);
+    for (const l of lines) console.log(l);
+    break;
+  }
+  case "horizon":
+    console.log(horizonReport(snapshot(model), { full: arg === "--full" || rest.includes("--full"), notes: notesOf(model, readNotesState(model.root)) }));
     break;
   case "edit":
   case "ink":
@@ -180,6 +220,6 @@ switch (cmd) {
     process.exit(printProblems(checkModel(loadModel()).filter((p) => p.level === "error")) ? 1 : 0);
   }
   default:
-    console.log("Usage: story.mjs show <entity> | where <fact> | check | apply <Dnnn> | build | time | quarters | digest <scene> | context <id> | brief <chapter|scene> | when | health | edit <id> <field> <value> | ink <id> <Dnnn> decide|accept | pencil <id> <Dnnn> ingram|claude | note [Nn --reply \"...\" | --done] | restore");
+    console.log("Usage: story.mjs show <entity> | history | where <fact> | check | apply <Dnnn> | build | time | quarters | digest <scene> | context <id> | brief <chapter|scene> | when | health | horizon [--full] | edit <id> <field> <value> | ink <id> <Dnnn> decide|accept | pencil <id> <Dnnn> ingram|claude | note [Nn --reply \"...\" | --done] | restore");
     process.exit(cmd ? 1 : 0);
 }

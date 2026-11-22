@@ -72,3 +72,17 @@ export function parseHead(headLines, where) {
   }
   return { title, meta, text: words.join(" ").replace(/\s+/g, " ").trim() };
 }
+
+/** Her words in a decision record: every quoted paragraph ("> ..."), joined line by line. */
+export function quotesOf(text) {
+  const out = [];
+  let cur = null;
+  for (const line of String(text).replace(/\r\n/g, "\n").split("\n")) {
+    if (line.startsWith(">")) {
+      const words = line.replace(/^>\s?/, "");
+      if (!cur) { cur = []; out.push(cur); }
+      cur.push(words);
+    } else cur = null;
+  }
+  return out.map((p) => p.join("\n").trim()).filter(Boolean);
+}

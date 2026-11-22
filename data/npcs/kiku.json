@@ -78,7 +78,7 @@
     "facts": [
       {
         "id": "what-she-thinks-of-the-base-growing-into-the-quarter",
-        "text": "More uniforms every season, more sweeps after curfew, and she isn't sure how much longer she can keep this room the way it's always been.",
+        "text": "Kiku Enomoto, on the base growing into the entertainment quarter: more uniforms every season, more sweeps after curfew, and she isn't sure how much longer she can keep the Paper Lantern the way it's always been.",
         "revealTrigger": {
           "skill": "diplomacy",
           "dc": "her Will DC, friendly attitude or better"

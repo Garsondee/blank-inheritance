@@ -1,16 +1,15 @@
 /**
  * The lighting desk's interface, for the GM alone (design/stagecraft/lighting.md). Two modes in one component, as
- * Ingram asked for: a small round key, in host.topRow with the GM's other master furniture (the fold toggle, the
- * table's health pill), showing a swatch of whatever the stage is lit by right now; and, on a click, a floating
- * panel — type-to-summon first (a search box over every look, built-in and the scene's own), the fade time,
- * Record, and a strip slot other modules dock into (the music desk's own strip). The panel is a popover on the
- * page itself, the same reasoning a card's menu already uses (card-menu.mjs): the stage sits under every window,
- * so nothing here is drawn INTO it.
+ * Ingram asked for: a key showing a swatch of whatever the stage is lit by right now; and, on a press, the desk —
+ * type-to-summon first (a search box over every look, built-in and the scene's own), the fade time, Record, and a
+ * strip slot other modules dock into (the music desk's own strip).
  *
- * The key used to float top-right on its own, "so it never collides with the centred strips" — moved into the
- * centred row instead (2026-10-25, Ingram: "bad positioning, it's under the Foundry VTT UI... put it in the
- * Stagecraft general controls which are centered on the scene"), since that reasoning had it sitting under
- * Foundry's own UI there, and the centred row is exactly where she wants a future dynamic-music key too.
+ * Since 2026-11-21 the key is the wing rail's Light key and the desk is drawn into the rail's Light panel (rail.mjs;
+ * the host passes `key` and `mount`). Without them, as before, it makes its own small round key and opens the desk as
+ * a popover on the page itself (the same reasoning a card's menu uses, card-menu.mjs: the stage sits under every
+ * window, so nothing here is drawn INTO it). Where the key has stood: top right on its own; then (2026-10-25, Ingram:
+ * "bad positioning, it's under the Foundry VTT UI... put it in the Stagecraft general controls which are centered on
+ * the scene") in the centred row; now on the rail, beside the GM's left drawer.
  *
  * Not built yet, by design (ledger group W): a full fader/colour-wheel programmer, Blind preview before GO, and a cue
  * LIST (several looks queued in order) — the type-to-summon key is the primary surface Ingram asked for; these are
@@ -47,21 +46,33 @@ export function registerDeskStrip(provider) {
 }
 
 export class LightDesk {
-  constructor(host) {
+  /**
+   * `key` and `mount` put the desk in the wing rail (rail.mjs): the rail's Light key shows the swatch and opens the rail's
+   * Light panel, and the desk is drawn into `mount` there, with the rail deciding when it opens and shuts. Without them it makes
+   * its own key and opens as a popover under it.
+   */
+  constructor(host, { key = null, mount = null } = {}) {
     this.host = host;
     this.fadeSec = 4;
     this.panel = null;
+    this.mount = mount;
     this.onDown = (e) => { if (this.panel && !this.panel.contains(e.target) && e.target !== this.key) this.close(); };
     this.onKey = (e) => { if (this.panel && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); this.close(); } };
 
-    this.key = document.createElement("button");
-    this.key.type = "button";
-    this.key.className = "stagecraft-light-key";
+    if (key) {
+      this.key = key;
+      this.ownKey = false;
+    } else {
+      this.key = document.createElement("button");
+      this.key.type = "button";
+      this.key.className = "stagecraft-light-key";
+      this.key.setAttribute("aria-haspopup", "true");
+      this.key.setAttribute("aria-expanded", "false");
+      this.key.addEventListener("click", () => this.toggle());
+      (host.topRow ?? host.root).append(this.key);
+      this.ownKey = true;
+    }
     this.key.title = t("STAGECRAFT.Light.Key");
-    this.key.setAttribute("aria-haspopup", "true");
-    this.key.setAttribute("aria-expanded", "false");
-    this.key.addEventListener("click", () => this.toggle());
-    (host.topRow ?? host.root).append(this.key);
     this.refresh();
   }
 
@@ -70,7 +81,7 @@ export class LightDesk {
 
   dispose() {
     this.close();
-    this.key?.remove();
+    if (this.ownKey) this.key?.remove();
     this.key = null;
   }
 
@@ -91,8 +102,9 @@ export class LightDesk {
     if (this.panel || !this.key) return;
     const el = document.createElement("div");
     el.id = "stagecraft-light-desk";
-    el.setAttribute("popover", "manual");
-    el.setAttribute("role", "dialog");
+    if (this.mount) el.classList.add("docked");
+    else el.setAttribute("popover", "manual");
+    el.setAttribute("role", this.mount ? "group" : "dialog");
     el.setAttribute("aria-label", t("STAGECRAFT.Light.Label"));
     el.innerHTML = `
       <input type="search" class="light-desk-search" placeholder="${t("STAGECRAFT.Light.Search")}" autocomplete="off">
@@ -107,10 +119,14 @@ export class LightDesk {
       </div>
       <div class="light-desk-strips"></div>
     `;
-    document.body.append(el);
     this.panel = el;
-    this.key.setAttribute("aria-expanded", "true");
-    try { el.showPopover?.(); } catch { /* already shown, or no popovers here: the z-index holds it on top */ }
+    if (this.mount) {
+      this.mount.append(el);
+    } else {
+      document.body.append(el);
+      this.key.setAttribute("aria-expanded", "true");
+      try { el.showPopover?.(); } catch { /* already shown, or no popovers here: the z-index holds it on top */ }
+    }
 
     el.querySelector(".light-desk-search").addEventListener("input", (e) => this.#renderList(e.target.value));
     for (const b of el.querySelectorAll("[data-fade]")) {
@@ -124,6 +140,7 @@ export class LightDesk {
 
     this.#renderList();
     this.#mountStrips();
+    if (this.mount) return;               // in the rail's panel: the rail places it, and puts it away
     this.#place();
     document.addEventListener("pointerdown", this.onDown, true);
     document.addEventListener("keydown", this.onKey, true);
@@ -135,7 +152,7 @@ export class LightDesk {
     document.removeEventListener("keydown", this.onKey, true);
     this.panel.remove();
     this.panel = null;
-    this.key?.setAttribute("aria-expanded", "false");
+    if (!this.mount) this.key?.setAttribute("aria-expanded", "false");
   }
 
   /** The panel hangs under the key, kept on screen (the same corner-clamping reasoning card-menu.mjs's own placement uses). */

@@ -34,8 +34,8 @@ Days later the whole base goes into lockdown: every door sealed, everyone held a
 status: sketch · by: claude · source: D071, D040 · from: cb:ch08.table.6 · kind: event · pace: up · threads: the-directorate, the-watcher
 
 ### beat--report-the-lens
-Report what they saw through the lens? Report it, and the Directorate files it as a hallucination, as it filed Manako's forty-four years ago, because it still doesn't know the Watcher exists; keep quiet, and the lens stays their secret.
-status: sketch · by: claude · source: D071 · from: cb:ch08.choices.0, cb:ch08.gm.6 · kind: choice · threads: the-directorate, the-watcher
+Report what they saw through the lens? Report it, and the Directorate files it as a hallucination, as it put Manako's spill down to overwork forty-two years ago, because it still doesn't know the Watcher exists; keep quiet, and the lens stays their secret.
+status: sketch · by: claude · source: D071, D106 · from: cb:ch08.choices.0, cb:ch08.gm.6 · kind: choice · threads: the-directorate, the-watcher
 
 ### beat--their-mail
 Their mail. Confront the Deputy Director, use the channel to feed out false plans, or move to paper.

@@ -13,6 +13,8 @@
  */
 
 import { deckIdFor, deckView, drawEvent, normalizeDeckState, putBack, witness } from "../core/event-deck.mjs";
+import { bookState, updateBook } from "./book.mjs";
+import { setAttitude as setBookAttitude } from "../core/book/state.mjs";
 import { restHealing, restOf } from "../core/rest.mjs";
 import { dealRumours, setsFor } from "../core/rumours.mjs";
 import {
@@ -200,11 +202,23 @@ function allFactions() {
  * Everything the haunt engine keeps for one haunt, as stored: its deck, its place's attitudes and upgrades, every
  * faction's standing, and its rumour mill. The GM Book reads these and decides what to show (core/book/haunt.mjs).
  */
+/**
+ * A place's stored state with each regular's personal attitude taken from the attitude ledger (the GM Book's state,
+ * core/attitudes.mjs; 2026-11-22): a regular has one attitude to the group wherever they are met. The place keeps its own
+ * history, upgrades and setbacks; a faction keeps its own standing.
+ */
+function placeWithLedger(brief, stored) {
+  const ledger = bookState().attitudes ?? {};
+  const attitudes = {};
+  for (const r of regularsOf(brief)) if (Object.prototype.hasOwnProperty.call(ledger, r.id)) attitudes[r.id] = ledger[r.id];
+  return { ...(stored ?? {}), attitudes };
+}
+
 export function hauntStores(brief) {
   const decks = allDecks();
   return {
     deckState: normalizeDeckState(decks[deckIdFor(brief)]),
-    placeState: allPlaces()[hauntKey(brief)] ?? null,
+    placeState: placeWithLedger(brief, allPlaces()[hauntKey(brief)]),
     factionState: allFactions(),
     rumourState: decks[rumourKey(brief)] && typeof decks[rumourKey(brief)] === "object" ? decks[rumourKey(brief)] : {}
   };
@@ -214,7 +228,7 @@ export function hauntStores(brief) {
 export function regularsContext(brief) {
   if (!brief?.haunt) return null;
   const key = hauntKey(brief);
-  const regulars = regularsView(brief, allPlaces()[key], allFactions());
+  const regulars = regularsView(brief, placeWithLedger(brief, allPlaces()[key]), allFactions());
   return regulars.length ? { key, regulars } : null;
 }
 
@@ -257,9 +271,14 @@ export async function shiftRegularFor(brief, regularId, change, why = null) {
   if (!game.user?.isGM || !brief?.haunt) return null;
   const key = hauntKey(brief);
   const regular = regularsOf(brief).find((r) => r.id === regularId);
-  const { state, entry } = shiftRegular(brief, allPlaces()[key], regularId, change, { why, at: new Date().toISOString() });
+  const at = new Date().toISOString();
+  const { state, entry } = shiftRegular(brief, placeWithLedger(brief, allPlaces()[key]), regularId, change, { why, at });
   if (!entry) return null;
-  await game.settings.set(MODULE_ID, SETTING_ATTITUDES, { ...allPlaces(), [key]: state });
+  // the place keeps its history; the regular's step itself goes in the attitude ledger, the one place it lives
+  await game.settings.set(MODULE_ID, SETTING_ATTITUDES, { ...allPlaces(), [key]: { ...state, attitudes: {} } });
+  if (entry.from !== entry.to) {
+    await updateBook((s) => setBookAttitude(s, regularId, entry.to, { at, name: entry.name, why, by: "haunt", where: brief.title ?? brief.id, from: entry.from }));
+  }
   if (entry.from !== entry.to) await log(`${brief.title ?? brief.id}: ${entry.name} is now ${entry.to}${why ? ` (${why})` : ""}.`);
   if (regular?.faction) {
     const { state: factionState, entry: factionEntry } = shiftFaction(allFactions()[regular.faction], regular.faction, regular.faction, change, {

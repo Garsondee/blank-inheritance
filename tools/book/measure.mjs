@@ -31,7 +31,8 @@ const out = path.resolve(REPO, process.argv.includes("--out") ? process.argv[pro
 const EP1 = "episode-c1e1-mothers-maiden-name";
 const BRIEFS = ["from-up-here", "the-road-in", "intake-medicals", "assembly", "school-first-period", "kit-issue", "school-second-period", "the-errand", "the-tram-back", "canteen", "the-walk-down", "flood-tunnel"].map((s) => `episode-c1e1--${s}`);
 const RUNNER_MODES = { runnerCompact: { folds: {}, width: 0 }, runnerShowAll: { folds: { detail: true }, width: 0 }, runnerAsFound: { folds: { detail: true }, width: 0.2424 } };
-const BOOK_SIZES = ["comfortable", "wide"];
+// the Book at its usual width, and drawn wide (half the window) with the grip on its edge
+const BOOK_SIZES = { comfortable: 0, wide: 0.5 };
 
 const { books } = await readBook();
 const scenes = books.find((b) => b.episode.id === "c1e1").scenes.map((s) => s.id);
@@ -81,9 +82,9 @@ try {
   await page.evaluate(async () => {
     await game.settings.set("blank-inheritance", "bookState", { version: 1, episode: "c1e1", reading: null, live: null, liveSince: null, flags: {}, picks: {}, attitudes: {}, landings: {}, results: {}, read: {}, threads: {}, events: [] });
   });
-  for (const size of BOOK_SIZES) {
+  for (const [size, share] of Object.entries(BOOK_SIZES)) {
     result.book[size] = {};
-    await page.evaluate(async (s) => game.settings.set("blank-inheritance", "bookSize", s), size);
+    await page.evaluate(async (s) => game.settings.set("blank-inheritance", "bookWidth", Math.round(window.innerWidth * s)), share);
     for (const scene of scenes) {
       await page.evaluate(async (s) => game.modules.get("blank-inheritance").api.openBook("c1e1", s), scene);
       await sleep(1500);
@@ -99,7 +100,7 @@ try {
       result.book[size][scene] = measureOf(ratios);
     }
   }
-  await page.evaluate(async () => game.settings.set("blank-inheritance", "bookSize", "comfortable"));
+  await page.evaluate(async () => game.settings.set("blank-inheritance", "bookWidth", 0));
 } finally {
   await browser.close();
 }

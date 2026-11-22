@@ -1251,6 +1251,90 @@
         "at-the-panels": { "label": "At the north panels", "tip": "The party crowds the north panels to override the compactor.", "formation": { "kind": "huddle", "focus": [0.635,0.78], "who": "party", "gait": "hurry" } },
         "everyone-back": { "label": "Back to the edges", "tip": "The party steps back to the edges of the room.", "home": true, "party": true }
       }
+    },
+    "test-bed-office": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/episode-c1e2--the-hammer.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.6, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.948],
+        "lights": [{"id": "sun", "at": [0.97, 0.05], "below": 0.95, "colour": [255, 222, 170], "intensity": 1.0, "flicker": 0.01, "shadow": true}, {"id": "window-2", "at": [0.5, 0.25], "below": 0.97, "colour": [222, 224, 205], "intensity": 0.45, "flicker": 0.01}],
+        "occluders": [{"id": "desk", "poly": [[0.285, 0.655], [0.71, 0.655], [0.71, 0.945], [0.285, 0.945]], "base": 0.945, "x": 0.497, "hideAtMost": 0.5}, {"id": "chair", "poly": [[0.16, 0.62], [0.285, 0.62], [0.285, 0.955], [0.16, 0.955]], "base": 0.955, "x": 0.222}],
+        "marks": [{"id": "behind-the-desk", "at": [0.5, 0.9], "label": "behind the desk"}, {"id": "before-the-desk", "at": [0.3, 0.965], "label": "before the desk"}, {"id": "by-the-cabinets", "at": [0.8, 0.95], "label": "by the cabinets"}],
+        "chalk": {"mode": "anywhere", "box": [0.405, 0.978]}
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6}
+    },
+    "test-bed-warehouse": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/episode-c1e2--the-long-afternoon.webp", "size": [1536, 768]},
+        "rig": {"horizon": 0.666, "floorFront": 0.99, "depth": 1.1, "vanish": 0.522, "lift": 250},
+        "cardScale": 1.22,
+        "ambient": 1.6,
+        "focus": [0.5, 0.904],
+        "lights": [{"id": "window-1", "at": [0.854, 0.461], "below": 0.84, "colour": [255, 205, 140], "intensity": 1.0, "flicker": 0.01, "shadow": true}, {"id": "window-2", "at": [0.646, 0.633], "below": 0.82, "colour": [222, 180, 129], "intensity": 0.5, "flicker": 0.01}, {"id": "lamp-3", "at": [0.818, 0.262], "below": 0.866, "colour": [228, 165, 109], "intensity": 0.35, "flicker": 0.05}, {"id": "street-lamp", "at": [0.34, 0.165], "below": 0.86, "colour": [255, 190, 120], "intensity": 0.35, "flicker": 0.05}],
+        "occluders": [{"id": "left-clutter", "poly": [[0.0, 0.68], [0.19, 0.68], [0.19, 0.865], [0.0, 0.865]], "base": 0.865, "x": 0.095}, {"id": "right-clutter", "poly": [[0.8, 0.7], [1.0, 0.7], [1.0, 0.85], [0.8, 0.85]], "base": 0.85, "x": 0.9}],
+        "marks": [{"id": "in-the-sun", "at": [0.6, 0.83], "label": "in the shaft of sun"}, {"id": "by-the-door", "at": [0.24, 0.875], "label": "by the doorway"}, {"id": "among-the-junk", "at": [0.86, 0.88], "label": "among the junk"}],
+        "chalk": {"mode": "anywhere", "box": [0.405, 0.978]}
+      },
+      "partyRow": {"y": 0.975, "wings": [0.135, 0.865], "step": 0.109, "back": 0.012, "of": 6}
+    },
+    "test-bed-wet-street": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/episode-c1e2--first-contact.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.508, "floorFront": 0.99, "depth": 1.1, "vanish": 0.405, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.825],
+        "lights": [{"id": "lamp-1", "at": [0.636, 0.593], "below": 0.75, "colour": [255, 228, 185], "intensity": 1.0, "flicker": 0.05, "shadow": true}, {"id": "lamp-2", "at": [0.562, 0.383], "below": 0.72, "colour": [230, 174, 109], "intensity": 0.55, "flicker": 0.05}, {"id": "lamp-3", "at": [0.43, 0.534], "below": 0.6, "colour": [209, 154, 102], "intensity": 0.35, "flicker": 0.05}, {"id": "harbour-sky", "at": [0.86, 0.3], "below": 0.8, "colour": [120, 150, 172], "intensity": 0.35, "flicker": 0.01}],
+        "occluders": [{"id": "tram", "poly": [[0.48, 0.26], [0.7, 0.26], [0.7, 0.69], [0.48, 0.69]], "base": 0.69, "x": 0.59, "riser": false}, {"id": "crates", "poly": [[0.0, 0.63], [0.085, 0.63], [0.085, 0.83], [0.0, 0.83]], "base": 0.83, "x": 0.043}],
+        "marks": [{"id": "in-the-headlight", "at": [0.6, 0.77], "label": "in the headlight"}, {"id": "by-the-crates", "at": [0.17, 0.88], "label": "by the crates"}, {"id": "at-the-quay", "at": [0.86, 0.79], "label": "at the quay's edge"}],
+        "chalk": {"mode": "anywhere", "box": [0.405, 0.978]}
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6}
+    },
+    "test-bed-neon-front": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/episode-c1e2--the-night-off.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.86, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 0.49,
+        "ambient": 1.6,
+        "focus": [0.5, 0.965],
+        "lights": [{"id": "lamp-1", "at": [0.445, 0.72], "below": 0.965, "colour": [255, 96, 80], "intensity": 1.0, "flicker": 0.05, "shadow": true}, {"id": "lamp-2", "at": [0.905, 0.706], "below": 0.965, "colour": [248, 218, 169], "intensity": 0.5, "flicker": 0.05}, {"id": "lamp-3", "at": [0.167, 0.772], "below": 0.965, "colour": [188, 208, 197], "intensity": 0.45, "flicker": 0.05}, {"id": "lamp-4", "at": [0.606, 0.693], "below": 0.965, "colour": [236, 124, 103], "intensity": 0.55, "flicker": 0.05}, {"id": "lamp-5", "at": [0.439, 0.846], "below": 0.97, "colour": [235, 178, 122], "intensity": 0.5, "flicker": 0.05}, {"id": "city-glow", "at": [0.9, 0.2], "below": 0.97, "colour": [90, 140, 150], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [{"id": "railing", "poly": [[0.0, 0.905], [0.32, 0.905], [0.32, 0.995], [0.0, 0.995]], "base": 0.995, "x": 0.16}],
+        "marks": [{"id": "under-the-awning", "at": [0.33, 0.96], "label": "under the red awning"}, {"id": "by-the-lanterns", "at": [0.7, 0.96], "label": "by the lanterns"}],
+        "chalk": {"mode": "anywhere", "box": [0.405, 0.978]}
+      },
+      "partyRow": {"y": 0.975, "wings": [0.099, 0.901], "step": 0.044, "back": 0.012, "of": 6}
+    },
+    "test-bed-atrium": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/directorate-headquarters--atrium.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.8, "floorFront": 0.94, "depth": 1.1, "vanish": 0.397, "lift": 250},
+        "cardScale": 0.53,
+        "ambient": 1.6,
+        "focus": [0.5, 0.888],
+        "lights": [{"id": "window-1", "at": [0.741, 0.232], "below": 0.88, "colour": [208, 223, 229], "intensity": 1.0, "flicker": 0.01, "shadow": true}, {"id": "window-2", "at": [0.977, 0.62], "below": 0.9, "colour": [175, 202, 221], "intensity": 0.6, "flicker": 0.01}],
+        "occluders": [{"id": "front-left-column", "poly": [[0.0, 0.05], [0.125, 0.05], [0.125, 0.88], [0.0, 0.88]], "base": 0.88, "x": 0.062, "riser": false}, {"id": "left-column", "poly": [[0.155, 0.05], [0.245, 0.05], [0.245, 0.84], [0.155, 0.84]], "base": 0.84, "x": 0.2, "riser": false}, {"id": "middle-column", "poly": [[0.375, 0.05], [0.44, 0.05], [0.44, 0.83], [0.375, 0.83]], "base": 0.83, "x": 0.407, "riser": false}, {"id": "right-column", "poly": [[0.795, 0.05], [0.895, 0.05], [0.895, 0.86], [0.795, 0.86]], "base": 0.86, "x": 0.845, "riser": false}],
+        "marks": [{"id": "foot-of-the-stair", "at": [0.68, 0.835], "label": "at the foot of the stair"}, {"id": "between-the-columns", "at": [0.3, 0.86], "label": "between the columns"}, {"id": "in-the-light", "at": [0.58, 0.885], "label": "in the light"}],
+        "chalk": {"mode": "anywhere", "box": [0.405, 0.93]}
+      },
+      "partyRow": {"y": 0.928, "wings": [0.101, 0.899], "step": 0.047, "back": 0.012, "of": 6}
+    },
+    "test-bed-tatami-room": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/stagecraft-test--tatami-room.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.583, "floorFront": 0.99, "depth": 1.1, "vanish": 0.391, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.902],
+        "lights": [{"id": "sun", "at": [0.97, 0.47], "below": 0.9, "colour": [255, 196, 130], "intensity": 1.1, "flicker": 0.01, "shadow": true}, {"id": "window-2", "at": [0.45, 0.42], "below": 0.79, "colour": [205, 226, 214], "intensity": 0.45, "flicker": 0.01}],
+        "occluders": [{"id": "low-table", "poly": [[0.305, 0.735], [0.525, 0.735], [0.525, 0.85], [0.305, 0.85]], "base": 0.85, "x": 0.415, "hideAtMost": 0.25}, {"id": "armchair", "poly": [[0.1, 0.62], [0.26, 0.62], [0.26, 0.86], [0.1, 0.86]], "base": 0.86, "x": 0.18}],
+        "marks": [{"id": "at-the-table", "at": [0.415, 0.815], "label": "at the low table"}, {"id": "in-the-sun", "at": [0.6, 0.9], "label": "in the sunlight"}, {"id": "by-the-window", "at": [0.5, 0.8], "label": "by the window"}, {"id": "by-the-armchair", "at": [0.25, 0.93], "label": "by the armchair"}, {"id": "at-the-screens", "at": [0.85, 0.925], "label": "at the open screens"}],
+        "chalk": {"mode": "anywhere", "box": [0.405, 0.978]}
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6}
     }
   }
 }

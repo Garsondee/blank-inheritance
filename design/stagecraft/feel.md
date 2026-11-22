@@ -19,7 +19,7 @@ stick is held.*
 Three sensations, one model:
 
 - **The stick.** Pick a card up and a stick comes out underneath it. It is brass at the top, lacquered wood below, with a
-  ring of the holder's colour at the hand. Put the card down and it goes. (§2)
+  band of its owner's colour painted round it at the hand. Put the card down and it goes. (§2)
 - **The wiggle.** The card follows the hand a moment late and leans away from the way the hand is going. Swing it hard
   and it leans hard; stop dead and it wobbles two or three times and settles. (§3)
 - **The bang.** A card in a hand that hits another card makes it jolt and spin, once, and the two come apart. It never
@@ -55,7 +55,7 @@ stick on the stage; in the wings every card shows a short handle, which is what 
 |---|---|---|
 | **Collar** | Brass, the card stands on it | The campaign's brass, and the join the card hinges on |
 | **Grip** | Turned dark wood, tapering to the hand, with a highlight down one side | A real handle; reads on a dark painting |
-| **Hand ring** | A ring at the grip in the holder's colour, glowing | Whose hand is on it. A remote holder's ring also carries their name |
+| **Owner's band** | A band of lacquer painted round the grip at the hand, in the colour of the player whose card it is; it does not glow (a glowing ring stood here until 2026-11-21: "the neon donuts aren't a great fit for the visuals") | Whose card it is, quietly; the enamel strip on the card's foot says the same. A remote holder's name still shows beside the card |
 | **Length** | 134 px at scale 1 in the 3D spike (150 px in the CSS lab, with its collar) | Long enough to see, short enough to keep the card in the scene |
 
 **Rules.**

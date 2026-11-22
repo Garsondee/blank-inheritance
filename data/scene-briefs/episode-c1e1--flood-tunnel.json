@@ -399,6 +399,17 @@
         "shucks.rand-signs",
         "shucks.rand-signs-whatever"
       ]
+    },
+    {
+      "id": "level-two",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "Everyone goes up to level 2: their characters and their machines, before the night's rest.",
+      "facts": [],
+      "gmFacts": [
+        "party.levels-fast"
+      ]
     }
   ],
   "artefacts": [],
@@ -498,7 +509,7 @@
           "id": "somewhere-new",
           "label": "Somewhere new",
           "blurb": "You don't know what's there, or what it gives. That's the point.",
-          "placeRef": "the-market-hall-456",
+          "placeRef": "the-slope-market-hall",
           "briefRef": "discovery--the-magic-show",
           "mystery": true
         }

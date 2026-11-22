@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-01",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "id": "f7q5sgJgcdI3QvXZ",
+      "at": "2026-10-01T01:13:01.527Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Acrobatics check.\n@Check[acrobatics]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "3GKREp2x0GuNQCP3",
+      "at": "2026-10-01T01:13:02.947Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Acrobatics check.\n@Check[acrobatics]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "MpG6rH2bLO2GNs9a",
+      "at": "2026-10-01T01:13:03.877Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Acrobatics check.\n@Check[acrobatics]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "xRAH84MCa8hi8ORZ",
+      "at": "2026-10-01T01:13:06.029Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Requesting a Perception check.\n@Check[perception]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "tEsXavbYX5DIyk9x",
+      "at": "2026-10-01T01:16:32.763Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 1 Oct, 02:16), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "Pfp03XDbm5HUSYYw",
+      "at": "2026-10-01T01:22:35.826Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 1 Oct, 02:16 (build 84478a6a66a6be65).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nAudio playlists rebuilt: Music — Briefing, Music — Relaxed, Music — Thoughtful, Music — Reserved, Ambience — Crowd, Ambience — Medical\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n34 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "hVenTZdBpN6F2NjG",
+      "at": "2026-10-01T01:23:32.183Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated (you asked)\nContent deployed 1 Oct, 02:16 (build 84478a6a66a6be65).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\n34 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "bkmulGSbzwLI1Qzg",
+      "at": "2026-10-01T01:28:27.372Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "@Check[acrobatics|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[arcana|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[athletics|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[computers|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[crafting|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[deception|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[diplomacy|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[intimidation|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[medicine|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[nature|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[occultism|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[performance|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[piloting|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[religion|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[society|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[stealth|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[survival|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem] or @Check[thievery|dc:15|options:bi-runner:episode-c1e1--the-road-in:the-small-problem]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "2GO5bE9KvYuLMhlz",
+      "at": "2026-10-01T01:29:10.977Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "@Check[occultism|dc:17|options:bi-runner:episode-c1e1--the-road-in:a-mark-at-head-height] or @Check[crafting|dc:17|options:bi-runner:episode-c1e1--the-road-in:a-mark-at-head-height] or @Check[society|dc:17|options:bi-runner:episode-c1e1--the-road-in:a-mark-at-head-height]",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "yS14FQGjrRxDwIVu",
+      "at": "2026-10-01T01:53:51.673Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated (you asked)\nContent deployed 1 Oct, 02:16 (build 84478a6a66a6be65).\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nAudio playlists rebuilt: Music — Relaxed, Music — Reserved, Ambience — Nature\n34 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "1Ta03ZxqAXNsFjoW",
+      "at": "2026-10-01T11:46:13.848Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "World updated to the latest content\nContent deployed 1 Oct, 12:35 (build 0ce613072a6a88d5).\nNew scenes: The General Hospital, An Early Night, The Bathhouse, The Shrine Gate, The Crew Mess, The Card Game, The Rumour Mill, The Roof and 4 more\nRemoved old documents: Basile Aucourt (actor), canteen-manager (actor), caretaker (actor), chief-draughtsman (actor), Chiyo Nakamura (actor), commander (actor), comms-officer (actor), Daisuke Kanno (actor) and 72 more\nScenes whose content changed: Assembly, Canteen, Flood Tunnel Clearance, From Up Here, Intake Medicals, Kit Issue, School: First Period, School: Second Period and 6 more\nEpisodes changed: episode-c1e1-mothers-maiden-name\nThe scene list itself changed.\nAudio playlists rebuilt: Music — Relaxed, Music — Reserved\nModule code changed. Anyone who had Foundry open before this update should reload it (F5).\n34 scenes checked against the latest content.\nNeeds a look:\n\"01. The City\": token vision and fog were on; turned off so players can read the whole map",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    },
+    {
+      "id": "onUpmDLFWA7CPz56",
+      "at": "2026-10-01T12:57:31.207Z",
+      "author": "Gamemaster",
+      "speaker": null,
+      "text": "Blank Inheritance: new content is on the server (deployed 1 Oct, 13:57), with new module code. Reload Foundry (F5) and the world will update itself.",
+      "rolls": [],
+      "check": null,
+      "links": [],
+      "harvestKind": null
+    }
+  ]
+}

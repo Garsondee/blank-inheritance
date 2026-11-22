@@ -1,9 +1,11 @@
 /* =====================================================================
-   OBJECTIVES — the tracker and the Journal (design/objectives.md, D057)
+   OBJECTIVES — on the deck and in the Journal (design/objectives.md, D057)
    ---------------------------------------------------------------------
-   The tracker is an instrument: black glass in a brushed-silver bezel,
-   the deck's own hardware, with exactly one warm reading, amber, for the
-   objective being tracked (visual-identity.md §1, the north star). The
+   The objectives stand on the deck's left shoulder, one line each on its
+   black screen, with exactly one warm reading, amber, for something new
+   (visual-identity.md §1, the north star). Until 2026-11-21 they were a
+   tracker floating at the top right; Ingram: "move the 'Objectives' system
+   and put it in the lower UI rather than having it floating". The
    Journal is a steel window whose detail side carries the order itself
    as a slip of paper; the Record is the most paper-ish thing in the
    module, because it is the campaign's own history.
@@ -12,82 +14,16 @@
    on paper, a pale ink on glass) were written by a player. ◆ required,
    ◇ optional, always also labelled in words.
    ===================================================================== */
-
-#bi-objectives {
-  position: fixed;
-  top: var(--bi-obj-top, 12px);
-  right: var(--bi-obj-right, 14px);
-  z-index: calc(var(--z-index-app, 30) - 1);
-  pointer-events: none;
-  --bi-obj-ink-glass: #a9bde3;
-  --bi-obj-dim: #a99f88;
-  --bi-obj-mid: #8f8672;
-}
-#bi-objectives .bi-obj { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-#bi-objectives .bi-obj[hidden] { display: none; }
-#bi-objectives .bi-obj > * { pointer-events: auto; }
-#bi-objectives button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; width: auto; height: auto; line-height: inherit; box-shadow: none; cursor: pointer; text-align: left; }
-#bi-objectives button:focus-visible { outline: 2px solid var(--bi-amber); outline-offset: 2px; }
-
-/* the bezel: black glass inside brushed silver */
-#bi-objectives .bi-obj__tab,
-#bi-objectives .bi-obj__panel {
-  color: var(--bi-bone);
-  font-family: var(--bi-font-body);
-  border: 2px solid transparent;
-  background:
-    linear-gradient(180deg, rgb(13 17 16 / 94%), rgb(7 9 8 / 96%)) padding-box,
-    linear-gradient(160deg, #eef0ec 0%, #9da19e 22%, #d4d7d3 48%, #7b7f7c 72%, #c3c6c2 100%) border-box;
-  box-shadow: 0 0 0 1px #000, 0 18px 36px -14px rgb(0 0 0 / 85%), inset 0 1px 0 rgb(255 255 255 / 6%);
-}
-
-/* folded: the tab */
-#bi-objectives .bi-obj__tab { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px 7px 11px; border-radius: 999px; }
-#bi-objectives .bi-obj__label,
-#bi-objectives .bi-obj__title { font-family: var(--bi-font-legend); font-weight: 600; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--bi-obj-dim); }
-#bi-objectives .bi-obj__count { font-family: var(--bi-font-readout); font-size: 14px; color: var(--bi-bone); }
-#bi-objectives .bi-obj__lamp { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #2a2014; box-shadow: inset 0 1px 1px rgb(0 0 0 / 60%), 0 0 0 1px #000; }
-#bi-objectives .bi-obj__lamp.is-lit { background: radial-gradient(circle at 40% 35%, #ffe7b3, var(--bi-amber) 55%, #9c5d10); box-shadow: 0 0 9px 2px rgb(240 168 48 / 60%), 0 0 0 1px #000; animation: bi-obj-blink 1.3s ease-in-out 3; }
 @keyframes bi-obj-blink { 50% { opacity: 0.35; } }
 
 .bi-obj__due { font-family: var(--bi-font-readout); font-size: 11px; line-height: 1; color: var(--bi-amber); border: 1px solid var(--bi-amber-dim); border-radius: 3px; padding: 3px 5px 2px; white-space: nowrap; }
 .bi-obj__due.is-urgent { background: var(--bi-amber); color: #1a1205; border-color: var(--bi-amber); }
-
-/* the panel */
-/* Only its controls take a press: the panel itself, header included, lets clicks through to the stage (found
-   2026-10-04: the header swallowed presses meant for the stage and for the GM strip). The body scrolls, so it takes them. */
-#bi-objectives .bi-obj > .bi-obj__panel { pointer-events: none; }
-#bi-objectives .bi-obj__panel button,
-#bi-objectives .bi-obj__panel .bi-obj__body { pointer-events: auto; }
-#bi-objectives .bi-obj > .bi-obj__ribbon { pointer-events: none; }
-#bi-objectives .bi-obj__panel { width: 340px; max-width: calc(100vw - 40px); border-radius: 12px; overflow: hidden; }
-#bi-objectives .bi-obj[data-size="explained"] .bi-obj__panel { width: 380px; }
-#bi-objectives .bi-obj__head { display: flex; align-items: center; gap: 8px; padding: 9px 10px 8px 12px; border-bottom: 1px solid #1c2220; }
-#bi-objectives .bi-obj__kanji { font-family: var(--bi-font-mincho); font-size: 11px; color: var(--bi-brass); letter-spacing: 0.12em; margin-left: 6px; }
-#bi-objectives .bi-obj__switch { margin-left: auto; display: flex; gap: 3px; padding: 3px; border-radius: 5px; background: #040505; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgb(255 255 255 / 5%); }
-#bi-objectives .bi-obj__det { width: 13px; height: 9px; border-radius: 2px; background: #1b201e; box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%); }
-#bi-objectives .bi-obj__det.is-on { background: var(--bi-amber); box-shadow: 0 0 6px rgb(240 168 48 / 70%); }
-#bi-objectives .bi-obj__key { font-family: var(--bi-font-readout); font-size: 10px; line-height: 1; color: #1c1d1e; background: linear-gradient(#f6f3ec, #cdc8bb); border-radius: 3px; padding: 3px 5px 2px; box-shadow: 0 1px 0 #6d6a62, inset 0 -1px 0 rgb(0 0 0 / 18%); }
-#bi-objectives .bi-obj__empty { margin: 0; padding: 10px 14px 12px; font-size: 12.5px; color: var(--bi-obj-mid); }
 
 /* the stamp marks: 命 order, 頼 request, 志 own */
 .bi-stamp-mark { display: inline-grid; place-items: center; flex: none; width: 19px; height: 19px; border-radius: 3px; font-family: var(--bi-font-brush); font-size: 12.5px; line-height: 1; transform: rotate(-2deg); }
 .bi-stamp-mark[data-kind="order"] { color: #e5573b; border: 1.5px solid rgb(190 50 25 / 95%); background: rgb(190 50 25 / 10%); }
 .bi-stamp-mark[data-kind="request"] { color: var(--bi-brass-lit); border: 1.5px solid var(--bi-brass); }
 .bi-stamp-mark[data-kind="own"] { color: #a9bde3; border: 1.5px dashed #7088b5; }
-
-/* one line each */
-#bi-objectives .bi-obj__lines { list-style: none; margin: 0; padding: 0; }
-#bi-objectives .bi-obj__lines li + li { border-top: 1px solid rgb(255 255 255 / 4.5%); }
-#bi-objectives .bi-obj__line { position: relative; display: grid; justify-content: stretch; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; padding: 9px 12px; }
-#bi-objectives .bi-obj__line-title { font-size: 13px; color: var(--bi-bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#bi-objectives .is-hand { font-family: var(--bi-font-hand); color: var(--bi-obj-ink-glass); }
-#bi-objectives .bi-obj__line.is-tracked .bi-obj__line-title { color: var(--bi-amber); }
-#bi-objectives .bi-obj__line.is-tracked::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(240 168 48 / 85%) 16%, #ffd68a 50%, rgb(240 168 48 / 85%) 84%, transparent); }
-#bi-objectives .bi-obj__line.is-tracked::before { content: ""; position: absolute; left: 32%; right: 32%; bottom: -7px; height: 14px; background: radial-gradient(50% 50% at 50% 50%, rgb(255 190 90 / 60%), transparent 70%); filter: blur(2px); pointer-events: none; }
-#bi-objectives .bi-obj__pips { display: flex; gap: 4px; align-items: center; }
-#bi-objectives .bi-obj__pip { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--bi-obj-mid); }
-#bi-objectives .bi-obj__pip.is-done { background: var(--bi-phosphor); border-color: var(--bi-phosphor); box-shadow: 0 0 5px rgb(111 227 154 / 55%); }
 
 /* tags */
 .bi-obj__tag { display: inline-block; font-family: var(--bi-font-legend); font-weight: 600; font-size: 8.5px; letter-spacing: 0.16em; line-height: 1; padding: 3px 5px 2px; border-radius: 2px; vertical-align: 2px; text-transform: uppercase; white-space: nowrap; font-style: normal; }
@@ -97,45 +33,11 @@
 .bi-obj__tag--earned { color: var(--bi-phosphor); border: 1px solid var(--bi-phosphor-dim); }
 .bi-obj__tag--hand { color: #a9bde3; border: 1px dashed #6d84ad; }
 .bi-obj__tag--tracked { color: #0b1a1c; background: var(--bi-cyan); }
-
-/* explained */
-#bi-objectives .bi-obj__body { max-height: min(560px, 60vh); overflow: auto; scrollbar-width: thin; }
-#bi-objectives .bi-obj__ob { position: relative; padding: 12px 13px 13px; }
-#bi-objectives .bi-obj__ob + .bi-obj__ob { border-top: 1px solid #1c2220; }
-#bi-objectives .bi-obj__ob.is-tracked::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--bi-amber); box-shadow: 0 0 8px rgb(240 168 48 / 70%); }
-#bi-objectives .bi-obj__kicker { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-#bi-objectives .bi-obj__kind { font-family: var(--bi-font-legend); font-weight: 600; font-size: 9.5px; letter-spacing: 0.2em; color: var(--bi-obj-dim); text-transform: uppercase; }
-#bi-objectives .bi-obj__giver { margin-left: auto; font-size: 11px; color: var(--bi-obj-dim); text-align: right; }
-#bi-objectives .bi-obj__ob-title { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; font-family: var(--bi-font-display); font-weight: 600; font-size: 19px; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; margin: 7px 0 5px; color: var(--bi-bone); }
-#bi-objectives .bi-obj__ob-title .bi-obj__due { margin-left: auto; font-weight: 400; }
-#bi-objectives .bi-obj__ob-title.is-hand { text-transform: none; letter-spacing: 0; }
-#bi-objectives .bi-obj__ob.is-tracked .bi-obj__ob-title { color: var(--bi-amber); text-shadow: 0 0 12px rgb(240 168 48 / 35%); }
-#bi-objectives .bi-obj__said { margin: 2px 0 9px; font-family: var(--bi-font-document); font-style: italic; font-size: 12.5px; line-height: 1.5; color: var(--bi-obj-dim); border-left: 2px solid var(--bi-brass-dark); padding-left: 9px; }
-#bi-objectives .bi-obj__said.is-hand { font-style: normal; border-left-style: dashed; border-left-color: #5a6f97; }
-#bi-objectives .bi-obj__parts { list-style: none; margin: 0; padding: 0 0 0 5px; border-left: 1px solid #2a312e; }
-#bi-objectives .bi-obj__part { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 8px; padding: 4px 0 4px 11px; }
-#bi-objectives .bi-obj__part::before { content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 1px; background: #2a312e; }
 .bi-obj__dia { display: inline-block; width: 8px; height: 8px; margin-top: 6px; transform: rotate(45deg); border: 1.5px solid var(--bi-bone); background: var(--bi-bone); }
 .bi-obj__part[data-need="optional"] .bi-obj__dia { background: transparent; border-color: #a99f88; }
 .bi-obj__part.is-done .bi-obj__dia { background: var(--bi-phosphor); border-color: var(--bi-phosphor); box-shadow: 0 0 5px rgb(111 227 154 / 50%); }
 .bi-obj__part.is-struck .bi-obj__dia { background: transparent; border-color: var(--bi-vermilion); }
-#bi-objectives .bi-obj__part-text { font-size: 12.5px; line-height: 1.45; color: var(--bi-bone); }
-#bi-objectives .bi-obj__part[data-need="optional"] .bi-obj__part-text { color: var(--bi-obj-dim); }
-#bi-objectives .bi-obj__part.is-done .bi-obj__part-text { color: var(--bi-obj-dim); }
-#bi-objectives .bi-obj__part.is-done .bi-obj__part-text::after { content: " ✓"; color: var(--bi-phosphor); }
-#bi-objectives .bi-obj__part.is-struck .bi-obj__part-text { text-decoration: line-through; text-decoration-color: #e5573b; color: var(--bi-obj-mid); }
-#bi-objectives .bi-obj__detail { grid-column: 2; font-size: 11.5px; line-height: 1.45; color: var(--bi-obj-mid); margin-top: 1px; }
-#bi-objectives .bi-obj__strike { grid-column: 2; font-size: 11.5px; color: #e5573b; margin-top: 1px; }
 .bi-obj__by { font-family: var(--bi-font-document); font-style: italic; font-size: 11.5px; color: #8f8672; white-space: nowrap; }
-#bi-objectives .bi-obj__cost { display: flex; gap: 7px; align-items: baseline; margin: 9px 0 0; font-size: 11.5px; line-height: 1.45; color: #e58a74; }
-#bi-objectives .bi-obj__cost .bi-stamp-mark { transform: none; width: 16px; height: 16px; font-size: 10.5px; }
-#bi-objectives .bi-obj__more { margin: 8px 0 0; font-size: 11.5px; color: var(--bi-obj-mid); }
-
-/* ribbons: new things glow, nothing pops up */
-#bi-objectives .bi-obj__ribbon { display: flex; gap: 7px; align-items: center; max-width: 340px; font-size: 12px; color: var(--bi-bone); padding: 6px 10px; border-radius: 6px; background: rgb(10 12 11 / 88%); border: 1px solid rgb(240 168 48 / 45%); box-shadow: 0 0 18px rgb(240 168 48 / 18%); }
-#bi-objectives .bi-obj__ribbon b { font-family: var(--bi-font-legend); font-weight: 600; font-size: 9.5px; letter-spacing: 0.2em; color: var(--bi-amber); }
-#bi-objectives .bi-obj__ribbon[data-kind="done"] { border-color: rgb(111 227 154 / 40%); box-shadow: 0 0 18px rgb(111 227 154 / 12%); }
-#bi-objectives .bi-obj__ribbon[data-kind="done"] b { color: var(--bi-phosphor); }
 
 /* =====================================================================
    THE JOURNAL
@@ -295,7 +197,7 @@
 .bi-journal__errs li::before { content: "✕ "; }
 
 @media (prefers-reduced-motion: reduce) {
-  #bi-objectives .bi-obj__lamp.is-lit { animation: none; }
+  .bi-deck-face__lamp { animation: none; }
 }
 .bi-journal__partbtn { display: block !important; width: 100% !important; text-align: left; padding: 0 !important; }
 
@@ -344,16 +246,122 @@
 .bi-objboard__empty { margin: 0; font-size: 12.5px; color: #8f8672; }
 @media (max-width: 900px) { .bi-objboard__cols { grid-template-columns: minmax(0, 1fr); } }
 
-/* The grip: drag the tracker anywhere (each player's own place is kept). */
-/* The folded row only holds its two buttons: the gap between them lets a press through (found by probing every point). */
-#bi-objectives .bi-obj > .bi-obj__tabrow { display: flex; align-items: center; gap: 4px; pointer-events: none; }
-#bi-objectives .bi-obj__tabrow button { pointer-events: auto; }
-#bi-objectives .bi-obj__grip { display: inline-grid !important; place-items: center; width: 22px !important; align-self: stretch; flex: none; padding: 0 !important; color: #a99f88; font-family: var(--bi-font-readout); font-size: 18px; line-height: 1; letter-spacing: -2px; cursor: grab; touch-action: none; user-select: none; border-radius: 4px; }
-#bi-objectives .bi-obj__grip:hover, #bi-objectives .bi-obj__grip:focus-visible { color: var(--bi-amber); }
-#bi-objectives .bi-obj__grip.is-dragging { cursor: grabbing; color: var(--bi-amber); }
-#bi-objectives .bi-obj__tabrow .bi-obj__grip { height: 30px; background: rgb(10 12 11 / 88%); border: 1px solid #39413d; }
+/* --- the objectives on the deck's left shoulder (2026-11-21) -------------
+   The shoulder's header carries a two-way switch, engraved into the silver
+   like the legend it replaces: Objectives, and the seat's own face (the
+   GM's cast, a player's dossier). A lamp on the Objectives key says
+   something is new. The list is the cast board's screen: six rows, paged
+   from the header, never scrolled; a row opens the Journal on it. */
 
-/* While chalk is in hand the tracker steps aside, like the GM strips: nothing of it takes a press and it fades back, so a
-   stroke or an eraser under it reaches the stage (found 2026-10-04: an eraser pressed on the grip and dragged the tracker). */
-body:has(#stagecraft-stage.stagecraft-chalk) #bi-objectives .bi-obj { opacity: 0.3; transition: opacity 0.15s; }
-body:has(#stagecraft-stage.stagecraft-chalk) #bi-objectives .bi-obj * { pointer-events: none !important; }
+.bi-deck-face { flex: none; display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.bi-deck-face__key {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 15px;
+  min-height: 0;
+  width: auto;
+  margin: 0;
+  padding: 0 5px;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  box-shadow: none;
+  font-family: var(--bi-font-plate);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6a7074;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 55%);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bi-deck-face__key:hover { color: #2c3134; }
+.bi-deck-face__key.is-on {
+  color: #2c3134;
+  background: linear-gradient(180deg, rgb(0 0 0 / 10%), rgb(0 0 0 / 4%));
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 22%);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 70%), 0 -1px 0 rgb(0 0 0 / 12%);
+}
+.bi-deck-face__key:focus-visible { outline: 2px solid var(--bi-amber); outline-offset: 1px; }
+.bi-deck-face__lamp {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe7b3, var(--bi-amber) 55%, #9c5d10);
+  box-shadow: 0 0 6px 1px rgb(240 168 48 / 60%), 0 0 0 1px rgb(0 0 0 / 50%);
+  animation: bi-obj-blink 1.3s ease-in-out 3;
+}
+
+.bi-deck-obj__step {
+  appearance: none;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  box-shadow: none;
+  font-family: var(--bi-font-readout);
+  font-size: 13px;
+  line-height: 15px;
+  color: #2c3134;
+  cursor: pointer;
+}
+.bi-deck-obj__step:hover { background: rgb(0 0 0 / 8%); }
+
+.bi-deck-obj__well { display: flex; flex-direction: column; padding: 6px 7px 7px; }
+.bi-deck-obj__none { margin: auto; }
+.bi-deck-obj__rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+.bi-deck-obj__slot { display: flex; align-items: stretch; min-width: 0; min-height: 0; margin: 0; }
+.bi-deck-obj__slot + .bi-deck-obj__slot { box-shadow: inset 0 1px 0 rgb(255 184 102 / 9%); }
+.bi-deck-obj__row {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0 5px;
+  border: none;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  background: none;
+  color: #e3c8a2;
+  font-family: var(--bi-font-plate);
+  font-size: 11px;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+  transition: none;
+}
+.bi-deck-obj__row:hover { background: rgb(255 138 31 / 12%); }
+.bi-deck-obj__row.is-tracked { box-shadow: inset 2px 0 0 var(--bi-amber); }
+.bi-deck-obj__row.is-new .bi-deck-obj__title,
+.bi-deck-obj__row.is-updated .bi-deck-obj__title { color: #ffe0b8; }
+.bi-deck-obj__mark { width: 15px; height: 15px; font-size: 10px; }
+.bi-deck-obj__title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-deck-obj__pips { flex: none; display: inline-flex; gap: 2px; }
+.bi-deck-obj__pips i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid #a99f88; }
+.bi-deck-obj__pips i.is-done { background: var(--bi-phosphor); border-color: var(--bi-phosphor); }
+.bi-deck-obj__due { flex: none; font-size: 9.5px; padding: 2px 4px 1px; }

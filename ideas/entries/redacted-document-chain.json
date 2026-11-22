@@ -31,7 +31,7 @@
     "player-and-gm-journals-context-ingestion",
     "chat-log-knowledge-base",
     "design/visual-identity.md",
-    "design/campaign-arc.md#core-theme",
+    "quarantine/design/campaign-arc.md#core-theme",
     "module/blank-inheritance/scripts/core/redact.mjs",
     "test/tier1-redaction.test.mjs"
   ],

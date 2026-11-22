@@ -17,7 +17,7 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** "12 scenes · 29 journeys (27 routed, 1 at one place) · 0 errors · 1 warning · 11 notes": the count line under an episode's name. */
 export function summaryLine(s) {
-  const routed = `${s.routed} routed${s.same ? `, ${s.same} at one place` : ""}${s.offmap ? `, ${s.offmap} off the map` : ""}`;
+  const routed = `${s.routed} routed${s.same ? `, ${s.same} at one place` : ""}${s.offmap ? `, ${s.offmap} at a meta place` : ""}`;
   return `${plural(s.scenes, "scene")} · ${plural(s.legs, "journey")} (${routed}) · ${plural(s.errors, "error")} · ${plural(s.warns, "warning")} · ${plural(s.infos, "note")}`;
 }
 

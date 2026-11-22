@@ -13,14 +13,17 @@ import { publishMoves, arrange, backToPlaces, keepPlaces, setChalkBox, editStage
 import { EMOTE_ORDER } from "./core/emotes.mjs";
 import { TOOL_NAMES } from "./core/brush.mjs";
 import { registerMargins } from "./foundry/margins.mjs";
+import { setControlsHome, refreshControls } from "./foundry/rail.mjs";
 import { registerWings, registerFinder } from "./foundry/wings.mjs";
 import { registerCardActions } from "./foundry/card-menu.mjs";
 import { registerTokenActors } from "./foundry/tokens.mjs";
 import { lightCueOf, authoredLooksOf, playLook, blackout, restore, recordLook } from "./foundry/lighting.mjs";
 import { registerDeskStrip } from "./foundry/light-desk.mjs";
 import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
+import { setDiceChooser, throwDice, DIE_KINDS } from "./foundry/dice.mjs";
+import { MOODS } from "./core/dice/decide.mjs";
 
-export const API_VERSION = "0.18.0";
+export const API_VERSION = "0.20.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -128,6 +131,21 @@ export function createApi({ skins, current }) {
     },
 
     /**
+     * Where the GM's controls stand (foundry/rail.mjs): by default a small Stage key on the stage opens them; another module
+     * can give them a home of its own instead (the adventure's GM Book: a Stage key on its top row opens a drawer they stand in).
+     */
+    controls: {
+      /** provider() -> an element (they stand in it), null (that home is shut: put away, no key on the stage) or undefined (the Stage key on the stage). Returns a function that takes it away. */
+      setHome: (provider) => setControlsHome(provider),
+      /** Ask the home again, now (it opened, shut or was drawn afresh). */
+      refresh: () => refreshControls(),
+      /** Show one section ("scene", "cast", "light", "chalk", "table", "more"); returns whether it showed. */
+      open: (key) => current.host?.rail?.open(key) === true,
+      /** What the keys show now: { attention, mode, open, keys }, or null with no stage on this GM's screen. */
+      state: () => current.host?.rail?.state() ?? null
+    },
+
+    /**
      * The lighting desk (design/stagecraft/lighting.md): a look is a named lighting state, written relative to the
      * painting as painted. Playing one crossfades every screen from whatever is showing now, over the shared clock.
      */
@@ -148,14 +166,29 @@ export function createApi({ skins, current }) {
       record: (scene, id, label, look) => recordLook(scene, id, label, look)
     },
 
+    /**
+     * Foundry's rolls thrown as dice on the stage (dice.md). Nothing is thrown until a chooser says so; the numbers are
+     * always Foundry's (or the caller's), never the stage's own.
+     */
+    dice: {
+      /** chooser(message) -> null (do not throw this roll) or { from?: cardId, mood?: one of moods }. The first that answers decides. Returns a function that takes it away. */
+      setChooser: (fn) => setDiceChooser(fn),
+      /** Show dice of your own on the stage on screen: { id, dice: [{ faces, result, kept? }], total?, from?, mood?, look?: "solid" | "ethereal" }. Resolves to whether they were thrown. */
+      throw: (scene, spec) => throwDice(() => current.host, scene, spec),
+      /** The kinds of die that can be thrown. */
+      kinds: [...DIE_KINDS],
+      /** The moods a card can show at a result. */
+      moods: [...MOODS]
+    },
+
     /** The lighting desk's own panel: other modules dock a strip of their own into it. */
     desk: {
       /** Add your own strip to the desk (the music desk's own, say): provider() -> an HTMLElement, or a promise of one, mounted every time the desk opens. Returns a function that takes it away. */
       addStrip: (provider) => registerDeskStrip(provider)
     },
 
-    /** The stage on screen now, or null: { stage, backend }. */
-    stage: () => (current.host ? { stage: current.host.stage, backend: current.host.backend } : null),
+    /** The stage on screen now, or null: { stage, backend, dice } (dice: its dice, for checks and inspection). */
+    stage: () => (current.host ? { stage: current.host.stage, backend: current.host.backend, dice: current.host.dice ?? null } : null),
 
     zoneKinds: [...ZONE_KINDS],
     chalkModes: [...CHALK_MODES],

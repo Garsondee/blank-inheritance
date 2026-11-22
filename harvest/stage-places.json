@@ -1,0 +1,13 @@
+{
+  "kind": "bi-stage-places",
+  "version": 1,
+  "scenes": {
+    "e1-intake-medicals": {
+      "box": [
+        0.807,
+        0.846
+      ],
+      "keptAt": "2026-10-24T23:51:10.854Z"
+    }
+  }
+}

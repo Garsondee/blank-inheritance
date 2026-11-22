@@ -1,0 +1,23 @@
+{
+ "stage": "test-bed-office", "by": "claude", "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "No vanishing point, rightly: the room is seen straight on, with almost no lines running into it. Horizon checked by the desk instead: its front is about 0.29 of the picture tall (0.655 to 0.945) and its top shows only as a thin strip, so the eye is a hand's breadth above the desk top, near 0.60, a seated person's eye. The default 0.60 stands. Lens: not measurable; default."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.92], [0.16, 0.92], [0.285, 0.94], [0.71, 0.94], [0.72, 0.905], [0.84, 0.89], [1.0, 0.89], [1.0, 1.0]]], "reason": "The machine took the desk's front, the chair and the cabinets for floor (all warm brown in shade). The floor is only the strip of boards in front of the desk, from about 0.92 down."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "Shelves and cabinets against the right-hand wall: behind the floor, nothing stands behind them."},
+  {"what": "shape", "id": "S2", "action": "reject", "reason": "The dark wall at the left edge."},
+  {"what": "shape", "action": "add", "name": "desk", "box": {"x": [0.285, 0.71], "top": 0.655, "base": 0.945, "depth": 400, "hideAtMost": 0.5}, "reason": "The big desk: the room's one real shape. A card behind it (the person who works here) has their legs hidden by it, up to half of them, as a desk hides a person; a bar would lift them further."},
+  {"what": "shape", "action": "add", "name": "chair", "box": {"x": [0.16, 0.285], "top": 0.62, "base": 0.955, "depth": 220}, "reason": "The wooden chair left of the desk, standing on the floor a little in front of it."},
+  {"what": "lamp", "action": "add", "id": "sun", "at": [0.97, 0.05], "colour": [255, 222, 170], "kind": "window", "key": true, "below": 0.95, "reason": "The key light is the sun, from a window off the picture high on the right: its patch on the back wall carries the shadow of window bars, so it does not come through the window behind the desk. The one light that casts a shadow."},
+  {"what": "lamp", "id": "L1", "action": "adjust", "at": [0.5, 0.25], "colour": [222, 224, 205], "kind": "window", "intensity": 0.45, "below": 0.97, "reason": "Moved to the window behind the desk, as a soft daylight fill; the machine's patch was the sunlit chart on the wall."},
+  {"what": "lamp", "id": "L2", "action": "reject", "reason": "Sunlit wall."},
+  {"what": "lamp", "id": "L3", "action": "reject", "reason": "Sunlit wall."},
+  {"what": "lamp", "id": "L7", "action": "reject", "reason": "Sunlit wall."},
+  {"what": "lamp", "id": "L11", "action": "reject", "reason": "Sunlit wall, above the desk lamp (which is not lit)."},
+  {"what": "lamp", "id": "L4", "action": "reject", "reason": "Papers on the desk, catching the sun."},
+  {"what": "lamp", "id": "L6", "action": "reject", "reason": "The plant's pot, catching the sun."},
+  {"what": "eyeHeight", "value": 0.9, "reason": "The eye is a hand's breadth above the desk top (its top shows only as a thin strip): a seated person's eye, about 0.9 m. Cards are sized from it, so a standing person here is nearly twice as tall as the camera is high."},
+  {"what": "mark", "id": "behind-the-desk", "at": [0.5, 0.9], "label": "behind the desk", "reason": "Where whoever works here stands or sits: raised behind the desk, which hides their legs."},
+  {"what": "mark", "id": "before-the-desk", "at": [0.3, 0.965], "label": "before the desk", "reason": "Where a visitor stands, called in front of the desk, by the chair."},
+  {"what": "mark", "id": "by-the-cabinets", "at": [0.8, 0.95], "label": "by the cabinets", "reason": "Out of the way by the filing cabinets: someone waiting, or listening in."}
+ ]
+}

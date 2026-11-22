@@ -68,7 +68,7 @@ export function buildPlay(snap, { expanded = new Set() } = {}) {
     const note = parseSceneNote(r.note);
     for (const p of note.problems) problems.push({ id: r.id, message: p });
     const n = {
-      id: r.id, title: r.title, episode: r.episode || "", chapter: r.chapter || 1, day: r.day ?? null, time: r.time || null, state: r.state, inCanon: Boolean(r.inCanon),
+      id: r.id, title: r.title, episode: r.episode || "", chapter: r.chapter || 1, day: r.day ?? null, time: r.time || null, state: r.state, inCanon: Boolean(r.inCanon), played: r.played || null,
       order, kind: note.kind || "light", fight: note.fight, branch: note.branch, group: note.group, stack: note.stack, note, preds: [], members: null,
     };
     byScene.set(r.id, n);

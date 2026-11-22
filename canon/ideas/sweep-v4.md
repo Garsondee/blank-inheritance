@@ -50,8 +50,8 @@ Dawn: a Frame kneeling in the shallows, still holding the statue's bronze hand.
 status: sketch · by: claude · source: D078 · from: v4:kept-from-removed-sections · state: live
 
 ## idea--one-death-precisely-placed
-An early Claimant kills a man by accident while it moves an obstacle out of its way: one person, named later in a list the party will read. He did not register to it as anything at all. One death placed like this does more than a casualty figure.
-status: sketch · by: claude · source: D078 · from: v4:kept-from-removed-sections · state: live
+One of the Watcher's early children kills a man by accident while it moves an obstacle out of its way: one person, named later in a list the party will read. He did not register to it as anything at all. One death placed like this does more than a casualty figure.
+status: sketch · by: claude · source: D078, D119 · from: v4:kept-from-removed-sections · state: live
 
 ## idea--pre-dated-graffiti
 Cicada graffiti found where an attack struck, dated the night before it. Unexplained; filed for later.

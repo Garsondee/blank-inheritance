@@ -1,5 +1,6 @@
 # The Commander
 kind: person
+names: Commander
 
 ## Pencil
 
@@ -21,7 +22,7 @@ status: open · source: D071 · from: cb:cast.1.2, cb:calls.14 · known: everyon
 
 ## commander.surname
 The Commander's surname, Oda in the older notes, is shared with a famous unifier, which the city's historians enjoy and he does not.
-status: sketch · by: claude · source: D078 · from: v4:2-cast · known: some · told: later
+status: cut · source: D078, D116 · from: v4:2-cast · known: some · told: later · retire: The Commander's surname, Oda in the older notes, is shared with a famous unifier, which the city's historians enjoy and he does not.
 
 ## Cards
 

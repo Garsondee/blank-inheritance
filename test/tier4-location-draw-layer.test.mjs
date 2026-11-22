@@ -898,8 +898,11 @@ describe("what already exists on the map", () => {
 
   test("journeys: the overlay is made on first use, drawn in a passive container between the hover outline and the focus highlight, and calibrated to the hub", async () => {
     globalThis.canvas.app.ticker = { deltaMS: 16, add() {}, remove() {} };
-    const [, , , , , , , container, focusContainer] = layer.children;
+    // The scene dots (design/atlas.md section 8) sit between the routes and the focus highlight, passive like them: a press reaches a dot through
+    // the layer's own hit-test (core/atlas/scene-dots.mjs#dotAt), never through PIXI's.
+    const [, , , , , , , container, dotsContainer, focusContainer] = layer.children;
     assert.equal(container.eventMode, "none", "the routes take no part in hit-testing");
+    assert.equal(dotsContainer.eventMode, "none", "nor do the scene dots");
     assert.equal(focusContainer, layer.children.at(-1), "the focus highlight is still the last thing drawn");
     assert.deepEqual(layer.calibration, { originX: 0, originY: 0, scale: 2 }, "the hub's own calibration, loaded with the existing locations");
     const overlay = layer.journey;
@@ -1151,5 +1154,96 @@ describe("the real buildings of the map: seen, picked for a scene, adopted", () 
     layer.activate();
     await layer.activation;
     assert.equal(layer.children[0].visible, true);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/*  The GM Book's scenes as draggable dots (design/atlas.md section 8)  */
+/* ------------------------------------------------------------------ */
+
+describe("scene dots: Ingram drags a scene to another building", () => {
+  // hub scale 2: the hall's stand point (image 450,450) is scene (900,900); the drain pin is scene (4000,4000); the shed, a real building no place
+  // stands on, is scene 2000..2120 x 2000..2080. The stage is at 0.1, so a dot is grabbed within 140 scene px.
+  const hallDot = { key: "scene:s-meeting", sceneId: "p-meeting", setId: "s-meeting", title: "The Meeting", number: "1", label: "1 The Meeting", group: "e1", groupIndex: 0, locationId: "hall", image: { x: 450, y: 450 }, severity: null, pending: false };
+  let drops;
+  let clicks;
+  beforeEach(async () => {
+    fakeTimers.enable();
+    await makeLayer();
+    layer.activate();
+    await layer.activation;
+    for (let i = 0; i < 30 && layer.publishedSummary.state !== "ok"; i++) await new Promise((r) => setImmediate(r));
+    for (let i = 0; i < 30 && layer.buildingsSummary.state === "loading"; i++) await new Promise((r) => setImmediate(r));
+    drops = [];
+    clicks = [];
+    layer.setSceneDots([hallDot], { onDrop: (dot, pick) => drops.push({ dot, pick }), onClick: (dot) => clicks.push(dot) });
+  });
+  afterEach(async () => {
+    await drain();
+    fakeTimers.reset();
+    uninstallFoundry();
+  });
+
+  test("a dot is drawn where the scene's tokens will stand, through the hub's calibration", () => {
+    assert.equal(layer.sceneDots.length, 1);
+    assert.deepEqual([layer.sceneDots[0].x, layer.sceneDots[0].y], [900, 900]);
+    assert.equal(layer.sceneDotsShown, true);
+  });
+
+  test("dragged onto a pin, the dot hands the pin to the editor, and the map does not pan", async () => {
+    panCalls = [];
+    await runDrag(layer, { from: point(900, 900), to: point(4000, 4000) });
+    assert.equal(drops.length, 1);
+    assert.equal(drops[0].dot.key, "scene:s-meeting");
+    assert.deepEqual(drops[0].pick, { locationId: "drain", name: "The Drain", tier: "point" });
+    assert.equal(panCalls.length, 0, "carrying a dot never pans the map");
+    assert.equal(layer.sceneDots.length, 1, "the dot stays where it is until the move is saved and pulled");
+  });
+
+  test("dragged onto a real building no place stands on yet, the editor is handed the building to adopt", async () => {
+    await runDrag(layer, { from: point(900, 900), to: point(2050, 2040) });
+    assert.equal(drops.length, 1);
+    assert.equal(drops[0].pick.building.id, "aaaa000000000002");
+    assert.equal(drops[0].pick.tier, "site");
+  });
+
+  test("let go over nothing, or back on its own place, nothing is handed over", async () => {
+    await runDrag(layer, { from: point(900, 900), to: point(8000, 8000) });
+    await runDrag(layer, { from: point(900, 900), to: point(950, 960) });
+    assert.equal(drops.length, 0);
+  });
+
+  test("a drag that starts away from every dot still pans the map", async () => {
+    panCalls = [];
+    await runDrag(layer, { from: point(3000, 3000), to: point(3500, 3500), screenFrom: point(0, 0), screenTo: point(50, 50) });
+    assert.ok(panCalls.length > 0);
+    assert.equal(drops.length, 0);
+  });
+
+  test("a click on a dot is the dot's, not the building's under it", () => {
+    clickPick(layer, point(905, 895));
+    assert.deepEqual(clicks.map((d) => d.key), ["scene:s-meeting"]);
+    assert.equal(layer.selectedId, null, "nothing on the map was selected or opened");
+  });
+
+  test("while a Pick on the map is waiting, the dots cannot be grabbed: the press is the pick's", async () => {
+    const picked = [];
+    layer.armAssign({ label: "x", onPick: (p) => picked.push(p) });
+    panCalls = [];
+    await runDrag(layer, { from: point(900, 900), to: point(4000, 4000), screenFrom: point(0, 0), screenTo: point(50, 50) });
+    assert.equal(drops.length, 0);
+    assert.ok(panCalls.length > 0, "the drag pans, as any drag does while a pick waits");
+    layer.disarmAssign({ cancelled: true });
+  });
+
+  test("hidden, or cleared, the dots are not drawn and cannot be grabbed; quitting the editor lets them go", async () => {
+    layer.setSceneDotsVisible(false);
+    assert.equal(layer.sceneDots.length, 0);
+    await runDrag(layer, { from: point(900, 900), to: point(4000, 4000) });
+    assert.equal(drops.length, 0);
+    layer.setSceneDotsVisible(true);
+    assert.equal(layer.sceneDots.length, 1);
+    layer.quit();
+    assert.equal(layer.sceneDotsShown, false);
   });
 });

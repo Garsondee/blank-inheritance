@@ -1,0 +1,27 @@
+{
+ "stage": "test-bed-neon-front", "by": "claude", "date": "2026-11-21",
+ "corrections": [
+  {"what": "horizon", "value": 0.86, "reason": "The machine's point (far off the left, 20 lines) came from a roof seen from below, not from the street. The building is seen straight on from the street: its shop doors stand from the street at 0.95 up to about 0.83, so a standing eye is near 0.86."},
+  {"what": "vanish", "value": 0.5, "reason": "The machine's vanishing point lay far off the picture with the wrong horizon; the building faces us, so the middle."},
+  {"what": "note", "reason": "The hard case on purpose: a painting with almost no floor. Cards stand on a thin strip of street in front of the building, behind a railing; the stage has very little depth to work with."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.935], [1.0, 0.935], [1.0, 1.0]]], "reason": "The machine took half the building for floor (dark, wet, the floor's colour). The floor is the street's strip along the bottom."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "The building's wall, not a thing standing on the street."},
+  {"what": "shape", "id": "S2", "action": "reject", "reason": "A balcony, not a thing standing on the street."},
+  {"what": "shape", "action": "add", "name": "railing", "box": {"x": [0.0, 0.32], "top": 0.905, "base": 0.995, "depth": 40}, "reason": "The railing across the bottom left, in front of the street."},
+  {"what": "lamp", "id": "L2", "action": "adjust", "kind": "lamp", "key": true, "colour": [255, 96, 80], "below": 0.965, "reason": "The red awning over the shop at street level: the strongest light near the people. The key light, the one shadow. The machine called it a pool because its floor had swallowed the building."},
+  {"what": "lamp", "id": "L11", "action": "adjust", "kind": "lamp", "intensity": 0.55, "below": 0.965, "reason": "The red sign on the right of the doorway."},
+  {"what": "lamp", "id": "L6", "action": "adjust", "kind": "lamp", "intensity": 0.5, "below": 0.965, "reason": "The pale lit sign on the right."},
+  {"what": "lamp", "id": "L7", "action": "adjust", "kind": "lamp", "intensity": 0.45, "below": 0.965, "reason": "The blue-white sign on the left: a cool light against the red."},
+  {"what": "lamp", "id": "L12", "action": "adjust", "kind": "lamp", "intensity": 0.5, "below": 0.97, "reason": "The paper lanterns at the shop's door."},
+  {"what": "lamp", "action": "add", "id": "city-glow", "at": [0.9, 0.2], "colour": [90, 140, 150], "kind": "window", "intensity": 0.3, "below": 0.97, "reason": "The cold glow of the towers behind: a cool fill from above."},
+  {"what": "lamp", "id": "L1", "action": "reject", "reason": "The tall sign high up: too far above the street to light anyone on it."},
+  {"what": "lamp", "id": "L3", "action": "reject", "reason": "A lit sign high up the left building."},
+  {"what": "lamp", "id": "L4", "action": "reject", "reason": "A red sign on the middle floor, too high."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "A white sign on the middle floor, too high."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "A window high on the right."},
+  {"what": "lamp", "id": "L9", "action": "reject", "reason": "A sign high up the left building."},
+  {"what": "lamp", "id": "L10", "action": "reject", "reason": "Another lantern beside L12."},
+  {"what": "mark", "id": "under-the-awning", "at": [0.33, 0.96], "label": "under the red awning", "reason": "Under the shop's red awning, in its light: the doorway everyone is looking at."},
+  {"what": "mark", "id": "by-the-lanterns", "at": [0.7, 0.96], "label": "by the lanterns", "reason": "By the paper lanterns at the next door along: someone lingering."}
+ ]
+}

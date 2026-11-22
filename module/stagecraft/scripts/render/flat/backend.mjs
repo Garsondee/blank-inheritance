@@ -10,7 +10,8 @@
  */
 
 import { EMOTES, EMOTE_PIVOT } from "../../core/emotes.mjs";
-import { makeRig, viewFor } from "../../core/rigspace.mjs";
+import { makeRig, viewFor, REF } from "../../core/rigspace.mjs";
+import { pageFrame } from "../../core/look.mjs";
 import { DEFAULT_BOX, PALETTE, tileRect, tilesFor } from "../../core/chalk.mjs";
 import { zoneKey, drawZoneOutlines, impactCanvas, markCanvas, labelCanvas, reticleCanvas } from "../canvas-art.mjs";
 import { samplePainting } from "../paint/wall.mjs";
@@ -22,6 +23,7 @@ import { identityLook } from "../../core/looks.mjs";
 import { cutoutFade, CUTOUT_FADE, CUTOUT_FADE_MOST } from "../../core/visibility.mjs";
 import { cardPlacement, hitCard, floorAt, paintingAt, project, byDepth, toWindow, FOOT } from "./geometry.mjs";
 import { boxLayout, hitBox } from "./box.mjs";
+import { STICK, gripRadius } from "../stick.mjs";
 
 const IMPACT_LIFE = 0.42;
 const FLASH_LIFE = 0.2;
@@ -385,6 +387,34 @@ export class FlatBackend {
 
     this.#ghostAndEmotes(snapshot);
     this.#bangs(snapshot, t);
+    this.#cutFrame();
+  }
+
+  /**
+   * Only the page is drawn (core/look.mjs pageFrame): the margin round it is painted black, and the lighting desk's gel is
+   * clipped to it, so the scene's own edges show and nothing of it runs on under the interface (2026-11-21).
+   */
+  #cutFrame() {
+    const { ctx, view } = this;
+    const f = pageFrame(view, this.rig?.ref ?? REF);
+    const w = this.width;
+    const h = this.height;
+    if (f.left <= 0 && f.top <= 0 && f.right >= w && f.bottom >= h) {
+      if (this.gelEl) this.gelEl.style.clipPath = "";
+      return;
+    }
+    ctx.save();
+    ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#000";
+    const top = Math.max(0, f.top), bottom = Math.min(h, f.bottom), left = Math.max(0, f.left), right = Math.min(w, f.right);
+    if (top > 0) ctx.fillRect(0, 0, w, top);
+    if (bottom < h) ctx.fillRect(0, bottom, w, h - bottom);
+    if (left > 0) ctx.fillRect(0, top, left, bottom - top);
+    if (right < w) ctx.fillRect(right, top, w - right, bottom - top);
+    ctx.restore();
+    if (this.gelEl) this.gelEl.style.clipPath = `inset(${Math.round(top)}px ${Math.round(w - right)}px ${Math.round(h - bottom)}px ${Math.round(left)}px)`;
   }
 
   /** A card's shadow stays on the floor while the card is lifted. */
@@ -524,13 +554,25 @@ export class FlatBackend {
       ctx.fillRect(-12.5 * s, -len, 25 * s, collarH);
       ctx.fillStyle = "rgba(0,0,0,0.25)";
       ctx.fillRect(-12.5 * s, -len + collarH - 3 * s, 25 * s, 3 * s);
-      ctx.strokeStyle = v.person.colour ?? "#e8e0c8";                          // the hand ring, in the holder's colour
-      ctx.lineWidth = 3.6;
-      ctx.globalAlpha = Math.min(1, g * 2);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 21, 9, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
+      // the owner's mark: a band of lacquer round the stick where the hand holds it, in the owner's colour, painted on
+      // (the same as the 3D picture's, render/stick.mjs: a glowing ring stood here before)
+      const run = len - collarH;
+      if (v.person.colour && run > 0) {
+        const rAt = (y) => gripRadius(y, run, s) + 0.6 * s;
+        const [b0, b1] = STICK.band.map((y) => Math.min(y * s, run));
+        ctx.globalAlpha = Math.min(1, g * 2);
+        ctx.fillStyle = v.person.colour;
+        ctx.beginPath();
+        ctx.moveTo(-rAt(b0), -b0);
+        ctx.lineTo(-rAt(b1), -b1);
+        ctx.lineTo(rAt(b1), -b1);
+        ctx.lineTo(rAt(b0), -b0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.2)";                              // the lacquer's glint, as down the grip
+        ctx.fillRect(-4 * s, -b1, 2.4 * s, b1 - b0);
+        ctx.globalAlpha = 1;
+      }
     }
     this.#set(pl.m);
     if (ghost) ctx.globalAlpha = 0.35;

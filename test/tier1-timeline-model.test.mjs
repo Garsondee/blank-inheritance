@@ -123,9 +123,9 @@ test("the tally counts ink, pencil and open", () => {
 
 // ---- the health strip
 
-test("the horizon is the end of the Book the table is in", () => {
-  assert.equal(horizonOf(snap()), 4);
-  assert.equal(horizonOf(snap({ now: { chapter: 6 } })), 8);
+test("the horizon is the chapter the table is in: up to Episode Two, the rest is ethereal (D114)", () => {
+  assert.equal(horizonOf(snap()), 1);
+  assert.equal(horizonOf(snap({ now: { chapter: 6 } })), 6);
   assert.equal(dueChapter(snap(), "before Chapter 3 is written"), 3);
   assert.equal(dueChapter(snap(), "when Book II is prepared"), 5);
   assert.equal(dueChapter(snap(), "before Episode Two"), 1);
@@ -145,7 +145,9 @@ test("each health check fires inside the horizon, and stays quiet past it", () =
     { id: "chapter-02", n: 2, title: "Two", status: "sketch", by: "claude", beats: [1, 2, 3].map((i) => ({ id: `beat--d${i}`, text: "x", status: "sketch", by: "claude", kind: "event", pace: "down", threads: [] })) },
     { id: "chapter-06", n: 6, title: "Six", status: "sketch", by: "claude", beats: [] },
   ];
+  // The table in chapter 4, so the horizon (the chapter the table is in, D114) reaches chapters 2 and 3.
   const s = snap({
+    now: { chapter: 4 },
     chapters,
     order: { "chapter-01": 0, s0: 1, s1: 2, s2: 3, "chapter-02": 4, "beat--d1": 5, "beat--d2": 6, "beat--d3": 7, "chapter-06": 8 },
     facts: [

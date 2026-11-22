@@ -26,6 +26,8 @@ export const TIME_OF_DAY = Object.freeze({
 /** Where in a chapter "early", "middle" and "late" sit. A chapter N runs from N to N + 1. */
 export const PARTS = Object.freeze({ early: 0.2, middle: 0.5, late: 0.8 });
 export const ROMAN = Object.freeze(["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]);
+/** Golarion's months, in order (Absalom Reckoning): "Pharast 4721 AR" is the third month of 4721. */
+export const MONTHS = Object.freeze(["Abadius", "Calistril", "Pharast", "Gozran", "Desnus", "Sarenith", "Erastus", "Arodus", "Rova", "Lamashan", "Neth", "Kuthona"]);
 /** The five Books' chapters (canon/plan/books.md); used when a caller passes none. */
 export const DEFAULT_BOOKS = Object.freeze([
   { book: 1, from: 1, to: 4 },
@@ -38,6 +40,8 @@ export const DEFAULT_BOOKS = Object.freeze([
 const ID = "[a-z0-9-]+\\.[a-z0-9-]+";
 const NUM = "(\\d[\\d,]*(?:\\.\\d+)?)";
 const UNIT = "(day|week|month|year)s?";
+// A year in Absalom Reckoning; a year before AR is negative, as Golarion writes Earthfall (-5293 AR).
+const YEAR = "(-?\\d[\\d,]*)";
 const number = (s) => Number(String(s).replace(/,/g, ""));
 
 /**
@@ -75,8 +79,16 @@ export function parseWhen(input) {
     if (book < 1) throw new Error(`"${text}": a Book is a Roman numeral, i to v`);
     return { type: "book", book };
   }
-  if ((m = t.match(new RegExp(`^(about )?${NUM} ar$`)))) {
-    return { type: "year", year: number(m[2]), approx: Boolean(m[1]) };
+  if ((m = t.match(new RegExp(`^(about )?${YEAR}(?: to ${YEAR})? ar$`)))) {
+    const year = number(m[2]);
+    const to = m[3] === undefined ? null : number(m[3]);
+    if (to !== null && to <= year) throw new Error(`"${text}": a span of years runs from the earlier to the later`);
+    return to === null ? { type: "year", year, approx: Boolean(m[1]) } : { type: "year", year, to, approx: Boolean(m[1]) };
+  }
+  if ((m = t.match(new RegExp(`^(about )?([a-z]+) ${YEAR} ar$`)))) {
+    const month = MONTHS.findIndex((name) => name.toLowerCase() === m[2]) + 1;
+    if (month < 1) throw new Error(`"${text}": a month is one of Golarion's: ${MONTHS.join(", ")}`);
+    return { type: "year", year: number(m[3]), month, approx: Boolean(m[1]) };
   }
   if ((m = t.match(new RegExp(`^(about )?${NUM}(?: to ${NUM})? ${UNIT} ago$`)))) {
     const a = number(m[2]);
@@ -88,7 +100,7 @@ export function parseWhen(input) {
     return { type: "anchored", n: number(m[2]), unit: m[3], dir: m[4] === "after" ? 1 : -1, anchor: m[5], approx: Boolean(m[1]) };
   }
   throw new Error(
-    `"${text}" isn't a when this tool reads. Use one of: "about 200 years ago", "44 to 40 years ago", "4721 AR", ` +
+    `"${text}" isn't a when this tool reads. Use one of: "about 200 years ago", "44 to 40 years ago", "4721 AR", "4879 to 4882 AR", "-15079 AR", "Pharast 4721 AR", ` +
     `"about 1000 years after <fact id>", "day 1, late morning", "chapter 6, late", "book iv", or candidates joined by "|"`,
   );
 }
@@ -103,7 +115,7 @@ export function formatWhen(p) {
     case "day": return `day ${p.day}${p.time ? `, ${p.time}` : ""}`;
     case "chapter": return `chapter ${p.chapter}${p.part ? `, ${p.part}` : ""}`;
     case "book": return `book ${ROMAN[p.book - 1]}`;
-    case "year": return `${p.approx ? "about " : ""}${fmtNum(p.year)} AR`;
+    case "year": return `${p.approx ? "about " : ""}${p.month ? `${MONTHS[p.month - 1]} ` : ""}${fmtNum(p.year)}${p.to !== undefined && p.to !== null ? ` to ${fmtNum(p.to)}` : ""} AR`;
     case "ago": return p.to === null
       ? `${p.approx ? "about " : ""}${fmtNum(p.from)} ${plural(p.from, p.unit)} ago`
       : `${p.approx ? "about " : ""}${fmtNum(p.from)} to ${fmtNum(p.to)} ${p.unit}s ago`;
@@ -147,6 +159,16 @@ export function resolveWhen(p, { resolveAnchor = () => null, books = DEFAULT_BOO
       return { scale: "chapters", at: (b.from + b.to + 1) / 2, from: b.from, to: b.to + 1 };
     }
     case "year": {
+      if (p.to !== undefined && p.to !== null) {
+        // A span of years runs from the start of the first to the end of the last.
+        const from = (p.year - PRESENT_YEAR) * UNIT_DAYS.year, to = (p.to - PRESENT_YEAR + 1) * UNIT_DAYS.year;
+        return { scale: "days", at: (from + to) / 2, from: p.approx ? from - fuzz(from) : from, to: p.approx ? to + fuzz(to) : to, approx: Boolean(p.approx) };
+      }
+      if (p.month) {
+        // A month is a twelfth of its year.
+        const from = (p.year - PRESENT_YEAR + (p.month - 1) / 12) * UNIT_DAYS.year, to = from + UNIT_DAYS.year / 12, at = (from + to) / 2;
+        return p.approx ? { scale: "days", at, from: from - UNIT_DAYS.month, to: to + UNIT_DAYS.month, approx: true } : { scale: "days", at, from, to, approx: false };
+      }
       const at = (p.year - PRESENT_YEAR) * UNIT_DAYS.year;
       return p.approx ? { scale: "days", at, from: at - fuzz(at), to: at + fuzz(at), approx: true } : { scale: "days", at, from: at, to: at + UNIT_DAYS.year, approx: false };
     }

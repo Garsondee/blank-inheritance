@@ -8,7 +8,7 @@ status: sketch · by: claude · source: D072 · from: d-observer:9-its-voice · 
 
 ## idea--claimants-stake-claims
 The city's bureaucratic word for the Watcher's children, Claimant, is accidentally correct: its children stake claims to ground for it to watch, because expanding is one of the things it wants.
-status: sketch · by: claude · source: D072, D031 · from: d-observer:7-what-it-wants, ant:claimant-guidelines · state: live · threads: the-watcher
+status: sketch · by: claude · source: D072, D031, D119 · from: d-observer:7-what-it-wants, ant:claimant-guidelines · state: rejected · threads: the-watcher · retire: The city's bureaucratic word for the Watcher's children, Claimant
 
 ## idea--escheat
 Escheat, property going to the state when there is no rightful heir, has somewhere real to point: the ships belong to the mitflits, the generation ship's crew's descendants, so the Directorate digging up the search ship is claiming an estate that does have an heir. A blank inheritance is one whose heir hasn't been named. It also seeds the question of what the Frames themselves are a claim on.

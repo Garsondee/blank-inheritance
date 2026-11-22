@@ -1,0 +1,26 @@
+{
+ "stage": "test-bed-warehouse", "by": "claude", "date": "2026-11-21",
+ "corrections": [
+  {"what": "note", "reason": "Horizon 0.666 kept from the machine: the floor seams, roof trusses and the left building's eaves meet there, and a standing eye against the back wall's windows (sills about a metre over the floor at 0.70, the floor's far edge at 0.80) sits at the same height. The second point the machine found is the left building's roof seen at an angle, not the room, so no lens is read from it."},
+  {"what": "floor", "replace": [[[0.0, 1.0], [0.0, 0.87], [0.2, 0.865], [0.27, 0.845], [0.35, 0.8], [0.78, 0.8], [0.85, 0.83], [1.0, 0.85], [1.0, 1.0]]], "reason": "The machine's floor stopped short at the left and right; redrawn to the foot of the left building, the plant and pole, the back wall (0.80) and the clutter on the right."},
+  {"what": "shape", "id": "S1", "action": "reject", "reason": "A band of floor in shadow, not a thing standing on it."},
+  {"what": "shape", "action": "add", "name": "left clutter", "box": {"x": [0.0, 0.19], "top": 0.68, "base": 0.865, "depth": 260}, "reason": "The air conditioner, boards and bins at the foot of the left building: a card walked to the left edge passes behind them."},
+  {"what": "shape", "action": "add", "name": "right clutter", "box": {"x": [0.8, 1.0], "top": 0.7, "base": 0.85, "depth": 260}, "reason": "Barrels, tyres and cable on the right."},
+  {"what": "lamp", "id": "L2", "action": "adjust", "kind": "window", "key": true, "colour": [255, 205, 140], "below": 0.84, "reason": "The low sun through the high windows on the right: the shaft of light and the bright patch it lays on the floor come from it. The key light, the one shadow."},
+  {"what": "lamp", "id": "L4", "action": "adjust", "kind": "window", "intensity": 0.5, "below": 0.82, "reason": "The windows in the back wall, a warm fill."},
+  {"what": "lamp", "id": "L12", "action": "adjust", "intensity": 0.35, "reason": "One of the hanging lamps along the roof on the right, lit: a small warm light."},
+  {"what": "lamp", "action": "add", "id": "street-lamp", "at": [0.34, 0.165], "colour": [255, 190, 120], "kind": "lamp", "intensity": 0.35, "below": 0.86, "reason": "The lamp on the pole by the left building is lit; the machine missed it against the sunlit wall."},
+  {"what": "lamp", "id": "L1", "action": "reject", "reason": "The sunlit plant and doorway: lit, not a light."},
+  {"what": "lamp", "id": "L10", "action": "reject", "reason": "The sunlit plant."},
+  {"what": "lamp", "id": "L11", "action": "reject", "reason": "Sun lying on the floor."},
+  {"what": "lamp", "id": "L3", "action": "reject", "reason": "The left building's sunlit eaves."},
+  {"what": "lamp", "id": "L5", "action": "reject", "reason": "The left building's sunlit windows."},
+  {"what": "lamp", "id": "L7", "action": "reject", "reason": "The left building's sunlit windows."},
+  {"what": "lamp", "id": "L9", "action": "reject", "reason": "The left building's sunlit windows."},
+  {"what": "lamp", "id": "L6", "action": "reject", "reason": "A second hanging lamp beside L12: one is enough."},
+  {"what": "lamp", "id": "L8", "action": "reject", "reason": "A third hanging lamp beside L12: one is enough."},
+  {"what": "mark", "id": "in-the-sun", "at": [0.6, 0.83], "label": "in the shaft of sun", "reason": "The patch of afternoon sun on the floor: the place the eye goes, for whoever the scene is about."},
+  {"what": "mark", "id": "by-the-door", "at": [0.24, 0.875], "label": "by the doorway", "reason": "At the foot of the left building's door: arriving, or leaving."},
+  {"what": "mark", "id": "among-the-junk", "at": [0.86, 0.88], "label": "among the junk", "reason": "In the shadow of the barrels and tyres: someone keeping out of sight."}
+ ]
+}

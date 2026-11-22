@@ -276,7 +276,7 @@ shape; nothing here duplicates it, on purpose (that duplication is what broke th
 ## 7. Skins
 
 A **skin** is everything that makes the stage *look like something*: a function from a person to the pictures on their
-card (face, back, foot), the stick, the hand ring, the name caption, the emotes, the impact marks, the fonts. It is
+card (face, back, foot), the stick, the owner's band, the name caption, the emotes, the impact marks, the fonts. It is
 plain data and functions, registered through `skins.register`.
 
 - **The module ships one skin**, plain and fully licensed (CC0), so it works out of the box: a paper card, a wooden
@@ -1127,3 +1127,182 @@ up), and the adventure's own `test/stagecraft-bridge.test.mjs` (a party card get
 does, a relayout never un-places an already-placed one). **Not yet done:** a live or bench check of the actual
 pixel geometry — whether the six slots really do sit clear of the deck on a real screen — and the "two bands of
 three" shape of the rack itself (a fixed row today, not drawn as any kind of rack furniture).
+
+## 41. The wing rail, and a first pass over speed and shadows (2026-11-21)
+
+The audit of 2026-11-21 (`reviews/stagecraft-audit-2026-11-21.md`) found the GM's controls had grown into four strips
+stacked in the top middle of the stage (35 controls at 12 px, over the part of the painting people look at), found
+where the time and the memory went, and found why the shadows looked wrong. Ingram chose the wing rail of its three
+layouts and answered the rest (ledger group X):
+
+> 1.) I prefer wingrail and I'd like it to sit on the side of the Scene Runner itself in the Blank Inheritance module. 2.) It could go as small as 14 px.
+
+**The wing rail** (`core/rail.mjs` pure: where the rail, its panel and the chosen cards' toolbar go; `foundry/rail.mjs`;
+`foundry/arm.mjs`). Six keys stand against the right edge of whatever another module keeps down the left of the screen
+(the adventure's GM Book, the Scene Runner's successor, reports its edge through `api.view.setMargins`), or clear of
+Foundry's own controls when that is shut. Each key opens one panel beside the rail; one at a time; the same key, Escape
+or a click on the bare stage puts it away.
+
+| Key | Its panel | It shows on the key |
+|---|---|---|
+| Scene | the scene's moments first, then its switches (Life; Board, only where the scene has a fight board; Hands off), the formations, Tidy and Places | |
+| Cast | the wings: who could still come on, and the finder (cleared each time the panel shuts) | how many are waiting |
+| Light | the lighting desk, docked (lighting.md) | the colour of the light |
+| Chalk | who may draw (as the scene says, off, zones, anywhere: pressed, not cycled), Freeze, Hide, Undo, Box here, Wipe, Wipe one | |
+| Table | how every screen at the table is coping | a dot when someone is slow (amber) or struggling (red) |
+| More | Keep places, Edit stage | a gold dot while Edit stage is on |
+
+- **The components did not change**: the rail owns where things are and which panel is open, and the same blocking,
+  chalk, wings, health and lighting-desk components are mounted into its panels.
+- **The cards the GM shift-clicks get a toolbar of their own**, standing over them as the picture moves: how many,
+  Down, Keep here, Clear, and the formations.
+- **One-way things ask for a second press instead of a dialog** (Wipe, Wipe one, Keep places): the button says "Press
+  again to…" for a few seconds, and goes back to itself if no second press comes.
+- **Nothing is smaller than 14 px.** The line that says what a press is waiting for stands at the top of the stage only
+  while something waits, and takes no click.
+- **Escape closes the innermost thing.** The host listens on the document as the key is captured, after the window;
+  what opens over the stage for a moment (a card's menu, the wings' ways, a face being carried) listens on the window
+  and keeps the key, so Escape closes it and not the panel under it as well. Foundry's own keys still come last.
+- **Edit stage puts the panel away**, since the handles are drawn all over the painting.
+- **Every control steps aside while chalk is in hand**, as before.
+- **The GM's stage starts past the rail** (`core/rail.mjs#viewMargins`), as it already started past the GM Book: the GM's
+  view is fitted beside both, so the page that holds the marks, the zones and the party's rack is not under a key (found
+  in the first pictures: the left rack stood half behind the rail). A painting wider than the page still runs on under the
+  rail, and so does a sliver of a card standing at the page's very edge. Only the GM's framing changes; where people stand
+  is the same on every screen. The cost, at her window: with the Book open the GM's stage loses the rail's 94 px of width
+  (about 5% with a 520 px Book); with it shut, it stands right of the rail instead of filling the window.
+
+**Speed** (asked: "FPS and slight lag when rapidly moving the characters around"):
+
+- **One buffer instead of two** for the effects pass at the end of each frame: its last pass draws to the screen, so it
+  no longer swaps between two full-size, 4x multisampled buffers (`render/three/post.mjs`): about 410 MB of the
+  graphics card's memory at her window, by arithmetic.
+- **Fewer pixels**: the high tier's budget is 5.6 million (8.5 before): at her window, about 1.31 pixels for each of
+  the page's (`render/contract.mjs`).
+- **A held card is drawn at the display's own rate**, up to 120 a second on the high tier when the display is faster
+  than Foundry's cap (`core/pace.mjs#boostFor`); at rest the stage eases off to 20 a second (30 before).
+- **Zone outlines are drawn one zone at a time** (`render/three/overlay.mjs`): a card dragged over the zones redraws only
+  the outlines it changes, not the whole board. Measured on the processor during a fast drag: 3,168 KB sent to the
+  graphics card per frame before, 502 after.
+- **Not changed, by design:** a held card trails the hand by about 45 ms (feel.md K3). That trail is the wiggle; it can
+  be made shorter, at the wiggle's expense, only if she says so.
+
+**Shadows** (asked: "I would rather that shadows were subtle than obviously wrong looking"):
+
+- **Soft edges**: every lamp's shadow is sampled 16 times across a soft disc (`render/three/soft-shadows.mjs`; three.js
+  r186 takes 5), and fades out towards the sides of the lamp's view instead of ending in a straight cut.
+- **Faint**: a lamp's shadow darkens at most 0.55 of what it did, a footlight's 0.35 (`render/three/world.mjs`,
+  `SHADOWS`); the edges blur over 9 and 12 texels.
+- **Short**: the footlights stand 210 units up and aim at the back of the stage (26 before, which laid every card's
+  shadow along the floor as a long spike and threw a giant one up the back wall).
+- **What it cannot fix yet:** the stage does not know where a painting's floor really is, so a shadow can still fall
+  where the painting shows a wall or a counter; it is only faint enough not to shout. The way to fix that properly is
+  the proposal in [scene-geometry.md](scene-geometry.md) (ledger X4), not built.
+
+**The owners' marks** (asked the same day: "can we find a nicer more subtle way to show which card is owned by what player,
+the neon donuts aren't a great fit for the visuals"): the glowing ring round the foot of a player's stick is now a band of
+lacquer painted round the grip in that player's colour (`render/stick.mjs`, the same in both pictures). It gives off about a
+fifth of its own colour, enough to read in a dark scene and too little to glow; the enamel strip on the card's foot says the
+same. A card nobody owns has neither. Checks: `three-resources.test.mjs` (the band, its colour, no glow, none for a card
+nobody owns) and `flat-backend.test.mjs` (the plain picture paints it, and draws no ring).
+
+Checks: `module/stagecraft/test/rail.test.mjs` (8: where the rail, panel and toolbar go, the GM's view starting past the rail, the six keys and their words,
+every size in the rail's styles 14 px or more, the second press), `pace.test.mjs` (the idle rate, the boost, a held card
+counted as moving, the health meter not fooled by a boosted draw), `three-resources.test.mjs` (one buffer bound across
+five draws; the pixel budget), `zone-outlines.test.mjs` (7), `soft-shadows.test.mjs` (4: the patch fits three's
+shader, once, and says so loudly if three changes). In a real browser, on SwiftShader so no graphics card is taken:
+`host-check.mjs` 65 (the rail at rest and beside a 520 px drawer, every panel, the 14 px floor in each, the chosen cards' toolbar, the stage starting past the rail; at 1x and 2x), `bench/live-chalk-check.mjs` 54 (the live check's chalk checks, moved onto the rail; the two-press Wipe), `sizes-check.mjs` 40 (five window sizes), `wings-check.mjs` 39 (Escape closes the innermost thing), `light-desk-check.mjs` 21, `editor-check.mjs` 18 and `health-check.mjs` 12 (its speed test and frame rates need `--gpu`), all passing. They now share `tools/stagecraft/bench/kit.mjs` (Chrome's flags, the rail's keys, a bare point of the
+stage). **Not yet done:** the live check against the real Foundry (`foundry-check.mjs`, its chalk checks moved to the
+rail but not run there), and frame times measured on her graphics card.
+
+## 42. A last look before hers: a new test bed, pictures and fixes (2026-11-21)
+
+> You have a last pass here where you can improve the Stagecraft visuals before I take a look. Look at Stagecraft in a nicely authored new scene, take screenshots, critique them and then improve the code one last time before I take a look at them.
+
+**The scene.** A sixth test bed, the tatami room (`scene-geometry.md` §8): a sunlit room seen straight on, measured by the
+scene-geometry tool and judged by eye, with its story marks in the open middle of the stage. It was pictured on the bench,
+on the processor, with a stand-in cast on its marks (served to the bench only: the scene itself has no cast), from both
+seats, with a card held, one throw of each die (the dice's prototype, `?dice`), and two of the lighting desk's looks.
+
+**What the pictures showed, worst first.**
+
+1. **The party's rack cut its outer cards a quarter off the window** and left two faces as slivers behind the third, at
+   the real scale cards now have (1.32 here). Fixed: the rack is laid out for the scene's own cards
+   (`core/rack.mjs#rackLayout`): the outer card a margin and half a card in from the edge, each card overlapping the
+   next by no more than 42%, and the inner card no further in than 30% of the page, so the middle stays open. The
+   bridge's on-screen check (`test/stagecraft-bridge.test.mjs`) measured the party's row, which the party no longer
+   stands in since the rack (§40), and so passed; it now measures the rack too.
+2. **The lighting desk's looks coloured the black round the stage**: Dusk made a red slab of the band under the painting,
+   Night a navy one, because the grade's colour pushes are offsets. Fixed (`render/three/post.mjs`): every push waits on
+   light, and exactly black is what nothing was drawn on, so the painting is graded as before.
+3. **The ring under a card its player controls was a glowing gold ellipse**, another of the "neon donuts" (§41). Fixed:
+   a slim brass line drawn over the picture, not added to its light (`CONTROL_GOLD`), and the outline round the card the
+   same.
+4. **Two of the scene's own marks stood where the party's rack covers them, and one straight behind another.** Fixed in
+   the scene's judgement: the story marks keep to the open middle, and the marks in the corners are for after the
+   players bring their cards on.
+
+**Not fixed, for her to decide.**
+
+- A card behind a low table loses its name plate: the table hides the bottom of the card, where the name is. A name shown
+  above such a card would be one way.
+- The shadows are soft and faint, as she asked, but on a dark floor they barely show, and the soft dot under each card is
+  too faint to see, so a card can look pasted on. A firmer contact shadow at each card's foot would ground it without any
+  long shadow.
+- Dusk on an already golden painting reads as an orange filter.
+- The risen dice stand over a front card's name plate. That is the dice's own build (`bi-4nv`, its step 3).
+
+**Checks.** Stagecraft's own tests (669): `rack.test.mjs` (every card of the party wholly on the page at four card
+sizes, each face showing, the middle open; the layout's numbers) and `three-resources.test.mjs` (the grade leaves black
+alone; the control ring and outline are brass, not a glow). The bridge's on-screen check, now covering the rack.
+
+## 43. Her look on the live server: the drag, the controls in the Book, grain, framing (2026-11-21, interface 0.19.0)
+
+She looked at the test beds on the live server the same afternoon (ledger group AA). Every one of her points is mended,
+each with a test; pictures from a real Foundry (the playtest rig's, at her window's size, on the processor) are in the
+report she was sent.
+
+**The drag.** "When I drag a card towards the back of the 'the atrium' scene instead of going towards the back it ends up
+moving right." Three causes (`core/hand.mjs`): the hand followed the pointer on a level plane at the height the card was
+taken by, which in a painting seen from low down stands near or above the eye; the back of the floor was the same fixed
+depth on every stage (-2300), short of the atrium's own mark at the foot of the stair; and past it the floor under the
+hand ran away from the vanishing point. Now the card's foot is kept under the hand on the screen (the host's drag,
+`Stage#floorUnderHand`); the back is as deep as the scene's own marks and the foot of its cut-outs, with room behind
+(`floorReach`, never shallower than before); past either end the card stops under the hand; across, it keeps to the
+painting at its depth. A party card may be carried down to its rack wherever the rack stands (in the atrium it stood out of
+any hand's reach). The atrium's front-left column was judged standing at the picture's very foot (0.945); its foot is at
+0.88, where its lit face meets the polished floor, so a card can now stand in front of it as well as behind it. Checks:
+`test/hand.test.mjs`, and `tools/stagecraft/bench/drag-check.mjs` with the real mouse.
+
+**The controls in the Book.** "The Stagecraft UI needs to be smaller and when I said it should be attached to the scene
+runner I meant it should be a button inside that Scene Runner perhaps at the top to open it." The wing rail (§41) is gone.
+The GM's controls are one compact panel, a row of small keys along its top (`foundry/rail.mjs`, `StageControls`), and
+another module gives them a home of its own (`api.controls.setHome`): the adventure's GM Book has a Stage key first on its
+top row, and its Stage drawer is where the panel stands, off the stage and under nothing. With no home given, a small
+Stage key on the stage opens the panel under it. Every rule that styles the panel is scoped to `#stagecraft-stage` and
+`#stagecraft-dock` alike, so it keeps its look in the home (`:is(...)`, id-strength, so the home's own button rules cannot
+reach in). The Stage key in the Book wears a dot when the controls call for the GM's eye (`stagecraft.controls`).
+
+**Grain.** "It's more like a scrolling texture than evolving grain." The old grain hashed a sine of the time: changing the
+time moved the whole pattern. Now each frame of film (24 a second) is a fresh field from a hash of the pixel and a seed that
+jumps (`render/three/post.mjs`, `GRAIN`, `grainSeed`), added in the light the eye sees, strongest in the middle tones,
+never on the black round the stage. Tested on single-precision arithmetic, as a graphics card does it.
+
+**The view.** "...show as much of the scene as possible with a margin around the edge to give a little breathing room. If
+things are covered by the UI they become harder to use." Home is now the whole page fitted inside what the interface leaves, with breathing room (`core/look.mjs`,
+`BREATHE`); Foundry's own scene controls, sidebar and hotbar are counted without being asked (`foundry/margins.mjs`,
+`foundryMargins`), the adventure reports the Book, its session rail and the deck; the host watches the margins on a clock
+of its own, four times a second, and glides home when they move (a still stage draws seldom, so a watch tied to drawing
+missed a drawer being dragged). And only the page is drawn: the margin round it is black, the edge soft, the vignette measured
+from the picture's own edges (`pageFrame`; the last pass's mask, a scissor on the lowest tier, black paint on the flat
+stage), so the scene's edges show and nothing of it runs on under the interface.
+
+**Not Stagecraft's, done beside it** (the adventure's GM Book and deck, `design/gm-book.md`, `design/objectives.md`): the
+Book's width is its own edge, with a grip on it; A- and A+ for its words, on its top line ("losing height... a whole row
+with very little on it"); the Admin key on the same line, wide and bold; the objectives on the deck's left shoulder, by
+default, with a switch.
+
+**Checks.** Stagecraft's own tests (605), including `hand.test.mjs`, the page's black margin and the grain in `three-resources.test.mjs`,
+`look.test.mjs`, `rail.test.mjs` and the interface contract; the bench's host check (71, the controls on the stage and in a
+home, the view refitting by itself beside a drawer), its other checks, and `drag-check.mjs`; the main suite. Not measured on
+her graphics card.

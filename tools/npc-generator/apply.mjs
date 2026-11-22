@@ -31,7 +31,7 @@ export const PATHS = {
 
 /** What one roster row generates: the statblock for a person. */
 export function generate(person, { tables, archetypes }) {
-  return buildStatblock({
+  const statblock = buildStatblock({
     archetype: person.archetype,
     level: person.level,
     nonCombatLevel: person.nonCombatLevel,
@@ -39,6 +39,8 @@ export function generate(person, { tables, archetypes }) {
     bands: person.bands,
     strike: person.strike
   }, { tables, archetypes: archetypes.archetypes });
+  // a person's side, when the roster gives one (people are neutral by default, 2026-11-22; the generator writes alliance null)
+  return person.alliance !== undefined ? { ...statblock, alliance: person.alliance } : statblock;
 }
 
 /** `file` with `statblock` set: in its place if it has one, else just before `socialProfile`, else at the end. Everything else is untouched. */

@@ -164,6 +164,8 @@
       "NowPlaying": "Playing",
       "Staged": "Staged",
       "Cast": "Cast",
+      "FaceLabel": "What this shoulder shows",
+      "FaceTip": "Show the objectives here, or this shoulder's own face (O switches them; in a fight it shows the fight's face by itself)",
       "Prev": "Prev",
       "Next": "Next",
       "Log": "Log",
@@ -1603,6 +1605,8 @@
       "Story": {
         "OnlyGaps": "Only problems",
         "Routes": "Routes",
+        "Dots": "Scene dots",
+        "DotsHint": "Every GM Book scene as a dot where its tokens will stand (red: a problem, amber: approximate). Drag one onto a building or pin to move the scene there; press one to open its place.",
         "AreaHint": "This is an area: the tokens go to its middle, wherever that falls. Pin where they should stand, or pick a building.",
         "Loading": "Reading the episodes and scenes",
         "Pending": "{count} placement(s) saved here, waiting for \"npm run locations\" to apply them.",
@@ -1626,8 +1630,8 @@
         "DrawBuilding": "Draw a building",
         "DropPin": "Drop a pin",
         "NoPlace": "No place",
-        "OffMap": "Off the map...",
-        "ConfirmOffMap": "Mark \"{label}\" as off the map ({reason})?",
+        "OffMap": "Meta place...",
+        "ConfirmOffMap": "Make \"{label}\" a meta place ({reason})?",
         "SearchPlaceholder": "Or search by name...",
         "NewNotPulled": "new, not pulled yet",
         "DrawingFor": "Drawing a place for \"{label}\". Draw it, name it, Save; then confirm it on the Story tab.",
@@ -1636,6 +1640,14 @@
         "NothingThere": "No building or pin there. Click a building outline or a pin; for a whole area, switch to Areas (or Shift-click).",
         "NoAreaThere": "No area there. Click inside an area; for a building or pin, switch to Buildings and pins.",
         "Saved": "{count} placement(s) saved. Pull with \"npm run locations\" to apply them to the scenes."
+      },
+      "Dots": {
+        "Hover": "{label} · drag it onto a building or pin to move the scene there; press it to open its place",
+        "Dragging": "{label}: drop it on the building or pin it should happen at (Shift: an area). Esc cancels.",
+        "Over": "{label} → {name}: let go to stage the move (nothing is written until Save placement)",
+        "Nothing": "{label}: nothing to drop it on here",
+        "ARealBuilding": "a real building (adopted as a new place)",
+        "NoSlot": "{label} has no place in the Story list to change."
       },
       "Published": {
         "Heading": "On the map already",
@@ -1699,8 +1711,8 @@
         "KindOption": "choice",
         "KindThen": "gather",
         "KindArrival": "arrive",
-        "NothingToShow": "That journey has no route to show: a place is missing or off the map.",
-        "NothingToWatch": "There is nothing to watch: every journey there is at one place, off the map or missing a place.",
+        "NothingToShow": "That journey has no route to show: a place is missing, or it is a meta place.",
+        "NothingToWatch": "There is nothing to watch: every journey there is at one place, at a meta place or missing a place.",
         "StepOf": "{n} of {of}",
         "RealTime": "about {minutes} min in the story",
         "Previous": "Back to the start of this step, or the one before",
@@ -1837,7 +1849,7 @@
         "done": "Done"
       },
       "From": "from",
-      "KeySize": "Fold or unfold the objectives tracker",
+      "KeySize": "Show the objectives on the deck, or the cast (your dossier, on a player's deck)",
       "Group": {
         "section": "Section Nine",
         "mine": "Yours",

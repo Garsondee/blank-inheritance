@@ -247,7 +247,10 @@ def _apply_split(payload, georef):
 
 
 def main():
-    payload = json.load(sys.stdin)
+    # Node sends UTF-8. Read the bytes as UTF-8 rather than trusting the locale: on Windows stdin decodes as cp1252, which turned
+    # "243 m²" into "243 mÂ²" in a saved note (2026-11-21) and would garble a Japanese name the same way. The reply is ASCII
+    # (json.dump escapes everything else), so stdout needs no such care.
+    payload = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     georef = georef_mod.MapGeoref.load()
     op = payload.get("op")
     if op == "create":

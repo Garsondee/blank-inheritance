@@ -33,14 +33,32 @@ test("every one-way action arms on the first press and acts on the second, and n
 });
 
 test("a journey across the map cannot be started twice", () => {
-  assert.match(method("onGoLive"), /if \(this\.#moving \|\| !this\.#arm\("goLive"\)\) return;/);
+  // A press while the table is moving is refused first; then Go live arms, and only the second press moves the table.
+  // (2026-11-22, bd bi-5a4: the "nobody is going" check sits between the two, so the guard is two lines now.)
+  const body = method("onGoLive");
+  assert.match(body, /if \(this\.#moving\) return;/);
+  assert.match(body, /if \(!this\.#arm\("goLive"\)\) return;/);
+  assert.ok(body.indexOf("if (this.#moving) return;") < body.indexOf('if (!this.#arm("goLive")) return;'), "the moving guard comes first");
 });
 
-test("no invisible stored state: the one per-browser preference is the width, and the header shows it (review G8, G9, PAT-5)", () => {
+test("no invisible stored state: the two per-browser preferences, the width and the size of the words, are both on show (review G8, G9, PAT-5)", () => {
+  // Ingram, 2026-11-21: "The Scene Runner needs a way to shrink it's width and it would be nice to include a + / - set of
+  // buttons to change font size." The width is the Book's own edge, with a grip on it; the size is the number between A- and A+.
   const registered = [...src.matchAll(/game\.settings\.register\(MODULE_ID, (\w+), \{\s*scope: "(\w+)"/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(registered, [["SETTING_STATE", "world"], ["SETTING_SIZE", "client"]]);
-  assert.match(hbs, /bi-book__sizes[\s\S]*data-action="size"/, "the width choice is on the header");
+  assert.deepEqual(registered, [["SETTING_STATE", "world"], ["SETTING_WIDTH", "client"], ["SETTING_TEXT", "client"]]);
+  assert.match(hbs, /class="bi-book__grip" role="separator"/, "the width: a grip on the Book's edge, there to be seen");
+  assert.match(hbs, /data-action="textSize" data-step="-1"[\s\S]*\{\{textSize\.label\}\}[\s\S]*data-action="textSize" data-step="1"/, "the size: A-, the size now, A+ on the header");
   assert.doesNotMatch(src, /localStorage/);
+});
+
+test("the stage's controls open from a Stage key at the top of the Book, in a drawer of its own (Ingram, 2026-11-21)", () => {
+  // "when I said it should be attached to the scene runner I meant it should be a button inside that Scene Runner perhaps at
+  // the top to open it"
+  const at = hbs.indexOf('<span class="bi-book__tools">');
+  const tools = hbs.slice(at, hbs.indexOf("</button>", at));
+  assert.match(tools, /^<span class="bi-book__tools">\s*<button type="button" class="bi-book__tool bi-book__stagekey[^"]*" data-action="drawer" data-drawer="stage"/, "the first key on the Book's top row");
+  assert.match(hbs, /\{\{#if \(eq drawer "stage"\)\}\}[\s\S]*?data-stage-dock[\s\S]*?\{\{\/if\}\}/, "its drawer holds the place the controls stand in");
+  assert.match(src, /refreshStageControls/, "every time the Book is drawn, the controls go where it now says");
 });
 
 test("secrets are behind a deliberate press, never inline with read-aloud (review G12, PAT-6)", () => {

@@ -201,6 +201,7 @@ export function mergesPage(snap) {
     live: live.length,
     toCheck: live.filter((m) => !m.accepted).length,
     accepted: live.filter((m) => m.accepted).length,
+    byClaude: live.filter((m) => m.passedBy === "claude").length,
     edited: live.filter((m) => m.edited).length,
     undone: (snap.merges || []).filter((m) => m.state === "undone").length,
     pieces: live.reduce((n, m) => n + m.pieces.length, 0),
@@ -222,19 +223,17 @@ function decision(snap, f, titles) {
 /**
  * Every open fact, in groups by how soon it is needed: [{ key, title, items }].
  *   now    play material relies on it, or it is due by the chapter the table is in
- *   book   due by the end of the Book the table is in (the event horizon)
- *   later  due after the horizon
+ *   later  due after the horizon: ethereal (D114), an idea of where things could go
  *   event  its deadline is a moment in the story ("before a scene names him"), not a chapter or a Book
  *   none   no deadline written
  */
 export function decisionGroups(snap) {
   const horizon = horizonOf(snap);
-  const nowChapter = snap.now?.chapter ?? 1;
   const titles = new Map((snap.entities || []).map((e) => [e.id, e.title]));
   const items = (snap.facts || []).filter((f) => f.status === "open").map((f) => decision(snap, f, titles));
-  const keyOf = (d) => (d.usedInside || d.due <= nowChapter ? "now" : d.due <= horizon ? "book" : d.due !== Infinity ? "later" : d.decideBy ? "event" : "none");
-  const names = { now: "Needed now", book: `Needed before the end of Book ${["I", "II", "III", "IV", "V"][((snap.books || []).find((b) => nowChapter >= b.from && nowChapter <= b.to)?.book ?? 1) - 1]}`, later: "Needed later", event: "Needed when a scene reaches it", none: "No deadline written" };
-  const groups = ["now", "book", "later", "event", "none"].map((key) => ({ key, title: names[key], items: items.filter((d) => keyOf(d) === key).sort((a, b) => a.due - b.due || a.entityTitle.localeCompare(b.entityTitle) || a.id.localeCompare(b.id)) }));
+  const keyOf = (d) => (d.usedInside || d.due <= horizon ? "now" : d.due !== Infinity ? "later" : d.decideBy ? "event" : "none");
+  const names = { now: "Needed now", later: "Later, and ethereal: after this chapter (D114)", event: "Needed when a scene reaches it", none: "No deadline written" };
+  const groups = ["now", "later", "event", "none"].map((key) => ({ key, title: names[key], items: items.filter((d) => keyOf(d) === key).sort((a, b) => a.due - b.due || a.entityTitle.localeCompare(b.entityTitle) || a.id.localeCompare(b.id)) }));
   return groups.filter((g) => g.items.length);
 }
 
@@ -245,4 +244,180 @@ export function decisionGroups(snap) {
 export function whenForCandidate(openWhen, candidates, index) {
   const options = String(openWhen || "").split("|").map((s) => s.trim()).filter(Boolean);
   return options.length > 1 && options.length === (candidates || []).length ? options[index] ?? "" : "";
+}
+
+// ---- pointing: what a link, the address bar or Claude's pointer names (design/narrative-agent.md §4)
+
+/** The page's views, which a pointer may name instead of an item. */
+export const VIEW_NAMES = Object.freeze(["core", "play", "strip", "entities", "web", "episodes", "decisions", "together"]);
+const PANELS = new Set(["recent", "merges", "health", "review", "notes"]);
+// A bare id is tried against each kind in this order (a fact id wins, as the inspector's own links do).
+const BARE = [["fact", ""], ["scene", "scene:"], ["beat", "beat:"], ["chapter", "chapter:"], ["question", "question:"], ["idea", "idea:"], ["thread", "thread:"], ["entity", "entity:"], ["record", "record:"], ["book", "book:"]];
+
+function refSets(snap) {
+  const ids = (list) => new Set((list || []).map((x) => x.id));
+  return {
+    fact: ids(snap.facts), scene: ids(snap.scenes), beat: new Set((snap.chapters || []).flatMap((c) => (c.beats || []).map((b) => b.id))),
+    chapter: ids(snap.chapters), question: ids(snap.questions), idea: ids(snap.ideas), thread: ids(snap.threads),
+    entity: ids(snap.entities), record: ids(snap.decisions), book: ids(snap.books),
+  };
+}
+
+/**
+ * The id the page opens for what `raw` names: a fact, scene, beat, chapter, question, idea, thread, person or place,
+ * decision record or Book, bare or with its prefix (`scene:…`), or one of the page's views and panels. Null when canon
+ * has no such thing (a merged fact's old id, say).
+ */
+export function itemRef(snap, raw) {
+  const id = String(raw ?? "").trim();
+  if (!id) return null;
+  if (PANELS.has(id) || VIEW_NAMES.includes(id)) return id;
+  const sets = refSets(snap);
+  const m = id.match(/^([a-z]+):(.+)$/);
+  if (m) {
+    if (m[1] === "unplaced") return id;
+    const kind = m[1] === "event" || m[1] === "reveal" ? "fact" : m[1];
+    return sets[kind]?.has(m[2]) ? id : null;
+  }
+  for (const [kind, prefix] of BARE) if (sets[kind].has(id)) return `${prefix}${id}`;
+  return null;
+}
+
+/** A few words naming what `ref` (from itemRef) is, for the pointer's card and Claude's "what is she looking at". */
+export function itemTitle(snap, ref, { max = 90 } = {}) {
+  const clip = (s) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length > max ? `${t.slice(0, max - 1)}…` : t; };
+  if (!ref) return "";
+  if (VIEW_NAMES.includes(ref) || PANELS.has(ref)) return `the ${ref} view`;
+  const [kind, ...rest] = ref.includes(":") ? ref.split(":") : ["fact", ref];
+  const id = rest.join(":");
+  const find = (list) => (list || []).find((x) => x.id === id);
+  if (kind === "fact" || kind === "event" || kind === "reveal") {
+    const f = find(snap.facts);
+    return f ? `${(snap.entities || []).find((e) => e.id === f.entity)?.title || f.entity}: ${clip(f.text)}` : id;
+  }
+  if (kind === "chapter") { const c = find(snap.chapters); return c ? `Chapter ${c.n} · ${c.title}` : id; }
+  if (kind === "beat") { const b = (snap.chapters || []).flatMap((c) => c.beats || []).find((x) => x.id === id); return b ? clip(b.text) : id; }
+  if (kind === "idea") return clip(find(snap.ideas)?.text || id);
+  if (kind === "book") { const b = find(snap.books); return b ? `Book ${b.numeral} · ${b.title}` : id; }
+  if (kind === "record") { const d = find(snap.decisions); return d ? `${d.id} · ${d.title}` : id; }
+  const list = { scene: snap.scenes, question: snap.questions, thread: snap.threads, entity: snap.entities }[kind];
+  return clip((list || []).find((x) => x.id === id)?.title || id);
+}
+
+// ---- a person's file (Ingram, 2026-10-31: "an actual file on an actual person, age, ancestry, profession ... designed to answer
+// critical questions the moment it gets read"; D101: a public side and a private side, and a plot-importance rating). A world file's
+// "## File" section holds the rows, each citing the facts that say it, under "### Public" (what the table can always find out, guess or
+// see) and "### Private" (what they should have a very hard time uncovering). The rating is the head line "importance: N" of the world
+// file. What canon can compute (first met, what the table knows, what is still hers to decide) is added here, never written by hand.
+
+/** The public side, in order, whether filled or not: an empty one reads "not filed", which is itself an answer. */
+export const PUBLIC_FIELDS = Object.freeze(["Name", "Age", "Gender", "Ancestry", "Profession", "Where", "Known for", "Manner"]);
+
+/** The private side: the truth under the public face. */
+export const PRIVATE_FIELDS = Object.freeze(["Truth", "Wants", "Secret", "Hidden past", "Ties", "Allegiance", "Danger", "Breaks on", "Never", "Fate"]);
+
+export const FILE_FIELDS = Object.freeze([...PUBLIC_FIELDS, ...PRIVATE_FIELDS]);
+
+/**
+ * What a plot-importance rating tells Claude to do (D101, her words: "how important it is to get ideas right about this character, how much you
+ * should defer to me and how critical it is to keep their secrets"). The band edges and the wording are Claude's reading of her sentence.
+ */
+export const IMPORTANCE_BANDS = Object.freeze([
+  { min: 9, label: "Critical", get: "Get every idea right: check it against the whole web before it goes in.", defer: "Propose, never decide: ask her before anything changes.", secrets: "Guard every secret: nothing on the public side, and every scene with them is read for leaks." },
+  { min: 7, label: "Major", get: "Check it against what canon holds before it goes in.", defer: "Draft in pencil, tell her, and expect her to correct it.", secrets: "Guard the secrets, and read the scenes that touch them." },
+  { min: 4, label: "Supporting", get: "Fit what canon already says; no deeper check.", defer: "Draft freely in pencil and tell her.", secrets: "Keep the secrets; a slip is cheap." },
+  { min: 1, label: "Colour", get: "Make it fun and consistent; it can be redone.", defer: "Fill gaps yourself in pencil and say so.", secrets: "Few or none worth guarding." },
+]);
+
+/** The band for a rating, or null when it is not a whole number from 1 to 10. */
+export function importanceBand(n) {
+  const v = typeof n === "number" ? n : /^\d+$/.test(String(n ?? "").trim()) ? Number(n) : NaN;
+  if (!Number.isInteger(v) || v < 1 || v > 10) return null;
+  return { n: v, ...IMPORTANCE_BANDS.find((b) => v >= b.min) };
+}
+
+/**
+ * Whether a fact may stand behind a public row: the world already knows it (known some or everyone) or a scene tells the table
+ * (told in:<scene>). Anything held by few or nobody and told later is private by nature.
+ */
+export function isPublicFact(fact) {
+  return fact?.known === "some" || fact?.known === "everyone" || /^in:/.test(fact?.told || "");
+}
+
+/**
+ * A File section's text: an optional "status: sketch · by: claude" first line, then "### Public" and "### Private" headings, each with
+ * "Label: value [fact.id, fact.id]" rows. Each row carries the side it sits under; `headed` says which headings were written.
+ */
+export function parseFile(text) {
+  const rows = [];
+  const headed = { public: false, private: false };
+  let status = null, by = null, side = "public";
+  for (const raw of String(text || "").split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const head = line.match(/^###\s*(public|private)\b/i);
+    if (head) { side = head[1].toLowerCase(); headed[side] = true; continue; }
+    const meta = !rows.length && line.match(/^status:\s*([a-z]+)(?:\s*·\s*by:\s*([a-z]+))?\s*$/);
+    if (meta) { status = meta[1]; by = meta[2] || null; continue; }
+    const m = line.match(/^([A-Z][^:]{0,39}):\s*(.*?)\s*(?:\[([^\]]*)\])?$/);
+    if (m) rows.push({ label: m[1].trim(), value: m[2].trim(), cites: m[3] ? m[3].split(",").map((c) => c.trim()).filter(Boolean) : [], side });
+  }
+  return { status, by, rows, headed };
+}
+
+const firstSentence = (text, n = 240) => {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  const end = t.search(/[.!?](\s|$)/);
+  const s = end > 0 ? t.slice(0, end + 1) : t;
+  return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s;
+};
+
+/** One person's file: both sides (every standard field present, empty if unfiled), the rating, then what canon computes about them. */
+export function personFile(snap, id) {
+  const entity = (snap.entities || []).find((e) => e.id === id);
+  if (!entity) return null;
+  const parsed = parseFile(entity.notes?.File);
+  const side = (name, fields) => {
+    const mine = parsed.rows.filter((r) => r.side === name);
+    const byLabel = new Map(mine.map((r) => [r.label.toLowerCase(), r]));
+    return [
+      ...fields.map((label) => byLabel.get(label.toLowerCase()) || { label, value: "", cites: [], side: name, unfiled: true }),
+      ...mine.filter((r) => !fields.some((f) => f.toLowerCase() === r.label.toLowerCase())),
+    ];
+  };
+  const facts = (snap.facts || []).filter((f) => f.entity === id && f.status !== "cut");
+  const order = snap.order || {};
+  let first = null;
+  for (const f of facts) {
+    const at = f.told === "start" ? "start" : /^in:/.test(f.told || "") ? f.told.slice(3) : null;
+    const o = at === "start" ? -1 : at ? order[at] : undefined;
+    if (o !== undefined && (!first || o < first.o)) first = { at, o };
+  }
+  const scene = first && first.at !== "start" ? (snap.scenes || []).find((s) => s.id === first.at) : null;
+  const openFacts = facts.filter((f) => f.status === "open").map((f) => ({ id: f.id, text: firstSentence(f.text), candidates: f.candidates || [], decideBy: f.decideBy || null }));
+  return {
+    entity, status: parsed.status, by: parsed.by, filed: parsed.rows.length > 0,
+    importance: importanceBand(entity.importance), importanceRaw: entity.importance ?? null,
+    publicRows: side("public", PUBLIC_FIELDS),
+    privateRows: side("private", PRIVATE_FIELDS),
+    firstMet: first ? (first.at === "start" ? "known from the start" : scene ? `${scene.title}${scene.episode ? ` (${scene.episode})` : ""}` : first.at) : null,
+    firstMetId: first ? first.at : null,
+    told: facts.filter((f) => f.told === "start" || /^in:/.test(f.told || "")).length,
+    held: facts.filter((f) => f.told === "later").length,
+    open: openFacts.length,
+    openFacts,
+    total: facts.length,
+  };
+}
+
+/**
+ * One passage of her words, split for the page so it is never cut mid-sentence (D115: a passage cut at 900 characters
+ * ended on a line of Claude's she was quoting, and read as a note): whole paragraphs up to about `limit` characters in
+ * `head` (always at least the first), the rest in `rest`.
+ */
+export function quoteParts(q, limit = 900) {
+  const paras = String(q).split(/\n\s*\n/);
+  let shown = 0, n = 0;
+  while (n < paras.length && (n === 0 || shown + paras[n].length <= limit)) shown += paras[n++].length;
+  return { head: paras.slice(0, n).join("\n\n"), rest: paras.slice(n).join("\n\n") };
 }

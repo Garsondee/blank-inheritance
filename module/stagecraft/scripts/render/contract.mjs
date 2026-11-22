@@ -49,15 +49,18 @@ export function assertBackend(b, name = "backend") {
 /** What a tier switches off. `flat` is a different backend; this is about the three.js one. */
 export function tierSettings(tier) {
   if (tier === "low") return { post: false, shadows: false, msaa: 0, pixelRatioCap: 1, maxPixels: 4_000_000, dust: 120, sparks: 24, footlights: false };
-  return { post: true, shadows: true, msaa: 4, pixelRatioCap: 2, maxPixels: 8_500_000, dust: 420, sparks: 48, footlights: true };
+  return { post: true, shadows: true, msaa: 4, pixelRatioCap: 2, maxPixels: 5_600_000, dust: 420, sparks: 48, footlights: true };
 }
 
 /**
  * The pixel ratio a picture of w x h window pixels is drawn at: the display's own, up to the tier's cap, and no more than
- * keeps the picture within the tier's pixel budget (8.5 million: a 4K screen at its own scale, which nobody sees beyond;
- * a 1440p window on a display scaled to 2 would be 14.7 million). The fill cost of the lit stage, and the video memory of its
- * multisampled targets, grow with the pixels. Never below 1 (or below what the display asks, if that is less): a window is
- * never drawn at less than one picture pixel to a page pixel for the sake of the budget.
+ * keeps the picture within the tier's pixel budget. The fill cost of the lit stage, and the video memory of its multisampled
+ * targets, grow with the pixels. Never below 1 (or below what the display asks, if that is less): a window is never drawn at
+ * less than one picture pixel to a page pixel for the sake of the budget.
+ *
+ * The high tier's budget is 5.6 million (it was 8.5 until the 2026-11-21 audit). The paintings are 1920 pixels wide, so a
+ * stage drawn much past twice that adds nothing to the painting and only sharpens the cards a little; at Ingram's window
+ * (2560 x 1271 at 1.5, 7.3 million) it now draws at about 1.31, a quarter fewer pixels to fill every frame.
  */
 export function pixelRatioFor(width, height, dpr, { pixelRatioCap = 2, maxPixels = Infinity } = {}) {
   const want = Math.min(Number(dpr) > 0 ? Number(dpr) : 1, pixelRatioCap);

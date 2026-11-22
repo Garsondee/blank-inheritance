@@ -1,5 +1,6 @@
 # Tetsuya Kaneda
 kind: person
+names: Tetsuya, Kaneda
 lane: crime
 
 ## Pencil

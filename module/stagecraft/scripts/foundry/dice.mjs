@@ -1,0 +1,314 @@
+/**
+ * Foundry's own rolls, thrown on the stage (design/stagecraft/dice.md). Nothing here picks a number: the numbers are the
+ * chat message's, and the throw is worked out from the message's id so every screen throws the same dice the same way.
+ *
+ * - `installDice` (at init) listens for new chat messages and for their cards being drawn in the chat log, on every
+ *   screen. A message is thrown only when a chooser (`api.dice.setChooser`, the adventure's bridge) says so; with none
+ *   registered nothing is thrown.
+ * - `DiceDirector` lives with a stage on screen (host.mjs): it owns the dice layer of the 3D picture, the GM's word on
+ *   where the cards stand (dice.md §5), the cards looking at the dice and reacting, and the `stagecraft.diceRest` hook.
+ * - A roll's chat card waits, hidden, until its dice are up (or five seconds), when this player asked for that.
+ */
+
+import { NS } from "./scene-data.mjs";
+import { diceOf, sightOf, naturalOf } from "../core/dice/read.mjs";
+import { planThrow, hashString, DICE, floorOf } from "../core/dice/throw.mjs";
+import { whyNot, capDice, needsPlate, reactionsOf, MOODS } from "../core/dice/decide.mjs";
+import { SHAPES } from "../core/dice/solids.mjs";
+import { DiceLayer, DICE_FONT } from "../render/three/dice.mjs";
+import { DICE_FONT_DATA } from "../render/three/dice-font.mjs";
+import { diceSettings } from "./dice-settings.mjs";
+import { isCalm } from "./settings.mjs";
+
+const choosers = [];
+const decided = new Map();       // message id -> { throw: boolean, why, ... } on this screen, so the chat card and the throw agree
+const holds = new Map();         // message id -> the timer that shows its chat card anyway
+const HOLD_MOST = 5000;
+let fontReady = null;
+let toldOther = false;
+
+/** A chooser: fn(message) -> null (do not throw) or { from?, mood? }. Returns a function that takes it away. */
+export function setDiceChooser(fn) {
+  if (typeof fn !== "function") throw new TypeError("a dice chooser is a function");
+  choosers.push(fn);
+  return () => { const i = choosers.indexOf(fn); if (i >= 0) choosers.splice(i, 1); };
+}
+
+function choose(message) {
+  for (const fn of choosers) {
+    try {
+      const c = fn(message);
+      if (c) return { from: typeof c.from === "string" ? c.from : null, mood: MOODS.includes(c.mood) ? c.mood : null };
+    } catch (err) { console.warn(`${NS} | a dice chooser failed`, err); }
+  }
+  return null;
+}
+
+/** The dice numerals, loaded once into the page's fonts before the first die is drawn (its faces are painted with it). */
+function loadFont() {
+  fontReady ??= (async () => {
+    try { document.fonts.add(await new FontFace(DICE_FONT, `url(${DICE_FONT_DATA})`, { weight: "700" }).load()); }
+    catch (err) { console.warn(`${NS} | the dice numerals did not load; the dice use a plain font`, err); }
+  })();
+  return fontReady;
+}
+
+/** Is Dice So Nice (or another module that throws dice) showing this roll? Then the stage stays out of it. */
+function otherDice() {
+  return !!game.modules.get("dice-so-nice")?.active;
+}
+
+/**
+ * What this screen does with a message, worked out once and kept, so the chat log (which may draw the card first) and the
+ * throw agree. Returns { throw, why, dice, sight, choice, total, natural }.
+ */
+function decide(message, host) {
+  if (decided.has(message.id)) return decided.get(message.id);
+  const s = diceSettings();
+  const rolls = (message.rolls ?? []).map((r) => (typeof r?.toJSON === "function" ? r.toJSON() : r));
+  const { dice } = diceOf(rolls);
+  const gmIds = game.users.filter((u) => u.isGM).map((u) => u.id);
+  const author = message.author ?? null;
+  const sight = sightOf({
+    author: author?.id ?? null, authorIsGM: !!author?.isGM, whisper: [...(message.whisper ?? [])], blind: !!message.blind,
+    gmIds, viewer: game.user.id, viewerIsGM: game.user.isGM, readable: !!message.isContentVisible
+  });
+  const age = (Date.now() - (message.timestamp ?? Date.now())) / 1000;
+  const stage = !!(host?.running && host.backend?.name === "three" && host.dice);
+  const other = otherDice();
+  // a chooser is asked only for a message that could be thrown at all
+  const pre = whyNot({ dice, sight, player: s.show, world: s.table, sceneOff: !!host?.scene?.flags?.[NS]?.diceOff, stage, other, age, choice: {} });
+  const choice = pre ? null : choose(message);
+  const why = pre ?? whyNot({ dice, sight, choice, age });
+  if (other && !toldOther && game.user.isGM && dice.length) { toldOther = true; console.info(`${NS} | Dice So Nice is on: it throws the dice, and the stage stays out of them`); }
+  const total = Number.isFinite(rolls[0]?.total) && rolls.length === 1 ? rolls[0].total : (rolls.every((r) => Number.isFinite(r?.total)) ? rolls.reduce((n, r) => n + r.total, 0) : null);
+  const d = { throw: !why, why, dice: capDice(dice, s.most), sight, choice, total, natural: naturalOf(rolls), rolls };
+  decided.set(message.id, d);
+  if (decided.size > 200) decided.delete(decided.keys().next().value);
+  return d;
+}
+
+/** Show a held chat card (its dice are up, or it waited long enough). */
+function release(id) {
+  const d = decided.get(id);
+  if (d) d.released = true;
+  clearTimeout(holds.get(id));
+  holds.delete(id);
+  const els = document.querySelectorAll(`.chat-message[data-message-id="${id}"].stagecraft-dice-wait`);
+  for (const el of els) el.classList.remove("stagecraft-dice-wait");
+  if (els.length) { try { ui.chat?.scrollBottom?.({ waitImages: false }); } catch { /* an older chat log */ } }
+}
+
+/** Listen for rolls on every screen. Called once, at init. `hostOf()` is the stage on screen now, or null. */
+export function installDice(hostOf) {
+  // the chat card of a roll this screen throws waits until the dice are up (her answer 3), if this player wants that
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    if (!message?.rolls?.length || !diceSettings().hold) return;
+    const d = decide(message, hostOf());
+    if (!d.throw || d.released || calmNow()) return;
+    html.classList?.add("stagecraft-dice-wait");
+    if (!holds.has(message.id)) holds.set(message.id, setTimeout(() => release(message.id), HOLD_MOST));
+  });
+  Hooks.on("createChatMessage", (message) => {
+    if (!message?.rolls?.length) return;
+    const host = hostOf();
+    const d = decide(message, host);
+    if (!d.throw) return;
+    if (diceSettings().hold && !calmNow() && !d.released) {
+      document.querySelectorAll(`.chat-message[data-message-id="${message.id}"]`).forEach((el) => el.classList.add("stagecraft-dice-wait"));
+      if (!holds.has(message.id)) holds.set(message.id, setTimeout(() => release(message.id), HOLD_MOST));
+    }
+    host.dice.throwMessage(message, d).catch((err) => { console.warn(`${NS} | the dice could not be thrown`, err); release(message.id); });
+  });
+}
+
+const calmNow = () => { try { return isCalm(); } catch { return false; } };
+
+/**
+ * The dice of one stage on one screen. Made by the host once its picture is built; `frame(now)` is called just before the
+ * stage is drawn; `receive` takes the GM's word on where the cards stand.
+ */
+export class DiceDirector {
+  constructor(host) {
+    this.host = host;
+    this.layer = null;
+    this.backend = null;
+    this.placed = new Map();       // roll id -> the GM's card places
+    this.waiting = new Map();      // roll id -> resolve
+    this.rolls = new Map();        // roll id -> { from, mood, read, near, shown }: shown is what was handed to the layer, kept so
+                                   // a roll still out when the picture is rebuilt (a lower tier, a lost context) carries on in the new one
+    loadFont().then(() => this.host.pace?.poke?.(performance.now()));
+  }
+
+  /** The layer of the picture on screen now: made afresh when the picture is (a rebuild, a fallback). Null on the flat stage. */
+  #layerNow() {
+    const b = this.host.backend;
+    if (b !== this.backend) {
+      this.layer?.dispose();
+      this.layer = null;
+      this.backend = b;
+      if (b?.name === "three" && b.scene && b.camera) {
+        const s = diceSettings();
+        this.layer = new DiceLayer({
+          scene: b.scene, camera: b.camera, size: DICE.size * s.size, finish: s.finish,
+          font: s.numerals === "signika" ? "Signika" : DICE_FONT, onEvent: (e) => this.#event(e)
+        });
+        for (const r of this.rolls.values()) if (r.shown) this.layer.add(r.shown);
+      }
+    }
+    return this.layer;
+  }
+
+  /** Seconds on the clock every screen shares (the server's). */
+  now() { return (game.time?.serverTime ?? Date.now()) / 1000; }
+
+  /** Draw the dice as they are now. Keeps the stage drawing at full speed while any are out. */
+  frame() {
+    const layer = this.layer;
+    if (!layer || this.host.backend !== this.backend) { this.#layerNow(); return; }
+    if (layer.update(this.frozen ?? this.now())) this.host.pace?.poke?.(performance.now());
+  }
+
+  /**
+   * Hold the dice of roll `id` at `t` seconds into its throw (null lets them run on): for checks and pictures on a slow
+   * machine, where taking one picture can outlast a whole roll. Returns the roll's timings, or null.
+   */
+  freeze(id, t) {
+    const r = this.layer?.rolls.find((x) => x.id === id);
+    this.frozen = r && t !== null && t !== undefined ? r.t0 + t : null;
+    this.host.pace?.poke?.(performance.now());
+    return r ? { settle: r.plan.settle, rise: r.rise, upAt: r.upAt, awayAt: r.awayAt, end: r.end } : null;
+  }
+
+  /** The GM's screen's word on where the cards stand for a roll (dice.md §5). */
+  receive(message, sender) {
+    if (message?.kind !== "cards" || typeof message.id !== "string" || !Array.isArray(message.cards)) return;
+    if (!game.users.get(sender)?.isGM) return;
+    this.placed.set(message.id, message.cards);
+    this.waiting.get(message.id)?.(message.cards);
+    this.waiting.delete(message.id);
+    if (this.placed.size > 50) this.placed.delete(this.placed.keys().next().value);
+  }
+
+  /**
+   * Where the cards stand, the same on every screen: where each stands or, walking, where it is going (the shared blocking,
+   * not this screen's last frame), never one in a hand or the party's rack, rounded to the pixel.
+   */
+  #cardsNow() {
+    const stage = this.host.stage;
+    return [...stage.cards.values()].filter((c) => c.holder === null && !c.racked).map((c) => ({
+      id: c.id, X: Math.round(c.walk ? c.walk.to.X : c.puppet.restX), Z: Math.round(c.walk ? c.walk.to.Z : c.restZ),
+      yaw: Math.round(c.yaw ?? 0), w: stage.opts.card.w, h: stage.opts.card.h, scale: Math.round((c.s ?? 1) * 100) / 100, down: c.downTo === 1
+    }));
+  }
+
+  /** The acting GM's screen sends the places once per roll; another screen waits for them at most 0.4 s, then uses its own. */
+  #obstacles(id) {
+    const gm = game.users.activeGM;
+    if (!gm || gm.isSelf) {
+      const cards = this.#cardsNow();
+      if (gm?.isSelf) this.host.channel?.send({ type: "dice", kind: "cards", scene: this.host.scene.id, id, cards });
+      return Promise.resolve(cards);
+    }
+    if (this.placed.has(id)) return Promise.resolve(this.placed.get(id));
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { this.waiting.delete(id); resolve(this.#cardsNow()); }, 400);
+      this.waiting.set(id, (cards) => { clearTimeout(timer); resolve(cards); });
+    });
+  }
+
+  /** The card that threw a roll: the chooser's answer if it is on this stage, else nobody. */
+  #fromCard(choice) {
+    const id = choice?.from;
+    return id && this.host.stage.cards.has(id) ? this.host.stage.cards.get(id) : null;
+  }
+
+  /** Throw a chat message's dice (foundry/dice.mjs#installDice has decided it should be). */
+  async throwMessage(message, d) {
+    await this.throw({
+      id: message.id, dice: d.dice, total: d.total, from: d.choice?.from ?? null, mood: d.choice?.mood ?? null,
+      look: d.sight.look, read: d.sight.read, natural: d.natural
+    });
+  }
+
+  /**
+   * Throw dice whose numbers are known (from a message, or handed in through api.dice.throw):
+   * { id, dice: [{ shape, face?, label, result, kept?, show? }], total?, from?, mood?, look?, read? }.
+   */
+  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true }) {
+    await loadFont();
+    const layer = this.#layerNow();
+    if (!layer || !this.host.running) { release(id); return false; }
+    const stage = this.host.stage;
+    const cards = await this.#obstacles(id);
+    const into = this.host.running ? this.#layerNow() : null;      // the picture may have been rebuilt while the places came
+    if (!into) { release(id); return false; }
+    const floor = floorOf(stage.rig, stage.opts.limits);
+    const fromCard = this.#fromCard({ from });
+    const s = diceSettings();
+    const plan = planThrow(dice.map((x) => ({ shape: x.shape, label: x.label })), { limits: floor, cards, fromX: fromCard?.puppet.restX, size: DICE.size * s.size }, hashString(id));
+    const band = fromCard?.person?.colour ?? null;
+    const plate = read && needsPlate(dice, total);
+    const now = this.now();
+    // calm: no tumble and no knocks; the dice are simply there, at rest, and rise (dice.md §11)
+    const t0 = calmNow() ? now - plan.settle : now + DICE.lead;
+    const w = floor.x[1] - floor.x[0];
+    const shown = {
+      id, plan, t0, front: floor.z[1], spanX: [floor.x[0] + w * 0.18, floor.x[1] - w * 0.18],
+      dice: dice.map((x, i) => ({ style: x.face ?? "plain", look, read, kept: x.kept !== false, band, modifier: i === 0 && plate })),
+      total: plate ? total : null
+    };
+    into.add(shown);
+    const near = [...stage.cards.values()].filter((c) => c.person?.pc && c.id !== fromCard?.id && c.holder === null).map((c) => c.id);
+    this.rolls.set(id, { from: fromCard?.id ?? null, mood, read, near, results: dice.map((x) => x.result), calm: calmNow(), shown });
+    this.host.pace?.poke?.(performance.now());
+    return true;
+  }
+
+  #event(e) {
+    const stage = this.host.stage;
+    const r = this.rolls.get(e.roll);
+    const s = diceSettings();
+    if (!stage) return;
+    if (e.type === "hit") { if (!r?.calm) stage.knock(e.card, { dir: Math.sign(e.dir[0]) || 0, speed: e.speed }); return; }
+    if (e.type === "look") {
+      if (!s.look) return;
+      const until = stage.clock() + 3.2;
+      for (const c of stage.cards.values()) stage.lookAt(c.id, e.at, until);
+      return;
+    }
+    if (e.type === "up") {
+      release(e.roll);
+      const t = stage.clock();
+      if (r && s.react) for (const x of reactionsOf({ mood: r.mood, from: r.from, read: r.read, near: r.near })) stage.react(x.card, x.emote, t + x.at);
+      Hooks.callAll("stagecraft.diceRest", { id: e.roll, results: r?.read ? r.results : null, t });
+      return;
+    }
+    if (e.type === "gone") this.rolls.delete(e.roll);
+  }
+
+  dispose() {
+    this.layer?.dispose();
+    this.layer = null;
+    for (const id of this.rolls.keys()) release(id);
+    this.rolls.clear();
+    this.waiting.clear();
+  }
+}
+
+/** The kinds of die that can be thrown (api.dice.kinds). */
+export const DIE_KINDS = Object.freeze([...SHAPES, "d100"]);
+
+/**
+ * api.dice.throw: show dice of another module's own on the stage. The numbers are the caller's (never invented here).
+ * `spec.dice` is [{ faces | shape, result, kept? }]; a d100 is given as faces 100 and becomes a tens and a units die.
+ */
+export async function throwDice(hostOf, scene, spec = {}) {
+  const host = hostOf();
+  if (!host?.dice || (scene && host.scene?.id !== (scene.id ?? scene))) return false;
+  const json = { class: "Roll", terms: (spec.dice ?? []).map((d) => ({ class: "Die", faces: Number(d.faces ?? String(d.shape ?? "").replace(/^d/, "")), number: 1, results: [{ result: Number(d.result), active: d.kept !== false }] })), total: spec.total ?? null };
+  const { dice } = diceOf([json]);
+  if (!dice.length) return false;
+  const look = spec.look === "ethereal" ? "ethereal" : "solid";
+  return host.dice.throw({ id: String(spec.id ?? foundry.utils.randomID()), dice: capDice(dice, diceSettings().most), total: Number.isFinite(spec.total) ? spec.total : null, from: spec.from ?? null, mood: MOODS.includes(spec.mood) ? spec.mood : null, look, read: look === "solid" || game.user.isGM });
+}

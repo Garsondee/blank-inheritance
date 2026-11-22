@@ -14,7 +14,7 @@ import { validateDraft, journalModel, recordModel, canEdit } from "../core/objec
 import { currentMoment } from "./campaign-state.mjs";
 import { QUARTERS } from "../core/day-ring.mjs";
 import { actOnObjective, deleteOwnObjective, fileOwnObjective, objectiveStates, objectivesEntry } from "./objectives-store.mjs";
-import { SETTING_SEEN, SETTING_TRACKED } from "./objectives-tracker.mjs";
+import { SETTING_SEEN, SETTING_TRACKED } from "./objectives-deck.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "blank-inheritance";

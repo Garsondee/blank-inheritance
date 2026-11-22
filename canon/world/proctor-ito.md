@@ -1,5 +1,6 @@
 # Proctor Ito
 kind: person
+names: Ito
 lane: directorate
 
 ## Pencil

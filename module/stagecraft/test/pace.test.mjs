@@ -1,9 +1,62 @@
-// How often the stage draws (core/pace.mjs): the player's own cap from Foundry's settings, and easing off to 30 a second
-// while nothing moves, with the frame rate read honestly against whichever rate was asked for.
+// How often the stage draws (core/pace.mjs): the player's own cap from Foundry's settings, easing off to 20 a second while
+// nothing moves, a card in the hand drawn at the display's own pace, and the frame rate read honestly against whichever rate
+// was asked for.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PACE, Pace, capFrom, poseOf, moved } from "../scripts/core/pace.mjs";
+import { PACE, Pace, capFrom, poseOf, moved, boostFor } from "../scripts/core/pace.mjs";
+
+test("idle is 20 a second by default (it was 30), and the most a held card is boosted to is 120", () => {
+  assert.equal(PACE.idle, 20);
+  assert.equal(PACE.boost, 120);
+  const still = drawn(new Pace({ cap: 60 }), { hz: 60, seconds: 4, awake: () => false });
+  const tail = still.filter((t) => t >= 2000);
+  assert.ok(tail.length >= 38 && tail.length <= 42, `${tail.length} in two seconds of stillness: about 20 a second`);
+});
+
+test("boostFor: the display's own refresh for a held card, only where it can be afforded and was not refused", () => {
+  const at = (hz) => 1000 / hz;
+  assert.equal(boostFor({ cap: 60, display: at(144), tier: "high" }), 120, "a 144 Hz display: 120, the most there is");
+  assert.equal(boostFor({ cap: 60, display: at(120), tier: "high" }), 120);
+  assert.equal(boostFor({ cap: 60, display: at(100), tier: "high" }), 100);
+  assert.equal(boostFor({ cap: 60, display: at(60), tier: "high" }), 0, "a 60 Hz display has nothing faster to show");
+  assert.equal(boostFor({ cap: 60, display: null, tier: "high" }), 0, "a display not measured: no boost");
+  assert.equal(boostFor({ cap: 60, display: at(144), tier: "low" }), 0, "the light stage is for a weak computer: no boost");
+  assert.equal(boostFor({ cap: 60, display: at(144), tier: "flat" }), 0);
+  assert.equal(boostFor({ cap: 60, display: at(144), tier: "high", slow: true }), 0, "a computer found slow: no boost");
+  assert.equal(boostFor({ cap: 30, display: at(144), tier: "high" }), 0, "a player who asked for 30 is never boosted past it");
+  assert.equal(boostFor({ cap: Infinity, display: at(144), tier: "high" }), 0, "Foundry uncapped: nothing to lift");
+});
+
+test("a held card is drawn at the boost on a fast display, and the cap comes back the moment it is put down", () => {
+  const pace = new Pace({ cap: 60, boost: 120 });
+  pace.hold(true);
+  const held = drawn(pace, { hz: 144, seconds: 1, awake: () => true });
+  assert.ok(held.length >= 112 && held.length <= 126, `${held.length} frames in a second with a card in the hand at 144 Hz`);
+  pace.hold(false);
+  const after = drawn(pace, { hz: 144, seconds: 1, awake: () => true, from: 1000 });
+  assert.ok(after.length >= 56 && after.length <= 64, `${after.length} frames in the next second, put down: back to the cap of 60`);
+  const none = new Pace({ cap: 60, boost: 0 });
+  none.hold(true);
+  const plain = drawn(none, { hz: 144, seconds: 1, awake: () => true });
+  assert.ok(plain.length >= 56 && plain.length <= 64, "no boost given: a held card is drawn at the cap");
+});
+
+test("holding counts as moving: the stage never eases off while something is in the hand, even with nothing else moving", () => {
+  const pace = new Pace({ cap: 60, idle: 20, wake: 100 });
+  pace.hold(true);
+  const frames = drawn(pace, { hz: 60, seconds: 2, awake: () => false });
+  assert.ok(frames.length >= 116, `${frames.length} frames in two seconds of holding still`);
+});
+
+test("a boosted frame is read as it is, so a computer that manages fewer than the boost asks for is not called slow", () => {
+  const pace = new Pace({ cap: 60, boost: 120 });
+  pace.hold(true);
+  assert.equal(pace.scale(0), 1, "an 8 to 12 ms gap while boosted reads as 8 to 12 ms, never doubled");
+  pace.hold(false);
+  pace.poke(0);
+  assert.equal(pace.scale(0), 1, "at full rate: 1");
+});
 
 /** Offer frames to a pace at a display's refresh rate for `seconds`, with `awake(now)` saying whether anything moves; returns the frames drawn. */
 function drawn(pace, { hz = 60, seconds = 2, awake = () => false, from = 0 } = {}) {

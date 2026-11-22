@@ -32,6 +32,7 @@ import { normalizeMoment } from "./day-ring.mjs";
 import { emptyPromptState } from "./choice-prompt.mjs";
 import { emptyConsoleState } from "./check-console.mjs";
 import { emptyMusicState } from "./music-director.mjs";
+import { emptyTrackers } from "./trackers.mjs";
 import { emptyCityState, eligible, isChoosing, STATUS, takers } from "./departures.mjs";
 import { offersAt } from "./commitments.mjs";
 import { rollTagFromOptions } from "./runner-view.mjs";
@@ -55,6 +56,8 @@ export const RESET_SETTINGS = Object.freeze([
   "checkConsole",
   // The GM Book's run state (design/gm-book.md §6): a reset to the start clears what the table chose.
   "bookState",
+  // Trackers the GM summoned at the table (design/improv-kit.md §3).
+  "trackers",
   "sceneCloseReviewFlags",
   "equipmentGrants",
   "splashedPortraits",
@@ -104,6 +107,8 @@ export function resetValues(start) {
     checkConsole: emptyConsoleState(),
     // The GM Book empty again, on Episode One (design/gm-book.md §6).
     bookState: { ...emptyBookState(), episode: "c1e1" },
+    // No tracker on anyone's screen (design/improv-kit.md §3).
+    trackers: emptyTrackers(),
     sceneCloseReviewFlags: 0,
     equipmentGrants: [],
     splashedPortraits: [],

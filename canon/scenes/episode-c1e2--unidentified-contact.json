@@ -1,0 +1,275 @@
+{
+  "$schema": "../schema/scene-brief.schema.json",
+  "id": "episode-c1e2--unidentified-contact",
+  "type": "scene-brief",
+  "episodeRef": "episode-c1e2-scheduled-exercise",
+  "sceneRef": "unidentified-contact",
+  "title": "Unidentified Contact",
+  "summary": "Three things rise out of the sea where the shells landed and go three ways. Vetch orders Section Nine to withdraw; Wren disagrees, can't get a better answer, and gives them everything she has.",
+  "goal": "The players know where each of the three is heading, have heard Vetch's order and Wren's answer, and have each said what they do.",
+  "howToPlay": "Fast and frightening, no more than five minutes. **End on each player saying what they do.**",
+  "runsAbout": "5 minutes",
+  "mode": "frame",
+  "intro": {
+    "where": "The island's north-east edge, a heartbeat after the float failed to sink.",
+    "readAloud": "The hump of water under the float keeps rising, and it doesn't break.",
+    "landmark": "The three shapes in the water off the point.",
+    "carriesIn": [],
+    "position": {
+      "locationRef": "the-proving-ground",
+      "state": "together",
+      "note": "In positions along the island's edge."
+    }
+  },
+  "cast": [
+    {
+      "id": "comms-officer",
+      "npcRef": "comms-officer",
+      "label": "Wren Ashida",
+      "role": "On the range net, and the only person answering.",
+      "arrival": "quiet",
+      "brief": {
+        "wants": "Nobody on that ferry, that range or that waterfront hurt, and none of the six killed.",
+        "attitude": "friendly",
+        "opensWith": "\"I see them. I don't know what they are.\"",
+        "willDiscuss": [
+          {
+            "topic": "What she knows",
+            "note": "Everything, with its age: \"Track two's turning for the ferry. That's twenty seconds old.\""
+          },
+          {
+            "topic": "Vetch's order",
+            "note": "\"I heard it. I don't agree with it, and I've said so.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "What to do",
+            "why": "\"I can't order you to go, and I won't order you to stay.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Quick and level. The warmth is still there, under it.",
+          "samples": [
+            "\"Duty officer's on that ferry. Of course he is.\"",
+            "\"Deputy Director's office says wait one. I'm not waiting one.\""
+          ]
+        },
+        "statblock": "Proposed: level 2, a signals officer, non-combat. Perception DC 18, Will DC 17, Deception DC 15."
+      }
+    },
+    {
+      "id": "section-officer",
+      "npcRef": "section-officer",
+      "label": "Section Officer Vetch",
+      "role": "In the range tower.",
+      "arrival": "quiet",
+      "brief": {
+        "wants": "His section back in the hangar, and nothing on his record.",
+        "attitude": "unfriendly",
+        "opensWith": "\"Section Nine will withdraw to the hangar.\"",
+        "willDiscuss": [
+          {
+            "topic": "Why",
+            "note": "\"Those machines are not cleared to engage. That is the reason.\""
+          }
+        ],
+        "willNotDiscuss": [
+          {
+            "topic": "What the things are",
+            "why": "He doesn't know, and won't say so: \"Not your concern.\""
+          }
+        ],
+        "coercible": [],
+        "voice": {
+          "register": "Clipped and procedural, a little too fast.",
+          "samples": [
+            "\"Section Nine. Withdraw. That is an order.\""
+          ]
+        },
+        "statblock": "Proposed: level 3, an officer, non-combat. Perception DC 19, Will DC 19, Deception DC 19."
+      }
+    },
+    {
+      "id": "range-safety-officer",
+      "npcRef": "range-safety-officer",
+      "label": "The Range Safety Officer",
+      "role": "Calls the line safe.",
+      "arrival": "quiet",
+      "walkOn": true,
+      "brief": {
+        "wants": "Nothing firing without his call.",
+        "attitude": "indifferent",
+        "voice": {
+          "register": "Exact, even now.",
+          "samples": [
+            "\"Cease fire. Line is safe.\""
+          ]
+        }
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "the-rise",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "text": "Three things rise out of the sea where the shells landed, and go three ways. Read it slowly.",
+      "readAloud": "The water stands up. It doesn't splash or fall back; it goes on rising, dark and smooth, until it is as tall as a warehouse, and it is not water any more. There are three of them. They have no faces that you can find. They move like oil poured upwards, and they keep changing their minds about how many arms they have. Then, all at once, they go three ways: one comes straight for the range and the people on it, one turns towards the ferry off the point, and one starts across the channel towards the city.",
+      "facts": [
+        "watcher.three-unknown-things",
+        "watcher.children-building-sized",
+        "watcher.children-strange-and-flowing",
+        "watcher.three-targets"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "the-real-siren",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "range-safety-officer",
+      "text": "The Range Safety Officer calls the line safe, and a second siren starts across the island.",
+      "note": "If anyone took the civil defence lesson: They know this tone. It isn't a test.",
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "size-them-up",
+      "kind": "check",
+      "mandatory": false,
+      "delivery": "each",
+      "text": "If anyone watches how the three move, offer the check.",
+      "when": {
+        "condition": "someone studies them"
+      },
+      "challengeRef": "c1e2-unidentified-contact",
+      "checkRef": "size-them-up",
+      "facts": [
+        "watcher.first-children-turn-on-blows"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "the-order",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "section-officer",
+      "text": "Vetch, from the tower, orders Section Nine to withdraw to the hangar.",
+      "readAloud": "\"Section Nine will withdraw to the hangar. Those machines are not cleared to engage. That is an order.\"",
+      "facts": [
+        "section-officer.orders-them-not-to-act"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "answer-vetch",
+      "kind": "action",
+      "mandatory": false,
+      "delivery": "solo",
+      "npcRef": "section-officer",
+      "text": "If a player answers Vetch on the net, he repeats the order once and writes their name down.",
+      "when": {
+        "condition": "a player argues with the order"
+      },
+      "facts": [],
+      "gmFacts": []
+    },
+    {
+      "id": "wren-answers",
+      "kind": "reveal",
+      "mandatory": true,
+      "delivery": "table",
+      "npcRef": "comms-officer",
+      "text": "Wren says she disagrees, tries three people who could overrule him, gets no one, and gives the party everything she has.",
+      "readAloud": "\"Range, Ashida. I heard that, and I don't agree with it.\" A pause, and you can hear her dialling. \"Duty officer's on that ferry, out of reach. Deputy Director's office says wait one. Plot Room supervisor's busy. So here's what I've got. Track one is coming for the range. Track two is turning for the ferry, which has about sixty people aboard. Track three is crossing the channel for the waterfront. All of that is twenty seconds old. The duty lance, the combat Frames on call, is twelve minutes out. I can't order you to go, and I won't order you to stay.\"",
+      "facts": [
+        "comms-officer.unsure-and-disagrees",
+        "comms-officer.keeps-time",
+        "lieutenant-mizuno.twelve-minutes-out",
+        "directorate-posts.duty-officer-aboard"
+      ],
+      "gmFacts": []
+    },
+    {
+      "id": "what-they-do",
+      "kind": "action",
+      "mandatory": true,
+      "delivery": "each",
+      "text": "Each player says what they do. Then start the fight.",
+      "note": "If they all withdraw: Track one still comes for the range, and the fight starts there.",
+      "choicePoint": {
+        "label": "Three things, three ways, and an order to withdraw. What do you do?",
+        "options": [
+          {
+            "id": "withdraw",
+            "label": "Withdraw, as ordered",
+            "blurb": "Turn back for the hangar.",
+            "consequence": "They obey. Track one comes for the range anyway, and the other two keep going."
+          },
+          {
+            "id": "the-range",
+            "label": "Hold the range",
+            "blurb": "Stand between track one and the crews.",
+            "consequence": "They meet track one at the gun line, between it and the crews on the range."
+          },
+          {
+            "id": "the-ferry",
+            "label": "Go for the ferry",
+            "blurb": "Head off track two before it reaches the ferry.",
+            "consequence": "They make for the point and the water off it."
+          },
+          {
+            "id": "the-channel",
+            "label": "Go for the city",
+            "blurb": "Chase track three across the channel.",
+            "consequence": "They go after the one heading for the waterfront."
+          }
+        ],
+        "allowsInventedOption": true
+      },
+      "facts": [],
+      "gmFacts": []
+    }
+  ],
+  "artefacts": [],
+  "handouts": [],
+  "gmModifiers": [],
+  "offers": [],
+  "outro": {
+    "endsWhen": "Every player has said what they do.",
+    "artefactRefs": [],
+    "tracks": [],
+    "transition": {
+      "mechanism": "needed",
+      "line": "Open the city map.",
+      "scatterRisk": true
+    },
+    "onwards": "First Contact: the fight, on the city map.",
+    "writeDown": [
+      "Who obeyed Vetch, and who went where."
+    ],
+    "position": {
+      "locationRef": "the-proving-ground",
+      "state": "split",
+      "note": "Each machine going where its pilot chose."
+    }
+  },
+  "carryForward": [],
+  "temptations": [],
+  "reactionPrompts": [
+    {
+      "id": "the-rise",
+      "text": "The three rising out of the sea."
+    },
+    {
+      "id": "the-choice",
+      "text": "The order, Wren's answer, and the choice."
+    }
+  ],
+  "notes": "The players should go against the order because the people in danger are in plain sight, not because anyone tells them to. Wren never asks them to go: she gives them the facts and refuses to choose for them, which is why they trust her. Nobody names what the three are, now or later today."
+}

@@ -69,7 +69,7 @@ class TestWindowForBounds(unittest.TestCase):
         self.assertLessEqual(x1 - x0, 3000 + 1e-6)
 
 
-@unittest.skipUnless(os.path.exists(crop.DEFAULT_IMAGE),
+@unittest.skipUnless(crop.picture_available(),
                      "the painted map is gitignored and not present")
 class TestRenderAgainstTheRealMap(unittest.TestCase):
 

@@ -145,7 +145,7 @@ wants: A box on the form for what happened this morning.
 ## Secrets
 - Mordant's private word is why the six are kept together: he asks the Deputy Director to keep Section Nine as it is and to talk to him before anyone talks to them. Nobody hears it.
 - The Plot Room's "Cicada?" is early, not wrong: one of the crates tipped off the point held the cult's Sap and broke on those rocks, and the Sap is what let the three things appear. Nobody can know that yet, and nothing in this scene says so.
-- Wren is putting herself outside procedure to protect them, and will take the consequence herself.
+- Wren speaks without being asked, which is outside procedure, to protect them; she may be disciplined for it later, and she never mentions that to the six.
 
 ## If they
 - lie to the Deputy Director: He knows (Perception DC 26 is not a number anyone at this table beats today), and says nothing until the ruling.

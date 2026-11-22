@@ -44,10 +44,12 @@ from shapely.geometry import box
 from shapely.ops import unary_union
 
 from core import grid
+from core import picture
 
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-DEFAULT_IMAGE = os.path.join(_REPO_ROOT, "artwork", "in-tray", "campaign-map.png")
+#: There is no default image path: with no `image_path` the painting is read as the picture of record
+#: (core/picture.py, data/map/campaign-map.json's image.parts), the four quarter tiles the live scene shows.
 DEFAULT_CACHE = os.path.join(os.path.dirname(__file__), "_cache", "landmask.json")
 
 #: Content area, matching coverage.py's DEFAULT_EXTENT exactly. Regions must
@@ -175,7 +177,7 @@ def sample(image_path=None, step=DEFAULT_STEP, extent=None,
 
     Image.MAX_IMAGE_PIXELS = None
     x0, y0, x1, y1 = extent or DEFAULT_EXTENT
-    image = Image.open(image_path or DEFAULT_IMAGE).convert("RGB")
+    image = Image.open(image_path).convert("RGB") if image_path else picture.full()
     px = image.load()
     width, height = image.size
     furniture = list(furniture or [])
@@ -379,10 +381,11 @@ def build(image_path=None, step=DEFAULT_STEP, extent=None, cache_path=None):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump({
             "note": ("Land/water classification of the painted campaign map. "
-                     "Regenerate with tools/gazetteer/landmask.py after any "
+                     "Regenerate with tools/location-sync/landmask.py after any "
                      "re-export from Photoshop -- the coastline is authored, "
                      "not derived, so a new export can move it."),
-            "source": os.path.basename(image_path or DEFAULT_IMAGE),
+            "source": (os.path.basename(image_path) if image_path
+                       else "picture of record " + picture.identity()[:16]),
             "blueExcess": WATER_BLUE_EXCESS,
             "minBrightness": WATER_MIN_BRIGHTNESS,
             "mask": mask.to_json(),

@@ -1,0 +1,517 @@
+<title>Blank Inheritance Weave</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a Plot Room track board. Each arc is a track across twenty chapters, Book I drawn widest; a reading panel beside it; reference sections below. */
+:root {
+  --bg: #edf0f2; --panel: #f8fafb; --ink: #17202b; --muted: #5b6875; --line: #c9d1d8; --band: #e2e7eb; --accent: #c9491a;
+  --a1: #6b3fa0; --a2: #9a5b2e; --a3: #b42d3a; --a4: #c9491a; --a5: #0a84a8; --a6: #8f6e00;
+  --a7: #59691c; --a8: #2e7350; --a9: #2f5bd3; --a10: #a84e86; --a11: #00897b; --a12: #4a7a8c;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161d; --panel: #17202a; --ink: #e6ebf0; --muted: #93a1ae; --line: #2e3b48; --band: #141c25; --accent: #ff8a57;
+  --a1: #b79be8; --a2: #d9a273; --a3: #f07c86; --a4: #ff8a57; --a5: #4cc6e8; --a6: #e2c04a;
+  --a7: #a9c25a; --a8: #6fc497; --a9: #84a3ff; --a10: #e58bc0; --a11: #4fd1be; --a12: #9ec3d1;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10161d; --panel: #17202a; --ink: #e6ebf0; --muted: #93a1ae; --line: #2e3b48; --band: #141c25; --accent: #ff8a57;
+  --a1: #b79be8; --a2: #d9a273; --a3: #f07c86; --a4: #ff8a57; --a5: #4cc6e8; --a6: #e2c04a;
+  --a7: #a9c25a; --a8: #6fc497; --a9: #84a3ff; --a10: #e58bc0; --a11: #4fd1be; --a12: #9ec3d1;
+  color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 52px); line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.15; margin: 0; letter-spacing: .02em; }
+p { margin: 0; max-width: 70ch; }
+.lede { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 13px/1 var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 10px 6px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip.plain { padding: 6px 11px; border-radius: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .03em; }
+.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.chip:focus-visible, button:focus-visible, select:focus-visible, .beat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rowlabel { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+label.sel { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: 13px; color: var(--muted); max-width: 100%; min-width: 0; }
+select { font: 14px var(--body); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); width: min(280px, 100%); min-width: 0; }
+button.clear { font: 500 13px var(--body); border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: start; }
+@media (max-width: 1040px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.board { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; overflow-y: hidden; min-width: 0; }
+.board svg { display: block; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; }
+@media (max-width: 1040px) { .panel { position: static; max-height: none; } }
+.meta { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.tag { display: inline-block; font: 500 12px/1.4 var(--mono); padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); margin: 0 4px 4px 0; }
+.list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.list li .k { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+button.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: left; }
+.fork { border-left: 3px solid var(--accent); padding-left: 10px; display: grid; gap: 4px; }
+.small { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend svg { vertical-align: middle; }
+section.ref { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.controls > * { min-width: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.cards.wide { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 6px; align-content: start; background: var(--panel); min-width: 0; }
+.card.top { border-top: 3px solid var(--ink); border-radius: 0 0 8px 8px; }
+.card h3 { display: flex; gap: 8px; align-items: center; }
+.card h3 i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+.q { font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.15; }
+.num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; }
+.res { display: grid; gap: 3px; }
+.res b { font-weight: 600; }
+.res .eff { font-size: 13px; color: var(--muted); padding-left: 12px; }
+.res .eff span { color: var(--ink); }
+.loop { display: grid; gap: 8px; counter-reset: step; margin: 0; padding: 0; list-style: none; max-width: 76ch; }
+.loop li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.loop li::before { counter-increment: step; content: counter(step); font-family: var(--mono); font-size: 13px; color: var(--accent); border: 1px solid var(--line); border-radius: 50%; width: 1.9em; height: 1.9em; display: grid; place-items: center; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.steps { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+svg text { font-family: var(--body); fill: var(--ink); }
+svg .mono { font-family: var(--mono); }
+.beat { cursor: pointer; }
+.dim { opacity: .12; }
+@media (prefers-reduced-motion: no-preference) { .beat, .xlink, .thread { transition: opacity .18s ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Plot 2.0 · clean set, 16 November · the Plot Room's track board</div>
+    <h1>Blank Inheritance Weave</h1>
+    <p class="lede">Twelve arcs across twenty chapters. Each track is an arc and each mark is a beat, placed in its chapter, with Book I drawn widest because it is planned deepest. Thin lines show where a beat touches another arc. Click a mark to read it. Click a track to light it up. Use the menus to follow one person or one faction from first appearance to last.</p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Highlight an arc">
+    <div class="chips" id="arcChips"></div>
+  </div>
+  <div class="controls">
+    <span class="rowlabel">Show</span>
+    <div class="chips" id="kindChips" role="group" aria-label="Show one kind of beat"></div>
+  </div>
+  <div class="controls">
+    <label class="sel" for="charSel">Follow a person <select id="charSel"><option value="">Nobody</option></select></label>
+    <label class="sel" for="facSel">Follow a faction <select id="facSel"><option value="">None</option></select></label>
+    <button class="clear" id="clearBtn" type="button">Clear</button>
+    <span class="rowlabel">Jump to</span>
+    <div class="chips" id="bookChips" role="group" aria-label="Scroll the board to a Book"></div>
+  </div>
+  <div class="legend" id="legend" aria-label="What the marks mean"></div>
+
+  <div class="main">
+    <div class="board" id="board" tabindex="0" aria-label="The arc weave. It scrolls sideways."></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <section class="ref">
+    <h2>The five Books</h2>
+    <div class="cards" id="books"></div>
+  </section>
+
+  <section class="ref">
+    <h2>The knot: everyone is trying to prevent it</h2>
+    <p class="small">Five ingredients make the second rift. Every faction is carrying one to the same place, each for a good reason.</p>
+    <div class="tablewrap"><table id="ingredients"></table></div>
+    <h3>The fear loop</h3>
+    <ol class="loop" id="loop"></ol>
+    <p class="small">Five needles sit on the loop. Your players can cut it at any link, and which link they reach for is their style of play.</p>
+    <div class="tablewrap"><table id="needles"></table></div>
+  </section>
+
+  <section class="ref">
+    <h2>The twelve forks</h2>
+    <p class="small">The only places the story truly divides. Everything else is remembered, not branched. Click one to find it on the board.</p>
+    <div class="cards" id="forks"></div>
+  </section>
+
+  <section class="ref">
+    <h2>The past the players write</h2>
+    <p class="small">Eight flashbacks, played in PF2E. The first gives the two new players their characters within minutes. Each has fixed points, and blanks that belong to the table. The present pays every blank back.</p>
+    <div class="cards wide" id="flashbacks"></div>
+    <h3>Three seeds for the ship's eyes</h3>
+    <div class="tablewrap"><table id="seeds"></table></div>
+  </section>
+
+  <section class="ref">
+    <h2>Nine doors in the ground</h2>
+    <p class="small">The Reserve Battery: nine weapons sent by the worst rulers of Golarion, kept under the Rock. Each makes somebody else pay. Three are the work of Baldwin's captive mitflits, with his stamp hidden under the donor's crest. They have been opened once, on Whale Night in 4797. The last column is why opening them now would be the wrong answer.</p>
+    <div class="tablewrap"><table id="gifts"></table></div>
+  </section>
+
+  <section class="ref">
+    <h2>Nine threads through the five Books</h2>
+    <p class="small">Where each of the long threads stands, Book by Book. Each is on the board above.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Thread</th><th>Book I</th><th>Book II</th><th>Book III</th><th>Book IV</th><th>Book V</th></tr>
+      <tr><td><b>The bells</b><br>Twenty gods ring a bell before trouble. They cannot hear the makers&rsquo; work.</td><td>Three on the first day. Nought on the third. One, perhaps, in Bell Street</td><td>A red count the night the Show opens</td><td>Seven, in a flashback: Whale Night</td><td>Twenty, as Baldwin climbs the hill. Then one, alone</td><td>&mdash;</td></tr>
+      <tr><td><b>The taken</b><br>The rift does not kill. It takes. A rift closed gently gives back what it took.</td><td>A roll of names read on the hill. Then the Proof, played: two walk out</td><td>&mdash;</td><td>The Glass Shoal: people walk out, and a hand leads an arm out of the sea</td><td>The Lid now has faces under it. Baldwin is taken by his own rift</td><td>Everyone comes home, and two gods with them</td></tr>
+      <tr><td><b>The sleepers</b><br>Three thousand of the ship&rsquo;s crew, switched off under the Rock.</td><td>A stores audit that is forty-one short</td><td>The six free an old hand</td><td>Cold Storage, in both eras</td><td>The first proper waking. They have never met a mitflit who lies</td><td>A crew, and a vote</td></tr>
+      <tr><td><b>The fitter</b><br>The first mitflit they meet is Baldwin&rsquo;s spy and heir, by her own choice.</td><td>A signature each. The speech. Six machines signed out for Bell Street</td><td>She registers every mitflit who arrives</td><td>Every old door opens for her. An empty cradle does not surprise her</td><td>She tells the woken crew she speaks for Golarion, and takes the ship</td><td>Caught very late: by force, by the eyes, or by a vote</td></tr>
+      <tr><td><b>Half a stone</b><br>Baldwin read it first, long ago, and believed weapons from the stars killed two gods.</td><td>A name in a history lesson: the Counterfeiter. C.W. on every tool</td><td>Cages with workbenches, in a flashback. A charming donor</td><td>A gap on a wall where a rubbing used to hang</td><td>The ransom: a place among the gods. He is wrong about what he holds</td><td>He comes home with everyone else, to a court</td></tr>
+      <tr><td><b>One night, four tellings</b><br>A ship offered everything. A god stole. Another struck in ignorance.</td><td>The lesson: monsters called a star down</td><td>&mdash;</td><td>Baldwin&rsquo;s half: something killed two gods</td><td>The whole stone, read by a hand</td><td>The ship&rsquo;s own record: nobody died</td></tr>
+      <tr><td><b>The people who came to save the world</b><br>A fifth force that nobody commands.</td><td>A tram stop. The drains. The waterfront. Bell Street</td><td>A bounty on small things from the sky</td><td>Forces from every nation</td><td>Fleets that will not wait</td><td>Gone, with everyone who could buy a berth</td></tr>
+      <tr><td><b>The visitors</b><br>People from other worlds, living here under glamour.</td><td>A tug captain with six arms. The Visitors&rsquo; Book</td><td>Awkward seats in living machines</td><td>The city looks at its neighbours</td><td>An offer to crew a ship. Then one tug at an empty quay</td><td>Each household&rsquo;s trouble is a port of call</td></tr>
+      <tr><td><b>A biscuit on a ledge</b><br>How the six treat the people the city traps.</td><td>A gift left in a drain. Pip, in a trap</td><td>Pip mends things at night</td><td>Bobbin&rsquo;s sit-in</td><td>The doors of the Rock open for a mitflit, on the way out</td><td>A part for a tug</td></tr>
+    </table></div>
+  </section>
+
+  <section class="ref">
+    <h2>What each ending changes</h2>
+    <p class="small" id="linksNote">Every arc's possible endings, and what ending it that way does to the others. Pick an arc at the top to see only its own.</p>
+    <div class="cards wide" id="links"></div>
+  </section>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var NS = 'http://www.w3.org/2000/svg';
+  var arcIdx = {}, arcById = {}, charById = {}, facById = {}, beatById = {}, chapterOf = {}, bookOf = {}, bookById = {}, needleById = {};
+  D.arcs.forEach(function (a, i) { arcIdx[a.id] = i; arcById[a.id] = a; });
+  D.characters.forEach(function (c) { charById[c.id] = c; });
+  D.factions.forEach(function (f) { facById[f.id] = f; });
+  D.beats.forEach(function (b) { beatById[b.id] = b; });
+  D.chapters.forEach(function (c) { chapterOf[c.n] = c; bookOf[c.n] = c.book; });
+  D.books.forEach(function (b) { bookById[b.id] = b; });
+  D.needles.forEach(function (n) { needleById[n.id] = n; });
+  var forkNo = {}; D.forks.forEach(function (f) { forkNo[f.beat] = f.n; });
+  var state = { arc: null, char: null, fac: null, kind: null, beat: null };
+
+  function color(id) { return 'var(--a' + (arcIdx[id] + 1) + ')'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // Geometry: Book I is drawn widest, Book V narrowest.
+  var LABEL_W = 238, TOP = 78, ROW_H = 46, N_CH = 20, GAP = 16;
+  function colW(ch) { var b = bookOf[ch]; return b === 'I' ? 170 : b === 'V' ? 72 : 100; }
+  var colX = {}, acc = LABEL_W;
+  for (var c = 1; c <= N_CH; c++) { colX[c] = acc; acc += colW(c); }
+  var W = acc + 26, H = TOP + ROW_H * D.arcs.length + 16;
+  function laneY(arcId) { return TOP + arcIdx[arcId] * ROW_H + ROW_H / 2; }
+  // place each beat, nudging neighbours on the same track apart
+  D.arcs.forEach(function (a) {
+    var last = -1e9;
+    D.beats.filter(function (b) { return b.arc === a.id; }).sort(function (p, q) { return (colX[p.ch] + p.at * colW(p.ch)) - (colX[q.ch] + q.at * colW(q.ch)); }).forEach(function (b) {
+      var x = colX[b.ch] + 8 + b.at * (colW(b.ch) - 16);
+      if (x - last < GAP) x = last + GAP;
+      b._x = x; last = x;
+    });
+  });
+  function bx(b) { return b._x; }
+
+  var KIND_LABEL = { intro: 'Begins', deepen: 'Deepens', fight: 'Fight', breather: 'Breather', choice: 'A choice', fork: 'A true fork', flashback: 'Flashback', resolve: 'An ending' };
+  function shape(kind, x, y, fill, g) {
+    if (kind === 'intro') return el('circle', { cx: x, cy: y, r: 6.5, fill: 'var(--panel)', stroke: fill, 'stroke-width': 2.5 }, g);
+    if (kind === 'fork') return el('rect', { x: x - 7, y: y - 7, width: 14, height: 14, transform: 'rotate(45 ' + x + ' ' + y + ')', fill: fill, stroke: 'var(--ink)', 'stroke-width': 1.5 }, g);
+    if (kind === 'choice') return el('rect', { x: x - 4.5, y: y - 4.5, width: 9, height: 9, transform: 'rotate(45 ' + x + ' ' + y + ')', fill: 'var(--panel)', stroke: fill, 'stroke-width': 2 }, g);
+    if (kind === 'resolve') return el('rect', { x: x - 7, y: y - 7, width: 14, height: 14, fill: fill, stroke: 'var(--ink)', 'stroke-width': 1.5 }, g);
+    if (kind === 'fight') return el('path', { d: 'M' + x + ' ' + (y - 8) + ' L' + (x + 8) + ' ' + (y + 6) + ' L' + (x - 8) + ' ' + (y + 6) + ' Z', fill: fill, stroke: 'var(--panel)', 'stroke-width': 1.2 }, g);
+    if (kind === 'flashback') return el('path', { d: 'M' + (x + 7) + ' ' + (y - 8) + ' L' + (x - 8) + ' ' + y + ' L' + (x + 7) + ' ' + (y + 8) + ' Z', fill: 'var(--panel)', stroke: fill, 'stroke-width': 2.5 }, g);
+    if (kind === 'breather') return el('circle', { cx: x, cy: y, r: 5, fill: 'var(--panel)', stroke: fill, 'stroke-width': 2, 'stroke-dasharray': '2 2' }, g);
+    return el('circle', { cx: x, cy: y, r: 5, fill: fill }, g);
+  }
+
+  // Legend
+  (function () {
+    var lg = document.getElementById('legend');
+    ['intro', 'deepen', 'fight', 'breather', 'choice', 'fork', 'flashback', 'resolve'].forEach(function (k) {
+      var span = document.createElement('span');
+      var s = document.createElementNS(NS, 'svg'); s.setAttribute('width', 22); s.setAttribute('height', 22); s.setAttribute('aria-hidden', 'true');
+      shape(k, 11, 12, 'var(--muted)', s);
+      span.appendChild(s); span.appendChild(document.createTextNode(' ' + KIND_LABEL[k])); lg.appendChild(span);
+    });
+  })();
+
+  // Controls
+  var chipWrap = document.getElementById('arcChips');
+  D.arcs.forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', 'false'); b.dataset.arc = a.id;
+    b.innerHTML = '<i style="background:' + color(a.id) + '"></i>' + esc(a.name);
+    b.addEventListener('click', function () { state.arc = state.arc === a.id ? null : a.id; state.char = null; state.fac = null; state.beat = null; sync(); });
+    chipWrap.appendChild(b);
+  });
+  var kindWrap = document.getElementById('kindChips');
+  [['', 'Everything'], ['fork', 'The twelve forks'], ['choice', 'Smaller choices'], ['fight', 'Fights'], ['breather', 'Breathers'], ['flashback', 'Flashbacks'], ['resolve', 'Endings']].forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip plain'; b.dataset.kind = k[0]; b.textContent = k[1]; b.setAttribute('aria-pressed', String(k[0] === ''));
+    b.addEventListener('click', function () { state.kind = k[0] || null; state.beat = null; sync(); });
+    kindWrap.appendChild(b);
+  });
+  var charSel = document.getElementById('charSel'), facSel = document.getElementById('facSel');
+  D.characters.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (c) { var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; charSel.appendChild(o); });
+  D.factions.forEach(function (f) { var o = document.createElement('option'); o.value = f.id; o.textContent = f.name; facSel.appendChild(o); });
+  charSel.addEventListener('change', function () { state.char = charSel.value || null; state.fac = null; state.arc = null; state.beat = null; sync(); });
+  facSel.addEventListener('change', function () { state.fac = facSel.value || null; state.char = null; state.arc = null; state.beat = null; sync(); });
+  document.getElementById('clearBtn').addEventListener('click', function () { state = { arc: null, char: null, fac: null, kind: null, beat: null }; sync(); });
+
+  // Board
+  var board = document.getElementById('board');
+  var svg = el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Twelve arcs across twenty chapters' });
+  board.appendChild(svg);
+  var gBg = el('g', {}, svg), gX = el('g', {}, svg), gThreads = el('g', {}, svg), gPath = el('g', {}, svg), gBeats = el('g', {}, svg), gLabels = el('g', {}, svg);
+
+  D.books.forEach(function (bk, i) {
+    var x0 = colX[bk.chapters[0]], x1 = colX[bk.chapters[1]] + colW(bk.chapters[1]);
+    el('rect', { x: x0, y: 0, width: x1 - x0, height: H, fill: i % 2 ? 'var(--panel)' : 'var(--band)' }, gBg);
+    var t = el('text', { x: x0 + 8, y: 23, 'font-size': 16, 'font-weight': 600 }, gBg); t.style.fontFamily = 'var(--display)';
+    t.textContent = (x1 - x0 > 300 ? 'Book ' + bk.id + ' · ' + bk.title : 'Book ' + bk.id);
+    if (x1 - x0 > 300) { var q = el('text', { x: x0 + 8, y: 39, 'font-size': 11, fill: 'var(--muted)' }, gBg); q.textContent = bk.question; }
+  });
+  for (c = 1; c <= N_CH; c++) {
+    var x = colX[c], w = colW(c);
+    el('line', { x1: x, y1: 46, x2: x, y2: H, stroke: 'var(--line)', 'stroke-width': 1 }, gBg);
+    var t = el('text', { x: x + 6, y: 60, 'font-size': 11, class: 'mono', fill: 'var(--muted)' }, gBg);
+    var label = 'CH ' + c;
+    if (w >= 150) { var full = label + ' · ' + chapterOf[c].title.toUpperCase(), max = Math.floor((w - 14) / 6.8); label = full.length > max ? full.slice(0, max - 1) + '…' : full; }
+    t.textContent = label;
+    var tt = el('title', {}, t); tt.textContent = chapterOf[c].title;
+  }
+  D.arcs.forEach(function (a, i) {
+    var y = TOP + i * ROW_H;
+    el('line', { x1: LABEL_W, y1: y + ROW_H, x2: W, y2: y + ROW_H, stroke: 'var(--line)', 'stroke-width': .6, 'stroke-dasharray': '2 4' }, gBg);
+  });
+
+  // Track names, which stay in view while the board scrolls
+  el('rect', { x: 0, y: 0, width: LABEL_W - 4, height: H, fill: 'var(--panel)' }, gLabels);
+  el('line', { x1: LABEL_W - 4, y1: 0, x2: LABEL_W - 4, y2: H, stroke: 'var(--line)' }, gLabels);
+  var lt = el('text', { x: 12, y: 60, 'font-size': 11, class: 'mono', fill: 'var(--muted)' }, gLabels); lt.textContent = 'TRACK';
+  D.arcs.forEach(function (a, i) {
+    var y = TOP + i * ROW_H + ROW_H / 2;
+    var g = el('g', { class: 'beat', tabindex: 0, role: 'button', 'aria-label': 'Highlight ' + a.name }, gLabels);
+    el('rect', { x: 0, y: y - ROW_H / 2, width: LABEL_W - 4, height: ROW_H, fill: 'transparent' }, g);
+    el('rect', { x: 10, y: y - 9, width: 5, height: 18, fill: color(a.id) }, g);
+    var n = el('text', { x: 22, y: y - 5, 'font-size': 11, class: 'mono', fill: 'var(--muted)' }, g); n.textContent = pad2(a.n);
+    var tx = el('text', { x: 22, y: y + 11, 'font-size': 13, 'font-weight': 600 }, g); tx.textContent = a.name;
+    function pick() { state.arc = state.arc === a.id ? null : a.id; state.char = null; state.fac = null; state.beat = null; sync(); }
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  // On a narrow screen the full names scroll away, and a thin strip of numbers stays instead.
+  var MINI_W = 34, gMini = el('g', { visibility: 'hidden' }, svg);
+  el('rect', { x: 0, y: 0, width: MINI_W, height: H, fill: 'var(--panel)' }, gMini);
+  el('line', { x1: MINI_W, y1: 0, x2: MINI_W, y2: H, stroke: 'var(--line)' }, gMini);
+  D.arcs.forEach(function (a, i) {
+    var y = TOP + i * ROW_H + ROW_H / 2;
+    el('rect', { x: 5, y: y - 9, width: 5, height: 18, fill: color(a.id) }, gMini);
+    var n = el('text', { x: 14, y: y + 4, 'font-size': 11, class: 'mono', fill: 'var(--muted)' }, gMini); n.textContent = pad2(a.n);
+  });
+  function isNarrow() { return board.clientWidth < 620; }
+  function stickyW() { return isNarrow() ? MINI_W : LABEL_W; }
+  function placeLabels() {
+    if (isNarrow()) {
+      gLabels.removeAttribute('transform');
+      gMini.setAttribute('transform', 'translate(' + board.scrollLeft + ',0)');
+      gMini.setAttribute('visibility', board.scrollLeft > LABEL_W - MINI_W ? 'visible' : 'hidden');
+    } else {
+      gLabels.setAttribute('transform', 'translate(' + board.scrollLeft + ',0)');
+      gMini.setAttribute('visibility', 'hidden');
+    }
+  }
+  board.addEventListener('scroll', placeLabels);
+  window.addEventListener('resize', placeLabels);
+
+  var bookWrap = document.getElementById('bookChips');
+  D.books.forEach(function (bk) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip plain'; b.textContent = 'Book ' + bk.id;
+    b.addEventListener('click', function () { board.scrollLeft = Math.max(0, colX[bk.chapters[0]] - stickyW()); });
+    bookWrap.appendChild(b);
+  });
+
+  // Threads
+  var threadEls = {};
+  D.arcs.forEach(function (a) {
+    var xs = D.beats.filter(function (b) { return b.arc === a.id; }).map(bx);
+    if (!xs.length) return;
+    var y = laneY(a.id);
+    threadEls[a.id] = el('line', { x1: Math.min.apply(null, xs), y1: y, x2: Math.max.apply(null, xs), y2: y, stroke: color(a.id), 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .5, class: 'thread' }, gThreads);
+  });
+
+  // Where a beat touches another arc
+  var xEls = [];
+  D.beats.forEach(function (b) {
+    var x0 = bx(b), y0 = laneY(b.arc);
+    (b.cross || []).forEach(function (t) {
+      var y1 = laneY(t), dx = 9;
+      var p = el('path', { d: 'M' + x0 + ' ' + y0 + ' C' + (x0 + dx) + ' ' + (y0 + (y1 - y0) * .4) + ' ' + (x0 + dx) + ' ' + (y1 - (y1 - y0) * .4) + ' ' + x0 + ' ' + y1, fill: 'none', stroke: color(b.arc), 'stroke-width': 1.1, opacity: .28, class: 'xlink' }, gX);
+      var d = el('circle', { cx: x0, cy: y1, r: 2.3, fill: 'var(--panel)', stroke: color(b.arc), 'stroke-width': 1.1, opacity: .55, class: 'xlink' }, gX);
+      xEls.push({ beat: b, to: t, els: [p, d] });
+    });
+  });
+
+  // Beats
+  var beatEls = {};
+  D.beats.forEach(function (b) {
+    var g = el('g', { class: 'beat', tabindex: 0, role: 'button', 'aria-label': b.title }, gBeats);
+    var x = bx(b), y = laneY(b.arc);
+    el('circle', { cx: x, cy: y, r: 12, fill: 'transparent' }, g);
+    shape(b.kind, x, y, color(b.arc), g);
+    if (forkNo[b.id]) { var n = el('text', { x: x, y: y - 12, 'text-anchor': 'middle', 'font-size': 10, class: 'mono', fill: 'var(--accent)' }, g); n.textContent = forkNo[b.id]; }
+    var t = el('title', {}, g); t.textContent = 'Ch ' + b.ch + ' · ' + b.title;
+    function pick() { state.beat = b.id; sync(); }
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    beatEls[b.id] = g;
+  });
+  var ring = el('circle', { r: 14, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5, visibility: 'hidden' }, gBeats);
+
+  // Helpers
+  function beatsForChar(id) { return D.beats.filter(function (b) { return b.characters.indexOf(id) >= 0; }).sort(function (a, b) { return bx(a) - bx(b); }); }
+  function inFaction(b, f) { return f.arcs.indexOf(b.arc) >= 0 || b.characters.some(function (c) { return f.members.indexOf(c) >= 0; }); }
+  function active(b) {
+    if (state.kind && b.kind !== state.kind) return false;
+    if (state.arc) return b.arc === state.arc || (b.cross || []).indexOf(state.arc) >= 0;
+    if (state.char) return b.characters.indexOf(state.char) >= 0;
+    if (state.fac) return inFaction(b, facById[state.fac]);
+    return true;
+  }
+  function linkButton(kind, id, label) { return '<button type="button" class="link" data-' + kind + '="' + esc(id) + '">' + esc(label) + '</button>'; }
+  function options(list, title) { return '<div class="fork"><h3>' + esc(title) + '</h3>' + list.map(function (f) { return '<div><b>' + esc(f.label) + '.</b> ' + esc(f.sets) + '</div>'; }).join('') + '</div>'; }
+  function endings(a) {
+    return a.resolutions.map(function (r) {
+      var eff = D.links.filter(function (l) { return l.from === a.id + ':' + r.id; });
+      return '<div class="res"><b>' + esc(r.label) + '</b><div class="eff">Needs: ' + esc(r.needs) + '</div>' + eff.map(function (l) { return '<div class="eff">→ <span>' + esc(arcById[l.to].name) + ':</span> ' + esc(l.text) + '</div>'; }).join('') + '</div>';
+    }).join('');
+  }
+
+  // The reading panel
+  var panel = document.getElementById('panel');
+  function renderDefault() {
+    var counts = {}; D.beats.forEach(function (b) { counts[b.kind] = (counts[b.kind] || 0) + 1; });
+    panel.innerHTML = '<div class="meta">READING PANEL</div><h2>Choose something on the board</h2>' +
+      '<p>Click any mark to read the beat. Click a track name, or a coloured chip above, to light up one arc and everything it touches.</p>' +
+      '<p class="small">' + D.beats.length + ' beats. ' + (counts.fork || 0) + ' true forks, numbered on the board. ' + (counts.choice || 0) + ' smaller choices the record remembers. ' + (counts.fight || 0) + ' fights. ' + (counts.flashback || 0) + ' flashbacks played in PF2E.</p>' +
+      '<h3>Start with these</h3><ul class="list">' +
+      [['b6', 'Bell Street, where Book I ends'], ['d9', 'The vault, where Book III ends'], ['d12', 'The Lid, and its three firings'], ['r9', 'Which seed takes the bridge'], ['w20', 'The asking']].map(function (p) { var b = beatById[p[0]]; return '<li><span class="k">Ch ' + b.ch + '</span><span>' + linkButton('beat', b.id, p[1]) + '</span></li>'; }).join('') + '</ul>' +
+      '<h3>Or follow someone</h3><p>' + ['manako', 'kiri', 'soldier', 'croglang', 'wren', 'hori', 'pip', 'stray'].map(function (c) { return linkButton('char', c, charById[c].name); }).join(', ') + '</p>';
+  }
+  function renderBeat(b) {
+    var a = arcById[b.arc];
+    var h = '<div class="meta">BOOK ' + bookOf[b.ch] + ' · CHAPTER ' + b.ch + ' · ' + esc(chapterOf[b.ch].title.toUpperCase()) + '</div>';
+    h += '<h2>' + esc(b.title) + '</h2>';
+    h += '<div><span class="tag" style="border-color:' + color(a.id) + '">' + esc(a.name) + '</span><span class="tag">' + esc(forkNo[b.id] ? 'Fork ' + forkNo[b.id] + ' of 12' : KIND_LABEL[b.kind]) + '</span></div>';
+    h += '<p>' + esc(b.text) + '</p>';
+    if (b.fork) { h += options(b.fork, 'The story divides here'); var fk = D.forks.filter(function (f) { return f.beat === b.id; })[0]; if (fk) h += '<p class="small"><b>What it trades:</b> ' + esc(fk.trades) + '.</p>'; }
+    if (b.choices) h += options(b.choices, 'The players choose, and the record remembers');
+    if (b.characters.length) h += '<div><h3>People</h3><p>' + b.characters.map(function (c) { var e = b.events && b.events[c] ? ' (' + b.events[c] + ')' : ''; return linkButton('char', c, charById[c].name) + esc(e); }).join(', ') + '</p></div>';
+    if (b.cross && b.cross.length) h += '<div><h3>Touches</h3><p>' + b.cross.map(function (x) { return linkButton('arc', x, arcById[x].name); }).join(', ') + '</p></div>';
+    if (b.resolution) h += '<div><h3>How this arc can end</h3>' + endings(arcById[b.resolution]) + '</div>';
+    panel.innerHTML = h;
+  }
+  function renderArc(a) {
+    var bs = D.beats.filter(function (b) { return b.arc === a.id; }).sort(function (x, y) { return bx(x) - bx(y); });
+    var h = '<div class="meta">TRACK ' + pad2(a.n) + ' · ENDS IN BOOK ' + esc(a.resolves_in) + '</div><h2>' + esc(a.name) + '</h2>';
+    h += '<p class="q">' + esc(a.question) + '</p><p>' + esc(a.summary) + '</p>';
+    h += '<div><h3>Carried by</h3><p>' + a.drivers.map(function (c) { return linkButton('char', c, charById[c].name); }).join(', ') + '</p></div>';
+    h += '<div><h3>Beats</h3><ul class="list">' + bs.map(function (b) { return '<li><span class="k">Ch ' + b.ch + '</span><span>' + linkButton('beat', b.id, b.title) + (forkNo[b.id] ? ' <span class="num">FORK ' + forkNo[b.id] + '</span>' : '') + '</span></li>'; }).join('') + '</ul></div>';
+    h += '<div><h3>How it can end</h3>' + endings(a) + '</div>';
+    panel.innerHTML = h;
+  }
+  function renderChar(c) {
+    var bs = beatsForChar(c.id), p = c.pattern;
+    var h = '<div class="meta">' + esc((c.role || '').toUpperCase()) + ' · ' + esc(c.source.toUpperCase()) + '</div><h2>' + esc(c.name) + '</h2>';
+    h += '<p><b>Wants:</b> ' + esc(c.want) + '</p><p><b>To the six:</b> ' + esc(c.with_the_six) + '</p>';
+    if (p) {
+      h += '<div class="fork"><h3>' + esc(p.epithet) + '</h3><div><b>Named technique:</b> ' + esc(p.technique) + '.</div><div><b>Where it fails:</b> ' + esc(p.fails) + '.</div>' +
+        (p.child ? '<div><b>To a child:</b> ' + esc(p.child) + '</div>' : '') + (p.equal ? '<div><b>To an equal:</b> ' + esc(p.equal) + '</div>' : '') + '</div>';
+    }
+    h += '<div><h3>Through the story</h3><ul class="list">' + bs.map(function (b) { var e = b.events && b.events[c.id] ? ' · <b>' + esc(b.events[c.id]) + '</b>' : ''; return '<li><span class="k">' + bookOf[b.ch] + ' · Ch ' + b.ch + '</span><span>' + linkButton('beat', b.id, b.title) + e + '</span></li>'; }).join('') + '</ul></div>';
+    h += '<div><h3>How it can end</h3><ul class="list">' + c.ends.map(function (e) { return '<li><span class="k">·</span><span>' + esc(e) + '</span></li>'; }).join('') + '</ul></div>';
+    h += '<p class="small">Belongs to: ' + c.factions.map(function (f) { return linkButton('fac', f, facById[f].name); }).join(', ') + '</p>';
+    panel.innerHTML = h;
+  }
+  function renderFac(f) {
+    var h = '<div class="meta">FACTION' + (f.needle ? ' · NEEDLE: ' + esc(needleById[f.needle].name.toUpperCase()) : '') + '</div><h2>' + esc(f.name) + '</h2>';
+    h += '<p class="q">“' + esc(f.question) + '”</p>';
+    h += '<p><b>Wants:</b> ' + esc(f.wants) + '</p><p><b>Left alone:</b> ' + esc(f.left_alone) + '</p>';
+    h += '<div><h3>People</h3><p>' + f.members.map(function (m) { return linkButton('char', m, charById[m].name); }).join(', ') + '</p></div>';
+    h += '<div><h3>Arcs</h3><p>' + f.arcs.map(function (x) { return linkButton('arc', x, arcById[x].name); }).join(', ') + '</p></div>';
+    h += '<div><h3>How it can end</h3><ul class="list">' + f.ends.map(function (r) { return '<li><span class="k">·</span><span>' + esc(r) + '</span></li>'; }).join('') + '</ul></div>';
+    panel.innerHTML = h;
+  }
+  function follow(t) {
+    if (t.dataset.char) state = { arc: null, char: t.dataset.char, fac: null, kind: null, beat: null };
+    else if (t.dataset.arc) state = { arc: t.dataset.arc, char: null, fac: null, kind: null, beat: null };
+    else if (t.dataset.fac) state = { arc: null, char: null, fac: t.dataset.fac, kind: null, beat: null };
+    else if (t.dataset.beat) { state.beat = t.dataset.beat; scrollToBeat(beatById[t.dataset.beat]); }
+    sync();
+  }
+  document.addEventListener('click', function (e) { var t = e.target.closest('button.link'); if (t) follow(t); });
+  function scrollToBeat(b) { var x = bx(b), s = stickyW(); if (x < board.scrollLeft + s + 20 || x > board.scrollLeft + board.clientWidth - 40) board.scrollLeft = Math.max(0, x - s - Math.min(140, board.clientWidth / 3)); }
+
+  // A person's path across the board
+  function drawPath() {
+    while (gPath.firstChild) gPath.removeChild(gPath.firstChild);
+    if (!state.char) return;
+    var bs = beatsForChar(state.char); if (!bs.length) return;
+    el('path', { d: bs.map(function (b, i) { return (i ? 'L' : 'M') + bx(b) + ' ' + laneY(b.arc); }).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '5 4', opacity: .9 }, gPath);
+    bs.forEach(function (b) {
+      var e = b.events && b.events[state.char]; if (!e) return;
+      var t = el('text', { x: bx(b) + 10, y: laneY(b.arc) - 11, 'font-size': 10, class: 'mono', fill: 'var(--accent)' }, gPath); t.textContent = e;
+    });
+  }
+
+  // Reference sections
+  document.getElementById('books').innerHTML = D.books.map(function (bk) {
+    return '<div class="card top"><div class="meta">BOOK ' + bk.id + ' · CHAPTERS ' + bk.chapters[0] + ' TO ' + bk.chapters[1] + '</div><h3>' + esc(bk.title) + '</h3><div class="q">' + esc(bk.question) + '</div><p class="small"><b>They learn:</b> ' + esc(bk.answer) + '</p><p class="small"><b>The six:</b> ' + esc(bk.party) + '</p><p class="small"><b>It finishes:</b> ' + esc(bk.finishes.join('; ')) + '.</p><p class="small"><b>It ends:</b> ' + esc(bk.ends) + '</p></div>';
+  }).join('');
+  document.getElementById('ingredients').innerHTML = '<tr><th>Ingredient</th><th>Who brings it</th><th>Why they think it helps</th></tr>' + D.ingredients.map(function (i) { return '<tr><td><b>' + esc(i.name) + '</b></td><td>' + esc(i.who) + '</td><td>' + esc(i.why) + '</td></tr>'; }).join('');
+  document.getElementById('loop').innerHTML = D.loop.map(function (s) { return '<li><span>' + esc(s) + '</span></li>'; }).join('');
+  document.getElementById('needles').innerHTML = '<tr><th>Needle</th><th>Whose</th><th>Steps</th><th>What moves it</th><th>How the six cut the loop here</th></tr>' + D.needles.map(function (n) { return '<tr><td><b>' + esc(n.name) + '</b></td><td>' + esc(n.owner) + '</td><td class="steps">' + esc(n.steps.join(' · ')) + '</td><td>' + esc(n.moves) + '</td><td>' + esc(n.cut) + '</td></tr>'; }).join('');
+  document.getElementById('forks').innerHTML = D.forks.map(function (f) {
+    var b = beatById[f.beat];
+    return '<div class="card"><div class="num">FORK ' + f.n + ' · ' + esc(f.where.toUpperCase()) + '</div><h3><i style="background:' + color(b.arc) + '"></i>' + linkButton('beat', b.id, b.title) + '</h3><p>' + esc(f.fork) + '.</p><p class="small"><b>It trades:</b> ' + esc(f.trades) + '.</p></div>';
+  }).join('');
+  document.getElementById('flashbacks').innerHTML = D.flashbacks.map(function (f) {
+    function ul(a) { return '<ul class="list">' + a.map(function (x) { return '<li><span class="k">·</span><span>' + esc(x) + '</span></li>'; }).join('') + '</ul>'; }
+    return '<div class="card top"><div class="num">FLASHBACK ' + f.n + ' · ' + esc(f.year) + '</div><h3>' + esc(f.name) + '</h3><p class="small">' + esc(f.played) + '. ' + esc(f.does) + '.</p><p class="small"><b>History says</b></p>' + ul(f.fixed) + '<p class="small"><b>The table writes</b></p>' + ul(f.blanks) + '<p class="small"><b>Paid back</b></p>' + ul(f.paid_back) + '</div>';
+  }).join('');
+  document.getElementById('seeds').innerHTML = '<tr><th>The seed</th><th>Raised by</th><th>What kind of navigator it makes</th></tr>' + D.seeds.map(function (s) { return '<tr><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.raised_by) + '</td><td>' + esc(s.makes) + '</td></tr>'; }).join('');
+  document.getElementById('gifts').innerHTML = '<tr><th>Piece</th><th>Sent by</th><th>What it is</th><th>Who pays</th><th>Stamp under the crest</th><th>Fired at the Watcher\'s children</th></tr>' + (D.gifts || []).map(function (g) { return '<tr><td><b>' + g.n + ' · ' + esc(g.name) + '</b></td><td>' + esc(g.from) + '</td><td>' + esc(g.is) + '</td><td>' + esc(g.cost) + '</td><td>' + (g.stamp ? 'Yes' : 'No') + '</td><td>' + esc(g.watcher) + '</td></tr>'; }).join('');
+  function renderLinks() {
+    document.getElementById('links').innerHTML = D.arcs.filter(function (a) { return !state.arc || a.id === state.arc; }).map(function (a) {
+      return '<div class="card"><h3><i style="background:' + color(a.id) + '"></i>' + esc(a.name) + '</h3>' + endings(a) + '</div>';
+    }).join('');
+  }
+
+  function sync() {
+    Array.prototype.forEach.call(chipWrap.children, function (ch) { ch.setAttribute('aria-pressed', String(ch.dataset.arc === state.arc)); });
+    Array.prototype.forEach.call(kindWrap.children, function (ch) { ch.setAttribute('aria-pressed', String((ch.dataset.kind || null) === state.kind)); });
+    charSel.value = state.char || ''; facSel.value = state.fac || '';
+    D.beats.forEach(function (b) { beatEls[b.id].classList.toggle('dim', !active(b)); });
+    var filtered = !!(state.arc || state.char || state.fac || state.kind);
+    xEls.forEach(function (x) {
+      var on = !filtered ? true : state.arc ? (active(x.beat) && (x.beat.arc === state.arc || x.to === state.arc)) : active(x.beat);
+      x.els.forEach(function (e) { e.classList.toggle('dim', !on); });
+    });
+    D.arcs.forEach(function (a) {
+      var on = !state.arc || a.id === state.arc || D.beats.some(function (b) { return b.arc === a.id && (b.cross || []).indexOf(state.arc) >= 0; });
+      if (threadEls[a.id]) threadEls[a.id].classList.toggle('dim', !on);
+    });
+    drawPath();
+    if (state.beat) { var b = beatById[state.beat]; ring.setAttribute('cx', bx(b)); ring.setAttribute('cy', laneY(b.arc)); ring.setAttribute('visibility', 'visible'); }
+    else ring.setAttribute('visibility', 'hidden');
+    if (state.beat) renderBeat(beatById[state.beat]);
+    else if (state.char) renderChar(charById[state.char]);
+    else if (state.fac) renderFac(facById[state.fac]);
+    else if (state.arc) renderArc(arcById[state.arc]);
+    else renderDefault();
+    renderLinks();
+  }
+  sync();
+  placeLabels();
+})();
+</script>

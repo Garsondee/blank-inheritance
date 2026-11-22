@@ -55,6 +55,7 @@ import { loadPublishedInScene } from "./location-published.mjs";
 import { loadBuildingsInScene } from "./buildings-index.mjs";
 import { JourneyOverlay } from "./journey-overlay.mjs";
 import { toScenePoint } from "../core/travel-animation.mjs";
+import { DOT_GRAB_PX, DOT_RADIUS_PX, FAN_PX, GROUP_COLOURS, SEVERITY_COLOURS, dotAt, layoutDots } from "../core/atlas/scene-dots.mjs";
 
 // InteractionLayer is Foundry's own base class for a canvas layer with real
 // user interaction -- the same one Regions/Drawings/Walls extend, exposed to
@@ -98,6 +99,8 @@ const REFERENCE_STYLE = { color: 0xe0a24a, weight: 2 };
 const ANGLE_SNAP_STEP = Math.PI / 8;
 const CIRCLE_DRAFT_POINTS = 32;
 const CLICK_VS_DRAG_SCREEN_PX = 4;
+const DOT_INK = 0x1e1a14; // a scene dot's ring and number
+const DOT_LABEL_MIN_SCALE = 0.3; // zoomed out further than this, a dot shows its number only (the titles would pile up); hovering names it
 const HIT_PIN_RADIUS_SCREEN_PX = 15;
 const HIT_BUILDING_SLOP_SCREEN_PX = 6; // a thin building clicked a hair off still counts (core/buildings-index.mjs hit)
 const MAX_BUILDINGS_DRAWN = 6000; // zoomed out, only the largest footprints are drawn: a screen of 50,000 outlines is noise and a slow frame
@@ -195,6 +198,10 @@ export class LocationDrawLayer extends InteractionLayer {
   #focusContainer; // the one place the Story list is pointing at (foundry/location-editor.mjs)
   #journeyContainer = null; // the journeys of the Story tab, drawn and played (foundry/journey-overlay.mjs); above the outlines, below the focus highlight
   #journey = null; // the overlay that draws into it: made on first use, kept across scenes (attach() gives it each new container)
+  #dotsContainer = null; // the GM Book's scenes as dots (design/atlas.md section 8): above the journeys, below the focus highlight
+  #dots = null; // { list, onDrop, onClick } from the Location Editor (core/atlas/scene-dots.mjs#sceneDots), or null: no dots
+  #dotsShown = true;
+  #dotsLaid = []; // the dots as last drawn, in scene px (layoutDots): what a press is tested against
   #calibration = null; // map-image px <-> scene px for the hub scene, as of the last load of the existing locations
   #pinArm = null; // { label, onMove, onPick, onCancel } -- waiting for the GM to click where a pin should stand, or null
   #referenceRegion = null; // { locationId, ringScene: [{x,y}, ...] } -- a real, already-promoted region loaded for the Bisect tool, design doc §10 phase 2c
@@ -267,6 +274,8 @@ export class LocationDrawLayer extends InteractionLayer {
     this.#journeyContainer = this.addChild(this.#passive(new PIXI.Container()));
     this.#journeyContainer.visible = this.active;
     this.#journey?.attach(this.#journeyContainer);
+    this.#dotsContainer = this.addChild(this.#passive(new PIXI.Container()));
+    this.#dotsContainer.visible = this.active;
     // Last, so the Story list's highlight and its label sit above everything else.
     this.#focusContainer = this.addChild(this.#passive(new PIXI.Container()));
     this.#publishedContainer.visible = this.active;
@@ -393,6 +402,7 @@ export class LocationDrawLayer extends InteractionLayer {
     // own session drawings stay visible (they are work in progress).
     if (this.#publishedContainer && !this.#publishedContainer.destroyed) this.#publishedContainer.visible = false;
     if (this.#buildingsContainer && !this.#buildingsContainer.destroyed) this.#buildingsContainer.visible = false;
+    if (this.#dotsContainer && !this.#dotsContainer.destroyed) this.#dotsContainer.visible = false;
     this.#applyCursor();
   }
 
@@ -459,6 +469,8 @@ export class LocationDrawLayer extends InteractionLayer {
     this.#selectedIds = new Set();
     this.#focus = null;
     this.#referenceRegion = null;
+    this.#dots = null;
+    this.#dotsLaid = [];
     this.#render();
     this.#renderPublished();
     this.#renderHandles();
@@ -467,6 +479,7 @@ export class LocationDrawLayer extends InteractionLayer {
     for (const c of this.#drawingContainers()) c.visible = false;
     if (this.#publishedContainer && !this.#publishedContainer.destroyed) this.#publishedContainer.visible = false;
     if (this.#buildingsContainer && !this.#buildingsContainer.destroyed) this.#buildingsContainer.visible = false;
+    if (this.#dotsContainer && !this.#dotsContainer.destroyed) this.#dotsContainer.visible = false;
     this.#applyCursor();
   }
 
@@ -597,6 +610,7 @@ export class LocationDrawLayer extends InteractionLayer {
       this.#report("could not load the existing locations -- see console", { now: true });
     }
     this.#renderPublished();
+    this.#guard("scene dots", () => this.#renderSceneDots());
     this.#fitOnEntry();
     this.#onPublishedChange?.(this.publishedSummary);
     return this.publishedSummary;
@@ -1429,6 +1443,11 @@ export class LocationDrawLayer extends InteractionLayer {
       this.#assignAt(p, additive);
       return;
     }
+    const dot = additive ? null : this.#dotUnder(p);
+    if (dot) {
+      this.#dots?.onClick?.(dot);
+      return;
+    }
     const hit = this.#topHitAt(p.x, p.y);
     if (hit?.id) {
       if (additive) this.toggleSelection(hit.id);
@@ -1504,6 +1523,15 @@ export class LocationDrawLayer extends InteractionLayer {
       if (!data?.origin || !this.#draftContainer || this.#draftContainer.destroyed) return;
       const origin = { x: data.origin.x, y: data.origin.y };
       if (this.#tool === "pick" && !this.#shiftKey(event)) {
+        const dot = this.#dotUnder(origin);
+        if (dot) {
+          this.#drag = { kind: "dot", dot, origin };
+          this.#dragPreview = this.#draftContainer.addChild(new PIXI.Graphics());
+          this.#drawDotGhost(dot, origin, null);
+          this.#applyCursor();
+          this.#report(game.i18n?.format?.("BLANKINHERITANCE.LocationEditor.Dots.Dragging", { label: dot.label }) ?? dot.label, { now: true });
+          return;
+        }
         const screen = data.screenOrigin ?? event.global;
         this.#drag = {
           kind: "pan",
@@ -1522,6 +1550,17 @@ export class LocationDrawLayer extends InteractionLayer {
     this.#guard("drag move", () => {
       const drag = this.#drag;
       if (!drag) return;
+      if (drag.kind === "dot") {
+        const at = event.interactionData?.destination;
+        if (!at) return;
+        const hit = this.#locationAt(at.x, at.y, this.#shiftKey(event));
+        this.#drawDotGhost(drag.dot, at, hit);
+        const name = hit?.building ? (game.i18n?.localize?.("BLANKINHERITANCE.LocationEditor.Dots.ARealBuilding") ?? "a real building") : hit?.shape ? (hit.shape.name ?? hit.shape.id) : null;
+        this.#report(name
+          ? (game.i18n?.format?.("BLANKINHERITANCE.LocationEditor.Dots.Over", { label: drag.dot.label, name }) ?? name)
+          : (game.i18n?.format?.("BLANKINHERITANCE.LocationEditor.Dots.Nothing", { label: drag.dot.label }) ?? ""));
+        return;
+      }
       if (drag.kind === "pan") {
         // Absolute from where the drag began (the pointer's screen position
         // against the pivot it started with), so the map stays exactly under
@@ -1564,6 +1603,10 @@ export class LocationDrawLayer extends InteractionLayer {
       const drag = this.#drag;
       this.#endDrag();
       if (!drag || drag.kind === "pan") return;
+      if (drag.kind === "dot") {
+        this.#dropDot(drag, event);
+        return;
+      }
       const start = drag.origin;
       const end = event.interactionData?.destination;
       this.#report("", { now: true });
@@ -1714,6 +1757,128 @@ export class LocationDrawLayer extends InteractionLayer {
    * the layer builds when a scene is drawn. It is lent what only the layer knows: how big a screen pixel is, where the map image sits in the scene, the camera,
    * and the canvas's ticker (the layer's own timers are never used for animation).
    */
+  /* ------------------------------------------------------------------ */
+  /*  Scene dots -- the GM Book's scenes, draggable (design/atlas.md §8)  */
+  /* ------------------------------------------------------------------ */
+
+  /**
+   * The GM Book's scenes as dots at the places their tokens will stand (core/atlas/scene-dots.mjs#sceneDots). `onDrop(dot, pick)` is handed the place a
+   * dot was let go over, in armAssign's own shape (`{ locationId, name, tier }`, or a real building's pick to adopt); `onClick(dot)` a dot pressed and
+   * released. Null clears them. While there are dots, a left-drag that starts on one carries the dot instead of panning the map.
+   */
+  setSceneDots(dots, { onDrop = null, onClick = null } = {}) {
+    this.#dots = Array.isArray(dots) ? { list: dots, onDrop, onClick } : null;
+    this.#guard("scene dots", () => this.#renderSceneDots());
+  }
+
+  setSceneDotsVisible(visible) {
+    this.#dotsShown = Boolean(visible);
+    this.#guard("scene dots", () => this.#renderSceneDots());
+  }
+
+  /** The dots as last drawn, in scene px (for the panel, the tests and the live check). */
+  get sceneDots() {
+    return this.#dotsLaid;
+  }
+
+  get sceneDotsShown() {
+    return this.#dotsShown && Boolean(this.#dots);
+  }
+
+  /** The dot a press at `p` grabs, or null: none while a pick or a pin is waiting, none when the dots are hidden. */
+  #dotUnder(p) {
+    if (!p || !this.#dots || !this.#dotsShown || this.#assign || this.#pinArm || !this.#dotsLaid.length) return null;
+    return dotAt(this.#dotsLaid, p.x, p.y, this.#px(DOT_GRAB_PX));
+  }
+
+  #renderSceneDots() {
+    const container = this.#dotsContainer;
+    if (!container || container.destroyed) return;
+    emptyContainer(container);
+    this.#dotsLaid = [];
+    container.visible = this.active;
+    if (!this.active || !this.#dots || !this.#dotsShown || !this.#calibration || canvas.scene?.id !== this.#publishedSceneId) return;
+    const laid = layoutDots(this.#dots.list, (p) => toScenePoint(p, this.#calibration), this.#px(FAN_PX));
+    this.#dotsLaid = laid;
+    const radius = this.#px(DOT_RADIUS_PX);
+    const g = new PIXI.Graphics();
+    for (const d of laid) {
+      if (d.x === d.at.x && d.y === d.at.y) continue;
+      g.lineStyle(this.#px(1.5), DOT_INK, 0.7);
+      g.moveTo(d.at.x, d.at.y);
+      g.lineTo(d.x, d.y);
+    }
+    for (const d of laid) {
+      g.lineStyle(this.#px(d.severity ? 3.5 : 2), d.severity ? SEVERITY_COLOURS[d.severity] : DOT_INK, 1);
+      g.beginFill(GROUP_COLOURS[d.groupIndex % GROUP_COLOURS.length], d.pending ? 0.5 : 1);
+      g.drawCircle(d.x, d.y, radius);
+      g.endFill();
+    }
+    container.addChild(g);
+    const scale = this.#scale();
+    const resolution = canvas.app?.renderer?.resolution ?? 1;
+    for (const d of laid) {
+      const number = new PIXI.Text(d.number, { fontFamily: "Signika, sans-serif", fontSize: 11, fontWeight: "700", fill: DOT_INK, align: "center" });
+      number.resolution = resolution;
+      number.scale.set(1 / scale);
+      number.anchor.set(0.5, 0.5);
+      number.position.set(d.x, d.y);
+      container.addChild(number);
+    }
+    if (scale < DOT_LABEL_MIN_SCALE) return;
+    for (const d of laid) {
+      const label = new PIXI.Text(d.title, { fontFamily: "Signika, sans-serif", fontSize: 13, fontWeight: "700", fill: DOT_INK, stroke: 0xffffff, strokeThickness: 4, lineJoin: "round" });
+      label.resolution = resolution;
+      label.scale.set(1 / scale);
+      label.anchor.set(0, 0.5);
+      label.position.set(d.x + radius + this.#px(4), d.y);
+      container.addChild(label);
+    }
+  }
+
+  /** The carried dot under the cursor, a line back to where it came from, and the place it would land on outlined. */
+  #drawDotGhost(dot, at, hit) {
+    const g = this.#dragPreview;
+    if (!g || g.destroyed) return;
+    g.clear();
+    const target = hit?.building ? buildingAsShape(hit.building) : hit?.shape ?? null;
+    if (target?.ringsScene?.[0]) {
+      g.lineStyle(this.#px(3), FOCUS_COLOR, 1);
+      g.beginFill(FOCUS_COLOR, 0.18);
+      g.drawPolygon(flat(target.ringsScene[0]));
+      g.endFill();
+    } else if (target?.pointScene) {
+      g.lineStyle(this.#px(3), FOCUS_COLOR, 1);
+      g.drawCircle(target.pointScene.x, target.pointScene.y, this.#px(13));
+    }
+    g.lineStyle(this.#px(2), DOT_INK, 0.6);
+    g.moveTo(dot.x, dot.y);
+    g.lineTo(at.x, at.y);
+    g.lineStyle(this.#px(3), FOCUS_COLOR, 1);
+    g.beginFill(GROUP_COLOURS[dot.groupIndex % GROUP_COLOURS.length], 0.85);
+    g.drawCircle(at.x, at.y, this.#px(DOT_RADIUS_PX));
+    g.endFill();
+  }
+
+  /** A carried dot let go: over a place, the Location Editor stages the move; over nothing, or back where it was, nothing happens. */
+  #dropDot(drag, event) {
+    const at = event.interactionData?.destination;
+    const moved = at && Math.hypot(at.x - drag.origin.x, at.y - drag.origin.y) >= this.#px(CLICK_VS_DRAG_SCREEN_PX);
+    if (!moved) return;
+    const hit = this.#locationAt(at.x, at.y, this.#shiftKey(event));
+    if (!hit) {
+      this.#report(game.i18n?.format?.("BLANKINHERITANCE.LocationEditor.Dots.Nothing", { label: drag.dot.label }) ?? "", { now: true });
+      return;
+    }
+    if (hit.shape && hit.shape.id === drag.dot.locationId) {
+      this.#report(game.i18n?.localize?.("BLANKINHERITANCE.LocationEditor.Story.AlreadyThere") ?? "", { now: true });
+      return;
+    }
+    const pick = hit.building ? buildingPick(hit.building) : { locationId: hit.shape.id, name: hit.shape.name ?? hit.shape.id, tier: hit.shape.tier };
+    this.#report("", { now: true });
+    this.#guard("dot drop", () => this.#dots?.onDrop?.(drag.dot, pick));
+  }
+
   get journey() {
     if (!this.#journey) {
       const wrapped = new Map();
@@ -1933,6 +2098,12 @@ export class LocationDrawLayer extends InteractionLayer {
       return;
     }
     this.#guard("hover", () => {
+      const dot = this.#assign ? null : this.#dotUnder(position);
+      if (dot) {
+        this.#setHover(null);
+        this.#report(game.i18n?.format?.("BLANKINHERITANCE.LocationEditor.Dots.Hover", { label: dot.label }) ?? dot.label);
+        return;
+      }
       if (this.#assign) {
         const found = this.#locationAt(position.x, position.y, false);
         this.#setHover(found?.building ? buildingAsShape(found.building) : found?.shape ?? null, position);
@@ -2035,6 +2206,7 @@ export class LocationDrawLayer extends InteractionLayer {
     this.#renderHover(canvas.mousePosition);
     this.#renderFocus();
     this.#journey?.redraw();
+    this.#guard("scene dots", () => this.#renderSceneDots());
   }
 
   /**
@@ -2189,7 +2361,7 @@ export class LocationDrawLayer extends InteractionLayer {
     if (!list) return;
     list.remove("bi-loc-crosshair", "bi-loc-grabbing");
     if (!this.active) return;
-    if (this.#drag?.kind === "pan") list.add("bi-loc-grabbing");
+    if (this.#drag?.kind === "pan" || this.#drag?.kind === "dot") list.add("bi-loc-grabbing");
     else if (this.#tool !== "pick" || this.#assign || this.#pinArm) list.add("bi-loc-crosshair");
   }
 

@@ -1,5 +1,6 @@
 # Madame Kasa
 kind: person
+names: Kasa
 lane: crime
 
 ## Pencil

@@ -1,0 +1,72 @@
+{
+  "date": "2026-09-30",
+  "world": "blank-inheritance-kuuhaku-souzoku",
+  "entries": [
+    {
+      "at": "2026-09-30T18:36:52.693Z",
+      "tag": null,
+      "text": "afternoon of day 1.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 1 morning",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-09-30T18:46:57.050Z",
+      "tag": null,
+      "text": "evening of day 1.",
+      "context": {
+        "scene": "01. The City",
+        "mode": "theatre",
+        "subject": "day 1 afternoon",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-09-30T18:47:42.040Z",
+      "tag": null,
+      "text": "Played the opening titles and the episode title: Mother's Maiden Name (Again).",
+      "context": {
+        "scene": "01. The City",
+        "mode": null,
+        "subject": null,
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-09-30T18:56:55.942Z",
+      "tag": null,
+      "text": "Deputy Director steps up",
+      "context": {
+        "scene": "03. Assembly",
+        "mode": null,
+        "subject": "the-address::trigger::deputy-director-steps-up",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-09-30T18:57:45.071Z",
+      "tag": null,
+      "text": "Deputy Director steps up",
+      "context": {
+        "scene": "03. Assembly",
+        "mode": null,
+        "subject": "the-address::trigger::deputy-director-steps-up",
+        "author": "Gamemaster"
+      }
+    },
+    {
+      "at": "2026-09-30T18:58:16.805Z",
+      "tag": null,
+      "text": "Deputy Director steps up",
+      "context": {
+        "scene": "03. Assembly",
+        "mode": null,
+        "subject": "the-address::trigger::deputy-director-steps-up",
+        "author": "Gamemaster"
+      }
+    }
+  ]
+}

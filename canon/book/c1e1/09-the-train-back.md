@@ -33,7 +33,7 @@ The point: A quiet ride back across the causeway at dusk, a moment for anyone wh
 check: Any skill DC 15, texture, each
 gets: A small scene that belongs to one character.
 If a player wants a moment, ask what it is, let them roll a skill they can argue for, then let them tell it.
-crit: Somebody else on the train notices, in a small, real way, and it means something to them.
+crit: A stranger on the train sees it and does something small in return (moves up a seat, offers a sweet, says a word), and from now on the character has a friendly face on the island train.
 success: It goes fine, and it's theirs.
 fail: It doesn't quite come off, and that's fine.
 critfail: It goes wrong in a way that will be funny in a week.
@@ -70,7 +70,7 @@ never: What happens to a vial requisition after it goes up to Medical, because h
 
 ### In by nineteen hundred {#in-time}
 looks like: Their paper is in before the shutter comes down.
-becomes: Nobody can hold anything against them except the paper itself.
+becomes: Vetch cannot fault them for being late; whatever happens next comes from what they handed in.
 told: You rode the island train back across the causeway at dusk, and handed your paper in at the stores hatch before nineteen hundred.
 
 ### Late at the hatch {#late}
@@ -90,4 +90,4 @@ told: You rode the island train back across the causeway at dusk, and reached th
 
 ## Notes
 
-The episode's breather after the city: its one job is the deadline and the filing. Keep it short and let the quiet be quiet.
+The episode's breather after the city: its one job is the deadline and the filing. Keep it short, and add no events if nobody asks for a moment.

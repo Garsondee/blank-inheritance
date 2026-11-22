@@ -194,8 +194,16 @@ export function castNpcRefs(brief) {
  * @param {(name:string)=>string|undefined} [actorNameFor]  looks up an
  *   Actor's display name for a newly-created token's own `name` field;
  *   falls back to the npcRef itself when omitted (nameless in test data).
+ * @param {(actorId:string)=>object|null} [tokenSettingsFor]  the Actor's own
+ *   prototype-token choices to carry onto its reference token:
+ *   `{ disposition, displayName, displayBars }` (any may be missing). Without
+ *   it a created token has no disposition, and Foundry's TokenDocument schema
+ *   then makes it HOSTILE (common/documents/token.mjs:74-75) whatever the
+ *   Actor says, so a friendly teacher read as a foe on the GM's deck
+ *   (bi-my1.6, 2026-11-22). An existing token is checked only on the fields
+ *   it reports, like `name` above.
  */
-export function planReferenceTokens(wantedActorIdByNpcId, existingTokens, actorNameFor = () => undefined, publicFor = () => null) {
+export function planReferenceTokens(wantedActorIdByNpcId, existingTokens, actorNameFor = () => undefined, publicFor = () => null, tokenSettingsFor = () => null) {
   const haveByNpcId = new Map(existingTokens.map((t) => [t.npcRef, t]));
 
   const toDelete = existingTokens.filter((t) => !wantedActorIdByNpcId.has(t.npcRef)).map((t) => t.id);
@@ -214,12 +222,16 @@ export function planReferenceTokens(wantedActorIdByNpcId, existingTokens, actorN
     // being held back ({ name, img }), or null when nothing is held back.
     const held = publicFor(npcId, actorId);
     const wantedName = held?.name ?? actorNameFor(actorId) ?? npcId;
+    const settings = pickTokenSettings(tokenSettingsFor(actorId));
     if (existingToken) {
       const stale = {};
       // Only a token that reports a name is checked; one that does not is
       // left alone rather than renamed on a guess.
       if (existingToken.name !== undefined && existingToken.name !== wantedName) stale.name = wantedName;
       if (held?.img && existingToken.img !== undefined && existingToken.img !== held.img) stale["texture.src"] = held.img;
+      for (const [field, value] of Object.entries(settings)) {
+        if (existingToken[field] !== undefined && existingToken[field] !== value) stale[field] = value;
+      }
       if (existingToken.actorId !== actorId || !existingToken.hidden) {
         toUpdate.push({ _id: existingToken.id, actorId, hidden: true, ...stale });
       } else if (Object.keys(stale).length) {
@@ -233,6 +245,7 @@ export function planReferenceTokens(wantedActorIdByNpcId, existingTokens, actorN
         x,
         y,
         name: wantedName,
+        ...settings,
         ...(held?.img ? { texture: { src: held.img } } : {}),
         flags: flagFor({ referenceToken: true, npcRef: npcId })
       });
@@ -240,6 +253,18 @@ export function planReferenceTokens(wantedActorIdByNpcId, existingTokens, actorN
   }
 
   return { toCreate, toUpdate, toDelete };
+}
+
+// The prototype-token fields a reference token takes from its Actor, and only
+// those: a number each, so a missing or malformed one is simply not carried.
+const CARRIED_TOKEN_SETTINGS = ["disposition", "displayName", "displayBars"];
+
+function pickTokenSettings(raw) {
+  const out = {};
+  for (const field of CARRIED_TOKEN_SETTINGS) {
+    if (Number.isInteger(raw?.[field])) out[field] = raw[field];
+  }
+  return out;
 }
 
 async function syncCastReferenceTokens(scene, briefRef) {
@@ -264,7 +289,17 @@ async function syncCastReferenceTokens(scene, briefRef) {
 
   const existingTokens = scene.tokens
     .filter((t) => t.getFlag(MODULE_ID, "referenceToken"))
-    .map((t) => ({ id: t.id, actorId: t.actorId, hidden: t.hidden, name: t.name, img: t.texture?.src, npcRef: t.getFlag(MODULE_ID, "npcRef") }));
+    .map((t) => ({
+      id: t.id,
+      actorId: t.actorId,
+      hidden: t.hidden,
+      name: t.name,
+      img: t.texture?.src,
+      disposition: t.disposition,
+      displayName: t.displayName,
+      displayBars: t.displayBars,
+      npcRef: t.getFlag(MODULE_ID, "npcRef")
+    }));
 
   const namesTold = await readKnownNames();
   const publicFor = (alias) => {
@@ -274,7 +309,13 @@ async function syncCastReferenceTokens(scene, briefRef) {
     return { name: member.called, img: ANONYMOUS_TOKEN_IMAGE };
   };
 
-  const { toCreate, toUpdate, toDelete } = planReferenceTokens(wantedActorIdByAlias, existingTokens, (actorId) => game.actors.get(actorId)?.name, publicFor);
+  const { toCreate, toUpdate, toDelete } = planReferenceTokens(
+    wantedActorIdByAlias,
+    existingTokens,
+    (actorId) => game.actors.get(actorId)?.name,
+    publicFor,
+    (actorId) => game.actors.get(actorId)?.prototypeToken ?? null
+  );
 
   if (toDelete.length) await scene.deleteEmbeddedDocuments("Token", toDelete);
   if (toUpdate.length) await scene.updateEmbeddedDocuments("Token", toUpdate);

@@ -19,7 +19,7 @@
     "facts": [
       {
         "id": "will-arm-you-against-the-institution",
-        "text": "Their job is openness and they take it literally: they will tell a trainee exactly what can and cannot be required of them, unprompted, knowing the institution would rather they did not.",
+        "text": "His job is openness and he takes it literally: he will tell a trainee exactly what can and cannot be required of them, unprompted, knowing the institution would rather he did not.",
         "revealTrigger": {
           "narrative": "Asking them any question at all about rights, duties or standing orders."
         },
@@ -38,7 +38,7 @@
       },
       {
         "id": "contempt-is-the-only-thing-they-will-not-take",
-        "text": "They have endless patience for a wrong answer and none at all for somebody treating the subject as pointless. That is the one line, and crossing it is the only way to lose them.",
+        "text": "He has endless patience for a wrong answer and none at all for somebody treating the subject as pointless. That is the one line, and crossing it is the only way to lose him.",
         "revealTrigger": {
           "skill": "perception",
           "dc": 15

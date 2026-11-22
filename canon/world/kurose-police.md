@@ -1,5 +1,6 @@
 # The Kurose Police
 kind: group
+names: Kurose Police
 
 ## Notes
 The mayor makes the two work together on raids against organised criminals and dangerous cultists, and they do it uneasily (`mayor.support-forces-cooperation`, D068). Everywhere else the distrust stands.

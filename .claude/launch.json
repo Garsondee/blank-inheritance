@@ -115,6 +115,17 @@
         "--world=blank-inheritance-kuuhaku-souzoku"
       ],
       "port": 30000
+    },
+    {
+      "name": "plot-reader",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "reviews/plot-2.0/tools/reader/server.mjs",
+        "--port",
+        "4196"
+      ],
+      "port": 4196,
+      "url": "http://localhost:4196"
     }
   ]
 }

@@ -72,7 +72,7 @@ Shucks sees each of them alone: the blood sample, then two or three questions ab
 - "Any old injuries? Things that hurt when it rains?"
 - "What do you eat that you'd miss if you couldn't get it here?"
 - "Who knows you're here?"
-If a player tells him something real they need (an old injury, food, a body they hide), he gives them one concrete thing: a chit, a name, a promise kept by Thursday.
+If a player tells him something real they need (an old injury, a diet, an ancestry they keep under a glamour), he gives them one concrete thing: a chit for the infirmary, the name of someone who can help, or a promise of what he will have sorted by Thursday, which he keeps.
 
 Each of them meets the needle first (the needle card). At the end he tells each one who gave blood, alone (whisper it, or send it as a private message): "Your screen came back irregular. It does that. Nothing to worry about." To anyone who refused the needle he says only: "Your card will be waiting at the gate."
 

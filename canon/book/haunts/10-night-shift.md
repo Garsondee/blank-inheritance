@@ -189,7 +189,7 @@ note: Something the table can use later: the crews know the machines' real state
 At two o'clock Kaede calls the break. The crew sit on upturned crates at the edge of the pit with rice balls wrapped in newspaper and a big dented kettle of tea, and Nkiru comes down the ladder from the cab to join them. Kaede asks one of the group about their day, and she wants to hear it through their hands.
 ask: It's two in the morning and everyone is eating. Tell us about your character's day through their hands: what did they pick up, carry, fix or break today, and how did they do it? Take a moment first.
 moves: [kaede +1]
-note: Press Kaede's button if the story lands. There is nothing to roll.
+note: Press Kaede's button if the story is a real one, with something specific from the character's own day in it. There is nothing to roll.
 
 ### Dilemma · Nkiru's shortcut {#the-float}
 The manual says that to reach the knee's last pin you strip the whole ankle housing, which is four hours of work. Nkiru shouts down that there is a better way: she takes the weight of the whole leg on the crane, just enough to float it, and somebody in the pit drifts the pin out with a long bar and a sledgehammer. It takes twenty minutes and it isn't in the manual. Joji is already fetching the bar. Kaede is at the far end of the shop with her back turned, and has very carefully not heard any of it.
@@ -200,7 +200,7 @@ success: Out with some sweat and one bent bar. The shift is three hours ahead.
 fail: The pin swells at the end under the hammer and won't come out, so the housing has to come off anyway, the manual's way, plus the hour already spent.
 critfail: The bar slips and gouges the housing. The job is done the manual's way with a scarred part, and the docket has to say why. Kaede goes down a step. [kaede -1]
 moves: [joji +1] [nkiru +1]
-note: Taking the shortcut: press Joji's and Nkiru's buttons. Doing it by the manual: leave those two and press by hand instead, Joji down a step and Kaede up a step, because Kaede signs every docket and nobody has made her choose. The shortcut is sound and the crews have used it for years; what it costs is that nobody wrote it down. As the city changes, more of the work comes to depend on things only the old hands know.
+note: Taking the shortcut: press Joji's and Nkiru's buttons. Doing it by the manual: leave those two and press by hand instead, Joji down a step and Kaede up a step, because Kaede signs every docket and nobody has made her choose. The shortcut is sound and the crews have used it for years; what it costs is that nobody wrote it down.
 
 ### Dilemma · The sheet on the door {#the-sheet-on-the-door}
 Joji takes one of the group to the door and shows them the allocation. The knee has eight technician-days, and needs twelve. Next to it, on the day shift's side, a job reads "Frame, paint and polish, for the tram depot opening" with fourteen. A pencil hangs on a string beside the sheet. Joji says that one stroke turns the fourteen into ten and the eight into twelve, and nobody checks the sums until Friday. Nkiru, from the crane, shouts that the whole city will see that Frame, and that it has only ever seen them lift cabbages. Kaede has gone to the other end of the shop again.
@@ -211,13 +211,13 @@ success: It holds until Friday, when the office sighs, initials it, and moves on
 fail: The day foreman spots it on Tuesday and changes it back, and writes "NIGHTS?" on the door in big letters. Nothing is lost but face.
 critfail: It is spotted at once, and it lands on the night shift's foreman, because the pencil was on her door. Kaede goes down a step. [kaede -1]
 moves: [joji +1] [nkiru -1]
-note: Changing it: press Joji up and Nkiru down. Leaving it: press the reverse by hand (Joji down, Nkiru up), and the knee waits another week. Both are fair answers: the city seeing a Frame shine matters, and so does the knee. This one comes back every Monday, and the sums change as the city does.
+note: Changing it: press Joji up and Nkiru down. Leaving it: press the reverse by hand (Joji down, Nkiru up), and the knee waits another week. Both are fair answers: the city seeing a Frame shine matters, and so does the knee. The sheet goes up again every Monday, and the question comes back with it.
 
 ### Roleplay · The gantry song {#the-gantry-song}
 Nkiru times every lift with a song: she calls a line from the cab, the floor answers, and the load moves on the answer. Half the song is from the river port where she learned the trade and half is from this shop, and every crew that has worked under her has added a line. Tonight, on the big lift, she stops at the top of the call and points down at one of the group. The next line is theirs.
 ask: The chain is taut, the whole shop is waiting, and Nkiru is pointing at you. What's your line, and who in this shop is it about? Take a moment.
 moves: [nkiru +1]
-note: The floor answers whatever they sing, and the load goes up on it. Press Nkiru's button if the line lands; a line about Joji lands twice.
+note: The floor answers whatever they sing, and the load goes up on it. Press Nkiru's button if the line names somebody on the floor; a line about Joji presses it twice.
 
 ### Buff · A good tool {#a-good-tool}
 At the end of the night Kaede opens a drawer under the bench and takes out a tool: a scraper, or a small spanner, with a handle turned from dark wood and worn smooth by somebody who retired before Joji started. She gives it to whichever of the group worked best tonight, or whoever she has warmed to. "It's been waiting for hands. Keep it."

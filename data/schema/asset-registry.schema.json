@@ -31,7 +31,7 @@
           "type": "object",
           "required": ["kind", "ref"],
           "properties": {
-            "kind": { "enum": ["scene", "npc", "location", "mech", "faction", "moment"] },
+            "kind": { "enum": ["scene", "npc", "creature", "hazard", "location", "mech", "faction", "moment"] },
             "ref": { "type": "string", "description": "The id of the scene-brief / npc / location / hangar / faction entry this asset belongs to. `moment` is for a recurring beat rather than a thing -- the session outro, the title card." }
           }
         },

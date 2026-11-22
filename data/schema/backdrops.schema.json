@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backdrops.schema.json",
+  "title": "Backdrops",
+  "description": "The unused scene paintings the GM can make a scene from at the table (design/improv-kit.md section 1), by category. Catalogued by Claude from the pictures; Ingram corrects them. Staged to the module by tools/stage-scenes/stage_backdrops.py; read by the GM Book's New scene.",
+  "type": "object",
+  "required": ["categories", "backdrops"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "categories": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "label"], "additionalProperties": false, "properties": { "id": { "type": "string", "pattern": "^[a-z]+$" }, "label": { "type": "string" } } }
+    },
+    "backdrops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "label", "file", "used"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+-[0-9]{2}$" },
+          "category": { "type": "string" },
+          "label": { "type": "string", "minLength": 3 },
+          "file": { "type": "string", "pattern": "^artwork/" },
+          "used": { "type": ["string", "null"], "description": "The improvised page (or scene) this backdrop was spent on, or null while it is free." }
+        }
+      }
+    }
+  }
+}

@@ -41,6 +41,7 @@ export function quoteFor(edit) {
     case "mergeok": return `> \`${edit.id}\` · merge ${edit.merge} looks right`;
     case "unmerge": return `> \`${edit.id}\` · un-merged ${edit.merge}`;
     case "note": return `> Note for Claude (${edit.note}) on \`${edit.id}\`: ${q(edit.text)}`;
+    case "core": return `> The Core · ${q(edit.before)} → ${q(edit.value)}`;
     default: throw new Error(`quoteFor: unknown op ${edit.op}`);
   }
 }
@@ -66,6 +67,7 @@ export function parseDayEdits(text) {
   const MARK = new RegExp(`^> \`(${ID})\` · (inked|cut|back to pencil|parked|reopened)(?: · retire: (${QUOTED}))?\\s*$`);
   const MERGE = new RegExp(`^> \`(${ID})\` · (?:merge (D\\d{3}#M\\d+) looks right|un-merged (D\\d{3}#M\\d+))\\s*$`);
   const NOTE = new RegExp(`^> Note for Claude \\((N\\d+)\\) on \`(${ID})\`: (${QUOTED})\\s*$`);
+  const CORE = new RegExp(`^> The Core · (${QUOTED}) → (${QUOTED})\\s*$`);
   for (const line of block.split("\n")) {
     let m = line.match(FIELD);
     if (m) {
@@ -83,7 +85,9 @@ export function parseDayEdits(text) {
     m = line.match(MERGE);
     if (m) { out.push(m[2] ? { op: "mergeok", id: m[1], merge: m[2] } : { op: "unmerge", id: m[1], merge: m[3] }); continue; }
     m = line.match(NOTE);
-    if (m) out.push({ op: "note", note: m[1], id: m[2], text: JSON.parse(m[3]) });
+    if (m) { out.push({ op: "note", note: m[1], id: m[2], text: JSON.parse(m[3]) }); continue; }
+    m = line.match(CORE);
+    if (m) out.push({ op: "core", id: "core", before: JSON.parse(m[1]), value: JSON.parse(m[2]) });
   }
   return out;
 }

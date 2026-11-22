@@ -1,0 +1,1015 @@
+{
+ "$schema": "../schema/backdrops.schema.json",
+ "$comment": "The unused scene paintings the GM can make a scene from at the table (design/improv-kit.md section 1). Catalogued by Claude from the pictures on 2026-11-01; Ingram corrects the categories and labels. `used` is the improvised page a backdrop was spent on, or null. The images are staged to the module by tools/stage-scenes/stage_backdrops.py.",
+ "categories": [
+  {
+   "id": "city",
+   "label": "The city from afar"
+  },
+  {
+   "id": "streets",
+   "label": "Streets and alleys"
+  },
+  {
+   "id": "shopfronts",
+   "label": "Shopfronts and nightlife"
+  },
+  {
+   "id": "homes",
+   "label": "Homes and gardens"
+  },
+  {
+   "id": "control",
+   "label": "Consoles and control rooms"
+  },
+  {
+   "id": "halls",
+   "label": "Offices and halls"
+  },
+  {
+   "id": "hangars",
+   "label": "Hangars and workshops"
+  },
+  {
+   "id": "industry",
+   "label": "Industry and docks"
+  },
+  {
+   "id": "shrines",
+   "label": "Shrines and temples"
+  },
+  {
+   "id": "outskirts",
+   "label": "Shore and outskirts"
+  },
+  {
+   "id": "underground",
+   "label": "Tunnels and underground"
+  },
+  {
+   "id": "strange",
+   "label": "The strange"
+  }
+ ],
+ "backdrops": [
+  {
+   "id": "city-01",
+   "category": "city",
+   "label": "The bay and the island from high above, day",
+   "file": "artwork/in-tray/landscapes/garsondee_hand-painted_anime_background_art_matte_painting_go_87439bac-9c72-44ee-9490-9e4a3d450ee2_1.png",
+   "used": null
+  },
+  {
+   "id": "city-02",
+   "category": "city",
+   "label": "The causeway and the island from the hills",
+   "file": "artwork/in-tray/landscapes/garsondee_hand-painted_anime_background_art_matte_painting_goua_79e377a8-a2ee-42dd-9385-e1fd795f7a92.png",
+   "used": null
+  },
+  {
+   "id": "city-03",
+   "category": "city",
+   "label": "The harbour and the fortress island, haze",
+   "file": "artwork/in-tray/landscapes/garsondee_hand-painted_anime_background_art_matte_painting_goua_b0bf3e8a-bce1-4746-b965-89ba8ea5f69c.png",
+   "used": null
+  },
+  {
+   "id": "city-04",
+   "category": "city",
+   "label": "The whole city and its islands from straight above",
+   "file": "artwork/in-tray/landscapes/garsondee_httpss.mj.runxiLEoESohQU_satelite_birds_eye_view_ma_a78c0020-1cb0-48e8-8706-dbdff762c323_2.png",
+   "used": null
+  },
+  {
+   "id": "city-05",
+   "category": "city",
+   "label": "The city at night, fires on the skyline",
+   "file": "artwork/in-tray/scenes/garsondee_rainy_urban_sprawl_with_falling_ash_and_darkened_sk_ff7b55a4-5771-4f5c-8a42-7a45ee851f34_1.png",
+   "used": null
+  },
+  {
+   "id": "city-06",
+   "category": "city",
+   "label": "The city at night, burning in the distance",
+   "file": "artwork/in-tray/scenes/garsondee_rainy_urban_sprawl_with_falling_ash_and_darkened_sk_ff7b55a4-5771-4f5c-8a42-7a45ee851f34_2.png",
+   "used": null
+  },
+  {
+   "id": "city-07",
+   "category": "city",
+   "label": "The city in rain at night, fires behind the towers",
+   "file": "artwork/in-tray/scenes/garsondee_rainy_urban_sprawl_with_falling_ash_and_darkened_sk_ff7b55a4-5771-4f5c-8a42-7a45ee851f34_3.png",
+   "used": null
+  },
+  {
+   "id": "city-08",
+   "category": "city",
+   "label": "The waterfront burning, black smoke at dusk",
+   "file": "artwork/in-tray/scenes/garsondee_wasteland_city_darkened_sky_and_distant_fires_anime_d843b45b-4bdb-4e16-9ee1-a4fc6a57c0af_2.png",
+   "used": null
+  },
+  {
+   "id": "city-09",
+   "category": "city",
+   "label": "The skyline under a full moon",
+   "file": "artwork/in-tray/scenes/the night above the city is alive with eyes looking downwards the watcher.png",
+   "used": null
+  },
+  {
+   "id": "streets-01",
+   "category": "streets",
+   "label": "A narrow lane after rain, wooden houses",
+   "file": "artwork/in-tray/scenes/first-contact--superseded-rainy-lane.png",
+   "used": null
+  },
+  {
+   "id": "streets-02",
+   "category": "streets",
+   "label": "A back street of shuttered shops, afternoon",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_6a7f5060-554a-4e80-9785-9adad3c1f491.png",
+   "used": null
+  },
+  {
+   "id": "streets-03",
+   "category": "streets",
+   "label": "A dusty side street, low sun",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_998c5be3-ebfb-4e66-83d3-29eaa7646a61.png",
+   "used": null
+  },
+  {
+   "id": "streets-04",
+   "category": "streets",
+   "label": "A rooftop view over the old town, water towers",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_adddb0ca-4828-4426-b16c-89d124600374.png",
+   "used": null
+  },
+  {
+   "id": "streets-05",
+   "category": "streets",
+   "label": "A quiet corner with a stair, summer",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_c977b43f-a214-4edd-a461-95600cd964ef.png",
+   "used": null
+  },
+  {
+   "id": "streets-06",
+   "category": "streets",
+   "label": "A crowded hillside street, signs and plants",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_e87ff23e-24fe-45e7-9fc3-cdc08c006814.png",
+   "used": null
+  },
+  {
+   "id": "streets-07",
+   "category": "streets",
+   "label": "A wet street at night, streetlamps",
+   "file": "artwork/in-tray/scenes/garsondee_midnight_streets_anime_background_art_matte_paintin_b42e5529-db8f-456e-8a7e-d2ce2d473f7e_1.png",
+   "used": null
+  },
+  {
+   "id": "streets-08",
+   "category": "streets",
+   "label": "A long avenue at night, towers ahead",
+   "file": "artwork/in-tray/scenes/garsondee_midnight_streets_anime_background_art_matte_paintin_b42e5529-db8f-456e-8a7e-d2ce2d473f7e_2.png",
+   "used": null
+  },
+  {
+   "id": "streets-09",
+   "category": "streets",
+   "label": "Old brick blocks at night, lit windows",
+   "file": "artwork/in-tray/scenes/garsondee_midnight_streets_anime_background_art_matte_paintin_b42e5529-db8f-456e-8a7e-d2ce2d473f7e_3.png",
+   "used": null
+  },
+  {
+   "id": "streets-10",
+   "category": "streets",
+   "label": "A rainy junction at night, a car's headlights",
+   "file": "artwork/in-tray/scenes/garsondee_rainy_urban_sprawl_anime_background_art_matte_paint_cfc3f009-bcd9-47af-ac81-71177b4a12aa_1.png",
+   "used": null
+  },
+  {
+   "id": "streets-11",
+   "category": "streets",
+   "label": "A wet crossing at night, red signals",
+   "file": "artwork/in-tray/scenes/garsondee_rainy_urban_sprawl_anime_background_art_matte_paint_cfc3f009-bcd9-47af-ac81-71177b4a12aa_2.png",
+   "used": null
+  },
+  {
+   "id": "streets-12",
+   "category": "streets",
+   "label": "A rain-soaked road under an overpass, night",
+   "file": "artwork/in-tray/scenes/garsondee_rainy_urban_sprawl_anime_background_art_matte_paint_cfc3f009-bcd9-47af-ac81-71177b4a12aa_3.png",
+   "used": null
+  },
+  {
+   "id": "streets-13",
+   "category": "streets",
+   "label": "A shabby street corner, power lines, noon",
+   "file": "artwork/in-tray/scenes/poor-part-of-town.png",
+   "used": null
+  },
+  {
+   "id": "streets-14",
+   "category": "streets",
+   "label": "A sunset street running down to the shore",
+   "file": "artwork/in-tray/scenes/slum-street.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-01",
+   "category": "shopfronts",
+   "label": "A row of old shopfronts with a red awning",
+   "file": "artwork/in-tray/scenes/bar_01.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-02",
+   "category": "shopfronts",
+   "label": "A dark wooden shopfront beside new towers",
+   "file": "artwork/in-tray/scenes/bar_02.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-03",
+   "category": "shopfronts",
+   "label": "An old two-storey shop squeezed by towers",
+   "file": "artwork/in-tray/scenes/bar_03.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-04",
+   "category": "shopfronts",
+   "label": "A shop open to the street, crates outside",
+   "file": "artwork/in-tray/scenes/bar_04.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-05",
+   "category": "shopfronts",
+   "label": "A red-lit eatery under towers, evening",
+   "file": "artwork/in-tray/scenes/bar_05.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-06",
+   "category": "shopfronts",
+   "label": "A diner lit up at night under the towers",
+   "file": "artwork/in-tray/scenes/garsondee_japanese_brightly_lit_arcade_concrete_neon_signs_buil_6c8bdca7-fd6a-4c65-a238-c3cb3e74d0b3.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-07",
+   "category": "shopfronts",
+   "label": "A round concrete block covered in signs",
+   "file": "artwork/in-tray/scenes/garsondee_japanese_concrete_bunker_building_with_guns_in_urba_c7c01421-148e-4810-9489-1e538b723054_0.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-08",
+   "category": "shopfronts",
+   "label": "A tower of bars and neon at night",
+   "file": "artwork/in-tray/scenes/garsondee_japanese_concrete_neon_signs_building_in_urban_settin_c38fd5bc-12fd-4de1-8dd4-d21b271530e3.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-09",
+   "category": "shopfronts",
+   "label": "A neon-signed bar inside a tunnel arch",
+   "file": "artwork/in-tray/scenes/garsondee_neon_kanji_--ar_21_--stylize_200_--v_8.2_c438f815-f09e-4e8f-8102-0fe7f3dcdd23_3.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-10",
+   "category": "shopfronts",
+   "label": "A rambling wooden house with balconies",
+   "file": "artwork/in-tray/scenes/garsondee_unique_japanese_wooden_building_in_urban_setting_an_9e062f7e-d39e-40f4-a086-42879bb49f35_0.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-11",
+   "category": "shopfronts",
+   "label": "A wooden shop with an air conditioner and a red sign",
+   "file": "artwork/in-tray/scenes/garsondee_unique_japanese_wooden_building_in_urban_setting_an_9e062f7e-d39e-40f4-a086-42879bb49f35_1.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-12",
+   "category": "shopfronts",
+   "label": "A tall crooked wooden building, three storeys",
+   "file": "artwork/in-tray/scenes/garsondee_unique_japanese_wooden_building_in_urban_setting_an_9e062f7e-d39e-40f4-a086-42879bb49f35_2.png",
+   "used": null
+  },
+  {
+   "id": "shopfronts-13",
+   "category": "shopfronts",
+   "label": "A long wooden shopfront with a striped awning",
+   "file": "artwork/in-tray/scenes/garsondee_unique_japanese_wooden_building_in_urban_setting_an_9e062f7e-d39e-40f4-a086-42879bb49f35_3.png",
+   "used": null
+  },
+  {
+   "id": "homes-01",
+   "category": "homes",
+   "label": "A temple-roofed house by a pond, under towers",
+   "file": "artwork/in-tray/scenes/garsondee_garden_japanese_wooden_building_in_urban_setting_an_5ccda09b-7b35-403e-b7f9-f8b4bfdc701a_0.png",
+   "used": null
+  },
+  {
+   "id": "homes-02",
+   "category": "homes",
+   "label": "A big wooden house in autumn trees",
+   "file": "artwork/in-tray/scenes/garsondee_garden_japanese_wooden_building_in_urban_setting_an_5ccda09b-7b35-403e-b7f9-f8b4bfdc701a_1.png",
+   "used": null
+  },
+  {
+   "id": "homes-03",
+   "category": "homes",
+   "label": "A tall wooden house among summer trees",
+   "file": "artwork/in-tray/scenes/garsondee_garden_japanese_wooden_building_in_urban_setting_an_5ccda09b-7b35-403e-b7f9-f8b4bfdc701a_2.png",
+   "used": null
+  },
+  {
+   "id": "homes-04",
+   "category": "homes",
+   "label": "A small house behind a stone path, green shade",
+   "file": "artwork/in-tray/scenes/garsondee_garden_japanese_wooden_building_in_urban_setting_an_5ccda09b-7b35-403e-b7f9-f8b4bfdc701a_3.png",
+   "used": null
+  },
+  {
+   "id": "homes-05",
+   "category": "homes",
+   "label": "An old house under a huge tree, stone steps",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_56bffd94-9d30-44ac-8d35-e528bb103ab9.png",
+   "used": null
+  },
+  {
+   "id": "homes-06",
+   "category": "homes",
+   "label": "A tatami room open to a green garden",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_56d1d0e7-4e0f-46c0-9ec3-02b49f57930f.png",
+   "used": null
+  },
+  {
+   "id": "homes-07",
+   "category": "homes",
+   "label": "A farmhouse on a country road, summer clouds",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_80662bb0-3025-446d-b845-8320582c26a5.png",
+   "used": null
+  },
+  {
+   "id": "homes-08",
+   "category": "homes",
+   "label": "A low house at sunset among trees",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_a73e6d32-bd15-4ec6-8d11-6b8c3677b16b.png",
+   "used": null
+  },
+  {
+   "id": "homes-09",
+   "category": "homes",
+   "label": "A sunny tatami room, shelves and a low table",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_c46d2a00-4550-492b-9c1b-9a6d784fc98a.png",
+   "used": null
+  },
+  {
+   "id": "homes-10",
+   "category": "homes",
+   "label": "A study opening onto a garden, books",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_f75844cb-37c5-470c-8b90-d86fb920d823.png",
+   "used": null
+  },
+  {
+   "id": "homes-11",
+   "category": "homes",
+   "label": "A walled garden of rocks in front of an old house",
+   "file": "artwork/in-tray/scenes/garsondee_zen_rock_garden_japanese_wooden_building_in_urban_s_16335be2-5edc-478b-96d3-8d341bc81fa0_0.png",
+   "used": null
+  },
+  {
+   "id": "homes-12",
+   "category": "homes",
+   "label": "A garden pond beside an old wooden house",
+   "file": "artwork/in-tray/scenes/garsondee_zen_rock_garden_japanese_wooden_building_in_urban_s_16335be2-5edc-478b-96d3-8d341bc81fa0_2.png",
+   "used": null
+  },
+  {
+   "id": "homes-13",
+   "category": "homes",
+   "label": "A rock garden, towers rising behind",
+   "file": "artwork/in-tray/scenes/garsondee_zen_rock_garden_japanese_wooden_building_in_urban_set_e8f5f993-b0d1-4bd5-a368-330d9960852b.png",
+   "used": null
+  },
+  {
+   "id": "control-01",
+   "category": "control",
+   "label": "An old control desk with dials, window light",
+   "file": "artwork/in-tray/scenes/control-panel-01.png",
+   "used": null
+  },
+  {
+   "id": "control-02",
+   "category": "control",
+   "label": "A bank of gauges and screens, warm light",
+   "file": "artwork/in-tray/scenes/control-panel-02.png",
+   "used": null
+  },
+  {
+   "id": "control-03",
+   "category": "control",
+   "label": "A cluttered desk of switches and meters",
+   "file": "artwork/in-tray/scenes/control-panel-03.png",
+   "used": null
+  },
+  {
+   "id": "control-04",
+   "category": "control",
+   "label": "A long console of gauges in shadow",
+   "file": "artwork/in-tray/scenes/control-panel-04.png",
+   "used": null
+  },
+  {
+   "id": "control-05",
+   "category": "control",
+   "label": "A radar scope and a joystick, warm light",
+   "file": "artwork/in-tray/scenes/control-panel-05.png",
+   "used": null
+  },
+  {
+   "id": "control-06",
+   "category": "control",
+   "label": "A glowing radar screen and a control stick",
+   "file": "artwork/in-tray/scenes/control-panel-06.png",
+   "used": null
+  },
+  {
+   "id": "control-07",
+   "category": "control",
+   "label": "A pilot's panel with a radar and a stick",
+   "file": "artwork/in-tray/scenes/control-panel-07.png",
+   "used": null
+  },
+  {
+   "id": "control-08",
+   "category": "control",
+   "label": "A cockpit console with a radar, towers outside",
+   "file": "artwork/in-tray/scenes/control-panel-08.png",
+   "used": null
+  },
+  {
+   "id": "control-09",
+   "category": "control",
+   "label": "A control room of monitors, a city through the window",
+   "file": "artwork/in-tray/scenes/garsondee_command_and_control_room_with_retro_futuristic_contro_622d6d74-fc11-4818-b8b5-7dd00c1eac3d.png",
+   "used": null
+  },
+  {
+   "id": "control-10",
+   "category": "control",
+   "label": "A Frame cockpit with a glowing round screen",
+   "file": "artwork/in-tray/scenes/mech-interior.png",
+   "used": null
+  },
+  {
+   "id": "control-11",
+   "category": "control",
+   "label": "A workshop lit red, a bench of machines",
+   "file": "artwork/in-tray/scenes/ominous-lab.png",
+   "used": null
+  },
+  {
+   "id": "halls-01",
+   "category": "halls",
+   "label": "A grand hall of red pillars and a red carpet",
+   "file": "artwork/in-tray/scenes/directorate_01.png",
+   "used": null
+  },
+  {
+   "id": "halls-02",
+   "category": "halls",
+   "label": "A vast angled concrete hall, cold light",
+   "file": "artwork/in-tray/scenes/directorate_03.png",
+   "used": null
+  },
+  {
+   "id": "halls-03",
+   "category": "halls",
+   "label": "A council chamber, a long table and lamps",
+   "file": "artwork/in-tray/scenes/directorate_04_meeting_room.png",
+   "used": null
+  },
+  {
+   "id": "halls-04",
+   "category": "halls",
+   "label": "A great chamber with a high red window",
+   "file": "artwork/in-tray/scenes/directorate_04_meeting_room_secret.png",
+   "used": null
+  },
+  {
+   "id": "halls-05",
+   "category": "halls",
+   "label": "An office with a big desk and filing cabinets",
+   "file": "artwork/in-tray/scenes/office_03.png",
+   "used": null
+  },
+  {
+   "id": "halls-06",
+   "category": "halls",
+   "label": "A cluttered office, papers pinned to the walls",
+   "file": "artwork/in-tray/scenes/office_mess_conspiracy.png",
+   "used": null
+  },
+  {
+   "id": "hangars-01",
+   "category": "hangars",
+   "label": "A huge closed hangar in an empty field",
+   "file": "artwork/in-tray/scenes/garsondee_a_military_concrete_bunker_with_a_cicada_logo_paint_e5f15ddf-9ca2-4e76-a0ee-2ca46b68d91a_3.png",
+   "used": null
+  },
+  {
+   "id": "hangars-02",
+   "category": "hangars",
+   "label": "A hangar floor with a Hinomaru flag and a vehicle",
+   "file": "artwork/in-tray/scenes/garsondee_destroyed_wrecked_hulked_combat_military_1950s_mech_i_32f9fb08-b90c-4dca-b166-3c0fb1e8dfc7.png",
+   "used": null
+  },
+  {
+   "id": "hangars-03",
+   "category": "hangars",
+   "label": "A Frame standing in a sunlit workshop",
+   "file": "artwork/in-tray/scenes/garsondee_destroyed_wrecked_hulked_nuclear_reactor_combat_milit_49cf9535-c8a4-4732-9787-9501ba3a378f.png",
+   "used": null
+  },
+  {
+   "id": "hangars-04",
+   "category": "hangars",
+   "label": "An empty machine hall, shafts of light",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_foundry_shadows_falling_on_the_scene_an_bda44d29-8a44-4667-a08e-66e1bb2b1bc7_2.png",
+   "used": null
+  },
+  {
+   "id": "hangars-05",
+   "category": "hangars",
+   "label": "A dark hangar, light through high windows",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_foundry_shadows_falling_on_the_scene_an_bda44d29-8a44-4667-a08e-66e1bb2b1bc7_3.png",
+   "used": null
+  },
+  {
+   "id": "hangars-06",
+   "category": "hangars",
+   "label": "A long hangar floor, a slanting sunbeam",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_loading_bay_shadows_falling_on_the_scen_baa9ff6b-be61-44d4-88b1-3c64ef797f8c_0.png",
+   "used": null
+  },
+  {
+   "id": "hangars-07",
+   "category": "hangars",
+   "label": "A shadowed hangar door, light spilling in",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_loading_bay_shadows_falling_on_the_scen_baa9ff6b-be61-44d4-88b1-3c64ef797f8c_2.png",
+   "used": null
+  },
+  {
+   "id": "hangars-08",
+   "category": "hangars",
+   "label": "A vast hangar mouth with a tank and crates",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_loading_bay_shadows_falling_on_the_scen_baa9ff6b-be61-44d4-88b1-3c64ef797f8c_3.png",
+   "used": null
+  },
+  {
+   "id": "hangars-09",
+   "category": "hangars",
+   "label": "A hangar opening onto the city, crates",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_loading_bay_shadows_falling_on_the_scene__a8b36b0f-169e-42ee-b30b-4cdf2699bde5.png",
+   "used": null
+  },
+  {
+   "id": "hangars-10",
+   "category": "hangars",
+   "label": "A hangar bay with cargo, light at the end",
+   "file": "artwork/in-tray/scenes/garsondee_mech_gundam_loading_bay_shadows_falling_on_the_scene__cc2d5758-3c46-4d96-870c-750817cf1dbc.png",
+   "used": null
+  },
+  {
+   "id": "hangars-11",
+   "category": "hangars",
+   "label": "A hangar wall painted with a great cicada",
+   "file": "artwork/in-tray/scenes/garsondee_the_side_of_a_warehouse_with_a_huge_cicada_logo_pai_ec3f127b-0655-4ef4-8855-fc0fcb63fc00_2.png",
+   "used": null
+  },
+  {
+   "id": "hangars-12",
+   "category": "hangars",
+   "label": "A worn hangar wall, scaffolds and a faded mural",
+   "file": "artwork/in-tray/scenes/garsondee_the_side_of_a_warehouse_with_a_huge_cicada_logo_pai_ec3f127b-0655-4ef4-8855-fc0fcb63fc00_3.png",
+   "used": null
+  },
+  {
+   "id": "hangars-13",
+   "category": "hangars",
+   "label": "A long rail shed, tracks into the light",
+   "file": "artwork/in-tray/scenes/hangar-foundry-daylight.png",
+   "used": null
+  },
+  {
+   "id": "hangars-14",
+   "category": "hangars",
+   "label": "A broken Frame in a scrapyard shed",
+   "file": "artwork/in-tray/scenes/hulked-mech.png",
+   "used": null
+  },
+  {
+   "id": "hangars-15",
+   "category": "hangars",
+   "label": "A workshop under skylights, tools and plants",
+   "file": "artwork/in-tray/scenes/old-warehouse.png",
+   "used": null
+  },
+  {
+   "id": "industry-01",
+   "category": "industry",
+   "label": "A great wheel in a smoky foundry",
+   "file": "artwork/in-tray/scenes/garsondee_destroyed_wrecked_hulked_nuclear_reactor_combat_milit_8940dea8-0af4-468e-897d-b154527b34f0.png",
+   "used": null
+  },
+  {
+   "id": "industry-02",
+   "category": "industry",
+   "label": "A smoking machine hall, glowing furnaces",
+   "file": "artwork/in-tray/scenes/garsondee_destroyed_wrecked_hulked_nuclear_reactor_combat_milit_b0e467d3-73f7-4c3c-b45a-05217a4aa572.png",
+   "used": null
+  },
+  {
+   "id": "industry-03",
+   "category": "industry",
+   "label": "A turbine hall in blue shadow",
+   "file": "artwork/in-tray/scenes/garsondee_generator_halls_shadows_falling_on_the_scene_anime_ba_53b5aa5b-2a88-475e-b20b-78b14dd2ea84.png",
+   "used": null
+  },
+  {
+   "id": "industry-04",
+   "category": "industry",
+   "label": "A wall of electrical cabinets, white panels",
+   "file": "artwork/in-tray/scenes/garsondee_generator_halls_shadows_falling_on_the_scene_anime_ba_a969be46-9abd-476f-8322-ce22ced7bc7d.png",
+   "used": null
+  },
+  {
+   "id": "industry-05",
+   "category": "industry",
+   "label": "A tall pump room with sunlit windows",
+   "file": "artwork/in-tray/scenes/garsondee_generator_halls_shadows_falling_on_the_scene_anime_ba_c5f87c66-aa9b-4e99-96e6-aa7f1baf3676.png",
+   "used": null
+  },
+  {
+   "id": "industry-06",
+   "category": "industry",
+   "label": "A machine room with a round porthole window",
+   "file": "artwork/in-tray/scenes/garsondee_generator_halls_shadows_falling_on_the_scene_anime_ba_d31d1d39-9a22-40c4-87db-0a91752e23ca.png",
+   "used": null
+  },
+  {
+   "id": "industry-07",
+   "category": "industry",
+   "label": "Dock warehouses at dusk, a wet quay",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_go_f2d1f265-71df-45f0-93e0-593b85101720_1.png",
+   "used": null
+  },
+  {
+   "id": "industry-08",
+   "category": "industry",
+   "label": "A factory district, chimneys and summer clouds",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_576b11ca-f82a-4125-8648-4da1b9e68bf8.png",
+   "used": null
+  },
+  {
+   "id": "industry-09",
+   "category": "industry",
+   "label": "A huge stepped concrete plant by a chimney",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_899d51e7-2a5f-4022-adf0-83c98b1d7d41.png",
+   "used": null
+  },
+  {
+   "id": "industry-10",
+   "category": "industry",
+   "label": "A power station with a smoking stack across fields",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_ac123585-a5a0-43fc-9aaf-012073be90c1.png",
+   "used": null
+  },
+  {
+   "id": "shrines-01",
+   "category": "shrines",
+   "label": "Temple roofs over the city, watchtowers",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_go_80868536-7756-4776-9b56-4606e32d33a8_1.png",
+   "used": null
+  },
+  {
+   "id": "shrines-02",
+   "category": "shrines",
+   "label": "A small shrine in a dark wood",
+   "file": "artwork/in-tray/scenes/garsondee_small_temple_anime_background_art_matte_painting_go_cb2d9498-78f7-4a9a-bdb3-551d69a3e89b_3.png",
+   "used": null
+  },
+  {
+   "id": "shrines-03",
+   "category": "shrines",
+   "label": "A red shrine gate between towers",
+   "file": "artwork/in-tray/scenes/garsondee_small_temple_in_urban_setting_anime_background_art__2d0208a3-fb57-47d9-85db-c4ee883ddd99_0.png",
+   "used": null
+  },
+  {
+   "id": "shrines-04",
+   "category": "shrines",
+   "label": "A temple at the top of stone steps in town",
+   "file": "artwork/in-tray/scenes/garsondee_small_temple_in_urban_setting_anime_background_art__2d0208a3-fb57-47d9-85db-c4ee883ddd99_1.png",
+   "used": null
+  },
+  {
+   "id": "shrines-05",
+   "category": "shrines",
+   "label": "A temple behind a wall on a busy street",
+   "file": "artwork/in-tray/scenes/garsondee_small_temple_in_urban_setting_anime_background_art__2d0208a3-fb57-47d9-85db-c4ee883ddd99_2.png",
+   "used": null
+  },
+  {
+   "id": "shrines-06",
+   "category": "shrines",
+   "label": "A tiny red torii and a vending machine",
+   "file": "artwork/in-tray/scenes/garsondee_tiny_roadside_shrine_in_urban_setting_anime_backgro_f2eaf827-b58e-417c-9011-5e1c9f1721f9_1.png",
+   "used": null
+  },
+  {
+   "id": "shrines-07",
+   "category": "shrines",
+   "label": "A corner shrine with a torii and lanterns",
+   "file": "artwork/in-tray/scenes/garsondee_tiny_roadside_shrine_in_urban_setting_anime_backgro_f2eaf827-b58e-417c-9011-5e1c9f1721f9_2.png",
+   "used": null
+  },
+  {
+   "id": "shrines-08",
+   "category": "shrines",
+   "label": "A great wooden temple gate",
+   "file": "artwork/in-tray/scenes/garsondee_wooden_japanese_temple_gates_in_urban_setting_anime_e0bbfb2c-7a9b-44e4-a6b3-c2e5d3cdd097_0.png",
+   "used": null
+  },
+  {
+   "id": "shrines-09",
+   "category": "shrines",
+   "label": "An old gatehouse with the street beyond",
+   "file": "artwork/in-tray/scenes/garsondee_wooden_japanese_temple_gates_in_urban_setting_anime_e0bbfb2c-7a9b-44e4-a6b3-c2e5d3cdd097_1.png",
+   "used": null
+  },
+  {
+   "id": "shrines-10",
+   "category": "shrines",
+   "label": "A temple hall framed by trees and shops",
+   "file": "artwork/in-tray/scenes/garsondee_wooden_japanese_temple_gates_in_urban_setting_anime_e0bbfb2c-7a9b-44e4-a6b3-c2e5d3cdd097_2.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-01",
+   "category": "outskirts",
+   "label": "A tunnel mouth in a jungle cliff",
+   "file": "artwork/in-tray/scenes/alien_tech_entrance_forest_hills.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-02",
+   "category": "outskirts",
+   "label": "A white cliff and a turquoise cove",
+   "file": "artwork/in-tray/scenes/cliff_aircraft_hanger.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-03",
+   "category": "outskirts",
+   "label": "A coast road at sunset",
+   "file": "artwork/in-tray/scenes/coastal-road-generic-city.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-04",
+   "category": "outskirts",
+   "label": "A concrete bunker in green hills",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_036af2ef-b088-44d9-aec9-ec421432f741.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-05",
+   "category": "outskirts",
+   "label": "A fenced airfield, a control tower, golden grass",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_085acfda-aa21-45be-9f5e-7630151b9b0d.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-06",
+   "category": "outskirts",
+   "label": "An old school building under a big tree",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_11b394f0-e4b5-41ac-bbd0-7b7a47d8aa8a.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-07",
+   "category": "outskirts",
+   "label": "A dry quarry canyon",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_5470eb84-d710-4fcb-bda6-fe45ee4144db.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-08",
+   "category": "outskirts",
+   "label": "A huge concrete block alone on a plain",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_55b54ece-48bd-4066-9217-af84292837a3.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-09",
+   "category": "outskirts",
+   "label": "Cliffs cut by quarrying, ruins in the rock",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_636f995e-6b66-4bdd-9bcf-1d4bd1c84155.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-10",
+   "category": "outskirts",
+   "label": "A lone tower block in a field, clouds",
+   "file": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_e2fac4ea-1acf-457a-8e63-46f9054e4b11.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-11",
+   "category": "outskirts",
+   "label": "A mossy rock with a dark door in a forest",
+   "file": "artwork/in-tray/scenes/garsondee_strange_alien_technology_with_purple_illuminated_glyp_66350eaf-acf8-4c3c-9951-ae113746b554.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-12",
+   "category": "outskirts",
+   "label": "A cave in a cliff by the trees",
+   "file": "artwork/in-tray/scenes/mech_mountainside.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-13",
+   "category": "outskirts",
+   "label": "An elevated expressway toward the city by the sea",
+   "file": "artwork/in-tray/scenes/road-in--superseded-modern-skyline.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-14",
+   "category": "outskirts",
+   "label": "A fortress on a cliff over the surf",
+   "file": "artwork/in-tray/scenes/sea-fort-01.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-15",
+   "category": "outskirts",
+   "label": "A crumbling sea wall on a white beach",
+   "file": "artwork/in-tray/scenes/sea-fort-02.png",
+   "used": null
+  },
+  {
+   "id": "outskirts-16",
+   "category": "outskirts",
+   "label": "Sea stacks and a cliff fortress",
+   "file": "artwork/in-tray/scenes/sea-fort-03.png",
+   "used": null
+  },
+  {
+   "id": "underground-01",
+   "category": "underground",
+   "label": "A flooded basement, a lamp over a door",
+   "file": "artwork/in-tray/scenes/basement.png",
+   "used": null
+  },
+  {
+   "id": "underground-02",
+   "category": "underground",
+   "label": "A manhole cover close up (an insert, not a stage)",
+   "file": "artwork/in-tray/scenes/garsondee_unique_japanese_manhole_cover_in_urban_setting_anim_ee34b67f-2514-4d8b-b63e-78362e9d1125_3.png",
+   "used": null
+  },
+  {
+   "id": "underground-03",
+   "category": "underground",
+   "label": "A long lit drain tunnel",
+   "file": "artwork/in-tray/scenes/sewer_01.png",
+   "used": null
+  },
+  {
+   "id": "underground-04",
+   "category": "underground",
+   "label": "A tunnel with a waterfall pouring in",
+   "file": "artwork/in-tray/scenes/sewer_02.png",
+   "used": null
+  },
+  {
+   "id": "underground-05",
+   "category": "underground",
+   "label": "Stairs down beside a flooded tunnel mouth",
+   "file": "artwork/in-tray/scenes/sewer_03.png",
+   "used": null
+  },
+  {
+   "id": "underground-06",
+   "category": "underground",
+   "label": "A railway tunnel mouth, dim lamps",
+   "file": "artwork/in-tray/scenes/sewer_04.png",
+   "used": null
+  },
+  {
+   "id": "underground-07",
+   "category": "underground",
+   "label": "An empty station platform",
+   "file": "artwork/in-tray/scenes/train-platform-seating.png",
+   "used": null
+  },
+  {
+   "id": "strange-01",
+   "category": "strange",
+   "label": "An explosion in a city street, day",
+   "file": "artwork/in-tray/scenes/garsondee_huge_explosion_in_the_streets_anime_background_art__2144ea08-562c-4357-aea4-0f8558127e57_2.png",
+   "used": null
+  },
+  {
+   "id": "strange-02",
+   "category": "strange",
+   "label": "Violet fire spreading across a night street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_0a167a9d-b3c7-4d65-a47f-531bf2a935ea_0.png",
+   "used": null
+  },
+  {
+   "id": "strange-03",
+   "category": "strange",
+   "label": "A violet flare erupting between buildings",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_0a167a9d-b3c7-4d65-a47f-531bf2a935ea_1.png",
+   "used": null
+  },
+  {
+   "id": "strange-04",
+   "category": "strange",
+   "label": "Violet flames along a dark street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_0a167a9d-b3c7-4d65-a47f-531bf2a935ea_2.png",
+   "used": null
+  },
+  {
+   "id": "strange-05",
+   "category": "strange",
+   "label": "A violet storm in a red-lit street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_0a167a9d-b3c7-4d65-a47f-531bf2a935ea_3.png",
+   "used": null
+  },
+  {
+   "id": "strange-06",
+   "category": "strange",
+   "label": "A cyan surge over a night street, a car",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_c4d16fdc-852a-451a-b2cc-074cef9d2fc0_2.png",
+   "used": null
+  },
+  {
+   "id": "strange-07",
+   "category": "strange",
+   "label": "A rainbow pillar of light in a street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_d821f171-4c0e-4640-b169-2890d69a2b0e_0.png",
+   "used": null
+  },
+  {
+   "id": "strange-08",
+   "category": "strange",
+   "label": "A cyan tide rising in a night street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_d830e0c6-cf64-489f-bf3a-a2ac85ca144c_0.png",
+   "used": null
+  },
+  {
+   "id": "strange-09",
+   "category": "strange",
+   "label": "A cyan column of light by a power pole",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_d830e0c6-cf64-489f-bf3a-a2ac85ca144c_3.png",
+   "used": null
+  },
+  {
+   "id": "strange-10",
+   "category": "strange",
+   "label": "Violet lightning in a dark square",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_spikey_organic_tendrils_of_bright_glo_e4d76871-1c0c-45b2-a4b9-0ba3c683999f_0.png",
+   "used": null
+  },
+  {
+   "id": "strange-11",
+   "category": "strange",
+   "label": "A cyan spiral rising from the road, streetlamps",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_twirling_tendrils_of_bright_glowing_n_9cb94472-2034-46a9-8fdf-94267bd67169_2.png",
+   "used": null
+  },
+  {
+   "id": "strange-12",
+   "category": "strange",
+   "label": "A cyan spiral twisting through a lamplit street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_twirling_tendrils_of_bright_glowing_n_eef1ba90-b2ae-4a10-ac13-01dc6c98e06f_1.png",
+   "used": null
+  },
+  {
+   "id": "strange-13",
+   "category": "strange",
+   "label": "A cyan coil along a night street",
+   "file": "artwork/in-tray/scenes/garsondee_magical_force_twirling_tendrils_of_bright_glowing_n_eef1ba90-b2ae-4a10-ac13-01dc6c98e06f_3.png",
+   "used": null
+  }
+ ]
+}

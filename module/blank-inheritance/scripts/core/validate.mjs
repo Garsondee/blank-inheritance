@@ -36,6 +36,24 @@ export async function validateActor(created, source, expectedId, entityLabel) {
   return { sourceId: source.id, foundryType: "Actor", entityLabel, expectedId, actualId: created?.id ?? null, checks };
 }
 
+/**
+ * A foe or a hazard made by the NPC Agent (design/npc-agent.md): what Foundry made, checked against the very data that was sent
+ * (type, name, level, and for anything with them, AC and hit points), so one check serves a creature, a hazard and a reskin.
+ */
+export function validateBuiltActor(created, data, sourceId, entityLabel) {
+  const checks = [];
+  // what Foundry STORED, not what sf2e prepared from it: an elite or weak reskin is stored at its base numbers and shown adjusted
+  // (found live 2026-11-22: the weak Smuggler's Bosun is stored at level 2 and shown at level 1)
+  const stored = created?._source?.system ?? created?.system;
+  check(checks, "document id === deterministic hash of source id", created?.id, data._id);
+  check(checks, "name matches source", created?.name, data.name);
+  check(checks, "actor type", created?.type, data.type);
+  check(checks, "system.details.level.value as sent", stored?.details?.level?.value, data.system?.details?.level?.value);
+  if (data.system?.attributes?.hp) check(checks, "system.attributes.hp.max as sent", stored?.attributes?.hp?.max, data.system.attributes.hp.max);
+  if (data.system?.attributes?.ac?.value !== undefined) check(checks, "system.attributes.ac.value as sent", stored?.attributes?.ac?.value ?? null, data.system.attributes.ac.value);
+  return { sourceId, foundryType: "Actor", entityLabel, expectedId: data._id, actualId: created?.id ?? null, checks };
+}
+
 export async function validateJournalEntry(created, source, expectedId) {
   const checks = [];
   check(checks, "document id === deterministic hash of source id", created?.id, expectedId);

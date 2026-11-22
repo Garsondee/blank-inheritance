@@ -48,7 +48,7 @@ export function makeSandbox(from = ROOT, { tmp = os.tmpdir() } = {}) {
   for (const d of ["data/scene-briefs", "data/challenges", "data/objectives", "data/encounters", "data/subsystems", "data/npcs"]) {
     if (fs.existsSync(path.join(from, d))) fs.cpSync(path.join(from, d), path.join(dir, d), { recursive: true });
   }
-  for (const f of ["CLAUDE.md", "tools/timeline/published.json", "data/campaign/told-facts.json", "data/campaign/open-decisions.json", "data/campaign/actor-notes.json"]) {
+  for (const f of ["CLAUDE.md", "tools/timeline/published.json", "data/campaign/told-facts.json", "data/campaign/open-decisions.json", "data/campaign/actor-notes.json", "data/campaign/codex.json", "data/campaign/scene-set.json"]) {
     if (!fs.existsSync(path.join(from, f))) continue;
     fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
     fs.copyFileSync(path.join(from, f), path.join(dir, f));

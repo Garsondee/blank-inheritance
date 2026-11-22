@@ -14,13 +14,43 @@
 
     "image": {
       "type": "object",
-      "description": "The master raster. `path` is repo-relative and may point into a gitignored tree.",
-      "required": ["path", "width", "height"],
+      "description": "The picture of record. `parts` (since 2026-11-21, bi-s1l) names the files that tile the sheet, as the live scene shows them; read it through tools/location-sync/core/picture.py, never through a path of your own. `path` and `sha256` are the older single-file form, kept valid for a sheet that is one file.",
+      "required": ["width", "height"],
+      "anyOf": [{ "required": ["parts"] }, { "required": ["path"] }],
       "additionalProperties": false,
       "properties": {
         "path": { "type": "string" },
         "width": { "type": "integer", "exclusiveMinimum": 0 },
         "height": { "type": "integer", "exclusiveMinimum": 0 },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Files that tile the sheet exactly, without gaps or overlaps (picture.py refuses any that do not). Paths are repo-relative and usually point into the gitignored artwork tree.",
+          "items": {
+            "type": "object",
+            "required": ["id", "path", "x", "y", "width", "height", "sha256"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "path": { "type": "string" },
+              "x": { "type": "integer", "minimum": 0 },
+              "y": { "type": "integer", "minimum": 0 },
+              "width": { "type": "integer", "exclusiveMinimum": 0 },
+              "height": { "type": "integer", "exclusiveMinimum": 0 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The master file's hash when it was last checked against the live scene." },
+              "served": {
+                "type": "object",
+                "description": "The copy the live Campaign Map scene shows: its path under the Foundry data root and its hash, so a probe can tell when the server and the repo disagree.",
+                "required": ["path", "sha256"],
+                "additionalProperties": false,
+                "properties": {
+                  "path": { "type": "string" },
+                  "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+                }
+              }
+            }
+          }
+        },
         "sha256": {
           "type": ["string", "null"],
           "description": "Hash of the master as last calibrated. A mismatch means the map has been re-exported and the tile pyramid, and possibly the calibration, are stale. Null only if never hashed.",

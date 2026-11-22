@@ -47,6 +47,10 @@ export class PlayerBar extends CommandBar {
   /** @override */
   async _decorateZone(zone, _layout, { mode, actor, checks }) {
     if (zone.id === "ident") {
+      // the objectives by default; the switch in the header (or a fight) shows the dossier (foundry/objectives-deck.mjs). The
+      // dossier is worked out either way: the keys along the bottom read it.
+      this._decorateShoulder(zone);
+      if (zone.fighting) zone.showObjectives = false;
       zone.ident = deckIdentFor(actor);
       return;
     }

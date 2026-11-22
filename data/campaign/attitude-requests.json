@@ -1,0 +1,5 @@
+{
+  "$schema": "../schema/attitude-requests.schema.json",
+  "description": "Claude's requests to change where a person stands with the group, applied once each by the world sync (core/attitudes.mjs#applyAttitudeRequests; design/npc-agent.md, Attitudes). Written by `npm run attitudes -- set|shift`; an applied request stays here as the record. Never reuse an id.",
+  "requests": []
+}

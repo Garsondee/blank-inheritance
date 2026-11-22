@@ -210,7 +210,8 @@ test("buildNpcActorData: a statblock NPC gets the same notes, and its statblock 
   assert.equal(data.system.details.publicNotes, `<p>${escapeHtml(FULL.blurb)}</p>`);
   assert.equal(data.system.details.privateNotes, renderPrivateNotes(FULL));
   const bare = buildCombatStatblockSystemData(STATBLOCK);
-  const withoutNotes = ({ blurb, publicNotes, privateNotes, ...rest }) => rest;
+  // a person's side (alliance, neutral by default since 2026-11-22) is the generator's own, not the statblock mapping's
+  const withoutNotes = ({ blurb, publicNotes, privateNotes, alliance, ...rest }) => rest;
   const withoutDetails = ({ details, ...rest }) => rest;
   assert.deepEqual(withoutNotes(data.system.details), withoutNotes(bare.system.details), "level and the rest of details are the statblock mapping's own");
   assert.deepEqual(withoutDetails(data.system), withoutDetails(bare.system), "everything outside details is exactly what buildCombatStatblockSystemData made");

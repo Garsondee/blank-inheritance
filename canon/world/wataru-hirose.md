@@ -1,5 +1,6 @@
 # Wataru Hirose
 kind: person
+names: Wataru, Hirose
 lane: city
 
 ## Pencil

@@ -17,6 +17,7 @@ import { actorForSeat, rollInitiative } from "./rolls.mjs";
 import { togglePhone } from "./phone.mjs";
 import { toggleNotebook } from "./notebook.mjs";
 import { toggleJournal } from "./journal.mjs";
+import { deckObjectivesFor, openObjective, seenSoon, shoulderFighting, shoulderNow, toggleShoulder } from "./objectives-deck.mjs";
 import { openConsoleTab, toggleConsoleWindow } from "./console-window.mjs";
 import { afterDeckRender, deckBankFor, deckChecksFor, deckOrbFor, fitDeck, toggleActionPip } from "./deck.mjs";
 
@@ -45,7 +46,10 @@ const ZONE_PARTIALS = Object.freeze({
   director: `${TEMPLATE_ROOT}/deck/deck-director.hbs`
 });
 
-const PARTIAL_PATHS = Object.freeze([...new Set(Object.values(ZONE_PARTIALS))]);
+/** The objectives' screen, drawn inside the left shoulder of either seat (foundry/objectives-deck.mjs). */
+const OBJECTIVES_PARTIAL = `${TEMPLATE_ROOT}/deck/deck-objectives.hbs`;
+
+const PARTIAL_PATHS = Object.freeze([...new Set([...Object.values(ZONE_PARTIALS), OBJECTIVES_PARTIAL])]);
 
 /**
  * Which mode the live world is in.
@@ -104,7 +108,10 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
       openConsole: CommandBar.#onOpenConsole,
       openConsoleTab: CommandBar.#onOpenConsoleTab,
       toggleActionPip: CommandBar.#onToggleActionPip,
-      rollInitiative: CommandBar.#onRollInitiative
+      rollInitiative: CommandBar.#onRollInitiative,
+      deckShoulder: CommandBar.#onDeckShoulder,
+      objectivesPage: CommandBar.#onObjectivesPage,
+      openObjective: CommandBar.#onOpenObjective
     }
   };
 
@@ -126,6 +133,19 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** The actor the last render showed, so the instrument knows whose rolls to read out. */
   _deckSubjectId = null;
+
+  /** Which page of the objectives the left shoulder shows: client memory, a hand position, as the cast board's page is. */
+  _objectiveMemory = { page: 0 };
+
+  /**
+   * The left shoulder's two faces (foundry/objectives-deck.mjs): the objectives by default, or the seat's own (the GM's cast,
+   * a player's dossier); a fight shows the seat's own. Fills `zone.objectives`, `zone.showObjectives` and `zone.fighting`.
+   */
+  _decorateShoulder(zone) {
+    zone.fighting = shoulderFighting();
+    zone.showObjectives = shoulderNow() === "objectives";
+    zone.objectives = deckObjectivesFor(this._objectiveMemory);
+  }
 
   /**
    * Mount into #interface rather than document.body.
@@ -199,6 +219,9 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @override */
   _onRender(context, options) {
     super._onRender?.(context, options);
+    // the objectives on show with something new: twelve seconds from now this player has seen it, as the floating tracker did
+    const shoulder = Object.values(context?.tracks ?? {}).flatMap((track) => track.zones ?? []).find((zone) => zone.showObjectives);
+    seenSoon(Boolean(shoulder?.objectives?.lit));
     afterDeckRender(this, {
       isGM: game.user?.isGM ?? false,
       subjectId: this._deckSubjectId,
@@ -218,6 +241,22 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The Journal pill: objectives, papers, people and the record (design/objectives.md). */
   static #onOpenJournal() {
     toggleJournal();
+  }
+
+  /** The left shoulder's switch: the objectives, or the seat's own face (the GM's cast, a player's dossier). */
+  static async #onDeckShoulder(event, target) {
+    await toggleShoulder(target.dataset.face === "objectives" ? "objectives" : "other");
+  }
+
+  /** The objectives' page keys in the shoulder's header. */
+  static #onObjectivesPage(event, target) {
+    this._objectiveMemory.page = Math.max(0, (this._objectiveMemory.page ?? 0) + Number(target.dataset.step || 0));
+    refreshCommandBar(["left"]);
+  }
+
+  /** A line of the objectives: the Journal, open on it. */
+  static #onOpenObjective(event, target) {
+    openObjective(target.dataset.objectiveId);
   }
 
   static #onOpenConsole() {

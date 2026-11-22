@@ -179,13 +179,13 @@ success: It's the drum: the pen arm is bent. It could be straightened in a minut
 fail: They can't tell which one is wrong. What to write is still up to them.
 critfail: Trying to find the fault, they knock the pen across the paper and spoil the whole night's line. The report has to say why, and Nadi goes down a step. [nadi -1]
 moves: [nadi +1]
-note: Straightening the pen and writing the truth: press Nadi up. Leaving it bent, or writing that the drum is wrong: press Nadi down by hand when she finds out, which she does within the week. Genzō says "Thank you" either way and puts the kettle on. Either answer is fair. The drum comes either way; the choice is how soon, and who pays for the wait.
+note: Straightening the pen and writing the truth: press Nadi up. Leaving it bent, or writing that the drum is wrong: press Nadi down by hand when she finds out, which she does within the week. Genzō says "Thank you" either way and puts the kettle on. Either answer is fair. The drum will replace Genzō sooner or later; a report that leaves the pen bent buys him time, and keeps Nadi from the day clerk's post that much longer.
 
 ### Buff · The bearing {#the-bearing}
 Around three o'clock the cloud breaks, and Genzō shows the visitors a trick from his years at sea: how to find north from the harbour lighthouse and two stars, anywhere within sight of the water. He makes each of them do it twice.
 ask: Genzō is pointing at the lighthouse, then up at the stars. While you look, he asks, "When did you last look at the sky this long, and where were you?" Take a moment.
 moves: [genzo +1]
-note: Everyone on the roof who tries it gains a +1 circumstance bonus to Survival checks to Sense Direction until their next rest. Press Genzō's button if the answer to his question lands.
+note: Everyone on the roof who tries it gains a +1 circumstance bonus to Survival checks to Sense Direction until their next rest. Press Genzō's button if the answer to his question is a real one, specific to the character.
 
 ## Rest
 

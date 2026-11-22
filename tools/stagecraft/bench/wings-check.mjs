@@ -1,12 +1,14 @@
 /**
  * The wings check: the people a scene could still bring on (foundry/wings.mjs), with the module's real host on the bench
  * (tools/stagecraft/bench/host.html), driven in headless Chrome with real mouse presses, drags and keys, as a GM and as a
- * player in two pages that share scene updates. It proves that the GM, and only the GM, gets the tray and a faded card where
- * each waiting person would stand; that a click, a right-click's way and a drag onto the stage each raise `stagecraft.bring`
- * with what they mean, and a drag dropped anywhere else (or put down with Escape) raises nothing; that the finder finds and
- * brings; that the faded cards can be hidden; that someone whose card arrives leaves the wings; and that another module's
- * own things on a card's menu are offered and run. The live check against the real Foundry (foundry-check.mjs) remains the
- * proof that the stage works in Foundry itself.
+ * player in two pages that share scene updates. It proves that the GM, and only the GM, gets the tray (the wing rail's Cast
+ * panel, whose key counts who is waiting) and a faded card where each waiting person would stand; that a click, a
+ * right-click's way and a drag onto the stage each raise `stagecraft.bring` with what they mean, and a drag dropped anywhere
+ * else (or put down with Escape) raises nothing; that Escape closes the innermost thing (the ways, a face being carried) and
+ * not the panel under it; that the finder finds and brings, and is clean each time the panel opens; that the faded cards can
+ * be hidden; that someone whose card arrives leaves the wings; and that another module's own things on a card's menu are
+ * offered and run. The live check against the real Foundry (foundry-check.mjs) remains the proof that the stage works in
+ * Foundry itself.
  *
  *   node tools/stagecraft/bench/wings-check.mjs           (starts its own little web server on port 4195)
  */
@@ -15,6 +17,7 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromeArgs, openPanel, panelOpen, railKey } from "./kit.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..", "..");
@@ -32,7 +35,7 @@ for (let i = 0; i < 50 && !(await up()); i++) await sleep(200);
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: "new",
-  args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--window-size=1920,1080"],
+  args: chromeArgs(),
   defaultViewport: { width: 1920, height: 1080 }
 });
 
@@ -122,15 +125,12 @@ try {
     return { cx: r.left + r.width / 2, bottom: r.bottom, w: r.width, h: r.height, footX: foot.x, footY: foot.y };
   });
   check("the faded card stands where the stage would stand them, card-sized", Math.abs(ghost.cx - ghost.footX) < 3 && Math.abs(ghost.bottom - ghost.footY) < 40 && ghost.h > ghost.w && ghost.h > 60, JSON.stringify(ghost));
-  const trayBox = await gm.evaluate(() => document.querySelector(".stagecraft-wings").getBoundingClientRect().toJSON());
-  const key = await gm.evaluate(() => document.querySelector(".stagecraft-gm-toggle").getBoundingClientRect().toJSON());
-  check("the tray stands under the Stage key, clear of it", trayBox.top >= key.bottom, `${trayBox.top} vs ${key.bottom}`);
-  await gm.click(".stagecraft-gm-toggle");
-  await sleep(250);
-  const opened = await gm.evaluate(() => ({ tray: document.querySelector(".stagecraft-wings").getBoundingClientRect().top, strips: Math.max(...[...document.querySelectorAll(".stagecraft-bar")].map((b) => b.getBoundingClientRect().bottom)) }));
-  check("with the strips unfolded, the tray moves down under them", opened.tray >= opened.strips, JSON.stringify(opened));
-  await gm.click(".stagecraft-gm-toggle");
-  await sleep(250);
+  const waiting = await gm.evaluate((sel) => { const b = document.querySelector(`${sel} .rail-badge`); return b && !b.hidden ? b.textContent : null; }, railKey("cast"));
+  check("the Cast key says how many are waiting", waiting === "2", `${waiting}`);
+  check("the tray is the Cast panel's, put away until the panel is opened", await gm.evaluate(() => !!document.querySelector("#stagecraft-panel-cast .stagecraft-wings.docked") && !document.querySelector(".stagecraft-wings").getClientRects().length));
+  check("one press on the Cast key opens it", await openPanel(gm, "cast"));
+  const beside = await gm.evaluate(() => ({ tray: document.querySelector(".stagecraft-wings").getBoundingClientRect().toJSON(), rail: document.querySelector(".stagecraft-panel").getBoundingClientRect().toJSON() }));
+  check("inside the controls' panel, within it", beside.tray.width > 0 && beside.tray.left >= beside.rail.left - 1 && beside.tray.right <= beside.rail.right + 1, `${Math.round(beside.tray.left)}..${Math.round(beside.tray.right)} in ${Math.round(beside.rail.left)}..${Math.round(beside.rail.right)}`);
 
   await player.bringToFront();
   await sleep(300);
@@ -177,6 +177,7 @@ try {
   await gm.keyboard.press("Escape");
   await sleep(150);
   check("Escape closes the ways and brings nobody", (await gm.$("#stagecraft-ways-menu")) === null && (await brought(gm)).length === 0);
+  check("and only the ways: the Cast panel under them stays open", await panelOpen(gm, "cast"));
 
   const target = await onFloor(gm, [0.62, 0.9]);
   const faceA = await middle(gm, '.wings-person[data-id="summon-waiting-a"]');
@@ -197,10 +198,11 @@ try {
   await sleep(150);
 
   const faceA2 = await middle(gm, '.wings-person[data-id="summon-waiting-a"]');
-  await drag(gm, faceA2, { x: faceA2.x + 120, y: faceA2.y });
-  check("dropped back on the tray, nobody comes", (await brought(gm)).length === 0);
+  await drag(gm, faceA2, await middle(gm, ".stagecraft-panel .stagecraft-tabs"));
+  check("dropped back on the panel, nobody comes", (await brought(gm)).length === 0);
   await drag(gm, faceA2, target, { escape: true });
   check("Escape while carrying puts them back, and nobody comes", (await brought(gm)).length === 0 && (await gm.$(".stagecraft-carry")) === null);
+  check("and the Cast panel they were carried from stays open", await panelOpen(gm, "cast"));
 
   /* anyone else */
   const find = await middle(gm, ".wings-find");
@@ -220,7 +222,10 @@ try {
   await sleep(450);
   check("a name nobody has says so", await gm.evaluate(() => !!document.querySelector(".wings-found .wings-nohit")));
   await gm.keyboard.press("Escape");
-  await sleep(100);
+  await sleep(150);
+  check("Escape in the finder puts the panel away", !(await panelOpen(gm, "cast")));
+  await openPanel(gm, "cast");
+  check("and the finder is clean when the panel opens again", await gm.evaluate(() => document.querySelector(".wings-find").value === "" && document.querySelector(".wings-found").hidden === true));
 
   /* showing them, and their leaving */
   await gm.click(".wings-eye");

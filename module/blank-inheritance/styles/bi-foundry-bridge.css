@@ -240,28 +240,6 @@ body.bi-theme .application.bi-admin .window-content {
   overflow: hidden;
 }
 
-/* The admin key (foundry/admin-button.mjs, 2026-10-01): the big red button
-   that opens the admin panel. Ingram: "on the right side of the UI, to the
-   right of the macro bar stuff but not where the chat toaster popups would
-   appear." Where exactly is measured, not guessed: fitAdminKey() reads the
-   macro bar, the sidebar and the chat toast column and writes the key's
-   distance from the right and bottom edges (core/admin-key.mjs has the
-   rules). The defaults here only hold until the first fit. A direct child of
-   #interface, never #ui-middle, for the transform reason the deck's own
-   mount explains; under Foundry's own windows like the deck and the macro
-   bar, so the panel it opens always stands over it. */
-body.bi-theme #bi-admin-key {
-  position: fixed;
-  right: var(--bi-akey-right, 68px);
-  bottom: var(--bi-akey-bottom, 250px);
-  z-index: calc(var(--z-index-app) - 1);
-  margin: 0;
-  pointer-events: none;
-}
-body.bi-theme #bi-admin-key .bi-akey__button {
-  pointer-events: auto;
-}
-
 /* Give the macro hotbar room to sit above the chassis instead of behind
    it. Height is read from the same token the bar is built from, so the two
    can never drift apart.

@@ -29,10 +29,12 @@ export const SYNCED_CAMPAIGN_DIRS = [
   "campaign",
   "challenges",
   "characters",
+  "creatures",
   "encounters",
   "episodes",
   "factions",
   "hangar",
+  "hazards",
   "locations",
   "npcs",
   "objectives",
@@ -58,7 +60,8 @@ export const SYNCED_CAMPAIGN_DIRS = [
  * synced directory — the same "safer failure direction" reasoning as the
  * allow-list above, just at file rather than directory granularity.
  */
-export const SYNCED_MAP_FILES = ["travel-graph.json", "campaign-map.json", "gazetteer-requests.json", "buildings-index.json", "land-grid.json"];
+// travel-edits.json (design/atlas.md section 7): the authored cuts and joins foundry/travel.mjs applies to travel-graph.json on load.
+export const SYNCED_MAP_FILES = ["travel-graph.json", "travel-edits.json", "campaign-map.json", "gazetteer-requests.json", "buildings-index.json", "building-uses.json", "land-grid.json"];
 
 /**
  * Exactly the files a campaign-data push carries, as a Map from the path they
