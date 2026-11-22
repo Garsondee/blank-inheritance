@@ -12,7 +12,7 @@
  * wrong file). No shell is invoked, so there is nothing for a stray quote
  * or backtick in a path to break out of.
  */
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -244,6 +244,31 @@ export async function runReadOnlyScript({ script, keyPath, hostKey, remoteHost }
   if (typeof script !== "string" || !script || script.includes('"')) throw new Error("Refusing a script with a double quote: it would be re-quoted on the way through plink");
   const { stdout } = await execFileAsync(PLINK, ["-ssh", "-i", keyPath, "-hostkey", hostKey, "-batch", remoteHost, script], { maxBuffer: 1 << 20, timeout: 90000 });
   return stdout;
+}
+
+/**
+ * The plink arguments for a local tunnel to a port on the server itself, built apart from the process so that they are
+ * tested without a server. The Boss Agent's live checks reach Foundry this way (D155, 2026-11-22): the site sits behind
+ * nginx's basic-auth password, which the Claude app's browser pane cannot answer, and Ingram chose a tunnel over the
+ * deploy's own SSH key instead. `-N` runs no remote command at all; the local end listens on 127.0.0.1 only, so nothing
+ * else on the network can use it; `-batch` refuses any prompt; the host key is pinned, as for every other call here.
+ */
+export function tunnelArgs({ localPort, remotePort, keyPath, hostKey, remoteHost }) {
+  for (const [name, port] of [["localPort", localPort], ["remotePort", remotePort]]) {
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+      throw new Error(`Refusing ${name} ${JSON.stringify(port)}: it must be a whole number from 1024 to 65535`);
+    }
+  }
+  if (!keyPath || !hostKey || !remoteHost) throw new Error("A tunnel needs keyPath, hostKey and remoteHost");
+  return ["-ssh", "-N", "-batch", "-i", keyPath, "-hostkey", hostKey, "-L", `127.0.0.1:${localPort}:localhost:${remotePort}`, remoteHost];
+}
+
+/**
+ * Opens that tunnel and returns the plink process, which keeps it open until the process is stopped. Nothing is written
+ * on the server by the tunnel itself: it only carries what the local browser sends to Foundry, as nginx does.
+ */
+export function openTunnel(config) {
+  return spawn(PLINK, tunnelArgs(config), { stdio: ["ignore", "inherit", "inherit"], windowsHide: true });
 }
 
 /**

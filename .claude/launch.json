@@ -126,6 +126,15 @@
       ],
       "port": 4196,
       "url": "http://localhost:4196"
+    },
+    {
+      "name": "live-foundry",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/module-sync/live-tunnel.mjs"
+      ],
+      "port": 30030,
+      "url": "http://localhost:30030"
     }
   ]
 }
