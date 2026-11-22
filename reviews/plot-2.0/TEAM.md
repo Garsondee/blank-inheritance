@@ -78,6 +78,11 @@ the last scene of a level, the level is counted against the checklist's Across a
   few at a time, each with its brief.
 - **She may talk to any agent.** That agent files her words as usual (the rants archive, and a C record) and tells the
   Boss what she decided.
+- **Plot is told from the ground up** (her words to the Plot Agent, 22 November). She knows Episodes One and Two well;
+  the rest of the plot is likely new to her. So every plot decision, change or ripple put to her says where it sits in
+  the campaign, who each person in it is and what they want, what was true before and what changes, where it ripples,
+  and what the players can see, change and sway. The Boss passes that context through whole, never trimmed. Status
+  reports stay short.
 - **Her reading** (D153). She reads every scene and checks every image before it is run at the table. Nothing waits for
   that. When she finds something, by a mark in the reader or a word to anyone, the scene goes back on the line at the
   stage that owns the problem.
