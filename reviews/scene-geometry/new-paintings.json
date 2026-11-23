@@ -1,0 +1,11 @@
+{
+ "$comment": "Story scenes' paintings with no stage yet (Plot 2.0), measured from scratch by tools/scene-geometry/run.py like a test bed. The tool never writes their stage: a real stage changes only on Ingram's approval of the contact sheet (D117). Added by the Stagecraft and Scene Agent.",
+ "paintings": [
+  {
+   "id": "b1c1e1-cold-open-first-light",
+   "art": "place-first-light",
+   "name": "Cold open · First light",
+   "why": "the rim of a glass crater at first light; six cards on the rim, a gnoll walks down into the glass"
+  }
+ ]
+}

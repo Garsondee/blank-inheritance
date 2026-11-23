@@ -11,6 +11,7 @@ import { GAIT_NAMES } from "./core/walks.mjs";
 import { ROUTINES } from "./core/life.mjs";
 import { publishMoves, arrange, backToPlaces, keepPlaces, setChalkBox, editStage, tidyUp, setLife, setBoard, setSpeaker, setTurn, setBadges, setDown, setEmote, registerMoments, registerCover } from "./foundry/blocking.mjs";
 import { EMOTE_ORDER } from "./core/emotes.mjs";
+import { labelsOf } from "./core/titleblock.mjs";
 import { TOOL_NAMES } from "./core/brush.mjs";
 import { registerMargins } from "./foundry/margins.mjs";
 import { setControlsHome, refreshControls } from "./foundry/rail.mjs";
@@ -23,7 +24,7 @@ import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 import { setDiceChooser, throwDice, DIE_KINDS } from "./foundry/dice.mjs";
 import { MOODS } from "./core/dice/decide.mjs";
 
-export const API_VERSION = "0.20.0";
+export const API_VERSION = "0.21.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -90,7 +91,9 @@ export function createApi({ skins, current }) {
       /** Put an emote on a card (an id from api.emotes), shown once, or with { keep: true } until cleared; null clears it. */
       setEmote: (scene, id, emote, opts = {}) => setEmote(scene, id, emote, opts),
       /** Add your own things to the GM's card menu: provider(scene, cardId, card) -> [{ id, label, run() }], answered at once. Returns a function that takes it away. */
-      setCardActions: (provider) => registerCardActions(provider)
+      setCardActions: (provider) => registerCardActions(provider),
+      /** Every word this screen draws on its cards now (names or the captions it was sent, lines of text, badges), as strings: the canvas draws them as pixels, so a page-text search cannot see them. */
+      visibleText: () => labelsOf([...(current.host?.stage?.cards?.values?.() ?? [])].map((c) => c.person))
     },
 
     /**

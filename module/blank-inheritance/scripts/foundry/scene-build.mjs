@@ -16,7 +16,7 @@
  * half that talks to Foundry.
  */
 
-import { pinJournalPage, sceneSetPlan, soundscapeIdFor, validateSceneSet } from "../core/generators/scene-set.mjs";
+import { pinJournalPage, sceneSetPlan, scenesForWorld, soundscapeIdFor, validateSceneSet } from "../core/generators/scene-set.mjs";
 import { FALLBACK_LOBBY_SEED, isRetired, isStrayFallbackLobby } from "../core/retire.mjs";
 import { releaseRetired, retireDocument } from "./retire.mjs";
 import { sceneCalibration } from "../core/travel-animation.mjs";
@@ -42,7 +42,8 @@ const isGenerated = (doc) => doc?.getFlag?.(MODULE_ID, "generated") === true;
 
 /** The manifest plus every gazetteer location it actually references. */
 export async function loadSceneSet() {
-  const manifest = await fetchModuleJson(MANIFEST_PATH);
+  // a 2.0 scene still on the line is built in the playtest rig alone (core/generators/scene-set.mjs#scenesForWorld)
+  const manifest = scenesForWorld(await fetchModuleJson(MANIFEST_PATH), game.world?.id);
   const wanted = [...new Set((manifest.scenes ?? []).map((s) => s.locationRef).filter(Boolean))];
   const locations = new Map();
   const missing = [];

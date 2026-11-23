@@ -49,6 +49,30 @@ def validate(judgement):
             raise JudgementError(f"correction {i}: {c['action']} needs the id of the {c['what']}")
 
 
+def approval_of(judgement):
+    """Pass 4: who approved this painting's geometry, and when, or None. A judgement's `approved` is
+    {"by": "...", "date": "YYYY-MM-DD"}; an approval that does not say who gave it is no approval. Since D153
+    (22 November 2026) Ingram's own gates are dropped and the Boss Agent approves ("the Boss, under D153");
+    she still checks every image before play."""
+    a = (judgement or {}).get("approved")
+    if not isinstance(a, dict):
+        return None
+    by, date = str(a.get("by", "")).strip(), str(a.get("date", "")).strip()
+    if not by or not date:
+        return None
+    return {"by": by, "date": date}
+
+
+def may_write_stage(kind, judgement):
+    """Whether run.py --stage may write this painting's stage: a test bed always (no story), a story scene's new
+    painting only once it is approved (pass 4), never any other stage."""
+    if kind == "test-bed":
+        return True
+    if kind == "new-painting":
+        return approval_of(judgement) is not None
+    return False
+
+
 def apply(proposal, judgement):
     """The judged geometry: the proposal with every correction applied, each item marked machine or judged.
 

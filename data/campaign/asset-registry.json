@@ -1732,6 +1732,19 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-from-up-here.png",
       "note": "Plot 2.0 painting (reviews/plot-2.0/ART.md section 4): the whole city and the artificial island from very high up. The landing scene \"Blank Inheritance\" shows it; Ingram, 2026-11-23, comparing it with the old episode-c1e1--from-up-here art: \"I prefer the new one\". The old art stays for the retired scene."
+    },
+    {
+      "id": "place-first-light",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-first-light.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1-cold-open-first-light"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-first-light.png",
+      "note": "Plot 2.0 painting (reviews/plot-2.0/ART.md): the rim of a glass crater under the walls of a great city at first light, for the cold open (B1.C1.E1/cold-open-first-light). A Stagecraft stage, measured by scene geometry first (D117)."
     }
   ]
 }

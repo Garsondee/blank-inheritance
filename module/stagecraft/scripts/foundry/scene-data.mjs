@@ -9,7 +9,7 @@
  * A scene is a stage scene when it carries a description. Nothing else about it changes.
  */
 
-import { describeScene } from "../core/scene.mjs";
+import { describeScene, peopleOnStage } from "../core/scene.mjs";
 
 export const NS = "stagecraft";
 
@@ -29,7 +29,9 @@ export function readStage(scene) {
 /** The cast, with portraits made routable too. */
 export function readCast(scene) {
   const route = globalThis.foundry?.utils?.getRoute ?? ((p) => p);
-  return publishedCards(scene).filter((c) => c && typeof c.id === "string").map((c) => ({ ...c, portrait: c.portrait ? route(c.portrait) : c.portrait }));
+  const cards = publishedCards(scene).filter((c) => c && typeof c.id === "string").map((c) => ({ ...c, portrait: c.portrait ? route(c.portrait) : c.portrait }));
+  // a stage the party is not in draws none of its cards (core/scene.mjs#peopleOnStage)
+  return peopleOnStage(cards, describeScene(rawStage(scene)).scene);
 }
 
 /**

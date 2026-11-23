@@ -85,6 +85,25 @@ export function tipFor(person, { long = 18 } = {}) {
   return { name, text };
 }
 
+/**
+ * Every word this screen draws on its cards, from the people it was sent: each card's name, its line of text and its badges,
+ * as `textOf` and the badges lay them out (no duplicates, no blanks). A person held back reaches this screen under the
+ * caption the table calls them, so that is what is reported. For a leak scan: the canvas draws these as pixels, where a
+ * page-text search cannot see them.
+ */
+export function labelsOf(people = []) {
+  const out = [];
+  const add = (s) => { for (const line of String(s ?? "").split("\n")) { const t = line.trim(); if (t && !out.includes(t)) out.push(t); } };
+  for (const person of people) {
+    if (!person) continue;
+    const { name, text } = textOf(person);
+    add(name);
+    add(text);
+    for (const badge of cleanBadges(person.badges)) add(badge);
+  }
+  return out;
+}
+
 /** What would make a card's face look different if it changed: its words and its badges. (A card's face is drawn once, and again when this does.) */
 export const titleKey = (person) => JSON.stringify([person?.name ?? null, person?.title ?? null, cleanBadges(person?.badges)]);
 

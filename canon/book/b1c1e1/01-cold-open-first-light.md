@@ -3,6 +3,7 @@ id: b1c1e1-cold-open-first-light
 title: Cold open · First light
 shape: arrival
 minutes: 5
+backdrop: b1c1e1-cold-open-first-light
 where: The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.
 cast: hyuck, rupiah, shucks, anabala, stranger-one, stranger-two
 rig only: yes
@@ -15,7 +16,7 @@ The table has gathered on the From Up Here painting. When everybody is in, the s
 
 > It is first light, on the longest day of the year. In the fields under the walls of a great city there is a crater, and it is still warm. The ground in it has turned to glass.
 >
-> For seventeen days there has been a sound in the world like a river going over a weir. This morning it has stopped. Somewhere behind you, a great many bells are ringing, all at once.
+> For seventeen days there has been a sound in the world like a river going over a weir. This morning it has stopped. Across the fields, every tower in the city is ringing its bells, all at once.
 >
 > Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and keep looking at their own hands.
 >
@@ -68,6 +69,10 @@ told: Then the opening titles play.
 looks like: Steve is not at the table, and you told the gnoll from the five lines.
 becomes: Nothing was added. Steve can fill it in when the table plays this morning in full, in Flashback 8.
 told: Then the opening titles play.
+
+## Stage
+- the-gnoll-goes-down @the-gnoll-goes-down: The huge one walks down into the crater alone, to the bottom of the glass.
+- he-looks-back @what-is-left: With the bead in his hand, he turns and looks back at the rim.
 
 ## Notes
 Cannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.

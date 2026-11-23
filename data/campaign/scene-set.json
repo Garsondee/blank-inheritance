@@ -29,7 +29,8 @@
       "name": "Stagecraft tests",
       "colour": "#5a5a6e",
       "numbered": false
-    }
+    },
+    { "id": "b1c1e1", "name": "Episode One", "colour": "#7a2d1e" }
   ],
   "scenes": [
     {
@@ -133,6 +134,20 @@
         "reason": "out-of-character"
       },
       "blurb": "A test bed for Stagecraft and scene geometry (reviews/scene-geometry/test-bed-tatami-room.jpg): a sunlit tatami room seen straight on, open floor at several depths, a low table to stand behind, low evening sun through the screens. Staged with care to look at Stagecraft as a whole. No story, no cast."
+    },
+    {
+      "id": "b1c1e1-cold-open-first-light",
+      "name": "Cold Open: First Light",
+      "art": "place-first-light",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 0,
+      "briefRef": "b1c1e1-cold-open-first-light",
+      "offMap": {
+        "reason": "memory"
+      },
+      "rigOnly": true,
+      "locationNote": "A flashback: the rim of a glass crater under the walls of a great city, two hundred years ago and a long way west (the Map Agent's at-absalom, a meta place off the Kurose map). Rig only until the Boss calls it done."
     }
   ]
 }

@@ -346,3 +346,25 @@ class TestStageFile(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestApproval(unittest.TestCase):
+    """Pass 4 records who approved a painting (the Boss Agent under D153, 23 November 2026); only an approved new story
+    painting may have its stage written, and an approval that does not say who gave it is no approval."""
+
+    def test_approval_needs_who_and_when(self):
+        from scenegeom import judge
+        self.assertIsNone(judge.approval_of({"corrections": []}))
+        self.assertIsNone(judge.approval_of({"approved": {"date": "2026-11-23"}}))
+        self.assertIsNone(judge.approval_of({"approved": {"by": "  ", "date": "2026-11-23"}}))
+        self.assertIsNone(judge.approval_of({"approved": True}))
+        self.assertEqual(judge.approval_of({"approved": {"by": "the Boss, under D153", "date": "2026-11-23"}}),
+                         {"by": "the Boss, under D153", "date": "2026-11-23"})
+
+    def test_who_may_have_a_stage_written(self):
+        from scenegeom import judge
+        ok = {"approved": {"by": "the Boss, under D153", "date": "2026-11-23"}}
+        self.assertTrue(judge.may_write_stage("test-bed", {}))
+        self.assertFalse(judge.may_write_stage("new-painting", {}))
+        self.assertTrue(judge.may_write_stage("new-painting", ok))
+        self.assertFalse(judge.may_write_stage("stage", ok), "an existing stage is never rewritten by the tool")

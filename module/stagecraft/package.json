@@ -1,6 +1,6 @@
 {
   "name": "stagecraft",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "private": true,
   "type": "module",
   "description": "Stagecraft: Puppet Show. A Foundry VTT module for theatre-of-the-mind scenes where the players hold the puppets.",

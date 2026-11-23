@@ -161,6 +161,11 @@
             "default": false,
             "description": "Set when locationRef is a PROPOSED correspondence rather than an exact one, saying so plainly. A guess recorded as a fact is how a map stops being trustworthy. **This description survived in the file while the field itself did not** -- found 2026-09-22 during the first siting run, when writing `approximate: false` failed validation. The Sign-Off's P2 check reads this field, so for as long as it was undeclared P2 could never fail: every scene reported 'exact' whether or not anybody had ever confirmed it."
           },
+          "rigOnly": {
+            "type": "boolean",
+            "default": false,
+            "description": "A 2.0 scene still on the line (reviews/plot-2.0/TEAM.md; the Book's own `rig only: yes`): built in the playtest rig's world only, and skipped by every other world's sync, Ingram's live world included, so nothing reaches her table before the Boss confirms the scene. The Book Agent's \"go live\" removes it with the page's line. core/generators/scene-set.mjs#scenesForWorld; the Boss Agent, 2026-11-23."
+          },
           "offMap": {
             "type": "object",
             "additionalProperties": false,

@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { rawKeyOf, partySlot, partyYaw, placeFor, mirrorCards, momentMoves, sameCards, summonsForTrigger, entryFor, descriptionFor, layoutOf, deckCover, ORB_COLLAR, DECK_MAX_SCALE, STAGES_PATH, presentKeysOf, voiceKeyByCardId } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
@@ -18,10 +18,40 @@ const { describeScene } = await import("../module/stagecraft/scripts/core/scene.
 
 /* ------------------------------------------------------------------ the file that says which scenes are stages */
 
-/** A scene's brief, or an empty cast for a test bed (a stage with no story behind it). */
-const briefOf = (scene) => scene.briefRef
-  ? JSON.parse(readFileSync(path.join(root, "data", "scene-briefs", `${scene.briefRef}.json`), "utf8"))
-  : { cast: [] };
+/**
+ * A scene's cast, as `{ cast: [{ npcRef }], beats }`: an old brief's, a 2.0 scene's from its GM Book page (whose id is the
+ * scene's briefRef, and whose front matter's `cast:` names its people; the Book Agent, 2026-11-23), or an empty cast for a
+ * test bed (a stage with no story behind it).
+ */
+const bookPages = (() => {
+  const out = new Map();
+  const walk = (dir) => {
+    if (!existsSync(dir)) return;
+    for (const n of readdirSync(dir, { withFileTypes: true })) {
+      const f = path.join(dir, n.name);
+      if (n.isDirectory()) walk(f);
+      else if (n.name.endsWith(".md")) {
+        const text = readFileSync(f, "utf8");
+        const head = text.split(/\r?\n---\r?\n/)[0];
+        const id = head.match(/^id:\s*(.+)$/m)?.[1]?.trim();
+        // the page's `## Stage` cues (design/gm-book.md §14: `- <cue id> [@lever]: what happens`) are the triggers it fires
+        const stage = text.split(/\r?\n## Stage\r?\n/)[1]?.split(/\r?\n## /)[0] ?? "";
+        const cues = [...stage.matchAll(/^- ([a-z0-9][a-z0-9-]*)/gm)].map((m) => m[1]);
+        if (id) out.set(id, { cast: (head.match(/^cast:\s*(.+)$/m)?.[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean), cues });
+      }
+    }
+  };
+  walk(path.join(root, "canon", "book"));
+  return out;
+})();
+const briefOf = (scene) => {
+  if (!scene.briefRef) return { cast: [] };
+  const file = path.join(root, "data", "scene-briefs", `${scene.briefRef}.json`);
+  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
+  const page = bookPages.get(scene.briefRef);
+  assert.ok(page, `${scene.id} names ${scene.briefRef}, which is neither a scene brief nor a GM Book page`);
+  return { cast: page.cast.map((id) => ({ npcRef: id })), beats: [{ triggers: page.cues.map((id) => ({ id })) }] };
+};
 
 test("the stages file is where the bridge looks for it, and says what it is for", () => {
   assert.equal(path.join(root, "module", STAGES_PATH.replace(/^modules\//, "")), path.join(moduleDir, "stagecraft", "stages.json").replace(/\\/g, path.sep));
@@ -176,10 +206,12 @@ test("the deck's cover over a stage is where the deck really is: measured on the
 async function sceneCards(entry, moment = null) {
   const { Stage } = await import("../module/stagecraft/scripts/core/stage.mjs");
   const d = describeScene(descriptionFor(stages, entry)).scene;
-  const people = [
+  const { peopleOnStage } = await import("../module/stagecraft/scripts/core/scene.mjs");
+  // the party as Stagecraft draws it: none at all on a stage the party is not in (description.party "none")
+  const people = peopleOnStage([
     ...Object.entries(entry.places ?? {}).map(([key, at]) => ({ id: key, name: key, at: moment?.places?.[key]?.at ?? at, size: entry.sizes?.[key] })),
     ...Array.from({ length: 6 }, (_, n) => ({ id: `pc-${n + 1}`, name: `PC ${n + 1}`, at: partySlot(entry, n), pc: true }))
-  ];
+  ], d);
   const s = new Stage(d, people, { card: { w: 280, h: 468 } });
   const cards = people.map((p) => {
     const at = s.rig.standing(p.at);
@@ -812,4 +844,14 @@ test("the dice chooser: every roll on a stage, thrown by the roller's card, the 
   assert.equal(diceChoiceOf({ onStage: true, flags: { core: { RollTable: "t" } } }, cards), null, "a roll table's draw is not thrown");
   assert.equal(diceChoiceOf({ onStage: true, flags: { "blank-inheritance": { stageDice: false } } }, cards), null);
   assert.deepEqual(Object.values(DICE_MOOD_BY_OUTCOME).sort(), ["annoyed", "delight", "pleased", "upset"], "the four moods Stagecraft knows (api.dice.moods)");
+});
+
+test("the bridge sends no party to a stage the party is not in (Stagecraft's party: \"none\"; a flashback)", () => {
+  const src = readFileSync(path.join(moduleDir, "scripts", "foundry", "stagecraft-bridge.mjs"), "utf8");
+  const fn = src.match(/export async function ensureParty\([\s\S]*?\n\}/)?.[0] ?? "";
+  const skip = fn.indexOf('stage.party === "none") return;');
+  assert.ok(skip > -1 && skip < fn.indexOf("summonToStage("), "ensureParty must return before it summons anyone onto a no-party stage");
+  for (const [id, entry] of Object.entries(stages.stages)) {
+    if (entry.description.party !== undefined) assert.ok(["rack", "none"].includes(entry.description.party), `${id}: party is "${entry.description.party}"`);
+  }
 });

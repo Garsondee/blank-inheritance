@@ -521,6 +521,7 @@ export async function mirrorScene(scene) {
 export async function ensureParty(scene) {
   if (!scene?.flags?.[NS]?.stage || !actingGM()) return;
   if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return;                // not one of ours: nobody is put on it
+  if (scene.flags[NS].stage.party === "none") return;                           // the party is not in this scene (a flashback): Stagecraft's own switch
   const present = new Set((scene.getFlag(MODULE_ID, "stage")?.cast ?? []).map((m) => m.actorId).filter(Boolean));
   for (const user of game.users) {
     const actor = !user.isGM ? user.character : null;

@@ -22,6 +22,23 @@ const DEFAULT_HEIGHT = 1536;
 /** Sub-scenes stay off the navigation bar unless the manifest says otherwise. */
 const defaultNavigation = (scene) => (scene.kind === "sub" ? false : true);
 
+/** The playtest rig's own world (tools/playtest/paths.mjs#WORLD_ID): the only world that builds a scene marked rigOnly. */
+export const RIG_WORLD_ID = "blank-inheritance-playtest";
+
+/**
+ * The manifest as one world builds it: a scene marked `rigOnly` (a 2.0 scene still on the line, the Book's `rig only: yes`)
+ * is kept in the playtest rig's world and left out of every other, Ingram's live world included (Boss Agent, 2026-11-23).
+ * Left out means unknown: never built, and nothing of it to retire.
+ */
+export function scenesForWorld(manifest, worldId) {
+  if (!manifest || worldId === RIG_WORLD_ID) return manifest;
+  const scenes = (manifest.scenes ?? []).filter((s) => s.rigOnly !== true);
+  // a group whose every scene is on the line goes too, or its folder would show in the live world with nothing in it
+  const used = new Set(scenes.map((s) => s.group));
+  const lineOnly = new Set((manifest.scenes ?? []).filter((s) => s.rigOnly === true).map((s) => s.group).filter((g) => !used.has(g)));
+  return { ...manifest, scenes, groups: (manifest.groups ?? []).filter((g) => !lineOnly.has(g.id)) };
+}
+
 /**
  * Everything wrong with a manifest, as a list rather than a throw.
  *

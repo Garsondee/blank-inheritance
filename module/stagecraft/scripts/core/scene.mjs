@@ -13,6 +13,16 @@ export const SCENE_VERSION = 1;
 
 export const CHALK_MODES = Object.freeze(["off", "zones", "anywhere"]);
 
+/**
+ * Whether the party stands on this stage. "rack" (the default): the players' own cards wait in their rack at the front corners.
+ * "none": the party is not in this scene (a flashback, a glimpse of other people), so none of its cards stands on it, and a
+ * party card sent to it is not drawn. Written as a mode so that a later one can name which cards stand in the corners instead.
+ */
+export const PARTY_MODES = Object.freeze(["rack", "none"]);
+
+/** The people a stage draws: everyone it was sent, less the party's own cards (`pc`) when the party is not in the scene. */
+export const peopleOnStage = (people, scene) => (scene?.party === "none" ? (people ?? []).filter((p) => p?.pc !== true) : (people ?? []));
+
 /** How much of a card a cut-out (a bar, a counter) may hide at most: the bottom 15%, so most of the card stays in view. */
 export const HIDE_AT_MOST = 0.15;
 
@@ -120,6 +130,8 @@ export function describeScene(raw) {
   if (r.chalk?.mode !== undefined && !CHALK_MODES.includes(r.chalk.mode)) problems.push(`chalk.mode: "${r.chalk.mode}" is not one of ${CHALK_MODES.join(", ")}`);
   const chalk = { mode: chalkMode, lock: r.chalk?.lock === true, weather: r.chalk?.weather === true, box: isPoint(r.chalk?.box) ? [r.chalk.box[0], r.chalk.box[1]] : null };
   if (chalk.mode === "zones" && !zones.some((z) => z.kind === "chalk")) problems.push("chalk: the mode is zones but the scene has no zone of kind chalk");
+  if (r.party !== undefined && !PARTY_MODES.includes(r.party)) problems.push(`party: "${typeof r.party === "object" ? "an object" : r.party}" is not one of ${PARTY_MODES.join(", ")}`);
+  const party = PARTY_MODES.includes(r.party) ? r.party : "rack";
 
   // The lighting desk's own named looks (design/stagecraft/lighting.md), over the built-in library (core/looks.mjs).
   // Normalised here, once, with withLook() over the identity look, so an author only has to say what a look CHANGES —
@@ -138,7 +150,7 @@ export function describeScene(raw) {
     skin: str(r.skin),
     cardScale: Math.max(0.2, Math.min(2, num(r.cardScale, 0.7))),
     ambient: Math.max(0, num(r.ambient, 1.7)),
-    lights, occluders, zones, marks, chalk, lighting,
+    lights, occluders, zones, marks, chalk, lighting, party,
     marksOnly: r.marksOnly === true,
     // how far a card takes on the light of the painting under it (0 none, 1 the default, more is more)
     grade: Math.max(0, Math.min(1.5, num(r.grade, 1))),

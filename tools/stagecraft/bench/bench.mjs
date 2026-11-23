@@ -11,7 +11,7 @@
  * `window.bench` is there for scripted pictures.
  */
 
-import { describeScene } from "/module/stagecraft/scripts/core/scene.mjs";
+import { describeScene, peopleOnStage } from "/module/stagecraft/scripts/core/scene.mjs";
 import { Stage } from "/module/stagecraft/scripts/core/stage.mjs";
 import { FORMATIONS } from "/module/stagecraft/scripts/core/formations.mjs";
 import { ThreeBackend } from "/module/stagecraft/scripts/render/three/backend.mjs";
@@ -90,7 +90,7 @@ function drawDeck() {
   document.body.append(el);
 }
 
-const people = cards.map(asPerson);
+const people = peopleOnStage(cards.map(asPerson), scene);   // as Foundry draws it: no party on a stage the party is not in
 const backend = new ThreeBackend({ images: new ImageCache() });
 const cover = () => (showDeck && backend.view ? coverOnPage(deckWindow(), { left: 0, top: 0 }, backend.view) : []);
 const stage = new Stage(scene, people, { card: brass.size, clock, cover });

@@ -52,15 +52,28 @@ def load_test_beds():
         return {b["id"]: b for b in json.load(f)["beds"]}
 
 
+NEW_PAINTINGS = os.path.join(SHEETS, "new-paintings.json")
+
+
+def load_new_paintings():
+    """A story scene's painting with no stage yet (reviews/scene-geometry/new-paintings.json): measured from scratch like a
+    test bed, but its stage is never written by this tool, since a real stage changes only on her approval (D117)."""
+    if not os.path.exists(NEW_PAINTINGS):
+        return {}
+    with open(NEW_PAINTINGS, encoding="utf-8") as f:
+        return {b["id"]: b for b in json.load(f)["paintings"]}
+
+
 def load_stage(stage_id):
-    """A stage of stages.json, or a test bed (a painting with no stage yet, measured from scratch)."""
-    bed = load_test_beds().get(stage_id)
+    """A stage of stages.json, a test bed, or a new story painting (no stage yet, measured from scratch)."""
+    new = load_new_paintings().get(stage_id)
+    bed = load_test_beds().get(stage_id) or new
     if bed:
         src = f"modules/blank-inheritance/assets/scenes/{bed['art']}.webp"
         img = cv2.imread(painting_path(src), cv2.IMREAD_COLOR)
         if img is None:
             raise SystemExit(f"cannot read {src}")
-        return {"id": stage_id, "testBed": bed, "description": {
+        return {"id": stage_id, "testBed": bed, "newPainting": bool(new), "description": {
             "painting": {"src": src, "size": [img.shape[1], img.shape[0]]}, "rig": dict(DEFAULT_RIG)}}
     with open(STAGES, encoding="utf-8") as f:
         data = json.load(f)
@@ -111,6 +124,7 @@ def measure(stage):
         "mask": mask, "far": far, "shapes": shape_c,
         "lights": desc.get("lights", []), "occluders": desc.get("occluders", []),
         "testBed": stage.get("testBed"),
+        "newPainting": stage.get("newPainting", False),
     }
 
 
@@ -147,7 +161,7 @@ def what_it_means(size, hand, measured, far):
     return out
 
 
-def notes_for(stage_id, m, judged, had_judgement, judged_far):
+def notes_for(stage_id, m, judged, had_judgement, judged_far, judgement=None):
     hand, cam = m["hand"], m["camera"]
     who = "default" if m.get("testBed") else "hand"
     n = []
@@ -190,6 +204,9 @@ def notes_for(stage_id, m, judged, had_judgement, judged_far):
     if not had_judgement:
         changes.append("No judgement yet (pass 2 not done for this painting).")
     else:
+        approval = judge.approval_of(judgement)
+        changes.append(f"Approved (pass 4) by {approval['by']}, {approval['date']}." if approval
+                       else "Not yet approved (pass 4).")
         for c in judged["corrections"]:
             what = c["what"] + (f" {c.get('id')}" if c.get("id") else "") + (f" {c['action']}" if c.get("action") else "")
             if c.get("name"):
@@ -242,7 +259,7 @@ def run(stage_id, write_stage=False):
     chosen = entry["description"]["cardScale"]
     panels[4] = (*sheet.panel_judged(base, judged, mask, judged_rig, entry["description"]["marks"], chosen, life),
                  panels[4][2])
-    measured, changes = notes_for(stage_id, m, judged, had, judged_far)
+    measured, changes = notes_for(stage_id, m, judged, had, judged_far, jdg)
     measured.append("")
     measured.append(f"Scale: with the painter's eye {eye} m over the floor, a {stagemod.PERSON_M} m person is a card of "
                     f"{life:.2f}; the stage uses {chosen} ({stagemod.BIG}x, 'slightly on the big side'; the old house size "
@@ -271,8 +288,10 @@ def run(stage_id, write_stage=False):
         json.dump(out, f, indent=1)
         f.write("\n")
     if write_stage:
-        if not m.get("testBed"):
-            raise SystemExit(f"{stage_id}: only a test bed's stage is written; a real stage changes only on her approval")
+        kind = "new-painting" if m.get("newPainting") else "test-bed" if m.get("testBed") else "stage"
+        if not judge.may_write_stage(kind, jdg):
+            raise SystemExit(f"{stage_id}: its stage is not written: a test bed's always is, a new story painting's only once its "
+                             "judgement says who approved it (pass 4, \"approved\": {\"by\", \"date\"}), and an existing stage never")
         with open(STAGES, encoding="utf-8", newline="") as f:
             text = f.read()
         new = stagefile.upsert(text, {stage_id: entry})

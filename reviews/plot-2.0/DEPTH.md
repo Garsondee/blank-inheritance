@@ -2619,8 +2619,8 @@ Nobody is told where it is, or when.
 
 It is first light, on the longest day of the year. In the fields under the walls of a great city there is a
 crater, and it is still warm. The ground in it has turned to glass. For seventeen days there has been a sound in
-the world like a river going over a weir, and this morning it has stopped. Somewhere behind, a great many bells
-are ringing, all at once.
+the world like a river going over a weir, and this morning it has stopped. Across the fields, every tower in the
+city is ringing its bells, all at once.
 
 Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of
 horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and
@@ -8837,17 +8837,23 @@ Every date here is kept in `ledger/spine.md`, where it is checked. This was the 
 
 ## Kept for later: your words, waiting for their scenes
 
-(Yours since 23 November (D174): your ideas that come long before the part of the story they belong to, kept here in your own words, copied from your notes and never retyped, so that none is forgotten before its scene is written. Each says where it will go, and what the ledger already holds of it. When its scene is written, the entry says so, and stays as the record of where the idea came from.)
+(Yours since 23 November (D174): your ideas that come long before the part of the story they belong to, kept here
+in your own words, copied from your notes and never retyped, so that none is forgotten before its scene is
+written. Each says where it will go, and what the ledger already holds of it. When its scene is written, the entry
+says so, and stays as the record of where the idea came from.)
 
-**The founders' secret research** (23 November). For Part One, the Glass Shoal in Book Three, the ransom in Book Four, and Flashback 8. The ledger holds it: D168, D170, D172, D173, S-research, and `RIFTS.md`.
+**The founders' secret research** (23 November). For Part One, the Glass Shoal in Book Three, the ransom in Book
+Four, and Flashback 8. The ledger holds it: D168, D170, D172, D173, S-research, and `RIFTS.md`.
 
 > Okay. So the Founders decided that the risk of the world was too great to close it gently? This might be a minor plot hole or something that needs better explanation but I like the overall shape of it. The Founders knew that people weren't dead, so the two new people must have enough memories that they understand that they were suspended, not dying, it makes sense then. The Founders know that people can be saved, that's got a nobility about it too because they could have been working on the solution to getting these people back for just as long. Which MEANS HOLY SHIT! Rupiah, Anabala, Shucks and even Hyuck would actually be potentially the people doing lots of research on rifts and CREATING new rifts. That could give Baldwin the weapon he needs at the end. Am I just repeating back to you the plot already written or is this a slightly improved throughline for this? I love the wonderfully inverted world in which the people who are most charged in the world with preventing a second rift have been secretly doing dangerous research into opening more rifts, only to try and rescue the people that were originally trapped in the first place. It's the Four Founders then that enable Baldwin to cause the actual Second Impact, they did the research that Baldwin NEVER COULD! It's perfect!
 
 > Also we have to make it so that the Founders are acting outside of The Council's knowledge. This is a huge dangerous secret that's perfect for the plot, it's also powerful blackmail to hold over the Founders / Directorate, that they would research something so dangerous and tinker with potentially causing the Second Impact themselves. We could even have it that the Founders regularly used very high powered magic to Augur the future incase their own research caused the Second Impact so that they would know to avoid doing it if it would end in disaster or end in the Second Impact. They knew that they were playing with fire so they tried to cover themselves with magic to know the future, but they didn't account for Baldwin to steal from them. The rift research will need code names and hints and mysteries building around it, we'll need to let the players slowly learn about what is going on in Kurose as this is a fun reveal for the plot.
 
-Your choices: the four's notes reach Baldwin through the fitter, and if the six catch her, his people take Rand's archive (D170). At the ransom he blackmails the four in private first, and exposes them when they refuse (D173).
+Your choices: the four's notes reach Baldwin through the fitter, and if the six catch her, his people take Rand's
+archive (D170). At the ransom he blackmails the four in private first, and exposes them when they refuse (D173).
 
-**What the taken see in the void** (23 November). For the Proof, the Glass Shoal, and the last Book. The ledger holds it: D163, D171.
+**What the taken see in the void** (23 November). For the Proof, the Glass Shoal, and the last Book. The ledger
+holds it: D163, D171.
 
 > "What the two remember (the other mend). Their amnesia is of who they were: names, families, the life before. They remember the inside: dark, still, a warmth around them like a closed hand, that they weren't alone, and not dying. That's how the four know the taken live." And what do they experience in this void? They cannot move but they can see. They see Azlant. They see the two gods frozen in time too. They see things that will be impossibly weird to explain and which will only make sense later.
 
