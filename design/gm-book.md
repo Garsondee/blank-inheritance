@@ -411,9 +411,18 @@ minute, while the deploy never builds the Book itself. So, until this, building 
   hold in reserve, its events' results and notes, its regulars' role, wants, voice, lines by attitude, doors, tics, never
   and pushed), and an objective's hidden parts while the world has not revealed them (asked through the GM's seat; if
   it cannot say, none is searched, and the poller files that once a run as a rig finding). A line the table is also told
-  word for word (a person's `called` caption included) is never searched. A held-back person's real name is bd
-  bi-a67.17. Code: `tools/playtest/core/canaries.mjs`; tests: `test/playtest/canaries.test.mjs`. **A new field in the
-  page grammar goes into `secretLines` if it is the GM's, or `toldLines` if the table is told it.**
+  word for word (a person's `called` caption included) is never searched. Code: `tools/playtest/core/canaries.mjs`;
+  tests: `test/playtest/canaries.test.mjs`. **A new field in the page grammar goes into `secretLines` if it is the GM's,
+  or `toldLines` if the table is told it.**
+- **Held-back names** (2026-11-23, bd bi-a67.17). Two ways a cast entry in `cast.md` holds a name back, and the scan
+  searches each as a whole word, case as written, on players' visible screens only, until the world says the table knows:
+  - `called: <what the table calls them>` protects their `name` (and `short`) until the stage files the name as known
+    (`markNameKnown`, keyed by the entry's `npc:`, else its id).
+  - `true name: <one or more names>` with `known when: <flag>` holds back a hidden identity (a person's own name under the
+    one they go by, a disguise's wearer) until that Book flag is set; the build refuses a true name with no `known when:`, or an
+    undeclared flag, and the flag counts as read. Take each hidden identity from the ledger through the Plot Agent,
+    never from memory.
+  If the GM's seat cannot say what is known, no name is searched, and the scan files that once a run as a rig finding.
 
 Code: `tools/book/build.mjs` (`rigOnlyLine`, `liveBooks`, `buildBook({ rig })`), `tools/book/push-rig.mjs`, the field in
 `core/book/parse.mjs`. Tests: `test/book/rig-only.test.mjs`; `test/book/corpus.test.mjs` holds `data/book/` to the live

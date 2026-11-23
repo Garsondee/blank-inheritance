@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "background.schema.json",
+  "title": "One of Kurose's own backgrounds",
+  "description": "A background of this adventure's own (D150; E0's Rule · The adventure's own backgrounds, reviews/plot-2.0/scenes/E0.md), built as SF2E builds one (Player Core pg. 92): two boosts, one of two attributes and one free; training in one skill and in one Lore; a skill feat of level 1. The world sync builds each as a real sf2e background Item (module core/generators/background.mjs), and the induction terminal offers them first, marked as the city's own. `who` and `knows` are what the player reads; `payoff` and `paysIn` are the GM's, never shown to a player.",
+  "type": "object",
+  "required": ["$schema", "id", "name", "boosts", "skill", "lore", "feat", "who", "knows", "payoff", "paysIn", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Also the Item's system.slug." },
+    "name": { "type": "string" },
+    "rarity": { "enum": ["common", "uncommon", "rare"], "default": "common" },
+    "boosts": {
+      "type": "array",
+      "description": "The two attributes one boost must go to; the other boost is free.",
+      "items": { "enum": ["str", "dex", "con", "int", "wis", "cha"] },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "skill": { "type": "string", "description": "An sf2e skill slug (CONFIG.PF2E.skills)." },
+    "lore": { "type": "string", "description": "The Lore skill's name, as the sheet shows it." },
+    "feat": {
+      "type": "object",
+      "required": ["name", "uuid"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "uuid": { "type": "string", "pattern": "^Compendium\\.sf2e\\.feats\\.Item\\.[A-Za-z0-9]{16}$" },
+        "skill": { "type": ["string", "null"], "description": "The skill a feat that asks for one is taken with (Assurance), or null." }
+      }
+    },
+    "who": { "type": "string", "description": "Who they are, to the player, in the second person." },
+    "knows": { "type": "string", "description": "What the background's payoff gives them, told to the player without a spoiler." },
+    "payoff": { "type": "string", "description": "GM only: the payoff, in the rules, as E0's mechanics pass gives it." },
+    "paysIn": { "type": "string", "description": "GM only: where in Book One it pays." },
+    "source": { "type": "string" }
+  }
+}

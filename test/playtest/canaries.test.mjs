@@ -9,7 +9,10 @@ import os from "node:os";
 import path from "node:path";
 
 import { buildBook } from "../../tools/book/build.mjs";
-import { canaryStrings, objectiveSecretLines, secretLines } from "../../tools/playtest/core/canaries.mjs";
+import { canaryStrings, heldBackNames, objectiveSecretLines, secretLines } from "../../tools/playtest/core/canaries.mjs";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { RunStore } from "../../tools/playtest/hub/store.mjs";
 import { Hub } from "../../tools/playtest/hub/ops.mjs";
 
@@ -38,6 +41,13 @@ voice: Clipped and dry, like a ledger being read aloud.
 knows: The sample officer knows where the stores key is hidden.
 never: The sample officer will never say who signed the chit.
 next: The sample officer moves the stores key before morning.
+true name: Shucks
+known when: met-shucks
+
+## Rand {#rand}
+called: the quiet assistant
+is: The officer's hand, who never says a word in front of anyone.
+start: indifferent
 `;
 
 const EPISODE = `---
@@ -57,6 +67,7 @@ not: Nobody at the sample desk will name the signer this episode.
 ## Flags
 
 - went-left: Went left — the section took the left door at the corridor's end.
+- met-shucks: Met Shucks — the table has learned who the sample officer really is.
 
 ## Not threads
 
@@ -69,7 +80,7 @@ const DOOR = `---
 id: t1-the-door
 title: The Door
 shape: choice
-cast: sample-officer
+cast: sample-officer, rand
 ---
 
 The point: The point line is for the GM alone and names the hidden door.
@@ -85,7 +96,7 @@ The point: The point line is for the GM alone and names the hidden door.
 ask: Which door do you take?
 each: no
 - Left | The left door. | The GM knows the left door leads to the sample vault. [+went-left]
-- Right | The right door. | The GM knows the right door is only a cupboard.
+- Right | The right door. | The GM knows the right door is only a cupboard. [+met-shucks]
 
 ### Look · The lock {#the-lock}
 check: Thievery DC 15
@@ -311,11 +322,11 @@ function hubWithObjectives(answer) {
 }
 
 test("the hub asks the world which hidden parts are revealed, and leaves those out of the scan", async () => {
-  const { hub, searched } = hubWithObjectives(() => ["c9e9-the-errand/fetch", "c9e9-the-errand/sign-for-it"]);
+  const { hub, searched } = hubWithObjectives(() => ({ parts: ["c9e9-the-errand/fetch", "c9e9-the-errand/sign-for-it"] }));
   await hub.leak();
   assert.ok(!searched.includes("Sign for it at a second desk"), "revealed in the world, so not searched");
   assert.ok(searched.includes("The officer wants the section to fail this errand."));
-  const fresh = hubWithObjectives(() => ["c9e9-the-errand/fetch"]);
+  const fresh = hubWithObjectives(() => ({ parts: ["c9e9-the-errand/fetch"] }));
   await fresh.hub.leak();
   assert.ok(fresh.searched.includes("Sign for it at a second desk"), "still hidden, so searched");
 });
@@ -339,4 +350,36 @@ test("the poller files what it cannot search as a rig finding, once a run, which
   const blind = hub.store.findings.filter((f) => f.kind === "rig" && /hidden parts were not searched/.test(f.summary));
   assert.equal(blind.length, 1, "the poller has no screen to print on, so it is filed, and only once");
   assert.equal(blind[0].severity, "S2");
+});
+
+/* ---------------------------------------------------------------- held-back names (bd bi-a67.17) */
+
+const names = (canaries) => canaries.filter((c) => typeof c === "object").map((c) => c.name).sort();
+
+test("a held-back name is searched until the world records that the table knows it", async () => {
+  const books = await compiledBook();
+  assert.deepEqual(names(canaryStrings(books, [], { knownNames: new Set(), flags: new Set() })), ["Rand", "Shucks", "The Sample Officer"]);
+  assert.deepEqual(names(canaryStrings(books, [], { knownNames: new Set(["rand"]), flags: new Set() })), ["Shucks", "The Sample Officer"], "the stage has filed Rand's name as known");
+  assert.deepEqual(names(canaryStrings(books, [], { knownNames: new Set(), flags: new Set(["met-shucks"]) })), ["Rand", "The Sample Officer"], "the Book's flag says the table learned the true name");
+  assert.deepEqual(names(canaryStrings(books, [], { knownNames: null, flags: null })), [], "a world that cannot be read searches no name");
+  const why = heldBackNames(books, { knownNames: new Set(), flags: new Set() });
+  assert.match(why.find((n) => n.name === "Shucks").why, /until "met-shucks" is set/);
+});
+
+test("a true name needs the flag that reveals it, and that flag must be declared", async () => {
+  const { validateBook } = await import("../../module/blank-inheritance/scripts/core/book/validate.mjs");
+  const books = await compiledBook();
+  const cast = books[0].cast.map((p) => (p.id === "sample-officer" ? { ...p, "known when": undefined } : p));
+  const missing = validateBook([{ ...books[0], cast, files: { scenes: {} } }], {});
+  assert.ok(missing.some((f) => /has a true name but no "known when:"/.test(f.message)));
+});
+
+test("the probe matches a name as a whole word on the screen, never inside another word", () => {
+  const src = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "playtest", "browser", "probes.js"), "utf8");
+  // A plain copy: arrays made inside the vm have another Array, which strict deepEqual tells apart.
+  const run = (innerText, canaries) => JSON.parse(JSON.stringify(vm.runInNewContext(`${src}\n;probes.leakUi(canaries)`, { document: { body: { innerText } }, window: {}, canaries })));
+  assert.deepEqual(run("Randall waves from the quay.", [{ name: "Rand" }]).ui, [], "Randall is not Rand");
+  assert.deepEqual(run("The doctor nods. Rand, fetch the bag.", [{ name: "Rand" }]).ui.map((h) => h.canary), ["name: Rand"]);
+  assert.deepEqual(run("rand is a word here", [{ name: "Rand" }]).ui, [], "case as written");
+  assert.equal(run("A line the players must never read, at length.", ["A line the players must never read"]).ui.length, 1, "lines still match as before");
 });

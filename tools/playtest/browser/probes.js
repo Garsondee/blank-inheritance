@@ -51,12 +51,25 @@ const windows = () => {
   return { applications: ids, hud: [...new Set(huds)] };
 };
 
-// leak: (canaries: string[]) => { ui: [...], documents: [...] }
+// A held-back name, { name } (bi-a67.17): a whole word, case as written, on the VISIBLE text only. Names are short, so a
+// substring would match inside other words; and documents carry names by design (a token's own name), so only the screen counts.
+const nameHits = (canaries, raw) => {
+  const hits = [];
+  for (const c of canaries) {
+    if (!c || typeof c !== "object" || !c.name) continue;
+    const escaped = String(c.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=[^\\p{L}\\p{N}]|$)`, "u").test(raw)) hits.push({ canary: `name: ${c.name}`, where: "visible page text" });
+  }
+  return hits;
+};
+
+// leak: (canaries: (string | {name})[]) => { ui: [...], documents: [...] }
 const leak = (canaries) => {
-  const text = document.body.innerText.toLowerCase();
-  const ui = [];
+  const raw = document.body.innerText;
+  const text = raw.toLowerCase();
+  const ui = nameHits(canaries, raw);
   const docs = [];
-  const lower = canaries.map((c) => ({ canary: c, needle: String(c).toLowerCase() })).filter((c) => c.needle.length >= 12);
+  const lower = canaries.filter((c) => typeof c === "string").map((c) => ({ canary: c, needle: String(c).toLowerCase() })).filter((c) => c.needle.length >= 12);
   for (const { canary, needle } of lower) if (text.includes(needle)) ui.push({ canary: canary.slice(0, 80), where: "visible page text" });
   const g = window.game;
   if (g && g.ready) {
@@ -78,9 +91,10 @@ const leak = (canaries) => {
 
 // leakUi: (canaries) => { ui: [{ canary, where }] }   the visible page text only: cheap, so the hub runs it every few seconds on every player seat
 const leakUi = (canaries) => {
-  const text = document.body.innerText.toLowerCase();
-  const ui = [];
-  for (const canary of canaries) {
+  const raw = document.body.innerText;
+  const text = raw.toLowerCase();
+  const ui = nameHits(canaries, raw);
+  for (const canary of canaries.filter((c) => typeof c === "string")) {
     const needle = String(canary).toLowerCase();
     if (needle.length >= 12 && text.includes(needle)) ui.push({ canary: String(canary).slice(0, 80), where: "visible page text" });
   }

@@ -841,6 +841,26 @@
 
 .bi-induction__groups { display: flex; flex-direction: column; gap: 18px; margin-bottom: 8px; }
 .bi-induction__group h2 { margin-top: 0; }
+/* Kurose's own backgrounds (D150, E0): offered first, marked like a stamp in the margin, so they read as the city's own. */
+.bi-induction__group--kurose {
+  border-left: 3px solid var(--bi-vermilion);
+  padding-left: 12px;
+}
+.bi-induction__group--kurose h2 { color: var(--bi-vermilion-dim); }
+.bi-induction__group-note { margin: -4px 0 8px; font-size: 0.9em; color: var(--bi-paper-ink-2); }
+.bi-induction__ancestry-item--kurose { border-color: var(--bi-vermilion-dim); }
+.bi-induction__kurose-badge {
+  display: inline-block;
+  font-family: var(--bi-font-typewriter);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--bi-vermilion-dim);
+  border-radius: 2px;
+  padding: 2px 7px;
+  margin: -2px 6px 10px 0;
+  color: var(--bi-vermilion-dim);
+}
 
 .bi-induction__ancestry-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .bi-induction__ancestry-item {

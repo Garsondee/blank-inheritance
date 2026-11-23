@@ -40,6 +40,8 @@ test("the jump works with no episode file: it needs only the page, and a missing
   assert.match(body, /if \(!isGM\(\) \|\| !briefId\) return false;/, "an episode id is no longer required");
   assert.match(body, /const episode = episodeId \? await loadEpisode\(episodeId\)\.catch\(\(\) => null\) : null;/, "a missing episode file is no episode, not a throw");
   assert.ok(body.indexOf("await openBookOnBrief(briefId);") < body.indexOf("loadEpisode("), "the Book opens on the page before any episode file is read");
+  // QA's S2: E0's backdrop "lobby" is a scene-set id, not a brief; the jump finds that scene by its sourceId, as the Book does
+  assert.match(body, /sceneForBrief\(briefId\) \?\? game\.scenes\.find\(\(s\) => s\.getFlag\(MODULE_ID, "sourceId"\) === briefId && !s\.getFlag\(MODULE_ID, "retired"\)\)/);
   const walker = readFileSync(path.join(repo, "tools", "playtest", "bots", "gm-walker.mjs"), "utf8");
   assert.match(walker, /ref: plan\.ref \?\? null \}\)/, "the walker passes no episode when the Book episode has none (E0)");
 });

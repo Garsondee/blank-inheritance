@@ -478,7 +478,8 @@ export async function jumpToScene(episodeId, briefId) {
   const episode = episodeId ? await loadEpisode(episodeId).catch(() => null) : null;
   const entry = (episode?.scenes ?? []).find((s) => s.briefRef === briefId);
   if (entry && Number.isInteger(entry.day) && entry.quarter) await setClock(entry.day, entry.quarter);
-  const scene = sceneForBrief(briefId);
+  // A page's backdrop is a scene brief's id, or (2.0's E0, "lobby") a scene-set id, as the Book itself finds it (QA, S2, 2026-11-23)
+  const scene = sceneForBrief(briefId) ?? game.scenes.find((s) => s.getFlag(MODULE_ID, "sourceId") === briefId && !s.getFlag(MODULE_ID, "retired")) ?? null;
   if (scene) await cueScene(scene.id);
   refreshBook();
   return Boolean(scene);

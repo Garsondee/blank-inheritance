@@ -1023,3 +1023,11 @@ summary: She chose C: at the ransom Baldwin first blackmails the four in private
 words: 2026-11-23 · at the ransom Baldwin blackmails the four, then exposes them
 did: D173. RIFTS.md records the choice. It reaches DEPTH.md at the ransom's edition.
 status: done
+
+## C82 · A section of DEPTH.md for her ideas that arrive long before their scenes
+when: 23 Nov 2026
+where: her answer to the Plot Agent, on hearing that her ransom choice waits in the ledger until that scene's edition
+summary: DEPTH.md should have a section reserved for ideas that must not be forgotten but are given long before the plot needs them. A good idea about the Starstone today may be years from play, so DEPTH.md keeps it in a special section where her verbatim rants are found and shown, for later inclusion in the carefully considered plot.
+words: 2026-11-23 · a section of DEPTH.md for her ideas that arrive long before their scenes
+did: D174. DEPTH.md ends with a new section, Kept for later: your words, waiting for their scenes, copied from the rants archive by tools/edition/kept-for-later.mjs, never retyped. Its first entries: the founders' secret research (with her choices for the fitter and the ransom) and what the taken see in the void. PROTOCOL section 4 now sends every far idea there.
+status: done

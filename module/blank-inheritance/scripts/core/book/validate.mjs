@@ -186,6 +186,17 @@ export function validateBook(books, known = {}) {
     }
   }
 
+  // A person's held-back true name is known to the table once its flag is set (`known when:`, bi-a67.17): the flag must be
+  // declared, and that is a read of it (the leak scan reads it, and the name stops being a secret).
+  for (const p of cast.values()) {
+    const flag = p["known when"];
+    if (p["true name"] && !flag) finding(out, "error", { file: "cast.md", line: p.line }, `"${p.name}" has a true name but no "known when:", the flag that says the table has learned it`);
+    if (!flag) continue;
+    const f = flags.get(flag);
+    if (!f) finding(out, "error", { file: "cast.md", line: p.line }, `"${p.name}": known when "${flag}" is not declared in any episode page`);
+    else f.read.push(`cast:${p.id}`);
+  }
+
   for (const f of flags.values()) {
     if (!f.set.length) finding(out, "error", { file: f.file, line: f.line }, `the flag "${f.id}" is never set by any choice, result or landing`);
     if (!f.log && !f.read.length) finding(out, "error", { file: f.file, line: f.line }, `the flag "${f.id}" is set but never read: give it a Because or an "only if:" that pays it off, or mark it (log)`);

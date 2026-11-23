@@ -92,6 +92,9 @@ ripples, and developed further than she suggested.
 7. **Close the note:** `notes close <id> --did "what changed, and where"`. The note leaves the text. No sentence
    in a view is ever a reply to a note.
 8. Update `HOUSE-STYLE.md` if the rant shows something new about her taste.
+9. **A far-off idea** (D174): if it belongs to a scene that will not be written for a long time, copy her words
+   into DEPTH.md's last section, Kept for later, by script from the rants archive and never retyped, with where it
+   will go and what the ledger holds of it. When the scene is written, mark the entry done.
 
 ## 5. Writing anything
 

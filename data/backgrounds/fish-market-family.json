@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/background.schema.json",
+  "id": "fish-market-family",
+  "name": "Fish-Market Family",
+  "rarity": "common",
+  "boosts": [
+    "con",
+    "cha"
+  ],
+  "skill": "diplomacy",
+  "lore": "Fishing Lore",
+  "feat": {
+    "name": "Bargain Hunter",
+    "uuid": "Compendium.sf2e.feats.Item.5nc5ridFBfYpn2Om",
+    "skill": null
+  },
+  "who": "You were up at four for the auction, and you're on first-name terms with the whole hall.",
+  "knows": "You know the fish market's hall and every stallholder in it. When the market's crowd has to move, one word from you moves it, with no roll.",
+  "payoff": "Knows the hall and every stallholder; when the auction is attacked, one word from them moves the crowd, with no roll (Bargain Hunter: 20 credits more to start, the feat's own rule)",
+  "paysIn": "The Plot Room's call at the fish market, the busy auction that is attacked",
+  "source": "reviews/plot-2.0/scenes/E0.md, Rule · The adventure's own backgrounds (the Paizo Rules and Mechanics Agent's mechanics pass) and finding 3"
+}

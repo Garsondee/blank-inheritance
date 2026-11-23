@@ -31,6 +31,7 @@ export async function openRecordOfSix({ render = true } = {}) {
       plan.map((p) => ({
         name: p.name,
         type: "text",
+        sort: p.sort,
         text: { content: p.html, format: CONST.JOURNAL_ENTRY_PAGE_FORMATS.HTML },
         flags: { [MODULE_ID]: p.kind === "together" ? { recordTogether: true } : { recordUserId: p.userId } }
       }))

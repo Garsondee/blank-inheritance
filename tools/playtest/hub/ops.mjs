@@ -411,37 +411,52 @@ export class Hub {
   }
 
   /**
-   * Which hidden parts of the objectives the world has revealed, read through the GM's seat: a revealed part is on the
-   * players' pages by design, so it is no canary. Null when it cannot be read; then no hidden part is searched.
+   * What the world has let the table know, read through the GM's seat in one go: which hidden parts of the objectives are
+   * revealed, which held-back names the stage has filed as known (foundry/stage-store.mjs#readKnownNames), and which Book
+   * flags are set (a true name's `known when:`). Each is a Set, or null when it cannot be read; then nothing of that kind
+   * is searched, so a line or a name the table was given by design never raises a false S0.
    */
-  async revealedParts() {
+  async worldKnowledge() {
+    const none = { parts: null, names: null, flags: null };
     const gm = [...this.seats.values()].find((s) => s.role === "gm" && s.state === "ready");
-    if (!gm?.page) return null;
+    if (!gm?.page) return none;
     try {
-      const found = await gm.page.evaluate(() => {
-        const out = [];
+      const w = await gm.page.evaluate(async () => {
+        const parts = [];
         for (const entry of game.journal.contents) {
           for (const page of entry.pages?.contents ?? []) {
             const state = page.getFlag?.("blank-inheritance", "objective");
-            if (state?.id) for (const part of state.parts ?? []) out.push(`${state.id}/${part.id}`);
+            if (state?.id) for (const part of state.parts ?? []) parts.push(`${state.id}/${part.id}`);
           }
         }
-        return out;
+        let names = null;
+        try {
+          names = [...(await (await import("/modules/blank-inheritance/scripts/foundry/stage-store.mjs")).readKnownNames())];
+        } catch {}
+        let flags = null;
+        try {
+          flags = Object.keys(game.settings.get("blank-inheritance", "bookState")?.flags ?? {});
+        } catch {}
+        return { parts, names, flags };
       });
-      return Array.isArray(found) ? new Set(found) : null;
+      const set = (v) => (Array.isArray(v) ? new Set(v) : null);
+      return { parts: set(w?.parts), names: set(w?.names), flags: set(w?.flags) };
     } catch {
-      return null;
+      return none;
     }
   }
 
-  /** The strings a scan searches now: the Book's GM-only lines, the hidden parts still hidden, and the caller's own. */
+  /** The strings a scan searches now: the Book's GM-only lines, the hidden parts still hidden, the held-back names, and the caller's own. */
   async scanLines(extra = []) {
     const authored = this.loadAuthored();
     if (!authored.stamp) return { all: [...(authored.canaries ?? []), ...extra], note: null, from: authored.from };
-    const revealed = authored.objectives?.length ? await this.revealedParts() : new Set();
-    const all = canaryStrings(authored.books, extra, { objectives: authored.objectives ?? [], revealed });
-    const note = revealed === null ? "The objectives' hidden parts were not searched: the GM's seat could not say which are revealed." : null;
-    return { all, note, from: authored.from };
+    const holdsNames = authored.books.some((b) => (b.cast ?? []).some((p) => p.called || p["true name"]));
+    const known = authored.objectives?.length || holdsNames ? await this.worldKnowledge() : { parts: new Set(), names: new Set(), flags: new Set() };
+    const all = canaryStrings(authored.books, extra, { objectives: authored.objectives ?? [], revealed: known.parts, knownNames: known.names, flags: known.flags });
+    const notes = [];
+    if (known.parts === null && authored.objectives?.length) notes.push("The objectives' hidden parts were not searched: the GM's seat could not say which are revealed.");
+    if ((known.names === null || known.flags === null) && holdsNames) notes.push("Held-back names were not all searched: the GM's seat could not say which the table has learned.");
+    return { all, note: notes.join(" ") || null, from: authored.from };
   }
 
   /**
@@ -474,7 +489,7 @@ export class Hub {
   async leak({ extra = [] } = {}) {
     const store = this.requireRun();
     const { all, note, from } = await this.scanLines(extra);
-    if (note) this.fileRigOnce("objectives-unread", note, "S2");
+    if (note) this.fileRigOnce("world-unread", note, "S2");
     if (!all.length) {
       this.fileEmptyBook("leak", from);
       return ["Searching 0 GM-only strings: the rig's Book has none to search, so no seat is called clean. Filed as a rig finding (push the Book to the rig: node tools/book/push-rig.mjs).", ...(note ? [note] : [])].join("\n");
@@ -494,7 +509,7 @@ export class Hub {
     if (!this.store) return;
     const { all: canaries, note, from } = await this.scanLines();
     // The poller has no screen to print on: what it cannot search is a finding of its own, once a run (the QA Agent, bi-a67.13).
-    if (note) this.fileRigOnce("objectives-unread", note, "S2");
+    if (note) this.fileRigOnce("world-unread", note, "S2");
     if (!canaries.length) return void this.fileEmptyBook("leak", from);
     for (const seat of this.targetSeats(null).filter((s) => s.role === "player")) {
       let result;

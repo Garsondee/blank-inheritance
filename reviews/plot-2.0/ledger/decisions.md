@@ -1380,3 +1380,10 @@ topic: baldwin
 from: C81
 in: pending, B4.C14/the-ransom, doc:RIFTS.md
 status: fixed
+
+## D174 · DEPTH.md keeps her far-off ideas, in her own words, until their scenes are written
+says: DEPTH.md has a section reserved for her ideas that must not be forgotten but arrive long before the plot needs them: a good idea about the Starstone today may be years from play. There her verbatim words are found and shown, with where each will go and what the ledger already holds of it, for later inclusion in the carefully considered plot. When its scene is written, the entry says so.
+topic: method
+from: C82
+in: doc:DEPTH.md, doc:ledger/PROTOCOL.md
+status: fixed

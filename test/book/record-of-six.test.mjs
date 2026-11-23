@@ -17,7 +17,12 @@ test("a page per player, named by their recruit, and one for the six together, m
   const first = recordPagesToMake(players);
   assert.deepEqual(first.map((p) => [p.kind, p.name]), [["recruit", "Aiko"], ["recruit", "Sam"], ["together", TOGETHER_TITLE]]);
   assert.deepEqual(recordPagesToMake(players, new Set(["u1", "u2"]), true), [], "nothing is made twice, so nothing she wrote is overwritten");
-  assert.deepEqual(recordPagesToMake([...players, { id: "u3", name: "Lee", character: "Ren" }], new Set(["u1", "u2"]), true).map((p) => p.name), ["Ren"], "a player who joined later gets a page");
+  const late = recordPagesToMake([...players, { id: "u3", name: "Lee", character: "Ren" }], new Set(["u1", "u2"]), true);
+  assert.deepEqual(late.map((p) => p.name), ["Ren"], "a player who joined later gets a page");
+  // The six together stays the last page, whenever a recruit's page is added (the QA Agent, 2026-11-23).
+  const together = first.find((p) => p.kind === "together");
+  assert.ok([...first.filter((p) => p.kind === "recruit"), ...late].every((p) => p.sort < together.sort));
+  assert.ok(late[0].sort > first[1].sort, "a late page comes after the pages made before it");
 });
 
 test("every field of the rule has a heading, and what the GM writes under it is read back, hints left out", () => {

@@ -58,6 +58,18 @@
             </div>
 
             <div class="bi-induction__groups">
+                {{#if backgroundGroups.kurose.length}}
+                <div class="bi-induction__group bi-induction__group--kurose">
+                    <h2>{{localize "BLANKINHERITANCE.Induction.Page3.GroupKurose"}}</h2>
+                    <p class="bi-induction__group-note">{{localize "BLANKINHERITANCE.Induction.Page3.GroupKuroseNote"}}</p>
+                    <div class="bi-induction__ancestry-list">
+                        {{#each backgroundGroups.kurose}}
+                        <button type="button" class="bi-induction__ancestry-item bi-induction__ancestry-item--kurose {{#if this.isSelected}}bi-induction__ancestry-item--selected{{/if}}" data-action="pickBackground"
+                                aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}" title="{{this.hint}}" data-background-id="{{this.id}}" data-induction-name="{{this.nameLower}}">{{this.name}}</button>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
                 <div class="bi-induction__group">
                     <h2>{{localize "BLANKINHERITANCE.Induction.Page3.GroupCommon"}}</h2>
                     <div class="bi-induction__ancestry-list">
@@ -95,6 +107,9 @@
             <div class="bi-induction__selected-head">
                 <h2 class="bi-induction__selected-name">{{selected.name}}</h2>
             </div>
+            {{#if selected.isKurose}}
+            <span class="bi-induction__kurose-badge">{{localize "BLANKINHERITANCE.Induction.Page3.KuroseBadge"}}</span>
+            {{/if}}
             {{#if selected.isRare}}
             <span class="bi-induction__rarity-tag bi-induction__rarity-tag--rare">{{selected.rarity}}</span>
             {{else if selected.isUncommon}}

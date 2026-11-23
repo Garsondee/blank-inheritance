@@ -99,3 +99,5 @@
 - 2026-11-23 · C80: the void, and the founders' research hidden from the Council · added D171, D172 · changed D163 · removed none
 
 - 2026-11-23 · C81: at the ransom, blackmail first, then exposure · added D173 · changed none · removed none
+
+- 2026-11-23 · C82: a section of DEPTH.md keeps her far-off ideas in her own words · added D174 · changed none · removed none

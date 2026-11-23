@@ -155,13 +155,51 @@ export function toldLines(books, objectives = [], revealed = new Set()) {
 
 const flat = (text) => String(text).replace(/\s+/g, " ").trim();
 
+/** The key the stage remembers a person's name under (core/stage-names.mjs#nameKeyOf): their NPC id, else their cast id. */
+export const nameKeyOfCast = (p) => p?.npc ?? p?.id ?? null;
+
+/**
+ * The names held back from the table (bd bi-a67.17), each a whole word to search players' visible text for:
+ * - a protected person (a cast entry with `called:`) whose name the world has not learned (`knownNames`, the stage's
+ *   name keys): their name and their short name;
+ * - a person's `true name:` (a hidden identity: Doctor Mordant's own, a disguise's wearer) while their `known when:` flag
+ *   is not set in the Book (`flags`).
+ * `knownNames` or `flags` null means the world could not be read, and then nothing of that kind is listed.
+ */
+export function heldBackNames(books, { knownNames = null, flags = null } = {}) {
+  const out = [];
+  const seen = new Set();
+  const put = (name, person, why) => {
+    const n = flat(name ?? "");
+    if (n.length < 3 || seen.has(n)) return;
+    seen.add(n);
+    out.push({ name: n, person, why });
+  };
+  for (const book of books ?? []) {
+    for (const p of book.cast ?? []) {
+      if (knownNames && typeof p.called === "string" && p.called.trim() && !knownNames.has(nameKeyOfCast(p))) {
+        put(p.name, p.id, `held back until the table learns it (called "${p.called.trim()}")`);
+        if (p.short && p.short !== p.name) put(p.short, p.id, "the short name of a held-back person");
+      }
+      if (flags && p["true name"] && !flags.has(p["known when"])) {
+        for (const n of String(p["true name"]).split(",")) put(n, p.id, `a true name, until "${p["known when"]}" is set`);
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * Distinct, distinctive strings to search for: the opening of each GM-only line, long enough to mean something, and never one the
  * table is told. `objectives` are the authored objectives the rig serves; `revealed` is which of their hidden parts the world has
  * revealed, or null when it could not be read, and then no hidden part is searched at all (a false S0 after a reveal is worse than none).
  * `extra` strings are the caller's own and are searched as they are.
  */
-export function canaryStrings(books, extra = [], { objectives = [], revealed = new Set() } = {}) {
+export function canaryStrings(books, extra = [], { objectives = [], revealed = new Set(), knownNames = null, flags = null } = {}) {
+  return [...lineCanaries(books, extra, { objectives, revealed }), ...heldBackNames(books, { knownNames, flags }).map(({ name }) => ({ name }))];
+}
+
+function lineCanaries(books, extra, { objectives, revealed }) {
   const lines = [...secretLines(books), ...objectiveSecretLines(objectives, revealed)];
   const told = toldLines(books, objectives, revealed ?? new Set()).map((t) => flat(t).toLowerCase());
   const seen = new Set();

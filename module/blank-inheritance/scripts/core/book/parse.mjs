@@ -20,7 +20,7 @@ const OBJECTIVE_LINE = /^(Give|Tick|Reveal|Strike|Close)\s+([a-z0-9][a-z0-9-]*)(
 const EPISODE_SECTIONS = new Set(["threads", "flags", "not threads", "notes"]);
 
 const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "clock", "handout", "departure", "tool", "stakes", "after", "note"]);
-const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next", "arrival"]);
+const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next", "arrival", "true name", "known when"]);
 /** How someone comes on the stage the first time they are brought on (foundry/stage.mjs's stings); after that, quietly. */
 export const ARRIVALS = Object.freeze(["quiet", "announced", "splash"]);
 const LANDING_KEYS = new Set(["looks like", "becomes", "told", "next"]);

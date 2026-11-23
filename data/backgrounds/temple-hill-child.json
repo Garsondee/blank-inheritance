@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/background.schema.json",
+  "id": "temple-hill-child",
+  "name": "Temple-Hill Child",
+  "rarity": "common",
+  "boosts": [
+    "wis",
+    "cha"
+  ],
+  "skill": "religion",
+  "lore": "Temple Hill Lore",
+  "feat": {
+    "name": "Student of the Canon",
+    "uuid": "Compendium.sf2e.feats.Item.x7EMZNMavris2aHY",
+    "skill": null
+  },
+  "who": "You grew up on the gods' hill, among the bell-ringers of its twenty temples.",
+  "knows": "You know, without a roll, what the city says each of the twenty temples' bells means.",
+  "payoff": "Knows, without a roll, what each of the twenty temples' bells is said to mean: what the city knows, never the why",
+  "paysIn": "The bell-post; the Dawnflower; the hall of names",
+  "source": "reviews/plot-2.0/scenes/E0.md, Rule · The adventure's own backgrounds (the Paizo Rules and Mechanics Agent's mechanics pass) and finding 3"
+}

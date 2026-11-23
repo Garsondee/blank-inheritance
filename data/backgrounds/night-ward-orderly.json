@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/background.schema.json",
+  "id": "night-ward-orderly",
+  "name": "Night-Ward Orderly",
+  "rarity": "common",
+  "boosts": [
+    "con",
+    "wis"
+  ],
+  "skill": "medicine",
+  "lore": "Hospital Lore",
+  "feat": {
+    "name": "Battle Medicine",
+    "uuid": "Compendium.sf2e.feats.Item.wYerMk6F1RZb0Fwt",
+    "skill": null
+  },
+  "who": "You worked nights at the hospital, and you've seen the city at its worst hours.",
+  "knows": "You know the night ward's staff and routines without a roll: in any of the city's medical queues, you know whom to ask and the way round.",
+  "payoff": "Knows the night ward's staff and routines without a roll: at Intake Medicals and in Medical's queues, they know whom to ask and the way round",
+  "paysIn": "The night ward; Intake Medicals; Medical's queues in Chapter Four",
+  "source": "reviews/plot-2.0/scenes/E0.md, Rule · The adventure's own backgrounds (the Paizo Rules and Mechanics Agent's mechanics pass) and finding 3"
+}

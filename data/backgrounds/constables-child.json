@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/background.schema.json",
+  "id": "constables-child",
+  "name": "Constable's Child",
+  "rarity": "common",
+  "boosts": [
+    "str",
+    "cha"
+  ],
+  "skill": "intimidation",
+  "lore": "Legal Lore",
+  "feat": {
+    "name": "Intimidating Glare",
+    "uuid": "Compendium.sf2e.feats.Item.xQMz6eDgX75WX2ce",
+    "skill": null
+  },
+  "who": "You come from a police family: a parent on the quays, and a kitchen full of opinions.",
+  "knows": "You know police forms and the ways of the Harbour Court without a roll, and a constable meets you one step warmer.",
+  "payoff": "Knows police forms and the Harbour Court's ways without a roll, so Banba's counterfoil reads at a glance; a constable meets them one step warmer",
+  "paysIn": "Bell Street; Banba's counterfoil; Inspector Sumida's raids; the Harbour Court",
+  "source": "reviews/plot-2.0/scenes/E0.md, Rule · The adventure's own backgrounds (the Paizo Rules and Mechanics Agent's mechanics pass) and finding 3"
+}

@@ -26,6 +26,7 @@
  */
 
 import { syncCodex } from "./codex.mjs";
+import { syncKuroseBackgrounds } from "./backgrounds.mjs";
 import { applyRepoAttitudeRequests, foldLegacyAttitudeStores } from "./attitude-ledger.mjs";
 import { registerRetireSettings, retireDocument, retireOldPlayJournals } from "./retire.mjs";
 import {
@@ -193,6 +194,8 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
   const cutover = await step("retiring the old plot's play journals", () => retireOldPlayJournals());
   // The Codex: the GM-only journal canon builds, written only when canon has changed (design/linked-story.md).
   const codex = await step("writing the Codex", () => syncCodex());
+  // Kurose's own backgrounds, as world Items the induction terminal embeds (foundry/backgrounds.mjs; D150, E0)
+  const backgrounds = await step("building Kurose's own backgrounds", () => syncKuroseBackgrounds());
   const built = await step("building the scenes", () => buildSceneSet({ notify: false }));
   const orphans = await step("removing scenes the adventure no longer has", () => retireOrphanedScenes({ notify: false }));
   const temporary = await step("removing temporary scenes", () => retireTemporaryScenes({ notify: false }));
@@ -224,6 +227,8 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
     kept: keptEditedDocuments(content)
   };
   report.cutover = cutover ?? null;
+  report.backgrounds = backgrounds ? { created: backgrounds.created ?? [], updated: backgrounds.updated ?? [], retired: backgrounds.retired ?? [] } : null;
+  report.problems.push(...(backgrounds?.problems ?? []));
   report.problems.push(
     ...(built?.problems ?? []),
     ...contentProblems(content),

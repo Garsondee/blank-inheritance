@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/background.schema.json",
+  "id": "tram-family",
+  "name": "Tram Family",
+  "rarity": "common",
+  "boosts": [
+    "dex",
+    "wis"
+  ],
+  "skill": "piloting",
+  "lore": "Tramway Lore",
+  "feat": {
+    "name": "Assurance",
+    "uuid": "Compendium.sf2e.feats.Item.W6Gl9ePmItfDHji0",
+    "skill": "piloting"
+  },
+  "who": "You're a conductor's child, and you know every line, stop and timetable in the city.",
+  "knows": "You know Kurose's tram lines, stops and timetables without a roll, so a timetable reads at a glance; and you can drive a tram.",
+  "payoff": "Knows every line, stop and timetable without a roll, so the marked line on Hanae's timetable is read at a glance; can drive a tram",
+  "paysIn": "The Road In; The Train Back; the night tram, where Nozomi is the conductor; Hanae's timetable, with one line marked",
+  "source": "reviews/plot-2.0/scenes/E0.md, Rule · The adventure's own backgrounds (the Paizo Rules and Mechanics Agent's mechanics pass) and finding 3"
+}

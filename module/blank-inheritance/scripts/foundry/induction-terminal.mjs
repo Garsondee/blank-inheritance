@@ -93,6 +93,8 @@ import { getPath, setPath } from "../core/state-path.mjs";
 import { requestActorCreation, requestActorDeletion, requestPortraitUpload } from "./induction-relay.mjs";
 import { claimKeyboardFor } from "./keyboard-focus.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
+import { withKuroseFirst } from "../core/generators/background.mjs";
+import { kuroseBackgroundItem, kuroseCatalogueEntries } from "./backgrounds.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -185,9 +187,18 @@ function loadAncestryCatalogue() {
 
 let backgroundCataloguePromise = null;
 
-/** Same cache/failed-flag pattern as loadAncestryCatalogue, for Page 3's real background list. */
+/**
+ * Same cache/failed-flag pattern as loadAncestryCatalogue, for Page 3's real background list: Kurose's own first (D150, E0;
+ * data/backgrounds, foundry/backgrounds.mjs), each marked `kurose`, then sf2e's own. Kurose's failing to load never hides sf2e's.
+ */
 function loadBackgroundCatalogue() {
-  backgroundCataloguePromise ??= fetchModuleJson("data/campaign/campaign/background-catalogue.json").catch((err) => {
+  backgroundCataloguePromise ??= Promise.all([
+    fetchModuleJson("data/campaign/campaign/background-catalogue.json"),
+    kuroseCatalogueEntries().catch((err) => {
+      console.error("Blank Inheritance | Could not load Kurose's own backgrounds:", err);
+      return [];
+    })
+  ]).then(([catalogue, kurose]) => ({ ...catalogue, backgrounds: withKuroseFirst(kurose, catalogue.backgrounds ?? []) })).catch((err) => {
     console.error("Blank Inheritance | Could not load the background catalogue:", err);
     backgroundCataloguePromise = null;
     return { backgrounds: [], failed: true };
@@ -743,9 +754,11 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
     this._backgrounds = catalogue.backgrounds ?? [];
 
     const filtered = filterBackgrounds(this._backgrounds, this.state.background.filter);
-    const { common, uncommon, rare } = groupBackgroundsByRarity(filtered);
+    // Kurose's own are their own group, offered first and highlighted (D150); sf2e's are grouped by rarity as before
+    const kurose = filtered.filter((b) => b.kurose);
+    const { common, uncommon, rare } = groupBackgroundsByRarity(filtered.filter((b) => !b.kurose));
     const toRow = (b) => ({
-      id: b.id, name: b.name, nameLower: b.name.toLowerCase(),
+      id: b.id, name: b.name, nameLower: b.name.toLowerCase(), isKurose: b.kurose === true,
       isSelected: b.id === this.state.background.id,
       hint: [...(b.trainedSkills ?? []).map(skillLabel), ...(b.loreSkills ?? [])].join(" · ")
     });
@@ -755,7 +768,7 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
     return {
       loadFailed: catalogue.failed === true,
       filterValue: this.state.background.filter,
-      backgroundGroups: { common: common.map(toRow), uncommon: uncommon.map(toRow), rare: rare.map(toRow) },
+      backgroundGroups: { kurose: kurose.map(toRow), common: common.map(toRow), uncommon: uncommon.map(toRow), rare: rare.map(toRow) },
       selected: background ? this.#decorateBackground(background) : null,
       isComplete: isBackgroundChoiceComplete(background, this.state.background.boostPicks, this.state.background.choices)
     };
@@ -795,6 +808,7 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
       id: background.id,
       name: background.name,
       rarity: background.rarity,
+      isKurose: background.kurose === true,
       isUncommon: background.rarity === "uncommon",
       isRare: background.rarity === "rare",
       description: background.description,
@@ -2056,7 +2070,7 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
 
     const [ancestryUuid, backgroundUuid, classUuid] = await Promise.all([
       this.#resolveCompendiumUuid("ancestries", ancestry.id),
-      this.#resolveCompendiumUuid("backgrounds", background.id),
+      background.kurose ? this.#kuroseBackgroundUuid(background.id) : this.#resolveCompendiumUuid("backgrounds", background.id),
       this.#resolveCompendiumUuid("classes", cls.id)
     ]);
 
@@ -2198,6 +2212,13 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   /** `fromUuid` needs the real compendium document id -- resolved from our own catalogue's `id` (a kebab slug) against the live compendium's own `system.slug`, same field the catalogue extraction itself keyed on. */
+  /** One of Kurose's own is a world Item the world sync builds (foundry/backgrounds.mjs), not an entry in sf2e's compendium. */
+  async #kuroseBackgroundUuid(id) {
+    const item = kuroseBackgroundItem(id);
+    if (!item) throw new Error(`Kurose's own background "${id}" is not in this world yet. A GM logging in brings the world up to date, which builds it.`);
+    return item.uuid;
+  }
+
   async #resolveCompendiumUuid(packName, slug) {
     const pack = game.packs.get(`sf2e.${packName}`);
     const docs = await pack.getDocuments();

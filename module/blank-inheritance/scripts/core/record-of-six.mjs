@@ -43,10 +43,16 @@ export function togetherPageHtml() {
  * together. `have` is the set of player ids already with a page; `haveTogether`, whether that page exists.
  */
 export function recordPagesToMake(players, have = new Set(), haveTogether = false) {
-  const out = (players ?? []).filter((p) => p && !have.has(p.id)).map((p) => ({ kind: "recruit", userId: p.id, name: p.character || p.name, html: recordPageHtml() }));
-  if (!haveTogether) out.push({ kind: "together", userId: null, name: TOGETHER_TITLE, html: togetherPageHtml() });
+  // `sort` keeps the six together last, whenever a recruit's page is added (the QA Agent, 2026-11-23).
+  const out = (players ?? [])
+    .filter((p) => p && !have.has(p.id))
+    .map((p, i) => ({ kind: "recruit", userId: p.id, name: p.character || p.name, html: recordPageHtml(), sort: (have.size + i + 1) * 100 }));
+  if (!haveTogether) out.push({ kind: "together", userId: null, name: TOGETHER_TITLE, html: togetherPageHtml(), sort: TOGETHER_SORT });
   return out;
 }
+
+/** The six together's place: after every recruit's page, however many join. */
+export const TOGETHER_SORT = 1_000_000;
 
 const text = (html) =>
   String(html ?? "")
