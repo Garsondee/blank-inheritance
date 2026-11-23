@@ -231,7 +231,8 @@ export async function readBook(dir = BOOK_DIR) {
 
 /**
  * One handout page: front matter (`id`, `title`, `personal: yes` for a copy of their own to each player with their
- * recruit's name typed in, `page name`, and `from`, the gallery entry its words come from) and an HTML body
+ * recruit's name typed in, `page name`, `from`, the gallery entry its words come from, and `to: one player` for a paper the GM
+ * gives one player alone, picked when it is given) and an HTML body
  * (core/handouts.mjs renders it: `<typed>…</typed>`, `<typed field="character" fallback="…"/>`).
  */
 export function readHandout(text) {
@@ -245,13 +246,16 @@ export function readHandout(text) {
     if (!m) throw new Error(`front matter lines are "key: value" (got "${line}")`);
     front[m[1]] = m[2].trim();
   }
-  for (const key of Object.keys(front)) if (!["id", "title", "personal", "page name", "from"].includes(key)) throw new Error(`"${key}" is not a front matter field of a handout`);
+  for (const key of Object.keys(front)) if (!["id", "title", "personal", "page name", "from", "to"].includes(key)) throw new Error(`"${key}" is not a front matter field of a handout`);
   if (!front.id) throw new Error("a handout needs an id");
+  if (front.to !== undefined && front.to !== "one player") throw new Error(`a handout goes "to: one player", or to the table when it says nothing (got "${front.to}")`);
+  if (front.to && front.personal === "yes") throw new Error("a handout for one player is already their own: drop personal");
   return {
     id: front.id,
     title: front.title ?? null,
     ...(front.personal === "yes" ? { personal: true } : {}),
     ...(front["page name"] ? { pageName: front["page name"] } : {}),
+    ...(front.to ? { to: "one" } : {}),
     from: front.from ?? null,
     body: lines.slice(end + 1).join("\n").trim()
   };

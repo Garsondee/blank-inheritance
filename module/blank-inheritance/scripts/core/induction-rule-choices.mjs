@@ -45,7 +45,7 @@ function skillOfLabelKey(label) {
  * sf2e's Society Scout lists "Piloting" with the value "society", so the value cannot be trusted to say
  * which skill the player is choosing and the label can.
  */
-function keyOfChoice(choice) {
+export function keyOfChoice(choice) {
   const fromLabel = skillOfLabelKey(choice?.label);
   if (fromLabel) return fromLabel;
   const value = choice?.value;

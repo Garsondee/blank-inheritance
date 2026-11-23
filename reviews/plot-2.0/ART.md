@@ -203,6 +203,7 @@ the old plot is replaced). Then each goes through scene geometry (section 2a). A
 
 | Scene | Place | File | Status |
 | --- | --- | --- | --- |
+| E0 The Induction (Session 0) | The landing: the world from very high up, the bay, the city, the island | `place-from-up-here.png` | her pick (round 15), reused: E0 plays on the landing, so its picture is the same painting the table gathers on (C73); no new picture needed (QA's D2, through the Boss, 23 November) |
 | E1 Cold open, First light | The glass crater at first light under Absalom's walls, two hundred years ago; no figures (the six are cards on the rim) | `place-first-light.png` | chosen with the Boss (round 21, D153; her check before play): close walls of square bell towers and one spire, hard black glass with a violet spark, an open floor of grass in front for the six cards; a wisp of steam added by edit (round 22); upscaled |
 | E1 S1 From Up Here | The world from very high up: the bay, the city, the island | `place-from-up-here.png` | her pick (round 15): her own hand-painted version, the artificial island made much smaller beside the city, under its mountains and the curve of the world |
 | E1 S1 The Mind's Eye, dawn | A Kurose kitchen: the wireless, the bag by the door | `place-a-kurose-kitchen.png` | reused, chosen with the Boss (D153; her check before play): no person in it, a floor and a lamp for the cards, the wireless and the packed bag the glimpse needs; better than the bell recorder, which shows one strip, not twenty pens; upscaled (round 22) |

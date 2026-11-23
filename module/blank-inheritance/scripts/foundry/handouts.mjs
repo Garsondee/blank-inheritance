@@ -49,6 +49,25 @@ export function handoutPlayers() {
     .map((u) => ({ id: u.id, name: u.name, characterName: u.character?.name ?? null, active: Boolean(u.active) }));
 }
 
+/**
+ * The one player a paper is for (a Book handout with `to: one player`, bi-a67.10): every player account, connected
+ * or not, since such a paper is often given before the evening. Resolves to [userId], or null if the GM closed it.
+ */
+export async function pickHandoutPlayer(title) {
+  const players = handoutPlayers();
+  if (!players.length) {
+    ui.notifications.warn(game.i18n.localize("BLANKINHERITANCE.Runner.NoPlayersToFile"));
+    return null;
+  }
+  const options = players.map((p) => `<option value="${escape(p.id)}">${escape(p.characterName ? `${p.characterName} (${p.name})` : p.name)}</option>`).join("");
+  const id = await foundry.applications.api.DialogV2.prompt({
+    window: { title: game.i18n.format("BLANKINHERITANCE.Runner.GiveToOne", { title: String(title ?? "") }) },
+    content: `<p>${escape(game.i18n.localize("BLANKINHERITANCE.Runner.GiveToOneHint"))}</p><select name="user">${options}</select>`,
+    ok: { callback: (event, button) => button.form.elements.user.value }
+  }).catch(() => null);
+  return id && players.some((p) => p.id === id) ? [id] : null;
+}
+
 function escape(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

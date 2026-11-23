@@ -29,9 +29,10 @@ function startTags(html) {
   return tags;
 }
 
-test("E0's two papers are in the Book: the page for the players, and the letter, personal", () => {
+test("the Book's papers: E0's page for the players and its letter, personal; the cold open's five lines, for one player", () => {
   const ids = handouts.map((h) => h.handout.id).sort();
-  assert.deepEqual(ids, ["the-letter", "the-page-for-the-players"]);
+  assert.deepEqual(ids, ["steves-five-lines", "the-letter", "the-page-for-the-players"]);
+  assert.equal(handouts.find((h) => h.handout.id === "steves-five-lines").handout.to, "one");
   assert.equal(handouts.find((h) => h.handout.id === "the-letter").handout.personal, true);
   for (const { handout } of handouts) assert.match(handout.from, /^DEPTH\.md, the gallery, Handout · /, `${handout.id} says which gallery entry its words come from`);
 });
@@ -60,6 +61,29 @@ test("the letter is each player's own, with their recruit's name typed in, or a 
   assert.match(plan.pages[0].content, /Aiko Mori/);
   assert.match(plan.pages[1].content, /the recruit/, "a player with no recruit yet gets the fallback");
   assert.deepEqual(plan.pages[0].ownership, { default: 0, u1: 2 }, "only that player reads their copy");
+});
+
+test("a paper for one player alone reaches that player and nobody else", () => {
+  const lines = handouts.find((h) => h.handout.id === "steves-five-lines").handout;
+  const plan = planHandout(lines, { audience: ["u2"], players: PLAYERS });
+  assert.equal(plan.toTable, false);
+  assert.deepEqual(plan.recipients, ["u2"]);
+  assert.deepEqual(plan.entry.grants, { u2: 2 }, "the table is never granted it");
+  assert.equal(plan.pages.length, 1);
+  assert.equal(plan.pages[0].ownership, null, "the page inherits the entry, which only that player can see");
+  assert.match(plan.pages[0].content, /Put it in your coat\./);
+  const paper = (...front) => ["---", ...front, "---", "<p>x</p>"].join("\n");
+  assert.equal(readHandout(paper("id: x", "to: one player")).to, "one");
+  assert.throws(() => readHandout(paper("id: x", "to: Steve")), /to: one player/);
+  assert.throws(() => readHandout(paper("id: x", "to: one player", "personal: yes")), /drop personal/);
+});
+
+test("the Give button asks whose a one-player paper is, and gives the rest to the table", () => {
+  const src = readFileSync(path.join(REPO, "module", "blank-inheritance", "scripts", "foundry", "book.mjs"), "utf8");
+  assert.ok(src.includes('handout.to === "one" ? await pickHandoutPlayer('), "a one-player paper asks whose it is");
+  assert.ok(src.includes("if (!audience) return;"), "closing the picker gives nothing");
+  const lang = JSON.parse(readFileSync(path.join(REPO, "module", "blank-inheritance", "lang", "en.json"), "utf8"));
+  assert.ok(lang.BLANKINHERITANCE.Runner.GiveToOne && lang.BLANKINHERITANCE.Runner.GiveToOneHint);
 });
 
 test("a broken paper stops the build, and a Give card must name one that exists", async () => {

@@ -2228,7 +2228,7 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
    */
   async #grantBackgroundFeat(actor, backgroundUuid, background) {
     const source = (await fromUuid(backgroundUuid))?.toObject();
-    const grant = backgroundFeatGrant(source);
+    const grant = backgroundFeatGrant(source, this.state.background.choices);
     if (!grant) return null;
     const feat = await fromUuid(grant.uuid);
     const embedded = actor.items.find((i) => i.type === "background");

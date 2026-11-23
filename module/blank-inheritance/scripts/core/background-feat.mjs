@@ -16,9 +16,40 @@
  * Pure: no Foundry.
  */
 
-/** The background's one granted feat ({uuid, name, ...}), or null. sf2e's backgrounds grant one or none. */
-export function backgroundFeatGrant(backgroundSource) {
-  const grants = Object.values(backgroundSource?.system?.items ?? {}).filter((g) => typeof g?.uuid === "string" && /\.feats\.Item\./.test(g.uuid));
+import { keyOfChoice } from "./induction-rule-choices.mjs";
+
+const FEAT_UUID = /^Compendium\.sf2e\.feats\.Item\.[A-Za-z0-9]{16}$/;
+const SELECTION = /^\{item\|flags\.system\.rulesSelections\.([A-Za-z0-9_]+)(?:\.([A-Za-z0-9_]+))?\}$/;
+
+/**
+ * The feat a GrantItem rule names: a UUID, or a template filled from one of the background's own questions
+ * ("{item|flags.system.rulesSelections.advocate.feat}": Advocate's chosen option's feat), answered from the player's picks.
+ * Null when it names no feat, or a question the terminal did not ask (sf2e's choice-of-feat backgrounds stay on the sheet).
+ */
+function featOfGrantRule(rule, rules, picks) {
+  const uuid = rule?.uuid;
+  if (typeof uuid !== "string") return null;
+  if (FEAT_UUID.test(uuid)) return uuid;
+  const m = uuid.match(SELECTION);
+  if (!m) return null;
+  const question = rules.find((r) => r?.key === "ChoiceSet" && r.flag === m[1]);
+  const chosen = Array.isArray(question?.choices) ? question.choices.find((c) => picks?.[m[1]] != null && keyOfChoice(c) === picks[m[1]]) : null;
+  const value = m[2] ? chosen?.value?.[m[2]] : chosen?.value;
+  return typeof value === "string" && FEAT_UUID.test(value) ? value : null;
+}
+
+/**
+ * The background's one granted feat ({uuid, name?}), or null. sf2e grants it in `system.items` (most), or by a GrantItem rule
+ * (Escaped Experiment, Chevalier, Trooper... sixteen; the QA Agent's run, 2026-11-23), which #prepareAbcSource strips with every
+ * other grant rule, so it is read here before that. Never more than one.
+ *
+ * @param picks  the player's answers to the background's own questions, by flag (state.background.choices)
+ */
+export function backgroundFeatGrant(backgroundSource, picks = {}) {
+  const items = Object.values(backgroundSource?.system?.items ?? {}).filter((g) => typeof g?.uuid === "string" && FEAT_UUID.test(g.uuid));
+  const rules = Array.isArray(backgroundSource?.system?.rules) ? backgroundSource.system.rules : [];
+  const byRule = rules.filter((r) => r?.key === "GrantItem").map((r) => featOfGrantRule(r, rules, picks)).filter(Boolean).map((uuid) => ({ uuid }));
+  const grants = [...items, ...byRule.filter((g) => !items.some((i) => i.uuid === g.uuid))];
   return grants.length === 1 ? grants[0] : null;
 }
 

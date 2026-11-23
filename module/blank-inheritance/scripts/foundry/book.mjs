@@ -47,7 +47,7 @@ import { fetchModuleJson, writeStorageJson } from "./io.mjs";
 import { checkConsoleProvider, currentCheck, openCheckConsole, partyLevel, sessionResults, setCheckConsoleProvider, standardDc } from "./check-console.mjs";
 import { closeChoicePrompt, currentChoicePrompt, openChoicePrompt } from "./choice-prompt.mjs";
 import { setUpFight } from "./fight-setup.mjs";
-import { fileHandout } from "./handouts.mjs";
+import { fileHandout, pickHandoutPlayer } from "./handouts.mjs";
 import { summonToStage } from "./stage.mjs";
 import { primeStagePortraits, stagePortraitFor, summonDescriptorFor } from "./stage-cast.mjs";
 import { applySoundscape } from "./audio-director.mjs";
@@ -1362,7 +1362,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       handout = brief?.handouts?.find((h) => h.id === lever.handout.handoutId);
     }
     if (!handout) return ui.notifications.warn(`The handout ${lever.handout.handoutId} could not be found.`);
-    await fileHandout(handout, { audience: "table", confirm: false });
+    // A paper for one player alone (`to: one player`, bi-a67.10) asks the GM whose it is; any other goes to the table.
+    const audience = handout.to === "one" ? await pickHandoutPlayer(handout.title ?? handout.id) : "table";
+    if (!audience) return;
+    if (!(await fileHandout(handout, { audience, confirm: false }))) return;
     await recordLogEntry({ text: `Gave: ${handout.title ?? handout.id}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}/${lever.id}` }).catch(() => {});
     // Giving the paper gives the objective it carries (D059): the press was the deliberate act, so nothing more is asked.
     for (const o of (scene.objectives ?? []).filter((x) => x.lever === lever.id && x.act === "give")) {

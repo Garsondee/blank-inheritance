@@ -464,3 +464,7 @@ refuses a Give card naming no paper, two papers with one id, and a body that doe
 own HTML allowlist is checked by `test/book/handouts.test.mjs`. Pressing the card files it in Papers, as every handout
 is filed (`design/handouts.md`). The leak scan counts a paper's words as told. E0 gives two: the page for the players
 and the letter.
+
+`to: one player` (bi-a67.10) makes a paper one player's alone: pressing its Give card asks the GM whose it is, from
+every player account, connected or not (such a paper is often given before the evening), and the journal is opened to
+that player only; closing the picker gives nothing. It cannot also be `personal`. The cold open's five lines are one.

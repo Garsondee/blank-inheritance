@@ -598,6 +598,8 @@
       "InPapers": "In their Papers",
       "NoPlayers": "Nobody else is connected to show it to.",
       "NoPlayersToFile": "There is nobody to hand it to yet: no player accounts exist.",
+      "GiveToOne": "Give \"{title}\" to whom?",
+      "GiveToOneHint": "This paper is for one player alone. Nobody else will see it.",
       "SceneMissing": "That scene's brief could not be loaded — check it has been pushed to the server.",
       "CritSuccess": "Crit success",
       "Success": "Success",
