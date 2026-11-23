@@ -18,7 +18,7 @@
  */
 
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCast, parseEpisode, parsePage, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
@@ -337,12 +337,36 @@ export async function buildBook({ write = true, draft = false, rig = false, dir 
   const target = rig ? books : live;
   const out = outDir ?? (rig ? RIG_OUT_DIR : OUT_DIR);
   const files = failed ? null : bookFiles(target);
+  let removed = [];
   if (write && files) {
     if (rig && !outDir && !existsSync(RIG_MODULE_DIR)) throw new Error(`the playtest rig has no copy of the module at ${path.relative(REPO, RIG_MODULE_DIR)}: run \`node tools/playtest/pt.mjs build\` first`);
     await mkdir(out, { recursive: true });
     for (const [name, text] of files) await writeFile(path.join(out, name), text);
+    removed = await pruneEpisodes(out, files);
   }
-  return { books, live, findings, failed, out, files };
+  return { books, live, findings, failed, out, files, removed };
+}
+
+/**
+ * Delete the episode files in `out` that this build no longer writes (a page put back on the line, an episode gone), so the
+ * auto-sync never ships GM-only data the index no longer lists. Only this folder's own episode files are touched: a .json whose
+ * `$schema` is the book-episode schema and whose name is not one the build just wrote (so never the index, nor edits.json).
+ */
+export async function pruneEpisodes(out, files) {
+  const removed = [];
+  for (const name of await readdir(out)) {
+    if (!name.endsWith(".json") || files.has(name)) continue;
+    let doc = null;
+    try {
+      doc = JSON.parse(await readFile(path.join(out, name), "utf8"));
+    } catch {
+      continue;
+    }
+    if (!String(doc?.$schema ?? "").endsWith("book-episode.schema.json")) continue;
+    await rm(path.join(out, name));
+    removed.push(name);
+  }
+  return removed;
 }
 
 /** The compiled files of a set of episodes, by file name, byte for byte as a build writes them: one per episode, and the index. */
@@ -357,7 +381,7 @@ export function bookFiles(set) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("check");
   const rig = process.argv.includes("--rig");
-  const { books, live, findings, failed, out } = await buildBook({ write: !check, draft: process.argv.includes("--draft"), rig });
+  const { books, live, findings, failed, out, removed } = await buildBook({ write: !check, draft: process.argv.includes("--draft"), rig });
   for (const f of findings) console.log(`${f.level === "error" ? "ERROR" : "warn "} ${f.file}${f.line ? `:${f.line}` : ""}  ${f.message}`);
   const count = (set) => set.reduce((n, b) => n + b.scenes.length, 0);
   const target = rig ? books : live;
@@ -368,4 +392,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   const line = onTheLine ? `; ${onTheLine} page(s) on the line (${RIG_ONLY}) ${rig ? "included" : "left out"}` : "";
   console.log(`${check ? "CHECKED" : "BUILT"}${rig ? " FOR THE RIG" : ""}: ${target.length} episode(s), ${count(target)} scene(s), ${findings.length} warning(s)${line}${check ? "" : ` -> ${path.relative(REPO, out)}`}.`);
+  if (removed?.length) console.log(`Removed, no longer built: ${removed.join(", ")}.`);
 }

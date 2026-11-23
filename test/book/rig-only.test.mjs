@@ -192,3 +192,20 @@ test("the real Book reads which of its pages are on the line: every one of them 
   const { books } = await readBook();
   for (const book of books) for (const id of book.files.rig) assert.ok(book.scenes.some((s) => s.id === id), `${id} is on the line but not a page`);
 });
+
+test("a page put back on the line leaves no episode file behind, and the build touches nothing else in the folder", async () => {
+  const f = fixture();
+  const page = path.join(f.dir, "t2", "01-only.md");
+  const onTheLine = readFileSync(page, "utf8");
+  writeFileSync(page, onTheLine.replace(/^rig only: yes\r?\n/m, ""));
+  assert.equal((await buildBook({ dir: f.dir, outDir: f.live, known: {} })).failed, false);
+  assert.ok(existsSync(path.join(f.live, "t2.json")), "live while off the line");
+  writeFileSync(path.join(f.live, "edits.json"), JSON.stringify({ $schema: "../schema/book-edits.schema.json", entries: {} }));
+  writeFileSync(path.join(f.live, "notes.json"), "{ not json");
+  writeFileSync(page, onTheLine);
+  const { removed } = await buildBook({ dir: f.dir, outDir: f.live, known: {} });
+  assert.deepEqual(removed, ["t2.json"]);
+  assert.equal(existsSync(path.join(f.live, "t2.json")), false, "back on the line: its old file is gone");
+  for (const kept of ["t1.json", "index.json", "edits.json", "notes.json"]) assert.ok(existsSync(path.join(f.live, kept)), `${kept} is kept`);
+  assert.deepEqual(json(path.join(f.live, "index.json")).episodes.map((e) => e.id), ["t1"]);
+});
