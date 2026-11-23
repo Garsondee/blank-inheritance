@@ -86,7 +86,7 @@ export async function runGmWalker({ seat, plan, signal, file = () => {}, log = (
     observations[scene.id] = seen;
     const started = Date.now();
     try {
-      await walkPage({ seat, scene, seen, signal, log, rollWaitMs, choiceWaitMs, ref: plan.ref ?? "episode-c1e1-mothers-maiden-name" });
+      await walkPage({ seat, scene, seen, signal, log, rollWaitMs, choiceWaitMs, ref: plan.ref ?? null });
     } catch (error) {
       seen.error = seen.error ?? error.message;
       log(`${scene.id}: ${error.message}`);

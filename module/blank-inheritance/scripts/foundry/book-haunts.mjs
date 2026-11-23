@@ -31,8 +31,8 @@ import { recordLogEntry } from "./session-log.mjs";
 
 const DEGREE_LABEL = { crit: "critical success", success: "success", fail: "failure", critfail: "critical failure" };
 
-/** Which episode's rumours and events apply: the one the table was last live in, Episode One before any. */
-export const hauntEpisode = (state) => state.story ?? "c1e1";
+/** Which episode's rumours and events apply: the one the table was last live in; none before any (the old "c1e1" default left with the old plot, D154). */
+export const hauntEpisode = (state) => state.story ?? null;
 
 /** What the haunt engine has stored, plus tonight's visit and whose rest it is: the input of core/book/haunt.mjs#hauntView. */
 export function hauntContext(page, state) {

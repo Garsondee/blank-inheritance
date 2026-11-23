@@ -364,12 +364,12 @@ async function allScenes() {
  */
 async function storyPlace(scene) {
   if (scene.kind === "improvised") {
-    const story = await loadEpisode(bookState().story ?? "c1e1");
+    const story = await loadEpisode(bookState().story ?? (await loadIndex()).episodes?.[0]?.id ?? null);
     const number = story?.episode?.number ?? 0;
     return { sceneId: scene.id, n: number * 100 + 60 + (scene.order ?? 0), title: `E${number} · Made at the table · ${scene.title}` };
   }
   if (scene.kind === "haunt") {
-    const story = await loadEpisode(bookState().story ?? "c1e1");
+    const story = await loadEpisode(bookState().story ?? (await loadIndex()).episodes?.[0]?.id ?? null);
     const number = story?.episode?.number ?? 0;
     return { sceneId: scene.id, n: number * 100 + 80 + (scene.order ?? 0), title: `E${number} · The night · ${scene.title}` };
   }
@@ -1436,6 +1436,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     if (lever?.tool === "equipment-locker") {
       const { openEquipmentPanel } = await import("./equipment-panel.mjs");
       openEquipmentPanel();
+    } else if (lever?.tool === "record-of-the-six") {
+      // GM-only: a page per recruit to write the Induction's answers on, read again by later pages (bi-a67.22).
+      const { openRecordOfSix } = await import("./record-of-six.mjs");
+      await openRecordOfSix();
     }
   }
 

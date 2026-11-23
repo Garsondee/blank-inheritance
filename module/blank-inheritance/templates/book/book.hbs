@@ -537,7 +537,11 @@
             {{/if}}
             {{#if tool}}
             <div class="bi-lever__actions">
+              {{#if (eq tool "record-of-the-six")}}
+              <button type="button" class="bi-book__button bi-book__button--primary" data-action="tool" data-lever-id="{{id}}"><i class="fa-solid fa-feather" aria-hidden="true"></i> Open the record of the six (only you see it)</button>
+              {{else}}
               <button type="button" class="bi-book__button bi-book__button--primary" data-action="tool" data-lever-id="{{id}}"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Open the Equipment Locker on every screen</button>
+              {{/if}}
             </div>
             {{/if}}
             {{#if departure}}

@@ -585,10 +585,10 @@ export class Hub {
 
   /**
    * The GM walker (bots/gm-walker.mjs): a whole episode of the GM Book (or the haunts), or the pages named, run by script through the
-   * Book's own buttons, with the player bots rolling and choosing in their own windows. `episode` is a Book id ("c1e1", "haunts") or an
+   * Book's own buttons, with the player bots rolling and choosing in their own windows. `episode` is a Book id ("e0", "haunts"; the Book's first when none is named) or an
    * episode file's id. Its findings go on the board under the "walker" channel; its full record is walk.json.
    */
-  async startWalker({ episode = "c1e1", scenes = [], rollDelayMs = 1500 } = {}) {
+  async startWalker({ episode = null, scenes = [], rollDelayMs = 1500 } = {}) {
     const store = this.requireRun();
     if (this.walk && !this.walk.result && !this.walk.error) return "A walk is already under way: `pt walk status`.";
     const spec = this.roster.seats.find((s) => s.brain === "walker");
@@ -601,7 +601,8 @@ export class Hub {
     const { buildWalkPlan } = await import("../core/walk-plan.mjs");
     const { runGmWalker } = await import("../bots/gm-walker.mjs");
     const { books } = this.loadAuthored();
-    const book = books.find((b) => b.episode?.id === episode || b.episode?.ref === episode);
+    // no episode named: the Book's first (the old default, "c1e1", left with the old plot, D154)
+    const book = episode ? books.find((b) => b.episode?.id === episode || b.episode?.ref === episode) : books.find((b) => b.episode?.id !== "haunts") ?? null;
     if (!book) return `There is no Book episode "${episode}" (the Book has ${books.map((b) => b.episode?.id).join(", ")}).`;
     const plan = buildWalkPlan(book, { scenes });
     const filed = new Set();

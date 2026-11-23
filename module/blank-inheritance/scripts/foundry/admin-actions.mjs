@@ -471,9 +471,11 @@ export async function setClock(day, quarter) {
  * cued, and the clock is set to the moment the episode dates it to.
  */
 export async function jumpToScene(episodeId, briefId) {
-  if (!isGM() || !episodeId || !briefId) return false;
+  if (!isGM() || !briefId) return false;
   await openBookOnBrief(briefId);
-  const episode = await loadEpisode(episodeId);
+  // The clock comes from the episode file, when there is one. A Book episode with none (2.0's E0), or one that left the build
+  // (the old Episode One, D154), still jumps: the Book opens and the scene is cued; only the clock is left alone (QA R1, 2026-11-23).
+  const episode = episodeId ? await loadEpisode(episodeId).catch(() => null) : null;
   const entry = (episode?.scenes ?? []).find((s) => s.briefRef === briefId);
   if (entry && Number.isInteger(entry.day) && entry.quarter) await setClock(entry.day, entry.quarter);
   const scene = sceneForBrief(briefId);

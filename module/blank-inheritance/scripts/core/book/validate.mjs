@@ -19,7 +19,7 @@ import { wordCount } from "./view.mjs";
 import { normalizeRumourSets, rumourSetProblems } from "../rumours.mjs";
 
 /** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
-export const TOOLS = Object.freeze(["equipment-locker"]);
+export const TOOLS = Object.freeze(["equipment-locker", "record-of-the-six"]);
 
 export const BUDGET = Object.freeze({ levers: 10, people: 6, landings: 5, readWords: 520, speechWords: 1500, blurb: 90 });
 

@@ -90,7 +90,8 @@ The android, the leshy, and an automaton or a poppet if one is built: any people
 
 ### Talk · Four questions, round the table {#four-questions}
 gets: Each recruit's road in, who is home, their hope and fear, and why they report: each answer written in the record of the six, and read again.
-Once the recruits are made, ask each player four things, and write the answers down. The road is read again at once, in The Road In; who is home, on every liberty, at Home; hope and fear, at each level mark; and why they stayed, on the night they meet the one who ran.
+tool: record-of-the-six
+Once the recruits are made, ask each player four things, and write the answers down on their recruit's page in the record of the six (the key below opens it; only you see it). Their people, background, Lore and feat and credits left go on the same page, and your read of the six classes together on its last page. The road is read again at once, in The Road In; who is home, on every liberty, at Home; hope and fear, at each level mark; and why they stayed, on the night they meet the one who ran.
 
 - "Where does your recruit live, and so which road brings them in? The ferry, a lorry, the tram or the train, or the letter on the mat at home."
 - "Who is home? Family in Kurose, or a letter to somebody a long way off."

@@ -66,10 +66,8 @@ export async function cueScene(sceneId, { transitionType, transitionDuration, tr
 // shape as sync.mjs's own REAL_EPISODE_PATHS, since a genuinely missing
 // episode just means findSceneAuthoring finds no match (issue #166: "not
 // found" already correctly means "no gate applies").
-const EPISODE_PATHS_FOR_GATE = [
-  "data/campaign/episodes/episode-c1e1-mothers-maiden-name.json",
-  "data/campaign/episodes/episode-c1e2-scheduled-exercise.json"
-];
+// Empty since 2026-11-23: both old episodes left the build (D154); 2.0 names its episode files here as they are built.
+const EPISODE_PATHS_FOR_GATE = [];
 
 /** Resolves a live Scene's `briefRef` flag back to its narrative scene's authoring block, or null if untracked. */
 async function resolveSceneAuthoring(scene) {
