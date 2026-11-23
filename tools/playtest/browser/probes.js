@@ -74,7 +74,10 @@ const nameHits = (canaries, places) => {
     if (!c || typeof c !== "object" || !c.name) continue;
     const escaped = String(c.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const re = new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=[^\\p{L}\\p{N}]|$)`, "iu");
-    const where = places.find((p) => re.test(p.text));
+    // The person's own caption says the word by design (M2): take each of its `except` phrases out, so the name still counts
+    // anywhere else on the screen.
+    const strip = (text) => (c.except ?? []).reduce((t, phrase) => t.split(String(phrase).toLowerCase()).join(" "), String(text).toLowerCase());
+    const where = places.find((p) => re.test(c.except ? strip(p.text) : p.text));
     if (where) hits.push({ canary: `name: ${c.name}`, where: where.where });
   }
   return hits;

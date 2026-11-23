@@ -418,11 +418,20 @@ test("a paper the players are given counts as told: a GM line it quotes is never
   assert.ok(!canaryStrings([book]).includes("The vault behind the left door holds the sample ledger."));
 });
 
-test("a name the person's own caption says aloud is never a canary (QA, M2): the caption is shown by design", () => {
+test("a name inside the person's own caption is skipped there only, and still caught anywhere else (the Boss, M2)", () => {
   const book = { episode: { id: "t1" }, scenes: [], cast: [
     { id: "chalk", name: "Auntie Chalk", short: "Chalk", called: "the goblin with the chalk" },
     { id: "tanuma", name: "Miss Tanuma", short: "Tanuma", called: "the patient young clerk" }
   ] };
-  const names = heldBackNames([book], { knownNames: new Set(), flags: new Set() }).map((h) => h.name);
-  assert.deepEqual(names, ["Auntie Chalk", "Miss Tanuma", "Tanuma"], "Chalk alone is in her own caption; her full name is not");
+  const held = heldBackNames([book], { knownNames: new Set(), flags: new Set() });
+  assert.deepEqual(held.map((h) => h.name), ["Auntie Chalk", "Chalk", "Miss Tanuma", "Tanuma"], "every name is still held back");
+  assert.deepEqual(held.find((h) => h.name === "Chalk").except, ["the goblin with the chalk"], "with her own caption as its exception");
+  assert.equal(held.find((h) => h.name === "Tanuma").except, undefined);
+  const canaries = canaryStrings([book], [], { knownNames: new Set(), flags: new Set() }).filter((c) => typeof c === "object");
+  const src = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "playtest", "browser", "probes.js"), "utf8");
+  const run = (innerText) => JSON.parse(JSON.stringify(vm.runInNewContext(`${src}
+;probes.leakUi(canaries)`, { document: { body: { innerText } }, window: {}, canaries }))).ui.map((h) => h.canary);
+  assert.deepEqual(run("THE GOBLIN WITH THE CHALK rings her bell."), [], "her own caption, in any case, is no leak");
+  assert.deepEqual(run("The goblin with the chalk. Chalk says no."), ["name: Chalk"], "the name anywhere else still is");
+  assert.deepEqual(run("Auntie Chalk waves."), ["name: Auntie Chalk", "name: Chalk"], "her full name, and the short name in it");
 });

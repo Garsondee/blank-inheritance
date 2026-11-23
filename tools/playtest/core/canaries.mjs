@@ -171,13 +171,15 @@ export const nameKeyOfCast = (p) => p?.npc ?? p?.id ?? null;
 export function heldBackNames(books, { knownNames = null, flags = null } = {}) {
   const out = [];
   const seen = new Set();
-  const put = (name, person, why) => {
+  const put = (name, person, why, except) => {
     const n = flat(name ?? "");
     if (n.length < 3 || seen.has(n)) return;
     seen.add(n);
-    out.push({ name: n, person, why });
+    out.push({ name: n, person, why, ...(except ? { except } : {}) });
   };
-  // A name the person's own caption says aloud is shown by design (QA, M2: "the goblin with the chalk"), so it is never a canary.
+  // A name the person's own caption says aloud ("the goblin with the chalk") is what the table calls them, shown by design (the
+  // Boss, M2): the canary keeps the name, with that caption as its exception, and the probe takes the caption's words out of the
+  // text before it looks, so the name is still caught anywhere else.
   const inCaption = (name, called) => {
     const escaped = flat(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=[^\\p{L}\\p{N}]|$)`, "iu").test(String(called ?? ""));
@@ -185,8 +187,9 @@ export function heldBackNames(books, { knownNames = null, flags = null } = {}) {
   for (const book of books ?? []) {
     for (const p of book.cast ?? []) {
       if (knownNames && typeof p.called === "string" && p.called.trim() && !knownNames.has(nameKeyOfCast(p))) {
-        if (!inCaption(p.name, p.called)) put(p.name, p.id, `held back until the table learns it (called "${p.called.trim()}")`);
-        if (p.short && p.short !== p.name && !inCaption(p.short, p.called)) put(p.short, p.id, "the short name of a held-back person");
+        const except = (name) => (inCaption(name, p.called) ? [flat(p.called)] : undefined);
+        put(p.name, p.id, `held back until the table learns it (called "${p.called.trim()}")`, except(p.name));
+        if (p.short && p.short !== p.name) put(p.short, p.id, "the short name of a held-back person", except(p.short));
       }
       if (flags && p["true name"] && !flags.has(p["known when"])) {
         for (const n of String(p["true name"]).split(",")) put(n, p.id, `a true name, until "${p["known when"]}" is set`);
@@ -203,7 +206,7 @@ export function heldBackNames(books, { knownNames = null, flags = null } = {}) {
  * `extra` strings are the caller's own and are searched as they are.
  */
 export function canaryStrings(books, extra = [], { objectives = [], revealed = new Set(), knownNames = null, flags = null } = {}) {
-  return [...lineCanaries(books, extra, { objectives, revealed }), ...heldBackNames(books, { knownNames, flags }).map(({ name }) => ({ name }))];
+  return [...lineCanaries(books, extra, { objectives, revealed }), ...heldBackNames(books, { knownNames, flags }).map(({ name, except }) => (except ? { name, except } : { name }))];
 }
 
 function lineCanaries(books, extra, { objectives, revealed }) {

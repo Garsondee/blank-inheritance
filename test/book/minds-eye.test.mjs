@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readBook, rigOnlyLine } from "../../tools/book/build.mjs";
 import { heldBackNames } from "../../tools/playtest/core/canaries.mjs";
+import { emptyBookState, recordPicks } from "../../module/blank-inheritance/scripts/core/book/state.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const { books } = await readBook();
@@ -76,4 +77,14 @@ test("the close: where each recruit is tonight and the bells, answered and never
   assert.deepEqual(bells.options.map((o) => o.effects.map((e) => e.flag)), [["bells-answered"], ["newcomer-to-the-bells"]]);
   assert.deepEqual(close.landings.map((l) => l.id), ["found", "away"]);
   for (const l of close.landings) assert.deepEqual(l.effects ?? [], [], `${l.id} sets no flag: the choice does`);
+});
+
+test("a table with both kinds of answer gets both flags, and Bell Street can name the newcomer (the Boss, M1)", () => {
+  const close = pages.at(-1);
+  const bells = close.levers.find((l) => l.id === "the-bells");
+  const [told, nobody] = bells.options.map((o) => o.id);
+  const state = recordPicks(emptyBookState(), close, bells, { u1: told, u2: told, u3: nobody }, { names: { u1: "Aiko", u2: "Ren", u3: "Sam" }, at: 1 });
+  assert.ok(state.flags["bells-answered"], "some answered");
+  assert.ok(state.flags["newcomer-to-the-bells"], "and one was never told");
+  assert.deepEqual(state.flags["newcomer-to-the-bells"].who, ["Sam"], "the newcomer is named");
 });
