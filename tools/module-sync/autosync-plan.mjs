@@ -243,18 +243,27 @@ export function createScheduler(timing = DEFAULT_TIMING) {
     /** For the status file. */
     snapshot() {
       return Object.fromEntries(
-        LANE_NAMES.map((n) => [n, { pending: lanes[n].dirty, kinds: [...lanes[n].kinds].sort(), running: lanes[n].running, failures: lanes[n].failures, retryAt: lanes[n].retryAt }])
+        LANE_NAMES.map((n) => [n, { pending: lanes[n].dirty, kinds: [...lanes[n].kinds].sort(), running: lanes[n].running, startedAt: lanes[n].running ? lanes[n].lastStartAt : null, failures: lanes[n].failures, retryAt: lanes[n].retryAt }])
       );
     }
   };
 }
 
+/** The longest a deploy or an audio upload may run before the daemon stops it. */
+export const LANE_TIMEOUT_MS = 90 * 60_000;
+
 /**
  * The daemon writes a heartbeat; a pid alone is not proof it is still ours
- * (Windows reuses them after a reboot).
+ * (Windows reuses them after a reboot). A lane that is running counts as a
+ * heartbeat until its own timeout. Found 2026-11-23: a deploy with art ran for
+ * eight minutes inside one tick, the heartbeat went stale, `status` called the
+ * daemon dead, and a start put a second daemon beside it; the two pushed at
+ * once, and both deploys failed their check.
  */
-export function daemonAlive(state, now, pidAlive, staleMs = 60_000) {
-  return Boolean(state?.pid && typeof state.heartbeat === "number" && now - state.heartbeat < staleMs && pidAlive(state.pid));
+export function daemonAlive(state, now, pidAlive, staleMs = 60_000, laneMs = LANE_TIMEOUT_MS) {
+  if (!state?.pid || typeof state.heartbeat !== "number" || !pidAlive(state.pid)) return false;
+  if (now - state.heartbeat < staleMs) return true;
+  return LANE_NAMES.some((n) => state[n]?.running === true && typeof state[n].startedAt === "number" && now - state[n].startedAt < laneMs);
 }
 
 /** Lines of a deploy's output worth keeping on the status line: what was sent, or exactly why it was refused. */

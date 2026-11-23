@@ -15,6 +15,7 @@ import {
   DEFAULT_TIMING,
   deployFlags,
   kindsFromDiff,
+  LANE_TIMEOUT_MS,
   statusLine,
   summariseDeployOutput,
   WATCH_ROOTS
@@ -257,6 +258,31 @@ test("daemonAlive: needs a live pid AND a recent heartbeat, so a reused pid afte
   assert.equal(daemonAlive(state, 100_000 + 61_000, () => true), false, "heartbeat stale");
   assert.equal(daemonAlive(null, 0, () => true), false);
   assert.equal(daemonAlive({ pid: 1 }, 0, () => true), false, "no heartbeat");
+});
+
+// Found 2026-11-23: a deploy with art ran eight minutes inside one tick, `status` called the daemon dead, a start put a
+// second one beside it, and the two pushed at once; both deploys failed their check.
+test("daemonAlive: a daemon busy in a long deploy is alive until the lane's own timeout, so nobody starts a second one", () => {
+  const busy = { pid: 4242, heartbeat: 100_000, deploy: { running: true, startedAt: 100_000 } };
+  const eightMinutesOn = 100_000 + 8 * 60_000;
+  assert.equal(daemonAlive(busy, eightMinutesOn, () => true), true, "deploying with art, the heartbeat eight minutes old");
+  assert.equal(daemonAlive(busy, 100_000 + LANE_TIMEOUT_MS + 1, () => true), false, "past the lane's timeout it is hung, not busy");
+  assert.equal(daemonAlive(busy, eightMinutesOn, () => false), false, "pid gone");
+  assert.equal(daemonAlive({ ...busy, deploy: { running: false, startedAt: null } }, eightMinutesOn, () => true), false, "idle and silent");
+  assert.equal(daemonAlive({ ...busy, deploy: { running: true } }, eightMinutesOn, () => true), false, "running with no start time proves nothing");
+  const uploading = { pid: 4242, heartbeat: 100_000, audio: { running: true, startedAt: 100_000 } };
+  assert.equal(daemonAlive(uploading, eightMinutesOn, () => true), true, "the audio lane counts too");
+});
+
+test("scheduler: the snapshot says when a running lane started, and forgets it when the lane ends", () => {
+  const s = createScheduler();
+  s.noteEvent("deploy", "module", 0);
+  assert.equal(s.snapshot().deploy.startedAt, null);
+  s.start("deploy", 100_000);
+  assert.deepEqual([s.snapshot().deploy.running, s.snapshot().deploy.startedAt], [true, 100_000]);
+  assert.equal(daemonAlive({ pid: 1, heartbeat: 0, ...s.snapshot() }, 100_000 + 5 * 60_000, () => true), true, "what the daemon writes is what status reads");
+  s.finish("deploy", true, 160_000);
+  assert.deepEqual([s.snapshot().deploy.running, s.snapshot().deploy.startedAt], [false, null]);
 });
 
 test("summariseDeployOutput: keeps the verdict and the reason a refusal gave, drops the file-by-file noise", () => {

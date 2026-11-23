@@ -44,7 +44,7 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { classifyPath, createChangeFilter, createScheduler, daemonAlive, deployFlags, kindsFromDiff, statusLine, summariseDeployOutput, WATCH_ROOTS } from "./autosync-plan.mjs";
+import { classifyPath, createChangeFilter, createScheduler, daemonAlive, deployFlags, kindsFromDiff, LANE_TIMEOUT_MS, statusLine, summariseDeployOutput, WATCH_ROOTS } from "./autosync-plan.mjs";
 import { compareToRecord, currentLocalState, readRecord } from "./deploy-status.mjs";
 import { REPO_ROOT, staleStagecraftBundle } from "./deploy.mjs";
 
@@ -59,7 +59,7 @@ const TICK_MS = 2000;
 const HEARTBEAT_MS = 10_000;
 /** The safety net for dropped events (a git checkout, a watcher buffer overflow) and for a watch root that did not exist yet. */
 const POLL_MS = 10 * 60_000;
-const DEPLOY_TIMEOUT_MS = 90 * 60_000;
+const DEPLOY_TIMEOUT_MS = LANE_TIMEOUT_MS;
 const BUILD_TIMEOUT_MS = 10 * 60_000;
 const MAX_LOG_BYTES = 5 * 1024 * 1024;
 
@@ -128,6 +128,15 @@ function releaseLock() {
     if (Number.parseInt(readFileSync(LOCK, "utf8"), 10) === process.pid) unlinkSync(LOCK);
   } catch {
     // already gone
+  }
+}
+
+/** Whether the lock still names this daemon: one that has lost it to another steps aside. */
+function holdsLock() {
+  try {
+    return Number.parseInt(readFileSync(LOCK, "utf8"), 10) === process.pid;
+  } catch {
+    return false;
   }
 }
 
@@ -358,11 +367,20 @@ async function runDaemon() {
   await evaluate("startup", { startup: true });
   writeState();
 
+  // The heartbeat has a timer of its own: a deploy with art runs for minutes inside one tick (2026-11-23, see
+  // autosync-plan.mjs#daemonAlive). It stops writing once another daemon holds the lock.
+  setInterval(() => {
+    if (holdsLock()) writeState();
+  }, HEARTBEAT_MS);
+
   let busy = false;
   let lastPoll = Date.now();
-  let lastBeat = 0;
   setInterval(async () => {
     if (busy) return;
+    if (!holdsLock()) {
+      log(`the lock is no longer this daemon's (pid ${process.pid}); this one exits and leaves the watching to the other`);
+      process.exit(0);
+    }
     busy = true;
     try {
       const now = Date.now();
@@ -375,10 +393,6 @@ async function runDaemon() {
       }
       const { run } = scheduler.next(now, { paused: existsSync(PAUSED) });
       if (run) await runLane(run);
-      if (Date.now() - lastBeat >= HEARTBEAT_MS) {
-        lastBeat = Date.now();
-        writeState();
-      }
     } catch (err) {
       log(`tick failed: ${err.stack ?? err}`);
     } finally {
