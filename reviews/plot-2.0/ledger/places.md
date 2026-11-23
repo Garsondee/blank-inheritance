@@ -563,7 +563,7 @@ checked: 2026-11-22 · a long block on the north-west shore, facing the city acr
 status: valid
 
 ## at-tram-stop · The tram stop with the violet mark
-meant: The Errand's third stop, further up from the Bell Office: a violet paint mark on a tram-stop wall, guarded for three credits a day by Dame Ottoline Marsh, where steel may be drawn only to the first touch (B1.C1.E1.S8).
+meant: The Errand's third stop, further up from the Bell Office: a violet paint mark on a tram-stop wall, guarded for three credits a day by Dame Ottoline Marsh, where steel may be drawn only to the first touch (B1.C1.E1.S8). It is also the stop for the temples where, on the first morning, nobody gets on and four people get off who have not slept (B1.C1.E1.S2).
 about: A tram stop partway up from the Bell Office, with a timetable board, a bench and a wall, and on the wall a violet paint mark the size of a hand. A knight in full armour, Dame Ottoline Marsh, guards it for the shopkeepers at three credits a day, and will draw on anybody who touches it; in a Kurose street steel goes only to the first touch, with a ward steward counting. At the table: the first freelance the six meet, a misunderstanding with a sword in it, and a friend for the rest of the Book if it is handled well.
 stands: point 3965, 4920
 at: 3965, 4920 · in the map region slope (The Slope)
@@ -682,9 +682,9 @@ at: 5147, 5984 · in the map region old-landing (The Old Landing)
 checked: 2026-11-22 · a small building (90 m2) in the cluster of little buildings round the Paper Lantern, 51 m from its door: a one-man shop, near the bar where he mends a wireless with his glamour off
 status: valid
 
-## at-bridge-checkpoint · The north bridge, and the police checkpoint
-meant: Mine (◇), for the police checkpoint where Sergeant Banba reads a delivery slip on a lorry full of crates and waves the load through as the Banker rings, at ten past six on the first morning; one crate is Cicada's chemical on the island's own stores slip, and he keeps the counterfoil (B1.C1.E1, B1.C1.E1.S2, B1.C1.E1.S11). I put it at the city end of the road bridge that the painted map has between the old waterfront and the island's north-west corner, and made that bridge the island's road for lorries.
-about: The road bridge runs from the end of the old waterfront out over the channel to a squat concrete gatehouse on the island, with a slit in it like a half-shut eye. At the city end, before the bridge begins, the police keep a hut, a striped barrier pole and a brazier; every lorry to or from the island stops here, and the sergeant on duty reads its slip, stamps it and tears off the counterfoil. It is the dullest posting in the force, and the one where all the paper goes past. At the table: where one of the six first hears the Banker, and a paper trail a patient sergeant can follow all Book long.
+## at-bridge-checkpoint · The north bridge
+meant: Mine (◇): the road bridge the painted map has between the old waterfront and the island's north-west corner, ending at a fortified gatehouse; the island's road for lorries. Since 23 November no scene is set here: the Road In's checkpoint is on the hill road (at-hill-road-checkpoint).
+about: The road bridge runs from the end of the old waterfront out over the channel to a squat concrete gatehouse on the island, with a slit in it like a half-shut eye. Lorries for the island cross it all day. At the table: the island's back door for goods, and a long open stretch where anybody crossing can be watched from both ends.
 stands: point 6190, 5105
 at: 6190, 5105 · in the map region old-landing (The Old Landing)
 checked: 2026-11-22 · a point on the old waterfront pier where the painted road bridge to the island begins: the bridge runs about 600 m south-east over the channel to a fortified gatehouse on the island's north-west corner, beside the barracks. It is the only road onto the island the map has, so it is where island lorries pass a city checkpoint
@@ -960,3 +960,11 @@ about: Not a place in Kurose: the scene everybody arrives in when Foundry opens,
 stands: off the map
 checked: 2026-11-23 · a meta place by the Boss Agent's decision: Session 0 is out of character, so it stands on Foundry's landing scene and not on the map; no building is needed and none is taken
 status: off the map
+
+## at-hill-road-checkpoint · The checkpoint on the hill road
+meant: Mine (◇): the police checkpoint where the hill road comes down into Kurose. On the first morning Sergeant Banba reads a delivery slip on a lorry of crates bearing the island's stores seal, with a recruit riding in the cab, and waves it through as the Banker rings, at ten past six; he keeps the counterfoil (B1.C1.E1.S2, B1.C1.E1).
+about: A striped barrier pole across the hill road where it leaves the last terraces and meets the first houses, a police hut with a brazier and a stamp, and a board of the day's count. Every lorry down from the hill country stops here at dawn, and the sergeant on duty reads its slip and tears off the counterfoil. At the table: where one recruit first hears the Banker, and the start of the paper trail a patient sergeant follows all Book long.
+stands: point 4249, 3840
+at: 4249, 3840 · in the map region rail-cut (The Rail Cut)
+checked: 2026-11-23 · a point on the main road that comes down out of the hills from the north, where the wooded slope ends and the first town blocks begin, north of the city station: the road a lorry from the hill country takes into Kurose, well outside the harbour mile. It replaces the north bridge as the checkpoint, because the scene now has the lorry come from the hill country (B1.C1.E1.S2, finding 6)
+status: valid
