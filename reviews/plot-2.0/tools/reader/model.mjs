@@ -176,6 +176,8 @@ const MECH = /^\*\*The mechanics\.\*\*\s*/;
  */
 export function sceneIds(text) {
   const out = [];
+  // a section named outright, in backticks: `E0`, `F8`, `B1.C1.E1/cold-open-first-light` (23 November, the Boss)
+  for (const m of String(text || '').matchAll(/`((?:E\d+|F\d+|P\d+|B\d+)(?:[./][\w./-]*)?)`/g)) if (!out.includes(m[1])) out.push(m[1]);
   let episode = null;
   for (const m of String(text || '').matchAll(/\b(?:E(\d+)\s+)?S(\d+)\b/g)) {
     if (m[1]) episode = m[1];
@@ -235,7 +237,10 @@ export function parseArt(text) {
       status,
       note,
       gmOnly: gmGroup || /GM only/i.test(all),
-      herCheck: /her check/i.test(status),
+      // waiting for her: a crowd she checks herself, or a choice still hers. Not D153's standing note that she sees
+      // every image before play ("her check before play"), which holds nothing up (23 November, the Boss).
+      herCheck: /her pick wanted|waiting for her|for her to choose/i.test(status)
+        || /her check/i.test(status.replace(/her check before play/gi, '')),
       toRedo: /to redo/i.test(status),
       dropped: /dropped|to draw/i.test(status),
       sections,

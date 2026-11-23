@@ -81,9 +81,24 @@ test('a picture row that serves two scenes gives each of them its picture', () =
   assert.deepEqual(sceneIds('E2 S4 The Night Off, S10 The Names Are Still Up'), ['B1.C1.E2.S4', 'B1.C1.E2.S10']);
   assert.deepEqual(sceneIds('E1 S8 The Errand'), ['B1.C1.E1.S8']);
   assert.deepEqual(sceneIds('The whole of Book One'), []);
+  // a section named outright, in backticks, beside or instead of the E/S form
+  assert.deepEqual(sceneIds('`E0` The Induction, the landing'), ['E0']);
+  assert.deepEqual(sceneIds('E1 Cold open, First light `B1.C1.E1/cold-open-first-light`'), ['B1.C1.E1/cold-open-first-light']);
+  assert.deepEqual(sceneIds('`B1.C1.E1/cold-open-first-light`, E1 S1 From Up Here'), ['B1.C1.E1/cold-open-first-light', 'B1.C1.E1.S1']);
+  assert.deepEqual(sceneIds('`place-x.png` is a file, not a section'), []);
   const art = '## 4. The selection\n\n### Places\n\n| Scene | What | File | Status |\n| --- | --- | --- | --- |\n'
     + "| E1 S6 Kit Issue, S9's hatch | The stores | `place-the-stores.png` | chosen |\n";
   assert.deepEqual(parseArt(art)[0].sections, ['B1.C1.E1.S6', 'B1.C1.E1.S9']);
+});
+
+test("a picture waits for her only while it is hers to choose; D153's standing note holds nothing up", () => {
+  const head = '## 4. The selection\n\n### Places\n\n| Scene | What | File | Status |\n| --- | --- | --- | --- |\n';
+  const row = (status) => parseArt(`${head}| \`E0\` | A place | \`place-x.png\` | ${status} |\n`)[0].herCheck;
+  assert.equal(row('chosen with the Boss (round 21, D153; her check before play): no person in it'), false);
+  assert.equal(row('her pick wanted'), true);
+  assert.equal(row('waiting for her'), true);
+  assert.equal(row('her check: a crowd'), true);
+  assert.equal(row('chosen'), false);
 });
 
 test('the reader and the check judge a card the same way: one parser, one context', () => {

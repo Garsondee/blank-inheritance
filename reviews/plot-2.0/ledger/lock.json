@@ -175,5 +175,16 @@
     "D173": "f1571d27d7a3",
     "D174": "71c36edf8349"
   },
-  "validated": {}
+  "validated": {
+    "E0": {
+      "text": "556b56edfb5b",
+      "note": "C67",
+      "on": "2026-11-23"
+    },
+    "B1.C1.E1/cold-open-first-light": {
+      "text": "8ea8293454d2",
+      "note": "C67",
+      "on": "2026-11-23"
+    }
+  }
 }
