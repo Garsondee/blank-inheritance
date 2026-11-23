@@ -28,3 +28,76 @@ is: One of the two who came out of the rift at noon the day before, with a sort 
 
 ## The second who stands apart {#stranger-two}
 is: The other who came out of the rift at noon the day before, with a sort of amnesia: your other new player's own character from the past. Nothing about them rests on who they are until you have asked their player.
+
+## Miss Tanuma {#tanuma}
+npc: tanuma
+short: Tanuma
+called: the patient young clerk
+is: A clerk of the Bell Office, at the recorder of twenty pens. Pinned above her desk is last month's strip with a pencilled question mark beside a two, and she would like somebody to explain it. The six can visit her.
+
+## The woman with the bag {#bag-woman}
+is: Nobody in particular, which is the point: every family keeps a bag packed by the door.
+
+## Sister Marit {#marit}
+npc: marit
+short: Marit
+called: the sunflower sister
+is: A sister of Sarenrae's temple, a leshy who is a sunflower. She tells the approved story and believes it. She walks the six through the temple before the Proof.
+
+## The small boy {#small-boy}
+is: A boy at the temple door who asks where the goddess's other arm went.
+
+## Mayor Okabe {#okabe}
+npc: mayor
+short: Okabe
+is: The tanuki mayor of Kurose, loved and bluffing. His belly is his tell: he pats it when he bluffs. The only person in the Mind's Eye who is named, because his market names him.
+
+## Mr. Ibuki {#ibuki}
+npc: ibuki
+short: Ibuki
+called: the kitsune secretary
+is: The mayor's secretary. He cannot say a false thing without a little blue fire at his ears, and the mayor does not always keep his word.
+
+## Mr. Pell {#pell}
+npc: pell
+short: Pell
+called: the man in grey gloves
+is: Of Croglang Works, the steelworks; later the six's landlord. The envelope he hands up "for the roof" is his first appearance.
+
+## The fishwife {#fishwife}
+is: A fishwife at the market steps who asks whether the mayor will keep his word.
+
+## Auntie Chalk {#chalk}
+npc: chalk
+called: the goblin with the chalk
+is: The goblin who runs the Day Board, the most dangerous room in the city and the best run: nobody ever dies on her floor. The six meet her people in the storm drain on their first night, and her at the Day Board.
+
+## Brother Nine {#brother-nine}
+npc: brother-nine
+called: the automaton
+is: An automaton of the Ninth Hour, off the ferry, who asks for a receipt for its own luggage.
+
+## The freelance who asks {#the-freelance}
+is: A freelance off the ferry who asks the goblin whether the little blue ones are her cousins, and gets the bell rung in his face.
+
+## The woman with the tall bow {#the-archer}
+is: A freelance off the ferry, with a bow taller than she is.
+
+## The three brothers {#three-brothers}
+is: Three freelances in matching armour, off the ferry, on one card.
+
+## The whale seller {#whale-seller}
+is: A man in the harbour square who sells black paper whales on sticks all year, for Whale Night.
+
+## The child at the gnoll {#gnoll-child}
+is: A child on the way home from cram school, rubbing the bronze gnoll's toe for luck in tomorrow's examination.
+
+## Manako {#manako}
+npc: manako
+called: the old man at the window
+is: The old man of the tea house on the Slope, at the corner table by the window that is never shut. The six meet him tomorrow afternoon, on the Errand, without knowing who he is.
+
+## Hori {#hori}
+npc: hori
+called: the night watchman
+is: The night watchman at the tram depot, who was the constable. When a bell rings he stops dead.

@@ -1,0 +1,2 @@
+- bells-answered (log): The bells answered. Each recruit's answer to what they were told to do when the bells ring three, in the record of the six; said back tomorrow afternoon, when a tea room empties on a three, and in Bell Street.
+- newcomer-to-the-bells (log): A newcomer to the bells. A recruit was never told what to do when the bells ring three; Bell Street reads it.

@@ -64,11 +64,20 @@ export function liveBooks(books) {
     if (!onTheLine.has(s.next) && !landings.some((l) => onTheLine.has(l.next))) return s;
     return { ...s, next: onTheLine.has(s.next) ? null : s.next, landings: landings.map((l) => (onTheLine.has(l.next) ? { ...l, next: null } : l)) };
   };
+  // A flag that only pages on the line use (set or read) is theirs: the live Book leaves its declaration out, so it is not
+  // "declared and never used" there. A flag a live page uses stays, and its other half on the line is still a warning.
+  const mentions = (scene, flag) => JSON.stringify(scene).includes(`"flag":${JSON.stringify(flag)}`);
+  const scenesOf = (keep) => books.flatMap((b) => b.scenes.filter((s) => onTheLine.has(s.id) !== keep));
+  const liveScenes = scenesOf(true);
+  const lineScenes = scenesOf(false);
+  const lineOnly = (flag) => !liveScenes.some((s) => mentions(s, flag)) && lineScenes.some((s) => mentions(s, flag));
   const out = [];
   for (const book of books) {
     const scenes = book.scenes.filter((s) => !onTheLine.has(s.id));
     if (!scenes.length && book.scenes.length) continue;
-    out.push({ ...book, scenes: scenes.map(unlink) });
+    const flags = book.episode?.flags;
+    const episode = flags?.some((x) => lineOnly(x.id)) ? { ...book.episode, flags: flags.filter((x) => !lineOnly(x.id)) } : book.episode;
+    out.push({ ...book, episode, scenes: scenes.map(unlink) });
   }
   return out;
 }

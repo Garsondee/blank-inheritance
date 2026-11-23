@@ -209,3 +209,12 @@ test("a page put back on the line leaves no episode file behind, and the build t
   for (const kept of ["t1.json", "index.json", "edits.json", "notes.json"]) assert.ok(existsSync(path.join(f.live, kept)), `${kept} is kept`);
   assert.deepEqual(json(path.join(f.live, "index.json")).episodes.map((e) => e.id), ["t1"]);
 });
+
+test("a flag only pages on the line use is left out of the live episode; one a live page uses stays", () => {
+  const flags = [{ id: "theirs" }, { id: "shared" }, { id: "unused" }];
+  const live = { id: "t1-live", landings: [{ id: "a", effects: [{ type: "set", flag: "shared" }] }] };
+  const line = { id: "t1-line", landings: [{ id: "b", effects: [{ type: "set", flag: "theirs" }, { type: "set", flag: "shared" }] }] };
+  const [book] = liveBooks([{ episode: { id: "t1", flags }, scenes: [live, line], files: { rig: ["t1-line"] } }]);
+  assert.deepEqual(book.episode.flags.map((f) => f.id), ["shared", "unused"], "an unused flag stays, so the whole Book's check still names it");
+  assert.deepEqual(book.scenes.map((s) => s.id), ["t1-live"]);
+});
