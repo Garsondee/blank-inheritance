@@ -40,3 +40,5 @@ told: Then the first road.
 
 ## Notes
 A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.
+
+One road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.
