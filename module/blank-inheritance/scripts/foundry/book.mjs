@@ -904,6 +904,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         l.promptCount = l.promptOpen ? Object.keys(prompt.picks ?? {}).length : 0;
         l.checkOpen = check?.source?.kind === "book" && check?.source?.sceneId === view.scene.id && check?.source?.leverId === l.id;
         l.armed = this.#armed === `lever:${l.id}`;
+        // A paper for one player alone says so on its card (QA C2, bi-a67.10): the GM picks whose it is after the second press.
+        l.handoutToOne = Boolean(l.handout && !l.handout.briefRef && (book?.handouts ?? []).some((h) => h.id === l.handout.handoutId && h.to === "one"));
         // One card open at a time, in place; a card with its question or check out on the table opens itself.
         l.focused = this.#focus === l.id || l.promptOpen || l.checkOpen;
       }

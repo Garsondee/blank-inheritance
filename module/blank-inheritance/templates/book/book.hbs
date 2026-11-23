@@ -531,7 +531,7 @@
             {{#if handout}}
             <div class="bi-lever__actions">
               <button type="button" class="bi-book__oneway {{#if armed}}is-armed{{/if}}" data-action="give" data-lever-id="{{id}}">
-                {{#if armed}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: give it to everyone, kept in their Papers{{else}}<i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Give it to the table{{/if}}
+                {{#if handoutToOne}}{{#if armed}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: choose whose it is, kept in their Papers{{else}}<i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Give it to one player{{/if}}{{else}}{{#if armed}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: give it to everyone, kept in their Papers{{else}}<i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Give it to the table{{/if}}{{/if}}
               </button>
             </div>
             {{/if}}

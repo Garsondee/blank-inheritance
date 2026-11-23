@@ -82,6 +82,10 @@ test("the Give button asks whose a one-player paper is, and gives the rest to th
   const src = readFileSync(path.join(REPO, "module", "blank-inheritance", "scripts", "foundry", "book.mjs"), "utf8");
   assert.ok(src.includes('handout.to === "one" ? await pickHandoutPlayer('), "a one-player paper asks whose it is");
   assert.ok(src.includes("if (!audience) return;"), "closing the picker gives nothing");
+  // QA C2: the card itself says it is for one player, never "Give it to the table".
+  assert.ok(src.includes('h.to === "one"') && src.includes("l.handoutToOne ="), "the lever view knows a one-player paper");
+  const hbs = readFileSync(path.join(REPO, "module", "blank-inheritance", "templates", "book", "book.hbs"), "utf8");
+  assert.match(hbs, /\{\{#if handoutToOne\}\}[^]*?Press again: choose whose it is[^]*?Give it to one player[^]*?\{\{else\}\}[^]*?Give it to the table/);
   const lang = JSON.parse(readFileSync(path.join(REPO, "module", "blank-inheritance", "lang", "en.json"), "utf8"));
   assert.ok(lang.BLANKINHERITANCE.Runner.GiveToOne && lang.BLANKINHERITANCE.Runner.GiveToOneHint);
 });

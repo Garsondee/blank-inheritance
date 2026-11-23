@@ -14,6 +14,7 @@ import { isNameProtected, rawStageId, stageIdFor } from "../core/stage-names.mjs
 import { loadSceneEdits, overlayScene } from "./scene-edits.mjs";
 import { revealName } from "./stage.mjs";
 import { recordLogEntry } from "./session-log.mjs";
+import { bookBrief } from "../core/book-stage-cast.mjs";
 
 /**
  * The plain-data description of a brief's cast member that `summonToStage`
@@ -88,7 +89,8 @@ export function loadBrief(briefRef) {
   if (!briefs.has(briefRef)) {
     briefs.set(briefRef, (async () => {
       const brief = await fetchModuleJson(`data/campaign/scene-briefs/${briefRef}.json`).catch(() => null);
-      if (!brief) return null;
+      // a 2.0 scene has no brief: its briefRef is its GM Book page, and its people are that page's cast (core/book-stage-cast.mjs)
+      if (!brief) return bookBriefFor(briefRef);
       await loadSceneEdits().catch(() => {});
       return overlayScene({ brief }).brief ?? brief;
     })());
@@ -99,6 +101,17 @@ export function loadBrief(briefRef) {
 /** The brief a built scene belongs to (the scene's `briefRef` flag), or null. */
 export function briefOfScene(scene) {
   return loadBrief(scene?.getFlag?.(MODULE_ID, "briefRef") ?? null);
+}
+
+/** A 2.0 scene's Book page as a brief, from the compiled Book this world was sent: everyone in its cast stands there on opening. */
+async function bookBriefFor(pageId) {
+  const index = await fetchModuleJson("data/campaign/book/index.json").catch(() => null);
+  const episodes = [];
+  for (const e of index?.episodes ?? []) {
+    const ep = await fetchModuleJson(`data/campaign/book/${e.id}.json`).catch(() => null);
+    if (ep) episodes.push(ep);
+  }
+  return bookBrief(episodes, pageId);
 }
 
 export function resetStageCastCache() {
