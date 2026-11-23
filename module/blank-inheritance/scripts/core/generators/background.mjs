@@ -108,6 +108,8 @@ export function backgroundCatalogueEntry(spec) {
     trainedSkills: [spec.skill],
     loreSkills: [spec.lore],
     feat: spec.feat.skill ? `${spec.feat.name} (${SKILL_NAMES[spec.feat.skill] ?? spec.feat.skill})` : spec.feat.name,
+    // the skill the feat is taken with, so the terminal can answer its question at creation (core/background-feat.mjs)
+    featSkill: spec.feat.skill ?? null,
     description: `${spec.who} Choose two attribute boosts. One must be to ${ATTRIBUTE_NAMES[a]} or ${ATTRIBUTE_NAMES[b]}, and one is a free attribute boost. You're trained in the ${SKILL_NAMES[spec.skill]} skill and the ${spec.lore} skill. You gain the ${spec.feat.name} skill feat. What you know: ${spec.knows}`
   };
 }

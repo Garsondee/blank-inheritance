@@ -1,0 +1,91 @@
+// 2.0's handouts live in the GM Book (bd bi-a67.19): canon/book/<episode>/handouts/<id>.md, their words from DEPTH.md's
+// gallery, compiled into the episode and given from a Give card (`handout: <id>`). Foundry's server keeps only the HTML on
+// its allowlist (common/constants.mjs) and publishes the rest bare, so every paper is checked against the real list.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildBook, readBook, readHandout } from "../../tools/book/build.mjs";
+import { planHandout } from "../../module/blank-inheritance/scripts/core/handouts.mjs";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const FOUNDRY_CONSTANTS = path.join(REPO, "foundryvtt", "Foundry Virtual Tabletop", "resources", "app", "common", "constants.mjs");
+const PLAYERS = [
+  { id: "u1", name: "Kim", characterName: "Aiko Mori", active: true },
+  { id: "u2", name: "Sam", characterName: null, active: true }
+];
+
+const { books } = await readBook();
+const handouts = books.flatMap((b) => (b.handouts ?? []).map((h) => ({ episode: b.episode.id, handout: h })));
+const pagesOf = (handout) => planHandout(handout, { audience: "table", players: PLAYERS }).pages.filter((p) => p.type === "text");
+
+function startTags(html) {
+  const tags = [];
+  for (const m of html.matchAll(/<([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s=>/]+(?:\s*=\s*"[^"]*")?)*)\s*\/?>/g)) {
+    tags.push({ tag: m[1].toLowerCase(), attrs: [...m[2].matchAll(/([^\s=]+)(?:\s*=\s*"([^"]*)")?/g)].map((a) => a[1]) });
+  }
+  return tags;
+}
+
+test("E0's two papers are in the Book: the page for the players, and the letter, personal", () => {
+  const ids = handouts.map((h) => h.handout.id).sort();
+  assert.deepEqual(ids, ["the-letter", "the-page-for-the-players"]);
+  assert.equal(handouts.find((h) => h.handout.id === "the-letter").handout.personal, true);
+  for (const { handout } of handouts) assert.match(handout.from, /^DEPTH\.md, the gallery, Handout · /, `${handout.id} says which gallery entry its words come from`);
+});
+
+test("every paper renders to tags and attributes Foundry's server keeps", (t) => {
+  if (!existsSync(FOUNDRY_CONSTANTS)) return t.skip("foundryvtt/ source tree absent (gitignored); cannot read the real allowlist.");
+  const source = readFileSync(FOUNDRY_CONSTANTS, "utf8");
+  const tags = new Set(Function(`"use strict"; return (${source.match(/export const ALLOWED_HTML_TAGS = Object\.freeze\((\[[\s\S]*?\])\);/)[1]});`)());
+  const attrs = Function(`"use strict"; return (${source.match(/export const ALLOWED_HTML_ATTRIBUTES = deepFreeze\((\{[\s\S]*?\n\})\);/)[1]});`)();
+  const allowed = (tag, name) => [...(attrs["*"] ?? []), ...(attrs[tag] ?? [])].some((a) => (a.endsWith("*") ? name.startsWith(a.slice(0, -1)) : a === name));
+  for (const { handout } of handouts) {
+    for (const page of pagesOf(handout)) {
+      assert.doesNotMatch(page.content, /<\/?(typed|redact|trig)\b/i, `${handout.id}: a campaign tag survived into the filed page`);
+      for (const { tag, attrs: present } of startTags(page.content)) {
+        assert.ok(tags.has(tag), `${handout.id}: <${tag}> is not in Foundry's ALLOWED_HTML_TAGS`);
+        for (const name of present) assert.ok(allowed(tag, name), `${handout.id}: <${tag} ${name}> would be stripped`);
+      }
+    }
+  }
+});
+
+test("the letter is each player's own, with their recruit's name typed in, or a fallback", () => {
+  const letter = handouts.find((h) => h.handout.id === "the-letter").handout;
+  const plan = planHandout(letter, { audience: "table", players: PLAYERS });
+  assert.equal(plan.pages.length, 2, "a copy for each player");
+  assert.match(plan.pages[0].content, /Aiko Mori/);
+  assert.match(plan.pages[1].content, /the recruit/, "a player with no recruit yet gets the fallback");
+  assert.deepEqual(plan.pages[0].ownership, { default: 0, u1: 2 }, "only that player reads their copy");
+});
+
+test("a broken paper stops the build, and a Give card must name one that exists", async () => {
+  assert.throws(() => readHandout("no front matter"), /front matter/);
+  assert.throws(() => readHandout("---\ntitle: x\n---\nbody"), /needs an id/);
+  assert.throws(() => readHandout("---\nid: x\ncolour: red\n---\nbody"), /"colour" is not a front matter field/);
+  const root = mkdtempSync(path.join(os.tmpdir(), "book-handouts-"));
+  try {
+    const put = (rel, text) => {
+      mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+      writeFileSync(path.join(root, rel), text);
+    };
+    put("index.json", JSON.stringify({ episodes: ["t1"] }));
+    put("t1/_episode.md", "---\nid: t1\ntitle: T\n---\n\nThe point: A test.\n");
+    put("t1/handouts/bad.md", '---\nid: bad\ntitle: Bad\n---\n<p><typed field="nobody"/></p>');
+    put("t1/01-page.md", "---\nid: t1-page\ntitle: P\nshape: quiet\n---\n\nThe point: A page.\n\n## Open\n> A room.\n\n### Then say\n- Take it.\n\n## Levers\n### Give · A paper {#a-paper}\nhandout: missing\n\n## Landings\n### A {#a}\ntold: Done.\n\n### B {#b}\ntold: Not done.\n");
+    const { findings, failed } = await buildBook({ dir: root, write: false, known: {} });
+    assert.equal(failed, true);
+    assert.ok(findings.some((f) => /handout "bad" does not render/.test(f.message)), "a paper whose tags cannot render");
+    assert.ok(findings.some((f) => /handout "missing" is not one of the Book's/.test(f.message)), "a Give card naming no paper");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the Book gives its own paper from the compiled episodes, and an old brief's only by brief", () => {
+  const src = readFileSync(path.join(REPO, "module", "blank-inheritance", "scripts", "foundry", "book.mjs"), "utf8");
+  assert.match(src, /if \(!lever\.handout\.briefRef\) \{[\s\S]*?loadEpisode\(e\.id\)\)\?\.handouts\?\.find/);
+});

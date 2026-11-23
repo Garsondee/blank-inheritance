@@ -17,6 +17,7 @@
 
 import { wordCount } from "./view.mjs";
 import { normalizeRumourSets, rumourSetProblems } from "../rumours.mjs";
+import { renderHandoutBody } from "../handouts.mjs";
 
 /** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
 export const TOOLS = Object.freeze(["equipment-locker", "record-of-the-six"]);
@@ -46,6 +47,21 @@ export function validateBook(books, known = {}) {
   const out = [];
   const cast = new Map();
   for (const book of books) for (const p of book.cast ?? []) cast.set(p.id, p);
+  // The Book's own handouts (canon/book/<episode>/handouts/, bi-a67.19): one id each, and a body that renders for a reader.
+  const bookHandouts = new Set();
+  for (const book of books) {
+    for (const h of book.handouts ?? []) {
+      const at = { file: h.file ?? `${book.episode.id}/handouts/${h.id}.md`, line: 1 };
+      if (bookHandouts.has(h.id)) finding(out, "error", at, `two handouts share the id "${h.id}"`);
+      bookHandouts.add(h.id);
+      if (!h.title) finding(out, "error", at, `handout "${h.id}" needs a title`);
+      try {
+        renderHandoutBody(h.body ?? "", { fields: { character: "A Recruit" } });
+      } catch (err) {
+        finding(out, "error", at, `handout "${h.id}" does not render: ${err.message}`);
+      }
+    }
+  }
   const flags = new Map();
   const threads = new Map();
   const sceneIds = new Map();
@@ -122,8 +138,10 @@ export function validateBook(books, known = {}) {
           if (!lever.stakes) finding(out, "error", l, "a fight needs stakes: who is at risk, so it is narratively hard (D094)");
         }
         if (lever.kind === "give") {
-          if (!lever.handout) finding(out, "error", l, "a give lever needs handout: <brief>/<handout id>");
-          else if (known.handouts && !known.handouts.has(`${lever.handout.briefRef}/${lever.handout.handoutId}`)) finding(out, "error", l, `handout "${lever.handout.briefRef}/${lever.handout.handoutId}" does not exist`);
+          if (!lever.handout) finding(out, "error", l, "a give lever needs handout: <handout id>");
+          else if (!lever.handout.briefRef) {
+            if (!bookHandouts.has(lever.handout.handoutId)) finding(out, "error", l, `handout "${lever.handout.handoutId}" is not one of the Book's (canon/book/<episode>/handouts/)`);
+          } else if (known.handouts && !known.handouts.has(`${lever.handout.briefRef}/${lever.handout.handoutId}`)) finding(out, "error", l, `handout "${lever.handout.briefRef}/${lever.handout.handoutId}" does not exist`);
         }
         if (lever.clock && known.subsystems && !known.subsystems.has(lever.clock)) finding(out, "error", l, `clock "${lever.clock}" is not a subsystem`);
         if (lever.tool && !TOOLS.includes(lever.tool)) finding(out, "error", l, `tool "${lever.tool}" is not one the Book can open (${TOOLS.join(", ")})`);

@@ -211,9 +211,50 @@ export async function readBook(dir = BOOK_DIR) {
         else if (mark) files.rig.push(scene.id);
       }
     }
-    books.push({ episode, scenes, cast: castList, files });
+    // The episode's own papers (bi-a67.19): canon/book/<episode>/handouts/<id>.md, their words from DEPTH.md's gallery.
+    const handouts = [];
+    const handoutDir = path.join(epDir, "handouts");
+    if (existsSync(handoutDir)) {
+      for (const name of (await readdir(handoutDir)).filter((n) => n.endsWith(".md")).sort()) {
+        const file = path.join(handoutDir, name);
+        try {
+          handouts.push({ ...readHandout(readFileSyncSafe(file)), file: rel(file) });
+        } catch (err) {
+          errors.push({ level: "error", file: rel(file), line: 1, message: err.message });
+        }
+      }
+    }
+    books.push({ episode, scenes, cast: castList, files, ...(handouts.length ? { handouts } : {}) });
   }
   return { books, errors, castList };
+}
+
+/**
+ * One handout page: front matter (`id`, `title`, `personal: yes` for a copy of their own to each player with their
+ * recruit's name typed in, `page name`, and `from`, the gallery entry its words come from) and an HTML body
+ * (core/handouts.mjs renders it: `<typed>…</typed>`, `<typed field="character" fallback="…"/>`).
+ */
+export function readHandout(text) {
+  const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+  if (lines[0]?.trim() !== "---") throw new Error("a handout starts with its front matter (---)");
+  const end = lines.indexOf("---", 1);
+  if (end < 0) throw new Error("the handout's front matter is never closed with ---");
+  const front = {};
+  for (const line of lines.slice(1, end)) {
+    const m = /^([a-z ]+):\s*(.*)$/.exec(line);
+    if (!m) throw new Error(`front matter lines are "key: value" (got "${line}")`);
+    front[m[1]] = m[2].trim();
+  }
+  for (const key of Object.keys(front)) if (!["id", "title", "personal", "page name", "from"].includes(key)) throw new Error(`"${key}" is not a front matter field of a handout`);
+  if (!front.id) throw new Error("a handout needs an id");
+  return {
+    id: front.id,
+    title: front.title ?? null,
+    ...(front.personal === "yes" ? { personal: true } : {}),
+    ...(front["page name"] ? { pageName: front["page name"] } : {}),
+    from: front.from ?? null,
+    body: lines.slice(end + 1).join("\n").trim()
+  };
 }
 
 function readFileSyncSafe(file) {
@@ -243,7 +284,8 @@ export function compile(book) {
       const source = book.files?.sources?.[s.id];
       return source === undefined ? s : { ...s, file: book.files.scenes[s.id], source, sourceHash: hashSource(source) };
     }),
-    cast: book.cast.filter((p) => named.has(p.id))
+    cast: book.cast.filter((p) => named.has(p.id)),
+    ...(book.handouts?.length ? { handouts: book.handouts.map(({ file, ...h }) => h) } : {})
   };
 }
 

@@ -306,9 +306,10 @@ function parseLever(block, file) {
   if (f.values.departure) lever.departure = f.values.departure;
   if (f.values.tool) lever.tool = f.values.tool;
   if (f.values.handout) {
-    const [briefRef, handoutId] = f.values.handout.split("/").map((s) => s.trim());
-    if (!handoutId) throw new BookParseError(file, f.lines.handout, `a handout is "<old brief id>/<handout id>" (got "${f.values.handout}")`);
-    lever.handout = { briefRef, handoutId };
+    // `<handout id>`: one of the Book's own (canon/book/<episode>/handouts/, bi-a67.19); `<brief>/<handout id>`: an old brief's.
+    const parts = f.values.handout.split("/").map((s) => s.trim());
+    if (parts.length > 2 || parts.some((p) => !p)) throw new BookParseError(file, f.lines.handout, `a handout is "<handout id>", or "<old brief id>/<handout id>" (got "${f.values.handout}")`);
+    lever.handout = parts.length === 1 ? { briefRef: null, handoutId: parts[0] } : { briefRef: parts[0], handoutId: parts[1] };
   }
   // A choice's (or a fight's ending's) list is its options; anywhere else a list is just points for the GM, such as the
   // questions a person asks.

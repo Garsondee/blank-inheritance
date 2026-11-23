@@ -114,6 +114,8 @@ export function toldLines(books, objectives = [], revealed = new Set()) {
       told(p.opens);
       told(p.called);
     }
+    // The Book's papers (bi-a67.19) are given to the players: their words, without the markup.
+    for (const h of book.handouts ?? []) told(String(h.body ?? "").replace(/<[^>]+>/g, " "));
     for (const page of book.scenes ?? []) {
       readOut(page.open?.read);
       for (const s of page.open?.say ?? []) told(s);

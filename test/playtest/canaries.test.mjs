@@ -395,3 +395,8 @@ test("the probe reads what the canvas draws: visible token nameplates, and Stage
   assert.deepEqual(run([{ name: "Shucks" }, { name: "Rand" }], stagecraft).ui.map((h) => h.canary), ["name: Shucks"], "a card's drawn caption");
   assert.deepEqual(run([{ name: "Rand" }], { canvas: { tokens: { get placeables() { throw new Error("no canvas"); } } } }).ui, [], "no canvas yet, no harm");
 });
+
+test("a paper the players are given counts as told: a GM line it quotes is never a canary (bi-a67.19)", () => {
+  const book = { episode: { id: "t1" }, cast: [], handouts: [{ id: "x", body: "<p><typed>The vault behind the left door holds the sample ledger.</typed></p>" }], scenes: [{ id: "t1-a", secrets: ["The vault behind the left door holds the sample ledger."] }] };
+  assert.ok(!canaryStrings([book]).includes("The vault behind the left door holds the sample ledger."));
+});

@@ -1349,8 +1349,18 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onGive(event, target) {
     const { scene, lever } = await this.#lever(target);
     if (!lever?.handout || !this.#arm(`lever:${lever.id}`)) return;
-    const brief = await fetchModuleJson(`data/campaign/scene-briefs/${lever.handout.briefRef}.json`).catch(() => null);
-    const handout = brief?.handouts?.find((h) => h.id === lever.handout.handoutId);
+    // The Book's own handout (bi-a67.19), in the compiled episodes; else an old brief's.
+    let handout = null;
+    if (!lever.handout.briefRef) {
+      const index = await loadIndex();
+      for (const e of index.episodes ?? []) {
+        handout = (await loadEpisode(e.id))?.handouts?.find((h) => h.id === lever.handout.handoutId) ?? null;
+        if (handout) break;
+      }
+    } else {
+      const brief = await fetchModuleJson(`data/campaign/scene-briefs/${lever.handout.briefRef}.json`).catch(() => null);
+      handout = brief?.handouts?.find((h) => h.id === lever.handout.handoutId);
+    }
     if (!handout) return ui.notifications.warn(`The handout ${lever.handout.handoutId} could not be found.`);
     await fileHandout(handout, { audience: "table", confirm: false });
     await recordLogEntry({ text: `Gave: ${handout.title ?? handout.id}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}/${lever.id}` }).catch(() => {});

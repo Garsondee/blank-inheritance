@@ -439,11 +439,9 @@ its held-back secrets, its fight, the haunts' import), each original file kept i
 tests run on fixtures (`test/fixtures/book/`). `tools/book/shoot.mjs` still loads, but its plan was the old pages, and its
 played states came from the retired playthrough; 2.0 pages get a plan of their own.
 
-Still to do with the first 2.0 page: `backdrop:` and `handout:` are checked against `data/scene-briefs/` (being retired),
-and at play time a backdrop finds its Foundry scene by `briefRef` and a Give lever files its paper from a brief, so both
-move to the 2.0 scene list and a home for 2.0 handouts; and Ingram's edit and seal records accept only the old plot's
-id shapes (`c<N>e<N>-…`, `rest--…`, `discovery--…`, in `canon/book/c<N>e<N>/` or `haunts/`, in `core/book/edits.mjs`
-and `seals.mjs`), so they widen to 2.0's ids before she can edit or seal a 2.0 page.
+What the retirement left to do, all done on 2026-11-23: a backdrop names a Scene Set entry (section 16), 2.0's handouts
+live in the Book (section 18), and Ingram's edit and seal records take any page id in slug form, in any episode folder
+of `canon/book/` (`core/book/edits.mjs`, `seals.mjs`; `test/book/page-ids.test.mjs`).
 
 **Objectives, the same day.** The old objectives (`canon/objectives/` and `data/objectives/`) are retired too. The objective
 chips' mechanism tests (`test/tier4-objectives.test.mjs`, `test/tier1-objectives-pull.test.mjs`) run on sample
@@ -451,3 +449,18 @@ objectives in `test/fixtures/objectives/`; `test/tier2-objectives-canon.test.mjs
 objectives to D057's rules, is in `quarantine/tests/`. 2.0's objectives need a home the chips can read, and those rules
 (the giver's own words, every part marked required or optional, at most four group objectives an episode) come back as
 the Book's own checks, with the first page that gives one.
+
+## 18. 2.0's handouts live in the Book (2026-11-23, bd bi-a67.19)
+
+A paper the players are given is a file of its episode: `canon/book/<episode>/handouts/<id>.md`. Its front matter is
+`id`, `title`, `personal: yes` (a copy of their own to each player, their recruit's name typed in), `page name`, and
+`from` (the DEPTH.md gallery entry its words are copied from; the gallery is the one source of a paper's words, as it is
+of read-aloud). Its body is the HTML that `core/handouts.mjs` renders and files: `<typed>…</typed>` for typewritten
+words, `<typed field="character" fallback="…"/>` for each reader's own name. The build compiles an episode's papers
+into its JSON (`handouts`), so they ship with the Book and need nothing else on the server.
+
+A Give card names one by id, `handout: <id>`; the old `<brief>/<handout id>` form still reads an old brief. The build
+refuses a Give card naming no paper, two papers with one id, and a body that does not render for a reader; Foundry's
+own HTML allowlist is checked by `test/book/handouts.test.mjs`. Pressing the card files it in Papers, as every handout
+is filed (`design/handouts.md`). The leak scan counts a paper's words as told. E0 gives two: the page for the players
+and the letter.

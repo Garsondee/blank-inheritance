@@ -99,9 +99,15 @@ Once the recruits are made, ask each player four things, and write the answers d
 - "Why do they report on Moonday next, when they could have run?"
 - "And, if you like, and never because you must: who in the city do they already know?"
 
-### Do · The letters {#the-letters}
-gets: A letter to each player, with their recruit's name typed on it: where and when, all six placed in Section Nine, and the date ruled through by hand.
-At the end of the evening. The printed reporting date has been ruled through, Moonday next is written beside it in pen, and a red stamp says BROUGHT FORWARD. Nothing explains it. Its words: "THE DIRECTORATE · INTAKE OFFICE · THE ISLAND, KUROSE. To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of Moonday next, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court. For the Adjutant." It becomes a Give card, filed as each player's own handout, when 2.0's handouts have a home in the Book; until then, hand it over by hand.
+### Give · The letter {#the-letters}
+handout: the-letter
+gets: A letter to each player, their own copy, with their recruit's name typed on it: where and when, all six placed in Section Nine, and the date ruled through by hand.
+At the end of the evening, once every recruit has a name. The printed reporting date has been ruled through, Moonday next is written beside it in pen, and a red stamp says BROUGHT FORWARD. Nothing explains it.
+
+### Give · The page for the players {#the-page}
+handout: the-page-for-the-players
+gets: A copy of the page for each player to keep, in their Papers.
+Give it once you have read it out, at the start of the evening.
 
 ## If they
 - ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out.

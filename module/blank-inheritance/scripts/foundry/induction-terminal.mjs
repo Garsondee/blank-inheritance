@@ -94,6 +94,7 @@ import { requestActorCreation, requestActorDeletion, requestPortraitUpload } fro
 import { claimKeyboardFor } from "./keyboard-focus.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
 import { withKuroseFirst } from "../core/generators/background.mjs";
+import { backgroundFeatGrant, backgroundFeatPlan } from "../core/background-feat.mjs";
 import { kuroseBackgroundItem, kuroseCatalogueEntries } from "./backgrounds.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -2107,6 +2108,14 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
         );
       }
 
+      // The background's own skill feat, at creation (core/background-feat.mjs; the Boss Agent, 2026-11-23): exactly one Item, never a
+      // class's grants, which stay stripped above. Non-fatal: a character with its feat left to the sheet beats no character.
+      try {
+        await this.#grantBackgroundFeat(actor, backgroundUuid, background);
+      } catch (err) {
+        console.warn("Blank Inheritance | The background's feat was not granted; it can be added on the sheet:", err);
+      }
+
       await actor.update({ "system.build.attributes.boosts.1": this.state.attributes.freeBoostPicks });
       await actor.update({ "system.attributes.hp.value": actor.system.attributes.hp.max });
 
@@ -2212,6 +2221,28 @@ export class InductionTerminal extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   /** `fromUuid` needs the real compendium document id -- resolved from our own catalogue's `id` (a kebab slug) against the live compendium's own `system.slug`, same field the catalogue extraction itself keyed on. */
+  /**
+   * Grant the background's own skill feat (core/background-feat.mjs): read from the background's own grant list (which
+   * #prepareAbcSource strips from what is embedded), fetched by UUID, its question answered when the answer is known, linked to the
+   * embedded background both ways as sf2e links a grant. Returns the feat made, or null when it was left to the sheet.
+   */
+  async #grantBackgroundFeat(actor, backgroundUuid, background) {
+    const source = (await fromUuid(backgroundUuid))?.toObject();
+    const grant = backgroundFeatGrant(source);
+    if (!grant) return null;
+    const feat = await fromUuid(grant.uuid);
+    const embedded = actor.items.find((i) => i.type === "background");
+    const skillLabels = new Map(FALLBACK_SKILL_SLUGS.flatMap((slug) => [[skillLabel(slug).toLowerCase(), slug], [slug, slug]]));
+    const plan = backgroundFeatPlan(feat?.toObject(), { backgroundItemId: embedded?.id, grantUuid: grant.uuid, skill: background.featSkill ?? null, description: source?.system?.description?.value, skillLabels });
+    if (!plan) {
+      console.info(`Blank Inheritance | ${background.name}'s feat (${grant.name}) asks a question the terminal cannot answer; it is left to the sheet.`);
+      return null;
+    }
+    const [made] = await actor.createEmbeddedDocuments("Item", [plan.source], { render: false });
+    if (made && embedded) await embedded.update({ [`flags.pf2e.itemGrants.${plan.key}`]: { id: made.id, onDelete: "detach" } });
+    return made ?? null;
+  }
+
   /** One of Kurose's own is a world Item the world sync builds (foundry/backgrounds.mjs), not an entry in sf2e's compendium. */
   async #kuroseBackgroundUuid(id) {
     const item = kuroseBackgroundItem(id);
