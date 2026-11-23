@@ -49,3 +49,23 @@ test("stage-cast falls back to the Book page when a scene has no brief file", ()
   assert.match(src, /if \(!brief\) return bookBriefFor\(briefRef\);/);
   assert.match(src, /return bookBrief\(episodes, pageId\);/);
 });
+
+test("H11: a held-back or 2.0 person's card never loads art by their own id; only what their page names", async () => {
+  const { stagePortraitKey } = await import("../module/blank-inheritance/scripts/core/stage-names.mjs");
+  const ep = {
+    cast: [{ id: "shucks", name: "Shucks", called: "the very thin one", portrait: "shucks-mordant" }, { id: "plain", name: "P" }],
+    scenes: [
+      { id: "pg", cast: ["shucks", "plain"], people: [] },
+      { id: "pg2", cast: ["shucks"], people: [{ id: "shucks", portrait: "silhouette-thin" }] }
+    ]
+  };
+  const [shucks, plain] = bookBrief([ep], "pg").cast;
+  assert.equal(stagePortraitKey(shucks), null, "the cast's own portrait is not a default: the page must ask");
+  assert.equal(stagePortraitKey(plain), null, "a 2.0 page's person with nothing named stands faceless, not drawn by their id");
+  assert.equal(stagePortraitKey(bookBrief([ep], "pg2").cast[0]), "silhouette-thin", "the page says how they look here");
+  assert.equal(stagePortraitKey({ npcRef: "doctor-x", called: "a doctor" }), null, "a held-back person is never drawn by a file named after them");
+  assert.equal(stagePortraitKey({ npcRef: "doctor-x", called: "a doctor", portrait: "neutral-7" }), "neutral-7");
+  assert.equal(stagePortraitKey({ npcRef: "an-old-brief-person" }), "an-old-brief-person", "an old brief's unprotected person keeps the default");
+  const src = readFileSync(path.join(root, "module", "blank-inheritance", "scripts", "foundry", "stage-cast.mjs"), "utf8");
+  assert.match(src, /img: member\.img \?\? \(stagePortraitKey\(member\) \? stagePortraitFor\(stagePortraitKey\(member\)\) : undefined\)/);
+});

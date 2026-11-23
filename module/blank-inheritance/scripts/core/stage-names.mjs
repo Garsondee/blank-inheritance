@@ -49,6 +49,19 @@ export function rawStageId(member) {
 }
 
 /**
+ * Which stage art a cast member is drawn with, or null for none: the art named for them (a 2.0 page's `portrait:`, a
+ * neutral stage art id), else their own plain id, but never that for someone whose name is held back or who comes from a
+ * 2.0 Book page. A file named after a held-back person gives them away to any browser that loads it, and a 2.0 page shows a
+ * person as that page says (the Boss Agent, H11, 2026-11-23: the founders' true forms are a secret, so their old stage art
+ * is never a card's default). Such a person with nothing named stands faceless.
+ */
+export function stagePortraitKey(member) {
+  if (typeof member?.portrait === "string" && member.portrait.trim()) return member.portrait.trim();
+  if (member?.fromBook === true || isNameProtected(member)) return null;
+  return rawStageId(member);
+}
+
+/**
  * The id a cast entry is filed on the stage under. A protected person gets the
  * opaque alias, everyone else keeps their plain id. The Runner (which asks "is
  * this person already up?") and the stage (which publishes them) both call

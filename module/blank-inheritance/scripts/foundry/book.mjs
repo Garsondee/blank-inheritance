@@ -898,7 +898,11 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const prompt = currentChoicePrompt();
     const check = currentCheck();
     if (!view.empty) {
-      for (const p of view.people) p.portrait = p.portrait ?? (p.npc ? stagePortraitFor(p.npc) ?? null : null);
+      // A `portrait:` is a stage art id (H10, core/stage-names.mjs#stagePortraitKey) or a path; else the person's NPC id.
+      for (const p of view.people) {
+        const key = p.portrait ?? p.npc ?? null;
+        p.portrait = key ? (key.includes("/") ? key : stagePortraitFor(key) ?? null) : null;
+      }
       for (const l of view.levers) {
         l.promptOpen = prompt?.briefId === `book:${view.scene.id}` && prompt?.beatId === l.id;
         l.promptCount = l.promptOpen ? Object.keys(prompt.picks ?? {}).length : 0;
@@ -1465,7 +1469,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const person = castIndex(book)[target.dataset.personId];
     const scene = canvas?.scene;
     if (!person || !scene) return ui.notifications.warn("There is no scene on the canvas to put them on.");
-    const member = { id: person.npc ?? person.id, npcRef: person.npc ?? person.id, label: person.name, called: person.called };
+    const member = { id: person.npc ?? person.id, npcRef: person.npc ?? person.id, label: person.name, called: person.called, portrait: person.portrait };
     await summonToStage(scene, summonDescriptorFor(member, arrivalFor(bookState(), person)));
     await updateBook((s) => markMet(s, person.id, Date.now()));
   }

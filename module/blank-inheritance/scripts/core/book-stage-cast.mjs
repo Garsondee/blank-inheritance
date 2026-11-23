@@ -38,9 +38,12 @@ export function bookBrief(episodes, pageId) {
   const cast = (page.cast ?? []).map((id) => {
     const p = people.get(id) ?? { id };
     const npcRef = p.npc ?? id;
-    const member = { id, npcRef, label: p.short ?? p.name ?? id, present: true };
+    const member = { id, npcRef, label: p.short ?? p.name ?? id, present: true, fromBook: true };
     if (typeof p.called === "string" && p.called.trim()) member.called = p.called;
     if (p.arrival) member.arrival = p.arrival;
+    // how they look on THIS page (its ## People entry), never a default: the cold open shows the founders as shapes (H11)
+    const here = (page.people ?? []).find((x) => x?.id === id);
+    if (typeof here?.portrait === "string" && here.portrait.trim()) member.portrait = here.portrait.trim();
     return member;
   });
   const triggers = (page.stage ?? []).filter((c) => c?.id).map((c) => ({ id: c.id, label: c.label ?? c.id }));

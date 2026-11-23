@@ -337,6 +337,10 @@ to the story, a Book still on a haunt follows it. Code: `core/book/parse.mjs#par
   quarter, from its episode file (an episode page's `ref:` names it); never backwards.
 - **First entrances**: a cast card's `arrival:` (quiet, announced, splash) is how they come on the stage the first time
   they are brought on; after that they come on quietly. The Book remembers who it has met (`met`; a reset forgets).
+  Agreed with the Stagecraft and Scene Agent (2026-11-23), not built until a page needs it: `enters: @<lever-id>` on a
+  person in `## People` says WHEN they come on: off the stage at open, brought on with that card (the build checks the
+  card exists; core/book-stage-cast.mjs maps it to present: false plus that card's trigger). With no `enters:`, everyone
+  in `cast:` stands on the stage at open.
 - **Who goes where** (2026-11-22, bd bi-5a4; design/world-map-destinations.md §15): by Go live, a chip per player (a
   dark one stays where they are), and Go live walks each goer's pawn once the party is on the map, as the Runner did;
   Let them choose puts a choice between ticked pages to the players on The City; and while the party is split, the
@@ -423,6 +427,11 @@ minute, while the deploy never builds the Book itself. So, until this, building 
     undeclared flag, and the flag counts as read. Take each hidden identity from the ledger through the Plot Agent,
     never from memory.
   If the GM's seat cannot say what is known, no name is searched, and the scan files that once a run as a rig finding.
+- **Faces and file names** (2026-11-23, H11). A held-back person's look on the stage is the page's: `portrait: <stage art
+  id>` in its `## People`; with none, their card is faceless (core/stage-names.mjs#stagePortraitKey). The build refuses a
+  held-back person's `portrait:` in cast.md, and a page portrait whose art id holds one of their held-back names, since
+  every player's browser loads art by its path. The probe also reads the paths of the images a player's browser loaded
+  (resource timings, `<img>`s, Foundry's texture cache), decoded with - _ . / as spaces, for held-back names.
 
 Code: `tools/book/build.mjs` (`rigOnlyLine`, `liveBooks`, `buildBook({ rig })`), `tools/book/push-rig.mjs`, the field in
 `core/book/parse.mjs`. Tests: `test/book/rig-only.test.mjs`; `test/book/corpus.test.mjs` holds `data/book/` to the live

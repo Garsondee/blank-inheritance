@@ -80,7 +80,33 @@ const nameHits = (canaries, places) => {
   return hits;
 };
 
-// What a player's screen shows: the page's visible text, and the canvas's drawn text.
+// The images a player's browser has loaded, by path (the Boss, H11): a file named for a held-back person gives them away to
+// anyone who opens the browser's tools, so the name scan reads paths too. From the resource timings, the page's <img>s, and
+// Foundry's texture cache (what the canvas and Stagecraft drew). Each path is decoded, with - _ . / read as spaces, so
+// "assets/stage/shucks-mordant.webp" holds the whole word "shucks".
+const IMAGE_PATH = /\.(webp|png|jpe?g|gif|svg|avif)(\?|#|$)/i;
+const imagePaths = () => {
+  const urls = new Set();
+  try {
+    for (const e of window.performance?.getEntriesByType?.("resource") ?? []) if (IMAGE_PATH.test(e.name)) urls.add(e.name);
+  } catch {}
+  try {
+    for (const img of document.images ?? []) if (img.src) urls.add(img.src);
+  } catch {}
+  try {
+    for (const key of window.foundry?.canvas?.TextureLoader?.loader?.cache?.keys?.() ?? []) if (IMAGE_PATH.test(String(key))) urls.add(String(key));
+  } catch {}
+  return [...urls].map((url) => {
+    let path = url;
+    try {
+      path = decodeURIComponent(url);
+    } catch {}
+    return { where: `an image the browser loaded: ${url.slice(0, 160)}`, text: path.replace(/[-_./]+/g, " ") };
+  });
+};
+
+// What a player's screen shows: the page's visible text, and the canvas's drawn text; and, for names only, the paths of the
+// images the browser loaded.
 const shown = () => [
   { where: "visible page text", text: document.body.innerText },
   { where: "drawn on the canvas", text: canvasText() }
@@ -91,7 +117,7 @@ const leak = (canaries) => {
   const places = shown();
   const raw = places.map((p) => p.text).join("\n");
   const text = raw.toLowerCase();
-  const ui = nameHits(canaries, places);
+  const ui = nameHits(canaries, [...places, ...imagePaths()]);
   const docs = [];
   const lower = canaries.filter((c) => typeof c === "string").map((c) => ({ canary: c, needle: String(c).toLowerCase() })).filter((c) => c.needle.length >= 12);
   for (const { canary, needle } of lower) if (text.includes(needle)) ui.push({ canary: canary.slice(0, 80), where: "visible page text" });
@@ -116,7 +142,7 @@ const leak = (canaries) => {
 // leakUi: (canaries) => { ui: [{ canary, where }] }   what the screen shows (page text and canvas text): cheap, so the hub runs it every few seconds on every player seat
 const leakUi = (canaries) => {
   const places = shown();
-  const ui = nameHits(canaries, places);
+  const ui = nameHits(canaries, [...places, ...imagePaths()]);
   for (const canary of canaries.filter((c) => typeof c === "string")) {
     const needle = String(canary).toLowerCase();
     if (needle.length < 12) continue;

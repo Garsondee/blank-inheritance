@@ -25,7 +25,9 @@ const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Googl
 try {
   const p = await browser.newPage();
   await p.setRequestInterception(true);
-  p.on("request", (r) => (r.url().includes("/stagecraft/stages.json") ? r.respond({ status: 200, contentType: "application/json", body: served }) : r.continue()));
+  const shucksArt = readFileSync(path.join(repo, "module", "blank-inheritance", "assets", "stage", "shucks-mordant.webp"));
+  p.on("request", (r) => (r.url().includes("/stagecraft/stages.json") ? r.respond({ status: 200, contentType: "application/json", body: served })
+    : r.url().endsWith("/assets/stage/shucks.webp") ? r.respond({ status: 200, contentType: "image/webp", body: shucksArt }) : r.continue()));
   p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("page:", m.text()); });
   await p.goto(`http://127.0.0.1:${PORT}/tools/stagecraft/bench/index.html?stage=${ID}&party=6&titles=1`);
   await p.waitForFunction(() => window.bench?.ready === true, { timeout: 60000 });

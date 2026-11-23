@@ -10,7 +10,7 @@
 import { MODULE_ID } from "./stage-store.mjs";
 import { fetchModuleJson, listModuleImageIds } from "./io.mjs";
 import { displayName } from "../core/scene-brief.mjs";
-import { isNameProtected, rawStageId, stageIdFor } from "../core/stage-names.mjs";
+import { isNameProtected, rawStageId, stageIdFor, stagePortraitKey } from "../core/stage-names.mjs";
 import { loadSceneEdits, overlayScene } from "./scene-edits.mjs";
 import { revealName } from "./stage.mjs";
 import { recordLogEntry } from "./session-log.mjs";
@@ -31,7 +31,8 @@ export function summonDescriptorFor(member, sting) {
     // panel's heading uses, and a stage that labels someone differently from
     // the script beside it is worse than either label alone.
     name: displayName(member),
-    img: member.img ?? stagePortraitFor(rawStageId(member)),
+    // only the art named for them, if they are held back or from a 2.0 page (core/stage-names.mjs#stagePortraitKey)
+    img: member.img ?? (stagePortraitKey(member) ? stagePortraitFor(stagePortraitKey(member)) : undefined),
     isPc: false,
     // The brief's own authored arrival tier (scene-brief.schema.json's
     // `arrival`) fires Announced/Splash automatically on the beats that

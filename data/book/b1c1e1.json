@@ -1,0 +1,254 @@
+{
+  "$schema": "../schema/book-episode.schema.json",
+  "$comment": "Built by tools/book/build.mjs from canon/book; never edit by hand.",
+  "version": 1,
+  "episode": {
+    "id": "b1c1e1",
+    "title": "Episode One",
+    "number": 1,
+    "days": null,
+    "level": "1",
+    "next": null,
+    "ref": null,
+    "kind": "episode",
+    "point": "The first evening of the story. It opens two hundred years ago and a long way west, on one picture that nobody explains, and then comes home to Kurose.",
+    "threads": [],
+    "flags": [
+      {
+        "id": "hyuck-added",
+        "log": true,
+        "means": "What he added. Steve played the gnoll in the cold open and added one thing of his own. It is true from now on: read it again in Flashback 8, and wherever the bead is next seen.",
+        "short": "What he added",
+        "line": 11
+      }
+    ],
+    "notThreads": [],
+    "notes": null
+  },
+  "scenes": [
+    {
+      "id": "b1c1e1-cold-open-first-light",
+      "title": "Cold open · First light",
+      "order": 1,
+      "shape": [
+        "arrival"
+      ],
+      "minutes": 5,
+      "where": "The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.",
+      "when": null,
+      "backdrop": "b1c1e1-cold-open-first-light",
+      "sound": null,
+      "cast": [
+        "hyuck",
+        "rupiah",
+        "shucks",
+        "anabala",
+        "stranger-one",
+        "stranger-two"
+      ],
+      "next": null,
+      "status": "drafted",
+      "point": "Before anybody plays their recruit, the table is shown one picture from another place and another time, with no explanation: the four heroes and two strangers on the rim of a crater, and the gnoll going down alone to pick up what is left. It ends on the discovery, and then the story moves to Kurose.",
+      "because": [],
+      "open": {
+        "read": [
+          {
+            "id": "read-1",
+            "line": 16,
+            "paragraphs": [
+              "It is first light, on the longest day of the year. In the fields under the walls of a great city there is a crater, and it is still warm. The ground in it has turned to glass.",
+              "For seventeen days there has been a sound in the world like a river going over a weir. This morning it has stopped. Across the fields, every tower in the city is ringing its bells, all at once.",
+              "Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and keep looking at their own hands.",
+              "The one in horsehide goes down into the crater alone."
+            ]
+          }
+        ],
+        "notes": [
+          "The table has gathered on the From Up Here painting. When everybody is in, the screen leaves Kurose. Say nothing about where this is, or when."
+        ],
+        "flow": [
+          {
+            "kind": "note",
+            "text": "The table has gathered on the From Up Here painting. When everybody is in, the screen leaves Kurose. Say nothing about where this is, or when."
+          },
+          {
+            "kind": "read",
+            "id": "read-1"
+          }
+        ],
+        "say": [
+          "Steve, he's yours."
+        ]
+      },
+      "levers": [
+        {
+          "id": "five-lines",
+          "kind": "give",
+          "title": "Five lines, for Steve alone",
+          "line": 28,
+          "text": "Before the evening, give it to Steve's player account alone: the Book asks whose it is. It never goes on the shared screen.",
+          "handout": {
+            "briefRef": null,
+            "handoutId": "steves-five-lines"
+          }
+        },
+        {
+          "id": "the-gnoll-goes-down",
+          "kind": "do",
+          "title": "The gnoll goes down",
+          "line": 32,
+          "text": "Nothing is rolled. If Steve is not at the table, you tell the gnoll yourself, from the five lines, and nobody adds a thing.",
+          "gets": "Steve's few moments: the gnoll goes down, finds what is left, picks it up, looks back, and puts it in his coat, however Steve likes. He may add one thing of his own."
+        },
+        {
+          "id": "what-is-left",
+          "kind": "look",
+          "title": "What is left",
+          "line": 36,
+          "text": null,
+          "read": [
+            "At the very bottom, in the glass, there is a dark bead with a violet heart, about the size of a plum stone. It is warm. Nothing else remains.",
+            "He closes his hand on it."
+          ],
+          "gets": "What the gnoll finds, read when his hand reaches it."
+        }
+      ],
+      "people": [
+        {
+          "id": "hyuck",
+          "name": "Hyuck Bonebox",
+          "line": 43,
+          "here": "Played by Steve from his five lines; told by you if Steve is not here."
+        },
+        {
+          "id": "stranger-one",
+          "name": "The first who stands apart",
+          "line": 46,
+          "here": "Looks at their own hands. Is not explained."
+        },
+        {
+          "id": "stranger-two",
+          "name": "The second who stands apart",
+          "line": 49,
+          "here": "Looks at their own hands. Is not explained."
+        }
+      ],
+      "secrets": [
+        "The bead is what was left when the first rift was crushed, and not destroyed. Everybody it took is behind it. History says the rift was destroyed or changed into something else, and that nobody who was there ever confirmed which.",
+        "The gnoll has carried it for two hundred years, and through six or seven bodies. The worst test pilot on the island has it sewn into the lining of his coat.",
+        "The two who stand apart came out of the rift at noon the day before, with a sort of amnesia. They are your two new players' own characters from the past, shown to them most of a year before they know it."
+      ],
+      "ifThey": [
+        {
+          "when": "name one of the four aloud",
+          "then": "Let it go. The founders are famous, and the names are kept back for effect, not as a secret. Ask your old players beforehand to keep them to themselves if they can."
+        },
+        {
+          "when": "ask who these people are",
+          "then": "You will see."
+        }
+      ],
+      "landings": [
+        {
+          "id": "what-he-added",
+          "title": "What he added",
+          "line": 62,
+          "looksLike": "Steve played the gnoll's moments and added one thing of his own.",
+          "becomes": "Write down what he added. It is true from now on.",
+          "effects": [
+            {
+              "type": "set",
+              "flag": "hyuck-added"
+            }
+          ],
+          "told": "Then the opening titles play.",
+          "next": null
+        },
+        {
+          "id": "told-by-you",
+          "title": "Told by you",
+          "line": 67,
+          "looksLike": "Steve is not at the table, and you told the gnoll from the five lines.",
+          "becomes": "Nothing was added. Steve can fill it in when the table plays this morning in full, in Flashback 8.",
+          "effects": [],
+          "told": "Then the opening titles play.",
+          "next": null
+        }
+      ],
+      "threads": [],
+      "objectives": [],
+      "stage": [
+        {
+          "id": "the-gnoll-goes-down",
+          "lever": "the-gnoll-goes-down",
+          "label": "The huge one walks down into the crater alone, to the bottom of the glass.",
+          "line": 73
+        },
+        {
+          "id": "he-looks-back",
+          "lever": "what-is-left",
+          "label": "With the bead in his hand, he turns and looks back at the rim.",
+          "line": 74
+        }
+      ],
+      "notes": "Cannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.",
+      "file": "canon/book/b1c1e1/01-cold-open-first-light.md",
+      "source": "---\nid: b1c1e1-cold-open-first-light\ntitle: Cold open · First light\nshape: arrival\nminutes: 5\nbackdrop: b1c1e1-cold-open-first-light\nwhere: The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.\ncast: hyuck, rupiah, shucks, anabala, stranger-one, stranger-two\n---\n\nThe point: Before anybody plays their recruit, the table is shown one picture from another place and another time, with no explanation: the four heroes and two strangers on the rim of a crater, and the gnoll going down alone to pick up what is left. It ends on the discovery, and then the story moves to Kurose.\n\n## Open\nThe table has gathered on the From Up Here painting. When everybody is in, the screen leaves Kurose. Say nothing about where this is, or when.\n\n> It is first light, on the longest day of the year. In the fields under the walls of a great city there is a crater, and it is still warm. The ground in it has turned to glass.\n>\n> For seventeen days there has been a sound in the world like a river going over a weir. This morning it has stopped. Across the fields, every tower in the city is ringing its bells, all at once.\n>\n> Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and keep looking at their own hands.\n>\n> The one in horsehide goes down into the crater alone.\n\n### Then say\n- Steve, he's yours.\n\n## Levers\n### Give · Five lines, for Steve alone {#five-lines}\nhandout: steves-five-lines\nBefore the evening, give it to Steve's player account alone: the Book asks whose it is. It never goes on the shared screen.\n\n### Do · The gnoll goes down {#the-gnoll-goes-down}\ngets: Steve's few moments: the gnoll goes down, finds what is left, picks it up, looks back, and puts it in his coat, however Steve likes. He may add one thing of his own.\nNothing is rolled. If Steve is not at the table, you tell the gnoll yourself, from the five lines, and nobody adds a thing.\n\n### Look · What is left {#what-is-left}\ngets: What the gnoll finds, read when his hand reaches it.\n> At the very bottom, in the glass, there is a dark bead with a violet heart, about the size of a plum stone. It is warm. Nothing else remains.\n>\n> He closes his hand on it.\n\n## People\n### Hyuck Bonebox {#hyuck}\nhere: Played by Steve from his five lines; told by you if Steve is not here.\n\n### The first who stands apart {#stranger-one}\nhere: Looks at their own hands. Is not explained.\n\n### The second who stands apart {#stranger-two}\nhere: Looks at their own hands. Is not explained.\n\n## Secrets\n- The bead is what was left when the first rift was crushed, and not destroyed. Everybody it took is behind it. History says the rift was destroyed or changed into something else, and that nobody who was there ever confirmed which.\n- The gnoll has carried it for two hundred years, and through six or seven bodies. The worst test pilot on the island has it sewn into the lining of his coat.\n- The two who stand apart came out of the rift at noon the day before, with a sort of amnesia. They are your two new players' own characters from the past, shown to them most of a year before they know it.\n\n## If they\n- name one of the four aloud: Let it go. The founders are famous, and the names are kept back for effect, not as a secret. Ask your old players beforehand to keep them to themselves if they can.\n- ask who these people are: You will see.\n\n## Landings\n### What he added {#what-he-added}\nlooks like: Steve played the gnoll's moments and added one thing of his own.\nbecomes: Write down what he added. It is true from now on. [+hyuck-added]\ntold: Then the opening titles play.\n\n### Told by you {#told-by-you}\nlooks like: Steve is not at the table, and you told the gnoll from the five lines.\nbecomes: Nothing was added. Steve can fill it in when the table plays this morning in full, in Flashback 8.\ntold: Then the opening titles play.\n\n## Stage\n- the-gnoll-goes-down @the-gnoll-goes-down: The huge one walks down into the crater alone, to the bottom of the glass.\n- he-looks-back @what-is-left: With the bead in his hand, he turns and looks back at the rim.\n\n## Notes\nCannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.\n",
+      "sourceHash": "3edf3243873464b6"
+    }
+  ],
+  "cast": [
+    {
+      "id": "hyuck",
+      "name": "Hyuck Bonebox",
+      "line": 8,
+      "short": "Hyuck",
+      "called": "the huge, stooped one in horsehide",
+      "is": "One of the four founders: a gnoll, in a long coat made of Baldwin's own horse. Steve played him in the old campaign, and plays him in the flashbacks."
+    },
+    {
+      "id": "rupiah",
+      "name": "Rupiah",
+      "line": 13,
+      "called": "the tall one",
+      "is": "One of the four founders: a whisper elf, the Star Singer. Liam played him in the old campaign, and plays him in the flashbacks."
+    },
+    {
+      "id": "shucks",
+      "name": "Shucks",
+      "line": 17,
+      "called": "the very thin one",
+      "is": "One of the four founders: a skeleton who climbed out of his own tomb. Craig played him in the old campaign, and plays him in the flashbacks."
+    },
+    {
+      "id": "anabala",
+      "name": "Anabala Macthata",
+      "line": 21,
+      "short": "Anabala",
+      "called": "the very small one",
+      "is": "One of the four founders: a mitflit with fire in her blood. Pippa played her in the old campaign, and plays her in the flashbacks."
+    },
+    {
+      "id": "stranger-one",
+      "name": "The first who stands apart",
+      "line": 26,
+      "is": "One of the two who came out of the rift at noon the day before, with a sort of amnesia: one of your two new players' own characters from the past. Nothing about them rests on who they are until you have asked their player."
+    },
+    {
+      "id": "stranger-two",
+      "name": "The second who stands apart",
+      "line": 29,
+      "is": "The other who came out of the rift at noon the day before, with a sort of amnesia: your other new player's own character from the past. Nothing about them rests on who they are until you have asked their player."
+    }
+  ],
+  "handouts": [
+    {
+      "id": "steves-five-lines",
+      "title": "Five lines",
+      "pageName": "Five lines",
+      "to": "one",
+      "from": "DEPTH.md, the gallery, Handout · Steve's five lines",
+      "body": "<p>Go down.</p>\n<p>Find what is left of it.</p>\n<p>Pick it up.</p>\n<p>Look back at your friends.</p>\n<p>Put it in your coat.</p>"
+    }
+  ]
+}

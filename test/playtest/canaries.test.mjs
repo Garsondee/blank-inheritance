@@ -396,6 +396,23 @@ test("the probe reads what the canvas draws: visible token nameplates, and Stage
   assert.deepEqual(run([{ name: "Rand" }], { canvas: { tokens: { get placeables() { throw new Error("no canvas"); } } } }).ui, [], "no canvas yet, no harm");
 });
 
+test("the probe reads the paths of the images a player's browser loaded: no held-back name in a file name (H11)", () => {
+  const src = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "playtest", "browser", "probes.js"), "utf8");
+  const run = (canaries, { resources = [], images = [], textures = [] } = {}) =>
+    JSON.parse(JSON.stringify(vm.runInNewContext(`${src}\n;probes.leakUi(canaries)`, {
+      document: { body: { innerText: "Nothing on the page." }, images: images.map((src) => ({ src })) },
+      window: { performance: { getEntriesByType: (t) => (t === "resource" ? resources.map((name) => ({ name })) : []) }, foundry: { canvas: { TextureLoader: { loader: { cache: new Map(textures.map((k) => [k, {}])) } } } } },
+      canaries
+    })));
+  const names = [{ name: "Shucks" }, { name: "Hyuck Bonebox" }, { name: "Rand" }];
+  const hits = (o) => run(names, o).ui.map((h) => h.canary);
+  assert.deepEqual(hits({ textures: ["modules/blank-inheritance/assets/stage/shucks-mordant.webp"] }), ["name: Shucks"], "a texture Stagecraft drew");
+  assert.deepEqual(hits({ resources: ["https://x.test/modules/blank-inheritance/assets/stage/hyuck_bonebox.png?v=2"] }), ["name: Hyuck Bonebox"], "a fetched image, words joined by _");
+  assert.deepEqual(hits({ images: ["https://x.test/portraits/Rand%20Portrait.webp"] }), ["name: Rand"], "an <img>, decoded");
+  assert.deepEqual(hits({ images: ["https://x.test/portraits/randall.webp"], resources: ["https://x.test/data/shucks.json"] }), [], "not inside another word, and not a file that is not an image");
+  assert.match(run(names, { textures: ["assets/stage/shucks-mordant.webp"] }).ui[0].where, /^an image the browser loaded: assets\/stage\/shucks-mordant\.webp/);
+});
+
 test("a paper the players are given counts as told: a GM line it quotes is never a canary (bi-a67.19)", () => {
   const book = { episode: { id: "t1" }, cast: [], handouts: [{ id: "x", body: "<p><typed>The vault behind the left door holds the sample ledger.</typed></p>" }], scenes: [{ id: "t1-a", secrets: ["The vault behind the left door holds the sample ledger."] }] };
   assert.ok(!canaryStrings([book]).includes("The vault behind the left door holds the sample ledger."));

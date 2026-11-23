@@ -8,6 +8,13 @@
       "number": 0,
       "kind": "episode",
       "scenes": 1
+    },
+    {
+      "id": "b1c1e1",
+      "title": "Episode One",
+      "number": 1,
+      "kind": "episode",
+      "scenes": 1
     }
   ]
 }

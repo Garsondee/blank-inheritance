@@ -143,6 +143,10 @@ A scene is done when stage 7 is over: it is on the live server, the Boss has see
 committed. Until play begins, a done scene may still change. Once play has begun, only the scenes the players have not
 reached are changed.
 
+A scene that is live stays live while it is being fixed. Taking it off the build ("rig only" again) makes the world
+sync retire it into "Old plot (retired)" in Ingram's world, and bring it back later as a duplicate. So the fix is made
+on the live scene, unless it would show players something wrong, and only the Boss takes a live scene off.
+
 ## The live server and the modules
 
 - Every change reaches the server by itself within about a minute (the auto-sync). The Boss pauses it while a change

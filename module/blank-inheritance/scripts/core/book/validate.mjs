@@ -24,6 +24,14 @@ export const TOOLS = Object.freeze(["equipment-locker", "record-of-the-six"]);
 
 export const BUDGET = Object.freeze({ levers: 10, people: 6, landings: 5, readWords: 520, speechWords: 1500, blurb: 90 });
 
+/** The names a cast entry holds back from the table (bi-a67.17): its name and short while it has a `called:`, and any true name. */
+function heldBackOf(entry) {
+  if (!entry) return [];
+  const names = entry.called ? [entry.name, entry.short] : [];
+  if (entry["true name"]) names.push(...String(entry["true name"]).split(","));
+  return names.filter(Boolean).map((n) => n.trim());
+}
+
 function finding(list, level, where, message) {
   list.push({ level, file: where?.file ?? "?", line: where?.line ?? 0, message });
 }
@@ -98,6 +106,17 @@ export function validateBook(books, known = {}) {
       if (scene.next && !sceneIds.has(scene.next)) finding(out, "error", at(), `next "${scene.next}" is not a scene`);
       for (const id of scene.cast ?? []) if (!cast.has(id)) finding(out, "error", at(), `cast "${id}" is not in cast.md`);
       for (const p of scene.people ?? []) if (!cast.has(p.id)) finding(out, "error", at(p.line), `"${p.name}" {#${p.id}} is not in cast.md: every person is written once there`);
+      // What a person looks like on this page's stage (H11): `portrait: <stage art id>` in the page's ## People; with none, a
+      // held-back person's card is faceless (core/stage-names.mjs#stagePortraitKey). An art id is a path every player's
+      // browser loads, so it may never hold a held-back person's name.
+      for (const p of scene.people ?? []) {
+        if (p.portrait === undefined) continue;
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.portrait)) finding(out, "error", at(p.line), `"${p.name}" portrait "${p.portrait}": a page names a stage art id (lower-case words joined by -)`);
+        for (const name of heldBackOf(cast.get(p.id))) {
+          const words = name.toLowerCase().split(/\s+/).filter((w) => w.length >= 3);
+          if (words.some((w) => p.portrait.split("-").includes(w))) finding(out, "error", at(p.line), `"${p.name}" portrait "${p.portrait}": that art id holds the held-back name "${name}", and every player's browser loads it by that path`);
+        }
+      }
 
       // the Open
       const readWords = (scene.open?.read ?? []).reduce((n, r) => n + r.paragraphs.reduce((m, p) => m + wordCount(p), 0), 0);
@@ -208,6 +227,7 @@ export function validateBook(books, known = {}) {
   // declared, and that is a read of it (the leak scan reads it, and the name stops being a secret).
   for (const p of cast.values()) {
     const flag = p["known when"];
+    if (p.portrait !== undefined && heldBackOf(p).length) finding(out, "error", { file: "cast.md", line: p.line }, `"${p.name}" is held back, so their portrait is the page's (its ## People), never cast.md's: the stage never draws it from here (H11)`);
     if (p["true name"] && !flag) finding(out, "error", { file: "cast.md", line: p.line }, `"${p.name}" has a true name but no "known when:", the flag that says the table has learned it`);
     if (!flag) continue;
     const f = flags.get(flag);

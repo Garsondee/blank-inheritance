@@ -6,7 +6,6 @@ minutes: 5
 backdrop: b1c1e1-cold-open-first-light
 where: The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.
 cast: hyuck, rupiah, shucks, anabala, stranger-one, stranger-two
-rig only: yes
 ---
 
 The point: Before anybody plays their recruit, the table is shown one picture from another place and another time, with no explanation: the four heroes and two strangers on the rim of a crater, and the gnoll going down alone to pick up what is left. It ends on the discovery, and then the story moves to Kurose.

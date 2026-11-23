@@ -31,7 +31,7 @@ import { readAuthoredCast, readKnownNames, removeFromStage, summonToStage } from
 import { briefOfScene, loadBrief, portraitIdFor, primeStagePortraits, stagePortraitFor, summonDescriptorFor, tellName } from "./stage-cast.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
 import { displayName } from "../core/scene-brief.mjs";
-import { isNameProtected, rawStageId } from "../core/stage-names.mjs";
+import { isNameProtected, rawStageId, stagePortraitKey } from "../core/stage-names.mjs";
 import { isDiagnosticName } from "../core/diagnostic-content.mjs";
 import { WAY_IDS, cardActionIds, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
@@ -116,7 +116,7 @@ async function wingsOf(scene) {
       id,
       name: displayName(member) ?? rawStageId(member),
       title: [isNameProtected(member) ? game.i18n.format("BLANKINHERITANCE.Wings.Called", { called: member.called }) : "", member.role ?? ""].filter(Boolean).join(" · "),
-      portrait: member.img ?? stagePortraitFor(rawStageId(member)) ?? null,
+      portrait: member.img ?? (stagePortraitKey(member) ? stagePortraitFor(stagePortraitKey(member)) : null) ?? null,
       at,
       size,
       way: wayOf(member.arrival) ?? "quiet"
@@ -172,7 +172,7 @@ async function findAnyone(scene, query) {
     if (h.kind === "cast") {
       const id = `cast:${h.briefId}:${h.member.id}`;
       foundIds.set(id, h);
-      return { id, name: displayName(h.member) ?? rawStageId(h.member), portrait: h.member.img ?? stagePortraitFor(rawStageId(h.member)) ?? null, note: h.briefTitle };
+      return { id, name: displayName(h.member) ?? rawStageId(h.member), portrait: h.member.img ?? (stagePortraitKey(h.member) ? stagePortraitFor(stagePortraitKey(h.member)) : null) ?? null, note: h.briefTitle };
     }
     const id = `actor:${h.actor.id}`;
     foundIds.set(id, h);
