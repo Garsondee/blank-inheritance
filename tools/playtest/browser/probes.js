@@ -51,23 +51,47 @@ const windows = () => {
   return { applications: ids, hud: [...new Set(huds)] };
 };
 
-// A held-back name, { name } (bi-a67.17): a whole word, case as written, on the VISIBLE text only. Names are short, so a
-// substring would match inside other words; and documents carry names by design (a token's own name), so only the screen counts.
-const nameHits = (canaries, raw) => {
+// What the screen draws as text on the canvas, which innerText never sees (the QA Agent, bi-a67.17): Foundry's visible token
+// nameplates, and the labels Stagecraft has drawn on its cards (its api's cards.visibleText, when it has one).
+const canvasText = () => {
+  const out = [];
+  try {
+    for (const t of window.canvas?.tokens?.placeables ?? []) if (t.visible && t.nameplate?.visible && t.nameplate.text) out.push(String(t.nameplate.text));
+  } catch {}
+  try {
+    const labels = window.game?.modules?.get?.("stagecraft")?.api?.cards?.visibleText?.();
+    if (Array.isArray(labels)) out.push(...labels.map(String));
+  } catch {}
+  return out.join("\n");
+};
+
+// A held-back name, { name } (bi-a67.17): a whole word, in any case (labels are often drawn upper-case: innerText applies
+// CSS text-transform), on what the screen shows only. Names are short, so a substring would match inside other words; and
+// documents carry names by design (a token's own name), so only the screen counts.
+const nameHits = (canaries, places) => {
   const hits = [];
   for (const c of canaries) {
     if (!c || typeof c !== "object" || !c.name) continue;
     const escaped = String(c.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    if (new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=[^\\p{L}\\p{N}]|$)`, "u").test(raw)) hits.push({ canary: `name: ${c.name}`, where: "visible page text" });
+    const re = new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=[^\\p{L}\\p{N}]|$)`, "iu");
+    const where = places.find((p) => re.test(p.text));
+    if (where) hits.push({ canary: `name: ${c.name}`, where: where.where });
   }
   return hits;
 };
 
+// What a player's screen shows: the page's visible text, and the canvas's drawn text.
+const shown = () => [
+  { where: "visible page text", text: document.body.innerText },
+  { where: "drawn on the canvas", text: canvasText() }
+];
+
 // leak: (canaries: (string | {name})[]) => { ui: [...], documents: [...] }
 const leak = (canaries) => {
-  const raw = document.body.innerText;
+  const places = shown();
+  const raw = places.map((p) => p.text).join("\n");
   const text = raw.toLowerCase();
-  const ui = nameHits(canaries, raw);
+  const ui = nameHits(canaries, places);
   const docs = [];
   const lower = canaries.filter((c) => typeof c === "string").map((c) => ({ canary: c, needle: String(c).toLowerCase() })).filter((c) => c.needle.length >= 12);
   for (const { canary, needle } of lower) if (text.includes(needle)) ui.push({ canary: canary.slice(0, 80), where: "visible page text" });
