@@ -4,6 +4,7 @@ title: The Induction
 shape: speech, talk
 minutes: 180
 where: Out of character, over the landing scene, From Up Here.
+backdrop: lobby
 rig only: yes
 ---
 

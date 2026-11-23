@@ -75,7 +75,9 @@ export function validateBook(books, known = {}) {
       const isQuiet = (scene.shape ?? []).some((s) => s === "breather" || s === "ending");
 
       // references out of the Book
-      if (scene.backdrop && known.briefs && !known.briefs.has(scene.backdrop)) finding(out, "error", at(), `backdrop "${scene.backdrop}" is not a scene brief with built Foundry scenes`);
+      // A backdrop names a Scene Set entry, by its briefRef or, when it has none (the landing), by its id; `known.backdrops` holds both, and the old briefs while any remain.
+      const backdrops = known.backdrops ?? known.briefs;
+      if (scene.backdrop && backdrops && !backdrops.has(scene.backdrop)) finding(out, "error", at(), `backdrop "${scene.backdrop}" is not a Scene Set entry (its briefRef, or its id when it has none)`);
       if (scene.sound && known.soundscapes && !known.soundscapes.has(scene.sound)) finding(out, "error", at(), `sound "${scene.sound}" is not a soundscape`);
       if (scene.next && !sceneIds.has(scene.next)) finding(out, "error", at(), `next "${scene.next}" is not a scene`);
       for (const id of scene.cast ?? []) if (!cast.has(id)) finding(out, "error", at(), `cast "${id}" is not in cast.md`);

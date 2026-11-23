@@ -491,6 +491,32 @@ const book = {
   }
 };
 
+/* ------------------------------------------------------------------ one page */
+
+// `page`: one page of the Book, its three parts, at her window, from a clean run state (2.0's stage 5):
+//   node tools/book/shoot.mjs page --episode e0 --scene e0-the-induction
+if (plan === "page") {
+  const episode = opt("episode");
+  const sceneId = opt("scene");
+  if (!episode || !sceneId) {
+    console.error("shoot.mjs page --episode <episode id> --scene <page id>");
+    process.exit(2);
+  }
+  PLANS.page = ["open", "play", "land"].map((part) => ({
+    name: `${sceneId}-${part}`,
+    caption: `${sceneId}: ${part}`,
+    run: async (page) => {
+      await page.evaluate(async (e) => {
+        await game.settings.set("blank-inheritance", "bookState", { version: 1, episode: e, reading: null, live: null, liveSince: null, flags: {}, picks: {}, attitudes: {}, landings: {}, results: {}, read: {}, threads: {}, events: [] });
+      }, episode);
+      await book.mount(page, true);
+      await book.openOn(page, episode, sceneId);
+      await book.part(page, part);
+      await sleep(800);
+    }
+  }));
+}
+
 /* ------------------------------------------------------------------ run */
 
 async function main() {

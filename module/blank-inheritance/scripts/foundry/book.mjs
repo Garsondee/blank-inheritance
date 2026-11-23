@@ -412,7 +412,11 @@ const castIndex = (book) => Object.fromEntries((book?.cast ?? []).map((p) => [p.
 
 function backdropScene(briefRef) {
   if (!briefRef) return null;
-  const matches = (game.scenes?.contents ?? []).filter((s) => s.getFlag(MODULE_ID, "briefRef") === briefRef);
+  // A page's backdrop names a Scene Set entry by its briefRef, or by its id (the scene's sourceId) when it has none: the landing.
+  const matches = (game.scenes?.contents ?? []).filter((s) => {
+    const ref = s.getFlag(MODULE_ID, "briefRef");
+    return ref ? ref === briefRef : s.getFlag(MODULE_ID, "sourceId") === briefRef;
+  });
   return matches.find((s) => s.getFlag(MODULE_ID, "kind") !== "sub") ?? matches[0] ?? null;
 }
 
@@ -431,7 +435,8 @@ async function offMapOfPage(scene) {
   if (!offMapByBrief) {
     // The repo's data/ ships as the module's data/campaign/, so the Scene Set is data/campaign/campaign/ (as city-layer.mjs reads it).
     const set = await fetchModuleJson("data/campaign/campaign/scene-set.json").catch(() => null);
-    offMapByBrief = new Map((set?.scenes ?? []).filter((e) => e.offMap?.reason && e.kind !== "sub").map((e) => [e.briefRef, e.offMap.reason]));
+    // Keyed as a page's backdrop names an entry: its briefRef, or its id when it has none (the landing).
+    offMapByBrief = new Map((set?.scenes ?? []).filter((e) => e.offMap?.reason && e.kind !== "sub").map((e) => [e.briefRef ?? e.id, e.offMap.reason]));
   }
   const reason = offMapByBrief.get(scene?.backdrop);
   return reason ? offMapLabel(reason) : null;

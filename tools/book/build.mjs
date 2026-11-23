@@ -152,8 +152,16 @@ export async function knownIds(repo = REPO) {
     const stages = JSON.parse(await readFile(path.join(repo, "module", "blank-inheritance", "stagecraft", "stages.json"), "utf8"));
     for (const entry of Object.values(stages.stages ?? {})) for (const id of Object.keys(entry?.onTrigger ?? {})) stageCues.add(id);
   } catch {}
+  // What a page's backdrop may name: a Scene Set entry, by its briefRef or, when it has none (the landing), by its id;
+  // and an old brief while any remain.
+  const backdrops = new Set(briefs);
+  try {
+    const set = JSON.parse(await readFile(path.join(repo, "data", "campaign", "scene-set.json"), "utf8"));
+    for (const e of set.scenes ?? []) if (e.kind !== "sub") backdrops.add(e.briefRef ?? e.id);
+  } catch {}
   return {
     briefs,
+    backdrops,
     handouts,
     objectives,
     stageCues,
