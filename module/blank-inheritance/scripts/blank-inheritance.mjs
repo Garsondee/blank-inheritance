@@ -30,6 +30,7 @@ import { PlayerBar } from "./foundry/player-bar.mjs";
 import { DirectorBar } from "./foundry/director-bar.mjs";
 import { installDeckFitting, noteRoll, resetActionPips } from "./foundry/deck.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
+import { checkStorageRoot } from "./foundry/storage-check.mjs";
 import { ensureIntelVault, writeAuthoredProfile } from "./foundry/social-store.mjs";
 import { ensureStageVault, summonToStage, syncStage, writeAuthoredCast } from "./foundry/stage.mjs";
 import { syncCameraToScene } from "./foundry/stage-camera.mjs";
@@ -371,6 +372,12 @@ Hooks.once("ready", async () => {
   // A GM who reloads mid-evening continues the same session file rather than
   // starting a second one that would overwrite the first.
   if (game.user.isGM) {
+    // Can the module still save at its storage root? A refusal is said out loud (bi-a67.20, foundry/storage-check.mjs).
+    try {
+      await checkStorageRoot();
+    } catch (err) {
+      console.error("Blank Inheritance | Could not check the storage folder:", err);
+    }
     try {
       await loadSessionLog(new Date().toISOString());
     } catch (err) {
