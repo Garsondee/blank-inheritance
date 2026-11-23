@@ -98,7 +98,8 @@
         "occluders": [],
         "marks": [{"id": "the-huge-one", "at": [0.17, 0.89], "label": "the huge stooped one, at the edge"}, {"id": "the-tall-one", "at": [0.24, 0.91], "label": "the tall one"}, {"id": "the-thin-one", "at": [0.31, 0.89], "label": "the very thin one"}, {"id": "the-small-one", "at": [0.385, 0.87], "label": "the very small one"}, {"id": "apart-one", "at": [0.72, 0.9], "label": "the first who stands apart"}, {"id": "apart-two", "at": [0.79, 0.91], "label": "the second who stands apart"}, {"id": "the-bead", "at": [0.505, 0.8], "label": "the bottom of the crater, where the bead is"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 0.3
       },
       "partyRow": {"y": 0.975, "wings": [0.12, 0.88], "step": 0.081, "back": 0.012, "of": 6},
       "places": {"hyuck": [0.17, 0.89], "rupiah": [0.24, 0.91], "shucks": [0.31, 0.89], "anabala": [0.385, 0.87], "stranger-one": [0.72, 0.9], "stranger-two": [0.79, 0.91]},
@@ -119,7 +120,8 @@
         "occluders": [],
         "marks": [{"id": "the-clerk", "at": [0.63, 0.8], "label": "the clerk at the Bell Office door"}, {"id": "the-bag-woman", "at": [0.3, 0.8], "label": "the woman with the bag, in the street"}, {"id": "child-one", "at": [0.16, 0.84], "label": "the skipping girl"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 0.4
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"tanuma": [0.63, 0.8], "bag-woman": [0.3, 0.8], "skipping-girl": [0.16, 0.84]},
@@ -141,7 +143,9 @@
         "occluders": [],
         "marks": [{"id": "the-sister", "at": [0.4, 0.72], "label": "the sister at the statue"}, {"id": "the-boy", "at": [0.62, 0.78], "label": "the small boy who asks"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 1,
+        "shafts": [{"id": "door-sun", "from": [0.8, 0.22], "to": [0.7, 0.86], "width": [0.07, 0.26], "colour": [255, 232, 190], "strength": 0.7}]
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"marit": [0.4, 0.72], "small-boy": [0.62, 0.78]},
@@ -162,7 +166,8 @@
         "occluders": [],
         "marks": [{"id": "on-the-crate", "at": [0.44, 0.66], "label": "on the crate, partway down the steps"}, {"id": "by-the-crate", "at": [0.53, 0.68], "label": "beside the crate"}, {"id": "on-the-steps", "at": [0.7, 0.76], "label": "halfway up the steps"}, {"id": "the-fishwife", "at": [0.24, 0.86], "label": "the fishwife, at the front"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 0.4
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"mayor": [0.44, 0.66], "ibuki": [0.53, 0.68], "pell": [0.7, 0.76], "fishwife": [0.24, 0.86]},
@@ -183,7 +188,9 @@
         "occluders": [],
         "marks": [{"id": "at-the-board", "at": [0.18, 0.74], "label": "Auntie Chalk at the board"}, {"id": "the-freelance", "at": [0.3, 0.84], "label": "the freelance she rings at"}, {"id": "brother-nine", "at": [0.66, 0.78], "label": "Brother Nine"}, {"id": "the-archer", "at": [0.76, 0.84], "label": "the woman with the tall bow"}, {"id": "the-brothers", "at": [0.87, 0.78], "label": "the three brothers in matching armour"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 1,
+        "shafts": [{"id": "roof-sun", "from": [0.24, 0.02], "to": [0.4, 0.74], "width": [0.1, 0.24], "colour": [255, 228, 170], "strength": 0.65}]
       },
       "partyRow": {"y": 0.975, "wings": [0.139, 0.861], "step": 0.117, "back": 0.012, "of": 6},
       "places": {"chalk": [0.18, 0.74], "the-freelance": [0.3, 0.84], "brother-nine": [0.66, 0.78], "the-archer": [0.76, 0.84], "three-brothers": [0.87, 0.78]},
@@ -204,7 +211,8 @@
         "occluders": [{"id": "the-bronze-gnoll", "poly": [[0.13, 0.17], [0.37, 0.17], [0.37, 0.82], [0.13, 0.82]], "base": 0.82, "x": 0.25, "riser": false}],
         "marks": [{"id": "the-whale-seller", "at": [0.64, 0.8], "label": "the man selling paper whales"}, {"id": "at-the-toe", "at": [0.33, 0.83], "label": "a child at the gnoll's toe"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 0
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"whale-seller": [0.64, 0.8], "gnoll-child": [0.33, 0.83]},
@@ -225,7 +233,8 @@
         "occluders": [],
         "marks": [{"id": "at-the-table", "at": [0.66, 0.84], "label": "Manako, by the corner table"}, {"id": "below-the-window", "at": [0.25, 0.62], "label": "Hori, outside, below the window"}],
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "none",
+        "dust": 0
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"manako": [0.66, 0.84], "hori": [0.25, 0.62]},
@@ -245,7 +254,8 @@
         "lights": [{"id": "moon-high", "at": [0.5, 0.0], "below": 0.9, "colour": [150, 170, 220], "intensity": 0.5, "flicker": 0.01, "shadow": true}, {"id": "city-glow", "at": [0.52, 0.52], "below": 0.8, "colour": [255, 200, 130], "intensity": 0.4, "flicker": 0.05}],
         "occluders": [],
         "marks": [{"id": "the-city", "at": [0.45, 0.52], "label": "the city"}, {"id": "the-island", "at": [0.58, 0.58], "label": "the island"}, {"id": "out-to-sea", "at": [0.72, 0.62], "label": "out at sea"}],
-        "chalk": {"mode": "off"}
+        "chalk": {"mode": "off"},
+        "dust": 0
       },
       "partyRow": {"y": 0.975, "wings": [0.097, 0.903], "step": 0.04, "back": 0.012, "of": 6}
     }

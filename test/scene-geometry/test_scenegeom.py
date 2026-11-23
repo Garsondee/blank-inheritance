@@ -368,3 +368,23 @@ class TestApproval(unittest.TestCase):
         self.assertFalse(judge.may_write_stage("new-painting", {}))
         self.assertTrue(judge.may_write_stage("new-painting", ok))
         self.assertFalse(judge.may_write_stage("stage", ok), "an existing stage is never rewritten by the tool")
+
+
+class TestShaftsAndDust(unittest.TestCase):
+    """Shafts of light and the air's dust, judged by eye and carried into the stage (Ingram, 2026-11-23)."""
+
+    def test_a_shaft_and_a_dust_amount_reach_the_judged_geometry(self):
+        from scenegeom import judge
+        proposal = {"camera": {"horizon": 0.6, "vanish": 0.5}, "shapes": [], "lamps": []}
+        j = {"corrections": [
+            {"what": "shaft", "id": "door-sun", "from": [0.8, 0.2], "to": [0.7, 0.85], "width": [0.08, 0.2], "reason": "the sun through the door"},
+            {"what": "dust", "value": 0, "reason": "a night window: no dust"}]}
+        out = judge.apply(proposal, j)
+        self.assertEqual(out["shafts"], [{"id": "door-sun", "from": [0.8, 0.2], "to": [0.7, 0.85], "width": [0.08, 0.2]}])
+        self.assertEqual(out["dust"], 0)
+
+    def test_a_shaft_needs_both_ends(self):
+        from scenegeom import judge
+        with self.assertRaises(judge.JudgementError):
+            judge.apply({"camera": {"horizon": 0.6}, "shapes": [], "lamps": []},
+                        {"corrections": [{"what": "shaft", "from": [0.8, 0.2], "reason": "half a shaft"}]})

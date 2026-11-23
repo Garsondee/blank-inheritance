@@ -10,7 +10,7 @@ import { EMOTES } from "../../core/emotes.mjs";
 import { makeRig, REF } from "../../core/rigspace.mjs";
 import { pageFrame, FRAME_FEATHER } from "../../core/look.mjs";
 import { tierSettings, pixelRatioFor } from "../contract.mjs";
-import { Tracker, ImageCache, softDotTexture, canvasTexture, viewFor, aimCamera, BACKDROP_DEPTH } from "./support.mjs";
+import { Tracker, ImageCache, softDotTexture, moteTexture, shaftTexture, canvasTexture, viewFor, aimCamera, BACKDROP_DEPTH } from "./support.mjs";
 import { World } from "./world.mjs";
 import { CardView } from "./cards.mjs";
 import { BangFx } from "./fx.mjs";
@@ -82,6 +82,8 @@ export class ThreeBackend {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera();
     this.softDot = this.tracker.add(softDotTexture());
+    this.mote = this.tracker.add(moteTexture());
+    this.shaft = this.tracker.add(shaftTexture());
     this.canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
       if (this.disposed) return;                  // we asked for this one ourselves, in dispose()
@@ -156,7 +158,7 @@ export class ThreeBackend {
 
     aimCamera(this.camera, this.rig, this.view);
     this.#environment(painting);
-    this.world = await new World({ scene: description, rig: this.rig, tracker: this.tracker, softDot: this.softDot, settings: this.settings }).build(painting);
+    this.world = await new World({ scene: description, rig: this.rig, tracker: this.tracker, softDot: this.softDot, mote: this.mote, shaft: this.shaft, settings: this.settings }).build(painting);
     this.scene.add(this.world.group);
     this.zones = new ZoneOutlines({ scene: this.scene, rig: this.rig, zones: description.zones, tracker: this.tracker });
     this.boardLabels = new BoardLabels({ scene: this.scene, rig: this.rig, zones: description.zones, tracker: this.tracker, cardHeight: skin.size.h * description.cardScale });

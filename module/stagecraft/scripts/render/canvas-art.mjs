@@ -286,6 +286,46 @@ export function softDotCanvas() {
   return c;
 }
 
+/**
+ * A mote of dust: soft and irregular, a few faint offset blobs, never a disc. Turned differently on each mote, it reads as a
+ * different shape each time (core/air.mjs).
+ */
+export function moteCanvas() {
+  const c = makeCanvas(64, 64);
+  const ctx = c.getContext("2d");
+  for (const [x, y, r, a] of [[30, 33, 15, 0.55], [38, 29, 10, 0.35], [24, 26, 8, 0.3], [35, 40, 9, 0.28], [27, 38, 6, 0.2]]) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(255,255,255,${a})`);
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 64);
+  }
+  return c;
+}
+
+/**
+ * A shaft of light, laid along its length (top = where the light comes in, bottom = its pool on the floor): soft at both
+ * sides, brightest a little below where it enters, thinning towards the floor, and never a hard end.
+ */
+export function shaftCanvas() {
+  const c = makeCanvas(64, 256);
+  const ctx = c.getContext("2d");
+  const img = ctx.createImageData(64, 256);
+  for (let y = 0; y < 256; y++) {
+    const v = y / 255;
+    const along = Math.min(1, v / 0.12) * (1 - 0.55 * v) * Math.min(1, (1 - v) / 0.1 + 0.25);
+    for (let x = 0; x < 64; x++) {
+      const u = (x / 63) * 2 - 1;
+      const across = Math.exp(-3.2 * u * u);
+      const a = Math.max(0, Math.min(1, along * across));
+      const o = (y * 64 + x) * 4;
+      img.data[o] = img.data[o + 1] = img.data[o + 2] = 255; img.data[o + 3] = Math.round(a * 255);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
 /** The impact lines of a bang: cream rays with an ink edge and a burst in the middle. */
 export function impactCanvas() {
   const c = makeCanvas(256, 256);

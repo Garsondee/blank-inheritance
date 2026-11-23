@@ -222,6 +222,11 @@
   {
    "what": "note",
    "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  },
+  {
+   "what": "dust",
+   "value": 0.4,
+   "reason": "Daylight under the market roof from the open harbour: no single beam, a little dust."
   }
  ]
 }

@@ -8,6 +8,7 @@
  */
 
 import { identityLook, withLook } from "./looks.mjs";
+import { cleanShafts } from "./air.mjs";
 
 export const SCENE_VERSION = 1;
 
@@ -155,6 +156,10 @@ export function describeScene(raw) {
     // how far a card takes on the light of the painting under it (0 none, 1 the default, more is more)
     grade: Math.max(0, Math.min(1.5, num(r.grade, 1))),
     footlights: r.footlights === true,
+    // how much dust the air holds (core/air.mjs): 1 the usual, 0 none (a scene it would look wrong in), up to 2
+    dust: Math.max(0, Math.min(2, num(r.dust, 1))),
+    // shafts of light from a window or a gap to their pool on the floor (core/air.mjs): a band is drawn, and the dust lives in them
+    shafts: cleanShafts(r.shafts),
     // where the GM's formations gather people when nobody points somewhere else: the counter, the middle of the room
     focus: isPoint(r.focus) ? [r.focus[0], r.focus[1]] : null,
     // whether the scene opens with the fight board up (zones drawn plainly, with who is in each)

@@ -48,6 +48,36 @@
    "art": "place-from-up-here-night",
    "name": "The Mind's Eye: close",
    "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s2-ferry",
+   "art": "place-the-road-in",
+   "name": "The Road In: ferry",
+   "why": "one road of the six's arrival (B1.C1.E1.S2)"
+  },
+  {
+   "id": "b1c1e1s2-lorry",
+   "art": "place-the-checkpoint",
+   "name": "The Road In: lorry",
+   "why": "one road of the six's arrival (B1.C1.E1.S2)"
+  },
+  {
+   "id": "b1c1e1s2-tram",
+   "art": "place-the-temple-tram-stop",
+   "name": "The Road In: tram",
+   "why": "one road of the six's arrival (B1.C1.E1.S2)"
+  },
+  {
+   "id": "b1c1e1s2-train",
+   "art": "place-the-train-in",
+   "name": "The Road In: train",
+   "why": "one road of the six's arrival (B1.C1.E1.S2)"
+  },
+  {
+   "id": "b1c1e1s2-home",
+   "art": "place-home-letter-on-the-mat",
+   "name": "The Road In: home",
+   "why": "one road of the six's arrival (B1.C1.E1.S2)"
   }
  ]
 }

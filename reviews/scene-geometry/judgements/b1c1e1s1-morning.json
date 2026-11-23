@@ -195,6 +195,34 @@
   {
    "what": "note",
    "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  },
+  {
+   "what": "shaft",
+   "id": "door-sun",
+   "from": [
+    0.8,
+    0.22
+   ],
+   "to": [
+    0.7,
+    0.86
+   ],
+   "width": [
+    0.07,
+    0.26
+   ],
+   "colour": [
+    255,
+    232,
+    190
+   ],
+   "strength": 0.7,
+   "reason": "The sun comes in through the right-hand door and lands in the bright patches on the floor, lower right: one shaft from the door to those patches."
+  },
+  {
+   "what": "dust",
+   "value": 1,
+   "reason": "The sun comes in through the right-hand door and lands in the bright patches on the floor, lower right: one shaft from the door to those patches."
   }
  ]
 }

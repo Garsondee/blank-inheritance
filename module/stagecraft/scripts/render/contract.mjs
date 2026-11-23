@@ -48,8 +48,8 @@ export function assertBackend(b, name = "backend") {
 
 /** What a tier switches off. `flat` is a different backend; this is about the three.js one. */
 export function tierSettings(tier) {
-  if (tier === "low") return { post: false, shadows: false, msaa: 0, pixelRatioCap: 1, maxPixels: 4_000_000, dust: 120, sparks: 24, footlights: false };
-  return { post: true, shadows: true, msaa: 4, pixelRatioCap: 2, maxPixels: 5_600_000, dust: 420, sparks: 48, footlights: true };
+  if (tier === "low") return { post: false, shadows: false, msaa: 0, pixelRatioCap: 1, maxPixels: 4_000_000, dust: 36, sparks: 24, footlights: false };
+  return { post: true, shadows: true, msaa: 4, pixelRatioCap: 2, maxPixels: 5_600_000, dust: 120, sparks: 48, footlights: true };
 }
 
 /**

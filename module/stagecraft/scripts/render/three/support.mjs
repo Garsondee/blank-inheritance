@@ -5,7 +5,7 @@
 
 import * as THREE from "three";
 import { REF, viewFor, BACKDROP_DEPTH } from "../../core/rigspace.mjs";
-import { softDotCanvas, impactCanvas } from "../canvas-art.mjs";
+import { softDotCanvas, impactCanvas, moteCanvas, shaftCanvas } from "../canvas-art.mjs";
 import { ImageCache } from "../images.mjs";
 
 export const DEG = Math.PI / 180;
@@ -64,6 +64,12 @@ export function canvasTexture(canvas, { anisotropy = 8, srgb = true } = {}) {
 
 /** A soft white dot, for glows, dust and sparks. Tint it with the material's colour. */
 export const softDotTexture = () => canvasTexture(softDotCanvas(), { anisotropy: 1 });
+
+/** A soft, irregular mote of dust (core/air.mjs). */
+export const moteTexture = () => canvasTexture(moteCanvas(), { anisotropy: 1 });
+
+/** A shaft of light along its length, soft at the sides. */
+export const shaftTexture = () => canvasTexture(shaftCanvas(), { anisotropy: 1 });
 
 /** The impact lines of a bang: cream rays with an ink edge and a burst in the middle. */
 export const impactTexture = () => canvasTexture(impactCanvas());

@@ -15,9 +15,13 @@ import { noise1 } from "../../core/diorama.mjs";
 import { identityLook } from "../../core/looks.mjs";
 import { cutoutFade, CUTOUT_FADE, CUTOUT_FADE_MOST } from "../../core/visibility.mjs";
 import { atDepth, pointScale, BACKDROP_DEPTH } from "./support.mjs";
+import { moteAt, shaftMoteAt, shaftPoint, moteCount } from "../../core/air.mjs";
 const SPOT = 3.2e6;          // candela per unit of a light's authored intensity, tuned for pixel-sized worlds (renderer.md §8.4)
 const AMBIENT_COLOUR = 0xffd2a0;    // the room's own authored ambient colour, restored whenever a look has no opinion
-const DUST_OPACITY = 0.9;           // the dust's own authored opacity; a look's haze.dust scales it
+const DUST_OPACITY = 0.45;          // the dust's own opacity, soft and faint (Ingram, 2026-11-23: "much less opaque"); a look's haze.dust scales it
+const DUST_SIZE = 5.6;              // its base point size, 30% under the old 8 ("about 30% smaller"); each mote varies round it (core/air.mjs)
+const SHAFT_OPACITY = 0.34;         // a shaft of light's band at full strength: a glow over the painting, never a solid beam
+const SHAFT_MOTES = 0.6;            // a scene with shafts draws this share of its budget, all in the light
 
 /**
  * Shadows, made quieter by the 2026-11-21 audit (L1 to L5). Ingram: "I would rather that shadows were subtle than obviously
@@ -34,11 +38,14 @@ export const SHADOWS = Object.freeze({
 });
 
 export class World {
-  constructor({ scene, rig, tracker, softDot, settings }) {
+  constructor({ scene, rig, tracker, softDot, mote = null, shaft = null, settings }) {
     this.description = scene;
     this.rig = rig;
     this.T = tracker;
     this.softDot = softDot;
+    this.moteTex = mote ?? softDot;
+    this.shaftTex = shaft;
+    this.shafts = [];          // each shaft of light: its band mesh, and how to place a point in it
     this.settings = settings;
     this.group = new THREE.Group();
     this.lights = [];          // the lanterns
@@ -114,6 +121,7 @@ export class World {
     d.lights.forEach((L, i) => this.#lantern(L, i));
     this.#footlights();
 
+    this.#shafts();
     this.#dust();
     return this;
   }
@@ -240,21 +248,71 @@ export class World {
     this.setFootlights(footlightsOn);
   }
 
+  /**
+   * Shafts of light (core/air.mjs): a soft band from where the light comes in to its pool on the floor, laid at the pool's
+   * depth so it falls exactly on the painting's own light; a card nearer than that stands in front of it, one further back
+   * walks through it.
+   */
+  #shafts() {
+    const { rig, T } = this;
+    for (const s of this.description.shafts ?? []) {
+      const fp = rig.standing(s.to);
+      const Z = fp ? fp.Z : 0;
+      const at = (along, across) => { const [fx, fy] = shaftPoint(s, along, across); return atDepth(rig, rig.map.x(fx), rig.map.y(fy), Z); };
+      const corners = [at(0, -1), at(0, 1), at(1, -1), at(1, 1)];
+      const geo = T.add(new THREE.BufferGeometry());
+      geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(corners.flatMap((v) => [v.x, v.y, v.z])), 3));
+      geo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 0, 0, 1, 0]), 2));
+      geo.setIndex([0, 2, 1, 1, 2, 3]);
+      const col = new THREE.Color(s.colour[0] / 255, s.colour[1] / 255, s.colour[2] / 255);
+      const mesh = T.mesh(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.shaftTex, color: col, transparent: true, opacity: SHAFT_OPACITY * s.strength, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })));
+      mesh.renderOrder = 3;
+      this.group.add(mesh);
+      this.shafts.push({ s, mesh, at, colour: col, base: SHAFT_OPACITY * s.strength });
+    }
+  }
+
+  /**
+   * The dust (core/air.mjs): few motes, soft and irregular, each its own size and turn, fading in and out over its life and
+   * born again elsewhere while unseen. In a scene with shafts of light they live in the light; otherwise they drift through
+   * the room, seen where a lamp falls. A scene's `dust` sets how much (0 for none).
+   */
   #dust() {
-    const n = this.settings.dust;
+    const shafted = this.shafts.length > 0;
+    const n = moteCount(this.settings.dust * (shafted ? SHAFT_MOTES : 1), this.description.dust);
     if (!n) return;
-    const p = new Float32Array(n * 3);
-    let s = 7;
-    const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-    for (let i = 0; i < n; i++) { p[i * 3] = (rnd() - 0.5) * 2600; p[i * 3 + 1] = 40 + rnd() * 820; p[i * 3 + 2] = -520 + rnd() * 760; }
     const geo = this.T.add(new THREE.BufferGeometry());
-    geo.setAttribute("position", new THREE.BufferAttribute(p.slice(), 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
     geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    const mat = this.T.add(new THREE.PointsMaterial({ size: 8 * pointScale(this.rig), map: this.softDot, vertexColors: true, transparent: true, opacity: DUST_OPACITY, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+    geo.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(n).fill(1), 1));
+    geo.setAttribute("aAlpha", new THREE.BufferAttribute(new Float32Array(n), 1));
+    geo.setAttribute("aRot", new THREE.BufferAttribute(new Float32Array(n), 1));
+    const mat = this.T.add(new THREE.PointsMaterial({ size: DUST_SIZE * pointScale(this.rig), map: this.moteTex, vertexColors: true, transparent: true, opacity: DUST_OPACITY, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+    // each mote its own size, opacity and turn: three's point shader, given three attributes of its own
+    mat.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace("uniform float size;", "uniform float size;\nattribute float aSize;\nattribute float aAlpha;\nattribute float aRot;\nvarying float vAlpha;\nvarying float vRot;")
+        .replace("gl_PointSize = size;", "gl_PointSize = size * aSize;\n\tvAlpha = aAlpha;\n\tvRot = aRot;");
+      shader.fragmentShader = shader.fragmentShader
+        .replace("uniform float opacity;", "uniform float opacity;\nvarying float vAlpha;\nvarying float vRot;")
+        .replace("#include <map_particle_fragment>", [
+          "#if defined( USE_MAP ) || defined( USE_ALPHAMAP )",
+          "\tvec2 pc = gl_PointCoord - 0.5;",
+          "\tfloat cr = cos( vRot ); float sr = sin( vRot );",
+          "\tpc = vec2( cr * pc.x - sr * pc.y, sr * pc.x + cr * pc.y ) + 0.5;",
+          "\tvec2 uv = ( uvTransform * vec3( pc.x, 1.0 - pc.y, 1 ) ).xy;",
+          "#endif",
+          "#ifdef USE_MAP",
+          "\tdiffuseColor *= texture2D( map, uv );",
+          "#endif",
+          "diffuseColor.a *= vAlpha;"
+        ].join("\n"));
+    };
+    mat.customProgramCacheKey = () => "stagecraft-dust-1";
     this.dust = new THREE.Points(geo, mat);
     this.dust.frustumCulled = false;
-    this.dustBase = p;
     this.group.add(this.dust);
+    this.update(0);
   }
 
   /** Lanterns flicker, scaled and recoloured by the lighting desk's current look; the dust drifts, glimmers near them, and thins or thickens with the look's own haze. */
@@ -267,26 +325,33 @@ export class World {
       if (lk.lanterns.colour) L.color.setRGB(lk.lanterns.colour[0] / 255, lk.lanterns.colour[1] / 255, lk.lanterns.colour[2] / 255);
       else L.color.copy(u.authoredColour);
     }
+    for (const sh of this.shafts) sh.mesh.material.opacity = sh.base * level;
     if (this.dust) this.dust.material.opacity = DUST_OPACITY * Math.max(0, lk.haze.dust);
     if (!this.dust) return;
-    const a = this.dust.geometry.attributes.position;
-    const col = this.dust.geometry.attributes.color;
-    const base = this.dustBase;
-    for (let i = 0; i < a.count; i++) {
-      const x = base[i * 3] + Math.sin(t * 0.21 + i) * 22;
-      const y = base[i * 3 + 1] + ((t * (4 + (i % 7))) % 120);
-      const z = base[i * 3 + 2];
-      a.array[i * 3] = x; a.array[i * 3 + 1] = y; a.array[i * 3 + 2] = z;
-      let r = 0; let g = 0; let b = 0;
-      for (const l of this.lanterns) {
-        const d2 = (x - l.pos.x) ** 2 + (y - l.pos.y) ** 2 + (z - l.pos.z) ** 2;
-        const w = Math.max(0, 1 - Math.sqrt(d2) / 900);
-        r += l.colour.r * w * w; g += l.colour.g * w * w; b += l.colour.b * w * w;
+    const g = this.dust.geometry.attributes;
+    const n = g.position.count;
+    for (let i = 0; i < n; i++) {
+      let x, y, z, alpha, size, rot, r = 0, gg = 0, b = 0;
+      if (this.shafts.length) {
+        const m = shaftMoteAt(i, t, this.shafts.length);
+        const sh = this.shafts[m.shaft];
+        const v = sh.at(m.along, m.across);
+        x = v.x; y = v.y; z = v.z; alpha = m.alpha; size = m.size; rot = m.rot;
+        r = sh.colour.r; gg = sh.colour.g; b = sh.colour.b;       // in the light, they take its colour
+      } else {
+        const m = moteAt(i, t);
+        x = m.x; y = m.y; z = m.z; alpha = m.alpha; size = m.size; rot = m.rot;
+        for (const l of this.lanterns) {                           // in a room, they are seen only where a lamp falls
+          const d2 = (x - l.pos.x) ** 2 + (y - l.pos.y) ** 2 + (z - l.pos.z) ** 2;
+          const w = Math.max(0, 1 - Math.sqrt(d2) / 900);
+          r += l.colour.r * w * w; gg += l.colour.g * w * w; b += l.colour.b * w * w;
+        }
       }
-      col.array[i * 3] = Math.min(1, r); col.array[i * 3 + 1] = Math.min(1, g); col.array[i * 3 + 2] = Math.min(1, b);
+      g.position.array[i * 3] = x; g.position.array[i * 3 + 1] = y; g.position.array[i * 3 + 2] = z;
+      g.color.array[i * 3] = Math.min(1, r); g.color.array[i * 3 + 1] = Math.min(1, gg); g.color.array[i * 3 + 2] = Math.min(1, b);
+      g.aAlpha.array[i] = alpha; g.aSize.array[i] = size; g.aRot.array[i] = rot;
     }
-    a.needsUpdate = true;
-    col.needsUpdate = true;
+    g.position.needsUpdate = true; g.color.needsUpdate = true; g.aAlpha.needsUpdate = true; g.aSize.needsUpdate = true; g.aRot.needsUpdate = true;
   }
 }
 

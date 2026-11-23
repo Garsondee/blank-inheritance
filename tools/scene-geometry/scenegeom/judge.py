@@ -26,7 +26,7 @@ import copy
 
 # eyeHeight: how high the painter's eye was, in metres (a standing eye 1.6, a seated one about 0.9); it sets real scale
 CAMERA = ("horizon", "vanish", "depth", "floorFront", "eyeHeight")
-KINDS = set(CAMERA) | {"floor", "shape", "lamp", "note", "mark"}
+KINDS = set(CAMERA) | {"floor", "shape", "lamp", "note", "mark", "shaft", "dust"}
 # What a lamp correction may set: where it is, its colour and kind, the floor row under it (`below`), whether it is the
 # key light (the one that casts a shadow), and how strong it is.
 LAMP_KEYS = ("at", "colour", "kind", "below", "key", "intensity")
@@ -101,6 +101,14 @@ def apply(proposal, judgement):
             if not c.get("at") or not c.get("id"):
                 raise JudgementError(f"mark {c.get('id')!r}: needs an id and a point")
             out.setdefault("marks", []).append({k: c[k] for k in ("id", "at", "label", "yaw", "faces") if k in c})
+        elif what == "shaft":
+            # a shaft of light: from where it comes in (a window, a gap) to its pool on the floor (Stagecraft core/air.mjs)
+            if not c.get("from") or not c.get("to"):
+                raise JudgementError(f"shaft {c.get('id')!r}: needs a from and a to")
+            out.setdefault("shafts", []).append({k: c[k] for k in ("id", "from", "to", "width", "colour", "strength") if k in c})
+        elif what == "dust":
+            # how much dust the air holds: 0 none (a scene it would look wrong in), 1 the usual, up to 2
+            out["dust"] = c["value"]
         elif what == "floor":
             if c.get("replace"):
                 out["floor_edits"].append(("cut", EVERYWHERE))

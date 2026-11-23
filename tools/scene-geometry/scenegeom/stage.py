@@ -158,6 +158,9 @@ def stage_entry(src, size, rig, judged, far_edge, on_floor):
         "occluders": occluders_of(judged["shapes"]),
         # marks placed by eye to tell the scene's story win; else evenly spaced ones where there is floor
         "marks": [dict(m, at=[r3(m["at"][0]), r3(m["at"][1])]) for m in judged.get("marks", [])] or marks_of(on_floor, far, front),
+        # shafts of light and how dusty the air is, as judged by eye (Stagecraft core/air.mjs)
+        **({"shafts": judged["shafts"]} if judged.get("shafts") else {}),
+        **({"dust": judged["dust"]} if judged.get("dust") is not None else {}),
         "chalk": {"mode": "anywhere", "box": [CHALK_BOX[0], r3(min(CHALK_BOX[1], front - 0.01))]},
     }
     return {"description": description, "partyRow": party_row(scale, size, front)}

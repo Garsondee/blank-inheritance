@@ -228,6 +228,11 @@
   {
    "what": "note",
    "reason": "After the approval: the very small one moved from 0.37 to 0.385 across, so the very thin one hides no more of her than the visibility rule allows; still clear of the deck's orb. Approved by the Boss, under D153, 2026-11-23 (asked before building around it, by the Boss's rule)."
+  },
+  {
+   "what": "dust",
+   "value": 0.3,
+   "reason": "Open fields at first light: only a trace of dust in the low sun."
   }
  ]
 }
