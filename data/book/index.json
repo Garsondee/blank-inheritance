@@ -1,5 +1,13 @@
 {
   "$schema": "../schema/book-index.schema.json",
   "$comment": "Built by tools/book/build.mjs; never edit by hand.",
-  "episodes": []
+  "episodes": [
+    {
+      "id": "e0",
+      "title": "Induction",
+      "number": 0,
+      "kind": "episode",
+      "scenes": 1
+    }
+  ]
 }

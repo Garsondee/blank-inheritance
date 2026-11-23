@@ -52,7 +52,8 @@ export function placeFromDoc(doc) {
 /** The Scene Set entry a Book page's backdrop names: the main one (not a room), or the first. */
 export function setEntryFor(sceneSet, backdrop) {
   if (!backdrop) return null;
-  const matches = (sceneSet?.scenes ?? []).filter((s) => s.briefRef === backdrop);
+  // By its brief, else by its own id when it has none (2.0's entries, as foundry/book.mjs#backdropScene finds them).
+  const matches = (sceneSet?.scenes ?? []).filter((s) => (s.briefRef ?? s.id) === backdrop);
   return matches.find((s) => s.kind !== "sub") ?? matches[0] ?? null;
 }
 

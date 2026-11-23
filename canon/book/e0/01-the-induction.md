@@ -5,7 +5,6 @@ shape: speech, talk
 minutes: 180
 where: Out of character, over the landing scene, From Up Here.
 backdrop: lobby
-rig only: yes
 ---
 
 The point: Session 0, out of character, with nothing rolled: the six players hear the terms of the game, make their recruits in the terminal, answer four questions about them, and each goes home with a letter.

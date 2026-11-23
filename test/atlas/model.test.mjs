@@ -99,3 +99,10 @@ test("a journey is planned with the module's own leg checks, from the scene's pl
   assert.ok(leg.metres > 99 && leg.metres < 160, `about 100 m along the top street (${leg.metres})`);
   assert.equal(report.legs.get("leg:p-two>p-three").status, "offmap");
 });
+
+test("a backdrop finds its Scene Set entry by brief, else by the entry's own id (2.0's entries have no brief)", () => {
+  const sceneSet = { scenes: [{ id: "e1-old", briefRef: "old-brief" }, { id: "lobby", kind: "landing" }, { id: "lobby-sub", briefRef: "lobby", kind: "sub" }] };
+  assert.equal(setEntryFor(sceneSet, "old-brief")?.id, "e1-old");
+  assert.equal(setEntryFor(sceneSet, "lobby")?.id, "lobby", "the landing, by its id, before a sub-scene that names it as a brief");
+  assert.equal(setEntryFor(sceneSet, "nothing"), null);
+});
