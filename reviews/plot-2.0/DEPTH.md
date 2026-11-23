@@ -2402,7 +2402,7 @@ Its words (◇):
 
 > THE DIRECTORATE · INTAKE OFFICE · THE ISLAND, KUROSE
 >
-> To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of ~~[the printed date]~~ *Moonday next*, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court.
+> To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of ~~the 27th of Pharast~~ *Moonday next*, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court.
 >
 > *for the Adjutant*
 
