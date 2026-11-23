@@ -71,8 +71,9 @@ the last scene of a level, the level is counted against the checklist's Across a
   to 10; then the reaction pass; then Episodes Three and Four.
 - **A line, not a queue.** A scene moves on as soon as its stage is done, so several scenes are on the line at once,
   never two at the same stage. While one scene is in its mechanics pass, the next can be in its narrative pass.
-- **Paced by Ingram's usage, at any hour.** "You may work whenever you like" (22 November), nights included. Usually
-  three agents are busy at once, and never more than four. The Boss reads her plan's limits before every hand-over,
+- **Paced by Ingram's usage, at any hour.** "You may work whenever you like" (22 November), nights included. But
+  slowly: "work slower and less intensely" (23 November), after the line hit her five-hour limit twice in a night.
+  So at most two agents are busy at once, besides the Boss, and every agent runs at medium effort. The Boss reads her plan's limits before every hand-over,
   and holds heavy work when the five-hour or the weekly window runs high, so that no session is cut off mid-task. The
   team may use the whole week ("Use it all", 23 November): nothing is kept back for her other projects. But near the
   top of either window, no heavy job starts that the rest of the window could not finish; it waits for the reset (the
