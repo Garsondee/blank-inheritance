@@ -24,12 +24,6 @@
       {
         "hooks": [
           {
-            "command": "node tools/scene-signoff/console.mjs --line",
-            "statusMessage": "Checking the Sign-Off board…",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
             "command": "node tools/module-sync/deploy-status.mjs",
             "statusMessage": "Checking whether the Foundry server is behind…",
             "timeout": 30,
@@ -48,32 +42,8 @@
             "type": "command"
           },
           {
-            "command": "node tools/haunts/pull.mjs --line",
-            "statusMessage": "Bringing the haunts' regulars home from the server…",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "node tools/objectives/pull.mjs --line",
-            "statusMessage": "Bringing the objectives home from the server…",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "node tools/story/session-start.mjs",
-            "statusMessage": "Reading Ingram's edits and notes on the plot timeline…",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
             "command": "node tools/beads/board-line.mjs",
             "statusMessage": "Reading the launch board…",
-            "timeout": 30,
-            "type": "command"
-          },
-          {
-            "command": "node tools/launch-control/lc.mjs session-start",
-            "statusMessage": "Reading Launch Control…",
             "timeout": 30,
             "type": "command"
           }

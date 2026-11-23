@@ -865,7 +865,9 @@ test("the hard-coding scan finds a canon id in source, and only whole ids", () =
 
 test("build.mjs and its parts read no hand-written content: nothing imports content/, quarantine or the old outline", () => {
   assert.ok(!fs.existsSync(path.join(ROOT, "tools/casebook/content")), "the hand-written outline is retired");
-  assert.ok(!fs.existsSync(path.join(ROOT, "quarantine")), "the quarantine is deleted (D116)");
+  // The old casebook quarantine was mined and deleted (D116). Since 23 November 2026 quarantine/ holds the old plot
+  // retired for Blank Inheritance 2.0 (D154), which the casebook must never read either (the import check below).
+  assert.ok(!fs.existsSync(path.join(ROOT, "quarantine", "casebook")), "the old casebook quarantine is deleted (D116)");
   for (const file of CASEBOOK_SOURCES) {
     const src = fs.readFileSync(file, "utf8");
     const specs = [...src.matchAll(/(?:from\s+|import\s*\(\s*)["']([^"']+)["']/g)].map((m) => m[1]);

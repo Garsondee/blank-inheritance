@@ -110,10 +110,12 @@ test("a write outside canon that names a canon person, place or thing is reminde
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test("both hooks are wired in .claude/settings.json", () => {
+test("the pre-edit hook is wired in .claude/settings.json; the old plot's session-start line is retired", () => {
   const settings = JSON.parse(fs.readFileSync(path.join(ROOT, ".claude/settings.json"), "utf8"));
   const commands = (event) => settings.hooks[event].flatMap((h) => h.hooks.map((x) => x.command));
-  assert.ok(commands("SessionStart").includes("node tools/story/session-start.mjs"));
+  // Retired for Blank Inheritance 2.0 by the Boss Agent (23 November 2026, card bi-a67.2): it reported canon's story
+  // health to every agent at the start of every session, and canon is the old plot (D154).
+  assert.ok(!commands("SessionStart").includes("node tools/story/session-start.mjs"));
   assert.ok(commands("PreToolUse").includes("node tools/story/pre-edit.mjs"));
   assert.ok(settings.hooks.PreToolUse.some((h) => /Edit\|Write\|MultiEdit/.test(h.matcher) && h.hooks.some((x) => x.command === "node tools/story/pre-edit.mjs")));
 });

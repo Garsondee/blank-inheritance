@@ -39,8 +39,9 @@ Each agent owns its files. An agent who needs something in another's files asks 
 
 0. **Opened** (Boss). The scene's working file is made in the scenes folder, named by its section id, with this
    checklist at its head, and the scene's card on the board is claimed.
-1. **Narrative pass** (Plot). PROTOCOL section 15, steps 1 and 2: gather, read, judge. Out: numbered findings with
-   their directions; small things decided; any new or moved place asked of the Map Agent; questions for Ingram sent
+1. **Narrative pass** (Plot). PROTOCOL section 15, steps 1 and 2: gather, read, judge, with the checklist's questions on
+   the writing and a hunt for holes (Plot holes, and the writing, below). Out: numbered findings with their
+   directions; small things decided and fixed, and listed for Ingram; any new or moved place asked of the Map Agent; questions for Ingram sent
    to the Boss.
 2. **Mechanics pass** (Paizo Rules and Mechanics). Section 15, step 3, written into the working file: the mechanics
    card and the gallery entries it needs, with the numbers for six. Out: statblocks asked of the NPC Agent; a top-down
@@ -52,7 +53,8 @@ Each agent owns its files. An agent who needs something in another's files asks 
 5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast; the handouts and objectives;
    the way in and the way out. All of it in the playtest rig first.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. Its page is read
-   against `DEPTH.md`. Every finding goes to its owner, who fixes it, and QA checks it again.
+   against `DEPTH.md`, and read again for holes and weak writing, with fresh eyes. Every finding goes to its owner, who
+   fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
    login so that the scene is seen there: its page, its stage, its people and its handouts. The in-depth description
    is written in the working file, the scene is stamped (D153), a commit is made, its card on the board is closed, and
@@ -111,6 +113,23 @@ The rig is one Foundry world on port 30100, with one Gamemaster seat, so it has 
   restore the clean "provisioned" world, build and play. Builders iterate in the local Foundry (port 30000) where they
   can, and use the rig only between QA's runs.
 - **Never stop a Foundry another agent is using** without asking that agent first.
+
+## Plot holes, and the writing (C71, D157)
+
+Ingram asked for the prose and the narrative to be QA'd as the work goes, "and work together on the solution" (23
+November).
+
+- **Every scene is asked whether it is good writing.** In its narrative pass, by the questions in
+  `PAIZO-CONTENT-COMPLETE.md` (The writing); and again, with fresh eyes, when QA proves it.
+- **Awkward questions are part of the job.** Every agent who reads a scene asks what does not add up. Why would they
+  do that? How could they know that? Where did that come from? What stops the obvious way round it? What happens if
+  the players simply ask? Whoever finds a possible hole writes it under Holes in the scene's working file, and tells
+  the Plot Agent and the Boss.
+- **A small hole: fix it, and say so.** A missing reason, a name or a time that does not fit, a line that contradicts
+  another: the file's owner fixes it, and Ingram is told in the scene's report what was found and what changed.
+- **A big hole: bring it to her.** A hole that touches what a person is or wants, when a secret comes out, one of her
+  decisions, or what the players can find out, is brought to her by the Boss, told from the ground up with the ways
+  to mend it, and solved together.
 
 ## Done (D153)
 
