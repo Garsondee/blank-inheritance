@@ -1,16 +1,15 @@
 {
-  "generatedAt": "2026-11-23T17:12:16.085Z",
+  "generatedAt": "2026-11-23T17:40:54.803Z",
   "generatedBy": "tools/npc-gaps/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
     "total": 13,
-    "missingPortrait": 5,
+    "missingPortrait": 4,
     "missingFacts": 13,
     "placeholderName": 0
   },
   "missingPortraitIds": [
     "banba",
     "bragga",
-    "hori",
     "saba",
     "seasick-knight"
   ],
@@ -75,7 +74,7 @@
       "id": "hori",
       "name": "Hori",
       "role": "Night watchman at the tram depot, once a constable",
-      "hasPortrait": false,
+      "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,
       "nameIsPlaceholder": false,

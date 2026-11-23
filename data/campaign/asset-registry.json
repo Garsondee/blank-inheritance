@@ -1964,6 +1964,20 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-sister-marit.png",
       "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-sister-marit.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+    },
+    {
+      "id": "hori",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/hori.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "hori"
+      },
+      "stagedAs": "portrait-235d2ee2",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "person-hori.png",
+      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-hori.png; chosen with the Boss, round 27, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet. Staged under its neutral id (core/staged-art.mjs); the stage card draws the art its Book page names."
     }
   ]
 }
