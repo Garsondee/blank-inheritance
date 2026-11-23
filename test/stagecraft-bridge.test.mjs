@@ -217,7 +217,17 @@ test("the deck's cover over a stage is where the deck really is: measured on the
   assert.match(deck, new RegExp(`const DECK_MAX_SCALE = ${DECK_MAX_SCALE};`));
 });
 
-/** A scene's people where the entry puts them (or where a moment sends them), with a party of six in their places, as cards. */
+/**
+ * A scene's people where the entry puts them (or where a moment sends them), with a party of six where Stagecraft really
+ * puts them, as cards.
+ *
+ * The party is given no place, so the Stage seats it in its own rack (module/stagecraft core/rack.mjs): the bottom corners
+ * of the screen, three a side, half size (puppets FEEL.parked), the middle of the page kept clear. That is what Foundry
+ * draws: the bridge's summonToStage sends a party card with no position. Regression, 2026-11-23: this helper used to stand
+ * the six at full size at the bridge's old `partySlot` wings, a layout nothing live draws, and so reported The Road In's
+ * ferry and lorry people as 79-90% hidden when the real rack hid them 14-23%; the Boss took the party off those two stages
+ * on that misread, and it was put back.
+ */
 async function sceneCards(entry, moment = null) {
   const { Stage } = await import("../module/stagecraft/scripts/core/stage.mjs");
   const d = describeScene(descriptionFor(stages, entry)).scene;
@@ -225,15 +235,16 @@ async function sceneCards(entry, moment = null) {
   // the party as Stagecraft draws it: none at all on a stage the party is not in (description.party "none")
   const people = peopleOnStage([
     ...Object.entries(entry.places ?? {}).map(([key, at]) => ({ id: key, name: key, at: moment?.places?.[key]?.at ?? at, size: entry.sizes?.[key] })),
-    ...Array.from({ length: 6 }, (_, n) => ({ id: `pc-${n + 1}`, name: `PC ${n + 1}`, at: partySlot(entry, n), pc: true }))
+    ...Array.from({ length: 6 }, (_, n) => ({ id: `pc-${n + 1}`, name: `PC ${n + 1}`, pc: true }))
   ], d);
   const s = new Stage(d, people, { card: { w: 280, h: 468 } });
   const cards = people.map((p) => {
-    const at = s.rig.standing(p.at);
     const c = s.cards.get(p.id);
-    const g = s.grow(at.Z);
-    return { id: p.id, X: at.X, Z: at.Z, w: c.w * g, h: c.h * g, lift: s.riserFor(at.X, at.Z, c.w * g, c.h * g) };
+    const X = c.puppet.x;
+    const g = s.grow(c.Z) * c.puppet.scale;     // a racked card stands at half size
+    return { id: p.id, X, Z: c.Z, w: c.w * g, h: c.h * g, lift: s.riserFor(X, c.Z, c.w * g, c.h * g), racked: c.racked };
   });
+  if (d.party !== "none") assert.equal(cards.filter((c) => c.racked).length, 6, "the six stand in the rack");
   return { s, cards };
 }
 

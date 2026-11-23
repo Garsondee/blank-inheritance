@@ -104,7 +104,7 @@
       "partyRow": {"y": 0.975, "wings": [0.12, 0.88], "step": 0.081, "back": 0.012, "of": 6},
       "places": {"hyuck": [0.17, 0.89], "rupiah": [0.24, 0.91], "shucks": [0.31, 0.89], "anabala": [0.385, 0.87], "stranger-one": [0.72, 0.9], "stranger-two": [0.79, 0.91]},
       "yaws": {"hyuck": 4, "rupiah": 2, "shucks": -2, "anabala": 0, "stranger-one": -10, "stranger-two": -14},
-      "life": {"stranger-one": {"kind": "wander", "radius": 0.005, "every": 12, "restless": 0.25, "gestures": ["nod"], "gestureChance": 0.4}, "stranger-two": {"kind": "wander", "radius": 0.005, "every": 12, "restless": 0.25, "gestures": ["nod"], "gestureChance": 0.4}},
+      "life": {"stranger-one": {"kind": "wander", "radius": 0.02, "every": 6, "restless": 0.6, "gestures": ["shake", "nod"], "gestureChance": 0.5, "faces": "stranger-two"}, "stranger-two": {"kind": "wander", "radius": 0.02, "every": 7, "restless": 0.55, "gestures": ["shake"], "gestureChance": 0.45, "faces": "stranger-one"}, "hyuck": {"kind": "wander", "radius": 0.02, "every": 8, "restless": 0.5, "gestures": ["nod"], "gestureChance": 0.35}, "rupiah": {"kind": "pace", "width": 0.025, "every": 7, "restless": 0.6, "gait": "stroll", "gestures": ["shake", "nod"], "gestureChance": 0.4}, "shucks": {"kind": "wander", "radius": 0.025, "every": 6, "restless": 0.65, "gestures": ["shake", "nod"], "gestureChance": 0.45, "faces": "rupiah"}, "anabala": {"kind": "wander", "radius": 0.03, "every": 5, "restless": 0.75, "gestures": ["hop", "nod"], "gestureChance": 0.5}},
       "moments": {"the-gnoll-goes-down": {"label": "The gnoll goes down", "tip": "The huge one in horsehide walks down into the crater, alone, to the bottom of the glass.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 180, "gait": "walk"}}}, "he-looks-back": {"label": "He looks back", "tip": "At the bottom, with the bead in his hand, he turns to look back at the rim.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 0, "gait": "walk"}}}},
       "onTrigger": {"the-gnoll-goes-down": {"moment": "the-gnoll-goes-down"}, "he-looks-back": {"moment": "he-looks-back"}},
       "sizes": {"hyuck": 1.2, "anabala": 0.55}
@@ -127,7 +127,7 @@
       "places": {"tanuma": [0.63, 0.8], "bag-woman": [0.3, 0.8], "skipping-girl": [0.16, 0.84]},
       "yaws": {"tanuma": -12, "bag-woman": 18, "skipping-girl": 15},
       "demeanours": {"tanuma": "proud"},
-      "life": {"tanuma": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "bag-woman": {"kind": "visit", "spots": [[0.3, 0.8], [0.36, 0.78]], "every": 12, "restless": 0.4, "gait": "walk"}, "skipping-girl": {"kind": "wander", "radius": 0.015, "every": 3, "restless": 0.8, "gestures": ["hop"], "gestureChance": 0.7}},
+      "life": {"tanuma": {"kind": "pace", "width": 0.03, "every": 8, "restless": 0.55, "gait": "stroll", "gestures": ["nod"], "gestureChance": 0.4}, "bag-woman": {"kind": "visit", "spots": [[0.3, 0.8], [0.36, 0.78]], "every": 12, "restless": 0.4, "gait": "walk"}, "skipping-girl": {"kind": "wander", "radius": 0.015, "every": 3, "restless": 0.8, "gestures": ["hop"], "gestureChance": 0.7}},
       "moments": {"count-read-out": {"label": "The count is read: nought", "tip": "The clerk turns to the street as the wireless reads the count.", "places": {"tanuma": {"at": [0.63, 0.8], "gait": "walk", "yaw": 0}}}, "bag-repacked": {"label": "The bag repacked", "tip": "The woman stops on her doorstep and repacks the bag kept by the door.", "places": {"bag-woman": {"at": [0.36, 0.78], "gait": "walk", "yaw": 30}}}},
       "onTrigger": {"count-read-out": {"moment": "count-read-out"}, "bag-repacked": {"moment": "bag-repacked"}},
       "sizes": {"skipping-girl": 0.7}
@@ -151,7 +151,7 @@
       "places": {"marit": [0.4, 0.72], "small-boy": [0.62, 0.78]},
       "sizes": {"small-boy": 0.7},
       "yaws": {"marit": 20, "small-boy": -25},
-      "life": {"marit": {"kind": "pace", "width": 0.03, "every": 9, "restless": 0.4, "gait": "stroll"}, "small-boy": {"kind": "wander", "radius": 0.02, "every": 6, "restless": 0.6, "gestures": ["hop"], "gestureChance": 0.3}},
+      "life": {"marit": {"kind": "pace", "width": 0.03, "every": 7, "restless": 0.55, "gait": "stroll", "gestures": ["nod", "shake"], "gestureChance": 0.35}, "small-boy": {"kind": "wander", "radius": 0.03, "every": 4, "restless": 0.8, "gestures": ["hop"], "gestureChance": 0.55}},
       "moments": {"pale-at-the-eaves": {"label": "Something pale at the eaves", "tip": "Both look up and to the left, at the eaves, where something pale slips into the loft. Nobody else is seen.", "places": {"marit": {"at": [0.4, 0.72], "gait": "walk", "yaw": -40}, "small-boy": {"at": [0.62, 0.78], "gait": "walk", "yaw": -50}}}},
       "onTrigger": {"pale-at-the-eaves": {"moment": "pale-at-the-eaves"}}
     },
@@ -173,7 +173,7 @@
       "places": {"mayor": [0.44, 0.66], "ibuki": [0.53, 0.68], "pell": [0.7, 0.76], "fishwife": [0.24, 0.86]},
       "yaws": {"mayor": 0, "ibuki": -14, "pell": -30, "fishwife": 24},
       "demeanours": {"mayor": "bouncy", "ibuki": "proud"},
-      "life": {"mayor": {"kind": "wander", "radius": 0.006, "every": 5, "restless": 0.7, "gestures": ["hop", "nod"], "gestureChance": 0.45}, "ibuki": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "pell": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["bow"], "gestureChance": 0.15}, "fishwife": {"kind": "wander", "radius": 0.015, "every": 8, "restless": 0.5}},
+      "life": {"mayor": {"kind": "wander", "radius": 0.01, "every": 4, "restless": 0.8, "gestures": ["hop", "nod", "bow"], "gestureChance": 0.6}, "ibuki": {"kind": "wander", "radius": 0.015, "every": 7, "restless": 0.5, "gestures": ["nod", "bow"], "gestureChance": 0.4, "faces": "mayor"}, "pell": {"kind": "wander", "radius": 0.02, "every": 8, "restless": 0.5, "gestures": ["bow", "nod"], "gestureChance": 0.35, "faces": "mayor"}, "fishwife": {"kind": "wander", "radius": 0.03, "every": 6, "restless": 0.65, "gestures": ["shake", "nod"], "gestureChance": 0.45}},
       "moments": {"one-bell": {"label": "One bell", "tip": "Every face turns up at the one bell, then back to the eels.", "places": {"mayor": {"at": [0.44, 0.66], "gait": "walk", "yaw": 0}, "ibuki": {"at": [0.53, 0.68], "gait": "walk", "yaw": 0}, "pell": {"at": [0.7, 0.76], "gait": "walk", "yaw": 0}, "fishwife": {"at": [0.24, 0.86], "gait": "walk", "yaw": 0}}}, "envelope-handed-up": {"label": "The envelope handed up", "tip": "The man in grey gloves climbs the last steps and hands the envelope up to the mayor.", "places": {"pell": {"at": [0.35, 0.68], "gait": "stroll", "yaw": 40}}}, "blue-fire": {"label": "The secretary's blue fire", "tip": "As the mayor says something not quite true, his secretary turns, and her ears flicker with blue fire (an emote from her card's menu shows it).", "places": {"ibuki": {"at": [0.53, 0.68], "gait": "walk", "yaw": -70}}}},
       "onTrigger": {"one-bell": {"moment": "one-bell"}, "envelope-handed-up": {"moment": "envelope-handed-up"}, "blue-fire": {"moment": "blue-fire"}}
     },
@@ -196,7 +196,7 @@
       "places": {"chalk": [0.18, 0.74], "the-freelance": [0.3, 0.84], "brother-nine": [0.66, 0.78], "the-archer": [0.76, 0.84], "three-brothers": [0.87, 0.78]},
       "yaws": {"chalk": 25, "the-freelance": -20, "brother-nine": -15, "the-archer": -10, "three-brothers": -20},
       "demeanours": {"chalk": "bouncy"},
-      "life": {"chalk": {"kind": "pace", "width": 0.04, "every": 6, "restless": 0.6, "gestures": ["nod"], "gestureChance": 0.3}, "the-freelance": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake"], "gestureChance": 0.2}, "the-archer": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "three-brothers": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}},
+      "life": {"chalk": {"kind": "pace", "width": 0.04, "every": 5, "restless": 0.7, "gait": "walk", "gestures": ["nod", "hop"], "gestureChance": 0.45}, "the-freelance": {"kind": "wander", "radius": 0.025, "every": 7, "restless": 0.55, "gestures": ["shake", "nod"], "gestureChance": 0.4}, "the-archer": {"kind": "wander", "radius": 0.02, "every": 8, "restless": 0.5, "gestures": ["nod"], "gestureChance": 0.35, "faces": "three-brothers"}, "three-brothers": {"kind": "wander", "radius": 0.02, "every": 6, "restless": 0.6, "gestures": ["nod", "shake"], "gestureChance": 0.45, "faces": "the-archer"}, "brother-nine": {"kind": "pace", "width": 0.03, "every": 7, "restless": 0.6, "gait": "march", "gestures": ["bow"], "gestureChance": 0.3}},
       "moments": {"the-receipt": {"label": "The automaton's receipt", "tip": "The automaton marches up to the board and asks for a receipt.", "places": {"brother-nine": {"at": [0.42, 0.74], "gait": "march", "yaw": -70}}}},
       "onTrigger": {"the-receipt": {"moment": "the-receipt"}}
     },
@@ -218,7 +218,7 @@
       "places": {"whale-seller": [0.64, 0.8], "gnoll-child": [0.33, 0.83]},
       "sizes": {"gnoll-child": 0.7},
       "yaws": {"whale-seller": -10, "gnoll-child": -35},
-      "life": {"whale-seller": {"kind": "pace", "width": 0.04, "every": 7, "restless": 0.5, "gait": "stroll"}, "gnoll-child": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["hop"], "gestureChance": 0.35}},
+      "life": {"whale-seller": {"kind": "pace", "width": 0.04, "every": 6, "restless": 0.6, "gait": "stroll", "gestures": ["nod", "shake"], "gestureChance": 0.4}, "gnoll-child": {"kind": "wander", "radius": 0.03, "every": 4, "restless": 0.8, "gestures": ["hop"], "gestureChance": 0.6}},
       "moments": {"lamps-come-on": {"label": "The island's lamps come on", "tip": "Both turn to the water: the island's lamps come on, READY over the gate, and far off on the range a machine falls over.", "places": {"whale-seller": {"at": [0.64, 0.8], "gait": "walk", "yaw": 180}, "gnoll-child": {"at": [0.33, 0.83], "gait": "walk", "yaw": 170}}}},
       "onTrigger": {"lamps-come-on": {"moment": "lamps-come-on"}}
     },
@@ -239,7 +239,7 @@
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"manako": [0.66, 0.84], "hori": [0.25, 0.62]},
       "yaws": {"manako": -20, "hori": 10},
-      "life": {"manako": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "hori": {"kind": "patrol", "path": [[0.17, 0.62], [0.33, 0.62]], "every": 8, "restless": 0.6, "gait": "walk"}},
+      "life": {"manako": {"kind": "wander", "radius": 0.012, "every": 8, "restless": 0.45, "gestures": ["nod", "shake"], "gestureChance": 0.4}, "hori": {"kind": "patrol", "path": [[0.17, 0.62], [0.33, 0.62]], "every": 8, "restless": 0.6, "gait": "walk"}},
       "moments": {"bell-at-night": {"label": "A bell at night", "tip": "A bell rings: the watchman below the window stops dead.", "places": {"hori": {"at": [0.25, 0.62], "gait": "walk", "yaw": 0, "still": true}}}},
       "onTrigger": {"bell-at-night": {"moment": "bell-at-night"}},
       "sizes": {"hori": 0.4}
@@ -271,13 +271,13 @@
         "marks": [{"id": "at-the-rail", "at": [0.72, 0.86], "label": "the deckhand at the rail"}, {"id": "over-the-side", "at": [0.24, 0.88], "label": "the seasick knight, at the left rail"}],
         "dust": 0,
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "rack"
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
-      "places": {"saba": [0.72, 0.86], "seasick-knight": [0.24, 0.88]},
+      "places": {"saba": [0.72, 0.86], "seasick-knight": [0.31, 0.88]},
       "yaws": {"saba": 30, "seasick-knight": -45},
-      "life": {"saba": {"kind": "pace", "width": 0.03, "every": 9, "restless": 0.4, "gait": "stroll"}, "seasick-knight": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake"], "gestureChance": 0.3}},
-      "moments": {"dreamer-bell": {"label": "A bell on the hill", "tip": "As the ferry clears the breakwater a bell rings on the hill: the deckhand turns to it, and even the knight lifts his head.", "places": {"saba": {"at": [0.72, 0.86], "gait": "walk", "yaw": 0}, "seasick-knight": {"at": [0.24, 0.88], "gait": "walk", "yaw": 10}}}, "tug-tips-crates": {"label": "The tug tips its crates", "tip": "Off the island's point a dark tug tips three crates into the water and runs: the deckhand goes to the rail to watch it.", "places": {"saba": {"at": [0.8, 0.84], "gait": "walk", "yaw": 40}}}},
+      "life": {"saba": {"kind": "pace", "width": 0.03, "every": 7, "restless": 0.55, "gait": "stroll", "gestures": ["nod"], "gestureChance": 0.35}, "seasick-knight": {"kind": "wander", "radius": 0.015, "every": 5, "restless": 0.6, "gestures": ["shake"], "gestureChance": 0.55}},
+      "moments": {"dreamer-bell": {"label": "A bell on the hill", "tip": "As the ferry clears the breakwater a bell rings on the hill: the deckhand turns to it, and even the knight lifts his head.", "places": {"saba": {"at": [0.72, 0.86], "gait": "walk", "yaw": 0}, "seasick-knight": {"at": [0.31, 0.88], "gait": "walk", "yaw": 10}}}, "tug-tips-crates": {"label": "The tug tips its crates", "tip": "Off the island's point a dark tug tips three crates into the water and runs: the deckhand goes to the rail to watch it.", "places": {"saba": {"at": [0.8, 0.84], "gait": "walk", "yaw": 40}}}},
       "onTrigger": {"dreamer-bell": {"moment": "dreamer-bell"}, "tug-tips-crates": {"moment": "tug-tips-crates"}}
     },
     "b1c1e1s2-lorry": {
@@ -292,14 +292,14 @@
         "marks": [{"id": "the-sergeant", "at": [0.24, 0.9], "label": "the police sergeant, by the booth"}, {"id": "the-driver", "at": [0.6, 0.92], "label": "the lorry driver, by the cab"}],
         "dust": 0,
         "chalk": {"mode": "off"},
-        "party": "none"
+        "party": "rack"
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
-      "places": {"banba": [0.24, 0.9], "lorry-driver": [0.6, 0.92]},
+      "places": {"banba": [0.34, 0.9], "lorry-driver": [0.6, 0.92]},
       "yaws": {"banba": 20, "lorry-driver": -20},
       "demeanours": {"banba": "proud"},
-      "life": {"banba": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "lorry-driver": {"kind": "pace", "width": 0.025, "every": 8, "restless": 0.5, "gait": "stroll"}},
-      "moments": {"banker-bell": {"label": "A different bell", "tip": "A different bell rings as the sergeant reads the slip: he looks up at the hill, and the driver with him.", "places": {"banba": {"at": [0.24, 0.9], "gait": "walk", "yaw": -30}, "lorry-driver": {"at": [0.6, 0.92], "gait": "walk", "yaw": -35}}}},
+      "life": {"banba": {"kind": "pace", "width": 0.02, "every": 8, "restless": 0.5, "gait": "stroll", "gestures": ["nod", "shake"], "gestureChance": 0.4}, "lorry-driver": {"kind": "pace", "width": 0.025, "every": 6, "restless": 0.6, "gait": "stroll", "gestures": ["shake", "nod"], "gestureChance": 0.4}},
+      "moments": {"banker-bell": {"label": "A different bell", "tip": "A different bell rings as the sergeant reads the slip: he looks up at the hill, and the driver with him.", "places": {"banba": {"at": [0.34, 0.9], "gait": "walk", "yaw": -30}, "lorry-driver": {"at": [0.6, 0.92], "gait": "walk", "yaw": -35}}}},
       "onTrigger": {"banker-bell": {"moment": "banker-bell"}}
     },
     "b1c1e1s2-tram": {
@@ -336,7 +336,7 @@
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"bragga": [0.53, 0.76]},
       "yaws": {"bragga": -25},
-      "life": {"bragga": {"kind": "wander", "radius": 0.002, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.3}},
+      "life": {"bragga": {"kind": "wander", "radius": 0.004, "every": 5, "restless": 0.5, "gestures": ["nod", "shake"], "gestureChance": 0.55}},
       "moments": {"bragga-seance": {"label": "\"And called it a séance\"", "tip": "The old soldier turns from the window to the recruits for the end of his story.", "places": {"bragga": {"at": [0.53, 0.76], "gait": "walk", "yaw": 0}}}},
       "onTrigger": {"bragga-seance": {"moment": "bragga-seance"}}
     },
@@ -358,7 +358,7 @@
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
       "places": {"home-opinion": [0.45, 0.62]},
       "yaws": {"home-opinion": 20},
-      "life": {"home-opinion": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake", "nod"], "gestureChance": 0.3}},
+      "life": {"home-opinion": {"kind": "pace", "width": 0.025, "every": 6, "restless": 0.6, "gait": "stroll", "gestures": ["shake", "nod"], "gestureChance": 0.45}},
       "moments": {"letter-on-the-mat": {"label": "The letter on the mat", "tip": "Whoever has an opinion comes out of the doorway to look at the letter on the mat.", "places": {"home-opinion": {"at": [0.52, 0.72], "gait": "stroll", "yaw": 35}}}},
       "onTrigger": {"letter-on-the-mat": {"moment": "letter-on-the-mat"}}
     }
