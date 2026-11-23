@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s2-train",
+  "type": "audio-soundscape",
+  "title": "The Road In · The train",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). The steady run of the rails under the old soldier's story. Music is left alone: the GM's telling carries the journey.",
+  "ambience": [
+    {
+      "track": "train-pass-by-steady-4341",
+      "level": -16
+    }
+  ],
+  "fade": 3000
+}

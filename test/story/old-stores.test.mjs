@@ -87,6 +87,43 @@ test("a place the story uses without a canon file is an error naming where it is
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
+test("a 2.0 scene's siting is judged by the 2.0 place store, never canon: the place must stand there, cite the scene, and be valid or off the map", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "places20-"));
+  try {
+    fs.mkdirSync(path.join(root, "data/locations"), { recursive: true });
+    fs.mkdirSync(path.join(root, "data/campaign"), { recursive: true });
+    fs.mkdirSync(path.join(root, "reviews/plot-2.0/ledger"), { recursive: true });
+    for (const id of ["the-ferry-terminal", "the-city-station", "the-old-pier"]) fs.writeFileSync(path.join(root, `data/locations/${id}.json`), "{}");
+    fs.writeFileSync(path.join(root, "reviews/plot-2.0/ledger/places.md"), [
+      "# Places", "",
+      "## at-ferry-terminal · The ferry terminal", "meant: Where the ferry comes in on the road in (B1.C1.E1.S2, B1.C1.E1.S11).", "map: the-ferry-terminal (The ferry terminal), the live map's place there", "status: valid", "",
+      "## at-city-station · The city station", "meant: Where the train comes in (B1.C1.E1.S21).", "map: the-city-station (The city station)", "status: valid", "",
+      "## at-old-pier · The old pier", "meant: A pier (B1.C1.E1.S2).", "map: the-old-pier (The old pier)", "status: to check", "",
+    ].join("\n"));
+    const site = (scenes) => fs.writeFileSync(path.join(root, "data/campaign/scene-set.json"), JSON.stringify({ scenes }));
+
+    site([{ id: "b1c1e1s2-ferry", locationRef: "the-ferry-terminal" }]);
+    assert.deepEqual(checkPlaces({ root, world: [], scenes: [] }), [], "an adopted place whose record cites the scene passes, with no canon/world file");
+
+    site([{ id: "b1c1e1s2-train", locationRef: "the-city-station" }]);
+    const s21 = checkPlaces({ root, world: [], scenes: [] });
+    assert.equal(s21.length, 1);
+    assert.match(s21[0].message, /does not cite B1\.C1\.E1\.S2/, "S21 is not S2");
+
+    site([{ id: "b1c1e1s2-pier", locationRef: "the-old-pier" }]);
+    assert.match(checkPlaces({ root, world: [], scenes: [] })[0].message, /"to check", not valid or off the map/);
+
+    site([{ id: "b1c1e1s2-ferry", locationRef: "the-ferry-terminal" }, { id: "b1c1e1s2-lorry", locationRef: "nowhere-in-the-store" }]);
+    fs.writeFileSync(path.join(root, "data/locations/nowhere-in-the-store.json"), "{}");
+    const unknown = checkPlaces({ root, world: [{ id: "nowhere-in-the-store", kind: "place" }], scenes: [] });
+    assert.equal(unknown.length, 1, "an unknown place fails, and a canon file does not rescue a 2.0 scene");
+    assert.match(unknown[0].message, /b1c1e1s2-lorry \(B1\.C1\.E1\.S2\).*no record of reviews\/plot-2\.0\/ledger\/places\.md stands at nowhere-in-the-store/);
+
+    site([{ id: "e1-x", locationRef: "the-ferry-terminal" }]);
+    assert.match(checkPlaces({ root, world: [], scenes: [] })[0].message, /canon\/world\/the-ferry-terminal\.md/, "anything not 2.0 keeps the canon rule");
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 test("taking the import back removes its facts, the places it made and its record, and nothing else", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "undo-"));
   try {

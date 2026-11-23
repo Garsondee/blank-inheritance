@@ -26,7 +26,7 @@ each: yes
 - The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]
 - The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]
 - From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]
-Each player picks. Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.
+Each player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.
 
 ## Landings
 ### Five roads {#roads}

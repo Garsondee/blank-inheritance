@@ -38,7 +38,7 @@ import { brass } from "./stagecraft-brass-skin.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
-import { isBasicActor, STAGECRAFT_ID as NS, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId, diceChoiceOf } from "../core/stagecraft-bridge.mjs";
+import { isBasicActor, STAGECRAFT_ID as NS, partyUsersFor, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId, diceChoiceOf } from "../core/stagecraft-bridge.mjs";
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
 Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
@@ -523,11 +523,33 @@ export async function ensureParty(scene) {
   if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return;                // not one of ours: nobody is put on it
   if (scene.flags[NS].stage.party === "none") return;                           // the party is not in this scene (a flashback): Stagecraft's own switch
   const present = new Set((scene.getFlag(MODULE_ID, "stage")?.cast ?? []).map((m) => m.actorId).filter(Boolean));
+  // a split party: only the players the GM Book sent to this page (core/stagecraft-bridge.mjs#partyUsersFor)
+  const { bookState } = await import("./book.mjs");
+  const st = bookState();
+  const allowed = new Set(partyUsersFor(game.users.map((u) => u.id), { live: st.live, here: st.here, briefRef: scene.getFlag(MODULE_ID, "briefRef") }));
   for (const user of game.users) {
+    if (!allowed.has(user.id)) continue;
     const actor = !user.isGM ? user.character : null;
     if (!actor || present.has(actor.id)) continue;
     await summonToStage(scene, { id: actor.id, name: actor.name, img: actor.img, actorId: actor.id, isPc: true });
   }
+}
+
+/**
+ * The GM Book changed who is where (a split party sent down different roads): a stage on the live page keeps only the recruits
+ * sent to it, and gains any who arrive. The Book cues the scene before it records who went, so this runs again once it has.
+ */
+export async function followBookParty(scene) {
+  if (!scene?.flags?.[NS]?.stage || !actingGM()) return;
+  if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return;
+  const { bookState } = await import("./book.mjs");
+  const st = bookState();
+  const allowed = new Set(partyUsersFor(game.users.map((u) => u.id), { live: st.live, here: st.here, briefRef: scene.getFlag(MODULE_ID, "briefRef") }));
+  const keep = new Set(game.users.filter((u) => allowed.has(u.id) && u.character).map((u) => u.character.id));
+  for (const m of await readAuthoredCast(scene.id)) {
+    if (m.kind === "pc" && m.actorId && !keep.has(m.actorId)) await removeFromStage(scene, m.portraitId);
+  }
+  await ensureParty(scene);
 }
 
 /** A fired trigger may call people onto the stage (the nest wakes). */
@@ -638,6 +660,11 @@ export async function startStagecraftBridge() {
     if (changes?.flags?.[MODULE_ID]?.stage !== undefined) sync(scene);
     // a scene cut to for the first time: its present people are there as the table arrives
     if (changes?.active === true) placePresent(scene).catch((err) => console.warn(`${LOG} | could not put the present people on the stage`, err));
+  });
+  // the GM Book recorded who went where: the stage on its live page shows only those recruits
+  Hooks.on("updateSetting", (setting) => {
+    if (setting?.key !== `${MODULE_ID}.bookState`) return;
+    followBookParty(canvas?.scene ? game.scenes.get(canvas.scene.id) : null).then(() => sync(canvas?.scene)).catch((err) => console.warn(`${LOG} | could not follow the Book's party`, err));
   });
   // the GM brought someone on from the stage's wings
   Hooks.on("stagecraft.bring", (event) => { bringOn(event).catch((err) => console.warn(`${LOG} | could not bring them on`, err)); });

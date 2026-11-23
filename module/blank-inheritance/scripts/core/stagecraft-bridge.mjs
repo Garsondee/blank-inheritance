@@ -566,3 +566,14 @@ export function diceChoiceOf({ onStage = false, flags = {}, speakerActorId = nul
   const mood = DICE_MOOD_BY_OUTCOME[flags?.sf2e?.context?.outcome] ?? DICE_MOOD_BY_OUTCOME[flags?.pf2e?.context?.outcome] ?? null;
   return { from: card?.id ?? null, mood };
 }
+
+/**
+ * Which players' cards a stage brings on (The Road In, 2026-11-23: the party splits across the roads, and each road's stage shows only
+ * the recruits who took it). On the GM Book's live page, when the Book says only some players are there (`here`, user ids; null means
+ * everyone), only theirs; on any other stage, everyone's, as before.
+ */
+export function partyUsersFor(userIds, { live = null, here = null, briefRef = null } = {}) {
+  if (!briefRef || live !== briefRef || !Array.isArray(here)) return [...userIds];
+  const there = new Set(here);
+  return userIds.filter((id) => there.has(id));
+}

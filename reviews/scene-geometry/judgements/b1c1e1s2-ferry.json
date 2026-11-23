@@ -1,0 +1,194 @@
+{
+ "stage": "b1c1e1s2-ferry",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.46,
+   "reason": "The sea line beyond the breakwater and under the causeway, at about 0.46; the machine's 0.569 took the breakwater's top."
+  },
+  {
+   "what": "vanish",
+   "value": 0.5,
+   "reason": "A frontal view off the bow."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye on the bow deck."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.76
+     ],
+     [
+      1.0,
+      0.76
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The bow deck in the front, the only floor; the water beyond is never walked on."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "morning-sun",
+   "at": [
+    0.88,
+    0.08
+   ],
+   "colour": [
+    255,
+    236,
+    200
+   ],
+   "kind": "window",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "Morning sun high on the right, the glitter on the water comes from it. The key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "sea-sky",
+   "at": [
+    0.3,
+    0.1
+   ],
+   "colour": [
+    150,
+    190,
+    230
+   ],
+   "kind": "window",
+   "intensity": 0.35,
+   "below": 0.9,
+   "reason": "The blue of the sky and the sea: a cool fill."
+  },
+  {
+   "what": "mark",
+   "id": "at-the-rail",
+   "at": [
+    0.72,
+    0.86
+   ],
+   "label": "the deckhand at the rail",
+   "reason": "Saba at the right-hand rail, looking out at the island."
+  },
+  {
+   "what": "mark",
+   "id": "over-the-side",
+   "at": [
+    0.24,
+    0.88
+   ],
+   "label": "the seasick knight, at the left rail",
+   "reason": "The knight leaning over the left rail."
+  },
+  {
+   "what": "dust",
+   "value": 0,
+   "reason": "Open sea in bright morning: no dust."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: sun glitter on the water or a lit wall."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November; the driver nudged toward the cab."
+  }
+ ]
+}

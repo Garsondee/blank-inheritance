@@ -19,7 +19,7 @@ const castOf = Object.fromEntries(book.cast.map((p) => [p.id, p]));
 const readOf = (page) => [...(page.open?.read ?? []).flatMap((r) => (typeof r === "string" ? [r] : r.paragraphs ?? [])), ...(page.open?.say ?? []), ...(page.landings ?? []).map((l) => l.told ?? ""), ...(page.levers ?? []).map((l) => l.ask ?? "")].join(" ");
 
 test("seven pages after the cold open, in play order, each on its own stage, all live", () => {
-  assert.deepEqual(book.scenes.map((s) => s.id), ["b1c1e1-cold-open-first-light", ...IDS]);
+  assert.deepEqual(book.scenes.map((s) => s.id).slice(0, 8), ["b1c1e1-cold-open-first-light", ...IDS], "the cold open, then these seven (later scenes follow)");
   for (const page of pages) {
     assert.equal(page.backdrop, page.id, `${page.id} plays on its own stage`);
     const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(IDS.indexOf(page.id) + 2).padStart(2, "0")}-${page.id.replace("b1c1e1s1-", "")}.md`);

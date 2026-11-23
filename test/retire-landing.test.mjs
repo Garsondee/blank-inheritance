@@ -8,7 +8,7 @@ import "./setup.mjs";
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,7 +20,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(path.join(root, "data", "campaign", "scene-set.json"), "utf8"));
 
 test("the scene set's one landing scene: the 2.0 painting of the city, a neutral title, its own group, off the map, no story", () => {
-  assert.deepEqual(validateSceneSet(manifest, { locations: new Map() }), []);
+  // the gazetteer as the sync has it: every place a scene is sited at that is a location file (2.0 scenes are sited too)
+  const locations = new Map(manifest.scenes.filter((s) => s.locationRef && existsSync(path.join(root, "data", "locations", `${s.locationRef}.json`))).map((s) => [s.locationRef, {}]));
+  assert.deepEqual(validateSceneSet(manifest, { locations }), []);
   const landings = manifest.scenes.filter((s) => s.kind === "landing");
   assert.deepEqual(landings.map((s) => s.id), ["lobby"]);
   const lobby = landings[0];

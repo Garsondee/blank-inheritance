@@ -1,0 +1,217 @@
+{
+ "stage": "b1c1e1s2-home",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.42,
+   "reason": "The corridor's lines meet at the back door, at about 0.42."
+  },
+  {
+   "what": "vanish",
+   "value": 0.42,
+   "reason": "They meet a little left of the middle."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.5,
+   "reason": "A standing eye at the entrance."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.36,
+      1.0
+     ],
+     [
+      0.36,
+      0.56
+     ],
+     [
+      1.0,
+      0.56
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The wooden floor of the hall and the mat, from the step to the front."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "door-light",
+   "at": [
+    0.8,
+    0.2
+   ],
+   "colour": [
+    255,
+    220,
+    170
+   ],
+   "kind": "window",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "Morning light through the front door's window: the key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "hall-shade",
+   "at": [
+    0.15,
+    0.3
+   ],
+   "colour": [
+    140,
+    140,
+    160
+   ],
+   "kind": "window",
+   "intensity": 0.3,
+   "below": 0.9,
+   "reason": "The dark hall: a cool fill."
+  },
+  {
+   "what": "shaft",
+   "id": "door-light",
+   "from": [
+    0.8,
+    0.22
+   ],
+   "to": [
+    0.56,
+    0.84
+   ],
+   "width": [
+    0.07,
+    0.2
+   ],
+   "colour": [
+    255,
+    226,
+    180
+   ],
+   "strength": 0.6,
+   "reason": "The light through the door's window falls in a band across the hall onto the letter on the mat."
+  },
+  {
+   "what": "mark",
+   "id": "in-the-doorway",
+   "at": [
+    0.44,
+    0.62
+   ],
+   "label": "somebody with an opinion, in the inner doorway",
+   "reason": "Whoever the player names, at the inner doorway, looking at the letter."
+  },
+  {
+   "what": "mark",
+   "id": "by-the-letter",
+   "at": [
+    0.74,
+    0.86
+   ],
+   "label": "by the letter on the mat",
+   "reason": "Where the recruit stands, beside the letter on the mat, not over it: the letter stays in view."
+  },
+  {
+   "what": "dust",
+   "value": 0.7,
+   "reason": "A quiet hall in morning light: a little dust in the band from the door."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: a lit panel or the letter."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November; the driver nudged toward the cab."
+  }
+ ]
+}

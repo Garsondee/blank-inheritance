@@ -25,6 +25,7 @@ gets: A card the player names: who they are, and what they think of the letter. 
 ## People
 ### Somebody with an opinion {#home-opinion}
 here: At home, with the letter on the mat: the player names them.
+portrait: generic-coat
 
 ## Stage
 - letter-on-the-mat: The letter on the mat.

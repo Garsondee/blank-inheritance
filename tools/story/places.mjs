@@ -41,13 +41,53 @@ export function usedLocations(root, { scenes = null } = {}) {
   return used;
 }
 
-/** Each location the story uses must be a place in canon (a world file of the same id, kind: place). */
+// A 2.0 scene (D152 to D155) is judged against the 2.0 place store, never canon/ (old material, D76). Its siting id
+// begins with its DEPTH.md section (b1c1e1s2-ferry is B1.C1.E1.S2), and a record of reviews/plot-2.0/ledger/places.md must
+// stand at that location (its map: line), cite the section in its meant: line, and be valid or off the map
+// (2026-11-23: The Road In, the first 2.0 scene sited at real places).
+export const PLACES_STORE = "reviews/plot-2.0/ledger/places.md";
+const PLACED = new Set(["valid", "off the map"]);
+
+/** The DEPTH.md section a 2.0 siting belongs to ("siting:b1c1e1s2-ferry" -> "B1.C1.E1.S2"), or null for anything else. */
+export function sectionOfSiting(by) {
+  const m = /^siting:b(\d+)c(\d+)e(\d+)s(\d+)(?:-|$)/i.exec(by || "");
+  return m ? `B${m[1]}.C${m[2]}.E${m[3]}.S${m[4]}` : null;
+}
+
+/** The 2.0 store's records, as { id, map, meant, status }: only what this check needs. */
+export function readStore(root) {
+  const file = path.join(root, PLACES_STORE);
+  if (!fs.existsSync(file)) return [];
+  return rd(file).split(/^(?=## )/m).filter((b) => b.startsWith("## ")).map((b) => {
+    const field = (k) => (b.match(new RegExp(`^${k}: (.*)$`, "m")) || [])[1]?.trim() || "";
+    return { id: b.slice(3).split(" ")[0], map: field("map").split(/\s/)[0], meant: field("meant"), status: field("status") };
+  });
+}
+
+/**
+ * Each location the story uses must be a place: for a 2.0 scene, a record of the 2.0 store (above); for anything else, a
+ * place in canon (a world file of the same id, kind: place).
+ */
 export function checkPlaces(model) {
   if (!model.root || !fs.existsSync(path.join(model.root, "data/locations"))) return [];
   const problems = [];
   const places = new Set((model.world || []).filter((e) => e.kind === "place").map((e) => e.id));
+  let store = null;
   for (const [id, by] of usedLocations(model.root, { scenes: model.scenes })) {
-    if (!places.has(id)) problems.push({ level: "error", where: `data/locations/${id}.json`, message: `the story sets ${[...by].slice(0, 3).join(", ")} here, but canon has no place for it: add canon/world/${id}.md (kind: place) with what the story says about it (\`story import\` / /register-location)` });
+    for (const b of by) {
+      const section = sectionOfSiting(b);
+      if (!section) continue;
+      store ??= readStore(model.root);
+      const cites = new RegExp(`\\b${section.replace(/\./g, "\\.")}(?!\\d)`);
+      const here = store.filter((r) => r.map === id);
+      if (here.some((r) => cites.test(r.meant) && PLACED.has(r.status))) continue;
+      const why = !here.length ? `no record of ${PLACES_STORE} stands at ${id} (its map: line)`
+        : !here.some((r) => cites.test(r.meant)) ? `${here.map((r) => r.id).join(", ")} stands there but does not cite ${section}`
+        : `${here.map((r) => `${r.id} is "${r.status}"`).join(", ")}, not valid or off the map`;
+      problems.push({ level: "error", where: `data/locations/${id}.json`, message: `the 2.0 scene ${b.slice(7)} (${section}) is sited here, but ${why}: the Map Agent places it` });
+    }
+    const old = [...by].filter((b) => !sectionOfSiting(b));
+    if (old.length && !places.has(id)) problems.push({ level: "error", where: `data/locations/${id}.json`, message: `the story sets ${old.slice(0, 3).join(", ")} here, but canon has no place for it: add canon/world/${id}.md (kind: place) with what the story says about it (\`story import\` / /register-location)` });
   }
   return problems;
 }

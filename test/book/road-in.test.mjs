@@ -1,0 +1,80 @@
+// Episode One, Scene 2, The Road In (B1.C1.E1.S2), as the Book Agent built it from DEPTH.md and its working file: each
+// player picks one of five roads (two may share one), each road a page of its own on Stagecraft's stage with only its
+// recruits; the plants that pay later on their roads; nothing rolled; the why kept for the GM. Rig only until "go live".
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { readBook, rigOnlyLine } from "../../tools/book/build.mjs";
+import { heldBackNames } from "../../tools/playtest/core/canaries.mjs";
+import { emptyBookState, recordPicks } from "../../module/blank-inheritance/scripts/core/book/state.mjs";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const { books } = await readBook();
+const book = books.find((b) => b.episode.id === "b1c1e1");
+const ROADS = ["ferry", "lorry", "tram", "train", "home"];
+const IDS = ["b1c1e1s2-roads", ...ROADS.map((r) => `b1c1e1s2-${r}`)];
+const page = (id) => book.scenes.find((s) => s.id === id);
+const castOf = Object.fromEntries(book.cast.map((p) => [p.id, p]));
+const told = (p) => [...(p.open?.read ?? []).flatMap((r) => (typeof r === "string" ? [r] : r.paragraphs ?? [])), ...(p.open?.say ?? []), ...(p.landings ?? []).map((l) => l.told ?? ""), ...(p.levers ?? []).flatMap((l) => [l.ask ?? "", ...(l.options ?? []).flatMap((o) => [o.label, o.blurb])])].join(" ");
+
+test("six pages after the Mind's Eye: the choice, then a road each, on its own stage, all on the line", () => {
+  const order = book.scenes.map((s) => s.id);
+  assert.deepEqual(order.slice(order.indexOf("b1c1e1s1-close") + 1, order.indexOf("b1c1e1s1-close") + 7), IDS);
+  assert.equal(page("b1c1e1s2-roads").backdrop, "b1c1e1s1-close", "the choice is made over the city at night, with the six's cards");
+  for (const r of ROADS) assert.equal(page(`b1c1e1s2-${r}`).backdrop, `b1c1e1s2-${r}`);
+  for (const [i, id] of IDS.entries()) {
+    const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(9 + i).padStart(2, "0")}-${id.replace("b1c1e1s2-", "")}.md`);
+    assert.equal(rigOnlyLine(readFileSync(file, "utf8"))?.value, "yes", `${id} stays in the rig until go live`);
+  }
+});
+
+test("each player picks a road, and a table split across roads records every road and who took it", () => {
+  const roads = page("b1c1e1s2-roads");
+  const which = roads.levers.find((l) => l.id === "which-road");
+  assert.equal(which.each, true);
+  assert.deepEqual(which.options.map((o) => o.effects.map((e) => e.flag)), [["took-the-ferry"], ["took-the-lorry"], ["took-the-tram"], ["took-the-train"], ["came-from-home"]]);
+  const ids = which.options.map((o) => o.id);
+  const state = recordPicks(emptyBookState(), roads, which, { u1: ids[0], u2: ids[0], u3: ids[1], u4: ids[4] }, { names: { u1: "Aiko", u2: "Ren", u3: "Sam", u4: "Kim" }, at: 1 });
+  assert.deepEqual(state.flags["took-the-ferry"].who, ["Aiko", "Ren"], "two may share a road");
+  assert.deepEqual(state.flags["took-the-lorry"].who, ["Sam"], "whoever heard the Banker is named for the drain tonight");
+  assert.deepEqual(state.flags["came-from-home"].who, ["Kim"]);
+  assert.equal(state.flags["took-the-tram"], undefined);
+});
+
+test("the plants that pay later are on their roads, as cues for the stage", () => {
+  const cues = (r) => (page(`b1c1e1s2-${r}`).stage ?? []).map((c) => c.id);
+  assert.deepEqual(cues("ferry"), ["dreamer-bell", "tug-tips-crates"]);
+  assert.deepEqual(cues("lorry"), ["banker-bell"]);
+  assert.deepEqual(cues("tram"), [], "nobody is on the tram's stage: the four stepping off are the GM's telling");
+  assert.deepEqual(cues("train"), ["bragga-seance"]);
+  assert.deepEqual(cues("home"), ["letter-on-the-mat"]);
+  assert.match(told(page("b1c1e1s2-ferry")), /clear the breakwater a bell rings on the hill/);
+  assert.match(told(page("b1c1e1s2-ferry")), /tips three crates into the water and runs/);
+  assert.match(told(page("b1c1e1s2-train")), /call it a séance/);
+});
+
+test("the people: called by what the table calls them, the knight a she, every card with neutral or generic art", () => {
+  const held = heldBackNames([book], { knownNames: new Set(), flags: new Set() }).map((h) => h.name);
+  for (const name of ["Saba", "Sergeant Banba", "Banba", "Old Bragga", "Bragga"]) assert.ok(held.includes(name), `${name} is held back`);
+  assert.match(castOf["seasick-knight"].is, /\bshe\b/);
+  for (const id of IDS) {
+    const p = page(id);
+    assert.doesNotMatch(told(p), /\b(Saba|Banba|Bragga|Cicada|Jiro|Sap)\b/, `${id} names nobody, and keeps the why`);
+    for (const person of p.people ?? []) {
+      assert.match(person.portrait ?? "", /^(portrait-[0-9a-f]{8}|generic-[a-z]+)$/, `${person.id} has neutral art`);
+      assert.ok(existsSync(path.join(REPO, "module", "blank-inheritance", "assets", "stage", `${person.portrait}.webp`)), `${person.portrait}.webp is staged`);
+    }
+  }
+  assert.equal(page("b1c1e1s2-home").people.find((x) => x.id === "home-opinion").portrait, "generic-coat", "the card the player names draws the generic fallback");
+  assert.equal(page("b1c1e1s2-tram").cast?.length ?? 0, 0, "the four who have not slept are felt, not cards");
+});
+
+test("nothing is rolled; nobody opens a crate; the why stays the GM's", () => {
+  for (const id of IDS) for (const lever of page(id).levers ?? []) assert.equal(lever.check, undefined, `${id}/${lever.id} rolls nothing`);
+  const lorry = page("b1c1e1s2-lorry");
+  assert.ok(lorry.ifThey.some((i) => /Harbour Court/.test(i.then)), "a crate's seal is a matter for the Harbour Court");
+  assert.ok(lorry.secrets.some((s) => /quartermaster/.test(s)), "the quartermaster's slip is a secret");
+  assert.ok(page("b1c1e1s2-ferry").secrets.some((s) => /Sap/.test(s)), "the Sap is a secret");
+});

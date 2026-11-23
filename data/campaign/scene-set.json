@@ -238,6 +238,68 @@
         "reason": "view-from-above"
       },
       "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Live since 2026-11-23."
+    },
+    {
+      "id": "b1c1e1s2-ferry",
+      "name": "The Road In: The Ferry",
+      "art": "place-the-road-in",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 8,
+      "briefRef": "b1c1e1s2-ferry",
+      "rigOnly": true,
+      "locationRef": "the-ferry-terminal",
+      "locationNote": "The ferry across the bay, sited at the terminal it comes in to (the Map Agent, D153). One of The Road In's five roads (B1.C1.E1.S2): rig only until the Boss confirms it there."
+    },
+    {
+      "id": "b1c1e1s2-lorry",
+      "name": "The Road In: The Lorry",
+      "art": "place-the-checkpoint",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 9,
+      "briefRef": "b1c1e1s2-lorry",
+      "rigOnly": true,
+      "locationRef": "the-hill-road-checkpoint",
+      "locationNote": "The lorry stopped at the hill road's police checkpoint (the Map Agent, D153). One of The Road In's five roads (B1.C1.E1.S2): rig only until the Boss confirms it there."
+    },
+    {
+      "id": "b1c1e1s2-tram",
+      "name": "The Road In: The Tram",
+      "art": "place-the-temple-tram-stop",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 10,
+      "briefRef": "b1c1e1s2-tram",
+      "rigOnly": true,
+      "locationRef": "the-temples-tram-stop",
+      "locationNote": "The tram stop below the temples (the Map Agent, D153). One of The Road In's five roads (B1.C1.E1.S2): rig only until the Boss confirms it there."
+    },
+    {
+      "id": "b1c1e1s2-train",
+      "name": "The Road In: The Train",
+      "art": "place-the-train-in",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 11,
+      "briefRef": "b1c1e1s2-train",
+      "rigOnly": true,
+      "locationRef": "the-city-station",
+      "locationNote": "The train in, sited at the city station it arrives at (the Map Agent, D153). One of The Road In's five roads (B1.C1.E1.S2): rig only until the Boss confirms it there."
+    },
+    {
+      "id": "b1c1e1s2-home",
+      "name": "The Road In: Home",
+      "art": "place-home-letter-on-the-mat",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 12,
+      "briefRef": "b1c1e1s2-home",
+      "rigOnly": true,
+      "offMap": {
+        "reason": "players-choose"
+      },
+      "locationNote": "Each recruit's own home, wherever the player says it is: off the map, as the Map Agent has it. One of The Road In's five roads (B1.C1.E1.S2): rig only until the Boss confirms it there."
     }
   ]
 }

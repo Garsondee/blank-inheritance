@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s2-lorry",
+  "type": "audio-soundscape",
+  "title": "The Road In · The lorry at the checkpoint",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). A quiet road at dusk on the edge of the city. Music is left alone: the GM's telling carries the journey.",
+  "ambience": [
+    {
+      "track": "city-street-1724",
+      "level": -18
+    }
+  ],
+  "fade": 3000
+}

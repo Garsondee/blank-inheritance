@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s2-tram",
+  "type": "audio-soundscape",
+  "title": "The Road In · The temples' tram stop",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). Night air at an empty stop. Music is left alone: the GM's telling carries the journey.",
+  "ambience": [
+    {
+      "track": "esm-5-shadow-night-minimal-ambience-nature-game-background",
+      "level": -14
+    }
+  ],
+  "fade": 3000
+}

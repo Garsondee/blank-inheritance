@@ -11,3 +11,9 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - hyuck-added (log): What he added. Steve played the gnoll in the cold open and added one thing of his own. It is true from now on: read it again in Flashback 8, and wherever the bead is next seen.
 - bells-answered (log): The bells answered. Each recruit's answer to what they were told to do when the bells ring three, in the record of the six; said back tomorrow afternoon, when a tea room empties on a three, and in Bell Street.
 - newcomer-to-the-bells (log): A newcomer to the bells. A recruit was never told what to do when the bells ring three; Bell Street reads it.
+- took-the-ferry (log): Took the ferry. Heard the Dreamer, and saw the tug tip three crates off the island's point: it matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point.
+- took-the-lorry (log): Took the lorry. Heard the Banker as the sergeant read the slip, and saw the island's seal: whoever heard the Banker can solve it tonight, in the storm drain.
+- took-the-tram (log): Took the tram. Saw the empty stop for the temples, and the four who had not slept.
+- took-the-train (log): Took the train. Heard the old soldier's Bell Street.
+- came-from-home (log): Came from home. Whose home is in Kurose: the table's ear for the bells.
+- ear-for-the-bells (log): The ear for the bells. Who the table's ear for the bells is, all Book long.

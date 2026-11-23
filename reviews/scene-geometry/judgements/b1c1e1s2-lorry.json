@@ -1,0 +1,226 @@
+{
+ "stage": "b1c1e1s2-lorry",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.5,
+   "reason": "The bay's line below the hill across the water, at about 0.5; the machine's 0.703 took the barrier."
+  },
+  {
+   "what": "vanish",
+   "value": 0.5,
+   "reason": "A frontal view of the checkpoint."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye on the road."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.84
+     ],
+     [
+      1.0,
+      0.84
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The road in front of the barrier, the only floor."
+  },
+  {
+   "what": "shape",
+   "action": "add",
+   "name": "the lorry",
+   "box": {
+    "x": [
+     0.57,
+     0.95
+    ],
+    "top": 0.47,
+    "base": 0.86,
+    "depth": 260,
+    "riser": false
+   },
+   "reason": "The lorry: a card that walks behind it is hidden."
+  },
+  {
+   "what": "shape",
+   "action": "add",
+   "name": "the booth",
+   "box": {
+    "x": [
+     0.29,
+     0.36
+    ],
+    "top": 0.55,
+    "base": 0.85,
+    "depth": 140,
+    "riser": false
+   },
+   "reason": "The police booth."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "booth-lamp",
+   "at": [
+    0.34,
+    0.6
+   ],
+   "colour": [
+    255,
+    196,
+    120
+   ],
+   "kind": "lamp",
+   "intensity": 0.9,
+   "below": 0.95,
+   "reason": "The booth's lamp: the warm key light at dusk.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "dusk-sky",
+   "at": [
+    0.5,
+    0.25
+   ],
+   "colour": [
+    230,
+    160,
+    170
+   ],
+   "kind": "window",
+   "intensity": 0.35,
+   "below": 0.9,
+   "reason": "The last of the dusk sky over the bay: a pink fill."
+  },
+  {
+   "what": "mark",
+   "id": "the-sergeant",
+   "at": [
+    0.24,
+    0.9
+   ],
+   "label": "the police sergeant, by the booth",
+   "reason": "Banba in front of the booth, slip in hand, clear of the orb."
+  },
+  {
+   "what": "mark",
+   "id": "the-driver",
+   "at": [
+    0.6,
+    0.92
+   ],
+   "label": "the lorry driver, by the cab",
+   "reason": "The driver at his cab door, a step left of the cargo bed, so he reads as the driver at a glance (the Boss, pass 4); still in front of the lorry."
+  },
+  {
+   "what": "dust",
+   "value": 0,
+   "reason": "Dusk in the open air: no dust."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the bay."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting; the lorry and booth are added by hand."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November; the driver nudged toward the cab."
+  }
+ ]
+}

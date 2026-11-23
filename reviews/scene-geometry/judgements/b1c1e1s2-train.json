@@ -1,0 +1,219 @@
+{
+ "stage": "b1c1e1s2-train",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "note",
+   "reason": "Horizon 0.437 and vanish 0.506 kept from the machine: the carriage's benches, racks and ceiling meet at the far window."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.2,
+   "reason": "A seated eye on a bench."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.28,
+      1.0
+     ],
+     [
+      0.28,
+      0.62
+     ],
+     [
+      0.72,
+      0.62
+     ],
+     [
+      0.72,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The aisle between the benches, the only floor a card stands on."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "low-sun",
+   "at": [
+    0.97,
+    0.38
+   ],
+   "colour": [
+    255,
+    200,
+    140
+   ],
+   "kind": "window",
+   "intensity": 0.95,
+   "below": 0.95,
+   "reason": "The low sun through the right-hand windows: the warm key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "carriage-shade",
+   "at": [
+    0.2,
+    0.3
+   ],
+   "colour": [
+    150,
+    160,
+    190
+   ],
+   "kind": "window",
+   "intensity": 0.3,
+   "below": 0.9,
+   "reason": "The shaded left side: a cool fill."
+  },
+  {
+   "what": "shaft",
+   "id": "window-sun",
+   "from": [
+    0.88,
+    0.32
+   ],
+   "to": [
+    0.62,
+    0.86
+   ],
+   "width": [
+    0.08,
+    0.24
+   ],
+   "colour": [
+    255,
+    210,
+    150
+   ],
+   "strength": 0.7,
+   "reason": "The sun through the right-hand windows falls across the aisle onto the floor and benches."
+  },
+  {
+   "what": "mark",
+   "id": "the-old-soldier",
+   "at": [
+    0.6,
+    0.76
+   ],
+   "label": "the old soldier, on the right-hand bench",
+   "reason": "Old Bragga on the right, where the sun falls."
+  },
+  {
+   "what": "dust",
+   "value": 1,
+   "reason": "Sun pouring into a dusty carriage: the dust lives in its shaft."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: sunlit wood or a window's glare."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S3",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S4",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November; the driver nudged toward the cab."
+  }
+ ]
+}

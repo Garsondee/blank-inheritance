@@ -2330,6 +2330,71 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "generic-night.png",
       "note": "A faceless fallback card: for anyone without art, and for faces improvised at the table (Stagecraft wires it, bi-a67.33). Names nobody, so it is staged under its own id. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23."
+    },
+    {
+      "id": "place-the-road-in",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-the-road-in.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s2-ferry"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-the-road-in.png",
+      "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-ferry. A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-the-checkpoint",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-the-checkpoint.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s2-lorry"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-the-checkpoint.png",
+      "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-lorry. A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-the-temple-tram-stop",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-the-temple-tram-stop.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s2-tram"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-the-temple-tram-stop.png",
+      "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-tram. A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-the-train-in",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-the-train-in.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s2-train"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-the-train-in.png",
+      "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-train. A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-home-letter-on-the-mat",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-home-letter-on-the-mat.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s2-home"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-home-letter-on-the-mat.png",
+      "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-home. A Stagecraft stage, measured by scene geometry first (D117)."
     }
   ]
 }

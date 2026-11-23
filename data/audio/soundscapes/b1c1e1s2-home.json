@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s2-home",
+  "type": "audio-soundscape",
+  "title": "The Road In · Home",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). Morning birds outside a quiet hall. Music is left alone: the GM's telling carries the journey.",
+  "ambience": [
+    {
+      "track": "esm-wnl-fx-birds-loop-song-musical-breeze-lively-forest-01",
+      "level": -20
+    }
+  ],
+  "fade": 3000
+}

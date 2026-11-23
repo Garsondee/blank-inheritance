@@ -1,0 +1,190 @@
+{
+ "stage": "b1c1e1s2-tram",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.66,
+   "reason": "A slightly high eye on the platform: the rails and the platform's edge meet at about 0.66 (the machine's 0.714 is close; set where the rails meet)."
+  },
+  {
+   "what": "vanish",
+   "value": 0.28,
+   "reason": "The rails curve away to the left."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.7,
+   "reason": "A standing eye on the platform."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.72
+     ],
+     [
+      1.0,
+      0.72
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The platform and the foot of the steps."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "shelter-lamp",
+   "at": [
+    0.43,
+    0.58
+   ],
+   "colour": [
+    255,
+    200,
+    130
+   ],
+   "kind": "lamp",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "The shelter's lamp: the warm key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "dawn-sky",
+   "at": [
+    0.15,
+    0.1
+   ],
+   "colour": [
+    140,
+    170,
+    210
+   ],
+   "kind": "window",
+   "intensity": 0.3,
+   "below": 0.9,
+   "reason": "The pale sky over the hill: a cool fill."
+  },
+  {
+   "what": "mark",
+   "id": "on-the-platform",
+   "at": [
+    0.62,
+    0.86
+   ],
+   "label": "on the platform",
+   "reason": "Where a recruit stands to wait; the four who get off are felt, not cards."
+  },
+  {
+   "what": "dust",
+   "value": 0,
+   "reason": "Night air at the stop: no dust."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: a lit window on the hill."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November; the driver nudged toward the cab."
+  }
+ ]
+}

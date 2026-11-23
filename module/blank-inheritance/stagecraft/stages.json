@@ -258,6 +258,109 @@
         "dust": 0
       },
       "partyRow": {"y": 0.975, "wings": [0.097, 0.903], "step": 0.04, "back": 0.012, "of": 6}
+    },
+    "b1c1e1s2-ferry": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-the-road-in.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.46, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.887],
+        "lights": [{"id": "morning-sun", "at": [0.88, 0.08], "below": 0.95, "colour": [255, 236, 200], "intensity": 0.85, "flicker": 0.01, "shadow": true}, {"id": "sea-sky", "at": [0.3, 0.1], "below": 0.9, "colour": [150, 190, 230], "intensity": 0.35, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "at-the-rail", "at": [0.72, 0.86], "label": "the deckhand at the rail"}, {"id": "over-the-side", "at": [0.24, 0.88], "label": "the seasick knight, at the left rail"}],
+        "dust": 0,
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"saba": [0.72, 0.86], "seasick-knight": [0.24, 0.88]},
+      "yaws": {"saba": 30, "seasick-knight": -45},
+      "life": {"saba": {"kind": "pace", "width": 0.03, "every": 9, "restless": 0.4, "gait": "stroll"}, "seasick-knight": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake"], "gestureChance": 0.3}},
+      "moments": {"dreamer-bell": {"label": "A bell on the hill", "tip": "As the ferry clears the breakwater a bell rings on the hill: the deckhand turns to it, and even the knight lifts his head.", "places": {"saba": {"at": [0.72, 0.86], "gait": "walk", "yaw": 0}, "seasick-knight": {"at": [0.24, 0.88], "gait": "walk", "yaw": 10}}}, "tug-tips-crates": {"label": "The tug tips its crates", "tip": "Off the island's point a dark tug tips three crates into the water and runs: the deckhand goes to the rail to watch it.", "places": {"saba": {"at": [0.8, 0.84], "gait": "walk", "yaw": 40}}}},
+      "onTrigger": {"dreamer-bell": {"moment": "dreamer-bell"}, "tug-tips-crates": {"moment": "tug-tips-crates"}}
+    },
+    "b1c1e1s2-lorry": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-the-checkpoint.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.5, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.922],
+        "lights": [{"id": "booth-lamp", "at": [0.34, 0.6], "below": 0.95, "colour": [255, 196, 120], "intensity": 0.9, "flicker": 0.05, "shadow": true}, {"id": "dusk-sky", "at": [0.5, 0.25], "below": 0.9, "colour": [230, 160, 170], "intensity": 0.35, "flicker": 0.01}],
+        "occluders": [{"id": "the-lorry", "poly": [[0.57, 0.47], [0.95, 0.47], [0.95, 0.86], [0.57, 0.86]], "base": 0.86, "x": 0.76, "riser": false}, {"id": "the-booth", "poly": [[0.29, 0.55], [0.36, 0.55], [0.36, 0.85], [0.29, 0.85]], "base": 0.85, "x": 0.325, "riser": false}],
+        "marks": [{"id": "the-sergeant", "at": [0.24, 0.9], "label": "the police sergeant, by the booth"}, {"id": "the-driver", "at": [0.6, 0.92], "label": "the lorry driver, by the cab"}],
+        "dust": 0,
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"banba": [0.24, 0.9], "lorry-driver": [0.6, 0.92]},
+      "yaws": {"banba": 20, "lorry-driver": -20},
+      "demeanours": {"banba": "proud"},
+      "life": {"banba": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "lorry-driver": {"kind": "pace", "width": 0.025, "every": 8, "restless": 0.5, "gait": "stroll"}},
+      "moments": {"banker-bell": {"label": "A different bell", "tip": "A different bell rings as the sergeant reads the slip: he looks up at the hill, and the driver with him.", "places": {"banba": {"at": [0.24, 0.9], "gait": "walk", "yaw": -30}, "lorry-driver": {"at": [0.6, 0.92], "gait": "walk", "yaw": -35}}}},
+      "onTrigger": {"banker-bell": {"moment": "banker-bell"}}
+    },
+    "b1c1e1s2-tram": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-the-temple-tram-stop.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.66, "floorFront": 0.99, "depth": 0.736, "vanish": 0.28, "lift": 250},
+        "cardScale": 1.13,
+        "ambient": 1.6,
+        "focus": [0.5, 0.868],
+        "lights": [{"id": "shelter-lamp", "at": [0.43, 0.58], "below": 0.95, "colour": [255, 200, 130], "intensity": 0.85, "flicker": 0.05, "shadow": true}, {"id": "dawn-sky", "at": [0.15, 0.1], "below": 0.9, "colour": [140, 170, 210], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "on-the-platform", "at": [0.62, 0.86], "label": "on the platform"}],
+        "dust": 0,
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.13, 0.87], "step": 0.101, "back": 0.012, "of": 6}
+    },
+    "b1c1e1s2-train": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-the-train-in.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.437, "floorFront": 0.99, "depth": 1.1, "vanish": 0.506, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.823],
+        "lights": [{"id": "low-sun", "at": [0.97, 0.38], "below": 0.95, "colour": [255, 200, 140], "intensity": 0.95, "flicker": 0.01, "shadow": true}, {"id": "carriage-shade", "at": [0.2, 0.3], "below": 0.9, "colour": [150, 160, 190], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "the-old-soldier", "at": [0.6, 0.76], "label": "the old soldier, on the right-hand bench"}],
+        "shafts": [{"id": "window-sun", "from": [0.88, 0.32], "to": [0.62, 0.86], "width": [0.08, 0.24], "colour": [255, 210, 150], "strength": 0.7}],
+        "dust": 1,
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"bragga": [0.53, 0.76]},
+      "yaws": {"bragga": -25},
+      "life": {"bragga": {"kind": "wander", "radius": 0.002, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.3}},
+      "moments": {"bragga-seance": {"label": "\"And called it a séance\"", "tip": "The old soldier turns from the window to the recruits for the end of his story.", "places": {"bragga": {"at": [0.53, 0.76], "gait": "walk", "yaw": 0}}}},
+      "onTrigger": {"bragga-seance": {"moment": "bragga-seance"}}
+    },
+    "b1c1e1s2-home": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-home-letter-on-the-mat.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.42, "floorFront": 0.99, "depth": 1.1, "vanish": 0.42, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.797],
+        "lights": [{"id": "door-light", "at": [0.8, 0.2], "below": 0.95, "colour": [255, 220, 170], "intensity": 0.85, "flicker": 0.01, "shadow": true}, {"id": "hall-shade", "at": [0.15, 0.3], "below": 0.9, "colour": [140, 140, 160], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "in-the-doorway", "at": [0.44, 0.62], "label": "somebody with an opinion, in the inner doorway"}, {"id": "by-the-letter", "at": [0.74, 0.86], "label": "by the letter on the mat"}],
+        "shafts": [{"id": "door-light", "from": [0.8, 0.22], "to": [0.56, 0.84], "width": [0.07, 0.2], "colour": [255, 226, 180], "strength": 0.6}],
+        "dust": 0.7,
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"home-opinion": [0.45, 0.62]},
+      "yaws": {"home-opinion": 20},
+      "life": {"home-opinion": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake", "nod"], "gestureChance": 0.3}},
+      "moments": {"letter-on-the-mat": {"label": "The letter on the mat", "tip": "Whoever has an opinion comes out of the doorway to look at the letter on the mat.", "places": {"home-opinion": {"at": [0.52, 0.72], "gait": "stroll", "yaw": 35}}}},
+      "onTrigger": {"letter-on-the-mat": {"moment": "letter-on-the-mat"}}
     }
   }
 }

@@ -870,3 +870,20 @@ test("the bridge sends no party to a stage the party is not in (Stagecraft's par
     if (entry.description.party !== undefined) assert.ok(["rack", "none"].includes(entry.description.party), `${id}: party is "${entry.description.party}"`);
   }
 });
+
+// A split party (The Road In, 2026-11-23): each road's stage shows only the recruits the GM Book sent down it.
+test("a stage on the Book's live page brings on only the players the Book says are there; any other stage, everyone", async () => {
+  const { partyUsersFor } = await import("../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs");
+  const users = ["gm", "a", "b", "c"];
+  assert.deepEqual(partyUsersFor(users, { live: "ferry", here: ["a", "c"], briefRef: "ferry" }), ["a", "c"]);
+  assert.deepEqual(partyUsersFor(users, { live: "ferry", here: null, briefRef: "ferry" }), users, "null means everyone is there");
+  assert.deepEqual(partyUsersFor(users, { live: "lorry", here: ["b"], briefRef: "ferry" }), users, "a stage that is not the live page is left as it was");
+  assert.deepEqual(partyUsersFor(users, {}), users);
+  const src = readFileSync(path.join(moduleDir, "scripts", "foundry", "stagecraft-bridge.mjs"), "utf8");
+  const ensure = src.match(/export async function ensureParty\([\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(ensure, /partyUsersFor\(/, "ensureParty puts on only the players the Book sent here");
+  assert.match(ensure, /if \(!allowed\.has\(user\.id\)\) continue;/);
+  const follow = src.match(/export async function followBookParty\([\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(follow, /m\.kind === "pc" && m\.actorId && !keep\.has\(m\.actorId\)\) await removeFromStage/, "a recruit not sent here leaves the stage");
+  assert.match(src, /setting\?\.key !== `\$\{MODULE_ID\}\.bookState`/, "the stage follows the Book whenever it records who went where");
+});
