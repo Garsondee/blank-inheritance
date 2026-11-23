@@ -151,23 +151,25 @@ test("retireOrphanedScenes never touches a scene with no sourceId flag at all (a
   assert.match(fn[0], /if \(!sourceId \|\| knownSourceIds\.has\(sourceId\) \|\| scene\.getFlag\(MODULE_ID, "adopted"\)\) \{/, "the three-way keep-check (no flag / still known / adopted) is no longer one guard clause");
 });
 
-test("retireOrphanedScenes never deletes an ADOPTED scene, even if its sourceId has dropped out of the manifest — a human's real work, never ours to destroy", () => {
+test("retireOrphanedScenes never touches an ADOPTED scene, even if its sourceId has dropped out of the manifest — a human's real work, never ours to move", () => {
   const fn = src.match(/export async function retireOrphanedScenes\([\s\S]*?\n\}/);
   assert.match(fn[0], /scene\.getFlag\(MODULE_ID, "adopted"\)/, "the adopted check is gone from the keep-guard");
-  // The guard must run BEFORE scene.delete() is ever reached, not after.
+  // The guard must run BEFORE the scene is retired, not after.
   const guardIndex = fn[0].indexOf('scene.getFlag(MODULE_ID, "adopted")');
-  const deleteIndex = fn[0].indexOf("scene.delete()");
-  assert.ok(guardIndex > -1 && deleteIndex > -1 && guardIndex < deleteIndex, "the adopted guard must short-circuit before delete() is reached");
+  const retireIndex = fn[0].indexOf("retireDocument(scene");
+  assert.ok(guardIndex > -1 && retireIndex > -1 && guardIndex < retireIndex, "the adopted guard must short-circuit before the scene is retired");
+  assert.doesNotMatch(fn[0], /scene\.delete\(\)/, "an orphaned scene is retired (D154, core/retire.mjs), never deleted");
 });
 
-test("retireOrphanedScenes rescues the table off an active scene before deleting it, same as retireTemporaryScenes", () => {
-  const fn = src.match(/export async function retireOrphanedScenes\([\s\S]*?\n\}/);
-  assert.match(fn[0], /if \(scene\.active\) \{/);
+test("retiring a scene rescues the table off it first if it is active, as the old deleting code did", () => {
+  const retire = readFileSync(path.join(moduleRoot, "foundry", "retire.mjs"), "utf8");
+  const fn = retire.match(/export async function retireDocument\([\s\S]*?\n\}/);
+  assert.match(fn[0], /doc\.documentName === "Scene" && doc\.active/);
   assert.match(fn[0], /landing\.activate\(\)/);
 });
 
 test("retireOrphanedScenes is GM-gated and reachable from the console, wired alongside its siblings", () => {
-  assert.match(src, /export async function retireOrphanedScenes\(\{ notify = true \} = \{\}\) \{\s*\n\s*if \(!game\.user\.isGM\) return \{ removed: \[\], kept: \[\] \};/);
+  assert.match(src, /export async function retireOrphanedScenes\(\{ notify = true \} = \{\}\) \{\s*\n\s*if \(!game\.user\.isGM\) return \{ retired: \[\], kept: \[\] \};/);
   const entry = readFileSync(path.join(moduleRoot, "blank-inheritance.mjs"), "utf8");
   assert.match(entry, /import\s*\{[^}]*retireOrphanedScenes[^}]*\}\s*from\s*"\.\/foundry\/scene-build\.mjs"/, "blank-inheritance.mjs no longer imports retireOrphanedScenes");
   assert.match(entry, /^\s*retireOrphanedScenes,\s*$/m, "retireOrphanedScenes no longer sits on mod.api");

@@ -238,6 +238,10 @@ test("worldSyncCardHtml: names new and removed scenes, what changed, and anythin
   assert.match(html, /Scenes whose content changed:<\/strong> From Up Here/);
   assert.match(html, /Module code changed/);
   assert.match(html, /38 scenes checked/);
+  // D154 (2026-11-23): what the build no longer has is retired, kept and hidden, never deleted; the card says where it went
+  const retiredHtml = worldSyncCardHtml({ trigger: "login", build: stamp(), scenes: { retired: ["03. Intake Medicals (source \"x\" no longer in scene-set.json)"] }, documents: { retired: ["Nobu (actor)"] } });
+  assert.match(retiredHtml, /Retired to the Old plot \(retired\) folders, kept and hidden from players:<\/strong> 03\. Intake Medicals/);
+  assert.match(retiredHtml, /Nobu \(actor\)/);
   // The map's old Note pins were retired 2026-09-28; the first sync after says it cleared them.
   assert.match(html, /14 old map pins removed/);
   assert.match(html, /Needs a look/);
@@ -267,6 +271,10 @@ test("worldSyncToast and noticeText: short, plain, and say what to press", () =>
   assert.equal(
     worldSyncToast({ scenes: { created: ["00. From Up Here"], removed: [], temporary: [], duplicates: ["x"] }, documents: { removed: ["a", "b"] } }),
     "Blank Inheritance: the world is up to date — 1 new scene, 1 scene removed, 2 old documents removed. Details in chat."
+  );
+  assert.equal(
+    worldSyncToast({ scenes: { retired: ["s"] }, documents: { retired: ["a", "b"] } }),
+    "Blank Inheritance: the world is up to date — 3 old things retired, kept. Details in chat."
   );
   assert.match(
     worldSyncToast({ scenes: {}, documents: {}, audio: { created: [], updated: ["From Up Here", "Playful"], removed: [] } }),

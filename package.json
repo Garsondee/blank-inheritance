@@ -45,6 +45,7 @@
     "haunts": "node tools/haunts/pull.mjs",
     "attitudes": "node tools/attitudes/attitudes.mjs",
     "check:attitudes": "node tools/attitudes/foundry-check.mjs",
+    "check:retire": "node tools/module-sync/retire-check.mjs",
     "npcs": "node tools/npc-generator/apply.mjs",
     "npcs:check": "node tools/npc-generator/apply.mjs --check",
     "npc-agent": "node tools/npc-agent/agent.mjs",

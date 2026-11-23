@@ -285,6 +285,8 @@ export function worldSyncCardHtml(report) {
     listLine("New scenes", scenes.created),
     listLine("Removed scenes", [...(scenes.removed ?? []), ...(scenes.temporary ?? []), ...(scenes.duplicates ?? [])]),
     listLine("Set aside in Diagnostics & Fixtures", scenes.quarantined),
+    // since 2026-11-23 (D154, core/retire.mjs) a synced document or scene the build no longer has is retired, never deleted
+    listLine("Retired to the Old plot (retired) folders, kept and hidden from players", [...(scenes.retired ?? []), ...(report.documents?.retired ?? [])]),
     listLine("Removed old documents", report.documents?.removed),
     // Never rebuilt or removed: she edited these in Foundry, and her words win.
     listLine("Kept your edits (made in Foundry, so not rebuilt from the repo; filed for Claude to fold in)", report.documents?.kept),
@@ -339,6 +341,8 @@ export function worldSyncToast(report) {
   const audioTouched = (report.audio?.created?.length ?? 0) + (report.audio?.updated?.length ?? 0);
   if (audioTouched) parts.push(`${plural(audioTouched, "audio playlist")} rebuilt`);
   if (report.documents?.removed?.length) parts.push(`${plural(report.documents.removed.length, "old document")} removed`);
+  const retired = (scenes.retired?.length ?? 0) + (report.documents?.retired?.length ?? 0);
+  if (retired) parts.push(`${plural(retired, "old thing")} retired, kept`);
   const problems = (report.problems?.length ?? 0) + (report.build?.warnings?.length ?? 0);
   if (problems) parts.push(`${plural(problems, "thing")} to look at`);
   return `Blank Inheritance: the world is up to date${parts.length ? ` — ${parts.join(", ")}` : ""}. Details in chat.`;

@@ -51,8 +51,9 @@ story, and never for how to work.
   so rebuild it first (`npm run build:stagecraft`).
 - **The module's folder name must equal its manifest id** (`blank-inheritance`), or Foundry rejects it; a test holds it.
 - **The world updates itself:** at a GM's login, and within 90 seconds of a deploy, the module syncs content into the
-  world. It removes what the build no longer has, so never drop old content from the build until the old plot's
-  retirement (D154, card bi-a67.1) has made that step move documents into a folder instead of deleting them.
+  world. What the build no longer has is retired, never deleted (bi-a67.1, `scripts/core/retire.mjs`): it moves to an
+  "Old plot (retired)" folder of its type, hidden from players and left alone by every later sync. Only scratch scenes,
+  empty duplicates and the sync's own map pins are still deleted. `npm run check:retire` proves it in the playtest rig.
 
 ## The live server
 

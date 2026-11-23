@@ -9,6 +9,7 @@ import { buildJournalEntryData, episodeToJournalSource } from "../core/generator
 import { validateActor, validateBuiltActor, validateScene, validateJournalEntry } from "../core/validate.mjs";
 import { buildHazardActorData } from "../core/generators/hazard.mjs";
 import { buildReskinActorData } from "../core/generators/reskin.mjs";
+import { releaseRetired } from "./retire.mjs";
 import { summarizeReport, reportToHtml, reportToClipboardText } from "../core/report.mjs";
 import { PROMOTABLE_STATUSES } from "../core/promote.mjs";
 import { FALLBACK_EPISODE_PATHS, sourceIdFromPath } from "../core/world-sync.mjs";
@@ -32,6 +33,8 @@ const REAL_SYNC_MACRO_SOURCE_ID = "blank-inheritance-real-sync-macro";
  * is exactly how this diagnostic has been used so far.
  */
 async function teardown(collection, id) {
+  // a document retired from an older build holds this id: kept whole in its retired folder, never deleted (core/retire.mjs)
+  if (await releaseRetired(collection, id)) return;
   const existing = collection.get(id);
   if (existing) await existing.delete();
 }
@@ -439,6 +442,7 @@ async function runRealJournalCase(fetchPath, transform) {
   const data = await buildJournalEntryData(journalSource);
   const hash = await contentHash(journalSource);
 
+  await releaseRetired(game.journal, data._id);
   const existing = game.journal.get(data._id);
   if (existing) {
     // A journal Ingram has edited here, in Foundry, since this sync last wrote

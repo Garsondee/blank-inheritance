@@ -17,6 +17,8 @@
  */
 
 import { pinJournalPage, sceneSetPlan, validateSceneSet } from "../core/generators/scene-set.mjs";
+import { isRetired } from "../core/retire.mjs";
+import { releaseRetired, retireDocument } from "./retire.mjs";
 import { sceneCalibration } from "../core/travel-animation.mjs";
 import { campaignMapImageWidth } from "./travel.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
@@ -400,6 +402,8 @@ export async function buildSceneSet({ notify = true, activateLanding = false } =
   for (const plan of plans) {
     try {
       const folder = folders.get(plan.group);
+      // a scene retired from an older build holds this id: keep it whole in the retired folder, give the id back (core/retire.mjs)
+      await releaseRetired(game.scenes, plan.data._id);
       const byId = game.scenes.get(plan.data._id);
       // A scene this pipeline never built (a hub map somebody drew by hand
       // in Foundry before this scene had a sourceId flag to find it by, the
@@ -540,6 +544,7 @@ export const DEMO_SOURCE_IDS = Object.freeze(["stage-demo-bar", "stage-demo-brie
 const DEFAULT_WORLD_BACKGROUND = "nue/defaultscene/fvtt-background.webp";
 
 export function isTemporaryScene(scene) {
+  if (isRetired(scene?.flags)) return null; // retired old plot: kept, never swept (D154, core/retire.mjs)
   const sourceId = scene?.getFlag?.(MODULE_ID, "sourceId");
   if (DEMO_SOURCE_IDS.includes(sourceId)) return "stage demo";
   const bg = scene?.levels?.contents?.[0]?.background?.src ?? scene?.background?.src ?? "";
@@ -575,7 +580,8 @@ export async function retireTemporaryScenes({ notify = true } = {}) {
 }
 
 /**
- * Delete a scene THIS PIPELINE built whose source entry no longer exists in
+ * RETIRE (since 2026-11-23, D154: moved into "Old plot (retired)", unflagged, hidden from players, never deleted;
+ * core/retire.mjs) a scene THIS PIPELINE built whose source entry no longer exists in
  * the current manifest -- the other half of "add or remove scenes to match
  * the current state of the adventure" (Ingram, 2026-09-19). Proof of
  * ownership, never a guess, same shape as retireTemporaryScenes above: a
@@ -591,10 +597,10 @@ export async function retireTemporaryScenes({ notify = true } = {}) {
  * comes back, so deleting it is a real, recoverable "remove," not a risk.
  */
 export async function retireOrphanedScenes({ notify = true } = {}) {
-  if (!game.user.isGM) return { removed: [], kept: [] };
+  if (!game.user.isGM) return { retired: [], kept: [] };
   const { manifest } = await loadSceneSet();
   const knownSourceIds = new Set((manifest.scenes ?? []).map((s) => s.id));
-  const removed = [];
+  const retired = [];
   const kept = [];
 
   for (const scene of [...game.scenes]) {
@@ -604,23 +610,18 @@ export async function retireOrphanedScenes({ notify = true } = {}) {
       continue;
     }
     try {
-      // An active scene cannot simply vanish from under the table; move
-      // everyone somewhere real first (same rescue as retireTemporaryScenes).
-      if (scene.active) {
-        const landing = game.scenes.find((s) => s.getFlag(MODULE_ID, "kind") === "landing" && s.id !== scene.id);
-        if (landing) await landing.activate();
-      }
-      await scene.delete();
-      removed.push(`${scene.name} (source "${sourceId}" no longer in scene-set.json)`);
+      // retireDocument moves the table off it first if it is active (the rescue this function always had)
+      await retireDocument(scene, { reason: `its source "${sourceId}" is no longer in scene-set.json` });
+      retired.push(`${scene.name} (source "${sourceId}" no longer in scene-set.json)`);
     } catch (err) {
-      kept.push(`${scene.name} — could not delete: ${err.message}`);
+      kept.push(`${scene.name} — could not retire: ${err.message}`);
     }
   }
 
-  if (notify && removed.length) {
-    ui.notifications.info(game.i18n.format("BLANKINHERITANCE.Scenes.OrphansRetired", { count: removed.length }));
+  if (notify && retired.length) {
+    ui.notifications.info(game.i18n.format("BLANKINHERITANCE.Scenes.OrphansRetired", { count: retired.length }));
   }
-  return { removed, kept };
+  return { retired, kept };
 }
 
 /**
@@ -651,6 +652,7 @@ const TINY_SCENE_MAX_DIMENSION = 200;
  * @param {Set<string>} knownCleanNames  every scene's own unprefixed `name` in that same manifest
  */
 export function isSuspectedStrayScene(scene, knownSourceIds, knownCleanNames = new Set()) {
+  if (isRetired(scene?.flags)) return false; // retired old plot stays in its own folder
   const sourceId = scene?.getFlag?.(MODULE_ID, "sourceId");
   if (sourceId && knownSourceIds.has(sourceId)) return false;
   if (isTemporaryScene(scene)) return false; // already handled, by deletion, elsewhere
@@ -735,6 +737,7 @@ export async function retireDuplicateScenes({ notify = true } = {}) {
   const kept = [];
 
   for (const scene of [...game.scenes]) {
+    if (isRetired(scene.flags)) continue; // retired old plot is kept, never deleted (D154)
     const summary = { name: scene.name, sourceId: scene.getFlag(MODULE_ID, "sourceId") ?? null, placeables: placeableCount(scene) };
     if (!isDisposableDuplicateScene(summary, { knownSourceIds, knownCleanNames })) continue;
     try {

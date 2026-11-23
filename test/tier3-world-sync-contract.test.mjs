@@ -129,7 +129,7 @@ test("old documents are left alone whenever the content sync did not finish clea
   const body = fnBody("retireOrphanedDocuments");
   assert.match(body, /if \(!content \|\| content\.fatalError \|\| \(content\.results \?\? \[\]\)\.some\(\(r\) => r\.foundryType === "Case"\)\) \{/);
   const guardIndex = body.indexOf("content.fatalError");
-  const deleteIndex = body.indexOf(".delete()");
+  const deleteIndex = body.indexOf("retireDocument(");
   assert.ok(guardIndex > -1 && deleteIndex > guardIndex, "the fail-safe must come before any delete");
   assert.match(body, /orphanedSyncedDocuments\(candidates, live\)/, "which documents go is core/world-sync.mjs's decision, not an inline guess");
   assert.match(body, /const live = managedSourceIds\(episodePaths, processedSourceIds\(content\)\);/, "the people, foes and hazards this run synced are live (they were once retired straight after being synced)");

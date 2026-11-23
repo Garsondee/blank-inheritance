@@ -27,6 +27,7 @@
 
 import { syncCodex } from "./codex.mjs";
 import { applyRepoAttitudeRequests, foldLegacyAttitudeStores } from "./attitude-ledger.mjs";
+import { retireDocument } from "./retire.mjs";
 import {
   BUILD_STAMP_PATH,
   changesSince,
@@ -208,12 +209,12 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
     created: built?.created ?? [],
     updated: built ? built.updated.length : undefined,
     pinsRetired: built?.pinsRetired ?? 0,
-    removed: orphans?.removed ?? [],
+    retired: orphans?.retired ?? [],
     temporary: temporary?.removed ?? [],
     duplicates: duplicates?.removed ?? [],
     quarantined: strays?.moved ?? []
   };
-  report.documents = { removed: documents?.removed ?? [], kept: [...keptEditedDocuments(content), ...(documents?.kept ?? [])] };
+  report.documents = { retired: documents?.retired ?? [], kept: keptEditedDocuments(content) };
   report.problems.push(
     ...(built?.problems ?? []),
     ...contentProblems(content),
@@ -255,15 +256,17 @@ async function briefNames() {
 }
 
 /**
- * Delete the Actors and JournalEntries the content sync made from sources that
- * no longer exist (core/world-sync.mjs#orphanedSyncedDocuments says which).
+ * RETIRE the Actors and JournalEntries the content sync made from sources that
+ * no longer exist (core/world-sync.mjs#orphanedSyncedDocuments says which):
+ * moved into "Old plot (retired)", unflagged, hidden from players, never
+ * deleted (D154, core/retire.mjs). Until 2026-11-23 this deleted them.
  *
  * Fail-safe: when the content sync did not finish every case, its idea of
  * what is still live cannot be trusted enough to delete by, so nothing is.
  */
 async function retireOrphanedDocuments(content, episodePaths) {
   if (!content || content.fatalError || (content.results ?? []).some((r) => r.foundryType === "Case")) {
-    return { removed: [], problems: ["old documents were left alone this time: the content sync did not finish cleanly"] };
+    return { retired: [], problems: ["old documents were left alone this time: the content sync did not finish cleanly"] };
   }
   // the people, foes and hazards this run synced are live too (core/world-sync.mjs#processedSourceIds, 2026-11-22)
   const live = managedSourceIds(episodePaths, processedSourceIds(content));
@@ -274,24 +277,20 @@ async function retireOrphanedDocuments(content, episodePaths) {
     sourceId: doc.getFlag(MODULE_ID, "sourceId"),
     sourceHash: doc.getFlag(MODULE_ID, "sourceHash")
   }));
-  const removed = [];
-  const kept = [];
+  const retired = [];
   const problems = [];
   for (const entry of orphanedSyncedDocuments(candidates, live)) {
-    // Its source is gone from the repo, but Ingram has edited it here: an
-    // edit of hers is never deleted (design/scene-edits.md §7).
-    if (await journalEditedInFoundry(entry.doc)) {
-      kept.push(entry.name);
-      continue;
-    }
+    // A journal Ingram edited here is retired like the rest: moved, never deleted, so her words are kept either way
+    // (design/scene-edits.md §7); the card says so.
+    const edited = await journalEditedInFoundry(entry.doc);
     try {
-      await entry.doc.delete();
-      removed.push(`${entry.name} (${entry.doc.documentName === "JournalEntry" ? "journal" : "actor"})`);
+      await retireDocument(entry.doc, { reason: `its source "${entry.sourceId}" left the build${edited ? "; edited in Foundry, words kept" : ""}` });
+      retired.push(`${entry.name} (${entry.doc.documentName === "JournalEntry" ? "journal" : "actor"}${edited ? ", with your edits" : ""})`);
     } catch (err) {
-      problems.push(`could not remove the old ${entry.doc.documentName} "${entry.name}": ${err?.message ?? err}`);
+      problems.push(`could not retire the old ${entry.doc.documentName} "${entry.name}": ${err?.message ?? err}`);
     }
   }
-  return { removed, kept, problems };
+  return { retired, problems };
 }
 
 /**
