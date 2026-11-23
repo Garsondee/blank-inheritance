@@ -47,17 +47,6 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(repoRoot, rel), "utf
 /*  The start                                                          */
 /* ------------------------------------------------------------------ */
 
-test("REAL DATA: the start is Episode One's first scene, at the first moment any scene is dated to", () => {
-  const episode = readJson("data/episodes/episode-c1e1-mothers-maiden-name.json");
-  const start = episodeStart(episode);
-  assert.equal(start.episodeId, "episode-c1e1-mothers-maiden-name");
-  const first = [...episode.scenes].sort((a, b) => a.order - b.order)[0];
-  assert.equal(start.briefId, first.briefRef, "the reset lands on the opening scene in play order");
-  assert.equal(start.briefId, "episode-c1e1--from-up-here");
-  assert.equal(start.moment.day, 1, "day 0 is clamped to the day ring's first day, never below it");
-  assert.equal(start.moment.quarter, "morning");
-});
-
 test("the start follows the data: an undated episode starts on day 1's first quarter", () => {
   const start = episodeStart({ id: "ep", scenes: [{ order: 2, briefRef: "b" }, { order: 1, briefRef: "a" }] });
   assert.deepEqual(start, { episodeId: "ep", briefId: "a", moment: { day: 1, quarter: "morning" } });
@@ -266,3 +255,6 @@ test("the panel's size follows the screen, and never asks for more than the scre
   assert.deepEqual(adminPanelSize(), { width: 760, height: 520, top: PANEL_TOP }, "an unmeasurable screen gets a sensible window");
   assert.deepEqual(adminPanelSize({ viewportWidth: NaN, viewportHeight: -4 }), adminPanelSize());
 });
+
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier1-admin.test.mjs.

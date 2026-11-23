@@ -47,17 +47,5 @@ test("told-facts.json is exactly what the story build makes from canon (story ch
   assert.equal(onDisk, toldFactsFile(model), "run `node tools/story/story.mjs build`");
 });
 
-test("REAL DATA: every fact an Episode One beat says aloud has its words, and no fact only a GM relies on is in the file", () => {
-  const told = JSON.parse(readFileSync(path.join(ROOT, "data", "campaign", "told-facts.json"), "utf8")).facts;
-  const said = new Set();
-  const reliedOnly = new Set();
-  for (const file of readdirSync(path.join(ROOT, "canon", "scenes")).filter((f) => f.endsWith(".json"))) {
-    const brief = JSON.parse(readFileSync(path.join(ROOT, "canon", "scenes", file), "utf8"));
-    for (const b of brief.beats ?? []) {
-      for (const id of b.facts ?? []) said.add(id);
-      for (const id of b.gmFacts ?? []) reliedOnly.add(id);
-    }
-  }
-  for (const id of said) assert.ok(told[id]?.text, `${id} is said aloud but has no words in told-facts.json`);
-  for (const id of reliedOnly) if (!said.has(id)) assert.ok(!(id in told), `${id} is only ever a GM fact, and must not be in the table's list`);
-});
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier1-table-knows.test.mjs.

@@ -209,7 +209,9 @@ test("the scene's sound is the soundscape the audio director binds it by, restar
   assert.match(sound, /game\.scenes\?\.get\(sceneId\)\?\.getFlag\(MODULE_ID, "audio"\)\?\.soundscape/);
   assert.match(sound, /applySoundscape\(bound\)/);
   assert.match(audioDirector, /const bound = scene\.getFlag\(MODULE_ID, "audio"\)\?\.soundscape;/, "the same flag audio-director.mjs#onSceneActivated reads");
-  assert.match(sceneBuild, /await scene\.setFlag\(MODULE_ID, "audio", \{ soundscape: plan\.briefRef \}\);/);
+  // a story scene binds by its brief, a scene with no brief (the landing) by its own id: core/generators/scene-set.mjs#soundscapeIdFor
+  assert.match(sceneBuild, /const soundscapeId = soundscapeIdFor\(plan, soundscapes\);/);
+  assert.match(sceneBuild, /await scene\.setFlag\(MODULE_ID, "audio", \{ soundscape: soundscapeId \}\);/);
   // Re-applying restarts a track that is already playing (restart defaults to true), which is what makes it start from the top.
   assert.match(audioDirector, /export async function playMusicTrack\(assetId, \{ fadeMs = DEFAULT_FADE_MS, loop = true, from = 0, restart = true \} = \{\}\)/);
   assert.match(audioDirector, /if \(playlist\.sounds\.get\(sound\.id\)\?\.playing && \(restart \|\| from > 0\)\)/);

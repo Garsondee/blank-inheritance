@@ -1,0 +1,368 @@
+{
+  "$schema": "../schema/actor-notes.schema.json",
+  "$comment": "TEST FIXTURE (test/tier4-mocked-adapter.test.mjs): the actor notes of the six sample people, from the old plot's generated file (retired 2026-11-23, D154).",
+  "npcs": {
+    "intake-medicals-clerk": {
+      "blurb": "Records clerk, Intake Medicals (Directorate)",
+      "canon": "directorate-posts.intake-medicals-clerk",
+      "settled": [],
+      "open": [],
+      "sketched": 1
+    },
+    "nobu": {
+      "blurb": "Quartermaster (Directorate)",
+      "canon": "nobu",
+      "settled": [
+        {
+          "id": "nobu.off-book",
+          "text": "Some of what Nobu hands out isn't Directorate stock. He buys it for cash from the ships' chandlers on the old town's waterfront, because issue never arrives on time.",
+          "status": "accepted",
+          "known": "few",
+          "told": "in:episode-c1e1--kit-issue",
+          "toldAt": "Kit Issue",
+          "heldBack": false
+        }
+      ],
+      "open": [
+        {
+          "id": "nobu.knows-whose",
+          "text": "Whether Nobu knows whose organisation launders the money is open.",
+          "candidates": [
+            "he knows it's Manako's",
+            "he doesn't"
+          ],
+          "decideBy": "before Chapter 9 is written"
+        },
+        {
+          "id": "nobu.particulars",
+          "text": "Nobu's surname, his age and how long he has actually served are not recorded.",
+          "candidates": [],
+          "decideBy": "before a scene needs them"
+        }
+      ],
+      "sketched": 5
+    },
+    "section-officer": {
+      "blurb": "Section Officer — the party's immediate superior (Directorate)",
+      "canon": "section-officer",
+      "settled": [
+        {
+          "id": "section-officer.vetch",
+          "text": "Section Officer Vetch runs Section Nine. He is never wrong in his own account.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e1--assembly",
+          "toldAt": "Assembly",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.his-book",
+          "text": "Vetch keeps a small book of candidates who catch his eye for the wrong reason. At Assembly, anyone who stares at him, refuses to stand, heckles or laughs at the wrong moment goes in it, and he hands the first one the docket at Kit Issue.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e1--assembly",
+          "toldAt": "Assembly",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.the-docket",
+          "text": "On their first afternoon, Vetch sends Section Nine into the city with a stores docket for COMPOUND, LEVELLING, BUBBLE, ONE (1): the bubble in a spirit level.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e1--kit-issue",
+          "toldAt": "Kit Issue",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.the-drains",
+          "text": "At supper on the first day, Vetch reads Section Nine the night's worst job in front of the hall: storm drain clearance under the old town, from Dock C at twenty-one hundred.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e1--canteen",
+          "toldAt": "Canteen",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.the-job",
+          "text": "At Dock C, Vetch gives them the job in one line: power to the drainage line, clear the compactor feed, report to him when it runs. He waits for them at the top.",
+          "status": "provisional",
+          "known": "few",
+          "told": "in:episode-c1e1--the-walk-down",
+          "toldAt": "The Walk Down",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.orders-them-not-to-act",
+          "text": "When the exercise at the end of Episode Two turns into real combat, Vetch tells Section Nine not to act. They are put where the only sensible or heroic thing to do is act, and they still get in trouble with Vetch for acting.",
+          "status": "decided",
+          "known": "nobody",
+          "told": "in:episode-c1e2--unidentified-contact",
+          "toldAt": "Unidentified Contact",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.the-dressing-down",
+          "text": "After the first fight, Section Nine are given a dressing down, built to make the group hate Vetch more.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e2--the-dressing-down",
+          "toldAt": "The Dressing Down",
+          "heldBack": false
+        },
+        {
+          "id": "section-officer.hazing",
+          "text": "Vetch sends every new section on a fool's errand because it was done to him, and he believes it builds character. The same was done to Manako, decades ago.",
+          "status": "decided",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "section-officer.drains-for-the-vial",
+          "text": "Vetch gives Section Nine the drains because of the vial requisition, or, if they came back empty-handed, for the laugh. He never says so.",
+          "status": "provisional",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        }
+      ],
+      "open": [
+        {
+          "id": "section-officer.in-a-frame",
+          "text": "Whether Vetch was ever in a Frame is not decided; whether his pettiness is disappointed ambition or was always this changes how he plays. Nor is it decided whether he appears at all after the party leaves his section.",
+          "candidates": [
+            "he was once a pilot, washed out",
+            "he never flew",
+            "he disappears from the story after the promotion"
+          ],
+          "decideBy": "before the party leaves his section"
+        }
+      ],
+      "sketched": 11
+    },
+    "shop-boss": {
+      "blurb": "Head of the machine shop — every one of the party's repair crews answers to her (Directorate)",
+      "canon": "hulda-brack",
+      "settled": [
+        {
+          "id": "hulda-brack.the-simple-version",
+          "text": "At Familiarisation, Hulda Brack tells each pilot what their own machine does on its own, and promises that how to use the machines together will be taught at the combined drills after lunch.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--familiarisation",
+          "toldAt": "Familiarisation",
+          "heldBack": false
+        },
+        {
+          "id": "hulda-brack.takes-the-machines",
+          "text": "After the first fight, Hulda Brack is loudly furious at the dented machines, never at the pilots, and takes the machines off Vetch's hands in front of the crews: \"Machines are mine now, Officer. You can have the children.\"",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-dressing-down",
+          "toldAt": "The Dressing Down",
+          "heldBack": false
+        }
+      ],
+      "open": [
+        {
+          "id": "hulda-brack.age-and-history",
+          "text": "Brack's age, her history before the Directorate and what she did before the machine shop are not decided.",
+          "candidates": [],
+          "decideBy": "before she is given a past"
+        }
+      ],
+      "sketched": 3
+    },
+    "shucks-mordant": {
+      "blurb": "Chief Medical Officer, the Directorate",
+      "canon": "shucks",
+      "settled": [
+        {
+          "id": "shucks.male",
+          "text": "Shucks is male.",
+          "status": "decided",
+          "known": "everyone",
+          "told": "start",
+          "toldAt": "the start",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.head-of-medical",
+          "text": "Shucks Mordant is the Directorate's head of medical.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.revealed-early",
+          "text": "Shucks is the one founder the players meet at once: he runs their medical, and his badge says MORDANT.",
+          "status": "decided",
+          "known": "some",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.hand-wandered",
+          "text": "Asked about his right hand, Shucks says it wandered off. He means it, and it sounds like a joke.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.animated-skeleton",
+          "text": "Shucks is literally an animated skeleton: an undead who has \"lived\" for a very long time by now.",
+          "status": "decided",
+          "known": "everyone",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.the-note-for-t",
+          "text": "On the morning of the intake medicals, Shucks's desk holds the sheet of the six irregular results, all Section Nine's, and a folded note for the Deputy Director: \"T. Six of six. Keep them together. Talk to me before anyone talks to them. S.\"",
+          "status": "provisional",
+          "known": "few",
+          "told": "in:episode-c1e1--intake-medicals",
+          "toldAt": "Intake Medicals",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.rand-signature",
+          "text": "When Section Nine climb out of the drains, Vetch is holding their vial requisition, countersigned in green ink over Medical's stamp: Rand, Medical. Nobody called Rand works in Medical; he has asked.",
+          "status": "provisional",
+          "known": "few",
+          "told": "in:episode-c1e1--flood-tunnel",
+          "toldAt": "Flood Tunnel Clearance",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.a-private-word",
+          "text": "Before Section Nine's hearing, Doctor Mordant asks the Deputy Director for a private word, is let in at once ahead of everyone, and comes out smiling.",
+          "status": "provisional",
+          "known": "some",
+          "told": "in:episode-c1e2--the-hammer",
+          "toldAt": "The Hammer",
+          "heldBack": false
+        },
+        {
+          "id": "shucks.rand",
+          "text": "Shucks's right hand is a prosthetic. His real right hand, Rand, is a detached familiar loose in the city, and he doesn't know where it is from day to day.",
+          "status": "decided",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.maiden-names",
+          "text": "Shucks has the intake forms ask for mothers' maiden names so he can trace the marker through families. Nobody else remembers why the forms ask.",
+          "status": "provisional",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.old-handwriting",
+          "text": "Rand writes in Shucks's own handwriting from before the hand came off. Shucks writes left-handed now, so nobody alive knows that hand, but anything the founders signed two hundred years ago shows it, the charter included.",
+          "status": "decided",
+          "known": "nobody",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.rand-signs",
+          "text": "Rand countersigns Section Nine's vial requisition the night they file it, with Medical's stamp from Shucks's desk and in Shucks's old handwriting, because it enjoys making the rules bite the officer who hazed them. Nobody called Rand works in Medical.",
+          "status": "decided",
+          "known": "nobody",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.rand-reads-the-desk",
+          "text": "Rand reads everything on Shucks's desk. The night after Intake Medicals it read his notes and found six carriers of the marker in one intake, which it had never seen.",
+          "status": "accepted",
+          "known": "nobody",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.rand-signs-whatever",
+          "text": "If Section Nine files no requisition, Rand countersigns whatever paper of theirs goes in that night instead: the docket handed back, or the receipt for a vial they bought. On the back of a docket it writes \"Received, one (1).\"",
+          "status": "provisional",
+          "known": "nobody",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.the-screen",
+          "text": "The intake screen is Shucks using magic to probe a candidate's DNA, and its objective is uncovering traces of mitflit DNA. A lie about a candidate's parents doesn't matter to it.",
+          "status": "decided",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        },
+        {
+          "id": "shucks.natural-ally",
+          "text": "Shucks, being a doctor, helps the group and is a natural ally. His right hand is somewhere in the city on its own mission, and the group eventually gets quests from both of them; the hand gives the players its quest through an elaborate game of charades.",
+          "status": "decided",
+          "known": "few",
+          "told": "later",
+          "toldAt": "later",
+          "heldBack": true
+        }
+      ],
+      "open": [
+        {
+          "id": "shucks.standing-with-the-deputy",
+          "text": "Why Shucks has the standing to be let in at once to the Deputy Director's office is not decided; the party sees only that the intake doctor has standing near the top of the building with no visible reason. He must not become their protector whatever the answer.",
+          "candidates": [
+            "founder status, cashed in",
+            "something about the blood screens he has known since intake",
+            "a personal history with the Deputy Director",
+            "he wants something from them later"
+          ],
+          "decideBy": "before the Deputy Director's office is written"
+        },
+        {
+          "id": "shucks.knows-hes-a-target",
+          "text": "Whether Shucks knows that Manako counts him among those who wronged him, whether he remembers Manako at all, and what his role in supervising the dismissal actually was (a direct decision, a signature on someone else's) are not decided. Either reading is real: routine business that barely registered for him, or something that weighs on him. He mustn't be written guilty the way Nobu is.",
+          "candidates": [
+            "he knows and has let it be",
+            "he doesn't remember Manako at all",
+            "it weighs on him"
+          ],
+          "decideBy": "before Chapter 12 is written"
+        },
+        {
+          "id": "shucks.two-hundred-years",
+          "text": "What Shucks has done for two hundred years besides staff intake medicals, how he gets on with the other three founders now, and how the hand detached (whether the necromantic-beam incident matters to the campaign) are not decided.",
+          "candidates": [],
+          "decideBy": "before a scene needs them"
+        },
+        {
+          "id": "shucks.hand-communicates",
+          "text": "How Rand communicates beyond writing, what else it has learned wandering the city, what its theory and archive contain, and when the party first meets it face to face are not decided.",
+          "candidates": [],
+          "decideBy": "before Chapter 11 is written"
+        }
+      ],
+      "sketched": 21
+    },
+    "tug-hand": {
+      "blurb": "A tug-hand from the harbour"
+    }
+  }
+}

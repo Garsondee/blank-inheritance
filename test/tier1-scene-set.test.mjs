@@ -106,57 +106,39 @@ test("a manifest that names a missing location, a missing group or two landing s
   assert.ok(problems.some((p) => /2 scenes claim to be the landing scene/.test(p)));
 });
 
+// The old plot's scenes (Episodes One and Two, the haunts) were retired on 2026-11-23 (D154): the tests that named them
+// are kept, as they were, in quarantine/tests/tier1-scene-set.test.mjs. The order and landing mechanics are tested here on
+// a small manifest of their own, so they hold whatever the story's scenes are.
+const ORDERED = {
+  groups: [{ id: "one", name: "One" }, { id: "hub", name: "Hub" }],
+  scenes: [
+    { id: "a-beat", name: "A Beat", art: "a", group: "one", kind: "beat", order: 1 },
+    { id: "the-hub", name: "The Hub", art: "m", group: "hub", kind: "hub", order: 1 },
+    { id: "a-beat-room", name: "A Beat — A Room", art: "b", group: "one", kind: "sub", order: 1 },
+    { id: "opening", name: "Opening", art: "o", group: "one", kind: "landing", order: 0 },
+    { id: "b-beat", name: "B Beat", art: "c", group: "one", kind: "beat", order: 2 }
+  ]
+};
+
 test("the plan orders by group then order, and keeps sub-rooms off the navigation bar", () => {
-  const plans = sceneSetPlan(manifest, (id) => `id-${id}`);
+  const plans = sceneSetPlan(ORDERED, (id) => `id-${id}`);
   const names = plans.map((p) => p.sourceId);
-  // Was e1-the-road-in until 2026-09-24, when Ingram asked for a "Scene 0"
-  // GM speech ahead of it: From Up Here, order 0, now sorts first AND is the
-  // landing scene. The Road In follows it directly.
-  assert.equal(names[0], "e1-from-up-here", "the landing scene sorts first");
-  assert.equal(names[1], "e1-the-road-in", "The Road In comes straight after the opening speech");
-  assert.ok(names.indexOf("the-city") > names.indexOf("e1-flood-tunnel"), "Episode One comes before The City");
+  assert.equal(names[0], "opening", "the order-0 landing scene sorts first");
+  assert.equal(names[1], "a-beat");
+  assert.ok(names.indexOf("the-hub") > names.indexOf("b-beat"), "groups keep their own order: the first group before the hub's");
 
-  const sub = plans.find((p) => p.sourceId === "e1-canteen-tables");
+  const sub = plans.find((p) => p.sourceId === "a-beat-room");
   assert.equal(sub.data.navigation, false, "a sub-room must not take a navigation tab");
-  const beat = plans.find((p) => p.sourceId === "e1-canteen");
-  assert.equal(beat.data.navigation, true);
+  assert.equal(plans.find((p) => p.sourceId === "a-beat").data.navigation, true);
 
-  // Exactly one landing scene, and it is the one a new player should meet.
-  // Moved from The Road In to From Up Here 2026-09-24 (see above) -- the
-  // schema allows one landing, so The Road In became an ordinary beat.
-  assert.deepEqual(plans.filter((p) => p.isLanding).map((p) => p.sourceId), ["e1-from-up-here"]);
-  assert.equal(plans.find((p) => p.sourceId === "e1-the-road-in").kind, "beat", "The Road In is a beat now, not a second landing scene");
-});
-
-test("From Up Here, the 2026-09-24 opening speech: the one landing scene, its own art, no map pin", () => {
-  // Ingram asked for a "Scene 0" before The Road In: a long GM speech over
-  // one high-altitude picture of Kurose that sets up the world and hands
-  // straight into The Road In.
-  const landings = manifest.scenes.filter((s) => s.kind === "landing");
-  assert.deepEqual(landings.map((s) => s.id), ["e1-from-up-here"], "exactly one landing scene, and it is the opening speech");
-
-  const entry = landings[0];
-  assert.equal(entry.group, "episode-one");
-  assert.equal(entry.order, 0, "order 0 is what makes it a prologue ahead of scene one");
-  assert.equal(entry.briefRef, "episode-c1e1--from-up-here", "the brief id is what binds its soundscape and the Scene Runner to it");
-
-  const plan = sceneSetPlan(manifest, (id) => `id-${id}`).find((p) => p.sourceId === "e1-from-up-here");
-  assert.equal(plan.data.name, "00. From Up Here");
-  assert.equal(plan.cleanName, "From Up Here");
-  assert.equal(plan.data.levels[0].background.src, "modules/blank-inheritance/assets/scenes/episode-c1e1--from-up-here.webp");
-  assert.equal(plan.data.navigation, true, "the landing scene keeps its navigation tab");
-
-  // The whole city from the edge of the sky is not a place anyone stands:
-  // no locationRef, and therefore no pin on the campaign map -- the same
-  // "none rather than a guessed one" rule the manifest's own notes apply.
-  assert.ok(!entry.locationRef, "From Up Here is a view of the whole city, not one gazetteer location");
-
+  assert.deepEqual(plans.filter((p) => p.isLanding).map((p) => p.sourceId), ["opening"]);
+  assert.equal(plans.find((p) => p.sourceId === "opening").data.navigation, true, "the landing scene keeps its navigation tab");
 });
 
 test("scene data carries the v14 shape: background on the level, padding 0, gridless", () => {
-  const plan = sceneSetPlan(manifest, (id) => `id-${id}`).find((p) => p.sourceId === "e1-the-road-in");
+  const plan = sceneSetPlan(manifest, (id) => `id-${id}`).find((p) => p.sourceId === "test-bed-office");
   assert.equal(plan.data.padding, 0, "a padded scene draws the art inside a grey border");
-  assert.equal(plan.data.levels[0].background.src, "modules/blank-inheritance/assets/scenes/episode-c1e1--the-road-in.webp");
+  assert.equal(plan.data.levels[0].background.src, `${manifest.artRoot}/${manifest.scenes.find((s) => s.id === "test-bed-office").art}.webp`);
   assert.equal(plan.data.background, undefined, "background is not a Scene field in v14 — writing it there does nothing");
   assert.equal(plan.data.grid.type, 0);
   assert.equal(plan.data.tokenVision, false);
@@ -294,48 +276,19 @@ test("computeDisplayPrefixes: string-sorts correctly at the real Episode One sca
   assert.deepEqual(sorted, asStrings, "zero-padding must make the STRING sort match the intended play order past 9 items");
 });
 
-test("sceneSetPlan: the real Episode One scenes carry the exact ordering prefix a GM would expect, and it's on the Scene document's own name", () => {
-  // Updated 2026-09-22 when scene-set.json grew from 9 scenes to the real 26
-  // (GitHub #189): Assembly, School: First Period and School: Second Period
-  // were missing entirely, so this test's own numbers were built against an
-  // incomplete manifest. Kit Issue moving from "03." to "05." is not a
-  // regression -- Assembly and School: First Period now correctly sit between
-  // Intake Medicals and it, matching the episode's own real scene order
-  // (data/episodes/episode-c1e1-mothers-maiden-name.json).
-  const plans = sceneSetPlan(manifest, (id) => `id-${id}`);
-  const byId = Object.fromEntries(plans.map((p) => [p.sourceId, p]));
-  // Added 2026-09-24: From Up Here, Ingram's "Scene 0" GM speech, sits ahead
-  // of The Road In as "00." -- and nothing below it renumbers.
-  assert.equal(byId["e1-from-up-here"].data.name, "00. From Up Here");
-  assert.equal(byId["e1-the-road-in"].data.name, "01. The Road In");
-  assert.equal(byId["e1-intake-medicals"].data.name, "02. Intake Medicals");
-  assert.equal(byId["e1-intake-medicals-exam"].data.name, "02a. Intake Medicals — The Examination Room");
-  assert.equal(byId["e1-assembly"].data.name, "03. Assembly");
-  assert.equal(byId["e1-school-first-period"].data.name, "04. School: First Period");
-  assert.equal(byId["e1-kit-issue"].data.name, "05. Kit Issue");
-  assert.equal(byId["e1-school-second-period"].data.name, "06. School: Second Period");
-  assert.equal(byId["e1-the-errand"].data.name, "07. The Errand");
-  assert.equal(byId["e1-the-errand-tea-house"].data.name, "07a. The Errand — The Tea House");
-  assert.equal(byId["e1-the-errand-alley"].data.name, "07b. The Errand — The Alley");
-  assert.equal(byId["e1-the-tram-back"].data.name, "08. The Train Back");
-  assert.equal(byId["e1-canteen"].data.name, "09. Canteen");
-  assert.equal(byId["e1-canteen-tables"].data.name, "09a. Canteen — The Long Tables");
-  assert.equal(byId["e1-the-walk-down"].data.name, "10. The Walk Down");
-  assert.equal(byId["e1-flood-tunnel"].data.name, "11. Flood Tunnel Clearance");
-  assert.equal(byId["e1-flood-tunnel-generator"].data.name, "11a. Flood Tunnel — The Generator Room");
-  assert.equal(byId["e1-flood-tunnel-machine"].data.name, "11b. Flood Tunnel — The Machine Room");
-  // A different group (episode-two) restarts its own count. It grew from fifteen beats to nineteen when its first fight
-  // was split into focused scenes (D090, D091): The Walk Out, After the Fight, The Dressing Down and The Plot Room.
-  assert.equal(byId["e2-as-discussed"].data.name, "01. As Discussed");
-  assert.equal(byId["e2-the-walk-out"].data.name, "11. The Walk Out");
-  assert.equal(byId["e2-the-names-are-still-up"].data.name, "19. The Names Are Still Up");
+test("sceneSetPlan: the ordering prefix is on the Scene document's own name, landing first, sub-rooms lettered", () => {
+  const byId = Object.fromEntries(sceneSetPlan(ORDERED, (id) => `id-${id}`).map((p) => [p.sourceId, p]));
+  assert.equal(byId["opening"].data.name, "00. Opening");
+  assert.equal(byId["a-beat"].data.name, "01. A Beat");
+  assert.equal(byId["a-beat-room"].data.name, "01a. A Beat — A Room");
+  assert.equal(byId["b-beat"].data.name, "02. B Beat");
+  assert.equal(byId["the-hub"].data.name, "01. The Hub", "a different group restarts its own count");
 });
 
 test("sceneSetPlan: cleanName is never prefixed — a player-facing pin/journal must not show GM bookkeeping", () => {
-  const plans = sceneSetPlan(manifest, (id) => `id-${id}`);
-  const kitIssue = plans.find((p) => p.sourceId === "e1-kit-issue");
-  assert.equal(kitIssue.cleanName, "Kit Issue");
-  assert.equal(kitIssue.data.name, "05. Kit Issue");
+  const plan = sceneSetPlan(ORDERED, (id) => `id-${id}`).find((p) => p.sourceId === "a-beat");
+  assert.equal(plan.cleanName, "A Beat");
+  assert.equal(plan.data.name, "01. A Beat");
 });
 
 test("a proposed location match is labelled as proposed rather than asserted", () => {
@@ -359,9 +312,5 @@ test("a proposed location match is labelled as proposed rather than asserted", (
   // the Flood Tunnel's two rooms) are flagged approximate and the Location
   // Editor's Story tab counts them. Each is tracked by an open request in
   // data/map/gazetteer-requests.json (req-7 to req-9).
-  // Episode Two's first fight moved from the harbour road to the island's own range (D089, D090); until Ingram draws its
-  // places, five of its scenes stand in at the Proving Ground or Hangar Two, each tracked by req-12 to req-14.
-  const flagged = manifest.scenes.filter((s) => s.approximate).map((s) => s.id).sort();
-  assert.deepEqual(flagged, ["e1-flood-tunnel", "e1-flood-tunnel-generator", "e1-flood-tunnel-machine", "e1-the-walk-down",
-    "e2-after-the-fight", "e2-first-contact", "e2-the-dressing-down", "e2-the-exercise", "e2-the-walk-out", "e2-unidentified-contact"]);
+  // (The list of the old plot's flagged scenes went to quarantine with them on 2026-11-23, D154.)
 });

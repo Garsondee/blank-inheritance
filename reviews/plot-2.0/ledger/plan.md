@@ -329,7 +329,7 @@ kind: scene
 ## B1.C4/the-tarp · The tarp
 kind: scene
 key: yes
-beat: Six machines of living flesh and metal, which have answered nobody but their builder, answer the six.
+beat: Six machines of living flesh and metal, which have answered nobody but their builder, answer the six who carry the marker. If one of the six was made, not born, the sixth stays dark for them: ◇ they fight in their own machine from Hangar Two, and their way into a Gen Two is the makers' medicine, offered later and at a price (D160).
 
 ## B1.C4/getting-there-first · Getting there first
 kind: scene

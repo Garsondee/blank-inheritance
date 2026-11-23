@@ -79,54 +79,6 @@ test('the schema knows about delivery: "each"', () => {
   assert.match(delivery.description, /each = every player in turn/i);
 });
 
-test("a beat written as a per-player go-round is tagged as one", () => {
-  // Phrasings taken from the real directions in both episodes. Deliberately
-  // narrow: it must say the GM goes round giving each player their own, not
-  // merely mention players.
-  const GO_ROUND =
-    /go round the table|round the table once|give every player their own|give each player their own|ask each of them|each of them, individually|do this individually/i;
-  const missed = [];
-  for (const { id, brief } of briefs()) {
-    for (const beat of brief.beats ?? []) {
-      const text = String(beat.direction ?? "") + String(beat.text ?? "");
-      if (GO_ROUND.test(text) && beat.delivery !== "each" && beat.delivery !== "solo") {
-        missed.push(`${id}/${beat.id}`);
-      }
-    }
-  }
-  assert.deepEqual(
-    missed,
-    [],
-    'beats whose direction is a per-player go-round but whose delivery is not "each" -- ' +
-      "tag them, or reword the direction if it is not actually one"
-  );
-});
-
-test("every scene is at least 40% beats the players drive", () => {
-  const thin = [];
-  for (const { id, brief } of briefs()) {
-    if (!(brief.beats ?? []).length) continue;
-    const { driven, total } = agencyOf(brief);
-    if (driven / total < MIN_AGENCY_SHARE && !DELIBERATELY_QUIET.has(id)) {
-      thin.push(`${id} (${driven}/${total})`);
-    }
-  }
-  assert.deepEqual(
-    thin,
-    [],
-    "scenes where under 40% of beats are something the players do. Either give the scene " +
-      "something to do, or add it to DELIBERATELY_QUIET here with the reason it is a trough on purpose."
-  );
-});
-
-test("the deliberately-quiet list does not rot", () => {
-  const ids = new Set(briefs().map((b) => b.id));
-  for (const [id, reason] of DELIBERATELY_QUIET) {
-    assert.ok(ids.has(id), `${id} is listed as deliberately quiet but no longer exists`);
-    assert.ok(reason.length > 40, `${id} needs a real reason, not a label`);
-  }
-});
-
 test("a haunt's event deck counts as the players' part, and only the events that ask something of them", () => {
   const haunt = {
     haunt: { everyVisit: "x" },
@@ -136,3 +88,6 @@ test("a haunt's event deck counts as the players' part, and only the events that
   assert.deepEqual(agencyOf(haunt), { driven: 3, total: 6 });
   assert.deepEqual(agencyOf({ ...haunt, haunt: undefined }), { driven: 0, total: 2 }, "an ordinary scene's events are not counted");
 });
+
+// 3 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier2-scene-agency-shape.test.mjs.

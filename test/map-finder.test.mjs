@@ -85,14 +85,16 @@ test("adopt writes a canon place file unless one exists or --no-canon keeps a Pl
   assert.equal(canonPlaceStep("the-paper-lantern", { exists: true, noCanon: true }).line, "canon/world/the-paper-lantern.md already exists: left as it is.");
 });
 
-test("REAL DATA: the finder finds near a real place, knows the Paper Lantern's building, and routes a way there", () => {
+// Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/, and data/locations holds the map's regions
+// and the places Plot 2.0 adopted; the Tortoise Bath is one of those, so it stands in for the Paper Lantern here.
+test("REAL DATA: the finder finds near a real place, knows the Tortoise Bath's building, and routes a way there", () => {
   const world = loadWorld();
-  const lantern = resolveEnd(world, "the-paper-lantern");
-  const list = findPlaces(world.finder, { near: lantern, within: 500, families: ["food"] });
-  assert.ok(list.length > 0, "something to eat within 500 m of the Paper Lantern");
+  const bath = resolveEnd(world, "the-tortoise-bath");
+  const list = findPlaces(world.finder, { near: bath, within: 500, families: ["food"] });
+  assert.ok(list.length > 0, "something to eat within 500 m of the Tortoise Bath");
   assert.ok(list.every((c) => !c.claimed), "nothing the story already uses");
-  assert.equal(claimedBy(world.finder, world.finder.byId.get("4651ec18a5be92a5"))?.id, "the-paper-lantern");
-  const r = route(world, lantern, resolveEnd(world, list[0].building.id));
+  assert.equal(claimedBy(world.finder, world.finder.byId.get("9bf861332c86d28b"))?.id, "the-tortoise-bath");
+  const r = route(world, bath, resolveEnd(world, list[0].building.id));
   assert.equal(r.status, "routed");
   assert.ok(r.metres > 0 && r.realMinutes > 0);
 });

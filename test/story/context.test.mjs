@@ -24,12 +24,6 @@ test("REAL DATA: a context pack puts ink, open and pencil apart, with her words 
   assert.match(contextPack(model, "nothing-here"), /Nothing in canon has the id/);
 });
 
-test("REAL DATA: a context pack works for a fact, a scene and a chapter", () => {
-  assert.match(contextPack(model, "manako.cicada"), /^# manako\.cicada · in Manako/);
-  assert.match(contextPack(model, "episode-c1e1--the-errand"), /^# Scene: /);
-  assert.match(contextPack(model, "chapter-01"), /^# chapter: /);
-});
-
 test("REAL DATA: a brief lists what to tell, what to hold back, and the open decisions", () => {
   const b = brief(model, "episode-c1e1--the-errand");
   assert.match(b, /## Tell here \(\d+\)[\s\S]*manako\.name/);
@@ -89,3 +83,6 @@ test("conflictsOf reads an import record's Conflicts bullets, joins their wrappe
   assert.deepEqual(conflictsOf(text), ["The Envoy's date: the timeline says flat \"15 years\"; canon keeps it open between 15 and 1.", "A second one, on one line."]);
   assert.deepEqual(conflictsOf("# D1 · d · t\n\n## Ingram\n\n> x\n"), []);
 });
+
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/story/context.test.mjs.

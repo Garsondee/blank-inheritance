@@ -34,6 +34,11 @@ export const SYSTEM_DIR = path.join(DATA_DIR, "systems", "sf2e");
 export const AUDIO_DIR = path.join(DATA_DIR, "blank-inheritance-audio");
 /** The module's own write channel (session log, chat exports, notebook, portraits). Foundry owns it; a build never touches it. */
 export const STORAGE_DIR = path.join(MODULE_DIR, "storage");
+/**
+ * The GM Book as the rig serves it: every page, those still on the line (`rig only: yes`) included, laid over the copy of
+ * data/book the deploy sends (tools/book/build.mjs --rig, push-rig.mjs, pt build). What the rig's checks read the Book from.
+ */
+export const RIG_BOOK_DIR = path.join(MODULE_DIR, "data", "campaign", "book");
 
 /** 30100, not 30000: nothing else (the other local world, the repo's live checks) can reach this server by accident. */
 export const FOUNDRY_PORT = Number(process.env.PT_FOUNDRY_PORT ?? 30100);

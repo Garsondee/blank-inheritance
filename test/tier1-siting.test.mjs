@@ -4,7 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -517,7 +517,7 @@ function realDocs() {
   return { docs, locations };
 }
 
-test("the real campaign builds a story: every episode scene is listed once, in order, with the haunts as their own group", () => {
+test("the real campaign builds a story: every episode scene is listed once, in order, with the haunts as their own group", { skip: !existsSync(path.join(repoRoot, "data", "scene-briefs")) && "the old plot's scenes are in quarantine (D154), and Plot 2.0's are not written yet" }, () => {
   const { docs, locations } = realDocs();
   const story = buildStory(docs, { locations });
   const episodes = story.groups.filter((g) => g.kind === "episode");
@@ -531,7 +531,7 @@ test("the real campaign builds a story: every episode scene is listed once, in o
   assert.ok(haunts.rows.length >= 11);
 });
 
-test("in the real campaign a placement that names a location that does not exist belongs to a scene that is itself waiting for a place", () => {
+test("in the real campaign a placement that names a location that does not exist belongs to a scene that is itself waiting for a place", { skip: !existsSync(path.join(repoRoot, "data", "scene-briefs")) && "the old plot's scenes are in quarantine (D154), and Plot 2.0's are not written yet" }, () => {
   // The Paper Lantern's travel points name "the-paper-lantern", a location nobody has drawn yet; the scene itself has
   // no place either. That is the Story list doing its job (a gap to fill), and the only way a broken name is allowed
   // to appear: a name pointing nowhere on a scene that IS placed would be an error in the data.
@@ -544,14 +544,14 @@ test("in the real campaign a placement that names a location that does not exist
   assert.deepEqual(stray, [], "a placement that points nowhere is invisible on the map and cannot be opened");
 });
 
-test("every slot the story shows is really there in the documents, so a placement can always be written", () => {
+test("every slot the story shows is really there in the documents, so a placement can always be written", { skip: !existsSync(path.join(repoRoot, "data", "scene-briefs")) && "the old plot's scenes are in quarantine (D154), and Plot 2.0's are not written yet" }, () => {
   const { docs, locations } = realDocs();
   const story = buildStory(docs, { locations });
   for (const [key, { slot }] of slotIndex(story)) assert.equal(slot.exists, true, key);
   assert.ok(slotIndex(story).size > 100);
 });
 
-test("writing a slot's own value back changes nothing, for every real slot", () => {
+test("writing a slot's own value back changes nothing, for every real slot", { skip: !existsSync(path.join(repoRoot, "data", "scene-briefs")) && "the old plot's scenes are in quarantine (D154), and Plot 2.0's are not written yet" }, () => {
   const { docs, locations } = realDocs();
   const story = buildStory(docs, { locations });
   const before = JSON.stringify(docs);
@@ -563,7 +563,7 @@ test("writing a slot's own value back changes nothing, for every real slot", () 
   assert.equal(JSON.stringify(copy), before);
 });
 
-test("in the real campaign every option offered in a departure that leads to a haunt is listed under that haunt", () => {
+test("in the real campaign every option offered in a departure that leads to a haunt is listed under that haunt", { skip: !existsSync(path.join(repoRoot, "data", "scene-briefs")) && "the old plot's scenes are in quarantine (D154), and Plot 2.0's are not written yet" }, () => {
   const { docs, locations } = realDocs();
   const haunts = buildStory(docs, { locations }).groups.find((g) => g.kind === "haunts");
   const offered = haunts.rows.flatMap((r) => r.offeredIn.map((s) => s.key));

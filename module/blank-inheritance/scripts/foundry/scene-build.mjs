@@ -16,8 +16,8 @@
  * half that talks to Foundry.
  */
 
-import { pinJournalPage, sceneSetPlan, validateSceneSet } from "../core/generators/scene-set.mjs";
-import { isRetired } from "../core/retire.mjs";
+import { pinJournalPage, sceneSetPlan, soundscapeIdFor, validateSceneSet } from "../core/generators/scene-set.mjs";
+import { FALLBACK_LOBBY_SEED, isRetired, isStrayFallbackLobby } from "../core/retire.mjs";
 import { releaseRetired, retireDocument } from "./retire.mjs";
 import { sceneCalibration } from "../core/travel-animation.mjs";
 import { campaignMapImageWidth } from "./travel.mjs";
@@ -489,8 +489,10 @@ export async function buildSceneSet({ notify = true, activateLanding = false } =
       // scene then brings its own audio with it (audio-director.mjs's
       // scene-activate trigger), which is the whole point of both being
       // authored against the brief.
-      if (plan.briefRef && soundscapes.has(plan.briefRef)) {
-        await scene.setFlag(MODULE_ID, "audio", { soundscape: plan.briefRef });
+      // A scene with no brief (the landing) binds by its own id instead (core/generators/scene-set.mjs#soundscapeIdFor).
+      const soundscapeId = soundscapeIdFor(plan, soundscapes);
+      if (soundscapeId) {
+        await scene.setFlag(MODULE_ID, "audio", { soundscape: soundscapeId });
         report.bound += 1;
       }
     } catch (err) {
@@ -602,17 +604,26 @@ export async function retireOrphanedScenes({ notify = true } = {}) {
   const knownSourceIds = new Set((manifest.scenes ?? []).map((s) => s.id));
   const retired = [];
   const kept = [];
+  // The first landing code's own lobby, left behind now that the scene set has an authored landing (core/retire.mjs).
+  const fallbackId = await deriveFoundryId(FALLBACK_LOBBY_SEED);
+  const authoredLandingExists = Boolean(game.scenes.find((s) => s.getFlag(MODULE_ID, "kind") === "landing"));
 
   for (const scene of [...game.scenes]) {
     const sourceId = scene.getFlag(MODULE_ID, "sourceId");
+    // The stray lobby has no flags at all, so it can never be adopted; it is the one scene with no sourceId retired here.
+    const strayLobby = isStrayFallbackLobby({ id: scene.id, moduleFlags: scene.flags?.[MODULE_ID] }, { fallbackId, authoredLandingExists });
     if (!sourceId || knownSourceIds.has(sourceId) || scene.getFlag(MODULE_ID, "adopted")) {
-      kept.push(scene.name);
-      continue;
+      if (!strayLobby) {
+        kept.push(scene.name);
+        continue;
+      }
     }
     try {
       // retireDocument moves the table off it first if it is active (the rescue this function always had)
-      await retireDocument(scene, { reason: `its source "${sourceId}" is no longer in scene-set.json` });
-      retired.push(`${scene.name} (source "${sourceId}" no longer in scene-set.json)`);
+      await retireDocument(scene, { reason: strayLobby
+        ? "the first landing code's own lobby, replaced by the scene set's authored landing scene"
+        : `its source "${sourceId}" is no longer in scene-set.json` });
+      retired.push(strayLobby ? `${scene.name} (the old fallback lobby)` : `${scene.name} (source "${sourceId}" no longer in scene-set.json)`);
     } catch (err) {
       kept.push(`${scene.name} — could not retire: ${err.message}`);
     }

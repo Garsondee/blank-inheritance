@@ -38,11 +38,5 @@ test("bi-frame__art-fallback is a real, styled class, not a bare unstyled icon",
   assert.match(css, /\.bi-frame__art-fallback\s*\{/, "bi-frame__art-fallback has no rule in bi-components.css — tier0-architecture would also catch this, but pin it here with the reason");
 });
 
-test("REAL DATA: Nobu (Kit Issue's own cast, the reported case) genuinely has no img authored, so this fallback is what actually renders for him today", () => {
-  const brief = JSON.parse(
-    readFileSync(path.join(repoRoot, "data", "scene-briefs", "episode-c1e1--kit-issue.json"), "utf8")
-  );
-  const nobu = brief.cast.find((m) => m.id === "nobu");
-  assert.ok(nobu, "Nobu is not in Kit Issue's own cast — this test's premise is stale");
-  assert.equal(nobu.img, undefined, "Nobu now has an img authored — this regression case no longer applies and the fallback path should be tested against a different real cast member instead");
-});
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier3-stage-frame-contract.test.mjs.

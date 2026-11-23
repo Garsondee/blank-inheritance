@@ -261,6 +261,53 @@ issue 17).
 
 ---
 
+## 8. The flashback sheets (D164, D163)
+
+**Your ruling** (23 November, C75). Every flashback character is made from scratch and handed over complete, "so
+that players can have less to think about when the flashback happens unexpectedly": the two who came out, in the
+classes their players choose, and the four founders in the same classes as at your old table. The two need only a
+class and some basic details from their players, and nothing rests on who they are until you have asked.
+
+**Who is in each flashback.** From the Proof on, the two travel with the four, so every flashback after it is played
+by all six of your players. The four founders, from the old table's records: Hyuck Bonebox, a gnoll barbarian;
+Shucks Mord, a skeleton rogue; Rupiah, the Star Singer, a whisper elf and an oracle of the Cosmos; and Anabala
+Macthata, a mitflit, an Inscriber (your kineticist). The flashbacks use PF2E's rules.
+
+**Their levels.** Only one is set: the four were about level eight at your old table (`FOUNDERS.md` section 11.6),
+so everything in 4721 is at level 8. ◇ For the rest, the founders' level in that year, so that the same people in
+the same year have the same sheets, rising towards the level at which the plan says that the six "are now the
+equals of the founders", after the Ban. The Paizo Rules and Mechanics Agent decides the levels.
+
+| Flashback | When | Who plays | Level |
+| --- | --- | --- | --- |
+| 1 · The Proof | 20 Sarenith 4721 | the two alone, then the four, then all six | 8 |
+| 2 · Gauntlight | the last week of Sarenith 4721 | all six | 8 |
+| 3 · The Charter | 4721 to 4726 | all six | 8 ◇ |
+| 4 · First on the Rock | high summer 4771 | all six | 10 ◇ |
+| 6 · The Long Way Down | 4771 | all six | 10 ◇ |
+| 5 · Whale Night | 9 Rova 4797 | all six | 14 ◇ |
+| 7 · The Ban | 4798 to 4808 | all six | 15 ◇ |
+| 8 · The Last Portal | 20 and 21 Sarenith 4721 | the four on the cargo deck, then all six before the council | 8 |
+
+**The sheets to make,** PF2E, complete:
+
+- **Level 8:** the four founders and the two (six sheets), for Flashbacks 1, 2, 3 and 8. And, for Flashback 8's fight
+  on the cargo deck, while the two are still inside the rift: two mitflits of the village at level 8 for your two
+  new players, or the monster's own statblock for them to play, as the plan offers.
+- **Level 10** ◇: the four and the two (six sheets), for Flashbacks 4 and 6.
+- **Level 14** ◇: the four and the two (six sheets), for Flashback 5.
+- **Level 15** ◇: the four and the two (six sheets), for Flashback 7.
+
+So twenty-four sheets and the two stand-ins, if the levels hold. The two's sheets wait for their players' classes;
+the founders' can be started now. Anabala needs a mitflit ancestry, which PF2E does not print, so hers is built by
+hand. "Made from scratch" means the old table's own sheets are reference only.
+
+**How it is carried out.** The Boss puts the sheets on the board for the Paizo Rules and Mechanics Agent (the
+levels, the builds) and the NPC Agent (the Foundry sheets), each finished before the evening its flashback is
+played.
+
+---
+
 ## What else the registers hold, and where it goes
 
 Most of what the studies found belongs to single scenes, and is already a question in the checklist, so it is

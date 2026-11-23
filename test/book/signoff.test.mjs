@@ -10,9 +10,12 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { readBook, unsealedLivePages, withLiveStatus, bookReviewPath } from "../../tools/book/build.mjs";
 import { seal, SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
+import { parseScene } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PAGE = readFileSync(path.join(REPO, "canon", "book", "c1e1", "09-the-train-back.md"), "utf8").replace(/\r\n/g, "\n");
+// A sample page made for these tests (test/fixtures/book/sample-page.md), standing at PAGE_FILE in a scratch repo.
+const PAGE_FILE = "canon/book/c9e9/01-the-sample.md";
+const PAGE = readFileSync(path.join(REPO, "test", "fixtures", "book", "sample-page.md"), "utf8").replace(/\r\n/g, "\n");
 
 test("a seal changes the page's status line and nothing else", () => {
   const live = withLiveStatus(PAGE);
@@ -27,9 +30,8 @@ test("a seal changes the page's status line and nothing else", () => {
 test("a page marked live without a sealed record fails the build; with one, it passes", async () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "book-signoff-"));
   try {
-    const { books } = await readBook();
-    const book = books.find((b) => b.episode.id === "c1e1");
-    const scene = { ...book.scenes.find((s) => s.id === "c1e1-the-train-back"), status: "live" };
+    const scene = { ...parseScene(PAGE, { file: PAGE_FILE, order: 1 }), status: "live" };
+    const book = { episode: { id: "c9e9" }, scenes: [scene], cast: [], files: { scenes: { [scene.id]: PAGE_FILE } } };
     const one = [{ ...book, scenes: [scene] }];
     assert.equal(unsealedLivePages(one, { dir }).length, 1, "no record at all");
 
@@ -45,12 +47,6 @@ test("a page marked live without a sealed record fails the build; with one, it p
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
-});
-
-test("the Sign-Off finds a Book page by its id and shows its record, read-only", () => {
-  const run = spawnSync(process.execPath, [path.join(REPO, "tools", "scene-signoff", "seal.mjs"), "show", "c1e1-the-train-back"], { encoding: "utf8", cwd: REPO });
-  assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /The Train Back\s+\[drafted\]/);
 });
 
 test("seal.mjs stays the one writer: the Book branch seals through core/promote.mjs's seal() and marks the page with withLiveStatus", () => {

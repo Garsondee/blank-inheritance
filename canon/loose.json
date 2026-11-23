@@ -26,41 +26,13 @@
       "disposition": "history",
       "note": "twenty-five documents, each pointing into quarantine/; searched for ideas, never cited"
     },
-    "data/campaign/npc-roster.json": {
-      "disposition": "tooling",
-      "note": "the NPC generator's roster: an archetype and a level per person"
-    },
     "data/campaign/open-questions.json": {
       "disposition": "tooling",
       "note": "design and mechanics questions; a story question closes with a pointer to canon (D079)"
     },
-    "data/campaign/scene-set.json": {
-      "disposition": "tooling",
-      "note": "the siting file: which place each scene is set in; its blurbs are map notes"
-    },
-    "data/episodes/episode-c1e1-mothers-maiden-name.json": {
-      "disposition": "runtime",
-      "note": "the old authoring of the episode's scene list, still read by the module; the Book pages and canon/plan are the home, and `story quarters` writes its day and quarter"
-    },
-    "data/episodes/episode-c1e2-scheduled-exercise.json": {
-      "disposition": "runtime",
-      "note": "the old authoring of the episode's scene list, still read by the module; the Book pages and canon/plan are the home, and `story quarters` writes its day and quarter"
-    },
-    "data/locations/workshop-supplies-company.json": {
-      "disposition": "runtime",
-      "note": "a site on The Slope the Location Editor draws; its summary names The Slope (canon slope, D119) and holds no story fact beyond the place itself"
-    },
     "data/map/gazetteer-requests.json": {
       "disposition": "tooling",
       "note": "Claude's requests to Ingram for the Location Editor"
-    },
-    "data/scene-briefs/episode-c1e2--school-period-one.json": {
-      "disposition": "runtime",
-      "note": "an older brief the module still reads for the scene's Foundry set; the Book page is the play text"
-    },
-    "data/scene-briefs/episode-c1e2--school-period-two.json": {
-      "disposition": "runtime",
-      "note": "an older brief the module still reads for the scene's Foundry set; the Book page is the play text"
     },
     "data/title-sequences/opening.json": {
       "disposition": "tooling",
@@ -161,6 +133,22 @@
     "design/worldbuilding-craft.md": {
       "disposition": "craft",
       "note": "craft: mentions the story's names as examples and holds no story fact"
+    },
+    "test/fixtures/content-sync/campaign/actor-notes.json": {
+      "disposition": "tooling",
+      "note": "a test fixture holding the OLD plot words, copied when the old plot left the build (D154, 2026-11-23): it tests a mechanism and never ships"
+    },
+    "test/fixtures/content-sync/episodes/episode-c1e1-mothers-maiden-name.json": {
+      "disposition": "tooling",
+      "note": "a test fixture holding the OLD plot words, copied when the old plot left the build (D154, 2026-11-23): it tests a mechanism and never ships"
+    },
+    "test/fixtures/content-sync/episodes/episode-c1e2-scheduled-exercise.json": {
+      "disposition": "tooling",
+      "note": "a test fixture holding the OLD plot words, copied when the old plot left the build (D154, 2026-11-23): it tests a mechanism and never ships"
+    },
+    "test/fixtures/story/cast.md": {
+      "disposition": "tooling",
+      "note": "a test fixture holding the OLD plot words, copied when the old plot left the build (D154, 2026-11-23): it tests a mechanism and never ships"
     },
     "tools/art-review/art-registrations.json": {
       "disposition": "tooling",

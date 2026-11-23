@@ -33,6 +33,13 @@
  * names either, so nothing here changed -- but note that induction's token
  * placement below now lands new characters on that high-altitude view.)
  *
+ * (2026-11-23, D154: the old plot was retired, From Up Here with it. The landing
+ * scene is now authored explicitly in scene-set.json as "lobby", kind "landing",
+ * titled "Blank Inheritance", with no story on it (the Boss Agent's decision), on
+ * the Plot 2.0 painting of the whole city, place-from-up-here (Ingram: "I prefer the
+ * new one"). It stays the landing. The fallback below still stands, for a
+ * world with no scene set built yet. test/retire-landing.test.mjs.)
+ *
  * Without that deference this module recreated its own lobby on every startup,
  * beside the authored one, with art that had since been replaced by a WebP
  * derivative -- two scenes of the same name, one of them blank. Found live.
@@ -41,9 +48,11 @@
 import { buildStageSceneData } from "../core/generators/stage-scene.mjs";
 import { nextTokenPosition } from "../core/token-layout.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
+import { FALLBACK_LOBBY_SEED } from "../core/retire.mjs";
 
 const MODULE_ID = "blank-inheritance";
-const LANDING_SCENE_SOURCE_ID = "landing-scene";
+// One seed, shared with the world sync, which retires this lobby once the scene set has an authored landing (core/retire.mjs).
+const LANDING_SCENE_SOURCE_ID = FALLBACK_LOBBY_SEED;
 const BACKGROUND_PATH = `modules/${MODULE_ID}/assets/scenes/directorate-headquarters--lobby.webp`;
 // The real pixel size of that PNG -- buildStageSceneData draws it 1:1 at
 // these dimensions (its own "match the artwork exactly" comment).

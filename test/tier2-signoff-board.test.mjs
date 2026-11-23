@@ -27,13 +27,6 @@ const repoRoot = path.resolve(here, "..");
 const corpus = loadCorpus();
 const board = buildBoard(corpus);
 
-test("the real corpus loads and produces a board with every authored scene on it", () => {
-  const scenes = scenesInPlayOrder(corpus);
-  assert.ok(scenes.length >= 26, `expected at least the 26 authored scenes, got ${scenes.length}`);
-  assert.equal(board.rows.length, scenes.length);
-  assert.equal(board.episodes.length, corpus.episodes.length);
-});
-
 test("every scene in an episode has a brief file -- a scene with no brief cannot be reviewed", () => {
   const orphans = board.rows.filter((r) => !r.hasBrief).map((r) => `${r.episodeId}#${r.sceneId}`);
   assert.deepEqual(orphans, [], `scenes with a briefRef that does not resolve: ${orphans.join(", ")}`);
@@ -86,23 +79,6 @@ test("INVARIANT: a scene's review, if present, only names real checks and real p
   }
 });
 
-test("findScene() resolves a scene by brief id, by scene id, and by episode#scene", () => {
-  const first = scenesInPlayOrder(corpus)[0];
-  assert.equal(findScene(corpus, first.briefRef)?.key, first.key);
-  assert.equal(findScene(corpus, first.scene.id)?.key, first.key);
-  assert.equal(findScene(corpus, first.key)?.key, first.key);
-  assert.equal(findScene(corpus, "no-such-scene"), null);
-});
-
-test("the Place link is read from scene-set.json, the same place play-sequence.mjs reads it", () => {
-  const sited = board.rows.filter((r) => r.sited && !r.locationWaived && !r.offMap);
-  assert.ok(sited.length > 0, "at least some scenes should resolve to a real location");
-  for (const row of sited) {
-    assert.ok(corpus.locations[row.locationRef], `${row.sceneId} claims location ${row.locationRef}`);
-    assert.ok(row.locationName, `${row.sceneId}'s location has no name`);
-  }
-});
-
 test("INVARIANT: a row is only sited-without-a-location when P1 was waived or excepted, or the scene is marked off the map with a stated reason, never by a bare note", () => {
   // A locationNote in scene-set.json (e.g. From Up Here's) explains a case
   // FOR an exception; it is not itself the exception. Only a recorded waiver,
@@ -134,26 +110,11 @@ test("the console CLI's board mode runs and mentions every episode", () => {
   assert.match(out, /Place:/);
 });
 
-test("the seal CLI refuses to seal a scene with no review record, and changes nothing", () => {
-  const target = board.rows.find((r) => !r.live && !r.inReview);
-  assert.ok(target, "expected at least one un-reviewed scene to try this against");
-  assert.throws(
-    () =>
-      execFileSync(
-        process.execPath,
-        [path.join(repoRoot, "tools", "scene-signoff", "seal.mjs"), "seal", target.briefRef, "--by", "Ingram"],
-        { encoding: "utf8", cwd: repoRoot, stdio: "pipe" }
-      ),
-    /./
-  );
-  // Re-read from disk: the refusal must not have written anything.
-  const after = buildBoard(loadCorpus()).rows.find((r) => r.sceneId === target.sceneId);
-  assert.equal(after.live, false);
-  assert.equal(after.sealedVersion, null);
-});
-
 test("the checklist's own auto-check coverage is worth having -- at least a quarter of checks are mechanised", () => {
   const total = corpus.checklist.checks.length;
   const auto = corpus.checklist.checks.filter((c) => c.auto).length;
   assert.ok(auto / total >= 0.25, `only ${auto}/${total} checks are mechanised; the console would be mostly decoration`);
 });
+
+// 4 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier2-signoff-board.test.mjs.

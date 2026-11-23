@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "nobu",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Nobu",
+  "role": "Quartermaster",
+  "pole": null,
+  "affiliation": "directorate",
+  "canon": "nobu",
+  "designNotes": "Who this is, and their story, lives in canon: `node tools/story/story.mjs context nobu` (and `research nobu`). This file holds play mechanics only (the stat block, portraits, reveal triggers). The old design notes, which pointed at retired dossiers and bible files, are kept as old material in quarantine/data/npc-design-notes.json (D107): search them for ideas, never cite them.",
+  "namingPlaceholderRef": null,
+  "openQuestionRefs": [],
+  "status": "established and voiced (Kit Issue is built and playable); play mechanics only, and his story lives in canon (canon/world/nobu.md).",
+  "statblock": {
+    "level": 2,
+    "traits": [
+      "humanoid"
+    ],
+    "size": "medium",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 1,
+      "dex": 1,
+      "con": 1,
+      "int": 3,
+      "wis": 3,
+      "cha": 3
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 8
+      }
+    },
+    "skills": {
+      "deception": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "diplomacy": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "society": {
+        "rank": "expert",
+        "modifier": 7
+      }
+    },
+    "ac": 15,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "trained",
+        "modifier": 5
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 5
+      },
+      "will": {
+        "rank": "expert",
+        "modifier": 8
+      }
+    },
+    "hitPoints": {
+      "max": 23,
+      "current": 23
+    },
+    "speed": {
+      "land": 25
+    }
+  },
+  "socialProfile": {
+    "attitude": "friendly",
+    "facts": [
+      {
+        "id": "generous-and-will-not-discuss-it",
+        "text": "He gives people more than the docket allows and will not discuss having done it. Thanking him gets the subject changed; asking him why gets it changed faster.",
+        "revealTrigger": {
+          "narrative": "Receiving something off-docket from him, which happens to everybody eventually."
+        },
+        "revealed": false,
+        "revealedNote": null
+      },
+      {
+        "id": "say-it-properly-and-say-it-fast",
+        "text": "He is willing rather than obstructive, and the thing that gets results is a short, specific, well-aimed request. A vague one loses to the queue behind you.",
+        "revealTrigger": {
+          "skill": "diplomacy",
+          "dc": 13
+        },
+        "revealed": false,
+        "revealedNote": null
+      },
+      {
+        "id": "real-opinions-about-the-gear",
+        "text": "He has issued this list ten thousand times and has genuine favourites. Ask what he would take himself and he will tell you, at speed, and he is right.",
+        "revealTrigger": {
+          "narrative": "Asking him what he thinks of something rather than whether it is available."
+        },
+        "revealed": false,
+        "revealedNote": null
+      }
+    ]
+  }
+}

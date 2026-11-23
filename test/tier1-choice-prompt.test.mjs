@@ -183,22 +183,6 @@ test("the recorded line names every option the table took, with head-counts only
 });
 
 // The free choice of room is second period since 2026-10-04 (D058): first period is a lesson the whole section sits.
-test("REAL DATA: the school scene's room split opens as Natural history, Workshop induction, The range and Something else", () => {
-  const brief = JSON.parse(readFileSync(path.join(repoRoot, "data", "scene-briefs", "episode-c1e1--school-second-period.json"), "utf8"));
-  const beat = brief.beats.find((b) => b.id === "which-room-again");
-  assert.ok(beat?.choicePoint, "the room split is no longer a choicePoint");
-  const prompt = openPrompt({ id: "p", briefId: brief.id, beatId: beat.id, choicePoint: beat.choicePoint });
-  assert.deepEqual(prompt.options.map((o) => o.id), ["natural-history", "workshop", "the-range", ELSE_ID]);
-});
 
-test("REAL DATA: no authored choicePoint anywhere uses the reserved 'something-else' id (it would be silently dropped)", () => {
-  const dir = path.join(repoRoot, "data", "scene-briefs");
-  const clashes = [];
-  for (const name of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
-    const brief = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
-    for (const beat of brief.beats ?? []) {
-      for (const option of beat.choicePoint?.options ?? []) if (option.id === ELSE_ID) clashes.push(`${name}/${beat.id}`);
-    }
-  }
-  assert.deepEqual(clashes, []);
-});
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier1-choice-prompt.test.mjs.

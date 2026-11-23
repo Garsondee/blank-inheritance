@@ -837,16 +837,6 @@ test("REAL DATA: every entity, beat, thread, question, idea and Book is on the p
   for (const s of REAL.sources) assert.equal(count(page, `id="d-${s.id}"`), 1, `source ${s.id}`);
 });
 
-test("REAL DATA: Part Zero still shows every scene waiting for her read, and the generated parts follow it", () => {
-  const { page, detail, doc } = REAL_BUILD;
-  assert.ok(detail.scenes.length >= 1);
-  for (const x of detail.scenes) assert.equal(count(page, `id="scene-${x.row.scene}"`), 1, x.row.scene);
-  const order = doc.parts.map((p) => p.id);
-  assert.equal(order[0], "part0");
-  assert.ok(page.indexOf('id="part0"') < page.indexOf('id="part1"') || !order.includes("part1"));
-  assert.ok(page.indexOf('id="part2"') < page.indexOf('id="part3"') && page.indexOf('id="part3"') < page.indexOf('id="part4"'));
-});
-
 // ------------------------------------------------------------------ nothing hand-written, nothing hard-coded
 
 const CASEBOOK_SOURCES = ["derive.mjs", "render.mjs", "style.mjs", "build.mjs", "detail.mjs", "preview.mjs"].map((f) => path.join(ROOT, "tools/casebook", f));
@@ -907,3 +897,6 @@ test("REAL DATA: the repo copy keeps its line endings", () => {
   const lf = (text.match(/\n/g) || []).length;
   assert.ok(crlf === 0 || crlf === lf, "all LF or all CRLF, never mixed");
 });
+
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/casebook-generated.test.mjs.

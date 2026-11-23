@@ -1,17 +1,17 @@
 # State
 
-*Plot 2.0 · where the rewrite stands · written by the tools on 2026-11-22. Do not edit it by hand.*
+*Plot 2.0 · where the rewrite stands · written by the tools on 2026-11-23. Do not edit it by hand.*
 
 ## The check
 
-**Passing:** 0 errors, 116 warnings.
+**Passing:** 0 errors, 117 warnings.
 
 ## What there is
 
 - `DEPTH.md`: 114,205 words, 211 sections.
 - The ledger: 143 dated events, 42 secrets, 185 cards, 175 sections of story, 42 voices.
-- Your decisions: 155 locked. Open questions: 2.
-- Your notes: 119 logged, 5 open.
+- Your decisions: 156 locked. Open questions: 2.
+- Your notes: 122 logged, 7 open.
 
 ## Your reading
 
@@ -151,6 +151,7 @@ Decisions of hers that `DEPTH.md` does not carry yet.
 - D149 ("Gear is promotion: credits at each level, and the quartermaster designs what nobody stocks") is decided, and not yet carried out in DEPTH.md
 - D150 ("Unique Lore and backgrounds, chosen at the Induction") is decided, and not yet carried out in DEPTH.md
 - D151 ("The machines are a hybrid system of our own, for SF2E and for Foundry") is decided, and not yet carried out in DEPTH.md
+- D156 ("The six's vehicles are old 1950s military ones; Section 9 comes last for gear; the first pick is at the live-fire exercise") is decided, and not yet carried out in DEPTH.md
 
 ## Brought in from older material
 

@@ -220,7 +220,9 @@ test("itemGeometryChanged: opened-and-read is unchanged, reshaped is changed, a 
 test("every real location in data/locations/ can be drawn, and each one is found when you point at it", () => {
   const dir = path.join(repoRoot, "data", "locations");
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
-  assert.ok(files.length > 200, "the corpus is the whole campaign gazetteer");
+  // Since 2026-11-23 (D154) the old plot's 199 places are in quarantine/old-plot/; what is left is the map's 42
+  // regions and the places Plot 2.0 has adopted, so the corpus is at least the regions.
+  assert.ok(files.length >= 42, "the corpus is the map's regions and the places the story uses");
   const shapes = [];
   const undrawable = [];
   for (const file of files) {
@@ -243,7 +245,8 @@ test("every real location in data/locations/ can be drawn, and each one is found
     assert.ok(hit && pointInShape(hit, x, y), `${shape.id}: whatever is found there must really contain the point`);
     found++;
   }
-  assert.ok(found > 150, `expected to probe most of the ${shapes.length} shapes, probed ${found}`);
+  const polygons = shapes.filter((s) => !s.pointScene).length;
+  assert.ok(found >= Math.ceil(polygons * 0.6), `expected to probe most of the ${shapes.length} shapes, probed ${found}`);
   for (const pin of shapes.filter((s) => s.pointScene)) {
     assert.equal(hitTestPublished(shapes, pin.pointScene.x, pin.pointScene.y).id, pin.id);
   }

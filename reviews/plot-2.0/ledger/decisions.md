@@ -666,18 +666,19 @@ settled: D96 (C13)
 status: settled
 
 ## Q17 · Which discovery the cold open ends on
-asks: You asked for a cold open of pure mystery, told by you, perhaps with one old player prepared beforehand, ending on the discovery of something crucial. I had to choose the discovery, and it is yours to change. I wrote it as the morning the first rift was crushed, two hundred years ago: six figures on the rim of a crater, and a gnoll who goes down alone and puts what is left of the rift in his coat. Nobody is named, and the next words the table hears are the city's own version: four heroes closed it. Three things follow from choosing this one. It fixes that the gnoll is the founder who has carried the bead, where Part One said only that one of the four has. It shows your two new players their flashback characters, unnamed, most of a year before they play them. And it shows all six a morning that Flashback 8 plays in full in the last Book, so that scene would open on something they have already seen from far off.
-options: A: the bead in the crater, as written · B: the crest: the morning after Whale Night, one of the four unbolts a brass crest from a gun, reads the name under it, and bolts it back on · C: the jar: a laboratory forty-two years ago, a careful young chemist, and a thread with an eye at its tip hanging over a jar · D: something of your own
-recommend: A. It is the only one of the three that is a mystery to your old players as well as your new ones. It makes the opening speech a cover story from its first sentence. And it is the campaign's last picture as well as its first.
+asks: The first evening opens with a cold open of pure mystery, as you asked (D99): five minutes, told by you, with one old player prepared, ending on the discovery of something crucial before the story moves to Kurose. Since 23 November it sits between the From Up Here painting, where the table gathers, and the Mind's Eye, which begins over the same painting (D159). I wrote it as the morning the first rift was crushed, at Absalom, two hundred years ago. Six figures stand on the rim of a glass crater: the four founders, and the two strangers who came out of the rift the day before, who are your two new players' future flashback characters. The gnoll, Steve's Hyuck, goes down alone, picks up a dark bead with a violet heart (the rift, crushed, with everybody it took still behind it), looks back, and puts it in his coat. Nobody is named, and the next words the table hears, on every kitchen wireless, are the city's version: four heroes closed it. Three things have changed since 17 November. The Mind's Eye now shows the same gnoll twice within twenty minutes, as the harbour's bronze statue and as the Test Pilot falling off a badly painted machine, so the bead pays inside the first hour. The Mind's Eye also tells Whale Night, with the statue and the paper whales, so the crest would repeat it. And the jar would show the old man by the open window as a young chemist with an eye hanging over him, twenty minutes before the table sees him old, which gives away Cicada's founder on the first evening. If it is the bead, two things go with it. Steve's line Look back at your friends becomes Look back, so that whom he looks back at is his to choose (FOUNDERS.md, 11.6). And the reason the four kept the bead even from the council that had just chosen silence: that silence said nobody could be reached, a door to thousands of living people could not survive it, and the council or the church would have had it destroyed, so the four kept it for the day the door could be opened.
+options: A: the bead in the crater, with Look back, and the reason the four kept it · B: the crest: the morning after Whale Night, one of the four unbolts a brass crest from a gun, reads the name under it, and bolts it back on · C: the jar: a laboratory forty-two years ago, a careful young chemist, and a thread with an eye at its tip hanging over a jar · D: something of your own
+recommend: A, more firmly than on 17 November. It is a mystery to all six of your players, because your old table never played that morning. It pays twice in the first hour and again on the third morning at the range, it makes the city's first words a cover story, and it is the campaign's last picture as well as its first: the door that everybody comes home through, which in the end he has to give up.
 touches: B1.C1.E1/cold-open-first-light, S-bead, hyuck, F8
 status: open
 
 ## Q18 · Whether the two come out with their memories
-asks: You wondered whether your two new players' flashback characters might have amnesia, with their sheets made for them, so that neither player has to learn a second character in a hurry. As the story now stands the hurry is gone either way: the cold open asks nothing of those two players, and their first evening as the two is the Proof, at the end of Book One, most of a year in. What is left is a choice about the characters. At the Proof they come out of the rift after days in the dark. If they remember who they were, their players build that past, and it is theirs. If they come out remembering nothing, the past is yours to hold: somebody on the Council has always known whose names were cut out of two walls, and the two have lived two hundred years without being told.
-options: A: they remember, and their players make them, as the Proof is written · B: they come out remembering nothing, on sheets that you make, and who they were is one of the campaign's mysteries · C: ask the two players which they would rather
-recommend: C, leaning to B. They are those players' characters, so it is their call. But B gives two people who never played the old campaign a secret of their own inside it, which is the thing they lack.
+asks: The two strangers on the rim in the cold open are your two new players' flashback characters: two of the finest mages of 4721, taken by the rift, brought out by the four at the Proof, kept ageless by the Council since 4726, and alive in 4921. Their players first play them at the Proof, Flashback 1, at the end of Book One, most of a year in. You wondered whether they might come out of the rift with amnesia, on sheets made for them (D99). The hurry that idea answered is gone: the cold open asks nothing of the two players, and the Proof is a year away. The cold open's one detail about the two, that they keep looking at their own hands, works either way. Three things are new since 17 November. Part One, section 9, keeps the two on a leash because they know the worst secret in the world, which would break if they remembered nothing; FOUNDERS.md, 11.6, mends it with one word: they are the worst secret in the world, two people who walked out of a rift alive, whatever they remember. Part One, section 8, says that nobody now alive can say why two names were cut out of the monument, though the four, the two, the Council and Rand all know that two of the taken came out; at its edition it will say that nobody who reads the names aloud can say why. And under B, who the two were before is known to the Council, which identified them and cut their names, while the four met them as strangers. For the Proof the two would be handed casters of about level eight, the level of your old table, on short sheets made beforehand (FOUNDERS.md, 11.6): their players' to make under A, yours under B.
+options: A: they remember, and their players make them, as the Proof is written · B: they come out remembering nothing, on sheets that you make, and who they were is one of the campaign's mysteries · C: ask the two players which they would rather, when the Proof is near and not before, because the cold open has shown them their characters without telling them
+recommend: C, leaning to B. They are those players' characters, so it is their call, asked late enough not to spoil the cold open. But B gives two people who never played the old campaign a secret of their own inside it, which is the thing they lack, and with the leash mended it costs nothing.
 touches: F1, the-two, B1.C1.E1/cold-open-first-light
-status: open
+settled: D163 (C75)
+status: settled
 
 # Decided on 16 November, about how the work is done
 
@@ -840,6 +841,7 @@ topic: kurose
 from: C13
 in: P1.13/the-machines-nobody-could-wake, P1.15, B1.C1.E1.S3, B1.C2.E3.S1, B1.C4/what-irregular-means, B1.C4/the-tarp, E-gen-two, E-marker-found, S-gen-two
 status: fixed
+superseded-by: D160, for all of the six testing positive (C74: any people may be a recruit, and a recruit who was made tests clean, so it can be five of six; the rest of D97 stands)
 
 ## D98 · The campaign fits four to five years
 says: The whole adventure should not run much longer than about four to five years. The table misses about five weeks a year. This group took about thirteen months to finish Prey for Death. Fights take longer with a group of six. That gives the length of a Book, if the whole five-Book arc is designed to fit.
@@ -1250,4 +1252,74 @@ says: The Boss commits a checkpoint on this machine after each finished scene an
 topic: method
 from: C67
 in: doc:TEAM.md
+status: fixed
+
+## D156 · The six's vehicles are old 1950s military ones; Section 9 comes last for gear; the first pick is at the live-fire exercise
+says: The six's vehicles are old, outdated 1950s military ones: simple scout and recon vehicles, jeeps, and perhaps one very early helicopter, which is super fast but incredibly fragile, has an amazing sight range, and is a platform from which a player can act. Section 9, the six, are given the least priority for gear at the start of the adventure. The live-fire training exercise is their first chance to pick a vehicle or a Frame, and their first real fight follows it, a chance to save the day when the first Children of the Watcher appear. Where the Duty Lance is then must be covered: DEPTH.md covers it (its readiness follows the count, which reads nought), and the Plot Agent may strengthen it.
+topic: method
+from: C70
+in: pending, doc:FRAME-SCALE.md
+status: fixed
+
+## D157 · The prose and the narrative are QA'd as the work goes, and plot holes are hunted
+says: Every scene is asked questions "to try and decide if it's good writing", the ones in PAIZO-CONTENT-COMPLETE.md (The writing: questions for every scene), in its narrative pass and again, with fresh eyes, when QA proves it. Asking awkward questions about potential plot holes is a standing rule for every agent who reads a scene, and a possible hole is written under Holes in the scene's working file. "If it's a small thing you have permission to just fix it yourself as long as you inform me about what you detected and changed": a small hole is fixed by the owner of the file, and reported. A big one, which touches what a person is or wants, when a secret comes out, one of her decisions, or what the players can find out, is brought to her through the Boss, with its full context and the ways to mend it, so that "we can talk about fixing the plot problems together". A scene with a hole still open is not complete.
+topic: method
+from: C71
+in: doc:PAIZO-CONTENT-COMPLETE.md, doc:TEAM.md
+status: fixed
+
+## D158 · The machine is a full second sheet: a full statblock that its pilot moves into and out of, on mostly vanilla SF2E rules
+says: Each machine, Frame or vehicle, is its player's second character as a full sheet: a full statblock in SF2E's own terms, so that a Frame-scale fight runs on mostly vanilla SF2E rules, with the machine's own elements slotting into the sheet. In Foundry it is made a special way. A player moves into and out of their machine during play, seamlessly; an SF2E-themed button on the character sheet and a macro on the macro bar open the machine's sheet; an easy menu changes vehicle; and the GM has a macro that does simple tasks quickly. The exceptions to SF2E are carved out carefully and kept few, so that the module works with the sf2e system and, ideally, does not break when it updates. How it could be built, my proposal, is in FRAME-SCALE.md step 6; who builds it is the Boss Agent's to settle.
+topic: method
+from: C72
+in: pending, doc:FRAME-SCALE.md
+status: fixed
+
+## D159 · The From Up Here painting is the landing, and the first picture of Kurose
+says: The landing scene, where the table waits, is the graphic used for From Up Here, which is still the scene used at the very start of the adventure. In her words, "It shows the whole city and the artificial island, it's pleasant to look at, it'll be fine as a landing page." So the first evening runs: the table gathers on the painting; the cold open leaves Kurose for five minutes; then the Mind's Eye begins from very high up over the same painting, now the story's own first picture of Kurose, and drops into its glimpses. D140's single View from Above was a picture and a long speech: the speech went, and the picture stays.
+topic: method
+from: C73
+in: B1.C1.E1/cold-open-first-light, B1.C1.E1.S1
+status: fixed
+
+## D160 · Any people may be a recruit, a made one included
+says: Any people may be a recruit, including one that was made and not born: an android, an automaton, a poppet. A made recruit has no mother's line and so no marker. Their blood screen comes back clean, and at the end of Book One five of the six Gen Two machines wake for the others. The made recruit's way into a Gen Two is the makers' medicine, as Baldwin's was, offered later and at a price. This changes D97, where all of the six test positive; the rest of D97 stands. The end of Book One needs a seat for the made recruit.
+topic: table
+from: C74
+in: E0, B1.C1.E1.S3, B1.C2.E3.S1, B1.C4/the-second-queue, B1.C4/what-irregular-means, B1.C4/the-tarp, B1/the-record-of-book-one
+status: fixed
+
+## D161 · A hidden recruit is told privately by the doctor, and their family knows only of the call
+says: A recruit of a hidden people, one of the peoples of the Starfinder books who hide who they are in Kurose, is told privately by Doctor Mordant at Intake Medicals that he has seen what the glamour hides and will keep it. The player gets a moment of trust at once, and the doctor is an early ally to that recruit. Telling anybody else stays the player's alone. Their family knows only of the call: that they came to Kurose because they heard a call, and nobody knows from what.
+topic: table
+from: C74
+in: E0, B1.C1.E1.S3
+status: fixed
+
+## D162 · The Young One took Nozomi to the show
+says: The Young One took Nozomi to the magic show at which she was given a lens and looked up. The night tram's pairing of the two (Nozomi does not say who took her; the Young One gives no reason but the true one) is a deliberate breadcrumb, and his secret gains a holder: Nozomi, who keeps it for him.
+topic: kurose
+from: C74
+in: E0, B1.C2.E4.S3, B1/the-night-tram, B3.C12/the-list
+status: fixed
+
+## D163 · The two who came out have a sort of amnesia, and any class
+says: The two who came out of the rift at the Proof start with a sort of amnesia, and get their memories back slowly. Their classes are their players' choice, any class: if non-magical, they were there to protect, or as adventurers, so they are no longer fixed as mages. She will ask the two players only for a class and some basic details, and until she has, nothing may rest on who they are, or on what they remember. She sees the amnesia as a seed: if rifts close later and people are brought out of them confused and amnesiac, they can be set up for misunderstandings or plot mysteries.
+topic: flashbacks
+from: C75
+in: F1, P1.8, P1.9, F8, B3.C11/the-glass-shoal
+status: fixed
+
+## D164 · Every flashback character is made from scratch and handed over complete
+says: The players should have less to think about when a flashback happens unexpectedly, and neither of the two new players should have to create two characters in detail. So every flashback character gets a premade sheet, made from scratch and handed over complete: the two who came out, in the classes their players choose, from a class and some basic details; and the four founders alike, each in the same class as at her old table.
+topic: flashbacks
+from: C75
+in: F1, F2, F3, F4, F5, F6, F7, F8
+status: fixed
+
+## D165 · The opening titles are made new, from scratch
+says: The concept of the opening titles is kept, but they are made new: different music, from her large library of modular music; nothing copied from Neon Genesis Evangelion ("not rip off NGE"); shorter than the original; better art direction and editing, and high production values. She loves the title font animation and the splash animation. ◇ On the first evening they play between the cold open and Scene 1, as a show's titles do. The making is a project of its own, on the board.
+topic: table
+from: C75
+in: B1.C1.E1/cold-open-first-light, B1.C1.E1.S1
 status: fixed

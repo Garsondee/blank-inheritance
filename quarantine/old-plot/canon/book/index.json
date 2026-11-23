@@ -1,0 +1,8 @@
+{
+  "$comment": "The episodes of the GM Book, in play order, then the haunts: the places the group comes back to (design/gm-book.md).",
+  "episodes": [
+    "c1e1",
+    "c1e2",
+    "haunts"
+  ]
+}

@@ -8,7 +8,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { loadJourneyWorld, DEFAULT_REPO } from "../tools/location-sync/journey-world.mjs";
 import { loadWaiting } from "../tools/location-sync/waiting.mjs";
@@ -16,8 +16,10 @@ import { formatJourneyReport } from "../module/blank-inheritance/scripts/core/jo
 import { legBadge } from "../module/blank-inheritance/scripts/core/journey-checks.mjs";
 
 const have = existsSync(path.join(DEFAULT_REPO, "data", "map", "travel-graph.json")) && existsSync(path.join(DEFAULT_REPO, "data", "map", "land-grid.json"));
-const skip = !have && "data/map/travel-graph.json or land-grid.json is not here (run python tools/location-sync/export_land_grid.py)";
-const world = have ? loadJourneyWorld() : null;
+const episodesDir = path.join(DEFAULT_REPO, "data", "episodes");
+const haveEpisodes = existsSync(episodesDir) && readdirSync(episodesDir).some((f) => f.endsWith(".json"));
+const skip = (!have && "data/map/travel-graph.json or land-grid.json is not here (run python tools/location-sync/export_land_grid.py)") || (!haveEpisodes && "no episodes to walk: the old plot is in quarantine (D154), and Plot 2.0's episodes are not written yet");
+const world = have && haveEpisodes ? loadJourneyWorld() : null;
 
 test("every episode has journeys to walk, and each scene's place is somewhere the map knows", { skip }, () => {
   assert.ok(world.model.groups.length >= 2, "Episode One and Episode Two at least");

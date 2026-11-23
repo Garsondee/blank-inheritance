@@ -62,7 +62,6 @@ meant: Where the whole base welcomes the intake from a platform, with four chair
 about: A hall the size of a hangar with a platform at one end, flags, a wooden floor marked out for drill, and photographs of the instructors in rows along the back wall, a young Kuze among them. At the back of the platform stand four chairs draped in cloth that nobody sits in; the island takes them for a memorial. The whole base turns out here for an intake, and every face on the platform is somebody the six will come to know; the small blue person on a crate by the stores door is not listening to the speeches. At the table: the Directorate explaining itself, four empty chairs worth asking about, a photograph that answers a question much later, and the room for anything the island does all together.
 stands: building edb0b9d2da7c134f
 at: 6913, 5592 · in the map region garrison (The Garrison)
-map: the-training-house (The Training House), the live map's place there
 checked: 2026-11-22 · the big hall (19,387 m2) between the barracks and the range: room for the whole base to welcome the intake from a platform, and wall for a row of instructors' photographs
 status: valid
 
@@ -111,12 +110,11 @@ meant: Where the six old diggers stand in a row under work lights, with their cr
 about: A tall brick shed with doors the height of a house, where six old digging machines stand in a row under work lights, each with its crew chief and its smell of oil and coal smoke. A board by the door has the pilots' names chalked on it, and Hulda Brack's voice fills the place whether or not she is in it. Through a side door at the back is the Spoil Heap. At the table: the six's machines, their crews, the fitter with her clipboard at the door, and a place on the island that is theirs.
 stands: building 45c8bb8f75099721
 at: 7279, 5789 · in the map region long-sheds (The Long Sheds)
-map: the-long-store (The Long Store), the live map's place there
 checked: 2026-11-22 · a long plain shed (15,227 m2, about 230 by 66 m) along the range's edge: six house-high diggers stand in a row under work lights with room left for Brack's machine shop at one end. Its range side opens on the apron; behind it is open ground down to the basin, where the Spoil Heap stands. The Duty Lance's fortified hangar is across the yard, so the difference in rank is on the map
 status: valid
 
 ## at-range · The range
-meant: Where each pilot walks a machine the length of the range with Wren on the net and the crews betting; where three things stand up out of the water; the range road runs to the causeway; the night ward’s window looks onto it; the test pilot’s school, at dawn, at the end of the range before the range officer is up (B1.C1.E2.S6, B1.C1.E2.S7, B1/the-harbour-kinema, B1.C3/the-test-pilots-school).
+meant: Where each pilot walks a machine the length of the range with Wren on the net and the crews betting; where three things stand up out of the water; the range road runs to the causeway; the night ward’s window looks onto it; the test pilot’s school, at dawn, at the end of the range before the range officer is up (B1.C1.E2.S6, B1.C1.E2.S7, B1/the-harbour-kinema, B1.C3/the-test-pilots-school). Seen from the harbour square in the Mind's Eye's evening glimpse: something enormous and badly painted falls over at its far end (B1.C1.E1.S1).
 about: A long strip along the island's north-west shore, with the butts at one end, flags on poles, the range officer's hut, and floats bobbing out on the water for the guns. It is where every pilot walks a machine for the first time, badly, with Wren calm on the net and the crews betting on them; the night ward's window looks out over it. At the table: training, wagers, the gulls, and the beach where three things stood up out of the water on the third day.
 stands: region the-proving-ground
 at: 7414, 5484 · in the map region the-proving-ground (The Proving Ground)
@@ -168,7 +166,6 @@ meant: The machine shop: a refit week, and the days a wrecked digger spends ther
 about: The machine shop: a cavern of cranes, lathes and forges, so loud that people talk with their hands, where a wrecked digger comes in on a low-loader and walks out a week later better than it was. Hulda Brack, horned and loud, runs it; the fitter signs what leaves it, and her first answer to anything clever is: I am not signing that. At the table: refits, a budget that buys capability and never levels, and a signature after dark for a brilliant idea that breaks three rules.
 stands: point 7240, 5870
 at: 7240, 5870 · in the map region long-sheds (The Long Sheds)
-map: the-long-store (The Long Store), the live map's place there
 checked: 2026-11-22 · a point in the south-west end of Hangar Two, nearest the yard: the machine shop is the hangar's own (the Spoil Heap is the machine shop crews' mess behind Hangar Two, and Brack is in the hangar when the six meet their machines)
 status: valid
 
@@ -189,7 +186,7 @@ checked: 2026-11-22 · a point in the headquarters: the adjutant's office, with 
 status: valid
 
 ## at-archive · Rand's hiding place, and its archive
-meant: Rand has gone rogue and lives hidden somewhere in the city; the doctor does not know where, and the group has to discover it (D125). It took the island's one honest archive with it: two hundred years of notes on rifts and where taken things go. Mine: under the roof of Sarenrae's temple on the hill, in a loft full of paper, its kite tied off under the eaves, beside the temple line's last stop (B1.C2.E3.S2; B2.C5/a-hand-on-a-kite).
+meant: Rand has gone rogue and lives hidden somewhere in the city; the doctor does not know where, and the group has to discover it (D125). It took the island's one honest archive with it: two hundred years of notes on rifts and where taken things go. Mine: under the roof of Sarenrae's temple on the hill, in a loft full of paper, its kite tied off under the eaves, beside the temple line's last stop (B1.C2.E3.S2; B2.C5/a-hand-on-a-kite). The Mind's Eye sees the kite tied off under the eaves, and something small and pale slip back inside the loft (B1.C1.E1.S1).
 about: A loft under the eaves of Sarenrae's temple, reached through a gap in the tiles that only something the size of a hand could use, where two hundred years of the island's honest notes on rifts, and on where taken things go, lie stacked in bundles tied with ribbon among the temple's old one-armed images. A child's kite is tied off under the eaves. Everything is filed, cross-referenced and annotated in green ink. At the table: the place the six find in Book Two, and until then a kite over the hill at night that nobody looks at twice.
 stands: point 3632, 4655
 at: 3632, 4655 · in the map region slope (The Slope)
@@ -211,7 +208,6 @@ meant: A long, cold hall inside the island, with the wall of the lost: names cut
 about: A long, cold hall inside the island, lit by lamps on brackets, with the wall of the lost down one side: names cut into black stone from the floor to higher than a ladder reaches, more than anybody could read in a lifetime. People come in the evening, touch a name and go; an old elf widow reads one aloud every night, and a dwarf sergeant polishes the brass rail. Two of the names were cut out again long ago, and the stone is smooth where they were. At the table: grief kept by hand, a name to look for, and two smooth places in the stone that a sharp player will ask about.
 stands: point 8400, 7975
 at: 8400, 7975 · in no map region
-map: the-rock (The Rock), the live map's place there
 checked: 2026-11-22 · a point at the north side of the Shaft's cap: the way into a long cold hall cut inside the island, whose wall of the lost is black stone, the Rock's own glass. A recruit at liberty can walk to it, about 2 km from the barracks
 status: valid
 
@@ -293,7 +289,7 @@ status: valid
 
 ## at-bell-office · The Bell Office
 card: bell-office
-meant: A small office at the foot of the hill, two clerks and a brass recorder that marks every stroke of every bell on a strip of paper; Miss Tanuma and her telephone (Part One section 11; B1.C2.E3.S2).
+meant: A small office at the foot of the hill, two clerks and a brass recorder that marks every stroke of every bell on a strip of paper; Miss Tanuma and her telephone (Part One section 11; B1.C2.E3.S2). The Mind's Eye's dawn glimpse is here (B1.C1.E1.S1).
 about: A small office at the foot of the hill with two clerks, a telephone that has not stopped since the third, and a brass recorder that marks every stroke of every bell on a strip of paper; every strip since 4790 is kept, in drawers up to the ceiling. Miss Tanuma, its patient clerk, cannot leave the telephone, and would like somebody to tell her what the two was for. At the table: the record of everything the bells have ever said, a clerk who will look anything up, and last spring's strip, which a few clever people have begun to read very closely.
 stands: building e6a8f7b91543d41d
 at: 4028, 4964 · in the map region slope (The Slope)
@@ -306,7 +302,6 @@ meant: Manako's tea house on the Slope, with a corner table by a window that is 
 about: A small old tea house on the Slope, with a corner table upstairs by a window that is open in all weathers, on the side that faces the hill, looking down on the lane. On the shelf by the window stand a photograph of a woman laughing, a cup of tea kept warm and a folded paper umbrella: his shrine to Aoi. A kettle is always on. Manako, its kind old owner, will talk to anybody who asks him a real question, and his tea is the best on the hill. At the table: a quiet corner on any liberty, the most interesting conversation in Kurose, and a host who knows far more than he says.
 stands: building 0b95d637fdf37455
 at: 3873, 4848 · in the map region slope (The Slope)
-map: manakos-tea-house (Manako's Tea House), the live map's place there
 checked: 2026-11-22 · Ingram drew this building herself for Manako's tea house in October (old plot, kept here as her yardstick). It stands in the heart of the Slope's old quarter on one of its main lanes: small (118 m2), as a tea house is, about 180 m above the Tortoise Bath and 230 m below the temple line terminus. It is the Errand's last stop, uphill from Bell Street, the Bell Office and the instrument makers, as Scene 8 climbs
 status: valid
 
@@ -320,7 +315,7 @@ checked: 2026-11-22 · a building of 343 m2 in a short lane by the finger-pier b
 status: valid
 
 ## at-day-board · The Day Board
-meant: The hiring hall on the old waterfront, where the people who came to save the world are sold work by the day; after the last job it is the only bar in Kurose whose drinkers come from every country (B1.C2.E4.S1; B1/the-day-board-after-hours).
+meant: The hiring hall on the old waterfront, where the people who came to save the world are sold work by the day; after the last job it is the only bar in Kurose whose drinkers come from every country (B1.C2.E4.S1; B1/the-day-board-after-hours). The Mind's Eye's afternoon glimpse is here (B1.C1.E1.S1).
 about: A hiring hall on the old waterfront: a great board of jobs chalked up by Auntie Chalk from a stepladder, a hand bell she rings when a job goes up, benches full of freelances from every country waiting for work, and a tenth off the top of every wage. After the last job it turns into the only bar in Kurose whose drinkers come from everywhere, and the companies spar under tram-stop law. At the table: paid work for anybody, three companies and their faces, a goblin with authority, and the city's pressure pot at rest.
 stands: building df5cd4f8b74b41eb
 at: 5784, 5338 · in the map region old-landing (The Old Landing)
@@ -600,7 +595,7 @@ checked: 2026-11-22 · the warehouse quay north of the basin at the causeway's c
 status: valid
 
 ## at-sarenrae-temple · Sarenrae's temple
-meant: One of the twenty temples on the hill: every image of her has one arm, her priests will tell anyone who asks that she can still feel her fingers, and there is a window of two figures in violet light (B1.C2.E3.S2). Mine: Rand lives under its roof (D125; B2.C5/a-hand-on-a-kite).
+meant: One of the twenty temples on the hill: every image of her has one arm, her priests will tell anyone who asks that she can still feel her fingers, and there is a window of two figures in violet light (B1.C2.E3.S2). Mine: Rand lives under its roof (D125; B2.C5/a-hand-on-a-kite). The Mind's Eye's morning glimpse is here: the sister who is a sunflower opens the doors and dusts the one-armed statue (B1.C1.E1.S1).
 about: A temple at the top of the hill by the tram terminus, with a garden of sunflowers, a window of two figures in violet light that the guide says shows the lost going into the light, and images of the goddess everywhere with one arm; her priests will tell anybody who asks that she can still feel her fingers. Its bell, the Dawnflower, does not ring for danger: it rings when someone can still be saved, and it has never once said who; since the year after Whale Night it has been recorded and not counted. Sister Marit, a leshy grown from a sunflower in the garden, has a question she would like answered. At the table: the hill's most hopeful church, a window read the wrong way round for two hundred years, and a loft under its roof where something lives.
 stands: building 019e46f6c22f4d69
 at: 3633, 4644 · in the map region slope (The Slope)
@@ -632,7 +627,7 @@ checked: 2026-11-22 · a shop building of 280 m2 on the lane across from the Har
 status: valid
 
 ## at-harbour-square · The harbour square, and the Harbour Gnoll
-meant: Mine (◇), for a statue that DEPTH.md puts in the harbour square: the Harbour Gnoll (D138), whom the city takes for an unknown pilot of Whale Night, and who is a founder in bronze, in the body he wore that night, which one of the things at the fish market copies, because it copies whatever people look up at (B1.C2.E4.S7, P1.13/the-test-pilot). I also read the smaller square two tram stops from Bell Street, where another section is sent on the night of Bell Street, as this one: it is inside the mile, so machines may walk there (B1.C4/getting-there-first).
+meant: Mine (◇), for a statue that DEPTH.md puts in the harbour square: the Harbour Gnoll (D138), whom the city takes for an unknown pilot of Whale Night, and who is a founder in bronze, in the body he wore that night, which one of the things at the fish market copies, because it copies whatever people look up at (B1.C2.E4.S7, P1.13/the-test-pilot). I also read the smaller square two tram stops from Bell Street, where another section is sent on the night of Bell Street, as this one: it is inside the mile, so machines may walk there (B1.C4/getting-there-first). The Mind's Eye's evening glimpse is here, looking across the water to the island (B1.C1.E1.S1).
 about: The open paving between the ferry terminal and the Harbour Court, where everybody who comes to Kurose by sea takes their first steps on land. In the middle, on a granite plinth, stands the Harbour Gnoll: a gnoll in bronze twice the size of life, in a long coat, whom the city takes for an unknown pilot of Whale Night; children on their way home from cram school rub the toe of his boot for luck in tomorrow's examination, and it shines. Pigeons, a shoe-shine stand, a man who sells black paper whales on sticks all year round, porters with handcarts. At dusk the island's lamps come on across the water: the Rock, the fortress, the causeway, and over the causeway gate the founders' promise in iron letters, READY. On a three-bell night this is the first crowd in the city to start running. At the table: a meeting place everybody can find, a square inside the mile where machines may lawfully stand, the whole island in view, and a statue whose real face the city has never guessed.
 stands: point 5505, 5960
 at: 5505, 5960 · in the map region old-landing (The Old Landing)
@@ -644,7 +639,6 @@ meant: Mine (◇), for the train DEPTH.md puts on the causeway: the late train b
 about: A long, low station on the pier where the line leaves the city, with a seaward platform as long as a train and a signal box at its end; past the platform the rails run out over the water to the island. Recruits on liberty know every inch of it, because the last train leaves at a time every one of them knows by heart, and the gate book is read every morning. A barrow sells hot sweet potatoes to the last train's crowd; by then the ticket window is shut, and the guard takes coins. At the table: the clock that ends every evening in the city, and a platform where anybody who wants a quiet word with a recruit knows exactly where to wait.
 stands: building 1c8cd23e687a933a
 at: 5809, 6018 · in no map region
-map: permit-office (Permit Office), the live map's place there
 checked: 2026-11-22 · the map's own railway station (1,070 m2) on the pier at the causeway's city end, with the long platform beside it and the line running out onto the causeway: the last place in the city the island's train stops. About 340 m from the ferry terminal, so the harbour's haunts are a short walk from the last train
 status: valid
 

@@ -1,0 +1,29 @@
+{
+  "$comment": "A sample objective for test/tier4-objectives.test.mjs: a direct order whose later parts are hidden until given on the spot. It is not part of the story.",
+  "id": "c9e9-the-survey",
+  "type": "objective",
+  "episodeRef": "episode-c9e9-sample",
+  "kind": "order",
+  "direct": true,
+  "scope": "group",
+  "giver": { "npcRef": "sample-officer", "name": "The Sample Officer", "via": "in person, at the sample desk", "faction": "sample" },
+  "given": { "sceneRef": "episode-c9e9--the-sample" },
+  "said": "Survey the sample site tonight.",
+  "title": "Survey the sample site",
+  "brief": "Take the tools to the site and survey it.",
+  "want": { "motivation": "conquest", "stated": "The site needs surveying.", "gm": "A sample want, for the tests." },
+  "deadline": { "label": "21:00", "day": 1, "quarter": "night", "cost": "Missing it costs a sample penalty." },
+  "parts": [
+    { "id": "tools", "need": "required", "text": "Draw the tools" },
+    { "id": "the-site", "need": "required", "text": "Go to the site" },
+    { "id": "bring-them", "need": "optional", "text": "Bring the tools", "detail": "An optional hidden part.", "by": "a friend", "hidden": true },
+    { "id": "measure", "need": "required", "text": "Measure the site", "by": "the officer, on the spot", "hidden": true },
+    { "id": "mark", "need": "required", "text": "Mark the site", "by": "the officer, on the spot", "hidden": true },
+    { "id": "report", "need": "required", "text": "Report back", "detail": "At the top.", "by": "the officer, on the spot", "hidden": true }
+  ],
+  "moreHint": true,
+  "closes": "The survey is done and reported.",
+  "suggestedRecord": "The section surveyed the sample site.",
+  "facts": [],
+  "notes": "A sample objective."
+}

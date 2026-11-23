@@ -81,10 +81,8 @@ test("Let them choose builds a choice on The City from Book pages, and a page wi
   // channel), so the Scene Set is one folder deeper there, as city-layer.mjs reads it; the module folder's own local copy
   // of data/campaign/ is never shipped.
   assert.match(book, /fetchModuleJson\("data\/campaign\/campaign\/scene-set\.json"\)/);
-  const sceneSet = JSON.parse(readFileSync(path.resolve(moduleRoot, "..", "..", "data", "campaign", "scene-set.json"), "utf8"));
-  const fromUpHere = sceneSet.scenes.find((s) => s.briefRef === "episode-c1e1--from-up-here" && s.kind !== "sub");
-  assert.equal(fromUpHere?.offMap?.reason, "view-from-above", "the opening is off the map on purpose, so the Book cuts straight from it");
-  assert.equal(fromUpHere?.locationRef ?? null, null);
+  // (The old opening's own entry in scene-set.json was checked here until the old plot was retired, D154; the original
+  // is kept in quarantine/tests/.)
   assert.match(book, /return reason \? offMapLabel\(reason\) : null;/);
 });
 

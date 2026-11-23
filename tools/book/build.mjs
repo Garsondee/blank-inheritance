@@ -25,13 +25,13 @@ import { parseCast, parseEpisode, parsePage, BookParseError } from "../../module
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
 import { hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
-import { MODULE_DIR as RIG_MODULE_DIR } from "../playtest/paths.mjs";
+import { MODULE_DIR as RIG_MODULE_DIR, RIG_BOOK_DIR } from "../playtest/paths.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const BOOK_DIR = path.join(REPO, "canon", "book");
 export const OUT_DIR = path.join(REPO, "data", "book");
 /** Where the playtest rig's Foundry reads the Book from: what `--rig` writes, over the copy of data/book that push-rig made. */
-export const RIG_OUT_DIR = path.join(RIG_MODULE_DIR, "data", "campaign", "book");
+export const RIG_OUT_DIR = RIG_BOOK_DIR;
 
 /**
  * The front-matter line that keeps a page on the line: in the playtest rig, and not yet on the live server. "yes" is
@@ -282,16 +282,22 @@ export async function buildBook({ write = true, draft = false, rig = false, dir 
   const failed = findings.some((f) => f.level === "error");
   const target = rig ? books : live;
   const out = outDir ?? (rig ? RIG_OUT_DIR : OUT_DIR);
-  if (write && !failed) {
+  const files = failed ? null : bookFiles(target);
+  if (write && files) {
     if (rig && !outDir && !existsSync(RIG_MODULE_DIR)) throw new Error(`the playtest rig has no copy of the module at ${path.relative(REPO, RIG_MODULE_DIR)}: run \`node tools/playtest/pt.mjs build\` first`);
     await mkdir(out, { recursive: true });
-    for (const book of target) await writeFile(path.join(out, `${book.episode.id}.json`), JSON.stringify(compile(book), null, 2) + "\n");
-    await writeFile(
-      path.join(out, "index.json"),
-      JSON.stringify({ $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: target.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, kind: b.episode.kind, scenes: b.scenes.length })) }, null, 2) + "\n"
-    );
+    for (const [name, text] of files) await writeFile(path.join(out, name), text);
   }
-  return { books, live, findings, failed, out };
+  return { books, live, findings, failed, out, files };
+}
+
+/** The compiled files of a set of episodes, by file name, byte for byte as a build writes them: one per episode, and the index. */
+export function bookFiles(set) {
+  const files = new Map();
+  for (const book of set) files.set(`${book.episode.id}.json`, JSON.stringify(compile(book), null, 2) + "\n");
+  const index = { $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: set.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, kind: b.episode.kind, scenes: b.scenes.length })) };
+  files.set("index.json", JSON.stringify(index, null, 2) + "\n");
+  return files;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

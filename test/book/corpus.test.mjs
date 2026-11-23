@@ -16,7 +16,6 @@ const findings = validateBook(books, await knownIds());
 
 test("every Book page parses", () => {
   assert.deepEqual(errors, []);
-  assert.ok(books.length >= 2, "Episodes One and Two are both in the Book");
 });
 
 test("the whole Book passes its checks, warnings included", () => {
@@ -34,10 +33,9 @@ test("data/book holds exactly what the pages compile to, the pages still on the 
   }
 });
 
-test("every choice in Episode One carries forward into a later scene", () => {
+test("every choice in every episode carries forward into a later scene", () => {
   // The brief: "fun choices ... that have fun impacts". A choice whose options set nothing would be a menu, not a choice.
-  const [one] = books;
-  for (const scene of one.scenes) {
+  for (const scene of books.flatMap((b) => b.scenes)) {
     for (const lever of scene.levers.filter((l) => l.kind === "choice")) {
       const sets = lever.options.some((o) => o.effects.length);
       assert.ok(sets, `${scene.id} / ${lever.id}: no option changes anything`);
@@ -54,36 +52,4 @@ test("the scenes stay readable at the table: no read-aloud page longer than a GM
       }
     }
   }
-});
-
-test("what the players hear keeps the held-back secrets and leaves the cut facts out (cold review, 2026-10-25)", () => {
-  // Read-aloud, Then say, choice prompts, option lines and told lines are the only words that reach the players.
-  // These may never name what canon holds back in Episodes One and Two, nor bring back facts that were cut.
-  // The founders' names are public (First Period teaches them); that the elf at the end of the platform is one is not.
-  const HELD = [/\bSap\b/, /\belf\b[^.]*\b(Rupiah|founder)/i, /\b(Rupiah|founder)[^.]*\belf\b/i, /\bcult\b/i, /\bWatcher\b/, /article nine/i, /hydraulic compensation/i, /seventh cup/i];
-  const said = [];
-  for (const book of books) {
-    for (const s of book.scenes) {
-      const put = (where, text) => text && said.push([`${s.id} ${where}`, text]);
-      for (const r of s.open.read) for (const p of r.paragraphs) put("read", p);
-      for (const line of s.open.say ?? []) put("then say", line);
-      for (const l of s.levers) {
-        for (const r of l.read ?? []) for (const p of r.paragraphs ?? [r]) put(`${l.id} read`, typeof p === "string" ? p : "");
-        put(`${l.id} ask`, l.ask);
-        for (const o of l.options ?? []) put(`${l.id} option`, `${o.label} ${o.blurb}`);
-      }
-      for (const land of s.landings) put(`${land.id} told`, land.told);
-    }
-  }
-  assert.ok(said.length > 200, "the check found the player-facing words");
-  const leaks = said.flatMap(([where, text]) => HELD.filter((re) => re.test(text)).map((re) => `${where}: ${re}`));
-  assert.deepEqual(leaks, []);
-});
-
-test("every told line is true whichever way the fight went: the fight's landings never give credit the table did not earn", () => {
-  const fight = books[1].scenes.find((s) => s.id === "c1e2-first-contact");
-  const withdrew = fight.landings.find((l) => l.id === "withdrew");
-  assert.ok(withdrew, "a party that obeyed has a landing of its own");
-  assert.doesNotMatch(withdrew.told, /stopped all three|before they reached anyone/);
-  assert.ok(fight.levers.some((l) => l.id === "help-in-steps"), "the encounter's help in steps is on a card");
 });

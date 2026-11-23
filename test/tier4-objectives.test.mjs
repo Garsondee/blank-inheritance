@@ -105,7 +105,7 @@ beforeEach(() => {
   };
   globalThis.fetch = async (url) => {
     const m = String(url).match(/data\/campaign\/objectives\/([a-z0-9-]+)\.json$/);
-    const file = m ? path.join(ROOT, "data", "objectives", `${m[1]}.json`) : null;
+    const file = m ? path.join(ROOT, "test", "fixtures", "objectives", `${m[1]}.json`) : null;
     if (!file || !fs.existsSync(file)) return { ok: false, status: 404 };
     return { ok: true, json: async () => JSON.parse(fs.readFileSync(file, "utf8")) };
   };
@@ -130,28 +130,28 @@ test("the entry is made once, at default OWNER, and a drifted one is repaired by
 
 test("Give files a read-only page under a derived id, and a second Give finds it", async () => {
   await ensureObjectives();
-  const first = await giveObjective("c1e1-the-docket", { scene: "Kit Issue" });
+  const first = await giveObjective("c9e9-the-errand", { scene: "The Sample" });
   assert.equal(first.created, true);
-  assert.equal(first.page.id, await deriveFoundryId(pageSeed("c1e1-the-docket")));
+  assert.equal(first.page.id, await deriveFoundryId(pageSeed("c9e9-the-errand")));
   assert.deepEqual(first.page.ownership, { default: LEVELS.OBSERVER });
   const state = first.page.getFlag(MODULE_ID, OBJECTIVE_FLAG);
-  assert.equal(state.giver.name, "Section Officer Vetch");
-  assert.ok(!state.parts.some((p) => p.id === "requisition"), "a hidden part is not on the page");
-  const second = await giveObjective("c1e1-the-docket", { scene: "Kit Issue" });
+  assert.equal(state.giver.name, "The Sample Officer");
+  assert.ok(!state.parts.some((p) => p.id === "sign-for-it"), "a hidden part is not on the page");
+  const second = await giveObjective("c9e9-the-errand", { scene: "The Sample" });
   assert.equal(second.created, false);
   assert.equal(objectivesEntry().pages.size, 1);
 });
 
 test("the Runner's acts change the page; a repeat changes nothing", async () => {
   await ensureObjectives();
-  await giveObjective("c1e1-the-docket");
-  assert.ok(await actOnObjective("c1e1-the-docket", "tick", { partId: "second-period" }));
-  assert.equal(await actOnObjective("c1e1-the-docket", "tick", { partId: "second-period" }), null);
-  await actOnObjective("c1e1-the-docket", "strike", { partId: "collect" });
-  await actOnObjective("c1e1-the-docket", "reveal", { partId: "requisition" });
-  const state = pageForObjective("c1e1-the-docket").getFlag(MODULE_ID, OBJECTIVE_FLAG);
-  assert.deepEqual(state.parts.map((p) => [p.id, p.state]), [["second-period", "done"], ["collect", "struck"], ["requisition", "open"], ["back-by-1900", "open"]]);
-  await actOnObjective("c1e1-the-docket", "close", { record: "In before nineteen hundred." });
+  await giveObjective("c9e9-the-errand");
+  assert.ok(await actOnObjective("c9e9-the-errand", "tick", { partId: "first-errand" }));
+  assert.equal(await actOnObjective("c9e9-the-errand", "tick", { partId: "first-errand" }), null);
+  await actOnObjective("c9e9-the-errand", "strike", { partId: "fetch" });
+  await actOnObjective("c9e9-the-errand", "reveal", { partId: "sign-for-it" });
+  const state = pageForObjective("c9e9-the-errand").getFlag(MODULE_ID, OBJECTIVE_FLAG);
+  assert.deepEqual(state.parts.map((p) => [p.id, p.state]), [["first-errand", "done"], ["fetch", "struck"], ["sign-for-it", "open"], ["back-by-seven", "open"]]);
+  await actOnObjective("c9e9-the-errand", "close", { record: "In before nineteen hundred." });
   const closed = objectiveStates()[0];
   assert.equal(closed.status, "done");
   assert.equal(closed.record, "In before nineteen hundred.");
@@ -160,42 +160,42 @@ test("the Runner's acts change the page; a repeat changes nothing", async () => 
 test("a Give chip always asks first; declining gives nothing and plays nothing", async () => {
   await ensureObjectives();
   mock.world.confirmAnswer = false;
-  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c1e1-storm-drains" }, { scene: "Canteen" }), false);
+  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c9e9-the-survey" }, { scene: "The Sample" }), false);
   assert.equal(mock.world.confirms.length, 1);
   assert.equal(objectivesEntry().pages.size, 0);
   assert.equal(sounds.length, 0);
   mock.world.confirmAnswer = true;
-  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c1e1-storm-drains" }, { scene: "Canteen" }), true);
+  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c9e9-the-survey" }, { scene: "The Sample" }), true);
   assert.equal(objectivesEntry().pages.size, 1);
   assert.deepEqual(sounds, [{ src: "sounds/notify.wav", push: true }], "a soft cue on every client");
-  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c1e1-storm-drains" }), false, "already given");
+  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c9e9-the-survey" }), false, "already given");
 });
 
 test("a chip on an objective not yet given warns and changes nothing; a tick makes no sound", async () => {
   await ensureObjectives();
-  assert.equal(await runObjectiveTrigger({ act: "tick", objectiveRef: "c1e1-storm-drains", partRef: "waders" }), false);
+  assert.equal(await runObjectiveTrigger({ act: "tick", objectiveRef: "c9e9-the-survey", partRef: "tools" }), false);
   assert.ok(mock.world.notifications.some((n) => n.level === "warn"));
-  await giveObjective("c1e1-storm-drains");
+  await giveObjective("c9e9-the-survey");
   sounds.length = 0;
-  assert.equal(await runObjectiveTrigger({ act: "tick", objectiveRef: "c1e1-storm-drains", partRef: "waders" }), true);
+  assert.equal(await runObjectiveTrigger({ act: "tick", objectiveRef: "c9e9-the-survey", partRef: "tools" }), true);
   assert.equal(sounds.length, 0);
 });
 
 test("Close asks for the Record's paragraph with the suggestion already in the box", async () => {
   await ensureObjectives();
-  await giveObjective("c1e1-report-for-enrolment");
+  await giveObjective("c9e9-the-report");
   mock.world.promptAnswer = null;
-  assert.equal(await runObjectiveTrigger({ act: "close", objectiveRef: "c1e1-report-for-enrolment" }), false, "dismissed: nothing closes");
-  assert.match(prompts[0].content, /Section Nine reported at the Candidate Gate/);
+  assert.equal(await runObjectiveTrigger({ act: "close", objectiveRef: "c9e9-the-report" }), false, "dismissed: nothing closes");
+  assert.match(prompts[0].content, /The section reported at the sample desk/);
   mock.world.promptAnswer = "They reported, were examined, and drew their kit.";
-  assert.equal(await runObjectiveTrigger({ act: "close", objectiveRef: "c1e1-report-for-enrolment" }), true);
+  assert.equal(await runObjectiveTrigger({ act: "close", objectiveRef: "c9e9-the-report" }), true);
   assert.equal(objectiveStates()[0].record, "They reported, were examined, and drew their kit.");
 });
 
 test("a player's own page arrives without ownership, and the GM's client gives it its level", async () => {
   await ensureObjectives();
   globalThis.game.user = { id: "u1", isGM: false };
-  const draft = { giverName: "Ren", giverIsSelf: true, why: "Trouble for the section", required: ["Find out who Rand is"], visibility: "owner" };
+  const draft = { giverName: "Ren", giverIsSelf: true, why: "Trouble for the section", required: ["Find out who sent the letter"], visibility: "owner" };
   const page = await fileOwnObjective(draft, { ownerName: "Ren" });
   assert.deepEqual(page.ownership, { default: -1 }, "a player cannot set ownership, so none is sent");
   globalThis.game.user = { id: "gm", isGM: true };
@@ -210,7 +210,7 @@ test("a player's own page arrives without ownership, and the GM's client gives i
 test("REGRESSION: the ownership repair never locks the writer out of a Section Nine objective", async () => {
   await ensureObjectives();
   globalThis.game.user = { id: "u1", isGM: false };
-  const page = await fileOwnObjective({ giverName: "Taka", why: "He asked", required: ["Wear the waders"], scope: "group" }, { ownerName: "Ren" });
+  const page = await fileOwnObjective({ giverName: "A friend", why: "He asked", required: ["Bring the tools"], scope: "group" }, { ownerName: "Ren" });
   page.ownership = { default: -1, u1: LEVELS.OWNER }; // what Foundry's server makes of a player's create
   globalThis.game.user = { id: "gm", isGM: true };
   onObjectivePageCreated(page);
@@ -220,7 +220,7 @@ test("REGRESSION: the ownership repair never locks the writer out of a Section N
 
 test("the GM's live objective is read-only for players, like a given one", async () => {
   await ensureObjectives();
-  const page = await fileOwnObjective({ giverName: "The Deputy Director", why: "He asked", required: ["Find out, and tell me"], scope: "group" }, { asGM: true });
+  const page = await fileOwnObjective({ giverName: "The Sample Officer", why: "He asked", required: ["Find out, and tell me"], scope: "group" }, { asGM: true });
   const state = page.getFlag(MODULE_ID, OBJECTIVE_FLAG);
   assert.equal(state.source, "gm");
   assert.deepEqual(page.ownership, { default: LEVELS.OBSERVER });
@@ -228,8 +228,8 @@ test("the GM's live objective is read-only for players, like a given one", async
 
 test("the admin reset clears every page and undo puts them back with their own ids", async () => {
   await ensureObjectives();
-  await giveObjective("c1e1-the-docket");
-  await giveObjective("c1e1-storm-drains");
+  await giveObjective("c9e9-the-errand");
+  await giveObjective("c9e9-the-survey");
   const snap = snapshotObjectives();
   assert.equal(snap.length, 2);
   assert.equal(await clearObjectives(), 2);
@@ -249,43 +249,43 @@ test("a Give the Runner fires with a handout shown or a beat marked done does no
   await ensureObjectives();
   mock.world.confirmAnswer = false;
   const confirmsBefore = mock.world.confirms.length;
-  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c1e1-storm-drains" }, { scene: "Canteen", confirm: false, quiet: true }), true);
+  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c9e9-the-survey" }, { scene: "The Sample", confirm: false, quiet: true }), true);
   assert.equal(mock.world.confirms.length, confirmsBefore, "showing the handout or ticking the beat was the deliberate act");
   assert.equal(objectivesEntry().pages.size, 1);
   const noticesBefore = mock.world.notifications.length;
-  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c1e1-storm-drains" }, { confirm: false, quiet: true }), false, "already given");
+  assert.equal(await runObjectiveTrigger({ act: "give", objectiveRef: "c9e9-the-survey" }, { confirm: false, quiet: true }), false, "already given");
   assert.equal(mock.world.notifications.length, noticesBefore, "quiet: the Runner says once what it did");
 });
 
 test("a quiet chip on an objective not yet given changes nothing and adds no notification of its own", async () => {
   await ensureObjectives();
   const before = mock.world.notifications.length;
-  assert.equal(await runObjectiveTrigger({ act: "tick", objectiveRef: "c1e1-storm-drains", partRef: "waders" }, { quiet: true }), false);
+  assert.equal(await runObjectiveTrigger({ act: "tick", objectiveRef: "c9e9-the-survey", partRef: "tools" }, { quiet: true }), false);
   assert.equal(mock.world.notifications.length, before);
 });
 
 test("un-marking a beat undoes what its tick did: a ticked part is unticked and a closed objective reopens", async () => {
   await ensureObjectives();
-  await giveObjective("c1e1-storm-drains");
-  await actOnObjective("c1e1-storm-drains", "tick", { partId: "waders" });
-  assert.equal(await undoObjectiveAct({ objectiveRef: "c1e1-storm-drains", partRef: "waders", undo: "untick" }), true);
-  const part = pageForObjective("c1e1-storm-drains").getFlag(MODULE_ID, OBJECTIVE_FLAG).parts.find((p) => p.id === "waders");
+  await giveObjective("c9e9-the-survey");
+  await actOnObjective("c9e9-the-survey", "tick", { partId: "tools" });
+  assert.equal(await undoObjectiveAct({ objectiveRef: "c9e9-the-survey", partRef: "tools", undo: "untick" }), true);
+  const part = pageForObjective("c9e9-the-survey").getFlag(MODULE_ID, OBJECTIVE_FLAG).parts.find((p) => p.id === "tools");
   assert.equal(part.state, "open");
-  await actOnObjective("c1e1-storm-drains", "close", { record: "Done." });
-  assert.equal(await undoObjectiveAct({ objectiveRef: "c1e1-storm-drains", undo: "reopen" }), true);
+  await actOnObjective("c9e9-the-survey", "close", { record: "Done." });
+  assert.equal(await undoObjectiveAct({ objectiveRef: "c9e9-the-survey", undo: "reopen" }), true);
   assert.equal(objectiveStates()[0].status, "active");
-  assert.equal(await undoObjectiveAct({ objectiveRef: "c1e1-the-docket", undo: "untick", partRef: "collect" }), false, "an objective never given has nothing to undo");
-  assert.equal(await undoObjectiveAct({ objectiveRef: "c1e1-storm-drains", undo: null }), false, "a give cannot be taken back");
+  assert.equal(await undoObjectiveAct({ objectiveRef: "c9e9-the-errand", undo: "untick", partRef: "fetch" }), false, "an objective never given has nothing to undo");
+  assert.equal(await undoObjectiveAct({ objectiveRef: "c9e9-the-survey", undo: null }), false, "a give cannot be taken back");
 });
 
 test("re-ticking a beat never asks for a closed objective's Record again; a chip the GM presses still does", async () => {
   await ensureObjectives();
-  await giveObjective("c1e1-report-for-enrolment");
-  await actOnObjective("c1e1-report-for-enrolment", "close", { record: "Done." });
+  await giveObjective("c9e9-the-report");
+  await actOnObjective("c9e9-the-report", "close", { record: "Done." });
   const before = prompts.length;
-  assert.equal(await runObjectiveTrigger({ act: "close", objectiveRef: "c1e1-report-for-enrolment" }, { confirm: false, quiet: true }), false);
+  assert.equal(await runObjectiveTrigger({ act: "close", objectiveRef: "c9e9-the-report" }, { confirm: false, quiet: true }), false);
   assert.equal(prompts.length, before, "fired by a tick, a closed objective is left alone");
   mock.world.promptAnswer = null;
-  await runObjectiveTrigger({ act: "close", objectiveRef: "c1e1-report-for-enrolment" });
+  await runObjectiveTrigger({ act: "close", objectiveRef: "c9e9-the-report" });
   assert.equal(prompts.length, before + 1, "pressed by hand, it still asks: the GM may be rewriting the Record");
 });

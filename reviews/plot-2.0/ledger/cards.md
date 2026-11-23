@@ -45,7 +45,7 @@ is: A demon that feeds on knowledge, carried by Anabala since about 4165, in an 
 ## the-two · The two who came back
 kind: person
 names: the two who came back | the two who came out
-is: Two of the finest mages of 4721, taken by the rift and brought out at the Proof. They are your two new players' flashback characters, and theirs entirely. The Council has kept them ageless since 4726, on the ship's own medicine and by magic, so they are with the four in every flashback. They are alive in 4921. What they have been doing is asked of their players.
+is: Two of the people the council threw across the island to hold the rift in 4721: mages who held a splinter shut, or those who stayed to protect them, or adventurers who would not leave, as their players choose (any class, D163). Taken by the rift and brought out at the Proof, they come out with a sort of amnesia, and their memories come back slowly. They are your two new players' flashback characters, and theirs entirely: nothing rests on who they are until you have asked those players for a class and some basic details, and their sheets are made for them and handed over complete (D164). The Council has kept them ageless since 4726, on the ship's own medicine and by magic, so they are with the four in every flashback. They are alive in 4921. What they have been doing is asked of their players.
 
 # The enemies, and the lost
 
@@ -316,7 +316,7 @@ is: One of Manako's four lieutenants: Mr. Nezu, a ratfolk who was a clerk in Aba
 ## young-one · The Young One
 kind: person
 names: the Young One | Lance Six | Sora
-is: The youngest pilot of the Duty Lance, and its best: Lance Six, whom the papers call the Young One. He saw the sky at one of Aoi's evenings. He is Cicada's source inside the island, and the masked young fighter of Book III. He is not evil, and he is not Taka. He carries the marker too, so in time he can pilot a Gen Two.
+is: The youngest pilot of the Duty Lance, and its best: Lance Six, whom the papers call the Young One. He saw the sky at one of Aoi's evenings. He is Cicada's source inside the island, and the masked young fighter of Book III. He took Nozomi to the show that turned her, and she keeps his secret (D162). He is not evil, and he is not Taka. He carries the marker too, so in time he can pilot a Gen Two.
 
 ## anchor · The Anchor
 kind: person
@@ -408,7 +408,7 @@ is: Mr. Kudo's daughter, a tengu, held under the Calm Statute for doing the four
 ## nozomi · Nozomi
 kind: person
 names: Nozomi
-is: The best pilot of last year's intake, and the leader of Section Four, who was to be the first of her year in a fighting machine this spring. She looked at the sky through a lens that the Young One lent her, handed in her brassard, and walked out. She conducts the night tram on the temple line.
+is: The best pilot of last year's intake, and the leader of Section Four, who was to be the first of her year in a fighting machine this spring. The Young One took her to one of Kiri's shows and put a lens in her hand (D162): she looked at the sky through it, handed in her brassard, and walked out. She conducts the night tram on the temple line.
 
 ## hirata · Doctor Hirata
 kind: person
@@ -423,7 +423,7 @@ is: Mayor Okabe: a tanuki, a fish auctioneer who became mayor, with a voice like
 ## the-six · The six
 kind: group
 names: the six | Section Nine
-is: The players' characters: six recruits whose blood screen came back irregular. They are not chosen. Many people carry the same marker, and these six happened to draw the same section. Theirs entirely. Nothing here plans what they do.
+is: The players' characters: six recruits whose blood screens came back irregular; a recruit who was made, not born, comes back clean (D160). They are not chosen. Many people carry the same marker, and these six happened to draw the same section. Theirs entirely. Nothing here plans what they do.
 
 ## arima · Lieutenant Arima
 kind: person

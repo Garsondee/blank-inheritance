@@ -131,15 +131,12 @@ test("every real data file of an authoring-bearing type carries a non-empty, val
       checked += 1;
     }
   }
-  assert.ok(
-    checked >= 50,
-    `expected at least 50 backfilled files across npcs/antagonists/factions/challenges/subsystems/encounters/kids -- only checked ${checked}; a directory glob above may be wrong`
-  );
+  // no minimum count any more: the old plot left the build on 2026-11-23 (D154), so these folders hold only what 2.0 has made so far
 });
 
 test("both real episodes, and every one of their scenes, carry a valid authoring block", () => {
   const files = listJsonFiles("episodes");
-  assert.ok(files.length >= 2, "expected at least the two real episodes (Episode One, Episode Two's stub)");
+  // no minimum: the old plot left the build on 2026-11-23 (D154), so these folders hold only what 2.0 has made so far (there are no episodes until 2.0 builds one)
   for (const file of files) {
     const episode = readJson(file);
     const rel = path.relative(repoRoot, file);
@@ -155,7 +152,7 @@ test("both real episodes, and every one of their scenes, carry a valid authoring
 
 test("location.schema.json's authoring migration preserved every real value -- no file ended up with an invalid or 'approved' status", () => {
   const files = listJsonFiles("locations");
-  assert.ok(files.length > 100, "expected the real ~230-file location corpus, not a fixture subset");
+  assert.ok(files.length >= 42, "expected at least the 42 painted-map regions the map keeps (the old plot's sites left on 2026-11-23, D154)");
   let drafted = 0;
   let needsLore = 0;
   const invalid = [];
@@ -166,7 +163,8 @@ test("location.schema.json's authoring migration preserved every real value -- n
     else invalid.push({ file: path.relative(repoRoot, file), status });
   }
   assert.deepEqual(invalid, [], "every location's authoring.status must still be 'drafted' or 'needs-lore' after the migration -- design/approvals-desk.md §2 recorded zero 'approved' files, and the migration must not have invented any other value");
-  assert.ok(drafted > 0 && needsLore > 0, "expected both drafted and needs-lore locations to survive the migration untouched");
+  // the kept locations (the map's regions and 2.0's sites) need not include both statuses: the old plot's sites left on 2026-11-23 (D154)
+  assert.ok(drafted + needsLore > 0, "expected the kept locations to carry a valid status");
 });
 
 // Issue #168: promote() refuses when a dependsOn id's status can't be

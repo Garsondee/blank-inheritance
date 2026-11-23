@@ -37,37 +37,10 @@ test("the GM Book never renders a scene brief's own top-level `notes` field — 
   assert.doesNotMatch(book, /\{\{brief\.notes\}\}/, "book.hbs now renders a brief's own top-level notes field live — the whole premise of this test file is now wrong");
 });
 
-test("no beat's live-rendered note or direction cites another beat/scene's own design rationale — the exact pattern found live in Kit Issue and Canteen", () => {
-  const offenders = [];
-  for (const file of readdirSync(briefDir).filter((f) => f.endsWith(".json"))) {
-    const brief = JSON.parse(readFileSync(path.join(briefDir, file), "utf8"));
-    for (const beat of brief.beats ?? []) {
-      for (const field of ["note", "direction"]) {
-        if (typeof beat[field] === "string" && RATIONALE_PATTERN.test(beat[field])) {
-          offenders.push(`${file}#${beat.id}.${field}: ${beat[field]}`);
-        }
-      }
-    }
-  }
-  assert.deepEqual(offenders, [], "a beat's live-rendered note/direction still cites design rationale instead of just what the GM needs to run it");
-});
-
 // The two beats where it was found were rebuilt with the rest of Episode One in
 // the house style (D056, 2026-10-01): every note is now labelled lines (Do, If…,
 // Secret, Plant, Watch for), which leaves no room for a "why". Canteen's
 // recall-the-drains beat is gone; the natural history lesson does that job now.
-test("REGRESSION: the two beats where it was found live carry no rationale, only labelled lines", () => {
-  const kitIssue = JSON.parse(readFileSync(path.join(briefDir, "episode-c1e1--kit-issue.json"), "utf8"));
-  const label = /^(Do|Plant|Secret|Watch for|If [^:]+):\s/;
-  for (const id of ["test-the-fit", "pick-your-kit"]) {
-    const beat = kitIssue.beats.find((b) => b.id === id);
-    assert.ok(beat, `Kit Issue lost its ${id} beat`);
-    for (const line of String(beat.note ?? "").split("\n").filter((l) => l.trim())) {
-      assert.match(line, label, `${id}'s note line is not a labelled line: ${line}`);
-      assert.doesNotMatch(line, RATIONALE_PATTERN);
-    }
-  }
 
-  const canteen = JSON.parse(readFileSync(path.join(briefDir, "episode-c1e1--canteen.json"), "utf8"));
-  assert.equal(canteen.beats.find((b) => b.id === "recall-the-drains"), undefined, "the old drains-knowledge beat came back to the Canteen");
-});
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier2-live-content-hygiene.test.mjs.

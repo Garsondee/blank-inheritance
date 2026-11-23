@@ -91,22 +91,26 @@ test("the exported land grid is a valid grid of the painted map, mostly land and
   assert.ok(SYNCED_MAP_FILES.includes("land-grid.json"), "it ships with the campaign data, or the journey checks have no coastline on the server");
 });
 
+// Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/. These are the centres, in map px, of real
+// buildings that Plot 2.0's places stand on (reviews/plot-2.0/ledger/places.md); the regions, like the inner harbour, stay.
+const REAL_BUILDINGS = {
+  "the causeway gate": [6400, 6298], "the long hall": [6806, 5774], "Hangar Two": [7279, 5789], "the Plot Room": [6952, 6164],
+  "the stores": [6353, 6405], "the causeway station": [5809, 6018], "the ferry terminal": [5470, 6058], "the Paper Lantern": [5198, 5982],
+};
+
 test("on the real grid the places the campaign stands on are land and the harbour is water", { skip: !present }, () => {
   const g = decodeLandGrid(JSON.parse(readFileSync(file, "utf8")));
   const centre = (id) => JSON.parse(readFileSync(path.join(repo, "data", "locations", `${id}.json`), "utf8")).derived.centroidPx;
-  for (const id of ["candidate-gate", "long-hall", "main-mech-hangar", "the-plot-room", "island-platforms", "mainland-platforms", "the-paper-lantern", "seaward-platform"]) {
-    const [x, y] = centre(id);
-    assert.equal(g.isWater(x, y), false, `${id} stands on land`);
-  }
+  for (const [name, [x, y]] of Object.entries(REAL_BUILDINGS)) assert.equal(g.isWater(x, y), false, `${name} stands on land`);
   const [hx, hy] = centre("inner-harbour");
   assert.equal(g.isWater(hx, hy), true, "the inner harbour is water");
 });
 
 test("on the real grid a straight walk from the island platforms to the proving ground crosses the water, and one along a street does not", { skip: !present }, () => {
   const g = decodeLandGrid(JSON.parse(readFileSync(file, "utf8")));
-  const centre = (id) => { const c = JSON.parse(readFileSync(path.join(repo, "data", "locations", `${id}.json`), "utf8")).derived.centroidPx; return { x: c[0], y: c[1] }; };
-  const harbour = crossing(g, centre("the-paper-lantern"), centre("main-mech-hangar"));
+  const centre = (name) => ({ x: REAL_BUILDINGS[name][0], y: REAL_BUILDINGS[name][1] });
+  const harbour = crossing(g, centre("the Paper Lantern"), centre("Hangar Two"));
   assert.ok(harbour.water > 500, `across the bay: ${Math.round(harbour.water)} m of water`);
-  const near = crossing(g, centre("candidate-gate"), centre("long-hall"));
+  const near = crossing(g, centre("the causeway gate"), centre("the stores"));
   assert.equal(near.water, 0, "a short walk on the island is dry");
 });

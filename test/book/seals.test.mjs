@@ -11,26 +11,28 @@ import { makeSealRecord, overlaySeals, sealFilename, sealIdFromFilename, validat
 import { hashSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { sealByReading } from "../../module/blank-inheritance/scripts/core/promote.mjs";
 import { applySeals, pathsFor, pullSeals, readLedger } from "../../tools/book/edits.mjs";
-import { readBook, unsealedLivePages, bookReviewPath } from "../../tools/book/build.mjs";
+import { unsealedLivePages, bookReviewPath } from "../../tools/book/build.mjs";
+import { parseScene } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { folderInbox } from "../../tools/scene-edits/inbox.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PAGE_FILE = "canon/book/c1e1/09-the-train-back.md";
-const PAGE = readFileSync(path.join(REPO, PAGE_FILE), "utf8").replace(/\r\n/g, "\n");
+// A sample page made for these tests (test/fixtures/book/sample-page.md), standing at PAGE_FILE in a scratch repo.
+const PAGE_FILE = "canon/book/c9e9/01-the-sample.md";
+const PAGE = readFileSync(path.join(REPO, "test", "fixtures", "book", "sample-page.md"), "utf8").replace(/\r\n/g, "\n");
 const seal = (sourceHash, at = "2027-01-20T21:00:00.000Z", rand = "seal01") =>
-  makeSealRecord({ sceneId: "c1e1-the-train-back", episode: "c1e1", file: PAGE_FILE, sourceHash, at, rand, by: "Ingram" });
+  makeSealRecord({ sceneId: "c9e9-the-sample", episode: "c9e9", file: PAGE_FILE, sourceHash, at, rand, by: "Ingram" });
 
 test("a seal is a record of the press: which page, which text, who, when", () => {
   const r = seal(hashSource(PAGE));
   assert.deepEqual(validateSealRecord(r), []);
   assert.equal(sealIdFromFilename(sealFilename(r)), r.id);
-  assert.match(r.id, /^book-seal-c1e1-the-train-back-20270120T210000000-seal01$/);
+  assert.match(r.id, /^book-seal-c9e9-the-sample-20270120T210000000-seal01$/);
   assert.ok(validateSealRecord({ ...r, sourceHash: "nope" }).some((p) => /which text/.test(p)));
-  assert.equal(sealIdFromFilename("book-edit-c1e1-x-20270120T210000000-abcd.json"), null);
+  assert.equal(sealIdFromFilename("book-edit-c9e9-x-20270120T210000000-abcd.json"), null);
 });
 
 test("the Book shows a page sealed at once, but only the text that was sealed, and only until it is settled", () => {
-  const scene = { id: "c1e1-the-train-back", title: "The Train Back", status: "drafted", sourceHash: hashSource(PAGE) };
+  const scene = { id: "c9e9-the-sample", title: "The Sample", status: "drafted", sourceHash: hashSource(PAGE) };
   const r = seal(scene.sourceHash);
   const [shown] = overlaySeals([scene], [r]);
   assert.equal(shown.status, "live");
@@ -40,8 +42,8 @@ test("the Book shows a page sealed at once, but only the text that was sealed, a
 });
 
 test("sealing by reading needs the press itself: who, when, which text, which record", () => {
-  const page = { id: "c1e1-the-train-back", authoring: { status: "drafted" } };
-  const ok = sealByReading(page, { sealedBy: "Ingram", readAt: "2027-01-20T21:00:00.000Z", sourceHash: hashSource(PAGE), recordId: "book-seal-c1e1-the-train-back-20270120T210000000-seal01" });
+  const page = { id: "c9e9-the-sample", authoring: { status: "drafted" } };
+  const ok = sealByReading(page, { sealedBy: "Ingram", readAt: "2027-01-20T21:00:00.000Z", sourceHash: hashSource(PAGE), recordId: "book-seal-c9e9-the-sample-20270120T210000000-seal01" });
   assert.equal(ok.authoring.status, "live");
   assert.equal(ok.authoring.review.route, "read-in-the-book");
   assert.equal(ok.authoring.gradedBy, "Ingram");
@@ -52,7 +54,7 @@ test("sealing by reading needs the press itself: who, when, which text, which re
 
 function scratch() {
   const repo = mkdtempSync(path.join(os.tmpdir(), "book-seals-test-"));
-  mkdirSync(path.join(repo, "canon", "book", "c1e1"), { recursive: true });
+  mkdirSync(path.join(repo, "canon", "book", "c9e9"), { recursive: true });
   writeFileSync(path.join(repo, PAGE_FILE), PAGE);
   const storage = path.join(repo, "storage");
   mkdirSync(storage);
@@ -84,10 +86,9 @@ test("a seal of the page as it stands is recorded through the sealer; a seal of 
 test("the build lets a page say live when it was sealed by reading in the Book", async () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "book-seal-build-"));
   try {
-    const { books } = await readBook();
-    const book = books.find((b) => b.episode.id === "c1e1");
-    const scene = { ...book.scenes.find((x) => x.id === "c1e1-the-train-back"), status: "live" };
-    const sealed = sealByReading({ id: scene.id, authoring: { status: "drafted" } }, { sealedBy: "Ingram", readAt: "2027-01-20T21:00:00.000Z", sourceHash: hashSource(PAGE), recordId: "book-seal-c1e1-the-train-back-20270120T210000000-seal01" });
+    const scene = { ...parseScene(PAGE, { file: PAGE_FILE, order: 1 }), status: "live" };
+    const book = { episode: { id: "c9e9" }, scenes: [scene], cast: [], files: { scenes: { [scene.id]: PAGE_FILE } } };
+    const sealed = sealByReading({ id: scene.id, authoring: { status: "drafted" } }, { sealedBy: "Ingram", readAt: "2027-01-20T21:00:00.000Z", sourceHash: hashSource(PAGE), recordId: "book-seal-c9e9-the-sample-20270120T210000000-seal01" });
     mkdirSync(path.join(dir, "reviews"), { recursive: true });
     writeFileSync(bookReviewPath(scene.id, dir), JSON.stringify({ sceneId: scene.id, authoring: sealed.authoring }));
     assert.deepEqual(unsealedLivePages([{ ...book, scenes: [scene] }], { dir }), []);

@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/npc-roster.schema.json",
+  "id": "npc-roster",
+  "type": "npc-roster",
+  "authoring": {
+    "status": "drafted"
+  },
+  "description": "Who gets a generated stat block, and as what. THIS IS THE FILE TO READ AND CORRECT: each row is an archetype (data/campaign/npc-archetypes.json), a level and the skills their role implies; tools/npc-generator/apply.mjs (npm run npcs) turns it into the `statblock` in each data/npcs file and nothing else writes one. Levels are the ones the scenes already proposed (\"Proposed: level N ... Made with Ingram once the NPC generator exists\"); where a scene gave none the note says GUESS. Skills are role-implied drafts, not decisions. Everything is drafted until Ingram says otherwise. `existing` lists creatures that already have a finished statblock and so are not generated. EMPTIED 2026-11-23 (D154, card bi-a67): the old plot's 57 people moved to quarantine/old-plot/data/campaign/npc-roster.json; 2.0's people are added here as their scenes are built.",
+  "people": [],
+  "existing": []
+}

@@ -3,13 +3,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { DEFAULT_REPO } from "../tools/location-sync/journey-world.mjs";
 
 const cli = path.join(DEFAULT_REPO, "tools", "location-sync", "journeys.mjs");
 const have = existsSync(path.join(DEFAULT_REPO, "data", "map", "travel-graph.json")) && existsSync(path.join(DEFAULT_REPO, "data", "map", "land-grid.json"));
-const skip = !have && "the travel graph or the land grid is not here";
+const episodesDir = path.join(DEFAULT_REPO, "data", "episodes");
+const haveEpisodes = existsSync(episodesDir) && readdirSync(episodesDir).some((f) => f.endsWith(".json"));
+const skip = (!have && "the travel graph or the land grid is not here") || (!haveEpisodes && "no episodes to walk: the old plot is in quarantine (D154), and Plot 2.0's episodes are not written yet");
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", timeout: 120000 });
 
 test("it prints a report for every episode and exits 0 when the party can walk them", { skip }, () => {

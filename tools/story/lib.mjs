@@ -279,6 +279,14 @@ export function loadModel(root = ROOT) {
   }
   if (fs.existsSync(path.join(root, "CLAUDE.md"))) model.liveText["CLAUDE.md"] = fs.readFileSync(path.join(root, "CLAUDE.md"), "utf8");
   model.oldScenes = new Set(listFiles(path.join(root, "data/scene-briefs"), ".json").map((f) => f.replace(/\.json$/, "")));
+  // The old plot's scenes, retired 2026-11-23 (D154, card bi-a67) with git mv into quarantine/old-plot/: kept, not live. The
+  // story knowledge that stays (canon/world, plan, threads) still cites them as where a fact came from, and a citation of a retired
+  // scene is a real citation; one that names a scene that never existed still fails.
+  model.retiredScenes = new Set([
+    ...listFiles(path.join(root, "quarantine/old-plot/canon/scenes"), ".json"),
+    ...listFiles(path.join(root, "quarantine/old-plot/data/scene-briefs"), ".json")
+  ].map((f) => f.replace(/\.json$/, "")));
+  for (const id of model.retiredScenes) model.oldScenes.add(id);
   model.npcCanon = new Map();
   for (const f of listFiles(path.join(root, "data/npcs"), ".json")) {
     try { const j = JSON.parse(fs.readFileSync(path.join(root, "data/npcs", f), "utf8")); if (j.canon) model.npcCanon.set(j.id, String(j.canon)); } catch { /* the NPC tests report a file that does not parse */ }
@@ -447,7 +455,9 @@ export function checkModel(model) {
   // Her words: a decision record that isn't an import, or a source record. Only these make anything ink.
   const isAuthority = (s) => (/^D\d{3}$/.test(s) && decisions.has(s) && !["import", "merge"].includes(decisions.get(s).kind || "decision")) || (/^S\d{3}$/.test(s) && sources.has(s))
     || (/^R\d{3}$/.test(s) && reports.has(s) && reports.get(s).quotes > 0); // a session report holding her words (D119)
-  const isSource = (s) => (/^D\d{3}$/.test(s) ? decisions.has(s) : /^S\d{3}$/.test(s) ? sources.has(s) : /^R\d{3}$/.test(s) ? reports.has(s) : scenes.has(s));
+  // a scene in canon, or one retired with the old plot (model.retiredScenes, D154)
+  const sceneOrRetired = (s) => scenes.has(s) || Boolean(model.retiredScenes?.has(s));
+  const isSource = (s) => (/^D\d{3}$/.test(s) ? decisions.has(s) : /^S\d{3}$/.test(s) ? sources.has(s) : /^R\d{3}$/.test(s) ? reports.has(s) : sceneOrRetired(s));
   const placeOf = (told) => (told === "start" ? -1 : /^in:/.test(told || "") && order.has(told.slice(3)) ? order.get(told.slice(3)) : Infinity);
 
   // Decisions
@@ -488,10 +498,10 @@ export function checkModel(model) {
         if (/^D\d{3}$/.test(s)) { if (!decisions.has(s)) err(at, `source ${s} is not a decision record`); }
         else if (/^S\d{3}$/.test(s)) { if (!sources.has(s)) err(at, `source ${s} is not a source record`); }
         else if (/^R\d{3}$/.test(s)) { if (!reports.has(s)) err(at, `source ${s} is not a session report`); }
-        else if (!scenes.has(s)) err(at, `source ${s} is not a decision, a source record, or a scene in canon`);
+        else if (!sceneOrRetired(s)) err(at, `source ${s} is not a decision, a source record, or a scene in canon`);
       }
       if (["decided", "accepted", "cut"].includes(f.status) && !f.source.some(isAuthority)) err(at, `a ${f.status} fact must cite the decision or source record that made it so (an import record is not one)`);
-      if (f.status === "provisional" && !f.source.some((s) => scenes.has(s))) err(at, "a provisional fact must cite the scene it comes from");
+      if (f.status === "provisional" && !f.source.some(sceneOrRetired)) err(at, "a provisional fact must cite the scene it comes from");
       if (f.status === "open" && f.candidates.length === 0 && !f.decideBy) warn(at, "an open fact should list the candidate answers or say when it must be decided");
       // Pencil (D070)
       if (f.status === "sketch") {
@@ -542,7 +552,7 @@ export function checkModel(model) {
     if (!TIMES.includes(r.time)) err(at, `unknown time "${r.time}" (use: ${TIMES.join(", ")})`);
     if (!SCENE_STATES.includes(r.state)) err(at, `unknown state "${r.state}"`);
     if (r.dayRaw !== "—" && !Number.isInteger(r.day)) err(at, `day must be a whole number or "—"`);
-    if (["approved", "awaiting-read"].includes(r.state) && !scenes.has(r.scene)) err(at, `a scene marked ${r.state} must be in canon/scenes`);
+    if (["approved", "awaiting-read"].includes(r.state) && !sceneOrRetired(r.scene)) err(at, `a scene marked ${r.state} must be in canon/scenes`);
     if (r.state === "old-draft" && model.oldScenes && !model.oldScenes.has(r.scene)) err(at, "no such scene brief");
   }
   // The routing in the notes (D086): each row's After/Branch/Kind parts must name real scenes, and the flow they make must not loop.

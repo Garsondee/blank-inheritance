@@ -16,7 +16,8 @@ import path from "node:path";
 import { joinFoundry, launchChrome, sleep } from "../playtest/browser/chrome.mjs";
 import { REPO } from "../playtest/paths.mjs";
 import { readBook } from "./build.mjs";
-import { playthrough } from "./playthrough.mjs";
+// The "after" plan shot the old plot's pages, in states played by tools/book/playthrough.mjs. Both are retired (D154,
+// quarantine/old-plot/tools/book/); the 2.0 pages get their own plan as they are built.
 
 const { books: BOOKS } = await readBook();
 
@@ -406,7 +407,8 @@ const book = {
       const m = await import("/modules/blank-inheritance/scripts/foundry/check-console.mjs");
       await m.closeCheckConsole({ record: false });
     });
-    const state = playthrough(BOOKS, await book.seats(page), { until: stop });
+    throw new Error(`shoot.mjs: a played state (until ${stop}) came from the old plot's playthrough, which is retired to quarantine/old-plot/tools/book/playthrough.mjs`);
+    const state = null;
     if (live) {
       state.live = live;
       state.liveSince = Date.now() - 14 * 60_000;

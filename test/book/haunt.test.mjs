@@ -3,7 +3,6 @@
 // GM what the night holds. The engine itself is tested where it lives (test/tier1-event-deck, haunt-regulars, rumours).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseHaunt, parsePage, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
@@ -13,7 +12,6 @@ import { drawEvent, normalizeEvents } from "../../module/blank-inheritance/scrip
 import { eventShifts, hauntKey, regularsOf, shiftFaction, shiftRegular } from "../../module/blank-inheritance/scripts/core/haunt-regulars.mjs";
 import { restOf } from "../../module/blank-inheritance/scripts/core/rest.mjs";
 import { makeEditRecord, validateEditRecord } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
-import { compare, ORDER, pageFor } from "../../tools/book/import-haunts.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -280,25 +278,7 @@ test("the validator holds a haunt to its own rules", () => {
 });
 
 test("Ingram's edits and seals can name a haunt page", () => {
-  const r = makeEditRecord({ sceneId: "rest--bathhouse", episode: "haunts", file: "canon/book/haunts/03-bathhouse.md", baseText: "a", text: "b", at: "2027-02-05T20:15:00.000Z", rand: "abc123", by: "Gamemaster" });
-  assert.match(r.id, /^book-edit-rest--bathhouse-20270205T201500000-abc123$/);
+  const r = makeEditRecord({ sceneId: "rest--sample", episode: "haunts", file: "canon/book/haunts/01-sample.md", baseText: "a", text: "b", at: "2027-02-05T20:15:00.000Z", rand: "abc123", by: "Gamemaster" });
+  assert.match(r.id, /^book-edit-rest--sample-20270205T201500000-abc123$/);
   assert.deepEqual(validateEditRecord(r), []);
-});
-
-test("every haunt in the Book reads, compiles for the engine, and was brought in from its scene brief without losing anything", () => {
-  const dir = path.join(REPO, "canon", "book", "haunts");
-  const pages = readdirSync(dir).filter((n) => /^\d{2}-.+\.md$/.test(n)).sort();
-  assert.equal(pages.length, ORDER.length);
-  for (const name of pages) {
-    const text = readFileSync(path.join(dir, name), "utf8");
-    const p = parseHaunt(text, { file: name });
-    const b = hauntBrief(p);
-    assert.ok(regularsOf(b).length >= 2, `${p.id}: regulars`);
-    assert.ok(normalizeEvents(b.events).length >= 3, `${p.id}: a deck`);
-    assert.ok(restOf(b), `${p.id}: a rest`);
-    // While a page is still exactly what the import wrote, it must say everything its scene brief said. Once Ingram
-    // edits it in the Book, her page is the truth and the brief is history.
-    const brief = JSON.parse(readFileSync(path.join(REPO, "canon", "scenes", `${p.id}.json`), "utf8"));
-    if (pageFor(brief) === text.replace(/\r\n?/g, "\n")) assert.deepEqual(compare(brief, text, name), [], `${name} lost something from canon/scenes/${p.id}.json`);
-  }
 });

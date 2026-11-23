@@ -23,12 +23,6 @@ test("every decision from the old log has its own file, and new ones carry Ingra
   for (const d of m.decisions.filter((x) => !x.split && x.kind !== "import" && x.kind !== "merge")) assert.ok(d.quotes > 0, `${d.id} has no quoted words from Ingram`);
 });
 
-test("Scene 0 is the first scene in the plan, and it is in canon", () => {
-  const m = loadModel();
-  assert.equal(m.plan[0].scene, "episode-c1e1--from-up-here");
-  assert.ok(m.scenes.some((s) => s.id === "episode-c1e1--from-up-here"));
-});
-
 test("every scene in both episodes has a rough time of day in the plan", () => {
   const m = loadModel();
   // Episode One is the twelve scenes it was, with the Road In split into the letter, six Ways In and the gate, and the Errand
@@ -69,29 +63,6 @@ test("every one of the plan's own times maps to a quarter, or deliberately to no
 test("REAL DATA: data/episodes/*.json already matches the plan's day and quarter for every scene", () => {
   const model = loadModel();
   assert.deepEqual(syncQuarters(model, ROOT), [], "run `node tools/story/story.mjs quarters` and commit the result");
-});
-
-test("REAL DATA: From Up Here (Scene 0) has no day or quarter -- nothing ever closes into it, so it must never force the clock", () => {
-  const episode = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "episodes", "episode-c1e1-mothers-maiden-name.json"), "utf8"));
-  const scene0 = episode.scenes.find((s) => s.id === "from-up-here");
-  assert.ok(scene0);
-  assert.equal("day" in scene0, false);
-  assert.equal("quarter" in scene0, false);
-});
-
-test("REAL DATA: Flood Tunnel Clearance's fight and its compactor are rebuilt in canon (D058)", () => {
-  const m = loadModel();
-  assert.ok(m.encounters.some((e) => e.id === "c1e1-flood-tunnel"), "canon/encounters/c1e1-flood-tunnel.json");
-  assert.ok(m.subsystems.some((s) => s.id === "c1e1-compactor-cycle"), "canon/subsystems/c1e1-compactor-cycle.json");
-  // The built copies are exact: "the real canon tree passes every rule" fails on any difference.
-  assert.ok("data/encounters/c1e1-flood-tunnel.json" in m.built);
-  assert.ok("data/subsystems/c1e1-compactor-cycle.json" in m.built);
-});
-
-test("REAL DATA: every other Episode One scene has a real day and quarter the ring understands", () => {
-  const episode = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "episodes", "episode-c1e1-mothers-maiden-name.json"), "utf8"));
-  const missing = episode.scenes.filter((s) => s.id !== "from-up-here" && s.briefRef && !(Number.isInteger(s.day) && ["morning", "afternoon", "evening", "night"].includes(s.quarter)));
-  assert.deepEqual(missing.map((s) => s.id), []);
 });
 
 // ---- parsers
@@ -413,3 +384,6 @@ test("REAL DATA: every open fact in canon is in open-decisions.json (story build
   }
   assert.ok(old.filter((q) => q.status === "open").length < 25, "what stays open in the old file is design and mechanics, not story");
 });
+
+// 4 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/canon.test.mjs.

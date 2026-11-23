@@ -14,17 +14,17 @@ import path from "node:path";
 import { applyAct, draftToState, exportPayload, fromAuthored } from "../module/blank-inheritance/scripts/core/objectives.mjs";
 import { pull, summarise } from "../tools/objectives/pull.mjs";
 
-const read = (id) => JSON.parse(fs.readFileSync(new URL(`../data/objectives/${id}.json`, import.meta.url), "utf8"));
+const read = (id) => JSON.parse(fs.readFileSync(new URL(`./fixtures/objectives/${id}.json`, import.meta.url), "utf8"));
 const T = (h) => `2026-10-04T${String(h).padStart(2, "0")}:00:00.000Z`;
 
 function world() {
-  const docketDoc = read("c1e1-the-docket");
-  let enrol = fromAuthored(read("c1e1-report-for-enrolment"), { nowIso: T(9) });
+  const docketDoc = read("c9e9-the-errand");
+  let enrol = fromAuthored(read("c9e9-the-report"), { nowIso: T(9) });
   enrol = applyAct(enrol, "close", { nowIso: T(12), record: "They reported, were examined, and drew their kit." }).state;
   let docket = fromAuthored(docketDoc, { nowIso: T(13) });
-  docket = applyAct(docket, "tick", { partId: "second-period", nowIso: T(14) }).state;
-  docket = applyAct(docket, "reveal", { partId: "tell-manako", authored: docketDoc, nowIso: T(15) }).state;
-  const own = draftToState({ giverName: "Ren", why: "Trouble", required: ["Find out who Rand is"], visibility: "owner", by: "Friday" }, { userId: "u1", ownerName: "Ren", nowIso: T(20) });
+  docket = applyAct(docket, "tick", { partId: "first-errand", nowIso: T(14) }).state;
+  docket = applyAct(docket, "reveal", { partId: "tell-a-friend", authored: docketDoc, nowIso: T(15) }).state;
+  const own = draftToState({ giverName: "Ren", why: "Trouble", required: ["Find out who sent the letter"], visibility: "owner", by: "Friday" }, { userId: "u1", ownerName: "Ren", nowIso: T(20) });
   return { enrol, docket, own };
 }
 
@@ -32,16 +32,16 @@ test("the line: open ones with giver, progress and deadline; the players' own; w
   const { enrol, docket, own } = world();
   const s = summarise(exportPayload([enrol, docket, own], { users: [{ id: "u1", name: "Kim" }] }));
   assert.equal(s.open, 2);
-  assert.equal(s.lines[0], "open: Collect the levelling bubble (Section Officer Vetch, 1/3, by 19:00)");
-  assert.equal(s.lines[1], "players' own: Find out who Rand is (Ren's own, by Kim, 0/1, by FRIDAY, only me)");
-  assert.match(s.lines[2], /^last closed: Report for enrolment \("They reported/);
+  assert.equal(s.lines[0], "open: Fetch the sample part (The Sample Officer, 1/3, by 19:00)");
+  assert.equal(s.lines[1], "players' own: Find out who sent the letter (Ren's own, by Kim, 0/1, by FRIDAY, only me)");
+  assert.match(s.lines[2], /^last closed: Report at the desk \("They reported/);
 });
 
 test("loose ends: optional parts left open when an objective closed", () => {
   const { docket } = world();
   const closed = applyAct(docket, "close", { nowIso: T(19) }).state;
   const s = summarise(exportPayload([closed]));
-  assert.ok(s.lines.includes("loose ends: Go back and tell Manako how it went (Collect the levelling bubble)"));
+  assert.ok(s.lines.includes("loose ends: Go back and tell a friend how it went (Fetch the sample part)"));
 });
 
 test("an empty or missing export says nothing is open", () => {

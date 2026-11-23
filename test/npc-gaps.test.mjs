@@ -55,21 +55,6 @@ test("hasSocialProfile and factCount agree -- a socialProfile with facts always 
   }
 });
 
-test("REAL DATA: shucks-mordant has a long-assigned character portrait, so hasPortrait reads true", () => {
-  const report = buildGapReport();
-  const shucks = report.npcs.find((n) => n.id === "shucks-mordant");
-  assert.ok(shucks, "shucks-mordant is missing from data/npcs/");
-  assert.equal(shucks.hasPortrait, true);
-});
-
-test("REAL DATA: shop-boss (Hulda Brack) already has a real, decided name -- not a naming placeholder", () => {
-  const report = buildGapReport();
-  const shopBoss = report.npcs.find((n) => n.id === "shop-boss");
-  assert.ok(shopBoss, "shop-boss is missing from data/npcs/");
-  assert.equal(shopBoss.name, "Hulda Brack");
-  assert.equal(shopBoss.nameIsPlaceholder, false);
-});
-
 test("the report is otherwise deterministic between runs (only generatedAt differs)", () => {
   const a = buildGapReport();
   const b = buildGapReport();
@@ -85,3 +70,6 @@ test("the generated file on disk is current -- rerun tools/npc-gaps/generate.mjs
   delete fresh.generatedAt;
   assert.deepEqual(onDisk, fresh);
 });
+
+// The tests that read the old plot's people (Shucks's portrait, Hulda Brack's name) are retired with them (D154, card bi-a67, 2026-11-23): the whole
+// original is quarantine/tests/npc-gaps.test.mjs.

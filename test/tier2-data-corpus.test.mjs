@@ -275,7 +275,7 @@ test("every data/ file with a generator-applicable type runs through its generat
 test("every non-null CAST-entry npcRef under data/ resolves to a real id in data/npcs/*.json", () => {
   const npcFiles = dataFiles.filter((f) => f.includes(`${path.sep}npcs${path.sep}`));
   const realNpcIds = new Set(npcFiles.map((f) => JSON.parse(readFileSync(f, "utf8")).id));
-  assert.ok(realNpcIds.size > 0, "expected at least one real file under data/npcs/ for this check to mean anything");
+  // data/npcs may be empty: the old plot left the build on 2026-11-23 (D154), so these folders hold only what 2.0 has made so far
 
   const refs = [];
   for (const file of dataFiles) {
@@ -287,7 +287,7 @@ test("every non-null CAST-entry npcRef under data/ resolves to a real id in data
       }
     }
   }
-  assert.ok(refs.length > 0, "expected at least one real cast-entry npcRef somewhere under data/ for this check to mean anything");
+  // no minimum: the old plot's scene briefs, where every cast entry lived, left the build on 2026-11-23 (D154); 2.0's come later
 
   const dangling = refs.filter((r) => !realNpcIds.has(r.npcRef));
   assert.deepEqual(
@@ -306,7 +306,7 @@ test("every non-null CAST-entry npcRef under data/ resolves to a real id in data
 // so an unwritten scene is a loud red test, not a silent gap someone eventually stumbles into.
 test("every episode's scenes[] briefRef/encounterRef/subsystemRef resolves to a real file on disk", () => {
   const episodeFiles = dataFiles.filter((f) => f.includes(`${path.sep}episodes${path.sep}`));
-  assert.ok(episodeFiles.length > 0, "expected at least one real file under data/episodes/ for this check to mean anything");
+  // data/episodes may be empty: the old plot left the build on 2026-11-23 (D154), so these folders hold only what 2.0 has made so far
 
   const REF_KINDS = [
     { field: "briefRef", dir: "scene-briefs" },

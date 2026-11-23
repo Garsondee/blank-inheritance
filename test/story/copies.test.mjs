@@ -23,14 +23,15 @@ test("the import's framing is taken off a fact: a pronoun sentence, a lower-case
   assert.equal(cast("What Wren knows that the table does not: She reads names.", "next"), "What Wren knows that the table does not: She reads names.", "a lead belongs to its own field");
 });
 
-// A small world of our own: one NPC file and the real cast file, with two facts that mirror a secret and a cast line.
+// A small world of our own: one NPC file and a cast file (test/fixtures/story/cast.md), with two facts that mirror a secret and a cast line.
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "copies-"));
   fs.mkdirSync(path.join(root, "data/npcs"), { recursive: true });
   fs.mkdirSync(path.join(root, "canon/book"), { recursive: true });
   const npc = { id: "hulda", canon: "shop-boss", socialProfile: { attitude: "indifferent", facts: [{ id: "names-are-earned", text: "She calls people by the machine they stand next to." }, { id: "other", text: "Untouched." }] } };
   fs.writeFileSync(path.join(root, "data/npcs/hulda.json"), `${JSON.stringify(npc, null, 2)}\n`);
-  fs.copyFileSync(path.join(ROOT, "canon/book/cast.md"), path.join(root, "canon/book/cast.md"));
+  // a fixture since 2026-11-23: the old plot's cast page, retired with it (D154); the mechanism needs a real-shaped cast
+  fs.copyFileSync(path.join(ROOT, "test/fixtures/story/cast.md"), path.join(root, "canon/book/cast.md"));
   const cast = fs.readFileSync(path.join(root, "canon/book/cast.md"), "utf8");
   const knows = /^knows: (.*)$/m.exec(cast.slice(cast.indexOf("{#vetch}")))[1];
   const fact = (id, text, from) => ({ id, status: "sketch", text, meta: { from } });
@@ -98,27 +99,5 @@ test("a fact is never written back when it names more than one copy, is cut, or 
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test("REAL DATA: every NPC secret and cast line that mirrors a canon fact says what the fact says, so a build changes nothing", () => {
-  const model = loadModel();
-  const pairs = copyPairs(model, ROOT);
-  // 70-odd before D116 cut and merged the duplicates; a cut fact's copy is no longer paired.
-  assert.ok(pairs.length >= 25, `${pairs.length} copies mirror a canon fact`);
-  assert.ok(pairs.some((p) => p.kind === "npc") && pairs.some((p) => p.kind === "cast"));
-  const behind = pairs.filter((p) => !p.skipped && p.copy !== p.want);
-  assert.deepEqual(behind.map((p) => `${p.key} ← ${p.canonId}`), [], "a copy is behind its fact: run `node tools/story/story.mjs build`");
-  for (const [where, { source, copy }] of Object.entries(model.built)) if (where.startsWith("data/npcs/") || where === "canon/book/cast.md") assert.equal(source, copy, `${where} is in step`);
-  assert.ok(!model.problems.some((p) => p.level === "error" && /data\/npcs\/|canon\/book\/cast\.md/.test(p.where)));
-});
-
-test("REAL DATA: a change to a fact reaches its copy, and only that secret changes", () => {
-  const model = loadModel();
-  const pair = copyPairs(model, ROOT).find((p) => p.kind === "npc" && !p.skipped);
-  const file = path.join(ROOT, pair.where);
-  const text = fs.readFileSync(file, "utf8");
-  const next = JSON.parse(npcSource(text, [{ ...pair, want: "A rewritten secret." }]));
-  const before = JSON.parse(text);
-  const was = before.socialProfile.facts.find((x) => x.id === pair.factId);
-  assert.equal(next.socialProfile.facts.find((x) => x.id === pair.factId).text, "A rewritten secret.");
-  was.text = "A rewritten secret.";
-  assert.deepEqual(next, before, "everything else in the NPC file is as it was");
-});
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/story/copies.test.mjs.

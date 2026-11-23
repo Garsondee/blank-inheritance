@@ -41,10 +41,9 @@ export const WATCH_INTERVAL_MS = 90 * 1000;
  * them (anything deployed before stamps existed). With a stamp, its own
  * `episodes` list is used instead, so a new episode needs no code change.
  */
-export const FALLBACK_EPISODE_PATHS = Object.freeze([
-  "episodes/episode-c1e1-mothers-maiden-name.json",
-  "episodes/episode-c1e2-scheduled-exercise.json"
-]);
+// Empty since 2026-11-23 (D154, card bi-a67): the old plot's two episodes are retired, and a fallback naming them would ask for
+// files the server no longer has, fail the content sync, and so stop the clean-up from retiring anything.
+export const FALLBACK_EPISODE_PATHS = Object.freeze([]);
 
 /** Diagnostic fixtures are the test sync's own, rebuilt on demand; never retired here. */
 const DIAGNOSTIC_SOURCE_PREFIX = "test-fixture-";
@@ -176,7 +175,8 @@ export function describeChanges(paths, { names = new Map() } = {}) {
 
 /** The episode files to sync journals from, as module-relative paths. */
 export function episodePathsFor(serverBuild) {
-  const listed = Array.isArray(serverBuild?.episodes) && serverBuild.episodes.length ? serverBuild.episodes : FALLBACK_EPISODE_PATHS;
+  // the stamp's own list whenever it has one, EVEN AN EMPTY ONE: "no episodes" is an answer, not a missing stamp (2026-11-23)
+  const listed = Array.isArray(serverBuild?.episodes) ? serverBuild.episodes : FALLBACK_EPISODE_PATHS;
   return listed.map((p) => `data/campaign/${p}`);
 }
 

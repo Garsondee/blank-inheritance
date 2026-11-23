@@ -206,7 +206,6 @@ test("our readers ask the world actor: the cast board and the deck never call ha
 test("every token the module places for a character is linked (create AND heal), so its actor is the world actor", () => {
   const sites = {
     "foundry/city-pawns.mjs": { atLeast: 2, why: "a pawn is created linked and an existing one is healed" },
-    "foundry/demo-runner.mjs": { atLeast: 3, why: "the demo actors' prototype token, the created token, and the heal of an existing one" },
     "foundry/travel-test-fixtures.mjs": { atLeast: 3, why: "the fixture actors' prototype token, the created token, and the heal of an existing one" }
   };
   for (const [rel, { atLeast, why }] of Object.entries(sites)) {
@@ -223,7 +222,6 @@ test("no new place creates tokens for actors without saying how they link: every
   // decides: link it, or add it below with the reason it cannot loop.
   const accounted = {
     "foundry/city-pawns.mjs": "pawns -- built from the actor then forced actorLink: true",
-    "foundry/demo-runner.mjs": "demo party -- actorLink: true",
     "foundry/travel-test-fixtures.mjs": "diagnostic fixtures -- actorLink: true",
     "foundry/scene-build.mjs": "scene tokens are built with their own actorLink (true) in the token payload",
     "foundry/landing-scene.mjs": "a freshly created character's token, from actor.getTokenDocument(): a real character is made by Actor.create, which sf2e links by default",

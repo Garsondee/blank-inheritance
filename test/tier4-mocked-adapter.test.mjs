@@ -59,8 +59,14 @@ function loadFixtureModuleFiles() {
  * it (this project's own established idiom -- see the real-episode
  * scene-count assertion further down, which does the same thing for scenes).
  */
+// The content-sync tests run on a fixture since 2026-11-23: the real data/npcs and data/episodes are empty once the old plot left
+// the build (D154, card bi-a67), and these tests prove the sync's mechanism, not any one plot (test/fixtures/content-sync/).
+const CONTENT_FIXTURE = path.join(repoRoot, "test", "fixtures", "content-sync");
+const SAMPLE_EPISODES = ["episodes/episode-c1e1-mothers-maiden-name.json", "episodes/episode-c1e2-scheduled-exercise.json"];
+const SAMPLE_EPISODE_PATHS = SAMPLE_EPISODES.map((p) => `data/campaign/${p}`);
+
 function realNpcIds() {
-  return readdirSync(path.join(repoRoot, "data", "npcs"))
+  return readdirSync(path.join(CONTENT_FIXTURE, "npcs"))
     .filter((f) => f.endsWith(".json"))
     .map((f) => f.replace(/\.json$/, ""))
     .sort();
@@ -79,7 +85,7 @@ function realNpcIds() {
  * reasoning). So this only ever touches episode/scene authoring status now.
  */
 function loadRealCampaignModuleFiles({ promoteToSound = false, actorNotes = true } = {}) {
-  const dataRoot = path.join(repoRoot, "data");
+  const dataRoot = CONTENT_FIXTURE;
   const moduleFiles = {};
   // REMOVED 2026-09-19, at Ingram's direct instruction: this used to also load
   // data/antagonists/claimants/contact-unclassified.json (the real Claimant). That file, and the
@@ -96,7 +102,7 @@ function loadRealCampaignModuleFiles({ promoteToSound = false, actorNotes = true
   // They did: until 2026-09-27 this test and sync.mjs both named Episode One
   // alone, a fortnight after Episode Two existed, and its journal never
   // reached a world.
-  for (const name of FALLBACK_EPISODE_PATHS.map((p) => p.replace(/^episodes\//, ""))) {
+  for (const name of SAMPLE_EPISODES.map((p) => p.replace(/^episodes\//, ""))) {
     const episode = JSON.parse(readFileSync(path.join(dataRoot, "episodes", name), "utf8"));
     if (promoteToSound) {
       episode.authoring = { ...episode.authoring, status: "sound" };
@@ -431,10 +437,10 @@ test("runRealContentSync: Episode One and every real npc sync cleanly against ac
   const npcIds = realNpcIds();
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles: realCampaignModuleFiles, templateJson, browse: true });
   try {
-    const report = await runRealContentSync();
+    const report = await runRealContentSync({ episodePaths: SAMPLE_EPISODE_PATHS });
 
     assert.equal(report.fatalError, null);
-    assert.equal(report.results.length, npcIds.length + FALLBACK_EPISODE_PATHS.length, `one result per real npc file (${npcIds.length}) + one per episode`);
+    assert.equal(report.results.length, npcIds.length + SAMPLE_EPISODES.length, `one result per real npc file (${npcIds.length}) + one per episode`);
     for (const result of report.results) {
       const failed = result.checks.filter((c) => !c.pass);
       assert.deepEqual(failed, [], `expected all checks to pass for ${result.sourceId}: ${JSON.stringify(failed)}`);
@@ -457,7 +463,7 @@ test("runRealContentSync: Episode One and every real npc sync cleanly against ac
     const clerk = world.actors.get(clerkId);
     assert.ok(clerk, "the Intake Medicals clerk's Actor must actually exist in the mock world");
     // the clerk used to be statblock-less (1 HP by default); the NPC Generator (data/campaign/npc-roster.json) gave her a level-0 civilian's numbers
-    const generated = JSON.parse(readFileSync(path.join(repoRoot, "data", "npcs", "intake-medicals-clerk.json"), "utf8")).statblock;
+    const generated = JSON.parse(readFileSync(path.join(CONTENT_FIXTURE, "npcs", "intake-medicals-clerk.json"), "utf8")).statblock;
     assert.equal(clerk.system.attributes.hp.value, generated.hitPoints.current, "an NPC with a generated statblock gets exactly its hit points, not the default and not 0");
     assert.equal(clerk.system.details.level.value, 0);
 
@@ -481,7 +487,7 @@ test("runRealContentSync: Episode One and every real npc sync cleanly against ac
 
     // Real content must not touch the diagnostic path's documents or vice versa.
     assert.equal(world.actors.size, npcIds.length, "every real npc file, and nothing from the diagnostic test-fixture path");
-    assert.equal(world.journal.size, FALLBACK_EPISODE_PATHS.length, "one JournalEntry per real episode file");
+    assert.equal(world.journal.size, SAMPLE_EPISODES.length, "one JournalEntry per real episode file");
     assert.ok(world.journal.get(await deriveFoundryId("episode-c1e2-scheduled-exercise")), "Episode Two's JournalEntry must exist too");
   } finally {
     uninstall();
@@ -495,11 +501,11 @@ test("runRealContentSync: a second run against unchanged real data skips everyth
   }
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles: loadRealCampaignModuleFiles({ promoteToSound: true }), templateJson, browse: true });
   try {
-    await runRealContentSync();
+    await runRealContentSync({ episodePaths: SAMPLE_EPISODE_PATHS });
     const shucksId = await deriveFoundryId("shucks-mordant");
     const shucksRef = world.actors.get(shucksId);
 
-    const secondRun = await runRealContentSync();
+    const secondRun = await runRealContentSync({ episodePaths: SAMPLE_EPISODE_PATHS });
     for (const result of secondRun.results) {
       assert.equal(result.skipped, true, `expected ${result.sourceId} to be skipped on an unchanged second run`);
     }
@@ -517,7 +523,7 @@ test("runRealContentSync: still does not touch the six kids/Frames, but every re
   const npcIds = realNpcIds();
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles: loadRealCampaignModuleFiles({ promoteToSound: true }), templateJson, browse: true });
   try {
-    await runRealContentSync();
+    await runRealContentSync({ episodePaths: SAMPLE_EPISODE_PATHS });
     // No draft kid/Frame characters, which would also be type "character"
     // Actors if this pipeline ever created them. This boundary is untouched
     // by the 2026-09-29 change: runRealContentSync has never called
@@ -538,7 +544,7 @@ test("runRealContentSync: still does not touch the six kids/Frames, but every re
 // itself at every GM login where the content changed. It must never
 // overwrite whatever the GM last copied, and it reports once for everything
 // it did -- so in quiet mode the content sync posts nothing of its own.
-test("runRealContentSync({ quiet: true }): creates the same documents, writes the report file, and touches neither the clipboard nor the chat", async (t) => {
+test("runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS }): creates the same documents, writes the report file, and touches neither the clipboard nor the chat", async (t) => {
   if (!templateJson) {
     t.skip("gamesystems/sf2e/template.json not present locally — skipping loudly rather than failing or silently passing.");
     return;
@@ -546,9 +552,9 @@ test("runRealContentSync({ quiet: true }): creates the same documents, writes th
   const npcIds = realNpcIds();
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles: loadRealCampaignModuleFiles({ promoteToSound: true }), templateJson, browse: true });
   try {
-    const report = await runRealContentSync({ quiet: true });
+    const report = await runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS });
     assert.equal(report.fatalError, null);
-    assert.equal(report.results.length, npcIds.length + FALLBACK_EPISODE_PATHS.length);
+    assert.equal(report.results.length, npcIds.length + SAMPLE_EPISODES.length);
     assert.equal(world.clipboardText, null, "quiet mode must never write the clipboard");
     assert.equal(world.chatMessages.length, 0, "quiet mode posts no chat card of its own");
     assert.equal(world.notifications.length, 0, "quiet mode shows no toasts of its own");
@@ -578,7 +584,7 @@ test("runRealContentSync: a non-GM user does not create anything", async () => {
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles: loadRealCampaignModuleFiles(), templateJson });
   try {
     globalThis.game.user.isGM = false;
-    const result = await runRealContentSync();
+    const result = await runRealContentSync({ episodePaths: SAMPLE_EPISODE_PATHS });
     assert.equal(result, null);
     assert.equal(world.actors.size, 0);
     assert.equal(world.journal.size, 0);
@@ -602,7 +608,7 @@ test("runRealContentSync: 2026-09-29 -- an npc syncs regardless of authoring.sta
   const npcIds = realNpcIds();
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles: loadRealCampaignModuleFiles(), templateJson, browse: true });
   try {
-    const report = await runRealContentSync();
+    const report = await runRealContentSync({ episodePaths: SAMPLE_EPISODE_PATHS });
     assert.equal(report.fatalError, null);
 
     const npcResults = report.results.filter((r) => !String(r.sourceId).startsWith("episode-"));
@@ -618,7 +624,7 @@ test("runRealContentSync: 2026-09-29 -- an npc syncs regardless of authoring.sta
     // withheld-content tests for that half.
     const episodeResult = report.results.find((r) => r.sourceId === "episode-c1e1-mothers-maiden-name");
     assert.equal(episodeResult.withheld, undefined, "the episode case itself is not gated at this level either");
-    assert.equal(world.journal.size, FALLBACK_EPISODE_PATHS.length, "each episode's journal still gets created -- with withheld placeholder pages, not withheld entirely");
+    assert.equal(world.journal.size, SAMPLE_EPISODES.length, "each episode's journal still gets created -- with withheld placeholder pages, not withheld entirely");
   } finally {
     uninstall();
   }
@@ -644,7 +650,7 @@ test("runRealContentSync: every Actor carries the notes generated from canon -- 
   assert.ok(withFacts.length > 0, "the real canon settles at least one fact about at least one person, or this test proves nothing");
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles, templateJson, browse: true });
   try {
-    const report = await runRealContentSync({ quiet: true });
+    const report = await runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS });
     assert.equal(report.fatalError, null);
     for (const [id, entry] of Object.entries(notes)) {
       const actor = world.actors.get(await deriveFoundryId(id));
@@ -673,12 +679,12 @@ test("runRealContentSync: the notes are part of an Actor's source hash -- a cano
   const [pickedId] = Object.entries(notes.npcs).find(([, e]) => (e.settled ?? []).length > 0);
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles, templateJson, browse: true });
   try {
-    await runRealContentSync({ quiet: true });
-    const second = await runRealContentSync({ quiet: true });
+    await runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS });
+    const second = await runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS });
     assert.ok(second.results.every((r) => r.skipped === true), "unchanged notes: every Actor is skipped");
 
     notes.npcs[pickedId].settled[0].text = "A fact canon has just changed.";
-    const third = await runRealContentSync({ quiet: true });
+    const third = await runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS });
     const rebuilt = third.results.filter((r) => r.skipped === false).map((r) => r.sourceId);
     assert.deepEqual(rebuilt, [pickedId], "only the person whose entry changed is rebuilt");
     assert.ok(world.actors.get(await deriveFoundryId(pickedId)).system.details.privateNotes.includes("A fact canon has just changed."));
@@ -697,7 +703,7 @@ test("runRealContentSync: with no generated notes file every Actor still syncs, 
   const npcIds = realNpcIds();
   const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles, templateJson, browse: true });
   try {
-    const report = await runRealContentSync({ quiet: true });
+    const report = await runRealContentSync({ quiet: true, episodePaths: SAMPLE_EPISODE_PATHS });
     assert.equal(report.fatalError, null);
     assert.equal(world.actors.size, npcIds.length);
     for (const id of npcIds) {

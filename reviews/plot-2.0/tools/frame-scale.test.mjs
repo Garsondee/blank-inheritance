@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
 import {
-  CREATURE_AC, CREATURE_HP, GRADE, dice, degrees, none, resistPhysical, toughness, proposedToughness, strike, recruit, foe,
-  sixOnFoot, squad, mix, splitFight, tables,
+  CREATURE_AC, CREATURE_HP, CREATURE_STRIKE, GRADE, ARMOUR, dice, degrees, none, resistPhysical, toughness,
+  proposedToughness, strike, recruit, foe, sixOnFoot, squad, mix, splitFight, parseDice, machineDefence, lasts, tables,
 } from './frame-scale.mjs';
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
@@ -62,6 +62,10 @@ test("the creature numbers are GM Core's, wherever the extracted bands are prese
     assert.equal(CREATURE_AC[L].high, b.armorClass.byLevel[L].high, `AC high at ${L}`);
     assert.equal(CREATURE_HP[L].moderate, mid(b.hitPoints.byLevel[L].moderate), `HP moderate at ${L}`);
     assert.equal(CREATURE_HP[L].high, mid(b.hitPoints.byLevel[L].high), `HP high at ${L}`);
+    if (L >= 1) {
+      assert.equal(CREATURE_STRIKE[L].bonus, b.strikeAttackBonus.byLevel[L].high, `Strike bonus at ${L}`);
+      assert.equal(CREATURE_STRIKE[L].dmg, b.strikeDamage.byLevel[L].high.dice, `Strike damage at ${L}`);
+    }
   }
 });
 
@@ -91,6 +95,32 @@ test('a severe fight for six: Frames beat vehicles, and vehicles beat the six on
     for (let i = 1; i < rounds.length; i += 1) assert.ok(rounds[i] > rounds[i - 1], `level ${L}: ${rounds.join(', ')}`);
   }
   near(squad(1, foe(5), none(), mix(6, 0)).perRound, 2 * squad(1, foe(5), none(), mix(3, 0)).perRound, 1e-9);
+});
+
+test('the other way: on foot falls first, then a vehicle, then a Frame; the proposed Frame lasts the fight from level 2', () => {
+  assert.deepEqual(parseDice('2d8+7'), { n: 2, die: 8, k: 7 });
+  assert.deepEqual(parseDice('1d6'), { n: 1, die: 6, k: 0 });
+  assert.equal(ARMOUR(4), 0);
+  assert.equal(ARMOUR(5), 1);
+  for (let L = 1; L <= 6; L += 1) {
+    const r = [machineDefence(L, 'recruit'), machineDefence(L, 'vehicle'), machineDefence(L, 'frame', { hpTimes: 2, hardness: 0 }),
+      machineDefence(L, 'frame')].map((t) => lasts(L + 4, t).rounds);
+    for (let i = 1; i < r.length; i += 1) assert.ok(r[i] > r[i - 1], `level ${L}: ${r.map((x) => x.toFixed(1)).join(', ')}`);
+    assert.ok(r[0] < 1.5, `level ${L}: a recruit on foot lasts about a round`);
+    if (L >= 2) assert.ok(r[3] >= 3, `level ${L}: the proposed Frame lasts ${r[3].toFixed(1)} rounds, the length of the fight`);
+  }
+});
+
+test('First Contact (FRAME-SCALE.md step 8): one level above the party, a pair cannot kill its thing fast, and a Frame outlasts it', () => {
+  const L = 2;
+  const red = toughness(proposedToughness(L));
+  const thing = foe(3, { hp: 'moderate' });
+  const pair = squad(L, thing, red, mix(1, 1)).rounds;
+  assert.ok(pair > 3 && pair < 5, `a Frame and a vehicle take ${pair.toFixed(1)} rounds`);
+  assert.ok(squad(L, { ...thing, ac: thing.ac - 2 }, red, mix(1, 1)).rounds < pair, 'a spotter shortens it');
+  assert.ok(lasts(3, machineDefence(L, 'vehicle')).rounds < 3, 'a vehicle falls in two or three rounds');
+  assert.ok(lasts(3, machineDefence(L, 'frame')).rounds > 10, 'a Frame lasts far longer');
+  assert.ok(squad(L, foe(1, { hp: 'moderate' }), red, mix(1, 1)).rounds < 1.5, 'one level below the party is no fight');
 });
 
 test("the vehicles' help and moderate Hit Points each shorten the split party's fight, and together most of all", () => {

@@ -75,3 +75,15 @@
 - 2026-11-22 · C66: the machines our own hybrid; no death without the player's choice; gear as promotion; unique backgrounds · added D148, D149, D150, D151 · changed none · removed none
 
 - 2026-11-22 · C67: the Boss Agent's brief and her four answers of 22 November: D152 to D155 added; D74 and D144 superseded in part · added D152, D153, D154, D155 · changed none · removed none
+
+- 2026-11-23 · C70: the six's vehicles are old 1950s military ones; Section 9 last for gear · added D156 · changed none · removed none
+
+- 2026-11-23 · C71: she asked for the prose and the narrative to be QA'd as we go, with awkward questions about plot holes; small ones fixed and told, big ones solved with her · added D157 · changed none · removed none
+
+- 2026-11-23 · C72: the machine is a full second sheet, a full statblock its pilot moves into and out of (D158) · added D158 · changed none · removed none
+
+- 2026-11-23 · C73: the From Up Here painting is the landing and opens the adventure; squared with D140 in the cold open's pass · added D159 · changed none · removed none
+
+- 2026-11-23 · C74: her answers to the Induction's holes: any people, the doctor tells them privately, only of the call, the Young One · added D160, D161, D162 · changed none · removed none
+
+- 2026-11-23 · C75: the two have a slow amnesia and any class; every flashback character premade; the opening titles made new · added D163, D164, D165 · changed none · removed none

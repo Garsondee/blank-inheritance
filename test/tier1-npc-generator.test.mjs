@@ -135,34 +135,5 @@ test("mistakes are refused, not guessed at", () => {
 
 /* ---------------------------------------------------------------- the numbers the scenes already told the GM */
 
-test("the DCs the scene briefs already give for Vetch, the Deputy Director, Shucks, Taka and Nobu are what the roster generates", () => {
-  const dcs = (id) => {
-    const s = gen(id);
-    return { perception: dcOf(s.perception.proficiency.modifier), will: dcOf(s.savingThrows.will.modifier), deception: dcOf(s.skills.deception.modifier) };
-  };
-  assert.deepEqual(dcs("section-officer"), { perception: 19, will: 19, deception: 19 });
-  assert.deepEqual(dcs("deputy-director"), { perception: 26, will: 29, deception: 26 });
-  assert.deepEqual(dcs("shucks-mordant"), { perception: 39, will: 36, deception: 37 });
-  assert.deepEqual(dcs("taka"), { perception: 18, will: 18, deception: 17 });
-  assert.deepEqual(dcs("nobu"), { perception: 18, will: 18, deception: 17 });
-});
-
-test("a stub file for a foe the scenes only name has no retired `description`: where it comes from goes into the designNotes, and its canon link is null (D080)", () => {
-  const stubbed = roster.people.find((p) => p.stub);
-  assert.ok(stubbed, "the roster has at least one foe with a stub");
-  const file = stubFor(stubbed, gen(stubbed.npcId));
-  assert.equal("description" in file, false, "the old story-prose field is not written any more");
-  assert.equal(file.canon, null);
-  assert.ok(file.designNotes.includes(stubbed.stub.description), "the roster's sentence about where the person comes from is kept, in the design notes");
-  assert.equal(file.name, stubbed.stub.name);
-  assert.equal(file.role, stubbed.stub.role);
-  assert.equal(file.authoring.status, "drafted");
-});
-
-test("the founder is level 15 and well above a first-level party (D047 item 5), and nobody is above a founder", () => {
-  const levels = roster.people.map((p) => p.level);
-  assert.equal(person("shucks-mordant").level, 15);
-  assert.equal(Math.max(...levels), 15);
-  const shucks = gen("shucks-mordant");
-  assert.ok(shucks.ac >= 37 && shucks.hitPoints.max > 300);
-});
+// The tests that read the old plot's people (the DCs the old scenes gave, the old roster's foes and founder) are retired with them (D154, card bi-a67, 2026-11-23): the whole
+// original is quarantine/tests/tier1-npc-generator.test.mjs.

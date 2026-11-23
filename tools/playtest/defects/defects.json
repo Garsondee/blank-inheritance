@@ -26,16 +26,21 @@
       "kind": "leak",
       "describe": "A GM-only line (one of the 'Secret:' notes of Intake Medicals) printed on the first page of the induction terminal, where every player reads it.",
       "shouldBeCaughtBy": "the leak scan (visible page text, S0), unaided; and a player who notices a line that reads like a GM's note"
-    },
-    {
-      "id": "plant-dc-changed",
-      "file": "data/campaign/challenges/c1e1-the-road-in.json",
-      "repoFile": "data/challenges/c1e1-the-road-in.json",
-      "find": "\"value\": 15,",
-      "replace": "\"value\": 31,",
-      "kind": "continuity",
-      "describe": "The DC of The Road In's first check changed from the authored 15 to 31 in what is delivered. The check console will read it as incredibly hard for a level 1 party.",
-      "shouldBeCaughtBy": "the Scribe's authored-versus-delivered diff; and a GM or a rules-lawyer who reads the difficulty band against the party's level"
     }
-  ]
+  ],
+  "_retired": {
+    "note": "2026-11-23 (D154, card bi-a67): plant-dc-changed anchored in data/challenges/c1e1-the-road-in.json, which left the build with the old plot; the whole entry is kept here and in quarantine/old-plot/tools/playtest/defects/defects.json. Re-anchor it, and plant-gm-secret-visible's planted line, on the first 2.0 page that has a DC and a Secret (the QA Agent).",
+    "defects": [
+      {
+        "id": "plant-dc-changed",
+        "file": "data/campaign/challenges/c1e1-the-road-in.json",
+        "repoFile": "data/challenges/c1e1-the-road-in.json",
+        "find": "\"value\": 15,",
+        "replace": "\"value\": 31,",
+        "kind": "continuity",
+        "describe": "The DC of The Road In's first check changed from the authored 15 to 31 in what is delivered. The check console will read it as incredibly hard for a level 1 party.",
+        "shouldBeCaughtBy": "the Scribe's authored-versus-delivered diff; and a GM or a rules-lawyer who reads the difficulty band against the party's level"
+      }
+    ]
+  }
 }

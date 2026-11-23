@@ -200,9 +200,9 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (rel) => JSON.parse(readFileSync(path.join(repoRoot, rel), "utf8"));
 
-/** A world holding the REAL library and one real soundscape. */
+/** A world holding the REAL library and one soundscape: the old Canteen's, as test/fixtures/audio keeps it (the real one is retired, D154). */
 function realWorld(soundscapeOverrides = null) {
-  const scape = readJson("data/audio/soundscapes/episode-c1e1--canteen.json");
+  const scape = readJson("test/fixtures/audio/episode-c1e1--canteen.json");
   if (soundscapeOverrides) Object.assign(scape, soundscapeOverrides);
   return installAudioMock({
     moduleFiles: {

@@ -396,9 +396,38 @@ minute, while the deploy never builds the Book itself. So, until this, building 
   half is on the line, and is a warning there, marked "in the live Book only".
 - **Going live.** At stage 7 the Boss sends the Book Agent "go live <section id>"; the line comes out, `npm run book`
   runs, and the auto-sync ships the page.
-- **Not yet.** `pt build` is the real deploy aimed at the rig, so it writes the live `data/book/` over the rig's Book.
-  After a `pt build`, run `node tools/book/push-rig.mjs` to put the pages on the line back (bd bi-a67.8).
+- **`pt build`** (2026-11-23, bd bi-a67.8) is the real deploy aimed at the rig, so it sends the live `data/book/`; it then
+  lays the rig build over it (`tools/playtest/foundry/build.mjs#rigBook`), and `pt build --check` judges the Book's
+  compiled files by the rig build, not by `data/book/`, so a rig holding pages on the line still reads as current.
+- **The rig's checks read the Book the rig serves** (2026-11-23, bd bi-a67.12, found by the QA Agent): the leak scan and
+  the coverage ledger take the Book from `RIG_BOOK_DIR` (`tools/playtest/paths.mjs`), the pages on the line included,
+  never from `data/book/`. With nothing to search or cover they call no seat clean: they file one rig finding a run.
+  Tests: `test/playtest/rig-book.test.mjs`.
 
 Code: `tools/book/build.mjs` (`rigOnlyLine`, `liveBooks`, `buildBook({ rig })`), `tools/book/push-rig.mjs`, the field in
 `core/book/parse.mjs`. Tests: `test/book/rig-only.test.mjs`; `test/book/corpus.test.mjs` holds `data/book/` to the live
 part.
+
+## 17. The old plot's pages are retired (2026-11-23, D154)
+
+The old plot's 33 pages (Episodes One and Two, the haunts), their episode files and `cast.md` moved with `git mv` to
+`quarantine/old-plot/canon/book/`, and their compiled files to `quarantine/old-plot/data/book/`. `canon/book/` now holds
+only its index (no episodes yet) and `reviews/`, for 2.0's pages; the Book builds empty, and the module reads an empty
+index as no episode. Gone with them: `tools/book/playthrough.mjs` and `import-haunts.mjs`, the playthrough test, the
+rig's walk-plan and oracle-coverage tests, and the tests that held old content (Episode One's cues and objective acts,
+its held-back secrets, its fight, the haunts' import), each original file kept in `quarantine/tests/`. The mechanism
+tests run on fixtures (`test/fixtures/book/`). `tools/book/shoot.mjs` still loads, but its plan was the old pages, and its
+played states came from the retired playthrough; 2.0 pages get a plan of their own.
+
+Still to do with the first 2.0 page: `backdrop:` and `handout:` are checked against `data/scene-briefs/` (being retired),
+and at play time a backdrop finds its Foundry scene by `briefRef` and a Give lever files its paper from a brief, so both
+move to the 2.0 scene list and a home for 2.0 handouts; and Ingram's edit and seal records accept only the old plot's
+id shapes (`c<N>e<N>-…`, `rest--…`, `discovery--…`, in `canon/book/c<N>e<N>/` or `haunts/`, in `core/book/edits.mjs`
+and `seals.mjs`), so they widen to 2.0's ids before she can edit or seal a 2.0 page.
+
+**Objectives, the same day.** The old objectives (`canon/objectives/` and `data/objectives/`) are retired too. The objective
+chips' mechanism tests (`test/tier4-objectives.test.mjs`, `test/tier1-objectives-pull.test.mjs`) run on sample
+objectives in `test/fixtures/objectives/`; `test/tier2-objectives-canon.test.mjs`, which held the old canon store's
+objectives to D057's rules, is in `quarantine/tests/`. 2.0's objectives need a home the chips can read, and those rules
+(the giver's own words, every part marked required or optional, at most four group objectives an episode) come back as
+the Book's own checks, with the first page that gives one.

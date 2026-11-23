@@ -1,0 +1,27 @@
+{
+  "$comment": "A clock made for test/book/jobs.test.mjs: one pool with a ceiling of 5, started at 1 by a failed (or critically failed) Clear the jam, with a threshold at every step. It is not part of the story.",
+  "id": "test-clock",
+  "type": "subsystem",
+  "name": "A Test Clock",
+  "subsystemType": "custom",
+  "pools": [
+    {
+      "id": "pressure",
+      "name": "Pressure",
+      "mode": "accumulating",
+      "start": 0,
+      "current": 0,
+      "floor": 0,
+      "ceiling": 5,
+      "owner": "shared",
+      "startModifiers": [{ "poolRef": "pressure", "beatRef": "clear-the-jam", "failure": 1, "criticalFailure": 1 }],
+      "thresholds": [
+        { "atValue": 1, "effect": "The first step." },
+        { "atValue": 2, "effect": "The second step." },
+        { "atValue": 3, "effect": "The third step." },
+        { "atValue": 4, "effect": "The fourth step." },
+        { "atValue": 5, "effect": "The last step." }
+      ]
+    }
+  ]
+}

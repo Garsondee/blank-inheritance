@@ -309,7 +309,8 @@ test("episodeToJournalSource: a real episode with authored scenes (Episode One) 
   // along with every other drafted beat beyond Session 0/1. Episode One is now
   // the only real episode in the repo, and is the better fixture anyway: it is
   // the one we actually intend to run.
-  const episode = readRealData("episodes/episode-c1e1-mothers-maiden-name.json");
+  // the old Episode One, as the content-sync fixture keeps it (the real one is retired, D154, 2026-11-23)
+  const episode = JSON.parse(readFileSync(path.join(repoRoot, "test", "fixtures", "content-sync", "episodes", "episode-c1e1-mothers-maiden-name.json"), "utf8"));
   // Real content is still "drafted" today (issue #166's backfill, nothing
   // promoted yet) -- this test is about page structure/content shape, not
   // the withholding gate (that's tier1-writer-audit and tier4-mocked-adapter's

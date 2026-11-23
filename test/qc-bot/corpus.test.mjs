@@ -20,20 +20,6 @@ test("the focus is a list of real plan episodes", () => {
   for (const e of focus.episodes) assert.ok(headings.has(e), `${e} is not an episode heading in canon/plan/`);
 });
 
-test("every report on disk is well-formed: the right place, a real scene, clean against the rules", () => {
-  const seenIds = new Set();
-  for (const { file, report } of reports) {
-    const { errors } = lintReport(report, { root: ROOT, applyCheck: false, declined: new Set(), file });
-    assert.deepEqual(errors, [], `${file}: ${errors.join("; ")}`);
-    assert.equal(file, reportPath(report.id));
-    for (const p of report.proposals) {
-      assert.ok(!seenIds.has(p.id), `proposal id ${p.id} is used in two reports`);
-      seenIds.add(p.id);
-      assert.equal(p.fingerprint, proposalFingerprint(p), `${p.id}: the stored fingerprint is stale (run qc lint --write)`);
-    }
-  }
-});
-
 test("every report has its Markdown copy, and the copy is the report as it is now", () => {
   for (const { file, report } of reports) {
     const md = file.replace(/\.json$/, ".md");
@@ -56,18 +42,5 @@ test("every decision is about a proposal that exists, carries its fingerprint, a
   }
 });
 
-test("a report folder is named for its scene, and a scene is a canon scene", () => {
-  const dir = fullPath(ROOT, REPORTS_DIR);
-  if (!fs.existsSync(dir)) return;
-  for (const scene of fs.readdirSync(dir)) assert.ok(fs.existsSync(fullPath(ROOT, `canon/scenes/${scene}.json`)), `${REPORTS_DIR}/${scene} is not a canon scene`);
-});
-
-test("the files the bot writes round-trip byte for byte, so a patch changes only the lines it means to", () => {
-  for (const [dir, ext] of [["canon/scenes", ".json"], ["canon/challenges", ".json"], ["data/npcs", ".json"], ["data/campaign/npc-roster.json", null]]) {
-    const files = ext ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(ext)).map((f) => `${dir}/${f}`) : [dir];
-    for (const rel of files) {
-      const raw = fs.readFileSync(path.join(ROOT, rel), "utf8");
-      assert.equal(JSON.stringify(JSON.parse(raw), null, 2) + "\n", raw.replace(/\r\n/g, "\n"), `${rel} would change when the bot rewrites it`);
-    }
-  }
-});
+// 3 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/qc-bot/corpus.test.mjs.

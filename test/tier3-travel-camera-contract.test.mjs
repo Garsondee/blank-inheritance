@@ -129,18 +129,5 @@ test("the real party portrait is a genuinely staged file, not a path that only l
   assert.ok(existsSync(partyFile), `travel.mjs's PARTY_PORTRAIT names a file not actually staged at ${partyFile}`);
 });
 
-test("scatterDemoParty gives the whole scattered party a real establishing shot once every token is placed", () => {
-  assert.match(demoRunner, /import\s*\{\s*frameCameraOn\s*\}\s*from\s*"\.\/travel-camera\.mjs"/);
-  const fn = demoRunner.match(/async function scatterDemoParty\(\)[\s\S]*?\n\}/);
-  assert.ok(fn, "scatterDemoParty is missing");
-  assert.match(fn[0], /frameCameraOn\(hub, plan\.map\(\(p\) => \(\{ x: p\.x, y: p\.y \}\)\)\)/, "scatterDemoParty no longer frames the camera on the scattered party once they're placed");
-});
-
-test("the six demo candidates get the same Dynamic Token Ring every real Actor this pipeline creates, on the Actor's prototype AND the get-existing healing path", () => {
-  assert.match(demoRunner, /import\s*\{\s*resolveTokenRing\s*\}\s*from\s*"\.\.\/core\/generators\/token-ring\.mjs"/, "demo-runner.mjs no longer imports resolveTokenRing");
-  const fn = demoRunner.match(/async function scatterDemoParty\(\)[\s\S]*?\n\}/);
-  assert.ok(fn, "scatterDemoParty is missing");
-  assert.match(fn[0], /prototypeToken:\s*\{\s*ring:\s*resolveTokenRing\("character",\s*\{\}\)(?:,\s*actorLink:\s*true)?\s*\}/, "a freshly-created candidate Actor no longer gets a ring on its prototype token");
-  assert.match(fn[0], /ring:\s*resolveTokenRing\("character",\s*\{\}\)[\s\S]{0,20}\}\);/, "the create-embedded-Token path no longer stamps a ring directly onto the scene token");
-  assert.match(fn[0], /"texture\.src":\s*p\.portrait,\s*ring:\s*resolveTokenRing\("character",\s*\{\}\)/, "an already-existing candidate token is no longer healed onto a ring on re-run");
-});
+// The tests of the two OLD demos (Episode One's integration walk and The Road In's map walk) are retired with the old plot
+// (D154, card bi-a67, 2026-11-23); the whole original is quarantine/tests/tier3-travel-camera-contract.test.mjs.

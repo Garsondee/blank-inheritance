@@ -24,16 +24,6 @@ test("an NPC with no socialProfile produces nothing to store", () => {
   assert.equal(authoredProfileFromNpc({ id: "x", socialProfile: { facts: [] } }), null);
 });
 
-test("REAL DATA: the Section Officer's authored card survives the trip intact", () => {
-  const out = authoredProfileFromNpc(npc("section-officer"));
-  assert.equal(out.attitude, "unfriendly");
-  assert.equal(out.facts.length, 6);
-  const correction = out.facts.find((f) => f.id === "cannot-let-a-correction-stand");
-  assert.match(correction.text, /wrong statement stand/);
-  assert.deepEqual(correction.revealTrigger, { skill: "perception", dc: 15 });
-  assert.equal(correction.revealed, false, "a freshly synced Fact starts hidden");
-});
-
 test("every Fact arrives hidden, even one authored as revealed", () => {
   // The corpus test already forbids authoring `revealed: true`. If one slips
   // through, syncing it must not silently un-hide it at somebody's table.
@@ -45,7 +35,14 @@ test("every Fact arrives hidden, even one authored as revealed", () => {
 });
 
 test("a re-sync preserves what the table has learned", () => {
-  const source = npc("shop-boss");
+  // a fixture since 2026-11-23 (the old shop boss is retired with the old plot)
+  const source = {
+    id: "fixture-shop-boss",
+    socialProfile: { attitude: "indifferent", facts: [
+      { id: "first", text: "She keeps a second ledger nobody is meant to see.", revealTrigger: { skill: "perception", dc: 15 } },
+      { id: "second", text: "She trained half the mechanics on the base herself.", revealTrigger: { skill: "society", dc: 14 } }
+    ] }
+  };
   const firstPass = authoredProfileFromNpc(source);
 
   // The table learns one Fact and shifts her attitude.
@@ -84,21 +81,5 @@ test("a malformed fact is dropped rather than stored half-built", () => {
   assert.equal(out.facts.length, 1);
 });
 
-test("REAL DATA: every NPC with an authored card round-trips", () => {
-  const ids = [
-    "section-officer", "shop-boss", "shucks-mordant", "comms-officer",
-    "deputy-director", "school-history-teacher", "range-safety-officer",
-    "nobu", "transparency-advocate"
-  ];
-  const pairs = authoredProfiles(ids.map(npc));
-  assert.equal(pairs.length, ids.length, "an authored card failed to produce a stored profile");
-  for (const [id, profile] of pairs) {
-    assert.ok(profile.facts.length >= 2, `${id}: fewer than two facts survived`);
-    assert.ok(profile.attitude, `${id}: no attitude`);
-    for (const f of profile.facts) {
-      assert.ok(f.text.length >= 40, `${id}/${f.id}: text lost`);
-      assert.ok(f.revealTrigger, `${id}/${f.id}: trigger lost`);
-      assert.equal(f.revealed, false);
-    }
-  }
-});
+// The tests that read the old plot's people (the Section Officer's card, every authored card) are retired with them (D154, card bi-a67, 2026-11-23): the whole
+// original is quarantine/tests/tier1-authored-profile.test.mjs.

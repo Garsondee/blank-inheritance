@@ -53,15 +53,6 @@ test("a new place reads back as a place whose facts all say where they came from
   assert.deepEqual(w.facts.map((f) => [f.known, f.origin, f.status, f.by]), [["everyone", "loc:long-hall.summary", "sketch", "claude"], ["nobody", "loc:long-hall.gmOnly", "sketch", "claude"]]);
 });
 
-test("REAL DATA: the old stores are all in canon: every line has a fact or a reason, and a second import finds nothing to add", () => {
-  const { keys, missing } = coverage(model, ROOT);
-  assert.ok(keys.length >= 140, `${keys.length} old-store lines`);
-  assert.deepEqual(missing, [], "every line of the old stores is accounted for");
-  const again = plan(model, ROOT);
-  assert.equal(again.places.length, 0, "no place is left to add");
-  assert.equal(again.facts.length, 0, "no fact is left to add");
-});
-
 test("REAL DATA: the import record is Claude's, brings in only pencil, and lists every fact it added", () => {
   const d = model.decisions.find((x) => x.id === IMPORT_RECORD);
   assert.ok(d, "D099 exists");
@@ -74,18 +65,6 @@ test("REAL DATA: the import record is Claude's, brings in only pencil, and lists
   const inkedByHer = (f) => ["accepted", "decided"].includes(f.status) && (f.source || []).some((s) => model.decisions.some((d) => d.id === s && (d.kind || "decision") === "decision"));
   assert.ok(imported.every((f) => f.origin && f.told === "later" && (inkedByHer(f) || f.status === "cut" || (f.status === "sketch" && f.by === "claude" && f.zone === "pencil"))), "pencil, inked by her, or cut since (D116)");
   assert.ok(imported.some((f) => f.entity === "long-hall") && imported.some((f) => f.entity === "deputy-director") && imported.some((f) => f.entity === "section-officer"));
-});
-
-test("REAL DATA: every place the story uses is a place in canon, and the ones the import made carry the location file's lore", () => {
-  const used = usedLocations(ROOT, { scenes: model.scenes });
-  assert.ok(used.size >= 25, `${used.size} places in use`);
-  const places = new Set(model.world.filter((e) => e.kind === "place").map((e) => e.id));
-  assert.deepEqual([...used.keys()].filter((id) => !places.has(id)), []);
-  assert.deepEqual(checkPlaces(model), []);
-  const hall = model.world.find((e) => e.id === "long-hall");
-  assert.equal(hall.kind, "place");
-  assert.ok(hall.facts.some((f) => /canteen/i.test(f.text)));
-  assert.ok(!model.world.flatMap((e) => e.facts).some((f) => f.source.includes(IMPORT_RECORD) && /data\/npcs\/|LEDGER|design\/haunts/.test(f.text)), "no pointer at an old document came in");
 });
 
 test("a place the story uses without a canon file is an error naming where it is used", () => {
@@ -140,3 +119,6 @@ test("REAL DATA: the story check has no errors, and its notes are few enough to 
   assert.deepEqual(problems.filter((p) => p.level === "error"), []);
   assert.ok(problems.filter((p) => p.level === "warn").length < 40, "the notes say something again");
 });
+
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/story/old-stores.test.mjs.

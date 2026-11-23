@@ -28,22 +28,5 @@ test("ChoiceInvented has real, non-empty localized text", () => {
   assert.match(en.BLANKINHERITANCE.Runner.ChoiceInvented, /\S/);
 });
 
-test("REAL DATA: every triggers[] id referenced inline in an authored scene brief resolves, and vice versa", async () => {
-  const { referencedTriggerIds } = await import("../module/blank-inheritance/scripts/core/inline-triggers.mjs");
-  const briefsDir = path.join(repoRoot, "data", "scene-briefs");
-  const { readdirSync } = await import("node:fs");
-  const files = readdirSync(briefsDir).filter((f) => f.endsWith(".json"));
-  for (const file of files) {
-    const brief = JSON.parse(readFileSync(path.join(briefsDir, file), "utf8"));
-    for (const beat of brief.beats ?? []) {
-      const referenced = new Set(referencedTriggerIds(beat));
-      const authored = new Set((beat.triggers ?? []).map((t) => t.id));
-      for (const id of referenced) {
-        assert.ok(authored.has(id), `${file}#${beat.id} text/readAloud references <trig id="${id}"/> but triggers[] doesn't define it`);
-      }
-      for (const id of authored) {
-        assert.ok(referenced.has(id), `${file}#${beat.id} authors trigger "${id}" but no <trig id="${id}"/> token places it in text/readAloud (dead data)`);
-      }
-    }
-  }
-});
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier3-inline-trigger-dispatch-contract.test.mjs.

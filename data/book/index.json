@@ -1,27 +1,5 @@
 {
   "$schema": "../schema/book-index.schema.json",
   "$comment": "Built by tools/book/build.mjs; never edit by hand.",
-  "episodes": [
-    {
-      "id": "c1e1",
-      "title": "Mother's Maiden Name",
-      "number": 1,
-      "kind": "episode",
-      "scenes": 11
-    },
-    {
-      "id": "c1e2",
-      "title": "Scheduled Exercise",
-      "number": 2,
-      "kind": "episode",
-      "scenes": 10
-    },
-    {
-      "id": "haunts",
-      "title": "The night's rests",
-      "number": null,
-      "kind": "haunts",
-      "scenes": 12
-    }
-  ]
+  "episodes": []
 }

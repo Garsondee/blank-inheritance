@@ -1,8 +1,4 @@
 {
-  "$comment": "The episodes of the GM Book, in play order, then the haunts: the places the group comes back to (design/gm-book.md).",
-  "episodes": [
-    "c1e1",
-    "c1e2",
-    "haunts"
-  ]
+  "$comment": "The episodes of the GM Book, in play order, then the haunts: the places the group comes back to (design/gm-book.md). Since 2026-11-23 the Book holds only Blank Inheritance 2.0 pages; the old plot's are in quarantine/old-plot/canon/book/ (D154).",
+  "episodes": []
 }

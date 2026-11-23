@@ -6,11 +6,6 @@ import assert from "node:assert/strict";
 import { loadModel, factIndex } from "../../tools/story/lib.mjs";
 import { inkSet, plan, EPISODE_ONE_EXTRA, INDUCTION_FACTS } from "../../tools/story/remark.mjs";
 
-test("REAL DATA: the re-mark holds: nothing outside Episode One and the induction is still ink", () => {
-  const { moves } = plan(loadModel());
-  assert.deepEqual(moves.map((m) => `${m.file} ${m.id} (${m.from})`), [], "a fact outside Episode One is ink: pencil it, or name what in Episode One relies on it");
-});
-
 test("REAL DATA: the induction's facts and Episode One's play material outside the beats are listed, exist and are ink", () => {
   const facts = factIndex(loadModel());
   assert.ok(Object.keys(INDUCTION_FACTS).length >= 12, "the list is explicit");
@@ -58,3 +53,6 @@ test("what she decides or accepts from D070 on is ink; an accept before D070, or
   assert.ok(ink.has("a.decided") && ink.has("a.accepted"));
   assert.ok(!ink.has("a.old-accept") && !ink.has("a.imported"));
 });
+
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/story/remark.test.mjs.

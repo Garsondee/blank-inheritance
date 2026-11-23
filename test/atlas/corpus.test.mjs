@@ -13,7 +13,8 @@ const report = checkAtlas(atlas);
 const errors = (area) => report.issues.filter((i) => i.area === area && i.severity === "error").map((i) => i.text);
 
 test("every GM Book page has a place on the map, or a reason to be off it, and the Book can reach it", () => {
-  assert.ok(atlas.scenes.length >= 20, `the Book has pages (${atlas.scenes.length})`);
+  // Since 2026-11-23 (D154) the Book holds only Plot 2.0's pages, added as each is done, so it may be empty: every
+  // page it holds is checked.
   assert.deepEqual(errors("scenes"), []);
 });
 
@@ -23,7 +24,7 @@ test("no road the tokens ride runs across painted open sea, and every road edit 
 });
 
 test("every journey the Book makes between consecutive pages can be walked", () => {
-  assert.ok(atlas.legs.length >= 15, `the Book's journeys are there (${atlas.legs.length})`);
+  // As above (D154): every journey between the pages the Book holds.
   assert.deepEqual(errors("journeys"), []);
 });
 

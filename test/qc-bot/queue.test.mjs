@@ -92,18 +92,5 @@ test("routes: checks that take any skill are counted apart, and thin means two r
   assert.deepEqual(routeStats(model, { json: { beats: [] } }), { closedChecks: 0, openChecks: 0, thinChecks: 0, minRoutes: null });
 });
 
-test("the real repo: the queue is Episode One's written scenes in play order, and no haunt is in it", () => {
-  const model = loadModel(ROOT);
-  const q = buildQueue(model, { root: ROOT });
-  assert.ok(q.scenes.length >= 1, "something to review");
-  const orders = q.scenes.map((s) => s.order);
-  assert.deepEqual(orders, [...orders].sort((a, b) => a - b));
-  for (const s of q.scenes) {
-    assert.equal(s.episode, q.focus.episodes[0]);
-    assert.ok(!/^(rest|discovery)--/.test(s.id), `${s.id} is a haunt, which is outside the focus`);
-    assert.match(s.hash, /^[0-9a-f]{16}$/);
-  }
-  const all = buildQueue(model, { root: ROOT, includeAll: true });
-  assert.ok(all.scenes.length > q.scenes.length, "the haunts and later episodes exist, and are skipped for a reason");
-  assert.ok(all.scenes.filter((s) => s.skip).every((s) => s.skip.length > 3));
-});
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/qc-bot/queue.test.mjs.

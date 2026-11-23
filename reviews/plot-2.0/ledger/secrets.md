@@ -445,7 +445,7 @@ mark: ● he founded Cicada · ◆ D127: he lies if he needs to, and is right ab
 ## S-young-one · Cicada's source on the island
 truth: The youngest pilot of the Duty Lance, and its best, is Cicada's source inside the island: Lance Six, whom the papers call the Young One. He saw the sky at one of Aoi's evenings. Masked, he is one of Manako's lieutenants, and in Book III he kills a man. He is not evil, and he is not Taka. He carries the marker, so he can in time pilot a Gen Two.
 cover: The Duty Lance's star: the best young pilot on the island.
-holders: Manako's other lieutenants.
+holders: Manako's other lieutenants · Nozomi, whom he took to the show, and who keeps it for him (D162).
 table: B3.C12/the-list
 six: B3.C12/the-list
 world: B3.C12/the-list
@@ -479,7 +479,7 @@ mark: ◇ that the Anchor keeps it, and that Hori is first on it
 # The Directorate
 
 ## S-marker · What "irregular" means
-truth: The marker in the six's blood is a trace of mitflit descent, thinned over generations. It is why the Gen Two machines answer them. It is common: many people in Kurose carry it, and many across Golarion. Six in one section is luck, and nothing more.
+truth: The marker in the six's blood is a trace of mitflit descent, thinned over generations. It is why the Gen Two machines answer them. It is common: many people in Kurose carry it, and many across Golarion. Six in one section, or five if one of them was made, is luck, and nothing more. A recruit who was made, not born (an android, an automaton, a poppet), has no mother's line and no marker, and tests clean (D160).
 cover: "Irregular. Nothing to worry about."
 holders: Doctor Mordant · Rand · Anabala · Evangeline, who read the sheet.
 table: B2.C6/the-gathering
@@ -491,7 +491,7 @@ rests: E-gen-two, E-marker-found
 mark: ● the marker · ◆ D96: not chosen, and the marker is common; D97: the screening is new
 
 ## S-gen-two · Why nobody could wake the Gen Two machines
-truth: The six machines under the tarpaulin answer anyone with the makers' blood. Their builder proved them herself. One evening she asked her junior assistant, the fitter, to sit in one, and it woke for her. Anabala saw what would follow: a Directorate told that its strongest machines walk only with mitflits in the seats would make a pacifist people into its soldiers. The fitter argued for it. Anabala refused, gave the machines to pilots she knew they would not answer, and let the programme she had started die. The fitter copied the drawings for Baldwin, who was glad to see it dead. So any mitflit could have piloted them, and so can anybody with the marker: the six, the Young One, the fitter, and Baldwin, who is full of the makers' medicine.
+truth: The six machines under the tarpaulin answer anyone with the makers' blood. Their builder proved them herself. One evening she asked her junior assistant, the fitter, to sit in one, and it woke for her. Anabala saw what would follow: a Directorate told that its strongest machines walk only with mitflits in the seats would make a pacifist people into its soldiers. The fitter argued for it. Anabala refused, gave the machines to pilots she knew they would not answer, and let the programme she had started die. The fitter copied the drawings for Baldwin, who was glad to see it dead. So any mitflit could have piloted them, and so can anybody with the marker: the six who carry it, the Young One, the fitter, and Baldwin, who is full of the makers' medicine. A recruit who was made has no marker, and their way into one is that medicine, offered later and at a price (D160).
 cover: They answered nobody but their builder.
 holders: Anabala · the fitter · Baldwin.
 table: B2.C6/the-gathering

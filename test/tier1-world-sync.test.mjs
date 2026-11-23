@@ -173,10 +173,13 @@ test("describeChanges: groups paths the way a GM names them, scene briefs by the
 /*  Which content, which old documents                                 */
 /* ------------------------------------------------------------------ */
 
-test("episodePathsFor: the stamp's own list when it has one, both real episodes when it does not", () => {
+test("episodePathsFor: the stamp's own list when it has one, even an empty one; the (now empty) fallback only when there is no stamp", () => {
   assert.deepEqual(episodePathsFor(stamp()), ["data/campaign/episodes/episode-c1e1-mothers-maiden-name.json"]);
   assert.deepEqual(episodePathsFor(null), FALLBACK_EPISODE_PATHS.map((p) => `data/campaign/${p}`));
-  assert.ok(FALLBACK_EPISODE_PATHS.includes("episodes/episode-c1e2-scheduled-exercise.json"), "Episode Two must never again be left out of the journal sync");
+  // D154 (2026-11-23): a build with no episodes says so, and the sync must not fall back to the retired ones, which would fail
+  // to load, fail the content sync, and stop the clean-up from retiring anything
+  assert.deepEqual(episodePathsFor({ ...stamp(), episodes: [] }), []);
+  assert.deepEqual(FALLBACK_EPISODE_PATHS, [], "the old episodes are retired (D154); the stamp lists whatever episodes the build has");
 });
 
 test("sourceIdFromPath: filename is the id", () => {

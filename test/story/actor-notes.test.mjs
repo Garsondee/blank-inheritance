@@ -265,34 +265,6 @@ test("REAL DATA: every NPC file states its canon link (an entity, entity.slug, o
   }
 });
 
-test("REAL DATA: what the sheets show is only what canon has settled: every listed fact exists with that status, every open one is open, and no pencil is written out", () => {
-  const real = loadModel();
-  const doc = JSON.parse(real.built["data/campaign/actor-notes.json"].source);
-  const facts = new Map(real.world.flatMap((e) => e.facts).map((f) => [f.id, f]));
-  const pencil = [...facts.values()].filter((f) => f.status === "sketch");
-  assert.ok(pencil.length > 0, "the tree has pencil for this check to mean anything");
-  let shown = 0;
-  for (const [id, entry] of Object.entries(doc.npcs)) {
-    for (const f of entry.settled ?? []) {
-      shown += 1;
-      const canonFact = facts.get(f.id);
-      assert.ok(canonFact, `${id}: ${f.id} is not a canon fact`);
-      assert.equal(canonFact.status, f.status, `${id}: ${f.id}`);
-      assert.ok(SETTLED_STATUSES.includes(f.status), `${id}: ${f.id} is ${f.status}`);
-      assert.equal(canonFact.text, f.text);
-    }
-    for (const f of entry.open ?? []) assert.equal(facts.get(f.id)?.status, "open", `${id}: ${f.id}`);
-    assert.ok(Number.isInteger(entry.sketched ?? 0));
-  }
-  assert.ok(shown > 0, "some person has a settled fact");
-  // Pencil is counted, never quoted: none of its wording, and none of its ids, is anywhere in the file.
-  const text = real.built["data/campaign/actor-notes.json"].source;
-  for (const f of pencil) {
-    assert.ok(!text.includes(JSON.stringify(f.text).slice(1, -1)), `pencil wording written out: ${f.id}`);
-    assert.ok(!text.includes(`"id": "${f.id}"`), `pencil id written out as a fact: ${f.id}`);
-  }
-});
-
 test("REAL DATA: a person's pencil count is the pencil facts of their entity (or their own facts inside a group)", () => {
   const real = loadModel();
   const doc = JSON.parse(real.built["data/campaign/actor-notes.json"].source);
@@ -324,3 +296,6 @@ test("entryFor on its own: the same entry the file holds", () => {
   assert.equal(entry.settled[0].toldAt, "x");
   assert.deepEqual(problems, []);
 });
+
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/story/actor-notes.test.mjs.

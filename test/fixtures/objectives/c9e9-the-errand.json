@@ -1,0 +1,27 @@
+{
+  "$comment": "A sample objective for the objectives tests (test/tier4-objectives.test.mjs, test/tier1-objectives-pull.test.mjs): a direct order with a deadline, a strikeable part, a hidden required part and a hidden optional one. It is not part of the story.",
+  "id": "c9e9-the-errand",
+  "type": "objective",
+  "episodeRef": "episode-c9e9-sample",
+  "kind": "order",
+  "direct": true,
+  "scope": "group",
+  "giver": { "npcRef": "sample-officer", "name": "The Sample Officer", "via": "in person, at the sample desk", "faction": "sample" },
+  "given": { "sceneRef": "episode-c9e9--the-sample", "handoutRef": "the-chit" },
+  "said": "Take this chit to the stores, and be back before seven.",
+  "title": "Fetch the sample part",
+  "brief": "One sample part from the stores, signed for on the chit.",
+  "want": { "motivation": "reputation", "stated": "The part is wanted by evening.", "gm": "A sample want, for the tests." },
+  "deadline": { "label": "19:00", "day": 1, "quarter": "evening", "cost": "Missing it costs a sample penalty." },
+  "parts": [
+    { "id": "first-errand", "need": "required", "text": "Finish the first errand", "detail": "In any order." },
+    { "id": "fetch", "need": "required", "text": "Fetch the part from the stores", "detail": "Sign the chit.", "strikeNote": "Struck if the stores are shut." },
+    { "id": "sign-for-it", "need": "required", "text": "Sign for it at a second desk", "detail": "A hidden part, revealed later.", "by": "a friend's idea", "hidden": true },
+    { "id": "back-by-seven", "need": "required", "text": "Back by nineteen hundred", "detail": "The deadline." },
+    { "id": "tell-a-friend", "need": "optional", "text": "Go back and tell a friend how it went", "detail": "An optional hidden part.", "by": "a friend asked", "hidden": true }
+  ],
+  "closes": "The part is at the stores hatch before nineteen hundred.",
+  "suggestedRecord": "The section fetched the sample part.",
+  "facts": [],
+  "notes": "A sample objective."
+}

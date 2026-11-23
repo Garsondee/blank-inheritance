@@ -173,14 +173,14 @@ test("routerFor builds one router per graph object and hands the same one back",
 const graphPath = path.join(repo, "data", "map", "travel-graph.json");
 const haveGraph = existsSync(graphPath);
 
+// Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/. These are centres, in map px, of real
+// buildings that Plot 2.0's places stand on (reviews/plot-2.0/ledger/places.md), spread over the island and the city.
 function realPlaces() {
-  const dir = path.join(repo, "data", "locations");
-  const out = [];
-  for (const file of ["candidate-gate", "intake-infirmary", "the-drill-hall", "main-school-complex", "the-quartermasters-stores", "island-platforms", "long-hall", "old-landing", "the-proving-ground", "landing-end", "seaward-platform"]) {
-    const doc = JSON.parse(readFileSync(path.join(dir, `${file}.json`), "utf8"));
-    out.push({ id: file, point: { x: doc.derived.centroidPx[0], y: doc.derived.centroidPx[1] } });
-  }
-  return out;
+  return Object.entries({
+    "the causeway gate": [6400, 6298], "Medical": [7223, 5183], "the drill hall": [6913, 5592], "the school": [6797, 6244],
+    "the stores": [6353, 6405], "the long hall": [6806, 5774], "the Plot Room": [6952, 6164], "the Day Board": [5784, 5338],
+    "the ferry terminal": [5470, 6058], "the range point": [7450, 5150], "the causeway station": [5809, 6018],
+  }).map(([id, [x, y]]) => ({ id, point: { x, y } }));
 }
 
 test("on the real graph the cached router takes the same journeys as planRoute: a spread of real places, there and back", { skip: !haveGraph && "data/map/travel-graph.json is not here" }, () => {

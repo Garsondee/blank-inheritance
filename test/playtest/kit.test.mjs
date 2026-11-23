@@ -182,7 +182,8 @@ test("the bot's chargen specs name real ancestries, backgrounds and classes, leg
 
 test("each seeded defect still finds its anchor exactly once in the real module, and planting is refused when it would not be clean", () => {
   const defects = loadDefects();
-  assert.deepEqual(defects.map((d) => d.id), ["plant-swallower", "plant-error-on-begin", "plant-gm-secret-visible", "plant-dc-changed"]);
+  // plant-dc-changed is retired with the old plot (defects.json's _retired, 2026-11-23), to be re-anchored on a 2.0 page
+  assert.deepEqual(defects.map((d) => d.id), ["plant-swallower", "plant-error-on-begin", "plant-gm-secret-visible"]);
   assert.equal(new Set(defects.map((d) => d.id)).size, defects.length);
   for (const d of defects) {
     const file = d.repoFile ? path.join(root, ...d.repoFile.split("/")) : path.join(root, "module", "blank-inheritance", ...d.file.split("/"));
@@ -196,9 +197,8 @@ test("each seeded defect still finds its anchor exactly once in the real module,
   }
   assert.throws(() => plant({ id: "x", file: "f", find: "nope", replace: "y" }, "text"), /exactly once in f \(it appears 0/);
   assert.throws(() => plant({ id: "x", file: "f", find: "a", replace: "y" }, "a a"), /exactly once in f \(it appears 2/);
-  const leak = defects.find((d) => d.id === "plant-gm-secret-visible");
-  const canary = leak.replace.match(/>([^<]+)<\/p>/)[1];
-  assert.ok(read("data", "scene-briefs", "episode-c1e1--intake-medicals.json").includes(canary.slice(0, 40)), "the planted leak really is one of the scene's own Secret lines, so the leak scan's canary list contains it");
+  // the planted leak's line was one of the old Intake Medicals' Secret lines; that scene is retired (D154), so the check that the
+  // leak scan's canaries contain it waits for the first 2.0 page with a Secret (the original is quarantine/tests/playtest/kit.test.mjs)
 });
 
 test("the cleanup helper reports only what changed since the baseline, ignoring the rig's own files", () => {

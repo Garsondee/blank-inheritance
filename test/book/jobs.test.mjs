@@ -7,10 +7,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseScene, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { bookView, leverClock, objectiveChips } from "../../module/blank-inheritance/scripts/core/book/view.mjs";
-import { validateBook } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
 import { clockOf, emptyBookState, nudgeClock, recordResult, setClockAuto } from "../../module/blank-inheritance/scripts/core/book/state.mjs";
 import { isLaterMoment } from "../../module/blank-inheritance/scripts/core/day-ring.mjs";
-import { readBook, knownIds } from "../../tools/book/build.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -91,7 +89,8 @@ test("the page view puts a chip on the card it names, and the rest at the top of
   assert.deepEqual(view.objectives.map((c) => c.act), ["tick", "close"]);
 });
 
-const subsystem = JSON.parse(readFileSync(path.join(REPO, "data", "subsystems", "c1e1-compactor-cycle.json"), "utf8"));
+// A clock made for this test (test/fixtures/book/clock-subsystem.json): a ceiling of 5, started at 1 by a failed Clear the jam.
+const subsystem = JSON.parse(readFileSync(path.join(REPO, "test", "fixtures", "book", "clock-subsystem.json"), "utf8"));
 const lever = page.levers.find((l) => l.id === "the-nest");
 
 test("a fight card's clock starts where the scene's results put it, and moves by hand and by round", () => {
@@ -127,43 +126,9 @@ test("a page's ## Stage cues: one on a card fires with it, the rest are buttons 
   assert.throws(() => parseScene(PAGE.replace("## Objectives", "## Stage\n\n- Nest Wakes!\n\n## Objectives")), /a stage cue is/);
 });
 
-test("Episode One's pages carry the stage's three cues, the nest's on its fight", async () => {
-  const { books } = await readBook();
-  const one = books.find((b) => b.episode.id === "c1e1");
-  const cues = one.scenes.flatMap((s) => s.stage.map((c) => `${s.id}:${c.id}${c.lever ? `@${c.lever}` : ""}`)).sort();
-  assert.deepEqual(cues, ["c1e1-assembly:deputy-director-steps-up", "c1e1-assembly:vetch-collects@section-nine-with-me", "c1e1-flood-tunnel:nest-wakes@the-nest"]);
-});
-
 test("the day ring only moves forward", () => {
   assert.equal(isLaterMoment({ day: 1, quarter: "evening" }, { day: 1, quarter: "morning" }), true);
   assert.equal(isLaterMoment({ day: 1, quarter: "morning" }, { day: 1, quarter: "evening" }), false);
   assert.equal(isLaterMoment({ day: 2, quarter: "morning" }, { day: 1, quarter: "night" }), true);
   assert.equal(isLaterMoment({ day: 1, quarter: "morning" }, { day: 1, quarter: "morning" }), false);
-});
-
-test("Episode One's pages carry every objective act the old scene briefs did, each on a real card and part", async () => {
-  const { books } = await readBook();
-  const known = await knownIds();
-  const one = books.find((b) => b.episode.id === "c1e1");
-  const acts = one.scenes.flatMap((s) => s.objectives.map((o) => `${o.act} ${o.objective}${o.part ? `/${o.part}` : ""}`)).sort();
-  // The old briefs' Runner chips, wherever they sat (beats, the intro): the Book must do every one of them, no more.
-  const old = [];
-  const walk = (v) => {
-    if (Array.isArray(v)) v.forEach(walk);
-    else if (v && typeof v === "object") {
-      if (v.kind === "objective" && v.act) old.push(`${v.act} ${v.objectiveRef}${v.partRef ? `/${v.partRef}` : ""}`);
-      Object.values(v).forEach(walk);
-    }
-  };
-  const scenes = path.join(REPO, "canon", "scenes");
-  for (const name of (await import("node:fs")).readdirSync(scenes).filter((n) => /^episode-c1e1--.+\.json$/.test(n))) walk(JSON.parse(readFileSync(path.join(scenes, name), "utf8")));
-  assert.deepEqual(acts, old.sort());
-  for (const id of ["c1e1-report-for-enrolment", "c1e1-the-docket", "c1e1-storm-drains"]) {
-    assert.ok(acts.includes(`give ${id}`), `${id} is given`);
-    assert.ok(acts.includes(`close ${id}`), `${id} is closed`);
-  }
-  assert.equal(one.episode.ref, "episode-c1e1-mothers-maiden-name", "the episode says which episode file holds its days and quarters");
-  assert.deepEqual(validateBook(books, known).filter((f) => f.level === "error"), []);
-  const nest = one.scenes.find((s) => s.id === "c1e1-flood-tunnel").levers.find((l) => l.id === "the-nest");
-  assert.equal(nest.clock, "c1e1-compactor-cycle", "the nest's fight carries the compactor");
 });

@@ -1,0 +1,25 @@
+{
+  "$comment": "A sample objective for the objectives tests: a request given by letter, whose Record has a suggestion. It is not part of the story.",
+  "id": "c9e9-the-report",
+  "type": "objective",
+  "episodeRef": "episode-c9e9-sample",
+  "kind": "order",
+  "direct": false,
+  "scope": "group",
+  "giver": { "npcRef": "sample-desk", "name": "The Sample Desk", "via": "by letter", "faction": "sample" },
+  "given": { "sceneRef": "episode-c9e9--the-sample", "handoutRef": "the-letter" },
+  "said": "Report to the sample desk on Monday.",
+  "title": "Report at the desk",
+  "brief": "Report at the sample desk, be checked, be told what to do, and draw the kit.",
+  "want": { "motivation": "protection", "stated": "The desk wants everyone signed in.", "gm": "A sample want, for the tests." },
+  "deadline": { "label": "MON", "day": 1, "quarter": "morning" },
+  "parts": [
+    { "id": "report", "need": "required", "text": "Report at the desk", "detail": "On Monday." },
+    { "id": "check", "need": "required", "text": "Be checked", "detail": "At the desk." },
+    { "id": "instructions", "need": "required", "text": "Be told what to do", "detail": "At the desk." },
+    { "id": "kit", "need": "required", "text": "Draw the kit", "detail": "At the stores." }
+  ],
+  "closes": "Everyone has reported and drawn their kit.",
+  "suggestedRecord": "The section reported at the sample desk, and signed in.",
+  "notes": "A sample objective."
+}

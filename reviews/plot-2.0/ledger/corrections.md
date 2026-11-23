@@ -19,8 +19,8 @@ bad: (old players|four of your players) (know|knew|will know)[^.]{0,40}(demon|Ab
 why: D141. Abraxas was meant to be revealed in the original adventure and never was. Only Pippa knew.
 
 ## X-nozomi-walked-out · Nozomi walked out of a service she was already in
-bad: refused the draft | a refused draft | meant to walk first | walk a fighting machine first
-why: N053. "Walk first" was a needlessly mysterious way of saying that she was to be a pilot, and nobody can lead Section Four and also be refusing a call-up. She answered hers a year ago; she handed in her brassard and walked out.
+bad: refused the draft | refuses the draft | a refused draft | meant to walk first | walk a fighting machine first
+why: N053, and E0's narrative pass (H1), which found "refuses the draft" still in the timeline. "Walk first" was a needlessly mysterious way of saying that she was to be a pilot, and nobody can lead Section Four and also be refusing a call-up. She answered hers a year ago; she handed in her brassard and walked out.
 
 ## X-proof-minutes · The two at the Proof were strangers
 bad: taken minutes | minutes (before|earlier), in front of | conclude that they were quick | filed it under speed | had been gone a few minutes

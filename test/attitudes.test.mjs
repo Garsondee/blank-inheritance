@@ -5,7 +5,7 @@ import "./setup.mjs";
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -98,7 +98,10 @@ test("the command writes a request the core accepts, and reads a state back from
   const dir = mkdtempSync(path.join(os.tmpdir(), "attitudes-"));
   try {
     const file = path.join(dir, "attitude-requests.json");
-    const index = localCastIndex();
+    // a fixture Book in a scratch root (the real one is empty since the old plot left, D154, 2026-11-23)
+    mkdirSync(path.join(dir, "data", "book"), { recursive: true });
+    writeFileSync(path.join(dir, "data", "book", "c9e9.json"), JSON.stringify({ cast: [{ id: "vetch", name: "Section Officer Vetch", npc: "section-officer", start: "indifferent" }] }));
+    const index = localCastIndex(dir);
     assert.ok(index.byId.vetch && index.byNpc["section-officer"] === "vetch", "the Book's built data has its cast");
     const r = addRequest({ person: "section-officer", to: "friendly", why: "found his pen", at: "2026-11-22T21:00:00.000Z" }, { file, index });
     assert.equal(r.person, "vetch");

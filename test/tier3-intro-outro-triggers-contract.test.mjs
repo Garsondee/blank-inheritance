@@ -36,27 +36,5 @@ test("the schema declares triggers[] on both intro and outro, same item shape as
   }
 });
 
-test("REAL DATA: intake-medicals' intro glimpses Shucks through a real intro-scoped trigger", () => {
-  const brief = JSON.parse(readFileSync(path.join(repoRoot, "data", "scene-briefs", "episode-c1e1--intake-medicals.json"), "utf8"));
-  assert.match(brief.intro.readAloud, /<trig id="shucks-glimpsed"\/>/);
-  const trigger = (brief.intro.triggers ?? []).find((t) => t.id === "shucks-glimpsed");
-  assert.ok(trigger, "intro.triggers is missing the shucks-glimpsed entry the readAloud references");
-  assert.equal(trigger.kind, "npc-enter");
-  assert.equal(trigger.npcRef, "shucks-mordant");
-});
-
-test("REAL DATA: every intro/outro triggers[] id referenced inline across every scene brief resolves, and vice versa", async () => {
-  const { referencedTriggerIds } = await import("../module/blank-inheritance/scripts/core/inline-triggers.mjs");
-  const briefsDir = path.join(repoRoot, "data", "scene-briefs");
-  const { readdirSync } = await import("node:fs");
-  for (const file of readdirSync(briefsDir).filter((f) => f.endsWith(".json"))) {
-    const brief = JSON.parse(readFileSync(path.join(briefsDir, file), "utf8"));
-    for (const [sectionId, section] of [["intro", brief.intro], ["outro", brief.outro]]) {
-      if (!section) continue;
-      const referenced = new Set(referencedTriggerIds(section));
-      const authored = new Set((section.triggers ?? []).map((t) => t.id));
-      for (const id of referenced) assert.ok(authored.has(id), `${file}#${sectionId} readAloud references <trig id="${id}"/> but ${sectionId}.triggers[] doesn't define it`);
-      for (const id of authored) assert.ok(referenced.has(id), `${file}#${sectionId} authors trigger "${id}" but no <trig id="${id}"/> token places it (dead data)`);
-    }
-  }
-});
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier3-intro-outro-triggers-contract.test.mjs.

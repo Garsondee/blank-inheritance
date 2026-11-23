@@ -40,9 +40,5 @@ test("the schema documents gmTool on a beat, requiring both id and label", () =>
   assert.deepEqual(new Set(gmTool.required), new Set(["id", "label"]));
 });
 
-test("REAL DATA: Kit Issue's pick-your-kit beat -- the beat this was found on -- actually carries the gmTool that was missing", () => {
-  const brief = JSON.parse(readFileSync(path.join(repoRoot, "data", "scene-briefs", "episode-c1e1--kit-issue.json"), "utf8"));
-  const beat = brief.beats.find((b) => b.id === "pick-your-kit");
-  assert.ok(beat, "pick-your-kit is missing from Kit Issue's scene brief");
-  assert.deepEqual(beat.gmTool, { id: "equipment-locker", label: "Open Equipment Locker" });
-});
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier3-gm-tool-contract.test.mjs.

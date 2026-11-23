@@ -97,11 +97,5 @@ test("the test run: failures named, a green run silent", () => {
   assert.equal(parseTestRun("ℹ tests 5\nℹ pass 5\nℹ fail 0\n", 0).findings.length, 0);
 });
 
-test("the real gate runs on Episode One and reads every tool (without the slow test suite)", () => {
-  const facts = episodeFacts("episode-c1e1-mothers-maiden-name");
-  assert.equal(facts.briefIds.length, 12);
-  const r = runGate({ tests: false });
-  assert.deepEqual(r.tools.map((t) => t.name), ["story check", "scene audit", "journeys", "npc check", "sign-off board"]);
-  for (const t of r.tools) assert.notEqual(t.summary, "unreadable", `${t.name}'s output could not be read`);
-  for (const f of r.findings) assert.equal(f.channel, "gate");
-});
+// "the real gate runs on Episode One" is retired with the old plot (D154, 2026-11-23); the original is
+// quarantine/tests/episode-confidence/gate.test.mjs. The gate's other tests run on fixtures.

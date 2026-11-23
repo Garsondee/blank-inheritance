@@ -40,23 +40,5 @@ test("every condition and action opens a real document in sf2e's own packs, and 
   assert.ok(!glossary.entries.some((e) => e.name === "Become Ooze"), "an ancestry's own action is not a general rule");
 });
 
-test("REAL DATA: Flood Tunnel Clearance offers the rules its fight uses, the centipede's stat block first", () => {
-  const load = (dir, id) => { const p = path.join(ROOT, "data", dir, `${id}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null; };
-  const brief = load("scene-briefs", "episode-c1e1--flood-tunnel");
-  const ids = (key) => [...new Set((brief.beats ?? []).map((b) => b[key]).filter(Boolean))];
-  const challenges = Object.fromEntries(ids("challengeRef").map((id) => [id, load("challenges", id)]).filter(([, c]) => c));
-  const encounters = Object.fromEntries(ids("encounterRef").map((id) => [id, load("encounters", id)]).filter(([, e]) => e));
-  const rules = rulesInScene({ brief, challenges, encounters, subsystem: load("subsystems", brief.clockRef) }, glossary);
-  const names = rules.map((r) => r.name);
-  assert.equal(rules[0].kind, "creature");
-  assert.equal(rules[0].name, "Giant Centipede");
-  assert.match(rules[0].uuid, /^Compendium\.sf2e\.tales-from-the-vast-bestiary\.Actor\./);
-  assert.ok(packIds("tales-from-the-vast-bestiary", "actors").has(rules[0].uuid.split(".").pop()), "the centipede's UUID opens a real stat block");
-  for (const want of ["Difficult terrain", "Off-Guard", "Demoralize", "Afflictions", "Initiative", "Grabbed"]) assert.ok(names.includes(want), `Flood Tunnel no longer offers ${want}: ${names.join(", ")}`);
-});
-
-test("REAL DATA: a scene of talk offers no rules at all, and nothing the players are told aloud is read as one", () => {
-  const brief = JSON.parse(readFileSync(path.join(ROOT, "data", "scene-briefs", "episode-c1e1--intake-medicals.json"), "utf8"));
-  const names = rulesInScene({ brief }, glossary).map((r) => r.name);
-  assert.ok(!names.includes("Unconscious"), "the doctor's line about coming in unconscious is a line, not a ruling");
-});
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier2-rules-glossary.test.mjs.

@@ -284,16 +284,6 @@ test("startModifiers stacks with spends against the same seeded start", () => {
   assert.equal(clockState(withSpend, state).current, 0, "1 seeded - 1 spent, floored at 0 either way");
 });
 
-test("the real Compactor Cycle subsystem and Flood Tunnel brief agree on the beat id", () => {
-  // Not a fixture -- the actual authored files. Catches the beatRef and the
-  // scene-brief's own beat id drifting apart from each other silently.
-  const subsystem = readJson(new URL("c1e1-compactor-cycle.json", new URL("../data/subsystems/", import.meta.url)));
-  const brief = realBrief("episode-c1e1--flood-tunnel");
-  const pool = subsystem.pools.find((p) => p.id === "encroachment");
-  const beatRef = pool.startModifiers[0].beatRef;
-  assert.ok(brief.beats.some((b) => b.id === beatRef), `flood-tunnel has no beat "${beatRef}" for the subsystem to read`);
-});
-
 test("a scene with no clock says so rather than inventing one", () => {
   assert.equal(clockState({ pools: [] }, emptyRunState()), null);
   assert.equal(sceneRunnerState({ brief: BRIEF }).clock, null);
@@ -353,57 +343,6 @@ const BRIEF_DIR = new URL("../data/scene-briefs/", import.meta.url);
 const readJson = (url) => JSON.parse(readFileSync(url, "utf8"));
 const realBrief = (name) => readJson(new URL(`${name}.json`, BRIEF_DIR));
 
-test("every authored Head Height brief assembles without throwing", () => {
-  const names = readdirSync(BRIEF_DIR).filter((f) => f.endsWith(".json"));
-  assert.ok(names.length >= 4, "the drill session authored four scenes");
-  for (const name of names) {
-    const brief = readJson(new URL(name, BRIEF_DIR));
-    const state = sceneRunnerState({ brief, runState: emptyRunState() });
-    assert.ok(state, `${name} produced no state`);
-    assert.ok(state.title, `${name} has no title to render`);
-    for (const beat of state.beats) {
-      assert.ok(beat.id, `${name} has a beat with no id — tick state would have nothing to key on`);
-      assert.ok(Object.values(BEAT_STATES).includes(beat.state), `${name}/${beat.id} resolved to a state the panel cannot render`);
-    }
-  }
-});
-
-test("every beat's npcRef resolves to a real cast member in its own brief", () => {
-  // A dangling npcRef renders a beat with no brief beside it — silently, and
-  // exactly when the GM reaches for the thing they needed.
-  for (const name of readdirSync(BRIEF_DIR).filter((f) => f.endsWith(".json"))) {
-    const brief = readJson(new URL(name, BRIEF_DIR));
-    for (const beat of brief.beats ?? []) {
-      if (!beat.npcRef) continue;
-      assert.ok(castFor(brief, beat.npcRef), `${name}/${beat.id} points at cast member "${beat.npcRef}", which that brief does not define`);
-    }
-  }
-});
-
-test("every beat's `when.beatRef` and `after` point at a beat that exists", () => {
-  // A gate on a beat id that does not exist is permanently pending: the beat
-  // never appears, and nothing anywhere says why.
-  for (const name of readdirSync(BRIEF_DIR).filter((f) => f.endsWith(".json"))) {
-    const brief = readJson(new URL(name, BRIEF_DIR));
-    const ids = new Set((brief.beats ?? []).map((b) => b.id));
-    for (const beat of brief.beats ?? []) {
-      if (beat.after) assert.ok(ids.has(beat.after), `${name}/${beat.id} is ordered after "${beat.after}", which does not exist`);
-      const gate = beat.when?.beatRef;
-      if (gate) assert.ok(ids.has(gate), `${name}/${beat.id} is gated on "${gate}", which does not exist`);
-    }
-  }
-});
-
-test("every handoutRef resolves, so a reveal control is never wired to nothing", () => {
-  for (const name of readdirSync(BRIEF_DIR).filter((f) => f.endsWith(".json"))) {
-    const brief = readJson(new URL(name, BRIEF_DIR));
-    const ids = new Set((brief.handouts ?? []).map((h) => h.id));
-    for (const beat of brief.beats ?? []) {
-      if (beat.handoutRef) assert.ok(ids.has(beat.handoutRef), `${name}/${beat.id} reveals "${beat.handoutRef}", which that brief does not define`);
-    }
-  }
-});
-
 // Four tests were removed here on 2026-09-13: the morning docket's clock, the
 // hall's authored fork, the lens's per-location hidden modifier, and the drift
 // guard between the two copies of that lens table. All four asserted against
@@ -413,19 +352,6 @@ test("every handoutRef resolves, so a reveal control is never wired to nothing",
 // thresholds, fork resolution, and hiddenAdjustment's per-location precedence.
 // What was lost with them is real-data coverage, and it comes back the moment
 // there is real data again to point at.
-
-test("the flag is solo, and nothing else in Intake Medicals is", () => {
-  // Repointed 2026-09-13 from the deleted Head Height morning brief to Session
-  // One, which carries the only solo beat left in the repo -- and a much more
-  // load-bearing one. Each kid is told privately that their blood screen came
-  // back irregular; the whole session turns on them working out afterwards
-  // that it happened to all six. If this beat ever becomes `table`, six people
-  // read at once what each of them was supposed to hear alone, and the scene's
-  // own climax is spent before it starts.
-  const brief = realBrief("episode-c1e1--intake-medicals");
-  const solo = brief.beats.filter((b) => b.delivery === DELIVERY.SOLO);
-  assert.deepEqual(solo.map((b) => b.id), ["the-flag"]);
-});
 
 test("an artefact is not held until it is granted, and granting is one-way", () => {
   const brief = { artefacts: [{ id: "form", title: "Form 12-B" }, { id: "photo", title: "A photograph" }] };
@@ -459,59 +385,6 @@ test("artefacts sharing a documentRef form one chain, ordered low clearance firs
   assert.equal(chains.size, 2, "the two memo versions are one document, the photo is its own");
   assert.deepEqual(chains.get("memo").map((a) => a.clearance), [0, 3], "lowest clearance first");
   assert.deepEqual(chains.get("photo").map((a) => a.id), ["photo"], "an artefact with no documentRef chains alone");
-});
-
-test("the real Act 1 Scene 1 carries an intro, an outro and an earnable artefact", () => {
-  const brief = readJson(new URL("episode-c1e1--intake-medicals.json", BRIEF_DIR));
-  const state = sceneRunnerState({ brief, runState: emptyRunState() });
-
-  assert.ok(state.goal, "the goal box has to have something in it");
-  // The opening can be a read-aloud rather than a separate "first thing" line (2026-10-04, the Runner pass: a first-thing
-  // fragment that only repeated the read-aloud's opening image was cut, as The Road In's was in the house-style rewrite).
-  assert.ok(state.intro.where && (state.intro.firstThing || state.intro.readAloud), "you cannot open a scene you have not been told the shape of");
-  assert.ok(state.outro.endsWhen, "a scene that does not say how it ends will sag past its own finish");
-  assert.ok(state.outro.tracks.length, "the outro is the only hook back up to the strategy layer");
-
-  // Every artefact the outro promises must actually exist in the brief.
-  const ids = new Set(state.artefacts.map((a) => a.id));
-  for (const ref of brief.outro.artefactRefs ?? []) {
-    assert.ok(ids.has(ref), `the outro hands over "${ref}", which this brief does not define`);
-  }
-  assert.equal(state.artefacts[0].granted, false, "nothing is held before it is earned");
-});
-
-test("The Road In precedes Intake Medicals, and Medicals no longer claims to be the campaign's first scene", () => {
-  // Regression guard for a real bug: adding a scene before an existing one
-  // left the existing one's own carriesIn note asserting something now false.
-  const episode = readJson(new URL("../data/episodes/episode-c1e1-mothers-maiden-name.json", import.meta.url));
-  const byId = Object.fromEntries(episode.scenes.map((s) => [s.id, s]));
-  assert.ok(byId["the-road-in"].order < byId["intake-medicals"].order, "The Road In must come first");
-
-  const medicals = realBrief("episode-c1e1--intake-medicals");
-  const carriesInText = JSON.stringify(medicals.intro.carriesIn);
-  assert.doesNotMatch(carriesInText, /campaign's first scene/i, "this claim is false now that The Road In exists");
-});
-
-test("The Road In does not stage a shared arrival -- the group forms at the medical, not here", () => {
-  // Ingram, 2026-09-09: "The medical waiting room IS the first time that
-  // this group of people is a group." Confirmed by absence: no beat here
-  // should describe the six of them noticing or meeting each other.
-  const brief = realBrief("episode-c1e1--the-road-in");
-  const text = JSON.stringify(brief.beats).toLowerCase();
-  assert.doesNotMatch(text, /notice each other|see (the |)five other|same queue as (the|each)/, "a shared-arrival beat would spend the group-forming moment early");
-});
-
-test("an insight check costs nothing mechanical on any outcome, in the real authored data", () => {
-  // The rule from design/encyclopaedia-checks.md, checked against both real
-  // instances rather than trusted from the doc alone.
-  const files = ["c1e1-the-medical", "c1e1-the-road-in"];
-  for (const file of files) {
-    const challenge = readJson(new URL(`../data/challenges/${file}.json`, import.meta.url));
-    for (const check of challenge.checks.filter((c) => c.insight)) {
-      const outcomes = Object.values(check.outcomes ?? {}).join(" ").toLowerCase();
-      assert.doesNotMatch(outcomes, /\blose\b|\blost\b|\bspend\b|\bspent\b|cost them|\bslice\b|\bstanding\b/, `${file}/${check.id} is tagged insight but its outcome text reads like a real cost`);
-    }
-  }
 });
 
 test("the assembled state carries everything the panel renders, and nothing it does not", () => {
@@ -586,53 +459,6 @@ test("a run stored before nudges existed (no `adjust`) reads exactly as it did",
 // 2026-09-27, after Ingram's full read (canon/decisions/D048.md): Scene 0 is the one scene with no skill rolls and no
 // questions, and it builds mystery: the four founders are not named, and the prophecy, where the rift stopped and
 // Cicada all come later. The Recall Knowledge answers the first re-read had added are gone.
-test("From Up Here is Scene 0: first in the episode, one speech with no cast, no rolls and no questions", () => {
-  const episode = readJson(new URL("../data/episodes/episode-c1e1-mothers-maiden-name.json", import.meta.url));
-  const sorted = [...episode.scenes].sort((a, b) => a.order - b.order);
-  assert.equal(sorted[0].id, "from-up-here");
-  assert.equal(sorted[1].id, "the-road-in");
-  assert.deepEqual(sorted[0].challengeRefs, []);
-  const brief = realBrief("episode-c1e1--from-up-here");
-  assert.deepEqual(brief.cast, []);
-  assert.ok(brief.beats.length >= 3, "the speech is at least three beats");
-  assert.ok(brief.beats.every((b) => b.mandatory && (b.kind ?? "action") === "action" && !b.challengeRef && !b.choicePoint && !b.when), "every beat is part of the speech: no rolls, no questions, nothing optional");
-  assert.ok(brief.beats.every((b) => b.readAloud), "every beat of the speech is written out");
-  assert.ok(!existsSync(new URL("../data/challenges/c1e1-from-up-here.json", import.meta.url)), "Scene 0 has no challenge");
-});
-
-test("From Up Here keeps to the player-facing rules: common knowledge only, nothing GM-only, the four not yet named", () => {
-  const spoken = realBrief("episode-c1e1--from-up-here").beats.map((b) => b.readAloud).join("\n");
-  for (const name of ["Kurose", "Minkai", "Kortos", "Absalom", "Golarion"]) {
-    assert.ok(spoken.includes(name), `the speech should name ${name}`);
-  }
-  // Held back for later in play (D048): the founders' names, where the rift stopped, the prophecy, Cicada.
-  assert.doesNotMatch(spoken, /Hyuck|Rupiah|Anabala|Shucks|Mordant|Pharasma|prophec|the gods|Cicada/i);
-  // GM-only material that must never be read to the table (LEDGER #26-#28).
-  assert.doesNotMatch(spoken, /Watcher|Observer|hull|starship|Envoy|Manako|mitflit|Gen(eration)? ?2|fumble|dropped|caught/i);
-  // Gen 1 Frames are never graceful (Mystery Ledger #11).
-  assert.doesNotMatch(spoken, /gracefully|carefully|delicately/i);
-});
-
-test("The Road In asks each player for their opening, then rolls their small problem on any skill against DC 15", () => {
-  const brief = realBrief("episode-c1e1--the-road-in");
-  const ids = brief.beats.map((b) => b.id);
-  assert.ok(ids.indexOf("your-opening") > ids.indexOf("the-letter"));
-  assert.equal(ids.indexOf("the-small-problem"), ids.indexOf("your-opening") + 1, "the roll follows the questions for the same player");
-  assert.ok(!ids.includes("a-flourish") && !ids.includes("six-roads-in"), "the old optional flourish is replaced, not kept alongside");
-  for (const id of ["your-opening", "the-small-problem"]) {
-    const beat = brief.beats.find((b) => b.id === id);
-    assert.equal(beat.mandatory, true);
-    assert.equal(beat.delivery, "each");
-  }
-  const challenge = readJson(new URL("../data/challenges/c1e1-the-road-in.json", import.meta.url));
-  const check = challenge.checks.find((c) => c.id === "the-small-problem");
-  assert.equal(check.anySkill, true);
-  assert.deepEqual(check.skillOptions, []);
-  assert.equal(check.dc.value, 15, "a normal level-1 DC");
-  const outcomes = Object.values(check.outcomes).join(" ").toLowerCase();
-  assert.doesNotMatch(outcomes, /\blose\b|\bspend\b|cost them|\bslice\b/, "a bad roll here is a story, never a cost");
-});
-
 test("emptyRunState carries a results bag for each character's own result, apart from ticked (2026-10-04, D059)", () => {
   const state = emptyRunState();
   assert.deepEqual(state.results, {});
@@ -640,3 +466,6 @@ test("emptyRunState carries a results bag for each character's own result, apart
   // A run stored before the bag existed still reads as a beat that is simply not done.
   assert.equal(beatState({ id: "x" }, { ticked: {} }), BEAT_STATES.ACTIVE);
 });
+
+// 13 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier1-scene-brief.test.mjs.

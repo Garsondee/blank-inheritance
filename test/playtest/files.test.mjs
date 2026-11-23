@@ -247,8 +247,10 @@ test("at the door: a note files a finding with evidence and the right channel, a
 
 test("the monitors a poller runs file a leak once per line whichever seats show it, and a click-swallower, without anyone asking", async () => {
   await withHub(async ({ hub }) => {
+    // a stand-in secret (the QA Agent, 2026-11-23): the real list came from the old Book, which left with the old plot (D154)
+    hub.authored = { books: [], items: [], canaries: ["The GM-only line a player must never see on their own screen."] };
     const secret = hub.loadAuthored().canaries[0];
-    assert.ok(secret, "the real scenes have a Secret: line to be planted");
+    assert.ok(secret, "the stand-in secret is there to be planted");
     for (const id of ["P1", "P2"]) {
       const seat = hub.seats.get(id);
       seat.probe = async (name) => (name === "leakUi" ? { ui: [{ canary: secret.slice(0, 80), where: "visible page text" }] } : {});
@@ -288,6 +290,8 @@ test("a seat whose page is navigating is skipped by the monitors rather than sto
     hub.seats.get("P1").detect = async () => {
       throw new Error("Execution context was destroyed");
     };
+    // a stand-in secret (the QA Agent, 2026-11-23): the real list came from the old Book, which left with the old plot (D154)
+    hub.authored = { books: [], items: [], canaries: ["The GM-only line a player must never see on their own screen."] };
     const secret = hub.loadAuthored().canaries[0];
     hub.seats.get("P2").probe = async () => ({ ui: [{ canary: secret.slice(0, 80), where: "visible page text" }] });
     hub.seats.get("P2").detect = async () => ({});

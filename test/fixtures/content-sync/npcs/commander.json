@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "commander",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": null,
+  "role": "The Commander",
+  "pole": "mission-above-individuals",
+  "affiliation": "directorate",
+  "canon": "commander",
+  "openQuestionRefs": [],
+  "status": "placeholder — not yet named or cast"
+}

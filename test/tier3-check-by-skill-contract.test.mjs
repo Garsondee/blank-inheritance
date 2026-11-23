@@ -45,12 +45,9 @@ test("the Results' tabs and notes are real, styled CSS", () => {
 // one is worse than not having this field at all") -- add to this list
 // alongside the data whenever a new one is authored, so the sweep this was
 // built for (#183) stays covered by a test instead of by memory.
-const CHECKS_WITH_BY_SKILL = [
-  { file: "c1e1-the-errand.json", checkId: "the-storekeeper" },
-  { file: "c1e1-the-errand.json", checkId: "read-the-old-man" },
-  { file: "c1e1-the-errand.json", checkId: "the-mark-again" },
-  { file: "c1e1-the-road-in.json", checkId: "a-mark-at-head-height" }
-];
+// Empty since 2026-11-23: its four entries were the old plot's Errand and Road In checks, retired with it (D154; the original
+// file is quarantine/tests/tier3-check-by-skill-contract.test.mjs). Add 2.0's checks here as they are given a bySkill table.
+const CHECKS_WITH_BY_SKILL = [];
 
 for (const { file, checkId } of CHECKS_WITH_BY_SKILL) {
   test(`REAL DATA: ${file}#${checkId} has a genuinely different consequence per listed skill, not N copies of the same line`, () => {

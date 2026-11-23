@@ -79,11 +79,6 @@ test("convergeTokensOnHub shares the SAME calibration, graph, and hop planning a
   assert.match(fn[0], /animateTokenAlongHops\(/, "no longer reuses the shared per-hop animation function animateOnHub itself uses");
 });
 
-test("demo-runner's converge-on-gate step is the only caller today, and it targets six real, distinct origins converging on one real destination", () => {
-  const demoRunner = readFileSync(path.join(moduleRoot, "foundry", "demo-runner.mjs"), "utf8");
-  assert.match(demoRunner, /convergeTokensOnHub\(moves\)/);
-});
-
 test("convergeTokensOnHub cuts the viewed canvas to the hub itself before moving anything — the exact live bug found 2026-09-23 (tokens moved correctly, but nothing was visible because the viewed scene never changed)", () => {
   const fn = travel.match(/export async function convergeTokensOnHub\([\s\S]*?\n\}/);
   assert.ok(fn, "convergeTokensOnHub is missing");
@@ -101,3 +96,6 @@ test("scene-build stamps every real scene with the same locationRef flag travel.
   assert.match(book, /import \{ needsTravel \} from "\.\.\/core\/travel-trigger\.mjs";/, "the Book's Go live asks the travel gate");
   assert.match(travel, /HUB_SOURCE_ID\s*=\s*"the-city"/, "travel.mjs's hub scene id no longer matches scene-set.json's own \"the-city\" hub entry");
 });
+
+// The tests of the two OLD demos (Episode One's integration walk and The Road In's map walk) are retired with the old plot
+// (D154, card bi-a67, 2026-11-23); the whole original is quarantine/tests/tier3-travel-contract.test.mjs.

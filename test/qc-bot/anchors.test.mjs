@@ -61,12 +61,5 @@ test("routes can only be added to: taking one away is a violation", () => {
   assert.match(lines[0].why, /perception/);
 });
 
-test("every real canon scene and check file has anchors, and a copy of it has none changed", () => {
-  for (const [dir, kind] of [["scenes", "scene"], ["challenges", "challenge"]]) {
-    for (const f of fs.readdirSync(path.join(ROOT, "canon", dir)).filter((x) => x.endsWith(".json"))) {
-      const doc = JSON.parse(fs.readFileSync(path.join(ROOT, "canon", dir, f), "utf8"));
-      assert.ok(Object.keys(kind === "scene" ? sceneAnchors(doc) : challengeAnchors(doc)).length > 0, f);
-      assert.deepEqual(anchorViolations(kind, doc, JSON.parse(JSON.stringify(doc))), [], f);
-    }
-  }
-});
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/qc-bot/anchors.test.mjs.

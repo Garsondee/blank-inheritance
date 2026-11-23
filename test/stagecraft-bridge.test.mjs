@@ -25,17 +25,17 @@ const briefOf = (scene) => scene.briefRef
 
 test("the stages file is where the bridge looks for it, and says what it is for", () => {
   assert.equal(path.join(root, "module", STAGES_PATH.replace(/^modules\//, "")), path.join(moduleDir, "stagecraft", "stages.json").replace(/\\/g, path.sep));
-  assert.ok(Object.keys(stages.stages).length >= 3, "three scenes at least are stages (the centipede fight and two more)");
+  assert.ok(Object.keys(stages.stages).length >= 1, "the file holds at least one stage (only the test beds, since the old plot left on 2026-11-23)");
   assert.equal(stages.skin, "brass");
 });
 
-test("every stage is a built scene of Episode One, a haunt or a test bed, and its painting is that scene's own art", () => {
+test("every stage is a built scene (a story scene or a test bed), and its painting is that scene's own art", () => {
   for (const [id, entry] of Object.entries(stages.stages)) {
     const scene = sceneSet.scenes.find((s) => s.id === id);
     assert.ok(scene, `${id} is not in the scene set`);
     // the test beds (Ingram, 2026-11-21): five paintings measured by scene geometry, in their own folder, with no story
     if (scene.group === "stagecraft-tests") assert.equal(scene.briefRef, undefined, `${id} is a test bed and carries no story`);
-    else assert.match(scene.briefRef, /^(episode-c1e1--|rest--|discovery--)/, `${id} is an Episode One scene or a haunt`);
+    else assert.ok(scene.briefRef, `${id} is a story scene, so it names its brief`);
     assert.equal(entry.description.painting.src, `modules/blank-inheritance/assets/scenes/${scene.art}.webp`, `${id} paints with its own art`);
     assert.ok(existsSync(path.join(moduleDir, "assets", "scenes", `${scene.art}.webp`)), `${scene.art}.webp is not in the module`);
   }
@@ -50,23 +50,42 @@ test("every description is one Stagecraft understands without a complaint", () =
   }
 });
 
-test("the centipede fight is one of them, and the nest waking calls six centipedes with art that is shipped", () => {
-  const entry = entryFor(stages, "e1-flood-tunnel");
-  const summons = summonsForTrigger(entry, "nest-wakes");
-  assert.equal(summons.length, 6);
-  assert.equal(new Set(summons.map((s) => s.id)).size, 6, "six different cards");
-  for (const s of summons) {
-    assert.ok(entry.places[s.id], `${s.id} has a place to stand`);
-    if (existsSync(path.join(moduleDir, "assets", "stage"))) assert.ok(existsSync(path.join(root, "module", "blank-inheritance", s.img.replace("modules/blank-inheritance/", ""))), `${s.img} is not in the module`);
+// The old plot's centipede fight (e1-flood-tunnel, "The nest wakes") was retired on 2026-11-23 (D154); its test is kept as
+// it was in quarantine/tests/stagecraft-bridge.test.mjs. The trigger mechanism is tested on a stage of its own here, and
+// every trigger a shipped stage carries is held to the same rules.
+test("a trigger summons the cards it names, each with a place to stand; an unknown trigger or no stage summons nobody", () => {
+  const fixture = {
+    places: { "foe-1": [0.4, 0.8], "foe-2": [0.6, 0.8] },
+    onTrigger: { "they-come": { summon: [{ id: "foe-1", name: "Foe", img: "x.webp" }, { id: "foe-2", name: "Foe", img: "x.webp" }] } }
+  };
+  assert.deepEqual(summonsForTrigger(fixture, "they-come").map((s) => s.id), ["foe-1", "foe-2"]);
+  assert.deepEqual(summonsForTrigger(fixture, "something-else"), []);
+  assert.deepEqual(summonsForTrigger(null, "they-come"), []);
+
+  for (const [id, entry] of Object.entries(stages.stages)) {
+    for (const trigger of Object.keys(entry.onTrigger ?? {})) {
+      const summons = summonsForTrigger(entry, trigger);
+      assert.equal(new Set(summons.map((s) => s.id)).size, summons.length, `${id} ${trigger}: different cards`);
+      for (const s of summons) {
+        assert.ok(entry.places?.[s.id], `${id} ${trigger}: ${s.id} has a place to stand`);
+        if (existsSync(path.join(moduleDir, "assets", "stage"))) assert.ok(existsSync(path.join(root, "module", "blank-inheritance", s.img.replace("modules/blank-inheritance/", ""))), `${s.img} is not in the module`);
+      }
+    }
   }
-  assert.deepEqual(summonsForTrigger(entry, "something-else"), []);
-  assert.deepEqual(summonsForTrigger(null, "nest-wakes"), []);
 });
 
-test("the trigger that wakes the nest is really in the flood tunnel scene, so the two cannot drift apart", () => {
-  const brief = JSON.parse(readFileSync(path.join(root, "data", "scene-briefs", "episode-c1e1--flood-tunnel.json"), "utf8"));
-  const triggers = brief.beats.flatMap((b) => b.triggers ?? []);
-  assert.ok(triggers.some((t) => t.id === "nest-wakes"), "the brief no longer has a trigger called nest-wakes");
+// Was the centipede fight's own check ("nest-wakes" in the flood tunnel's brief), retired with the old plot on 2026-11-23
+// (D154; the original is in quarantine/tests/stagecraft-bridge.test.mjs). The rule holds for every stage: a trigger a stage
+// answers is one its scene's brief really fires, so the two cannot drift apart.
+test("every trigger a stage answers is one its scene's brief really fires, so the two cannot drift apart", () => {
+  for (const [id, entry] of Object.entries(stages.stages)) {
+    const wanted = Object.keys(entry.onTrigger ?? {});
+    if (!wanted.length) continue;
+    const scene = sceneSet.scenes.find((s) => s.id === id);
+    assert.ok(scene?.briefRef, `${id} answers triggers but its scene has no brief to fire them`);
+    const fired = new Set((briefOf(scene).beats ?? []).flatMap((b) => b.triggers ?? []).map((t) => t.id));
+    for (const trigger of wanted) assert.ok(fired.has(trigger), `${id}: the brief no longer has a trigger called ${trigger}`);
+  }
 });
 
 test("anyone a stage entry names a place for is a person in that scene's cast, or a summon", () => {

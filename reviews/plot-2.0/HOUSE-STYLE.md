@@ -156,6 +156,10 @@ Correct this file as freely as any other. A note beginning **IB:** works here to
   (it can still be edited later, but we both agree it's gone through enough thought that it's good enough to
   play/run)" (C61, D144). So a scene is finished when both of us think it has had enough thought to be run, not
   when it is perfect; and the description is written for you to read, not a log.
+- **Awkward questions, asked as we go.** "we should try to QA the actual prose / narrative as we go along if possible
+  and work together on the solution" (C71, D157). So every scene is asked whether it is good writing, and every reader
+  hunts its holes (`PAIZO-CONTENT-COMPLETE.md`, The writing). A small hole is fixed, and you are told what was found
+  and what changed; a big one comes to you, with its context, for us to solve together.
 - **No budget on length.** "I really really don't want you to choke yourself with a limited budget". "We're not
   tinkering around the edges here, we're doing big work" (C12).
 - **A Book has a size.** "we wouldn't want the entire adventure to be much longer than around 4-5 years" (C13).

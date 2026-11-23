@@ -33,6 +33,28 @@ export function isRetired(flags) {
 }
 
 /**
+ * The seed of the first landing code's own lobby, "Directorate HQ — Lobby" (foundry/landing-scene.mjs builds it, unflagged,
+ * when a world has no authored landing scene).
+ */
+export const FALLBACK_LOBBY_SEED = "landing-scene";
+
+/**
+ * Is this scene the first landing code's stray fallback lobby, now that the scene set has an authored landing? (Boss Agent,
+ * 2026-11-23: retire it, never delete.) Recognised only by its deterministic id AND having no module flags at all, so a scene
+ * a person made, or one this pipeline built and flagged, can never match. Never while no authored landing exists, because
+ * then the fallback is the only landing there is.
+ *
+ * @param scene { id, moduleFlags }  its id and its `flags["blank-inheritance"]`
+ * @param opts  { fallbackId, authoredLandingExists }  deriveFoundryId(FALLBACK_LOBBY_SEED), and whether a scene flagged
+ *              kind "landing" exists
+ */
+export function isStrayFallbackLobby(scene, { fallbackId, authoredLandingExists }) {
+  if (!authoredLandingExists || !fallbackId || scene?.id !== fallbackId) return false;
+  const own = scene.moduleFlags;
+  return !own || (typeof own === "object" && Object.keys(own).length === 0);
+}
+
+/**
  * What retiring one document changes.
  *
  * @param doc  { documentName, moduleFlags, ownership }  its type, its `flags["blank-inheritance"]`, its ownership

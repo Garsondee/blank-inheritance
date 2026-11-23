@@ -203,6 +203,7 @@ the old plot is replaced). Then each goes through scene geometry (section 2a). A
 
 | Scene | Place | File | Status |
 | --- | --- | --- | --- |
+| E1 Cold open, First light | The glass crater at first light under Absalom's walls, two hundred years ago; no figures (the six are cards on the rim) | `place-first-light.png` | two candidates with the Boss (round 21, D153): `named/first-light-walls.png` (close walls, open floor in front) and `named/first-light-sunrise.png` (the sun coming up behind the towers); reserve `named/first-light-reserve.png` |
 | E1 S1 From Up Here | The world from very high up: the bay, the city, the island | `place-from-up-here.png` | her pick (round 15): her own hand-painted version, the artificial island made much smaller beside the city, under its mountains and the curve of the world |
 | E1 S2 The Road In | The ferry coming in past the breakwater | `place-the-road-in.png` | her pick (round 20): her own upscaled edit, the bow deck across the front, the temple hill, a low walled sea fortress on its rocks at the end of a long low bridge |
 | E1 S3 Intake Medicals | The intake hall: a school crossed with a passport office | `place-intake-medicals.png` | chosen (round 13): a grilled counter of forms and stamps, school benches, Mordant's screen and sample tubes |

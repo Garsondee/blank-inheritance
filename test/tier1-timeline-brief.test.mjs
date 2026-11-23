@@ -158,24 +158,6 @@ test("the together view has all four parts and knows the newest record", () => {
 
 const snap = snapshot(loadModel());
 
-test("REAL DATA: Episodes One and Two each read as an episode, with their pages, cast, places and questions", () => {
-  assert.deepEqual(episodesOf(snap).map((e) => e.key), ["c1e1", "c1e2", "haunts"]);
-  for (const key of ["c1e1", "c1e2"]) {
-    const b = briefEpisode(snap, key);
-    assert.ok(b.pages.length >= 10 && b.minutes > 150, `${key}: ${b.pages.length} pages, ${b.minutes} minutes`);
-    assert.ok(b.cast.length >= 10 && b.mentioned.length >= 10);
-    assert.ok(b.places.length >= 5, `${key} is set in ${b.places.length} places`);
-    assert.ok(b.told.length >= 30);
-    assert.ok(b.raised.length >= 3);
-    assert.ok(b.setsUp.length >= 6, "it sets things up across the campaign");
-    assert.ok(b.setsUp.every((c) => c.facts.length || c.beats.length));
-    assert.ok(b.health.open > 0 && b.health.pencil > 0);
-  }
-  const one = briefEpisode(snap, "c1e1");
-  assert.ok(one.cast.some((c) => c.entity === "section-officer" && c.pages.length >= 3));
-  assert.ok(one.raised.some((q) => q.id === "who-is-rand"));
-});
-
 test("REAL DATA: the together view sees both of us in canon, and the hand-off counts only real asks", () => {
   const t = togetherOf(snap);
   assert.equal(t.authorship.total, snap.facts.length);
@@ -196,10 +178,5 @@ test("IMPROVISED ideas are shown with the episode they name, and only that one, 
   assert.deepEqual(briefEpisode(SNAP, "c1e1").improvised, []);
 });
 
-test("REAL DATA: the improvised proposals for Episodes One and Two are in canon as pencil ideas and appear on the right episode", () => {
-  const one = briefEpisode(snap, "c1e1").improvised.map((i) => i.id);
-  const two = briefEpisode(snap, "c1e2").improvised.map((i) => i.id);
-  assert.deepEqual(one, ["idea--improvised-marks-testimony", "idea--improvised-irregular-docket"]);
-  assert.deepEqual(two, ["idea--improvised-tarp-testimony", "idea--improvised-tarp-absence"]);
-  for (const i of snap.ideas.filter((x) => /^IMPROVISED/.test(x.text))) assert.ok(i.status === "sketch" && i.by === "claude" && i.state === "live", `${i.id} is Claude's live pencil, never a fact`);
-});
+// 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier1-timeline-brief.test.mjs.

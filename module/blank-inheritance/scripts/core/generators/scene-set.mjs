@@ -208,3 +208,18 @@ export function pinJournalPage(scene, location, { sceneId = null } = {}) {
     text: { format: 1, content: lines.join("\n") || `<p>${scene.name}</p>` }
   };
 }
+
+/**
+ * Which authored soundscape a planned scene binds to, or null. A story scene and its soundscape share the scene-brief id
+ * (`briefRef`), as before. A scene with no brief (the landing, a hub) binds to a soundscape keyed by its own scene-set id
+ * instead: the landing "lobby" opens the campaign on Ingram's overture (D159; the Boss Agent, 2026-11-23). A brief wins when
+ * both exist.
+ *
+ * @param {{briefRef?: string|null, sourceId?: string|null}} plan
+ * @param {Set<string>} soundscapeIds
+ */
+export function soundscapeIdFor(plan, soundscapeIds) {
+  if (plan?.briefRef && soundscapeIds.has(plan.briefRef)) return plan.briefRef;
+  if (!plan?.briefRef && plan?.sourceId && soundscapeIds.has(plan.sourceId)) return plan.sourceId;
+  return null;
+}

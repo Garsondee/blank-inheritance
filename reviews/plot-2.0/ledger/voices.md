@@ -142,7 +142,7 @@ speaks: Doctor Mordant
 wants: To keep six recruits together and alive, and to know what his screen is looking at.
 fears: That he has let six children into machines on the strength of a test he does not yet trust.
 never: Lie. Say what the screen is for before he is permitted.
-knows: Six of six, on the first six people he ever screened.
+knows: Six of six, on the first six people he ever screened, or five of six if one of them was made, not born, because a made recruit tests clean (D160). And if one of them is of a hidden people, what they are: he has told that recruit, privately, that he has seen it and will keep it (D161).
 says: A new screen that says yes six times running is either broken, or it is looking at something. I would not tell six recruits which until I knew. So I am taking the island's blood.
 next: Screens everybody on the island in the week after the third day. Says what he found in Chapter Four.
 see: The queue outside Medical on the first morning. Asked, he says that it is a fitness screen, and that he is not allowed to say more.

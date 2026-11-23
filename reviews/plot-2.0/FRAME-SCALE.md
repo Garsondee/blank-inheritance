@@ -63,9 +63,8 @@ it, plan it, "and even test as raw numbers".
 
 - The sf2e system (version 1.4.1) has eight kinds of actor: character, NPC, hazard, loot, party, familiar, army and
   vehicle. The vehicle actor is meant for GM Core's vehicles, which by the rules are objects that cannot act, and the
-  army actor for PF2E's warfare rules; neither has been read in the code yet. Neither is yet a machine a pilot fights
-  in. Whether one of them can be bent to it, or the
-  pilot's own sheet carries the machine, is step 6's question.
+  army actor for PF2E's warfare rules. Read in the code on 23 November: the vehicle actor holds only gear and
+  actions, never a Strike, so it cannot be a machine a pilot fights in. Step 6 has what can.
 - The NPC Agent already makes foes and hazards as GM-only actors, and people as neutral ones.
 
 ### In Book One
@@ -193,8 +192,342 @@ What it shows, in plain words:
 5. ◇ **So, for step 4:** a vehicle's turn is mostly its abilities (scout, spot, carry, screen), with a weapon that
    still counts; a Frame's turn is the fight.
 
-**Next, part 3:** the other direction. What the big foes' blows do to the six's Frames, to their vehicles, and to
-anybody on foot, with no death unless a player chooses it (D148).
+## Step 2 · part 3: the other way, the foes' blows (22 November)
+
+The same big foe, four levels above the six, with GM Core's high attack and high damage for its level, makes two
+Strikes a round (the second at −5), all on one target. A recruit's AC and Hit Points are my assumptions (◇: AC 18 at
+level 1, and Hit Points 8 plus 12 a level) until step 4 reads the classes; armour adds +1 AC from level 5 (Player
+Core's grades). The machines are my proposals (◇).
+
+**E. How many rounds each lasts:**
+
+| Level | The foe hits | A recruit on foot | A vehicle | A Frame, twice its pilot's HP | ◇ A Frame, three times, hardness 5 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | +15, 2d8+7 | 0.6 | 0.7 | 1.5 | 2.9 |
+| 2 | +17, 2d8+9 | 0.8 | 0.9 | 1.9 | 3.6 |
+| 3 | +18, 2d10+9 | 1.0 | 1.2 | 2.3 | 4.3 |
+| 4 | +20, 2d10+11 | 1.0 | 1.2 | 2.4 | 4.4 |
+| 5 | +21, 2d10+13 | 1.2 | 1.5 | 3.0 | 5.3 |
+| 6 | +23, 2d12+13 | 1.3 | 1.5 | 2.9 | 5.1 |
+
+**F. Which Frame lasts the fight:** the same foe and the same blows, each Frame with AC 2 higher than its pilot's
+unless the column says otherwise.
+
+| Level | Twice the HP | Three times | Three times, hardness 5 | Twice, hardness 10 | Three times, AC 4 higher | Four times |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.5 | 2.2 | 2.9 | 2.9 | 2.7 | 2.9 |
+| 2 | 1.9 | 2.8 | 3.6 | 3.2 | 3.4 | 3.7 |
+| 3 | 2.3 | 3.5 | 4.3 | 3.7 | 4.3 | 4.6 |
+| 4 | 2.4 | 3.6 | 4.4 | 3.6 | 4.5 | 4.8 |
+| 5 | 3.0 | 4.5 | 5.3 | 4.4 | 5.5 | 6.0 |
+| 6 | 2.9 | 4.4 | 5.1 | 4.1 | 5.4 | 5.9 |
+
+What it shows, in plain words:
+
+1. **Anybody on foot within a big foe's reach goes down in about one round.** A Frame-scale fight is no place for a
+   recruit on foot. By your rule (D148) a recruit who falls is dying, not dead: out of the fight, and pulled clear.
+2. **A vehicle that a big foe catches lasts about a round.** That is the price of its speed, and it fits your brief:
+   a vehicle wins by never being where the foe can reach it, and it needs an ability to slip away or to screen the
+   others. When one is wrecked, its pilot is thrown clear, hurt and in a worse place, but alive (D148). In your
+   September notes even the smallest vehicle carried up to three people, so a vehicle is also how the six pull out
+   anybody who falls.
+3. **A Frame with twice its pilot's Hit Points falls in two or three rounds** when the big foe picks on it. That is
+   not enough to "stand toe to toe" through a fight of three to five rounds.
+4. ◇ **My proposal: three times its pilot's Hit Points, AC 2 higher, and hardness 5,** taken off every hit, even a
+   Frame-scale one. Then a Frame the big foe picks on lasts three and a half to five rounds from level 2, about the
+   length of the fight. Four times the Hit Points does a little better; hardness 10 alone does worse, because the
+   foe's hits are large.
+5. **Level 1 is brutal whatever the Frame,** at under three rounds, because a foe four levels above a level 1 party
+   is SF2E's extreme matchup. So the first Frame-scale fights should be built from smaller foes: two foes two levels
+   above the six, say, rather than one four above.
+
+**What step 2 found, in short.** Toughness, not physical resistance, separates the two scales, and at Frame scale
+SF2E's own numbers do the rest (◇ the mirror). A vehicle's worth is its help, and its safety is its speed. A Frame
+needs about three times its pilot's Hit Points and some hardness to stand toe to toe. And anybody on foot stays out
+of reach.
+
+---
+
+## Step 3 · The scale and the map (22 November)
+
+**The painting** is 12.4 km square at one metre a pixel (`data/map/campaign-map.json` gives it as 12,400 pixels, in
+four quarters). Its own grid, of 200 m squares, is for travel.
+
+**◇ My proposal.**
+
+- **A square is 10 m:** the footprint of one Frame, a machine "the height of a house". So at Frame scale a Frame is
+  what a person is at personnel scale, one square, and SF2E's rules for reach, flanking and areas read the same.
+- **A round is six seconds,** as at personnel scale, so both scales share one initiative, and a recruit on foot and a
+  Frame act in the same round.
+- **Speeds,** for one Stride:
+
+| Who | Squares a Stride | Metres | What it means |
+| --- | ---: | ---: | --- |
+| A Frame | 1 (2 with the boiler pushed) | 10 | a walk, for a machine the height of a house: about 18 km/h |
+| A vehicle on land | 3 to 5 | 30 to 50 | a truck at the low end, the motorcycle at the top: about 55 to 90 km/h |
+| A vehicle on water | 2 | 20 | the amphibious jeep, swimming |
+| The helicopter | 8 | 80 | about 145 km/h: nothing else on the field comes close |
+| A recruit on foot | under 1 | 7.5 | cannot keep up: on foot, you act where you stand |
+
+(Corrected on 23 November. My first speeds counted a Stride, one action of about two seconds, as if it were a whole
+round, and so had a slow digger walking at forty or fifty kilometres an hour.)
+
+- **Where it is fought.** A Frame-scale fight is a scene of its own: a crop of the city map about 150 to 250 m across
+  (15 to 25 squares, the size of an ordinary battle map), cut by the Atlas from the painting of record, and scaled up
+  so that a square is easy to see. A Frame needs several rounds to cross it, a vehicle one, the helicopter a Stride or
+  two. The painting's own streets, roofs and water are the ground. The Combat / Encounter Map Agent builds and keys
+  it, and I rule on its terrain.
+- **The ground, read from the painting:**
+  - a street is open, and a narrow or stepped lane is closed to a Frame (the door);
+  - a low building, of one or two storeys, is difficult terrain, and every roof a Frame wades through is counted;
+  - a tall building blocks, and gives cover to whatever is behind it;
+  - a tram wire is a hazard to a Frame walking under it (◇ a Reflex save, or snagged and shocked);
+  - shallow water is difficult for a Frame and open to a boat;
+  - a crowd is an objective, not ground: no Frame steps where people stand, and clearing them (a loudhailer, a
+    whistle, a vehicle's siren) opens the street.
+- **The three rules still decide where a Frame may fight at all:** the plate, the mile and the door.
+
+---
+
+## Step 4 · The turns, built to be fun (22 November)
+
+Your test is whether it feels "interesting, fun or different to SF2E combat". SF2E already gives a good fight, so
+these are the things bolted on. Every one is mine (◇), for our talk.
+
+1. **Your machine is a second character,** with a full sheet of its own (your ruling of 23 November, D158; step 6
+   has how). Each machine has a name painted on it, a quirk (the kettle whistles when it is happy; the crane leans
+   left), a temper that its boiler sets (steady, strained, redlined), and a crew chief: somebody who runs beside it,
+   with a want of their own. The GM gives the machine a moment in most fights. Between fights it has needs (parts,
+   repairs, its crew chief's want), so it is a character in the city as well as a tool.
+2. **The pilot drives, and the machine acts.** In a Frame, the pilot spends three actions a turn on the machine: a
+   Stride, a Strike (with the pilot's own attack bonus), a tool, or a push of the boiler. The pilot's own skills still
+   count: Piloting for tight ground, Crafting for a field repair, Perception for a weak point, Diplomacy or
+   Intimidation through the loudhailer. A spellcaster's magic goes through the Frame and reaches across the city: a
+   spell cast through it works at Frame scale, at a cost in heat.
+3. **The boiler: push it, at a risk.** Every Frame has a heat track from cold to redline, 0 to 6. Pushing the boiler
+   gives an extra action, a longer Stride or a bigger hit, for 2 heat. The Frame sheds 1 heat at the end of each
+   turn, or 3 if its pilot blows the whistle. At redline the boiler must vent: the Frame is slowed until it does, or
+   its pilot holds it with a Crafting check, and on a critical failure the boiler blows and the Frame is wrecked, its
+   pilot thrown clear (D148). It is push-your-luck, and it gives each Frame a sound and a mood.
+4. **Tools do more than guns.** Each tool is a role action, as GM Core's starship scenes have them: two actions, a
+   check, and four results.
+   - The grab: hold a foe, lift a tram as a shield, catch something falling, steady a ferry.
+   - The winch: drag a foe or a friend two squares, or anchor against a tide or a fall.
+   - The spoil chute: a cloud of spoil, for concealment in a burst.
+   - The whistle: shed heat, and frighten things that hate a sound.
+   - The work lamps: dazzle, show what hides, and hold the eye of things that run from a hard light.
+   - The loudhailer: clear a crowd, or rally the city's people.
+
+   Book One already says it: in every machine fight there is "a job for a tool that is not the gun".
+5. **Vehicles play the support game.** Each has a weapon that still counts, and a signature trick that the numbers
+   say matters more (in step 2, a spotted foe made the split party's fight a quarter shorter):
+   - Spotter: mark a weak point, and the foe is off-guard to everybody until your next turn.
+   - Runner: carry up to three people out of reach, the downed first.
+   - Screen: draw the foe's attention (it must strike you or take a penalty), then slip away on your speed.
+   - Relay: the Frames hear only the net, so give a Frame's pilot your reaction.
+   - Tow: a cable to haul a Frame clear, or to trip a foe.
+   - Supply: a run with spares, which sheds a Frame's heat or patches its plate.
+   - Eyes, the helicopter's own: it sees the whole field, so it finds a weak point from anywhere, and no cover hides a
+     foe from it.
+
+   A player changes vehicle between fights to change their game.
+6. **Weak points turn teamwork into damage.** Every Frame-scale foe has one or two, hidden. A vehicle or anybody on
+   foot finds them (Perception, or Recall Knowledge, against the foe's DC). A found weak point leaves the foe
+   off-guard, and a critical hit on it adds an effect of its own: staggered, slowed, a tool torn away.
+7. **The brave fool on foot.** On foot you cannot fight a big foe, but you can do one daring thing a fight: climb it
+   (Athletics against its Reflex DC; while you cling, its blows cannot reach you, but it can try to shake you off),
+   plant a charge on a weak point, carry a child out of a building, or reach the controls of a wrecked machine. A
+   recruit who falls on foot is out of the fight, never dead (D148).
+8. **The city is fragile, and it is watching.** Every roof broken and every tram thrown is counted, and the count
+   moves standing at the end of the fight. A fight won with the city standing is worth more than one won through it:
+   Book One's theme, that the first blow is usually a mistake, in numbers.
+9. **The big foes are puzzles as well as fights.** The things from the sea are creatures and complex hazards at once
+   (`GM-CORE.md`, issue 3). Each has a habit (it comes at warmth, at sound, at whatever runs) and a routine with a
+   clock, and a fight can be won without a blow, by leading, holding or starving it, as the fish market is.
+
+---
+
+## Step 5 · A first catalogue (22 November)
+
+All of it is mine (◇): names, tools and numbers to argue over. A machine's Hit Points and AC come from its pilot's:
+for a Frame, three times the Hit Points, AC 2 higher and hardness 5; for a vehicle, the pilot's Hit Points and AC 2
+higher (step 2).
+
+**Frames: clunky utility machines, no combat models.**
+
+| Frame | What it is for | Its tools | A quirk, for the player to make their own |
+| --- | --- | --- | --- |
+| The digger (Section Nine's model) | the all-rounder | grab, winch, spoil chute | its boiler sings when it works hard |
+| The crane | reach | a hook that grabs three squares away; a counterweight that cannot be shoved | it leans |
+| The hauler | lifting | carries a tram, or a crowd's worth of people; a shove like a landslide | it will not reverse |
+| The kettle | heat and steam | a cone of scalding steam; the loudest whistle; a longer heat track | it whistles when happy |
+| ◇ The pump | water | a water cannon that knocks back, puts out fires and holds back a tide | it leaks |
+| ◇ The pile-driver | one great blow | the biggest single hit, and the slowest Stride | the ground shakes as it walks |
+
+**Vehicles: old, outdated 1950s military ones,** because Section 9 comes last for gear (your ruling of 23 November,
+D156): simple scout and recon vehicles, jeeps, and one very early helicopter. The Frames walk (D70); of the vehicles,
+only the helicopter flies.
+
+| Vehicle | Squares a Stride | Its trick | Carries |
+| --- | ---: | --- | ---: |
+| A jeep, with a mounted machine gun | 4 | Spotter: from its open seat, it marks a weak point | 3 |
+| A dispatch rider's motorcycle with a sidecar | 5 | Relay: the net's runner, lending a pilot its reaction | 1 |
+| A light armoured scout car, with a small turret | 3 | Screen: armour enough to draw the foe and take one blow more | 2 |
+| An amphibious jeep, for a harbour city | 3, or 2 on water | Runner: carries three out, over land or water | 3 |
+| A canvas-backed light truck | 3 | Supply and Tow: spares, cables, and a crew chief aboard | 6 |
+| An anti-aircraft searchlight truck | 3 | Spotter, by light: it dazzles and reveals | 2 |
+| A field ambulance | 4 | Runner, with a medic for the downed | 3 |
+| A very early helicopter, with a bubble canopy | 8 | Eyes, and a platform: one passenger spots, shoots or casts from it | 1 |
+
+**The helicopter** is your "super fast but incredibly fragile" one. ◇ Half its pilot's Hit Points and AC 4 higher,
+so that it is hard to hit and cannot take a hit. One good hit and it must come down, autorotating: pilot and
+passenger land hurt, never killed (D148), and the helicopter is out of the fight.
+
+**Next, from the Plot Agent (23 November):** because Section 9 is last for gear (D156), the six choose last at Hangar
+Two, from what the rest of the island left. So the catalogue becomes the leftovers: old, odd machines, each with a
+name, a fault and a last crew, with drawbacks that are risks and quirks, never fewer things a machine can do. Eight to
+ten are on offer across Frames and vehicles, so that the last to choose still has a choice. Section Four walks
+diggers, so what is left for Nine are the odd ones (the crane, the kettle, the pile-driver, the amphibious jeep the
+Plot Agent calls the duck, the searchlight truck); Section Eight chose before Nine and has the good jeeps; and the
+helicopter is the one nobody will sign for. In the wording, the helicopter flies, and a Frame never does. Since every
+machine's numbers come from its pilot (step 6), a leftover is never weaker, only odder: its history shows in its
+quirk. The plot's side, Hangar Two as a choice, is the Plot Agent's to write.
+
+---
+
+## Step 6 · Foundry: the machine's full sheet (22 and 23 November; design only)
+
+**Your ruling of 23 November (D158):** the machine is "a full statblock" that a player can "move into and out of"
+during play, "seamless" with SF2E, so that a Frame-scale fight runs on "mostly vanilla SF2E rules". It has "an SF2E
+themed button" on the character sheet and the macro bar, an easy menu for changing vehicle, and a GM macro for
+simple tasks, with "exceptions which we will carefully carve out" so that it "won't break when we update the
+gamesystem". Read against the code of sf2e 1.4.1 and Foundry 14 the same day, this is how it could be built (◇,
+mine).
+
+**The machine is an SF2E creature.** Each machine is an actor of sf2e's own creature type (the NPC sheet), the kind
+that summoned allies already use. Its player owns it, rolls from it and moves its token, and every roll on it is
+vanilla SF2E: Strikes, saves, skills, the multiple attack penalty, conditions. The vehicle actor cannot do this (it
+holds only gear and actions, never a Strike), and an actor type of our own would lose sf2e's rolls.
+
+**Its numbers come from its pilot.** The module writes them in each time a pilot climbs in, from a recipe tested in
+the module's own pure logic, so a new level, a new suit of armour or a better gun shows the next time they board.
+
+| On the sheet | A Frame | A vehicle | Where it comes from |
+| --- | --- | --- | --- |
+| Level | its pilot's | its pilot's | the pilot, at each milestone |
+| Hit Points | three times its pilot's | its pilot's; the helicopter half | step 2, part 3 |
+| AC | its pilot's, plus 2 | its pilot's, plus 2; the helicopter plus 4 | step 2, part 3 |
+| Hardness | 5, written as resistance 5 to all damage | none | the creature sheet has no hardness of its own |
+| Saves | its pilot's; Fortitude 2 higher, Reflex 2 lower | its pilot's; Reflex 2 higher, Fortitude 2 lower | ◇ new: big and slow, or quick and thin |
+| Perception | its pilot's | its pilot's, and the helicopter's Eyes | the pilot looks out through it |
+| Skills | its pilot's, with Piloting in place of Athletics | its pilot's | ◇ new: the grab's Grapple and the hauler's Shove are worked from the controls |
+| Strikes | its weapon and tools, at its pilot's attack bonus; they ignore toughness | its weapon, at its pilot's attack bonus; it takes half the toughness | step 2, part 2 |
+| Speed | 30 feet, one square | 90 to 150 feet; the helicopter 240, flying | step 3, in feet (below) |
+| Actions | its tools, its quirk, the boiler | its trick | steps 4 and 5 |
+
+**For the players:**
+
+- **Climbing in and out.** Climbing in takes the pilot's token off the map and puts the machine's in its place, and
+  in the pilot's place in the turn order; climbing out puts the pilot back beside it. A wrecked machine throws its
+  pilot clear, hurt, never dead (D148).
+- **The button and the macro.** A button in SF2E's own style in the title bar of the pilot's character sheet, and a
+  macro the module puts on the player's bar, both open the machine's sheet, beside its card: its name, its quirk, its
+  crew chief and its logbook.
+- **The motor pool.** A small window in SF2E's look lists the machines the Directorate will issue now, each with its
+  numbers for this pilot, and a button to take one. Changing is between fights (step 4).
+
+**For you, one GM macro:** put anybody in or out, refit every machine to its pilot, repair or wreck one, and hand
+one out or take it back.
+
+**The exceptions, carved out and kept few:**
+
+1. **The numbers,** written in by the module from the pilot (above).
+2. **Toughness** on the big foes is sf2e's own resistance rule, with an exception that its rules already allow:
+   resistance to all damage except from Frame-scale and vehicle weapons, and half of it against vehicle weapons. The
+   module adds only two weapon traits, to mark those weapons.
+3. **Hardness,** as resistance to all damage. It is the same as hardness in nearly every hit, and differs only when
+   one hit mixes two kinds of damage.
+4. **Wrecked, not dying:** at 0 Hit Points a machine is wrecked, and its pilot is thrown clear (D148).
+5. **The scale:** ◇ in Foundry a Frame-scale square is 30 feet (9 m, near enough step 3's 10 m), because sf2e
+   measures range and reach in feet. At 30 feet a square, every SF2E range increment, reach and Speed reads true
+   unchanged. A Frame's melee tools carry SF2E's own reach of 30 feet, and the module sizes machine tokens by the
+   scene, not by creature size. To be proved in the playtest rig.
+6. **The button** hooks into sf2e's character sheet. sf2e still builds its sheets on Foundry's older window framework,
+   which Foundry means to remove in version 16; when sf2e moves to the new one, the button must move with it.
+
+**So that an update cannot break it unseen:** every place where the module touches sf2e is on one list, and each is
+held by a contract test against the local sf2e code (`design/testing-strategy.md`). The day an sf2e update moves one,
+the tests fail and name it. That is as close to "won't break" as a module built on someone else's system can come.
+
+Who builds it is the Boss Agent's to settle. A Frame-scale fight's scene is still a crop of the city map, cut by the
+Atlas (step 3).
+
+---
+
+## Step 7 · Growth to level 6 (22 November)
+
+- **A refit at every level mark:** one new tool, or a tool improved (a new role action), from the machine's own list.
+  Chapter 3 is called Retrofit, so the story is already set up for it.
+- **The weapon keeps pace** with its pilot's grade (commercial, then tactical at 2, advanced at 4), paid from
+  promotion (D149) or by the Directorate.
+- **The quartermaster** can make a tool of a player's own design (D149).
+- **Vehicles** are swapped, and improved with promotion, freely.
+- **Gen Two machines** come with the story, later.
+
+---
+
+## Step 8 · A worked fight: First Contact (22 November)
+
+Episode Two's first machine scene. Three things stand up out of the water, each heading somewhere: Mackerel comes up
+the range beach at its crews, Bream closes on the ferry full of passengers, and Eel crosses the channel for the
+crowded waterfront. The six are at level 2, and the nearest real fighting machine is forty minutes away.
+
+The live-fire exercise just before it, The Range, is the first time the six pick a vehicle or a Frame (your ruling of
+23 November, D156), so First Contact is their first real fight in what they chose, and their chance to save the day.
+Where the Duty Lance is then is already covered in `DEPTH.md`: its readiness follows the count, the count reads
+nought, so it stands down, though one of its pilots stands his machine at the range anyway. The Plot Agent confirmed
+it on 23 November, in three places (the Canteen's note, First Contact, and the world's answer, where the whole city
+asks where the Lance was), and prefers it to an exercise in the mountains, because its cause is the story's own
+secret: the bells cannot sense what the makers made, so the first blind day is the Lance's day off. Your second
+standby team is already there: Section Four, on the range in machines with empty guns, since second-years draw no
+rounds for a demonstration. For the Canteen's and First Contact's own passes, the Plot Agent will strengthen three
+small things, to go in C70's closing line: (a) why a nought means a day off (since the Council's review after the
+nineteen bells, the budget is cut, and the Lance keeps its readiness only when the count asks for it); (b) what the
+forty minutes are (the recall goes out by telephone and wireless, and the slowest pilot is forty minutes coming back
+over the causeway; the Young One is the one Lance pilot already on the island, at the range on foot, his machine in
+the Lance's hangar); (c) why forty minutes, when a count of three means an hour's notice (the pilots ran).
+
+**Built as the GM Core study proposed** (three things one level below the party), a Frame and a vehicle kill a thing
+in about one round, and a thing's blows can barely scratch a Frame: it would take fifty-six rounds to wreck one. That
+is no fight at all.
+
+**◇ Built one level above the party** (three things of level 3, 180 XP of foes: severe for six), with GM Core's
+moderate Hit Points:
+
+- a Frame and a vehicle take about four rounds to kill one (three with a spotter), and two recruits on foot ten;
+- a thing's blows wreck a vehicle in two or three rounds and a recruit on foot in two, but a Frame lasts twelve.
+
+So if the six split, two to a thing, nobody can kill their thing before it reaches the ferry or the crowd. The fight
+is won by the tools and the speed: a vehicle reaches the ferry first, and a Frame's grab steadies it; the lamps and
+the whistle lead Eel away from the waterfront; a Runner takes the range crews off the beach. Or it is won by
+restraint, if the six see that the things are going somewhere and not coming at them. That is the scene Book One
+already writes, now with numbers under it.
+
+---
+
+## For our talk
+
+What I would most like your feel on, in the order I think matters:
+
+1. **The second character.** Answered on 23 November (D158): a full second sheet, a statblock its pilot moves into
+   and out of (step 6). Still open: who plays the crew chief, you or the player.
+2. **The boiler.** Is a heat track that you push for power, at the risk of blowing it, fun, or one more thing to track?
+3. **Vehicles as support.** With the old 1950s military catalogue and the helicopter's Eyes, is the support game
+   (spotting, running, screening, relaying, towing) fun enough for a player who picks a vehicle, or will they feel
+   second to the Frames?
+4. **The brave fool on foot.** Climbing the monster, and the other daring things: in, or too much?
+5. **The city watching.** Counting the damage into standing: a good pressure, or a nag?
+6. **The scale.** A 10 m square, a six-second round, and fights on crops of the city map.
 
 ---
 
@@ -217,9 +550,12 @@ anybody on foot, with no death unless a player chooses it (D148).
 
 ## The steps
 
+*All eight are drafted (22 November). The last part of this document, For our talk, lists what I most want your feel
+on, because a draft is only worth having if it is fun.*
+
 1. **What we start from.** Done, above.
-2. **The damage model, in raw numbers** (parts 1 and 2 done: the six on foot, and the vehicles' and Frames'
-   weapons; part 3, the foes against the machines, next). A script works out SF2E's own damage by level (the six's
+2. **The damage model, in raw numbers** (done on 22 November, in three parts: the six on foot, the vehicles' and
+   Frames' weapons, and the foes against the machines). A script works out SF2E's own damage by level (the six's
    weapons and spells, from levels 1 to 6) against resistance and hardness, for a vehicle's weapons and a Frame's, so
    that a foe being very hard to hurt without a Frame's weapon becomes a number. With its tests, and the numbers shown
    to you.

@@ -128,16 +128,6 @@ test("REAL DATA: nothing that is pencil is written into the Codex, and every set
   }
 });
 
-test("REAL DATA: every cast person and NPC file maps to an entry, and a person's entry knows where the Book stands on them", () => {
-  const entity = new Set(real.entries.filter((e) => e.type === "entity").map((e) => e.id));
-  for (const [castId, id] of Object.entries(real.byCast)) assert.ok(entity.has(id), `${castId} -> ${id}`);
-  for (const [npc, id] of Object.entries(real.byNpc)) assert.ok(entity.has(id), `${npc} -> ${id}`);
-  assert.equal(real.byCast.vetch, "section-officer");
-  const vetch = real.entries.find((e) => e.id === "section-officer");
-  assert.ok(vetch.pages.filter((p) => p.how === "stands").length >= 10);
-  assert.ok(vetch.linked.some((l) => l.id === "party"));
-});
-
 test("REAL DATA: every page of the journal builds, and every link on it lands on a page that exists", async () => {
   const source = await buildCodexSource(real);
   const data = await buildJournalEntryData(source);
@@ -153,3 +143,6 @@ test("REAL DATA: every page of the journal builds, and every link on it lands on
   }
   assert.ok(links > 500, `${links} links between pages`);
 });
+
+// 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/tier1-codex.test.mjs.

@@ -1706,6 +1706,32 @@
       "assignedDate": "2026-09-30",
       "sourceFilename": "garsondee_a_young_gnome_woman_humanoid_small_with_big_bright__e6f7d731-bcd1-4842-82fb-9617b66c7acc_2.png",
       "note": "Generated 2026-09-30 during Ingram's /goal (create and register Episode 1 art), a regular of the rumour-mill haunt. Ancestry Gnome. PLACEHOLDER Picked: image 3: pencil in her teeth, notebook clutched to her chest. Character-portrait template, --ar 2:3, stylize 200, gouache and watercolour anime illustration on a flat teal-grey wall, warm orange golden-hour light across the face. REDONE 2026-09-30 after Ingram's review (pencil in mouth looked awkward): the new prompt has the pencil raised in her hand and her mouth closed in a smile; picked image 3. The first version is kept in artwork/review/replaced/. Ingram may still edit this one by hand."
+    },
+    {
+      "id": "stagecraft-test--tatami-room",
+      "kind": "image",
+      "category": "scenes",
+      "path": "artwork/in-tray/scenes/garsondee_hand-painted_anime_background_art_matte_painting_goua_c46d2a00-4550-492b-9c1b-9a6d784fc98a.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "test-bed-tatami-room"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "garsondee_hand-painted_anime_background_art_matte_painting_goua_c46d2a00-4550-492b-9c1b-9a6d784fc98a.png",
+      "note": "A Stagecraft test bed (no story): the improv backdrop homes-09, a sunny tatami room, staged by tools/scene-geometry/run.py --stage on 2026-11-21 (design/stagecraft/module.md section 42). Registered 2026-11-23 so tools/stage-scenes/stage_scenes.py finds it (bi-yeu.18)."
+    },
+    {
+      "id": "place-from-up-here",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-from-up-here.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "lobby"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-from-up-here.png",
+      "note": "Plot 2.0 painting (reviews/plot-2.0/ART.md section 4): the whole city and the artificial island from very high up. The landing scene \"Blank Inheritance\" shows it; Ingram, 2026-11-23, comparing it with the old episode-c1e1--from-up-here art: \"I prefer the new one\". The old art stays for the retired scene."
     }
   ]
 }

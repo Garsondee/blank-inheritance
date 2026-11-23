@@ -68,13 +68,6 @@ test("a person is also called by their bare name and the parts of it; a job titl
   assert.deepEqual(suggestNames({ id: "g", title: "The night regulars", kind: "group" }, [{ name: "Kazue Tsurumi", whole: false }, { name: "Tomoe", whole: true }]), ["Kazue Tsurumi", "Tomoe"]);
 });
 
-test("REAL DATA: what the repo already knows about names comes from NPC files and the Book cast", () => {
-  const known = knownNames(model, ROOT);
-  assert.ok(known.get("section-officer").some((k) => k.name === "Vetch"), "the cast's short name");
-  assert.ok(known.get("night-regulars").some((k) => k.name === "Kazue Tsurumi" && !k.whole), "a member of a group by full name");
-  assert.ok(!known.has("null"));
-});
-
 test("the seed leaves a name two things would share to the thing whose title it is", () => {
   const world = [
     { id: "kudo", title: "Kudo", kind: "person", names: [], dropNames: [], facts: [] },
@@ -136,53 +129,6 @@ test("REAL DATA: every rant in S002 is read, the newest last, with her words", (
   assert.ok(rants.some((r) => r.date === "2026-10-31" && r.quotes.some((q) => /five gold star/.test(q))), "her goal of 31 October is there");
 });
 
-test("REAL DATA: the Book has its pages, its cast resolved to entities, and its threads", () => {
-  const { book } = linkGraph(model);
-  assert.deepEqual(bookIndex(ROOT).problems, []);
-  assert.ok(book.pages.length >= 33);
-  assert.ok(book.pages.every((p) => p.id && p.title && p.text.length > 20));
-  assert.ok(book.pages.some((p) => p.id === "c1e2-the-range" && p.castEntities.includes("section-officer") && p.castEntities.includes("comms-officer")));
-  assert.ok(book.episodes.find((e) => e.id === "c1e1").threads.some((t) => t.id === "rand"));
-  const unresolved = book.cast.filter((c) => !c.entity).map((c) => c.id);
-  assert.deepEqual(unresolved.sort(), ["crew-chiefs", "shige"], "only the two extras stand for no entity");
-});
-
-test("REAL DATA: the graph is made from every kind of link, builds fast, and every entity is in it", () => {
-  const t0 = Date.now();
-  const { graph, G } = linkGraph(loadModel());
-  assert.ok(Date.now() - t0 < 5000, "building the whole web is quick");
-  assert.deepEqual(graph.index.clashes, []);
-  const types = new Set(graph.edges.map((e) => e.type));
-  for (const t of ["mentions", "thread", "tells", "road", "stages", "says", "follows", "became", "cites"]) assert.ok(types.has(t), `${t} links exist`);
-  const alone = model.world.filter((e) => !G.adj.has(`entity:${e.id}`) && !(G.factsByEntity.get(e.id) || []).length).map((e) => e.id);
-  assert.deepEqual(alone, [], "every entity has a link");
-});
-
-test("REAL DATA: Kiri is linked to Manako through the facts that say so, and Vetch stands on the pages he plays", () => {
-  const kiri = entityWeb(model, "kiri");
-  const manako = kiri.related.find((r) => r.entity === "manako");
-  assert.ok(manako, "Kiri's facts name Manako");
-  assert.ok(manako.out.includes("kiri.loves-manako"));
-  assert.ok(manako.questions.includes("who-wrote-cicada"), "they share a question");
-  const vetch = entityWeb(model, "section-officer");
-  const stands = vetch.pages.filter((p) => p.how === "stands").map((p) => p.page);
-  for (const id of ["c1e1-assembly", "c1e1-kit-issue", "c1e2-the-range"]) assert.ok(stands.includes(id), `Vetch stands on ${id}`);
-  assert.ok(vetch.scenes.includes("episode-c1e1--assembly"));
-  assert.ok(vetch.words.some((w) => w.kind === "rant" && w.paras.some((p) => /Vetch/.test(p.text))), "her rants that name him are found");
-  assert.ok(vetch.words.some((w) => w.kind === "decision"));
-});
-
-test("REAL DATA: a context pack for a person says what they are called, who they link to and where they stand", () => {
-  const pack = contextPack(model, "section-officer");
-  assert.match(pack, /also called: the Section Officer · Vetch · Section Officer Vetch · Section Officer/);
-  assert.match(pack, /## Linked \(\d+\)/);
-  assert.match(pack, /## On the page \(\d+\)[\s\S]*stands on c1e1-assembly/);
-  assert.match(pack, /## Her words that name it/);
-  const order = ["## Ink", "## Open", "## Pencil", "## Her words", "## Used by", "## Linked", "## On the page", "## The table knows", "## Never say"].map((h) => pack.indexOf(h));
-  assert.ok(order.every((i) => i >= 0));
-  assert.deepEqual([...order].sort((a, b) => a - b), order, "the new sections sit between Used by and what the table knows");
-});
-
 // ---- research and ripple ---------------------------------------------------------------------------------------
 
 test("a subject is found whatever kind of id it is", () => {
@@ -217,13 +163,5 @@ test("REAL DATA: a research brief for a scene, a question and a thread works too
   }
 });
 
-test("REAL DATA: ripple finds what leans on a thing, written down and read from words", () => {
-  const r = ripple(model, "section-officer");
-  assert.match(r, /\*\*tells it to the table\*\*/);
-  assert.match(r, /GM Book pages name it: c1e1-assembly/);
-  assert.match(r, /her words name it in \d+ records/);
-  const f = ripple(model, "manako.cicada");
-  assert.match(f, /question:who-wrote-cicada/);
-  assert.match(f, /scene:episode-c1e1--the-errand/);
-  assert.match(ripple(model, "nothing"), /Nothing in canon has the id/);
-});
+// 6 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
+// original is quarantine/tests/story/links.test.mjs.

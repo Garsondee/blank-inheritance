@@ -2,7 +2,7 @@
 
 *Plot 2.0 · D134, from C54 · built from `KINGMAKER.md`, `GM-CORE.md` and `SF2E-ADVENTURE-COMPARISON.md`, and aligned
 with the first two on 22 November (C61) · with D133 (two passes), D139 and D143 (the mechanics, and how they are
-written) and D144 (a scene at a time) · it changes nothing in `DEPTH.md`*
+written), D144 (a scene at a time) and C71 (the writing, and the hunt for holes) · it changes nothing in `DEPTH.md`*
 
 ---
 
@@ -59,11 +59,12 @@ One's.
 
 1. **Name the scene's kind:** one or more of eleven. An arrival, a talk, a search, a way in, a chase or journey, a
    fight, a machine scene, a contest, a hinge, a rest, a finale. The kind decides which of the kinds' questions apply.
-2. **Answer the twelve core questions,** which every scene answers, and the three questions for Foundry (D145).
+2. **Answer the twelve core questions,** which every scene answers, the three questions for Foundry (D145), and the
+   fourteen on the writing (C71).
 3. **Answer the questions of its kind,** or kinds.
 4. **Every answer is yes, or *not here*, with its reason.** A scene with no dice can be complete, as Paizo's own
    opening is.
-5. **Give the verdict,** one of three: **complete**; **nearly**, with what is missing; or **thin**, when a core
+5. **Give the verdict,** one of three: **complete**; **nearly**, with what is missing, or a hole still open; or **thin**, when a core
    question has no answer, or two or more of its kind's questions have none.
 6. **When a level's scenes are done,** count the level against Across a level, and across the Book, below.
 
@@ -160,6 +161,116 @@ stamped ready to play (PROTOCOL section 15).
    hazards without a statblock." Every person, creature and hazard its card names has a gallery entry whose
    Statblock line says where its statblock is; one still wanted is the NPC Agent's to make.
    *mechanics · the check*
+
+## The writing: questions for every scene (C71)
+
+You asked for "some questions to ask each scene to try and decide if it's good writing", and for "a standing rule
+about asking awkward questions about potential plot holes", so that the prose and the narrative are checked as the
+work goes, "and work together on the solution" (C71). The rule is in `TEAM.md`, under Plot holes, and the writing.
+These are the questions.
+
+They come from your own notes: what you have praised, what you have asked, and above all what you have corrected, so
+that a mistake you caught once is looked for in every scene, and not only where you found it. Each names the notes of
+yours it comes from, and ◆ marks a question of yours, word for word. You found the first two holes yourself: how
+Nozomi could lead Section Four and also be refusing the draft (N053), and where the Duty Lance is when the first
+Children of the Watcher appear (C70). Where a core question already asks something (why the players, the clues, what
+the world does, who watches them), these do not ask it again.
+
+They are asked twice: in the narrative pass, and again with fresh eyes when QA proves the scene (`TEAM.md`, stages 1
+and 6). Every one belongs to the narrative pass. Most are answered by reading. Where a machine can see the fault, the
+check finds it too: every wording you have struck, from `ledger/corrections.md`, and every quotation of yours, which
+must be in your own words (`tools/quotes.mjs`).
+
+**What a finding becomes.** Each answer is yes, or a finding. A small finding (a missing reason, a name or a time
+that does not fit, a line that contradicts another, a clumsy word) is fixed by the owner of the file, and the scene's
+report tells you what was found and what changed. A big one touches what a person is or wants, when a secret comes
+out, one of your decisions, or what the players can find out. It is written under Holes in the scene's working file
+and brought to you by the Boss, told from the ground up with the ways to mend it, to be solved together. A wording
+you strike goes into `ledger/corrections.md`, so that the check stops it coming back. A scene with a hole still open
+is *nearly*, never *complete*.
+
+### Is it good writing?
+
+1. **Plain words.** Does every sentence say what it means the first time it is read? No idiom that reads two ways
+   (*hold your hand*, for hold back: "err... what?"); no mysterious phrase where a plain one would do (*walk first*,
+   for being the first in a fighting machine: "A needlessly mysterious way"); no absolute where a judgment is meant
+   (*never lies*, which you called "a very pithy and confusing way" of saying that Manako is right about what he
+   sees); and no clunky name, because people in a hurry use short words ("Counterfeit contact is clunky I'm
+   afraid").
+   *narrative · reading, and the check (the struck wordings) · from: C47, N053, N050, C9*
+2. **The why, for the GM.** Can whoever runs it see why everything in it happens? What the GM knows and the players
+   do not is written out, in brackets, so that the one running it can see through the mystery ("Your notes are so
+   sparse here that the mystery cannot be penetrated"; "You can always use parenthesis to show information which the
+   GM knows and the players don't"). Does each turning point of a person get the room it needs ("More details needed
+   here")?
+   *narrative · reading · from: N023, N013*
+3. **The subtext stays under.** Is what the world knows said simply and openly, with the reason kept in the brackets
+   and the secrets, and never announced as text? The Dawnflower is known to ring when "Someone could be saved", and
+   no more. Is nothing hinted by a wink the story does not mean: a pause, a look, or a line written to mean two
+   things?
+   *narrative · reading, and the check (the struck wordings) · from: C48, D131, C9*
+4. **Shown, not told.** Is the scene made of moments the players see and can act in, rather than "a single graphic
+   and a long speech"? Is scale shown, and not explained ("It's more about understanding the scale of things")? Does
+   every detail earn its place, by making a profession, a custom or a clue ("That's really interesting and fun world
+   building")?
+   *narrative · reading · from: C59, N032, N009*
+5. **Your words, and the record.** Is every line you gave a character in as you said it, swearing and slurs
+   included, with no character more polite than you made them ("Please don't censor me")? Does the scene agree with
+   what really happened at your old table wherever it touches it, and has nothing old come in that has not been read
+   again and judged? Does it say what is so, and never reply to a note?
+   *narrative · the check (your quotations, and the struck wordings) and reading · from: C17, N047, N003, N006, C8*
+6. **People, not absolutes.** Is everyone in it competent, frightened and partly right, acting for a reason that a
+   decent person could defend? Is nobody careless, no group of one mind ("the Gods are not united or fair"), and no
+   villain made nicer than you meant him? Do the people who share the scene "spark off each other"?
+   *narrative · reading · from: N005, N012, N033, C17, C40*
+7. **Where is the conflict?** ◆ "The problem with this is... where is the conflict?" Does each person act as they
+   really would, so that the trouble stays in the scene? An enemy never puts herself in the heroes' hands, and a deal
+   is one the six could sensibly make. Is a friend somebody the table can really trust ("We need players to like and
+   trust certain characters")?
+   *narrative · reading · from: ◆ C19, C9*
+
+### The hunt for holes
+
+These are the awkward questions of `TEAM.md`, asked of every person, every fact and every turn in the scene, and
+answered from inside the story: with a reason the world itself would give, and one the players could learn. A hole is
+not always mended by cutting. What looks like a plot hole can become a mystery: "This isn't the plot hole you might
+think it is IF we make this a real event that happened, allow the players to find out about it" (C17). So a hole may
+be made into history, with a reason a decent person would have had, and a road by which the players can find it out.
+
+8. **Why would they?** For everything a person does here: why would they, why now, and what do they want from it?
+   Would somebody competent do it that way? Who would have done otherwise, and what stopped them?
+   *narrative · reading · from: N005, N012, C19*
+9. **How could they know?** Does everyone know only what they could have learned, from somebody who told them, from a
+   paper, or from what they saw, and when? Does anybody know more than they could, or less than they would? Does a
+   secret stay with the people who keep it, and is every one of them named?
+   *narrative · reading · from: C5, D141*
+10. **Where did that come from?** Was every thing, person and fact the scene leans on set up before it, or in it, so
+    that nothing arrives only because the scene needs it? Where did the money, the machine, the key, the letter or
+    the name come from, and does whoever lost it know?
+    *narrative · reading · from: C17, N053*
+11. **Who else could, and where are they?** ◆ "where is the Duty Lance when the first Children of the Watcher
+    appear?" When the scene asks the six to act, who, with more power or a better claim, would ordinarily act
+    instead, and where are they now? Is the answer a reason the world would give, and one the players can find out?
+    And is it never one that makes the six chosen: they are there by where they are, what they choose, and luck ("It's
+    not destiny, they just all got lucky enough to have the same markers and end up in the same group")? Core 1 asks
+    why the players; this asks where everybody else is.
+    *narrative · reading, and the check (the struck wordings) · from: ◆ C70, C13*
+12. **What stops the obvious way round?** If the players take the simple, sensible road (send for help, tell a
+    founder, go to the police, refuse, walk away, wait for morning), what happens? Is that written down, with a real
+    reason in the world, and not only the page forbidding it? Where something must be impossible, is it said plainly
+    and made firm ("If something must be impossible in a scene we state it clearly and make it non-negotiable")?
+    *narrative · reading · from: story talk, C19*
+13. **What if the players simply ask?** If they put the question straight to the person in front of them, what does
+    that person say, and why? If the person would answer, does the scene still work when they do? If they would not,
+    is the reason written down, and is it one they would really have? Core 7 asks for a plan if a sharp table reaches
+    a secret early; this is the question that gets it there.
+    *narrative · reading · from: C9, C14*
+14. **Does it fit the rest of the story?** Do its day, its hour, its journeys and its places agree with the dated
+    timeline and with the scenes on either side ("We have an awfully big time jump in this part of the summary and
+    perhaps some confusion about events and the timeline")? Does it agree with every decision in the ledger? Can
+    anything that happens in it ruin a later scene ("nothing can accidentally happen in a scene which ruins a later
+    scene")?
+    *narrative · reading, and the check (the spine's dates, and the struck wordings) · from: N004, N053, story talk*
 
 ## The kinds
 
@@ -406,6 +517,8 @@ gallery, through `node tools/plot.mjs check` and, for one scene, `node tools/plo
   worked out from the foes' levels, with Foundry's own label where it differs (`GM-CORE.md`, under its budget table).
 - The rest's small wants, each with its three lines; and a keyed place's rooms, counted.
 - In Foundry: the place, the picture and every statblock (D145), each still wanted named as an open task.
+- The writing (C71), in part: every wording you have struck (`ledger/corrections.md`) and every quotation of yours
+  (`tools/quotes.mjs`), on every run.
 
 Still to build, each before the first scene that needs it:
 

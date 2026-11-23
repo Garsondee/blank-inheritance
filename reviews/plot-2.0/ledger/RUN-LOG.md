@@ -5,7 +5,265 @@
 
 ---
 
-## Latest: 22 November · the machines, step 2 part 2: the vehicles' and the Frames' weapons (C66)
+## Latest: 23 November · her answers on the cold open (C75, D163 to D165): the bead explained, the two, the sheets, the titles
+
+**Asked.** The Boss relayed her answers: explain the bead in depth before she decides Q17; the two who came out have
+a slow amnesia and any class; every flashback character is premade; the opening titles are made new.
+
+**Done.**
+
+- C75, and D163 (a sort of amnesia, memories back slowly, any class, nothing resting on who they are until she asks;
+  her seed of amnesiac people from later rifts), D164 (every flashback character made from scratch and handed over
+  complete) and D165 (the titles made new; their slot between the cold open and Scene 1 is ◇ mine), locked. Q18 is
+  settled by D163. The two's card no longer fixes them as mages.
+- `scenes/B1.C1.E1-cold-open-first-light.md` has a new section, The bead, explained for Ingram: what it is, who holds
+  it and who knows, my reason for the four keeping it, the seven places the table meets it, how it pays, what the
+  players can see, change and sway, and why it beats the crest and the jar. Q17 stays open until she has read it.
+  Finding 6 no longer calls *in the end he has to give it up* her own words: `FOUNDERS.md` says it is hers, and I
+  cannot find it in anything she wrote.
+- `RECOMMENDATIONS.md` section 8, the flashback sheets: who plays each flashback, their levels (8 in 4721, as at her
+  old table; ◇ 10, 14 and 15 for the later years, the Rules Agent's to decide), and twenty-four sheets and two
+  stand-ins to make.
+- The Map Agent's answer for the Mind's Eye: one place per glimpse, all six, recorded in its working file.
+
+**Checked.** `plot.mjs check` passes (0 errors). Every quotation in the cold open's working file (17) and in
+`RECOMMENDATIONS.md` (16) is found in her own words.
+
+---
+
+## 23 November · the mechanics passes of the cold open and the Mind's Eye (stage 2)
+
+**Asked.** The Boss Agent queued the two after E0: the cold open (bi-a67.10) and Scene 1, the Mind's Eye
+(bi-a67.11), at the machines talk's pauses.
+
+**Done.**
+
+- `scenes/B1.C1.E1-cold-open-first-light.md`, Mechanics pass. Nothing is rolled. By my reading of D145 no statblock
+  is needed, since nobody on the rim can be met in play, and the flashback sheets come premade with the flashbacks.
+  The card is PF2E at level 8, for the record only. Steve's five lines are a handout for him alone.
+- `scenes/B1.C1.E1.S1.md`, Mechanics pass. Nothing is rolled or fought, and no statblock is needed, by the same
+  reading. Two Rule entries: The count (only what `DEPTH.md` says, never rolled) and What the table saw (the
+  glimpses are the players' knowledge, not the recruits': a tell is read in play by Sense Motive, Player Core
+  pg. 409).
+- Both cards pass `tools/card.mjs` with no findings, and the Boss Agent was told.
+
+**Opened from outside this folder.** Read only: `reference/srd/player-core/` (actions, Sense Motive).
+
+**Not done.** Their editions (the Plot Agent's). Nothing in `DEPTH.md` changed.
+
+---
+
+## 23 November · her answers to the Induction's holes (C74, D160 to D162), and the Mind's Eye's narrative pass
+
+**Asked.** The Boss relayed her four answers to E0's holes, and sent stage 1 of Scene 1, The Mind's Eye.
+
+**Done.**
+
+- C74, and D160 (any people may be a recruit; a made one tests clean, five of six machines wake, the medicine later
+  and at a price), D161 (the doctor tells a hidden recruit privately; the family knows only of the call) and D162 (the
+  Young One took Nozomi to the show), locked. D97 is marked superseded where all six test positive. The ledger first:
+  S-marker, S-gen-two, S-young-one, the cards of the six, Nozomi and the Young One, Mordant's voice, and the tarp's
+  beat, whose sixth seat for a made recruit is, ◇ mine, their own machine from Hangar Two. `scenes/E0.md` records the
+  answers. The check now lists the sections the ripple must reach, at their editions.
+- `scenes/B1.C1.E1.S1.md`, opened in the same shape. Verdict nearly complete, the strongest of the three so far, with
+  no big holes. Seven small fixes for the edition (the one-armed statue that read two ways, whom Miss Tanuma's bracket
+  names, a ferry from the far side of the world, the mayor never named by his market, a question about the bells that
+  assumed a Kurose upbringing, the painting named in the first line, Moonday for Monday); a picture plan for the six
+  glimpses, four from pictures already made and two missing; and a question for the Map Agent about which places the
+  card names.
+
+**Checked.** `plot.mjs check` passes (0 errors). Every quotation in the new working file is found in her own words.
+`DEPTH.md` is unchanged.
+
+---
+
+## 23 November · the Induction's mechanics pass (E0, stage 2)
+
+**Asked.** The Boss Agent sent stage 2 of E0, the Induction: the players' page, the recruits' options (D150), gear
+as promotion (D149), D148, D147, and what the GM rolls or tracks at Session 0; then Ingram's answer that any people
+may be a recruit (D160).
+
+**Done.**
+
+- `scenes/E0.md`, Mechanics pass: the card (an arrival, level 1, six players: the page and the letter as handouts,
+  the backgrounds as a Knows, and what it pays), and nine gallery entries for the edition. They cover the page's
+  mechanical half; D148 as a rule; promotion in credits from GM Core's treasure (150 at creation, about 440 issued,
+  then 750 to 5,000 a level); a hidden recruit's tell; a made recruit; the ten backgrounds with their boosts,
+  skills, Lore, feats and payoffs; Kurose's seven Lore skills; and the GM's record of the six. The card passes
+  `tools/card.mjs` with no findings.
+- One new hole, H6, for the Plot Agent: which peoples count as made.
+- The Boss Agent was told.
+
+**Opened from outside this folder.** Read only: `reference/srd/` (Player Core's backgrounds, Deception, dying and
+hero points; GM Core's difficulty classes and rewards), `reference/tables/encounter-and-rewards-math.json`, and the
+sf2e compendium's backgrounds, ancestries, ancestry features and feats (through `tools/pack-extractor/`).
+
+**Not done.** H6; the edition (stage 3, the Plot Agent's). Nothing in `DEPTH.md` changed.
+
+---
+
+## 23 November · the cold open's narrative pass, and From Up Here first (C73, D159; Q17 and Q18 brought up to date)
+
+**Asked.** The Boss: open the cold open's working file and run stage 1, with Q17 and Q18 brought to her as holes,
+their briefs up to date. And her words, relayed: the From Up Here painting is the landing scene, "which is still the
+scene we'll use at the very start of the adventure too".
+
+**Done.**
+
+- `scenes/B1.C1.E1-cold-open-first-light.md`, opened in E0's shape. Verdict nearly. Twelve findings, among them the
+  order of the first evening, two wording fixes, a fallback if Steve is absent, the landing read again, the reason
+  the four kept the bead from the council, the cards and the picture (no figures: six on a rim is a crowd).
+- Her note squared: D140 cut the speech, never the picture. The table gathers on From Up Here; the cold open leaves
+  Kurose for five minutes; the Mind's Eye begins from very high up over the same painting. C73, and D159, locked.
+- Q17 and Q18 rewritten with what has changed since 17 November: the Mind's Eye now shows the same gnoll twice, so
+  the bead pays inside the first hour, the crest repeats Whale Night, and the jar would give Cicada's founder away on
+  the first evening; for Q18, the leash line, Part One's names line, and asking the two players only near the Proof.
+- Found in passing, small, for Part One's edition: section 8 says *nobody now alive* can say why two names were cut
+  out, though the four, the two, the Council, Sarenrae and Rand all know (H5).
+
+**Checked.** `plot.mjs check` passes (0 errors). Every quotation in the working file (15) and in the ledger's
+decisions is found in her own words. `DEPTH.md` is unchanged.
+
+---
+
+## 23 November · the machine is a full second sheet (C72, D158)
+
+**Asked.** In the machines talk, which shape the machine takes as a second character. She chose the full version: a
+full statblock that players move into and out of in Foundry, seamless with SF2E, opened by a button on the
+character sheet and the macro bar, with an easy menu to change vehicle, a GM macro, mostly vanilla SF2E rules, and
+exceptions carved out so that a system update does not break it.
+
+**Done.**
+
+- C72 filed, and D158 recorded and locked. The Boss Agent was told, with what it means for the module later.
+- `FRAME-SCALE.md`, step 6 rewritten as the machine's full sheet (design only, ◇): an sf2e creature (NPC) actor
+  owned by its player, filled in from its pilot each time the pilot climbs in; every line of the sheet and where it
+  comes from; climbing in and out, the button and the macro, the motor pool, the GM macro; six exceptions carved
+  out; every touch point on sf2e held by a contract test. Step 1's Foundry note and step 4's second character point
+  at it; the talk's first question is answered, and the crew chief is still open.
+- Looked up in sf2e 1.4.1 and Foundry 14.367: the vehicle actor takes only gear and actions, never a Strike; the
+  creature sheet has no hardness; a resistance rule may carry an exception with its own predicate; sf2e's sheets
+  are still on Foundry's older window framework; a reach of 30 feet is a trait.
+
+**Opened from outside this folder.** Read only: the sf2e code (`gamesystems/sf2e/sf2e.mjs`, its `template.json`),
+Foundry's client code, `design/foundry-technical-reference.md` and `design/testing-strategy.md`.
+
+**Not done.** The build, which is the Boss's to settle; who plays the crew chief; the rest of the talk, the boiler
+next. Nothing in `DEPTH.md` changed.
+
+---
+
+## 23 November · the writing questions (C71, D157), and the Induction's narrative pass (E0, stage 1)
+
+**Asked.** Her note to the Boss: QA the prose and the narrative as we go, with questions for good writing and a
+standing rule of awkward questions about plot holes; small holes fixed and told, big ones solved with her. Then
+the Boss's dispatch: E0, the Induction, stage 1 of the line in `TEAM.md`.
+
+**Done.**
+
+- C71 (C70 was already the Rules Agent's) and D157, locked. `PAIZO-CONTENT-COMPLETE.md` has a new section, The
+  writing: questions for every scene, with fourteen questions (seven on the writing, seven on holes), each drawn
+  from her own notes and corrections. How it is used and the check's share name it; a scene with a hole still open
+  is nearly, never complete. `HOUSE-STYLE.md` section 4 has the rule as a line.
+- `scenes/E0.md`: the narrative pass. The Induction was thin (three paragraphs, written as a note). Twelve findings
+  with directions: the page for the players first; who a recruit can be, hidden peoples included, with her own
+  September words; ten backgrounds of Kurose's own, each paying in Book One; four questions for each player; the
+  letter's words, drafted; a reason for the brought-forward date; the GM's answer if a player asks; the record of
+  the six; one GM Book page for the evening; a running order of about three hours; gear at the start (D156); and
+  "the marker" for "the trace".
+- Holes: H1 and H4 fixed in the ledger today. E-nozomi no longer says that she refuses the draft (the correction
+  now catches it), and is dated in spring, a week or two before the letters, so that "Monday next" in pen and the
+  notice's "a month" both fit. H2 decided, for the edition. H3 (who can a recruit be) and H5 (who took Nozomi to
+  the show) sent to the Boss for her, with their briefs.
+
+**Checked.** `plot.mjs check` passes (0 errors). Every quotation in the checklist (35) and in `scenes/E0.md` (14) is
+found in her own words; two September quotations the check cannot read are in italics, with their source named.
+`DEPTH.md` is unchanged: the findings go in at the edition, after the mechanics pass.
+
+**Answered, for the Rules Agent (C70, D156).** Where the Duty Lance is: covered in three places (the Canteen's note,
+First Contact, and "Where was the Lance?" in the world's answers), with three strengthenings for those scenes'
+passes (the budget cut as the reason a nought is a day off; what the forty minutes are; an hour's notice against
+forty minutes), to go in C70's record. And what Section Nine choosing last asks of the machine catalogue:
+leftovers with histories and quirks, never fewer options; more than six on offer; the helicopter as the one nobody
+would sign for.
+
+---
+
+## 23 November · the vehicles become old 1950s military ones; the speeds corrected (C70, D156)
+
+**Asked.** In the machines talk: old, outdated 1950s military vehicles (scouts, recon, jeeps, maybe a very early
+helicopter, fast and fragile, with a great sight range); Section 9 last for gear; the first pick of a vehicle or a
+Frame at the live-fire exercise, before the first real fight; and whether the Duty Lance's absence is covered.
+
+**Done.**
+
+- C70 filed, and D156 recorded and locked. The Boss Agent and the Plot Agent were told: the vehicle picks, her plot
+  rulings, and her question about the Lance.
+- `FRAME-SCALE.md`, step 5: eight 1950s military vehicles, among them the helicopter (◇ half its pilot's Hit
+  Points, AC 4 higher, its Eyes and a platform for a passenger, and it comes down hurt but never killed). Step 4
+  gains the trick Eyes, and step 8 notes the first pick and the Lance.
+- The Duty Lance is already covered in `DEPTH.md`: its readiness follows the count, and the count reads nought. The
+  Plot Agent may strengthen it with her ideas.
+- A correction of my own: step 3's speeds had counted one action as a whole round. Now a Frame walks 10 m an
+  action, a vehicle 30 to 50, the helicopter 80; a fight's crop is 15 to 25 squares across.
+
+**Opened from outside this folder.** Nothing.
+
+**Not done.** The rest of the talk. Nothing in `DEPTH.md` changed.
+
+---
+
+## 22 November · the machines, steps 3 to 8 drafted, ready to talk through (C66, C69)
+
+**Asked.** Continue the development, then talk it through in depth to make it fun: a draft that does not feel fun
+or different from SF2E combat is not worth much; a balance, and the machine perhaps a second character (C69).
+
+**Done.** `FRAME-SCALE.md`, all ◇ and for her talk:
+
+- step 3, the scale (a 10 m square, a six-second round, fights on crops of the city map);
+- step 4, the turns built to be fun: the machine as a second character, the boiler's heat, tools as role actions,
+  vehicles' support tricks, weak points, the brave fool on foot, the city watching, the big foes as puzzles;
+- step 5, a first catalogue: six utility Frames and eight vehicles, nothing flying (D70);
+- step 6, a Foundry sketch;
+- step 7, growth to level 6;
+- step 8, First Contact worked in numbers. Built one level below the party it is no fight; one level above, the
+  six must use their tools, their speed or restraint;
+- a list of six questions for the talk.
+
+Also: a test holds step 8's claims, C69 is filed, and the Boss Agent was told.
+
+**Opened from outside this folder.** The Campaign Map's own description (data/map/campaign-map.json), for its
+scale. Read only.
+
+**Not done.** The talk with her. Nothing in `DEPTH.md` changed. All 82 tests pass, and the check passes.
+
+---
+
+## 22 November · the machines, step 2 part 3: the foes' blows; step 2 done (C66)
+
+**Asked.** She pressed "Start part 3".
+
+**Done.**
+
+- `tools/frame-scale.mjs` learns the other direction: GM Core's creature Strikes (high attack and damage, levels 1
+  to 10), the armour grades, a recruit's defence (◇ assumptions), and first proposals for the machines. Eleven tests;
+  the cross-check against GM Core's tables caught one number of mine (the attack bonus at level 9) and it is fixed.
+- `FRAME-SCALE.md`, step 2 part 3, against a big foe four levels up:
+  - a recruit on foot, or a vehicle, lasts about a round;
+  - a Frame with twice its pilot's Hit Points lasts two or three rounds;
+  - ◇ three times the Hit Points, AC 2 higher and hardness 5 lasts the fight (three and a half to five rounds from
+    level 2);
+  - level 1 needs smaller foes.
+- Step 2 is done.
+
+**Opened from outside this folder.** GM Core's creature bands (attack and damage), and the SRD mirror's armour
+article. Read only.
+
+**Not done.** Step 3, the scale and the map. Nothing in `DEPTH.md` changed. All 81 tests pass, and the check passes.
+
+---
+
+## 22 November · the machines, step 2 part 2: the vehicles' and the Frames' weapons (C66)
 
 **Asked.** She pressed "Go on to part 2".
 

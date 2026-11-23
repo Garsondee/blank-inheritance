@@ -467,13 +467,15 @@ test("an unchanged person already in the world takes their side in place, never 
   assert.match(npcCase, /if \(shouldSkip\(existing, hash\)\) \{\s*\/\/[^\n]*\n\s*const side = sideUpdate\(existing\._source, data\);\s*if \(side\) await existing\.update\(side\);/);
 });
 
-test("a roster row can put a person on a side: the lender's men and the tug-hands are opposition, everyone else neutral", async () => {
-  const roster = JSON.parse(readFileSync(path.join(repo, "data/campaign/npc-roster.json"), "utf8"));
-  const sides = Object.fromEntries(roster.people.filter((p) => p.alliance !== undefined).map((p) => [p.npcId, p.alliance]));
-  assert.deepEqual(sides, { "tug-hand": "opposition", "lenders-man": "opposition" }, "a new side for anyone is a decision: say so to Ingram");
-  for (const [id, side] of Object.entries({ "tug-hand": "opposition", "lenders-man": "opposition", nobu: null })) {
-    const actor = await buildNpcActorData(JSON.parse(readFileSync(path.join(repo, "data/npcs", `${id}.json`), "utf8")));
-    assert.equal(actor.system.details.alliance, side, id);
-    assert.equal(actor.prototypeToken.disposition, side === "opposition" ? TOKEN_DISPOSITIONS.HOSTILE : TOKEN_DISPOSITIONS.NEUTRAL, id);
+test("a roster row can put a person on a side, and it reaches the Actor and its token (people are neutral otherwise)", async () => {
+  // on fixtures since 2026-11-23: the old plot's roster (where the lender's men and the tug-hands were opposition) is retired
+  const { generate } = await import("../tools/npc-generator/apply.mjs");
+  const deps = { tables: load().tables, archetypes: { archetypes: load().archetypes } };
+  const row = (npcId, extra = {}) => ({ npcId, archetype: "brawler", level: 1, appearsIn: [], note: "fixture", ...extra });
+  for (const [r, side] of [[row("fixture-thug", { alliance: "opposition" }), "opposition"], [row("fixture-ally", { alliance: "party" }), "party"], [row("fixture-bystander"), null]]) {
+    const statblock = generate(r, deps);
+    const actor = await buildNpcActorData({ id: r.npcId, name: r.npcId, statblock });
+    assert.equal(actor.system.details.alliance, side, r.npcId);
+    assert.equal(actor.prototypeToken.disposition, side === "opposition" ? TOKEN_DISPOSITIONS.HOSTILE : side === "party" ? TOKEN_DISPOSITIONS.FRIENDLY : TOKEN_DISPOSITIONS.NEUTRAL, r.npcId);
   }
 });

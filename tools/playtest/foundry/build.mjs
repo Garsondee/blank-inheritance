@@ -24,9 +24,10 @@ import { campaignDataSources } from "../../module-sync/stage-campaign-data.mjs";
 import { hashSources, listSources } from "../../module-sync/local-hash.mjs";
 import { DEFAULT_CONFIG, runDeploy } from "../../module-sync/deploy.mjs";
 import { DEFAULT_VIDEO_FOLDER } from "../../../module/blank-inheritance/scripts/core/opening-titles.mjs";
-import { AUDIO_DIR, DATA_DIR, MODULE_DIR, REPO, STAGECRAFT_DIR, SYSTEM_DIR } from "../paths.mjs";
+import { AUDIO_DIR, DATA_DIR, MODULE_DIR, REPO, RIG_BOOK_DIR, STAGECRAFT_DIR, SYSTEM_DIR } from "../paths.mjs";
 import { createLocalRemote } from "./local-remote.mjs";
 import { bootstrapDataRoot } from "./bootstrap.mjs";
+import { buildBook } from "../../book/build.mjs";
 
 const SKIP_JUNK = (p) => /(^|\/)(node_modules|\.git)(\/|$)/.test(p);
 
@@ -80,6 +81,31 @@ export async function ensurePacks({ sourceDir, destDir, remote = createLocalRemo
   return { name: "system packs", local: names.length, sent: dryRun ? missing.length : sent, pruned: 0, verified: dryRun ? missing.length === 0 : verified };
 }
 
+/**
+ * The GM Book as the rig serves it (bi-a67.8): every page, those still on the line (`rig only: yes`) included, laid over the
+ * copy of data/book the deploy sent. data/book is the live part of the Book only, so without this every `pt build` would
+ * take the pages on the line out of the rig. With dryRun it writes nothing and only says whether the rig's Book is that.
+ * `build` is tools/book/build.mjs's buildBook, or a stand-in for a test.
+ *
+ * @returns {Promise<{name:string, ok:boolean, current:boolean, owned:string[], differs:string[], errors:string[]}>}
+ */
+export async function rigBook({ dryRun = false, log = console.log, outDir = RIG_BOOK_DIR, build = buildBook } = {}) {
+  const built = await build({ rig: true, write: !dryRun, outDir });
+  if (built.failed) {
+    const errors = built.findings.filter((f) => f.level === "error").map((f) => `${f.file}${f.line ? `:${f.line}` : ""} ${f.message}`);
+    log(`  book: the Book has ${errors.length} error(s), so the rig's Book is not the whole Book`);
+    return { name: "book", ok: false, current: false, owned: [], differs: [], errors };
+  }
+  const count = (set) => set.reduce((n, b) => n + b.scenes.length, 0);
+  const differs = [...built.files].filter(([name, text]) => {
+    const file = path.join(outDir, name);
+    return !existsSync(file) || readFileSync(file, "utf8") !== text;
+  }).map(([name]) => name);
+  const onTheLine = count(built.books) - count(built.live);
+  log(`  book: ${count(built.books)} page(s), ${onTheLine} of them on the line (rig only: yes): ${dryRun ? (differs.length ? `${differs.length} file(s) differ in the copy` : "the copy has them") : "built into the copy"}`);
+  return { name: "book", ok: true, current: differs.length === 0, owned: [...built.files.keys()].map((name) => `book/${name}`), differs, errors: [] };
+}
+
 /** The deploy configuration aimed at the playtest data root. */
 export function localDeployConfig({ art = true, video = true, dryRun = false, prune = true } = {}) {
   return {
@@ -115,6 +141,14 @@ export async function buildLocal({ art = true, video = true, audio = true, syste
   });
   if (!deploy.ok) errors.push(...(deploy.errors.length ? deploy.errors : ["the deploy to the playtest copy did not complete"]));
 
+  // The deploy sent data/book, the live part of the Book: the pages still on the line go back over it (bi-a67.8).
+  let book = null;
+  if (deploy.ok || dryRun) {
+    log("=== the GM Book as the rig serves it, the pages on the line included ===");
+    book = await rigBook({ dryRun, log });
+    if (!book.ok) errors.push(`the GM Book did not build for the rig: ${book.errors.slice(0, 3).join("; ")}`);
+  }
+
   const extras = [];
   if (system) {
     log("=== the system (read-only copy of gamesystems/sf2e) ===");
@@ -132,8 +166,8 @@ export async function buildLocal({ art = true, video = true, audio = true, syste
   for (const extra of extras) if (!dryRun && !extra.verified && !extra.missing) errors.push(`${extra.name} did not verify`);
 
   const stamp = readStamp();
-  const current = dryRun ? isCurrent(deploy, extras) : null;
-  return { ok: errors.length === 0, deploy, extras, stamp, errors, current };
+  const current = dryRun ? isCurrent(deploy, extras, book) : null;
+  return { ok: errors.length === 0, deploy, extras, book, stamp, errors, current };
 }
 
 /** The build stamp the copy carries (what the module's world-sync watches), or null before the first build. */
@@ -146,10 +180,14 @@ export function readStamp() {
   }
 }
 
-/** After a dry run: does the copy already match the tree in every channel? */
-export function isCurrent(deploy, extras = []) {
-  const channels = Object.values(deploy.channels ?? {});
-  return channels.length > 0 && channels.every((c) => c.sent.length === 0) && extras.every((e) => e.sent === 0 || e.missing);
+/**
+ * After a dry run: does the copy already match the tree in every channel? The Book's compiled files are judged by the rig
+ * build (`book`, rigBook), not by data/book, because the rig's hold the pages on the line too.
+ */
+export function isCurrent(deploy, extras = [], book = null) {
+  const owned = new Set(book?.owned ?? []);
+  const channels = Object.entries(deploy.channels ?? {}).map(([name, c]) => (name === "data" && owned.size ? { ...c, sent: c.sent.filter((p) => !owned.has(p)) } : c));
+  return channels.length > 0 && channels.every((c) => c.sent.length === 0) && extras.every((e) => e.sent === 0 || e.missing) && (!book || book.current);
 }
 
 /**

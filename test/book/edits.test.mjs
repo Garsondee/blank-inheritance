@@ -24,12 +24,13 @@ import { checkReversions, mergePending, pathsFor, pullRecords, readLedger, resol
 import { folderInbox } from "../../tools/scene-edits/inbox.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PAGE_FILE = "canon/book/c1e1/09-the-train-back.md";
-const PAGE = readFileSync(path.join(REPO, PAGE_FILE), "utf8").replace(/\r\n/g, "\n");
-const SCENE_ID = "c1e1-the-train-back";
+// A sample page made for these tests (test/fixtures/book/sample-page.md), standing at PAGE_FILE in a scratch repo.
+const PAGE_FILE = "canon/book/c9e9/01-the-sample.md";
+const PAGE = readFileSync(path.join(REPO, "test", "fixtures", "book", "sample-page.md"), "utf8").replace(/\r\n/g, "\n");
+const SCENE_ID = "c9e9-the-sample";
 
 const edit = (baseText, text, at = "2027-02-05T20:15:00.000Z", rand = "abc123") =>
-  makeEditRecord({ sceneId: SCENE_ID, episode: "c1e1", file: PAGE_FILE, baseText, text, at, rand, by: "Gamemaster" });
+  makeEditRecord({ sceneId: SCENE_ID, episode: "c9e9", file: PAGE_FILE, baseText, text, at, rand, by: "Gamemaster" });
 
 test("a page's hash is stable, ignores Windows line endings, and changes with one character", () => {
   assert.equal(hashSource(PAGE), hashSource(PAGE.replace(/\n/g, "\r\n")));
@@ -41,14 +42,14 @@ test("a record is the whole page, checked against its own hashes, named by its i
   const r = edit(PAGE, PAGE.replace("A quiet ride back", "A slow ride back"));
   assert.deepEqual(validateEditRecord(r), []);
   assert.equal(recordIdFromFilename(recordFilename(r)), r.id);
-  assert.match(r.id, /^book-edit-c1e1-the-train-back-20270205T201500000-abc123$/);
+  assert.match(r.id, /^book-edit-c9e9-the-sample-20270205T201500000-abc123$/);
   assert.ok(validateEditRecord({ ...r, text: r.text + "x" }).some((p) => /hash/.test(p)), "a tampered text is refused");
-  assert.ok(validateEditRecord({ ...r, file: "data/book/c1e1.json" }).some((p) => /Book page/.test(p)));
+  assert.ok(validateEditRecord({ ...r, file: "data/book/c9e9.json" }).some((p) => /Book page/.test(p)));
   assert.equal(recordIdFromFilename("scene-edit-whatever.json"), null);
 });
 
 test("the Book shows her latest edit over the deployed page, until the ledger settles it", () => {
-  const deployed = { ...parseScene(PAGE, { file: PAGE_FILE, order: 9 }), file: PAGE_FILE, source: PAGE, sourceHash: hashSource(PAGE) };
+  const deployed = { ...parseScene(PAGE, { file: PAGE_FILE, order: 1 }), file: PAGE_FILE, source: PAGE, sourceHash: hashSource(PAGE) };
   const hers = PAGE.replace("A quiet ride back", "A slow ride back");
   const first = edit(PAGE, hers, "2027-02-05T20:15:00.000Z", "aaaa11");
   const second = edit(hers, hers.replace("A slow ride back", "A long, slow ride back"), "2027-02-05T20:20:00.000Z", "bbbb22");
@@ -97,7 +98,7 @@ test("a save time reads the way a person says it", () => {
 
 function scratch() {
   const repo = mkdtempSync(path.join(os.tmpdir(), "book-edits-test-"));
-  mkdirSync(path.join(repo, "canon", "book", "c1e1"), { recursive: true });
+  mkdirSync(path.join(repo, "canon", "book", "c9e9"), { recursive: true });
   writeFileSync(path.join(repo, PAGE_FILE), PAGE);
   const storage = path.join(repo, "storage");
   mkdirSync(storage);
@@ -198,7 +199,7 @@ test("a broken or tampered record is reported and not kept", async () => {
 /* ---------------------------------------------------------------- the real repo */
 
 test("every compiled scene carries its page, and its hash, exactly as written", () => {
-  for (const ep of ["c1e1", "c1e2"]) {
+  for (const { id: ep } of JSON.parse(readFileSync(path.join(REPO, "data", "book", "index.json"), "utf8")).episodes) {
     const book = JSON.parse(readFileSync(path.join(REPO, "data", "book", `${ep}.json`), "utf8"));
     for (const s of book.scenes) {
       assert.ok(s.file && s.source && s.sourceHash, `${s.id} has no page`);

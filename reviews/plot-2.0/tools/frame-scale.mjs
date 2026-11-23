@@ -169,6 +169,54 @@ export function splitFight(level) {
   return [r(high), r({ ...high, ac: high.ac - 2 }), r(moderate), r({ ...moderate, ac: moderate.ac - 2 })];
 }
 
+// ---------------------------------------------------------------- the other direction: the foes' blows
+
+/** GM Core's creature Strike attack bonus by level (high), and Strike damage (high), levels 1 to 10. */
+export const CREATURE_STRIKE = {
+  1: { bonus: 9, dmg: '1d6+3' }, 2: { bonus: 11, dmg: '1d10+4' }, 3: { bonus: 12, dmg: '1d10+6' }, 4: { bonus: 14, dmg: '2d8+5' },
+  5: { bonus: 15, dmg: '2d8+7' }, 6: { bonus: 17, dmg: '2d8+9' }, 7: { bonus: 18, dmg: '2d10+9' }, 8: { bonus: 20, dmg: '2d10+11' },
+  9: { bonus: 21, dmg: '2d10+13' }, 10: { bonus: 23, dmg: '2d12+13' },
+};
+
+/** "2d8+7" -> { n: 2, die: 8, k: 7 }. */
+export function parseDice(s) {
+  const m = /^(\d+)d(\d+)(?:\+(\d+))?$/.exec(String(s).trim());
+  if (!m) throw new Error(`cannot read the dice "${s}"`);
+  return { n: Number(m[1]), die: Number(m[2]), k: Number(m[3] || 0) };
+}
+
+/** Armour grade by level (Player Core's armour table): commercial +0, tactical +1 AC from level 5. */
+export const ARMOUR = (level) => (level >= 5 ? 1 : 0);
+
+/**
+ * ◇ ASSUMPTIONS, to check in step 4: a recruit's AC is 10 + 5 (armour and Dexterity) + trained proficiency + the
+ * armour's grade (18 at level 1), and their Hit Points 8 from ancestry and 12 a level from class and Constitution.
+ */
+export function recruitDefence(level) {
+  return { ac: 10 + 5 + level + 2 + ARMOUR(level), hp: 8 + 12 * level };
+}
+
+/**
+ * ◇ Proposals for the six's machines, to test, not rules: a vehicle is quick and fragile (its pilot's Hit Points, AC 2
+ * higher); a Frame is big and tough, by default three times its pilot's Hit Points, AC 2 higher and hardness 5 (step 2,
+ * part 3, chose that over twice the Hit Points, which falls in two or three rounds).
+ */
+export function machineDefence(level, kind, { hpTimes = 3, hardness = 5 } = {}) {
+  const r = recruitDefence(level);
+  if (kind === 'vehicle') return { ac: r.ac + 2, hp: r.hp, hardness: 0 };
+  if (kind === 'frame') return { ac: r.ac + 2, hp: hpTimes * r.hp, hardness };
+  return { ...r, hardness: 0 };
+}
+
+/** The rounds a target lasts against a foe of a level making two Strikes a round (the second at −5), all on it. */
+export function lasts(foeLevel, target) {
+  const s = CREATURE_STRIKE[foeLevel];
+  const d = parseDice(s.dmg);
+  const reduce = (dmg) => Math.max(0, dmg - (target.hardness || 0));
+  const per = strike({ bonus: s.bonus, ...d }, { ac: target.ac, reduce }) + strike({ bonus: s.bonus - 5, ...d }, { ac: target.ac, reduce });
+  return { perRound: per, rounds: per > 0 ? target.hp / per : Infinity };
+}
+
 // ---------------------------------------------------------------- the tables
 
 const f1 = (x) => (Number.isFinite(x) ? x.toFixed(1) : 'never');
@@ -204,6 +252,16 @@ export function tables() {
   lines.push('D. Three Frames and three vehicles against the same foe: what the vehicles\' help and the foe\'s Hit Points change');
   lines.push('level | they only shoot | ◇ a vehicle leaves it off-guard (−2 AC) | the foe has moderate HP | both');
   for (let L = 1; L <= 6; L += 1) lines.push(`${L} | ${splitFight(L).map(f1).join(' | ')}`);
+  lines.push('');
+  lines.push('E. The other way: the same foe (four levels above, GM Core\'s high attack and damage), two Strikes a round, all');
+  lines.push('on one target. How many rounds each lasts (◇ assumptions for the recruit, proposals for the machines)');
+  lines.push('level | the foe hits | a recruit on foot | a vehicle | a Frame, twice the HP | ◇ a Frame, three times, hardness 5');
+  for (let L = 1; L <= 6; L += 1) {
+    const s = CREATURE_STRIKE[L + 4];
+    const row = [machineDefence(L, 'recruit'), machineDefence(L, 'vehicle'), machineDefence(L, 'frame', { hpTimes: 2, hardness: 0 }),
+      machineDefence(L, 'frame')].map((t) => f1(lasts(L + 4, t).rounds));
+    lines.push(`${L} | +${s.bonus}, ${s.dmg} | ${row.join(' | ')}`);
+  }
   return lines.join('\n');
 }
 

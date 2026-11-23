@@ -1097,9 +1097,9 @@ leaves: "Irregular"
 mark: ◆ D97: the screening is new · ◇ that he found it in the builder's blood; the winter
 told: P1.13/the-machines-nobody-could-wake, P1.15
 
-## E-nozomi · Nozomi refuses, and the intake is brought forward
-when: 4921-01~ | Early 4921
-what: A pilot called Nozomi goes to one of Kiri's shows, and refuses the draft. Cicada and the police clash on the harbour road, and Sap is spilled there. The intake is brought forward two weeks
-leaves: The letters, stamped BROUGHT FORWARD
-mark: ●
-told: P1.15, E0
+## E-nozomi · Nozomi walks out, and the intake is brought forward
+when: 4921-03~ | Spring 4921, a week or two before the letters go out
+what: Nozomi, the best pilot of last year's intake and the leader of Section Four, goes to one of Kiri's shows, and at the end of it is given a lens. The next morning she hands in her brassard and walks out over the causeway. Cicada and the police clash on the harbour road, and Sap is spilled there. The island moves everybody up a rung: Section Four onto harbour patrol a year early, and the drains to the next intake, which is brought forward two weeks
+leaves: The letters, stamped BROUGHT FORWARD; the REFUSED SERVICE notice outside the adjutant's office
+mark: ● Nozomi · ◆ N053: she walked out of a service she was already in · ◇ the date; the island moving everybody up a rung
+told: P1.15, E0, B1.C2.E4.S3

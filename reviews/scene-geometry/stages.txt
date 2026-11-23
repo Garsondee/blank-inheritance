@@ -1,10 +1,7 @@
-# The scene-geometry prototype's three paintings (design/stagecraft/scene-geometry.md section 6).
-haunt-the-paper-lantern  # the bench's test room: lantern-lit, a counter
-e1-assembly              # a hall
-haunt-shrine-gate        # outdoors
 # The test beds (reviews/scene-geometry/test-beds.json)
 test-bed-office
 test-bed-warehouse
 test-bed-wet-street
 test-bed-neon-front
 test-bed-atrium
+test-bed-tatami-room
