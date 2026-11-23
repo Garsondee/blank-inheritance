@@ -105,7 +105,8 @@
       "yaws": {"hyuck": 4, "rupiah": 2, "shucks": -2, "anabala": 0, "stranger-one": -10, "stranger-two": -14},
       "life": {"stranger-one": {"kind": "wander", "radius": 0.005, "every": 12, "restless": 0.25, "gestures": ["nod"], "gestureChance": 0.4}, "stranger-two": {"kind": "wander", "radius": 0.005, "every": 12, "restless": 0.25, "gestures": ["nod"], "gestureChance": 0.4}},
       "moments": {"the-gnoll-goes-down": {"label": "The gnoll goes down", "tip": "The huge one in horsehide walks down into the crater, alone, to the bottom of the glass.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 180, "gait": "walk"}}}, "he-looks-back": {"label": "He looks back", "tip": "At the bottom, with the bead in his hand, he turns to look back at the rim.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 0, "gait": "walk"}}}},
-      "onTrigger": {"the-gnoll-goes-down": {"moment": "the-gnoll-goes-down"}, "he-looks-back": {"moment": "he-looks-back"}}
+      "onTrigger": {"the-gnoll-goes-down": {"moment": "the-gnoll-goes-down"}, "he-looks-back": {"moment": "he-looks-back"}},
+      "sizes": {"hyuck": 1.2, "anabala": 0.55}
     }
   }
 }

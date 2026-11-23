@@ -42,6 +42,19 @@ gets: What the gnoll finds, read when his hand reaches it.
 ## People
 ### Hyuck Bonebox {#hyuck}
 here: Played by Steve from his five lines; told by you if Steve is not here.
+portrait: shape-huge-stooped
+
+### Rupiah {#rupiah}
+here: Stands on the rim with the other two of the four, and watches him go down.
+portrait: shape-tall
+
+### Shucks {#shucks}
+here: Stands on the rim with the other two of the four, and watches him go down.
+portrait: shape-very-thin
+
+### Anabala Macthata {#anabala}
+here: Stands on the rim with the other two of the four, and watches him go down.
+portrait: shape-very-small
 
 ### The first who stands apart {#stranger-one}
 here: Looks at their own hands. Is not explained.

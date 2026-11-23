@@ -25,11 +25,15 @@ const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Googl
 try {
   const p = await browser.newPage();
   await p.setRequestInterception(true);
-  const shucksArt = readFileSync(path.join(repo, "module", "blank-inheritance", "assets", "stage", "shucks-mordant.webp"));
-  p.on("request", (r) => (r.url().includes("/stagecraft/stages.json") ? r.respond({ status: 200, contentType: "application/json", body: served })
-    : r.url().endsWith("/assets/stage/shucks.webp") ? r.respond({ status: 200, contentType: "image/webp", body: shucksArt }) : r.continue()));
+  const shapes = { hyuck: "shape-huge-stooped", rupiah: "shape-tall", shucks: "shape-very-thin", anabala: "shape-very-small" };
+  const art = Object.fromEntries(Object.entries(shapes).map(([k, f]) => [k, readFileSync(path.join(repo, "module", "blank-inheritance", "assets", "stage", `${f}.webp`))]));
+  p.on("request", (r) => {
+    if (r.url().includes("/stagecraft/stages.json")) return r.respond({ status: 200, contentType: "application/json", body: served });
+    const k = Object.keys(art).find((key) => r.url().endsWith(`/assets/stage/${key}.webp`));
+    return k ? r.respond({ status: 200, contentType: "image/webp", body: art[k] }) : r.continue();
+  });
   p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("page:", m.text()); });
-  await p.goto(`http://127.0.0.1:${PORT}/tools/stagecraft/bench/index.html?stage=${ID}&party=6&titles=1`);
+  await p.goto(`http://127.0.0.1:${PORT}/tools/stagecraft/bench/index.html?stage=${ID}&party=0`);
   await p.waitForFunction(() => window.bench?.ready === true, { timeout: 60000 });
   await sleep(6000);
   await p.screenshot({ path: path.join(out, "1-at-rest.png") });

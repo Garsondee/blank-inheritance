@@ -3,7 +3,7 @@
 // calls them, the two who stand apart never explained); Steve's five lines for him alone; nothing rolled.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readBook, rigOnlyLine } from "../../tools/book/build.mjs";
@@ -47,9 +47,11 @@ test("the table is never told a name, what the bead is, or where this is", () =>
   assert.doesNotMatch(told, /\b(Hyuck|Rupiah|Shucks|Anabala|Mordant|Absalom|rift)\b/i);
 });
 
-test("the four are faceless: no founder's true-form art, unless the page names a neutral portrait (H11, which withdrew H10)", () => {
+test("the four are shapes: never their true-form art, only the neutral shapes the page names; the two stay blank (H11)", () => {
   for (const p of book.cast) assert.equal(p.portrait, undefined, `${p.id} has no portrait in cast.md`);
-  for (const p of page.people) assert.equal(p.portrait, undefined, `${p.id} has no portrait on the page, until the silhouettes come`);
+  const looks = Object.fromEntries(page.people.map((p) => [p.id, p.portrait]));
+  assert.deepEqual(looks, { hyuck: "shape-huge-stooped", rupiah: "shape-tall", shucks: "shape-very-thin", anabala: "shape-very-small", "stranger-one": undefined, "stranger-two": undefined });
+  for (const id of Object.values(looks).filter(Boolean)) assert.ok(existsSync(path.join(REPO, "module", "blank-inheritance", "assets", "stage", `${id}.webp`)), `${id}.webp is staged`);
 });
 
 test("the build refuses a held-back person's portrait in cast.md, and a page portrait whose art id holds their name (H11)", () => {

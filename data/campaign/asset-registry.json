@@ -1745,6 +1745,58 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-first-light.png",
       "note": "Plot 2.0 painting (reviews/plot-2.0/ART.md): the rim of a glass crater under the walls of a great city at first light, for the cold open (B1.C1.E1/cold-open-first-light). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "shape-huge-stooped",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "reviews/plot-2.0/art/images/shape-huge-stooped.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "shape-huge-stooped"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "shape-huge-stooped.png",
+      "note": "A card picture, not a person file: a faceless dark shape, huge and stooped, in a long coat, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+    },
+    {
+      "id": "shape-tall",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "reviews/plot-2.0/art/images/shape-tall.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "shape-tall"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "shape-tall.png",
+      "note": "A card picture, not a person file: a faceless dark shape, tall, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+    },
+    {
+      "id": "shape-very-thin",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "reviews/plot-2.0/art/images/shape-very-thin.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "shape-very-thin"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "shape-very-thin.png",
+      "note": "A card picture, not a person file: a faceless dark shape, very thin, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+    },
+    {
+      "id": "shape-very-small",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "reviews/plot-2.0/art/images/shape-very-small.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "shape-very-small"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "shape-very-small.png",
+      "note": "A card picture, not a person file: a faceless dark shape, very small, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
     }
   ]
 }
