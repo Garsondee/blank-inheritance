@@ -71,7 +71,10 @@ the last scene of a level, the level is counted against the checklist's Across a
   never two at the same stage. While one scene is in its mechanics pass, the next can be in its narrative pass.
 - **Paced by Ingram's usage, at any hour.** "You may work whenever you like" (22 November), nights included. Usually
   three agents are busy at once, and never more than four. The Boss reads her plan's limits before every hand-over,
-  and holds heavy work when the five-hour or the weekly window runs high, so that no session is cut off mid-task.
+  and holds heavy work when the five-hour or the weekly window runs high, so that no session is cut off mid-task. Her
+  week is shared with her other projects, so the line aims to end each week (it resets on Friday at 02:00 UTC) below
+  about 85% of the weekly window, and slows down when it is heading past that. Work that waits is not lost: there are
+  many weeks before play.
 - **Time to get it right.** The adventure starts no earlier than the end of January 2027 ("we have lots of time and
   many weeks of usage to get this perfect"), with Session 0, the Induction, before it. The Induction and Episodes One
   and Two come first, then the line goes on through Book One. The more is ready before play, the less she has to
