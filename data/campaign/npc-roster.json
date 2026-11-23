@@ -6,6 +6,137 @@
     "status": "drafted"
   },
   "description": "Who gets a generated stat block, and as what. THIS IS THE FILE TO READ AND CORRECT: each row is an archetype (data/campaign/npc-archetypes.json), a level and the skills their role implies; tools/npc-generator/apply.mjs (npm run npcs) turns it into the `statblock` in each data/npcs file and nothing else writes one. Levels are the ones the scenes already proposed (\"Proposed: level N ... Made with Ingram once the NPC generator exists\"); where a scene gave none the note says GUESS. Skills are role-implied drafts, not decisions. Everything is drafted until Ingram says otherwise. `existing` lists creatures that already have a finished statblock and so are not generated. EMPTIED 2026-11-23 (D154, card bi-a67): the old plot's 57 people moved to quarantine/old-plot/data/campaign/npc-roster.json; 2.0's people are added here as their scenes are built.",
-  "people": [],
+  "people": [
+    {
+      "npcId": "saba",
+      "archetype": "tough-worker",
+      "level": 0,
+      "traits": [
+        "humanoid",
+        "amphibious"
+      ],
+      "skills": [
+        {
+          "skill": "athletics",
+          "band": "high"
+        },
+        {
+          "skill": "society",
+          "band": "moderate"
+        }
+      ],
+      "note": "The Road In's ferry (◇ level 0, a deckhand; nothing in the scene is rolled against it). Athletics for the rail and the ropes, Society for naming the harbour and its bells. Drafted by the NPC Agent, 2026-11-23.",
+      "appearsIn": [
+        "B1.C1.E1.S2"
+      ],
+      "languages": [
+        "common",
+        "thalassic"
+      ],
+      "speeds": {
+        "land": 20,
+        "swim": 25
+      },
+      "senses": [
+        {
+          "name": "low-light-vision"
+        }
+      ],
+      "notes": "Athamaru, a PF2E people (Howl of the Wild, read from pf2e's own ancestry): Speed 20, swim Speed 25, low-light vision, amphibious; Common and Thalassic. sf2e has no athamaru, so these are set here, not by a trait."
+    },
+    {
+      "npcId": "banba",
+      "archetype": "veteran-officer",
+      "level": 2,
+      "traits": [
+        "humanoid",
+        "lizardfolk"
+      ],
+      "skills": [
+        {
+          "skill": "society",
+          "band": "high"
+        },
+        {
+          "skill": "intimidation",
+          "band": "moderate"
+        },
+        {
+          "skill": "diplomacy",
+          "band": "low"
+        }
+      ],
+      "note": "The Road In's lorry, and his counterfoil all Book long (◇ level 2, a police sergeant). Society for paper and slips, Intimidation for the hard voice; unhurried, so Diplomacy low. Drafted by the NPC Agent, 2026-11-23.",
+      "appearsIn": [
+        "B1.C1.E1.S2"
+      ],
+      "languages": [
+        "common"
+      ],
+      "notes": "Lizardfolk (iruxi), a PF2E people (Player Core 2, read from pf2e's own ancestry): Speed 25, no special sense; holds his breath a long time (Breath Control). He also speaks Iruxi, which sf2e has no language for, so it is named here."
+    },
+    {
+      "npcId": "bragga",
+      "archetype": "tough-worker",
+      "level": 1,
+      "traits": [
+        "humanoid",
+        "orc"
+      ],
+      "skills": [
+        {
+          "skill": "intimidation",
+          "band": "moderate"
+        },
+        {
+          "skill": "athletics",
+          "band": "moderate"
+        }
+      ],
+      "note": "The Road In's train (◇ level 1, an old soldier). Talk only: an old garrison hand who still carries himself like one, so a strong working adult rather than a brawler. Drafted by the NPC Agent, 2026-11-23.",
+      "appearsIn": [
+        "B1.C1.E1.S2"
+      ],
+      "languages": [
+        "common",
+        "orcish"
+      ],
+      "senses": [
+        {
+          "name": "darkvision"
+        }
+      ],
+      "notes": "Orc, a PF2E people (Player Core, read from pf2e's own ancestry): darkvision; Common and Orcish."
+    },
+    {
+      "npcId": "seasick-knight",
+      "archetype": "brawler",
+      "level": 2,
+      "skills": [
+        {
+          "skill": "athletics",
+          "band": "high"
+        },
+        {
+          "skill": "intimidation",
+          "band": "low"
+        }
+      ],
+      "strike": {
+        "name": "Longsword",
+        "strikeType": "melee",
+        "attack": "high",
+        "damage": "moderate",
+        "damageType": "slashing",
+        "traits": [
+          "versatile-p"
+        ]
+      },
+      "appearsIn": [
+        "B1.C1.E1.S2"
+      ],
+      "note": "The Road In's ferry (◇ level 2, a freelance knight). A fighter by trade, so the brawler's numbers, with a sword rather than a club; Athletics for armour and the sea legs she lacks today. Talk only in this scene, so neutral. Drafted by the NPC Agent, 2026-11-23."
+    }
+  ],
   "existing": []
 }

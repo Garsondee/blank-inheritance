@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "saba",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Saba",
+  "role": "The ferry's deckhand",
+  "pole": null,
+  "ancestry": "Athamaru",
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `saba` in reviews/plot-2.0/ledger/cards.md; reviews/plot-2.0/scenes/B1.C1.E1.S2.md (the mechanics pass, \"For the gallery\") and ledger/cards.md). Talk only, so neutral and never a fight's foe. Athamaru is a PF2E people, not in sf2e's ancestry catalogue: a person of the city, as Ingram wants PF2E peoples to read (non-alien). No canon/world link: canon/ is the old plot (D76); the 2.0 store is the card. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent from The Road In's mechanics pass",
+  "statblock": {
+    "level": 0,
+    "traits": [
+      "humanoid",
+      "amphibious"
+    ],
+    "size": "medium",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 2,
+      "dex": 0,
+      "con": 2,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "trained",
+        "modifier": 6
+      },
+      "senses": [
+        {
+          "name": "low-light-vision"
+        }
+      ]
+    },
+    "skills": {
+      "athletics": {
+        "rank": "expert",
+        "modifier": 6
+      },
+      "society": {
+        "rank": "trained",
+        "modifier": 5
+      }
+    },
+    "ac": 15,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "trained",
+        "modifier": 6
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 3
+      },
+      "will": {
+        "rank": "trained",
+        "modifier": 3
+      }
+    },
+    "hitPoints": {
+      "max": 15,
+      "current": 15
+    },
+    "speed": {
+      "land": 20,
+      "swim": 25
+    },
+    "strikes": [
+      {
+        "name": "Fist",
+        "strikeType": "melee",
+        "attackBonus": 4,
+        "traits": [
+          "agile",
+          "nonlethal"
+        ],
+        "damage": [
+          {
+            "dice": "1d4",
+            "bonus": 1,
+            "damageType": "bludgeoning"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "common",
+      "thalassic"
+    ],
+    "notes": "Athamaru, a PF2E people (Howl of the Wild, read from pf2e's own ancestry): Speed 20, swim Speed 25, low-light vision, amphibious; Common and Thalassic. sf2e has no athamaru, so these are set here, not by a trait."
+  }
+}

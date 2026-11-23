@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "seasick-knight",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "The seasick knight",
+  "role": "A freelance knight off the ferry, bound for the hiring hall",
+  "pole": null,
+  "ancestry": null,
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0: The Road In's ferry (reviews/plot-2.0/scenes/B1.C1.E1.S2.md, the mechanics pass, \"For the gallery\"). She has no card yet and no name: whether the six meet her again is the Plot Agent's to say, so she is named for what the table calls her, and her people are not decided (null). Talk only here, so neutral. No canon/world link (D76). Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent from The Road In's mechanics pass",
+  "statblock": {
+    "level": 2,
+    "traits": [
+      "humanoid"
+    ],
+    "size": "medium",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 4,
+      "dex": 3,
+      "con": 3,
+      "int": 1,
+      "wis": 1,
+      "cha": 1
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 8
+      }
+    },
+    "skills": {
+      "athletics": {
+        "rank": "expert",
+        "modifier": 8
+      },
+      "intimidation": {
+        "rank": "trained",
+        "modifier": 4
+      }
+    },
+    "ac": 17,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "expert",
+        "modifier": 11
+      },
+      "reflex": {
+        "rank": "expert",
+        "modifier": 8
+      },
+      "will": {
+        "rank": "trained",
+        "modifier": 5
+      }
+    },
+    "hitPoints": {
+      "max": 38,
+      "current": 38
+    },
+    "speed": {
+      "land": 25
+    },
+    "strikes": [
+      {
+        "name": "Longsword",
+        "strikeType": "melee",
+        "attackBonus": 11,
+        "traits": [
+          "versatile-p"
+        ],
+        "damage": [
+          {
+            "dice": "1d8",
+            "bonus": 4,
+            "damageType": "slashing"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "common"
+    ]
+  }
+}

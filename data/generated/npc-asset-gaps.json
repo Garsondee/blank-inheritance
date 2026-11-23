@@ -1,14 +1,65 @@
 {
-  "generatedAt": "2026-11-23T00:26:12.801Z",
+  "generatedAt": "2026-11-23T17:07:31.124Z",
   "generatedBy": "tools/npc-gaps/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
-    "total": 0,
-    "missingPortrait": 0,
-    "missingFacts": 0,
+    "total": 4,
+    "missingPortrait": 4,
+    "missingFacts": 4,
     "placeholderName": 0
   },
-  "missingPortraitIds": [],
-  "missingFactsIds": [],
+  "missingPortraitIds": [
+    "banba",
+    "bragga",
+    "saba",
+    "seasick-knight"
+  ],
+  "missingFactsIds": [
+    "banba",
+    "bragga",
+    "saba",
+    "seasick-knight"
+  ],
   "placeholderNameIds": [],
-  "npcs": []
+  "npcs": [
+    {
+      "id": "banba",
+      "name": "Sergeant Banba",
+      "role": "The police sergeant at the checkpoint",
+      "hasPortrait": false,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "bragga",
+      "name": "Old Bragga",
+      "role": "An old garrison soldier on the causeway train",
+      "hasPortrait": false,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "saba",
+      "name": "Saba",
+      "role": "The ferry's deckhand",
+      "hasPortrait": false,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "seasick-knight",
+      "name": "The seasick knight",
+      "role": "A freelance knight off the ferry, bound for the hiring hall",
+      "hasPortrait": false,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    }
+  ]
 }

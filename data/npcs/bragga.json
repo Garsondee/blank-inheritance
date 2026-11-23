@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "bragga",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Old Bragga",
+  "role": "An old garrison soldier on the causeway train",
+  "pole": null,
+  "ancestry": "Orc",
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `bragga` in reviews/plot-2.0/ledger/cards.md; reviews/plot-2.0/scenes/B1.C1.E1.S2.md (the mechanics pass, \"For the gallery\") and ledger/cards.md). Talk only, so neutral and never a fight's foe. No canon/world link: canon/ is the old plot (D76); the 2.0 store is the card. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent from The Road In's mechanics pass",
+  "statblock": {
+    "level": 1,
+    "traits": [
+      "humanoid",
+      "orc"
+    ],
+    "size": "medium",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 3,
+      "dex": 1,
+      "con": 3,
+      "int": 1,
+      "wis": 1,
+      "cha": 1
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "senses": [
+        {
+          "name": "darkvision"
+        }
+      ]
+    },
+    "skills": {
+      "athletics": {
+        "rank": "expert",
+        "modifier": 6
+      },
+      "intimidation": {
+        "rank": "expert",
+        "modifier": 6
+      }
+    },
+    "ac": 15,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 4
+      },
+      "will": {
+        "rank": "trained",
+        "modifier": 4
+      }
+    },
+    "hitPoints": {
+      "max": 20,
+      "current": 20
+    },
+    "speed": {
+      "land": 25
+    },
+    "strikes": [
+      {
+        "name": "Fist",
+        "strikeType": "melee",
+        "attackBonus": 5,
+        "traits": [
+          "agile",
+          "nonlethal"
+        ],
+        "damage": [
+          {
+            "dice": "1d4",
+            "bonus": 2,
+            "damageType": "bludgeoning"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "common",
+      "orcish"
+    ],
+    "notes": "Orc, a PF2E people (Player Core, read from pf2e's own ancestry): darkvision; Common and Orcish."
+  }
+}

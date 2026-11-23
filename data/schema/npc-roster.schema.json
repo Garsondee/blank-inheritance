@@ -84,6 +84,33 @@
             }
           ]
         },
+        "traits": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z-]+$" },
+          "description": "sf2e creature traits for this person (humanoid, orc, lizardfolk, amphibious): their people's, where sf2e has one. Omitted: the archetype's."
+        },
+        "languages": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z-]+$" },
+          "description": "sf2e language slugs this person speaks. Omitted: common (2026-11-23: no talk-only sheet shows none)."
+        },
+        "speeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "land": { "type": "integer" }, "swim": { "type": "integer" }, "climb": { "type": "integer" }, "fly": { "type": "integer" }, "burrow": { "type": "integer" } },
+          "description": "Speeds their people give that the archetype does not: an athamaru's swim Speed. Looked up in PF2E's or sf2e's own data, and named in `notes`."
+        },
+        "senses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "acuity": { "enum": ["precise", "imprecise", "vague"] }, "range": { "type": "integer" } }
+          },
+          "description": "Senses their people give (low-light vision, darkvision), looked up, not recalled."
+        },
+        "notes": { "type": "string", "description": "Shown on the sheet (its public notes): where a speed, sense or language came from." },
         "stub": {
           "type": "object",
           "description": "For someone with no data/npcs file yet (a foe in a scene's prose): what the tool writes into the new, unnamed-or-named, drafted file. Never invented: it restates what the scene already says.",

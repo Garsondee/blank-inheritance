@@ -37,10 +37,24 @@ export function generate(person, { tables, archetypes }) {
     nonCombatLevel: person.nonCombatLevel,
     skills: person.skills,
     bands: person.bands,
-    strike: person.strike
+    strike: person.strike,
+    // their people's traits where sf2e knows them (orc, lizardfolk, amphibious); omitted: the archetype's own
+    ...(person.traits?.length ? { traits: person.traits } : {})
   }, { tables, archetypes: archetypes.archetypes });
-  // a person's side, when the roster gives one (people are neutral by default, 2026-11-22; the generator writes alliance null)
-  return person.alliance !== undefined ? { ...statblock, alliance: person.alliance } : statblock;
+  return withPersonExtras(person.alliance !== undefined ? { ...statblock, alliance: person.alliance } : statblock, person);
+}
+
+/**
+ * What a person's own people give them, on top of the archetype's numbers (the Boss Agent, 2026-11-23): their tongues (Common unless
+ * the row says otherwise, so no talk-only sheet shows none), a PF2E ancestry's other Speeds and senses that sf2e's catalogue cannot
+ * carry as a trait (an athamaru swims), and a note on the sheet saying where those came from. Only what the row gives is written.
+ */
+export function withPersonExtras(statblock, person) {
+  const out = { ...statblock, languages: person.languages?.length ? [...person.languages] : ["common"] };
+  if (person.speeds && typeof person.speeds === "object") out.speed = { ...statblock.speed, ...person.speeds };
+  if (person.senses?.length) out.perception = { ...statblock.perception, senses: person.senses.map((s) => ({ ...s })) };
+  if (person.notes) out.notes = person.notes;
+  return out;
 }
 
 /** `file` with `statblock` set: in its place if it has one, else just before `socialProfile`, else at the end. Everything else is untouched. */
