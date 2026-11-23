@@ -48,9 +48,13 @@ test("a drop point is kept on the authored member, never published, and stands t
 });
 
 test("present people are put on before the party, the first time a scene is opened, by the acting GM alone", () => {
-  const place = fn(bridge, /export async function placePresent\(scene\) \{[\s\S]*?\n\}/);
-  assert.match(place, /!actingGM\(\) \|\| placing\.has\(scene\.id\)/, "one GM, once at a time");
-  assert.match(place, /const staged = scene\.getFlag\(MODULE_ID, "stage"\) !== undefined;/, "a stage set already (by anyone, the party included) is left as it is");
+  const place = fn(bridge, /export function placePresent\(scene\) \{[\s\S]*?\n\}/);
+  assert.match(place, /!actingGM\(\)/, "the acting GM alone");
+  assert.match(place, /if \(placing\.has\(scene\.id\)\) return placing\.get\(scene\.id\)/, "once at a time");
+  // was: "a stage set already (by anyone, the party included) is left as it is", which is how The Road In's ferry and home
+  // opened with nobody but the rack (QA, 2026-11-23); now only the scene's own people having been put on counts
+  // (test/stage-present-order.test.mjs)
+  assert.match(place, /const staged = castPlaced\(\{ stage: scene\.getFlag\(MODULE_ID, "stage"\), placed: scene\.getFlag\(MODULE_ID, "presentPlaced"\) \}\);/);
   assert.match(place, /presentOnOpen\(\{ cast: brief\?\.cast \?\? \[\], kind: scene\.getFlag\(MODULE_ID, "kind"\) \?\? null, staged \}\)/);
   assert.match(place, /summonToStage\(scene, summonDescriptorFor\(member, "quiet"\)\)/, "they were there before the players walked in: no entrance");
   const ready = fn(bridge, /Hooks\.on\("canvasReady", async \(c\) => \{[\s\S]*?\n {2}\}\);/);

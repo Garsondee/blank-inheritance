@@ -33,7 +33,7 @@ import { deriveFoundryId } from "../core/ids.mjs";
 import { displayName } from "../core/scene-brief.mjs";
 import { isNameProtected, rawStageId, stagePortraitKey } from "../core/stage-names.mjs";
 import { isDiagnosticName } from "../core/diagnostic-content.mjs";
-import { WAY_IDS, cardActionIds, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
+import { WAY_IDS, cardActionIds, castPlaced, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
@@ -218,27 +218,35 @@ async function tellNameOf(scene, cardId) {
   return tellName({ nameKey: real.nameKey, called: real.called, name: real.label });
 }
 
-/** Scenes whose present people are being put on now, so two hooks at once do not both do it. */
-const placing = new Set();
+/**
+ * Scenes whose present people are being put on now, each with the promise of it: two hooks at once do not both do it,
+ * and the party waits for it (summonToStage reads the cast and writes it back, so two writers at once lose one's cards).
+ */
+const placing = new Map();
+
+/** Wait until any putting-on of this scene's present people has finished (the party and the Book's split wait on it). */
+const placed = (scene) => placing.get(scene?.id) ?? Promise.resolve();
 
 /**
- * The first time a scene is opened (nobody has been put on its stage since the last reset), the people its brief marks
- * `present` are already standing there, brought on quietly before the party (D060).
+ * The first time a scene is opened (its own people have not been put on since the last reset), the people its brief marks
+ * `present` are already standing there, brought on quietly before the party (D060). The scene's `presentPlaced` flag says
+ * they have been; the episode reset clears it with the stage (admin-actions).
  */
-export async function placePresent(scene) {
-  if (!scene?.flags?.[NS]?.stage || !actingGM() || placing.has(scene.id)) return [];
-  if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return [];
-  placing.add(scene.id);
-  try {
+export function placePresent(scene) {
+  if (!scene?.flags?.[NS]?.stage || !actingGM()) return Promise.resolve([]);
+  if (placing.has(scene.id)) return placing.get(scene.id).then(() => []);
+  if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return Promise.resolve([]);
+  const run = (async () => {
     const brief = await briefOfScene(scene);
-    const staged = scene.getFlag(MODULE_ID, "stage") !== undefined;
+    const staged = castPlaced({ stage: scene.getFlag(MODULE_ID, "stage"), placed: scene.getFlag(MODULE_ID, "presentPlaced") });
     const members = presentOnOpen({ cast: brief?.cast ?? [], kind: scene.getFlag(MODULE_ID, "kind") ?? null, staged });
     if (members.length) await primeStagePortraits().catch(() => null);
     for (const member of members) await summonToStage(scene, summonDescriptorFor(member, "quiet"));
+    if (!staged && brief) await scene.setFlag(MODULE_ID, "presentPlaced", true);
     return members;
-  } finally {
-    placing.delete(scene.id);
-  }
+  })();
+  placing.set(scene.id, run);
+  return run.finally(() => placing.delete(scene.id));
 }
 
 /* ---------------------------------------------------------------- the stage's controls, in the Book */
@@ -522,6 +530,7 @@ export async function ensureParty(scene) {
   if (!scene?.flags?.[NS]?.stage || !actingGM()) return;
   if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return;                // not one of ours: nobody is put on it
   if (scene.flags[NS].stage.party === "none") return;                           // the party is not in this scene (a flashback): Stagecraft's own switch
+  await placed(scene);                                                           // the scene's own people first: one writer of the cast at a time
   const present = new Set((scene.getFlag(MODULE_ID, "stage")?.cast ?? []).map((m) => m.actorId).filter(Boolean));
   // a split party: only the players the GM Book sent to this page (core/stagecraft-bridge.mjs#partyUsersFor)
   const { bookState } = await import("./book.mjs");
@@ -542,6 +551,7 @@ export async function ensureParty(scene) {
 export async function followBookParty(scene) {
   if (!scene?.flags?.[NS]?.stage || !actingGM()) return;
   if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return;
+  await placed(scene);
   const { bookState } = await import("./book.mjs");
   const st = bookState();
   const allowed = new Set(partyUsersFor(game.users.map((u) => u.id), { live: st.live, here: st.here, briefRef: scene.getFlag(MODULE_ID, "briefRef") }));

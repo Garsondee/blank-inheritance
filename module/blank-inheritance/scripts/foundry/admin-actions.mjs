@@ -213,6 +213,8 @@ const STEPS = {
     // cast itself: back to the start means nobody has been introduced yet.
     if (vault && Object.keys(flag(vault, "names") ?? {}).length) await vault.unsetFlag(MODULE_ID, "names");
     for (const scene of scenes) if (flag(scene, "stage")) await scene.unsetFlag(MODULE_ID, "stage");
+    // and its own people go back to waiting to be put on when it is next opened (stagecraft-bridge.mjs#placePresent)
+    for (const scene of scenes) if (flag(scene, "presentPlaced")) await scene.unsetFlag(MODULE_ID, "presentPlaced");
   },
 
   async social() {

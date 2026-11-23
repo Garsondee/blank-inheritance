@@ -45,6 +45,18 @@ export function waitingInWings({ cast = [], published = [], def = null, idOf, ke
  * stage yet (`staged`: the scene already has a cast, a reset to the start of the episode clears it). Brought on quietly:
  * they were there before the players walked in.
  */
+/**
+ * Whether a scene's own people have already been put on its stage, so opening it again must not bring them back:
+ * `placed` is the scene's own marker (set when they were put on), `stage` its published stage flag. A stage flag alone is
+ * not enough: the party's rack cards write it too. Found 2026-11-23 (QA, The Road In, R1/R2): opening a road from the Book,
+ * the party was seated before the present people, the flag existed, and the ferry and home opened with nobody but the rack,
+ * then stayed that way. A stage that holds anyone but the party (a scene staged before the marker existed) counts as placed.
+ */
+export function castPlaced({ stage = null, placed = false } = {}) {
+  if (placed === true) return true;
+  return (stage?.cast ?? []).some((m) => m && m.kind !== "pc");
+}
+
 export function presentOnOpen({ cast = [], kind = null, staged = false }) {
   if (staged || kind === "sub") return [];
   return (cast ?? []).filter((m) => m && m.present === true);
