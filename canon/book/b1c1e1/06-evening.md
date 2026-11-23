@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s1-evening
 where: The harbour square, with the island's causeway gate and its range across the water. Seen, never travelled to.
 cast: whale-seller, gnoll-child
-rig only: yes
 ---
 
 The point: The fifth glimpse: the bronze gnoll the city rubs for luck, the paper whales of Whale Night, and the island's lamps coming on, with something enormous falling over far off on its range.

@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s1-late-morning
 where: The market steps, in the fish market district. Seen, never travelled to.
 cast: mayor, ibuki, pell, fishwife
-rig only: yes
 ---
 
 The point: The third glimpse: the mayor at a rally on a fish crate, his secretary who cannot hide a false thing, an envelope for the roof, one bell, and the catchphrase.

@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s1-night
 where: A tea house on the Slope, closed for the night, with the tram depot below its window. Seen, never travelled to.
 cast: manako, hori
-rig only: yes
 ---
 
 The point: The sixth glimpse: an old man by a window that is never shut, the false alarm of nineteen bells a year ago, turned off, and a watchman who stops dead at one bell.

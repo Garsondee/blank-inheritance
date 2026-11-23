@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s1-morning
 where: The temple hill, and Sarenrae's temple. Seen, never travelled to.
 cast: marit, small-boy
-rig only: yes
 ---
 
 The point: The second glimpse: the twenty towers that nobody rings, the goddess with one arm, and something small and pale at the eaves.

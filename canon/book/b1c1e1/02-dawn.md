@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s1-dawn
 where: The Bell Office, at the foot of the temple hill, and a lane on the Slope. Seen, never travelled to.
 cast: tanuma, bag-woman, skipping-girl
-rig only: yes
 ---
 
 The point: The first of six glimpses of Kurose on the day before the six report, the way a show opens: the count read out at dawn, and the rhyme that teaches it. Nobody plays yet.

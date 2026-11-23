@@ -1,5 +1,5 @@
 // Episode One, Scene 1, The Mind's Eye (B1.C1.E1.S1), as the Book Agent built it from DEPTH.md and its working file: six
-// glimpses and the close, one page each on Stagecraft's seven stages, rig only until the Boss says "go live". Nobody is
+// glimpses and the close, one page each on Stagecraft's seven stages, live since the Boss's go-live (2026-11-23). Nobody is
 // named but the mayor; every face is a neutral art id; the question at the end is answered, never rolled (H5).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -18,13 +18,15 @@ const pages = IDS.map((id) => book.scenes.find((s) => s.id === id));
 const castOf = Object.fromEntries(book.cast.map((p) => [p.id, p]));
 const readOf = (page) => [...(page.open?.read ?? []).flatMap((r) => (typeof r === "string" ? [r] : r.paragraphs ?? [])), ...(page.open?.say ?? []), ...(page.landings ?? []).map((l) => l.told ?? ""), ...(page.levers ?? []).map((l) => l.ask ?? "")].join(" ");
 
-test("seven pages after the cold open, in play order, each on its own stage, all on the line", () => {
+test("seven pages after the cold open, in play order, each on its own stage, all live", () => {
   assert.deepEqual(book.scenes.map((s) => s.id), ["b1c1e1-cold-open-first-light", ...IDS]);
   for (const page of pages) {
     assert.equal(page.backdrop, page.id, `${page.id} plays on its own stage`);
     const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(IDS.indexOf(page.id) + 2).padStart(2, "0")}-${page.id.replace("b1c1e1s1-", "")}.md`);
-    assert.equal(rigOnlyLine(readFileSync(file, "utf8"))?.value, "yes", `${page.id} stays in the rig until go live`);
+    assert.equal(rigOnlyLine(readFileSync(file, "utf8")), null, `${page.id} is live`);
   }
+  const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8"));
+  assert.deepEqual(live.scenes.map((s) => s.id), ["b1c1e1-cold-open-first-light", ...IDS], "the live Book holds the cold open and these seven, nothing else")
 });
 
 test("the ten moments: nine cues on the glimpses, and the drop told in dawn's Open", () => {

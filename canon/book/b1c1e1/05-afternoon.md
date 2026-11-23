@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s1-afternoon
 where: The Day Board, on the waterfront. Seen, never travelled to.
 cast: chalk, brother-nine, the-freelance, the-archer, three-brothers
-rig only: yes
 ---
 
 The point: The fourth glimpse: the goblin who chalks up wages for the freelances who came from all over the world, and keeps the most dangerous room in the city the best run.

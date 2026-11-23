@@ -22,7 +22,7 @@ test("the cold open is Episode One's first page, and live since the Boss's go-li
   const source = readFileSync(path.join(REPO, "canon", "book", "b1c1e1", "01-cold-open-first-light.md"), "utf8");
   assert.equal(rigOnlyLine(source), null);
   const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8"));
-  assert.deepEqual(live.scenes.map((s) => s.id), [page.id], "the live Book has the cold open, and no later page");
+  assert.equal(live.scenes[0].id, page.id, "the live Book opens Episode One on the cold open");
 });
 
 test("its six are on the cast, and the four founders' names are held back from players' screens", () => {
