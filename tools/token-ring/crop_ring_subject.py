@@ -127,7 +127,9 @@ def staged_art_id(npc_id: str) -> str:
 NEUTRAL_KINDS = {"npc", "card"}
 """Kinds always written under their neutral staged id: a person, and a stage card of the crowd (the Boss Agent, 2026-11-23)."""
 
-CARD_KINDS = {"card"}
+CARD_KINDS = {"card", "generic"}
+# "generic" (2026-11-23): the faceless fallback cards (generic-coat, generic-hood...), for anyone without art and for improvised faces.
+# They name nobody, so they keep their own readable ids (not in NEUTRAL_KINDS), and like a card they are a stage picture, never a token.
 """A crowd figure's card: a stage picture only, never a token, so only stage_npc_portraits.py takes it (its `kinds`)."""
 
 

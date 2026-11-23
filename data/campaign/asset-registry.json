@@ -2251,6 +2251,85 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-three-brothers.png",
       "note": "A crowd card of The Mind's Eye (B1.C1.E1.S1): the three leonin brothers, full length, one card, landscape 3:2 (1344x896). Stage picture only, no Actor and no token. Plot 2.0 chosen picture (round 28, D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23 under its neutral id."
+    },
+    {
+      "id": "lorry-driver",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-lorry-driver.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "lorry-driver"
+      },
+      "stagedAs": "portrait-3ef63ca3",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-lorry-driver.png",
+      "note": "A crowd card of The Road In (B1.C1.E1.S2): the lorry driver, a kobold, at the checkpoint with Sergeant Banba. Stage picture only, no Actor and no token. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23 under its neutral id."
+    },
+    {
+      "id": "generic-coat",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/generic-coat.png",
+      "assignedTo": {
+        "kind": "generic",
+        "ref": "generic-coat"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "generic-coat.png",
+      "note": "A faceless fallback card: for anyone without art, and for faces improvised at the table (Stagecraft wires it, bi-a67.33). Names nobody, so it is staged under its own id. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23."
+    },
+    {
+      "id": "generic-hood",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/generic-hood.png",
+      "assignedTo": {
+        "kind": "generic",
+        "ref": "generic-hood"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "generic-hood.png",
+      "note": "A faceless fallback card: for anyone without art, and for faces improvised at the table (Stagecraft wires it, bi-a67.33). Names nobody, so it is staged under its own id. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23."
+    },
+    {
+      "id": "generic-small",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/generic-small.png",
+      "assignedTo": {
+        "kind": "generic",
+        "ref": "generic-small"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "generic-small.png",
+      "note": "A faceless fallback card: for anyone without art, and for faces improvised at the table (Stagecraft wires it, bi-a67.33). Names nobody, so it is staged under its own id. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23."
+    },
+    {
+      "id": "generic-large",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/generic-large.png",
+      "assignedTo": {
+        "kind": "generic",
+        "ref": "generic-large"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "generic-large.png",
+      "note": "A faceless fallback card: for anyone without art, and for faces improvised at the table (Stagecraft wires it, bi-a67.33). Names nobody, so it is staged under its own id. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23."
+    },
+    {
+      "id": "generic-night",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/generic-night.png",
+      "assignedTo": {
+        "kind": "generic",
+        "ref": "generic-night"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "generic-night.png",
+      "note": "A faceless fallback card: for anyone without art, and for faces improvised at the table (Stagecraft wires it, bi-a67.33). Names nobody, so it is staged under its own id. Plot 2.0 chosen picture (D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23."
     }
   ]
 }

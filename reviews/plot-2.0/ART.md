@@ -190,7 +190,7 @@ shows a crowd, so she checks it herself, C31), *to redo* (she has said it is wro
 | Big Sister Shimazu | `person-shimazu.png` | chosen | redone on her notes (rounds 17 and 18): a water-buffalo head with a mouth, bovine hands, one fur colour, tall |
 | The Anchor | `person-anchor.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet |
 | Reika Asano | `person-reika-asano.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet |
-| Mr. Ibuki | `person-ibuki.png` | chosen, her check | chosen by me (round 18), confirmed with the Boss (round 27, D153): drawn as a fox in a grey suit, a pair at a glance with the tanuki mayor; FLAGGED FOR HER CHECK, since a kitsune could also be drawn human-shaped with ears and a tail; a kitsune |
+| Mr. Ibuki | `person-ibuki.png` | her pick | her word, 23 November (through the Boss): "I love the current portrait, no changes needed." Drawn as a fox in a grey suit, a pair at a glance with the tanuki mayor (round 18; confirmed with the Boss, round 27); a kitsune |
 | Shinobu | `person-shinobu.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a tengu; the weakest of the ten (face in shadow), a possible retry |
 | Chief Marrow | `person-marrow.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a dwarf |
 | Instructor Dreng | `person-dreng.png` | chosen | redone on her note (round 18): a real PF2e hobgoblin from the pictures she sent |
@@ -214,6 +214,18 @@ shows a crowd, so she checks it herself, C31), *to redo* (she has said it is wro
 | The Slope at night | `place-the-slope-at-night.png` | P1.11 | chosen |
 | A Kurose kitchen: the wireless, and the bag by the door | `place-a-kurose-kitchen.png` | P1.15 | chosen |
 | The fish market | `place-the-fish-market.png` | B1.C2.E4.S7 | her check: a crowd |
+
+### Generic faceless portraits: the standing fallback set
+
+Ingram, 23 November (through the Boss): "generic faceless portraits for when something happens and it's improvised or scenes where they don't see the characters face... the fallback artwork for cases where we don't have something better suited yet." The face is never seen and nothing says the people, so any recruit, person or improvised face can stand behind one; each is a strong silhouette that reads small. Slightly more painterly than the cast on purpose, so they read as someone we haven't met. Stagecraft wires them in as the fallback (bi-a67.33).
+
+| Card | File | Status | Note |
+| --- | --- | --- | --- |
+| A figure in a coat | `generic-coat.png` | chosen with the Boss (round 29, D153; her check before play) | long belted coat and wide hat, back to us, a sunlit street of wooden shops |
+| A hooded figure | `generic-hood.png` | chosen with the Boss (round 29, D153; her check before play) | cloaked and hooded, black against a glowing doorway |
+| A small figure | `generic-small.png` | chosen with the Boss (round 29, D153; her check before play) | a yellow hooded raincoat and umbrella, from behind, a wet cobbled lane |
+| A large figure | `generic-large.png` | chosen with the Boss (round 29, D153; her check before play) | very broad, heavy coat and cap, back turned, a quay at red dusk with cranes |
+| A figure at night | `generic-night.png` | chosen with the Boss (round 29, D153; her check before play) | coat and hat, dark under a street lamp in the rain |
 
 ### Episodes One and Two: every place, for the stage (C31)
 
@@ -253,6 +265,7 @@ the old plot is replaced). Then each goes through scene geometry (section 2a). A
 | E1 S2 The Road In | The ferry coming in past the breakwater | `place-the-road-in.png` | her pick (round 20): her own upscaled edit, the bow deck across the front, the temple hill, a low walled sea fortress on its rocks at the end of a long low bridge |
 | E1 S2 The Road In `B1.C1.E1.S2` | The ferry: Saba (card) | `person-saba.png` | chosen with the Boss (round 28, D153; her check before play): an athamaru deckhand, blue-green, finned crest, pointing out from the bow with the breakwater behind |
 | E1 S2 The Road In `B1.C1.E1.S2` | The lorry: Sergeant Banba (card) | `person-banba.png` | chosen with the Boss (round 28, D153; her check before play): a lizardfolk sergeant in a dark uniform, reading the slip at the striped barrier |
+| E1 S2 The Road In `B1.C1.E1.S2` | The lorry: the driver (card) | `card-lorry-driver.png` | chosen with the Boss (round 28, D153; her check before play): a cheerful kobold, rust-red, flat cap, leaning from the crate lorry's cab with a thumbs-up, the checkpoint at first light behind; waist up, a talk-only face |
 | E1 S2 The Road In `B1.C1.E1.S2` | The train: Old Bragga (card) | `person-bragga.png` | chosen with the Boss (round 28, D153; her check before play): an old tusked orc in a medalled greatcoat on a carriage bench, brooding |
 | E1 S2 The Road In `B1.C1.E1.S2` | The ferry: the seasick knight (card) | `person-seasick-knight.png` | chosen with the Boss (round 28, D153; her check before play): plate with the visor shut, at the rail; nothing shows his people (still undecided) |
 | E1 S3 Intake Medicals | The intake hall: a school crossed with a passport office | `place-intake-medicals.png` | chosen (round 13): a grilled counter of forms and stamps, school benches, Mordant's screen and sample tubes |

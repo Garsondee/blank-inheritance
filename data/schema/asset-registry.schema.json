@@ -31,7 +31,7 @@
           "type": "object",
           "required": ["kind", "ref"],
           "properties": {
-            "kind": { "enum": ["scene", "npc", "creature", "hazard", "location", "mech", "faction", "moment", "card"], "description": "card (2026-11-23): a crowd figure seen only as a stage card, keyed by its Book cast id, with no Actor and no token." },
+            "kind": { "enum": ["scene", "npc", "creature", "hazard", "location", "mech", "faction", "moment", "card", "generic"], "description": "card (2026-11-23): a crowd figure seen only as a stage card, keyed by its Book cast id, with no Actor and no token. generic: a faceless fallback card (generic-coat...), staged under its own id because it names nobody." },
             "ref": { "type": "string", "description": "The id of the scene-brief / npc / location / hangar / faction entry this asset belongs to. `moment` is for a recurring beat rather than a thing -- the session outro, the title card." }
           }
         },

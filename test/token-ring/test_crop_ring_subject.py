@@ -312,6 +312,12 @@ class CrowdCardTest(unittest.TestCase):
     def test_the_token_tool_never_takes_a_card(self):
         self.assertEqual(crop_ring_subject.plan(self.REGISTRY), [])
 
+    def test_a_generic_fallback_card_keeps_its_own_id_and_is_never_a_token(self):
+        import stage_npc_portraits
+        registry = {"assets": [{"id": "generic-coat", "category": "character-portraits", "path": "g.png", "assignedTo": {"kind": "generic", "ref": "generic-coat"}}]}
+        self.assertEqual(crop_ring_subject.plan(registry), [])
+        self.assertEqual([i.out_name for i in stage_npc_portraits.plan(registry)], ["generic-coat.webp"])
+
     def test_the_stage_tool_takes_it_under_its_neutral_id(self):
         import stage_npc_portraits
         items = stage_npc_portraits.plan(self.REGISTRY)
