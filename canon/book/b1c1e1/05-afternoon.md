@@ -36,6 +36,7 @@ portrait: portrait-bf445667
 
 ### The three brothers {#three-brothers}
 here: Off the ferry, in matching armour, on one card.
+portrait: portrait-a6517eee
 
 ## Secrets
 - The freelances came from all over the world to fight the end of it, and make every scuffle in Kurose dangerous. The six meet the goblin's people in the storm drain on their first night, and her at the Day Board. The glimpse keeps nothing back.

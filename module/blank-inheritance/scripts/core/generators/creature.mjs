@@ -1,6 +1,7 @@
 import { deriveFoundryId } from "../ids.mjs";
 import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
 import { buildPrototypeToken } from "./prototype-token.mjs";
+import { stampSf2eSchema } from "./sf2e-schema.mjs";
 
 /**
  * creature.schema.json (combatStatblock) -> sf2e "npc" Actor.
@@ -32,7 +33,7 @@ export async function buildCreatureActorData(source, { tokenImage = null, portra
   const id = await deriveFoundryId(source.id);
   const { system, items } = buildCombatStatblockSystemData(source);
 
-  return {
+  return stampSf2eSchema({
     _id: id,
     name: source.name ?? source.id,
     type: "npc",
@@ -40,5 +41,5 @@ export async function buildCreatureActorData(source, { tokenImage = null, portra
     items,
     prototypeToken: buildPrototypeToken("creature", source, { tokenImage }),
     ...(portraitImage ? { img: portraitImage } : {})
-  };
+  });
 }

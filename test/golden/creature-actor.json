@@ -85,6 +85,10 @@
       },
       "blurb": "",
       "publicNotes": "SYNTHETIC TEST FIXTURE for validating the Foundry sync pipeline only. Not a real Claimant, not canon — do not use as campaign content. See ideas/entries and the module's diagnostic test sync."
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
     }
   },
   "items": [
@@ -108,6 +112,10 @@
             "agile",
             "magical"
           ]
+        },
+        "_migration": {
+          "version": 0.959,
+          "previous": null
         }
       }
     }

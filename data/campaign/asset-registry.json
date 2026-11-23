@@ -2110,7 +2110,7 @@
       "stagedAs": "portrait-3a155dd1",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-fishwife.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id fishwife: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-fishwife.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id fishwife: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-fishwife.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (a dwarf, beard removed), same file name, re-staged under the same id."
     },
     {
       "id": "the-freelance",
@@ -2237,6 +2237,20 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-seasick-knight.png",
       "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-seasick-knight.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
+    },
+    {
+      "id": "three-brothers",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-three-brothers.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "three-brothers"
+      },
+      "stagedAs": "portrait-a6517eee",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-three-brothers.png",
+      "note": "A crowd card of The Mind's Eye (B1.C1.E1.S1): the three leonin brothers, full length, one card, landscape 3:2 (1344x896). Stage picture only, no Actor and no token. Plot 2.0 chosen picture (round 28, D153; Ingram checks it before play), staged by the NPC Agent 2026-11-23 under its neutral id."
     }
   ]
 }

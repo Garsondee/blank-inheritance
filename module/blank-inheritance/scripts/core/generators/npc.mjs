@@ -2,6 +2,7 @@ import { deriveFoundryId } from "../ids.mjs";
 import { sheetNotes } from "../actor-notes.mjs";
 import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
 import { buildPrototypeToken } from "./prototype-token.mjs";
+import { stampSf2eSchema } from "./sf2e-schema.mjs";
 
 /**
  * npc.schema.json -> sf2e "npc" Actor.
@@ -84,7 +85,7 @@ export async function buildNpcActorData(source, { tokenImage = null, portraitIma
   if (!("alliance" in system.details)) system.details.alliance = source.alliance ?? null;
   applySheetNotes(system.details, sheetNotes(source, notes));
 
-  return {
+  return stampSf2eSchema({
     _id: id,
     name: source.name ?? source.id,
     type: "npc",
@@ -92,7 +93,7 @@ export async function buildNpcActorData(source, { tokenImage = null, portraitIma
     items,
     prototypeToken,
     ...(portraitImage ? { img: portraitImage } : {})
-  };
+  });
 }
 
 /**

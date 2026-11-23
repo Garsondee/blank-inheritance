@@ -1,5 +1,6 @@
 import { deriveFoundryId } from "../ids.mjs";
 import { resolveTokenRing } from "./token-ring.mjs";
+import { stampSf2eSchema } from "./sf2e-schema.mjs";
 
 /**
  * kid/frame.schema.json (pcStatblock) -> sf2e "character" Actor.
@@ -28,7 +29,7 @@ import { resolveTokenRing } from "./token-ring.mjs";
  */
 export async function buildCharacterActorData(source, { tokenImage = null } = {}) {
   const id = await deriveFoundryId(source.id);
-  return {
+  return stampSf2eSchema({
     _id: id,
     name: source.name ?? source.id,
     type: "character",
@@ -41,5 +42,5 @@ export async function buildCharacterActorData(source, { tokenImage = null } = {}
       ring: resolveTokenRing("character", source),
       ...(tokenImage ? { texture: { src: tokenImage } } : {})
     }
-  };
+  });
 }

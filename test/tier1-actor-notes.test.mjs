@@ -4,6 +4,7 @@
 // role and affiliation, public notes that are that blurb and nothing else, and GM-only private notes generated from canon.
 // Every fixture here is built inside the test: no story fact of the campaign is written into a test.
 import "./setup.mjs";
+import { stampSf2eSchema } from "../module/blank-inheritance/scripts/core/generators/sf2e-schema.mjs";
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -209,7 +210,8 @@ test("buildNpcActorData: a statblock NPC gets the same notes, and its statblock 
   assert.equal(data.system.details.blurb, FULL.blurb);
   assert.equal(data.system.details.publicNotes, `<p>${escapeHtml(FULL.blurb)}</p>`);
   assert.equal(data.system.details.privateNotes, renderPrivateNotes(FULL));
-  const bare = buildCombatStatblockSystemData(STATBLOCK);
+  // with sf2e's schema stamp, which every generated Actor and Item carries (core/generators/sf2e-schema.mjs, 2026-11-23)
+  const bare = stampSf2eSchema(buildCombatStatblockSystemData(STATBLOCK));
   // a person's side (alliance, neutral by default since 2026-11-22) is the generator's own, not the statblock mapping's
   const withoutNotes = ({ blurb, publicNotes, privateNotes, alliance, ...rest }) => rest;
   const withoutDetails = ({ details, ...rest }) => rest;

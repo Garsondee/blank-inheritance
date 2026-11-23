@@ -1,6 +1,7 @@
 import { deriveFoundryId } from "../ids.mjs";
 import { buildCombatStatblockSystemData, slug } from "./combat-statblock.mjs";
 import { buildPrototypeToken } from "./prototype-token.mjs";
+import { stampSf2eSchema } from "./sf2e-schema.mjs";
 
 /**
  * hazard.schema.json -> an sf2e "hazard"-type Actor (the NPC Agent, design/npc-agent.md, bi-my1.2).
@@ -78,7 +79,7 @@ export async function buildHazardActorData(source, { tokenImage = null, portrait
     throw new Error(`hazard "${source.id}" uses {{saveDc}} or {{damage}} but has no saveDc/damage: build it with saveDc: "high" or "extreme"`);
   }
 
-  return {
+  return stampSf2eSchema({
     _id: id,
     name: source.name ?? source.id,
     type: "hazard",
@@ -86,5 +87,5 @@ export async function buildHazardActorData(source, { tokenImage = null, portrait
     items: shared.items,
     prototypeToken: buildPrototypeToken("hazard", source, { tokenImage }),
     ...(portraitImage ? { img: portraitImage } : {})
-  };
+  });
 }

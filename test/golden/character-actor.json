@@ -7,6 +7,10 @@
       "level": {
         "value": 3
       }
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
     }
   },
   "prototypeToken": {

@@ -1,4 +1,5 @@
 import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
+import { stampSf2eSchema } from "./sf2e-schema.mjs";
 
 /**
  * A reskin: a creature from a Paizo compendium (sf2e's own, or pf2e's, which shares its data model) with its numbers kept and its
@@ -158,10 +159,10 @@ export async function buildReskinActorData(entity, { tokenImage = null, portrait
   const { buildPrototypeToken } = await import("./prototype-token.mjs");
   const data = applyReskin(entity.base, { ...entity.recipe, name: entity.name, from: entity.source?.uuid ?? null }, { hasSf2eFile, relink });
   const kind = entity.base.type === "hazard" ? "hazard" : "creature";
-  return {
+  return stampSf2eSchema({
     _id: await deriveFoundryId(entity.id),
     ...data,
     ...(portraitImage ? { img: portraitImage } : {}),
     prototypeToken: buildPrototypeToken(kind, { ...entity, traits: data.system.traits?.value ?? [] }, { tokenImage })
-  };
+  });
 }

@@ -55,8 +55,7 @@ test("every face is a neutral art id that is staged; Rand and the Test Pilot are
   for (const page of pages) {
     assert.ok((page.people ?? []).length <= 6, `${page.id}: at most six cards`);
     for (const p of page.people ?? []) {
-      // Every card has its face, the crowd's included (the NPC Agent's card ids); only the three brothers wait for theirs.
-      if (p.id === "three-brothers") continue;
+      // Every card has its face, the crowd's and the three brothers' included (the NPC Agent's card ids).
       assert.ok(p.portrait, `${page.id}: ${p.id} has a portrait`);
       assert.match(p.portrait, /^portrait-[0-9a-f]{8}$/, `${p.id}'s portrait is a neutral id`);
       assert.ok(existsSync(path.join(REPO, "module", "blank-inheritance", "assets", "stage", `${p.portrait}.webp`)), `${p.portrait}.webp is staged`);

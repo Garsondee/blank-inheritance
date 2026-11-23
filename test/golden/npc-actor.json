@@ -44,6 +44,10 @@
       "blurb": "Diagnostic Fixture",
       "publicNotes": "<p>Diagnostic Fixture</p>",
       "alliance": null
+    },
+    "_migration": {
+      "version": 0.959,
+      "previous": null
     }
   },
   "items": [],

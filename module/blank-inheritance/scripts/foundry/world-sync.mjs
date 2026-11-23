@@ -27,6 +27,7 @@
 
 import { syncCodex } from "./codex.mjs";
 import { syncKuroseBackgrounds } from "./backgrounds.mjs";
+import { stampOurActorsSchema } from "./sf2e-schema-repair.mjs";
 import { applyRepoAttitudeRequests, foldLegacyAttitudeStores } from "./attitude-ledger.mjs";
 import { registerRetireSettings, retireDocument, retireOldPlayJournals } from "./retire.mjs";
 import {
@@ -202,6 +203,9 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
   const duplicates = await step("removing empty duplicate scenes", () => retireDuplicateScenes({ notify: false }));
   const strays = await step("setting aside stray scenes", () => quarantineStrayScenes({ notify: false }));
   const documents = await step("removing old documents", () => retireOrphanedDocuments(content, episodePaths));
+  // sf2e's schema stamp on every Actor this module made, where missing (core/generators/sf2e-schema.mjs): after everything above has
+  // made its Actors, so none is left for sf2e's world migration to list as Unmigrated (the Boss Agent's live finding, 2026-11-23)
+  const schema = await step("stamping sf2e's schema version", () => stampOurActorsSchema());
   await step("updating the macro", () => ensureWorldSyncMacro());
   // The attitude ledger (core/attitudes.mjs, 2026-11-22): the older copies folded in once, then Claude's requests from the repo,
   // each applied exactly once, said on the card.
@@ -227,6 +231,8 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
     kept: keptEditedDocuments(content)
   };
   report.cutover = cutover ?? null;
+  report.schemaStamped = schema?.stamped ?? [];
+  report.problems.push(...(schema?.problems ?? []));
   report.backgrounds = backgrounds ? { created: backgrounds.created ?? [], updated: backgrounds.updated ?? [], retired: backgrounds.retired ?? [] } : null;
   report.problems.push(...(backgrounds?.problems ?? []));
   report.problems.push(

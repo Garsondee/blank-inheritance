@@ -156,7 +156,8 @@ test("buildCharacterActorData: deliberately does not write system.abilities or a
   const data = await buildCharacterActorData({ id: "x", name: "X", level: 5 });
   assert.equal(data.system.abilities, undefined);
   assert.equal(data.system.attributes, undefined);
-  assert.deepEqual(Object.keys(data.system), ["details"]);
+  // details, and sf2e's schema stamp every generated Actor carries (core/generators/sf2e-schema.mjs, 2026-11-23)
+  assert.deepEqual(Object.keys(data.system), ["details", "_migration"]);
 });
 
 test("resolveTokenRing: every actor gets a ring, enabled, with Ring Pulse on, regardless of kind", () => {

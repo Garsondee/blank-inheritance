@@ -634,7 +634,8 @@
           "id": "three-brothers",
           "name": "The three brothers",
           "line": 37,
-          "here": "Off the ferry, in matching armour, on one card."
+          "here": "Off the ferry, in matching armour, on one card.",
+          "portrait": "portrait-a6517eee"
         }
       ],
       "secrets": [
@@ -645,7 +646,7 @@
         {
           "id": "on",
           "title": "On to the harbour",
-          "line": 47,
+          "line": 48,
           "looksLike": "The two companies have taken the job at half the pay.",
           "becomes": null,
           "effects": [],
@@ -660,13 +661,13 @@
           "id": "the-receipt",
           "lever": null,
           "label": "The automaton asks for a receipt for its own luggage.",
-          "line": 44
+          "line": 45
         }
       ],
       "notes": "Cannot happen: nobody is named. The two companies are told, not cards; the rest of the twenty swords are told.",
       "file": "canon/book/b1c1e1/05-afternoon.md",
-      "source": "---\nid: b1c1e1s1-afternoon\ntitle: The Mind's Eye · Afternoon, the Day Board\nshape: arrival, speech\nminutes: 3\nbackdrop: b1c1e1s1-afternoon\nwhere: The Day Board, on the waterfront. Seen, never travelled to.\ncast: chalk, brother-nine, the-freelance, the-archer, three-brothers\n---\n\nThe point: The fourth glimpse: the goblin who chalks up wages for the freelances who came from all over the world, and keeps the most dangerous room in the city the best run.\n\n## Open\n> On the waterfront a goblin with a stick of chalk and a hand bell writes wages up a blackboard twenty feet long, while the ferry puts another twenty swords ashore, come from as far as the far side of the world: three brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks for a receipt for its own luggage.\n>\n> A freelance asks the goblin whether the little blue ones are her cousins, and she rings the bell in his face.\n>\n> Two companies square up over a warehouse job. She says one word and a number, and both of them take it at half the pay. Nobody draws. Nobody ever dies on her floor.\n\n## People\n### Auntie Chalk {#chalk}\nhere: On her ladder, with her chalk and her hand bell.\nportrait: portrait-09224eb9\n\n### Brother Nine {#brother-nine}\nhere: Asking for a receipt for his own luggage.\nportrait: portrait-a5f2eee7\n\n### The freelance who asks {#the-freelance}\nhere: Asking about her cousins, and getting the bell in his face.\nportrait: portrait-f3101631\n\n### The woman with the tall bow {#the-archer}\nhere: Off the ferry, with her bow.\nportrait: portrait-bf445667\n\n### The three brothers {#three-brothers}\nhere: Off the ferry, in matching armour, on one card.\n\n## Secrets\n- The freelances came from all over the world to fight the end of it, and make every scuffle in Kurose dangerous. The six meet the goblin's people in the storm drain on their first night, and her at the Day Board. The glimpse keeps nothing back.\n\n## Stage\n- the-receipt: The automaton asks for a receipt for its own luggage.\n\n## Landings\n### On to the harbour {#on}\nlooks like: The two companies have taken the job at half the pay.\ntold: The mind's eye goes along the water to the harbour square.\n\n## Notes\nCannot happen: nobody is named. The two companies are told, not cards; the rest of the twenty swords are told.\n",
-      "sourceHash": "30a987623bb6a600"
+      "source": "---\nid: b1c1e1s1-afternoon\ntitle: The Mind's Eye · Afternoon, the Day Board\nshape: arrival, speech\nminutes: 3\nbackdrop: b1c1e1s1-afternoon\nwhere: The Day Board, on the waterfront. Seen, never travelled to.\ncast: chalk, brother-nine, the-freelance, the-archer, three-brothers\n---\n\nThe point: The fourth glimpse: the goblin who chalks up wages for the freelances who came from all over the world, and keeps the most dangerous room in the city the best run.\n\n## Open\n> On the waterfront a goblin with a stick of chalk and a hand bell writes wages up a blackboard twenty feet long, while the ferry puts another twenty swords ashore, come from as far as the far side of the world: three brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks for a receipt for its own luggage.\n>\n> A freelance asks the goblin whether the little blue ones are her cousins, and she rings the bell in his face.\n>\n> Two companies square up over a warehouse job. She says one word and a number, and both of them take it at half the pay. Nobody draws. Nobody ever dies on her floor.\n\n## People\n### Auntie Chalk {#chalk}\nhere: On her ladder, with her chalk and her hand bell.\nportrait: portrait-09224eb9\n\n### Brother Nine {#brother-nine}\nhere: Asking for a receipt for his own luggage.\nportrait: portrait-a5f2eee7\n\n### The freelance who asks {#the-freelance}\nhere: Asking about her cousins, and getting the bell in his face.\nportrait: portrait-f3101631\n\n### The woman with the tall bow {#the-archer}\nhere: Off the ferry, with her bow.\nportrait: portrait-bf445667\n\n### The three brothers {#three-brothers}\nhere: Off the ferry, in matching armour, on one card.\nportrait: portrait-a6517eee\n\n## Secrets\n- The freelances came from all over the world to fight the end of it, and make every scuffle in Kurose dangerous. The six meet the goblin's people in the storm drain on their first night, and her at the Day Board. The glimpse keeps nothing back.\n\n## Stage\n- the-receipt: The automaton asks for a receipt for its own luggage.\n\n## Landings\n### On to the harbour {#on}\nlooks like: The two companies have taken the job at half the pay.\ntold: The mind's eye goes along the water to the harbour square.\n\n## Notes\nCannot happen: nobody is named. The two companies are told, not cards; the rest of the twenty swords are told.\n",
+      "sourceHash": "a74e872aaadd7790"
     },
     {
       "id": "b1c1e1s1-evening",
