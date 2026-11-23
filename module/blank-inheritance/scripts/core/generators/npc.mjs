@@ -3,6 +3,7 @@ import { sheetNotes } from "../actor-notes.mjs";
 import { buildCombatStatblockSystemData } from "./combat-statblock.mjs";
 import { buildPrototypeToken } from "./prototype-token.mjs";
 import { stampSf2eSchema } from "./sf2e-schema.mjs";
+import { applyReskin } from "./reskin.mjs";
 
 /**
  * npc.schema.json -> sf2e "npc" Actor.
@@ -73,16 +74,30 @@ import { stampSf2eSchema } from "./sf2e-schema.mjs";
  * data/campaign/actor-notes.json (foundry/sync.mjs fetches the file once per
  * sync), or null/omitted when the file is missing or does not list them.
  */
-export async function buildNpcActorData(source, { tokenImage = null, portraitImage = null, notes = null } = {}) {
+export async function buildNpcActorData(source, { tokenImage = null, portraitImage = null, notes = null, hasSf2eFile = null, relink = null } = {}) {
   const id = await deriveFoundryId(source.id);
   // disposition, linking, name and bars as well as the ring and the art: prototype-token.mjs (bi-my1.3)
   const prototypeToken = buildPrototypeToken("npc", source, { tokenImage });
 
-  const { system, items } = buildCombatStatblockSystemData(source.statblock ?? {});
-  // A person is neutral unless their file says otherwise (Ingram, 2026-11-22: "Yes, make them neutral"). Left unset, sf2e treats a
-  // non-player actor as opposition (sf2e.mjs about line 23507), so every talk-only person counted as an enemy in its encounter XP
-  // window (xpFromEncounter, about 25953). `statblock.alliance` or a top-level `alliance` of "opposition" or "party" overrides.
-  if (!("alliance" in system.details)) system.details.alliance = source.alliance ?? null;
+  // A person reskinned from one of Paizo's own NPCs (Ingram, 2026-11-23: "If it's an NPC start in the NPC gallery and only create
+  // something from scratch if nothing is there that would be suitable"): the file's `reskin` (made by tools/npc-generator from the
+  // roster's `reskin`) is the whole Paizo Actor and the recipe that rewords it, as a foe's reskin is. Otherwise the statblock.
+  let system;
+  let items;
+  let reskinnedImg = null;
+  if (source.reskin?.base) {
+    const made = applyReskin(source.reskin.base, { ...source.reskin.recipe, name: source.name ?? source.id, from: source.reskin.source?.uuid ?? null }, { hasSf2eFile, relink });
+    ({ system, items } = made);
+    reskinnedImg = made.img ?? null;
+    // a person's side is theirs, never the Paizo NPC's (NPC Core's are opposition)
+    system.details.alliance = source.alliance ?? null;
+  } else {
+    ({ system, items } = buildCombatStatblockSystemData(source.statblock ?? {}));
+    // A person is neutral unless their file says otherwise (Ingram, 2026-11-22: "Yes, make them neutral"). Left unset, sf2e treats a
+    // non-player actor as opposition (sf2e.mjs about line 23507), so every talk-only person counted as an enemy in its encounter XP
+    // window (xpFromEncounter, about 25953). `statblock.alliance` or a top-level `alliance` of "opposition" or "party" overrides.
+    if (!("alliance" in system.details)) system.details.alliance = source.alliance ?? null;
+  }
   applySheetNotes(system.details, sheetNotes(source, notes));
 
   return stampSf2eSchema({
@@ -92,7 +107,8 @@ export async function buildNpcActorData(source, { tokenImage = null, portraitIma
     system,
     items,
     prototypeToken,
-    ...(portraitImage ? { img: portraitImage } : {})
+    ...(portraitImage ? { img: portraitImage } : reskinnedImg ? { img: reskinnedImg } : {}),
+    ...(source.reskin?.source?.uuid ? { flags: { "blank-inheritance": { reskinOf: source.reskin.source.uuid } } } : {})
   });
 }
 

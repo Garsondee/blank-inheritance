@@ -216,7 +216,7 @@ try {
   check("Harbour Crab: resistance, weakness, immunity, senses and swim Speed all arrive", crab.resistances.includes("piercing 3") && crab.weaknesses.includes("electricity 3") && crab.immunities.includes("inhaled") && crab.senses.includes("tremorsense") && crab.speeds.some((s) => s.startsWith("swim 30")), JSON.stringify({ r: crab.resistances, w: crab.weaknesses, i: crab.immunities, s: crab.senses, sp: crab.speeds }));
   check("Harbour Crab: two tokens on a scene are 2 by 2, hostile and unlinked", report.tokens.every((t) => t.w === 2 && t.h === 2 && !t.linked && t.disposition === -1), JSON.stringify(report.tokens));
   check("Harbour Crab: hurting one copy leaves the other and the sidebar actor whole", report.tokens[0].hp === 1 && report.tokens[1].hp === crab.hp && report.crabSourceHp === crab.hp, `${report.tokens.map((t) => t.hp)} / ${report.crabSourceHp}`);
-  check("Dock Tough: a staged portrait is its token's art and its sheet's picture, and the texture loads", /assets\/tokens\/nobu\.webp$/.test(report.art.src) && /assets\/stage\/nobu\.webp$/.test(report.art.img) && report.art.loaded && report.art.w > 0, JSON.stringify(report.art));
+  check("Dock Tough: a staged portrait is its token's art and its sheet's picture, and the texture loads", /assets\/tokens\/portrait-0ada2bfb\.webp$/.test(report.art.src) && /assets\/stage\/portrait-0ada2bfb\.webp$/.test(report.art.img) && report.art.loaded && report.art.w > 0, JSON.stringify(report.art));
   const bosun = by["npc-agent-fixture-smugglers-bosun"];
   if (bosun) {
     // a reskin of NPC Core's Pirate (pf2e, level 2, AC 17, HP 32), made Weak: sf2e's own rules make it level 1, AC 15, HP 22

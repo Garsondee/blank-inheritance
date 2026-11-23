@@ -36,6 +36,11 @@
       "type": ["string", "null"],
       "description": "This NPC is the named head of one pilot's repair crew (campaign/config.json#frameEconomy.repairCrew) -- the id of the kid (data/characters/kids/) they serve. One crew chief per pilot, six total."
     },
+    "reskin": {
+      "type": "object",
+      "required": ["level", "source", "base", "recipe"],
+      "description": "In place of a statblock (2026-11-23): this person is one of Paizo's own NPCs reskinned, as the roster's `reskin` row says; written by tools/npc-generator (npm run npcs), never by hand. The whole Paizo Actor (base), where it came from (source), and the recipe that rewords it for Kurose."
+    },
     "statblock": {
       "description": "Optional combat/skill stat block, only needed if this NPC could plausibly roll dice against the party. Same shape as creature.schema.json.",
       "anyOf": [

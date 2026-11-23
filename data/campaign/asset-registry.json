@@ -2180,7 +2180,7 @@
       "stagedAs": "portrait-5313faa5",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-whale-seller.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id whale-seller: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-whale-seller.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a tengu), same file name, re-staged under the same id."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id whale-seller: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-whale-seller.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a tengu), same file name, re-staged under the same id. Redrawn again (Ingram: the tengu had human hands and feet; now taloned bird hands and feet), re-staged under the same id."
     },
     {
       "id": "saba",
@@ -2208,7 +2208,7 @@
       "stagedAs": "portrait-02608786",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-banba.png",
-      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-banba.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
+      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-banba.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs). Redrawn (Ingram: a stray third hand on his lower back, now gone; his tail kept), re-staged under the same id."
     },
     {
       "id": "bragga",

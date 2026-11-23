@@ -8,7 +8,7 @@ made, where the exact answers live, and how the work is proved. `/npc` loads it.
 
 | Kind | Who it is | Its file | How it is made |
 | --- | --- | --- | --- |
-| **Person** | anyone with a name in the story, a regular, a walk-on | `data/npcs/<id>.json` | a row in `data/campaign/npc-roster.json`, then `npm run npcs` (the NPC Generator, `design/npc-generator.md`). Never hand-edit the statblock. |
+| **Person** | anyone with a name in the story, a regular, a walk-on | `data/npcs/<id>.json` | a row in `data/campaign/npc-roster.json`, then `npm run npcs` (the NPC Generator, `design/npc-generator.md`). **Paizo's NPC galleries first** (below): a row with `reskin` makes the file's `reskin`; a row with `archetype` and bands only when nothing there suits. Never hand-edit either. |
 | **Foe** | a creature or a nameless fighter: dock toughs, a harbour crab, a robot | `data/creatures/<id>.json` | a recipe, then `npm run npc-agent -- make <recipe>` |
 | **Hazard** | a trap, an environmental hazard, a haunt; simple or complex | `data/hazards/<id>.json` | a recipe, then `npm run npc-agent -- make <recipe>` |
 | **Shipped creature** | something sf2e already has (the giant centipedes) | nothing: the roster's `existing` list names the compendium actor | add it to `existing` in the roster |
@@ -78,6 +78,17 @@ re-pointed at sf2e's item of the same name (conditions, spells, actions, the abi
 text; `make` and `show` list anything still foreign or any word sf2e does not know, and that list must be empty before it ships.
 `test/fixtures/npc-agent/smugglers-bosun.recipe.json` is the worked example (NPC Core's Pirate, made weak: level 1, AC 15, HP 22 in
 Foundry, its Boathook at +8).
+
+**Ingram's standing rule (2026-11-23): Paizo first, for everyone.** "If it's a monster look for a monster that is close first and
+reskin it. If it's an NPC start in the NPC gallery and only create something from scratch if nothing is there that would be
+suitable. Reword things to make it more Kurose sounding." So a person starts in NPC Core (`npm run npc-library -- find <role words>
+--source pf2e --type npc --level <n-1..n+1>`, then `show`), and their roster row carries `reskin`: the recipe above without its id
+and name (`from`, `adjustment` to land on the scene's level, `rename` and `replace` into Kurose's own words, `traits` for their
+people, `notes`), and `level` equal to what it comes out at. `npm run npcs` writes the whole Paizo Actor into the person's file
+(`reskin`, in place of `statblock`); the sync builds them from it with a person's rules on top (their name, neutral, a person's
+linked token, their art). An ability whose automation points at a pf2e effect sf2e has no copy of keeps its aura and words and
+loses only the effect: `unautomate: ["Air of Authority"]` (the GM applies it by hand). Sergeant Banba is the worked example:
+NPC Core's Watch Officer, made weak, his warhammer a long truncheon, his crossbow a service carbine, a lizardfolk.
 
 Choosing between the two: reskin when a Paizo creature already does the job (the closer `--like` is to 1, the less there is to
 change), because its abilities were designed and tested; build from bands when nothing fits, or when the creature is simple.

@@ -69,6 +69,16 @@ function lore(entries, level, tables) {
   }));
 }
 
+/**
+ * A reskin recipe as the file keeps it: an added Lore given as a band (`{ name, band: "high" }`) becomes its modifier at the reskin's
+ * own level, from GM Core's skill table, as a made creature's does; without this the sheet showed it at +0 (found on Manako,
+ * 2026-11-23). Everything else is the recipe as written.
+ */
+function resolvedReskinRecipe(recipe, level, tables) {
+  if (!recipe.add?.lore?.length) return recipe;
+  return { ...recipe, add: { ...recipe.add, lore: lore(recipe.add.lore, level, tables) } };
+}
+
 /** A recipe -> the entity file it makes (the recipe kept inside it). Pure apart from reading the tables. */
 export function make(recipe, deps = load()) {
   if (!recipe?.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(recipe.id)) throw new Error(`a recipe needs a kebab-case id, not "${recipe?.id}"`);
@@ -108,7 +118,7 @@ export function make(recipe, deps = load()) {
       ...(recipe.token ? { token: recipe.token } : {}),
       ...(recipe.alliance !== undefined ? { alliance: recipe.alliance } : {}),
       base,
-      recipe
+      recipe: resolvedReskinRecipe(recipe, adjustedLevel(entry.level, recipe.adjustment ?? null), deps.tables)
     };
   }
   throw new Error(`a recipe's kind is "creature", "hazard" or "reskin", not "${recipe.kind}" (people go through data/campaign/npc-roster.json)`);
@@ -176,7 +186,7 @@ export async function actorFor(entity, art = stagedArt(entity.id, repoRoot, { pe
   if (entity.base) return buildReskinActorData(entity, { ...art, hasSf2eFile, relink: relinkToSf2e });
   if (entity.type === "hazard") return buildHazardActorData(entity, art);
   if (entity.type === "creature") return buildCreatureActorData(entity, art);
-  if (entity.type === "npc") return buildNpcActorData(entity, art);
+  if (entity.type === "npc") return buildNpcActorData(entity, { ...art, hasSf2eFile, relink: relinkToSf2e });
   throw new Error(`cannot make an Actor of a "${entity.type}"`);
 }
 
@@ -186,6 +196,8 @@ const dmg = (d) => `${d.dice ?? ""}${typeof d.bonus === "number" && d.bonus ? si
 /** A stat block to read, in Paizo's order. */
 export function show(entity) {
   const lines = [];
+  // a person reskinned from a Paizo NPC (data/npcs/<id>.json's `reskin`): read as the reskin it is, under the person's own name
+  if (entity.type === "npc" && entity.reskin?.base) return show({ ...entity.reskin, name: entity.name, type: "npc" });
   if (entity.base) {
     const r = entity.recipe;
     const changes = [
@@ -196,7 +208,7 @@ export function show(entity) {
       r.add && `added ${[...(r.add.abilities ?? []), ...(r.add.strikes ?? []), ...(r.add.lore ?? [])].map((x) => x.name).join(", ")}`
     ].filter(Boolean);
     return [
-      `${entity.name.toUpperCase()}    ${entity.type === "hazard" ? "HAZARD" : "CREATURE"} ${entity.level}    reskin of ${entity.source.name} (${entity.source.package}: ${entity.source.packLabel})${r.adjustment ? `, ${r.adjustment}` : ""}`,
+      `${entity.name.toUpperCase()}    ${entity.type === "hazard" ? "HAZARD" : entity.type === "npc" ? "PERSON" : "CREATURE"} ${entity.level}    reskin of ${entity.source.name} (${entity.source.package}: ${entity.source.packLabel})${r.adjustment ? `, ${r.adjustment}` : ""}`,
       `Changes: ${changes.join("; ") || "the name only"}`,
       `Base: ${entity.source.uuid}  (node tools/npc-agent/compendium.mjs show "${entity.source.uuid}")`
     ].join("\n");

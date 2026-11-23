@@ -46,34 +46,43 @@
     },
     {
       "npcId": "banba",
-      "archetype": "veteran-officer",
       "level": 2,
-      "traits": [
-        "humanoid",
-        "lizardfolk"
-      ],
-      "skills": [
-        {
-          "skill": "society",
-          "band": "high"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.thDJ5N0wUvI1JOa6",
+        "adjustment": "weak",
+        "rename": {
+          "Warhammer": "Long Truncheon",
+          "Crossbow": "Service Carbine",
+          "Bolts": "Carbine Rounds",
+          "Steel Shield": "Riot Shield",
+          "Breastplate": "Armoured Greatcoat",
+          "Signal Whistle": "Police Whistle",
+          "Dagger": "Clasp Knife"
         },
-        {
-          "skill": "intimidation",
-          "band": "moderate"
+        "replace": {
+          "watch officers": "police sergeants",
+          "watch officer": "sergeant",
+          "guards": "constables"
         },
-        {
-          "skill": "diplomacy",
-          "band": "low"
-        }
-      ],
-      "note": "The Road In's lorry, and his counterfoil all Book long (◇ level 2, a police sergeant). Society for paper and slips, Intimidation for the hard voice; unhurried, so Diplomacy low. Drafted by the NPC Agent, 2026-11-23.",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "lizardfolk"
+          ]
+        },
+        "notes": {
+          "publicNotes": "<p>Kurose's police keep their sergeants on the checkpoints and the quays, where the paper changes hands. A sergeant reads every slip twice, knows the Harbour Court's forms by heart, and is not hurried by anyone.</p>"
+        },
+        "unautomate": [
+          "Air of Authority"
+        ]
+      },
       "appearsIn": [
         "B1.C1.E1.S2"
       ],
-      "languages": [
-        "common"
-      ],
-      "notes": "Lizardfolk (iruxi), a PF2E people (Player Core 2, read from pf2e's own ancestry): Speed 25, no special sense; holds his breath a long time (Breath Control). He also speaks Iruxi, which sf2e has no language for, so it is named here."
+      "note": "The Road In (◇ level 2, a police sergeant; the Rules Agent's pass). Reskinned from NPC Core's Watch Officer (level 3), made weak, reworded for Kurose's police (Ingram, 2026-11-23: Paizo's NPC galleries first). Lizardfolk, so human is swapped for lizardfolk; he also speaks Iruxi, which sf2e has no language for."
     },
     {
       "npcId": "bragga",
@@ -139,30 +148,63 @@
     },
     {
       "npcId": "manako",
-      "archetype": "scholar-teacher",
-      "level": 4,
-      "skills": [
-        {
-          "skill": "crafting",
-          "band": "high"
+      "level": 10,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.oTKuWWYyWyfy599O",
+        "drop": [
+          "Composite Longbow",
+          "Longsword",
+          "Arrows",
+          "It's... You!",
+          "Sneak Attack",
+          "Darting Feint",
+          "Reactive Strike",
+          "Wyvern Poison",
+          "Thieves' Toolkit",
+          "Leather Armor"
+        ],
+        "rename": {
+          "Lore (home region or settlement)": "Kurose Lore",
+          "Former Courtier": "Old Kurose Hand",
+          "Follow Me": "The Back Ways",
+          "Signet Ring": "Pewter Teapot"
         },
-        {
-          "skill": "medicine",
-          "band": "moderate"
+        "replace": {
+          "exiled revolutionary": "old chemist",
+          "revolutionary": "old chemist",
+          "their home realm": "Kurose",
+          "home realm": "Kurose",
+          "a manor, castle, or capital city": "a tea house, a back street or a quay",
+          "guard patrols": "police patrols"
         },
-        {
-          "skill": "deception",
-          "band": "moderate"
+        "skills": {
+          "acrobatics": null,
+          "athletics": null,
+          "thievery": null,
+          "crafting": 22,
+          "medicine": 19,
+          "stealth": 19,
+          "intimidation": 15
         },
-        {
-          "skill": "society",
-          "band": "moderate"
-        }
-      ],
+        "notes": {
+          "publicNotes": "<p>An old man at the corner table of a tea house, who pours the tea before he says anything at all. Half the street calls him by name; the other half pretends not to know it.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Chemistry Lore",
+              "band": "high"
+            }
+          ]
+        },
+        "unautomate": [
+          "Follow Me"
+        ]
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). A careful old chemist (Crafting for the chemistry, Medicine), who lies if he must (Deception). Level 4: a power in his own quiet world, still talk and not a fight in Book One. Met again at the Errand. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the Errand's mechanics pass. Ingram, 2026-11-23: \"a rich statblock and very high level, but a social orientated one\". Reskinned from NPC Core's Exiled Revolutionary (level 10): a ruined insider who leads a hidden movement and gets people past checkpoints. Every weapon, Sneak Attack, Darting Feint, Reactive Strike and the betrayer's rage are dropped; his skills are a chemist's (Crafting high, Medicine, Chemistry Lore), with Kurose Lore, Deception, Diplomacy and Society kept high."
     },
     {
       "npcId": "hori",
@@ -216,137 +258,159 @@
     },
     {
       "npcId": "brother-nine",
-      "archetype": "veteran-officer",
       "level": 3,
-      "skills": [
-        {
-          "skill": "society",
-          "band": "high"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.lqg82WmGcps3BEcd",
+        "drop": [
+          "Sense Demise",
+          "Leather Armor"
+        ],
+        "rename": {
+          "Shortsword": "Seal-Iron",
+          "Legal Lore": "Harbour Seal Lore",
+          "Investigation Specialist": "Receipt Specialist"
         },
-        {
-          "skill": "intimidation",
-          "band": "moderate"
+        "replace": {
+          "inspectors": "brothers of the Ninth Hour",
+          "inspector": "brother",
+          "investigation": "a receipt"
         },
-        {
-          "skill": "religion",
-          "band": "moderate"
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "automaton",
+            "construct"
+          ]
+        },
+        "skills": {
+          "religion": 9
+        },
+        "notes": {
+          "publicNotes": "<p>An automaton, the face of the Ninth Hour: zealots of no particular god, who want a receipt for everything, and hold a harbour seal until they get one.</p>"
         }
-      ],
-      "traits": [
-        "automaton",
-        "construct"
-      ],
-      "languages": [
-        "common",
-        "utopian"
-      ],
-      "senses": [
-        {
-          "name": "low-light-vision"
-        }
-      ],
-      "notes": "Automaton, a PF2E people (Guns & Gears, read from pf2e's own ancestry): low-light vision; Common and Utopian.",
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). The face of a faction that holds a harbour seal until it gets a receipt: Society for the paperwork, Intimidation for the holding, Religion for zealots of no particular god. Level 3. Met again at the Ninth Hour. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Inspector (L3): Unavoidable Question and a specialist's edge, for a zealot of receipts; Sense Demise (reading a corpse) dropped; Religion added. Automaton."
     },
     {
       "npcId": "pell",
-      "archetype": "veteran-officer",
       "level": 4,
-      "skills": [
-        {
-          "skill": "deception",
-          "band": "high"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.fBd8Cfe7fRtF8HoJ",
+        "drop": [
+          "Hand Crossbow",
+          "Bolts",
+          "Leather Armor"
+        ],
+        "rename": {
+          "Underworld Lore": "Mercantile Lore",
+          "Shortsword": "Swordstick",
+          "Disguise Kit": "Grey Gloves and a Gift"
         },
-        {
-          "skill": "diplomacy",
-          "band": "high"
+        "replace": {
+          "masterminds": "company secretaries",
+          "mastermind": "company secretary"
         },
-        {
-          "skill": "society",
-          "band": "moderate"
+        "notes": {
+          "publicNotes": "<p>The company secretary of Croglang Works: grey gloves, a soft voice, and always a small gift, chosen as if he knew you.</p>"
         }
-      ],
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). Baldwin's face in Book One: grey gloves, a soft voice, always a gift. Deception and Diplomacy high, Society for the company's dealings. Level 4. Neutral here: he is met as a gift-bringer, never as a foe in a fight. Met again at the landlord's broom. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Baldwin's face in Book One, met as a gift-bringer. Reskinned from NPC Core's Mastermind (L4): Manipulation Specialist (a 7th-level challenge in any social contest), Charm and Message, Scoundrel's Feint; a swordstick rather than a crossbow."
     },
     {
       "npcId": "chalk",
-      "archetype": "veteran-officer",
       "level": 2,
-      "size": "small",
-      "skills": [
-        {
-          "skill": "society",
-          "band": "high"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.vGcspyaP2VOwurMk",
+        "adjustment": "weak",
+        "drop": [
+          "Fishing Tackle",
+          "Manacles (Average)",
+          "Spyglass",
+          "Experienced Hand"
+        ],
+        "rename": {
+          "Sailing Lore": "Hiring Hall Lore",
+          "Fishing Lore": "Mercenary Lore",
+          "Ledger": "Wages Ledger",
+          "Hatchet": "Bell Hammer"
         },
-        {
-          "skill": "intimidation",
-          "band": "moderate"
+        "replace": {
+          "harbormasters": "board-keepers",
+          "harbormaster": "board-keeper"
         },
-        {
-          "skill": "diplomacy",
-          "band": "moderate"
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "goblin"
+          ]
+        },
+        "size": "small",
+        "skills": {
+          "acrobatics": null,
+          "intimidation": 9,
+          "diplomacy": 8,
+          "society": 9
+        },
+        "notes": {
+          "publicNotes": "<p>The goblin who runs the Day Board with a stick of chalk and a hand bell: the only goblin in Kurose with any authority, and tired of being asked about her cousins.</p>"
         }
-      ],
-      "traits": [
-        "goblin",
-        "humanoid"
-      ],
-      "languages": [
-        "common",
-        "goblin"
-      ],
-      "senses": [
-        {
-          "name": "darkvision"
-        }
-      ],
-      "notes": "Goblin, a PF2E people (Player Core, read from pf2e's own ancestry): Small, darkvision; Common and Goblin.",
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). Runs the Day Board with a stick of chalk and a hand bell: the only goblin in Kurose with authority. Society for the board's wages, Intimidation and Diplomacy for the hall. Level 2. Met again at the Day Board. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Harbormaster (L3), made weak (L2): the keeper of a board of work and wages, reworded hard; the sea gear dropped, Intimidation, Diplomacy and Society raised for the hall. Goblin, Small."
     },
     {
       "npcId": "mayor",
-      "archetype": "veteran-officer",
       "level": 4,
-      "size": "small",
-      "skills": [
-        {
-          "skill": "diplomacy",
-          "band": "high"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.lSRNLWRwi9Vhfy25",
+        "adjustment": "elite",
+        "drop": [
+          "Rapier",
+          "Sneak Attack",
+          "Noble's Ruse"
+        ],
+        "rename": {
+          "Games Lore": "Fish Market Lore",
+          "Signet Ring": "Chain of Office",
+          "Silver Flask": "Hip Flask",
+          "Clothing (High-Fashion Fine)": "Mayor's Good Suit"
         },
-        {
-          "skill": "performance",
-          "band": "high"
+        "replace": {
+          "nobles": "politicians",
+          "noble": "mayor"
         },
-        {
-          "skill": "deception",
-          "band": "moderate"
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "tanuki"
+          ]
         },
-        {
-          "skill": "society",
-          "band": "moderate"
+        "size": "small",
+        "skills": {
+          "performance": 10
+        },
+        "notes": {
+          "publicNotes": "<p>The mayor of Kurose, a tanuki who was a fish auctioneer first, with a voice like a foghorn and a plan for everything. People love him, and he knows it.</p>"
         }
-      ],
-      "traits": [
-        "humanoid",
-        "tanuki"
-      ],
-      "languages": [
-        "common"
-      ],
-      "notes": "Tanuki, a PF2E people (Lost Omens Tian Xia Character Guide, read from pf2e's own ancestry): Small; Common, and Tanuki, which sf2e has no language for, so it is named here.",
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). A fish auctioneer who became mayor, with a voice like a foghorn: Diplomacy and Performance high, a bluffer (Deception), Society for the city. Level 4. Met again at the fish market (Episode Four). Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Noble (L3), elite: a loved bluffer, so the duelist (rapier, Sneak Attack, Noble's Ruse) is dropped and an auctioneer's Performance added; Lip Reader and the loaded dice kept. Tanuki, Small; he also speaks Tanuki, which sf2e has no language for."
     },
     {
       "npcId": "ibuki",
@@ -382,41 +446,32 @@
     },
     {
       "npcId": "marit",
-      "archetype": "scholar-teacher",
-      "level": 3,
-      "size": "small",
-      "skills": [
-        {
-          "skill": "religion",
-          "band": "high"
+      "level": 5,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.DYqFgKrgZBf07NZS",
+        "adjustment": "weak",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "leshy",
+            "plant"
+          ]
         },
-        {
-          "skill": "diplomacy",
-          "band": "moderate"
+        "size": "small",
+        "replace": {
+          "cloistered priests": "the temples' priests",
+          "priests": "priests"
         },
-        {
-          "skill": "medicine",
-          "band": "moderate"
+        "notes": {
+          "publicNotes": "<p>A priestess of Sarenrae, grown from a sunflower in her temple's garden, sent by the twenty temples of the hill to ask a question their gods did not answer.</p>"
         }
-      ],
-      "traits": [
-        "leshy",
-        "plant"
-      ],
-      "languages": [
-        "common",
-        "fey"
-      ],
-      "senses": [
-        {
-          "name": "low-light-vision"
-        }
-      ],
-      "notes": "Leshy, a PF2E people (Player Core, read from pf2e's own ancestry): Small, low-light vision, the plant trait; Common and Fey.",
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). A priestess of Sarenrae, grown from a sunflower in her temple's garden: Religion high, Diplomacy and Medicine. Level 3. Met again at the temple, before the Proof. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Priest of Sarenrae (L6), made weak (L5): her own goddess's priest, with healing and light. Level raised from the NPC Agent's first guess of 3, because no Sarenrae priest in the galleries sits lower. Leshy, Small, plant."
     }
   ],
   "existing": []

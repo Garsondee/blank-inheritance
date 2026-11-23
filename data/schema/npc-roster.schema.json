@@ -19,10 +19,16 @@
     "skillBand": { "enum": ["extreme", "high", "moderate", "low"] },
     "person": {
       "type": "object",
-      "required": ["npcId", "archetype", "level", "appearsIn", "note"],
+      "required": ["npcId", "level", "appearsIn", "note"],
+      "anyOf": [{ "required": ["archetype"] }, { "required": ["reskin"] }],
       "additionalProperties": false,
       "properties": {
         "npcId": { "type": "string", "description": "The id of the data/npcs file this statblock goes in." },
+        "reskin": {
+          "type": "object",
+          "required": ["from"],
+          "description": "Ingram, 2026-11-23: a person starts from one of Paizo's own NPCs (NPC Core first), reskinned and reworded to sound like Kurose; built from bands (archetype) only when nothing suits. The NPC Agent's reskin recipe without its id and name: from (a compendium uuid), adjustment, rename, replace, drop, traits, size, notes, add. `level` must equal what the base and adjustment come out at."
+        },
         "archetype": { "type": "string", "description": "A key of data/campaign/npc-archetypes.json." },
         "level": { "type": "integer", "minimum": -1, "maximum": 25, "description": "Combat level." },
         "nonCombatLevel": { "type": "integer", "minimum": -1, "maximum": 25 },

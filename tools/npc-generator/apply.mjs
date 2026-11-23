@@ -99,10 +99,38 @@ export function stubFor(person, statblock) {
   };
 }
 
+/**
+ * A person reskinned from one of Paizo's own NPCs (Ingram, 2026-11-23: "start in the NPC gallery and only create something from
+ * scratch if nothing is there that would be suitable"; "Reword things to make it more Kurose sounding"): the roster row's `reskin`
+ * (from, adjustment, rename, replace, drop, traits, size, notes, add) made by the NPC Agent's own `make`, which copies the whole
+ * Paizo Actor from the compendium library. What goes in the file: the level, where it came from, the base and the recipe.
+ */
+export function reskinFor(person, name, makeReskin) {
+  const made = makeReskin({ kind: "reskin", id: person.npcId, name, authoring: { status: "drafted" }, ...person.reskin });
+  if (made.level !== person.level) throw new Error(`${person.npcId}: the roster says level ${person.level}, but the reskin comes out at ${made.level} (its base and adjustment)`);
+  return { level: made.level, source: made.source, base: made.base, recipe: made.recipe };
+}
+
+/** `file` with its `reskin` set and any old statblock gone: a person is one or the other, never both. */
+export function withReskin(file, reskin) {
+  const { statblock, reskin: _old, ...rest } = file;
+  return { ...rest, reskin };
+}
+
 /** Every change the roster asks for: [{ npcId, file, before, after, created }]. */
-export function plan({ tables, archetypes, roster }, root = repoRoot) {
+export function plan({ tables, archetypes, roster, makeReskin = null }, root = repoRoot) {
   const out = [];
   for (const person of roster.people) {
+    if (person.reskin) {
+      const file = path.join(root, PATHS.npcs, `${person.npcId}.json`);
+      if (!existsSync(file)) throw new Error(`${person.npcId} is reskinned, and has no data/npcs file to put it in`);
+      if (!makeReskin) throw new Error(`${person.npcId} is reskinned, and plan() was given no makeReskin (the NPC Agent's make)`);
+      const before = JSON.parse(readFileSync(file, "utf8"));
+      assertNotPromotedStatus(before.authoring?.status, { source: "tools/npc-generator" });
+      const reskin = reskinFor(person, before.name, makeReskin);
+      out.push({ npcId: person.npcId, file, before, after: withReskin(before, reskin), reskin, created: false });
+      continue;
+    }
     const statblock = generate(person, { tables, archetypes });
     const file = path.join(root, PATHS.npcs, `${person.npcId}.json`);
     if (existsSync(file)) {
@@ -120,8 +148,12 @@ export function plan({ tables, archetypes, roster }, root = repoRoot) {
 /** One line per person for a human to read and correct. */
 export function table(changes, roster) {
   const byId = new Map(roster.people.map((p) => [p.npcId, p]));
-  const rows = changes.map(({ npcId, statblock: s }) => {
+  const rows = changes.map(({ npcId, statblock: s, reskin }) => {
     const p = byId.get(npcId);
+    if (reskin) {
+      const sys = reskin.base.system;
+      return `${npcId.padEnd(30)} L${String(reskin.level).padEnd(3)} reskin of ${reskin.source.name} (${reskin.source.packLabel})${reskin.recipe.adjustment ? `, ${reskin.recipe.adjustment}` : ""}  base AC ${sys.attributes?.ac?.value} HP ${sys.attributes?.hp?.max}`;
+    }
     const skills = Object.entries(s.skills).map(([k, v]) => `${k} ${v.modifier >= 0 ? "+" : ""}${v.modifier}`).join(", ");
     const strike = s.strikes?.[0] ? `${s.strikes[0].name} +${s.strikes[0].attackBonus} ${s.strikes[0].damage[0].dice}${s.strikes[0].damage[0].bonus ? (s.strikes[0].damage[0].bonus > 0 ? "+" : "") + s.strikes[0].damage[0].bonus : ""}` : "-";
     return `${npcId.padEnd(30)} L${String(s.level).padEnd(3)} ${p.archetype.padEnd(21)} AC ${String(s.ac).padEnd(3)} HP ${String(s.hitPoints.max).padEnd(4)} F${s.savingThrows.fortitude.modifier >= 0 ? "+" : ""}${s.savingThrows.fortitude.modifier} R${s.savingThrows.reflex.modifier >= 0 ? "+" : ""}${s.savingThrows.reflex.modifier} W${s.savingThrows.will.modifier >= 0 ? "+" : ""}${s.savingThrows.will.modifier}  Perc DC ${dcOf(s.perception.proficiency.modifier)}  ${skills || "no skills"}  ${strike}`;
@@ -136,6 +168,8 @@ export function load(root = repoRoot) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const data = load();
+  // a reskinned person needs the NPC Agent's make (the compendium library); loaded only when the roster has one
+  if (data.roster.people.some((p) => p.reskin)) data.makeReskin = (await import("../npc-agent/agent.mjs")).make;
   const changes = plan(data);
   const differing = changes.filter((c) => !c.before || text(c.before) !== text(c.after));
   if (process.argv.includes("--check")) {

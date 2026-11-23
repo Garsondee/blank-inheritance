@@ -46,6 +46,7 @@ test("on the sf2e Actor: the swim Speed, the sense, the tongues and the note, wh
 
 test("REAL DATA: every person on the roster has a tongue on their sheet, and every extra names where it came from", () => {
   for (const person of roster.people) {
+    if (person.reskin) continue; // a reskinned person's tongues are its Paizo base's (test/npc-person-reskin.test.mjs)
     const sb = generate(person, { tables, archetypes });
     assert.ok(sb.languages.length > 0, `${person.npcId} speaks something`);
     if (person.speeds || person.senses) assert.ok(/pf2e|sf2e/i.test(person.notes ?? ""), `${person.npcId}: a speed or sense from their people says where it came from`);

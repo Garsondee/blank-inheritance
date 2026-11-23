@@ -92,6 +92,16 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     system.traits.value = [...new Set([...(system.traits.value ?? []).filter((t) => !drop.has(t)), ...(reskin.traits.add ?? [])])];
   }
   if (reskin.size) system.traits.size = { value: SIZES[reskin.size] ?? reskin.size };
+  // `skills` (2026-11-23): fit a borrowed NPC to who this person is: a number sets that skill's modifier, null removes it (an old
+  // chemist has no use for a burglar's Acrobatics, and wants Crafting). Lore stays an item (`rename`, or `add.lore`).
+  if (reskin.skills) {
+    system.skills ??= {};
+    for (const [skill, mod] of Object.entries(reskin.skills)) {
+      if (mod === null) delete system.skills[skill];
+      else if (Number.isInteger(mod)) system.skills[skill] = { ...(system.skills[skill] ?? {}), base: mod };
+      else throw new Error(`skills.${skill} is a whole number or null, not ${JSON.stringify(mod)}`);
+    }
+  }
   // the words of the creature itself: its notes, rewritten or kept with the replacements applied
   const details = system.details ?? {};
   for (const k of ["blurb", "publicNotes", "privateNotes", "description"]) {
@@ -114,6 +124,15 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     if (reskin.rename?.[item.name]) copy.name = reskin.rename[item.name];
     else copy.name = replaceWords(copy.name, replace);
     copy.system = replaceInProse(copy.system, replace, relink);
+    // `unautomate` (2026-11-23): an ability whose automation points at a pf2e effect sf2e has no copy of (NPC Core's Air of
+    // Authority) keeps its aura and its words, which state the rule, and loses only the foreign effect; the GM applies it by hand
+    if ((reskin.unautomate ?? []).includes(item.name) && Array.isArray(copy.system.rules)) {
+      copy.system.rules = copy.system.rules.map((rule) => {
+        if (!Array.isArray(rule?.effects)) return rule;
+        const { effects, ...rest } = rule;
+        return rest;
+      });
+    }
     copy.img = swapImage(copy.img, copy.type, hasSf2eFile);
     return copy;
   });

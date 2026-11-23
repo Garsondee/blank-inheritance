@@ -9,7 +9,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -156,6 +156,9 @@ test("the bot's chargen specs name real ancestries, backgrounds and classes, leg
   const specs = JSON.parse(read("tools", "playtest", "bots", "chargen-specs.json"));
   const ancestry = new Set(JSON.parse(read("data", "campaign", "ancestry-catalogue.json")).ancestries.map((a) => a.id));
   const backgrounds = new Map(JSON.parse(read("data", "campaign", "background-catalogue.json")).backgrounds.map((b) => [b.id, b]));
+  // Kurose's own ten (data/backgrounds), offered first in the terminal (D150, E0)
+  const kurose = new Set(readdirSync(path.join(root, "data", "backgrounds")).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")));
+  for (const id of kurose) backgrounds.set(id, { id, choices: [] });
   const background = new Set(backgrounds.keys());
   const classes = new Map(JSON.parse(read("data", "campaign", "class-catalogue.json")).classes.map((c) => [c.id, c]));
   const abilities = new Set(["str", "dex", "con", "int", "wis", "cha"]);
@@ -178,6 +181,9 @@ test("the bot's chargen specs name real ancestries, backgrounds and classes, leg
   assert.ok(specs.P3.keyAbility, "P3 exercises the one real key-ability choice");
   assert.ok(specs.P2.backgroundChoice && specs.P2.background === "starship-dweller", "P2 answers the question a background asks (the defect the first scripted run found)");
   assert.ok(specs.P6.classChoice && specs.P6.class === "envoy", "P6 answers the question a class asks");
+  // the Boss Agent, 2026-11-23: a run makes recruits with Kurose's own backgrounds, so their feats are seen landing on real sheets
+  assert.equal(specs.P5.background, "tram-family", "P5 takes Tram Family: Assurance, answered with Piloting, at creation");
+  assert.ok(kurose.has(specs.P6.background) && specs.P6.background !== "tram-family", "P6 takes a Kurose background whose feat asks nothing");
 });
 
 test("each seeded defect still finds its anchor exactly once in the real module, and planting is refused when it would not be clean", () => {

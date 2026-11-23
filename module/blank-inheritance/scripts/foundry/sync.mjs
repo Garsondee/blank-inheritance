@@ -362,7 +362,11 @@ export async function sf2eRelinker() {
 async function runRealNpcCase(fetchPath, { tokenImage = null, portraitImage = null, notes = null } = {}) {
   const source = await fetchModuleJson(fetchPath);
 
-  const data = await buildNpcActorData(source, { tokenImage, portraitImage, notes });
+  // a person reskinned from a Paizo NPC has its pf2e links mended against the world's own sf2e packs, as a foe's reskin has
+  const relink = source.reskin?.base ? await sf2eRelinker() : null;
+  const data = await buildNpcActorData(source, { tokenImage, portraitImage, notes, relink });
+  // a reskinned person is checked against what was sent, as a foe's reskin is; a statblock person against its statblock
+  const verify = async (actor) => (source.reskin?.base ? validateBuiltActor(actor, data, source.id, "npc") : validateActor(actor, source, data._id, "npc"));
   const hash = await contentHash(notes ? { source, notes } : source);
 
   const existing = game.actors.get(data._id);
@@ -371,7 +375,7 @@ async function runRealNpcCase(fetchPath, { tokenImage = null, portraitImage = nu
     const side = sideUpdate(existing._source, data);
     if (side) await existing.update(side);
     await syncAuthoredProfile(source, data._id);
-    return { ...(await validateActor(existing, source, data._id, "npc")), skipped: true, ...(side ? { sideUpdated: true } : {}) };
+    return { ...(await verify(existing)), skipped: true, ...(side ? { sideUpdated: true } : {}) };
   }
 
   await teardown(game.actors, data._id);
@@ -381,7 +385,7 @@ async function runRealNpcCase(fetchPath, { tokenImage = null, portraitImage = nu
     await created.setFlag(FLAG_SCOPE, "sourceHash", hash);
   }
   await syncAuthoredProfile(source, data._id);
-  return { ...(await validateActor(created, source, data._id, "npc")), skipped: false };
+  return { ...(await verify(created)), skipped: false };
 }
 
 /**

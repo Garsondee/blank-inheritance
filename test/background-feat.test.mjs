@@ -24,7 +24,24 @@ test("sf2e's own grant key, and the one feat a background grants", () => {
   assert.equal(grantKey("Assurance"), "assurance");
   assert.deepEqual(backgroundFeatGrant({ system: { items: { a: { uuid: "Compendium.sf2e.feats.Item.X2jGFfLU5qI5XVot", name: "Streetwise" } } } }).name, "Streetwise");
   assert.equal(backgroundFeatGrant({ system: { items: {} } }), null, "a background with no feat grants nothing");
-  assert.equal(backgroundFeatGrant({ system: { items: { a: { uuid: "Compendium.sf2e.feats.Item.a" }, b: { uuid: "Compendium.sf2e.feats.Item.b" } } } }), null, "never more than one");
+  assert.equal(backgroundFeatGrant({ system: { items: { a: { uuid: "Compendium.sf2e.feats.Item.aaaaaaaaaaaaaaaa" }, b: { uuid: "Compendium.sf2e.feats.Item.bbbbbbbbbbbbbbbb" } } } }), null, "never more than one");
+});
+
+test("QA's run: a feat granted by a GrantItem rule is the background's feat too, a fixed one or one its own question chose", () => {
+  // Escaped Experiment, Chevalier, Trooper...: no system.items, a GrantItem rule (stripped with every grant rule before embedding)
+  const fixed = { system: { items: {}, rules: [{ key: "GrantItem", uuid: "Compendium.sf2e.feats.Item.i4yRvVwvXbGZDsD1" }] } };
+  assert.equal(backgroundFeatGrant(fixed)?.uuid, "Compendium.sf2e.feats.Item.i4yRvVwvXbGZDsD1");
+  // Advocate: the feat comes with the option the player chose at the terminal's own question
+  const advocate = { system: { items: {}, rules: [
+    { key: "ChoiceSet", flag: "advocate", choices: [{ label: "x", value: { feat: "Compendium.sf2e.feats.Item.6ON8DjFXSMITZleX", skill: "diplomacy" } }, { label: "y", value: { feat: "Compendium.sf2e.feats.Item.wYerMk6F1RZb0Fwt", skill: "medicine" } }] },
+    { key: "GrantItem", uuid: "{item|flags.system.rulesSelections.advocate.feat}" }
+  ] } };
+  assert.equal(backgroundFeatGrant(advocate, { advocate: "medicine" })?.uuid, "Compendium.sf2e.feats.Item.wYerMk6F1RZb0Fwt");
+  assert.equal(backgroundFeatGrant(advocate, {}), null, "no answer, no feat: it waits for the sheet");
+  // an action grant (Tomb Born) is not a feat
+  assert.equal(backgroundFeatGrant({ system: { items: {}, rules: [{ key: "GrantItem", uuid: "Compendium.sf2e.actions.Item.OZeiSC96aXiglPBK" }] } }), null);
+  // Starship Dweller grants no feat at all in sf2e's own data: nothing to grant is right
+  assert.equal(backgroundFeatGrant({ system: { items: {}, rules: [{ key: "ChoiceSet", flag: "skill", choices: [] }] } }), null);
 });
 
 test("a question is answered only when the answer is known; otherwise the feat waits for the sheet", () => {
@@ -81,10 +98,11 @@ test("sf2e's own 154: every background that grants a feat has it planned, or lef
     else deferred.push(`${bg.name} (${feat.name})`);
     if (plan) assert.ok(!(plan.source.system.rules ?? []).some((r) => r.key === "ChoiceSet" && r.selection == null), `${bg.name}: no unanswered question is embedded`);
   }
-  assert.ok(granted >= 120, `most backgrounds grant their feat at creation (${granted})`);
-  // sf2e 1.4.1: 136 backgrounds grant a feat; 120 are granted at creation, 16 ask the player a choice (a skill of their choice,
+  assert.ok(granted >= 125, `most backgrounds grant their feat at creation (${granted})`);
+  // sf2e 1.4.1: 142 backgrounds grant a feat (136 in system.items, 6 more by a GrantItem rule); 125 are granted at creation (more
+  // once a player answers Advocate's, Starfinder Hopeful's or Robot Adversary's own question); 17 ask a choice (a skill of their choice,
   // "that Lore skill", a terrain, a craft) and wait for the sheet
-  assert.ok(deferred.length <= 16, `only the feats that ask an unanswerable question wait for the sheet: ${deferred.join("; ")}`);
+  assert.ok(deferred.length <= 17, `only the feats that ask an unanswerable question wait for the sheet: ${deferred.join("; ")}`);
 });
 
 test("contract: exactly the background's one feat is granted, and no class grant ever is", () => {
