@@ -85,6 +85,18 @@ test("every person in the registry is staged under its stagedAs, which is the ha
   }
 });
 
+test("a crowd figure's card (kind card) is staged under the neutral id of its cast id, as a stage picture and never a token", () => {
+  const registry = JSON.parse(read("data", "campaign", "asset-registry.json"));
+  const cards = registry.assets.filter((a) => a.assignedTo?.kind === "card");
+  assert.ok(cards.length >= 8, "the Mind's Eye's crowd cards are registered");
+  for (const a of cards) {
+    assert.equal(a.category, "character-portraits");
+    assert.equal(a.stagedAs, stagedArtId(a.assignedTo.ref), `${a.id}: stagedAs is the hash of its cast id`);
+    assert.ok(existsSync(path.join(root, "module", "blank-inheritance", "assets", "stage", `${a.stagedAs}.webp`)), `${a.id}: its stage picture is staged`);
+    assert.ok(!existsSync(path.join(root, "module", "blank-inheritance", "assets", "tokens", `${a.stagedAs}.webp`)), `${a.id}: a card is never a token`);
+  }
+});
+
 test("the sync and the actor command point a person's token and sheet at the neutral name, a foe's at its id", () => {
   const sync = read("module", "blank-inheritance", "scripts", "foundry", "sync.mjs");
   assert.match(sync, /const stem = person \? stagedArtId\(id\) : id;/);

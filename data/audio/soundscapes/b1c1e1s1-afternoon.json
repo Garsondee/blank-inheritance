@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s1-afternoon",
+  "type": "audio-soundscape",
+  "title": "The Mind's Eye · Afternoon: the Day Board",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). The street round the yard. Music is left alone: the GM's telling carries the montage.",
+  "ambience": [
+    {
+      "track": "city-street-1724",
+      "level": -12
+    }
+  ],
+  "fade": 3000
+}

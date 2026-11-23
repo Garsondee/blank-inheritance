@@ -1,0 +1,218 @@
+{
+ "stage": "b1c1e1s1-afternoon",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "note",
+   "reason": "Horizon 0.631 kept from the machine: the long board's base and the rails run away to the right and meet there."
+  },
+  {
+   "what": "vanish",
+   "value": 0.97,
+   "reason": "The board recedes far to the right; its lines meet near the right edge."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye in the yard."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.66
+     ],
+     [
+      1.0,
+      0.66
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The yard in front of the board, littered, from the board's foot to the front."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "roof-sun",
+   "at": [
+    0.22,
+    0.02
+   ],
+   "colour": [
+    255,
+    226,
+    160
+   ],
+   "kind": "window",
+   "intensity": 0.9,
+   "below": 0.95,
+   "reason": "Afternoon sun through the broken roof, upper left: the bright beams come from there. The key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "yard-shade",
+   "at": [
+    0.95,
+    0.3
+   ],
+   "colour": [
+    130,
+    170,
+    170
+   ],
+   "kind": "window",
+   "intensity": 0.3,
+   "below": 0.9,
+   "reason": "The green shade at the yard's right: a cool fill."
+  },
+  {
+   "what": "mark",
+   "id": "at-the-board",
+   "at": [
+    0.18,
+    0.74
+   ],
+   "label": "Auntie Chalk at the board",
+   "reason": "At the near end of the board, chalk in hand, with its bell."
+  },
+  {
+   "what": "mark",
+   "id": "the-freelance",
+   "at": [
+    0.3,
+    0.84
+   ],
+   "label": "the freelance she rings at",
+   "reason": "In front of her, the one she rings the bell in the face of."
+  },
+  {
+   "what": "mark",
+   "id": "brother-nine",
+   "at": [
+    0.66,
+    0.78
+   ],
+   "label": "Brother Nine",
+   "reason": "A little apart, watching."
+  },
+  {
+   "what": "mark",
+   "id": "the-archer",
+   "at": [
+    0.76,
+    0.84
+   ],
+   "label": "the woman with the tall bow",
+   "reason": "Off the ferry, by the yard's right."
+  },
+  {
+   "what": "mark",
+   "id": "the-brothers",
+   "at": [
+    0.87,
+    0.78
+   ],
+   "label": "the three brothers in matching armour",
+   "reason": "Together, at the yard's far right."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit beam, board or piece of rubble."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

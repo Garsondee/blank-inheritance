@@ -107,6 +107,146 @@
       "moments": {"the-gnoll-goes-down": {"label": "The gnoll goes down", "tip": "The huge one in horsehide walks down into the crater, alone, to the bottom of the glass.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 180, "gait": "walk"}}}, "he-looks-back": {"label": "He looks back", "tip": "At the bottom, with the bead in his hand, he turns to look back at the rim.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 0, "gait": "walk"}}}},
       "onTrigger": {"the-gnoll-goes-down": {"moment": "the-gnoll-goes-down"}, "he-looks-back": {"moment": "he-looks-back"}},
       "sizes": {"hyuck": 1.2, "anabala": 0.55}
+    },
+    "b1c1e1s1-dawn": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-minds-eye-bell-office.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.55, "floorFront": 0.99, "depth": 1.1, "vanish": 0.17, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.859],
+        "lights": [{"id": "dawn-sun", "at": [0.05, 0.12], "below": 0.95, "colour": [255, 214, 160], "intensity": 0.85, "flicker": 0.05, "shadow": true}, {"id": "dawn-sky", "at": [0.6, 0.02], "below": 0.9, "colour": [150, 180, 220], "intensity": 0.35, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "the-clerk", "at": [0.63, 0.8], "label": "the clerk at the Bell Office door"}, {"id": "the-bag-woman", "at": [0.3, 0.8], "label": "the woman with the bag, in the street"}, {"id": "child-one", "at": [0.16, 0.84], "label": "the skipping girl"}],
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"tanuma": [0.63, 0.8], "bag-woman": [0.3, 0.8], "skipping-girl": [0.16, 0.84]},
+      "yaws": {"tanuma": -12, "bag-woman": 18, "skipping-girl": 15},
+      "demeanours": {"tanuma": "proud"},
+      "life": {"tanuma": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "bag-woman": {"kind": "visit", "spots": [[0.3, 0.8], [0.36, 0.78]], "every": 12, "restless": 0.4, "gait": "walk"}, "skipping-girl": {"kind": "wander", "radius": 0.015, "every": 3, "restless": 0.8, "gestures": ["hop"], "gestureChance": 0.7}},
+      "moments": {"count-read-out": {"label": "The count is read: nought", "tip": "The clerk turns to the street as the wireless reads the count.", "places": {"tanuma": {"at": [0.63, 0.8], "gait": "walk", "yaw": 0}}}, "bag-repacked": {"label": "The bag repacked", "tip": "The woman stops on her doorstep and repacks the bag kept by the door.", "places": {"bag-woman": {"at": [0.36, 0.78], "gait": "walk", "yaw": 30}}}},
+      "onTrigger": {"count-read-out": {"moment": "count-read-out"}, "bag-repacked": {"moment": "bag-repacked"}},
+      "sizes": {"skipping-girl": 0.7}
+    },
+    "b1c1e1s1-morning": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-minds-eye-temple.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.608, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.842],
+        "lights": [{"id": "morning-sun", "at": [0.78, 0.18], "below": 0.95, "colour": [255, 222, 170], "intensity": 0.9, "flicker": 0.01, "shadow": true}, {"id": "hall-shade", "at": [0.3, 0.3], "below": 0.9, "colour": [150, 160, 180], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "the-sister", "at": [0.4, 0.72], "label": "the sister at the statue"}, {"id": "the-boy", "at": [0.62, 0.78], "label": "the small boy who asks"}],
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"marit": [0.4, 0.72], "small-boy": [0.62, 0.78]},
+      "sizes": {"small-boy": 0.7},
+      "yaws": {"marit": 20, "small-boy": -25},
+      "life": {"marit": {"kind": "pace", "width": 0.03, "every": 9, "restless": 0.4, "gait": "stroll"}, "small-boy": {"kind": "wander", "radius": 0.02, "every": 6, "restless": 0.6, "gestures": ["hop"], "gestureChance": 0.3}},
+      "moments": {"pale-at-the-eaves": {"label": "Something pale at the eaves", "tip": "Both look up and to the left, at the eaves, where something pale slips into the loft. Nobody else is seen.", "places": {"marit": {"at": [0.4, 0.72], "gait": "walk", "yaw": -40}, "small-boy": {"at": [0.62, 0.78], "gait": "walk", "yaw": -50}}}},
+      "onTrigger": {"pale-at-the-eaves": {"moment": "pale-at-the-eaves"}}
+    },
+    "b1c1e1s1-late-morning": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-minds-eye-market-steps.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.46, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.77],
+        "lights": [{"id": "harbour-day", "at": [0.56, 0.36], "below": 0.95, "colour": [235, 240, 250], "intensity": 0.85, "flicker": 0.01, "shadow": true}, {"id": "lamps-left", "at": [0.25, 0.22], "below": 0.8, "colour": [255, 190, 120], "intensity": 0.35, "flicker": 0.05}, {"id": "lamps-right", "at": [0.88, 0.2], "below": 0.8, "colour": [255, 190, 120], "intensity": 0.3, "flicker": 0.05}],
+        "occluders": [],
+        "marks": [{"id": "on-the-crate", "at": [0.44, 0.66], "label": "on the crate, partway down the steps"}, {"id": "by-the-crate", "at": [0.53, 0.68], "label": "beside the crate"}, {"id": "on-the-steps", "at": [0.7, 0.76], "label": "halfway up the steps"}, {"id": "the-fishwife", "at": [0.24, 0.86], "label": "the fishwife, at the front"}],
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"mayor": [0.44, 0.66], "ibuki": [0.53, 0.68], "pell": [0.7, 0.76], "fishwife": [0.24, 0.86]},
+      "yaws": {"mayor": 0, "ibuki": -14, "pell": -30, "fishwife": 24},
+      "demeanours": {"mayor": "bouncy", "ibuki": "proud"},
+      "life": {"mayor": {"kind": "wander", "radius": 0.006, "every": 5, "restless": 0.7, "gestures": ["hop", "nod"], "gestureChance": 0.45}, "ibuki": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "pell": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["bow"], "gestureChance": 0.15}, "fishwife": {"kind": "wander", "radius": 0.015, "every": 8, "restless": 0.5}},
+      "moments": {"one-bell": {"label": "One bell", "tip": "Every face turns up at the one bell, then back to the eels.", "places": {"mayor": {"at": [0.44, 0.66], "gait": "walk", "yaw": 0}, "ibuki": {"at": [0.53, 0.68], "gait": "walk", "yaw": 0}, "pell": {"at": [0.7, 0.76], "gait": "walk", "yaw": 0}, "fishwife": {"at": [0.24, 0.86], "gait": "walk", "yaw": 0}}}, "envelope-handed-up": {"label": "The envelope handed up", "tip": "The man in grey gloves climbs the last steps and hands the envelope up to the mayor.", "places": {"pell": {"at": [0.35, 0.68], "gait": "stroll", "yaw": 40}}}, "blue-fire": {"label": "The secretary's blue fire", "tip": "As the mayor says something not quite true, his secretary turns, and her ears flicker with blue fire (an emote from her card's menu shows it).", "places": {"ibuki": {"at": [0.53, 0.68], "gait": "walk", "yaw": -70}}}},
+      "onTrigger": {"one-bell": {"moment": "one-bell"}, "envelope-handed-up": {"moment": "envelope-handed-up"}, "blue-fire": {"moment": "blue-fire"}}
+    },
+    "b1c1e1s1-afternoon": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-minds-eye-day-board.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.631, "floorFront": 0.99, "depth": 1.1, "vanish": 0.97, "lift": 250},
+        "cardScale": 1.31,
+        "ambient": 1.6,
+        "focus": [0.5, 0.842],
+        "lights": [{"id": "roof-sun", "at": [0.22, 0.02], "below": 0.95, "colour": [255, 226, 160], "intensity": 0.9, "flicker": 0.01, "shadow": true}, {"id": "yard-shade", "at": [0.95, 0.3], "below": 0.9, "colour": [130, 170, 170], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "at-the-board", "at": [0.18, 0.74], "label": "Auntie Chalk at the board"}, {"id": "the-freelance", "at": [0.3, 0.84], "label": "the freelance she rings at"}, {"id": "brother-nine", "at": [0.66, 0.78], "label": "Brother Nine"}, {"id": "the-archer", "at": [0.76, 0.84], "label": "the woman with the tall bow"}, {"id": "the-brothers", "at": [0.87, 0.78], "label": "the three brothers in matching armour"}],
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.139, 0.861], "step": 0.117, "back": 0.012, "of": 6},
+      "places": {"chalk": [0.18, 0.74], "the-freelance": [0.3, 0.84], "brother-nine": [0.66, 0.78], "the-archer": [0.76, 0.84], "three-brothers": [0.87, 0.78]},
+      "yaws": {"chalk": 25, "the-freelance": -20, "brother-nine": -15, "the-archer": -10, "three-brothers": -20},
+      "demeanours": {"chalk": "bouncy"},
+      "life": {"chalk": {"kind": "pace", "width": 0.04, "every": 6, "restless": 0.6, "gestures": ["nod"], "gestureChance": 0.3}, "the-freelance": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake"], "gestureChance": 0.2}, "the-archer": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "three-brothers": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}},
+      "moments": {"the-receipt": {"label": "The automaton's receipt", "tip": "The automaton marches up to the board and asks for a receipt.", "places": {"brother-nine": {"at": [0.42, 0.74], "gait": "march", "yaw": -70}}}},
+      "onTrigger": {"the-receipt": {"moment": "the-receipt"}}
+    },
+    "b1c1e1s1-evening": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-minds-eye-harbour-gnoll.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.589, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.842],
+        "lights": [{"id": "sunset", "at": [0.72, 0.44], "below": 0.95, "colour": [255, 170, 150], "intensity": 0.85, "flicker": 0.01, "shadow": true}, {"id": "lamp-post", "at": [0.915, 0.5], "below": 0.8, "colour": [255, 210, 140], "intensity": 0.45, "flicker": 0.05}],
+        "occluders": [{"id": "the-bronze-gnoll", "poly": [[0.13, 0.17], [0.37, 0.17], [0.37, 0.82], [0.13, 0.82]], "base": 0.82, "x": 0.25, "riser": false}],
+        "marks": [{"id": "the-whale-seller", "at": [0.64, 0.8], "label": "the man selling paper whales"}, {"id": "at-the-toe", "at": [0.33, 0.83], "label": "a child at the gnoll's toe"}],
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"whale-seller": [0.64, 0.8], "gnoll-child": [0.33, 0.83]},
+      "sizes": {"gnoll-child": 0.7},
+      "yaws": {"whale-seller": -10, "gnoll-child": -35},
+      "life": {"whale-seller": {"kind": "pace", "width": 0.04, "every": 7, "restless": 0.5, "gait": "stroll"}, "gnoll-child": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["hop"], "gestureChance": 0.35}},
+      "moments": {"lamps-come-on": {"label": "The island's lamps come on", "tip": "Both turn to the water: the island's lamps come on, READY over the gate, and far off on the range a machine falls over.", "places": {"whale-seller": {"at": [0.64, 0.8], "gait": "walk", "yaw": 180}, "gnoll-child": {"at": [0.33, 0.83], "gait": "walk", "yaw": 170}}}},
+      "onTrigger": {"lamps-come-on": {"moment": "lamps-come-on"}}
+    },
+    "b1c1e1s1-night": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-minds-eye-tea-house-night.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.421, "floorFront": 0.99, "depth": 1.009, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.806],
+        "lights": [{"id": "paper-lamp", "at": [0.77, 0.63], "below": 0.95, "colour": [255, 214, 150], "intensity": 0.85, "flicker": 0.05, "shadow": true}, {"id": "moon", "at": [0.3, 0.1], "below": 0.9, "colour": [140, 160, 210], "intensity": 0.35, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "at-the-table", "at": [0.66, 0.84], "label": "Manako, by the corner table"}, {"id": "below-the-window", "at": [0.25, 0.62], "label": "Hori, outside, below the window"}],
+        "chalk": {"mode": "off"},
+        "party": "none"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"manako": [0.66, 0.84], "hori": [0.25, 0.62]},
+      "yaws": {"manako": -20, "hori": 10},
+      "life": {"manako": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "hori": {"kind": "patrol", "path": [[0.17, 0.62], [0.33, 0.62]], "every": 8, "restless": 0.6, "gait": "walk"}},
+      "moments": {"bell-at-night": {"label": "A bell at night", "tip": "A bell rings: the watchman below the window stops dead.", "places": {"hori": {"at": [0.25, 0.62], "gait": "walk", "yaw": 0, "still": true}}}},
+      "onTrigger": {"bell-at-night": {"moment": "bell-at-night"}}
+    },
+    "b1c1e1s1-close": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-from-up-here-night.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.17, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "cardScale": 0.45,
+        "ambient": 1.6,
+        "focus": [0.5, 0.657],
+        "lights": [{"id": "moon-high", "at": [0.5, 0.0], "below": 0.9, "colour": [150, 170, 220], "intensity": 0.5, "flicker": 0.01, "shadow": true}, {"id": "city-glow", "at": [0.52, 0.52], "below": 0.8, "colour": [255, 200, 130], "intensity": 0.4, "flicker": 0.05}],
+        "occluders": [],
+        "marks": [{"id": "the-city", "at": [0.45, 0.52], "label": "the city"}, {"id": "the-island", "at": [0.58, 0.58], "label": "the island"}, {"id": "out-to-sea", "at": [0.72, 0.62], "label": "out at sea"}],
+        "chalk": {"mode": "off"}
+      },
+      "partyRow": {"y": 0.975, "wings": [0.097, 0.903], "step": 0.04, "back": 0.012, "of": 6}
     }
   }
 }

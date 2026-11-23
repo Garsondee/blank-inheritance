@@ -1,0 +1,189 @@
+{
+ "stage": "b1c1e1s1-night",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "note",
+   "reason": "Horizon 0.421 kept from the machine: a seated eye in the tea house, the table's top and the sill lines meet just below the window's middle."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.1,
+   "reason": "A seated eye: we look from a chair across the corner table."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.78
+     ],
+     [
+      1.0,
+      0.78
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.12,
+      0.66
+     ],
+     [
+      0.12,
+      0.58
+     ],
+     [
+      0.38,
+      0.58
+     ],
+     [
+      0.38,
+      0.66
+     ]
+    ]
+   ],
+   "reason": "The floor behind the chairs, and, through the window, the street below where the depot is: Hori stands there, small, outside."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "paper-lamp",
+   "at": [
+    0.77,
+    0.63
+   ],
+   "colour": [
+    255,
+    214,
+    150
+   ],
+   "kind": "lamp",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "The one paper lamp on the table: the warm key light, the one shadow.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "moon",
+   "at": [
+    0.3,
+    0.1
+   ],
+   "colour": [
+    140,
+    160,
+    210
+   ],
+   "kind": "window",
+   "intensity": 0.35,
+   "below": 0.9,
+   "reason": "Night through the open window: a cool fill from the left."
+  },
+  {
+   "what": "mark",
+   "id": "at-the-table",
+   "at": [
+    0.66,
+    0.84
+   ],
+   "label": "Manako, by the corner table",
+   "reason": "By the table with the photograph and the cup kept warm, right of the orb."
+  },
+  {
+   "what": "mark",
+   "id": "below-the-window",
+   "at": [
+    0.25,
+    0.62
+   ],
+   "label": "Hori, outside, below the window",
+   "reason": "Outside, small, in the street below the window by the depot (the Boss, pass 4): inside the room he read as if he were with Manako."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a lit window far off on the hill."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

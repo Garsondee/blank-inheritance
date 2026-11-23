@@ -39,7 +39,7 @@ import json
 import os
 import sys
 
-from crop_ring_subject import plan as ring_subject_plan
+from crop_ring_subject import CARD_KINDS, ELIGIBLE_ASSIGNED_KINDS, plan as ring_subject_plan
 
 # Longest edge of a staged portrait. Same figure and same reasoning as
 # tools/stage-assets/stage_assets.py's own "portrait" MAX_EDGE: shown in a
@@ -74,8 +74,9 @@ def fit(size: tuple[int, int], max_edge: int) -> tuple[int, int]:
 def plan(registry: dict) -> list:
     """Every asset-registry portrait assigned to an npc/creature, reusing
     crop_ring_subject's own eligibility and primary/companion tie-break so
-    the two scripts can never stage a different portrait for the same id."""
-    return ring_subject_plan(registry)
+    the two scripts can never stage a different portrait for the same id. A crowd figure's card (kind "card") is staged here
+    too, under its neutral id, and never as a token (the Boss Agent, 2026-11-23)."""
+    return ring_subject_plan(registry, kinds=ELIGIBLE_ASSIGNED_KINDS | CARD_KINDS)
 
 
 def stage(registry_path: str, out_dir: str, *, check_only: bool = False) -> dict:

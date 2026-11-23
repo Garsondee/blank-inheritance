@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s1-dawn",
+  "type": "audio-soundscape",
+  "title": "The Mind's Eye · Dawn: the count",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). Children at a distance, as the skipping rhyme's place until a recording of the rhyme itself exists, and early birds. Music is left alone: the GM's telling carries the montage.",
+  "ambience": [
+    {
+      "track": "ff-efx-ambience-children-schoolyard-distant",
+      "level": -14
+    },
+    {
+      "track": "forest-morning-birds-75",
+      "level": -16
+    }
+  ],
+  "fade": 3000
+}

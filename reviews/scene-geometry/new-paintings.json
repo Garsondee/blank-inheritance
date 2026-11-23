@@ -6,6 +6,48 @@
    "art": "place-first-light",
    "name": "Cold open · First light",
    "why": "the rim of a glass crater at first light; six cards on the rim, a gnoll walks down into the glass"
+  },
+  {
+   "id": "b1c1e1s1-dawn",
+   "art": "place-minds-eye-bell-office",
+   "name": "The Mind's Eye: dawn",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s1-morning",
+   "art": "place-minds-eye-temple",
+   "name": "The Mind's Eye: morning",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s1-late-morning",
+   "art": "place-minds-eye-market-steps",
+   "name": "The Mind's Eye: late morning",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s1-afternoon",
+   "art": "place-minds-eye-day-board",
+   "name": "The Mind's Eye: afternoon",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s1-evening",
+   "art": "place-minds-eye-harbour-gnoll",
+   "name": "The Mind's Eye: evening",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s1-night",
+   "art": "place-minds-eye-tea-house-night",
+   "name": "The Mind's Eye: night",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
+  },
+  {
+   "id": "b1c1e1s1-close",
+   "art": "place-from-up-here-night",
+   "name": "The Mind's Eye: close",
+   "why": "a glimpse of the city, its people as cards (B1.C1.E1.S1)"
   }
  ]
 }

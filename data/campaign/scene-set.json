@@ -147,6 +147,104 @@
         "reason": "memory"
       },
       "locationNote": "A flashback: the rim of a glass crater under the walls of a great city, two hundred years ago and a long way west (the Map Agent's at-absalom, a meta place off the Kurose map). Live since 2026-11-23; its card art is being finished in place (H11)."
+    },
+    {
+      "id": "b1c1e1s1-dawn",
+      "name": "The Mind's Eye: Dawn",
+      "art": "place-minds-eye-bell-office",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 1,
+      "briefRef": "b1c1e1s1-dawn",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
+    },
+    {
+      "id": "b1c1e1s1-morning",
+      "name": "The Mind's Eye: Morning",
+      "art": "place-minds-eye-temple",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 2,
+      "briefRef": "b1c1e1s1-morning",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
+    },
+    {
+      "id": "b1c1e1s1-late-morning",
+      "name": "The Mind's Eye: Late Morning",
+      "art": "place-minds-eye-market-steps",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 3,
+      "briefRef": "b1c1e1s1-late-morning",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
+    },
+    {
+      "id": "b1c1e1s1-afternoon",
+      "name": "The Mind's Eye: Afternoon",
+      "art": "place-minds-eye-day-board",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 4,
+      "briefRef": "b1c1e1s1-afternoon",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
+    },
+    {
+      "id": "b1c1e1s1-evening",
+      "name": "The Mind's Eye: Evening",
+      "art": "place-minds-eye-harbour-gnoll",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 5,
+      "briefRef": "b1c1e1s1-evening",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
+    },
+    {
+      "id": "b1c1e1s1-night",
+      "name": "The Mind's Eye: Night",
+      "art": "place-minds-eye-tea-house-night",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 6,
+      "briefRef": "b1c1e1s1-night",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
+    },
+    {
+      "id": "b1c1e1s1-close",
+      "name": "The Mind's Eye: The Six",
+      "art": "place-from-up-here-night",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 7,
+      "briefRef": "b1c1e1s1-close",
+      "offMap": {
+        "reason": "view-from-above"
+      },
+      "rigOnly": true,
+      "locationNote": "A glimpse of the city in The Mind's Eye (B1.C1.E1.S1): a meta place, a straight cut from glimpse to glimpse (the Map Agent records where each stands, in ledger/places.md). Rig only until the Boss calls it done."
     }
   ]
 }

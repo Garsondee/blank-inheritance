@@ -1,0 +1,168 @@
+{
+ "stage": "b1c1e1s1-evening",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "vanish",
+   "value": 0.5,
+   "reason": "A frontal view across the square to the sea: the vanishing point is the middle (the machine's -0.92 followed the sea wall's long edge)."
+  },
+  {
+   "what": "note",
+   "reason": "Horizon 0.589 kept from the machine: the sea line across the harbour."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye on the square."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.66
+     ],
+     [
+      1.0,
+      0.66
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The square, from the sea wall down to the front."
+  },
+  {
+   "what": "shape",
+   "action": "add",
+   "name": "the bronze gnoll",
+   "box": {
+    "x": [
+     0.13,
+     0.37
+    ],
+    "top": 0.17,
+    "base": 0.82,
+    "depth": 300,
+    "riser": false
+   },
+   "reason": "The statue on his plinth: a card that walks behind him is hidden, as behind a real statue."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "sunset",
+   "at": [
+    0.72,
+    0.44
+   ],
+   "colour": [
+    255,
+    170,
+    150
+   ],
+   "kind": "window",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "The last of the sun over the island: pink and orange from the right of the middle. The key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "lamp-post",
+   "at": [
+    0.915,
+    0.5
+   ],
+   "colour": [
+    255,
+    210,
+    140
+   ],
+   "kind": "lamp",
+   "intensity": 0.45,
+   "below": 0.8,
+   "reason": "The lamp post on the right, just lit."
+  },
+  {
+   "what": "mark",
+   "id": "the-whale-seller",
+   "at": [
+    0.64,
+    0.8
+   ],
+   "label": "the man selling paper whales",
+   "reason": "On the open square, to the right of the middle, clear of the orb."
+  },
+  {
+   "what": "mark",
+   "id": "at-the-toe",
+   "at": [
+    0.33,
+    0.83
+   ],
+   "label": "a child at the gnoll's toe",
+   "reason": "One child rubbing the bronze toe for luck, at the plinth's front right."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the water or the sky's glow."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the water or the sky's glow."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the water or the sky's glow."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the water or the sky's glow."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a lit window across the water or the sky's glow."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting; the statue is added by hand instead."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting; the statue is added by hand instead."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

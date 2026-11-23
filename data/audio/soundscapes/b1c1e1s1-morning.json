@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s1-morning",
+  "type": "audio-soundscape",
+  "title": "The Mind's Eye · Morning: the arm",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). Birds and a breeze through the open temple doors. Music is left alone: the GM's telling carries the montage.",
+  "ambience": [
+    {
+      "track": "esm-wnl-fx-birds-loop-song-musical-breeze-lively-forest-01",
+      "level": -14
+    }
+  ],
+  "fade": 3000
+}

@@ -47,7 +47,7 @@ is: A sister of Sarenrae's temple, a leshy who is a sunflower. She tells the app
 ## The small boy {#small-boy}
 is: A boy at the temple door who asks where the goddess's other arm went.
 
-## Mayor Okabe {#okabe}
+## Mayor Okabe {#mayor}
 npc: mayor
 short: Okabe
 is: The tanuki mayor of Kurose, loved and bluffing. His belly is his tell: he pats it when he bluffs. The only person in the Mind's Eye who is named, because his market names him.
@@ -101,3 +101,6 @@ is: The old man of the tea house on the Slope, at the corner table by the window
 npc: hori
 called: the night watchman
 is: The night watchman at the tram depot, who was the constable. When a bell rings he stops dead.
+
+## The skipping girl {#skipping-girl}
+is: A girl skipping to the rhyme at the end of the lane on the Slope; another child is heard, only in the rhyme.

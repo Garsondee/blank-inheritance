@@ -5,7 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-late-morning
 where: The market steps, in the fish market district. Seen, never travelled to.
-cast: okabe, ibuki, pell, fishwife
+cast: mayor, ibuki, pell, fishwife
 rig only: yes
 ---
 
@@ -21,7 +21,7 @@ The point: The third glimpse: the mayor at a rally on a fish crate, his secretar
 > Then a single bell rings on the hill, and every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels go everywhere. The tanuki laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
 
 ## People
-### Mayor Okabe {#okabe}
+### Mayor Okabe {#mayor}
 here: On his fish crate at the top of the market steps, bluffing about the roof.
 portrait: portrait-4a803072
 
@@ -35,6 +35,7 @@ portrait: portrait-db4ed4dd
 
 ### The fishwife {#fishwife}
 here: Asking the secretary whether the mayor will keep his word.
+portrait: portrait-3a155dd1
 
 ## Secrets
 - The mayor is bluffing about the roof: the belly is his tell. The blue fire is the secretary's: he cannot say a false thing without it showing.

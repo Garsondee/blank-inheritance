@@ -31,10 +31,11 @@
           "type": "object",
           "required": ["kind", "ref"],
           "properties": {
-            "kind": { "enum": ["scene", "npc", "creature", "hazard", "location", "mech", "faction", "moment"] },
+            "kind": { "enum": ["scene", "npc", "creature", "hazard", "location", "mech", "faction", "moment", "card"], "description": "card (2026-11-23): a crowd figure seen only as a stage card, keyed by its Book cast id, with no Actor and no token." },
             "ref": { "type": "string", "description": "The id of the scene-brief / npc / location / hangar / faction entry this asset belongs to. `moment` is for a recurring beat rather than a thing -- the session outro, the title card." }
           }
         },
+        "stagedAs": { "type": "string", "pattern": "^portrait-[0-9a-f]{8}$", "description": "The neutral name a person or a crowd card is staged under in module/blank-inheritance/assets (core/staged-art.mjs#stagedArtId of assignedTo.ref): never their name, because a staged path reaches every player (the Boss Agent, 2026-11-23)." },
         "assignedDate": { "type": "string", "format": "date" },
         "sourceFilename": { "type": "string", "description": "The original in-tray filename, kept for provenance since generator output names carry no content info of their own." },
         "note": { "type": "string", "description": "Anything worth remembering about the pick -- why this one, what it shows, a prompt fragment." }

@@ -1,0 +1,134 @@
+{
+ "stage": "b1c1e1s1-close",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.17,
+   "reason": "From very high up the earth's curve is the horizon, near the top (the machine found none)."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 60,
+   "reason": "The mind's eye is far above the city, so the recruits' cards come out small, as the scene asks."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.25
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The whole land and sea below the curve: each recruit's card can stand wherever their player says."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "moon-high",
+   "at": [
+    0.5,
+    0.0
+   ],
+   "colour": [
+    150,
+    170,
+    220
+   ],
+   "kind": "window",
+   "intensity": 0.5,
+   "below": 0.9,
+   "reason": "Moonlight from above: the key light, faint.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "city-glow",
+   "at": [
+    0.52,
+    0.52
+   ],
+   "colour": [
+    255,
+    200,
+    130
+   ],
+   "kind": "lamp",
+   "intensity": 0.4,
+   "below": 0.8,
+   "reason": "The city's lights below: a warm glow from underneath."
+  },
+  {
+   "what": "mark",
+   "id": "the-city",
+   "at": [
+    0.45,
+    0.52
+   ],
+   "label": "the city",
+   "reason": "Over the lit city."
+  },
+  {
+   "what": "mark",
+   "id": "the-island",
+   "at": [
+    0.58,
+    0.58
+   ],
+   "label": "the island",
+   "reason": "Over the island."
+  },
+  {
+   "what": "mark",
+   "id": "out-to-sea",
+   "at": [
+    0.72,
+    0.62
+   ],
+   "label": "out at sea",
+   "reason": "Over the bay: a night ferry."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "The city's lights as a whole; replaced by one glow by hand."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "The city's lights as a whole; replaced by one glow by hand."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

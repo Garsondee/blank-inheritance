@@ -5,7 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-dawn
 where: The Bell Office, at the foot of the temple hill, and a lane on the Slope. Seen, never travelled to.
-cast: tanuma, bag-woman
+cast: tanuma, bag-woman, skipping-girl
 rig only: yes
 ---
 
@@ -29,6 +29,11 @@ portrait: portrait-f65f78fe
 
 ### The woman with the bag {#bag-woman}
 here: In the lane, with the bag by her door: a face in the crowd.
+portrait: portrait-b31f036f
+
+### The skipping girl {#skipping-girl}
+here: Skipping to the rhyme at the end of the lane; the second child is only the rhyme.
+portrait: portrait-1468aab6
 
 ## Secrets
 - What a nought can mean. The glimpse keeps it back, and no card may let a check find it before the story does.
@@ -43,4 +48,4 @@ looks like: The count has been read, and the bag packed again.
 told: The mind's eye rises up the hill.
 
 ## Notes
-Cannot happen: nobody is named; the clerk is the patient young clerk. The skipping children are their rhyme, not cards. If a player asks what the count is, it is what any child in Kurose would say: how many of the twenty bells rang in the night. The wireless's line is this year's: the two-hundredth year.
+Cannot happen: nobody is named; the clerk is the patient young clerk. The skipping children are one small card, the skipping girl, and their rhyme. If a player asks what the count is, it is what any child in Kurose would say: how many of the twenty bells rang in the night. The wireless's line is this year's: the two-hundredth year.

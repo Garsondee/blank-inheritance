@@ -124,7 +124,14 @@ def staged_art_id(npc_id: str) -> str:
     return f"{STAGED_ART_PREFIX}{fnv1a32('npc:' + npc_id)}"
 
 
-def plan(registry: dict, overrides: dict[str, float] | None = None) -> list[Item]:
+NEUTRAL_KINDS = {"npc", "card"}
+"""Kinds always written under their neutral staged id: a person, and a stage card of the crowd (the Boss Agent, 2026-11-23)."""
+
+CARD_KINDS = {"card"}
+"""A crowd figure's card: a stage picture only, never a token, so only stage_npc_portraits.py takes it (its `kinds`)."""
+
+
+def plan(registry: dict, overrides: dict[str, float] | None = None, kinds: set[str] | None = None) -> list[Item]:
     """Every asset-registry portrait assigned to an npc/creature, as ring-subject items.
 
     A ref can legitimately have MORE THAN ONE character-portrait asset
@@ -151,7 +158,7 @@ def plan(registry: dict, overrides: dict[str, float] | None = None) -> list[Item
         if asset.get("category") != "character-portraits":
             continue
         assigned = asset.get("assignedTo") or {}
-        if assigned.get("kind") not in ELIGIBLE_ASSIGNED_KINDS:
+        if assigned.get("kind") not in (kinds if kinds is not None else ELIGIBLE_ASSIGNED_KINDS):
             continue
         ref = assigned.get("ref")
         if not ref:
@@ -173,9 +180,9 @@ def plan(registry: dict, overrides: dict[str, float] | None = None) -> list[Item
                     f"the same as its assignedTo.ref)."
                 )
         primary = assets[0]
-        # a person is written under a neutral name: the registry's own stagedAs, which must agree with the hash
+        # a person, or a crowd card, is written under a neutral name: the registry's own stagedAs, which must agree with the hash
         out_stem = None
-        if (primary.get("assignedTo") or {}).get("kind") == "npc":
+        if (primary.get("assignedTo") or {}).get("kind") in NEUTRAL_KINDS:
             out_stem = staged_art_id(ref)
             if primary.get("stagedAs") not in (None, out_stem):
                 raise ValueError(f"{ref}: asset-registry.json's stagedAs {primary.get('stagedAs')!r} is not {out_stem!r}")

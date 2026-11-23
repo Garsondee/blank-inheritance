@@ -1978,6 +1978,209 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-hori.png",
       "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-hori.png; chosen with the Boss, round 27, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet. Staged under its neutral id (core/staged-art.mjs); the stage card draws the art its Book page names."
+    },
+    {
+      "id": "place-minds-eye-bell-office",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-minds-eye-bell-office.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-dawn"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-minds-eye-bell-office.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-dawn (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-minds-eye-temple",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-minds-eye-temple.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-morning"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-minds-eye-temple.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-morning (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-minds-eye-market-steps",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-minds-eye-market-steps.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-late-morning"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-minds-eye-market-steps.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-late-morning (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-minds-eye-day-board",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-minds-eye-day-board.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-afternoon"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-minds-eye-day-board.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-afternoon (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-minds-eye-harbour-gnoll",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-minds-eye-harbour-gnoll.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-evening"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-minds-eye-harbour-gnoll.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-evening (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-minds-eye-tea-house-night",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-minds-eye-tea-house-night.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-night"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-minds-eye-tea-house-night.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-night (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "place-from-up-here-night",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-from-up-here-night.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s1-close"
+      },
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "place-from-up-here-night.png",
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-close (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "the-archer",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-archer.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "the-archer"
+      },
+      "stagedAs": "portrait-bf445667",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-archer.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id the-archer: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-archer.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "bag-woman",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-bag-woman.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "bag-woman"
+      },
+      "stagedAs": "portrait-b31f036f",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-bag-woman.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id bag-woman: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-bag-woman.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "fishwife",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-fishwife.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "fishwife"
+      },
+      "stagedAs": "portrait-3a155dd1",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-fishwife.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id fishwife: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-fishwife.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "the-freelance",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-freelance.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "the-freelance"
+      },
+      "stagedAs": "portrait-f3101631",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-freelance.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id the-freelance: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-freelance.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "gnoll-child",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-gnoll-child.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "gnoll-child"
+      },
+      "stagedAs": "portrait-cd7e2d3f",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-gnoll-child.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id gnoll-child: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-gnoll-child.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "skipping-girl",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-skipping-girl.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "skipping-girl"
+      },
+      "stagedAs": "portrait-1468aab6",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-skipping-girl.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id skipping-girl (provisional: its Book entry is to come): a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-skipping-girl.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "small-boy",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-small-boy.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "small-boy"
+      },
+      "stagedAs": "portrait-26e547a6",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-small-boy.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id small-boy: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-small-boy.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+    },
+    {
+      "id": "whale-seller",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/card-whale-seller.png",
+      "assignedTo": {
+        "kind": "card",
+        "ref": "whale-seller"
+      },
+      "stagedAs": "portrait-5313faa5",
+      "assignedDate": "2026-11-23",
+      "sourceFilename": "card-whale-seller.png",
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id whale-seller: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-whale-seller.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
     }
   ]
 }

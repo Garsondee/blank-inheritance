@@ -27,6 +27,7 @@ portrait: portrait-19d6fd53
 
 ### The small boy {#small-boy}
 here: Asking where the other arm went.
+portrait: portrait-26e547a6
 
 ## Secrets
 - What the arm was holding back.

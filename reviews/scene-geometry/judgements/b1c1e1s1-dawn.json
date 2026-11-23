@@ -1,0 +1,211 @@
+{
+ "stage": "b1c1e1s1-dawn",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.55,
+   "reason": "The street runs away in one-point perspective to the far left; its kerbs, rails and eaves meet a little below the middle, at about 0.55 (the machine's 0.529 is close; set where the rails meet)."
+  },
+  {
+   "what": "vanish",
+   "value": 0.17,
+   "reason": "The street's lines meet far to the left, at about 0.17 across."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye in the street."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.7
+     ],
+     [
+      1.0,
+      0.7
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The street and the pavement in front of the Bell Office, from the doorstep line down."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "dawn-sun",
+   "at": [
+    0.05,
+    0.12
+   ],
+   "colour": [
+    255,
+    214,
+    160
+   ],
+   "kind": "lamp",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "Early sun from the upper left, over the hill: it lights the street's left side and the office's front. The key light, the one shadow.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "dawn-sky",
+   "at": [
+    0.6,
+    0.02
+   ],
+   "colour": [
+    150,
+    180,
+    220
+   ],
+   "kind": "window",
+   "intensity": 0.35,
+   "below": 0.9,
+   "reason": "The blue of the early sky: a cool fill on the shaded faces."
+  },
+  {
+   "what": "mark",
+   "id": "the-clerk",
+   "at": [
+    0.63,
+    0.8
+   ],
+   "label": "the clerk at the Bell Office door",
+   "reason": "Miss Tanuma at the office's door, beside the slate with its 0, clear of the deck's orb in the front middle."
+  },
+  {
+   "what": "mark",
+   "id": "the-bag-woman",
+   "at": [
+    0.3,
+    0.8
+   ],
+   "label": "the woman with the bag, in the street",
+   "reason": "In the street, on her way, as one face of the city."
+  },
+  {
+   "what": "mark",
+   "id": "child-one",
+   "at": [
+    0.16,
+    0.84
+   ],
+   "label": "the skipping girl",
+   "reason": "One skipping girl on the street's open left; the second child is only her rhyme (the Boss, 23 November)."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: a sunlit wall, sign or window."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting (a wall, the slate), not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting (a wall, the slate), not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S3",
+   "action": "reject",
+   "reason": "A block of the painting (a wall, the slate), not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

@@ -44,13 +44,28 @@ const bookPages = (() => {
   walk(path.join(root, "canon", "book"));
   return out;
 })();
+/** cast.md's `npc:` per cast id (canon/book/cast.md: `## Name {#id}` then `npc: <actor id>`). */
+const castNpc = (() => {
+  const out = new Map();
+  const file = path.join(root, "canon", "book", "cast.md");
+  if (!existsSync(file)) return out;
+  let id = null;
+  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
+    const head = line.match(/^## .*\{#([^}]+)\}\s*$/);
+    if (head) { id = head[1]; continue; }
+    const npc = line.match(/^npc:\s*(\S+)/);
+    if (npc && id) out.set(id, npc[1]);
+  }
+  return out;
+})();
 const briefOf = (scene) => {
   if (!scene.briefRef) return { cast: [] };
   const file = path.join(root, "data", "scene-briefs", `${scene.briefRef}.json`);
   if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
   const page = bookPages.get(scene.briefRef);
   assert.ok(page, `${scene.id} names ${scene.briefRef}, which is neither a scene brief nor a GM Book page`);
-  return { cast: page.cast.map((id) => ({ npcRef: id })), beats: [{ triggers: page.cues.map((id) => ({ id })) }] };
+  // the stage keys a person by their npc where cast.md gives one, else their cast id, as core/book-stage-cast.mjs does
+  return { cast: page.cast.map((id) => ({ npcRef: castNpc.get(id) ?? id })), beats: [{ triggers: page.cues.map((id) => ({ id })) }] };
 };
 
 test("the stages file is where the bridge looks for it, and says what it is for", () => {

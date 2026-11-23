@@ -1,0 +1,200 @@
+{
+ "stage": "b1c1e1s1-morning",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "vanish",
+   "value": 0.5,
+   "reason": "A frontal view down the hall: the floorboards run straight away to the statue, so the vanishing point is the middle (the machine's 0.319 followed the door's slanted shadows)."
+  },
+  {
+   "what": "note",
+   "reason": "Horizon 0.608 and vanish 0.5 kept from the machine: the floorboards and the platform's edges meet there, a frontal view of the hall."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye inside the doors."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.66
+     ],
+     [
+      1.0,
+      0.66
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The wide plank floor, from the foot of the statue's platform to the front."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "morning-sun",
+   "at": [
+    0.78,
+    0.18
+   ],
+   "colour": [
+    255,
+    222,
+    170
+   ],
+   "kind": "window",
+   "intensity": 0.9,
+   "below": 0.95,
+   "reason": "The sun through the right-hand door: the bright patches on the floor fall from it. The key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "hall-shade",
+   "at": [
+    0.3,
+    0.3
+   ],
+   "colour": [
+    150,
+    160,
+    180
+   ],
+   "kind": "window",
+   "intensity": 0.3,
+   "below": 0.9,
+   "reason": "The cool shade of the hall on the left: a fill."
+  },
+  {
+   "what": "mark",
+   "id": "the-sister",
+   "at": [
+    0.4,
+    0.72
+   ],
+   "label": "the sister at the statue",
+   "reason": "Sister Marit at the foot of the one-armed statue, dusting, to its left."
+  },
+  {
+   "what": "mark",
+   "id": "the-boy",
+   "at": [
+    0.62,
+    0.78
+   ],
+   "label": "the small boy who asks",
+   "reason": "The boy a step away in the sun, looking up at the arm."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: a patch of sun on the floor, or a lit wall."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S2",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "shape",
+   "id": "S3",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

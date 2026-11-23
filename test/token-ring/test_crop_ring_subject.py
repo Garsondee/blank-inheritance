@@ -303,5 +303,19 @@ class StagedArtNameTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             crop_ring_subject.plan(registry)
 
+
+class CrowdCardTest(unittest.TestCase):
+    """A crowd figure's card (kind "card"): staged under its neutral id as a stage picture, never as a token (2026-11-23)."""
+
+    REGISTRY = {"assets": [{"id": "bag-woman", "category": "character-portraits", "path": "b.png", "assignedTo": {"kind": "card", "ref": "bag-woman"}}]}
+
+    def test_the_token_tool_never_takes_a_card(self):
+        self.assertEqual(crop_ring_subject.plan(self.REGISTRY), [])
+
+    def test_the_stage_tool_takes_it_under_its_neutral_id(self):
+        import stage_npc_portraits
+        items = stage_npc_portraits.plan(self.REGISTRY)
+        self.assertEqual([i.out_name for i in items], [crop_ring_subject.staged_art_id("bag-woman") + ".webp"])
+
 if __name__ == "__main__":
     unittest.main()

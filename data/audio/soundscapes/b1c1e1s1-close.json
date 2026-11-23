@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/audio-soundscape.schema.json",
+  "id": "b1c1e1s1-close",
+  "type": "audio-soundscape",
+  "title": "The Mind's Eye · The close: the city at night",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). A quiet night high above the city. Music is left alone: the GM's telling carries the montage.",
+  "ambience": [
+    {
+      "track": "esm-5-shadow-night-minimal-ambience-nature-game-background",
+      "level": -16
+    }
+  ],
+  "fade": 3000
+}

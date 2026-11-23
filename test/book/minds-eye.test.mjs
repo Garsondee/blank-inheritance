@@ -1,0 +1,76 @@
+// Episode One, Scene 1, The Mind's Eye (B1.C1.E1.S1), as the Book Agent built it from DEPTH.md and its working file: six
+// glimpses and the close, one page each on Stagecraft's seven stages, rig only until the Boss says "go live". Nobody is
+// named but the mayor; every face is a neutral art id; the question at the end is answered, never rolled (H5).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { readBook, rigOnlyLine } from "../../tools/book/build.mjs";
+import { heldBackNames } from "../../tools/playtest/core/canaries.mjs";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const { books } = await readBook();
+const book = books.find((b) => b.episode.id === "b1c1e1");
+const IDS = ["dawn", "morning", "late-morning", "afternoon", "evening", "night", "close"].map((s) => `b1c1e1s1-${s}`);
+const pages = IDS.map((id) => book.scenes.find((s) => s.id === id));
+const castOf = Object.fromEntries(book.cast.map((p) => [p.id, p]));
+const readOf = (page) => [...(page.open?.read ?? []).flatMap((r) => (typeof r === "string" ? [r] : r.paragraphs ?? [])), ...(page.open?.say ?? []), ...(page.landings ?? []).map((l) => l.told ?? ""), ...(page.levers ?? []).map((l) => l.ask ?? "")].join(" ");
+
+test("seven pages after the cold open, in play order, each on its own stage, all on the line", () => {
+  assert.deepEqual(book.scenes.map((s) => s.id), ["b1c1e1-cold-open-first-light", ...IDS]);
+  for (const page of pages) {
+    assert.equal(page.backdrop, page.id, `${page.id} plays on its own stage`);
+    const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(IDS.indexOf(page.id) + 2).padStart(2, "0")}-${page.id.replace("b1c1e1s1-", "")}.md`);
+    assert.equal(rigOnlyLine(readFileSync(file, "utf8"))?.value, "yes", `${page.id} stays in the rig until go live`);
+  }
+});
+
+test("the ten moments: nine cues on the glimpses, and the drop told in dawn's Open", () => {
+  const cues = Object.fromEntries(pages.map((p) => [p.id.replace("b1c1e1s1-", ""), (p.stage ?? []).map((c) => c.id)]));
+  assert.deepEqual(cues, {
+    dawn: ["count-read-out", "bag-repacked"],
+    morning: ["pale-at-the-eaves"],
+    "late-morning": ["envelope-handed-up", "blue-fire", "one-bell"],
+    afternoon: ["the-receipt"],
+    evening: ["lamps-come-on"],
+    night: ["bell-at-night"],
+    close: []
+  });
+});
+
+test("nobody is named to the table but the mayor, and every held-back name is guarded", () => {
+  const held = heldBackNames([book], { knownNames: new Set(), flags: new Set() }).map((h) => h.name);
+  for (const name of ["Miss Tanuma", "Tanuma", "Sister Marit", "Mr. Ibuki", "Mr. Pell", "Auntie Chalk", "Brother Nine", "Manako", "Hori"]) assert.ok(held.includes(name), `${name} is held back`);
+  assert.ok(!held.includes("Mayor Okabe"), "his market names him");
+  const told = pages.map(readOf).join(" ");
+  assert.match(told, /O-ka-be!/);
+  assert.doesNotMatch(told, /\b(Tanuma|Marit|Ibuki|Pell|Chalk|Nine|Manako|Hori|Rand|Rupiah)\b/);
+});
+
+test("every face is a neutral art id that is staged; Rand and the Test Pilot are never cards (answer 2)", () => {
+  for (const page of pages) {
+    assert.ok((page.people ?? []).length <= 6, `${page.id}: at most six cards`);
+    for (const p of page.people ?? []) {
+      // Every card has its face, the crowd's included (the NPC Agent's card ids); only the three brothers wait for theirs.
+      if (p.id === "three-brothers") continue;
+      assert.ok(p.portrait, `${page.id}: ${p.id} has a portrait`);
+      assert.match(p.portrait, /^portrait-[0-9a-f]{8}$/, `${p.id}'s portrait is a neutral id`);
+      assert.ok(existsSync(path.join(REPO, "module", "blank-inheritance", "assets", "stage", `${p.portrait}.webp`)), `${p.portrait}.webp is staged`);
+    }
+  }
+  const everyone = new Set(pages.flatMap((p) => [...(p.cast ?? []), ...(p.people ?? []).map((x) => x.id)]));
+  for (const id of ["rand", "test-pilot", "hyuck"]) assert.ok(!everyone.has(id), `${id} is not a card here`);
+  assert.equal(castOf.mayor.called, undefined);
+});
+
+test("the close: where each recruit is tonight and the bells, answered and never rolled, written in the record of the six", () => {
+  const close = pages.at(-1);
+  assert.equal(close.cast?.length ?? 0, 0, "the six are the party, not cast cards");
+  for (const lever of close.levers) assert.equal(lever.check, undefined, `${lever.id} rolls nothing`);
+  assert.match(close.levers.find((l) => l.id === "the-bells").ask, /if you grew up somewhere else/, "a recruit from elsewhere answers too (H5)");
+  assert.equal(close.levers.find((l) => l.id === "write-it-down").tool, "record-of-the-six");
+  const sets = (id) => close.landings.find((l) => l.id === id).effects.map((e) => e.flag);
+  assert.deepEqual(sets("found"), ["bells-answered"]);
+  assert.deepEqual(sets("nobody-told-me"), ["newcomer-to-the-bells"]);
+});

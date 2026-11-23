@@ -1,0 +1,227 @@
+{
+ "stage": "b1c1e1s1-late-morning",
+ "by": "claude",
+ "date": "2026-11-23",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-23"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.46,
+   "reason": "The sea line beyond the market roof, at about 0.46. The machine's 0.372 took the roof's edge; the eye is low, at the foot of the steps."
+  },
+  {
+   "what": "vanish",
+   "value": 0.5,
+   "reason": "A frontal view up the middle of the steps."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.4,
+   "reason": "A low eye at the foot of the steps, so the steps rise and the mayor on his crate stands above the crowd."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "reason": "The plaza at the front and the broad steps up to the crate: one floor that climbs away. A card on the steps reads as further off and higher."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "harbour-day",
+   "at": [
+    0.56,
+    0.36
+   ],
+   "colour": [
+    235,
+    240,
+    250
+   ],
+   "kind": "window",
+   "intensity": 0.85,
+   "below": 0.95,
+   "reason": "The bright harbour under the roof's edge: daylight from behind and above. The key light.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "lamps-left",
+   "at": [
+    0.25,
+    0.22
+   ],
+   "colour": [
+    255,
+    190,
+    120
+   ],
+   "kind": "lamp",
+   "intensity": 0.35,
+   "below": 0.8,
+   "reason": "The lamps hung under the roof on the left: warm, faint by day."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "lamps-right",
+   "at": [
+    0.88,
+    0.2
+   ],
+   "colour": [
+    255,
+    190,
+    120
+   ],
+   "kind": "lamp",
+   "intensity": 0.3,
+   "below": 0.8,
+   "reason": "The lamps on the right."
+  },
+  {
+   "what": "mark",
+   "id": "on-the-crate",
+   "at": [
+    0.44,
+    0.66
+   ],
+   "label": "on the crate, partway down the steps",
+   "reason": "The mayor is the centre of this glimpse: his crate is brought down the steps so his card stands at least half the fishwife's height (the Boss, pass 4)."
+  },
+  {
+   "what": "mark",
+   "id": "by-the-crate",
+   "at": [
+    0.53,
+    0.68
+   ],
+   "label": "beside the crate",
+   "reason": "His secretary beside him on the steps."
+  },
+  {
+   "what": "mark",
+   "id": "on-the-steps",
+   "at": [
+    0.7,
+    0.76
+   ],
+   "label": "halfway up the steps",
+   "reason": "Mr. Pell, climbing to them with his envelope."
+  },
+  {
+   "what": "mark",
+   "id": "the-fishwife",
+   "at": [
+    0.24,
+    0.86
+   ],
+   "label": "the fishwife, at the front",
+   "reason": "The fishwife who asks, at the front on the plaza, clear of the orb."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Not a light source: sunlit ice, crates or water."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "A block of the painting, not something a card walks behind."
+  },
+  {
+   "what": "note",
+   "reason": "Pass 4 approved by the Boss under D153, 23 November, with three nudges: children at child scale (stage sizes, not geometry), the mayor's crate brought down the steps, and Hori outside below the window."
+  }
+ ]
+}

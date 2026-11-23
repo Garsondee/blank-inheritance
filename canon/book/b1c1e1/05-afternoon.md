@@ -29,9 +29,11 @@ portrait: portrait-a5f2eee7
 
 ### The freelance who asks {#the-freelance}
 here: Asking about her cousins, and getting the bell in his face.
+portrait: portrait-f3101631
 
 ### The woman with the tall bow {#the-archer}
 here: Off the ferry, with her bow.
+portrait: portrait-bf445667
 
 ### The three brothers {#three-brothers}
 here: Off the ferry, in matching armour, on one card.

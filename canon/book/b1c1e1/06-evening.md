@@ -23,9 +23,11 @@ The point: The fifth glimpse: the bronze gnoll the city rubs for luck, the paper
 ## People
 ### The whale seller {#whale-seller}
 here: Selling black paper whales on sticks.
+portrait: portrait-5313faa5
 
 ### The child at the gnoll {#gnoll-child}
 here: Rubbing the bronze gnoll's toe for luck.
+portrait: portrait-cd7e2d3f
 
 ## Secrets
 - The Harbour Gnoll is the unknown pilot of Whale Night (D138). The large somebody climbing out of the machine is the Test Pilot, who is the same gnoll in another body, though nobody in the square could know it. The six see him again on their third day.
