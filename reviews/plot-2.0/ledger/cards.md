@@ -433,7 +433,7 @@ is: The lieutenant of Minkai's harbour garrison: stiff, correct and twenty-six. 
 ## ibuki · Mr. Ibuki
 kind: person
 names: Mr. Ibuki | Ibuki
-is: The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests. He does not know where his tips come from.
+is: The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests. He does not know where his tips come from. Why he cannot lie is a Fey's curse he turned to his advantage (S-ibuki-curse, C83).
 
 ## pell · Mr. Pell
 kind: person

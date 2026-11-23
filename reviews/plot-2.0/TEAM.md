@@ -51,7 +51,9 @@ Each agent owns its files. An agent who needs something in another's files asks 
 4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
    (Midjourney, then Stagecraft and Scene). A stage picture never paints a person who will stand on the stage as a card
    (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC). Its top-down
-   map (Combat Map).
+   map (Combat Map). Every person's pictures (token, stage card, sheet) ship under a neutral id, never a name: a
+   name lives only in the actor, the registry and GM data, because a file's path reaches every player's browser
+   (H11, 23 November).
 5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast; the handouts and objectives;
    the way in and the way out. All of it in the playtest rig first.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. Its page is read

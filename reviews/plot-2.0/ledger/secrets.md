@@ -552,3 +552,25 @@ roads: B1.C2.E3.S6, B1.C3, B2.C8/down
 pays: A table that knows who Manako is, and says nothing, is on a clock it cannot see.
 mark: ● a briefing quotes a private message · ◇ the clause
 
+
+## S-ibuki-curse · Why Mr. Ibuki cannot lie
+truth: The foxfire at his ears when he says anything untrue is a curse, laid on him by a Fey in a quarrel of the ordinary kitsune kind, meant to break him and make him unemployable in politics. He was clever enough to make it his fortune: the one honest man in City Hall, the keeper of the mayor's book of promises.
+cover: All of City Hall knows that he cannot lie. Nobody asks why.
+holders: Mr. Ibuki · the Fey who cursed him.
+table: never
+six: never
+world: never
+roads: B1.C1.E1.S1
+pays: A side quest, much later: the six help him find the Fey and undo the curse (S-ibuki-free).
+mark: ◆ C83 · ◇ the quarrel's details, and who the Fey is
+
+## S-ibuki-free · Mr. Ibuki can lie, once the curse is lifted
+truth: If the six help Mr. Ibuki undo his curse, he can lie to everyone without being detected, and he tells nobody that this has changed. City Hall, the mayor and the six go on trusting the foxfire that is no longer there.
+cover: He is still the man who cannot lie.
+holders: Mr. Ibuki, once it happens.
+table: never
+six: never
+world: never
+roads: B3
+pays: If he ever comes into conflict with the group, the one man everybody believes can deceive them all.
+mark: ◆ C83 · ◇ that no card may let a check find it

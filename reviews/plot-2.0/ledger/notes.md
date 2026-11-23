@@ -1031,3 +1031,11 @@ summary: DEPTH.md should have a section reserved for ideas that must not be forg
 words: 2026-11-23 · a section of DEPTH.md for her ideas that arrive long before their scenes
 did: D174. DEPTH.md ends with a new section, Kept for later: your words, waiting for their scenes, copied from the rants archive by tools/edition/kept-for-later.mjs, never retyped. Its first entries: the founders' secret research (with her choices for the fitter and the ransom) and what the taken see in the void. PROTOCOL section 4 now sends every far idea there.
 status: done
+
+## C83 · Mr. Ibuki's curse, and the side quest that frees him to lie
+when: 23 Nov 2026
+where: story talk with the Boss Agent, relayed to the Plot Agent
+summary: The mayor's secretary was cursed: a Fey quarrel, ordinary for a kitsune. It was meant to break him, to make him unemployable in politics, and instead he was clever and turned it to his advantage. A small side quest for the future: the players help him track down the Fey who cursed him and turn the tables, or force them to undo it. The players get a good reward; the unseen effect is that he can now lie to everyone without being detected, and he does not make it known that this has changed. It could matter greatly if he later comes into conflict with the group. Very long term, recorded so as not to be forgotten.
+words: 2026-11-23 · story talk: Mr. Ibuki's curse
+did: Recorded, not built. S-ibuki-curse (why he cannot lie) and S-ibuki-free (the unseen cost, so that no later card lets it slip); a line on his card; a seed in Book Three's Still to build, with the timing left open; her words in DEPTH.md's Kept for later (D174).
+status: done

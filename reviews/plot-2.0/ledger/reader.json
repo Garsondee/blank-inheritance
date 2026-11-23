@@ -143,6 +143,27 @@
     "note": "\"Walk first\" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.\n\nAlso, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... ",
     "deleted": false
    }
+  },
+  {
+   "id": "d098c874-7d3b-431b-a89d-57084439e8ec",
+   "n": 5,
+   "colour": "red",
+   "sec": "P1.1",
+   "k": "P1.1#2",
+   "exact": "Why a people that clever came the slow way: their ships can arrive anywhere in a single step, but only if a beacon is already waiting there. The first ship to a new world has to cross the dark the long way and carry the beacon with it. After that, anyone can follow. This matters three times later. It is why rescue took a thousand years. It is why your six can reach the makers' home inside one Book. And it is part of what frightened the gods.",
+   "prefix": " a world where they might live.\n",
+   "suffix": "\nThey did not land. They stopped",
+   "figure": null,
+   "sectionTitle": "The offer",
+   "note": "We need to get rid of the Claude attribution in this document. Ideally we don't see 'This is yours' or 'this is mine' or 'Yours to strike' - we take these and naturally fold them into the prose. We can retain the reason for decisions but saying who wrote what isn't really helpful. If I read plot I don't like I'll mark it regardless of who wrote it. This is a complaint about the overall procedure and not this specific bit of text.\n",
+   "created": "2026-11-23T17:07:52.967Z",
+   "updated": "2026-11-23T17:09:19.311Z",
+   "status": "open",
+   "deleted": false,
+   "noteId": null,
+   "harvested": null,
+   "did": "",
+   "closed": null
   }
  ]
 }

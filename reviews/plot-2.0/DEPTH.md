@@ -7859,6 +7859,13 @@ is still open. It is a work list, and none of it is story yet.)
   described.
 - **The Lid.** What it is, where it stands, and why it has that name.
 - **Manako, once he is named.** Nothing follows yet, and two chapters later he is making Sap for the Directorate.
+- **Mr. Ibuki's curse** (yours, C83; the timing is open). A side quest: the six help him track down the Fey who
+  cursed him, and turn the tables or force the curse undone. They get a good reward; unseen, he can now lie
+  without the foxfire, and tells nobody (S-ibuki-free). When it happens changes what his honesty means elsewhere,
+  and is not decided: before Founding Day (Book Two), his falling out with the mayor there could rest on a lie;
+  between Founding Day and the audit (Book Three), the book of promises that proves the broom could be one he has
+  doctored; after the audit and before the day (Book Four), the city empties on the word of a man who no longer
+  has to tell the truth; or after Book Four, it waits for Book Five, or for never.
 
 ## Flashback 4 · First on the Rock
 
@@ -8856,5 +8863,10 @@ archive (D170). At the ransom he blackmails the four in private first, and expos
 holds it: D163, D171.
 
 > "What the two remember (the other mend). Their amnesia is of who they were: names, families, the life before. They remember the inside: dark, still, a warmth around them like a closed hand, that they weren't alone, and not dying. That's how the four know the taken live." And what do they experience in this void? They cannot move but they can see. They see Azlant. They see the two gods frozen in time too. They see things that will be impossibly weird to explain and which will only make sense later.
+
+**Mr. Ibuki's curse** (23 November). For a side quest, its timing open (Book Three's Still to build). The ledger
+holds it: C83, S-ibuki-curse, S-ibuki-free.
+
+> I want to talk about the Secretary to the Mayor. I love the idea that they were cursed, a Fey conflict that would be fairly typical and normal for a Fey like a Kitsune. When it happened it was meant to break the Secretary, maybe to make them unemployable in politics and instead they were wonderfully smart and turned it to their advantage. This could be a small side quest for the future where the players help the Secretary to track down the Fey who cursed them originally and turn the tides on them or force them to undo the curse, the players get a nice reward but the unseen effect of this is that the Secretary is now able to lie to everyone without being detected and they don't make it public knowledge that this has changed. That feels like a plot development which could have lots of impact if they become a character who has any conflict with the group later. This is a very very long term thing to think about, but I want it recorded so we don't forget it.
 
 

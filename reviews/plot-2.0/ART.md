@@ -179,6 +179,27 @@ shows a crowd, so she checks it herself, C31), *to redo* (she has said it is wro
 | Madam Suzume | `person-suzume.png` | chosen | A crow's head, not a mask |
 | Lucky Drago | `person-drago.png` | chosen | |
 | Mr. Pell | `person-pell.png` | chosen | |
+| Section Officer Kanbara | `person-kanbara.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet; a strix |
+| Sachi | `person-sachi.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet; crew chief in a headscarf |
+| Thunderclap Mitsu | `person-mitsu.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet |
+| Mayor Okabe | `person-okabe.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet; a tanuki |
+| Brother Nine | `person-brother-nine.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet; an automaton |
+| Granny Kame | `person-granny-kame.png` | chosen | her note (22 November): the mottled take, which I then filed |
+| Sister Marit | `person-sister-marit.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet; a sunflower leshy |
+| Dame Sabine Ardier | `person-sabine.png` | her pick | her pick (round 20): her own redone centaur knight, after her note that mine was a rider on a headless horse |
+| Big Sister Shimazu | `person-shimazu.png` | chosen | redone on her notes (rounds 17 and 18): a water-buffalo head with a mouth, bovine hands, one fur colour, tall |
+| The Anchor | `person-anchor.png` | chosen | chosen by me (round 17, 22 November, before D153); shown to her in the gallery, no note from her yet |
+| Reika Asano | `person-reika-asano.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet |
+| Mr. Ibuki | `person-ibuki.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a kitsune |
+| Shinobu | `person-shinobu.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a tengu; the weakest of the ten (face in shadow), a possible retry |
+| Chief Marrow | `person-marrow.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a dwarf |
+| Instructor Dreng | `person-dreng.png` | chosen | redone on her note (round 18): a real PF2e hobgoblin from the pictures she sent |
+| Advocate Kagami | `person-kagami.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a nagaji |
+| O-Riku | `person-o-riku.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; an azarketi |
+| Brother Calder | `person-calder.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a tripkee |
+| Mr. Nezu, the Bookkeeper | `person-nezu.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a ratfolk |
+| Lieutenant Arima | `person-arima.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet |
+| Dry Jiro | `person-dry-jiro.png` | chosen | chosen by me (round 18, 22 November, before D153); shown to her in the gallery, no note from her yet; a cat, by D132 |
 
 ### Places
 
@@ -210,10 +231,13 @@ the old plot is replaced). Then each goes through scene geometry (section 2a). A
 | E1 Cold open, the four on the rim (cards) `B1.C1.E1/cold-open-first-light` | Four faceless silhouettes against the dawn: huge and stooped in a shaggy horsehide coat; tall, with a braid; very thin, arms folded, a dark coat buttoned to the neck; very small, under a great hat with a trailing scarf | `shape-huge-stooped.png`, `shape-tall.png`, `shape-very-thin.png`, `shape-very-small.png` (512 x 768) | picks with the Boss (round 25, H11, D153; her check before play): shapes only, rimmed by first light from low left, one trait each from the old portrait and nothing that says the species; neutral ids. The very small one reads small only by its card's scale on the stage |
 | E1 S1 From Up Here | The world from very high up: the bay, the city, the island | `place-from-up-here.png` | her pick (round 15): her own hand-painted version, the artificial island made much smaller beside the city, under its mountains and the curve of the world |
 | E1 S1 The Mind's Eye, dawn | A Kurose kitchen: the wireless, the bag by the door | `place-a-kurose-kitchen.png` | reused, chosen with the Boss (D153; her check before play): no person in it, a floor and a lamp for the cards, the wireless and the packed bag the glimpse needs; better than the bell recorder, which shows one strip, not twenty pens; upscaled (round 22) |
+| E1 S1 The Mind's Eye, dawn | The Bell Office, its slate chalked 0 | `place-minds-eye-bell-office.png` | made for the Boss (round A, 23 November; her check before play): her Bell Office with the 2 on the slate painted out and a 0 chalked by hand (`rounds/round25/slate_zero.py`), because the day before the six arrive is a nought; Miss Tanuma is a card |
+| E1 S1 The Mind's Eye, the end | From Up Here at night | `place-from-up-here-night.png` | made for the Boss (round A; HER CHECK before play: it is her own painting): a hand night grade, every brushstroke hers, only light and colour changed; the city and the island lit where her painting already had fine built-up detail (`rounds/round25/night_grade.py`) |
+| E1 S1 The Mind's Eye, night | The tram depot, for Hori | `place-the-slope-at-night.png` | reused (round A): a night street on the Slope with a lit tram; nobody who is a card (a tiny driver's shape in the tram window, and a cat); a street with a tram rather than a depot yard; 1536 wide, needs an upscale |
 | E1 S1 The Mind's Eye, morning | The lane at the foot of the temple hill | `place-minds-eye-lane.png` | chosen with the Boss (round 22): morning sun on a wide swept lane, doorsteps (one with a cushion for the man who counts the towers), lamps by the doors, temple towers up the hill; nobody in it (the glimpses are Stagecraft scenes and their people are cards) |
-| E1 S1 The Mind's Eye, morning | Inside Sarenrae's temple | `place-minds-eye-temple.png` | waiting (round 22): open doors, sun on a wide plank floor, two lamps, the kite under the eaves, nobody (Sister Marit is a card); the statue came out with two arms, so an edit takes one away |
+| E1 S1 The Mind's Eye, morning | Inside Sarenrae's temple | `place-minds-eye-temple.png` | chosen with the Boss (round 22; her check before play): open doors, sun on a wide plank floor, two lamps, the kite under the eaves, nobody (Sister Marit and the boy are cards); an edit took the statue's second arm away, leaving a smooth draped shoulder; upscaled |
 | E1 S1 The Mind's Eye, late morning | The fish market steps | `place-minds-eye-market-steps.png` | chosen with the Boss (round 22): a broad flight of wet steps with one crate at the top for the mayor's card, lamps under the roof, the harbour bright beyond, a wide open floor; replaces the fish market (a crowd) |
-| E1 S1 The Mind's Eye, afternoon | The Day Board, empty | `place-minds-eye-day-board.png` | waiting (round 22): her Day Board emptied by edit (Auntie Chalk, the swords and the companies are cards); the seal still sat in the tub, so a second edit takes it out |
+| E1 S1 The Mind's Eye, afternoon | The Day Board, empty | `place-minds-eye-day-board.png` | chosen with the Boss (round 22; her check before play): her Day Board emptied by edit (Auntie Chalk, the swords and the companies are cards), the seal's tub empty; some rubble left along the board reads as the day's litter; upscaled |
 | E1 S1 The Mind's Eye, evening | The harbour square and the Harbour Gnoll | `place-minds-eye-harbour-gnoll.png` | chosen with the Boss (round 22): the bronze gnoll on his plinth shading his eyes, the toe of his boot rubbed gold, the island's fortress and lit causeway across the water, an open square; READY lettered by hand in small iron letters over a gate at the causeway's end (`rounds/upscales/ready_gate.py`) |
 | E1 S1 The Mind's Eye, night | Shigure-an by night: the corner table and the shelf | `place-minds-eye-tea-house-night.png` | chosen with the Boss (round 22): the window open on the lit hill, the photograph of a woman laughing, a cup still steaming, the red paper umbrella, one paper lamp, the wireless; nobody (who sits there stays the GM's) |
 | E1 S2 The Road In | The ferry coming in past the breakwater | `place-the-road-in.png` | her pick (round 20): her own upscaled edit, the bow deck across the front, the temple hill, a low walled sea fortress on its rocks at the end of a long low bridge |
@@ -377,13 +401,14 @@ reaches the table. This list is written by `node tools/art-sizes.mjs --write` (r
 
 <!-- art-sizes:start (written by tools/art-sizes.mjs --write) -->
 
-90 of 124 chosen pictures are still at Midjourney's base size (long side under 2048 px) and will need upscaling before they reach the table. Upscaled: 34.
+94 of 132 chosen pictures are still at Midjourney's base size (long side under 2048 px) and will need upscaling before they reach the table. Upscaled: 38.
 
 | Kind | Size | To upscale |
 | --- | --- | --- |
 | Frames | 896 x 1344 | `frame-crane`, `frame-duty-lance`, `frame-hauler`, `frame-kettle`, `frame-section-nine-digger`, `frame-the-test-pilots` |
 | History | 1024 x 1024 | `history-the-bell-recorder` |
 | History | 1536 x 768 | `history-baldwin-and-the-stone`, `history-baldwin-at-otari`, `history-pharasma-defends-her-temple`, `history-sarenrae-holds-the-rift`, `history-the-ban`, `history-the-door-in-the-rock`, `history-the-offer`, `history-the-rock-from-the-shore`, `history-the-rock`, `history-the-sleepers`, `history-whale-night-dawn`, `history-whale-night` |
+| Other | 512 x 768 | `shape-huge-stooped`, `shape-tall`, `shape-very-small`, `shape-very-thin` |
 | Pairs | 896 x 1344 | `baldwin-pair-masked`, `baldwin-pair-unmasked`, `manako-pair-masked`, `manako-pair-reveal`, `manako-pair-unmasked` |
 | People | 896 x 1344 | `person-anabala`, `person-anchor`, `person-arima`, `person-auntie-chalk`, `person-baldwin-at-home`, `person-baldwin`, `person-brother-nine`, `person-calder`, `person-drago`, `person-dreng`, `person-dry-jiro`, `person-evangeline-agent`, `person-evangeline`, `person-granny-kame`, `person-hesk`, `person-hirata`, `person-hulda`, `person-ibuki`, `person-kagami`, `person-kanbara`, `person-kessel`, `person-kiri`, `person-manako`, `person-marrow`, `person-mitsu`, `person-mordant`, `person-nezu`, `person-nobu`, `person-nozomi`, `person-o-riku`, `person-okabe`, `person-oshiro`, `person-ottoline`, `person-pell`, `person-pip`, `person-rand`, `person-reika-asano`, `person-rupiah`, `person-sachi`, `person-shimazu`, `person-shinobu`, `person-sister-marit`, `person-sumida`, `person-suzume`, `person-taka`, `person-takamine`, `person-tanuma`, `person-test-pilot`, `person-vetch`, `person-wren`, `person-young-one` |
 | Places | 1536 x 768 | `place-bell-street`, `place-hangar-two`, `place-shigure-an`, `place-the-fish-market`, `place-the-range`, `place-the-slope-at-night`, `place-the-temple-stairs` |
