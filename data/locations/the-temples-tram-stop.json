@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-temples-tram-stop",
+  "type": "location",
+  "tier": "site",
+  "name": "The tram stop for the temples",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "",
+  "tags": [],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.19108816929588,
+          34.698188853376365
+        ],
+        [
+          135.1911185340974,
+          34.698142658198854
+        ],
+        [
+          135.19108864054596,
+          34.69813629126797
+        ],
+        [
+          135.19111900532747,
+          34.69809009608968
+        ],
+        [
+          135.1912402711699,
+          34.698135672461724
+        ],
+        [
+          135.1911812333241,
+          34.698248171593974
+        ],
+        [
+          135.1910954070648,
+          34.69821672616392
+        ],
+        [
+          135.19110866222016,
+          34.6981998009059
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          3964,
+          4919
+        ],
+        [
+          3969,
+          4922
+        ],
+        [
+          3967,
+          4924
+        ],
+        [
+          3972,
+          4927
+        ],
+        [
+          3979,
+          4917
+        ],
+        [
+          3968,
+          4909
+        ],
+        [
+          3963,
+          4916
+        ],
+        [
+          3965,
+          4917
+        ]
+      ]
+    ],
+    "centroidPx": [
+      3970.71,
+      4917.79
+    ],
+    "cells": [
+      "B3·83"
+    ],
+    "ref": "B3·83",
+    "areaM2": 147.5,
+    "withinRegionRef": "slope",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-23"
+  },
+  "authoring": {
+    "note": "Made from the real building b8db5bd58ceb3fa4 (about 144 m²), found and adopted as it stands with the Map Finder on 2026-11-23.",
+    "status": "needs-lore"
+  },
+  "lore": {
+    "summary": "",
+    "playerFacing": "",
+    "gmOnly": ""
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

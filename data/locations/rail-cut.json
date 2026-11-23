@@ -169,7 +169,9 @@
     "ref": "B1·59",
     "areaM2": 2768678.1,
     "withinRegionRef": null,
-    "containsRefs": [],
+    "containsRefs": [
+      "the-hill-road-checkpoint"
+    ],
     "neighbourRefs": [],
     "sourceSession": "session-20260911-144323",
     "sourceLocalId": "item-194",

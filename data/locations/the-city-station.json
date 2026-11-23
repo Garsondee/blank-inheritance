@@ -1,0 +1,148 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-city-station",
+  "type": "location",
+  "tier": "site",
+  "name": "The city station",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "",
+  "tags": [],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.1921997391262,
+          34.69279072554431
+        ],
+        [
+          135.19195477965107,
+          34.692554232916216
+        ],
+        [
+          135.19208468715743,
+          34.69246999463542
+        ],
+        [
+          135.19238266275266,
+          34.6926387853053
+        ],
+        [
+          135.1926485857089,
+          34.692833662181215
+        ],
+        [
+          135.19285688819932,
+          34.69298335208233
+        ],
+        [
+          135.19307628343657,
+          34.693148569589816
+        ],
+        [
+          135.1933234097094,
+          34.69335260654605
+        ],
+        [
+          135.1934719305508,
+          34.69348956266244
+        ],
+        [
+          135.19327960696864,
+          34.69364608529519
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          4356,
+          5383
+        ],
+        [
+          4350,
+          5417
+        ],
+        [
+          4365,
+          5419
+        ],
+        [
+          4379,
+          5389
+        ],
+        [
+          4389,
+          5358
+        ],
+        [
+          4397,
+          5334
+        ],
+        [
+          4405,
+          5308
+        ],
+        [
+          4413,
+          5277
+        ],
+        [
+          4417,
+          5257
+        ],
+        [
+          4393,
+          5251
+        ]
+      ]
+    ],
+    "centroidPx": [
+      4383.44,
+      5331.96
+    ],
+    "cells": [
+      "C3·05",
+      "C3·15",
+      "C3·06"
+    ],
+    "ref": "C3·05",
+    "areaM2": 4180,
+    "withinRegionRef": "old-landing",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-23"
+  },
+  "authoring": {
+    "note": "Made from the real building 775f80dcfec7215c (about 4196 m²), found and adopted as it stands with the Map Finder on 2026-11-23.",
+    "status": "needs-lore"
+  },
+  "lore": {
+    "summary": "",
+    "playerFacing": "",
+    "gmOnly": ""
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

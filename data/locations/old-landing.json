@@ -568,8 +568,10 @@
     "areaM2": 3143035.1,
     "withinRegionRef": null,
     "containsRefs": [
+      "the-city-station",
       "the-counting-house",
       "the-day-board",
+      "the-ferry-terminal",
       "the-harbour-kinema",
       "the-waterfront-post-office"
     ],

@@ -431,6 +431,7 @@ meant: Where the ferry comes in on the road in, and where a booking clerk, Mr. K
 about: A three-storey terminal at the end of the ferry pier, with a waiting room of benches, a ticket window, a weighing machine for luggage, and a board where the sailings are chalked up. Mr. Kudo, a tengu booking clerk, sells the tickets, and has written to everybody about his daughter. On a three-bell night a section is posted here to keep the crowd in order. At the table: arrivals from everywhere, the road in for whoever came by sea, and a booking clerk who sold the tickets for the ferry that met the things.
 stands: building b2ecefee289da2bd
 at: 5470, 6058 · in the map region old-landing (The Old Landing)
+map: the-ferry-terminal (The ferry terminal), the live map's place there
 checked: 2026-11-22 · the map's own ferry terminal (910 m2) at the root of a pier with ferries painted alongside and passenger walkways: where the ferry of the Road In comes in, and where a booking clerk sells tickets. By the harbour, about 170 m from the Paper Lantern and 250 m from the causeway's city end
 status: valid
 
@@ -567,6 +568,7 @@ meant: The Errand's third stop, further up from the Bell Office: a violet paint 
 about: A tram stop partway up from the Bell Office, with a timetable board, a bench and a wall, and on the wall a violet paint mark the size of a hand. A knight in full armour, Dame Ottoline Marsh, guards it for the shopkeepers at three credits a day, and will draw on anybody who touches it; in a Kurose street steel goes only to the first touch, with a ward steward counting. At the table: the first freelance the six meet, a misunderstanding with a sword in it, and a friend for the rest of the Book if it is handled well.
 stands: point 3965, 4920
 at: 3965, 4920 · in the map region slope (The Slope)
+map: the-temples-tram-stop (the building beside this point), the live map's place
 checked: 2026-11-22 · a point on the main lane between the Bell Office and the instrument makers, about 60 m up from Bell Street: a tram-stop wall where the violet mark is and Dame Ottoline stands guard. The Errand's third stop
 status: valid
 
@@ -727,6 +729,7 @@ meant: Mine (◇): the city's railway station, for every road in by rail. Trains
 about: A great iron shed over its platforms in the middle of the city, so loud under the roof that people shout their goodbyes, with a forecourt of taxis and rickshaws and a newsstand that sells the late edition at a run. The causeway trains leave from the last platform, which has its own little barrier and its own bored constable, and run east on a viaduct over the roofs of the new town. Every board in the hall carries the count of the bells beside the departures. At the table: arrivals and departures, a crowd to be lost in, and a train for anybody in a hurry to be somewhere else.
 stands: building 775f80dcfec7215c
 at: 4386, 5339 · in the map region old-landing (The Old Landing)
+map: the-city-station (The city station), the live map's place there
 checked: 2026-11-22 · the map's long railway station (4,196 m2) beside the main lines through the middle of the city, between the Slope and the new town: about 550 m from Bell Street, and where the elevated line towards the harbour and the causeway leaves the main lines
 status: valid
 
@@ -966,5 +969,6 @@ meant: Mine (◇): the police checkpoint where the hill road comes down into Kur
 about: A striped barrier pole across the hill road where it leaves the last terraces and meets the first houses, a police hut with a brazier and a stamp, and a board of the day's count. Every lorry down from the hill country stops here at dawn, and the sergeant on duty reads its slip and tears off the counterfoil. At the table: where one recruit first hears the Banker, and the start of the paper trail a patient sergeant follows all Book long.
 stands: point 4249, 3840
 at: 4249, 3840 · in the map region rail-cut (The Rail Cut)
+map: the-hill-road-checkpoint (the police hut beside this point), the live map's place
 checked: 2026-11-23 · a point on the main road that comes down out of the hills from the north, where the wooded slope ends and the first town blocks begin, north of the city station: the road a lorry from the hill country takes into Kurose, well outside the harbour mile. It replaces the north bridge as the checkpoint, because the scene now has the lorry come from the hill country (B1.C1.E1.S2, finding 6)
 status: valid

@@ -1,0 +1,186 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-ferry-terminal",
+  "type": "location",
+  "tier": "site",
+  "name": "The ferry terminal",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "",
+  "tags": [],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.19877736830765,
+          34.68264544681275
+        ],
+        [
+          135.19889137700093,
+          34.68266314301332
+        ],
+        [
+          135.19901478419615,
+          34.68267625785855
+        ],
+        [
+          135.199061946805,
+          34.68242299353919
+        ],
+        [
+          135.19904700251837,
+          34.68241981107563
+        ],
+        [
+          135.19906673118655,
+          34.68230552387792
+        ],
+        [
+          135.19905178692076,
+          34.682302341415166
+        ],
+        [
+          135.1990368426561,
+          34.682299158950585
+        ],
+        [
+          135.1990218983927,
+          34.68229597648421
+        ],
+        [
+          135.19894332453103,
+          34.68229240909195
+        ],
+        [
+          135.19884426058414,
+          34.682277895435625
+        ],
+        [
+          135.1988069619326,
+          34.682474016094424
+        ],
+        [
+          135.19879324480863,
+          34.682543504629955
+        ],
+        [
+          135.19878939221076,
+          34.682555849591026
+        ],
+        [
+          135.19878553961172,
+          34.68256819455194
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          5447,
+          6046
+        ],
+        [
+          5455,
+          6039
+        ],
+        [
+          5464,
+          6032
+        ],
+        [
+          5482,
+          6054
+        ],
+        [
+          5481,
+          6055
+        ],
+        [
+          5489,
+          6065
+        ],
+        [
+          5488,
+          6066
+        ],
+        [
+          5487,
+          6067
+        ],
+        [
+          5486,
+          6068
+        ],
+        [
+          5480,
+          6072
+        ],
+        [
+          5473,
+          6078
+        ],
+        [
+          5459,
+          6061
+        ],
+        [
+          5454,
+          6055
+        ],
+        [
+          5453,
+          6054
+        ],
+        [
+          5452,
+          6053
+        ]
+      ]
+    ],
+    "centroidPx": [
+      5468.09,
+      6054.87
+    ],
+    "cells": [
+      "C3·69"
+    ],
+    "ref": "C3·69",
+    "areaM2": 904,
+    "withinRegionRef": "old-landing",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-23"
+  },
+  "authoring": {
+    "note": "Made from the real building b2ecefee289da2bd (about 910 m², amenity=ferry_terminal), found and adopted as it stands with the Map Finder on 2026-11-23.",
+    "status": "needs-lore"
+  },
+  "lore": {
+    "summary": "",
+    "playerFacing": "",
+    "gmOnly": ""
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

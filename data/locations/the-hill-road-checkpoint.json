@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-hill-road-checkpoint",
+  "type": "location",
+  "tier": "site",
+  "name": "The checkpoint on the hill road",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "",
+  "tags": [],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.19907584270933,
+          34.705129640399605
+        ],
+        [
+          135.1991262351195,
+          34.70514695161373
+        ],
+        [
+          135.19908045740019,
+          34.70524252840443
+        ],
+        [
+          135.19902621126022,
+          34.70523756207998
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          4203,
+          3884
+        ],
+        [
+          4206,
+          3880
+        ],
+        [
+          4197,
+          3873
+        ],
+        [
+          4193,
+          3876
+        ]
+      ]
+    ],
+    "centroidPx": [
+      4199.74,
+      3878.31
+    ],
+    "cells": [
+      "B2·98",
+      "C2·08"
+    ],
+    "ref": "B2·98",
+    "areaM2": 59.5,
+    "withinRegionRef": "rail-cut",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-23"
+  },
+  "authoring": {
+    "note": "Made from the real building e29577276b3c11e6 (about 61 m²), found and adopted as it stands with the Map Finder on 2026-11-23.",
+    "status": "needs-lore"
+  },
+  "lore": {
+    "summary": "",
+    "playerFacing": "",
+    "gmOnly": ""
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}
