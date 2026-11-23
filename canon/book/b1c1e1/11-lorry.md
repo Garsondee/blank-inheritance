@@ -6,7 +6,6 @@ minutes: 4
 backdrop: b1c1e1s2-lorry
 where: The checkpoint on the hill road, north of the city station.
 cast: banba, lorry-driver
-rig only: yes
 ---
 
 The point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.

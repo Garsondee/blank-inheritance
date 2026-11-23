@@ -5,7 +5,6 @@ shape: arrival, speech
 minutes: 2
 backdrop: b1c1e1s2-tram
 where: The tram, past the stop for the temples at the foot of the hill.
-rig only: yes
 ---
 
 The point: The tram's road: nobody gets on at the stop for the temples, and four people get off who look as if they have not slept.

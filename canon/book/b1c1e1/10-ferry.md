@@ -6,7 +6,6 @@ minutes: 4
 backdrop: b1c1e1s2-ferry
 where: The morning ferry across the bay, to the ferry terminal.
 cast: saba, seasick-knight
-rig only: yes
 ---
 
 The point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.

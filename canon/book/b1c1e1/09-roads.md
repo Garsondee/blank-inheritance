@@ -5,7 +5,6 @@ shape: arrival, choice
 minutes: 3
 backdrop: b1c1e1s1-close
 where: Over the city, the morning the six report. Off the map: each road is its own page.
-rig only: yes
 ---
 
 The point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; two may share one. Then each road is played on its own page, with only its recruits.

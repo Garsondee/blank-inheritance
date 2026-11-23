@@ -26,7 +26,7 @@ test("seven pages after the cold open, in play order, each on its own stage, all
     assert.equal(rigOnlyLine(readFileSync(file, "utf8")), null, `${page.id} is live`);
   }
   const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8"));
-  assert.deepEqual(live.scenes.map((s) => s.id), ["b1c1e1-cold-open-first-light", ...IDS], "the live Book holds the cold open and these seven, nothing else")
+  assert.deepEqual(live.scenes.map((s) => s.id).slice(0, 8), ["b1c1e1-cold-open-first-light", ...IDS], "the live Book opens Episode One on the cold open and these seven")
 });
 
 test("the ten moments: nine cues on the glimpses, and the drop told in dawn's Open", () => {

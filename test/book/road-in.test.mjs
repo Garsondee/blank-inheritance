@@ -1,6 +1,6 @@
 // Episode One, Scene 2, The Road In (B1.C1.E1.S2), as the Book Agent built it from DEPTH.md and its working file: each
 // player picks one of five roads (two may share one), each road a page of its own on Stagecraft's stage with only its
-// recruits; the plants that pay later on their roads; nothing rolled; the why kept for the GM. Rig only until "go live".
+// recruits; the plants that pay later on their roads; nothing rolled; the why kept for the GM. Live since the Boss's go-live (2026-11-23).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -19,15 +19,18 @@ const page = (id) => book.scenes.find((s) => s.id === id);
 const castOf = Object.fromEntries(book.cast.map((p) => [p.id, p]));
 const told = (p) => [...(p.open?.read ?? []).flatMap((r) => (typeof r === "string" ? [r] : r.paragraphs ?? [])), ...(p.open?.say ?? []), ...(p.landings ?? []).map((l) => l.told ?? ""), ...(p.levers ?? []).flatMap((l) => [l.ask ?? "", ...(l.options ?? []).flatMap((o) => [o.label, o.blurb])])].join(" ");
 
-test("six pages after the Mind's Eye: the choice, then a road each, on its own stage, all on the line", () => {
+test("six pages after the Mind's Eye: the choice, then a road each, on its own stage, all live", () => {
   const order = book.scenes.map((s) => s.id);
   assert.deepEqual(order.slice(order.indexOf("b1c1e1s1-close") + 1, order.indexOf("b1c1e1s1-close") + 7), IDS);
   assert.equal(page("b1c1e1s2-roads").backdrop, "b1c1e1s1-close", "the choice is made over the city at night, with the six's cards");
   for (const r of ROADS) assert.equal(page(`b1c1e1s2-${r}`).backdrop, `b1c1e1s2-${r}`);
   for (const [i, id] of IDS.entries()) {
     const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(9 + i).padStart(2, "0")}-${id.replace("b1c1e1s2-", "")}.md`);
-    assert.equal(rigOnlyLine(readFileSync(file, "utf8"))?.value, "yes", `${id} stays in the rig until go live`);
+    assert.equal(rigOnlyLine(readFileSync(file, "utf8")), null, `${id} is live`);
   }
+  const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8")).scenes.map((s) => s.id);
+  assert.deepEqual(live.slice(-6), IDS, "the live Book ends Episode One, so far, on these six");
+  assert.equal(live.length, 14, "the cold open, the Mind's Eye's seven and these six")
 });
 
 test("each player picks a road, and a table split across roads records every road and who took it", () => {

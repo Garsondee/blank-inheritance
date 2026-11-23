@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s2-home
 where: The recruit's own home in Kurose, with no place on the map.
 cast: home-opinion
-rig only: yes
 ---
 
 The point: The road from home: a recruit who lives in Kurose has the letter on the mat, and somebody at home with an opinion about it. That player is the table's ear for the bells.

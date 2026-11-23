@@ -6,7 +6,6 @@ minutes: 3
 backdrop: b1c1e1s2-train
 where: The train in from the country, to the city station, then the causeway train.
 cast: bragga
-rig only: yes
 ---
 
 The point: The train's road: an old soldier tells the carriage the city's version of Bell Street, nearly right and entirely wrong, planted in the first hour so the players feel the difference when they learn what happened.
