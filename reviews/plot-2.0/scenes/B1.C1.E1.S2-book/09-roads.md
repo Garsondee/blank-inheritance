@@ -1,0 +1,42 @@
+---
+id: b1c1e1s2-roads
+title: The Road In · Five roads
+shape: arrival, choice
+minutes: 3
+backdrop: b1c1e1s1-close
+where: Over the city, the morning the six report. Off the map: each road is its own page.
+rig only: yes
+---
+
+The point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; two may share one. Then each road is played on its own page, with only its recruits.
+
+## Open
+> It is morning. Each of you comes into Kurose by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Two of you may share one.
+
+### Then say
+- Where your recruit spent the night says which road brings them in.
+- Every road ends at the causeway gate, before eight o'clock.
+
+## Levers
+### Choice · Which road {#which-road}
+ask: Which road brings your recruit into Kurose this morning?
+each: yes
+- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]
+- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]
+- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]
+- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]
+- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]
+Each player picks. Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.
+
+## Landings
+### Five roads {#roads}
+looks like: Every player has picked a road.
+told: Then the first road.
+
+### Somebody is away {#away}
+looks like: A player is not at the table this morning.
+becomes: Their recruit came in by whichever road their player says next time, and reports with the rest.
+told: Then the first road.
+
+## Notes
+A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.

@@ -1,0 +1,68 @@
+---
+id: b1c1e1s2-ferry
+title: The Road In · The ferry
+shape: arrival, talk
+minutes: 4
+backdrop: b1c1e1s2-ferry
+where: The morning ferry across the bay, to the ferry terminal.
+cast: saba, seasick-knight
+rig only: yes
+---
+
+The point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.
+
+## Open
+> On the ferry a deckhand, an athamaru, names everything from the rail.
+>
+> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.
+>
+> As they clear the breakwater a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*
+>
+> Off the island's point a dark tug tips three crates into the water and runs.
+
+### Then say
+- You may ask one question of whoever is beside you.
+
+## Levers
+### Talk · Ask the deckhand {#ask-saba}
+ask: What do you ask the deckhand?
+gets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.
+Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.
+
+### Talk · Ask the knight {#ask-the-knight}
+ask: What do you ask the seasick knight?
+gets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.
+
+## People
+### Saba {#saba}
+here: At the rail, naming every bell and the harbour.
+portrait: portrait-bc7f2213
+
+### The seasick knight {#seasick-knight}
+here: At the rail, asking which way the end of the world is, and about to be sick.
+portrait: portrait-c06f9a67
+
+## Secrets
+- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.
+- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.
+
+## Stage
+- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.
+- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.
+
+## If they
+- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.
+- want to stop the tug: It is far off across the water, and gone before the ferry turns.
+
+## Landings
+### He remembers them {#remembered}
+looks like: A recruit asked the deckhand, and listened.
+becomes: He remembers them by name, for the ferry at First Contact. [saba +1]
+told: The ferry comes in to the terminal, and the road goes on to the causeway gate.
+
+### Into the terminal {#in}
+looks like: Nobody asked him anything, or somebody laughed at the bells.
+told: The ferry comes in to the terminal, and the road goes on to the causeway gate.
+
+## Notes
+Cannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.

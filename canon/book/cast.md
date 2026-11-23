@@ -104,3 +104,38 @@ is: The night watchman at the tram depot, who was the constable. When a bell rin
 
 ## The skipping girl {#skipping-girl}
 is: A girl skipping to the rhyme at the end of the lane on the Slope; another child is heard, only in the rhyme.
+
+## Saba {#saba}
+npc: saba
+called: the deckhand at the rail
+is: The ferry's deckhand, an athamaru, who names everything from the rail: every bell, and the harbour. His name means mackerel, and he gives it to a recruit who asks. He wants the ferry in on time, and every bell named right. Met again on the ferry at First Contact.
+wants: The ferry in on time, and every bell named right.
+start: indifferent
+
+## Sergeant Banba {#banba}
+npc: banba
+short: Banba
+called: the police sergeant
+is: An unhurried lizardfolk police sergeant at the hill-road checkpoint: the hard voice inside the police, and a good policeman. A bell for fraud rang while he had a stores slip in his hand, and he kept the counterfoil; all Book long he follows it, slowly and properly, towards a quartermaster's stores.
+wants: The slip to be what it says it is.
+start: indifferent
+
+## The lorry's driver {#lorry-driver}
+is: A carrier who gives recruits a lift down the hill road, a kindness, and has never opened a crate.
+
+## Old Bragga {#bragga}
+npc: bragga
+short: Bragga
+called: the old soldier
+is: An orc who served in the garrison, and tells the train's carriage that the Directorate is a foreign army in the harbour. He has Bell Street nearly right and entirely wrong, and his is the version the city tells. A face in the crowd.
+wants: The carriage to hear Bell Street as he knows it.
+start: indifferent
+
+## The seasick knight {#seasick-knight}
+npc: seasick-knight
+is: A freelance off the ferry, she, bound for the hiring hall: she came to be there when the world ends, and to fight it. She wants to know which way the end of the world is, and to be sick first.
+wants: To know which way the end of the world is, and to be sick first.
+start: indifferent
+
+## Somebody with an opinion {#home-opinion}
+is: Somebody at home with an opinion about the letter on the mat: who they are is the player's to say.
