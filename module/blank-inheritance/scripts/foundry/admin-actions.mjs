@@ -47,7 +47,8 @@ const MODULE_ID = "blank-inheritance";
 const SOCKET = `module.${MODULE_ID}`;
 export const SETTING_SNAPSHOT = "adminSnapshot";
 export const SETTING_TEST_PARTY = "adminTestParty";
-const EPISODE_IDS = Object.freeze(["episode-c1e1-mothers-maiden-name", "episode-c1e2-scheduled-exercise"]);
+// Empty since 2026-11-23 (D154): Episodes One and Two left the build; 2.0 names its episode files here as they are built.
+const EPISODE_IDS = Object.freeze([]);
 
 export function registerAdminSettings(onChange = () => {}) {
   game.settings.register(MODULE_ID, SETTING_SNAPSHOT, { scope: "world", config: false, type: Object, default: {}, onChange });
@@ -84,8 +85,19 @@ export async function loadEpisodes() {
   return out;
 }
 
+/** The start episode's file, or null: none is named (START_EPISODE_ID), or its file is not in the build. Never throws. */
+async function loadStartEpisode() {
+  if (!START_EPISODE_ID) return null;
+  try {
+    return await loadEpisode(START_EPISODE_ID);
+  } catch (err) {
+    console.warn(`Blank Inheritance | Admin could not read the start episode ${START_EPISODE_ID}; the reset starts on the landing:`, err);
+    return null;
+  }
+}
+
 export async function startOfAdventure() {
-  return episodeStart(await loadEpisode(START_EPISODE_ID));
+  return episodeStart(await loadStartEpisode());
 }
 
 /* ------------------------------------------------------------------ */
@@ -270,8 +282,8 @@ export async function resetToStart(rawOptions = {}, { onStep = () => {} } = {}) 
   if (!isGM()) return { ok: false, reason: "not-gm" };
   const options = normalizeResetOptions(rawOptions);
   const plan = resetPlan(options);
-  const episode = await loadEpisode(START_EPISODE_ID);
-  const ctx = { options, start: episodeStart(episode), episodeTitle: episode?.title ?? START_EPISODE_ID };
+  const episode = await loadStartEpisode();
+  const ctx = { options, start: episodeStart(episode), episodeTitle: episode?.title ?? "the adventure" };
 
   let file = null;
   try {

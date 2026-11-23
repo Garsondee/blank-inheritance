@@ -39,6 +39,8 @@ export const STORAGE_DIR = path.join(MODULE_DIR, "storage");
  * data/book the deploy sends (tools/book/build.mjs --rig, push-rig.mjs, pt build). What the rig's checks read the Book from.
  */
 export const RIG_BOOK_DIR = path.join(MODULE_DIR, "data", "campaign", "book");
+/** The authored objectives as the rig serves them (the copy of data/objectives): the leak scan searches their hidden parts. */
+export const RIG_OBJECTIVES_DIR = path.join(MODULE_DIR, "data", "campaign", "objectives");
 
 /** 30100, not 30000: nothing else (the other local world, the repo's live checks) can reach this server by accident. */
 export const FOUNDRY_PORT = Number(process.env.PT_FOUNDRY_PORT ?? 30100);

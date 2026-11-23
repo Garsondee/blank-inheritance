@@ -670,7 +670,8 @@ asks: The first evening opens with a cold open of pure mystery, as you asked (D9
 options: A: the bead in the crater, with Look back, and the reason the four kept it · B: the crest: the morning after Whale Night, one of the four unbolts a brass crest from a gun, reads the name under it, and bolts it back on · C: the jar: a laboratory forty-two years ago, a careful young chemist, and a thread with an eye at its tip hanging over a jar · D: something of your own
 recommend: A, more firmly than on 17 November. It is a mystery to all six of your players, because your old table never played that morning. It pays twice in the first hour and again on the third morning at the range, it makes the city's first words a cover story, and it is the campaign's last picture as well as its first: the door that everybody comes home through, which in the end he has to give up.
 touches: B1.C1.E1/cold-open-first-light, S-bead, hyuck, F8
-status: open
+settled: D167 (C77)
+status: settled
 
 ## Q18 · Whether the two come out with their memories
 asks: The two strangers on the rim in the cold open are your two new players' flashback characters: two of the finest mages of 4721, taken by the rift, brought out by the four at the Proof, kept ageless by the Council since 4726, and alive in 4921. Their players first play them at the Proof, Flashback 1, at the end of Book One, most of a year in. You wondered whether they might come out of the rift with amnesia, on sheets made for them (D99). The hurry that idea answered is gone: the cold open asks nothing of the two players, and the Proof is a year away. The cold open's one detail about the two, that they keep looking at their own hands, works either way. Three things are new since 17 November. Part One, section 9, keeps the two on a leash because they know the worst secret in the world, which would break if they remembered nothing; FOUNDERS.md, 11.6, mends it with one word: they are the worst secret in the world, two people who walked out of a rift alive, whatever they remember. Part One, section 8, says that nobody now alive can say why two names were cut out of the monument, though the four, the two, the Council and Rand all know that two of the taken came out; at its edition it will say that nobody who reads the names aloud can say why. And under B, who the two were before is known to the Council, which identified them and cut their names, while the four met them as strangers. For the Proof the two would be handed casters of about level eight, the level of your old table, on short sheets made beforehand (FOUNDERS.md, 11.6): their players' to make under A, yours under B.
@@ -1200,21 +1201,21 @@ status: fixed
 says: She does not kill a player character unless it is the player's choice. A fight can end without a death in more than one way, and those ways are planned before it is run (capture, rescue, surrender, retreat, a third party stepping in, the net named on the card), so that she can adapt at the table with the options ready. Each severe or extreme fight's mechanics card names its net and its other endings.
 topic: method
 from: C66
-in: pending, doc:RECOMMENDATIONS.md
+in: E0, B1/the-gallery, doc:RECOMMENDATIONS.md
 status: fixed
 
 ## D149 · Gear is promotion: credits at each level, and the quartermaster designs what nobody stocks
 says: At each level the six may spend a set number of credits on new equipment, and it is called promotion. Each player can also be in direct contact with their quartermaster, to ask for unusual equipment designed and built for them. That is a task for Claude: a new piece of equipment that is balanced and fair, or an existing one reskinned or modified to suit. How many credits each level is still to be proposed, from GM Core's numbers for six.
 topic: method
 from: C66
-in: pending, doc:RECOMMENDATIONS.md
+in: E0, B1/the-gallery, doc:RECOMMENDATIONS.md
 status: fixed
 
 ## D150 · Unique Lore and backgrounds, chosen at the Induction
 says: The players get options unique to this adventure: Lore skills and backgrounds with fun payoffs in the plot. Choosing them is part of the Induction: each player picks a background in the system, the Induction explains what each background means, and the ones unique to this adventure are highlighted.
 topic: method
 from: C66
-in: pending, doc:RECOMMENDATIONS.md
+in: E0, B1/the-gallery, doc:RECOMMENDATIONS.md
 status: fixed
 
 ## D151 · The machines are a hybrid system of our own, for SF2E and for Foundry
@@ -1258,7 +1259,7 @@ status: fixed
 says: The six's vehicles are old, outdated 1950s military ones: simple scout and recon vehicles, jeeps, and perhaps one very early helicopter, which is super fast but incredibly fragile, has an amazing sight range, and is a platform from which a player can act. Section 9, the six, are given the least priority for gear at the start of the adventure. The live-fire training exercise is their first chance to pick a vehicle or a Frame, and their first real fight follows it, a chance to save the day when the first Children of the Watcher appear. Where the Duty Lance is then must be covered: DEPTH.md covers it (its readiness follows the count, which reads nought), and the Plot Agent may strengthen it.
 topic: method
 from: C70
-in: pending, doc:FRAME-SCALE.md
+in: pending, E0, B1/the-gallery, doc:FRAME-SCALE.md
 status: fixed
 
 ## D157 · The prose and the narrative are QA'd as the work goes, and plot holes are hunted
@@ -1304,7 +1305,7 @@ in: E0, B1.C2.E4.S3, B1/the-night-tram, B3.C12/the-list
 status: fixed
 
 ## D163 · The two who came out have a sort of amnesia, and any class
-says: The two who came out of the rift at the Proof start with a sort of amnesia, and get their memories back slowly. Their classes are their players' choice, any class: if non-magical, they were there to protect, or as adventurers, so they are no longer fixed as mages. She will ask the two players only for a class and some basic details, and until she has, nothing may rest on who they are, or on what they remember. She sees the amnesia as a seed: if rifts close later and people are brought out of them confused and amnesiac, they can be set up for misunderstandings or plot mysteries.
+says: The two who came out of the rift at the Proof start with a sort of amnesia, and get their memories back slowly. Their classes are their players' choice, any class: if non-magical, they were there to protect, or as adventurers, so they are no longer fixed as mages. She will ask the two players only for a class and some basic details, and until she has, nothing may rest on who they are, or on what they remember. She sees the amnesia as a seed: if rifts close later and people are brought out of them confused and amnesiac, they can be set up for misunderstandings or plot mysteries. Their amnesia is of who they were. What they remember is the inside: that they were held there, alive, among others, and not dying (C77), which is how the four learn that the taken live.
 topic: flashbacks
 from: C75
 in: F1, P1.8, P1.9, F8, B3.C11/the-glass-shoal
@@ -1322,4 +1323,39 @@ says: The concept of the opening titles is kept, but they are made new: differen
 topic: table
 from: C75
 in: B1.C1.E1/cold-open-first-light, B1.C1.E1.S1
+status: fixed
+
+## D166 · The Mind's Eye's glimpses are full Stagecraft scenes, with their people as cards
+says: The opening slide of scenes is not Midjourney pictures alone: each glimpse of the Mind's Eye is a full Stagecraft scene with the cards in it. The people a scene shows are cards on its stage, never painted into its picture, and a crowd is a few cards, or is felt by its sound and its shadows: never painted, as her rule for pictures has it.
+topic: method
+from: C76
+in: B1.C1.E1.S1
+status: fixed
+
+## D167 · The cold open ends on the bead, which the four kept for the day the door could be opened
+says: She likes the overall shape of the bead, and it stays as the cold open's discovery: the first rift, crushed and not destroyed, a door with everyone it took behind it, picked out of the crater by the gnoll and carried in his coat for two hundred years. The four kept it even from the council that had just chosen silence, for the day the door could be opened: that has a nobility about it, because they could have been working on the way to bring the taken back for just as long.
+topic: flashbacks
+from: C77
+in: B1.C1.E1/cold-open-first-light, F8
+status: fixed
+
+## D168 · The four have secretly researched opening rifts, to bring the taken home, and their research arms Baldwin
+says: The founders knew that the people the first rift took were alive, and that people can be saved. So Rupiah, Anabala, Shucks and even Hyuck have spent the two hundred years since doing dangerous research on rifts in secret, creating new ones, to bring the taken home. It is a wonderfully inverted world: the people most charged with preventing a second rift have been secretly researching how to open more, only to rescue the people trapped by the first. And it is the four founders who enable Baldwin to cause the real Second Impact: they did the research that he never could.
+topic: the-four
+from: C77
+in: pending, P1.8, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ransom, F8, doc:RIFTS.md, doc:FOUNDERS.md
+status: fixed
+
+## D169 · At the range, a mad pilot can cost the six their first Hit Points
+says: The range is a skill test to see whether the six's new vehicles or Frames take damage on their very first outing. It is not their fault if a mad pilot does it, but people may still point and laugh, and the six lose some Hit Points before the first fight at Frame scale.
+topic: table
+from: C77
+in: pending, B1.C1.E2.S6
+status: fixed
+
+## D170 · The four's research reaches Baldwin through the fitter
+says: Evangeline, the Certifying Fitter, copies the four's notes on their secret rift research as she once copied every drawing of the Gen Two machines, and takes them to Baldwin's steelworks. She was Anabala's junior assistant for years, and she certifies every machine on the island, the Lid included. If the six catch her at it, the theft falls back to Rand's archive: Baldwin's people find where Rand lives, and take it, and the six's search for Rand becomes a race.
+topic: baldwin
+from: C78
+in: pending, B4.C14/the-ransom, doc:RIFTS.md
 status: fixed

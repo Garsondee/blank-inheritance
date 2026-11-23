@@ -101,11 +101,11 @@ async function fixture() {
   return { root, build, live, rig };
 }
 
-const fakeSeat = (id, role, probed) => ({
+const fakeSeat = (id, role, probed, searched = []) => ({
   id,
   role,
   state: "ready",
-  probe: async (name) => (probed.push(`${id} ${name}`), { ui: [], documents: [] }),
+  probe: async (name, list = []) => (probed.push(`${id} ${name}`), searched.push(...list), { ui: [], documents: [] }),
   page: { evaluate: async () => ({ state: {}, decks: {}, handouts: [] }) }
 });
 
@@ -116,15 +116,37 @@ function hubWith(bookDir) {
   hub.runDir = dir;
   hub.store = new RunStore({ dir, run: "t", seed: "s" });
   hub.bookDir = bookDir;
+  hub.objectivesDir = path.join(dir, "no-objectives");
   const probed = [];
-  for (const [id, role] of [["GM", "gm"], ["P1", "player"], ["P2", "player"]]) hub.seats.set(id, fakeSeat(id, role, probed));
-  return { hub, probed };
+  const searched = [];
+  for (const [id, role] of [["GM", "gm"], ["P1", "player"], ["P2", "player"]]) hub.seats.set(id, fakeSeat(id, role, probed, searched));
+  return { hub, probed, searched };
 }
 
 test("the rig's checks read the Book the rig serves, the pages on the line included, which the live part lacks", async () => {
   const f = await fixture();
   assert.ok(hubWith(f.rig).hub.loadAuthored().canaries.includes(SECRET), "the secret on a page still on the line is searched for");
   assert.ok(!hubWith(f.live).hub.loadAuthored().canaries.includes(SECRET), "the live part of the Book (what data/book holds) does not have it");
+});
+
+test("a Book changed since the last look is read again: a page fixed between runs is what the next scan searches", async () => {
+  // Found by the QA Agent, 2026-11-23: the hub kept the first Book it read for the whole life of its process.
+  const f = await fixture();
+  const { hub } = hubWith(f.rig);
+  assert.ok(hub.loadAuthored().canaries.includes(SECRET));
+  const fixed = "The sample officer keeps the stores key in his left boot.";
+  writeFileSync(path.join(f.root, "pages", "t1", "02-on-the-line.md"), ON_THE_LINE.replace(SECRET, fixed));
+  assert.equal((await f.build({ rig: true, outDir: f.rig })).failed, false);
+  const after = hub.loadAuthored().canaries;
+  assert.ok(after.includes(fixed), "the fixed line is searched");
+  assert.ok(!after.includes(SECRET), "the old line is not");
+  assert.equal(hub.loadAuthored(), hub.loadAuthored(), "an unchanged Book is not read again");
+});
+
+test("a Book set by hand (a test's stand-in) is kept as it is", () => {
+  const { hub } = hubWith(path.join(tmp(), "not-built"));
+  hub.authored = { books: [], items: [], canaries: ["A stand-in GM-only line for a test."] };
+  assert.deepEqual(hub.loadAuthored().canaries, ["A stand-in GM-only line for a test."]);
 });
 
 test("by default the hub reads the rig's own copy of the module, not the repo's data/book", () => {
@@ -158,9 +180,10 @@ test("a missing Book is the same: no seat is called clean", async () => {
 
 test("with the rig's Book, the scan searches its lines on every player seat, and never the GM's", async () => {
   const f = await fixture();
-  const { hub, probed } = hubWith(f.rig);
+  const { hub, probed, searched } = hubWith(f.rig);
   const text = await hub.leak();
-  assert.match(text, /^Searching 1 GM-only string\(s\)/);
+  assert.match(text, /^Searching \d+ GM-only string\(s\)/);
+  assert.ok(searched.includes(SECRET), "the rig-only page's secret is searched");
   assert.deepEqual(probed.sort(), ["P1 leak", "P2 leak"]);
   assert.equal(hub.store.findings.filter((f) => f.kind === "rig").length, 0);
 });

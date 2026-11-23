@@ -1,0 +1,342 @@
+// The leak scan searches every GM-only field of a Book page, not only its Secrets (bd bi-a67.13; scope by the QA Agent,
+// 2026-11-23): a choice's GM line, a check's results by degree, the point, the Because lines, If they, a landing's looks
+// like and becomes, a person's knows and never, a haunt's events and regulars, and an objective's hidden parts while they
+// are hidden. A line the table is also told, word for word, is never searched: it must not raise a false S0.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+import { buildBook } from "../../tools/book/build.mjs";
+import { canaryStrings, objectiveSecretLines, secretLines } from "../../tools/playtest/core/canaries.mjs";
+import { RunStore } from "../../tools/playtest/hub/store.mjs";
+import { Hub } from "../../tools/playtest/hub/ops.mjs";
+
+const roots = [];
+test.after(() => {
+  for (const r of roots) rmSync(r, { recursive: true, force: true });
+});
+const tmp = () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "pt-canaries-"));
+  roots.push(dir);
+  return dir;
+};
+
+const CAST = `---
+title: The cast of a test Book
+---
+
+Everyone in the test Book, once.
+
+## The Sample Officer {#sample-officer}
+is: A kitsune who passes as a human officer at the sample desk.
+called: a patient officer
+start: indifferent
+wants: The sample officer wants a quiet shift and no questions.
+voice: Clipped and dry, like a ledger being read aloud.
+knows: The sample officer knows where the stores key is hidden.
+never: The sample officer will never say who signed the chit.
+next: The sample officer moves the stores key before morning.
+`;
+
+const EPISODE = `---
+id: t1
+title: Test One
+number: 1
+---
+
+The point: A test episode for the leak scan's lines, and its point is the GM's alone.
+
+## Threads
+
+### Who signed the chit? {#the-chit}
+ask: Who signed the chit that opened the sample vault?
+not: Nobody at the sample desk will name the signer this episode.
+
+## Flags
+
+- went-left: Went left — the section took the left door at the corridor's end.
+
+## Not threads
+
+- The colour of the vault door is not a thread of this episode.
+`;
+
+const READ_ALOUD = "Two doors stand at the end of a quiet corridor.";
+
+const DOOR = `---
+id: t1-the-door
+title: The Door
+shape: choice
+cast: sample-officer
+---
+
+The point: The point line is for the GM alone and names the hidden door.
+
+## Open
+> ${READ_ALOUD}
+
+### Then say
+- You can take the left door or the right.
+
+## Levers
+### Choice · Which door?
+ask: Which door do you take?
+each: no
+- Left | The left door. | The GM knows the left door leads to the sample vault. [+went-left]
+- Right | The right door. | The GM knows the right door is only a cupboard.
+
+### Look · The lock {#the-lock}
+check: Thievery DC 15
+gets: A look at the lock.
+crit: They see the lock was changed only this morning.
+success: They see the lock is newer than the door.
+fail: The lock tells them nothing they can use.
+critfail: They scratch the lock and the officer notices.
+
+## People
+### The Sample Officer {#sample-officer}
+here: On this page the officer is here to count the doors twice over.
+wants: On this page the officer wants them to choose the left door.
+pushed: If pushed, the officer blames the night shift for the lock.
+opens: "Which door will it be, then?"
+knows: On this page the officer knows the vault code by heart.
+never: On this page the officer will never open the vault himself.
+
+## If they
+- walk away: The officer follows them as far as the stairs.
+
+## Secrets
+- The vault behind the left door holds the sample ledger.
+
+## Landings
+### Through the left {#left}
+looks like: They took the left door and saw the vault.
+becomes: ${READ_ALOUD}
+told: They went through the left door.
+
+### Through the right {#right}
+looks like: They took the right door into the cupboard.
+becomes: The cupboard stays shut for good after this.
+told: They went through the right door.
+`;
+
+const VAULT = `---
+id: t1-the-vault
+title: The Vault
+shape: quiet
+---
+
+The point: A second page whose Because line is for the GM alone.
+
+## Because
+- if went-left: Because they went left, the GM knows the vault is already open.
+
+## Open
+> A cold room.
+
+## Landings
+### Out {#out}
+looks like: They leave the vault for the corridor.
+told: They left the vault.
+
+### Stay {#stay}
+looks like: They stay in the vault until dark.
+told: They stayed in the vault.
+`;
+
+/** The test Book, compiled exactly as the rig serves it. */
+async function compiledBook() {
+  const dir = path.join(tmp(), "book");
+  const put = (rel, text) => {
+    mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    writeFileSync(path.join(dir, rel), text);
+  };
+  put("index.json", JSON.stringify({ episodes: ["t1"] }));
+  put("cast.md", CAST);
+  put("t1/_episode.md", EPISODE);
+  put("t1/01-the-door.md", DOOR);
+  put("t1/02-the-vault.md", VAULT);
+  const built = await buildBook({ dir, write: false, rig: true, known: {} });
+  assert.equal(built.failed, false, built.findings.map((f) => `${f.level} ${f.file}:${f.line} ${f.message}`).join("\n"));
+  return [...built.files].filter(([name]) => name !== "index.json").map(([, text]) => JSON.parse(text));
+}
+
+const GM_ONLY = [
+  ["the cast's is (a hidden identity)", "A kitsune who passes as a human officer at the sample desk."],
+  ["the cast's wants", "The sample officer wants a quiet shift and no questions."],
+  ["the cast's voice", "Clipped and dry, like a ledger being read aloud."],
+  ["the cast's knows", "The sample officer knows where the stores key is hidden."],
+  ["the cast's never", "The sample officer will never say who signed the chit."],
+  ["the cast's next", "The sample officer moves the stores key before morning."],
+  ["the episode's point", "A test episode for the leak scan's lines, and its point is the GM's alone."],
+  ["a thread's question", "Who signed the chit that opened the sample vault?"],
+  ["what a thread is not", "Nobody at the sample desk will name the signer this episode."],
+  ["not a thread", "The colour of the vault door is not a thread of this episode."],
+  ["what a flag means", "the section took the left door at the corridor's end."],
+  ["a person's here", "On this page the officer is here to count the doors twice over."],
+  ["a person's wants", "On this page the officer wants them to choose the left door."],
+  ["a person's pushed", "If pushed, the officer blames the night shift for the lock."],
+  ["the point", "The point line is for the GM alone and names the hidden door."],
+  ["a choice's GM line", "The GM knows the left door leads to the sample vault."],
+  ["a choice's GM line", "The GM knows the right door is only a cupboard."],
+  ["a critical success", "They see the lock was changed only this morning."],
+  ["a success", "They see the lock is newer than the door."],
+  ["a failure", "The lock tells them nothing they can use."],
+  ["a critical failure", "They scratch the lock and the officer notices."],
+  ["a person's knows", "On this page the officer knows the vault code by heart."],
+  ["a person's never", "On this page the officer will never open the vault himself."],
+  ["If they", "The officer follows them as far as the stairs."],
+  ["a secret", "The vault behind the left door holds the sample ledger."],
+  ["looks like", "They took the left door and saw the vault."],
+  ["looks like", "They took the right door into the cupboard."],
+  ["becomes", "The cupboard stays shut for good after this."],
+  ["a Because line", "Because they went left, the GM knows the vault is already open."]
+];
+
+const TOLD = [READ_ALOUD, "You can take the left door or the right.", "Which door do you take?", "The left door.", "The right door.", "They went through the left door.", "They left the vault.", "\"Which door will it be, then?\"", "a patient officer"];
+
+test("every GM-only field of a page is searched for, as the rig compiles it", async () => {
+  const canaries = canaryStrings(await compiledBook());
+  for (const [field, line] of GM_ONLY) assert.ok(canaries.includes(line), `${field}: "${line}" is searched for`);
+});
+
+test("a line the table is told is never searched for, even when a GM-only field says it word for word", async () => {
+  const books = await compiledBook();
+  assert.ok(secretLines(books).some((l) => l.field === "becomes" && l.text === READ_ALOUD), "the left landing's becomes says the read-aloud word for word");
+  const canaries = canaryStrings(books);
+  for (const line of TOLD) assert.ok(!canaries.includes(line), `"${line}" is told to the table, so it is no canary`);
+});
+
+test("a haunt's events and regulars are searched for, and what its regulars say and its rumours are not", () => {
+  const haunt = {
+    episode: { id: "haunts" },
+    cast: [],
+    scenes: [
+      {
+        id: "t-haunt-sample",
+        kind: "haunt",
+        open: { read: [{ paragraphs: ["The sample bar is warm and loud tonight."] }], say: [] },
+        placeNotes: { holdInReserve: "The cellar of the sample bar floods at high tide." },
+        events: [
+          {
+            ask: "Who will take the barman's bet?",
+            note: "The barman is cheating, and the GM alone knows it.",
+            outcomes: { success: { text: "They catch the barman's loaded dice in time." }, fail: { text: "The barman wins and buys the next round." } }
+          }
+        ],
+        regulars: [
+          {
+            role: "The barman, who is secretly an android with a borrowed face.",
+            wants: "The barman wants the section to keep drinking here.",
+            voice: "Loud and warm, with a laugh at the end of every line.",
+            byAttitude: { hostile: "He waters their drinks and tells the harbour police.", helpful: "He slips them the back-room key without a word." },
+            doors: [{ kind: "opens", at: "friendly", text: "At friendly he lets them use the back room for meetings." }],
+            tics: ["He polishes the same glass whenever a stranger comes in."],
+            pushed: [{ first: "the back room's other door", second: "He swears it was bricked up years ago." }],
+            opens: "\"Another one for the sample section?\"",
+            samples: ["\"Mind the step on the way out.\""],
+            asked: [{ first: "Who owns the bar?", second: "The barman's sister has owned it for years." }],
+            never: [{ first: "the sister's debts to the harbour", second: "She would lose the bar if it were known." }]
+          }
+        ],
+        rumours: [{ truths: [{ text: "The cellar of the sample bar floods at high tide." }], lies: [{ text: "The barman was once a famous pilot." }] }]
+      }
+    ]
+  };
+  const canaries = canaryStrings([haunt]);
+  for (const line of [
+    "The barman is cheating, and the GM alone knows it.",
+    "They catch the barman's loaded dice in time.",
+    "The barman wins and buys the next round.",
+    "the sister's debts to the harbour",
+    "She would lose the bar if it were known.",
+    "The barman, who is secretly an android with a borrowed face.",
+    "The barman wants the section to keep drinking here.",
+    "Loud and warm, with a laugh at the end of every line.",
+    "He waters their drinks and tells the harbour police.",
+    "He slips them the back-room key without a word.",
+    "At friendly he lets them use the back room for meetings.",
+    "He polishes the same glass whenever a stranger comes in.",
+    "the back room's other door",
+    "He swears it was bricked up years ago."
+  ]) {
+    assert.ok(canaries.includes(line), `"${line}" is searched for`);
+  }
+  assert.ok(!canaries.includes("The cellar of the sample bar floods at high tide."), "a hold in reserve the rumours tell the table is no canary");
+  for (const line of ["The barman's sister has owned it for years.", "The barman was once a famous pilot.", "\"Mind the step on the way out.\""]) assert.ok(!canaries.includes(line), `"${line}" is said to the table`);
+});
+
+const OBJECTIVE = {
+  id: "c9e9-the-errand",
+  title: "Fetch the sample part",
+  said: "Take this chit to the stores, and be back before seven.",
+  want: { gm: "The officer wants the section to fail this errand." },
+  parts: [
+    { id: "fetch", need: "required", text: "Fetch the part from the stores" },
+    { id: "sign-for-it", need: "required", text: "Sign for it at a second desk", detail: "A second signature the officer forgot to mention.", hidden: true }
+  ]
+};
+
+test("an objective's hidden part is searched for while it is hidden, and never once the world has revealed it", () => {
+  assert.deepEqual(objectiveSecretLines([OBJECTIVE]).map((l) => l.text).sort(), ["A second signature the officer forgot to mention.", "Sign for it at a second desk", "The officer wants the section to fail this errand."]);
+  const hidden = canaryStrings([], [], { objectives: [OBJECTIVE], revealed: new Set() });
+  assert.ok(hidden.includes("Sign for it at a second desk"));
+  assert.ok(!hidden.includes("Fetch the part from the stores"), "a part on the players' page is no canary");
+  const revealed = canaryStrings([], [], { objectives: [OBJECTIVE], revealed: new Set(["c9e9-the-errand/sign-for-it"]) });
+  assert.ok(!revealed.includes("Sign for it at a second desk"), "a revealed part is on the players' page by design");
+  assert.ok(revealed.includes("The officer wants the section to fail this errand."), "the GM's want stays a canary");
+  assert.deepEqual(canaryStrings([], [], { objectives: [OBJECTIVE], revealed: null }), ["The officer wants the section to fail this errand."], "when the world cannot be read, no hidden part is searched, and the GM's want still is");
+});
+
+/** A hub reading an empty Book and the objective above, with a GM seat that answers `answer` when asked what is revealed. */
+function hubWithObjectives(answer) {
+  const root = tmp();
+  const bookDir = path.join(root, "book");
+  const objectivesDir = path.join(root, "objectives");
+  mkdirSync(bookDir, { recursive: true });
+  mkdirSync(objectivesDir, { recursive: true });
+  writeFileSync(path.join(bookDir, "index.json"), JSON.stringify({ episodes: [] }));
+  writeFileSync(path.join(objectivesDir, `${OBJECTIVE.id}.json`), JSON.stringify(OBJECTIVE));
+  const hub = new Hub({ persistToken: false, log: () => {} });
+  hub.runDir = root;
+  hub.store = new RunStore({ dir: root, run: "t", seed: "s" });
+  hub.bookDir = bookDir;
+  hub.objectivesDir = objectivesDir;
+  const searched = [];
+  hub.seats.set("GM", { id: "GM", role: "gm", state: "ready", page: { evaluate: async () => answer() } });
+  hub.seats.set("P1", { id: "P1", role: "player", state: "ready", probe: async (name, list) => (searched.push(...list), { ui: [], documents: [] }) });
+  return { hub, searched };
+}
+
+test("the hub asks the world which hidden parts are revealed, and leaves those out of the scan", async () => {
+  const { hub, searched } = hubWithObjectives(() => ["c9e9-the-errand/fetch", "c9e9-the-errand/sign-for-it"]);
+  await hub.leak();
+  assert.ok(!searched.includes("Sign for it at a second desk"), "revealed in the world, so not searched");
+  assert.ok(searched.includes("The officer wants the section to fail this errand."));
+  const fresh = hubWithObjectives(() => ["c9e9-the-errand/fetch"]);
+  await fresh.hub.leak();
+  assert.ok(fresh.searched.includes("Sign for it at a second desk"), "still hidden, so searched");
+});
+
+test("when the GM's seat cannot say what is revealed, the scan says so and searches no hidden part", async () => {
+  const { hub, searched } = hubWithObjectives(() => {
+    throw new Error("Execution context was destroyed");
+  });
+  const text = await hub.leak();
+  assert.match(text, /hidden parts were not searched/);
+  assert.ok(!searched.includes("Sign for it at a second desk"));
+});
+
+test("the poller files what it cannot search as a rig finding, once a run, whichever path meets it first (the QA Agent)", async () => {
+  const { hub } = hubWithObjectives(() => {
+    throw new Error("Execution context was destroyed");
+  });
+  await hub.autoLeak();
+  await hub.autoLeak();
+  await hub.leak();
+  const blind = hub.store.findings.filter((f) => f.kind === "rig" && /hidden parts were not searched/.test(f.summary));
+  assert.equal(blind.length, 1, "the poller has no screen to print on, so it is filed, and only once");
+  assert.equal(blind[0].severity, "S2");
+});

@@ -5,7 +5,62 @@
 
 ---
 
-## Latest: 23 November · her answers on the cold open (C75, D163 to D165): the bead explained, the two, the sheets, the titles
+## Latest: 23 November · the bead settled, and the founders' secret rift research (C77, D167 to D169)
+
+**Asked.** Her answer to the bead explanation, relayed whole: she likes its shape; a possible hole (why crush, not
+close gently); the two must remember being held; and a new throughline, that the four have secretly researched
+opening rifts to bring the taken home, and that their research is what lets Baldwin cause the Second Impact. Her
+question: is she repeating the plot, or improving it? And an idea for the range.
+
+**Done.**
+
+- C77, and D167 (Q17 settled: the bead, kept for the day the door could be opened), D168 (the throughline; pending,
+  across Part One, Books Three and Four, Flashback 8 and `FOUNDERS.md`), D169 (the mad pilot at the range; pending
+  the Range's pass), locked. D163 says what the two remember: the inside, held alive.
+- The ledger first: S-research, the four's secret work, new; S-lid's holders and E-lid-test say the Lid was their
+  machine and its test their first door.
+- `RIFTS.md`, her account from the ground up: the honest answer (about half was there, in pieces; the reason that joins
+  them is new), the story in order with the two holes mended, who wants what, what the players can see, change and
+  sway, where it goes in, and her one choice (how the research reaches Baldwin; A, the fitter, recommended).
+- The Rules Agent has the range idea, with its timing squared against D156. `HOUSE-STYLE.md` section 1 has a row: the
+  guardians are the cause.
+
+**Checked.** `plot.mjs check` passes (0 errors). The quotations in `RIFTS.md` are found in her own words. `DEPTH.md`
+is unchanged by this run: D168 waits, pending, for each scene's edition.
+
+---
+
+## 23 November · three editions: the Induction, the cold open and the Mind's Eye (stage 3), and the gallery begun (C76, D166)
+
+**Asked.** The Boss: the editions of E0, the cold open and the Mind's Eye, from their working files; H6 decided as
+mine; and her note that the Mind's Eye's glimpses are full Stagecraft scenes with the cards in them.
+
+**Done.**
+
+- **The Induction.** Rewritten in `DEPTH.md` (archived as `DEPTH.096b114-before-E0-edition.md`): the evening, the page
+  for the players, who a recruit can be (any people, D160; hidden, D161; where recruits come from and which peoples
+  are made, mine), the ten backgrounds, the four questions round the table, the letter with Moonday, the reason for
+  the brought-forward date and the Young One (D162), the running order, and the first card in `DEPTH.md`. Read
+  back, two repairs: the Saucer Family's payoff (theirs to ask, never to answer: the marker stays shut until Book
+  Two), and a card line the rewrap had folded.
+- **The gallery.** A new section of Book One, `B1/the-gallery`, with a plan record: the page for the players, the
+  letter, Steve's five lines, and the rules for no death without choice, promotion, a hidden recruit's tell, a made
+  recruit, the backgrounds, Kurose's Lore, the record of the six, the count, and what the table saw.
+- **The cold open.** The first evening's order, the two wording fixes, Steve's fallback, the landing read again, the
+  two's amnesia, the names at the table, the reason the four kept the bead (mine, waiting with Q17), and its card.
+- **The Mind's Eye.** The seven fixes (Moonday accepted), each glimpse's cast for the stage (D166), the closing picture
+  over the From Up Here painting, its card, and the count as a rule. Read back: crowds had been left in the paint,
+  against her rule, and are now a few cards, or felt; D166 says so.
+- **A tool.** `tools/edition/rewrap.mjs` read a card's nested items as run-on lines; it now keeps them, with
+  `tools/edition/rewrap.test.mjs` (four tests, passing).
+- D148 to D150 now point at the sections that carry them; D156 too, still pending its first pick at the range.
+
+**Checked.** `plot.mjs check` passes (0 errors). E0, the cold open, the Mind's Eye and the gallery are stamped. The
+cards read: the Mind's Eye's is complete; E0 still wants its place and picture, the cold open its picture.
+
+---
+
+## 23 November · her answers on the cold open (C75, D163 to D165): the bead explained, the two, the sheets, the titles
 
 **Asked.** The Boss relayed her answers: explain the bead in depth before she decides Q17; the two who came out have
 a slow amnesia and any class; every flashback character is premade; the opening titles are made new.

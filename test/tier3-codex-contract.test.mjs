@@ -14,13 +14,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildCodexSource } from "../module/blank-inheritance/scripts/core/codex.mjs";
+import { loadModel } from "../tools/story/lib.mjs";
+import { codexFile } from "../tools/story/codex.mjs";
 import { buildJournalEntryData } from "../module/blank-inheritance/scripts/core/generators/journal.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const APP = path.join(repoRoot, "foundryvtt", "Foundry Virtual Tabletop", "resources", "app");
 const FOUNDRY_CONSTANTS = path.join(APP, "common", "constants.mjs");
-const codex = JSON.parse(readFileSync(path.join(repoRoot, "data", "campaign", "codex.json"), "utf8"));
+// the whole canon Codex, built in memory: the shipped file is empty since the old plot left (D154, tools/story/codex.mjs#shippedCodex),
+// and these are checks of how ANY Codex renders, so they run on the biggest one there is
+const codex = codexFile(loadModel());
 
 function startTags(html) {
   const tags = [];

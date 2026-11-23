@@ -35,6 +35,7 @@
  */
 
 import { contentHash, deriveFoundryId } from "../core/ids.mjs";
+import { releaseRetired } from "./retire.mjs";
 import { OWNERSHIP, PAPERS_FOLDER, filedAudience, handoutEntrySeed, mergeOwnership, planHandout } from "../core/handouts.mjs";
 import { documentEditFilename, documentEditSnapshot, editedSinceWritten, pageWords } from "../core/foundry-edits.mjs";
 import { writeStorageJson } from "./io.mjs";
@@ -70,6 +71,8 @@ export async function ensurePapersFolder() {
 
 async function upsertEntry(plan, folder) {
   const id = await deriveFoundryId(plan.entry.seed);
+  // a retired old-plot handout holding this id is copied whole into "Old plot (retired)" first, never reused (D154)
+  await releaseRetired(game.journal, id);
   const existing = game.journal.get(id);
   if (!existing) {
     return JournalEntry.create(

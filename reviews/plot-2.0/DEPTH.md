@@ -1613,27 +1613,125 @@ so that it can bend when your players do something better.
 
 ## Episode 0 · Induction
 
-*Before play · the six are made · level 1*
+*Before play · one evening, about three hours · the six are made · level 1*
 
-Each player makes a recruit, and each recruit gets a letter. The printed reporting date has been ruled through,
-"Monday next" is written beside it in pen, and a red stamp says BROUGHT FORWARD. Nothing explains it.
+Before the first evening of the story there is one evening without it. Your six players hear the terms of the
+game, make their recruits, tell you a little about them, and go home with a letter each. Nothing is rolled.
+
+**The page for the players.** You read it aloud at the start, and each player keeps a copy (Handout · The page for
+the players, in the gallery). It says how long the adventure runs, what it holds, how deadly it is, what happens
+when somebody misses an evening, the house rules, who a recruit can be, and that you will ask each of them what
+their recruit hopes for and fears.
+
+(Yours: no recruit dies unless the player chooses it (D148); levels by milestone only (D147); gear as promotion,
+with the quartermaster for what nobody stocks (D149); and the adventure's own backgrounds and Lore, picked at the
+Induction (D150). Mine ◇: that it is a page, read first, as GM Core's session zero settles the terms of a game
+before anybody makes a character.)
+
+**Who a recruit can be.** Anybody, of any people in the books (D160). A recruit is a young person who has just
+been called up. The call-up takes the young people of Kurose and the country round it, in the spring they come of
+age, and a recruit from further away came to live or work here and was called up as a resident. The peoples of the
+Pathfinder books walk as themselves. A recruit of a people of the Starfinder books is hiding who they are: under a
+glamour in the city, and by plainer means on the island, where a glamour wears thin, with a scarf, gloves, or a
+story told often enough. Like every hidden person in Kurose they have a tell, and the player chooses it. When the
+others find out, if they ever do, is that player's alone (Rule · A hidden recruit's tell). And a recruit may be of
+a made people (Rule · A made recruit).
+
+(Yours: any people, a made one included (D160). That the doctor tells a hidden recruit privately, at Intake
+Medicals, that he has seen what they are and will keep it, and that their family knows only of the call (D161).
+And, from your answers of September, that a hidden player character comes out to the others only when their player
+chooses, as people coming out of their shells to their friends. Mine ◇: where recruits come from; and which
+peoples count as made: the android, the leshy, and an automaton or a poppet if one is built, or any people the
+books say was built or grown rather than born. A people that was born and changed afterwards keeps the mother's
+line it was born with.)
+
+**The backgrounds.** Ten backgrounds are Kurose's own, offered first in the terminal and marked as the adventure's
+own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of SF2E's
+backgrounds are there too, except those that are Paizo's own story; the everyday ones are reskinned to Kurose.
+
+| Background | Who they are | Where it pays |
+| --- | --- | --- |
+| **Hiring-Hall Runner** | Ran errands for the freelances at the waterfront hiring hall, and knows a hundred faces | As Discussed; the Day Board; any fight that a brave freelance arrives at, because a recruit who knows them by name can call one off |
+| **Tram Family** | A conductor's child, who knows every line, stop and timetable | The Road In; The Train Back; the night tram, where Nozomi is the conductor; Hanae's timetable, with one line marked |
+| **Fish-Market Family** | Up at four for the auction, and on first-name terms with the whole hall | The Plot Room's call at the fish market, the busy auction that is attacked |
+| **Tug-Yard Hand** | Worked the tugs and lighters for the Salt Dogs, and is owed a favour | The tug and the crates off the point in The Road In; the tug yard, and the captain |
+| **Temple-Hill Child** | Grew up on the gods' hill, among the bell-ringers of twenty temples | The bell-post; the Dawnflower; the hall of names |
+| **Constable's Child** | A police family: a parent on the quays, and a kitchen full of opinions | Bell Street; Banba's counterfoil; Inspector Sumida's raids; the Harbour Court |
+| **Night-Ward Orderly** | Worked nights at the hospital, and has seen the city at its worst hours | The night ward; Intake Medicals; Medical's queues in Chapter Four |
+| **Saucer Family** | An old family of Kurose, who still leave a saucer out for the little ones and never say why | Home, and Visiting Day's question about a great-grandmother; the mitflits whom the city does not see |
+| **Behind the Curtain** | Grew up around the Paper Lantern, where the glamours come off | O-Riku's curtain; the hidden neighbours, and their tells |
+| **Back-Street Showman** | Worked the illusion shows that nobody admits to going to | A back-street show; Kiri's card, and her show |
+
+(Yours: unique backgrounds and Lore with fun payoffs in the plot, each explained in the terminal, with the
+adventure's own marked (D150). Mine ◇: which ten, and where each pays.)
+
+**Round the table.** Once the recruits are made, ask each player four things, and write the answers down.
+
+- Where does your recruit live, and so which road brings them in? (The Road In's ferry, lorry, tram or train, or
+  the letter on the mat at home.)
+- Who is home? Family in Kurose, or a letter to somebody a long way off.
+- What do they hope for here, and what are they afraid of?
+- Why do they report on Moonday next, when they could have run?
+
+And, if they like, and never because they must: who in the city do they already know?
+
+(Mine ◇. Each answer is read again. The road, at once, in The Road In. Who is home, on every liberty, at Home.
+Hope and fear, at each level mark. And why they stayed, on the night they meet the one who ran: Nozomi, on the
+night tram.)
+
+**The letter.** At the end of the evening each player is given a letter with their recruit's name typed on it
+(Handout · The letter). The printed reporting date has been ruled through, *Moonday next* is written beside it in
+pen, and a red stamp says BROUGHT FORWARD. Nothing explains it. If a player asks in character before Episode One,
+the Intake Office's counter in the city says *operational requirements*, and nothing else, and a family with a
+cousin on the island has heard that a pilot walked out. The true story is Taka's to tell at the Canteen, and the
+notice's, in Chapter Two.
 
 (Why it was brought forward. Nozomi led Section Four, the best section on the island, and she was the best pilot
 of last year's intake: this spring she was to be the first of them in a fighting machine. She went to one of
-Cicada's magic shows, and at the end of it somebody she trusted put a lens in her hand. She saw what is in the
-sky. The next morning she handed in her brassard, and walked out over the causeway. So the island moved everybody
-up a rung to fill the gap: Section Four onto harbour patrol a year early, and the drains down to the next intake,
-which it now needs two weeks sooner than it planned. Your players can find her in Chapter Two, conducting a tram.)
+Cicada's magic shows with the Young One, the Duty Lance's youngest pilot, whom she trusted, and at the end of it
+he put a lens in her hand. She saw what is in the sky. The next morning she handed in her brassard, and walked out
+over the causeway. One pilot like her was worth a section, and the harbour could not wait another spring for one,
+with more freelances on every ferry. So the island moved everybody up a rung: Section Four onto harbour patrol a
+year early, and the drains down to the next intake, which it now needs two weeks sooner than it planned. Your
+players can find her in Chapter Two, conducting a tram, and she will not say who took her.)
 
 (Yours since 22 November (N053): that it is said plainly, and that she is not refusing a call-up, because she
-answered hers a year ago. She has walked out of a service she was already in. Mine ◇: why one pilot leaving brings
-a whole intake forward.)
+answered hers a year ago. She has walked out of a service she was already in. Yours since 23 November (D162): that
+the Young One took her to the show, which nobody tells the six. Mine ◇: why one pilot leaving brings a whole
+intake forward; and the counter's answer.)
 
-(Why these six. No reason at all. Each of them carries, somewhere up a mother's line, a mitflit ancestor, and so
-do a great many people in this city. Nobody chose them: the letters went out before anybody had their blood. They
-are not chosen ones. They drew the same section, and that is luck. What the trace is good for comes at the end of
-this Book. What it means comes in Book Two, when a crowd of mitflits greets them as family, and a good many of
-their neighbours besides.)
+(Why these six. No reason at all. Each of them who was born carries, somewhere up a mother's line, a mitflit
+ancestor, and so do a great many people in this city. A recruit who was made carries nothing, and tests clean
+(D160). Nobody chose them: the letters went out before anybody had their blood. They are not chosen ones. They
+drew the same section, and that is luck. What the marker is good for comes at the end of this Book. What it means
+comes in Book Two, when a crowd of mitflits greets them as family, and a good many of their neighbours besides.)
+
+**To run it.** One evening, about three hours: the page (twenty minutes), the recruits made in the terminal
+(ninety minutes to two hours), the questions round the table (twenty minutes), and the letters (ten minutes). Your
+two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit.
+
+- **Levers.** Everything about their own recruit: their people, their background, their tell if they are hiding,
+  and their four answers.
+- **Landings.** *The record of the six* (Rule · The record of the six): each recruit's name, their people (hidden,
+  with their tell, or made), their background, their road in, who is home, their hope and fear, and why they
+  report. And for you alone, afterwards: the six classes read against each other (support that stacks, jobs that
+  two players both do, what a telepath does to an intrigue).
+- **Cannot happen.** Nothing on the page or in the terminal says anything of the marker, the screen or the
+  machines. No roll by another player reveals a hidden recruit. Nobody is told why the date was brought forward.
+
+**The mechanics.** An arrival · level 1 · six players
+
+- **Handout · The page for the players.** Read aloud at the start of the evening, to the whole table, and a copy
+  kept by each player.
+  - **What it does.** A manual: the terms of the game, settled before anybody makes a recruit.
+- **Handout · The letter.** At the end of the evening, one to each player, with their recruit's name typed on it.
+  - **What it does.** A key (where and when, and all six placed in Section Nine) and a mystery (the date ruled
+    through by hand, Moonday next, and the red stamp).
+- **Knows · The backgrounds.** Each recruit knows, with no roll, what their background's payoff gives (Rule · The
+  adventure's own backgrounds), wherever it falls in Book One.
+- **Pays.** For each recruit: their background, Lore and feat, made in the system; 150 credits of their own
+  things; one hero point at the start of the first evening of play, as every evening gives; and the letter, to
+  keep. Levels come by milestone (D147).
 
 ---
 
@@ -2259,6 +2357,181 @@ One more is on this page, because he plays in public:
 (Maestro Teo is a kasatha under a glamour, and the brother of Mrs. Sen, the laundress. His tell: listen closely,
 and the organ is playing more notes than two hands could.)
 
+### The gallery
+
+(Mine ◇, the way the mechanics are written (D139, D143): everything that a scene's card names is written once,
+here, and the reader opens it wherever it is named. The Induction brings the first entries; each scene's edition
+adds its own.)
+
+**Handout · The page for the players.** Read aloud at the start of the Induction, with a copy for each player. Its
+words:
+
+- **How long.** The adventure runs for about four to five years of evenings, on Mondays. Book One is twenty to
+  forty of them.
+- **What it holds.** The people here talk as harshly as real people do. Before we start, we agree the lines and
+  veils, and the safety tool that the table will use.
+- **How deadly.** The hard fights are hard. But no recruit dies unless their player chooses it. When yours would
+  die, they are out of the fight instead, alive, and the fight ends another way: captured, rescued, surrendering
+  or pulling back.
+- **When you miss an evening.** Your recruit is away for a reason in the story (another duty, or Medical), and
+  comes to no harm while away.
+- **Levels.** You level at milestones in the story, and the GM tells you when.
+- **Talking.** A good speech passes without a roll. If you would rather roll, roll.
+- **Hero points.** One each at the start of every evening, and more for heroic moments, up to three. Spend one to
+  reroll a check, or all of them to come back from the brink.
+- **Gear.** You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section
+  Nine is last in every queue. From your second level, each level brings promotion: credits to spend at the
+  stores. For something nobody stocks, ask the quartermaster.
+- **Your machine.** At the live-fire exercise you pick a Frame or a vehicle, and it becomes a second sheet that
+  you play. A machine walks only when three things allow it: its plate is signed, it is inside the mile it has
+  leave for, and it fits where it is going.
+- **Liberty and standing.** An hour a day in the city is yours, and brings small boons. How the city's groups see
+  Section Nine moves with what you do.
+- **Who you can be.** Any people of the books, made peoples too. Ten backgrounds are Kurose's own, marked in the
+  terminal, and each pays off in the story; so do seven Lore skills of the city's own.
+- **A secret, if yours has one.** If your recruit is hiding who they are, you choose their tell, and no roll by
+  another player will ever reveal it. When the others find out, if ever, is yours to decide.
+- **Your recruit's hope and fear.** The GM will ask what your recruit hopes for here and what they are afraid of,
+  and will come back to it at each new level.
+
+(Mine ◇, all of its words: the narrative half by the Plot Agent, and how deadly, levels, talking, hero points,
+gear and the machine by the Paizo Rules and Mechanics Agent.)
+
+**Handout · The letter.** One for each recruit, with their name typed on it, given at the end of the Induction.
+Its words (◇):
+
+> THE DIRECTORATE · INTAKE OFFICE · THE ISLAND, KUROSE
+>
+> To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of ~~[the printed date]~~ *Moonday next*, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court.
+>
+> *for the Adjutant*
+
+**Rule · No death without the player's choice.** D148, as a rule at the table (◇).
+
+- **When a recruit would die** (dying 4, or anything that kills outright), they do not. They fall unconscious and
+  stable at 0 Hit Points, their wounded value goes up by 1, and the fight ends by its Net: capture, rescue,
+  surrender or retreat, planned on its card before it is run.
+- **The player's choice.** A player may choose their recruit's death whenever it would come. It is theirs to
+  choose, never the dice's.
+- **Hero points.** Spending every hero point to avoid death (Player Core pg. 405) still works, and is still
+  better, because it adds no wounded.
+- **The machines.** A wrecked machine throws its pilot clear, hurt, never dead (`FRAME-SCALE.md`).
+
+**Rule · Promotion.** D149 and D156, in credits (◇), from GM Core's treasure and starting wealth by level.
+
+- **At Session 0.** Each recruit has 150 credits, GM Core's starting wealth for level 1, spent in the terminal on
+  what they bring from home. A Fish-Market Family recruit has 170, from Bargain Hunter.
+- **At Kit Issue.** The Directorate issues each recruit about 440 credits of kit: one player's share of GM Core's
+  treasure for level 1 (1,750 credits for four). Section Nine is last in the queue, so each player picks from what
+  is left on the docket: commercial grade and second-hand, every kind of thing still there, never the best of it.
+  Being last costs them quality, never the choice.
+- **At every level mark from 2.** Each recruit's share of GM Core's treasure for the new level, as credits to
+  spend at the island's stores on common items up to their level plus one: 750 at level 2, 1,250 at 3, 2,125 at 4,
+  3,375 at 5 and 5,000 at 6 (4,500, 7,500, 12,750, 20,250 and 30,000 for the six). These are GM Core's totals for
+  four players, divided by four, so that each of the six gets one player's share, as its rule for a bigger party
+  does.
+- **The quartermaster.** Anything rare is designed to order (D149), balanced at its level, and paid from the same
+  credits at its price.
+- **What it replaces.** Promotion takes the place of treasure found in play. The gifts that a level mark already
+  carries (six pairs of waders, a box of the first catch) stay, as small things on top.
+
+**Rule · A hidden recruit's tell.** For a recruit of a people that is hiding (◇).
+
+- **Among the six.** No roll ever reveals it to the other players' recruits. When the others find out, and whether
+  they ever do, is the hidden recruit's player's choice.
+- **In the city.** Nobody looks without a reason. When somebody has one (an inspector, a suspicious neighbour), it
+  is SF2E's disguise: the recruit's means of hiding are an Impersonate (Player Core pg. 198), and the person rolls
+  Perception against the recruit's Deception DC, in secret. A success notices that something is not as it seems,
+  never what; a critical success knows.
+- **At Intake Medicals.** The doctor sees it with no roll, and tells the recruit privately that he will keep it
+  (D161).
+
+**Rule · A made recruit.** D160, any people, in the rules (◇).
+
+- **Which peoples are made.** The android, the leshy, and an automaton or a poppet if one is built: any people the
+  books say was built or grown rather than born. A people that was born and changed afterwards keeps the mother's
+  line it was born with.
+- **In the terminal.** Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder
+  books'. The automaton and the poppet are not among them (both are Pathfinder's); either can be built for Foundry
+  on request, faithful to Pathfinder's own published ancestry, if the player asks the GM a week before Session 0.
+  The android, sf2e's own made people, has SF2E's Constructed feature (a +1 circumstance bonus to saves against
+  disease, poison and radiation), and otherwise plays as anybody does.
+- **The marker screen.** At Intake Medicals it is not a check: a made recruit tests clean (D160), and the doctor's
+  result is the story's.
+- **The machines.** Through Book One a made recruit picks a Frame or a vehicle at the live-fire exercise and plays
+  it as everybody does; its numbers come from its pilot (D158), so it is never weaker. At Book One's end five of
+  the six machines wake (D160). The made recruit's seat is then their own machine from Hangar Two (◇), and their
+  way into a Gen Two is the makers' medicine, offered later and at a price. Their machine keeps every refit
+  meanwhile, and Book Two weighs it against the Gen Twos, so that it is never a lesser seat (`FRAME-SCALE.md`,
+  requirement 4).
+- **On the page.** Nothing of the marker, the screen or the machines. The page says only that any people may be a
+  recruit, made peoples too. Which recruit is made goes in the record of the six.
+
+**Rule · The adventure's own backgrounds.** D150 (◇). Each is built as SF2E builds a background (Player Core pg.
+92): two boosts, one of two attributes and one free; training in one skill and in one Lore; and a skill feat of
+level 1 whose prerequisite that skill meets, each checked in sf2e's compendium. Its payoff is written as what the
+recruit knows without a roll, or as a step of attitude, so that a later scene's card can name it. Every attribute
+appears in at least one background's pair.
+
+| Background | Boosts | Skill | Lore | Feat | Its payoff, in the rules |
+| --- | --- | --- | --- | --- | --- |
+| Hiring-Hall Runner | Dexterity or Intelligence, and one free | Society | Mercenary Lore | Streetwise | Knows the Day Board's freelances by name: in any fight a freelance arrives at, one sentence calls one off, with no roll |
+| Tram Family | Dexterity or Wisdom, and one free | Piloting | Tramway Lore | Assurance (Piloting) | Knows every line, stop and timetable without a roll, so the marked line on Hanae's timetable is read at a glance; can drive a tram |
+| Fish-Market Family | Constitution or Charisma, and one free | Diplomacy | Fishing Lore | Bargain Hunter (and 20 credits more to start) | Knows the hall and every stallholder; when the auction is attacked, one word from them moves the crowd, with no roll |
+| Tug-Yard Hand | Strength or Constitution, and one free | Athletics | Sailing Lore | Hefty Hauler | The Salt Dogs owe them a favour: one call, once, which the Salt Dogs answer; knows the tug yard and its captain |
+| Temple-Hill Child | Wisdom or Charisma, and one free | Religion | Temple Hill Lore | Student of the Canon | Knows, without a roll, what each of the twenty temples' bells is said to mean: what the city knows, never the why |
+| Constable's Child | Strength or Charisma, and one free | Intimidation | Legal Lore | Intimidating Glare | Knows police forms and the Harbour Court's ways without a roll, so Banba's counterfoil reads at a glance; a constable meets them one step warmer |
+| Night-Ward Orderly | Constitution or Wisdom, and one free | Medicine | Hospital Lore | Battle Medicine | Knows the night ward's staff and routines without a roll: at Intake Medicals and in Medical's queues, they know whom to ask and the way round |
+| Saucer Family | Wisdom or Intelligence, and one free | Occultism | Old Kurose Lore | Dubious Knowledge | The mitflits, the little ones the city does not see, meet them one step warmer; at Home, Visiting Day's question about a great-grandmother is theirs to ask, at a table that has always left a saucer out |
+| Behind the Curtain | Dexterity or Charisma, and one free | Deception | Glamour Lore | Favored Disguise | Knows a hidden neighbour's tell when they see it, without a roll, but never another recruit's (Rule · A hidden recruit's tell); the Paper Lantern's people meet them one step warmer |
+| Back-Street Showman | Charisma or Intelligence, and one free | Performance | Stage Magic Lore | Fascinating Performance | Knows the back-street shows and their people: gets in, and backstage, with no roll; Kiri's card and her show mean to them what those scenes say they mean |
+
+**Rule · Kurose's own Lore.** D150 (◇). Seven Lore skills are this adventure's own, offered on the page and in the
+terminal: Kurose Lore (the city as a whole, and the one to take where an sf2e background offers the Lore of one
+city), Tramway Lore, Temple Hill Lore, Hospital Lore, Old Kurose Lore, Glamour Lore and Stage Magic Lore. Each is
+as narrow as GM Core asks a Lore to be (pg. 52). The others the backgrounds use (Mercenary, Fishing, Sailing and
+Legal Lore) are ordinary ones.
+
+- **What a Lore pays.** A Recall Knowledge check on its own subject is easy or very easy for the recruit who has
+  it (GM Core pg. 52), and a later scene's card may give it a Knows.
+- **How a recruit gets one.** Through a background, or through Additional Lore, a skill feat of level 1 with no
+  prerequisite.
+
+**Rule · The record of the six.** What you keep from the Induction (◇). For each recruit:
+
+- **Who.** Name; people, and whether hidden (with their tell) or made.
+- **What they chose.** Background, Lore and feat; what is left of their 150 credits.
+- **Their answers.** Road in; who is home; hope and fear; why they report on Moonday next.
+- **For you alone.** The class read of the six together.
+- **Nothing else yet.** Hero points start at one each on the first evening of play. Standing, attitudes and
+  liberty begin in Episode One.
+
+**Handout · Steve's five lines.** For Steve alone, before the first evening: in Foundry a journal page that only
+his user can see, or a whisper, never the shared screen. Its words: *Go down. Find what is left of it. Pick it up.
+Look back at your friends. Put it in your coat.* (◇ *Look back*, without *at your friends*, so that whom he looks
+back at, the three or all five, is Steve's to choose: waiting for you, `FOUNDERS.md` section 11.6.)
+
+**Rule · The count.** How many of the twenty bells rang in the night, drawn by the Bell Office's twenty pens and
+read on every kitchen wireless at dawn, with the weather. The rhyme that every child in Kurose knows teaches it,
+and each card that changes with the count names this rule.
+
+- **Its numbers.** One for a bad day; three and run home; seven's the red count; twenty's the end. On a three the
+  Duty Lance is at one hour's notice, with its crews in the mess; on a nought it stands down altogether.
+- **In the rules.** ◇ The count is never rolled. It is the story's, set day by day, and the GM reads it out. What
+  changes with it in a scene is written in that scene's own card, never here.
+- **What it keeps back.** What a nought can mean is the story's secret, and no card may let a check find it before
+  the story does.
+
+**Rule · What the table saw.** ◇ The Mind's Eye, and every Book's opening that follows its pattern (D140), shows
+the players things their recruits have not seen.
+
+- **The recruits.** A recruit learns any of it in play. A face is a stranger until met. A tell shown in a glimpse
+  is read by Perception against the person's Deception DC (Sense Motive, Player Core pg. 409), unless somebody
+  tells them.
+- **The players.** They play what their recruits know. A guess that a recruit could have made stands, and a good
+  guess is never punished.
+- **The cards.** No later card gives a Knows for something only a glimpse showed.
+
 ### How a scene is written here
 
 A scene in this Book is told the way the rest of the story is told: what your players meet, and then, in brackets,
@@ -2299,7 +2572,10 @@ So the count is three, and on a three every armed party in the city goes out loo
 
 *Five minutes · two hundred years before, and a long way west · told by you, with one old player*
 
-Before anybody has met their recruit, the table is shown one picture. Nobody is told where it is, or when.
+The first evening begins on the From Up Here painting: the bay, the city under its mountains, and the island on
+its causeway, on the screen while the table gathers, and nobody is told that it is part of the story. When
+everybody is in, the screen leaves Kurose. Before anybody plays their recruit, the table is shown one picture.
+Nobody is told where it is, or when.
 
 It is first light, on the longest day of the year. In the fields under the walls of a great city there is a
 crater, and it is still warm. The ground in it has turned to glass. For seventeen days there has been a sound in
@@ -2310,17 +2586,22 @@ Six people are standing on the rim. Four of them stand together: one huge and st
 horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and
 keep looking at their own hands.
 
+(The two came out of the rift at noon the day before, with a sort of amnesia (D163): it is why they keep looking
+at their own hands. Nothing about them rests on who they are until you have asked their players.)
+
 The one in horsehide goes down into the crater alone.
 
 The player who played him in your old campaign, Steve, has been asked beforehand, and has five lines on a screen
 that nobody else can see. Go down. Find what is left of it. Pick it up. Look back at your friends. Put it in your
-coat. He may do it however he likes, and he may add one thing of his own.
+coat. He may do it however he likes, and he may add one thing of his own (Handout · Steve's five lines). If Steve
+is not at the table, you tell the gnoll yourself, and nobody adds a thing.
 
 What is left is at the very bottom, in the glass: a dark bead with a violet heart, about the size of a plum stone.
 It is warm. Nothing else remains of the thing that crossed an island.
 
-He closes his hand on it. Then you begin Scene 1, and its first words are that a rift opened two hundred years ago
-on the far side of the world, and four heroes closed it.
+He closes his hand on it. Then the opening titles play, and Scene 1 begins: the mind's eye comes back to the From
+Up Here painting, and the first words anybody says in it come from every kitchen wireless: two hundred years since
+a rift opened on the far side of the world, and four heroes closed it.
 
 (Yours: a cold open of pure mystery, told by you, which asks nothing of your two new players, perhaps with one old
 player prepared in advance and a script on a screen. It ends on the discovery of something crucial, and then the
@@ -2337,6 +2618,12 @@ changed into something else, and that nobody who was there ever confirmed which.
 is the gnoll who has carried it, for two hundred years and through six or seven bodies. The worst test pilot on
 the island has it sewn into the lining of his coat.)
 
+(Why the four kept it, even from the council. Mine ◇, waiting for you with Q17. That night the council decided to
+tell nobody that the taken were alive, because nobody else could ever be reached. A door to thousands of living
+people is the one thing that silence could not survive: the council, or the church, would have had it destroyed,
+because Pharasma's highest clergy believe that a rift unmakes souls. So the four kept it, and said nothing, for
+the day the door could be opened. It is the first secret they keep from the people who keep secrets.)
+
 (Two others that would do the same work. The morning after Whale Night: one of the four strips a gun that saved a
 town, unbolts its crest, reads the name underneath, and bolts the crest back on. Or a clean laboratory, forty-two
 years ago: a careful young chemist, a jar that nobody wanted, and a thread hanging over it with an eye at its
@@ -2345,9 +2632,24 @@ tip.)
 **To run it.** Five minutes.
 
 - **Levers.** None for the table. For one player: how a gnoll picks up the end of the world.
-- **Landings.** *What he added.* Write it down. It is true from now on.
+- **Landings.** *What he added.* Write it down. It is true from now on, and it is read again in Flashback 8, and
+  wherever the bead is next seen.
 - **Cannot happen.** Nobody is named. Nobody says what the bead is, or where this is. The two who stand apart are
   not explained.
+
+(Four of your players will know their old characters by their shapes, and one of them may say a name aloud. It
+costs little: the founders are famous, and the mind's eye keeps their names back for effect, not as a secret. Ask
+your old players beforehand to keep the names to themselves if they can, and let it go if they cannot. If a new
+player asks who they are, the answer is: you will see. Mine ◇. And the opening titles, between this and Scene 1,
+are yours since 23 November (D165): kept, and made new; their place in the evening is mine.)
+
+**The mechanics.** An arrival, told by the GM · level 8 · PF2E · six players
+
+- **Handout · Steve's five lines.** Before the evening, to Steve alone, on a private screen.
+  - **What it does.** A key: the gnoll's few moments, which Steve plays, and what he adds is true from then on.
+- **Knows · The old players.** The four old players know their own characters on the rim by their shapes, with no
+  roll; they keep the names to themselves if they can.
+- **Pays.** Nothing in the rules. The cold open pays wonder, and one old player's moment.
 
 ### Scene 1 · The Mind's Eye
 
@@ -2363,8 +2665,12 @@ later; the mayor and his secretary at a rally in the fish market district, where
 mind's eye going wherever it likes, as in a television show; and at the end it finds your players, and they begin
 to act. Mine ◇: which glimpses, in what order, and what each of them keeps back.)
 
-It begins from very high up, over the picture of the world: the bay, the city under its mountains, and the black
-island on its causeway. Then it drops.
+(Yours since 23 November (D166): each glimpse is a full Stagecraft scene, with its people as cards on the stage,
+never painted into its picture. So each glimpse below ends with its cast: who stands there as a card, what each is
+doing, and the one moment that sells it.)
+
+It begins where the table began: from very high up, over the From Up Here painting, the bay, the city under its
+mountains, and the black island on its causeway. Then it drops.
 
 **Dawn: the count.** At the foot of the temple hill, in a narrow office with two clerks, a brass recorder has
 drawn a line through the night for every stroke of every bell: twenty pens over a strip of paper. A patient young
@@ -2374,31 +2680,42 @@ closed it. The count is nought. Fair, with showers.* In a lane on the Slope, chi
 child knows: one for a bad day, three and run home, seven's the red count, and twenty's the end. At the end of the
 lane a woman unpacks the bag that stands by her door, and packs it again.
 
-(Who she is: Miss Tanuma, of the Bell Office, whom the six can visit. Pinned above her desk is a strip from last
-month with a pencilled question mark beside a two, and that is what she would like somebody to explain. The
+(Who the clerk is: Miss Tanuma, of the Bell Office, whom the six can visit. The woman with the bag is nobody in
+particular, which is the point: every family keeps one packed by the door. Pinned above her desk is a strip from
+last month with a pencilled question mark beside a two, and that is what she would like somebody to explain. The
 wireless's line is this year's: it is the two-hundredth year, and the reading is in early summer. The rhyme is
 mine, and it teaches the count. What the glimpse keeps back: what a nought can mean.)
 
+*On the stage.* Miss Tanuma at the recorder of twenty pens, tearing off the night's strip and lifting the
+telephone; the woman in the lane with the bag by her door, a face in the crowd. The skipping children are two
+small cards at the end of the lane, or only their rhyme. The moment: every kitchen's wireless warming up, and *the
+count is nought*.
+
 **Morning: the arm.** Up on the hill stand twenty towers, each over a bell that no hand rings, and nobody who
 lives beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every
-morning. In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a statue of the goddess
-with one arm. Every image of her in the city has one. A small boy asks where the other arm went. It was lost
-holding something back, the sister says, and the goddess can still feel her fingers. Under the eaves a kite is
-tied off, and something small and pale slips back inside the loft.
+morning. In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of
+the goddess. Every image of her in the city has only the one. A small boy asks where the other arm went. It was
+lost holding something back, the sister says, and the goddess can still feel her fingers. Under the eaves a kite
+is tied off, and something small and pale slips back inside the loft.
 
 (Who: Sister Marit, who tells the approved story and believes it, and the hill, which never sleeps. The thing in
 the loft is Rand, where it lives (D128), and the six find it in Book Two. What the glimpse keeps back: what the
 arm was holding.)
 
+*On the stage.* Sister Marit, a sunflower in a sister's habit, with her duster; the small boy, asking. The man
+counting the towers is a card on his step, or only told. The kite under the eaves is in the picture, and the pale
+thing in the loft is a movement there, never a card. The moment: something pale at the eaves, gone before anyone
+looks twice.
+
 **Late morning: open for business.** In the fish market district a tanuki with a belly like a temple drum stands
-on a fish crate at the top of the market steps, in a good suit, and the porters and fishwives cheer him. He has a
-voice like a foghorn. He promises the market a new roof by summer, and pats his belly. At his elbow a tidy young
-kitsune writes it into a black book. A fishwife asks the secretary whether the mayor will keep his word. *The
-mayor always keeps his word,* he says, and for a breath there is a little blue fire at his ears. A man in grey
-gloves hands up an envelope from a steelworks, for the roof. Then a single bell rings on the hill, and every face
-in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels
-go everywhere. The tanuki laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to
-him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
+on a fish crate at the top of the market steps, in a good suit, and the porters and fishwives cheer him by name:
+*O-ka-be!* He has a voice like a foghorn. He promises the market a new roof by summer, and pats his belly. At his
+elbow a tidy young kitsune writes it into a black book. A fishwife asks the secretary whether the mayor will keep
+his word. *The mayor always keeps his word,* he says, and for a breath there is a little blue fire at his ears. A
+man in grey gloves hands up an envelope from a steelworks, for the roof. Then a single bell rings on the hill, and
+every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips
+over, and eels go everywhere. The tanuki laughs: *not mine!* Then he spreads his arms, and the whole market shouts
+it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
 
 (Who: Mayor Okabe and Mr. Ibuki (D130), and Mr. Pell of Croglang Works. The belly is the mayor's tell, and he is
 bluffing about the roof. The fire is the secretary's: he cannot say a false thing without it showing, and the
@@ -2406,17 +2723,26 @@ mayor does not always keep his word. The envelope is the landlord's first appear
 the six hear it again at the fish market in Episode Four, and at the reopening rally in Chapter Four. What the
 glimpse keeps back: who pays for what.)
 
+*On the stage.* Mayor Okabe on his fish crate; Mr. Ibuki at his elbow, writing in the black book; the fishwife who
+asks; Mr. Pell in his grey gloves, with the envelope. The market is felt, never painted: its roar, and the shadows
+of its awnings and crates. The moment: the one bell, every face turning up to the hill, and the eels everywhere.
+
 **Afternoon: the Day Board.** On the waterfront a goblin with a stick of chalk and a hand bell writes wages up a
-blackboard twenty feet long, while a ferry from the far side of the world puts another twenty swords ashore: three
-brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks for a receipt for
-its own luggage. A freelance asks the goblin whether the little blue ones are her cousins, and she rings the bell
-in his face. Two companies square up over a warehouse job. She says one word and a number, and both of them take
-it at half the pay. Nobody draws. Nobody ever dies on her floor.
+blackboard twenty feet long, while the ferry puts another twenty swords ashore, come from as far as the far side
+of the world: three brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks
+for a receipt for its own luggage. A freelance asks the goblin whether the little blue ones are her cousins, and
+she rings the bell in his face. Two companies square up over a warehouse job. She says one word and a number, and
+both of them take it at half the pay. Nobody draws. Nobody ever dies on her floor.
 
 (Who: Auntie Chalk, and the freelances: the people who came from all over the world to fight the end of it, and
 who make every scuffle in Kurose dangerous. The automaton is Brother Nine, of the Ninth Hour. The six meet her
 people in the storm drain on their first night, and her at the Day Board. What the glimpse keeps back: nothing. It
 is the most dangerous room in the city, and the best run.)
+
+*On the stage.* Auntie Chalk on her ladder, with her chalk and her hand bell; Brother Nine, asking for a receipt
+for his own luggage; the three brothers in matching armour, as one card; the woman with the bow taller than she
+is; the freelance who asks about her cousins. The two companies are two or three cards a side, or only told. The
+moment: the bell rung in his face.
 
 **Evening: the Harbour Gnoll.** In the harbour square, children on their way home from cram school rub the toe of
 a bronze gnoll in a long coat, twice the size of life, for luck in tomorrow's examination, and it shines. A man
@@ -2431,6 +2757,11 @@ who is the same gnoll in another body, though nobody in the square could know it
 third day. What the glimpse keeps back: whose fault the seven were, and who the statue is. The word over the gate
 is mine.)
 
+*On the stage.* The man selling black paper whales. The bronze gnoll is a statue, so it is in the painting, and
+one small card is a child rubbing his toe. The far machine falling over is a moment on the stage, and the large
+shape climbing out of it is a small silhouette in that moment, never a card with a face. The moment: the island's
+lamps coming on, READY over the gate, and far off the machine falling over.
+
 **Night: the open window.** On the Slope a tea house has closed for the night. At a corner table, by a window that
 is open in all weathers on the side that faces the hill, an old man sits and listens. On the shelf by the window
 are a photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella. Somewhere below, a
@@ -2443,11 +2774,19 @@ constable; and the flute, which is Rupiah at his night music (D135), though nobo
 to see who plays it. What the glimpse keeps back: what nineteen bells rang for, and why the old man keeps his
 window open.)
 
+*On the stage.* Manako at the corner table by the open window; Hori at the depot, on his round. The flute is a
+sound only. The moment: the old man reaching over to turn off the wireless; then a bell, and the watchman stopping
+dead.
+
 **The six.** Then the mind's eye goes looking for somebody, and it finds the first of your players. Ask each of
 them where their recruit is tonight: on a night ferry, in a lodging house, at home, on a bench. Each has the
-letter, with its reporting date ruled through, *Monday next* written beside it in pen, and BROUGHT FORWARD in red.
-What are they doing with it? Then go round the table once, and ask: what did the people who raised you tell you to
-do when the bells ring three?
+letter, with its reporting date ruled through, *Moonday next* written beside it in pen, and BROUGHT FORWARD in
+red. What are they doing with it? Then go round the table once, and ask: what did the people who raised you tell
+you to do when the bells ring three? Or, if they grew up somewhere else, what were they told when they came?
+
+(Mine ◇: then the mind's eye rises back over the From Up Here painting, by night if a night version can be made,
+and each recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the
+scene's first picture and its last.)
 
 Then it is morning, and Scene 2.
 
@@ -2458,18 +2797,28 @@ deliberate: the founders' names, how the rift began, whose fault the seven were,
 what nineteen bells rang for last spring. That last is the first real mystery of the campaign, and it is given to
 them as an old embarrassment that everybody would rather forget.)
 
-**To run it.** About twenty minutes: the picture from very high up, six glimpses of two or three minutes each with
-a picture of its own, and then the six.
+**To run it.** About twenty minutes: the picture from very high up, six glimpses of two or three minutes each,
+each a stage with a picture of its own and its people as cards (D166), and then the six.
 
 - **Levers.** None until the last. Then each player says where their recruit is tonight, and answers one question,
   once round the table.
 - **Landings.** Write down each answer about the bells. They are said back to your players twice: tomorrow
   afternoon, when a tea room empties on a three, and in Bell Street, when they have to tell a crowd to do the
-  opposite of what everybody was raised to do. And write down where each recruit spent the night: Scene 2 begins
-  from it.
+  opposite of what everybody was raised to do. An answer of *nobody told me* is a landing too: that recruit is the
+  table's newcomer to the bells. And write down where each recruit spent the night: Scene 2 begins from it.
 - **Cannot happen.** Nobody in a glimpse is named, except the mayor, whom his market names for him. Nothing that
   the scene keeps back is given away. If a player asks how the rift began, or what the nineteen were for, they get
   what any child in Kurose would say: nobody knows.
+
+**The mechanics.** An arrival · level 1 · six players
+
+- **Knows · The rhyme.** A recruit raised in Kurose knows the rhyme, and so the count, with no roll (Rule · The
+  count). One who came from elsewhere knows what they were told when they came, or nothing, and that answer is a
+  landing: Bell Street reads it.
+- **Knows · The letter.** Every recruit has their letter from the Induction, with its date ruled through and the
+  red stamp; what they do with it tonight is the player's answer, never a roll.
+- **Pays.** Nothing in the rules. The scene pays the city's common knowledge, and faces before names (Rule · What
+  the table saw).
 
 ### Scene 2 · The Road In
 

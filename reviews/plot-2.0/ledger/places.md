@@ -514,7 +514,7 @@ status: off the map
 
 ## at-absalom · Absalom
 card: absalom
-meant: The great city on Kortos (the card); the cold open, two hundred years before, in the fields under its walls, at first light on the longest day (B1.C1.E1/cold-open-first-light).
+meant: The great city on Kortos (the card); the cold open, two hundred years before, in the fields under its walls, at first light on the longest day: a flashback, so a meta place off the Kurose map, abroad, as the Boss Agent decided on 23 November (B1.C1.E1/cold-open-first-light).
 stands: off the map
 checked: 2026-11-22 · its card puts it on Kortos; it is reached only in flashbacks and later Books, never on this map
 status: off the map
@@ -953,3 +953,10 @@ stands: point 6975, 6168
 at: 6975, 6168 · in the map region landing-end (The Landing End)
 checked: 2026-11-22 · a point inside the headquarters building (2,627 m2), beside the registry: the island's own records belong with the office that logs its post, a few doors from the Deputy Director and the Plot Room. The honest archive, which Rand took, is elsewhere, under Sarenrae's roof (at-archive)
 status: valid
+
+## at-lobby · The landing scene, Blank Inheritance (Session 0)
+meant: A meta place, decided by the Boss Agent on 23 November: the Induction, Session 0, is played out of character, so its place is the landing scene itself, "Blank Inheritance" (sourceId lobby, with her From Up Here painting); nobody travels to it, and it has no place on the Kurose map (E0).
+about: Not a place in Kurose: the scene everybody arrives in when Foundry opens, her painting of the city seen from up here, where the table meets out of character and the six are made. At the table: the induction, the first look at the city from above, and nothing on the map to travel to.
+stands: off the map
+checked: 2026-11-23 · a meta place by the Boss Agent's decision: Session 0 is out of character, so it stands on Foundry's landing scene and not on the map; no building is needed and none is taken
+status: off the map

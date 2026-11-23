@@ -27,7 +27,7 @@
 
 import { syncCodex } from "./codex.mjs";
 import { applyRepoAttitudeRequests, foldLegacyAttitudeStores } from "./attitude-ledger.mjs";
-import { retireDocument } from "./retire.mjs";
+import { registerRetireSettings, retireDocument, retireOldPlayJournals } from "./retire.mjs";
 import {
   BUILD_STAMP_PATH,
   changesSince,
@@ -69,6 +69,8 @@ export function registerWorldSyncSettings() {
   // What this world was last brought up to. World-scoped: it is a fact about
   // the world's documents, not about one browser.
   game.settings.register(MODULE_ID, SETTING, { scope: "world", config: false, type: Object, default: {} });
+  // the old plot's play journals, retired once (foundry/retire.mjs#retireOldPlayJournals, D154 step 3)
+  registerRetireSettings();
 }
 
 /** The world's own record: { buildId, appliedAt, trigger }. */
@@ -186,6 +188,9 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
 
   const episodePaths = episodePathsFor(serverBuild);
   const content = await step("the content sync", () => runRealContentSync({ quiet: true, episodePaths }));
+  // The old plot's play journals, once (D154 step 3): their pages into retired copies, the Papers taken back and retired. Before
+  // the Codex is written, because writing it replaces the whole journal, and its old pages must be kept, not deleted.
+  const cutover = await step("retiring the old plot's play journals", () => retireOldPlayJournals());
   // The Codex: the GM-only journal canon builds, written only when canon has changed (design/linked-story.md).
   const codex = await step("writing the Codex", () => syncCodex());
   const built = await step("building the scenes", () => buildSceneSet({ notify: false }));
@@ -214,7 +219,11 @@ async function applyBuild({ trigger, serverBuild, appliedBuildId, notice }) {
     duplicates: duplicates?.removed ?? [],
     quarantined: strays?.moved ?? []
   };
-  report.documents = { retired: documents?.retired ?? [], kept: keptEditedDocuments(content) };
+  report.documents = {
+    retired: [...(documents?.retired ?? []), ...(cutover?.skipped === false ? [...cutover.pages.map((p) => `${p} (old plot's pages)`), ...cutover.journals.map((j) => `${j} (Papers)`)] : [])],
+    kept: keptEditedDocuments(content)
+  };
+  report.cutover = cutover ?? null;
   report.problems.push(
     ...(built?.problems ?? []),
     ...contentProblems(content),

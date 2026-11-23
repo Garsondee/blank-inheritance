@@ -889,7 +889,7 @@ told: P1.13/the-chemist
 
 ## E-lid-test · The Lid is tested, and three are taken
 when: 4879-09 | Rova 4879
-what: The Council wants proof that the Lid works. A reduced charge is tested at sea. Three technicians are taken. They are filed as dead in a boiler explosion. The scar never closes
+what: The Council wants proof that the Lid works. A reduced charge is tested at sea. Three technicians are taken. They are filed as dead in a boiler explosion. The scar never closes. For the four it was their first door to the taken, and they could not close it gently (D168)
 leaves: The Glass Shoal
 mark: ◇
 told: P1.13/the-chemist

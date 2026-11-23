@@ -548,18 +548,33 @@
  },
  "E0": {
   "refs": {
-   "E0": "6c495c70c56f",
-   "E-nozomi": "26b9abe06668",
+   "E0": "895607ecddce",
+   "E-nozomi": "618a95c7b72f",
    "mother": "1732ed2d08a3",
-   "nozomi": "9d262b616bd7",
-   "the-six": "76202d237c4d",
-   "directorate": "d7751d33258b",
+   "taka": "7cc0c6a0023d",
+   "hanae": "da79d82494c7",
+   "kiri": "2c4fd74612bd",
+   "young-one": "88a25d3051a4",
+   "sumida": "193ef1f1a103",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
+   "banba": "b4d5582855e6",
+   "riku": "d14bea7b79f6",
    "cicada": "65c03f029e40",
+   "duty-lance": "edc7d8e11d74",
+   "freelances": "6a40245aa8c6",
    "mitflits": "32b8166c4e19",
-   "section-four": "3c19a2a54c15"
+   "section-four": "f72b9ac97fd2",
+   "salt-dogs": "6f40a8bd7b65",
+   "kurose": "deb70d82ff29",
+   "bell-street": "470a3d06ab14",
+   "paper-lantern": "7eb6df0e2cd8",
+   "hall-of-names": "0de6b3ffcd2d",
+   "night-tram": "475a5b2b27a1",
+   "dawnflower": "56e8809aaf9f"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-23",
+  "how": "re-read"
  },
  "B1": {
   "refs": {
@@ -606,7 +621,7 @@
    "marit": "80283ecc3134",
    "tanuma": "da8742b3bef7",
    "mayor": "26bcbf8f55ff",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "ibuki": "9d919c113ffa",
    "pell": "e9da0752b934",
    "chalk": "5f135470a3d8",
@@ -623,7 +638,7 @@
    "croglang-works": "f5e624a2c676",
    "croglang-hold": "ac7e4d6b54d0"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-23",
   "how": "re-read"
  },
  "B1.C1.E1.S2": {
@@ -3115,11 +3130,12 @@
   "refs": {
    "B1.C1.E1/cold-open-first-light": "12132a263051",
    "S-bead": "8bc5e29d0734",
+   "council": "3f6d66ba991e",
    "kurose": "deb70d82ff29",
    "flower": "8eb30e4d3ad2",
    "knot": "24d306debbfa"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-23",
   "how": "re-read"
  },
  "B1.C2/the-world-answers": {
@@ -3567,5 +3583,27 @@
   },
   "on": "2026-11-22",
   "how": "C46: written on 22 Nov from D130, and read back in full against S-lifeboat, V-mayor and the cards; it agrees with them. With her go-ahead."
+ },
+ "B1/the-gallery": {
+  "refs": {
+   "B1/the-gallery": "e760bc2fa642",
+   "mother": "1732ed2d08a3",
+   "hanae": "da79d82494c7",
+   "kiri": "2c4fd74612bd",
+   "the-six": "0e4cdaa988f2",
+   "banba": "b4d5582855e6",
+   "directorate": "d7751d33258b",
+   "duty-lance": "edc7d8e11d74",
+   "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
+   "salt-dogs": "6f40a8bd7b65",
+   "kurose": "deb70d82ff29",
+   "bell-office": "362f799b9d92",
+   "paper-lantern": "7eb6df0e2cd8",
+   "gifts": "e91d7b42132f",
+   "gen-two": "94b1a75472b6"
+  },
+  "on": "2026-11-23",
+  "how": "re-read"
  }
 }

@@ -10,14 +10,18 @@
  * (retired)" folders hold the old documents, unflagged but for the retired record, hidden from players, scenes off the
  * navigation; a second sync changes none of them; the GM Book has no episode and shows none; the landing scene is the 2.0 lobby
  * ("Blank Inheritance", kind landing, sourceId lobby, in "Lobby", place-from-up-here.webp), the table is on a live scene, and
- * no fallback "Directorate HQ — Lobby" was made. Then it joins as a player and checks they can see no retired document.
+ * no fallback "Directorate HQ — Lobby" was made. Step 3 (the cut-over, core/retire.mjs#CUTOVER_SETTING): the cut-over has run;
+ * the live Notebook, The Story So Far, Objectives and Codex hold no page from before it nor one tied to an old scene or objective;
+ * the Codex holds only what the build ships; no Papers handout from an old id is live; no retired page grants a player; and, after
+ * the admin panel's reset (run it first), no RESET_SETTINGS value holds an old id. Then it joins as a player and checks they can
+ * see no retired document and can open no page of the old plot's play.
  * It changes nothing in the world but what the sync itself does.
  */
 
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..");
@@ -37,7 +41,7 @@ const oldIds = new Set();
 const walkIds = (v) => {
   if (Array.isArray(v)) return v.forEach(walkIds);
   if (v && typeof v === "object") {
-    for (const k of ["id", "sourceId"]) if (typeof v[k] === "string") oldIds.add(v[k]);
+    for (const k of ["id", "sourceId", "handoutId"]) if (typeof v[k] === "string") oldIds.add(v[k]);
     Object.values(v).forEach(walkIds);
   }
 };
@@ -50,8 +54,9 @@ const walkDir = (dir) => {
       oldIds.add(e.name.replace(/\.json$/, ""));
       try {
         const data = JSON.parse(fs.readFileSync(p, "utf8"));
-        // the whole-file ids only, except the two registries whose entries are each a synced document
-        if (/scene-set\.json$|stages\.json$|npc-roster\.json$/.test(e.name)) walkIds(data);
+        // the whole-file ids only, except the registries whose entries are each a synced document, and the old GM Book, whose
+        // scene ids key The Story So Far's pages and whose handoutIds name the Papers (step 3)
+        if (/scene-set\.json$|stages\.json$|npc-roster\.json$/.test(e.name) || p.includes(`${path.sep}book${path.sep}`)) walkIds(data);
         else if (typeof data?.id === "string") oldIds.add(data.id);
       } catch { /* not JSON we can read: its file name is enough */ }
     }
@@ -59,6 +64,7 @@ const walkDir = (dir) => {
 };
 walkDir(path.join(OLD, "data"));
 walkDir(path.join(OLD, "module"));
+walkDir(path.join(OLD, "canon"));
 // what the 2.0 build still has wins: an id the live build ships is not an old id (the lobby landing, the-city hub, test beds)
 const liveIds = new Set();
 for (const f of [path.join(repo, "data", "campaign", "scene-set.json"), path.join(repo, "module", "blank-inheritance", "stagecraft", "stages.json")]) {
@@ -165,6 +171,53 @@ try {
   check("GM Book: opens", book.open, book.text.slice(0, 160));
   check("GM Book: shows no old episode", !/Mother's Maiden Name|Head Height|Intake Medicals|The Road In|Kit Issue|Flood Tunnel/i.test(book.text), book.text.slice(0, 200));
 
+  // step 3: the journals made in play, the Papers and the Codex (the one-shot cut-over, core/retire.mjs#CUTOVER_SETTING)
+  const play = await gm.evaluate((ids) => {
+    const M = "blank-inheritance";
+    const old = new Set(ids);
+    const cut = game.settings.get(M, "oldPlotCutover") ?? {};
+    const at = Date.parse(cut.at ?? "") || null;
+    const live = ["notebook", "storySoFar", "objectives", "codex"].map((flag) => {
+      const j = game.journal.find((x) => x.getFlag(M, flag) === true && !x.flags?.[M]?.retired);
+      const pages = j ? j.pages.contents.map((p) => ({ name: p.name, created: p._stats?.createdTime ?? 0, scene: p.flags?.[M]?.scene ?? null, objective: p.flags?.[M]?.objective?.id ?? null })) : [];
+      return {
+        flag, name: j?.name ?? null, total: pages.length,
+        beforeCut: pages.filter((p) => !at || p.created < at).map((p) => p.name),
+        oldTies: pages.filter((p) => old.has(p.scene) || old.has(p.objective)).map((p) => `${p.name} [${p.scene ?? p.objective}]`)
+      };
+    });
+    const handoutsLive = game.journal.filter((j) => j.flags?.[M]?.handout && !j.flags[M].retired).map((j) => ({ name: j.name, id: j.flags[M].handout.id ?? null }));
+    const retired = game.journal.filter((j) => j.flags?.[M]?.retired);
+    const copies = retired.filter((j) => j.flags[M].retired.pagesFrom).map((j) => `${j.name}: ${j.pages.size} page(s), in ${j.folder?.name ?? "no folder"}`);
+    const grants = (o) => Object.entries(o ?? {}).some(([k, v]) => v > 0 && (k === "default" || !game.users.get(k)?.isGM));
+    const pageLeaks = retired.flatMap((j) => j.pages.filter((p) => grants(p.ownership)).map((p) => `${j.name} / ${p.name}`));
+    return { cut, at, live, handoutsLive, copies, pageLeaks };
+  }, ids);
+  console.log(`cut-over: ${JSON.stringify({ at: play.cut.at ?? null, pages: play.cut.pages ?? [], journals: play.cut.journals ?? [] })}`);
+  for (const c of play.copies) console.log(`  retired copy: ${c}`);
+  check("the cut-over has run, once, and recorded it (oldPlotCutover)", Boolean(play.at), JSON.stringify(play.cut).slice(0, 200));
+  for (const j of play.live) {
+    if (!j.name) { console.log(`  ${j.flag}: no live journal in this world`); continue; }
+    check(`${j.name}: no live page from before the cut-over (the old plot's play)`, j.beforeCut.length === 0, `${j.beforeCut.length} of ${j.total}: ${j.beforeCut.slice(0, 5).join("; ")}`);
+    check(`${j.name}: no live page tied to an old scene or objective`, j.oldTies.length === 0, j.oldTies.slice(0, 5).join("; "));
+  }
+  const shippedCodex = JSON.parse(fs.readFileSync(path.join(repo, "data", "campaign", "codex.json"), "utf8"));
+  const codexLive = play.live.find((j) => j.flag === "codex");
+  check("the Codex holds only what the build ships (empty since the old plot left; tools/story/codex.mjs#shippedCodex)", !codexLive.name || codexLive.total === shippedCodex.entries.length, `${codexLive.total} page(s), the build ships ${shippedCodex.entries.length}`);
+  const oldHandouts = play.handoutsLive.filter((h) => oldIds.has(h.id));
+  check("no live Papers handout from the old plot (each retired whole, taken back from the players)", oldHandouts.length === 0, oldHandouts.map((h) => `${h.name} [${h.id}]`).join("; "));
+  check("no retired journal's page still grants a player its own level", play.pageLeaks.length === 0, play.pageLeaks.slice(0, 5).join("; "));
+
+  // the old run's play state: after the admin reset, no setting a reset returns to the start holds an old id
+  const { RESET_SETTINGS } = await import(pathToFileURL(path.join(repo, "module", "blank-inheritance", "scripts", "core", "admin.mjs")).href);
+  const state = await gm.evaluate((keys) => Object.fromEntries(keys.map((k) => { try { return [k, JSON.stringify(game.settings.get("blank-inheritance", k) ?? null)]; } catch { return [k, null]; } })), [...RESET_SETTINGS]);
+  // compound ids only (a hyphen): a bare word like "morning" is a value, not a sign of the old plot
+  const compound = ids.filter((id) => id.includes("-"));
+  for (const [key, json] of Object.entries(state)) {
+    const found = json ? compound.filter((id) => json.includes(`"${id}"`)) : [];
+    check(`play state "${key}" holds no old id`, found.length === 0, found.slice(0, 5).join(", "));
+  }
+
   // the landing
   const landing = await gm.evaluate((since) => {
     const M = "blank-inheritance";
@@ -198,17 +251,20 @@ try {
   else {
     const p = await join(playerName);
     await sleep(4000);
-    const seen = await p.evaluate(() => {
+    const seen = await p.evaluate((cutAt) => {
       const M = "blank-inheritance";
       const vis = (coll) => coll.filter((d) => d.visible !== false && (d.testUserPermission ? d.testUserPermission(game.user, "LIMITED") : true));
       const retiredSeen = [game.actors, game.journal, game.scenes].flatMap((c) => vis(c).filter((d) => d.flags?.[M]?.retired).map((d) => d.name));
+      // any page this player can open, in any journal, made before the cut-over: the old plot's play (the Notebook, the recaps, the letters)
+      const oldPages = game.journal.contents.flatMap((j) => j.pages.contents.filter((pg) => pg.testUserPermission(game.user, "LIMITED") && (!cutAt || (pg._stats?.createdTime ?? 0) < cutAt) && (j.flags?.[M]?.retired || ["notebook", "storySoFar", "objectives", "handout"].some((f) => j.flags?.[M]?.[f]))).map((pg) => `${j.name} / ${pg.name}`));
       const folderSeen = game.folders.filter((f) => f.name === "Old plot (retired)" && f.displayed).map((f) => f.type);
       const nav = game.scenes.filter((s) => s.navigation && s.visible).map((s) => s.name);
-      return { retiredSeen, folderSeen, nav, actors: vis(game.actors).length, journals: vis(game.journal).length };
-    });
+      return { retiredSeen, folderSeen, nav, oldPages, actors: vis(game.actors).length, journals: vis(game.journal).length };
+    }, play.at);
     console.log(`  ${playerName} sees ${seen.actors} actor(s), ${seen.journals} journal(s); navigation: ${seen.nav.join(", ") || "(none)"}`);
     check(`player (${playerName}): sees no retired document`, seen.retiredSeen.length === 0, seen.retiredSeen.slice(0, 6).join("; "));
     check(`player (${playerName}): no "Old plot (retired)" folder is shown`, seen.folderSeen.length === 0, seen.folderSeen.join(", "));
+    check(`player (${playerName}): can open no page of the old plot's play (Notebook, Story So Far, Objectives, Papers)`, seen.oldPages.length === 0, seen.oldPages.slice(0, 6).join("; "));
     await p.close();
   }
   check("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));

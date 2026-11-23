@@ -60,7 +60,9 @@ test("reset values cover every reset setting exactly, and none of them is left o
   assert.deepEqual(values.commitments, []);
   assert.equal(values.cityState.departure, null);
   assert.deepEqual(values.cityState.pawns, {});
-  assert.equal(values.bookState.episode, "c1e1", "the Book goes back to Episode One");
+  // on no episode unless the start names its Book episode: the old Episode One ("c1e1") left the build on 2026-11-23 (D154)
+  assert.equal(values.bookState.episode, null, "the Book goes back to no episode, never the old c1e1");
+  assert.equal(resetValues({ episodeId: "ep", briefId: "a", bookEpisode: "b1e1" }).bookState.episode, "b1e1", "or to the start's own Book episode");
   assert.deepEqual(values.bookState.landings, {}, "with nothing closed");
   assert.deepEqual(values.bookState.met, {}, "and nobody met yet");
   assert.equal(values.audioScape.soundscapeId, null);

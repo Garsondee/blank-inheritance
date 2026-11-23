@@ -14,7 +14,7 @@ import { buildPlay, parseSceneNote } from "../../module/blank-inheritance/script
 import { parseNames } from "../../module/blank-inheritance/scripts/core/story-links.mjs";
 import { checkNames } from "./links-check.mjs";
 import { checkPlaces } from "./places.mjs";
-import { codexFile, codexText } from "./codex.mjs";
+import { codexText, shippedCodex } from "./codex.mjs";
 import { copyFiles } from "./copies.mjs";
 import { checkFiles } from "./files-check.mjs";
 
@@ -261,7 +261,7 @@ export function loadModel(root = ROOT) {
     const built = path.join(root, where);
     const entry = { copy: fs.existsSync(built) ? fs.readFileSync(built, "utf8") : null };
     let cached = null;
-    Object.defineProperty(entry, "source", { enumerable: true, get: () => (cached ??= codexText(codexFile(model, root))) });
+    Object.defineProperty(entry, "source", { enumerable: true, get: () => (cached ??= codexText(shippedCodex(model, root))) });
     model.built[where] = entry;
   }
   // The old copies of what canon says: an NPC file's secrets and the GM Book's cast lines, which the module still reads. Canon is

@@ -441,7 +441,8 @@ one out or take it back.
 
 **The exceptions, carved out and kept few:**
 
-1. **The numbers,** written in by the module from the pilot (above).
+1. **The numbers,** written in by the module from the pilot (above). The module keeps the damage a machine has taken
+   when it writes them, so a dent survives climbing out and in (step 8).
 2. **Toughness** on the big foes is sf2e's own resistance rule, with an exception that its rules already allow:
    resistance to all damage except from Frame-scale and vehicle weapons, and half of it against vehicle weapons. The
    module adds only two weapon traits, to mark those weapons.
@@ -496,6 +497,40 @@ nineteen bells, the budget is cut, and the Lance keeps its readiness only when t
 forty minutes are (the recall goes out by telephone and wireless, and the slowest pilot is forty minutes coming back
 over the causeway; the Young One is the one Lance pilot already on the island, at the range on foot, his machine in
 the Lance's hangar); (c) why forty minutes, when a count of three means an hour's notice (the pilots ran).
+
+**Your idea of 23 November: the mad pilot at the Range (D169).** On the third morning the six take the machines they
+chose in Hangar Two out for the first time, at the Range, and First Contact follows within the hour. The Test Pilot
+tears past at a dead run, and you saw in it "a skill test to see if they get damage on their new vehicles / frame on
+their very first outing": "It's not their fault if a mad pilot does it but people might still point and laugh", and
+the six go into their first Frame-scale fight a little damaged. Weighed here in the rules (◇, mine), with what the
+Plot Agent says the story needs; the Range's own mechanics pass sets it in its card:
+
+- **The near miss is a Piloting check** for every recruit in a machine, standard for level 2 (16). Nobody on foot
+  rolls. A machine's quirk counts where it touches the move (a crane that leans, a hauler that will not reverse), as
+  a risk, never as a thing the machine cannot do. The recruit whose machine the fitter held back is still in the
+  hangar when he passes, and makes no check: a small reward for her care.
+  - *Critical success:* clean, and it looks deliberate.
+  - *Success:* clean, with sand in everything.
+  - *Failure:* a dent. The machine loses a tenth of its maximum Hit Points if it is a Frame, or a fifth if it is a
+    vehicle, rounded down. It is a scrape, not a blow, so hardness does not apply. The watchers point and laugh.
+  - *Critical failure:* twice that, and the laughing is louder.
+
+  It can never wreck a machine, the helicopter included, and every machine is left fit to fight. Nor is it a machine
+  failing on the range, which the scene's own guard forbids. The laughing is a step against them with whoever is
+  watching (the crews' bets, and Section Four's wager, the scene's own landing), and it goes no further: no group in
+  the city thinks less of them, because it was not their fault. Whatever the result, Chief Marrow, the crew chief who
+  swears, takes their side.
+- **The dents carry into First Contact.** It follows straight on, with no ten minutes for SF2E's Repair (below), so
+  the six begin their first Frame-scale fight with whatever the near miss cost them, as you meant. The numbers can bear
+  it: a tenth off a Frame costs it about one of the twelve rounds it lasts against a thing's blows, and a fifth off a
+  vehicle about half a round of its two or three.
+- **Repair between fights, for every scene.** A machine regains Hit Points as an SF2E item does, by Repair (Crafting,
+  Player Core pg. 196 and 197): ten minutes with a repair toolkit, which at Frame scale is the crew chief's kit or the
+  machine shop's. A success restores 5 Hit Points and a critical success 10, more for a pilot who is better than
+  trained, and a critical failure does 2d6 damage. At three times its pilot's Hit Points, a Frame mends slowly that
+  way. So ◇ a night in the hangar with its crew chief restores all of a machine's Hit Points, as a night's rest
+  restores a recruit's, and Repair in the field is for patching between fights on the same day. Quick Repair, a skill
+  feat, makes it a minute. A vehicle's Supply trick (step 4) is the patch in the middle of a fight.
 
 **Built as the GM Core study proposed** (three things one level below the party), a Frame and a vehicle kill a thing
 in about one round, and a thing's blows can barely scratch a Frame: it would take fifty-six rounds to wreck one. That

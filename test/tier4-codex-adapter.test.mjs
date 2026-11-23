@@ -12,10 +12,13 @@ import { fileURLToPath } from "node:url";
 import { installMockFoundry } from "./support/mock-foundry.mjs";
 import { syncCodex, openCodex, codexJournal } from "../module/blank-inheritance/scripts/foundry/codex.mjs";
 import { CODEX_PATH, codexIds } from "../module/blank-inheritance/scripts/core/codex.mjs";
+import { loadModel } from "../tools/story/lib.mjs";
+import { codexFile } from "../tools/story/codex.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
-const REAL = JSON.parse(readFileSync(path.join(repoRoot, "data", "campaign", "codex.json"), "utf8"));
+// the whole canon Codex, built in memory (the shipped file is empty since the old plot left, D154): how a big one writes
+const REAL = codexFile(loadModel());
 const SMALL = {
   version: 1, byCast: { vetch: "section-officer" }, byNpc: {},
   entries: [

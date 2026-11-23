@@ -517,7 +517,7 @@ mark: ◆ D107, D109 · ◇ the picture; that the six learn it at the Gathering;
 ## S-lid · The Lid, and the Glass Shoal
 truth: The Directorate built a tenth weapon of its own from study of the second vial: the Lid, which fights a rift with a rift. Its one test, in 4879, took three technicians and left a scar at sea that never closed. They were filed as dead in a boiler explosion.
 cover: A boiler explosion at sea.
-holders: the senior Directorate · the Council.
+holders: the senior Directorate · the Council · the four, who led its making, and know what they hoped it was (D168, S-research).
 table: B2.C8/down
 six: B3.C10/the-nine-doors
 world: never
@@ -525,6 +525,18 @@ roads: B2.C8/down, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ran
 pays: It has three firings, and none of them is right.
 rests: E-lid-built, E-lid-test
 mark: ● the Lid · ◇ the dates
+
+## S-research · The four's secret work: a door for the taken
+truth: For two hundred years the four have worked in secret to bring home everyone the first rift took. That needs a rift that is open and is closed gently, so they have been learning to open one on purpose. The people most charged with preventing a second rift have been learning how to make one. The Lid is that work made into a machine, built at the Council's order as a weapon; its test at sea in 4879 was their first door, and it opened onto the place where the taken are held, at the Glass Shoal. Their notes are the research that Baldwin never could have done himself, and with them he causes the real Second Impact.
+cover: The founders guard the world against a second rift.
+holders: the four · the two who came out · Rand, who kept the island's honest archive · the fitter, who copies the notes for her patron (D170; if the six catch her, his people take Rand's archive instead).
+table: B3.C11/the-glass-shoal
+six: B3.C11/the-glass-shoal
+world: B4.C14/the-ransom
+roads: B1.C1.E1/cold-open-first-light, B1.C2.E3.S4, F6, B2.C8/down, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ransom, F8
+pays: The inverted world: the guardians against a second rift caused the first, crushed it knowing who was inside, and have spent two hundred years learning to open the next one to undo it; and their own work is what the worst man uses to cause it.
+rests: E-first-impact, E-breaking, E-lid-built, E-lid-test
+mark: ◆ D168 · ◇ the Lid as its machine; the Glass Shoal as their first door; Rand's archive; when each learns it
 
 ## S-mail · Who reads their messages
 truth: The Directorate reads its recruits' messages, under a clause none of them noticed signing. The Watcher reads them too, and has opened a file on each of the six.

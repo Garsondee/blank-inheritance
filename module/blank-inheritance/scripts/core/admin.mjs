@@ -38,7 +38,10 @@ import { offersAt } from "./commitments.mjs";
 import { rollTagFromOptions } from "./runner-view.mjs";
 
 /** Where a reset puts the campaign, unless the episode data says otherwise. */
-export const START_EPISODE_ID = "episode-c1e1-mothers-maiden-name";
+// null since 2026-11-23 (D154): the old Episode One left the build, and 2.0's first episode is not built yet. With no start
+// episode a reset puts the table on the landing scene with the GM Book on no episode; when 2.0 has its first episode file,
+// name it here.
+export const START_EPISODE_ID = null;
 
 /**
  * World settings a reset returns to the start. Each one is state the table
@@ -77,7 +80,8 @@ export const KEPT_SETTINGS = Object.freeze({
   dynamicMusic: "a switch Ingram turns on once she is ready to use the dynamic-music engine",
   openingVideoFolder: "where the opening videos are served from",
   adminSnapshot: "the admin panel's own record of the last reset, which undo reads",
-  adminTestParty: "which characters the admin panel lent to which player accounts"
+  adminTestParty: "which characters the admin panel lent to which player accounts",
+  oldPlotCutover: "when the old plot's play journals were retired (core/retire.mjs#CUTOVER_SETTING): a fact about this world, so it runs once"
 });
 
 /**
@@ -90,7 +94,7 @@ export function episodeStart(episode) {
   const first = scenes.find((s) => typeof s.briefRef === "string" && s.briefRef) ?? null;
   const dated = scenes.find((s) => Number.isInteger(s.day) && typeof s.quarter === "string");
   return {
-    episodeId: episode?.id ?? START_EPISODE_ID,
+    episodeId: episode?.id ?? START_EPISODE_ID ?? null,
     briefId: first?.briefRef ?? "",
     moment: normalizeMoment(dated ? { day: dated.day, quarter: dated.quarter } : {})
   };
@@ -105,8 +109,9 @@ export function resetValues(start) {
     choicePrompt: emptyPromptState(),
     // No check open on anyone's screen.
     checkConsole: emptyConsoleState(),
-    // The GM Book empty again, on Episode One (design/gm-book.md §6).
-    bookState: { ...emptyBookState(), episode: "c1e1" },
+    // The GM Book empty again, on the start's Book episode, or on none (design/gm-book.md §6). Until 2026-11-23 this was always
+    // "c1e1", the old Episode One, which left the build (D154).
+    bookState: { ...emptyBookState(), episode: start?.bookEpisode ?? null },
     // No tracker on anyone's screen (design/improv-kit.md §3).
     trackers: emptyTrackers(),
     sceneCloseReviewFlags: 0,

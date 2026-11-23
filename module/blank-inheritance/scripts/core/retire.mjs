@@ -91,3 +91,67 @@ export function releasedCopy(data, { at }) {
     flags: { ...(rest.flags ?? {}), [MODULE_ID]: { ...own, retired: { ...(own.retired ?? {}), released: { at, fromId: _id ?? null } } } }
   };
 }
+
+/* ------------------------------------------------------------------------------------------------------------------------- */
+/*  The cut-over: the old plot's play journals (D154 step 3, the Boss Agent and the QA Agent, 2026-11-23)                     */
+/* ------------------------------------------------------------------------------------------------------------------------- */
+
+/**
+ * Journals the module writes DURING PLAY (or rebuilds from a generated file) are not synced documents, so the orphan sweep never
+ * sees them: the Party Notebook, The Story So Far, Objectives and the Codex keep their documents (each carries on in 2.0), while
+ * Papers handouts are given from Book pages. When the old plot left the build, every page in them was the old plot's, because
+ * nothing in 2.0 had been played. So the cut-over is ONE-SHOT, recorded in the world setting CUTOVER_SETTING: the first world
+ * sync after it ships moves every page of each play journal into a retired copy in "Old plot (retired)" (copied whole, then
+ * removed from the live journal), and retires every handout entry whole (taken back from the players, page by page). Once the
+ * record is written it never runs again, so no 2.0 page can ever be retired by it. Recoverable throughout, never deleted.
+ */
+export const CUTOVER_SETTING = "oldPlotCutover";
+
+/** The play journals that carry on in 2.0: each keeps its document, its old pages retire. Found by their own module flag. */
+export const PLAY_JOURNALS = Object.freeze([
+  Object.freeze({ kind: "notebook", flag: "notebook" }),
+  Object.freeze({ kind: "story-so-far", flag: "storySoFar" }),
+  Object.freeze({ kind: "objectives", flag: "objectives" }),
+  Object.freeze({ kind: "codex", flag: "codex" })
+]);
+
+/** A journal given as Papers (foundry/handouts.mjs): its entry carries the `handout` flag. */
+export const HANDOUT_FLAG = "handout";
+
+/** The seed of the retired copy that holds one play journal's old pages. */
+export const retiredPagesSeed = (kind) => `retired-pages-${kind}`;
+
+/** Has the cut-over still to run in this world? (its record, as stored) */
+export function cutoverDue(record) {
+  return !(record && typeof record === "object" && typeof record.at === "string" && record.at);
+}
+
+/**
+ * A page's ownership with every level set to INHERIT (-1), so the page follows its entry. A page's own level wins over the
+ * entry's (common/abstract/document.mjs getUserLevel), so an entry retired at NONE still shows a page that grants a player its
+ * own level: the acceptance letter's six personal pages. Each key is set, never removed (Foundry refuses "-=" on ownership).
+ * Null when there is nothing to change.
+ */
+export function inheritedOwnership(ownership) {
+  const keys = Object.keys(ownership ?? {});
+  if (!keys.some((k) => ownership[k] !== -1)) return null;
+  return Object.fromEntries(keys.map((k) => [k, -1]));
+}
+
+/**
+ * The retired copy of one play journal's old pages: a GM-only journal in "Old plot (retired)", named for the journal, every page
+ * whole under its own id, every page inheriting the copy's NONE, and a retired record saying where they came from.
+ *
+ * @param from  { kind, name, id }  the live journal the pages leave
+ * @param pages  each page's toObject()
+ */
+export function retiredPagesEntryData(from, pages, { id, folderId, at, reason }) {
+  return {
+    _id: id,
+    name: `${from.name} (old plot)`,
+    folder: folderId,
+    ownership: { default: 0 },
+    pages: (pages ?? []).map((p) => ({ ...p, ownership: { default: -1 } })),
+    flags: { [MODULE_ID]: { retired: { at, reason, sourceId: null, flags: {}, pagesFrom: { kind: from.kind, entryId: from.id ?? null, entryName: from.name } } } }
+  };
+}

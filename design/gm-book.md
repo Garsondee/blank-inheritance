@@ -401,8 +401,19 @@ minute, while the deploy never builds the Book itself. So, until this, building 
   compiled files by the rig build, not by `data/book/`, so a rig holding pages on the line still reads as current.
 - **The rig's checks read the Book the rig serves** (2026-11-23, bd bi-a67.12, found by the QA Agent): the leak scan and
   the coverage ledger take the Book from `RIG_BOOK_DIR` (`tools/playtest/paths.mjs`), the pages on the line included,
-  never from `data/book/`. With nothing to search or cover they call no seat clean: they file one rig finding a run.
-  Tests: `test/playtest/rig-book.test.mjs`.
+  never from `data/book/`, and read it again whenever its files change, so a page fixed between runs is what the next
+  scan searches. With nothing to search or cover they call no seat clean: they file one rig finding a run. Tests:
+  `test/playtest/rig-book.test.mjs`.
+- **What the leak scan searches** (2026-11-23, bd bi-a67.13, scope by the QA Agent): every field the Book keeps for the
+  GM's eyes only (an episode's point, threads and flag meanings; a page's Secrets, point and Because lines, a choice's
+  GM line, a check's results by degree, If they, a landing's looks like and becomes; a person's is, here, wants, voice,
+  pushed, knows, never and next, on the page and in the cast, `is` being where a hidden identity is written; a haunt's
+  hold in reserve, its events' results and notes, its regulars' role, wants, voice, lines by attitude, doors, tics, never
+  and pushed), and an objective's hidden parts while the world has not revealed them (asked through the GM's seat; if
+  it cannot say, none is searched, and the poller files that once a run as a rig finding). A line the table is also told
+  word for word (a person's `called` caption included) is never searched. A held-back person's real name is bd
+  bi-a67.17. Code: `tools/playtest/core/canaries.mjs`; tests: `test/playtest/canaries.test.mjs`. **A new field in the
+  page grammar goes into `secretLines` if it is the GM's, or `toldLines` if the table is told it.**
 
 Code: `tools/book/build.mjs` (`rigOnlyLine`, `liveBooks`, `buildBook({ rig })`), `tools/book/push-rig.mjs`, the field in
 `core/book/parse.mjs`. Tests: `test/book/rig-only.test.mjs`; `test/book/corpus.test.mjs` holds `data/book/` to the live

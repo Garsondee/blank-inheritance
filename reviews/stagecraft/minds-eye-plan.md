@@ -60,6 +60,17 @@ whose `backdrop:` names a `briefRef`. So, for a 2.0 stage: where does its cast c
 `canon/book/cast.md`), and what does `backdrop:` name when there is no brief? Agree this with the Book Agent before
 stage 5.
 
+**Settled with the Book Agent, 23 November.** (a) A 2.0 stage's cast is the live Book page's `cast:`, resolved through
+its episode's `cast.md`, read from the compiled Book the module ships (`data/campaign/book/<episode>.json`), never from
+`cast.md` itself, so the rig shows rig-only pages and the live server only live ones. Each member carries `called`,
+`npc` (or none: a basic figure), `portrait` (card art) and `arrival`. The Book Agent writes one pure reader in
+`core/book` returning members in the shape `summonDescriptorFor` takes; I swap `stage-cast.mjs#loadBrief` for it, keeping
+stage-names, the wings and the bridge's "everyone placed is in the cast" test. (b) A 2.0 scene-set entry's `briefRef` is
+its Book page's own id; a page that plays on another page's stage names that page's id in `backdrop:`, which the Book's
+check holds to scene-set.json. **Page ids:** the section id plus a short slug (`b1c1e1s1-dawn`), never an old page's id
+(the live Book state still holds the old run under old ids). **Six pages**, one per glimpse, at most six people each.
+The Book Agent writes the reader with the first page that names a person and tells me.
+
 ## Answered by the Plot Agent, 23 November (also in the working file, "For the stage")
 
 A card is somebody who does something the GM shows. Captions: the mayor is the only name; every other card shows what
@@ -75,6 +86,24 @@ the table would call them.
 | Evening | the man selling paper whales; one child rubbing the gnoll's toe, or painted | the bronze gnoll (a statue, in the painting); the far machine falling and the large shape climbing out, never a card | the island's lamps on, READY over the gate, with the far machine falling |
 | Night | Manako; Hori at the depot | the flute (a sound only) | a bell rings, the watchman stops dead |
 | The end | each recruit's card, small, where their player says they are tonight | the From Up Here painting again, at night if a night version can be made | the mind's eye rises back over the city |
+
+**Correction, 23 November (Plot Agent, by D166 and her note that people who would be cards are not painted in):** a
+crowd is never painted. It is a few cards, or it is felt through its sound and its shadows.
+- Skipping children: two small cards, or only their rhyme (sound).
+- The market: its roar (sound), and the shadows of awnings and crates, with Okabe, Ibuki, the fishwife and Pell as cards.
+- The two companies at the Day Board: two or three cards a side, or only told.
+- The children at the gnoll: one child card rubbing the toe.
+- The man counting the towers: a card on his step, or only told.
+- The far machine and the large shape: a stage moment, the shape a small silhouette, never a card with a face.
+- Rand: a movement at the eaves.
+The edition is in DEPTH.md: each glimpse ends with an "On the stage" line (its cast and the one moment that sells it).
+**What this asks of the stage, to check before building:** a soundscape per glimpse (the market's roar, the rhyme), mine
+since the Boss's decision of 23 November: `data/audio/soundscapes/<scene-set id>.json`, bound by id like the landing,
+from tracks already in the library (it has children in a schoolyard, a market-like crowd walla and more; anything
+missing, like a skipping rhyme, goes to the audio pipeline's owner as a request); shadows with no caster in view
+(awnings, crates): today's lights cast shadows only from cards, so this may need a cast-shadow shape or a light effect
+(`design/stagecraft/lighting.md`); a faceless silhouette that moves and is gone (a skin or a moment, never a card with a
+caption); a movement at the eaves (the same).
 
 **Faces that come back in Book One** (same card picture there): Miss Tanuma, Sister Marit, Mayor Okabe, Mr. Ibuki,
 Mr. Pell, Auntie Chalk, Brother Nine, Manako, Hori (and the Test Pilot from the third morning; Rand in Book Two). So

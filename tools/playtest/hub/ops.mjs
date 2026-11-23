@@ -9,10 +9,10 @@
 
 import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { FOUNDRY_URL, REPO, RUNS_DIR, STATE_DIR, MODULE_DIR, RIG_BOOK_DIR } from "../paths.mjs";
+import { FOUNDRY_URL, REPO, RUNS_DIR, STATE_DIR, MODULE_DIR, RIG_BOOK_DIR, RIG_OBJECTIVES_DIR } from "../paths.mjs";
 import { launchChrome, sleep } from "../browser/chrome.mjs";
 import { Seat } from "../browser/seat.mjs";
 import { foundryStatus } from "../foundry/launch.mjs";
@@ -28,6 +28,22 @@ import { runSeatVerb } from "./verbs.mjs";
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const iso = () => new Date().toISOString();
+
+/** A fingerprint of a compiled Book's files (each one's name, size and time): cheap enough to take at every look. */
+function bookStamp(dir) {
+  try {
+    const parts = readdirSync(dir)
+      .filter((name) => name.endsWith(".json"))
+      .sort()
+      .map((name) => {
+        const s = statSync(path.join(dir, name));
+        return `${name}:${s.size}:${s.mtimeMs}`;
+      });
+    return parts.join("|") || "empty";
+  } catch {
+    return "none";
+  }
+}
 
 /** What each detector's hit is worth, and what to call it. S3 hits are reported but not filed unless asked (they would drown the log). */
 const DETECTOR_POLICY = {
@@ -90,6 +106,8 @@ export class Hub {
     if (existsSync(path.join(this.runDir, "run.json"))) throw new Error(`The run folder ${runName} already exists. Use another name (--name).`);
     mkdirSync(this.runDir, { recursive: true });
     this.roster = roster;
+    // Each run reads the GM Book as it is now: a page fixed since the last run must be what this one searches (bi-a67.12).
+    this.authored = null;
     this.store = new RunStore({ dir: this.runDir, run: runName, seed: seed ?? roster.seed ?? runName });
     this.store.subscribe((e) => this.bus.emit("e", e));
     this.startedAt = iso();
@@ -372,18 +390,58 @@ export class Hub {
   /**
    * The GM Book as the rig serves it (RIG_BOOK_DIR, or `this.bookDir` for a test): every episode and the haunts, in play
    * order, the pages still on the line (`rig only: yes`) included. Not the repo's data/book, which is the live part only
-   * and, since the old plot's retirement, may list no episode at all (bi-a67.12). An empty Book is not kept, so a Book
-   * pushed in the middle of a run is read at the next look.
+   * and, since the old plot's retirement, may list no episode at all (bi-a67.12). It is read again whenever its files
+   * change (their sizes and times, looked at every time), so a page fixed and pushed is what the next scan searches, in
+   * this run or the next; a run's start forgets it too. A Book set by hand, with no stamp (a test's stand-in), is kept.
+   * The authored objectives the rig serves come with it (RIG_OBJECTIVES_DIR, or `this.objectivesDir`): the scan searches
+   * their hidden parts. `canaries` here are the Book's alone; a scan adds the hidden parts the world has not revealed.
    */
   loadAuthored() {
-    if (this.authored) return this.authored;
+    if (this.authored && !this.authored.stamp) return this.authored;
     const dir = this.bookDir ?? RIG_BOOK_DIR;
+    const objectivesDir = this.objectivesDir ?? RIG_OBJECTIVES_DIR;
+    const stamp = `${bookStamp(dir)}#${bookStamp(objectivesDir)}`;
+    if (this.authored?.stamp === stamp && this.authored.from === dir) return this.authored;
     const indexFile = path.join(dir, "index.json");
     const index = existsSync(indexFile) ? readJson(indexFile) : { episodes: [] };
     const books = (index.episodes ?? []).map((e) => readJson(path.join(dir, `${e.id}.json`)));
-    const authored = { books, items: authoredItems(books), canaries: canaryStrings(books), from: dir };
-    if (books.length) this.authored = authored;
-    return authored;
+    const objectives = existsSync(objectivesDir) ? readdirSync(objectivesDir).filter((n) => n.endsWith(".json")).sort().map((n) => readJson(path.join(objectivesDir, n))) : [];
+    this.authored = { books, objectives, items: authoredItems(books), canaries: canaryStrings(books, [], { objectives, revealed: null }), from: dir, stamp };
+    return this.authored;
+  }
+
+  /**
+   * Which hidden parts of the objectives the world has revealed, read through the GM's seat: a revealed part is on the
+   * players' pages by design, so it is no canary. Null when it cannot be read; then no hidden part is searched.
+   */
+  async revealedParts() {
+    const gm = [...this.seats.values()].find((s) => s.role === "gm" && s.state === "ready");
+    if (!gm?.page) return null;
+    try {
+      const found = await gm.page.evaluate(() => {
+        const out = [];
+        for (const entry of game.journal.contents) {
+          for (const page of entry.pages?.contents ?? []) {
+            const state = page.getFlag?.("blank-inheritance", "objective");
+            if (state?.id) for (const part of state.parts ?? []) out.push(`${state.id}/${part.id}`);
+          }
+        }
+        return out;
+      });
+      return Array.isArray(found) ? new Set(found) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** The strings a scan searches now: the Book's GM-only lines, the hidden parts still hidden, and the caller's own. */
+  async scanLines(extra = []) {
+    const authored = this.loadAuthored();
+    if (!authored.stamp) return { all: [...(authored.canaries ?? []), ...extra], note: null, from: authored.from };
+    const revealed = authored.objectives?.length ? await this.revealedParts() : new Set();
+    const all = canaryStrings(authored.books, extra, { objectives: authored.objectives ?? [], revealed });
+    const note = revealed === null ? "The objectives' hidden parts were not searched: the GM's seat could not say which are revealed." : null;
+    return { all, note, from: authored.from };
   }
 
   /**
@@ -391,16 +449,21 @@ export class Hub {
    * (bi-a67.12). `what` names the check that could not run: "leak" or "coverage".
    */
   fileEmptyBook(what, from) {
-    if (!this.store) return null;
-    const filed = (this.store.emptyBookFiled ??= new Set());
-    if (filed.has(what)) return null;
-    filed.add(what);
     const where = path.relative(REPO, from ?? this.bookDir ?? RIG_BOOK_DIR).replaceAll("\\", "/");
     const summary =
       what === "leak"
         ? `The leak scan had no GM-only line to search: the rig's Book (${where}) has none, so no player seat was checked`
         : `The coverage ledger had nothing to cover: the rig's Book (${where}) has no pages`;
-    return this.store.addFinding({ kind: "rig", severity: "S1", summary, evidence: ["run.json"] }, { channel: "orchestrator", seat: "table" });
+    return this.fileRigOnce(`empty-book:${what}`, summary);
+  }
+
+  /** A fault of the rig's that leaves a check blind, filed once a run whichever path meets it, the poller's included. */
+  fileRigOnce(key, summary, severity = "S1") {
+    if (!this.store) return null;
+    const filed = (this.store.rigOnceFiled ??= new Set());
+    if (filed.has(key)) return null;
+    filed.add(key);
+    return this.store.addFinding({ kind: "rig", severity, summary, evidence: ["run.json"] }, { channel: "orchestrator", seat: "table" });
   }
 
   /** A GM-only line that is on a player's screen, one finding per line, whichever seats show it (the key is the line, not the seat). */
@@ -410,13 +473,13 @@ export class Hub {
 
   async leak({ extra = [] } = {}) {
     const store = this.requireRun();
-    const { canaries, from } = this.loadAuthored();
-    const all = [...canaries, ...extra];
+    const { all, note, from } = await this.scanLines(extra);
+    if (note) this.fileRigOnce("objectives-unread", note, "S2");
     if (!all.length) {
       this.fileEmptyBook("leak", from);
-      return "Searching 0 GM-only strings: the rig's Book has none to search, so no seat is called clean. Filed as a rig finding (push the Book to the rig: node tools/book/push-rig.mjs).";
+      return ["Searching 0 GM-only strings: the rig's Book has none to search, so no seat is called clean. Filed as a rig finding (push the Book to the rig: node tools/book/push-rig.mjs).", ...(note ? [note] : [])].join("\n");
     }
-    const lines = [`Searching ${all.length} GM-only string(s) in every player seat.`];
+    const lines = [`Searching ${all.length} GM-only string(s) in every player seat.`, ...(note ? [note] : [])];
     for (const seat of this.targetSeats(null).filter((s) => s.role === "player")) {
       const verdict = judgeLeaks(await seat.probe("leak", all));
       lines.push(`${seat.id}: ${verdict.summary}`);
@@ -429,7 +492,9 @@ export class Hub {
   /** The visible-text half of the leak scan on every player seat, quietly: what a poller runs. A page that is navigating is skipped. */
   async autoLeak() {
     if (!this.store) return;
-    const { canaries, from } = this.loadAuthored();
+    const { all: canaries, note, from } = await this.scanLines();
+    // The poller has no screen to print on: what it cannot search is a finding of its own, once a run (the QA Agent, bi-a67.13).
+    if (note) this.fileRigOnce("objectives-unread", note, "S2");
     if (!canaries.length) return void this.fileEmptyBook("leak", from);
     for (const seat of this.targetSeats(null).filter((s) => s.role === "player")) {
       let result;

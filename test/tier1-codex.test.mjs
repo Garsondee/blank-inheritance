@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { CODEX_ID, CODEX_NAME, CODEX_PATH, GENERATED_NOTE, buildCodexSource, codexIds, codexPageHtml, entryFor, escapeHtml, linkTo } from "../module/blank-inheritance/scripts/core/codex.mjs";
 import { buildJournalEntryData } from "../module/blank-inheritance/scripts/core/generators/journal.mjs";
 import { loadModel } from "../tools/story/lib.mjs";
-import { codexFile, codexText } from "../tools/story/codex.mjs";
+import { CODEX_SHIPS_CANON, codexFile, codexText, shippedCodex } from "../tools/story/codex.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
@@ -106,14 +106,18 @@ test("a cast person, an NPC file or an entity names the entry the Codex opens at
 const model = loadModel();
 const real = codexFile(model);
 
-test("REAL DATA: the generated file is the codex canon builds, with an entry for every entity, thread and question", () => {
+test("REAL DATA: the canon Codex has an entry for every entity, thread and question; the shipped file is EMPTY since the old plot left (D154)", () => {
   assert.equal(real.counts.entities, model.world.length);
   assert.equal(real.counts.threads, model.threads.length);
   assert.equal(real.counts.questions, model.questions.length);
   assert.equal(real.entries.length, model.world.length + model.threads.length + model.questions.length);
+  // canon/world is the old plot's (D76): the build carries an empty Codex, and the sync's cut-over keeps its old pages retired
+  assert.equal(CODEX_SHIPS_CANON, false, "the build's Codex carries old canon again; the Boss Agent's (A), 2026-11-23, is that it does not");
   const onDisk = readFileSync(path.join(repoRoot, "data/campaign/codex.json"), "utf8").replace(/\r\n/g, "\n");
-  assert.equal(onDisk, codexText(real), "data/campaign/codex.json is what canon builds; run `story build`");
-  assert.deepEqual(JSON.parse(onDisk).entries.length, real.entries.length);
+  assert.equal(onDisk, codexText(shippedCodex(model)), "data/campaign/codex.json is what `story build` writes; run it");
+  const shipped = JSON.parse(onDisk);
+  assert.deepEqual(shipped.entries, [], "no Codex entry ships from old canon");
+  assert.deepEqual([shipped.byCast, shipped.byNpc], [{}, {}], "no cast or NPC link ships from old canon");
 });
 
 test("REAL DATA: nothing that is pencil is written into the Codex, and every settled fact is", () => {

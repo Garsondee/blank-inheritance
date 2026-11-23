@@ -16,7 +16,7 @@ shape: Five Books, twenty chapters, levels 1 to 20, and eight evenings played in
 ## E0 · Episode 0 · Induction
 kind: episode
 key: yes
-beat: The letters. Each reporting date has been brought forward, and nothing explains it.
+beat: The six are made, the terms of the game are settled on a page for the players, and each recruit is given a letter whose reporting date has been brought forward, with nothing to explain it.
 
 # Book One · Grunt Work
 
@@ -68,6 +68,9 @@ kind: note
 kind: note
 
 ## B1/faces-in-the-crowd · Faces in the crowd
+kind: note
+
+## B1/the-gallery · The gallery
 kind: note
 
 ## B1/how-a-scene-is-written-here · How a scene is written here
