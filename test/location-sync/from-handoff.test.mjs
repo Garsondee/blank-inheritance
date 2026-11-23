@@ -162,6 +162,20 @@ test("a new place is added to its region's contents list, and ONLY that list cha
   } finally { rmSync(path.resolve(root, ".."), { recursive: true, force: true }); }
 });
 
+test("adopting into a region writes LF: an LF file stays LF, and a CRLF copy on disk comes out LF like git's (2026-11-23, rail-cut.json)", () => {
+  const root = scratch();
+  try {
+    const lf = path.join(root, "locations", "lf.json");
+    const crlf = path.join(root, "locations", "crlf.json");
+    writeFileSync(lf, regionText("lf", ["home-the-slope-terrace"]));
+    writeFileSync(crlf, regionText("crlf", ["home-the-slope-terrace"]).replace(/\n/g, "\r\n"));
+    linkIntoRegion({ id: "the-paper-lantern", tier: "site", derived: { withinRegionRef: "lf" } }, { dataRoot: root });
+    linkIntoRegion({ id: "the-paper-lantern", tier: "site", derived: { withinRegionRef: "crlf" } }, { dataRoot: root });
+    assert.equal(readFileSync(lf, "utf8"), regionText("lf", ["home-the-slope-terrace", "the-paper-lantern"]), "the LF file: only its list changed, still LF");
+    assert.equal(readFileSync(crlf, "utf8"), regionText("crlf", ["home-the-slope-terrace", "the-paper-lantern"]), "the CRLF copy comes out LF, as git keeps it");
+  } finally { rmSync(path.resolve(root, ".."), { recursive: true, force: true }); }
+});
+
 test("a retired place leaves every region's contents list, and an empty list stays a valid empty list", () => {
   const root = scratch();
   try {

@@ -114,8 +114,10 @@ function locationFiles(dataRoot) {
  * (whose numbers the Python bridge wrote as 5665.0, not 5665) is byte for byte what it was and a diff shows only the list.
  */
 function editContainsRefs(file, change, { dryRun = false } = {}) {
-  const raw = readFileSync(file, "utf8");
-  const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+  // Location files are kept in git with LF line ends. A copy on disk can hold CRLF (a checkout or another tool on this
+  // machine), and keeping that would commit a whole-file change for a one-line edit (2026-11-23): so it is written LF.
+  const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const eol = "\n";
   const found = /^([ \t]*)"containsRefs": \[([^\]]*)\]/m.exec(raw);
   if (!found) return false;
   const indent = found[1];
