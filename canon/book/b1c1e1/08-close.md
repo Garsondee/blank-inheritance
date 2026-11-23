@@ -25,10 +25,12 @@ ask: Where is your recruit tonight, and what are they doing with the letter?
 gets: Each recruit's place tonight, which Scene 2 begins from, and what they do with the letter; their card appears there on the painting.
 Ask each player in turn. Nothing is rolled; the answer is the player's.
 
-### Talk · The bells {#the-bells}
+### Choice · The bells {#the-bells}
 ask: What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?
-gets: Each recruit's answer about the bells, said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street.
-Once round the table. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing.
+each: yes
+- Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]
+- Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]
+Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.
 
 ### Do · Write it down {#write-it-down}
 tool: record-of-the-six
@@ -40,12 +42,12 @@ gets: Where each recruit spent the night, and their answer about the bells, in t
 ## Landings
 ### The six are found {#found}
 looks like: Every player has said where their recruit is tonight, and answered about the bells.
-becomes: Write each answer down in the record of the six. [+bells-answered]
+becomes: Each answer is in the record of the six, and each newcomer to the bells is marked by name.
 told: Then it is morning.
 
-### Nobody told me {#nobody-told-me}
-looks like: A recruit was never told what to do when the bells ring three.
-becomes: That recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]
+### Somebody is away {#away}
+looks like: A player is not at the table tonight.
+becomes: Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.
 told: Then it is morning.
 
 ## Notes

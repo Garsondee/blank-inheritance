@@ -2152,7 +2152,7 @@
       "stagedAs": "portrait-1468aab6",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-skipping-girl.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id skipping-girl (provisional: its Book entry is to come): a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-skipping-girl.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id skipping-girl: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-skipping-girl.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
     },
     {
       "id": "small-boy",

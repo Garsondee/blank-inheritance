@@ -70,7 +70,10 @@ test("the close: where each recruit is tonight and the bells, answered and never
   for (const lever of close.levers) assert.equal(lever.check, undefined, `${lever.id} rolls nothing`);
   assert.match(close.levers.find((l) => l.id === "the-bells").ask, /if you grew up somewhere else/, "a recruit from elsewhere answers too (H5)");
   assert.equal(close.levers.find((l) => l.id === "write-it-down").tool, "record-of-the-six");
-  const sets = (id) => close.landings.find((l) => l.id === id).effects.map((e) => e.flag);
-  assert.deepEqual(sets("found"), ["bells-answered"]);
-  assert.deepEqual(sets("nobody-told-me"), ["newcomer-to-the-bells"]);
+  // QA M1: a table can have both answers at once, so each player's choice sets its own flag and records who picked it.
+  const bells = close.levers.find((l) => l.id === "the-bells");
+  assert.equal(bells.each, true, "each player picks, so Bell Street can name them");
+  assert.deepEqual(bells.options.map((o) => o.effects.map((e) => e.flag)), [["bells-answered"], ["newcomer-to-the-bells"]]);
+  assert.deepEqual(close.landings.map((l) => l.id), ["found", "away"]);
+  for (const l of close.landings) assert.deepEqual(l.effects ?? [], [], `${l.id} sets no flag: the choice does`);
 });

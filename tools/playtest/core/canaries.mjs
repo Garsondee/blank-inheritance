@@ -177,11 +177,16 @@ export function heldBackNames(books, { knownNames = null, flags = null } = {}) {
     seen.add(n);
     out.push({ name: n, person, why });
   };
+  // A name the person's own caption says aloud is shown by design (QA, M2: "the goblin with the chalk"), so it is never a canary.
+  const inCaption = (name, called) => {
+    const escaped = flat(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=[^\\p{L}\\p{N}]|$)`, "iu").test(String(called ?? ""));
+  };
   for (const book of books ?? []) {
     for (const p of book.cast ?? []) {
       if (knownNames && typeof p.called === "string" && p.called.trim() && !knownNames.has(nameKeyOfCast(p))) {
-        put(p.name, p.id, `held back until the table learns it (called "${p.called.trim()}")`);
-        if (p.short && p.short !== p.name) put(p.short, p.id, "the short name of a held-back person");
+        if (!inCaption(p.name, p.called)) put(p.name, p.id, `held back until the table learns it (called "${p.called.trim()}")`);
+        if (p.short && p.short !== p.name && !inCaption(p.short, p.called)) put(p.short, p.id, "the short name of a held-back person");
       }
       if (flags && p["true name"] && !flags.has(p["known when"])) {
         for (const n of String(p["true name"]).split(",")) put(n, p.id, `a true name, until "${p["known when"]}" is set`);

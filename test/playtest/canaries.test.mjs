@@ -417,3 +417,12 @@ test("a paper the players are given counts as told: a GM line it quotes is never
   const book = { episode: { id: "t1" }, cast: [], handouts: [{ id: "x", body: "<p><typed>The vault behind the left door holds the sample ledger.</typed></p>" }], scenes: [{ id: "t1-a", secrets: ["The vault behind the left door holds the sample ledger."] }] };
   assert.ok(!canaryStrings([book]).includes("The vault behind the left door holds the sample ledger."));
 });
+
+test("a name the person's own caption says aloud is never a canary (QA, M2): the caption is shown by design", () => {
+  const book = { episode: { id: "t1" }, scenes: [], cast: [
+    { id: "chalk", name: "Auntie Chalk", short: "Chalk", called: "the goblin with the chalk" },
+    { id: "tanuma", name: "Miss Tanuma", short: "Tanuma", called: "the patient young clerk" }
+  ] };
+  const names = heldBackNames([book], { knownNames: new Set(), flags: new Set() }).map((h) => h.name);
+  assert.deepEqual(names, ["Auntie Chalk", "Miss Tanuma", "Tanuma"], "Chalk alone is in her own caption; her full name is not");
+});

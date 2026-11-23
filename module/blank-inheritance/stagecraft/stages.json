@@ -232,7 +232,8 @@
       "yaws": {"manako": -20, "hori": 10},
       "life": {"manako": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "hori": {"kind": "patrol", "path": [[0.17, 0.62], [0.33, 0.62]], "every": 8, "restless": 0.6, "gait": "walk"}},
       "moments": {"bell-at-night": {"label": "A bell at night", "tip": "A bell rings: the watchman below the window stops dead.", "places": {"hori": {"at": [0.25, 0.62], "gait": "walk", "yaw": 0, "still": true}}}},
-      "onTrigger": {"bell-at-night": {"moment": "bell-at-night"}}
+      "onTrigger": {"bell-at-night": {"moment": "bell-at-night"}},
+      "sizes": {"hori": 0.4}
     },
     "b1c1e1s1-close": {
       "description": {
