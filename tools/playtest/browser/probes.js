@@ -113,14 +113,15 @@ const leak = (canaries) => {
   return { ui, documents: docs.slice(0, 200) };
 };
 
-// leakUi: (canaries) => { ui: [{ canary, where }] }   the visible page text only: cheap, so the hub runs it every few seconds on every player seat
+// leakUi: (canaries) => { ui: [{ canary, where }] }   what the screen shows (page text and canvas text): cheap, so the hub runs it every few seconds on every player seat
 const leakUi = (canaries) => {
-  const raw = document.body.innerText;
-  const text = raw.toLowerCase();
-  const ui = nameHits(canaries, raw);
+  const places = shown();
+  const ui = nameHits(canaries, places);
   for (const canary of canaries.filter((c) => typeof c === "string")) {
     const needle = String(canary).toLowerCase();
-    if (needle.length >= 12 && text.includes(needle)) ui.push({ canary: String(canary).slice(0, 80), where: "visible page text" });
+    if (needle.length < 12) continue;
+    const where = places.find((p) => p.text.toLowerCase().includes(needle));
+    if (where) ui.push({ canary: String(canary).slice(0, 80), where: where.where });
   }
   return { ui };
 };

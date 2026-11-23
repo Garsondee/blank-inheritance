@@ -377,9 +377,21 @@ test("a true name needs the flag that reveals it, and that flag must be declared
 test("the probe matches a name as a whole word on the screen, never inside another word", () => {
   const src = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "playtest", "browser", "probes.js"), "utf8");
   // A plain copy: arrays made inside the vm have another Array, which strict deepEqual tells apart.
-  const run = (innerText, canaries) => JSON.parse(JSON.stringify(vm.runInNewContext(`${src}\n;probes.leakUi(canaries)`, { document: { body: { innerText } }, window: {}, canaries })));
+  const run = (innerText, canaries, window = {}) => JSON.parse(JSON.stringify(vm.runInNewContext(`${src}\n;probes.leakUi(canaries)`, { document: { body: { innerText } }, window, canaries })));
   assert.deepEqual(run("Randall waves from the quay.", [{ name: "Rand" }]).ui, [], "Randall is not Rand");
   assert.deepEqual(run("The doctor nods. Rand, fetch the bag.", [{ name: "Rand" }]).ui.map((h) => h.canary), ["name: Rand"]);
-  assert.deepEqual(run("rand is a word here", [{ name: "Rand" }]).ui, [], "case as written");
+  // The module draws many labels upper-case through CSS, and innerText reads them so (the QA Agent, 2026-11-23).
+  assert.deepEqual(run("STRIKE · RAND", [{ name: "Rand" }]).ui.map((h) => h.canary), ["name: Rand"], "in any case");
   assert.equal(run("A line the players must never read, at length.", ["A line the players must never read"]).ui.length, 1, "lines still match as before");
+});
+
+test("the probe reads what the canvas draws: visible token nameplates, and Stagecraft's drawn labels", () => {
+  const src = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "playtest", "browser", "probes.js"), "utf8");
+  const run = (canaries, window) => JSON.parse(JSON.stringify(vm.runInNewContext(`${src}\n;probes.leakUi(canaries)`, { document: { body: { innerText: "Nothing on the page." } }, window, canaries })));
+  const tokens = (nameplates) => ({ canvas: { tokens: { placeables: nameplates.map(([text, visible]) => ({ visible: true, nameplate: { visible, text } })) } } });
+  assert.deepEqual(run([{ name: "Rand" }], tokens([["Rand", true]])).ui, [{ canary: "name: Rand", where: "drawn on the canvas" }], "a token's nameplate");
+  assert.deepEqual(run([{ name: "Rand" }], tokens([["Rand", false]])).ui, [], "a nameplate the player cannot see");
+  const stagecraft = { game: { modules: { get: (id) => (id === "stagecraft" ? { api: { cards: { visibleText: () => ["SHUCKS", "the quiet assistant"] } } } : null) } } };
+  assert.deepEqual(run([{ name: "Shucks" }, { name: "Rand" }], stagecraft).ui.map((h) => h.canary), ["name: Shucks"], "a card's drawn caption");
+  assert.deepEqual(run([{ name: "Rand" }], { canvas: { tokens: { get placeables() { throw new Error("no canvas"); } } } }).ui, [], "no canvas yet, no harm");
 });
