@@ -1,5 +1,6 @@
 import { deriveFoundryId, contentHash } from "../core/ids.mjs";
 import { buildCreatureActorData } from "../core/generators/creature.mjs";
+import { stagedArtId } from "../core/staged-art.mjs";
 import { buildNpcActorData, sideUpdate } from "../core/generators/npc.mjs";
 import { authoredProfileFromNpc } from "../core/authored-profile.mjs";
 import { authoredProfileFor, writeAuthoredProfile } from "./social-store.mjs";
@@ -526,10 +527,13 @@ async function fileKeptJournal(journalSource, journal, words) {
 const TOKEN_ART_DIR = "assets/tokens";
 const PORTRAIT_ART_DIR = "assets/stage";
 
-async function resolveArtForId(id, stagedTokenIds, stagedPortraitIds) {
+// A PERSON's art is staged under a neutral name, never their id (core/staged-art.mjs; the Boss Agent, 2026-11-23): `{ person: true }`.
+// Foes and hazards keep their ids.
+async function resolveArtForId(id, stagedTokenIds, stagedPortraitIds, { person = false } = {}) {
+  const stem = person ? stagedArtId(id) : id;
   return {
-    tokenImage: stagedTokenIds.has(id) ? `modules/${MODULE_ID}/${TOKEN_ART_DIR}/${id}.webp` : null,
-    portraitImage: stagedPortraitIds.has(id) ? `modules/${MODULE_ID}/${PORTRAIT_ART_DIR}/${id}.webp` : null
+    tokenImage: stagedTokenIds.has(stem) ? `modules/${MODULE_ID}/${TOKEN_ART_DIR}/${stem}.webp` : null,
+    portraitImage: stagedPortraitIds.has(stem) ? `modules/${MODULE_ID}/${PORTRAIT_ART_DIR}/${stem}.webp` : null
   };
 }
 
@@ -650,7 +654,7 @@ export async function runRealContentSync({ quiet = false, episodePaths = REAL_EP
     ]);
     const actorNotes = await loadActorNotes();
     for (const id of npcIds) {
-      const art = await resolveArtForId(id, stagedTokenIds, stagedPortraitIds);
+      const art = await resolveArtForId(id, stagedTokenIds, stagedPortraitIds, { person: true });
       report.results.push(await runCase(`npc:${id}`, () => runRealNpcCase(`${NPC_DIR}/${id}.json`, { ...art, notes: actorNotes[id] ?? null })));
     }
     // foes and hazards (the NPC Agent's data/creatures and data/hazards): GM-only Actors, like people

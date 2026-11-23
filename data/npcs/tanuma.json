@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "tanuma",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Miss Tanuma",
+  "role": "The patient clerk of the Bell Office",
+  "pole": null,
+  "ancestry": null,
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `tanuma` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the Bell Office. Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
+  "statblock": {
+    "level": 0,
+    "traits": [
+      "humanoid"
+    ],
+    "size": "medium",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 2,
+      "wis": 2,
+      "cha": 2
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "trained",
+        "modifier": 6
+      }
+    },
+    "skills": {
+      "diplomacy": {
+        "rank": "trained",
+        "modifier": 5
+      },
+      "society": {
+        "rank": "expert",
+        "modifier": 6
+      }
+    },
+    "ac": 13,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "trained",
+        "modifier": 3
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 3
+      },
+      "will": {
+        "rank": "trained",
+        "modifier": 6
+      }
+    },
+    "hitPoints": {
+      "max": 12,
+      "current": 12
+    },
+    "speed": {
+      "land": 25
+    },
+    "languages": [
+      "common"
+    ]
+  }
+}

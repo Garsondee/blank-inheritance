@@ -279,5 +279,29 @@ class TestStage(unittest.TestCase):
         self.assertFalse(os.path.exists(out_dir), "--check must not even create the output directory")
 
 
+
+class StagedArtNameTest(unittest.TestCase):
+    """The Boss Agent's standing rule, 2026-11-23: a PERSON's staged art never carries their id in its file name."""
+
+    def test_the_hash_matches_the_modules_own(self):
+        # core/staged-art.mjs#stagedArtId gives these for "manako" and "saba" (checked in Node, test/staged-art.test.mjs)
+        self.assertEqual(crop_ring_subject.staged_art_id("manako"), "portrait-0ada2bfb")
+        self.assertEqual(crop_ring_subject.staged_art_id("saba"), "portrait-bc7f2213")
+
+    def test_a_person_is_written_under_the_neutral_name_a_foe_under_its_id(self):
+        registry = {"assets": [
+            {"id": "manako", "category": "character-portraits", "path": "m.png", "assignedTo": {"kind": "npc", "ref": "manako"}},
+            {"id": "harbour-crab", "category": "character-portraits", "path": "c.png", "assignedTo": {"kind": "creature", "ref": "harbour-crab"}},
+        ]}
+        items = {i.stable_id: i for i in crop_ring_subject.plan(registry)}
+        self.assertEqual(items["manako"].out_name, "portrait-0ada2bfb.webp")
+        self.assertNotIn("manako", items["manako"].out_name)
+        self.assertEqual(items["harbour-crab"].out_name, "harbour-crab.webp")
+
+    def test_a_registry_stagedAs_that_disagrees_is_refused(self):
+        registry = {"assets": [{"id": "manako", "category": "character-portraits", "path": "m.png", "stagedAs": "portrait-manako", "assignedTo": {"kind": "npc", "ref": "manako"}}]}
+        with self.assertRaises(ValueError):
+            crop_ring_subject.plan(registry)
+
 if __name__ == "__main__":
     unittest.main()

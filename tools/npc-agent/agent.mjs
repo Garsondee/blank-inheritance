@@ -30,6 +30,7 @@
 // modifier may be a band ({ "name": "Dock Lore", "band": "high" }), read off the skills table.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from "node:fs";
+import { stagedArtId } from "../../module/blank-inheritance/scripts/core/staged-art.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildStatblock, statAt } from "../../module/blank-inheritance/scripts/core/npc-generator/statblock.mjs";
@@ -118,8 +119,10 @@ export function make(recipe, deps = load()) {
  * module/blank-inheritance/assets/tokens/<id>.webp (tools/token-ring/crop_ring_subject.py) and the uncropped portrait in
  * assets/stage/<id>.webp (stage_npc_portraits.py), both made from the id's data/campaign/asset-registry.json entry.
  */
-export function stagedArt(id, root = repoRoot) {
-  const at = (dir) => (existsSync(path.join(root, "module", "blank-inheritance", "assets", dir, `${id}.webp`)) ? `modules/blank-inheritance/assets/${dir}/${id}.webp` : null);
+export function stagedArt(id, root = repoRoot, { person = false } = {}) {
+  // a person's art is staged under a neutral name, never their id (core/staged-art.mjs, 2026-11-23)
+  const stem = person ? stagedArtId(id) : id;
+  const at = (dir) => (existsSync(path.join(root, "module", "blank-inheritance", "assets", dir, `${stem}.webp`)) ? `modules/blank-inheritance/assets/${dir}/${stem}.webp` : null);
   return { tokenImage: at("tokens"), portraitImage: at("stage") };
 }
 
@@ -169,7 +172,7 @@ export function gaps(actor) {
 }
 
 /** Any entity file this pipeline knows -> the Foundry Actor data for it, with its staged art when there is some. */
-export async function actorFor(entity, art = stagedArt(entity.id)) {
+export async function actorFor(entity, art = stagedArt(entity.id, repoRoot, { person: entity.type === "npc" && !entity.base })) {
   if (entity.base) return buildReskinActorData(entity, { ...art, hasSf2eFile, relink: relinkToSf2e });
   if (entity.type === "hazard") return buildHazardActorData(entity, art);
   if (entity.type === "creature") return buildCreatureActorData(entity, art);

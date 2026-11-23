@@ -8,11 +8,38 @@
     "bragga": {
       "blurb": "An old garrison soldier on the causeway train"
     },
+    "brother-nine": {
+      "blurb": "An automaton, the face of the Ninth Hour"
+    },
+    "chalk": {
+      "blurb": "The goblin who runs the Day Board"
+    },
+    "hori": {
+      "blurb": "Night watchman at the tram depot, once a constable"
+    },
+    "ibuki": {
+      "blurb": "The young kitsune of the Mayor's Liaison Office"
+    },
+    "manako": {
+      "blurb": "The kind old man at the corner table of a tea house"
+    },
+    "marit": {
+      "blurb": "A priestess of Sarenrae, sent by twenty temples"
+    },
+    "mayor": {
+      "blurb": "The mayor of Kurose"
+    },
+    "pell": {
+      "blurb": "Company secretary of Croglang Works"
+    },
     "saba": {
       "blurb": "The ferry's deckhand"
     },
     "seasick-knight": {
       "blurb": "A freelance knight off the ferry, bound for the hiring hall"
+    },
+    "tanuma": {
+      "blurb": "The patient clerk of the Bell Office"
     }
   }
 }

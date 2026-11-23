@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "marit",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Sister Marit",
+  "role": "A priestess of Sarenrae, sent by twenty temples",
+  "pole": null,
+  "ancestry": "Leshy",
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `marit` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the temple, before the Proof. Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
+  "statblock": {
+    "level": 3,
+    "traits": [
+      "leshy",
+      "plant"
+    ],
+    "size": "small",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 1,
+      "dex": 1,
+      "con": 1,
+      "int": 4,
+      "wis": 3,
+      "cha": 3
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 9
+      },
+      "senses": [
+        {
+          "name": "low-light-vision"
+        }
+      ]
+    },
+    "skills": {
+      "diplomacy": {
+        "rank": "expert",
+        "modifier": 9
+      },
+      "medicine": {
+        "rank": "expert",
+        "modifier": 9
+      },
+      "religion": {
+        "rank": "expert",
+        "modifier": 10
+      }
+    },
+    "ac": 16,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "trained",
+        "modifier": 6
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 6
+      },
+      "will": {
+        "rank": "expert",
+        "modifier": 12
+      }
+    },
+    "hitPoints": {
+      "max": 34,
+      "current": 34
+    },
+    "speed": {
+      "land": 25
+    },
+    "languages": [
+      "common",
+      "fey"
+    ],
+    "notes": "Leshy, a PF2E people (Player Core, read from pf2e's own ancestry): Small, low-light vision, the plant trait; Common and Fey."
+  }
+}

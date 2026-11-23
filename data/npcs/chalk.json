@@ -1,0 +1,85 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "chalk",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Auntie Chalk",
+  "role": "The goblin who runs the Day Board",
+  "pole": null,
+  "ancestry": "Goblin",
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `chalk` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the Day Board. Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
+  "statblock": {
+    "level": 2,
+    "traits": [
+      "goblin",
+      "humanoid"
+    ],
+    "size": "small",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 1,
+      "dex": 1,
+      "con": 3,
+      "int": 3,
+      "wis": 3,
+      "cha": 3
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 8
+      },
+      "senses": [
+        {
+          "name": "darkvision"
+        }
+      ]
+    },
+    "skills": {
+      "diplomacy": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "intimidation": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "society": {
+        "rank": "expert",
+        "modifier": 8
+      }
+    },
+    "ac": 17,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "expert",
+        "modifier": 8
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 5
+      },
+      "will": {
+        "rank": "expert",
+        "modifier": 11
+      }
+    },
+    "hitPoints": {
+      "max": 30,
+      "current": 30
+    },
+    "speed": {
+      "land": 25
+    },
+    "languages": [
+      "common",
+      "goblin"
+    ],
+    "notes": "Goblin, a PF2E people (Player Core, read from pf2e's own ancestry): Small, darkvision; Common and Goblin."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "mayor",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Mayor Okabe",
+  "role": "The mayor of Kurose",
+  "pole": null,
+  "ancestry": "Tanuki",
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `mayor` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the fish market (Episode Four). Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
+  "statblock": {
+    "level": 4,
+    "traits": [
+      "humanoid",
+      "tanuki"
+    ],
+    "size": "small",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 2,
+      "dex": 2,
+      "con": 3,
+      "int": 3,
+      "wis": 3,
+      "cha": 3
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 11
+      }
+    },
+    "skills": {
+      "deception": {
+        "rank": "expert",
+        "modifier": 10
+      },
+      "diplomacy": {
+        "rank": "expert",
+        "modifier": 12
+      },
+      "performance": {
+        "rank": "expert",
+        "modifier": 12
+      },
+      "society": {
+        "rank": "expert",
+        "modifier": 10
+      }
+    },
+    "ac": 20,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "expert",
+        "modifier": 11
+      },
+      "reflex": {
+        "rank": "trained",
+        "modifier": 8
+      },
+      "will": {
+        "rank": "expert",
+        "modifier": 14
+      }
+    },
+    "hitPoints": {
+      "max": 60,
+      "current": 60
+    },
+    "speed": {
+      "land": 25
+    },
+    "languages": [
+      "common"
+    ],
+    "notes": "Tanuki, a PF2E people (Lost Omens Tian Xia Character Guide, read from pf2e's own ancestry): Small; Common, and Tanuki, which sf2e has no language for, so it is named here."
+  }
+}

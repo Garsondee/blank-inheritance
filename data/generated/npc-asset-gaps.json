@@ -1,23 +1,33 @@
 {
-  "generatedAt": "2026-11-23T17:07:31.124Z",
+  "generatedAt": "2026-11-23T17:12:16.085Z",
   "generatedBy": "tools/npc-gaps/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
-    "total": 4,
-    "missingPortrait": 4,
-    "missingFacts": 4,
+    "total": 13,
+    "missingPortrait": 5,
+    "missingFacts": 13,
     "placeholderName": 0
   },
   "missingPortraitIds": [
     "banba",
     "bragga",
+    "hori",
     "saba",
     "seasick-knight"
   ],
   "missingFactsIds": [
     "banba",
     "bragga",
+    "brother-nine",
+    "chalk",
+    "hori",
+    "ibuki",
+    "manako",
+    "marit",
+    "mayor",
+    "pell",
     "saba",
-    "seasick-knight"
+    "seasick-knight",
+    "tanuma"
   ],
   "placeholderNameIds": [],
   "npcs": [
@@ -42,6 +52,86 @@
       "namingPlaceholderRef": null
     },
     {
+      "id": "brother-nine",
+      "name": "Brother Nine",
+      "role": "An automaton, the face of the Ninth Hour",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "chalk",
+      "name": "Auntie Chalk",
+      "role": "The goblin who runs the Day Board",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "hori",
+      "name": "Hori",
+      "role": "Night watchman at the tram depot, once a constable",
+      "hasPortrait": false,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "ibuki",
+      "name": "Mr. Ibuki",
+      "role": "The young kitsune of the Mayor's Liaison Office",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "manako",
+      "name": "Manako",
+      "role": "The kind old man at the corner table of a tea house",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "marit",
+      "name": "Sister Marit",
+      "role": "A priestess of Sarenrae, sent by twenty temples",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "mayor",
+      "name": "Mayor Okabe",
+      "role": "The mayor of Kurose",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "pell",
+      "name": "Mr. Pell",
+      "role": "Company secretary of Croglang Works",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
       "id": "saba",
       "name": "Saba",
       "role": "The ferry's deckhand",
@@ -56,6 +146,16 @@
       "name": "The seasick knight",
       "role": "A freelance knight off the ferry, bound for the hiring hall",
       "hasPortrait": false,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "tanuma",
+      "name": "Miss Tanuma",
+      "role": "The patient clerk of the Bell Office",
+      "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,
       "nameIsPlaceholder": false,

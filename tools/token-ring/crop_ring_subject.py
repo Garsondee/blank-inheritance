@@ -89,15 +89,39 @@ ELIGIBLE_ASSIGNED_KINDS = {"npc", "creature", "hazard"}
 
 @dataclass(frozen=True)
 class Item:
-    """One portrait to circle-crop: where it comes from, what its ring subject id is."""
+    """One portrait to circle-crop: where it comes from, what its ring subject id is.
+
+    `stable_id` is the entity's repo id (the registry's assignedTo.ref: what overrides and reports key on). `out_stem` is the file
+    name it is written under: for a PERSON that is a neutral `portrait-<hash>`, never their id (the Boss Agent's standing rule,
+    2026-11-23; module/blank-inheritance/scripts/core/staged-art.mjs), because a token's texture path reaches every browser. A
+    foe or hazard keeps its id.
+    """
 
     stable_id: str
     source: str
     top_fraction: float
+    out_stem: str | None = None
 
     @property
     def out_name(self) -> str:
-        return f"{self.stable_id}.webp"
+        return f"{self.out_stem or self.stable_id}.webp"
+
+
+STAGED_ART_PREFIX = "portrait-"
+
+
+def fnv1a32(text: str) -> str:
+    """32-bit FNV-1a of the text's UTF-8 bytes, as 8 hex digits: the same as core/staged-art.mjs#fnv1a32."""
+    h = 0x811C9DC5
+    for byte in text.encode("utf-8"):
+        h ^= byte
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
+
+def staged_art_id(npc_id: str) -> str:
+    """A person's staged art id: core/staged-art.mjs#stagedArtId."""
+    return f"{STAGED_ART_PREFIX}{fnv1a32('npc:' + npc_id)}"
 
 
 def plan(registry: dict, overrides: dict[str, float] | None = None) -> list[Item]:
@@ -148,7 +172,14 @@ def plan(registry: dict, overrides: dict[str, float] | None = None) -> list[Item
                     f"-- resolve the ambiguity in asset-registry.json (name the primary asset's id "
                     f"the same as its assignedTo.ref)."
                 )
-        items.append(Item(stable_id=ref, source=assets[0]["path"], top_fraction=overrides.get(ref, DEFAULT_TOP_FRACTION)))
+        primary = assets[0]
+        # a person is written under a neutral name: the registry's own stagedAs, which must agree with the hash
+        out_stem = None
+        if (primary.get("assignedTo") or {}).get("kind") == "npc":
+            out_stem = staged_art_id(ref)
+            if primary.get("stagedAs") not in (None, out_stem):
+                raise ValueError(f"{ref}: asset-registry.json's stagedAs {primary.get('stagedAs')!r} is not {out_stem!r}")
+        items.append(Item(stable_id=ref, source=primary["path"], top_fraction=overrides.get(ref, DEFAULT_TOP_FRACTION), out_stem=out_stem))
     return items
 
 

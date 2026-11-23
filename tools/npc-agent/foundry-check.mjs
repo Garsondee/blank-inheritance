@@ -39,7 +39,7 @@ const entities = readdirSync(fixtures).filter((f) => f.endsWith(".recipe.json"))
 // art: the Dock Tough borrows a portrait the module already ships (only for this scratch run), to prove a token and a sheet show
 // staged art; the others keep sf2e's default icon. Every Actor is built here in Node, exactly as `npm run npc-agent -- actor` does
 // (a reskin's links are mended against sf2e's packs, which only Node can read).
-const ART = { "npc-agent-fixture-dock-tough": { tokenImage: "modules/blank-inheritance/assets/tokens/nobu.webp", portraitImage: "modules/blank-inheritance/assets/stage/nobu.webp" } };
+const ART = { "npc-agent-fixture-dock-tough": { tokenImage: "modules/blank-inheritance/assets/tokens/portrait-0ada2bfb.webp", portraitImage: "modules/blank-inheritance/assets/stage/portrait-0ada2bfb.webp" } };
 const actorData = await Promise.all(entities.map((e) => actorFor(e, ART[e.id] ?? { tokenImage: null, portraitImage: null })));
 
 const results = [];

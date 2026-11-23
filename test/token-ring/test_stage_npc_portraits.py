@@ -125,7 +125,8 @@ class TestStage(unittest.TestCase):
 
         self.assertEqual(report["missing"], [])
         self.assertEqual(len(report["staged"]), 1)
-        with self.Image.open(os.path.join(out_dir, "x.webp")) as out:
+        # a person's picture is written under its neutral name, never the id (core/staged-art.mjs, 2026-11-23)
+        with self.Image.open(os.path.join(out_dir, crop_ring_subject.staged_art_id("x") + ".webp")) as out:
             self.assertEqual(out.mode, "RGB", "a sheet/frame portrait must not carry a ring-style alpha mask")
             self.assertEqual(out.size, (512, 768), "768 max edge, aspect ratio preserved from the 900x1350 source")
 

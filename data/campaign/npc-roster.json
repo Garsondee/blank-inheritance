@@ -136,6 +136,287 @@
         "B1.C1.E1.S2"
       ],
       "note": "The Road In's ferry (◇ level 2, a freelance knight). A fighter by trade, so the brawler's numbers, with a sword rather than a club; Athletics for armour and the sea legs she lacks today. Talk only in this scene, so neutral. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "manako",
+      "archetype": "scholar-teacher",
+      "level": 4,
+      "skills": [
+        {
+          "skill": "crafting",
+          "band": "high"
+        },
+        {
+          "skill": "medicine",
+          "band": "moderate"
+        },
+        {
+          "skill": "deception",
+          "band": "moderate"
+        },
+        {
+          "skill": "society",
+          "band": "moderate"
+        }
+      ],
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). A careful old chemist (Crafting for the chemistry, Medicine), who lies if he must (Deception). Level 4: a power in his own quiet world, still talk and not a fight in Book One. Met again at the Errand. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "hori",
+      "archetype": "brawler",
+      "level": 1,
+      "skills": [
+        {
+          "skill": "athletics",
+          "band": "moderate"
+        },
+        {
+          "skill": "intimidation",
+          "band": "low"
+        },
+        {
+          "skill": "society",
+          "band": "low"
+        }
+      ],
+      "strike": {
+        "name": "Truncheon",
+        "strikeType": "melee",
+        "attack": "high",
+        "damage": "moderate",
+        "damageType": "bludgeoning",
+        "traits": []
+      },
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). A former constable, trained to keep the peace, so the brawler's numbers with a watchman's truncheon. Level 1: three weeks into his posting when it went wrong. Met again at the bell-post. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "tanuma",
+      "archetype": "skilled-professional",
+      "level": 0,
+      "skills": [
+        {
+          "skill": "society",
+          "band": "high"
+        },
+        {
+          "skill": "diplomacy",
+          "band": "moderate"
+        }
+      ],
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). A clerk: Society for the Bell Office's records, Diplomacy at her hatch. Level 0. Met again at the Bell Office. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "brother-nine",
+      "archetype": "veteran-officer",
+      "level": 3,
+      "skills": [
+        {
+          "skill": "society",
+          "band": "high"
+        },
+        {
+          "skill": "intimidation",
+          "band": "moderate"
+        },
+        {
+          "skill": "religion",
+          "band": "moderate"
+        }
+      ],
+      "traits": [
+        "automaton",
+        "construct"
+      ],
+      "languages": [
+        "common",
+        "utopian"
+      ],
+      "senses": [
+        {
+          "name": "low-light-vision"
+        }
+      ],
+      "notes": "Automaton, a PF2E people (Guns & Gears, read from pf2e's own ancestry): low-light vision; Common and Utopian.",
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). The face of a faction that holds a harbour seal until it gets a receipt: Society for the paperwork, Intimidation for the holding, Religion for zealots of no particular god. Level 3. Met again at the Ninth Hour. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "pell",
+      "archetype": "veteran-officer",
+      "level": 4,
+      "skills": [
+        {
+          "skill": "deception",
+          "band": "high"
+        },
+        {
+          "skill": "diplomacy",
+          "band": "high"
+        },
+        {
+          "skill": "society",
+          "band": "moderate"
+        }
+      ],
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). Baldwin's face in Book One: grey gloves, a soft voice, always a gift. Deception and Diplomacy high, Society for the company's dealings. Level 4. Neutral here: he is met as a gift-bringer, never as a foe in a fight. Met again at the landlord's broom. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "chalk",
+      "archetype": "veteran-officer",
+      "level": 2,
+      "size": "small",
+      "skills": [
+        {
+          "skill": "society",
+          "band": "high"
+        },
+        {
+          "skill": "intimidation",
+          "band": "moderate"
+        },
+        {
+          "skill": "diplomacy",
+          "band": "moderate"
+        }
+      ],
+      "traits": [
+        "goblin",
+        "humanoid"
+      ],
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "senses": [
+        {
+          "name": "darkvision"
+        }
+      ],
+      "notes": "Goblin, a PF2E people (Player Core, read from pf2e's own ancestry): Small, darkvision; Common and Goblin.",
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). Runs the Day Board with a stick of chalk and a hand bell: the only goblin in Kurose with authority. Society for the board's wages, Intimidation and Diplomacy for the hall. Level 2. Met again at the Day Board. Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "mayor",
+      "archetype": "veteran-officer",
+      "level": 4,
+      "size": "small",
+      "skills": [
+        {
+          "skill": "diplomacy",
+          "band": "high"
+        },
+        {
+          "skill": "performance",
+          "band": "high"
+        },
+        {
+          "skill": "deception",
+          "band": "moderate"
+        },
+        {
+          "skill": "society",
+          "band": "moderate"
+        }
+      ],
+      "traits": [
+        "humanoid",
+        "tanuki"
+      ],
+      "languages": [
+        "common"
+      ],
+      "notes": "Tanuki, a PF2E people (Lost Omens Tian Xia Character Guide, read from pf2e's own ancestry): Small; Common, and Tanuki, which sf2e has no language for, so it is named here.",
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). A fish auctioneer who became mayor, with a voice like a foghorn: Diplomacy and Performance high, a bluffer (Deception), Society for the city. Level 4. Met again at the fish market (Episode Four). Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "ibuki",
+      "archetype": "skilled-professional",
+      "level": 1,
+      "skills": [
+        {
+          "skill": "diplomacy",
+          "band": "moderate"
+        },
+        {
+          "skill": "society",
+          "band": "moderate"
+        }
+      ],
+      "traits": [
+        "humanoid",
+        "kitsune"
+      ],
+      "languages": [
+        "common"
+      ],
+      "senses": [
+        {
+          "name": "low-light-vision"
+        }
+      ],
+      "notes": "Kitsune, a PF2E people (Lost Omens Ancestry Guide, read from pf2e's own ancestry): low-light vision; Common.",
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). A tidy young liaison officer who brings the city's polite requests: Diplomacy and Society. Level 1. Met again at the fish market (Episode Four). Drafted by the NPC Agent, 2026-11-23."
+    },
+    {
+      "npcId": "marit",
+      "archetype": "scholar-teacher",
+      "level": 3,
+      "size": "small",
+      "skills": [
+        {
+          "skill": "religion",
+          "band": "high"
+        },
+        {
+          "skill": "diplomacy",
+          "band": "moderate"
+        },
+        {
+          "skill": "medicine",
+          "band": "moderate"
+        }
+      ],
+      "traits": [
+        "leshy",
+        "plant"
+      ],
+      "languages": [
+        "common",
+        "fey"
+      ],
+      "senses": [
+        {
+          "name": "low-light-vision"
+        }
+      ],
+      "notes": "Leshy, a PF2E people (Player Core, read from pf2e's own ancestry): Small, low-light vision, the plant trait; Common and Fey.",
+      "appearsIn": [
+        "B1.C1.E1.S1"
+      ],
+      "note": "PROVISIONAL (◇). A priestess of Sarenrae, grown from a sunflower in her temple's garden: Religion high, Diplomacy and Medicine. Level 3. Met again at the temple, before the Proof. Drafted by the NPC Agent, 2026-11-23."
     }
   ],
   "existing": []

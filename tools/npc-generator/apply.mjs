@@ -39,7 +39,9 @@ export function generate(person, { tables, archetypes }) {
     bands: person.bands,
     strike: person.strike,
     // their people's traits where sf2e knows them (orc, lizardfolk, amphibious); omitted: the archetype's own
-    ...(person.traits?.length ? { traits: person.traits } : {})
+    ...(person.traits?.length ? { traits: person.traits } : {}),
+    // their people's size where it is not medium (a goblin, a leshy, a tanuki is small); sf2e sizes the token from it
+    ...(person.size ? { size: person.size } : {})
   }, { tables, archetypes: archetypes.archetypes });
   return withPersonExtras(person.alliance !== undefined ? { ...statblock, alliance: person.alliance } : statblock, person);
 }

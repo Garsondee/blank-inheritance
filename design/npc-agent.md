@@ -105,10 +105,21 @@ is created (a Large crab is 2 by 2) and keeps it in step.
 1. The picture goes in `artwork/` (gitignored), Ingram's art first (1990s OVA cel; see her art notes).
 2. An entry in `data/campaign/asset-registry.json`: `category: "character-portraits"`, `assignedTo: { kind: "npc" | "creature" |
    "hazard", ref: <id> }`, and the asset's own `id` equal to the ref.
-3. `python tools/token-ring/crop_ring_subject.py` (the circle-cropped token subject, `assets/tokens/<id>.webp`) and
-   `python tools/token-ring/stage_npc_portraits.py` (the sheet's picture, `assets/stage/<id>.webp`).
-4. The sync and `npc-agent actor` pick both up by id. Put the art on `prototypeToken.texture.src`, never `ring.subject.texture`
+3. `python tools/token-ring/crop_ring_subject.py` (the circle-cropped token subject, in `assets/tokens/`) and
+   `python tools/token-ring/stage_npc_portraits.py` (the sheet's picture, in `assets/stage/`). Give both `--registry` a file of
+   only the entries you are staging, so nothing old is re-staged into the module.
+4. The sync and `npc-agent actor` pick both up. Put the art on `prototypeToken.texture.src`, never `ring.subject.texture`
    (`token-ring.mjs` says why).
+
+**A person's art is never staged under their name** (the Boss Agent's standing rule, 2026-11-23). A token's texture path and a
+sheet's picture reach every player's browser, a hidden token's included, and `assets/tokens/manako.webp` is a name in all but
+spelling. So every PERSON (not only the held-back ones: nobody judges who is held back on which page, and a name that becomes
+secret later cannot leak through an old file) is staged as `portrait-<hash>.webp`, the hash of their npc id
+(`core/staged-art.mjs#stagedArtId`, the same in `crop_ring_subject.py#staged_art_id`). Their registry entry carries it as
+`stagedAs`; the crop tools write it, and the sync and `npc-agent actor` point the token and the sheet at it. A Book page names a
+person's card art by the same neutral id (`portrait: portrait-…`). Foes and hazards keep their ids. `test/staged-art.test.mjs`
+fails if any staged file name, or any Book page's art id, holds any person's npc id or any of their names in
+`reviews/plot-2.0/ledger/cards.md`.
 
 **What reaches the live world by itself:** everything in `data/npcs`, `data/creatures` and `data/hazards`, as GM-only Actors, at a
 GM's login and within a couple of minutes of a deploy (Ingram, 2026-11-22: "Yes, sync them"). Both new folders ship with the

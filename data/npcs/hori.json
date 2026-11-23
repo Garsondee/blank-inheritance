@@ -1,0 +1,92 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "hori",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Hori",
+  "role": "Night watchman at the tram depot, once a constable",
+  "pole": null,
+  "ancestry": null,
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0 (card `hori` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the bell-post. Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
+  "statblock": {
+    "level": 1,
+    "traits": [
+      "humanoid"
+    ],
+    "size": "medium",
+    "adjustment": "none",
+    "abilityModifiers": {
+      "str": 4,
+      "dex": 3,
+      "con": 3,
+      "int": 1,
+      "wis": 1,
+      "cha": 1
+    },
+    "perception": {
+      "proficiency": {
+        "rank": "expert",
+        "modifier": 7
+      }
+    },
+    "skills": {
+      "athletics": {
+        "rank": "expert",
+        "modifier": 6
+      },
+      "intimidation": {
+        "rank": "trained",
+        "modifier": 3
+      },
+      "society": {
+        "rank": "trained",
+        "modifier": 3
+      }
+    },
+    "ac": 15,
+    "savingThrows": {
+      "fortitude": {
+        "rank": "expert",
+        "modifier": 10
+      },
+      "reflex": {
+        "rank": "expert",
+        "modifier": 7
+      },
+      "will": {
+        "rank": "trained",
+        "modifier": 4
+      }
+    },
+    "hitPoints": {
+      "max": 25,
+      "current": 25
+    },
+    "speed": {
+      "land": 25
+    },
+    "strikes": [
+      {
+        "name": "Truncheon",
+        "strikeType": "melee",
+        "attackBonus": 9,
+        "traits": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "bonus": 2,
+            "damageType": "bludgeoning"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "common"
+    ]
+  }
+}

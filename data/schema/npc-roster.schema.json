@@ -84,6 +84,7 @@
             }
           ]
         },
+        "size": { "enum": ["tiny", "small", "medium", "large"], "description": "Their people's size, when not medium (goblin, leshy, tanuki: small). Looked up, and named in `notes`." },
         "traits": {
           "type": "array",
           "items": { "type": "string", "pattern": "^[a-z-]+$" },

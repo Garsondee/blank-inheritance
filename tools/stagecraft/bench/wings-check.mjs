@@ -92,7 +92,7 @@ try {
     window.brought = [];
     window.ran = [];
     window.waiting = [
-      { id: "summon-waiting-a", name: "Waiting A", title: "Stands by the counter", at: [0.3, 0.86], portrait: "modules/blank-inheritance/assets/stage/nobu.webp", way: "announced" },
+      { id: "summon-waiting-a", name: "Waiting A", title: "Stands by the counter", at: [0.3, 0.86], portrait: "modules/blank-inheritance/assets/stage/portrait-0ada2bfb.webp", way: "announced" },
       { id: "summon-waiting-b", name: "Waiting B" },
       { id: "summon-nobu", name: "Already on the stage", at: [0.5, 0.8] }
     ];
