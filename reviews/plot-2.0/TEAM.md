@@ -28,7 +28,7 @@ do one job two ways.
 | **Map** | `ledger/places.md`, and every place on the live map (the locations and the Atlas). Only the Map Agent sites anything |
 | **Midjourney** | Every picture, chosen with the Boss (`ART.md`), with its upscale and its repairs |
 | **NPC** | A statblock and a token for every person, creature and hazard; the attitude ledger |
-| **Stagecraft and Scene** | Each scene's Foundry scene and stage: the scene list, the stages, scene geometry, the cast on the stage and its animations; the Stagecraft module |
+| **Stagecraft and Scene** | Each scene's Foundry scene and stage: the scene list, the stages, scene geometry, the cast on the stage and its animations; each scene's soundscape and cues (from 23 November); the Stagecraft module |
 | **SF2E Combat / Encounter Map** | Every top-down scene: its map, walls, light, foes, hazards and notes |
 | **Book** (new) | The GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives |
 | **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
