@@ -125,3 +125,70 @@ The fitter, Evangeline, already copied every drawing of the Gen Two machines for
 **She chose A** (23 November, C78, D170). **My recommendation was A.** It needs nothing new, and it says something about the fitter that is already true. If the
 players befriend her, she may still do it, because her loyalties are layered. If they catch her at it, the theft
 falls back to B, and the race for Rand's archive begins.
+
+---
+
+## Added on 23 November: what the two saw, and a secret kept from the Council (C80; D171, D172)
+
+**What the two saw** (D171, yours). In the void they could not move, but they could see. They saw Azlant, and the two
+gods, frozen in time like them, and things that will be impossibly weird to explain and only make sense later. It
+comes back to them slowly, with their memories. ◇ The taken who walk out of the Glass Shoal saw it too, in pieces:
+one speaks of towers under amber light, one of two giants standing very still, one of rain that never landed. Each
+fragment is paid in the last Book, when the door opens and the table sees what they saw.
+
+**Kept from the Council** (D172, yours). The four's work is outside the Council's knowledge. To the Council the Lid is
+a weapon, and its test in 4879 was a boiler explosion. Known, the secret is blackmail over the four and over the
+Directorate they founded: they risked causing the Second Impact themselves.
+
+**Rupiah's augury, and why it missed Baldwin** (yours; the blind spot is mine ◇). Before every test, Rupiah, an
+oracle of the Cosmos, reads the future at full strength, so that the four would stop if their work would end in the
+Second Impact. Every reading came back clear. The blind spot is one the story already has: divine sight cannot see
+anything that runs through the makers' work, which is why the bells never ring for the Unrung. Baldwin has lived on
+the makers' medicine for a century, and his Benefactor is built from the makers' drawings. To the augury he is not
+there. The four covered themselves against every danger they could see, and the one that came was the one no god
+can see.
+
+**Who could hold it over them, and when** ◇:
+
+- *The fitter,* first, from the day she copies the notes (D170, Book Two to Three). She keeps it in her second book,
+  and gives it to her patron.
+- *Baldwin,* from then on. At the ransom (Book Four) he can threaten to tell the Council and the city.
+- *Manako,* if he learns that the boiler explosion of 4879, which took the man who shared his bench, was the four's
+  test. It is the grievance that could turn him, and he finds out in Book Three at the earliest.
+- *The Council,* once it knows: then it holds the four, as it has held them since the Sitting.
+- *The six,* whenever they learn it. What they do with it (keep it, use it, expose it) is theirs.
+
+**Its names** ◇, for you to strike or replace:
+
+- *Gently:* the four's own word for the work. It is why Rand's green ink says it.
+- *The Almanac:* Rupiah's readings, filed among the island's long-range weather.
+- *Boiler work:* the cover for a test, since the first one was filed as a boiler explosion.
+- *The Lid:* the machine's public name.
+
+**Breadcrumbs, scene by scene** ◇, so that the table learns slowly:
+
+1. *The Mind's Eye:* the wireless reads the count with the weather. Nothing more, yet.
+2. *Assembly:* the elf on the platform, watching, with a thin book of tables under his arm.
+3. *The stores audit (Chapter Two):* the fitter keeps her count in two books.
+4. *What irregular means (Chapter Four):* a file in Medical with one word on its spine, *Gently*.
+5. *A hand on a kite (Book Two):* Rand's archive has a shelf labelled *Almanac*, every volume full of weather that
+   never happened.
+6. *Down (Book Two):* an official lets slip the word *the Lid*.
+7. *The nine doors (Book Three):* the Lid shown, and a requisition for *boiler work* signed by a founder.
+8. *The Glass Shoal (Book Three):* the green ink, *gently*; the Returned, and what they saw; and a founder's answer.
+9. *The ransom (Book Four):* Baldwin knows the word, and uses it.
+
+## A second choice that is yours: what Baldwin does with the secret at the ransom
+
+**Where it sits.** Book Four, at the ransom. **What is fixed.** He has the four's notes through the fitter (D170), and
+the Council does not know (D172).
+
+- **A. Blackmail, kept private.** He tells the four alone: silence and help, or the Council learns. The city never
+  knows, and the six can stop it reaching anyone.
+- **B. Exposure.** He tells the gods and the city that the founders built his weapon. The Directorate is shamed in
+  public before the fight.
+- **C. Both, in order.** Blackmail first; when the four refuse, exposure.
+
+**She chose C** (23 November, C81, D173). **My recommendation: C.** It gives the four a choice of their own to make on the page, and the six a window between
+the two to act in. If the six learned the secret earlier and told the Council themselves, the blackmail has nothing
+to hold, and Baldwin goes straight to his gun.

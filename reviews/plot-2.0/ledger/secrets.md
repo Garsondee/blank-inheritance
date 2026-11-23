@@ -529,6 +529,9 @@ mark: ● the Lid · ◇ the dates
 ## S-research · The four's secret work: a door for the taken
 truth: For two hundred years the four have worked in secret to bring home everyone the first rift took. That needs a rift that is open and is closed gently, so they have been learning to open one on purpose. The people most charged with preventing a second rift have been learning how to make one. The Lid is that work made into a machine, built at the Council's order as a weapon; its test at sea in 4879 was their first door, and it opened onto the place where the taken are held, at the Glass Shoal. Their notes are the research that Baldwin never could have done himself, and with them he causes the real Second Impact.
 cover: The founders guard the world against a second rift.
+hidden-from: The Council knows nothing of it (D172). To it the Lid is a weapon and its test a boiler explosion. Known, it is blackmail over the four and the Directorate: they risked the Second Impact themselves.
+guard: Rupiah augurs before every test, to stop if it would end in the Second Impact. ◇ The augury is divine sight, and like the bells it cannot see anything that runs through the makers' work: Baldwin lives on the makers' medicine, so he is its blind spot (S-bells-blind). That is why it never saw him coming.
+names: ◇ Gently, the four's own word for the work; the Almanac, Rupiah's auguries, filed as long-range weather; boiler work, the cover for a test; the Lid, the machine's public name.
 holders: the four · the two who came out · Rand, who kept the island's honest archive · the fitter, who copies the notes for her patron (D170; if the six catch her, his people take Rand's archive instead).
 table: B3.C11/the-glass-shoal
 six: B3.C11/the-glass-shoal

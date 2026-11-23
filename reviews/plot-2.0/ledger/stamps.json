@@ -645,21 +645,26 @@
   "refs": {
    "B1.C1.E1.S2": "e964f9f0234d",
    "S-sap": "aa037ef47af4",
+   "S-crates": "ddb149b32a53",
    "S-nineteen": "7d83f5a01114",
    "S-envoy": "7b0eb7261c8d",
-   "S-nobu": "5d8198b4d8c2",
-   "the-six": "76202d237c4d",
-   "banba": "ce08934d77c2",
+   "S-nobu": "c97b5fda4684",
+   "the-six": "0e4cdaa988f2",
+   "banba": "b4d5582855e6",
+   "jiro": "52cb1be30b35",
+   "saba": "cc0596d4732c",
+   "bragga": "108186ea0001",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
+   "salt-dogs": "6f40a8bd7b65",
    "kurose": "deb70d82ff29",
    "bell-street": "470a3d06ab14",
    "banker": "5c27167deb5a",
    "dreamer": "737a7a4c7065",
    "sap": "50e28c15bb62"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-23",
+  "how": "re-read"
  },
  "B1.C1.E1.S3": {
   "refs": {
@@ -3592,6 +3597,8 @@
    "kiri": "2c4fd74612bd",
    "the-six": "0e4cdaa988f2",
    "banba": "b4d5582855e6",
+   "saba": "cc0596d4732c",
+   "bragga": "108186ea0001",
    "directorate": "d7751d33258b",
    "duty-lance": "edc7d8e11d74",
    "freelances": "6a40245aa8c6",

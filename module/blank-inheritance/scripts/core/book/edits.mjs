@@ -13,7 +13,9 @@
  */
 
 export const RECORD_PREFIX = "book-edit-";
-const ID = /^book-edit-((?:c\d+e\d+-[a-z0-9-]+|(?:rest|discovery)--[a-z0-9-]+))-(\d{8}T\d{9})-([A-Za-z0-9]{4,12})$/;
+// Any page id in slug form (2.0's are the section id and a slug, e0-the-induction, b1c1e1s1-dawn; the old plot's were
+// c1e1-… and rest--…): the stamp and the random suffix anchor the end, so the id is never mistaken for them.
+const ID = /^book-edit-([a-z0-9]+(?:-{1,2}[a-z0-9]+)*)-(\d{8}T\d{9})-([A-Za-z0-9]{4,12})$/;
 
 /** The text a hash is taken of: line endings made LF, so a Windows checkout and a browser agree. */
 export function normalizeSource(text) {
@@ -77,7 +79,7 @@ export function validateEditRecord(record) {
   }
   if (typeof record.text === "string" && hashSource(record.text) !== record.textHash) out.push("its text does not match its hash");
   if (typeof record.baseText === "string" && hashSource(record.baseText) !== record.baseHash) out.push("its starting text does not match its hash");
-  if (typeof record.file === "string" && !/^canon\/book\/(?:c\d+e\d+|haunts)\/\d{2}-[a-z0-9-]+\.md$/.test(record.file)) out.push("its file is not a Book page");
+  if (typeof record.file === "string" && !/^canon\/book\/[a-z0-9-]+\/\d{2}-[a-z0-9-]+\.md$/.test(record.file)) out.push("its file is not a Book page");
   if (record.sceneId && record.id && !record.id.startsWith(`${RECORD_PREFIX}${record.sceneId}-`)) out.push("its id names another scene");
   return out;
 }

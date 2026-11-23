@@ -95,3 +95,7 @@
 - 2026-11-23 · C77: the bead settled; the four's secret rift research arms Baldwin; the mad pilot at the range; the two remember the inside · added D167, D168, D169 · changed D163 · removed none
 
 - 2026-11-23 · C78: the four's research reaches Baldwin through the fitter, with Rand's archive as the fallback · added D170 · changed none · removed none
+
+- 2026-11-23 · C80: the void, and the founders' research hidden from the Council · added D171, D172 · changed D163 · removed none
+
+- 2026-11-23 · C81: at the ransom, blackmail first, then exposure · added D173 · changed none · removed none

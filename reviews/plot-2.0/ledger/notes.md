@@ -999,3 +999,27 @@ summary: She pressed "A: The fitter (Recommended)": Evangeline copies the four's
 words: 2026-11-23 · the founders' research reaches Baldwin through the fitter
 did: D170. The ledger first: S-research gains the fitter as a holder, Rand's archive as the fallback, and the fitter's audit, where she keeps her count in two books, as a road. RIFTS.md records the choice. The ripples reach DEPTH.md at the editions D170 names.
 status: done
+
+## C79 · Stagecraft pictures need not be perfect
+when: 23 Nov 2026
+where: a note left for the Plot Agent, on its pass of Assembly, which asked for the four draped chairs to be added to the drill hall's picture
+summary: Do not be a perfectionist with the Stagecraft pictures. They will come out incomplete, missing details that were wanted, and that is fine: the players use their theatre of the mind, and the cards moving on the stage take the eye from the background.
+words: 2026-11-23 · Stagecraft pictures need not be perfect; the cards and theatre of the mind carry the rest
+did: Assembly's finding 6 (the draped chairs) is withdrawn: the chairs are told, and at most a prop. Kept as a working rule: a picture is judged on whether it carries the scene, never on every detail. In the taste file.
+status: done
+
+## C80 · What the two see in the void; the founders' research hidden from the Council, with augury, blackmail and code names
+when: 23 Nov 2026
+where: her note to the Boss Agent, relayed to the Plot Agent, on RIFTS.md
+summary: In the void the two cannot move, but they can see: Azlant, the two gods frozen in time too, and things impossibly weird to explain that only make sense later. And the founders act outside the Council's knowledge: a huge, dangerous secret, and powerful blackmail over the founders and the Directorate, that they researched something so dangerous and risked causing the Second Impact themselves. They regularly used very high-powered magic to augur the future in case their own research caused it, to know to stop if it would end in disaster; they knew they were playing with fire and tried to cover themselves, but they did not account for Baldwin stealing from them. The research needs code names, hints and mysteries built around it, so the players slowly learn what is going on in Kurose: a fun reveal.
+words: 2026-11-23 · slower: fewer agents at once, medium effort; what the two see in the void; the founders' research hidden from the Council, augury, blackmail, code names; the bracketed usage note is not malicious
+did: D171 and D172. D163 gains what the two see; S-research gains the Council's ignorance, the augury and its blind spot, the code names and the blackmail. RIFTS.md has a new section with the breadcrumbs, scene by scene.
+status: done
+
+## C81 · At the ransom Baldwin blackmails the four, then exposes them
+when: 23 Nov 2026
+where: the second choice in RIFTS.md, relayed by the Boss Agent
+summary: She chose C: at the ransom Baldwin first blackmails the four in private with their secret research, and when they refuse, exposes it. The rest of RIFTS.md's added section, marked as mine, stands as my proposal.
+words: 2026-11-23 · at the ransom Baldwin blackmails the four, then exposes them
+did: D173. RIFTS.md records the choice. It reaches DEPTH.md at the ransom's edition.
+status: done

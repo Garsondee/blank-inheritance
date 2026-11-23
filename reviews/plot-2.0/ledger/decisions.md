@@ -1305,7 +1305,7 @@ in: E0, B1.C2.E4.S3, B1/the-night-tram, B3.C12/the-list
 status: fixed
 
 ## D163 · The two who came out have a sort of amnesia, and any class
-says: The two who came out of the rift at the Proof start with a sort of amnesia, and get their memories back slowly. Their classes are their players' choice, any class: if non-magical, they were there to protect, or as adventurers, so they are no longer fixed as mages. She will ask the two players only for a class and some basic details, and until she has, nothing may rest on who they are, or on what they remember. She sees the amnesia as a seed: if rifts close later and people are brought out of them confused and amnesiac, they can be set up for misunderstandings or plot mysteries. Their amnesia is of who they were. What they remember is the inside: that they were held there, alive, among others, and not dying (C77), which is how the four learn that the taken live.
+says: The two who came out of the rift at the Proof start with a sort of amnesia, and get their memories back slowly. Their classes are their players' choice, any class: if non-magical, they were there to protect, or as adventurers, so they are no longer fixed as mages. She will ask the two players only for a class and some basic details, and until she has, nothing may rest on who they are, or on what they remember. She sees the amnesia as a seed: if rifts close later and people are brought out of them confused and amnesiac, they can be set up for misunderstandings or plot mysteries. Their amnesia is of who they were. What they remember is the inside: that they were held there, alive, among others, and not dying (C77), which is how the four learn that the taken live. In the void they could not move, but they could see: Azlant, the two gods frozen in time, and things that only make sense later (C80, D171).
 topic: flashbacks
 from: C75
 in: F1, P1.8, P1.9, F8, B3.C11/the-glass-shoal
@@ -1357,5 +1357,26 @@ status: fixed
 says: Evangeline, the Certifying Fitter, copies the four's notes on their secret rift research as she once copied every drawing of the Gen Two machines, and takes them to Baldwin's steelworks. She was Anabala's junior assistant for years, and she certifies every machine on the island, the Lid included. If the six catch her at it, the theft falls back to Rand's archive: Baldwin's people find where Rand lives, and take it, and the six's search for Rand becomes a race.
 topic: baldwin
 from: C78
+in: pending, B4.C14/the-ransom, doc:RIFTS.md
+status: fixed
+
+## D171 · In the void the taken cannot move, but they can see
+says: What the two experience in the void: they cannot move, but they can see. They see Azlant. They see the two gods, frozen in time too. They see things that will be impossibly weird to explain, which only make sense later. What they saw comes back slowly, with their memories, and it is a seed for much later; so is what the taken who walk out of the Glass Shoal remember.
+topic: flashbacks
+from: C80
+in: pending, F1, B3.C11/the-glass-shoal, doc:RIFTS.md
+status: fixed
+
+## D172 · The founders' research is hidden from the Council, augured by Rupiah, and learned slowly
+says: The founders act outside the Council's knowledge. It is a huge, dangerous secret, and powerful blackmail over the founders and the Directorate: that they researched something so dangerous, and risked causing the Second Impact themselves. They knew they were playing with fire, so they regularly used very high-powered magic to augur the future, in case their own research would cause it, so as to stop if it would. They did not account for Baldwin stealing from them. The research has code names, hints and mysteries built around it, and the players learn slowly what is going on in Kurose: a fun reveal.
+topic: the-four
+from: C80
+in: pending, B3.C11/the-glass-shoal, B4.C14/the-ransom, doc:RIFTS.md
+status: fixed
+
+## D173 · At the ransom, blackmail first, then exposure
+says: At the ransom Baldwin uses the four's secret research in two steps: first as blackmail, in private, to the four alone; and when they refuse, as exposure, to the gods and the city. The four get a choice of their own to make, and the six a window between the two to act in. If the six have told the Council first, the blackmail has nothing to hold, and he goes straight to his gun.
+topic: baldwin
+from: C81
 in: pending, B4.C14/the-ransom, doc:RIFTS.md
 status: fixed
