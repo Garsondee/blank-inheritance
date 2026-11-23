@@ -66,8 +66,9 @@ export async function uploadFiles({ files, remoteDir, keyPath, hostKey, remoteHo
   if (!files.size) return;
   for (const relativePath of files.keys()) assertSafeRemotePath(relativePath);
   const remoteDirs = new Set([...files.keys()].map((relativePath) => path.posix.dirname(`${remoteDir}/${relativePath}`)));
-  const mkdirCommand = [...remoteDirs].map((d) => `mkdir -p '${d}'`).join(" && ");
-  await execFileAsync(PLINK, ["-ssh", "-i", keyPath, "-hostkey", hostKey, "-batch", remoteHost, mkdirCommand]);
+  for (const mkdirCommand of chainCommands([...remoteDirs].map((d) => `mkdir -p '${d}'`))) {
+    await execFileAsync(PLINK, ["-ssh", "-i", keyPath, "-hostkey", hostKey, "-batch", remoteHost, mkdirCommand]);
+  }
 
   for (const [relativePath, localPath] of files) {
     await execFileAsync(
@@ -92,8 +93,37 @@ export async function uploadFiles({ files, remoteDir, keyPath, hostKey, remoteHo
 export async function deleteRemoteFiles({ remoteDir, paths, keyPath, hostKey, remoteHost }) {
   if (!paths.length) return;
   for (const relativePath of paths) assertSafeRemotePath(relativePath);
-  const command = paths.map((relativePath) => `rm -f -- '${remoteDir}/${relativePath}'`).join(" && ");
-  await execFileAsync(PLINK, ["-ssh", "-i", keyPath, "-hostkey", hostKey, "-batch", remoteHost, command]);
+  for (const command of chainCommands(paths.map((relativePath) => `rm -f -- '${remoteDir}/${relativePath}'`))) {
+    await execFileAsync(PLINK, ["-ssh", "-i", keyPath, "-hostkey", hostKey, "-batch", remoteHost, command]);
+  }
+}
+
+/**
+ * Windows refuses to start a process whose command line passes 32,767 characters (spawn ENAMETOOLONG). Found
+ * 2026-11-23, when the old plot's retirement asked one prune to delete 415 files in a single `rm && rm && ...`
+ * command and the deploy failed before deleting any. So each remote command is kept well under the limit.
+ */
+export const MAX_REMOTE_COMMAND = 8000;
+
+/**
+ * Joins shell commands with ` && ` into as few commands as fit under `max` characters each, in order, every part
+ * once. A single part longer than `max` is refused rather than sent. Pure, so it is tested without a server.
+ */
+export function chainCommands(parts, max = MAX_REMOTE_COMMAND) {
+  const commands = [];
+  let current = "";
+  for (const part of parts) {
+    if (part.length > max) throw new Error(`Refusing a remote command part longer than ${max} characters: ${part.slice(0, 80)}...`);
+    const next = current ? `${current} && ${part}` : part;
+    if (next.length > max) {
+      commands.push(current);
+      current = part;
+    } else {
+      current = next;
+    }
+  }
+  if (current) commands.push(current);
+  return commands;
 }
 
 /**
