@@ -139,3 +139,26 @@ start: indifferent
 
 ## Somebody with an opinion {#home-opinion}
 is: Somebody at home with an opinion about the letter on the mat: who they are is the player's to say.
+
+## Doctor Mordant {#mordant}
+npc: mordant
+short: Mordant
+is: The island's head of Medical, a skeleton in a white coat who does everything left-handed: one of the four founders, the very thin one of the cold open, under the name the island knows. He tells a patient the truth about their blood, or says that he may not. His blood screen is new this spring, and the six are the first people he has ever tried it on.
+wants: To keep six recruits together and alive, and to know what his screen is looking at.
+never: Lie to a patient about their own blood: what he may not say, he says he may not.
+start: indifferent
+
+## Mr. Seki {#seki}
+short: Seki
+is: The registry's clerk, elf-blooded, with a rubber stamp for every mood, who hums while he sorts. He stamps the intake forms at Intake Medicals, and wheels the post sack over himself. He carries the marker.
+
+## Thunderclap Mitsu {#mitsu}
+short: Mitsu
+is: Of Section Eight, the six's own year: orc-blooded, named for her voice, and set on beating Section Nine at everything. Ren's sweetheart, which the whole year pretends not to know. She carries the marker.
+
+## Ren {#ren}
+is: Of Section Eight: elf-blooded, brilliant at sums and terrible at verse, who writes poems on napkins and hides them. Thunderclap Mitsu's sweetheart. He carries the marker.
+
+## Lark Ibuse {#lark}
+short: Lark
+is: Of Section Eight: a tengu, Kage Ibuse's little cousin, and from the week after the third day Section Nine's greatest admirer. She collects the Duty Lance's cigarette cards.

@@ -179,6 +179,19 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 24 November 2026 · Intake Medicals, written to the lodestones (B1.C1.E1.S3)
+
+- A new page, so the pass shaped it rather than mended it. Thirteen spoken lines, 0 `aloud.mjs` findings.
+- *The open* (E2, one idea a sentence; E5, the strong word last): DEPTH.md's paragraph is cut into four short blocks of room: the form, the
+  counter, the benches, the screen. Each block ends on its strongest thing ("twice", "every mood", "walked out",
+  "buttoned over nothing").
+- *The stamp* (the ear: a sound the table hears): until the hall's own sounds arrive, the GM says *Thump.* in the read-aloud
+  itself.
+- *Each word* (E9, big things in small words; E12, the speaker's own voice): "It came back irregular. Nothing to worry about." The doctor's answers are short
+  and plain, so the GM can say them to one player in a low voice.
+- *The private word* (M, no "quietly"): "He says it plainly, and only once. *I have seen what you are hiding. It stays
+  with me.*"
+
 ### 24 November 2026 · the machine's three names (bi-a67.37, the Paizo Rules and Mechanics Agent)
 
 - *Your machine*: the Rules Agent asked for the three names the table will hear in play (the plate, the mile, the

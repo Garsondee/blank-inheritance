@@ -17,3 +17,7 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - took-the-train (log): Took the train. Heard the old soldier's Bell Street.
 - came-from-home (log): Came from home. Whose home is in Kurose: the table's ear for the bells.
 - ear-for-the-bells (log): The ear for the bells. Who the table's ear for the bells is, all Book long.
+- read-the-note (log): Read the note. A recruit read the note on the doctor's desk at Intake Medicals: they know that somebody wants the six kept together.
+- asked-about-the-hand (log): Asked about the hand. A recruit asked the doctor about his empty cuff: his hand hears of it, and that player sees the green ink first.
+- compared-words (log): Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.
+- kept-their-secret (log): The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.

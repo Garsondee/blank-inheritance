@@ -295,6 +295,18 @@
         "reason": "players-choose"
       },
       "locationNote": "Each recruit's own home, wherever the player says it is: off the map, as the Map Agent has it. One of The Road In's five roads (B1.C1.E1.S2), live since 2026-11-23."
+    },
+    {
+      "id": "b1c1e1s3-intake-medicals",
+      "name": "Intake Medicals",
+      "art": "place-intake-medicals",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 13,
+      "briefRef": "b1c1e1s3-intake-medicals",
+      "locationRef": "the-medical-block",
+      "rigOnly": true,
+      "locationNote": "Medical, the white building by the sea wall: at-medical in ledger/places.md, valid, on the map as the-medical-block (the Map Agent, D153). Intake Medicals (B1.C1.E1.S3): rig only until the Boss confirms it there."
     }
   ]
 }

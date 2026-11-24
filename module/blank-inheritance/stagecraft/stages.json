@@ -361,6 +361,28 @@
       "life": {"home-opinion": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake", "nod"], "gestureChance": 0.3}},
       "moments": {"letter-on-the-mat": {"label": "The letter on the mat", "tip": "Whoever has an opinion comes out of the doorway to look at the letter on the mat.", "places": {"home-opinion": {"at": [0.52, 0.72], "gait": "stroll", "yaw": 35}}}},
       "onTrigger": {"letter-on-the-mat": {"moment": "letter-on-the-mat"}}
+    },
+    "b1c1e1s3-intake-medicals": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-intake-medicals.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.53, "floorFront": 0.99, "depth": 1.118, "vanish": 0.5, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.6,
+        "focus": [0.5, 0.876],
+        "lights": [{"id": "morning-sun", "at": [0.95, 0.2], "below": 0.95, "colour": [255, 214, 160], "intensity": 0.9, "flicker": 0.01, "shadow": true}, {"id": "green-room", "at": [0.3, 0.15], "below": 0.9, "colour": [150, 180, 165], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [{"id": "at-the-screen", "at": [0.68, 0.85], "label": "the doctor, at his screen"}, {"id": "at-the-counter", "at": [0.53, 0.75], "label": "the clerk, at the grilled counter"}, {"id": "bench-loud", "at": [0.14, 0.75], "label": "Section Eight: the loud one, at the bench end"}, {"id": "bench-writing", "at": [0.25, 0.79], "label": "Section Eight: the one writing"}, {"id": "bench-third", "at": [0.37, 0.77], "label": "Section Eight: the third"}],
+        "shafts": [{"id": "right-window-sun", "from": [0.85, 0.3], "to": [0.62, 0.84], "width": [0.07, 0.22], "colour": [255, 214, 160], "strength": 0.6}, {"id": "middle-window-sun", "from": [0.67, 0.28], "to": [0.47, 0.88], "width": [0.06, 0.2], "colour": [255, 214, 160], "strength": 0.5}],
+        "dust": 0.7,
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      },
+      "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
+      "places": {"mordant": [0.68, 0.85], "seki": [0.53, 0.75], "mitsu": [0.14, 0.75], "ren": [0.25, 0.79], "lark": [0.37, 0.77]},
+      "yaws": {"mordant": -15, "seki": 0, "mitsu": 15, "ren": -15, "lark": 20},
+      "life": {"mordant": {"kind": "visit", "spots": [[0.72, 0.81]], "every": 8, "restless": 0.55, "gait": "walk", "gestures": ["shake", "nod"], "gestureChance": 0.4}, "seki": {"kind": "wander", "radius": 0.008, "every": 4, "restless": 0.75, "gestures": ["hop", "nod"], "gestureChance": 0.55}, "mitsu": {"kind": "wander", "radius": 0.03, "every": 4, "restless": 0.8, "gestures": ["hop", "shake", "nod"], "gestureChance": 0.6}, "ren": {"kind": "wander", "radius": 0.006, "every": 9, "restless": 0.35, "gestures": ["nod"], "gestureChance": 0.3}, "lark": {"kind": "pace", "width": 0.03, "every": 5, "restless": 0.7, "gait": "stroll", "gestures": ["hop", "nod"], "gestureChance": 0.5}},
+      "moments": {"screen-folds": {"label": "The screen folds away", "tip": "The last of the six comes out, and the doctor folds his screen away and steps out toward Section Eight for the ordinary medical: they get up from the benches.", "places": {"mordant": {"at": [0.63, 0.84], "gait": "walk", "yaw": -30}, "mitsu": {"at": [0.15, 0.77], "gait": "stroll", "yaw": 20}, "ren": {"at": [0.26, 0.8], "gait": "stroll", "yaw": 15}, "lark": {"at": [0.4, 0.78], "gait": "stroll", "yaw": 25}}}},
+      "onTrigger": {"screen-folds": {"moment": "screen-folds"}}
     }
   }
 }

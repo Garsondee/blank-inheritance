@@ -77,7 +77,12 @@ export function liveBooks(books) {
     if (!scenes.length && book.scenes.length) continue;
     const flags = book.episode?.flags;
     const episode = flags?.some((x) => lineOnly(x.id)) ? { ...book.episode, flags: flags.filter((x) => !lineOnly(x.id)) } : book.episode;
-    out.push({ ...book, episode, scenes: scenes.map(unlink) });
+    // A paper only pages on the line give is theirs too (B1.C1.E1.S3's note on the desk): the live Book leaves it out, so a
+    // player can be handed it only once its page is live. A paper no page gives stays, as an unused flag does.
+    const gives = (list, id) => list.some((s) => (s.levers ?? []).some((l) => l.handout && !l.handout.briefRef && l.handout.handoutId === id));
+    const papers = book.handouts?.filter((h) => gives(scenes, h.id) || !gives(book.scenes, h.id));
+    const handouts = papers && papers.length !== book.handouts.length ? { handouts: papers } : {};
+    out.push({ ...book, episode, scenes: scenes.map(unlink), ...handouts });
   }
   return out;
 }

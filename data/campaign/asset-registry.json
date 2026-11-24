@@ -1642,9 +1642,9 @@
         "ref": "ren"
       },
       "stagedAs": "portrait-59af7d67",
-      "assignedDate": "2026-09-30",
-      "sourceFilename": "garsondee_a_nineteen_year_old_halfling_apprentice_fitter_huma_10fef7ae-fbff-4ad3-bab5-1b955cc5e767_1.png",
-      "note": "Generated 2026-09-30 during Ingram's /goal (create and register Episode 1 art), a regular of the crew-mess haunt. Ancestry Halfling. PLACEHOLDER Picked: image 2: orange-striped cap, patched overalls, spanner in his pocket. Character-portrait template, --ar 2:3, stylize 200, gouache and watercolour anime illustration on a flat teal-grey wall, warm orange golden-hour light across the face."
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-ren.png",
+      "note": "Plot 2.0's picture of Ren of Section Eight (reviews/plot-2.0/art/images/person-ren.png, the Midjourney Agent's round 34; ART.md section 4), for his card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24. It replaces the old plot's halfling fitter, whose file is kept as artwork/character-portraits/ren-old-plot.png."
     },
     {
       "id": "tamsin",
@@ -2432,6 +2432,34 @@
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-mitsu.png",
       "note": "Plot 2.0's chosen picture of Thunderclap Mitsu (reviews/plot-2.0/art/images/person-mitsu.png, ART.md round 17), registered by the Stagecraft and Scene Agent 2026-11-24 for her card on Intake Medicals' stage (B1.C1.E1.S3)."
+    },
+    {
+      "id": "seki",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/seki.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "seki"
+      },
+      "stagedAs": "portrait-1c5cdb4a",
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-seki.png",
+      "note": "Plot 2.0's picture of Mr. Seki, the registry's clerk (reviews/plot-2.0/art/images/person-seki.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
+    },
+    {
+      "id": "lark",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/lark.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "lark"
+      },
+      "stagedAs": "portrait-9ea49a6a",
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-lark.png",
+      "note": "Plot 2.0's picture of Lark Ibuse of Section Eight (reviews/plot-2.0/art/images/person-lark.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
     }
   ]
 }

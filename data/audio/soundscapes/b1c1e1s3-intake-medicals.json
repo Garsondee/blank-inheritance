@@ -7,13 +7,13 @@
   "music": { "silence": true },
   "ambience": [
     { "track": "intake-hall-ceiling-fan", "level": -14 },
-    { "track": "intake-hall-wall-clock", "level": -22 }
+    { "track": "intake-hall-wall-clock", "level": -31 }
   ],
   "scatter": [
     {
       "tracks": ["intake-glass-tube-clink-1", "intake-glass-tube-clink-2", "intake-glass-tube-clink-3", "intake-glass-tube-clink-4"],
       "every": [45, 120],
-      "level": -16
+      "level": -20
     }
   ],
   "fade": 3000

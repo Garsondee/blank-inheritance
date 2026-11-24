@@ -218,3 +218,13 @@ test("a flag only pages on the line use is left out of the live episode; one a l
   assert.deepEqual(book.episode.flags.map((f) => f.id), ["shared", "unused"], "an unused flag stays, so the whole Book's check still names it");
   assert.deepEqual(book.scenes.map((s) => s.id), ["t1-live"]);
 });
+
+test("a paper only pages on the line give is left out of the live episode; one a live page gives, or none, stays", () => {
+  const give = (id, handoutId) => ({ id, levers: [{ id: "g", kind: "give", handout: { briefRef: null, handoutId } }] });
+  const handouts = [{ id: "theirs" }, { id: "shared" }, { id: "nobodys" }];
+  const scenes = [give("t1-live", "shared"), { ...give("t1-line", "theirs"), levers: [...give("x", "theirs").levers, ...give("y", "shared").levers] }];
+  const [book] = liveBooks([{ episode: { id: "t1" }, scenes, handouts, files: { rig: ["t1-line"] } }]);
+  assert.deepEqual(book.handouts.map((h) => h.id), ["shared", "nobodys"]);
+  const [whole] = liveBooks([{ episode: { id: "t1" }, scenes: [give("t1-live", "shared")], handouts, files: { rig: [] } }]);
+  assert.equal(whole.handouts, handouts, "with nothing on the line the papers are untouched");
+});
