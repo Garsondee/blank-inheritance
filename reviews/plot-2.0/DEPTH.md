@@ -2540,7 +2540,8 @@ the players things their recruits have not seen.
   Indifferent: he does his job. Unfriendly or worse: he does his job, and nothing more.
 - **Level.** ◇ 0, a deckhand, for his statblock; nothing here is rolled against it.
 - **Known by.** Society, or Sailing Lore: the ferry's crews.
-- **Statblock.** Wanted: asked of the NPC Agent.
+- **Statblock.** The NPC Agent's, data/npcs/saba.json in the repository: NPC Core's Dockhand, level 0, reworded
+  for Kurose (provisional, ◇).
 
 **Person · Sergeant Banba.** The police's hard voice (card `banba`; the police, in Standing). Starts indifferent.
 
@@ -2550,7 +2551,8 @@ the players things their recruits have not seen.
   preference. Indifferent: he answers by the book. Unfriendly or worse: ◇ he writes down their names and section.
 - **Level.** ◇ 2, a police sergeant, for his statblock.
 - **Known by.** Society, or Legal Lore.
-- **Statblock.** Wanted: asked of the NPC Agent.
+- **Statblock.** The NPC Agent's, data/npcs/banba.json in the repository: NPC Core's Watch Officer, weak, level 2,
+  reworded for Kurose (provisional, ◇).
 
 **Person · Old Bragga.** A face in the crowd (card `bragga`). Starts indifferent to the six, and unfriendly to the
 Directorate.
@@ -2560,7 +2562,8 @@ Directorate.
 - **Each step.** Friendly or better: ◇ he tells a recruit the whole of his version, and who told it him.
   Indifferent: he tells the carriage, not them. Unfriendly or worse: ◇ he tells the carriage about them.
 - **Level.** ◇ 1, an old soldier, for his statblock.
-- **Statblock.** Wanted: asked of the NPC Agent.
+- **Statblock.** The NPC Agent's, data/npcs/bragga.json in the repository: NPC Core's Infantry Soldier, weak,
+  level 1, reworded for Kurose (provisional, ◇).
 
 **Person · The seasick knight.** A freelance off the ferry, bound for the hiring hall. She has no card yet. Starts
 indifferent.
@@ -2570,7 +2573,8 @@ indifferent.
 - **Each step.** Friendly or better: ◇ at the Day Board she is a face who nods to them. Indifferent: a freelance
   like any other. Unfriendly or worse: ◇ she tells the hall about the uniforms who laughed.
 - **Level.** ◇ 2, a freelance knight, for her statblock.
-- **Statblock.** Wanted: asked of the NPC Agent.
+- **Statblock.** The NPC Agent's, data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier,
+  level 2, reworded for Kurose (provisional, ◇).
 
 ### How a scene is written here
 
