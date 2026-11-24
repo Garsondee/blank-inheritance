@@ -81,3 +81,13 @@ can meet, question and stop. If she prefers B or C, the letter becomes a real cl
 
 **Also hers, optional:** whether Ondine Ninebells is the Fey who cursed Mr. Ibuki (C83). It would tie two of her ideas
 together, and give Ibuki's side quest a face the six have already heard of.
+
+## Her answers (24 November, C86)
+
+- **The hints are all of the above, as texture.** Kamo is connected to priests and powerful people, as rich people
+  are, and in this world a priest's warning is worth more because there are real gods behind it. It is not a quest to
+  take Kamo down: it is something to think about while the six help two people. The letter stays vague: it says
+  *hints from on high*, and names nobody, so nothing secret is in what the players read. If the table leans into it,
+  it becomes the next bit of plot; if not, it stays a shop with a song.
+- **Ondine Ninebells is the Fey who cursed Mr. Ibuki** (S-ibuki-curse). Why she wanted to punish him, and what the city
+  or he did to upset another Fey so badly, is hers to choose; the Boss has put the options to her.

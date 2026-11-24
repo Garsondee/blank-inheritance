@@ -1053,5 +1053,13 @@ when: 24 Nov 2026
 where: story talk with the Boss Agent, on its draft of the duck shop
 summary: All is not funny. In the office the six find a letter from Kamo to the branch manager: he went "on safari" because he had hints from on high that something bad was going to happen, and out of town is the best place to be if the city is destroyed; if it is not, he expects to be back within forty days. The rich being the first to flee is a theme: they have the means to prepare magical ways to escape in a hurry, and the less fortunate must take more ordinary means.
 words: 2026-11-24 · Boss Agent session
-did: The ripple worked out in scenes/B1-kamo-ya.md: the forty days run out near the end of Book One; the rich leave early by magic, the rest have the bag by the door and the mayor's lifeboat; what the six can see, change and sway. One question for her, through the Boss: where the hints came from (A, a priest on the hill who sells readings of the bells, recommended). Optional: whether Ondine is the Fey who cursed Mr. Ibuki.
-status: open
+did: Answered in C86. The ripple worked out in scenes/B1-kamo-ya.md: the forty days run out near the end of Book One; the rich leave early by magic, the rest have the bag by the door and the mayor's lifeboat; what the six can see, change and sway. One question for her, through the Boss: where the hints came from (A, a priest on the hill who sells readings of the bells, recommended). Optional: whether Ondine is the Fey who cursed Mr. Ibuki.
+status: done
+
+## C86 · Kamo's hints are all of the above, as texture; Ondine cursed Mr. Ibuki; what the players lean into becomes the next plot
+when: 24 Nov 2026
+where: her answers to the Boss Agent on the two Kamo-ya questions
+summary: The hints are all of the above: Kamo is connected to priests and powerful people, as rich people are, and here a connection to a priest gives augury, warnings and forebodings worth more because priests have real, powerful gods behind them. It is not meant to become a quest to take Kamo down, but something for the players to think about while they help two people; it is partly based on a real food brand whose small shops play a persistent theme tune. If the players lean into any part of it, it is built into the next bit of plot: that is her general approach, more of what the players like and less of what they did not. Ondine as the Fey who cursed Mr. Ibuki is perfect, exactly the narrative construction she hoped for, because a cast that is too large has characters who are less loved, seen only once; and the reason Ondine wanted to punish him can be much more serious: what were the city, or this kitsune, doing to upset another Fey so badly?
+words: 2026-11-24 · Boss Agent session
+did: The hints are texture in scenes/B1-kamo-ya.md, and the letter stays vague, with no secret in what the players can read. Ondine Ninebells is the Fey who cursed Mr. Ibuki (S-ibuki-curse; C83 tied to C84). Her rule, that what the players lean into becomes the next plot, is in HOUSE-STYLE.md section 9. The reason for the curse waits for her pick, through the Boss.
+status: done

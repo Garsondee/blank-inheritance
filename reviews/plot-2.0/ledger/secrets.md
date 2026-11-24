@@ -556,7 +556,7 @@ mark: ● a briefing quotes a private message · ◇ the clause
 ## S-ibuki-curse · Why Mr. Ibuki cannot lie
 truth: The foxfire at his ears when he says anything untrue is a curse, laid on him by a Fey in a quarrel of the ordinary kitsune kind, meant to break him and make him unemployable in politics. He was clever enough to make it his fortune: the one honest man in City Hall, the keeper of the mayor's book of promises.
 cover: All of City Hall knows that he cannot lie. Nobody asks why.
-holders: Mr. Ibuki · the Fey who cursed him.
+holders: Mr. Ibuki · Ondine Ninebells, the Fey who cursed him (C86); why she did is hers to choose.
 table: never
 six: never
 world: never

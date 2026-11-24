@@ -320,6 +320,10 @@ you and your table, which have not changed. Strike any that no longer hold.
   play begins I hope you will be very good at absorbing the fun things that the players do differently or the
   things they grow attached to" (C13). So after every evening the world is asked again, beginning with what your
   players did.
+- **What the players lean into becomes the next plot.** "If the players decide to really lean into any aspect of it we
+  build that into the next bit of plot"; "if the players like it we'll try and include more of it. If I think the
+  players didn't get on with something we'll try to avoid doing it again" (C86). So a side errand is written as
+  texture, not as a quest to take somebody down, and it grows only if the table grows it.
 
 ## 10. Pictures
 
