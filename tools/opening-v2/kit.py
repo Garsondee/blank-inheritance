@@ -16,18 +16,25 @@ FONTS = os.path.join(ROOT, "third-party", "fonts")
 BPM = 78.0
 BAR = 4 * 60.0 / BPM          # 3.0769 s
 BEAT = BAR / 4
-SNARE_BARS = 1                # the snare plays one bar alone, then over the mix's silent bar 1 (overlap cut)
-LEAD = SNARE_BARS * BAR       # the song's bar 1 starts here
+_MIX = [BAR]                  # track time of the song's bar 1; the cut sets it ("mixStart")
+
+
+def set_mix_start(t):
+    _MIX[0] = float(t)
+
+
+def mix_start():
+    return _MIX[0]
 
 
 def bar_time(bar, beat=0.0):
-    """Track time of a song bar (1-based) and beat (0-based). Bars <= 0 are the snare intro (bar 0 = its 2nd bar)."""
-    return LEAD + (bar - 1) * BAR + beat * BEAT
+    """Track time of a song bar (1-based; bar 1 is the mix's own first bar) and beat (0-based)."""
+    return _MIX[0] + (bar - 1) * BAR + beat * BEAT
 
 
 def bar_of(t):
-    """(bar, beat) of a track time; the snare intro reads as bars -1 and 0."""
-    x = (t - LEAD) / BAR
+    """(bar, beat) of a track time; before the song, bars count down through 0 and below."""
+    x = (t - _MIX[0]) / BAR
     b = int(np.floor(x))
     return b + 1, (x - b) * 4
 
@@ -176,6 +183,49 @@ def text_layer(h, w, items):
         else:
             draw_text(d, x, y, txt, f, fill, it.get("anchor", "la"))
     return np.asarray(img, np.float32) / 255.0
+
+
+@lru_cache(maxsize=512)
+def caption(h, w, text, face, size, x, y, anchor="ma", tracking=0.0):
+    """One line of text drawn once and kept: (alpha h x w, right edge of each character, left edge of the line).
+    The line's place is fixed by the whole line, so a typed reveal never moves it."""
+    img = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(img)
+    f = font(face_for(face, text), size * h)
+    track = tracking * size * h
+    if track:
+        widths = [f.getlength(c) for c in text]
+        total = sum(widths) + track * max(0, len(text) - 1)
+    else:
+        total = f.getlength(text)
+    x0 = x * w - {"l": 0, "m": total / 2, "r": total}[anchor[0]]
+    asc, desc = f.getmetrics()
+    top = {"a": y * h, "t": y * h, "m": y * h - (asc + desc) / 2, "s": y * h - asc, "b": y * h - asc - desc,
+           "d": y * h - asc - desc}[anchor[1]]
+    edges = []
+    if track:
+        cx = x0
+        for c, wd in zip(text, widths):
+            d.text((cx, top), c, font=f, fill=255)
+            cx += wd + track
+            edges.append(cx)
+    else:
+        d.text((x0, top), text, font=f, fill=255)
+        edges = [x0 + f.getlength(text[:i + 1]) for i in range(len(text))]
+    return np.asarray(img, np.float32) / 255.0, tuple(edges), x0
+
+
+def reveal(cap, n):
+    """The first n characters of a caption, cut at the right edge of the nth (the line itself never moves)."""
+    alpha, edges, x0 = cap
+    if n <= 0:
+        return np.zeros_like(alpha)
+    if n >= len(edges):
+        return alpha
+    cut = int(np.ceil(edges[n - 1])) + 1
+    out = alpha.copy()
+    out[:, max(0, cut):] = 0
+    return out
 
 
 def text_width(text, face, size_px):
@@ -383,14 +433,10 @@ def heat_shimmer(img, t, amount):
 
 
 # ---------- film finish ----------
-def finish(img, t, grain=0.035, weave=True, vignette=0.35, bloom=0.18, seed=0):
-    """The 1990s OVA print: gate weave, halation bloom on brights, vignette and evolving grain."""
+def finish(img, t, grain=0.012, vignette=0.30, bloom=0.0, seed=0):
+    """Vignette, a little evolving grain, and optional bloom. No gate weave: it made text shiver. The tape's own
+    finish (colour bleed, scan-line noise, head switching) is the old opening's, laid on afterwards (nge.vhs)."""
     h, w = img.shape[:2]
-    if weave:
-        dx = 0.6 * np.sin(t * 7.3) + 0.3 * np.sin(t * 13.1)
-        dy = 0.5 * np.sin(t * 5.7 + 1)
-        M = np.float32([[1, 0, dx * h / 720], [0, 1, dy * h / 720]])
-        img = cv2.warpAffine(img, M, (w, h), borderMode=cv2.BORDER_REFLECT)
     if bloom > 0:
         br = np.clip(img - 0.7, 0, 1)
         br = cv2.GaussianBlur(br, (0, 0), h / 60)
@@ -400,11 +446,11 @@ def finish(img, t, grain=0.035, weave=True, vignette=0.35, bloom=0.18, seed=0):
         r = ((xs - w / 2) / (w / 2)) ** 2 + ((ys - h / 2) / (h / 2)) ** 2
         img = img * (1 - vignette * np.clip(r - 0.35, 0, 1)[..., None] * 0.6)
     if grain > 0:
-        rng = np.random.default_rng(int(t * 24) + seed * 100003)
+        rng = np.random.default_rng(int(round(t * 24)) + seed * 100003)
         g = rng.normal(0, grain, (h // 2 + 1, w // 2 + 1)).astype(np.float32)
         g = cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR)[..., None]
         img = img + g
-    return np.clip(img, 0, 1)
+    return np.clip(img, 0, 1).astype(np.float32)
 
 
 def label_strip(w, hstrip, lines):

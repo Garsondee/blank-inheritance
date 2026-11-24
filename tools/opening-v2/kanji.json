@@ -1,24 +1,161 @@
 {
-  "$comment": "Every Japanese word the opening shows, each checked against JMdict (EDRDG) by kanji_check.py. Only dictionary headwords: no conjugations, no coined phrases, except the title, whose two halves are each checked.",
+  "$comment": "Every Japanese word the opening shows, each checked against JMdict (EDRDG) by kanji_check.py: headword, reading and English meaning. Only dictionary headwords, no conjugations. A phrase made of checked words is listed under 'composed' with its parts (the title, and 第一部).",
   "words": [
-    {"kanji": "空白", "reading": "くうはく", "means": "blank", "use": "title, first half"},
-    {"kanji": "相続", "reading": "そうぞく", "means": "inheritance", "use": "title, second half"},
-    {"kanji": "機密", "reading": "きみつ", "means": "classified", "use": "stamp on the document"},
-    {"kanji": "極秘", "reading": "ごくひ", "means": "absolute secrecy", "use": "stamp on the document"},
-    {"kanji": "黒塗り", "reading": "くろぬり", "means": "black", "use": "label of the redaction pass"},
-    {"kanji": "削除", "reading": "さくじょ", "means": "delet", "use": "struck-out lines"},
-    {"kanji": "忘却", "reading": "ぼうきゃく", "means": "forget", "use": "the forgotten"},
-    {"kanji": "記録", "reading": "きろく", "means": "record", "use": "the bell recorder's strip"},
-    {"kanji": "鐘", "reading": "かね", "means": "bell", "use": "the bells on the hill"},
-    {"kanji": "夏", "reading": "なつ", "means": "summer", "use": "the mitflit in the summer heat"},
-    {"kanji": "孤独", "reading": "こどく", "means": "solitude", "use": "the mitflit alone"},
-    {"kanji": "英雄", "reading": "えいゆう", "means": "hero", "use": "the song's name"},
-    {"kanji": "遺産", "reading": "いさん", "means": "inheritance", "use": "type fill"},
-    {"kanji": "黙祷", "reading": "もくとう", "means": "silent prayer", "use": "the funeral bars"},
-    {"kanji": "召集令状", "reading": "しょうしゅうれいじょう", "means": "callup", "use": "the six letters"},
-    {"kanji": "警報", "reading": "けいほう", "means": "alarm", "use": "the alarm, the horns"},
-    {"kanji": "未確認", "reading": "みかくにん", "means": "unconfirmed", "use": "the thing in the sky"},
-    {"kanji": "空", "reading": "そら", "means": "sky", "use": "the sky"},
-    {"kanji": "義務", "reading": "ぎむ", "means": "duty", "use": "the choir: dutiful"}
+    {
+      "kanji": "空白",
+      "reading": "くうはく",
+      "means": "blank",
+      "use": "title, first half"
+    },
+    {
+      "kanji": "相続",
+      "reading": "そうぞく",
+      "means": "inheritance",
+      "use": "title, second half"
+    },
+    {
+      "kanji": "機密",
+      "reading": "きみつ",
+      "means": "classified",
+      "use": "stamp on the document"
+    },
+    {
+      "kanji": "極秘",
+      "reading": "ごくひ",
+      "means": "absolute secrecy",
+      "use": "stamp on the document"
+    },
+    {
+      "kanji": "黒塗り",
+      "reading": "くろぬり",
+      "means": "black",
+      "use": "label of the redaction pass"
+    },
+    {
+      "kanji": "削除",
+      "reading": "さくじょ",
+      "means": "delet",
+      "use": "struck-out lines"
+    },
+    {
+      "kanji": "忘却",
+      "reading": "ぼうきゃく",
+      "means": "forget",
+      "use": "the forgotten"
+    },
+    {
+      "kanji": "記録",
+      "reading": "きろく",
+      "means": "record",
+      "use": "the bell recorder's strip"
+    },
+    {
+      "kanji": "鐘",
+      "reading": "かね",
+      "means": "bell",
+      "use": "the bells on the hill"
+    },
+    {
+      "kanji": "夏",
+      "reading": "なつ",
+      "means": "summer",
+      "use": "the mitflit in the summer heat"
+    },
+    {
+      "kanji": "孤独",
+      "reading": "こどく",
+      "means": "solitude",
+      "use": "the mitflit alone"
+    },
+    {
+      "kanji": "英雄",
+      "reading": "えいゆう",
+      "means": "hero",
+      "use": "the song's name"
+    },
+    {
+      "kanji": "遺産",
+      "reading": "いさん",
+      "means": "inheritance",
+      "use": "type fill"
+    },
+    {
+      "kanji": "黙祷",
+      "reading": "もくとう",
+      "means": "silent prayer",
+      "use": "the funeral bars"
+    },
+    {
+      "kanji": "召集令状",
+      "reading": "しょうしゅうれいじょう",
+      "means": "callup",
+      "use": "the six letters"
+    },
+    {
+      "kanji": "警報",
+      "reading": "けいほう",
+      "means": "alarm",
+      "use": "the alarm, the horns"
+    },
+    {
+      "kanji": "未確認",
+      "reading": "みかくにん",
+      "means": "unconfirmed",
+      "use": "the thing in the sky"
+    },
+    {
+      "kanji": "空",
+      "reading": "そら",
+      "means": "sky",
+      "use": "the sky"
+    },
+    {
+      "kanji": "義務",
+      "reading": "ぎむ",
+      "means": "duty",
+      "use": "the choir: dutiful"
+    },
+    {
+      "kanji": "申し出",
+      "reading": "もうしで",
+      "means": "offer",
+      "use": "the space card: the ship's offer"
+    },
+    {
+      "kanji": "流星",
+      "reading": "りゅうせい",
+      "means": "falling star",
+      "use": "they say a star fell"
+    },
+    {
+      "kanji": "第一",
+      "reading": "だいいち",
+      "means": "first",
+      "use": "第一部 above the title, first half"
+    },
+    {
+      "kanji": "部",
+      "reading": "ぶ",
+      "means": "part",
+      "use": "第一部 above the title, second half"
+    }
+  ],
+  "composed": [
+    {
+      "phrase": "空白相続",
+      "parts": [
+        "空白",
+        "相続"
+      ],
+      "means": "Blank Inheritance (the title)"
+    },
+    {
+      "phrase": "第一部",
+      "parts": [
+        "第一",
+        "部"
+      ],
+      "means": "Part One (Book One), above the old title logo"
+    }
   ]
 }

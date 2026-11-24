@@ -16,19 +16,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kit as K          # noqa: E402
 import shots as S        # noqa: E402
+import nge as N          # noqa: E402
 
 OUT = os.path.join(K.ROOT, "artwork", "title-sequences", "opening", "v2")
 
 
-def load_cut(path=os.path.join(HERE, "cut.json")):
+def load_cut(path=os.path.join(HERE, "cut.json"), face=None):
     cut = json.load(open(path, encoding="utf-8"))
+    K.set_mix_start(cut.get("mixStart", K.BAR))
     shots = cut["shots"]
     for sh in shots:
         at = sh["at"]
         sh["start"] = at["t"] if "t" in at else K.bar_time(at["bar"], at.get("beat", 0))
+        if face and sh["kind"] == "title":
+            sh["face"] = face
     for a, b in zip(shots, shots[1:]):
         a["end"] = b["start"]
     shots[-1]["end"] = cut["duration"]
+    strokes = None
+    if cut.get("strokes") and os.path.exists(os.path.join(K.ROOT, cut["strokes"])):
+        strokes = json.load(open(os.path.join(K.ROOT, cut["strokes"]), encoding="utf-8"))
+    S.register(shots, strokes)
     return cut
 
 
@@ -51,26 +59,32 @@ _CFG = None
 def _init(cfg):
     global _CUT, _CFG
     _CFG = cfg
-    _CUT = load_cut(cfg["cut"])
+    _CUT = load_cut(cfg["cut"], cfg.get("face"))
 
 
-def render_frame(T, W, H, shots, label=True, strip=40):
+VHS = dict(strength=0.85, jitter=0.35)       # the old opening's tape, a little steadier so words hold still
+
+
+def render_frame(T, W, H, shots, label=True, strip=40, vhs=True):
     sh = shot_at(shots, T)
     u = T - sh["start"]
-    img = S.KINDS[sh["kind"]](T, u, sh, W, H)
-    img = K.finish(img, T, grain=0.03, bloom=0.15 if sh["kind"] in ("heat", "title", "stone") else 0.08)
+    out = S.KINDS[sh["kind"]](T, u, sh, W, H)
+    caption = None
+    if isinstance(out, tuple):
+        out, caption = out
+    img = K.finish(out, T, grain=0.010)
+    if vhs:
+        img = N.vhs(img, int(round(T * 24)), **VHS)
+    if caption is not None:                       # the VCR's captions go on over the tape, as the deck laid them
+        rgb, a = caption
+        img = img * (1 - a[..., None]) + rgb * a[..., None]
     if label:
         bar, beat = K.bar_of(T)
-        pend = sh.get("pending")
         ph = sh.get("placeholder")
-        tags = []
-        if ph:
-            tags.append("PLACEHOLDER: " + ph)
-        if pend:
-            tags.append("words pending Plot Agent: " + ", ".join(pend))
-        left = f"{sh['id']}  {T:6.2f}s  bar {bar:>2}.{int(beat) + 1}"
-        right = "  ·  ".join(tags) if tags else sh.get("note", "")
-        img = np.vstack([img, K.label_strip(W, strip, [left, right[:110]])])
+        right = ("PLACEHOLDER: " + ph) if ph else sh.get("note", "")
+        where = f"bar {bar:>2}.{int(beat) + 1}" if bar >= 1 else "intro"
+        left = f"{sh['id']}  {T:6.2f}s  {where}"
+        img = np.vstack([img, K.label_strip(W, strip, [left, right[:120]])])
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
@@ -79,8 +93,8 @@ def _work(T):
     return render_frame(T, c["W"], c["H"], _CUT["shots"], c["label"], c["strip"]).tobytes()
 
 
-def render_video(mode, only=None, workers=None, fps=24, out=None):
-    cut = load_cut()
+def render_video(mode, only=None, workers=None, fps=24, out=None, face=None):
+    cut = load_cut(face=face)
     W, H = (1280, 720) if mode == "draft" else (1920, 1080)
     label = mode == "draft"
     strip = 40 if label else 0
@@ -102,7 +116,7 @@ def render_video(mode, only=None, workers=None, fps=24, out=None):
            "-c:v", "libx264", "-preset", "medium", "-crf", "22" if label else "16", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    cfg = dict(W=W, H=H, label=label, strip=strip, cut=os.path.join(HERE, "cut.json"))
+    cfg = dict(W=W, H=H, label=label, strip=strip, cut=os.path.join(HERE, "cut.json"), face=face)
     started = time.time()
     with Pool(workers or max(1, (os.cpu_count() or 4) - 4), initializer=_init, initargs=(cfg,)) as pool:
         for i, buf in enumerate(pool.imap(_work, times, chunksize=4)):
@@ -118,17 +132,19 @@ def render_video(mode, only=None, workers=None, fps=24, out=None):
     return out
 
 
-def render_stills(only=None):
-    cut = load_cut()
+def render_stills(only=None, face=None, at=None):
+    cut = load_cut(face=face)
     d = os.path.join(OUT, "stills")
     os.makedirs(d, exist_ok=True)
     from PIL import Image
     for sh in cut["shots"]:
         if only and sh["id"] not in only.split(","):
             continue
-        T = sh["start"] + (sh["end"] - sh["start"]) * 0.6
-        Image.fromarray(render_frame(T, 1280, 720, cut["shots"])).save(os.path.join(d, f"{sh['id']}.png"))
-        print(sh["id"], f"{T:.2f}s")
+        for k, frac in enumerate(at or [0.6]):
+            T = sh["start"] + (sh["end"] - sh["start"]) * frac
+            name = f"{sh['id']}.png" if len(at or [0.6]) == 1 else f"{sh['id']}-{k}.png"
+            Image.fromarray(render_frame(T, 1280, 720, cut["shots"])).save(os.path.join(d, name))
+            print(sh["id"], f"{T:.2f}s")
 
 
 def main():
@@ -137,11 +153,13 @@ def main():
     ap.add_argument("--only")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out")
+    ap.add_argument("--face", choices=["nge", "lemon"], help="the title's wordmark face (Ingram: 'Try both fonts')")
+    ap.add_argument("--at", help="stills: fractions of each shot, comma separated (default 0.6)")
     a = ap.parse_args()
     if a.mode == "stills":
-        render_stills(a.only)
+        render_stills(a.only, a.face, [float(x) for x in a.at.split(",")] if a.at else None)
     else:
-        render_video(a.mode, a.only, a.workers, out=a.out)
+        render_video(a.mode, a.only, a.workers, out=a.out, face=a.face)
 
 
 if __name__ == "__main__":

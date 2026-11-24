@@ -152,6 +152,71 @@ def marble(mask, t=0.0, lines=("[REDACTED]",), seed=11):
     return np.clip(rgb, 0, 1).astype(np.float32)
 
 
+# ---------------------------------------------------------------- draft 3: subtler stone, veins of gold
+
+def contour(field, level, width):
+    """A line of constant width (in pixels) along the contour where `field` crosses `level`: the distance to the
+    contour is the field's difference over its slope, so the line keeps its width wherever it wanders."""
+    gy, gx = np.gradient(field)
+    slope = np.sqrt(gx * gx + gy * gy) + 1e-6
+    d = np.abs(field - level) / slope
+    return np.clip(1.0 - d / width, 0.0, 1.0).astype(np.float32)
+
+
+_MATERIALS = {}
+
+
+def black_marble(key, mask, seed=21):
+    """Black marble for the title's letters, built once per mask (Ingram, 2026-11-24: "more subtle and complex,
+    perhaps with thin veins of gold running through it which catch the light").
+
+    Returns a dict of layers, all h x w float32:
+      albedo  the stone: near-black, a faint cool cloudiness at two scales
+      micro   pale hairline veins, many and faint, along noise contours
+      gold    a few thin gold veins of constant width, broken here and there as real veins are
+      hi, lo  the bevel: edges facing the light, and those facing away
+    """
+    if key in _MATERIALS:
+        return _MATERIALS[key]
+    h, w = mask.shape
+    k = h / 1000.0
+    cloud = fbm(h, w, seed, 5, 2)
+    fine = fbm(h, w, seed + 1, 6, 7)
+    albedo = (0.024 + 0.026 * cloud + 0.008 * fine).astype(np.float32)
+    micro_field = fbm(h, w, seed + 2, 6, 3)
+    micro = np.zeros((h, w), np.float32)
+    for lv in (0.28, 0.41, 0.55, 0.69):
+        micro = np.maximum(micro, contour(micro_field, lv, max(0.7, 0.9 * k)))
+    micro *= 0.35 + 0.65 * fbm(h, w, seed + 3, 3, 3)            # some hairlines fade away
+    g1 = contour(fbm(h, w, seed + 4, 4, 3), 0.50, max(1.4, 2.4 * k))
+    g2 = contour(fbm(h, w, seed + 5, 4, 3), 0.44, max(1.1, 1.7 * k))
+    g3 = contour(fbm(h, w, seed + 7, 5, 4), 0.56, max(0.9, 1.3 * k))
+    breaks = np.clip((fbm(h, w, seed + 6, 3, 2) - 0.22) / 0.25, 0, 1)
+    gold = np.maximum(np.maximum(g1, 0.85 * g2), 0.6 * g3) * breaks
+    hi, lo = bevel(mask, light=(-0.25, -1.0), soft=max(1.5, 2.2 * k))
+    m = {"albedo": albedo, "micro": micro.astype(np.float32), "gold": (gold * mask).astype(np.float32),
+         "hi": hi.astype(np.float32), "lo": lo.astype(np.float32)}
+    _MATERIALS[key] = m
+    return m
+
+
+GOLD = np.array([0.95, 0.72, 0.33], np.float32)
+
+
+def shade_marble(mat, spot, sheen):
+    """Light the marble: `spot` is the soft spotlight falling on the letters (h x w, 0..1), `sheen` a slow band of
+    reflected light passing over them (0..1). The stone stays darker than the light behind it; its polished faces
+    take a soft reflection, the bevels catch a bright edge, and the gold veins catch the light."""
+    lum = (mat["albedo"] * (0.45 + 0.9 * spot) + mat["micro"] * (0.03 + 0.11 * spot) + 0.010 * spot
+           + 0.08 * sheen)
+    rgb = lum[..., None] * np.array([0.93, 0.97, 1.05], np.float32)
+    rgb = rgb + (mat["hi"] * (0.16 + 0.60 * spot + 0.30 * sheen))[..., None] * np.array([0.92, 0.94, 1.0], np.float32)
+    rgb = rgb - (mat["lo"] * 0.02)[..., None]
+    glint = mat["gold"] * (0.42 + 1.55 * spot + 2.1 * sheen)
+    rgb = rgb + glint[..., None] * GOLD
+    return np.clip(rgb, 0, 1).astype(np.float32)
+
+
 def loom(img, amount=0.22, lift=0.0):
     """Perspective as if looking up at it: the top edge pulled in and down-scaled, the bottom pushed wide."""
     h, w = img.shape[:2]

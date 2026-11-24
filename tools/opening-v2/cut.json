@@ -1,88 +1,61 @@
 {
- "$comment": "The new opening (bi-aw6), first draft. Each shot starts at a song bar and beat (bar 1 = the mix's silent first bar, under the snare's roll; bar 0 = the snare alone) or at a time in seconds, and ends where the next begins. Words marked pending wait on the Plot Agent.",
- "audio": "artwork/title-sequences/opening/v2/audio/heroes-with-snare-intro-overlap.wav",
- "duration": 86.154,
+ "$comment": "The new opening (bi-aw6), draft 3, after Ingram's notes of 24 November: fewer shots, less text, each line in at once and held, the camera always moving slowly, the old opening's splash, tape and title brought back. Shots start at a song bar and beat (bar 1 = the mix's own first bar, which starts at mixStart) or at a track time, and end where the next begins.",
+ "audio": "artwork/title-sequences/opening/v2/audio/heroes-v3b.wav",
+ "strokes": "artwork/title-sequences/opening/v2/audio/opening-v3b-strokes.json",
+ "mixStart": 4.6769,
+ "duration": 87.754,
  "shots": [
   {
    "id": "V01",
-   "kind": "file",
+   "kind": "preroll",
    "at": {
-    "bar": 0
+    "t": 0.0
    },
-   "note": "the file, under the snare; the roll is the redactor's marker",
-   "roll": [
-    4.57,
-    4.76,
-    4.946,
-    5.132,
-    5.317,
-    5.503,
-    5.619
-   ],
-   "stampAt": 3.077,
-   "text": {
-    "head": "THE DIRECTORATE · KUROSE",
-    "sub": "INTAKE · SPRING 4921 · FILE ████/████",
-    "rows": [
-     "Reporting date: Moonday the 3rd",
-     "Section: ████",
-     "Next of kin: ██████ ██████",
-     "Blood screen: not yet taken",
-     "Remarks: ████████ ██████ ████",
-     "Issued by: Office of the Deputy Director",
-     "Copy to: ████████████"
-    ],
-    "stamp": "ABSOLUTE SECRECY",
-    "stampKanji": "極秘"
-   },
-   "cleared": "Plot Agent, 2026-11-24"
+   "playClears": 1.25,
+   "note": "the tape before the programme: PLAY, the tracking hunting and locking, as in the old opening; the siren far off"
   },
   {
    "id": "V02",
-   "kind": "count",
+   "kind": "splash",
    "at": {
-    "t": 5.742
+    "t": 1.3
    },
-   "note": "the erhu's first note; the count is read with the weather",
-   "text": {
-    "line": "The count of the bells is read on the radio with the weather.",
-    "strip": [
-     "THE DREAMER",
-     "THE BANKER",
-     "OLD SALT",
-     "THE DAWNFLOWER"
-    ],
-    "kanji": "記録",
-    "english": "RECORD"
-   },
-   "cleared": "Plot Agent, 2026-11-24"
+   "flareAt": 1.6,
+   "burstAt": 2.3692,
+   "note": "the old opening's bubble splash: the blue ring on the first snare accent, the white rings on the second, bloom to white"
   },
   {
    "id": "V03",
+   "kind": "letter",
+   "at": {
+    "t": 2.7
+   },
+   "events": {
+    "name": 4.6769,
+    "strike": 6.2154,
+    "pen": 6.9846,
+    "stamp": 7.7538
+   },
+   "note": "the white becomes the call-up letter; each march stroke does one thing to it",
+   "text": {
+    "head": "THE DIRECTORATE · KUROSE",
+    "called": "CALLED TO SERVICE",
+    "recruit": "To:",
+    "dateLabel": "Report on:",
+    "date": "the 27th of Pharast",
+    "pen": "Moonday next",
+    "stamp": "BROUGHT FORWARD",
+    "kanji": "召集令状",
+    "english": "CALL-UP PAPERS"
+   }
+  },
+  {
+   "id": "V04",
    "kind": "bells",
    "at": {
-    "bar": 4
+    "bar": 3
    },
-   "note": "twenty bells on the hill, every one a different nation's (her note to the Midjourney Agent: 'Think if every nation that had a bell brought one'), each filled with type",
-   "text": {
-    "kanji": "鐘",
-    "kanjiSmall": "鐘",
-    "english": "BELL",
-    "line": "TWENTY BELLS THAT NO HAND RINGS",
-    "words": [
-     "THE DREAMER",
-     "THE BANKER",
-     "OLD SALT",
-     "THE DAWNFLOWER",
-     "ONE",
-     "THREE",
-     "SEVEN",
-     "鐘",
-     "BELL STREET",
-     "AN HOUR AHEAD, OR A DAY"
-    ]
-   },
-   "cleared": "Plot Agent, 2026-11-24",
+   "note": "the camera tracks along the hill of twenty bells, every one a different nation's",
    "bells": [
     "bell-01.png",
     "bell-02.png",
@@ -104,377 +77,261 @@
     "bell-23.png",
     "bell-25.png",
     "bell-26.png"
-   ]
-  },
-  {
-   "id": "V04",
-   "kind": "heat",
-   "at": {
-    "bar": 6
-   },
-   "note": "the mitflit alone in the summer heat (her favourite shot of the old opening, keyed into a mask)",
-   "zoom": [
-    1.0,
-    1.06
    ],
-   "haze": 1.0,
    "text": {
-    "sky": [
-     "夏",
-     "SUMMER",
-     "夏",
-     "HEAT",
-     "SARENITH",
-     "夏",
-     "STILL AIR",
-     "NOON"
-    ]
+    "line": "THE COUNT OF THE BELLS IS READ ON THE RADIO WITH THE WEATHER.",
+    "ghost": "鐘",
+    "kanji": "鐘",
+    "english": "BELL"
    }
   },
   {
    "id": "V05",
    "kind": "heat",
    "at": {
-    "bar": 8
+    "bar": 6
    },
-   "note": "closer: the silhouette fills with what the city calls them",
-   "fill": true,
-   "zoom": [
-    1.1,
-    1.3
-   ],
-   "haze": 0.8,
+   "lineAt": 23.6,
+   "note": "her mitflit on the rooftop in the summer heat (the old R15), with its approved haze and slow pan",
    "text": {
-    "sky": [
-     "夏",
-     "SUMMER",
-     "夏",
-     "HEAT",
-     "SARENITH",
-     "夏",
-     "STILL AIR",
-     "NOON"
-    ],
-    "fill": [
-     "GOBLIN",
-     "RUDE",
-     "NOT COUNTED",
-     "A SAUCER BY THE DOOR",
-     "SKIPS THE FORMS",
-     "ADDRESSES YOU WRONGLY",
-     "NOT A PERSON IN LAW"
+    "lines": [
+     "THE OLD FAMILIES LEAVE THEM A SAUCER,",
+     "AND DO NOT SEE THEM."
     ],
     "kanji": "孤独",
     "english": "SOLITUDE"
-   },
-   "cleared": "Plot Agent, 2026-11-24"
+   }
   },
   {
    "id": "V06",
-   "kind": "letters",
+   "kind": "space",
    "at": {
-    "bar": 10
+    "bar": 9
    },
-   "note": "the quiet bar before the choir: six letters, six names blacked out",
+   "ship": "m3-ship-a.png",
+   "events": {
+    "moon": 33.2,
+    "lash": 33.6,
+    "strike": 35.06
+   },
+   "note": "the ship waits in the sky; the moon's lightning crawls towards it with the cymbal swell, and strikes as the choir comes in",
    "text": {
-    "line": "Six young people have just been sent a letter.",
-    "kanji": "召集令状",
-    "english": "CALL-UP PAPERS"
-   },
-   "cleared": "Plot Agent, 2026-11-24"
+    "inside": [
+     "SIXTY THOUSAND ABOARD"
+    ],
+    "line": "IT STOPPED IN THE SKY, AND ASKED.",
+    "kanji": "申し出",
+    "english": "OFFER"
+   }
   },
   {
    "id": "V07",
-   "kind": "ranks",
+   "kind": "fall",
    "at": {
     "bar": 11
    },
-   "note": "the choir comes in: ranks of duty to the horizon",
+   "note": "the choir: out of the white, a star falling slowly across the night",
    "text": {
-    "words": [
-     "DUTY",
-     "義務"
-    ],
-    "kanji": "義務",
-    "english": "DUTY"
+    "line": "THEY SAY A STAR FELL.",
+    "kanji": "流星",
+    "english": "FALLING STAR"
    }
   },
   {
    "id": "V08",
-   "kind": "alarm",
+   "kind": "strip",
    "at": {
     "bar": 12,
     "beat": 1
    },
-   "level": 1,
-   "note": "first horn: one bell",
-   "text": {
-    "numeral": "1",
-    "word": "ONE",
-    "lines": [
-     "One is somebody's bad day."
-    ],
-    "kanji": "警報",
-    "english": "ALARM",
-    "fill": [
-     "ONE",
-     "THE BANKER",
-     "A FRAUD",
-     "AN HOUR AHEAD"
-    ]
+   "events": {
+    "one": 39.2923,
+    "three": 44.6769
    },
-   "cleared": "Plot Agent, 2026-11-24"
+   "stampX": [
+    0.3,
+    0.55
+   ],
+   "note": "the bell recorder's strip, the camera tracking along it: a red 1 on the first horn, a red 3 on the second",
+   "entries": [
+    [
+     "06:40",
+     "THE DREAMER",
+     "|"
+    ],
+    [
+     "09:15",
+     "OLD SALT",
+     "||"
+    ],
+    [
+     "13:02",
+     "THE BANKER",
+     "|"
+    ],
+    [
+     "16:48",
+     "THE DREAMER",
+     "|"
+    ],
+    [
+     "21:30",
+     "OLD SALT",
+     "|||"
+    ],
+    [
+     "02:11",
+     "THE BANKER",
+     "||"
+    ],
+    [
+     "05:57",
+     "THE DAWNFLOWER",
+     "|"
+    ],
+    [
+     "11:26",
+     "OLD SALT",
+     "|"
+    ],
+    [
+     "14:09",
+     "THE DREAMER",
+     "||"
+    ]
+   ],
+   "text": {
+    "one": "ONE IS SOMEBODY'S BAD DAY.",
+    "three": "THREE, AND YOU GO HOME.",
+    "kanji": "警報",
+    "english": "ALARM"
+   }
   },
   {
    "id": "V09",
-   "kind": "year",
-   "at": {
-    "bar": 13
-   },
-   "note": "the year of First Impact, set over a page being blacked out",
-   "text": {
-    "year": "4721",
-    "caption": "FIRST IMPACT",
-    "fill": [
-     "4721",
-     "SARENITH",
-     "FIRST IMPACT"
-    ],
-    "page": [
-     "In the summer of 4721 ████ ████████ ██ ███ █████.",
-     "████ ███ ████████ ████ ███ ██████ ██ ████.",
-     "██ ████, ████ ██████ ████████ ███ ██████.",
-     "████████ █████ ███ ████ ███ ████████."
-    ]
-   },
-   "cleared": "Plot Agent, 2026-11-24"
-  },
-  {
-   "id": "V10",
-   "kind": "alarm",
-   "at": {
-    "bar": 14
-   },
-   "level": 3,
-   "note": "second horn: three bells",
-   "text": {
-    "numeral": "3",
-    "word": "THREE",
-    "lines": [
-     "Three, and you go home.",
-     "Every family keeps a bag packed by the door."
-    ],
-    "kanji": "警報",
-    "english": "ALARM",
-    "fill": [
-     "THREE",
-     "GO HOME",
-     "A BAG BY THE DOOR"
-    ]
-   },
-   "cleared": "Plot Agent, 2026-11-24"
-  },
-  {
-   "id": "V11",
    "kind": "frame",
    "at": {
     "bar": 15
    },
-   "note": "her own digger Frame, the small figure at its feet for scale, set in stencil type",
+   "mask": "m1-digger-with-figure-16x9.png",
+   "note": "her own digger Frame, set in big stencil words, the camera tilting up it",
    "text": {
     "words": [
      "RIVETED PLATE",
      "BOILER",
-     "SMOKESTACK",
-     "DIGGER",
-     "HAULER",
-     "CRANE",
-     "FRAME",
-     "CLUMSY, DEAFENING"
+     "DIGGER"
     ],
     "caption": "FRAME · DIGGER PATTERN · 4772"
-   },
-   "mask": "m1-digger-with-figure-16x9.png"
+   }
   },
   {
-   "id": "V12",
-   "kind": "alarm",
+   "id": "V10",
+   "kind": "count",
    "at": {
     "bar": 16,
     "beat": 1
    },
-   "level": 7,
-   "note": "third horn: seven bells, Whale Night",
+   "size": 0.62,
+   "note": "the third horn: seven, and Whale Night",
    "text": {
     "numeral": "7",
-    "word": "SEVEN",
     "lines": [
-     "Seven is a red count.",
-     "4797 · Whale Night · 212 dead"
+     [
+      "SEVEN IS A RED COUNT.",
+      0.3
+     ],
+     [
+      "4797 · WHALE NIGHT · 212 DEAD",
+      2.3
+     ]
     ],
     "kanji": "警報",
-    "english": "ALARM",
-    "fill": [
-     "SEVEN",
-     "RED COUNT",
-     "WHALE NIGHT",
-     "4797",
-     "212 DEAD"
-    ]
+    "english": "ALARM"
    },
-   "cleared": "Plot Agent, 2026-11-24"
+   "y": 0.42
   },
   {
-   "id": "V13",
-   "kind": "sky",
-   "at": {
-    "bar": 17
-   },
-   "note": "the thing in the sky: the words bend away from it",
-   "text": {
-    "words": [
-     "空",
-     "SKY",
-     "未確認",
-     "UNIDENTIFIED",
-     "WHAT IS ATTACKING THE CITY?",
-     "SKY"
-    ],
-    "kanji": "未確認",
-    "english": "UNIDENTIFIED"
-   }
-  },
-  {
-   "id": "V14",
-   "kind": "alarm",
+   "id": "V11",
+   "kind": "count",
    "at": {
     "bar": 18
    },
-   "level": 19,
-   "note": "last horn: nineteen, for nothing; then every line is blacked out",
+   "size": 0.6,
+   "sweep": 0.75,
+   "note": "the last horn: nineteen, for nothing; then every line is blacked out",
    "text": {
     "numeral": "19",
-    "word": "NINETEEN",
     "lines": [
-     "Nineteen rang for nothing."
+     [
+      "NINETEEN RANG FOR NOTHING.",
+      0.12
+     ]
     ],
     "kanji": "警報",
-    "english": "ALARM",
-    "fill": [
-     "NINETEEN",
-     "FOR NOTHING",
-     "NOBODY HAS TRUSTED THE QUIET SINCE"
-    ]
+    "english": "ALARM"
    },
-   "cleared": "Plot Agent, 2026-11-24"
+   "y": 0.4
   },
   {
-   "id": "V15",
-   "kind": "censored",
+   "id": "V12",
+   "kind": "terrain",
    "at": {
     "bar": 19
    },
-   "note": "the censored history of the Directorate: only a few words survive (fragments are placeholders until the Plot Agent sends its own)",
+   "travelRows": 4.9,
+   "fadeOut": 0.7,
+   "note": "the Directorate's censored history as a landscape: the camera flies slowly over the page; a few words survive each line",
    "text": {
-    "head": "THE DIRECTORATE · A HISTORY · ██████ COPY",
     "kanji": "黒塗り",
     "english": "BLACKED OUT",
     "fragments": [
-     "In 4726 four people signed [a charter], and it gave the Directorate [two jobs]: be there next time, and make the answer faster.",
-     "In 4771 the Directorate [packed up everything it had] and crossed the world, with the first five of its weapons [in the holds].",
      "The four rowed out to [a black rock] that [no fisherman would land on].",
-     "On Whale Night, 4797, [seven rang]. The first was [the Banker], an hour before anything appeared.",
-     "[Two hundred and twelve] people died that night; a hundred and sixty of them [on the road].",
-     "The Council ordered the four to find out what had happened. It took them [eleven years].",
-     "In 4808 the Council sat [behind closed doors], and reached [the only sentence it could reach].",
-     "His name [was struck from every contract], and the churches shut their doors on him [in a single day].",
+     "On Whale Night, 4797, [seven rang]. The first was [the Banker].",
+     "In 4808 the Council sat [behind closed doors].",
      "Since 4808 [four chairs] have stood [draped] at the back of the platform.",
-     "The Deputy Director [deputises for four people] who have not sat [since 4808].",
-     "In the autumn of 4879 [three technicians] were filed as dead [in a boiler explosion] at sea.",
+     "In the autumn of 4879 [three technicians] were filed as dead [in a boiler explosion].",
      "In 4920 the bells rang [nineteen], [for nothing]."
     ]
-   },
-   "cleared": "Plot Agent, 2026-11-24"
+   }
   },
   {
-   "id": "V16",
-   "kind": "stone",
-   "at": {
-    "bar": 21
-   },
-   "note": "the black bars become stone: inside a letter of the title, its veins made of words",
-   "zoom": [
-    7.5,
-    3.2
-   ],
-   "from": [
-    0.24,
-    0.3
-   ]
-  },
-  {
-   "id": "V17",
+   "id": "V13",
    "kind": "title",
    "at": {
     "bar": 23
    },
-   "note": "the pull back: BLANK INHERITANCE, huge, black marble, looming; the kanji presses in; BROUGHT FORWARD lands",
-   "zoom": [
-    3.2,
-    1.0
-   ],
-   "from": [
-    0.24,
-    0.3
-   ],
-   "settle": 6.6,
-   "kanjiAt": 76.92,
-   "stampAt": 76.92,
-   "sheen": [
-    70.77,
-    83.0
-   ],
-   "text": {
-    "kanji": "空白相続",
-    "english": "BLANK INHERITANCE",
-    "stamp": "BROUGHT FORWARD",
-    "ghost": [
-     "The Directorate ████ ██████ in the year ████.",
-     "████████ ██ ███ ████ ████████ ████.",
-     "Reporting date: ████████"
+   "face": "nge",
+   "loom": 0.035,
+   "events": {
+    "r08": 77.69,
+    "ignite": 78.5231,
+    "book": 79.898,
+    "r10": 81.6,
+    "dim": 83.0,
+    "sheens": [
+     [
+      73.2,
+      77.2
+     ],
+     [
+      79.2,
+      82.8
+     ]
     ]
-   }
+   },
+   "note": "the old title, huge: the wide-serif wordmark in black marble with veins of gold under a soft spotlight; the old R08 light, the blade kanji igniting on bar 25, the crossed beams on bar 26"
   },
   {
-   "id": "V18",
-   "kind": "title",
+   "id": "V14",
+   "kind": "tail",
    "at": {
-    "bar": 27
+    "t": 84.2
    },
-   "note": "the music has stopped: the stone fades and the page is blank, but for one typed line",
-   "zoom": [
-    1.0,
-    1.0
-   ],
-   "from": [
-    0.5,
-    0.52
-   ],
-   "kanjiAt": 0,
-   "stampAt": 0,
-   "fadeToBlank": [
-    83.4,
-    84.6
-   ],
-   "lastAt": 84.2,
+   "typeAt": 84.6,
+   "note": "the music has stopped: one typed line in the dark",
    "text": {
-    "kanji": "空白相続",
-    "english": "BLANK INHERITANCE",
-    "stamp": "BROUGHT FORWARD",
-    "ghost": [],
     "last": "Recorded, and not counted."
-   },
-   "cleared": "Plot Agent, 2026-11-24"
+   }
   }
  ]
 }
