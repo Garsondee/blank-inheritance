@@ -2577,7 +2577,10 @@ once he has told them (D161).
 
 **Handout · The note on the desk.** Its words are the scene's: *T. Six of six. Keep them together. Talk to me
 before anyone talks to them. S.*, or, if one recruit is made, *T. Five of six. The sixth is made. Keep them
-together. Talk to me before anyone talks to them. S.* Read with no roll.
+together. Talk to me before anyone talks to them. S.* Any other count follows the scene's rule: how many came back
+irregular, of how many he tested, then a line for a made recruit (*The sixth is made*, or the fifth, by that
+count) and *One declined* for a refusal, as in *T. Four of five. The fifth is made. One declined.* Read with no
+roll.
 
 ### How a scene is written here
 
@@ -3018,6 +3021,15 @@ screen, with the needle in, he says it plainly and once: that he has seen what t
 him. He says nothing more about it, then or later, unless the recruit raises it. He knows what it is to be looked
 at: he is a skeleton in a white coat. From then on he is that recruit's friend.)
 
+(A recruit who refuses. Nobody is made to give blood. A recruit may refuse the needle, or the screen, and the
+doctor does not press: *Then not today. It is your arm.* He writes *deferred* on the form in his own hand. That is
+his to give, and nobody above him hears of it. He sees what a hidden recruit hides without a needle, and still
+tells them privately (D161), and a made recruit has already told him, on the form. His note counts only the blood
+he has: the first number is how many came back irregular, the second how many he tested, and a refusal is written
+after it, *T. Five of five. One declined.* He asks once more, and only once, when Medical takes the island's blood
+in Chapter Four, at the second queue, and may be refused again. The story never needs that blood. The machines
+under the tarp in Chapter Four answer whoever carries the marker, needle or not.)
+
 (And the hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone
 rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak: it is a
 skeleton's hand, and it writes, points, taps and mimes. It flies on a kite. It trusts nobody. One thing makes it
@@ -3026,8 +3038,8 @@ that if she is made whole, she will protect the city herself, and that the other
 and at last do something. Everything Rand does serves that. It kept the island's one honest paper archive, two
 hundred years of notes on rifts and on where taken things go, because it is looking for someone, and it took the
 archive with it when it went. It still crosses to the island at night on its kite, to read what is on the desks.
-Tonight it will read the note on that desk, and decide that the carriers in one section, six of six or five, must
-be kept together at any cost. Where it lives is for the six to find: A hand on a kite, in Book Two.)
+Tonight it will read the note on that desk, and decide that the carriers in one section, however many the note
+counts, must be kept together at any cost. Where it lives is for the six to find: A hand on a kite, in Book Two.)
 
 **To run it.** About fifteen minutes.
 
@@ -3037,10 +3049,11 @@ be kept together at any cost. Where it lives is for the six to find: A hand on a
   together. *Who asked about the hand.* Rand hears of it, and takes it as a compliment. From now on that player
   sees the green ink first. *Who heard clean.* If one of the six was made, and the six compare their words, one
   heard a different word; nobody can say why, and it is a road to what irregular means. *Who was told privately.*
-  A hidden recruit has the doctor for a friend, and he keeps their secret always.
+  A hidden recruit has the doctor for a friend, and he keeps their secret always. *Who refused.* The doctor writes
+  *deferred*, and asks once more at the second queue.
 - **Cannot happen.** He cannot be made to say what irregular means, and he does not lie to get out of it. He says
   that he is not allowed to say. Nobody hears another recruit's word unless that recruit tells it, and no roll
-  tells the others that a recruit is hiding.
+  tells the others that a recruit is hiding. Nobody is made to give blood.
 
 **The mechanics.** A talk · level 1 · six players
 
@@ -3056,7 +3069,7 @@ be kept together at any cost. Where it lives is for the six to find: A hand on a
     with him (D161); he is friendly to that recruit from then on.
   - **Tell.** He does everything left-handed.
 - **Handout · The note on the desk.** On the doctor's desk, face up, for whoever looks.
-  - **What it does.** A mystery: who T. and S. are, and what six of six (or five of six) means.
+  - **What it does.** A mystery: who T. and S. are, and what its count (six of six, or another) means.
 - **Clue · What irregular means.** The word itself, and the count on the note.
   - **Roads.** Three: the note on the desk; the six comparing their words, when one heard *clean*; and asking the
     doctor, who says plainly that he may not tell them.
