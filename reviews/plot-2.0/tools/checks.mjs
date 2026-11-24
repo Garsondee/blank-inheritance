@@ -12,6 +12,7 @@ import { buildOverview } from './overview.mjs';
 import { placesChecks } from './places.mjs';
 import { parseCard, judgeCard, cardContext } from './card.mjs';
 import { parseArt } from './reader/model.mjs';
+import { attributionBySection, ATTRIBUTION_IS_ERROR } from './attribution.mjs';
 
 /** What a scene's mechanics card is judged against (card.mjs): the gallery, ART.md's pictures, the places, the cards. */
 export function cardContextFor(root, sections, cards) {
@@ -340,6 +341,12 @@ export function runChecks(root = ROOT) {
     else if (!cards.some((c) => alternatives(c.fields.names).some((n) => n.toLowerCase() === e.name.toLowerCase()))) {
       warn('gallery-card', `${e.section}: Person · ${e.name} has no card in ledger/cards.md, by its name or a Card line (rule 8)`);
     }
+  }
+
+  // ------------------------------------------------------------ who wrote what stays out of DEPTH.md (N054)
+  for (const a of attributionBySection(sections)) {
+    const kinds = Object.entries(a.kinds).map(([k, n]) => `${k} ${n}`).join(', ');
+    (ATTRIBUTION_IS_ERROR ? err : warn)('attribution', `${a.id} ("${a.title}"), from line ${a.line}: ${a.count} mark${a.count > 1 ? 's' : ''} of who wrote what (${kinds}). Fold the reason into the prose (N054)`);
   }
 
   // ------------------------------------------------------------ files that are named must exist

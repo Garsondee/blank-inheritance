@@ -51,10 +51,9 @@ the files went to `archive/retired-2026-11-21/`. Nothing about the plot is kept 
 "Old" means two things: the old plot in `canon/`, `data/`, `design/` and `ideas/`, and everything in `archive/`,
 including the earlier Plot 2.0 documents.
 
-- **Do not open it by default.** A gap in `DEPTH.md` is filled by her, or by a proposal of mine marked ◇.
+- **Do not open it by default.** A gap in `DEPTH.md` is filled by her, or by a proposal of mine, recorded as mine in the ledger (◇ there, and never in `DEPTH.md`: N054).
 - **If there is a real reason to look,** say so in the report: what was opened, and why.
-- **Nothing old is trusted because it was written down.** Whatever is taken from it is a suggestion. It is marked
-  ◇ and given an `origin:` line in the ledger, so that the state page lists it until she has seen it.
+- **Nothing old is trusted because it was written down.** Whatever is taken from it is a suggestion. It is given an `origin:` line in the ledger, and marked ◇ there, so that the state page lists it until she has seen it.
 - **Never copy old wording,** and never let an old document correct `DEPTH.md`. If they disagree, that is a
   question for her.
 - **The one fixed thing from before** is what happened at her own table in the old campaign, as `DEPTH.md` tells it.
@@ -88,7 +87,7 @@ ripples, and developed further than she suggested.
    one and rewrite what no longer holds. Ask of each ripple: who else knows this, what did it cause, and what does
    it pay off later?
 6. **Develop it.** Ask what would bring it to life for the players at the table, and write that: a scene, a
-   person, a clue, a custom. What I add is marked ◇ and listed for her to strike.
+   person, a clue, a custom. What I add is recorded in the ledger as mine (◇ there), and `DEPTH.md` tells it plainly, with its reason (N054).
 7. **Close the note:** `notes close <id> --did "what changed, and where"`. The note leaves the text. No sentence
    in a view is ever a reply to a note.
 8. Update `HOUSE-STYLE.md` if the rant shows something new about her taste.
@@ -99,7 +98,7 @@ ripples, and developed further than she suggested.
 ## 5. Writing anything
 
 - Brief first. Write from the brief and from `DEPTH.md`, never from recall.
-- A new fact is hers (◆, with its D or N number) or mine (◇). Nothing is marked hers without a number.
+- A new fact is hers (with its D or N number) or mine, and the ledger says which (◆ or ◇). Nothing is marked hers without a number. `DEPTH.md` never says who wrote what (N054): no ◇ or ★, no bracket or sentence labelled Mine or Yours, no "I chose" or "my advice". It tells the reason plainly, and a decision's id may stand as a citation. `plot.mjs check` flags each mark (`attribution`, `tools/attribution.mjs`).
 - The six belong to their players. Plan the world and the pressure on them, never what they do (D75).
 - Explain every mystery to the GM in brackets: what it really is, and why it is there.
 - Plain words, short sentences, no reply-style sentences, and her own images kept.
@@ -193,7 +192,7 @@ reconciled myself. These rules are so that neither happens again.
    yardstick, never as a fact about Plot 2.0 until she says it still holds. Say in the report that it was read.
 2. **If she has said it, do not ask.** Quote it, apply it, and say where it was found.
 3. **If it is small, decide it** (D89). Write the choice in the ledger as mine, and tell her in one line.
-4. **If two things do not fit, square the circle** (D91). Build the version in which both are true, mark it ◇, and
+4. **If two things do not fit, square the circle** (D91). Build the version in which both are true, record it as mine in the ledger, and
    show it to her finished. Do not hand her the contradiction.
 5. **Ask only what is hers:** what a person is, what the table is promised, what really happened at her table.
    Ask with the context, each option played out, and a recommendation. She has said that this makes a decision

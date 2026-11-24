@@ -1,0 +1,62 @@
+// Who wrote what, kept out of DEPTH.md (N054, 24 November 2026). Her words: "We need to get rid of the Claude
+// attribution in this document... We can retain the reason for decisions but saying who wrote what isn't really
+// helpful." Provenance lives in the ledger (decisions.md, origin: lines, the N and C records) and in the scenes'
+// working files, where ◇ and "mine" stay. DEPTH.md keeps the reasons and the decision ids, and none of the labels.
+//
+// What is caught: the marks ◇ and ★; a label "Mine" or "Yours" (a bracket or a sentence that opens with it, "Mine
+// ◇", "Yours since"); "yours" anywhere ("the catchphrase is yours", "yours to strike"); "for you to strike"; and
+// "is mine", "are mine". Not caught, because the story is full of people speaking in the first person: my own "I"
+// and "my" (each batch of the N054 edition reads those by hand). Left alone: her own words in blockquotes, anything
+// inside double quotation marks, inline code, and the section that keeps her far-off ideas in her own words (D174).
+
+/** Until the N054 edition is finished (batch 6), a hit is a warning; afterwards, an error. */
+export const ATTRIBUTION_IS_ERROR = false;
+
+const RULES = [
+  ['◇', /◇/g],
+  ['★', /★/g],
+  ['Mine', /(?:^|[(.:;]\s*|\*\*\s*)Mine\b/g],
+  ['Yours', /\b[Yy]ours\b/g],
+  ['to strike', /\bfor you to strike\b/g],
+  ['is mine', /\b(?:is|are|was|were) mine\b/g],
+];
+
+/** Blank out what may say anything: her quotations, quoted words and code. Keeps every offset and line. */
+function maskQuoted(text) {
+  const blank = (s) => s.replace(/[^\n]/g, ' ');
+  return text
+    .replace(/^>.*$/gm, blank)
+    .replace(/`[^`\n]*`/g, blank)
+    .replace(/"[^"\n]*(?:\n[^"\n]*){0,6}"/g, blank)
+    .replace(/“[^”]*”/g, blank);
+}
+
+/** Every mark of who wrote what in a piece of DEPTH.md: [{ kind, line, at }], line counted from 1. */
+export function findAttribution(text) {
+  const masked = maskQuoted(text.replace(/\r\n/g, '\n'));
+  const hits = [];
+  for (const [kind, re] of RULES) {
+    for (const m of masked.matchAll(re)) {
+      const at = m.index + m[0].search(/[◇★MYyif]|is |are |was |were /);
+      hits.push({ kind, line: masked.slice(0, m.index).split('\n').length, at });
+    }
+  }
+  return hits.sort((a, b) => a.line - b.line);
+}
+
+/** A section that keeps her own words (D174), and is left alone. */
+export const keepsHerWords = (section) => /^kept for later\b/i.test(section.title || '');
+
+/** One finding for each section with marks: { id, line, count, kinds }. */
+export function attributionBySection(sections) {
+  const out = [];
+  for (const s of sections) {
+    if (keepsHerWords(s)) continue;
+    const hits = findAttribution(s.text || '');
+    if (!hits.length) continue;
+    const kinds = {};
+    for (const h of hits) kinds[h.kind] = (kinds[h.kind] || 0) + 1;
+    out.push({ id: s.id, title: s.title, line: s.line + hits[0].line, count: hits.length, kinds });
+  }
+  return out;
+}

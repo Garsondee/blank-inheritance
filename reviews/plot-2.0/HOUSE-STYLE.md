@@ -242,6 +242,11 @@ Correct this file as freely as any other. A note beginning **IB:** works here to
 19. **Subtext told as text.** I wrote that the Dawnflower rings when frightened people are about to strike: "you are
     announcing it like text". What the world knows is said simply and openly, "Someone could be saved"; the why stays
     in the brackets and the secrets (C48).
+20. **Who wrote it, in the story.** I labelled my brackets Mine, marked my guesses ◇ and starred my people: "We need
+    to get rid of the Claude attribution in this document... We can retain the reason for decisions but saying who
+    wrote what isn't really helpful. If I read plot I don't like I'll mark it regardless of who wrote it" (N054). So
+    `DEPTH.md` tells the reason plainly and cites a decision's id where it has one, and who wrote what stays in the
+    ledger.
 
 ## 7. My guesses, for you to confirm or strike
 

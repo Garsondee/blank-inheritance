@@ -11,10 +11,10 @@ This is the whole plan as a story, start to finish, and the one place where it i
 changes here, and nowhere else.
 
 **It is long:** about 103,000 words, which is far more than anybody can hold. So it opens with the whole plot on
-one page, which is all you need to hold; I hold the rest for you. After that it has three parts, and they are not
-read in the same way. Part One, the history, is about 20,500 words, and reads straight through. Book One is about
-66,000. It is the Book your table plays first, and it is built to be opened at a chapter and run from. Books Two
-to Five and the closing pages are about 17,000, and are kept light on purpose.
+one page, which is all you need to hold; the rest is here when you need it. After that it has three parts, and
+they are not read in the same way. Part One, the history, is about 20,500 words, and reads straight through. Book
+One is about 66,000. It is the Book your table plays first, and it is built to be opened at a chapter and run
+from. Books Two to Five and the closing pages are about 17,000, and are kept light on purpose.
 
 **How it is laid out.**
 
@@ -22,20 +22,17 @@ to Five and the closing pages are about 17,000, and are kept light on purpose.
   `ledger/spine.md`, where a script checks it against this text.
 - **Part Two is the story,** by Book, chapter and scene, each with its own heading, so you can always see where
   you are. Where the six gain a level there is a line in bold that says so.
-- **Brackets are for you alone.** Wherever something is a mystery to the players, I tell it as they will meet it,
-  and then say in brackets what it really is and why it is there. If a bracket begins "Mine", it rests on
-  something I invented, and you can strike it.
-- **The six belong to their players.** Where the story reaches them I describe what is in front of them and what
-  tends to follow from each choice. I do not say what they do.
+- **Brackets are for you alone.** Wherever something is a mystery to the players, it is told as they will meet it,
+  and then the brackets say what it really is and why it is there.
+- **The six belong to their players.** Where the story reaches them, it describes what is in front of them and
+  what tends to follow from each choice. It does not say what they do.
 - **Book One is written to be run.** It has a part on how it is built, a card at the end of every scene, and a
   record of every choice at its end. The later Books are kept light on purpose. They hold the shape of the story,
   the good ideas, and the places where Book One's choices pay off. Their scenes are written in depth when your
   table is near them.
 
-At the very end there is the usual account of which parts are yours and which are mine.
-
 **How to mark it up.** Write a note anywhere, beginning with **IB:**. When you are satisfied with a section, say
-that it is validated. Its words are then locked, and cannot change without a note of yours.
+that it is validated. Its words are then locked, and cannot change without a note from you.
 
 ## The whole plot on one page
 
@@ -54,7 +51,7 @@ behind a door. The campaign ends by opening it.
 | **2 · The Big Leagues** | 6 to 10 | Who is doing it? | Nobody. It is answering a ship's call | A hull at the bottom of the shaft |
 | **3 · The Reel** | 10 to 14 | What is it? | A lost ship's eyes, learning from whoever is in front of it | The vault's cradle is empty, and the fitter is not surprised |
 | **4 · The Promise Comes Due** | 14 to 17 | Can it be stopped? | Not from here | The six fight Baldwin's machine, a rift opens over the city, and the fitter takes the ship |
-| **5 · The Long Way Home** | 17 to 20 | What do we do with it? | Yours, at the table | Bell Street again: "you are right", and everyone comes home |
+| **5 · The Long Way Home** | 17 to 20 | What do we do with it? | The table's own | Bell Street again: "you are right", and everyone comes home |
 
 **The people to hold.**
 
@@ -82,14 +79,14 @@ listed in `ART.md`, each tied to its section here.
 **What you need right now.** Only the start: the Induction, and Episodes One and Two. That is the first handful of
 evenings. Nothing after them needs to be in your head yet.
 
-**Waiting for you.** Two questions. Each is told in full where it sits, with my reasons.
+**Waiting for you.** Two questions. Each is told in full where it sits, with the reasons for the advice.
 
-- **Q17 · Which discovery the cold open ends on.** I wrote the bead in the crater. The other ways are the brass
-  crest unbolted on the morning after Whale Night, or the jar in a young chemist's laboratory, forty-two years
-  ago. My advice is the bead. See the Cold open, in Episode One.
+- **Q17 · Which discovery the cold open ends on.** As written, it ends on the bead in the crater. The other ways
+  are the brass crest unbolted on the morning after Whale Night, or the jar in a young chemist's laboratory,
+  forty-two years ago. The advice is the bead. See the Cold open, in Episode One.
 - **Q18 · Whether the two come out of the rift with their memories.** If they remember, their players build that
-  past. If they remember nothing, on sheets that you make, who they were becomes a mystery of their own. My advice
-  is to ask the two players, leaning to nothing. See Flashback 1, the Proof.
+  past. If they remember nothing, on sheets that you make, who they were becomes a mystery of their own. The
+  advice is to ask the two players, leaning to nothing. See Flashback 1, the Proof.
 
 **How you will know it is good enough.**
 
@@ -110,7 +107,7 @@ between stars, and about sixty thousand of them were aboard, born on the way lik
 before them. They were mitflits: tall, blue, long-lived, clever with their hands, and peaceful. They had seen,
 from very far off, a world where they might live.
 
-(Mine. Why a people that clever came the slow way: their ships can arrive anywhere in a single step, but only if a
+(Why a people that clever came the slow way: their ships can arrive anywhere in a single step, but only if a
 beacon is already waiting there. The first ship to a new world has to cross the dark the long way and carry the
 beacon with it. After that, anyone can follow. This matters three times later. It is why rescue took a thousand
 years. It is why your six can reach the makers' home inside one Book. And it is part of what frightened the gods.)
@@ -140,19 +137,18 @@ was far beyond his powers. He told no other god. He went to the ship to take wha
 give it to the world himself, as his own. What he laid his hands on was the ship's Memory: the great store in
 which everything the makers know is kept, and by which it is taught.
 
-(Yours since 22 November (N051, N052): that it was anathema, and that it was a god, and not a follower, who was
-tempted to bend his own rules. Mine ◇: what it costs a god. A follower who breaks an anathema loses the favour of
-their god. A god has nobody above him whose favour he could lose, so what he loses is part of what he is made of.
-That is why he told no other god.)
+(It was anathema, and it was a god, and not a follower, who was tempted to bend his own rules (N051, N052). As for
+what it costs a god: a follower who breaks an anathema loses the favour of their god. A god has nobody above him
+whose favour he could lose, so what he loses is part of what he is made of. That is why he told no other god.)
 
 The ship caught him with the Memory out of its housing, and defended itself. Its weapons do not kill. They never
 have. They move a thing into a separate place, where it is held, quite safe, until the ship's own people choose to
 give it back. It was meant as a time out, the way you might shut a troublesome guest in a side room until tempers
 cool.
 
-(Mine ◇, for N051: why a god could not stand against it. It was not a contest of power, and he did not lose one. A
-god's power grips and binds, as it would any great working of magic, and the makers' work is not magic. Nothing in
-him could take hold of what moved him, as nothing in Sarenrae could hold the first rift. It puts the makers' work
+(Why a god could not stand against it (N051). It was not a contest of power, and he did not lose one. A god's
+power grips and binds, as it would any great working of magic, and the makers' work is not magic. Nothing in him
+could take hold of what moved him, as nothing in Sarenrae could hold the first rift. It puts the makers' work
 outside the gods, rather than above them, and that is why they are afraid of it.)
 
 (The Memory matters twice more. From this night on it is the hole in the ship's mind. And five thousand years
@@ -184,11 +180,10 @@ that could have let them out.
 learn where her ward sent that shot. When the door opens at the end of the campaign, one of them has a theft to
 answer for. The other has to be told what she avenged, and what her ward did to her own people.)
 
-(Mine: that it was Acavna's own ward that turned the shot. Yours: what the shot did. It did not destroy the heart
-of Azlant. It took it whole: the rock it stood on, its city, and everyone in it, at the instant the shot arrived.
-For them it is still that night. Nobody on Golarion knows: not the gods, not the alghollthu, and not the ship's
-crew, who were falling. Very late in the campaign your six walk into a rift, and find a city standing in the
-dark.)
+(It was Acavna's own ward that turned the shot. What the shot did: it did not destroy the heart of Azlant. It took
+it whole: the rock it stood on, its city, and everyone in it, at the instant the shot arrived. For them it is
+still that night. Nobody on Golarion knows: not the gods, not the alghollthu, and not the ship's crew, who were
+falling. Very late in the campaign your six walk into a rift, and find a city standing in the dark.)
 
 About forty thousand of the sixty thousand lived, though it would be five thousand years before any of them opened
 their eyes. The sky was dark for a thousand years.
@@ -205,9 +200,9 @@ wreck had come down in their own element. It lay on the floor of the new sea, an
 masters of the deep circled a hull they coveted and could not open. They had a very long time to decide what they
 would say about its people, if its people ever came out.
 
-(Mine. It follows from where the ship now lies, and it explains two things you already have. It is why the
-alghollthu covet what mitflits make, and cannot bear mitflits: they spent five thousand years outside a door that
-would not open for them. And it is why they had a story ready on the day those people finally walked out.)
+(This follows from where the ship now lies, and it explains two things you already have. It is why the alghollthu
+covet what mitflits make, and cannot bear mitflits: they spent five thousand years outside a door that would not
+open for them. And it is why they had a story ready on the day those people finally walked out.)
 
 They were not alone. The gods of war, of vengeance and of horror felt the same threat, each in its own way. They
 have worked quietly against mitflits ever since: against what mitflits were, and might be again.
@@ -257,10 +252,10 @@ piece. It could not lift itself. Nothing outside wished it well. The call had go
 she did the only sensible thing, and it is the first sensible thing that anybody does in this history. She waited
 for something to change.
 
-(Yours: that everybody aboard slept, that Mother chose to wait, and that she woke them when the island rose. It
-takes a thousand years of siege out of the story, and puts something better in its place: a people who fall asleep
-in the sky above an empire, and wake five thousand years later on an island that was not there, to find that the
-world already has a word for them.)
+(Everybody aboard slept, Mother chose to wait, and she woke them when the island rose. It takes a thousand years
+of siege out of the story, and puts something better in its place: a people who fall asleep in the sky above an
+empire, and wake five thousand years later on an island that was not there, to find that the world already has a
+word for them.)
 
 She waited for more than five thousand years.
 
@@ -331,14 +326,13 @@ day.
 holy, and able to make a god of anyone who passes its test. All of that is true except where it came from.
 `ledger/golarion.md` keeps the published account beside ours, so that the two are never confused.)
 
-(Yours: that the Starstone is part of the ship, that its poison is what the ship's engines give off, and that
-Aroden took a thing of enormous power from a people he never knew existed. Mine: which part. It is the Memory, the
-thing Amaznen had in his hands. It was built to give out the makers' knowledge slowly, to minds it had tried
-first, with Mother to pace it. Torn loose, it still does the only part of that it can. It tries whoever comes
-near, by whatever it finds in them. Then it gives them everything, at once. That is exactly what the makers
-refused to do, because it does harm, and most who touch it die. A few can hold all of it, and what walks away from
-the stone is no longer mortal. And a hull is bound to its Memory. When the stone rose, the wreck rose after it,
-inside the island.)
+(The Starstone is part of the ship, its poison is what the ship's engines give off, and Aroden took a thing of
+enormous power from a people he never knew existed. Which part: it is the Memory, the thing Amaznen had in his
+hands. It was built to give out the makers' knowledge slowly, to minds it had tried first, with Mother to pace it.
+Torn loose, it still does the only part of that it can. It tries whoever comes near, by whatever it finds in them.
+Then it gives them everything, at once. That is exactly what the makers refused to do, because it does harm, and
+most who touch it die. A few can hold all of it, and what walks away from the stone is no longer mortal. And a
+hull is bound to its Memory. When the stone rose, the wreck rose after it, inside the island.)
 
 (What it gives you. A reason of your own for the most famous object on Golarion. A god who was made by the makers'
 schooling, and never knew whom to thank. A second theft from the same people, by somebody who did not know he was
@@ -357,7 +351,7 @@ The alghollthu had been ready for a long time. As the newcomers came up out of t
 them, through every people the old masters had shaped: that these were a lesser kind. Goblins with blue skin. Half
 the world still says it, in nearly the same words.
 
-At first they held together. They camped round the wreck, in what I have called the Landing: walls of hull plate,
+At first they held together. They camped round the wreck, in what is called here the Landing: walls of hull plate,
 lights that still burned, machines kept running by people who remembered how. They clung to their star-faring ways
 for as long as they could. And they were battered. The island was new land, a new god's city was going up at one
 end of it, and everybody who came wanted room. The alghollthu had turned whole peoples against the newcomers. They
@@ -380,13 +374,13 @@ made, because the thing that should have taught their children was in a cathedra
 became a tale told by small blue people about coming from the stars, which nobody believed, and which got them
 hurt when they told it. So they stopped telling it. And they lost their shape.
 
-(Mine, and you should weigh it. Your Core says mitflits are organic robots, primitive only for lack of education.
-I think their bodies need keeping as well. The ship's medicine is made of tiny machines that feed on a stock the
-ship carried, and it keeps a mitflit as it was built: tall, smooth, very long-lived. A child raised without it
-still grows up clever. But it grows up small, rough-skinned and quick-tempered. Unfinished. So the goblin-like
-mitflits that all Golarion knows are not a lesser kind, and never were. They are the same people after two hundred
-generations with no upkeep and no school. It gives your two branches one cause. It is also why a man who drinks
-the ship's medicine stops growing old, and why what Anabala calls uplift can work at all.)
+(The Core says mitflits are organic robots, primitive only for lack of education. Their bodies need keeping as
+well. The ship's medicine is made of tiny machines that feed on a stock the ship carried, and it keeps a mitflit
+as it was built: tall, smooth, very long-lived. A child raised without it still grows up clever. But it grows up
+small, rough-skinned and quick-tempered. Unfinished. So the goblin-like mitflits that all Golarion knows are not a
+lesser kind, and never were. They are the same people after two hundred generations with no upkeep and no school.
+It gives the two branches one cause. It is also why a man who drinks the ship's medicine stops growing old, and
+why what Anabala calls uplift can work at all.)
 
 Within a few centuries the Scattered were everywhere and were nothing: angry, primitive goblinoids with blue skin,
 the least of races, exactly as the alghollthu had said. The lie had made itself true.
@@ -424,9 +418,9 @@ where anybody else meets a maze.
 mitflit. Every door opens for the fitter in Book Three. The six are shut in on the way out in Book Four. And the
 smallest person in the campaign lets them out.)
 
-(Mine, from the new dates. Those are the generations in which the families who would rule Minkai were rising on
-that coast. So the war against the tall strangers is not a myth from before history. It is one of the country's
-own founding stories, with a hero's name on it.)
+(From the new dates: those are the generations in which the families who would rule Minkai were rising on that
+coast. So the war against the tall strangers is not a myth from before history. It is one of the country's own
+founding stories, with a hero's name on it.)
 
 They dug for two hundred and forty-seven years, with tools that could not be replaced and power that could not be
 renewed, and they got halfway. In the year 309 the power to go on digging ran out. By then they were sealed inside
@@ -434,20 +428,20 @@ their own defences. About three thousand of them lay down in the cold and the dr
 in sealed halls up its length, and switched themselves off. They are not dead. Kept as they are, they can wait
 until somebody gives them the spark that brings them back.
 
-(Mine. Almost every one of the three thousand was aboard on the first night. They slept through the five thousand
-years under the sea, and were awake for only three hundred after it. They are the fair witnesses that section 1
+(Almost every one of the three thousand was aboard on the first night. They slept through the five thousand years
+under the sea, and were awake for only three hundred after it. They are the fair witnesses that section 1
 promised. When the first of them is woken in Book Four, your table can hear that night from somebody who was there
 and has nothing to hide.)
 
 They left about six hundred outside.
 
-(Mine, and I like it very much, so be hard on it. Somebody had to keep the door, keep the pumps running so the
-sleepers did not drown, and wake them when help came. Help never came. The door-keepers had no upkeep, so within a
-few generations their children were small. Within a few hundred they had forgotten the shaft. What they never lost
-was the habit. Where there is a pump, a sluice or a drain, it must be kept working. Forty-six centuries later the
-mitflits of the hills round Kurose still creep into the city at night to mend its drains, and nobody, least of all
-they, knows why. It gives you the footprint in the storm drain on the first night. It gives the old town a reason
-to leave a saucer out. And it gives Evangeline a people: the ones who were left outside the door.)
+(Somebody had to keep the door, keep the pumps running so the sleepers did not drown, and wake them when help
+came. Help never came. The door-keepers had no upkeep, so within a few generations their children were small.
+Within a few hundred they had forgotten the shaft. What they never lost was the habit. Where there is a pump, a
+sluice or a drain, it must be kept working. Forty-six centuries later the mitflits of the hills round Kurose still
+creep into the city at night to mend its drains, and nobody, least of all they, knows why. It gives you the
+footprint in the storm drain on the first night. It gives the old town a reason to leave a saucer out. And it
+gives Evangeline a people: the ones who were left outside the door.)
 
 ## 5. Forty quiet centuries · the year 309 to 4235
 
@@ -460,11 +454,11 @@ something out at night for the little ones who keep the water moving: a saucer b
 ledge.
 
 (Two things to hold on to. The first is that nobody connects the tall invaders of the old story with the small
-mitflits of today. That is how your canon's line stays true, that Kurose remembers no time when mitflits were
+mitflits of today. That is how the canon's line stays true, that Kurose remembers no time when mitflits were
 hunted. The second is what the saucer is not. It looks like kindness, and it is meant kindly. But you leave a
 saucer out for a spirit or a stray. You ask a person in. In forty-six centuries nobody on that coast asked one of
-them in. Not openly, at least. Yours: a great many people in Kurose carry mitflit blood. So it happened quietly,
-and often, and the families stopped mentioning the grandmother.)
+them in. Not openly, at least. A great many people in Kurose carry mitflit blood. So it happened quietly, and
+often, and the families stopped mentioning the grandmother.)
 
 Across the rest of the world the Scattered sank until the word mitflit meant a rude little goblin, and every
 language had the same insult for them.
@@ -493,11 +487,11 @@ wanted to know ran through her consent. It was good for her, and it made the dem
 an uneasy alliance ever since. It is why she carries more of her people's memory than anyone awake. But not all of
 it. No waking mitflit, and no demon, knows what brought either ship down.
 
-(Yours since 22 November (D142): that the demon kept her young at first, that the serum she learned to make took
-its power away, and that this made it more desperate. Mine ◇: that the serum is how she turned the tables, about
-4235; and why it needs no feeding in her, when the two who came back and Baldwin must be fed: a mitflit's body is
-the makers' own work. Yours too (D141): at your old table only Pippa knew of the demon. It was meant to come out
-in that campaign, and never did, so it is owed. Book Five, The Test, says where (D136).)
+(The demon kept her young at first, the serum she learned to make took its power away, and this made it more
+desperate (D142). The serum is how she turned the tables, about 4235; and it needs no feeding in her, when the two
+who came back and Baldwin must be fed, because a mitflit's body is the makers' own work. At your old table only
+Pippa knew of the demon (D141). It was meant to come out in that campaign, and never did, so it is owed. Book
+Five, The Test, says where (D136).)
 
 ## 6. A lord with his hand on a stone · 3850 to 4720
 
@@ -523,9 +517,9 @@ protection for the innocent. They are slaves who do not know that freedom is on 
 with better manners, and that is the point of having Croglang come first: these people never catch a break, under
 crude masters or polite ones.)
 
-(Mine. I think the ore is what grows in the ground near a buried ship: the same dark metal that threads the Rock.
-If so, the Baldwins' whole fortune was dug out of the first ship's roots, by the first ship's own people, and
-nobody knew.)
+(Most likely the ore is what grows in the ground near a buried ship: the same dark metal that threads the Rock. If
+so, the Baldwins' whole fortune was dug out of the first ship's roots, by the first ship's own people, and nobody
+knew.)
 
 Something else had been watching those hills.
 
@@ -566,13 +560,12 @@ cruel man who hunted small people for sport. They were half right. He did hunt f
 gnolls, whose lives he does not count as worth anything. The mitflits he was collecting, as weaponsmiths, for a
 plan that was already older than he was.
 
-(Yours, and it is the whole of him. His hunters do not drag anybody off in chains. They find mitflits in the
-hills, hungry and hunted, and bring them in: fed, housed, given a bench and good tools, and told that they have
-been rescued, which by the standards of that age they have. Nobody asks them, and nobody offers them anything
-else. To him the kindness is a cost of doing business, like oiling a press. He knows exactly what they are worth,
-and he never once underestimates them. Under the charm, and he has a great deal of it, he is probably the least
-redeemable person in this story: he has chosen his own power and profit over every other consideration, and he
-always will.)
+(This is the whole of him. His hunters do not drag anybody off in chains. They find mitflits in the hills, hungry
+and hunted, and bring them in: fed, housed, given a bench and good tools, and told that they have been rescued,
+which by the standards of that age they have. Nobody asks them, and nobody offers them anything else. To him the
+kindness is a cost of doing business, like oiling a press. He knows exactly what they are worth, and he never once
+underestimates them. Under the charm, and he has a great deal of it, he is probably the least redeemable person in
+this story: he has chosen his own power and profit over every other consideration, and he always will.)
 
 ## 7. The old campaign · spring and summer 4721
 
@@ -593,11 +586,11 @@ government, by ayes and nays, in bedlam. Hyuck stole Baldwin's own horse, and ha
 Otari make its hide into a coat. A gnoll barbarian has a mean idea of a joke. Baldwin owned many horses, and he
 never forgave that one, because Hyuck wore the coat every time they met.
 
-(Yours: that he counts a gnoll's life as worth nothing, and that the nun who got away was meant to have her day in
-court, and help take him down in law. It never came at your table, because the campaign ended too soon. This story
-keeps it waiting: section 9 says where she was heard, and Book Four where it can still count. It also sharpens a
-joke. To Baldwin a gnoll is an animal, and an animal is wearing his horse. From your old table's own records: the
-names Esther Williams and Regina Key, that the nuns were Abadar's, and that Esther stayed with the mitflits.)
+(He counts a gnoll's life as worth nothing, and the nun who got away was meant to have her day in court, and help
+take him down in law. It never came at your table, because the campaign ended too soon. This story keeps it
+waiting: section 9 says where she was heard, and Book Four where it can still count. It also sharpens a joke. To
+Baldwin a gnoll is an animal, and an animal is wearing his horse. From your old table's own records: the names
+Esther Williams and Regina Key, that the nuns were Abadar's, and that Esther stayed with the mitflits.)
 
 At the start of summer they sheltered in Baldwin's own manor while creatures of the Shadow besieged it. A mitflit
 child, out of plain curiosity, had built a battery of the dark ore, far too large. Members of his family died
@@ -641,9 +634,9 @@ The four saw none of that. A plea reached them from Gauntlight, which Baldwin's 
 went through what they took for a way home. They were flung across the planes instead, and came out in Nirvana, in
 a golden city, in front of a goddess. Sarenrae told them they had come through an act born not of intent but of
 consequence. She named what they had done. And she gave them the means to mend it: a relic to be carried back and
-sacrificed, in a burst of magic great enough to stop the rift. I have made it a flower from her gardens that has
-held one sunrise since the world's first day. It has seven petals. One petal, laid against a small tear, closes it
-gently. The whole flower, broken at once, is a dawn all at once, and crushes a great one. It must be broken whole.
+sacrificed, in a burst of magic great enough to stop the rift. It is a flower from her gardens that has held one
+sunrise since the world's first day. It has seven petals. One petal, laid against a small tear, closes it gently.
+The whole flower, broken at once, is a dawn all at once, and crushes a great one. It must be broken whole.
 
 She was whole herself when she sent them back. It took them three days to fight their way home.
 
@@ -681,12 +674,11 @@ Sarenrae knew that what a rift takes is not destroyed.)
 Before dawn on the twentieth the four stepped out of the last portal, onto the cargo deck they had left three days
 before. Something was waiting there.
 
-(Mine, and an offer. Your old notes say you had prepared a boss beyond that last portal, "the ancient alien god",
-and that the table never reached it. I would make it the thing that was sixteen days old that morning: the ship's
-eyes, gathering themselves out of dust, enormous and confused. The four fight it, or run past it. When it is
-beaten it comes apart into a dark slick, and every drop runs the same way: east. They take it for a guardian of
-the ship. They never learn what it was. Two centuries later your players will know at once, and their characters
-still will not.)
+(The old notes say that a boss was prepared beyond that last portal, "the ancient alien god", and that the table
+never reached it. It is the thing that was sixteen days old that morning: the ship's eyes, gathering themselves
+out of dust, enormous and confused. The four fight it, or run past it. When it is beaten it comes apart into a
+dark slick, and every drop runs the same way: east. They take it for a guardian of the ship. They never learn what
+it was. Two centuries later your players will know at once, and their characters still will not.)
 
 They crossed the island after the rift, and on the road they tried what the goddess had given them on something
 small. In a field outside the city a splinter stood open. One petal, laid against it, closed it gently, the way a
@@ -716,8 +708,8 @@ seventeen days. It was crushed, but not quite to nothing: what was left was smal
 a violet heart, the size of a plum stone. History says it was "either destroyed or changed into something else",
 and that nobody who was there ever confirmed which. One of the four has carried it ever since.
 
-(Mine. The petal they spent on two strangers is the reason the rift was closed and not destroyed. So it is the
-reason the door still exists, and the reason everyone behind it can come home, two hundred years later.)
+(The petal they spent on two strangers is the reason the rift was closed and not destroyed. So it is the reason
+the door still exists, and the reason everyone behind it can come home, two hundred years later.)
 
 For eleven days afterwards every temple in Absalom rang at the same hour. A monument was raised near Sarenrae's
 temple, with every name cut into it. Long afterwards a second was made, inside the Directorate's island at Kurose.
@@ -732,10 +724,10 @@ sealed both. Sarenrae knows, and her church is allowed one small piece of it: th
 Everybody else believes the lost are dead. Your players learn the truth in the flashback that ends Book One. Their
 characters do not learn it until people walk out of the sea in Book Three.)
 
-(Mine. Two quiet consequences. The Directorate's second purpose, in your canon's words, is to make the answer
-faster. To the four that has always had a meaning they do not state: next time, be there while the rift is still
-open, because an open rift is the only door. And it is the real reason they have dug towards a buried ship for a
-hundred and fifty years. Only its makers could open the door they shut.)
+(Two quiet consequences. The Directorate's second purpose, in the canon's words, is to make the answer faster. To
+the four that has always had a meaning they do not state: next time, be there while the rift is still open,
+because an open rift is the only door. And it is the real reason they have dug towards a buried ship for a hundred
+and fifty years. Only its makers could open the door they shut.)
 
 ## 9. What the world did next · 4721 to 4726
 
@@ -751,18 +743,17 @@ of the scar and the ship for as long as they lived.
 
 Then the record was sealed.
 
-(Mine, and it does a great deal of work. The world was given four heroes who closed the rift. The powers kept the
-finding that those four opened it, and so did the accuser. They kept one thing even from him: that two people had
-come back. From that day the founders have been heroes on sufferance. It is why they do what the Council tells
-them. It is why your canon's school history "never says how the rift opened". And it is the lever Baldwin pulls in
-4808.)
+(This does a great deal of work. The world was given four heroes who closed the rift. The powers kept the finding
+that those four opened it, and so did the accuser. They kept one thing even from him: that two people had come
+back. From that day the founders have been heroes on sufferance. It is why they do what the Council tells them. It
+is why the canon's school history "never says how the rift opened". And it is the lever Baldwin pulls in 4808.)
 
-(Mine: the nun who got away. The four brought her to the Sitting. The court heard her behind closed doors, because
-it was sitting on the four and not on him, and her sworn statement went into the strongbox with everything else
-when the record was sealed. So she has been heard once, by people who could do nothing with it, and her day in
-court is still to come. Yours: she died long ago, of old age, and her statement has outlived her. A court could
-try him for that gnoll without a word about Whale Night. But her statement lies in the same strongbox as the
-finding against the four, and whoever opens it for one opens it for both.)
+(The nun who got away: the four brought her to the Sitting. The court heard her behind closed doors, because it
+was sitting on the four and not on him, and her sworn statement went into the strongbox with everything else when
+the record was sealed. So she has been heard once, by people who could do nothing with it, and her day in court is
+still to come. She died long ago, of old age, and her statement has outlived her. A court could try him for that
+gnoll without a word about Whale Night. But her statement lies in the same strongbox as the finding against the
+four, and whoever opens it for one opens it for both.)
 
 **What the history books say.** The account that the Council gave out, and that every school has taught since, is
 short, and wrong in every particular that matters. In the spring of 4721 the haunted lighthouse of Gauntlight, on
@@ -771,22 +762,21 @@ was lit again by those who still served her. Its last working tore the sky. Four
 fought the lighthouse's monsters all that spring, carried a goddess's gift into the rift and closed it, and the
 lost are mourned to this day. There is no ship in it, and no mitflit.
 
-(Yours: that the world does not know that Anabala is a mitflit, nor that mitflits had any part in First Impact;
-that any hint that mitflits can wake the makers' technology is kept secret; that the Council knows, and told very
-little; and that the official account is sanitized, and very different from what happened. The reason is yours as
-well: if the world thought mitflits even partly to blame for the rift, it would punish them for a disaster they
-did not cause. Mine: the cover. The Gauntlight was a real horror, and the four really were there that spring, so
-the lie is made of true pieces, which is why it has lasted. Your four old players will laugh when they hear it.
-They know that it was a vial, and two natural ones.)
+(The world does not know that Anabala is a mitflit, nor that mitflits had any part in First Impact; any hint that
+mitflits can wake the makers' technology is kept secret; the Council knows, and told very little; and the official
+account is sanitized, and very different from what happened. The reason: if the world thought mitflits even partly
+to blame for the rift, it would punish them for a disaster they did not cause. The cover: the Gauntlight was a
+real horror, and the four really were there that spring, so the lie is made of true pieces, which is why it has
+lasted. Your four old players will laugh when they hear it. They know that it was a vial, and two natural ones.)
 
-(Yours since 22 November (D138): the approved picture. It was painted in Absalom in 4726, to fit this account:
-four tall, handsome humans in old coats. It is four courtesies, agreed in one room. Anabala asked not to be
-painted as she is. The churches would not raise an undead to a hero, and Pharasma's least of all, so the skeleton
-became a man. In the law of 4726 a gnoll was an animal, as the trial had just shown, and the Council would not
-hang its legend on one, so the gnoll became a man. And Rupiah's house asked that their son's face be kept out of a
-story they knew had been sealed, so the elf became a man. All four agreed. It was the first dangerous truth they
-filed together. History kept their names and changed their faces. The schoolbooks print it as an engraving,
-Founding Day carries it as a painting, and the island hangs it as four tall portraits down a corridor.)
+(The approved picture (D138). It was painted in Absalom in 4726, to fit this account: four tall, handsome humans
+in old coats. It is four courtesies, agreed in one room. Anabala asked not to be painted as she is. The churches
+would not raise an undead to a hero, and Pharasma's least of all, so the skeleton became a man. In the law of 4726
+a gnoll was an animal, as the trial had just shown, and the Council would not hang its legend on one, so the gnoll
+became a man. And Rupiah's house asked that their son's face be kept out of a story they knew had been sealed, so
+the elf became a man. All four agreed. It was the first dangerous truth they filed together. History kept their
+names and changed their faces. The schoolbooks print it as an engraving, Founding Day carries it as a painting,
+and the island hangs it as four tall portraits down a corridor.)
 
 **And the two who came back were kept.** They could not be let go: they were the living proof of what had been
 sealed. They could not be punished: they had done nothing but hold a line until it took them. So in 4726 the
@@ -794,12 +784,12 @@ Council did something generous and careful at once. Among the things brought out
 the ship's own medicine, and the ship's own mind could say what they were for. The Council's physicians put it
 into the blood of two human mages, with whatever magic would hold it there, and those two stopped growing old.
 
-(Yours: that the two are kept ageless, so that they are with the four in every flashback, and that this is how
-your table first meets the ship's medicine: as a kindness, done to two of their own characters. Mine: that it is
-also a leash. The machines in the blood must be fed, and the feed is in the Council's keeping. Two people who know
-the worst secret in the world will need the Council's stores for as long as they live. Mine too: where they are in
-4921. They are alive, and still kept. What they have been doing all this time is the first thing you ask their two
-players, on the evening those characters are handed out.)
+(The two are kept ageless, so that they are with the four in every flashback, and this is how your table first
+meets the ship's medicine: as a kindness, done to two of their own characters. It is also a leash. The machines in
+the blood must be fed, and the feed is in the Council's keeping. Two people who know the worst secret in the world
+will need the Council's stores for as long as they live. Where they are in 4921: alive, and still kept. What they
+have been doing all this time is the first thing you ask their two players, on the evening those characters are
+handed out.)
 
 **Second, the world tried to destroy what was in the ship.** It tried for a year and could not. Nothing on
 Golarion was strong enough, and much of it healed itself.
@@ -841,18 +831,17 @@ centuries being polite about it will want it on their side, or scrapped.)
 hundreds of years, and thousands of miles away, in a fishing village called Kurose, in Minkai. Seers have tried
 ever since to learn the day, and their magic gives no answer at all. The public has never been told who asked.
 
-(Mine. Who answered. It was Sarenrae, one of the gods who kept silent when the second ship was buried. She gave
-the place, and not the reason. It is half a confession, from a goddess of honesty who had just lost an arm. It
-also gave the Compact's "one distant place" an address. That is why, fifty years later, the four carried the
-second vial of the ship's fuel across the world to the very spot where the next rift was foretold. The Compact
-required everything in one place, and this was the place.)
+(Who answered: it was Sarenrae, one of the gods who kept silent when the second ship was buried. She gave the
+place, and not the reason. It is half a confession, from a goddess of honesty who had just lost an arm. It also
+gave the Compact's "one distant place" an address. That is why, fifty years later, the four carried the second
+vial of the ship's fuel across the world to the very spot where the next rift was foretold. The Compact required
+everything in one place, and this was the place.)
 
 In 4726 the four signed a charter, and the Directorate existed. It had two jobs: be there next time, and make the
 answer faster. The charter made the four its Directors.
 
-(Yours since 22 November (D138): that is where the Directorate has its name, and why the man who runs it today is
-the Deputy Director. He deputises for four people who have not sat as Directors since 4808. Section 12, The Ban,
-says why.)
+(That is where the Directorate has its name (D138), and why the man who runs it today is the Deputy Director. He
+deputises for four people who have not sat as Directors since 4808. Section 12, The Ban, says why.)
 
 ## 10. The thing that got loose · 4721 to 4768
 
@@ -880,8 +869,8 @@ taken aboard and carried home.
 
 Nobody came. The ship beneath was sealed in rock, with no waking crew and no eyes of its own.
 
-(That is the plainest way I can put the centre of the whole campaign. Over Kurose there is a pair of eyes with no
-ship. Under Kurose there is a ship with no eyes. Each has been waiting for the other for two hundred years, and
+(That is the centre of the whole campaign, put as plainly as it can be. Over Kurose there is a pair of eyes with
+no ship. Under Kurose there is a ship with no eyes. Each has been waiting for the other for two hundred years, and
 neither knows the other is there. Everything in Books One to Four that looks like an attack on the city is one
 half of that, trying to reach the other half. It is why the best ending brings them together, and destroys
 neither.)
@@ -1069,10 +1058,9 @@ a gnoll in bronze, twice the size of life, in a long coat, shading his eyes and 
 Directorate gave no name, because the pilot asked it not to. The city calls him the Harbour Gnoll, and children
 rub the toe of his boot for luck before an examination.
 
-(Yours since 22 November (D138). Nobody connects a gnoll with four humans in a picture, so to Kurose he is an
-unknown pilot of Whale Night. He is Hyuck, in the body he wore that night. The gnoll clans know better: to them he
-is the elder who has never lost, and in Book Two a young gnoll crosses the world looking for the gnoll of the
-harbour statue.)
+(Nobody connects a gnoll with four humans in a picture (D138), so to Kurose he is an unknown pilot of Whale Night.
+He is Hyuck, in the body he wore that night. The gnoll clans know better: to them he is the elder who has never
+lost, and in Book Two a young gnoll crosses the world looking for the gnoll of the harbour statue.)
 
 ### The morning after
 
@@ -1115,15 +1103,15 @@ So when the six inherit command in Book Four, they inherit an argument with thei
 Baldwin a grievance to nurse for a century: twenty churches shut their doors on him in one day. In Book Four he
 walks up that hill and asks every one of them to open.)
 
-(Yours since 22 November (D138): what the Council did with the four afterwards. It did not trust four people who
-might want the world told, so it put the fortress and its weapons under a Commander of its own appointing, and it
-has done so ever since. The four stayed the Charter's Directors on paper, and have not sat as Directors since.
-Their four chairs stand draped at the back of the platform in the drill hall where every intake is welcomed, and
-the island takes them for a memorial. Four humans of 4721 would be dead by now, and the city can count, so Kurose
-mourns four people who walk past their own chairs every day. On the island they use other names: a badge that says
-MORDANT, a test pilot who never gives his name, an elf who does not say who he is, and a mitflit who is never on
-the books. And the old families who saw them from 4771 on never said so, being the same families who leave a
-saucer out for the little ones and do not see them.)
+(What the Council did with the four afterwards (D138). It did not trust four people who might want the world told,
+so it put the fortress and its weapons under a Commander of its own appointing, and it has done so ever since. The
+four stayed the Charter's Directors on paper, and have not sat as Directors since. Their four chairs stand draped
+at the back of the platform in the drill hall where every intake is welcomed, and the island takes them for a
+memorial. Four humans of 4721 would be dead by now, and the city can count, so Kurose mourns four people who walk
+past their own chairs every day. On the island they use other names: a badge that says MORDANT, a test pilot who
+never gives his name, an elf who does not say who he is, and a mitflit who is never on the books. And the old
+families who saw them from 4771 on never said so, being the same families who leave a saucer out for the little
+ones and do not see them.)
 
 ## 13. The long quiet · 4808 to 4906
 
@@ -1146,8 +1134,8 @@ crudely, and without their memories: his family had known for generations how to
 mitflits, and their hands knew things that no living mitflit knows. His people call them the old hands. The tiny,
 exact, impossible weapons that Kurose's gangs carry today are their work.
 
-(Mine: why their memories. An empty mind has no home to miss, and nobody else to ask. They woke in a warm room, at
-good benches, to a man who told them that they had been rescued from a cold vault, which was true. It is his whole
+(Why their memories: an empty mind has no home to miss, and nobody else to ask. They woke in a warm room, at good
+benches, to a man who told them that they had been rescued from a cold vault, which was true. It is his whole
 method in one act: helped, without being asked. It is the darkest thing he has done to a mitflit, and it is why
 the end of this story can hand him to them.)
 
@@ -1210,10 +1198,9 @@ goblin, and not a kinder word, because the truth is harsh for her and for her pe
 comfortable for anybody. It makes people uneasy. It also makes her the last person on the island whom anybody
 would suspect of keeping a secret.
 
-(Yours: how she talks. Your words for her are "like an autistic person with very little filter on what they say".
-Mine: how that squares with a spy. She has no filter on what she thinks of people, and a perfect one on what she
-does. She never lies. She simply never mentions it, and the most outspoken person on the island is never asked
-what she has left out.)
+(How she talks: "like an autistic person with very little filter on what they say". How that squares with a spy:
+she has no filter on what she thinks of people, and a perfect one on what she does. She never lies. She simply
+never mentions it, and the most outspoken person on the island is never asked what she has left out.)
 
 She treats other mitflits as the heads of great firms treat their workers: as a noisy, complicated resource, to be
 counted, placed and managed. She does not wish them harm. She thinks most of them would be better off told what to
@@ -1221,10 +1208,10 @@ do by somebody competent, and she has met nobody more competent than herself. Wh
 ship under the Rock, and home. In her own mind she goes further: to the makers' world, and back again with what
 her people built to fight with, to finish what the gods began on the first night.
 
-(Yours, all of it. It is the lens for everything she does with her own kind, from Pip to the Gathering to the crew
-she takes. Mine: that it is hers, and not Baldwin's. The revenge is the one lesson in her that is not her own. The
-management she learned from the saucer: a people who cannot organise themselves are used like the weather, so they
-had better be used well, and by her.)
+(It is the lens for everything she does with her own kind, from Pip to the Gathering to the crew she takes. It is
+hers, and not Baldwin's. The revenge is the one lesson in her that is not her own. The management she learned from
+the saucer: a people who cannot organise themselves are used like the weather, so they had better be used well,
+and by her.)
 
 In 4896 the Directorate's works lent her to Anabala, who was building six new machines in a borrowed hangar and
 wanted a mitflit assistant who could keep her mind on somebody else's project, which is rarer than it sounds. They
@@ -1233,8 +1220,8 @@ one of the best there is. They do not get on. They are two very clever women who
 worst of all to each other. What happened between them in that hangar is told below, under The machines nobody
 could wake.
 
-(Yours: the years together, the assistant, and the bad feeling that Anabala cannot prove. Book Two, The Gathering,
-says what the six can learn of it.)
+(The years together, the assistant, and the bad feeling that Anabala cannot prove: Book Two, The Gathering, says
+what the six can learn of it.)
 
 ### The chemist
 
@@ -1329,16 +1316,16 @@ stuff was wanted for, or by whom.
 before most of the city was born. Baldwin has the interest and the money to make Manako's circle grow, and no
 stake in whether it succeeds. That begins here, as an invoice.)
 
-(Mine, and small. There has been a second standing order for almost as long. It is smaller, it is paid from an
+(A small thing. There has been a second standing order for almost as long. It is smaller, it is paid from an
 account on the island, and it is collected by a porter who has never been told what it is. It feeds the machines
 in the blood of two very old mages. The doctor who signed Manako out of the Directorate has been his customer ever
 since. The doctor knows whom he buys from. Manako does not know who buys.)
 
-(Yours since 22 November (D138): what the doctor knows of the grey. Nobody shows him the grey paste in Book One:
-it goes to the police under its stores slip. In Chapter Four the quartermaster keeps a promise and comes to him,
-and tells him whose crates they are. From that night the doctor knows that the gentle old chemist he signed out is
-behind the cult the city fears, and he says nothing. Two friends of two hundred years live on that supply, and he
-believes that the old man means no harm, which is true.)
+(What the doctor knows of the grey (D138). Nobody shows him the grey paste in Book One: it goes to the police
+under its stores slip. In Chapter Four the quartermaster keeps a promise and comes to him, and tells him whose
+crates they are. From that night the doctor knows that the gentle old chemist he signed out is behind the cult the
+city fears, and he says nothing. Two friends of two hundred years live on that supply, and he believes that the
+old man means no harm, which is true.)
 
 Then came thirty quiet years above his sister's shop, which became a tea house. He turned a chemist's method on
 tea and on remedies, until half the Slope came to him before it went to a doctor. Every clear night he watched the
@@ -1371,9 +1358,8 @@ the same thing, and wanted it. Mitflit pilots, she said, would be the most respe
 about time. Anabala refused. She handed the six machines to the Directorate's pilots, knowing that they would not
 answer, and said nothing while the programme she had started died. The two of them have not got on since.
 
-(Yours: that it really happened, that the players can find it out, that Anabala started the programme and ended
-it, and that the fitter argued for mitflit pilots. Mine: what Anabala was testing that evening, and the fitter's
-argument in those words. What it does for the story: the fitter was asked once, and then the asking was taken
+(It really happened, the players can find it out, Anabala started the programme and ended it, and the fitter
+argued for mitflit pilots. What it does for the story: the fitter was asked once, and then the asking was taken
 back. That is what her line means in The people of Book One: to be asked.)
 
 It is of a piece with the rest of what Anabala does. She has feared the Directorate since she helped to found it:
@@ -1385,11 +1371,11 @@ will hunt them for their hands as the Baldwins did. The Council knows, and so so
 Golarion know too. Hardly anybody else does. There is no mitflit in the approved picture of the four founders,
 because one of the four asked not to be painted as she is.
 
-(Yours: her fear of the Directorate, the secret, why mitflits are still thought primitive goblins two hundred
-years on, that the world must never blame them for First Impact, and that the Council knows. Mine: the picture. It
-gives the fitter's grievance a second author, and it is a founder. Anabala hid her people to keep them safe, and
-in doing so kept them despised. It is one more dangerous truth filed, by somebody decent, for good reasons, and
-the fitter despises it exactly as she despises it in the gods.)
+(Behind the picture: her fear of the Directorate, the secret, why mitflits are still thought primitive goblins two
+hundred years on, that the world must never blame them for First Impact, and that the Council knows. It gives the
+fitter's grievance a second author, and it is a founder. Anabala hid her people to keep them safe, and in doing so
+kept them despised. It is one more dangerous truth filed, by somebody decent, for good reasons, and the fitter
+despises it exactly as she despises it in the gods.)
 
 For most of the island that was the end of it. For Doctor Mordant, and for one or two others, it was not. The
 machines had answered their builder perfectly, and nobody else at all. So what did she have that the pilots did
@@ -1403,11 +1389,10 @@ blood says that it has been asking them in, quietly, for forty-six centuries. Th
 every other country for as long. So the marker is common in the old families of Kurose, and it is not rare
 anywhere.
 
-(Yours, all of it: that she tested them herself; that the pilots had none of the right blood; that the machines
-went dead, or dangerous; that curiosity about why is where the screening comes from; and that the screening is
-new. And that there is nothing special about your six. They are not chosen. Many people in Kurose carry the same
-marker, and many across Golarion. Six of them happened to walk through one door on one morning. Mine: the hangar
-wall, and that the doctor found the marker first in the builder's own blood.)
+(She tested them herself; the pilots had none of the right blood; the machines went dead, or dangerous; curiosity
+about why is where the screening comes from; and the screening is new. And there is nothing special about your
+six. They are not chosen. Many people in Kurose carry the same marker, and many across Golarion. Six of them
+happened to walk through one door on one morning.)
 
 One other person took something away from the trials. Before the tarpaulin went over those six machines, the
 fitter copied every drawing of them, and took the copies to a steelworks. Baldwin was glad that the programme had
@@ -1416,10 +1401,10 @@ rebuilding his machine on those lines ever since, out of the makers' own living 
 He calls it the Benefactor. It answers him. He has lived on the makers' medicine for so long that there is enough
 of the makers in him to wake what they built.
 
-(Yours: that his end is a weapon, because weapons are what he is, and that the medicine in his blood is why such a
-machine answers him. A Frame of his own, built with her help, and so nearer the second kind than the first: a
-walking fortress with one pilot, made to be fought in stages. Mine: its name, and where it is. Your table has
-stood on top of it since Chapter Three.)
+(His end is a weapon, because weapons are what he is, and the medicine in his blood is why such a machine answers
+him. A Frame of his own, built with her help, and so nearer the second kind than the first: a walking fortress
+with one pilot, made to be fought in stages. Its name, and where it is: your table has stood on top of it since
+Chapter Three.)
 
 ### The test pilot
 
@@ -1440,10 +1425,10 @@ who has no choice but to help. The stakes could not be higher, and both sides th
 Hyuck has never lost. He is in his sixth or seventh body. He is also home to several young gnolls who challenged
 him, lost, and decided to stay.
 
-(Yours, all of it. What it gives the table: a founder who is entirely himself and looks nothing like his statue,
-which shows the body he wore on Whale Night. A man who talks to himself, and is answered. And the laugh, which
-four of your players will know at once, and which now comes from more than one throat. Mine: that a challenge is
-played, in Chapter Seven, with your six as his seconds.)
+(What it gives the table: a founder who is entirely himself and looks nothing like his statue, which shows the
+body he wore on Whale Night. A man who talks to himself, and is answered. And the laugh, which four of your
+players will know at once, and which now comes from more than one throat. And a challenge is played, in Chapter
+Seven, with your six as his seconds.)
 
 ## 14. Aoi, and the night of nineteen · 4917 to 4920
 
@@ -1489,10 +1474,10 @@ the city, posted in from a country district. He had been told one thing about Ku
 something is coming. He heard a bell begin. He saw the thing. He fired. His first shot killed Aoi. He fired again,
 and the thing came apart into nothing.
 
-(Mine: what Hori heard. He heard one bell. It was the only bell on the hill that was telling him not to shoot, and
-because he was new and did not know which bell it was, it helped him pull the trigger. Anyone born in Kurose would
-have known the sound. If you think this is one turn of the screw too many, strike the bell and keep the rest: he
-was new, and nothing had rung.)
+(What Hori heard: one bell. It was the only bell on the hill that was telling him not to shoot, and because he was
+new and did not know which bell it was, it helped him pull the trigger. Anyone born in Kurose would have known the
+sound. If this is one turn of the screw too many, the bell can go and the rest stand: he was new, and nothing had
+rung.)
 
 Then the hill went off like a struck hive. Nineteen bells: every counted bell there is, for a little under four
 minutes. Then silence.
@@ -1541,10 +1526,10 @@ force, and not a patron. He does not care whether Cicada wins. He wants the stil
 frightened, because frightened people buy guns, on every side. Each time Cicada does something a little more
 aggressive than Manako would have chosen, look for a helpful suggestion from the people who pay for the venues.)
 
-(Mine ◇, for D127: what he said at his own trial, that summer. He told the court exactly what he had seen: a thing
-that came to her evening as a guest and harmed nobody, and a constable who fired. Nobody believed a word of it.
-Asked for the names of the others who came to her evenings, he said that he did not know them. He knew every one.
-It is the kind of lie he tells: about people, to keep them out of a cell, and never about what is in the sky.)
+(What he said at his own trial, that summer (D127). He told the court exactly what he had seen: a thing that came
+to her evening as a guest and harmed nobody, and a constable who fired. Nobody believed a word of it. Asked for
+the names of the others who came to her evenings, he said that he did not know them. He knew every one. It is the
+kind of lie he tells: about people, to keep them out of a cell, and never about what is in the sky.)
 
 ### What he is afraid of
 
