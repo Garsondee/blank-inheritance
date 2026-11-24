@@ -182,23 +182,23 @@
   },
   "validated": {
     "E0": {
-      "text": "556b56edfb5b",
-      "note": "C67",
-      "on": "2026-11-23"
+      "text": "b1e6fe59ccb2",
+      "note": "N054",
+      "on": "2026-11-24"
     },
     "B1.C1.E1/cold-open-first-light": {
-      "text": "5d929d33deff",
-      "note": "C94",
+      "text": "5dfe950def8a",
+      "note": "N054",
       "on": "2026-11-24"
     },
     "B1.C1.E1.S1": {
-      "text": "ef0298b84430",
-      "note": "C94",
+      "text": "9d36e39eb62c",
+      "note": "N054",
       "on": "2026-11-24"
     },
     "B1.C1.E1.S2": {
-      "text": "427b60fedd2a",
-      "note": "C94",
+      "text": "f1a007806613",
+      "note": "N054",
       "on": "2026-11-24"
     }
   }

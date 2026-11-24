@@ -9,8 +9,8 @@
 // and "my" (each batch of the N054 edition reads those by hand). Left alone: her own words in blockquotes, anything
 // inside double quotation marks, inline code, and the section that keeps her far-off ideas in her own words (D174).
 
-/** Until the N054 edition is finished (batch 6), a hit is a warning; afterwards, an error. */
-export const ATTRIBUTION_IS_ERROR = false;
+/** A hit is an error since the N054 edition finished (batch 6, 24 November); it was a warning while it ran. */
+export const ATTRIBUTION_IS_ERROR = true;
 
 const RULES = [
   ['◇', /◇/g],

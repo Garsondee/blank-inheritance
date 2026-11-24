@@ -1611,9 +1611,9 @@ the players, in the gallery). It says how long the adventure runs, what it holds
 when somebody misses an evening, the house rules, who a recruit can be, and that you will ask each of them what
 their recruit hopes for and fears.
 
-(Yours: no recruit dies unless the player chooses it (D148); levels by milestone only (D147); gear as promotion,
-with the quartermaster for what nobody stocks (D149); and the adventure's own backgrounds and Lore, picked at the
-Induction (D150). Mine ◇: that it is a page, read first, as GM Core's session zero settles the terms of a game
+(No recruit dies unless the player chooses it (D148); levels come by milestone only (D147); gear comes as
+promotion, with the quartermaster for what nobody stocks (D149); and the adventure's own backgrounds and Lore are
+picked at the Induction (D150). It is a page, read first, as GM Core's session zero settles the terms of a game
 before anybody makes a character.)
 
 **Who a recruit can be.** Anybody, of any people in the books (D160). A recruit is a young person who has just
@@ -1625,13 +1625,12 @@ story told often enough. Like every hidden person in Kurose they have a tell, an
 others find out, if they ever do, is that player's alone (Rule · A hidden recruit's tell). And a recruit may be of
 a made people (Rule · A made recruit).
 
-(Yours: any people, a made one included (D160). That the doctor tells a hidden recruit privately, at Intake
-Medicals, that he has seen what they are and will keep it, and that their family knows only of the call (D161).
-And, from your answers of September, that a hidden player character comes out to the others only when their player
-chooses, as people coming out of their shells to their friends. Mine ◇: where recruits come from; and which
-peoples count as made: the android, the leshy, and an automaton or a poppet if one is built, or any people the
-books say was built or grown rather than born. A people that was born and changed afterwards keeps the mother's
-line it was born with.)
+(A recruit can be of any people, a made one included (D160). The doctor tells a hidden recruit privately, at
+Intake Medicals, that he has seen what they are and will keep it, and their family knows only of the call (D161).
+A hidden player character comes out to the others only when their player chooses, as people coming out of their
+shells to their friends. Which peoples count as made: the android, the leshy, and an automaton or a poppet if one
+is built, or any people the books say was built or grown rather than born. A people that was born and changed
+afterwards keeps the mother's line it was born with.)
 
 **The backgrounds.** Ten backgrounds are Kurose's own, offered first in the terminal and marked as the adventure's
 own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of SF2E's
@@ -1650,8 +1649,8 @@ backgrounds are there too, except those that are Paizo's own story; the everyday
 | **Behind the Curtain** | Grew up around the Paper Lantern, where the glamours come off | O-Riku's curtain; the hidden neighbours, and their tells |
 | **Back-Street Showman** | Worked the illusion shows that nobody admits to going to | A back-street show; Kiri's card, and her show |
 
-(Yours: unique backgrounds and Lore with fun payoffs in the plot, each explained in the terminal, with the
-adventure's own marked (D150). Mine ◇: which ten, and where each pays.)
+(The backgrounds and Lore are unique, with fun payoffs in the plot, each explained in the terminal, and the
+adventure's own are marked (D150).)
 
 **Round the table.** Once the recruits are made, ask each player four things, and write the answers down.
 
@@ -1663,9 +1662,8 @@ adventure's own marked (D150). Mine ◇: which ten, and where each pays.)
 
 And, if they like, and never because they must: who in the city do they already know?
 
-(Mine ◇. Each answer is read again. The road, at once, in The Road In. Who is home, on every liberty, at Home.
-Hope and fear, at each level mark. And why they stayed, on the night they meet the one who ran: Nozomi, on the
-night tram.)
+(Each answer is read again. The road, at once, in The Road In. Who is home, on every liberty, at Home. Hope and
+fear, at each level mark. And why they stayed, on the night they meet the one who ran: Nozomi, on the night tram.)
 
 **The letter.** At the end of the evening each player is given a letter with their recruit's name typed on it
 (Handout · The letter). The printed reporting date has been ruled through, *Moonday next* is written beside it in
@@ -1683,10 +1681,8 @@ with more freelances on every ferry. So the island moved everybody up a rung: Se
 year early, and the drains down to the next intake, which it now needs two weeks sooner than it planned. Your
 players can find her in Chapter Two, conducting a tram, and she will not say who took her.)
 
-(Yours since 22 November (N053): that it is said plainly, and that she is not refusing a call-up, because she
-answered hers a year ago. She has walked out of a service she was already in. Yours since 23 November (D162): that
-the Young One took her to the show, which nobody tells the six. Mine ◇: why one pilot leaving brings a whole
-intake forward; and the counter's answer.)
+(It is said plainly (N053): she is not refusing a call-up, because she answered hers a year ago. She has walked
+out of a service she was already in. The Young One took her to the show, which nobody tells the six (D162).)
 
 (Why these six. No reason at all. Each of them who was born carries, somewhere up a mother's line, a mitflit
 ancestor, and so do a great many people in this city. A recruit who was made carries nothing, and tests clean
@@ -2654,14 +2650,14 @@ Then the opening titles play, and Scene 1 begins: the mind's eye comes back to t
 first words anybody says in it come from every kitchen wireless: two hundred years since a rift opened on the far
 side of the world, and four heroes closed it.
 
-(Yours: a cold open of pure mystery, told by you, which asks nothing of your two new players, perhaps with one old
-player prepared in advance and a script on a screen. It ends on the discovery of something crucial, and then the
-story moves to Kurose. Mine: which discovery. I chose this one for four reasons. It is a mystery to all six of
-your players: your old table never played these days, because their campaign ended before the last portal. It
-makes the first words of Scene 1 a cover story, because the table has just watched one of the four heroes put the
-rift in his pocket. The two who stand apart are your two new players' own characters from the past, shown to them
-most of a year before they know it. And it is the campaign's last picture as well as its first: that bead is the
-door that everybody comes home through.)
+(A cold open of pure mystery, told by you, which asks nothing of your two new players, perhaps with one old player
+prepared in advance and a script on a screen. It ends on the discovery of something crucial, and then the story
+moves to Kurose. This discovery is chosen for four reasons. It is a mystery to all six of your players: your old
+table never played these days, because their campaign ended before the last portal. It makes the first words of
+Scene 1 a cover story, because the table has just watched one of the four heroes put the rift in his pocket. The
+two who stand apart are your two new players' own characters from the past, shown to them most of a year before
+they know it. And it is the campaign's last picture as well as its first: that bead is the door that everybody
+comes home through.)
 
 (What it is, for you. It is what was left when the flower was broken: the first rift, crushed and not destroyed.
 Part One, section 8, has it. Everybody it took is behind it. History says that the rift was either destroyed or
@@ -2669,11 +2665,11 @@ changed into something else, and that nobody who was there ever confirmed which.
 is the gnoll who has carried it, for two hundred years and through six or seven bodies. The worst test pilot on
 the island has it sewn into the lining of his coat.)
 
-(Why the four kept it, even from the council. Mine ◇, waiting for you with Q17. That night the council decided to
-tell nobody that the taken were alive, because nobody else could ever be reached. A door to thousands of living
-people is the one thing that silence could not survive: the council, or the church, would have had it destroyed,
-because Pharasma's highest clergy believe that a rift unmakes souls. So the four kept it, and said nothing, for
-the day the door could be opened. It is the first secret they keep from the people who keep secrets.)
+(Why the four kept it, even from the council. Q17 is still open on it. That night the council decided to tell
+nobody that the taken were alive, because nobody else could ever be reached. A door to thousands of living people
+is the one thing that silence could not survive: the council, or the church, would have had it destroyed, because
+Pharasma's highest clergy believe that a rift unmakes souls. So the four kept it, and said nothing, for the day
+the door could be opened. It is the first secret they keep from the people who keep secrets.)
 
 (Two others that would do the same work. The morning after Whale Night: one of the four strips a gun that saved a
 town, unbolts its crest, reads the name underneath, and bolts the crest back on. Or a clean laboratory, forty-two
@@ -2691,8 +2687,8 @@ tip.)
 (Four of your players will know their old characters by their shapes, and one of them may say a name aloud. It
 costs little: the founders are famous, and the mind's eye keeps their names back for effect, not as a secret. Ask
 your old players beforehand to keep the names to themselves if they can, and let it go if they cannot. If a new
-player asks who they are, the answer is: you will see. Mine ◇. And the opening titles, between this and Scene 1,
-are yours since 23 November (D165): kept, and made new; their place in the evening is mine.)
+player asks who they are, the answer is: you will see. The opening titles come between this and Scene 1, kept, and
+made new (D165).)
 
 **The mechanics.** An arrival, told by the GM · level 8 · PF2E · six players
 
@@ -2710,15 +2706,15 @@ Before anyone plays a character, the table watches the city for a day, the way a
 wherever it likes, and shows people who do not know that anybody is looking. Your players are not in any of it
 until the end.
 
-(Yours since 22 November (D140): a handful of scenes in place of one picture and a speech; the city shown and not
-told, through its people and their small trials and tribulations; first glimpses of people the six will only meet
-later; the mayor and his secretary at a rally in the fish market district, where he gets his catchphrase; the
-mind's eye going wherever it likes, as in a television show; and at the end it finds your players, and they begin
-to act. Mine ◇: which glimpses, in what order, and what each of them keeps back.)
+(What the scene is (D140): a handful of scenes in place of one picture and a speech; the city shown and not told,
+through its people and their small trials and tribulations; first glimpses of people the six will only meet later;
+the mayor and his secretary at a rally in the fish market district, where he gets his catchphrase; the mind's eye
+going wherever it likes, as in a television show; and at the end it finds your players, and they begin to act.
+Each glimpse below says what it keeps back.)
 
-(Yours since 23 November (D166): each glimpse is a full Stagecraft scene, with its people as cards on the stage,
-never painted into its picture. So each glimpse below ends with its cast: who stands there as a card, what each is
-doing, and the one moment that sells it.)
+(Each glimpse is a full Stagecraft scene (D166), with its people as cards on the stage, never painted into its
+picture. So each glimpse below ends with its cast: who stands there as a card, what each is doing, and the one
+moment that sells it.)
 
 It begins where the table began: from very high up, over the From Up Here painting, the bay, the city under its
 mountains, and the black island on its causeway. Then it drops.
@@ -2734,8 +2730,8 @@ lane a woman unpacks the bag that stands by her door, and packs it again.
 (Who the clerk is: Miss Tanuma, of the Bell Office, whom the six can visit. The woman with the bag is nobody in
 particular, which is the point: every family keeps one packed by the door. Pinned above her desk is a strip from
 last month with a pencilled question mark beside a two, and that is what she would like somebody to explain. The
-wireless's line is this year's: it is the two-hundredth year, and the reading is in early summer. The rhyme is
-mine, and it teaches the count. What the glimpse keeps back: what a nought can mean.)
+wireless's line is this year's: it is the two-hundredth year, and the reading is in early summer. The rhyme
+teaches the count. What the glimpse keeps back: what a nought can mean.)
 
 *On the stage.* Miss Tanuma at the recorder of twenty pens, tearing off the night's strip and lifting the
 telephone; the woman in the lane with the bag by her door, a face in the crowd. The skipping children are two
@@ -2770,7 +2766,7 @@ his arms, and the whole market shouts it back to him, as it always does: *KUROSE
 
 (Who: Mayor Okabe and Mr. Ibuki (D130), and Mr. Pell of Croglang Works. The belly is the mayor's tell, and he is
 bluffing about the roof. The fire is the secretary's: he cannot say a false thing without it showing, and the
-mayor does not always keep his word. The envelope is the landlord's first appearance. The catchphrase is yours:
+mayor does not always keep his word. The envelope is the landlord's first appearance. The catchphrase comes back:
 the six hear it again at the fish market in Episode Four, and at the reopening rally in Chapter Four. What the
 glimpse keeps back: who pays for what.)
 
@@ -2806,8 +2802,7 @@ on top of it, laughing.
 
 (Who: the Harbour Gnoll, the unknown pilot of Whale Night (D138); the Directorate's island; and the Test Pilot,
 who is the same gnoll in another body, though nobody in the square could know it. The six see him again on their
-third day. What the glimpse keeps back: whose fault the seven were, and who the statue is. The word over the gate
-is mine.)
+third day. What the glimpse keeps back: whose fault the seven were, and who the statue is.)
 
 *On the stage.* The man selling black paper whales. The bronze gnoll is a statue, so it is in the painting, and
 one small card is a child rubbing his toe. The far machine falling over is a moment on the stage, and the large
@@ -2836,9 +2831,9 @@ letter, with its reporting date ruled through, *Moonday next* written beside it 
 red. What are they doing with it? Then go round the table once, and ask: what did the people who raised you tell
 you to do when the bells ring three? Or, if they grew up somewhere else, what were they told when they came?
 
-(Mine ◇: then the mind's eye rises back over the From Up Here painting, by night if a night version can be made,
-and each recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the
-scene's first picture and its last.)
+(Then the mind's eye rises back over the From Up Here painting, by night if a night version can be made, and each
+recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the scene's
+first picture and its last.)
 
 Then it is morning, and Scene 2.
 
@@ -2901,28 +2896,27 @@ Salt Dogs to carry them. What is in them is made in the town, at the still, and 
 crates the tug tipped off the point matter most. One of them held Sap. It has been leaking into the water off the
 firing range ever since, and on the third day that is exactly where three things will stand up.)
 
-(Yours since 22 November (D132): whose tug. She is one of the Salt Dogs' four, and a patrol was coming round the
-point. The smugglers' rule is that when a patrol comes round, the cargo goes over the side, and then you run.
-Whoever sees her from the ferry will know her again at the tug yard. She was carrying all three crates for Dry
-Jiro, and he has never known what was in the grey one. From the third day on, he is afraid that somebody will
-trace them to his tug.)
+(Whose tug (D132): she is one of the Salt Dogs' four, and a patrol was coming round the point. The smugglers' rule
+is that when a patrol comes round, the cargo goes over the side, and then you run. Whoever sees her from the ferry
+will know her again at the tug yard. She was carrying all three crates for Dry Jiro, and he has never known what
+was in the grey one. From the third day on, he is afraid that somebody will trace them to his tug.)
 
 (The old soldier has it nearly right and entirely wrong, and his is the version the city tells. It is planted in
 the first hour so that your players can feel the difference when they learn what happened.)
 
-(Mine. The sergeant is called Banba, and he does not let it go. A bell rang for fraud while he had a delivery slip
-in his hand, and he kept the counterfoil. All Book long he follows it, slowly and properly, towards a
-quartermaster's stores. He is the hard voice inside the police, and he is a good policeman.)
+(The sergeant is called Banba, and he does not let it go. A bell rang for fraud while he had a delivery slip in
+his hand, and he kept the counterfoil. All Book long he follows it, slowly and properly, towards a quartermaster's
+stores. He is the hard voice inside the police, and he is a good policeman.)
 
 Every road ends at the causeway gate.
 
-(Mine ◇, for a recruit who is hiding: their glamour itches as they cross the causeway, as every glamour does
-there, an hour before the doctor sees through it (D161). Say it to that player alone.)
+(For a recruit who is hiding: their glamour itches as they cross the causeway, as every glamour does there, an
+hour before the doctor sees through it (D161). Say it to that player alone.)
 
-(Why a recruit rides that lorry, and why nobody opens a crate. Mine ◇. The carriers give lifts to recruits on the
-hill road: a kindness, and nobody looks twice at a lorry with a recruit in the cab. The driver has never opened a
-crate either. Every crate carries the island's stores seal, and breaking one is a matter for the Harbour Court,
-the court the letter names.)
+(Why a recruit rides that lorry, and why nobody opens a crate. The carriers give lifts to recruits on the hill
+road: a kindness, and nobody looks twice at a lorry with a recruit in the cab. The driver has never opened a crate
+either. Every crate carries the island's stores seal, and breaking one is a matter for the Harbour Court, the
+court the letter names.)
 
 *On the stage* (D166). The ferry: Saba at the rail, and the seasick knight; the tug, far off, is a moment, with
 the woman at its wheel a small figure, never a card with a face. The lorry: Banba at the checkpoint, and the
