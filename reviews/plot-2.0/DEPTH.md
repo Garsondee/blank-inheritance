@@ -3864,12 +3864,48 @@ rifle up. One sentence from any of the six settles it.
 (If none of them is there, Saba the deckhand talks the rifle down, and she remembers that the island's first word
 to her was a gun. It is a small thing, and at the very end of Book Four she is the only ship left in the harbour.)
 
+Then the ferry's people are walked up past the hangars to the mess for blankets, two hundred of them in a long wet
+line, and they see the six machines going in. Somebody at the front starts the chant that the whole city knows,
+the one every school sings for the four on Founding Day: *Heroes. Heroes.* The line takes it up. Across the
+channel, faint over the water, the waterfront answers. For the first time anybody can remember, Kurose is singing
+it for somebody else.
+
+Out of the line comes a girl of about eight, wet to the knees and down to one shoe. An hour ago a tug's captain
+lifted her over a rail. She goes straight to the nearest of the six, out of breath, and asks: *Are you excited?*
+
+If anybody asks her what for, she looks at them as if they were being slow. *It's starting. It's really starting,
+and it's here, and we're here.* She is not frightened. She is shining. *Grandad says if it goes, it goes
+everywhere, so you might as well have a good seat.*
+
+Nobody hushes her. A woman with a blanket round her shoulders is laughing and crying at once. Two dockers shake
+hands as if a strike had ended. All down the wet line people wear the same smile, the one on a platform when a
+train that is very late comes in at last. Then the chant comes round again and covers whatever the six say back.
+If they ask, her name is Kotone.
+
+(What it is. Your note, and your moment: the strange heart of Kurose, shown once, early. A whole city came to live
+where the end of the world was foretold, and everybody in it was told so on the first day. The ones who stayed
+decided that if the rift opens here and spreads, it ends Golarion too, so there is no further away to run to. They
+have lived all their lives with a bag packed by the door. This morning something came out of the sea, and what
+goes through the city is not fear. It is relief. The waiting is over. They cheer the six for the fight, and they
+cheer because it has begun.)
+
+(How to play her. She is not sad, and she is not wise beyond her years. Play a child on the morning of a festival,
+quick and loud, and keep your own voice bright. The weight lands on the players, never in her. Do not explain her,
+and let nobody near her explain her. The chant ends it.)
+
+(What you know and she does not. The count was nought. This is not the rift. It is the Watcher, made to look by
+six guns that fired first. She is wrong this morning. By evening the papers are saying what she said, in longer
+words.)
+
 **To run it.** About twenty minutes.
 
-- **Levers.** Give the things a name. Say one sentence at the quay. Ask a pilot about his feeling.
+- **Levers.** Give the things a name. Say one sentence at the quay. Ask a pilot about his feeling. Answer the
+  girl.
 - **Landings.** *The word:* whatever the table called them. *The quay:* **spoke for her**, or **were not there**.
-  Spoke, Captain Momo is a friend from this minute, and the harbour's standing rises with her.
-- **Cannot happen.** The machines are not left on the apron as evidence. Vetch does not thank them.
+  Spoke, Captain Momo is a friend from this minute, and the harbour's standing rises with her. *The girl:* what
+  they told her, in a few words. She says it to everybody on the ferry home, as something a hero said.
+- **Cannot happen.** The machines are not left on the apron as evidence. Vetch does not thank them; the city does.
+  Nobody hushes the girl, and nobody but the six can tell her she is wrong.
 
 ### Scene 9 · The Hearing
 
