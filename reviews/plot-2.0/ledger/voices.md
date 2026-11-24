@@ -614,3 +614,17 @@ change: No: they are far away, and a week behind.
 sway: The report is what he answers them with.
 at: B1.C2.E4.S8
 as-of: R2
+
+## V-ondine · Ondine Ninebells
+speaks: Ondine Ninebells, a Fey of great power, from her part of the First World
+wants: Her gnomes back, and to be thanked for what she gave them.
+fears: Being thought cruel. She does not believe she is.
+never: Admit that keeping them was theft, or that the centuries cost them anything she owes.
+knows: That a clerk lied to her six years ago, and she cursed him for it. That her family of gnomes is somewhere in Kurose. Not that the girl in the duck costume is one of them.
+says: Stolen! Enslavement? What do you mean I can't keep gnomes as my pet servants? Look, in my part of the Fey Wild time barely even passes, so we spend a few hundred years together, they get to know and love me, eventually they escape and when they return here they haven't aged a day. Of course... all their friends and family is dead... but THEY should be thanking me for several hundred years of extra livin.
+next: Watches the street through the lucky duck on Kamo-ya's counter, and waits. Called back by Fey custom, she comes, bargains, and looks harder.
+see: Her song over Kamo-ya, her anchor on the counter, the foxfire at Mr. Ibuki's ears; and, if she is called, Ondine herself, charming and entirely sure she is the kind one.
+change: Whether she is called back, and so whether she comes close to Hinata. Whether her anchor still watches the street.
+sway: A Fey bargain, on her own terms; flattery of her generosity works better than any argument about freedom.
+at: B3
+as-of: R2

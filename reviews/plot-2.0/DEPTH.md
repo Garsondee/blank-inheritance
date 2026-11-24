@@ -8883,4 +8883,6 @@ holds it: C83, S-ibuki-curse, S-ibuki-free.
 
 > The players discover that all is not funny. In a corner of the office (which the players will investigate whilst looking for a way to stop it) they come across a letter to the manager of the branch, basically Kamo telling the local shop manager that he's going 'on Safari' because Kamo had some hints from on high that something bad was going to happen and being out of town was clearly the best place to be if the city were to be destroyed. If the city isn't destroyed then Kamo expects to return within forty days. The rich being the first to flee is a theme - they would have the means to prepare magical ways to escape in a hurry, the less fortunate would have to take more terrestrial means.
 
+**Ondine, in her own voice** (24 November, C88). Under Kamo-ya: why she thinks she is the kind one.
 
+> "Stolen! Enslavement? What do you mean I can't keep gnomes as my pet servants? Look, in my part of the Fey Wild time barely even passes, so we spend a few hundred years together, they get to know and love me, eventually they escape and when they return here they haven't aged a day. Of course... all their friends and family is dead... but THEY should be thanking me for several hundred years of extra livin."

@@ -1071,3 +1071,11 @@ summary: Long ago Ondine came to Kurose hunting runaway servants of her househol
 words: 2026-11-24 · Boss Agent session
 did: S-ibuki-curse's truth, and S-hinata (new); Book Three's seed; scenes/B1-kamo-ya.md. Decided small (mine): six years ago, 4915; Hinata was fourteen; Ibuki was a junior clerk at City Hall's register of residents, which is where a hiding family comes for papers; she never learned his name; the duck costume is her hiding place, and Ondine, watching, has not recognised her.
 status: done
+
+## C88 · Ondine, in her own voice: the gnomes are her pet servants, and time barely passes where she lives
+when: 24 Nov 2026
+where: her message to the Plot Agent, written as Ondine speaking, after the kind lie (C87)
+summary: Ondine does not think she stole anyone. The gnomes are her pet servants; in her part of the First World time barely passes, so they spend a few hundred years together, they come to know and love her, they escape at last, and when they come back to Golarion they have not aged a day. All their friends and family are dead, but they should be thanking her for several hundred years of extra living.
+words: 2026-11-24 · Plot Agent session
+did: V-ondine (new), with her line as what she says, word for word. S-hinata: the family served her for centuries, came out unaged six years ago, and everyone they knew was dead; they are out of their time as well as on the run. scenes/B1-kamo-ya.md. Her words in DEPTH.md's Kept for later. Mine, small: the rhyme with the taken in the rift, who do not age either, is noted and not built.
+status: done

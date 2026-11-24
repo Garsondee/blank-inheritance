@@ -108,3 +108,14 @@ The surface stays a duck shop with a song. Underneath:
   too. If the six press her, she tells them about the clerk who lied for her family, and does not know his name.
 - **What it pays later.** Lifting Mr. Ibuki's curse (Book Three's seed) means facing Ondine for both of them: the clerk
   who lied, and the girl he lied for, who have never met. The six may be the ones who introduce them.
+
+## Ondine, in her own voice (24 November, C88)
+
+Her words are in DEPTH.md's Kept for later, and Ondine's voice is V-ondine in the ledger. What they change:
+
+- **Ondine does not think she stole anyone.** To her the gnomes are pet servants, given centuries of extra life in a
+  place where time barely passes, and she expects to be thanked. She is charming, generous by her own lights, and
+  entirely sure she is the kind one. Arguing freedom with her gets nowhere; flattering her generosity does.
+- **Hinata's family is out of its time as well as on the run.** They served her for centuries, escaped, and came out
+  unaged six years ago, to find everyone they had known long dead. Hinata's grief is under the costume too.
+- **A rhyme, noted and not built** ◇: the taken in the rift do not age either. Whether the two ever touch is for later.

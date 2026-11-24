@@ -576,7 +576,7 @@ pays: If he ever comes into conflict with the group, the one man everybody belie
 mark: ◆ C83 · ◇ that no card may let a check find it
 
 ## S-hinata · Who Hinata is, and why the shop sings
-truth: Hinata, the gnome at Kamo-ya, is the youngest of the family that ran from Ondine Ninebells's household in the First World. She was fourteen when a young clerk lied for them; she never knew his name. Ondine took Mr. Kamo's petty commission because she was still looking: the quacking song is her cover, and its anchor, the lucky duck on the counter, is her way of watching the street. She has not recognised Hinata, who has spent every day since inside a duck costume, under a noise nobody can think through.
+truth: Hinata, the gnome at Kamo-ya, is the youngest of the family that ran from Ondine Ninebells's household in the First World. She was fourteen when a young clerk lied for them; she never knew his name. Time barely passes in Ondine's part of the First World: the family served her there for centuries, ran, and came out unaged, to find everyone they had known long dead (C88). They are out of their time as well as on the run. Ondine took Mr. Kamo's petty commission because she was still looking: the quacking song is her cover, and its anchor, the lucky duck on the counter, is her way of watching the street. She has not recognised Hinata, who has spent every day since inside a duck costume, under a noise nobody can think through.
 cover: A Fey illusionist did a silly job for a duck shop, and went home.
 holders: Hinata · her family · Ondine, in part: she is watching, and has not found her.
 table: never
@@ -584,4 +584,4 @@ six: never
 world: never
 roads: B1
 pays: In the errand, "call the Fey back" stops being a joke: Hinata begs the six not to. Later, lifting Mr. Ibuki's curse means facing Ondine for both of them, the clerk who lied and the girl he lied for, who have never met.
-mark: ◆ C87 · ◇ the year, her age, the register, the costume as a hiding place
+mark: ◆ C87, C88 · ◇ the year, her age, the register, the costume as a hiding place
