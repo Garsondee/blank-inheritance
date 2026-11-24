@@ -86,6 +86,19 @@ class Cut(unittest.TestCase):
                     "high mitflit", "it is looking", "stand still", "baldwin", "croglang"):
             self.assertNotIn(bad, text, bad)
 
+    def test_twenty_different_bells_and_never_the_cracked_one(self):
+        bells = next(s for s in self.shots if s["id"] == "V03")["bells"]
+        self.assertEqual(len(bells), 20)
+        self.assertEqual(len(set(bells)), 20)
+        # bell-14 is cracked: "one bell does not fit", so no cracked bell may stand on the hill
+        self.assertNotIn("bell-14.png", bells)
+
+    @unittest.skipUnless(os.path.isdir(K.MASKS), "the masks are not on this machine")
+    def test_every_named_mask_exists(self):
+        for s in self.shots:
+            for name in ([s["mask"]] if s.get("mask") else []) + [os.path.join("m2-bells", b) for b in s.get("bells", [])]:
+                self.assertTrue(os.path.exists(os.path.join(K.MASKS, name)), f"{s['id']}: {name}")
+
     def test_no_tall_near_a_mitflit(self):
         # that mitflits were once tall is a secret (Plot Agent, 2026-11-24)
         for s in self.cut["shots"]:

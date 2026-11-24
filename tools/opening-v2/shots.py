@@ -108,9 +108,12 @@ def s_bells(T, u, sh, W, H):
         row, j = divmod(i, 10)
         x = (j + 0.5 + row * 0.5) / 10.5
         arc = (0.30 if row == 0 else 0.50) - 0.10 * np.sin(np.pi * x)
-        bw = int(W / 10.5 * (0.62 if row == 0 else 0.80))
+        bw = int(W / 10.5 * (0.78 if row == 0 else 1.0))
         bh = int(bw / 0.8)
-        b = K.bell_shape(bh, bw)
+        names = sh.get("bells")
+        b = K.mask_image(os.path.join(K.MASKS, "m2-bells", names[i % len(names)]), bh, bw) if names else None
+        if b is None:
+            b = K.bell_shape(bh, bw)
         sw = 0.012 * np.sin(T * 1.3 + i) * K.ramp(u, 0, 2)          # each sways a little, unrung
         M = cv2.getRotationMatrix2D((bw / 2, 0), np.degrees(sw), 1.0)
         M[0, 2] += x * W - bw / 2
@@ -289,15 +292,17 @@ def s_frame(T, u, sh, W, H):
     ys = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
     img = (np.array([0.62, 0.66, 0.66]) * (1 - ys) + np.array([0.80, 0.72, 0.58]) * ys).astype(np.float32)
     img = np.broadcast_to(img, (H, W, 3)).copy()
-    m = K.frame_machine(H, W)
+    m = K.mask_image(os.path.join(K.MASKS, sh["mask"]), H, W, "contain") if sh.get("mask") else None
+    if m is None:
+        m = K.frame_machine(H, W)
     fill = K.type_fill(H, W, tx["words"], ["stencil", "cond", "mono"], [0.03, 0.02, 0.012], seed=11,
                        offset=(u * W * 0.01, 0))
     img = K.over(img, np.array([0.14, 0.15, 0.16]), m * 0.85)
     img = K.over(img, np.array([0.55, 0.57, 0.55]), m * fill * 0.75)
-    cap = K.text_layer(H, W, [dict(text=tx["caption"], face="stencil", size=0.05, x=0.06, y=0.88,
+    img = push(img, 1.0 + 0.06 * u / _dur(sh), 0.5, 0.97)      # anchored at its feet: it grows upward and looms
+    cap = K.text_layer(H, W, [dict(text=tx["caption"], face="stencil", size=0.045, x=0.05, y=0.06,
                                    alpha=K.ramp(u, 0.4, 0.9))])
-    img = K.over(img, K.INK, cap)
-    return push(img, 1.0 + 0.05 * u / _dur(sh), 0.5, 0.6)
+    return K.over(img, K.INK, cap)
 
 
 # ---------------------------------------------------------------- V13 the thing in the sky

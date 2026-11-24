@@ -313,6 +313,30 @@ def frame_machine(h, w):
     return np.asarray(img, np.float32) / 255.0
 
 
+MASKS = os.path.join(ROOT, "artwork", "title-sequences", "opening", "v2", "masks")
+
+
+@lru_cache(maxsize=64)
+def mask_image(path, h, w, fit="contain"):
+    """A Midjourney Agent mask (black shape on white) as an alpha layer h x w: 'contain' keeps it whole and centred,
+    'cover' fills the frame. Returns None if the file is not there, so a placeholder can stand in."""
+    if not os.path.exists(path):
+        return None
+    im = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    a = 1.0 - im.astype(np.float32) / 255.0
+    ih, iw = a.shape
+    s = (min if fit == "contain" else max)(w / iw, h / ih)
+    nw, nh = max(1, int(iw * s)), max(1, int(ih * s))
+    a = cv2.resize(a, (nw, nh), interpolation=cv2.INTER_AREA)
+    out = np.zeros((h, w), np.float32)
+    x0, y0 = (w - nw) // 2, (h - nh) // 2
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    dx0, dy0 = max(0, x0), max(0, y0)
+    cw, ch = min(nw - sx0, w - dx0), min(nh - sy0, h - dy0)
+    out[dy0:dy0 + ch, dx0:dx0 + cw] = a[sy0:sy0 + ch, sx0:sx0 + cw]
+    return out
+
+
 @lru_cache(maxsize=4)
 def heat_mask(h, w, path):
     """Key the dark silhouette out of a sunset picture: the dark is the mask, the sky is left."""

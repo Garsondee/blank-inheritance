@@ -63,8 +63,7 @@
    "at": {
     "bar": 4
    },
-   "note": "twenty bells on the hill, each filled with type",
-   "placeholder": "bell shape drawn from a profile curve; a Midjourney bell mask replaces it",
+   "note": "twenty bells on the hill, every one a different nation's (her note to the Midjourney Agent: 'Think if every nation that had a bell brought one'), each filled with type",
    "text": {
     "kanji": "鐘",
     "kanjiSmall": "鐘",
@@ -83,7 +82,29 @@
      "AN HOUR AHEAD, OR A DAY"
     ]
    },
-   "cleared": "Plot Agent, 2026-11-24"
+   "cleared": "Plot Agent, 2026-11-24",
+   "bells": [
+    "bell-01.png",
+    "bell-02.png",
+    "bell-03.png",
+    "bell-04.png",
+    "bell-05.png",
+    "bell-06.png",
+    "bell-07.png",
+    "bell-08.png",
+    "bell-09.png",
+    "bell-10.png",
+    "bell-11.png",
+    "bell-13.png",
+    "bell-15.png",
+    "bell-16.png",
+    "bell-18.png",
+    "bell-19.png",
+    "bell-22.png",
+    "bell-23.png",
+    "bell-25.png",
+    "bell-26.png"
+   ]
   },
   {
    "id": "V04",
@@ -259,8 +280,7 @@
    "at": {
     "bar": 15
    },
-   "note": "an old digger Frame, set in stencil type (PLACEHOLDER mask)",
-   "placeholder": "Frame silhouette drawn from rectangles after her digger; the Midjourney Agent's mask replaces it",
+   "note": "her own digger Frame, the small figure at its feet for scale, set in stencil type",
    "text": {
     "words": [
      "RIVETED PLATE",
@@ -273,7 +293,8 @@
      "CLUMSY, DEAFENING"
     ],
     "caption": "FRAME · DIGGER PATTERN · 4772"
-   }
+   },
+   "mask": "m1-digger-with-figure-16x9.png"
   },
   {
    "id": "V12",
