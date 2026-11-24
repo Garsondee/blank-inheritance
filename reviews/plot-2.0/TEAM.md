@@ -32,8 +32,8 @@ do one job two ways.
 | **SF2E Combat / Encounter Map** | Every top-down scene: its map, walls, light, foes, hazards and notes |
 | **Book** (new) | The words: the GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives; readability and good writing in every line Ingram reads at the table, aloud or to herself, by the read-aloud pass (`READ-ALOUD.md`), for every scene now and to come (24 November) |
 | **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
-| **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, and asks the Audio Technician Agent for any sound the library lacks |
-| **Video Director** (new) | The opening titles, made new (bi-aw6, D165): the cut, the type, the motion and the render, to "Heroes". Its pictures come from the Midjourney Agent, its sound from the Audio Technician Agent, and any hint at a secret goes past the Plot Agent first |
+| **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, working with the Audio Technician Agent on every scene with ambience or music (24 November), and asks it for any sound the library lacks |
+| **Video Director** (new) | The opening titles, made new (bi-aw6, D165): the cut, the type, the motion and the render, to "Heroes". Its pictures come from the Midjourney Agent, its sound from the Audio Technician Agent, and any hint at a secret goes past the Plot Agent first. It is not on the line: "a special agent who isn't needed most of the time" (24 November) |
 
 Each agent owns its files. An agent who needs something in another's files asks the owner.
 
@@ -77,8 +77,9 @@ learn, goes past the Plot Agent.
 4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
    (Midjourney, then Stagecraft and Scene). A stage picture never paints a person who will stand on the stage as a card
    (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC). Its top-down
-   map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), and any sound the library lacks,
-   asked of the Audio Technician (24 November). Every person's pictures (token, stage card, sheet) ship under a
+   map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), worked out with the Audio
+   Technician for every scene with ambience or music ("scenes with background ambience and music will need to work
+   with the audio technician too", 24 November), which also makes or finds any sound the library lacks. Every person's pictures (token, stage card, sheet) ship under a
    neutral id, never a name: a name lives only in the actor, the registry and GM data, because a file's path reaches
    every player's browser (H11, 23 November).
 5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast, every card with some life
@@ -93,7 +94,10 @@ learn, goes past the Plot Agent.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
    login so that the scene is seen there: its page, its stage, its people, its sound and its handouts. The in-depth
    description is written in the working file, the scene is stamped (D153), its table shows every stage done (the
-   line's check holds it to the seal), a commit is made, its card on the board is closed, and Ingram gets one line.
+   line's check holds it to the seal), a commit is made, and its card on the board is closed. Then Ingram gets the
+   scene's report: how the scene improved (what it was before the line, what it is now, what each stage changed and
+   why, and what is still open), and the next scene waits for her word: "you report back to me at the end and tell
+   me how the scene improved and then I tell you to move to the next scene" (24 November).
 
 After the last scene of an episode, the reaction pass (PROTOCOL section 12) runs before the next episode starts. After
 the last scene of a level, the level is counted against the checklist's Across a level.
@@ -104,9 +108,9 @@ the last scene of a level, the level is counted against the checklist's Across a
   to 10; then the reaction pass; then Episodes Three and Four.
 - **One scene at a time** (her words: "ideally we would only work a single scene at a time giving each scene lots of
   attention and love", 22 November; "A small next step, a single scene", 23 November). A scene goes through every
-  stage, to the live server, before the next is opened; within a stage, the agents it names may work on it side by
-  side. Until 24 November this file let the next scene start while the one before was further down, and Scenes 3 and
-  4 of Episode One had their narrative passes on the same day: Scene 4 is held at stage 2 until Scene 3 is live, and
+  stage, to the live server, and the next is opened only at her word, after the scene's report (stage 7); within a
+  stage, the agents it names may work on it side by side. Until 24 November this file let the next scene start while the one before was further down, and Scenes 3 and
+  4 of Episode One had their narrative passes on the same day: Scene 4 is held at stage 2 until Scene 3 is live and she says to move on, and
   its pass is read again for ripples when it moves on. The board chains each scene's card to the one before it, so
   `bd ready` shows only the next.
 - **What the line needs before it gets there** (24 November). The first fight, the storm drain in Episode One's
@@ -140,8 +144,8 @@ the last scene of a level, the level is counted against the checklist's Across a
 - **Her reading** (D153). She reads every scene and checks every image before it is run at the table. Nothing waits for
   that. When she finds something, by a mark in the reader or a word to anyone, the scene goes back on the line at the
   stage that owns the problem.
-- **Where she sees it.** The board has a card for each scene, with its stage on it, and the Boss sends her one line
-  when a scene is done.
+- **Where she sees it.** The board has a card for each scene, with its stage on it. When a scene is done, the Boss
+  sends her its report, how it improved (stage 7), and opens the next scene only when she says to move on.
 
 ## Between agents
 
