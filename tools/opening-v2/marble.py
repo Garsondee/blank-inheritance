@@ -207,12 +207,12 @@ def shade_marble(mat, spot, sheen):
     """Light the marble: `spot` is the soft spotlight falling on the letters (h x w, 0..1), `sheen` a slow band of
     reflected light passing over them (0..1). The stone stays darker than the light behind it; its polished faces
     take a soft reflection, the bevels catch a bright edge, and the gold veins catch the light."""
-    lum = (mat["albedo"] * (0.45 + 0.9 * spot) + mat["micro"] * (0.03 + 0.11 * spot) + 0.010 * spot
+    lum = (mat["albedo"] * (0.45 + 0.9 * spot) + mat["micro"] * (0.03 + 0.12 * spot) + 0.025 * spot
            + 0.08 * sheen)
     rgb = lum[..., None] * np.array([0.93, 0.97, 1.05], np.float32)
-    rgb = rgb + (mat["hi"] * (0.16 + 0.60 * spot + 0.30 * sheen))[..., None] * np.array([0.92, 0.94, 1.0], np.float32)
+    rgb = rgb + (mat["hi"] * (0.30 + 1.15 * spot + 0.40 * sheen))[..., None] * np.array([0.92, 0.94, 1.0], np.float32)
     rgb = rgb - (mat["lo"] * 0.02)[..., None]
-    glint = mat["gold"] * (0.42 + 1.55 * spot + 2.1 * sheen)
+    glint = mat["gold"] * (0.60 + 2.0 * spot + 2.4 * sheen)
     rgb = rgb + glint[..., None] * GOLD
     return np.clip(rgb, 0, 1).astype(np.float32)
 

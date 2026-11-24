@@ -284,6 +284,18 @@ class Frames(unittest.TestCase):
                 img = R.render_frame(T, 192, 108, cut["shots"], label=False)
                 self.assertEqual(img.shape, (108, 192, 3), s["id"])
 
+    def test_the_title_reads_on_a_dim_screen(self):
+        # the Boss's check on draft 3: black marble on near-black vanished on a dim screen. The frame stays dark
+        # (her "very dark one with a slight soft spotlight"), but its lit edges and the pool behind the words must
+        # stand well clear of the black.
+        cut = R.load_cut()
+        title = next(s for s in cut["shots"] if s["kind"] == "title")
+        for T in (title["start"] + 0.6, title["events"]["r08"] - 1.0):
+            img = R.render_frame(T, 480, 270, cut["shots"], label=False, vhs=False).astype(np.float32) / 255
+            lum = 0.299 * img[..., 0] + 0.587 * img[..., 1] + 0.114 * img[..., 2]
+            self.assertLessEqual(lum.mean(), 0.20, T)
+            self.assertGreaterEqual(np.percentile(lum, 99), 0.25, T)
+
     def test_both_title_faces_render(self):
         for face in ("nge", "lemon"):
             cut = R.load_cut(face=face)

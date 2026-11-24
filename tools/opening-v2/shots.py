@@ -607,9 +607,11 @@ def s_title(T, u, sh, W, H):
                      "r08-kanji-light"], N.old_t(395), ev["r08"])
     over_ = N.clips(["r09-flare-1", "r09-flare-2", "r09-flare-haze"], N.old_t(415), ev["ignite"]) + _r10(ev)
     # a very dark ground, and a soft pool of the same light behind the letters
-    sx, sy = W / 2 + (lx_l / hr - lw / (2 * hr)), cy
+    sx = W / 2 + (lx_l / hr - lw / (2 * hr))
+    sy = y_wm + (H / 2 - y_wm) * (1 - back) - 0.03 * H   # always on the letters, close or far
     bg = K.solid(H, W, [0.006, 0.006, 0.008])
-    bg = bg + (_spot(H, W, sx, sy, H * 0.55) * 0.17 * up * down)[..., None] * np.array([1.0, 0.95, 0.88], np.float32)
+    # the pool of light sits tight behind the letters, so black stone reads even on a dim screen (the Boss's check)
+    bg = bg + (_spot(H, W, sx, sy, H * 0.30) * 0.44 * up * down)[..., None] * np.array([1.0, 0.95, 0.88], np.float32)
     if T >= ev["r08"] - 0.05:
         bg = 1 - (1 - bg) * (1 - np.clip(_warp(N.light_layer(under, T, W, H, S), Lz, W, H), 0, 1))
     la = _warp(wm, M, W, H)
