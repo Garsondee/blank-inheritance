@@ -119,3 +119,7 @@ Her words are in DEPTH.md's Kept for later, and Ondine's voice is V-ondine in th
 - **Hinata's family is out of its time as well as on the run.** They served her for centuries, escaped, and came out
   unaged six years ago, to find everyone they had known long dead. Hinata's grief is under the costume too.
 - **A rhyme, noted and not built** ◇: the taken in the rift do not age either. Whether the two ever touch is for later.
+
+**Hinata whispers** (24 November, on the portrait she picked; V-hinata). Her words: "The smile is subtly off - it
+speaks of someone who talks in a whisper because they are close to the edge." So every line of Hinata's is whispered,
+held together, close to breaking: the six have to lean in to hear her, under the song.

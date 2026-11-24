@@ -628,3 +628,16 @@ change: Whether she is called back, and so whether she comes close to Hinata. Wh
 sway: A Fey bargain, on her own terms; flattery of her generosity works better than any argument about freedom.
 at: B3
 as-of: R2
+
+## V-hinata · Hinata
+speaks: Hinata, the gnome at Kamo-ya, in a whisper: "The smile is subtly off - it speaks of someone who talks in a whisper because they are close to the edge." Every line of hers is whispered, held together, close to breaking.
+wants: To stay hidden, and for the song to stop without anyone calling the Fey back.
+fears: Ondine finding her. The Bleaching, in the monotony of the song.
+never: Take off the duck costume in the street. Say her family's story to someone she does not trust.
+knows: That her family ran from Ondine's household; that a young clerk lied for them six years ago, and not his name; that everyone they knew before is dead.
+next: Keeps working, quietly, inside the costume, under the song, until somebody offers to stop it.
+see: A worn duck costume, a soft smile that is subtly off, a voice the six have to lean in to hear; her fear the moment anyone mentions calling the Fey.
+change: Whether Ondine is called back. Whether she trusts the six with her story.
+sway: Gentleness, and being believed; she opens to people who keep her secret.
+at: B3
+as-of: R2

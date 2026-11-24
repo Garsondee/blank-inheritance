@@ -215,6 +215,22 @@ shows a crowd, so she checks it herself, C31), *to redo* (she has said it is wro
 | A Kurose kitchen: the wireless, and the bag by the door | `place-a-kurose-kitchen.png` | P1.15 | chosen |
 | The fish market | `place-the-fish-market.png` | B1.C2.E4.S7 | her check: a crowd |
 
+### Kamo-ya, the quacking duck shop (`B1-kamo-ya`)
+
+Ingram asked for it directly (through the Boss, 24 November). Not staged yet: the NPC Agent stages it when its scene comes down the line.
+
+| What | File | Status | Note |
+| --- | --- | --- | --- |
+| The shopfront | `place-kamo-ya-shopfront.png` | chosen with the Boss (round 31, D153; her check before play) | a corner shop open on two sides, duckling noren, duck lanterns, duck bentō tins, a wide empty lane in front |
+| The back office | `place-kamo-ya-office.png` | chosen with the Boss (round 31, D153; her check before play) | the desk nobody sits at, a duck lamp, a duck calendar, postcards, the in-tray |
+| Gon (card) | `person-gon.png` | chosen with the Boss (round 31, D153; her check before play) | a crow tengu in a falling-apart duck costume, the foam bill pushed over his real beak, a dead stare |
+| Hinata (card) | `person-hinata.png` | her pick | her word, 24 November (through the Boss): "My pick". The gnome in the too-big duck suit, a soft closed smile, grey-blue hair with pink streaks, hands clasped, before the counter (round 31, take hi3-1). Her pick replaces the hard-stare version the Boss and I chose, which stays in the round folder (`person-hinata-stare.png`) |
+| Ondine Ninebells (card) | `person-ondine.png` | chosen with the Boss (round 31, D153; her check before play) | a fey illusionist, lavender, silver bells in her hair, rain; a modest high-necked gown (an edit covered a slipping robe) |
+| Mr. Kamo (card) | `person-kamo.png` | chosen with the Boss (round 31, D153; her check before play) | my call, not human: a jolly kappa in a linen safari suit and pith helmet, a camera, a labelled suitcase |
+| Mrs. Kuwahara (card) | `person-kuwahara.png` | chosen with the Boss (round 31, D153; her check before play) | an elderly halfling, furious, a slipper raised, in her doorway |
+| The lucky waving duck (prop card) | `card-waving-duck.png` | chosen with the Boss (round 31, D153; her check before play) | white and gold, mid-wave, a red collar and bell, a coin under one wing; the Fey's anchor |
+| Kamo's postcard (handout) | `handout-kamo-postcard.png` | chosen with the Boss (round 31, D153; her check before play) | the safari picture, and a back lettered by hand (`rounds/round31/postcard_back.py`): "Business booming? Back in spring! QUACK! - K."; the address says "Market Lane" and may need re-lettering once the Map Agent names the shop's street |
+
 ### Generic faceless portraits: the standing fallback set
 
 Ingram, 23 November (through the Boss): "generic faceless portraits for when something happens and it's improvised or scenes where they don't see the characters face... the fallback artwork for cases where we don't have something better suited yet." The face is never seen and nothing says the people, so any recruit, person or improvised face can stand behind one; each is a strong silhouette that reads small. Slightly more painterly than the cast on purpose, so they read as someone we haven't met. Stagecraft wires them in as the fallback (bi-a67.33).
