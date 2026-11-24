@@ -11,13 +11,13 @@ cast: mayor, ibuki, pell, fishwife
 The point: The third glimpse: the mayor at a rally on a fish crate, his secretary who cannot hide a false thing, an envelope for the roof, one bell, and the catchphrase.
 
 ## Open
-> In the fish market district a tanuki with a belly like a temple drum stands on a fish crate at the top of the market steps, in a good suit, and the porters and fishwives cheer him by name: *O-ka-be!* He has a voice like a foghorn. He promises the market a new roof by summer, and pats his belly. At his elbow a tidy young kitsune writes it into a black book.
+> In the fish market, the mayor of Kurose stands on a fish crate at the top of the market steps. He is a tanuki in a good suit, with a belly like a temple drum and a voice like a foghorn. The porters and fishwives cheer him by name: *O-ka-be!* He promises the market a new roof by summer, and pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book.
 >
-> A fishwife asks the secretary whether the mayor will keep his word. *The mayor always keeps his word,* he says, and for a breath there is a little blue fire at his ears.
+> A fishwife asks the kitsune whether the mayor will keep his word. *The mayor always keeps his word,* he says, and for a breath there is a little blue fire at his ears.
 >
 > A man in grey gloves hands up an envelope from a steelworks, for the roof.
 >
-> Then a single bell rings on the hill, and every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels go everywhere. The tanuki laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
+> Then a single bell rings on the hill, and every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels go everywhere. The mayor laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
 
 ## People
 ### Mayor Okabe {#mayor}

@@ -11,13 +11,13 @@ cast: whale-seller, gnoll-child
 The point: The fifth glimpse: the bronze gnoll the city rubs for luck, the paper whales of Whale Night, and the island's lamps coming on, with something enormous falling over far off on its range.
 
 ## Open
-> In the harbour square, children on their way home from cram school rub the toe of a bronze gnoll in a long coat, twice the size of life, for luck in tomorrow's examination, and it shines.
+> In the harbour square stands a bronze gnoll in a long coat, twice the size of life. Children on their way home from cram school rub its toe for luck in tomorrow's examination, and the toe shines.
 >
-> A man sells black paper whales on sticks, as he does all year: once, a hundred and twenty-four years ago, seven bells rang, and something came up out of the bay.
+> A man sells black paper whales on sticks, as he does all year round. A hundred and twenty-four years ago, seven bells rang, and something came up out of the bay.
 >
 > Across the water the island's lamps come on: a black rock, a fortress and a causeway, and over the causeway gate the founders' promise in iron letters, READY.
 >
-> At the far end of the island's range something enormous and badly painted falls over, and somebody very large climbs out on top of it, laughing.
+> At the far end of the island's firing range, something enormous and badly painted falls over, and somebody very large climbs out on top of it, laughing.
 
 ## People
 ### The whale seller {#whale-seller}

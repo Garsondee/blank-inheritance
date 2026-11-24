@@ -11,11 +11,11 @@ cast: saba, seasick-knight
 The point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.
 
 ## Open
-> On the ferry a deckhand, an athamaru, names everything from the rail.
+> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.
 >
 > A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.
 >
-> As they clear the breakwater a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*
+> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*
 >
 > Off the island's point a dark tug tips three crates into the water and runs.
 

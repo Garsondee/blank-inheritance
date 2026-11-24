@@ -11,11 +11,11 @@ cast: manako, hori
 The point: The sixth glimpse: an old man by a window that is never shut, the false alarm of nineteen bells a year ago, turned off, and a watchman who stops dead at one bell.
 
 ## Open
-> On the Slope a tea house has closed for the night. At a corner table, by a window that is open in all weathers on the side that faces the hill, an old man sits and listens. On the shelf by the window are a photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella.
+> On the Slope a tea house has closed for the night. An old man sits at a corner table, by a window that faces the hill, and listens. The window is open in all weathers. On the shelf beside it are a photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella.
 >
 > Somewhere below, a flute is playing.
 >
-> On the kitchen wireless a voice says that it will be a year next month since the false alarm: nineteen bells, for four minutes, and nothing came. The old man reaches over and turns it off.
+> On the kitchen wireless a voice says that next month it will be a year since the false alarm: nineteen bells, for four minutes, and nothing came. The old man reaches over and turns it off.
 >
 > Down at the tram depot a night watchman walks his round, and when a bell rings he stops dead. It is only one, and he goes on.
 

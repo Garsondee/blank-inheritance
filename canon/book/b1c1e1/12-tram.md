@@ -10,7 +10,7 @@ where: The tram, past the stop for the temples at the foot of the hill.
 The point: The tram's road: nobody gets on at the stop for the temples, and four people get off who look as if they have not slept.
 
 ## Open
-> On the tram, nobody gets on at the stop for the temples, and four people get off who look as if they have not slept.
+> On the tram, nobody gets on at the stop for the temples. Four people get off there, and they look as if they have not slept.
 
 ### Then say
 - You may ask one question of whoever is beside you.

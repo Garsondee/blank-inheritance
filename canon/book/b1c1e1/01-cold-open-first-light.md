@@ -36,8 +36,6 @@ Nothing is rolled. If Steve is not at the table, you tell the gnoll yourself, fr
 ### Look · What is left {#what-is-left}
 gets: What the gnoll finds, read when his hand reaches it.
 > At the very bottom, in the glass, there is a dark bead with a violet heart, about the size of a plum stone. It is warm. Nothing else remains.
->
-> He closes his hand on it.
 
 ## People
 ### Hyuck Bonebox {#hyuck}

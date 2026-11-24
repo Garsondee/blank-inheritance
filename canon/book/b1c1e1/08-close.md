@@ -12,7 +12,7 @@ The point: The mind's eye finds the six, the night before they report: each play
 ## Open
 The mind's eye rises back over the From Up Here painting, by night, and each recruit's card appears on it, small, wherever that player says their recruit is tonight.
 
-> Then the mind's eye goes looking for somebody, and it finds you.
+> It finds you, all six of you, on the night before you report.
 
 ### Then say
 - Where is your recruit tonight? On a night ferry, in a lodging house, at home, on a bench?

@@ -53,7 +53,7 @@ test("the plants that pay later are on their roads, as cues for the stage", () =
   assert.deepEqual(cues("tram"), [], "nobody is on the tram's stage: the four stepping off are the GM's telling");
   assert.deepEqual(cues("train"), ["bragga-seance"]);
   assert.deepEqual(cues("home"), ["letter-on-the-mat"]);
-  assert.match(told(page("b1c1e1s2-ferry")), /clear the breakwater a bell rings on the hill/);
+  assert.match(told(page("b1c1e1s2-ferry")), /As the ferry clears the breakwater, a bell rings on the hill/);
   assert.match(told(page("b1c1e1s2-ferry")), /tips three crates into the water and runs/);
   assert.match(told(page("b1c1e1s2-train")), /call it a séance/);
 });

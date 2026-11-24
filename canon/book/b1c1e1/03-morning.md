@@ -11,9 +11,9 @@ cast: marit, small-boy
 The point: The second glimpse: the twenty towers that nobody rings, the goddess with one arm, and something small and pale at the eaves.
 
 ## Open
-> Up on the hill stand twenty towers, each over a bell that no hand rings, and nobody who lives beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every morning.
+> Up on the hill stand twenty bell towers. No hand rings their bells, and nobody who lives beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every morning.
 >
-> In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of the goddess. Every image of her in the city has only the one.
+> In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of the goddess. Every image of the goddess in the city has only one arm.
 >
 > A small boy asks where the other arm went. *It was lost holding something back,* the sister says, *and the goddess can still feel her fingers.*
 >

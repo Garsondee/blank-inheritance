@@ -12,31 +12,31 @@ The point: Session 0, out of character, with nothing rolled: the six players hea
 ## Open
 Read the page for the players to the whole table first, before anybody makes a recruit. Each player keeps a copy. About twenty minutes.
 
-> How long. The adventure runs for about four to five years of evenings, on Mondays. Book One is twenty to forty of them.
+> How long. The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty of them.
 >
-> What it holds. The people here talk as harshly as real people do. Before we start, we agree the lines and veils, and the safety tool that the table will use.
+> What it holds. The people here talk as harshly as real people do. Before we start, we agree our lines and veils, and the table's safety tool.
 >
-> How deadly. The hard fights are hard. But no recruit dies unless their player chooses it. When yours would die, they are out of the fight instead, alive, and the fight ends another way: captured, rescued, surrendering or pulling back.
+> How deadly. The hard fights are hard. But no recruit dies unless their player chooses it. If yours would die, they drop out of the fight alive instead, and the fight ends another way: they are captured or rescued, they surrender, or their side pulls back.
 >
-> When you miss an evening. Your recruit is away for a reason in the story (another duty, or Medical), and comes to no harm while away.
+> When you miss an evening. Your recruit is away on another duty, or kept in by the doctors, and comes to no harm.
 >
 > Levels. You level at milestones in the story, and the GM tells you when.
 >
 > Talking. A good speech passes without a roll. If you would rather roll, roll.
 >
-> Hero points. One each at the start of every evening, and more for heroic moments, up to three. Spend one to reroll a check, or all of them to come back from the brink.
+> Hero points. You get one at the start of every evening, and more for heroic moments, up to three. Spend one to reroll a check, or all of them to come back from the brink.
 >
-> Gear. You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. From your second level, each level brings promotion: credits to spend at the stores. For something nobody stocks, ask the quartermaster.
+> Gear. You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. From your second level, each level brings promotion, and credits to spend at the stores. For something nobody stocks, ask the quartermaster.
 >
-> Your machine. At the live-fire exercise you pick a Frame or a vehicle, and it becomes a second sheet that you play. A machine walks only when three things allow it: its plate is signed, it is inside the mile it has leave for, and it fits where it is going.
+> Your machine. At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet that you play. A machine goes out only when three things are true: the island's fitter has signed it off, it stays where it has leave to go, and it fits where it is going.
 >
-> Liberty and standing. An hour a day in the city is yours, and brings small boons. How the city's groups see Section Nine moves with what you do.
+> Liberty and standing. An hour a day in the city is yours, and brings small boons. What the city's groups think of Section Nine changes with what you do.
 >
-> Who you can be. Any people of the books, made peoples too. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story; so do seven Lore skills of the city's own.
+> Who you can be. Any people in the books, the made peoples too, like the android. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
 >
 > A secret, if yours has one. If your recruit is hiding who they are, you choose their tell, and no roll by another player will ever reveal it. When the others find out, if ever, is yours to decide.
 >
-> Your recruit's hope and fear. The GM will ask what your recruit hopes for here and what they are afraid of, and will come back to it at each new level.
+> Your recruit's hope and fear. The GM will ask what your recruit hopes for here and what they fear, and will ask again at each new level.
 
 Then the evening runs: the recruits made in the terminal (ninety minutes to two hours), the four questions round the table (twenty minutes), and the letters (ten minutes).
 
@@ -92,11 +92,11 @@ gets: Each recruit's road in, who is home, their hope and fear, and why they rep
 tool: record-of-the-six
 Once the recruits are made, ask each player four things, and write the answers down on their recruit's page in the record of the six (the key below opens it; only you see it). Their people, background, Lore and feat and credits left go on the same page, and your read of the six classes together on its last page. The road is read again at once, in The Road In; who is home, on every liberty, at Home; hope and fear, at each level mark; and why they stayed, on the night they meet the one who ran.
 
-- "Where does your recruit live, and so which road brings them in? The ferry, a lorry, the tram or the train, or the letter on the mat at home."
+- "Where does your recruit live? That says which road brings them in: the ferry, a lorry, the tram, the train, or from home, with the letter on the mat."
 - "Who is home? Family in Kurose, or a letter to somebody a long way off."
 - "What do they hope for here, and what are they afraid of?"
 - "Why do they report on Moonday next, when they could have run?"
-- "And, if you like, and never because you must: who in the city do they already know?"
+- "One more, and only if you like: who in the city does your recruit already know?"
 
 ### Give · The letter {#the-letters}
 handout: the-letter

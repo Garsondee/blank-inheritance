@@ -11,11 +11,11 @@ cast: banba, lorry-driver
 The point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.
 
 ## Open
-> The carriers give lifts to recruits on the hill road, and you ride in the cab of a lorry full of crates. Every crate carries the island's stores seal.
+> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.
 >
 > At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.
 >
-> A different bell rings as he does it. He looks up at the hill, and then down at the paper in his hand.
+> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.
 
 ### Then say
 - You may ask one question of whoever is beside you.

@@ -11,11 +11,11 @@ cast: chalk, brother-nine, the-freelance, the-archer, three-brothers
 The point: The fourth glimpse: the goblin who chalks up wages for the freelances who came from all over the world, and keeps the most dangerous room in the city the best run.
 
 ## Open
-> On the waterfront a goblin with a stick of chalk and a hand bell writes wages up a blackboard twenty feet long, while the ferry puts another twenty swords ashore, come from as far as the far side of the world: three brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks for a receipt for its own luggage.
+> On the waterfront, a goblin with a stick of chalk and a hand bell writes the day's wages up a blackboard twenty feet long. Behind her, the ferry puts ashore twenty more swords for hire, from as far away as the far side of the world. Among them are three brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks for a receipt for its own luggage.
 >
 > A freelance asks the goblin whether the little blue ones are her cousins, and she rings the bell in his face.
 >
-> Two companies square up over a warehouse job. She says one word and a number, and both of them take it at half the pay. Nobody draws. Nobody ever dies on her floor.
+> Two companies square up over a warehouse job. She says one word and a number, and both companies take the job together, each at half the pay. Nobody draws. Nobody ever dies on her floor.
 
 ## People
 ### Auntie Chalk {#chalk}
