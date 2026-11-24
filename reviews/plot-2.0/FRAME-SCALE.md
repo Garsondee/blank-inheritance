@@ -292,7 +292,7 @@ November and settled by me (◇):
   one, and the helicopter in a Stride or two. The painting's own streets, roofs and water are the ground. The Combat /
   Encounter Map Agent builds and keys it, and I rule on its terrain. ◇ Two things to watch there: the painting is one
   metre a pixel, so a crop scaled up ten times is soft, and may want a pass of its own; and fights are never on The
-  City itself, where a square is 50 m (by the module's own pawn code) and a Frame would be a fifth of one.
+  City itself, where a square is 50 pixels of a painting at a metre a pixel, so 50 m (Foundry labels it 5 feet; read from the live server by the Boss on 24 November) and a Frame would be a fifth of one.
 - **The ground, read from the painting:**
   - a street is open, and a narrow or stepped lane is closed to a Frame (the door);
   - a low building, of one or two storeys, is difficult terrain, and every roof a Frame wades through is counted;
