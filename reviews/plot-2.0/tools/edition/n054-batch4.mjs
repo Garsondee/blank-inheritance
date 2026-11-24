@@ -1,0 +1,50 @@
+// N054, batch 4 of 6 (24 November): who wrote what, taken out of Chapters 3 and 4, Bell Street, Flashback 1, the
+// haunts and the record of Book One. The labels go and the reasons stay; decision ids stay as citations; what
+// people say is theirs. Two lines of the haunts that say "yours" to the player say "your own" instead, so that the
+// check can hold every "yours". The red team's line under Still to build is in every Book, and goes in batch 5, all four together. Every change or none. Archive DEPTH.md first, then node tools/edition/rewrap.mjs.
+import { edit } from './edlib.mjs';
+
+const pairs = [
+  ['(Yours: that he is the reckless one who puts the pilots on a fast track, and that his way of training is dangerous. Mine: the three lessons, the name of his machine, and what the island calls him. Nobody below',
+    '(He is the reckless one who puts the pilots on a fast track, and his way of training is dangerous. Nobody below'],
+  ['(Yours: that he is the administrator, an ally and a stern boss at once, and that what he asks of the six is always about keeping the Directorate, or the city, from falling down. Mine: this visit, and this request. He is right',
+    '(He is the administrator, an ally and a stern boss at once, and what he asks of the six is always about keeping the Directorate, or the city, from falling down. He is right'],
+  ['(Mine. The friend is Kiri.', '(The friend is Kiri.'],
+  ['(Mine. Kiri is the lieutenant', '(Kiri is the lieutenant'],
+  ['(Mine: her question. She is asking', '(Her question: she is asking'],
+  ['(Mine: the lane, the nets and the word. Yours is the shape: an enemy who wins,', '(The shape: an enemy who wins,'],
+  ['(Mine: the legs, the flag and the fall. The flag is', '(The flag is'],
+  ['The third kind of child, which I have called Breakers.', 'The third kind of child, called here Breakers.'],
+  ['(Yours: Baldwin shows off his little mitflit enclaves as proof of his charity, in the voice of an empire that says it is good for the natives. Mine: the Home, and where its photograph hangs. If Pip',
+    '(Baldwin shows off his little mitflit enclaves as proof of his charity, in the voice of an empire that says it is good for the natives: the Home, and its photograph on the wall. If Pip'],
+  ['(Mine: the choice in it. If the six', '(The choice in it: if the six'],
+  ['(Mine: the scene with Section Four. It is where', '(The scene with Section Four is where'],
+  ['(Mine. The cells are the record,', '(The cells are the record,'],
+  ["(Mine. She is the island's own doing:", "(She is the island's own doing:"],
+  ['(Mine: the twelve. They are a line each on purpose.', '(The twelve are a line each on purpose.'],
+  ['(Mine: the office, and how he fights. He is not here', '(The office, and how he fights: he is not here'],
+  ['(Yours: that more testing follows the six, and that it finds others, the Young One among them. Mine: the queue, and who is in it. It is the plainest way I know to show your table that they are not chosen: a cook has it.',
+    '(More testing follows the six, and it finds others, the Young One among them. The queue, and who is in it, is the plainest way to show your table that they are not chosen: a cook has it.'],
+  ['(Yours: that there is nothing special about the six. They are not chosen. Many people in Kurose carry the marker, and many across Golarion, and these six were lucky enough to land in one group. Mine: the figures, and who else has it. He gives no names.',
+    '(There is nothing special about the six. They are not chosen. Many people in Kurose carry the marker, and many across Golarion, and these six were lucky enough to land in one group. He gives no names.'],
+  ['(Mine. It is the school being a school,', '(It is the school being a school,'],
+  ['with nothing behind it that I have chosen.', 'with nothing behind it chosen in advance.'],
+  [' Yours: the evening, and that it can be found out. Mine: the head that turns, and her answer.)', ' The evening can be found out.)'],
+  ['(And about Anabala. Yours. She knew', '(And about Anabala. She knew'],
+  ['(Mine, and it is the difference your table should feel from the first walk in Book Two.)', '(It is the difference your table should feel from the first walk in Book Two.)'],
+  ['(Who is next. Yours: the Young One carries the marker too.', '(Who is next. The Young One carries the marker too.'],
+  ["Yours again: a machine of this kind can mean almost any strength", 'A machine of this kind can mean almost any strength'],
+  ['(Mine: the small square and the warehouse as real places to be.', '(The small square and the warehouse are real places to be.'],
+  ['(Mine. It makes the scene the sum of the Book.', '(It makes the scene the sum of the Book.'],
+  ['(Mine: the second morning. Both mornings', '(The second morning: both mornings'],
+  ['(Yours since 22 November (D137): your old players have the founders only in the flashbacks.', '(Your old players have the founders only in the flashbacks (D137).'],
+  ['(Yours, as a thought: that the two might come out remembering nothing, and that their sheets might be made for them, so that neither of your new players has to learn a second character in a hurry. Mine: what it does to the story, if you take it. They come out emptied:',
+    '(A thought: the two might come out remembering nothing, with their sheets made for them, so that neither of your new players has to learn a second character in a hurry. What it does to the story, if you take it: they come out emptied:'],
+  ['A uniform past the curtain, and it is yours.', 'A uniform past the curtain, and it is your own.'],
+  ['A sword that is not yours, which you were given to hold.', 'A sword that is not your own, which you were given to hold.'],
+  ['(Yours since 22 November (D132): it pays out in Book Four, on the day the city empties.)', '(It pays out in Book Four, on the day the city empties (D132).)'],
+  ['(Mine: every turn, and where it leads. Yours: that about three in ten should turn, and the magic show that does.)', '(About three in ten should turn, and the magic show does.)'],
+  ['(Mine, every rumour. The one in each set', '(The one in each set'],
+  ["the record of Book One says. ◇ The papers' first editions;", "the record of Book One says. The papers' first editions;"],
+];
+edit('DEPTH.md', pairs.map(([find, to], i) => ({ name: `#${i + 1}`, find, to })));
