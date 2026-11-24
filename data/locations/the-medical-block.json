@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/location.schema.json",
+  "id": "the-medical-block",
+  "type": "location",
+  "tier": "site",
+  "name": "The medical block",
+  "nameJa": null,
+  "namingPlaceholderRef": null,
+  "kind": "",
+  "tags": [],
+  "classification": null,
+  "rank": null,
+  "depth": "named",
+  "geometry": {
+    "rings": [
+      [
+        [
+          135.21970464188837,
+          34.68141286256865
+        ],
+        [
+          135.22067097029466,
+          34.6815592294613
+        ],
+        [
+          135.2208010520826,
+          34.68101424188501
+        ],
+        [
+          135.21982918201593,
+          34.68086011329441
+        ]
+      ]
+    ],
+    "point": null
+  },
+  "pinAnchor": null,
+  "derived": {
+    "imagePx": [
+      [
+        [
+          7168,
+          5189
+        ],
+        [
+          7236,
+          5130
+        ],
+        [
+          7277,
+          5176
+        ],
+        [
+          7209,
+          5236
+        ]
+      ]
+    ],
+    "centroidPx": [
+      7222.46,
+      5182.84
+    ],
+    "cells": [
+      "D3·44",
+      "D3·54",
+      "D3·45",
+      "D3·55"
+    ],
+    "ref": "D3·44",
+    "areaM2": 5601.5,
+    "withinRegionRef": "garrison",
+    "containsRefs": [],
+    "neighbourRefs": [],
+    "sourceSession": null,
+    "sourceLocalId": null,
+    "promotedDate": "2026-11-24"
+  },
+  "authoring": {
+    "note": "Made from the real building 90d8c056e4a1d38e (about 5567 m²), found and adopted as it stands with the Map Finder on 2026-11-24.",
+    "status": "needs-lore"
+  },
+  "lore": {
+    "summary": "",
+    "playerFacing": "",
+    "gmOnly": ""
+  },
+  "scene": {
+    "hooks": [],
+    "activities": [],
+    "history": "",
+    "consequences": ""
+  },
+  "realWorld": {},
+  "factionRefs": [],
+  "npcRefs": [],
+  "episodeRefs": [],
+  "openQuestionRefs": [],
+  "bibleRef": null,
+  "assetRefs": [],
+  "playlistRefs": []
+}

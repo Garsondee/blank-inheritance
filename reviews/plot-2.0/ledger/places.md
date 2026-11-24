@@ -54,6 +54,7 @@ meant: Intake medicals, a school crossed with a passport office, and Doctor Mord
 about: A white building by the sea wall that smells of carbolic and floor polish. By day: forms that ask for your mother's maiden name twice, queues, and a skeleton in a white coat who takes blood left-handed and tells each recruit alone that the screen came back irregular, nothing to worry about. By night, the ward: twelve iron beds, a lamp on the doctor's desk at the end of the row, and a window onto the range, where a recruit who wants to be mended by morning sleeps through everything. At the table: the doctor's questions, a note on his desk for anyone who looks, the ward's book of every bruise in Book One, and the second queue.
 stands: building 90d8c056e4a1d38e
 at: 7223, 5183 · in the map region garrison (The Garrison)
+map: the-medical-block (The medical block), the live map's place there
 checked: 2026-11-22 · a large block (5,567 m2) just behind the range's north end, across the road from it: its windows look onto the range and the Point, as the night ward's must; big enough for intake medicals, the blood screen, the second queue and twelve iron beds
 status: valid
 
