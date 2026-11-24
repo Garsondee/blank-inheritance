@@ -96,15 +96,18 @@ export function fiveStroke(at, step, vel, accent) {
 /**
  * A closed (buzz) roll from `from` to `to` seconds: hand strokes every `every` seconds, hands alternating, each
  * pressed so that it bounces `bounces` times, `bounce` seconds apart, each bounce weaker. `vel(t)` gives the
- * loudness over the roll (a crescendo is a rising function). Timing wanders a little, as a player's does.
+ * loudness over the roll (a crescendo is a rising function). Timing wanders a little, as a player's does. `shrink`
+ * (below 1) makes each bounce of a stroke come a little sooner than the last.
  */
-export function buzzRoll(from, to, vel, { every = 0.096, bounces = 4, bounce = 0.024, rand = seeded(12), wander = 0.06 } = {}) {
+export function buzzRoll(from, to, vel, { every = 0.096, bounces = 4, bounce = 0.024, rand = seeded(12), wander = 0.06, shrink = 1 } = {}) {
   const strokes = [];
   let hand = 0;
   for (let t = from; t < to; t += every * (1 + wander * (rand() * 2 - 1))) {
     const v = vel((t - from) / (to - from));
     for (let k = 0; k < bounces; k++) {
-      const at = t + k * bounce * (1 + 0.15 * (rand() * 2 - 1));
+      // Each bounce a little quicker than the last when `shrink` < 1, as a stick pressed into a head bounces.
+      const span = shrink === 1 ? k * bounce : (bounce * (1 - shrink ** k)) / (1 - shrink);
+      const at = t + span * (1 + 0.15 * (rand() * 2 - 1));
       if (at >= to) break;
       strokes.push({ at, vel: v * 0.72 ** k * (0.9 + 0.2 * rand()), hand });
     }

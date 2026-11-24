@@ -40,7 +40,7 @@ export const HISS_SECONDS = 2.6;
  * Every stroke, in track time, as { at, vel, hand, accent?, grace?, roll?, march? }: the burst at 1.6 s thinning
  * over one bar, then the march from the mix's start to its fade.
  */
-export function v3Strokes({ seed = 0x76330001 } = {}) {
+export function v3Strokes({ seed = 0x76330001, rollShrink = 1 } = {}) {
   const rand = seeded(seed);
   const s = SIXTEENTH;
   const t0 = ACCENT;
@@ -49,7 +49,7 @@ export function v3Strokes({ seed = 0x76330001 } = {}) {
   // Beat 1: the biggest accent, a flam, then a rush of closed roll that already falls away.
   const [g, a] = flam(t0, 1.0, { grace: 0.4 });
   out.push({ ...g, grace: true }, { ...a, accent: true });
-  out.push(...mark(buzzRoll(t0 + 0.05, t0 + 0.72, (x) => 0.85 - 0.35 * x, { rand, every: 0.085 }), { roll: true }));
+  out.push(...mark(buzzRoll(t0 + 0.05, t0 + 0.72, (x) => 0.85 - 0.35 * x, { rand, every: 0.085, shrink: rollShrink }), { roll: true }));
   // Beat 2: an accent, then a paradiddle in sixteenths (RLRR), softer as it goes.
   const b2 = t0 + BEAT;
   out.push({ at: b2, vel: 0.72, hand: 0, accent: true });
