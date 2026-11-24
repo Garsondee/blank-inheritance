@@ -28,6 +28,7 @@
     "test:handouts": "python -m unittest discover -s test/handouts -t test/handouts",
     "test:manga": "python -m unittest discover -s test/manga -t test/manga",
     "test:art-grade": "python -m unittest discover -s test/art-grade -t test/art-grade",
+    "test:opening-v2": "python -X utf8 -m unittest discover -s test/opening-v2 -t test/opening-v2",
     "test:location-sync-py": "python -m unittest discover -s test/location-sync -t test/location-sync",
     "deploy": "node tools/module-sync/deploy.mjs",
     "deploy:check": "node tools/module-sync/deploy.mjs --dry-run",

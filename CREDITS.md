@@ -72,6 +72,21 @@ Downloaded 2026-09-25 into `/third-party/fonts/` (gitignored). They are used onl
 
 All of these permit embedding in rendered output, so rendering them into a video is covered.
 
+### The new opening (bi-aw6, `tools/opening-v2/`), added 2026-11-24 by the Video Director Agent
+
+Downloaded into `/third-party/fonts/` (gitignored), and only rendered into video frames; no font file ships.
+
+- **LEMON MILK** (all eight cuts; the title uses Bold Italic, Ingram's choice): Marsnev, [marsnev.com](https://www.marsnev.com),
+  from [dafont.com/lemon-milk.font](https://www.dafont.com/lemon-milk.font), in `third-party/fonts/lemon-milk/` with its
+  READ_ME. **Donationware:** "absolutely free for personal, educational, non-profit, or charitable use. For commercial use,
+  kindly donate". Her private table is personal use; if the opening is ever sold or shown commercially, donate first.
+- **Bodoni Moda, Playfair Display, Cormorant Garamond, Oswald, Caveat, Stardos Stencil, IBM Plex Mono, Noto Serif JP**:
+  via [google/fonts](https://github.com/google/fonts). SIL Open Font License 1.1 each.
+- **TT2020 Style E**: copied from `tools/font-pipeline/.cache/` (see TT2020 above). SIL Open Font License 1.1.
+- **JMdict** (`third-party/jmdict/JMdict_e.gz`): the Electronic Dictionary Research and Development Group,
+  [edrdg.org](https://www.edrdg.org/), CC BY-SA 4.0. Used only to check the opening's kanji (`kanji_check.py`); nothing
+  from it is shown on screen.
+
 ### Source material: private table use only
 
 - **The song:** "Zankoku na Tenshi no Tēze" ("A Cruel Angel's Thesis"), the TV-length mix, from the *Neon Genesis Evangelion* soundtrack. It is copyrighted and not licensed to us. It is used as the opening's soundtrack **for private play at the table only**. It lives in `audio/in-tray/music/intro/` (gitignored) and is never committed, uploaded to a public place or distributed. The same goes for the "Fly Me to the Moon" versions in `audio/in-tray/music/outro/`, kept for the deferred outro.
