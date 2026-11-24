@@ -72,8 +72,9 @@ story, and never for how to work.
 ## Working rules
 
 - **Every feature ships with an automated test, in the same commit,** and every bug found becomes a regression test
-  (`design/testing-strategy.md`). `npm test` takes about 15 seconds and leaves out the battle simulator's fights;
-  `npm run test:all` runs everything; `npm run test:stagecraft` runs Stagecraft's.
+  (`design/testing-strategy.md`). `npm test` takes about 25 to 30 seconds, runs the plot tools' own tests too
+  (`reviews/plot-2.0/tools`), and leaves out the battle simulator's fights; `npm run test:all` runs everything;
+  `npm run test:stagecraft` runs Stagecraft's.
 - **Only the Boss commits,** on this machine, and nobody pushes (D155).
 - **The board is Beads** (`bd`). File new work as a card, never as a GitHub issue: GitHub issues are retired, and
   `bd search gh-NNN` finds the card that replaced issue #NNN. Claude acts as `Claude`; a card waiting on Ingram is
