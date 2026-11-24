@@ -29,8 +29,10 @@ test("six pages after the Mind's Eye: the choice, then a road each, on its own s
     assert.equal(rigOnlyLine(readFileSync(file, "utf8")), null, `${id} is live`);
   }
   const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8")).scenes.map((s) => s.id);
-  assert.deepEqual(live.slice(-6), IDS, "the live Book ends Episode One, so far, on these six");
-  assert.equal(live.length, 14, "the cold open, the Mind's Eye's seven and these six")
+  const at = live.indexOf(IDS[0]);
+  assert.deepEqual(live.slice(at, at + 6), IDS, "the live Book has these six together, after the Mind's Eye");
+  assert.equal(at, 8, "the cold open and the Mind's Eye's seven come first");
+  assert.equal(live[at + 6], "b1c1e1s3-intake-medicals", "and every road ends at Intake Medicals (live since 2026-11-24)");
 });
 
 test("each player picks a road, and a table split across roads records every road and who took it", () => {

@@ -6,7 +6,6 @@ minutes: 15
 backdrop: b1c1e1s3-intake-medicals
 where: Medical, the white building by the sea wall on the island, on the first morning.
 cast: mordant, seki, mitsu, ren, lark
-rig only: yes
 ---
 
 The point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.

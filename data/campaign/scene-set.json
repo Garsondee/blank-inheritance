@@ -305,8 +305,7 @@
       "order": 13,
       "briefRef": "b1c1e1s3-intake-medicals",
       "locationRef": "the-medical-block",
-      "rigOnly": true,
-      "locationNote": "Medical, the white building by the sea wall: at-medical in ledger/places.md, valid, on the map as the-medical-block (the Map Agent, D153). Intake Medicals (B1.C1.E1.S3): rig only until the Boss confirms it there."
+      "locationNote": "Medical, the white building by the sea wall: at-medical in ledger/places.md, valid, on the map as the-medical-block (the Map Agent, D153). Intake Medicals (B1.C1.E1.S3), live since 2026-11-24."
     }
   ]
 }
