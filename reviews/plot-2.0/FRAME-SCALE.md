@@ -351,6 +351,18 @@ these are the things bolted on. Every one is mine (◇), for our talk.
 
    A player changes vehicle between fights to change their game.
 
+   **Every vehicle's big moment** (D177, my ruling of 24 November, when you left it to me). Support stays a
+   vehicle's heart, because step 2 shows its help wins fights. But a player in a jeep should get a moment the table
+   remembers, so once a fight each vehicle may do one of two things:
+   - *A big hit:* one Strike with its mounted weapon that ignores the foe's toughness entirely, as a Frame's does
+     (best at a weak point that somebody has found).
+   - *Its trick, doubled:* the Spotter's mark lasts two rounds; the Runner carries six; the Screen holds the foe's
+     eye for two turns; the Relay lends two reactions; the Tow drags a Frame clear across the ground; the Supply
+     patches two machines; the helicopter's Eyes show every weak point on the field.
+
+   ◇ One a fight keeps the Frames the ones who stand toe to toe, and gives each vehicle's player a choice of their own
+   to save for the right moment.
+
    **One player controls one machine** (your table preference of 24 November: several players controlling one
    vehicle "doesn't tend to work very well"). Checked against the whole design: every Frame and every vehicle has
    one pilot, who alone spends its actions and owns its sheet (D158). A recruit carried aboard (the helicopter's
@@ -359,11 +371,12 @@ these are the things bolted on. Every one is mine (◇), for our talk.
 6. **Weak points turn teamwork into damage.** Every Frame-scale foe has one or two, hidden. A vehicle or anybody on
    foot finds them (Perception, or Recall Knowledge, against the foe's DC). A found weak point leaves the foe
    off-guard, and a critical hit on it adds an effect of its own: staggered, slowed, a tool torn away.
-7. **The brave fool on foot.** On foot you cannot fight a big foe, but you can do one daring thing a fight: climb it
+7. **The brave fool on foot.** Kept, by your choice of 24 November (D178). On foot you cannot fight a big foe, but you can do one daring thing a fight: climb it
    (Athletics against its Reflex DC; while you cling, its blows cannot reach you, but it can try to shake you off),
    plant a charge on a weak point, carry a child out of a building, or reach the controls of a wrecked machine. A
    recruit who falls on foot is out of the fight, never dead (D148).
-8. **The city is fragile, and it is watching.** Every roof broken and every tram thrown is counted, and the count
+8. **The city is fragile, and it is watching.** Kept, by your choice of 24 November (D179); ◇ the count sits on the
+   Frame-scale panel, and moves one group's standing by one step at most. Every roof broken and every tram thrown is counted, and the count
    moves standing at the end of the fight. A fight won with the city standing is worth more than one won through it:
    Book One's theme, that the first blow is usually a mistake, in numbers.
 9. **The big foes are puzzles as well as fights.** The things from the sea are creatures and complex hazards at once
@@ -455,6 +468,17 @@ the module's own pure logic, so a new level, a new suit of armour or a better gu
 - **Climbing in and out.** Climbing in takes the pilot's token off the map and puts the machine's in its place, and
   in the pilot's place in the turn order; climbing out puts the pilot back beside it. A wrecked machine throws its
   pilot clear, hurt, never dead (D148).
+- **The Frame-scale panel** (your note of 24 November: "nice big ones that appear during frame scale fights and are
+  part of the lower screen main UI"). ◇ During a Frame-scale fight, a large panel docks in the lower part of
+  Foundry's main screen for each player, showing their own machine:
+  - for a Frame, its heat gauge, 0 to 6, with redline plain to see; the Push and Whistle buttons; and its tools as
+    big buttons, each with its role action;
+  - for a vehicle, its trick and its big moment, with whether the big moment is spent;
+  - for both, the crew chief's Aid (once a fight, spent or ready) and the machine's Hit Points;
+  - on the foe, once found, its weak points and its toughness.
+
+  The panel is our own window, never a change to sf2e's sheets, so it adds no touch point beyond the six above. It
+  appears only while a Frame-scale fight runs, and goes when it ends.
 - **The button and the macro.** A button in SF2E's own style in the title bar of the pilot's character sheet, and a
   macro the module puts on the player's bar, both open the machine's sheet, beside its card: its name, its quirk, its
   crew chief and its logbook.
@@ -582,11 +606,10 @@ What I would most like your feel on, in the order I think matters:
 1. **The second character.** Answered on 23 November (D158): a full second sheet, a statblock its pilot moves into
    and out of (step 6). And on 24 November (D175): the crew chiefs are your people, not the players' (step 4).
 2. **The boiler.** Answered on 24 November (D176): kept, tuned so that three pushes in a row reach redline (step 4).
-3. **Vehicles as support.** With the old 1950s military catalogue and the helicopter's Eyes, is the support game
-   (spotting, running, screening, relaying, towing) fun enough for a player who picks a vehicle, or will they feel
-   second to the Frames?
-4. **The brave fool on foot.** Climbing the monster, and the other daring things: in, or too much?
-5. **The city watching.** Counting the damage into standing: a good pressure, or a nag?
+3. **Vehicles as support.** Decided on 24 November (D177, left to me): support stays the heart, and each vehicle
+   gets one big moment a fight (step 4).
+4. **The brave fool on foot.** Answered on 24 November (D178): kept (step 4).
+5. **The city watching.** Answered on 24 November (D179): counted, one step at most (step 4).
 6. **The scale.** A 10 m square, a six-second round, and fights on crops of the city map.
 
 ---

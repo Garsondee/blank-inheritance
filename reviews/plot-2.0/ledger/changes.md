@@ -105,3 +105,9 @@
 - 2026-11-24 · C95: the crew chiefs are her NPCs (D175) · added D175 · changed none · removed none
 
 - 2026-11-24 · C96: the boiler's heat track stays (D176) · added D176 · changed none · removed none
+
+- 2026-11-24 · C97: vehicles' big moment, and the Frame-scale panel (D177) · added D177 · changed none · removed none
+
+- 2026-11-24 · C98: the brave fool on foot stays (D178) · added D178 · changed none · removed none
+
+- 2026-11-24 · C99: the city damage counts (D179) · added D179 · changed none · removed none

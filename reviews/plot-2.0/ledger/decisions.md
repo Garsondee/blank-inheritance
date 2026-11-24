@@ -1401,3 +1401,24 @@ topic: method
 from: C96
 in: pending, doc:FRAME-SCALE.md
 status: fixed
+
+## D177 · A vehicle's heart is support, with one big moment a fight; Frame-scale fights have a big panel of their own
+says: Left to the Rules Agent by Ingram. A vehicle's heart stays its support (spot, run, screen, relay, tow, supply, the helicopter's eyes), and once a fight each vehicle may make one big hit that ignores toughness, or use its trick doubled. During a Frame-scale fight, a big panel of the module's own docks in the lower part of Foundry's main screen for each player: heat and tools for a Frame, trick and big moment for a vehicle, the crew chief's Aid and the machine's Hit Points, and a found foe's weak points. Details in FRAME-SCALE.md steps 4 and 6.
+topic: method
+from: C97
+in: pending, doc:FRAME-SCALE.md
+status: fixed
+
+## D178 · On foot in a Frame-scale fight, a recruit gets one daring thing a fight
+says: A recruit on foot cannot fight a Frame-scale foe, but may do one daring thing a fight: climb it, plant a charge on a weak point, carry somebody out, or reach a wrecked machine's controls, each by its own check (FRAME-SCALE.md step 4). A recruit who falls on foot is out of the fight, never dead (D148).
+topic: method
+from: C98
+in: pending, doc:FRAME-SCALE.md
+status: fixed
+
+## D179 · The damage a Frame-scale fight does to the city is counted, and moves standing
+says: Every roof a Frame wades through, every tram thrown and every building brought down in a Frame-scale fight is counted, on the Frame-scale panel, never by hand. At the fight's end the count moves the standing of the group whose streets they were by one step at most, so a fight won with the city standing is worth more than one won through it. Which group each fight's streets belong to is named in that fight's card (FRAME-SCALE.md step 4).
+topic: method
+from: C99
+in: pending, doc:FRAME-SCALE.md
+status: fixed

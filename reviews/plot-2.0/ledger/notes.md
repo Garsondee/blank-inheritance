@@ -856,7 +856,8 @@ where: the reader · E0 · red (Problem) on "…A pilot called Nozomi was meant 
 mark: 2388aa1c-33ba-485f-9e9d-b13c7be32c7d · red
 > "Walk first" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.
 > 
-> Also, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... 
+> Also, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... Plot inconsistency. We want there to be a mysterious gap in the roster, but what would happen to Nozomi if they refused to be a pilot? That's a court martial isn't it? Unless they disappear in which case they are AWOL. Both are interesting options.
+was: 2026-11-24, red: ""Walk first" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot. Also, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted......."
 did: Done, in plain words. Nozomi was the best pilot of last year's intake and the leader of Section Four, and this spring she was to be the first of them in a fighting machine. She is not refusing a call-up: she answered hers a year ago, and after the magic show she handed in her brassard and walked out of a service she was already in. The notice now says REFUSED SERVICE. Mine, for you to strike: why one pilot leaving brings a whole intake forward. The island moved everybody up a rung to fill the gap: Section Four onto harbour patrol a year early, as the Canteen already has it, and the drains down to the next intake, which it now needs two weeks sooner. (Part One section 15, the Induction, and Episode Four, The one who said no.)
 status: done
 
@@ -1140,4 +1141,34 @@ when: 24 Nov 2026
 where: the talk on the machines study (C69), answering "Should the Frames keep the boiler's heat track?" (or a once-a-fight push, or no boiler)
 summary: She pressed the button "Keep heat track".
 words: 2026-11-24 · the boiler: keep the heat track
+status: open
+
+## C97 · Vehicles: the Rules Agent decides; big Frame-scale UI in the lower screen
+when: 24 Nov 2026
+where: the talk on the machines study (C69), answering "Is the vehicles' support game enough, or should each one get a stronger hit of its own?"
+summary: You decide; this is your job to decide. Also, Foundry will need UI elements to support the new systems: nice big ones that appear during Frame-scale fights and are part of the lower screen's main UI.
+words: 2026-11-24 · vehicles: "You decide. This is your job"; big Frame-scale UI in the lower screen's main UI
+status: open
+
+## C98 · The brave fool on foot: keep it
+when: 24 Nov 2026
+where: the talk on the machines study (C69), answering "Should a recruit on foot get one daring thing a fight, or is that too much?"
+summary: She pressed the button "Yes, keep it".
+words: 2026-11-24 · the brave fool on foot: keep it
+status: open
+
+## C99 · The city watching: count the damage
+when: 24 Nov 2026
+where: the talk on the machines study (C69), answering "Should the city's damage be counted and move standing, or is that too naggy?"
+summary: She pressed the button "Yes, count it".
+words: 2026-11-24 · the city watching: count the damage
+status: open
+
+## N054 · The offer
+when: 23 Nov 2026
+where: the reader · P1.1 · red (Problem) on "…Why a people that clever came the slow way: their ships can arrive anywhere in a single step, but only if a beacon is already waiting there. The first ship to a new world has to cross the dark the long way and carry the beacon with it. Aft……"
+mark: d098c874-7d3b-431b-a89d-57084439e8ec · red
+> We need to get rid of the Claude attribution in this document. Ideally we don't see 'This is yours' or 'this is mine' or 'Yours to strike' - we take these and naturally fold them into the prose. We can retain the reason for decisions but saying who wrote what isn't really helpful. If I read plot I don't like I'll mark it regardless of who wrote it. This is a complaint about the overall procedure and not this specific bit of text.
+> 
+did:
 status: open
