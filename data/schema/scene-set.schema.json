@@ -156,6 +156,16 @@
             ],
             "description": "One-time bridge for a real Scene that already existed in Foundry before this manifest entry did, by exact Foundry Scene name -- the real production \"Campaign Map\" Scene (built by hand before this hub concept existed) is the one confirmed case. Checked ONLY when no scene is found by deterministic id or by a previously-stamped sourceId flag: scene-build.mjs then looks this name up (game.scenes.getName) and adopts it (stamps our flags, updates authored fields, keeps its own real id forever) instead of creating a duplicate. Deliberately narrow and explicit -- a name match is fragile in general, so this only ever fires for a scene an author named here on purpose, never as an automatic heuristic over every scene in the world."
           },
+          "gridScale": {
+            "type": ["object", "null"],
+            "properties": {
+              "distance": { "type": "number", "exclusiveMinimum": 0 },
+              "units": { "type": "string", "minLength": 1 }
+            },
+            "required": ["distance", "units"],
+            "additionalProperties": false,
+            "description": "The real distance one grid square stands for, for Foundry's ruler (the Scene's grid.distance and grid.units). Also set on an adopted hand-built scene: there the sync corrects only this label, never the scene's geometry (Ingram, 24 November 2026: The City's distances must reflect the real ones of the map it is made from)."
+          },
           "approximate": {
             "type": "boolean",
             "default": false,

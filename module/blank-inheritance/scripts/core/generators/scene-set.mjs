@@ -19,6 +19,17 @@ import { buildStageSceneData } from "./stage-scene.mjs";
 const DEFAULT_WIDTH = 3072;
 const DEFAULT_HEIGHT = 1536;
 
+/**
+ * The update that makes a Scene's grid read the map's real scale, or null when it already does or the manifest gives no
+ * scale (Ingram, 2026-11-24: The City's distances must reflect the real ones of the map it is made from). Only the
+ * label: grid.distance and grid.units, never the squares' size or anything else, so it is safe on an adopted scene.
+ */
+export function gridScaleUpdate(grid, gridScale) {
+  if (!gridScale) return null;
+  if (grid?.distance === gridScale.distance && grid?.units === gridScale.units) return null;
+  return { "grid.distance": gridScale.distance, "grid.units": gridScale.units };
+}
+
 /** Sub-scenes stay off the navigation bar unless the manifest says otherwise. */
 const defaultNavigation = (scene) => (scene.kind === "sub" ? false : true);
 
@@ -183,6 +194,9 @@ export function sceneSetPlan(manifest, idFor) {
       // comment) -- passed through so the adapter never has to re-read the
       // raw manifest entry to find it.
       adoptSceneNamed: scene.adoptSceneNamed ?? null,
+      // The real distance a grid square stands for (the manifest's gridScale), applied to an adopted scene as a label
+      // only (foundry/scene-build.mjs) and built into the grid of a scene this pipeline makes (data.grid below).
+      gridScale: scene.gridScale ?? null,
       // The CLEAN name, never prefixed — for anything player-facing (the map
       // pin's own label, the journal page behind it). Only data.name below,
       // the actual Foundry Scene document, carries the GM-facing ordering
@@ -190,6 +204,7 @@ export function sceneSetPlan(manifest, idFor) {
       cleanName: scene.name ?? scene.id,
       data: {
         ...data,
+        ...(scene.gridScale ? { grid: { ...data.grid, distance: scene.gridScale.distance, units: scene.gridScale.units } } : {}),
         name: prefix ? `${prefix}. ${data.name}` : data.name,
         navigation: scene.navigation ?? defaultNavigation(scene),
         sort: (scene.order ?? 0) * 100

@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   computeDisplayPrefixes,
+  gridScaleUpdate,
   pinJournalPage,
   sceneSetPlan,
   validateSceneSet
@@ -313,4 +314,46 @@ test("a proposed location match is labelled as proposed rather than asserted", (
   // Editor's Story tab counts them. Each is tracked by an open request in
   // data/map/gazetteer-requests.json (req-7 to req-9).
   // (The list of the old plot's flagged scenes went to quarantine with them on 2026-11-23, D154.)
+});
+
+test("The City's grid reads the map's real scale, 50 m a square, and the sync corrects only that label (Ingram, 24 November 2026)", () => {
+  const hub = sceneSetPlan(manifest, (id) => `id-${id}`).find((p) => p.sourceId === "the-city");
+  assert.deepEqual(hub.gridScale, { distance: 50, units: "m" }, "a 50 px square on a painting at 1 m a pixel is 50 m");
+  // As found on the live server on 24 November: a square grid of 50 px labelled 5 ft, so the ruler read tenfold small.
+  assert.deepEqual(gridScaleUpdate({ type: 1, size: 50, distance: 5, units: "ft" }, hub.gridScale), { "grid.distance": 50, "grid.units": "m" });
+  assert.equal(gridScaleUpdate({ type: 1, size: 50, distance: 50, units: "m" }, hub.gridScale), null, "nothing to write once it reads true");
+  assert.equal(gridScaleUpdate({ type: 1, size: 50, distance: 5, units: "ft" }, null), null, "a scene with no gridScale is left alone");
+  const update = gridScaleUpdate({ type: 1, size: 50, distance: 5, units: "ft" }, hub.gridScale);
+  assert.deepEqual(Object.keys(update).sort(), ["grid.distance", "grid.units"], "the label only: never the squares' size, the type or a Tile");
+
+  const build = readFileSync(path.join(repoRoot, "module/blank-inheritance/scripts/foundry/scene-build.mjs"), "utf8");
+  assert.match(build, /gridScaleUpdate\(adopted\.grid, plan\.gridScale\)/, "the sync corrects the adopted hub's grid label");
+});
+
+test("a scene the pipeline builds takes its gridScale into its grid, and one without keeps the default", () => {
+  const small = {
+    artRoot: "modules/blank-inheritance/assets/scenes",
+    groups: [{ id: "g", name: "G" }],
+    scenes: [
+      { id: "scaled", name: "Scaled", art: "a", group: "g", kind: "beat", order: 1, gridScale: { distance: 10, units: "m" } },
+      { id: "plain", name: "Plain", art: "b", group: "g", kind: "beat", order: 2 }
+    ]
+  };
+  const plans = sceneSetPlan(small, (id) => `id-${id}`);
+  const scaled = plans.find((p) => p.sourceId === "scaled").data.grid;
+  assert.equal(scaled.distance, 10);
+  assert.equal(scaled.units, "m");
+  assert.equal(scaled.type, 0, "still gridless: the scale is a label");
+  const plain = plans.find((p) => p.sourceId === "plain");
+  assert.equal(plain.gridScale, null);
+  assert.equal(plain.data.grid.distance, undefined, "no gridScale, no distance written: Foundry's and the system's own default stands");
+});
+
+test("Foundry's own Scene keeps the two grid fields the label is written to (contract, the local Foundry tree)", (t) => {
+  const file = path.join(repoRoot, "foundryvtt/Foundry Virtual Tabletop/resources/app/common/documents/scene.mjs");
+  if (!existsSync(file)) return t.skip("the local Foundry tree is not here");
+  const source = readFileSync(file, "utf8");
+  const grid = source.slice(source.indexOf("grid: new fields.SchemaField"), source.indexOf("grid: new fields.SchemaField") + 1200);
+  assert.match(grid, /distance: new fields\.NumberField/, "Scene grid.distance");
+  assert.match(grid, /units: new fields\.StringField/, "Scene grid.units");
 });

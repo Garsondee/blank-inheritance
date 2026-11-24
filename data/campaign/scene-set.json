@@ -55,6 +55,7 @@
       "width": 12400,
       "height": 12400,
       "adoptSceneNamed": "Campaign Map",
+      "gridScale": { "distance": 50, "units": "m" },
       "blurb": "The city, as the Directorate draws it."
     },
     {

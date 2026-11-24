@@ -16,7 +16,7 @@
  * half that talks to Foundry.
  */
 
-import { pinJournalPage, sceneSetPlan, scenesForWorld, soundscapeIdFor, validateSceneSet } from "../core/generators/scene-set.mjs";
+import { gridScaleUpdate, pinJournalPage, sceneSetPlan, scenesForWorld, soundscapeIdFor, validateSceneSet } from "../core/generators/scene-set.mjs";
 import { FALLBACK_LOBBY_SEED, isRetired, isStrayFallbackLobby } from "../core/retire.mjs";
 import { releaseRetired, retireDocument } from "./retire.mjs";
 import { sceneCalibration } from "../core/travel-animation.mjs";
@@ -448,6 +448,14 @@ export async function buildSceneSet({ notify = true, activateLanding = false } =
         if (plan.kind === "hub" && (adopted.tokenVision || adopted.fog?.exploration)) {
           await adopted.update({ tokenVision: false, "fog.exploration": false });
           report.problems.push(`"${plan.data.name}": token vision and fog were on; turned off so players can read the whole map`);
+        }
+        // The THIRD exception (Ingram, 2026-11-24): the grid's distance label, so that Foundry's ruler reads the map's
+        // real scale (The City: a 50 px square on a painting at 1 m a pixel is 50 m, not "5 ft"). A label, not
+        // geometry: the squares' size and every Tile stay exactly as she built them.
+        const gridFix = gridScaleUpdate(adopted.grid, plan.gridScale);
+        if (gridFix) {
+          await adopted.update(gridFix);
+          report.problems.push(`"${plan.data.name}": its grid now reads ${plan.gridScale.distance} ${plan.gridScale.units} a square, the map's real scale`);
         }
         report.updated.push(plan.data.name);
         report.adopted = [...(report.adopted ?? []), `"${plan.data.name}" is the real, existing "${adoptedOriginalName}" (${adopted.id})`];
