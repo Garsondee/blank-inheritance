@@ -2589,8 +2589,9 @@ once he has told them (D161).
 - **Each step.** Helpful: ◇ he tells them everything he is allowed, before they ask, and warns them before anybody
   else talks to them. Friendly: he answers fully, inside his rule, and keeps their secrets. Indifferent: he
   answers by the book. Unfriendly or worse: he says only that he is not allowed to.
-- **Known by.** Medicine, or Society: the island's staff. ◇ What the staff know of him is learned at an easy DC
-  for the six's level, never at his own, which would hide even that (for the Rules Agent).
+- **Known by.** Medicine or Society, easy (13), at the six's level, not his: what the island's staff know of him
+  (head of Medical, tells a patient the truth or that he may not say, does everything left-handed). Nothing deeper
+  is learned this way: his level for talk (15) guards the rest.
 - **Knows.** Freely: what his screen does in general, and the cuff's answer. Pressed: that he is not allowed to
   say what irregular means. Never: what it means, or whose initial the S. is.
 - **Level.** ◇ 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
