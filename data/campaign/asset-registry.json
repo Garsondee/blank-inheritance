@@ -2345,6 +2345,19 @@
       "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-ferry. A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
+      "id": "place-intake-medicals",
+      "kind": "image",
+      "category": "scenes",
+      "path": "reviews/plot-2.0/art/images/place-intake-medicals.png",
+      "assignedTo": {
+        "kind": "scene",
+        "ref": "b1c1e1s3-intake-medicals"
+      },
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "place-intake-medicals.png",
+      "note": "Plot 2.0 painting for Intake Medicals (B1.C1.E1.S3), stage b1c1e1s3-intake-medicals, chosen in round 13. A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
       "id": "place-the-checkpoint",
       "kind": "image",
       "category": "scenes",

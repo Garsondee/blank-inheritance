@@ -78,6 +78,12 @@
    "art": "place-home-letter-on-the-mat",
    "name": "The Road In: home",
    "why": "one road of the six's arrival (B1.C1.E1.S2)"
+  },
+  {
+   "id": "b1c1e1s3-intake-medicals",
+   "art": "place-intake-medicals",
+   "name": "Intake Medicals",
+   "why": "the grilled counter, the benches, the doctor behind his screen (B1.C1.E1.S3)"
   }
  ]
 }

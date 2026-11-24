@@ -1,0 +1,277 @@
+{
+ "stage": "b1c1e1s3-intake-medicals",
+ "by": "claude",
+ "date": "2026-11-24",
+ "approved": {
+  "by": "the Boss, under D153",
+  "date": "2026-11-24"
+ },
+ "corrections": [
+  {
+   "what": "horizon",
+   "value": 0.53,
+   "reason": "Kept the machine's 0.531, checked by eye: a standing eye sits partway up the counter's grille, above the counter's wooden top (0.61) and below the grille's top rail (0.44), and the two vanishing points it found (far left and far right) agree on it."
+  },
+  {
+   "what": "eyeHeight",
+   "value": 1.6,
+   "reason": "A standing eye in the hall, like the ferry's deck: the painter stands among the benches, looking across at the counter."
+  },
+  {
+   "what": "floor",
+   "replace": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0.78
+     ],
+     [
+      0.44,
+      0.75
+     ],
+     [
+      0.59,
+      0.72
+     ],
+     [
+      0.7,
+      0.75
+     ],
+     [
+      0.76,
+      0.78
+     ],
+     [
+      0.76,
+      1
+     ]
+    ]
+   ],
+   "reason": "The hall's floor runs from the foot of the counter (about 0.72 to 0.75, not the counter's top at 0.59, where the machine stopped) to the front, and from the left wall to the doctor's desk. The desk at the right (x past 0.76) is furniture in the foreground, not floor; the benches stand on the floor and are kept in it."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "morning-sun",
+   "at": [
+    0.95,
+    0.2
+   ],
+   "colour": [
+    255,
+    214,
+    160
+   ],
+   "kind": "window",
+   "intensity": 0.9,
+   "below": 0.95,
+   "reason": "Low morning sun from the right, through the tall windows: the window bars' shadows fall leftwards across the wall, the screen and the floor. The key light, and the only shadow.",
+   "key": true
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "green-room",
+   "at": [
+    0.3,
+    0.15
+   ],
+   "colour": [
+    150,
+    180,
+    165
+   ],
+   "kind": "window",
+   "intensity": 0.3,
+   "below": 0.9,
+   "reason": "The shade of the hall: green walls and dark wood. A cool fill, so the cards in shadow match the room."
+  },
+  {
+   "what": "shaft",
+   "id": "right-window-sun",
+   "from": [
+    0.85,
+    0.3
+   ],
+   "to": [
+    0.62,
+    0.84
+   ],
+   "width": [
+    0.07,
+    0.22
+   ],
+   "colour": [
+    255,
+    214,
+    160
+   ],
+   "strength": 0.6,
+   "reason": "The far right window's light, down across the screen to the bright squares on the floor in front of it."
+  },
+  {
+   "what": "shaft",
+   "id": "middle-window-sun",
+   "from": [
+    0.67,
+    0.28
+   ],
+   "to": [
+    0.47,
+    0.88
+   ],
+   "width": [
+    0.06,
+    0.2
+   ],
+   "colour": [
+    255,
+    214,
+    160
+   ],
+   "strength": 0.5,
+   "reason": "The middle window's light, down to the patch of window squares on the floor between the benches and the screen."
+  },
+  {
+   "what": "dust",
+   "value": 0.7,
+   "reason": "An old hall full of paper, in strong morning beams: dust is right here, but kept to the two shafts and used sparingly, as she asked."
+  },
+  {
+   "what": "mark",
+   "id": "at-the-screen",
+   "at": [
+    0.68,
+    0.85
+   ],
+   "label": "the doctor, at his screen",
+   "reason": "Doctor Mordant beside his privacy screen, at the corner of his desk of sample tubes, in the sun: the one the scene turns on, on the right of the open middle."
+  },
+  {
+   "what": "mark",
+   "id": "at-the-counter",
+   "at": [
+    0.53,
+    0.75
+   ],
+   "label": "the clerk, at the grilled counter",
+   "reason": "Mr. Seki at the counter's middle window, where the stamps and forms are: far back, small, the room's centre."
+  },
+  {
+   "what": "mark",
+   "id": "bench-loud",
+   "at": [
+    0.14,
+    0.75
+   ],
+   "label": "Section Eight: the loud one, at the bench end",
+   "reason": "Section Eight wait along the benches, spread so no card hides another (the first proof had them overlapping). The loud one at the back of the benches, standing."
+  },
+  {
+   "what": "mark",
+   "id": "bench-writing",
+   "at": [
+    0.25,
+    0.79
+   ],
+   "label": "Section Eight: the one writing",
+   "reason": "The second of Section Eight, on the middle bench, writing."
+  },
+  {
+   "what": "mark",
+   "id": "bench-third",
+   "at": [
+    0.37,
+    0.77
+   ],
+   "label": "Section Eight: the third",
+   "reason": "The third of Section Eight, at the front bench’s end, looking toward the screen."
+  },
+  {
+   "what": "lamp",
+   "id": "L1",
+   "action": "reject",
+   "reason": "Sunlight on the back wall, not a light source: the sun through the windows makes it."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Sunlight on the privacy screen's cloth, not a light source."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "A sunlit lamp bracket on the wall, unlit."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "The window itself: replaced by the morning sun from the right, which is where its light comes from."
+  },
+  {
+   "what": "lamp",
+   "id": "L12",
+   "action": "reject",
+   "reason": "Sunlight on the screen's frame, not a light source."
+  },
+  {
+   "what": "lamp",
+   "id": "L3",
+   "action": "reject",
+   "reason": "A pool of sun on the far bench: drawn by the shafts, not a light of its own."
+  },
+  {
+   "what": "lamp",
+   "id": "L4",
+   "action": "reject",
+   "reason": "Sun on the counter's front: drawn by the shafts, not a light of its own."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "Sun on a bench back: drawn by the shafts, not a light of its own."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "The window squares on the floor: the right window's shaft lands here."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Sun on the counter's front: drawn by the shafts, not a light of its own."
+  },
+  {
+   "what": "lamp",
+   "id": "L10",
+   "action": "reject",
+   "reason": "The window squares on the floor: the middle window's shaft lands here."
+  },
+  {
+   "what": "lamp",
+   "id": "L11",
+   "action": "reject",
+   "reason": "Sun on the floor by the desk: drawn by the shafts, not a light of its own."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "The doctor's desk at the right edge, cut by the frame. Nobody stands behind it (the marks keep clear), so it need not hide anyone."
+  },
+  {
+   "what": "note",
+   "reason": "The gooseneck lamp over the desk is left off: its shade is dark, and the room is lit by the sun alone. No person is painted in the picture (D166): the benches, the counter and the screen are empty for the cards."
+  }
+ ]
+}
