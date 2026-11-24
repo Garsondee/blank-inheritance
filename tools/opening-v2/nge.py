@@ -118,26 +118,44 @@ def vhs_damage(img, frame, band_y=0.5, band_h=0.075, tear=0.033, fizz=0.4, dropo
 
 NGE_WORDMARK = "BLΛNK INHERITΛNCE"
 
+# LEMON MILK's capitals stand taller than the old serif's at the same width, so the blade kanji's tops covered half
+# the words (draft 4's first critique pass). Its wordmark, and 第一部 above it, sit this much higher (layout px).
+LIFT = {"lemon": -16.0, "lemon-xb": -30.0, "lemon-xbi": -30.0}
+
+
+def wordmark_y(face):
+    """Where a face's wordmark is centred, in the old 1440 x 1080 layout."""
+    return OLOGO.WORDMARK_Y + LIFT.get(face, 0.0)
+
 
 @lru_cache(maxsize=6)
 def title_parts(scale, face="nge"):
     """The old logo's parts, drawn afresh at `scale` times its 1440x1080 layout so a huge title stays sharp:
     {"wordmark": alpha, "kanji": (rgb, alpha), "kanji_alpha": alpha, "book": (rgb, alpha)}, each on a canvas of
-    (1080 * scale) x (1440 * scale). `face` is "nge" (the old wide serif, A's as lambdas) or "lemon" (LEMON MILK
-    Bold Italic, which Ingram picked earlier the same day; she asked to see both)."""
+    (1080 * scale) x (1440 * scale). `face` is "nge" (the old wide serif, A's as lambdas), "lemon" (LEMON MILK
+    Bold Italic, draft 3's other title), or "lemon-xb" and "lemon-xbi" (LEMON MILK made extra bold, upright and
+    italic: her word on draft 3b)."""
     W, H = int(round(OW * scale)), int(round(OH * scale))
     fonts = os.path.join(K.ROOT, "third-party", "fonts")
     # the wordmark, as wide as the old one: 1300 px of the 1440 layout
     if face == "nge":
         wm = OLOGO._text_mask(NGE_WORDMARK, os.path.join(fonts, "NotoSerifCJKjp-Black.otf"), int(104 * scale * 1.4),
                               stretch=1.08, tracking=int(3 * scale))
+    elif face in ("lemon-xb", "lemon-xbi"):
+        # Ingram on draft 3b: "I personally like the Lemon Milk font in extra bold but I'm not sure about italic".
+        # The free LEMON MILK stops at Bold, so extra bold is Bold grown evenly, its spacing kept (type_ref.py).
+        import type_ref as TR
+        from PIL import ImageFont
+        name, grow = TR.WEIGHTS["extrabold" if face == "lemon-xb" else "extrabolditalic"]
+        f = ImageFont.truetype(os.path.join(TR.LEMON, name), int(104 * scale * 1.4))
+        wm = TR.draw_spaced("BLANK INHERITANCE", f, int(round(grow * TR.cap_height(f))))
     else:
         wm = OLOGO._text_mask("BLANK INHERITANCE", os.path.join(fonts, "lemon-milk", "LEMONMILK-BoldItalic.otf"),
                               int(104 * scale * 1.4), stretch=1.0, tracking=int(2 * scale))
     target = 1300 * scale
     wm = cv2.resize(wm, (int(target), max(1, int(wm.shape[0] * target / wm.shape[1]))), interpolation=cv2.INTER_AREA)
     a = np.zeros((H, W), np.float32)
-    OLOGO._place(a, wm, W / 2, OLOGO.WORDMARK_Y * scale)
+    OLOGO._place(a, wm, W / 2, wordmark_y(face) * scale)
     parts = {"wordmark": a}
     # the blade kanji, laid out as the old logo lays them, then leaned forward
     ka = np.zeros((H, W), np.float32)
@@ -165,7 +183,7 @@ def title_parts(scale, face="nge"):
     bk = OLOGO._text_mask("第一部", os.path.join(fonts, "NotoSerifCJKjp-Bold.otf"), int(OLOGO.BOOK_SIZE * scale),
                           stretch=1.4, tracking=int(4 * scale))
     m = np.zeros((H, W), np.float32)
-    OLOGO._place(m, bk, W / 2, OLOGO.BOOK_Y * scale)
+    OLOGO._place(m, bk, W / 2, (OLOGO.BOOK_Y + LIFT.get(face, 0.0)) * scale)
     grown = cv2.dilate(m, kern)
     alpha = 1.0 - (1.0 - m) * (1.0 - grown)
     prem = (np.array(OLOGO.BOOK_FILL, np.float32) / 255 * m[..., None]

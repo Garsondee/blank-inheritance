@@ -1,0 +1,16 @@
+{
+ "$comment": "Other ways to cut a shot, set beside the main cut for Ingram to choose (render.py full --only V14 --variant NAME). Each names the shots that change and only the settings that differ from cut.json.",
+ "italic": {
+  "V14": {
+   "face": "lemon-xbi",
+   "dress": {"lemon-xbi": "title-marble-italic-1line-a.png"},
+   "note": "OPTION: the title in italic (LEMON MILK extra bold italic), dressed in the same marble"
+  }
+ },
+ "texture": {
+  "V14": {
+   "dress": {},
+   "note": "OPTION: her own method: Midjourney's whole-screen marble, cut out by the letters"
+  }
+ }
+}

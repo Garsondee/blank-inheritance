@@ -1,5 +1,5 @@
 {
- "$comment": "The new opening (bi-aw6), draft 3, after Ingram's notes of 24 November: fewer shots, less text, each line in at once and held, the camera always moving slowly, the old opening's splash, tape and title brought back. Shots start at a song bar and beat (bar 1 = the mix's own first bar, which starts at mixStart) or at a track time, and end where the next begins.",
+ "$comment": "The new opening (bi-aw6), draft 4, after Ingram's notes on draft 3b: paintings over masks, the push into Kurose with the old speed lines as the intro, every camera move at one speed from cut to cut with hits on the music, and a range of transitions ('in' on the shot coming in: cut, flash, ol, luma, white, black; dur in seconds). Shots start at a song bar and beat (bar 1 = the mix's own first bar, which starts at mixStart) or at a track time, and end where the next begins.",
  "audio": "artwork/title-sequences/opening/v2/audio/heroes-v3b.wav",
  "strokes": "artwork/title-sequences/opening/v2/audio/opening-v3b-strokes.json",
  "mixStart": 4.6769,
@@ -8,35 +8,26 @@
   {
    "id": "V01",
    "kind": "preroll",
-   "at": {
-    "t": 0.0
-   },
+   "at": {"t": 0.0},
    "playClears": 1.25,
-   "note": "the tape before the programme: PLAY, the tracking hunting and locking, as in the old opening; the siren far off"
+   "note": "the tape before the programme: PLAY, the tracking hunting and locking; the siren far off"
   },
   {
    "id": "V02",
-   "kind": "splash",
-   "at": {
-    "t": 1.3
-   },
-   "flareAt": 1.6,
-   "burstAt": 2.3692,
-   "note": "the old opening's bubble splash: the blue ring on the first snare accent, the white rings on the second, bloom to white"
+   "kind": "uphere",
+   "at": {"t": 1.3},
+   "image": ["place-from-up-here.png"],
+   "events": {"flare": 1.6, "in": 1.85, "burst": 4.6769, "kicks": [2.3711, 3.5196]},
+   "zoom": [1.02, 1.9],
+   "kick": 0.03,
+   "note": "the splash's blue ring, then her From Up Here: the old push into Kurose with its hand-drawn speed lines, landing on the island as the splash bursts"
   },
   {
    "id": "V03",
    "kind": "letter",
-   "at": {
-    "t": 2.7
-   },
-   "events": {
-    "name": 4.6769,
-    "strike": 6.2154,
-    "pen": 6.9846,
-    "stamp": 7.7538
-   },
-   "note": "the white becomes the call-up letter; each march stroke does one thing to it",
+   "at": {"t": 4.6769},
+   "events": {"name": 6.2154, "strike": 6.9846, "pen": 7.7538, "stamp": 9.2923},
+   "note": "out of the burst's white, the call-up letter; each march stroke does one thing to it",
    "text": {
     "head": "THE DIRECTORATE · KUROSE",
     "called": "CALLED TO SERVICE",
@@ -52,154 +43,100 @@
   {
    "id": "V04",
    "kind": "bells",
-   "at": {
-    "bar": 3
-   },
-   "note": "the camera tracks along the hill of twenty bells, every one a different nation's",
-   "bells": [
-    "bell-01.png",
-    "bell-02.png",
-    "bell-03.png",
-    "bell-04.png",
-    "bell-05.png",
-    "bell-06.png",
-    "bell-07.png",
-    "bell-08.png",
-    "bell-09.png",
-    "bell-10.png",
-    "bell-11.png",
-    "bell-13.png",
-    "bell-15.png",
-    "bell-16.png",
-    "bell-18.png",
-    "bell-19.png",
-    "bell-22.png",
-    "bell-23.png",
-    "bell-25.png",
-    "bell-26.png"
-   ],
+   "at": {"bar": 3},
+   "in": {"kind": "ol", "dur": 1.2},
+   "image": ["bells-hill-b.png", "bells-hill.png"],
+   "track": [0.30, 0.70],
+   "note": "the bells on the hill, every one a different nation's; the camera tracks along them",
+   "bells": ["bell-01.png", "bell-02.png", "bell-03.png", "bell-04.png", "bell-05.png", "bell-06.png", "bell-07.png",
+             "bell-08.png", "bell-09.png", "bell-10.png", "bell-11.png", "bell-13.png", "bell-15.png", "bell-16.png",
+             "bell-18.png", "bell-19.png", "bell-22.png", "bell-23.png", "bell-25.png", "bell-26.png"],
    "text": {
-    "line": "THE COUNT OF THE BELLS IS READ ON THE RADIO WITH THE WEATHER.",
-    "ghost": "鐘",
+    "lines": [["THE COUNT OF THE BELLS IS READ ON THE RADIO WITH THE WEATHER.", 0.9, 0.83]],
     "kanji": "鐘",
-    "english": "BELL"
+    "english": "BELL",
+    "kanjiAt": [0.93, 0.07],
+    "kanjiColour": "vermilion"
    }
   },
   {
    "id": "V05",
    "kind": "heat",
-   "at": {
-    "bar": 6
-   },
-   "lineAt": 23.6,
-   "note": "her mitflit on the rooftop in the summer heat (the old R15), with its approved haze and slow pan",
+   "at": {"bar": 6},
+   "in": {"kind": "ol", "dur": 1.2},
+   "image": ["R15-mitflit.png"],
+   "note": "her mitflit on the rooftop in the summer heat (the old R15), with its approved haze",
    "text": {
-    "lines": [
-     "THE OLD FAMILIES LEAVE THEM A SAUCER,",
-     "AND DO NOT SEE THEM."
-    ],
+    "lines": [["THE OLD FAMILIES LEAVE THEM A SAUCER,", 1.9, 0.80], ["AND DO NOT SEE THEM.", 1.9, 0.858]],
+    "size": 0.036,
     "kanji": "孤独",
-    "english": "SOLITUDE"
+    "english": "SOLITUDE",
+    "kanjiAt": [0.92, 0.08],
+    "kanjiColour": "darkred",
+    "kanjiIn": 1.0
    }
   },
   {
    "id": "V06",
-   "kind": "space",
-   "at": {
-    "bar": 9
-   },
-   "ship": "m3-ship-a.png",
-   "events": {
-    "moon": 33.2,
-    "lash": 33.6,
-    "strike": 35.06
-   },
-   "note": "the ship waits in the sky; the moon's lightning crawls towards it with the cymbal swell, and strikes as the choir comes in",
+   "kind": "painting",
+   "at": {"bar": 9},
+   "in": {"kind": "ol", "dur": 1.0},
+   "image": ["history-the-offer-2x.png", "history-the-offer.png"],
+   "from": [0.43, 0.50, 1.04],
+   "to": [0.57, 0.47, 1.10],
+   "note": "the makers' ship waits in the sky (her chosen offer picture)",
    "text": {
-    "inside": [
-     "SIXTY THOUSAND ABOARD"
-    ],
-    "line": "IT STOPPED IN THE SKY, AND ASKED.",
+    "lines": [["IT STOPPED IN THE SKY, AND ASKED.", 0.6, 0.83]],
     "kanji": "申し出",
-    "english": "OFFER"
+    "english": "OFFER",
+    "kanjiAt": [0.93, 0.07]
    }
   },
   {
    "id": "V07",
-   "kind": "fall",
-   "at": {
-    "bar": 11
-   },
-   "note": "the choir: out of the white, a star falling slowly across the night",
-   "text": {
-    "line": "THEY SAY A STAR FELL.",
-    "kanji": "流星",
-    "english": "FALLING STAR"
-   }
+   "kind": "strike",
+   "at": {"bar": 10},
+   "in": {"kind": "luma", "dur": 1.0},
+   "night": "ship-night.png",
+   "struck": "ship-strike.png",
+   "ship": "m3-ship-a.png",
+   "moon": [0.095, 0.155],
+   "shipAt": [0.44, 0.28],
+   "reachTo": [0.70, 0.30],
+   "from": [0.48, 0.50, 1.0],
+   "to": [0.46, 0.46, 1.06],
+   "events": {"moon": 32.6, "lash": 33.6, "strike": 35.06},
+   "note": "night: the moon's lightning crawls across the sky on the cymbal swell and strikes the ship as the choir comes in"
   },
   {
    "id": "V08",
+   "kind": "fall",
+   "at": {"bar": 11},
+   "image": "ship-falls.png",
+   "fallAt": [0.34, 0.625],
+   "whiteIn": 0.7,
+   "note": "the choir: out of the white, the ship falls far off, burning, like a falling star",
+   "text": {
+    "lines": [["THEY SAY A STAR FELL.", 0.7, 0.83]],
+    "size": 0.040,
+    "kanji": "流星",
+    "english": "FALLING STAR",
+    "kanjiAt": [0.93, 0.07],
+    "kanjiIn": 0.9
+   }
+  },
+  {
+   "id": "V09",
    "kind": "strip",
-   "at": {
-    "bar": 12,
-    "beat": 1
-   },
-   "events": {
-    "one": 39.2923,
-    "three": 44.6769
-   },
-   "stampX": [
-    0.3,
-    0.55
-   ],
-   "note": "the bell recorder's strip, the camera tracking along it: a red 1 on the first horn, a red 3 on the second",
-   "entries": [
-    [
-     "06:40",
-     "THE DREAMER",
-     "|"
-    ],
-    [
-     "09:15",
-     "OLD SALT",
-     "||"
-    ],
-    [
-     "13:02",
-     "THE BANKER",
-     "|"
-    ],
-    [
-     "16:48",
-     "THE DREAMER",
-     "|"
-    ],
-    [
-     "21:30",
-     "OLD SALT",
-     "|||"
-    ],
-    [
-     "02:11",
-     "THE BANKER",
-     "||"
-    ],
-    [
-     "05:57",
-     "THE DAWNFLOWER",
-     "|"
-    ],
-    [
-     "11:26",
-     "OLD SALT",
-     "|"
-    ],
-    [
-     "14:09",
-     "THE DREAMER",
-     "||"
-    ]
-   ],
+   "at": {"bar": 12, "beat": 1},
+   "in": {"kind": "flash", "dur": 0.25},
+   "events": {"one": 39.2923, "three": 44.6769},
+   "stampX": [0.30, 0.55],
+   "bg": ["history-the-bell-recorder-2x.png", "history-the-bell-recorder.png"],
+   "note": "the bell recorder's strip, tracking along it in front of the recorder: a red 1 on the first horn, a red 3 on the second",
+   "entries": [["06:40", "THE DREAMER", "|"], ["09:15", "OLD SALT", "||"], ["13:02", "THE BANKER", "|"],
+               ["16:48", "THE DREAMER", "|"], ["21:30", "OLD SALT", "|||"], ["02:11", "THE BANKER", "||"],
+               ["05:57", "THE DAWNFLOWER", "|"], ["11:26", "OLD SALT", "|"], ["14:09", "THE DREAMER", "||"]],
    "text": {
     "one": "ONE IS SOMEBODY'S BAD DAY.",
     "three": "THREE, AND YOU GO HOME.",
@@ -208,79 +145,57 @@
    }
   },
   {
-   "id": "V09",
-   "kind": "frame",
-   "at": {
-    "bar": 15
-   },
-   "mask": "m1-digger-with-figure-16x9.png",
-   "note": "her own digger Frame, set in big stencil words, the camera tilting up it",
-   "text": {
-    "words": [
-     "RIVETED PLATE",
-     "BOILER",
-     "DIGGER"
-    ],
-    "caption": "FRAME · DIGGER PATTERN · 4772"
-   }
-  },
-  {
    "id": "V10",
-   "kind": "count",
-   "at": {
-    "bar": 16,
-    "beat": 1
-   },
-   "size": 0.62,
-   "note": "the third horn: seven, and Whale Night",
-   "text": {
-    "numeral": "7",
-    "lines": [
-     [
-      "SEVEN IS A RED COUNT.",
-      0.3
-     ],
-     [
-      "4797 · WHALE NIGHT · 212 DEAD",
-      2.3
-     ]
-    ],
-    "kanji": "警報",
-    "english": "ALARM"
-   },
-   "y": 0.42
+   "kind": "painting",
+   "at": {"bar": 15},
+   "image": ["digger-tall.png", "frame-section-nine-digger.png"],
+   "from": [0.5, 0.87, 1.0],
+   "to": [0.5, 0.50, 1.04],
+   "blur": true,
+   "caption": "FRAME · DIGGER PATTERN · 4772",
+   "note": "her own digger Frame: the camera tilts up it, from the small figure at its feet to the stack"
   },
   {
    "id": "V11",
    "kind": "count",
-   "at": {
-    "bar": 18
-   },
+   "at": {"bar": 16, "beat": 1},
+   "in": {"kind": "flash", "dur": 0.3},
+   "size": 0.62,
+   "y": 0.42,
+   "bg": ["history-whale-night-2x.png", "history-whale-night.png"],
+   "bgAt": [0.5, 0.45],
+   "bgGrade": [0.42, 0.44, 0.52],
+   "note": "the third horn: seven, over her Whale Night",
+   "text": {
+    "numeral": "7",
+    "lines": [["SEVEN IS A RED COUNT.", 0.3], ["4797 · WHALE NIGHT · 212 DEAD", 2.3]],
+    "kanji": "警報",
+    "english": "ALARM"
+   }
+  },
+  {
+   "id": "V12",
+   "kind": "count",
+   "at": {"bar": 18},
+   "in": {"kind": "flash", "dur": 0.3},
    "size": 0.6,
+   "y": 0.4,
    "sweep": 0.75,
    "note": "the last horn: nineteen, for nothing; then every line is blacked out",
    "text": {
     "numeral": "19",
-    "lines": [
-     [
-      "NINETEEN RANG FOR NOTHING.",
-      0.12
-     ]
-    ],
+    "lines": [["NINETEEN RANG FOR NOTHING.", 0.12]],
     "kanji": "警報",
     "english": "ALARM"
-   },
-   "y": 0.4
+   }
   },
   {
-   "id": "V12",
+   "id": "V13",
    "kind": "terrain",
-   "at": {
-    "bar": 19
-   },
+   "at": {"bar": 19},
    "travelRows": 4.9,
    "fadeOut": 0.7,
-   "note": "the Directorate's censored history as a landscape: the camera flies slowly over the page; a few words survive each line",
+   "note": "the Directorate's censored history as a landscape: the camera flies over the page at one speed",
    "text": {
     "kanji": "黒塗り",
     "english": "BLACKED OUT",
@@ -295,43 +210,24 @@
    }
   },
   {
-   "id": "V13",
+   "id": "V14",
    "kind": "title",
-   "at": {
-    "bar": 23
-   },
-   "face": "nge",
+   "at": {"bar": 23},
+   "face": "lemon-xb",
+   "marble": "marble-4.png",
+   "dress": {"lemon-xb": "title-marble-1line-a.png"},
    "loom": 0.035,
-   "events": {
-    "r08": 77.69,
-    "ignite": 78.5231,
-    "book": 79.898,
-    "r10": 81.6,
-    "dim": 83.0,
-    "sheens": [
-     [
-      73.2,
-      77.2
-     ],
-     [
-      79.2,
-      82.8
-     ]
-    ]
-   },
-   "note": "the old title, huge: the wide-serif wordmark in black marble with veins of gold under a soft spotlight; the old R08 light, the blade kanji igniting on bar 25, the crossed beams on bar 26"
+   "events": {"r08": 77.69, "ignite": 78.5231, "book": 79.898, "r10": 81.6, "dim": 83.0,
+              "sheens": [[73.2, 77.2], [79.2, 82.8]]},
+   "note": "the title, huge: LEMON MILK extra bold cut from black marble with gold veins under a soft spotlight; the old R08 light, the blade kanji igniting on bar 25, the crossed beams on bar 26"
   },
   {
-   "id": "V14",
+   "id": "V15",
    "kind": "tail",
-   "at": {
-    "t": 84.2
-   },
+   "at": {"t": 84.2},
    "typeAt": 84.6,
    "note": "the music has stopped: one typed line in the dark",
-   "text": {
-    "last": "Recorded, and not counted."
-   }
+   "text": {"last": "Recorded, and not counted."}
   }
  ]
 }

@@ -217,6 +217,105 @@ def shade_marble(mat, spot, sheen):
     return np.clip(rgb, 0, 1).astype(np.float32)
 
 
+# ---------------------------------------------------------------- draft 4: the Midjourney Agent's marble, masked by the type
+# Ingram on draft 3b: "Get Midjourney to produce a whole screen black marble with gold veins texture for you, don't
+# just use squiggly lines. Then use the text shape to mask it."
+
+def gold_of(tex):
+    """Where a marble photograph's veins are gold: warm, saturated and not dark. 0..1, h x w."""
+    mx, mn = tex.max(axis=2), tex.min(axis=2)
+    sat = (mx - mn) / (mx + 1e-4)
+    warm = np.clip((tex[..., 0] - tex[..., 2] - 0.03) / 0.12, 0, 1)
+    lit = np.clip((mx - 0.10) / 0.25, 0, 1)
+    return (np.clip((sat - 0.20) / 0.25, 0, 1) * warm * lit).astype(np.float32)
+
+
+def texture_marble(key, mask, tex):
+    """The title's stone from a texture (h x w x 3, 0..1): laid over the whole canvas of the letters (cover-fit), so
+    the letters cut it as a stencil cuts a slab; its gold found by colour; and the bevel from the letters' shape.
+    Cached per key, like black_marble."""
+    if key in _MATERIALS:
+        return _MATERIALS[key]
+    tex = tex() if callable(tex) else tex          # loaded only when the material is first built
+    h, w = mask.shape
+    th, tw = tex.shape[:2]
+    s = max(w / tw, h / th)
+    nw, nh = int(np.ceil(tw * s)), int(np.ceil(th * s))
+    t = cv2.resize(tex, (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+    x0, y0 = (nw - w) // 2, (nh - h) // 2
+    t = np.clip(t[y0:y0 + h, x0:x0 + w], 0, 1).astype(np.float32)
+    k = h / 1000.0
+    # a carved edge, not a pillow: a narrow chamfer (a short blur), its lit side a fine bright line
+    hi, lo = bevel(mask, light=(-0.25, -1.0), soft=max(0.8, 0.9 * k))
+    edge = np.clip(mask - cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=max(1, int(round(1.2 * k)))), 0, 1)
+    m = {"tex": t, "gold": gold_of(t) * mask, "hi": hi.astype(np.float32), "lo": lo.astype(np.float32),
+         "edge": edge.astype(np.float32)}
+    _MATERIALS[key] = m
+    return m
+
+
+def _soft_clip(rgb, knee=0.75):
+    """Bright colours roll off towards 1 instead of clipping flat: the brightest channel is compressed and the others
+    scaled with it, so a lit gold vein keeps its hue and stays gold, not white."""
+    m = rgb.max(axis=-1, keepdims=True)
+    over = np.maximum(m - knee, 0)
+    m2 = np.where(m > knee, knee + (1 - knee) * (1 - np.exp(-over / (1 - knee))), m)
+    return rgb * (m2 / np.maximum(m, 1e-6))
+
+
+def shade_texture(mat, spot, sheen):
+    """Light the textured stone as `shade_marble` lights the drawn one: darker than the light behind it, a soft
+    reflection on its polish, a fine lit edge where it was cut, and gold that catches the spotlight and the sheen."""
+    t = mat["tex"]
+    rgb = t * (0.55 + 0.75 * spot)[..., None] + (0.06 * sheen + 0.02 * spot)[..., None]
+    lit = mat["hi"] * (0.10 + 0.55 * spot + 0.35 * sheen) + mat["edge"] * (0.05 + 0.25 * spot)
+    rgb = rgb + lit[..., None] * np.array([0.90, 0.92, 1.0], np.float32)
+    rgb = rgb - (mat["lo"] * 0.03)[..., None]
+    glint = mat["gold"] * (0.10 + 0.60 * spot + 1.2 * sheen)
+    rgb = rgb + glint[..., None] * t
+    return np.clip(_soft_clip(rgb), 0, 1).astype(np.float32)
+
+
+# ---------------------------------------------------------------- draft 4: the letters dressed by Midjourney
+# Her doubt on draft 3b: "I tried using Midjourney for the text and didn't have much luck, maybe you will have better
+# luck? But Midjourney doesn't do a good job of keep consistent Font kerning and spacing." The Midjourney Agent
+# solved it by not letting Midjourney set the type: an edit of our own set title (type_ref.py), which it dresses as
+# carved black marble with a polished bevel, every letter staying on our outline. Here that picture is laid back onto
+# the title's letters by matching the set type's bounds, and cut out with our own letters, grown by the bevel.
+
+def dressed_marble(key, mask, dressed, ref_box, rim=0.055):
+    """The Midjourney-dressed title laid onto the title's own letters. `mask` is the wordmark (h x w) the title
+    draws; `dressed` the picture (h' x w' x 3) made from the set type whose ink box was `ref_box` (x0, y0, x1, y1,
+    in that picture's pixels); `rim` the bevel's width beyond the letters, as a share of the letters' height.
+    Returns layers like texture_marble's, and an "alpha": the letters grown by the bevel."""
+    if key in _MATERIALS:
+        return _MATERIALS[key]
+    dressed = dressed() if callable(dressed) else dressed
+    h, w = mask.shape
+    ys, xs = np.nonzero(mask > 0.5)
+    X0, Y0, X1, Y1 = xs.min(), ys.min(), xs.max(), ys.max()
+    x0, y0, x1, y1 = ref_box
+    sx, sy = (X1 - X0) / (x1 - x0), (Y1 - Y0) / (y1 - y0)
+    M = np.float32([[sx, 0, X0 - x0 * sx], [0, sy, Y0 - y0 * sy]])
+    t = cv2.warpAffine(dressed, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
+    t = np.clip(t, 0, 1).astype(np.float32)
+    r = max(1, int(round(rim * (Y1 - Y0))))
+    grown = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    alpha = np.clip(cv2.GaussianBlur(grown, (0, 0), max(0.8, r * 0.15)), 0, 1).astype(np.float32)
+    m = {"tex": t, "gold": gold_of(t) * alpha, "alpha": alpha}
+    _MATERIALS[key] = m
+    return m
+
+
+def shade_dressed(mat, spot, sheen):
+    """Light the dressed letters: Midjourney already carved and lit them, so the spotlight only lifts them a little
+    where it falls, and the sheen passes over their polish and catches the gold."""
+    t = mat["tex"]
+    rgb = t * (0.82 + 0.40 * spot)[..., None] + (0.05 * sheen)[..., None] * np.array([0.92, 0.94, 1.0], np.float32)
+    rgb = rgb + (mat["gold"] * (0.15 * spot + 1.0 * sheen))[..., None] * t
+    return np.clip(_soft_clip(rgb), 0, 1).astype(np.float32)
+
+
 def loom(img, amount=0.22, lift=0.0):
     """Perspective as if looking up at it: the top edge pulled in and down-scaled, the bottom pushed wide."""
     h, w = img.shape[:2]
