@@ -2287,12 +2287,13 @@ Kessel and the Young One:
   sittings and gives a second bowl to anybody who looks homesick. She carries the marker, and stands in the second
   queue: a cook has it.
 - *Mr. Seki,* the registry's clerk, elf-blooded, with a rubber stamp for every mood, who hums while he sorts and
-  wheels the sack over himself. He carries the marker too.
+  wheels the sack over himself. He stamps the intake forms at Intake Medicals. He carries the marker too.
 - *Range Officer Grell,* a hobgoblin with a whistle for every occasion, who has never once hit the plank whale
   himself, and is not up before seven. It is why the gnoll's dawn school works.
 
 **Section Eight.** The other first-years in the six's lessons, and the only people on the island as new as they
-are. They are in the Canteen, the lessons, the Board, Sports Day, the second queue and Visiting Day.
+are. They are at Intake Medicals, in the Canteen, the lessons, the Board, Sports Day, the second queue and
+Visiting Day.
 
 - *Thunderclap Mitsu,* orc-blooded, and named for her voice. She means to beat Section Nine at everything, and
   nearly does. Her family keeps a noodle stall on the Slope.
@@ -2578,6 +2579,28 @@ indifferent.
 - **Level.** ◇ 2, a freelance knight, for her statblock.
 - **Statblock.** The NPC Agent's, data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier,
   level 2, reworded for Kurose (provisional, ◇).
+
+**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, who tells a patient the
+truth about their blood, or says that he may not. Starts indifferent to the six, and friendly to a hidden recruit
+once he has told them (D161).
+
+- **Wins.** ◇ Honesty; and accepting the rule he keeps without pushing him to break it.
+- **Loses.** ◇ Trying to trick or press him into breaking it; going through his papers.
+- **Each step.** Helpful: ◇ he tells them everything he is allowed, before they ask, and warns them before anybody
+  else talks to them. Friendly: he answers fully, inside his rule, and keeps their secrets. Indifferent: he
+  answers by the book. Unfriendly or worse: he says only that he is not allowed to.
+- **Known by.** Medicine, or Society: the island's staff. ◇ What the staff know of him is learned at an easy DC
+  for the six's level, never at his own, which would hide even that (for the Rules Agent).
+- **Knows.** Freely: what his screen does in general, and the cuff's answer. Pressed: that he is not allowed to
+  say what irregular means. Never: what it means, or whose initial the S. is.
+- **Level.** ◇ 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
+  equals of the founders". The table never sees it. What it tells them comes through play: nothing they try on him
+  works, he sees what they hide with no roll, and no check of theirs finds out who he is.
+- **Statblock.** Wanted: asked of the NPC Agent.
+
+**Handout · The note on the desk.** Its words are the scene's: *T. Six of six. Keep them together. Talk to me
+before anyone talks to them. S.*, or, if one recruit is made, *T. Five of six. The sixth is made. Keep them
+together. Talk to me before anyone talks to them. S.* Read with no roll.
 
 ### How a scene is written here
 
@@ -2986,7 +3009,9 @@ off; Bragga's séance; the letter on the mat.
 ### Scene 3 · Intake Medicals
 
 The morning is a school crossed with a passport office. There is a form that asks for mother's maiden name twice.
-The staff are whispering about a pilot who has not turned up.
+A clerk stamps it at a grilled counter: Mr. Seki, from the registry, who hums, and has a rubber stamp for every
+mood. On the benches, waiting their turn, sit the other first-years, Section Eight: Thunderclap Mitsu, loudly;
+Ren, writing on something; and Lark. The staff are whispering about a pilot who walked out.
 
 A skeleton in a white coat takes their blood, one at a time, and tells each of them alone that the screen came
 back irregular, nothing to worry about. His badge says MORDANT. He does everything left-handed. His right cuff is
@@ -2996,9 +3021,27 @@ Talk to me before anyone talks to them. S.*
 
 (Who he is. One of the four founders, and the only one your players meet at once. He cannot tell them what
 irregular means, because the Directorate does not want anybody to know who its compatible pilots are before it
-does. He thinks the rule is stupid, says so, and keeps it. He never lies. He asks for mothers' names because he
-suspects that the trace runs through mothers. The screen is new this spring. These six are the first people he has
-ever tried it on, and six of six is why his note is so short.)
+does. He thinks the rule is stupid, says so, and keeps it. He does not lie to them about their blood: what he may
+not say, he says he may not. That is how he keeps a rule, and not a vow: he has kept the founders' secrets for two
+hundred years, and he lies, when he must, to keep them. He asks for mothers' names because he suspects that the
+marker runs through mothers. The screen is new this spring. These six are the first people he has ever tried it
+on, and six of six is why his note is so short. A new screen that says yes six times running is either broken or
+looking at something, so he folds it away after the six, and Section Eight, behind them on the benches, get the
+ordinary medical: the scales, a chest, a light in the eyes. T. is Takamine, the Deputy Director, who stands in for
+the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose
+initial it is, and nothing in the room tells them.)
+
+(A made recruit. A recruit who was made, not born, has no mother's maiden name to write, and leaves the line
+blank, or writes their maker's. The doctor reads that line first, and is not surprised by what comes back: he
+tells that recruit alone, as he tells each of them, *clean, nothing to worry about*. If the six compare their
+words, one of them heard a different one, and nobody can say why. And the note on his desk says *T. Five of six.
+The sixth is made. Keep them together. Talk to me before anyone talks to them. S.* His screen said yes five times
+running, and the sixth was as clean as he expected.)
+
+(A hidden recruit. If one of the six is of a people that is hiding, he sees it with no roll (D161). Behind the
+screen, with the needle in, he says it plainly and once: that he has seen what they hide, and that it stays with
+him. He says nothing more about it, then or later, unless the recruit raises it. He knows what it is to be looked
+at: he is a skeleton in a white coat. From then on he is that recruit's friend.)
 
 (And the hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone
 rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak: it is a
@@ -3008,17 +3051,45 @@ that if she is made whole, she will protect the city herself, and that the other
 and at last do something. Everything Rand does serves that. It kept the island's one honest paper archive, two
 hundred years of notes on rifts and on where taken things go, because it is looking for someone, and it took the
 archive with it when it went. It still crosses to the island at night on its kite, to read what is on the desks.
-Tonight it will read the note on that desk, and decide that six carriers in one section must be kept together at
-any cost. Where it lives is for the six to find: A hand on a kite, in Book Two.)
+Tonight it will read the note on that desk, and decide that the carriers in one section, six of six or five, must
+be kept together at any cost. Where it lives is for the six to find: A hand on a kite, in Book Two.)
 
 **To run it.** About fifteen minutes.
 
-- **Levers.** Ask about the cuff. Read the note on the desk. Ask what irregular means.
+- **Levers.** Ask about the cuff. Read the note on the desk. Ask what irregular means. Compare what each of them
+  was told.
 - **Landings.** *Who read the note.* They know, before anybody has told them, that somebody wants the six kept
   together. *Who asked about the hand.* Rand hears of it, and takes it as a compliment. From now on that player
-  sees the green ink first.
+  sees the green ink first. *Who heard clean.* If one of the six was made, and the six compare their words, one
+  heard a different word; nobody can say why, and it is a road to what irregular means. *Who was told privately.*
+  A hidden recruit has the doctor for a friend, and he keeps their secret always.
 - **Cannot happen.** He cannot be made to say what irregular means, and he does not lie to get out of it. He says
-  that he is not allowed to say.
+  that he is not allowed to say. Nobody hears another recruit's word unless that recruit tells it, and no roll
+  tells the others that a recruit is hiding.
+
+**The mechanics.** A talk · level 1 · six players
+
+- **Knows · The word.** Each recruit, alone behind the screen, hears that their blood came back irregular, nothing
+  to worry about. A made recruit hears *clean* (D160). Nobody hears another's word unless they are told it.
+- **Knows · The form.** It asks for a mother's maiden name twice. A made recruit leaves it blank, or writes their
+  maker's, and the doctor reads that line first.
+- **Person · Doctor Mordant.** Behind his screen, he wants each recruit's blood, and to say no more than he is
+  allowed.
+  - **Asked.** The cuff: it went its own way a long time ago. The word: irregular, and he is not allowed to say
+    what it means; he thinks the rule is stupid, and keeps it. The note: it is his, and he cannot talk about it.
+  - **Opens.** To a hidden recruit he says, plainly and once, that he has seen what they hide and that it stays
+    with him (D161); he is friendly to that recruit from then on.
+  - **Tell.** He does everything left-handed.
+- **Handout · The note on the desk.** On the doctor's desk, face up, for whoever looks.
+  - **What it does.** A mystery: who T. and S. are, and what six of six (or five of six) means.
+- **Clue · What irregular means.** The word itself, and the count on the note.
+  - **Roads.** Three: the note on the desk; the six comparing their words, when one heard *clean*; and asking the
+    doctor, who says plainly that he may not tell them.
+  - **Points to.** What irregular means, later in Book One.
+- **Clue · The cuff.** His right cuff is buttoned over nothing.
+  - **Roads.** Two: asking him about it; and watching him work left-handed, with no roll.
+  - **Points to.** The green ink; whoever asked about the hand sees it first.
+- **Pays.** Nothing in the rules. The scene pays knowledge, and, to a hidden recruit, an ally.
 
 ### Scene 4 · Assembly
 
@@ -6763,9 +6834,9 @@ misses everything.
 (What it says. The island looks after its own, and keeps the paper. The ward's book is the only place where every
 bruise in Book One is written down.)
 
-**Regulars.** *Doctor Mordant,* who keeps late hours, works one-handed, and never lies. Friendly, he sees any of
-the six at any hour, and a pilot who is hurt is patched before a walk. He is never unfriendly: he only becomes
-more exact. *The hand,* which keeps its own hours.
+**Regulars.** *Doctor Mordant,* who keeps late hours, works one-handed, and tells a patient the truth, or that he
+may not say. Friendly, he sees any of the six at any hour, and a pilot who is hurt is patched before a walk. He is
+never unfriendly: he only becomes more exact. *The hand,* which keeps its own hours.
 
 **The boon.** *Patched.* You wake with all your Hit Points, and whatever a night's rest and a doctor can mend is
 mended. That is all that it gives.

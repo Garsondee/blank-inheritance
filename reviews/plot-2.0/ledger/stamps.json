@@ -168,7 +168,7 @@
    "E-vial-asked": "191844364be2",
    "hyuck": "9a2d5c7d6847",
    "rupiah": "3129f5721102",
-   "shucks": "59f3c4f22fea",
+   "shucks": "6ba7dbb14379",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
    "the-nun": "4809806fe1fd",
@@ -180,7 +180,7 @@
    "croglang-hold": "ac7e4d6b54d0",
    "otari": "0bad864fcc19"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-24",
   "how": "re-read"
  },
  "P1.8": {
@@ -671,15 +671,20 @@
    "B1.C1.E1.S3": "c5db7d8e484e",
    "S-arm": "caf6410828da",
    "S-founders": "e97ab5e64a28",
-   "S-marker": "74d9da108511",
-   "shucks": "59f3c4f22fea",
+   "S-marker": "983eecee7347",
+   "shucks": "6ba7dbb14379",
    "rand": "9685b00ccb26",
    "mother": "1732ed2d08a3",
    "sarenrae": "0517fc15443a",
-   "the-six": "76202d237c4d",
+   "takamine": "66d333ef9697",
+   "seki": "4218e4081f3f",
+   "mitsu": "999b689a949a",
+   "ren": "1a0fb8bba7b3",
+   "lark": "5c1248e90343",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-24",
   "how": "re-read"
  },
  "B1.C1.E1.S4": {
@@ -3593,6 +3598,7 @@
  "B1/the-gallery": {
   "refs": {
    "B1/the-gallery": "e760bc2fa642",
+   "shucks": "6ba7dbb14379",
    "mother": "1732ed2d08a3",
    "hanae": "da79d82494c7",
    "kiri": "2c4fd74612bd",
