@@ -2370,7 +2370,7 @@ adds its own.)
 words:
 
 - **How long.** The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty
-  of them.
+  of those evenings.
 - **What it holds.** The people here talk as harshly as real people do. Before we start, we agree our lines and
   veils, and the table's safety tool.
 - **How deadly.** The hard fights are hard. But no recruit dies unless their player chooses it. If yours would
