@@ -1063,3 +1063,11 @@ summary: The hints are all of the above: Kamo is connected to priests and powerf
 words: 2026-11-24 · Boss Agent session
 did: The hints are texture in scenes/B1-kamo-ya.md, and the letter stays vague, with no secret in what the players can read. Ondine Ninebells is the Fey who cursed Mr. Ibuki (S-ibuki-curse; C83 tied to C84). Her rule, that what the players lean into becomes the next plot, is in HOUSE-STYLE.md section 9. The reason for the curse waits for her pick, through the Boss.
 status: done
+
+## C87 · Why Ondine cursed Mr. Ibuki: the kind lie
+when: 24 Nov 2026
+where: her pick, without changes, of the Boss Agent's option 1
+summary: Long ago Ondine came to Kurose hunting runaway servants of her household in the First World, a gnome family (gnomes first came out of the First World, and a few still slip out). The young kitsune clerk Ibuki looked her in the eye, lied beautifully, and sent her the wrong way; when she found out, she cursed him so that no lie of his would pass unseen again, and he has never told anyone why. The most honest man in City Hall is honest because he once told the bravest lie in the city. The runaway family's youngest is Hinata, Kamo-ya's gnome; that is why a powerful Fey took a petty commission from a duck shop: she was looking, and the song is her way of watching. So calling the Fey back becomes a real choice, and Hinata begs the six not to; lifting Ibuki's curse later means facing Ondine for both of them.
+words: 2026-11-24 · Boss Agent session
+did: S-ibuki-curse's truth, and S-hinata (new); Book Three's seed; scenes/B1-kamo-ya.md. Decided small (mine): six years ago, 4915; Hinata was fourteen; Ibuki was a junior clerk at City Hall's register of residents, which is where a hiding family comes for papers; she never learned his name; the duck costume is her hiding place, and Ondine, watching, has not recognised her.
+status: done

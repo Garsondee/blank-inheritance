@@ -7865,11 +7865,14 @@ is still open. It is a work list, and none of it is story yet.)
 - **Manako, once he is named.** Nothing follows yet, and two chapters later he is making Sap for the Directorate.
 - **Mr. Ibuki's curse** (yours, C83; the timing is open). A side quest: the six help him track down the Fey who
   cursed him, and turn the tables or force the curse undone. They get a good reward; unseen, he can now lie
-  without the foxfire, and tells nobody (S-ibuki-free). When it happens changes what his honesty means elsewhere,
-  and is not decided: before Founding Day (Book Two), his falling out with the mayor there could rest on a lie;
-  between Founding Day and the audit (Book Three), the book of promises that proves the broom could be one he has
-  doctored; after the audit and before the day (Book Four), the city empties on the word of a man who no longer
-  has to tell the truth; or after Book Four, it waits for Book Five, or for never.
+  without the foxfire, and tells nobody (S-ibuki-free). The Fey is Ondine Ninebells, who cursed him because he
+  once lied to save a family of runaway gnomes, and whose song still plays over Kamo-ya: lifting his curse means
+  facing her for him and for Hinata, the girl he lied for, who never knew his name (C87). When it happens changes
+  what his honesty means elsewhere, and is not decided: before Founding Day (Book Two), his falling out with the
+  mayor there could rest on a lie; between Founding Day and the audit (Book Three), the book of promises that
+  proves the broom could be one he has doctored; after the audit and before the day (Book Four), the city empties
+  on the word of a man who no longer has to tell the truth; or after Book Four, it waits for Book Five, or for
+  never.
 
 ## Flashback 4 · First on the Rock
 
@@ -8873,7 +8876,8 @@ holds it: C83, S-ibuki-curse, S-ibuki-free.
 
 > I want to talk about the Secretary to the Mayor. I love the idea that they were cursed, a Fey conflict that would be fairly typical and normal for a Fey like a Kitsune. When it happened it was meant to break the Secretary, maybe to make them unemployable in politics and instead they were wonderfully smart and turned it to their advantage. This could be a small side quest for the future where the players help the Secretary to track down the Fey who cursed them originally and turn the tides on them or force them to undo the curse, the players get a nice reward but the unseen effect of this is that the Secretary is now able to lie to everyone without being detected and they don't make it public knowledge that this has changed. That feels like a plot development which could have lots of impact if they become a character who has any conflict with the group later. This is a very very long term thing to think about, but I want it recorded so we don't forget it.
 
-**Kamo-ya, the quacking shop** (24 November). A low-stakes errand for Book One, on a liberty; the plan is in `scenes/B1-kamo-ya.md`, and the ledger holds C84 and C85.
+**Kamo-ya, the quacking shop** (24 November). A low-stakes errand for Book One, on a liberty; the plan is in
+`scenes/B1-kamo-ya.md`, and the ledger holds C84 and C85.
 
 > A fun location / two fun NPCs and a silly idea for a low stakes quest. The players come across a pair of employees who are working in a small compact but well maintained food shop which is open on two sides to the streets. It's a duck themed packaged food place, people come here to get cheap meals, but they have a problem. The owner got a very powerful Fey illusionist to add an illusion to the shop to "bring in more customers" and it worked... but a duck themed shop gets a duck themed song, so we have you produce a sound track which is generated programmatically, it's JUST QUACKS at different pitches in something approaching a song format. The song plays every minute of the day and night. The two employees should have thousand yard stares and the look of people on the edge of mental breakdowns (make both non-human). The quest is simple... the owner said to set this up and left to go on Safari to the other side of Golarion. The illusionist set it up and left back into the Fey Wild so they don't know how to undo the spell. The two employees are desperate and need the players help to fix the problem of which there will be plenty of possible solutions and we'll make it that we need at least three fun original ideas for how to stop the noise, then some rolls I make up and apply to see if it works. It's fun, it's low stakes, it's a chance for you to flex you comedy muscles (the houses around the shop must hate them) and it's great as low level content. The two employees are in duck costumes worn and falling off them. The store is extremely duck themed. Show me what you got.
 

@@ -91,3 +91,20 @@ together, and give Ibuki's side quest a face the six have already heard of.
   it becomes the next bit of plot; if not, it stays a shop with a song.
 - **Ondine Ninebells is the Fey who cursed Mr. Ibuki** (S-ibuki-curse). Why she wanted to punish him, and what the city
   or he did to upset another Fey so badly, is hers to choose; the Boss has put the options to her.
+
+## Underneath: the kind lie (24 November, C87, her pick)
+
+The surface stays a duck shop with a song. Underneath:
+
+- **Six years ago (4915, mine ◇)** Ondine Ninebells came to Kurose hunting a gnome family who had run from her household
+  in the First World. Mr. Ibuki, then a junior clerk at City Hall's register of residents, where a family in hiding
+  comes for papers, looked her in the eye, lied beautifully, and sent her the wrong way. She cursed him for it. He has
+  never told anyone why, and the family never learned his name.
+- **Hinata is that family's youngest.** She was fourteen then. The duck costume is her hiding place (◇).
+- **Why a great Fey took a duck shop's commission:** she was still looking. The song is her cover, and the lucky duck on
+  the counter is her way of watching the street. She has not recognised Hinata (S-hinata).
+- **What it does to the errand.** Most of the ways to stop the song are as silly as before. But *call the Fey back* is
+  now a real choice: Hinata begs the six not to, without saying why at first. Moving or blinding the anchor protects her
+  too. If the six press her, she tells them about the clerk who lied for her family, and does not know his name.
+- **What it pays later.** Lifting Mr. Ibuki's curse (Book Three's seed) means facing Ondine for both of them: the clerk
+  who lied, and the girl he lied for, who have never met. The six may be the ones who introduce them.

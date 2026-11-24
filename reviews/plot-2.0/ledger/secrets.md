@@ -554,9 +554,9 @@ mark: ● a briefing quotes a private message · ◇ the clause
 
 
 ## S-ibuki-curse · Why Mr. Ibuki cannot lie
-truth: The foxfire at his ears when he says anything untrue is a curse, laid on him by a Fey in a quarrel of the ordinary kitsune kind, meant to break him and make him unemployable in politics. He was clever enough to make it his fortune: the one honest man in City Hall, the keeper of the mayor's book of promises.
+truth: The foxfire at his ears when he says anything untrue is a curse. Six years ago (4915) Ondine Ninebells, a Fey of great power, came to Kurose hunting servants who had run from her household in the First World: a gnome family. Ibuki, then a junior clerk at City Hall's register of residents, looked her in the eye, lied beautifully, and sent her the wrong way. When she found out she cursed him, so that no lie of his would ever pass unseen again, meaning to break him and make him unemployable in politics (C87). He has never told anyone why. So the most honest man in City Hall is honest because he once told the bravest lie in the city. He was clever enough to make it his fortune: the one honest man in City Hall, the keeper of the mayor's book of promises.
 cover: All of City Hall knows that he cannot lie. Nobody asks why.
-holders: Mr. Ibuki · Ondine Ninebells, the Fey who cursed him (C86); why she did is hers to choose.
+holders: Mr. Ibuki · Ondine Ninebells, the Fey who cursed him (C86, C87) · the gnome family he saved, who never learned his name.
 table: never
 six: never
 world: never
@@ -574,3 +574,14 @@ world: never
 roads: B3
 pays: If he ever comes into conflict with the group, the one man everybody believes can deceive them all.
 mark: ◆ C83 · ◇ that no card may let a check find it
+
+## S-hinata · Who Hinata is, and why the shop sings
+truth: Hinata, the gnome at Kamo-ya, is the youngest of the family that ran from Ondine Ninebells's household in the First World. She was fourteen when a young clerk lied for them; she never knew his name. Ondine took Mr. Kamo's petty commission because she was still looking: the quacking song is her cover, and its anchor, the lucky duck on the counter, is her way of watching the street. She has not recognised Hinata, who has spent every day since inside a duck costume, under a noise nobody can think through.
+cover: A Fey illusionist did a silly job for a duck shop, and went home.
+holders: Hinata · her family · Ondine, in part: she is watching, and has not found her.
+table: never
+six: never
+world: never
+roads: B1
+pays: In the errand, "call the Fey back" stops being a joke: Hinata begs the six not to. Later, lifting Mr. Ibuki's curse means facing Ondine for both of them, the clerk who lied and the girl he lied for, who have never met.
+mark: ◆ C87 · ◇ the year, her age, the register, the costume as a hiding place
