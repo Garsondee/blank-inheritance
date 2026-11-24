@@ -34,6 +34,19 @@
         "note": "Ingram's own duck (Pixabay \"Duck Quack\" by iedurodrigues, Pixabay Content License, CREDITS.md), decoded to the 48 kHz WAV beside it. The same bytes every run (sha256 7e931139...)."
       },
       "note": "The Kamo-ya quack song (reviews/plot-2.0/scenes/B1-kamo-ya.md): a Fey illusion plays it over the shop once a minute, day and night, so it is a sound in the world on the environment channel, and loops exactly every 60 s (Stagecraft and Scene Agent, 24 November 2026). Held until Ingram confirms it by ear; Kamo-ya is not built yet."
+    },
+    "bells-many-towers": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Many Bells",
+      "loop": false,
+      "made": {
+        "tool": "tools/audio-sketches/many-bells.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: modal synthesis of 27 untuned swung bells and two tocsins in 18 towers, 380 m to 2.6 km away, seed 0x62656c6c (tools/audio-sketches/bells.mjs). The same bytes every run."
+      },
+      "note": "The cold open (bi-a67.31): every tower in the city ringing its bells at once, a ragged clamour of alarm and wonder, near and far; a one-shot of 80 s whose last 20 s are the tail (the Stagecraft and Scene Agent's brief, 24 November 2026). Its id names no city, because the players are not told where they are. Held until Ingram confirms it by ear."
     }
   }
 }
