@@ -103,3 +103,5 @@
 - 2026-11-23 · C82: a section of DEPTH.md keeps her far-off ideas in her own words · added D174 · changed none · removed none
 
 - 2026-11-24 · C95: the crew chiefs are her NPCs (D175) · added D175 · changed none · removed none
+
+- 2026-11-24 · C96: the boiler's heat track stays (D176) · added D176 · changed none · removed none

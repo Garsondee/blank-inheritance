@@ -1394,3 +1394,10 @@ topic: method
 from: C95
 in: pending, doc:FRAME-SCALE.md
 status: fixed
+
+## D176 · Every Frame keeps the boiler's heat track
+says: Every Frame has the boiler's heat track, from cold to redline, pushed for power at a risk: a push-your-luck that plain SF2E combat does not have. Vehicles have none. The numbers are tuned in FRAME-SCALE.md so that a push is a choice, never a habit, and the heat is a counter on the Frame's sheet and token, never tracked by hand.
+topic: method
+from: C96
+in: pending, doc:FRAME-SCALE.md
+status: fixed

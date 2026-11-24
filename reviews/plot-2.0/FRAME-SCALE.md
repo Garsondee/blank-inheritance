@@ -319,11 +319,15 @@ these are the things bolted on. Every one is mine (◇), for our talk.
    count: Piloting for tight ground, Crafting for a field repair, Perception for a weak point, Diplomacy or
    Intimidation through the loudhailer. A spellcaster's magic goes through the Frame and reaches across the city: a
    spell cast through it works at Frame scale, at a cost in heat.
-3. **The boiler: push it, at a risk.** Every Frame has a heat track from cold to redline, 0 to 6. Pushing the boiler
-   gives an extra action, a longer Stride or a bigger hit, for 2 heat. The Frame sheds 1 heat at the end of each
-   turn, or 3 if its pilot blows the whistle. At redline the boiler must vent: the Frame is slowed until it does, or
-   its pilot holds it with a Crafting check, and on a critical failure the boiler blows and the Frame is wrecked, its
-   pilot thrown clear (D148). It is push-your-luck, and it gives each Frame a sound and a mood.
+3. **The boiler: push it, at a risk.** Kept, by your choice of 24 November (D176). Every Frame has a heat track from
+   cold to redline, 0 to 6. Pushing the boiler gives an extra action, a longer Stride or a bigger hit, for 2 heat.
+   ◇ Tuned so that a push is a choice, not a habit: the Frame sheds 1 heat at the end of a turn in which it did not
+   push, or 3 if its pilot blows the whistle (an action). So three pushes in a row reach redline, and a push every
+   other turn climbs slowly enough to last a fight of four or five rounds. At redline the boiler must vent: the Frame
+   is slowed until it does, or its pilot holds it with a Crafting check, and on a critical failure the boiler blows
+   and the Frame is wrecked, its pilot thrown clear (D148). The heat is a counter on the Frame's sheet and token, as
+   SF2E's own effects carry one, so nobody tracks it by hand (D158). Vehicles have no boiler. It is push-your-luck,
+   and it gives each Frame a sound and a mood. ◇ Still to do: re-run step 2's numbers with pushes counted.
 4. **Tools do more than guns.** Each tool is a role action, as GM Core's starship scenes have them: two actions, a
    check, and four results.
    - The grab: hold a foe, lift a tram as a shield, catch something falling, steady a ferry.
@@ -577,7 +581,7 @@ What I would most like your feel on, in the order I think matters:
 
 1. **The second character.** Answered on 23 November (D158): a full second sheet, a statblock its pilot moves into
    and out of (step 6). And on 24 November (D175): the crew chiefs are your people, not the players' (step 4).
-2. **The boiler.** Is a heat track that you push for power, at the risk of blowing it, fun, or one more thing to track?
+2. **The boiler.** Answered on 24 November (D176): kept, tuned so that three pushes in a row reach redline (step 4).
 3. **Vehicles as support.** With the old 1950s military catalogue and the helicopter's Eyes, is the support game
    (spotting, running, screening, relaying, towing) fun enough for a player who picks a vehicle, or will they feel
    second to the Frames?

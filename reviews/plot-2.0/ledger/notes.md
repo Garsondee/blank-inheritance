@@ -1134,3 +1134,10 @@ where: the talk on the machines study (C69), answering, through the Boss Agent, 
 summary: She pressed the button "Your NPCs" (its wording was the Boss Agent's). Each machine's crew chief is one of the GM's people, not a third character for its player.
 words: 2026-11-24 · Boss Agent session
 status: open
+
+## C96 · The boiler: keep the heat track
+when: 24 Nov 2026
+where: the talk on the machines study (C69), answering "Should the Frames keep the boiler's heat track?" (or a once-a-fight push, or no boiler)
+summary: She pressed the button "Keep heat track".
+words: 2026-11-24 · the boiler: keep the heat track
+status: open
