@@ -2369,33 +2369,33 @@ adds its own.)
 **Handout · The page for the players.** Read aloud at the start of the Induction, with a copy for each player. Its
 words:
 
-- **How long.** The adventure runs for about four to five years of evenings, on Mondays. Book One is twenty to
-  forty of them.
-- **What it holds.** The people here talk as harshly as real people do. Before we start, we agree the lines and
-  veils, and the safety tool that the table will use.
-- **How deadly.** The hard fights are hard. But no recruit dies unless their player chooses it. When yours would
-  die, they are out of the fight instead, alive, and the fight ends another way: captured, rescued, surrendering
-  or pulling back.
-- **When you miss an evening.** Your recruit is away for a reason in the story (another duty, or Medical), and
-  comes to no harm while away.
+- **How long.** The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty
+  of them.
+- **What it holds.** The people here talk as harshly as real people do. Before we start, we agree our lines and
+  veils, and the table's safety tool.
+- **How deadly.** The hard fights are hard. But no recruit dies unless their player chooses it. If yours would
+  die, they drop out of the fight alive instead, and the fight ends another way: they are captured or rescued,
+  they surrender, or their side pulls back.
+- **When you miss an evening.** Your recruit is away on another duty, or kept in by the doctors, and comes to no
+  harm.
 - **Levels.** You level at milestones in the story, and the GM tells you when.
 - **Talking.** A good speech passes without a roll. If you would rather roll, roll.
-- **Hero points.** One each at the start of every evening, and more for heroic moments, up to three. Spend one to
-  reroll a check, or all of them to come back from the brink.
+- **Hero points.** You get one at the start of every evening, and more for heroic moments, up to three. Spend one
+  to reroll a check, or all of them to come back from the brink.
 - **Gear.** You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section
-  Nine is last in every queue. From your second level, each level brings promotion: credits to spend at the
+  Nine is last in every queue. From your second level, each level brings promotion, and credits to spend at the
   stores. For something nobody stocks, ask the quartermaster.
-- **Your machine.** At the live-fire exercise you pick a Frame or a vehicle, and it becomes a second sheet that
-  you play. A machine walks only when three things allow it: its plate is signed, it is inside the mile it has
-  leave for, and it fits where it is going.
-- **Liberty and standing.** An hour a day in the city is yours, and brings small boons. How the city's groups see
-  Section Nine moves with what you do.
-- **Who you can be.** Any people of the books, made peoples too. Ten backgrounds are Kurose's own, marked in the
-  terminal, and each pays off in the story; so do seven Lore skills of the city's own.
+- **Your machine.** At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet
+  that you play. A machine goes out only when three things are true: the island's fitter has signed it off, it
+  stays where it has leave to go, and it fits where it is going.
+- **Liberty and standing.** An hour a day in the city is yours, and brings small boons. What the city's groups
+  think of Section Nine changes with what you do.
+- **Who you can be.** Any people in the books, the made peoples too, like the android. Ten backgrounds are
+  Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
 - **A secret, if yours has one.** If your recruit is hiding who they are, you choose their tell, and no roll by
   another player will ever reveal it. When the others find out, if ever, is yours to decide.
-- **Your recruit's hope and fear.** The GM will ask what your recruit hopes for here and what they are afraid of,
-  and will come back to it at each new level.
+- **Your recruit's hope and fear.** The GM will ask what your recruit hopes for here and what they fear, and will
+  ask again at each new level.
 
 (Mine ◇, all of its words: the narrative half by the Plot Agent, and how deadly, levels, talking, hero points,
 gear and the machine by the Paizo Rules and Mechanics Agent.)
@@ -2646,9 +2646,9 @@ is not at the table, you tell the gnoll yourself, and nobody adds a thing.
 What is left is at the very bottom, in the glass: a dark bead with a violet heart, about the size of a plum stone.
 It is warm. Nothing else remains of the thing that crossed an island.
 
-He closes his hand on it. Then the opening titles play, and Scene 1 begins: the mind's eye comes back to the From
-Up Here painting, and the first words anybody says in it come from every kitchen wireless: two hundred years since
-a rift opened on the far side of the world, and four heroes closed it.
+Then the opening titles play, and Scene 1 begins: the mind's eye comes back to the From Up Here painting, and the
+first words anybody says in it come from every kitchen wireless: two hundred years since a rift opened on the far
+side of the world, and four heroes closed it.
 
 (Yours: a cold open of pure mystery, told by you, which asks nothing of your two new players, perhaps with one old
 player prepared in advance and a script on a screen. It ends on the discovery of something crucial, and then the
@@ -2719,10 +2719,10 @@ doing, and the one moment that sells it.)
 It begins where the table began: from very high up, over the From Up Here painting, the bay, the city under its
 mountains, and the black island on its causeway. Then it drops.
 
-**Dawn: the count.** At the foot of the temple hill, in a narrow office with two clerks, a brass recorder has
-drawn a line through the night for every stroke of every bell: twenty pens over a strip of paper. A patient young
-clerk tears the night's strip off, reads it, and lifts the telephone. In every kitchen in Kurose a wireless warms
-up. *Good morning, Kurose. Two hundred years since a rift opened on the far side of the world, and four heroes
+**Dawn: the count.** At the foot of the temple hill there is a narrow office with two clerks and a brass recorder.
+All night its twenty pens, one for each bell, have marked every stroke on a strip of paper. A patient young clerk
+tears the night's strip off, reads it, and lifts the telephone. In every kitchen in Kurose a wireless warms up.
+*Good morning, Kurose. It is two hundred years since a rift opened on the far side of the world, and four heroes
 closed it. The count is nought. Fair, with showers.* In a lane on the Slope, children skip to the rhyme that every
 child knows: one for a bad day, three and run home, seven's the red count, and twenty's the end. At the end of the
 lane a woman unpacks the bag that stands by her door, and packs it again.
@@ -2738,12 +2738,12 @@ telephone; the woman in the lane with the bag by her door, a face in the crowd. 
 small cards at the end of the lane, or only their rhyme. The moment: every kitchen's wireless warming up, and *the
 count is nought*.
 
-**Morning: the arm.** Up on the hill stand twenty towers, each over a bell that no hand rings, and nobody who
-lives beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every
+**Morning: the arm.** Up on the hill stand twenty bell towers. No hand rings their bells, and nobody who lives
+beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every
 morning. In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of
-the goddess. Every image of her in the city has only the one. A small boy asks where the other arm went. It was
-lost holding something back, the sister says, and the goddess can still feel her fingers. Under the eaves a kite
-is tied off, and something small and pale slips back inside the loft.
+the goddess. Every image of the goddess in the city has only one arm. A small boy asks where the other arm went.
+It was lost holding something back, the sister says, and the goddess can still feel her fingers. Under the eaves a
+kite is tied off, and something small and pale slips back inside the loft.
 
 (Who: Sister Marit, who tells the approved story and believes it, and the hill, which never sleeps. The thing in
 the loft is Rand, where it lives (D128), and the six find it in Book Two. What the glimpse keeps back: what the
@@ -2754,15 +2754,15 @@ counting the towers is a card on his step, or only told. The kite under the eave
 thing in the loft is a movement there, never a card. The moment: something pale at the eaves, gone before anyone
 looks twice.
 
-**Late morning: open for business.** In the fish market district a tanuki with a belly like a temple drum stands
-on a fish crate at the top of the market steps, in a good suit, and the porters and fishwives cheer him by name:
-*O-ka-be!* He has a voice like a foghorn. He promises the market a new roof by summer, and pats his belly. At his
-elbow a tidy young kitsune writes it into a black book. A fishwife asks the secretary whether the mayor will keep
-his word. *The mayor always keeps his word,* he says, and for a breath there is a little blue fire at his ears. A
-man in grey gloves hands up an envelope from a steelworks, for the roof. Then a single bell rings on the hill, and
-every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips
-over, and eels go everywhere. The tanuki laughs: *not mine!* Then he spreads his arms, and the whole market shouts
-it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
+**Late morning: open for business.** In the fish market, the mayor of Kurose stands on a fish crate at the top of
+the market steps. He is a tanuki in a good suit, with a belly like a temple drum and a voice like a foghorn. The
+porters and fishwives cheer him by name: *O-ka-be!* He promises the market a new roof by summer, and pats his
+belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book. A fishwife asks the
+kitsune whether the mayor will keep his word. *The mayor always keeps his word,* he says, and for a breath there
+is a little blue fire at his ears. A man in grey gloves hands up an envelope from a steelworks, for the roof. Then
+a single bell rings on the hill, and every face in the market turns up towards it. One: somebody's bad day. Two
+streets away a porter's barrow tips over, and eels go everywhere. The mayor laughs: *not mine!* Then he spreads
+his arms, and the whole market shouts it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*
 
 (Who: Mayor Okabe and Mr. Ibuki (D130), and Mr. Pell of Croglang Works. The belly is the mayor's tell, and he is
 bluffing about the roof. The fire is the secretary's: he cannot say a false thing without it showing, and the
@@ -2774,12 +2774,13 @@ glimpse keeps back: who pays for what.)
 asks; Mr. Pell in his grey gloves, with the envelope. The market is felt, never painted: its roar, and the shadows
 of its awnings and crates. The moment: the one bell, every face turning up to the hill, and the eels everywhere.
 
-**Afternoon: the Day Board.** On the waterfront a goblin with a stick of chalk and a hand bell writes wages up a
-blackboard twenty feet long, while the ferry puts another twenty swords ashore, come from as far as the far side
-of the world: three brothers in matching armour, a woman with a bow taller than she is, and an automaton who asks
-for a receipt for its own luggage. A freelance asks the goblin whether the little blue ones are her cousins, and
-she rings the bell in his face. Two companies square up over a warehouse job. She says one word and a number, and
-both of them take it at half the pay. Nobody draws. Nobody ever dies on her floor.
+**Afternoon: the Day Board.** On the waterfront, a goblin with a stick of chalk and a hand bell writes the day's
+wages up a blackboard twenty feet long. Behind her, the ferry puts ashore twenty more swords for hire, from as far
+away as the far side of the world. Among them are three brothers in matching armour, a woman with a bow taller
+than she is, and an automaton who asks for a receipt for its own luggage. A freelance asks the goblin whether the
+little blue ones are her cousins, and she rings the bell in his face. Two companies square up over a warehouse
+job. She says one word and a number, and both companies take the job together, each at half the pay. Nobody draws.
+Nobody ever dies on her floor.
 
 (Who: Auntie Chalk, and the freelances: the people who came from all over the world to fight the end of it, and
 who make every scuffle in Kurose dangerous. The automaton is Brother Nine, of the Ninth Hour. The six meet her
@@ -2791,13 +2792,13 @@ for his own luggage; the three brothers in matching armour, as one card; the wom
 is; the freelance who asks about her cousins. The two companies are two or three cards a side, or only told. The
 moment: the bell rung in his face.
 
-**Evening: the Harbour Gnoll.** In the harbour square, children on their way home from cram school rub the toe of
-a bronze gnoll in a long coat, twice the size of life, for luck in tomorrow's examination, and it shines. A man
-sells black paper whales on sticks, as he does all year: once, a hundred and twenty-four years ago, seven bells
-rang, and something came up out of the bay. Across the water the island's lamps come on: a black rock, a fortress
-and a causeway, and over the causeway gate the founders' promise in iron letters, READY. At the far end of the
-island's range something enormous and badly painted falls over, and somebody very large climbs out on top of it,
-laughing.
+**Evening: the Harbour Gnoll.** In the harbour square stands a bronze gnoll in a long coat, twice the size of
+life. Children on their way home from cram school rub its toe for luck in tomorrow's examination, and the toe
+shines. A man sells black paper whales on sticks, as he does all year round. A hundred and twenty-four years ago,
+seven bells rang, and something came up out of the bay. Across the water the island's lamps come on: a black rock,
+a fortress and a causeway, and over the causeway gate the founders' promise in iron letters, READY. At the far end
+of the island's firing range, something enormous and badly painted falls over, and somebody very large climbs out
+on top of it, laughing.
 
 (Who: the Harbour Gnoll, the unknown pilot of Whale Night (D138); the Directorate's island; and the Test Pilot,
 who is the same gnoll in another body, though nobody in the square could know it. The six see him again on their
@@ -2809,12 +2810,12 @@ one small card is a child rubbing his toe. The far machine falling over is a mom
 shape climbing out of it is a small silhouette in that moment, never a card with a face. The moment: the island's
 lamps coming on, READY over the gate, and far off the machine falling over.
 
-**Night: the open window.** On the Slope a tea house has closed for the night. At a corner table, by a window that
-is open in all weathers on the side that faces the hill, an old man sits and listens. On the shelf by the window
-are a photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella. Somewhere below, a
-flute is playing. On the kitchen wireless a voice says that it will be a year next month since the false alarm:
-nineteen bells, for four minutes, and nothing came. The old man reaches over and turns it off. Down at the tram
-depot a night watchman walks his round, and when a bell rings he stops dead. It is only one, and he goes on.
+**Night: the open window.** On the Slope a tea house has closed for the night. An old man sits at a corner table,
+by a window that faces the hill, and listens. The window is open in all weathers. On the shelf beside it are a
+photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella. Somewhere below, a flute is
+playing. On the kitchen wireless a voice says that next month it will be a year since the false alarm: nineteen
+bells, for four minutes, and nothing came. The old man reaches over and turns it off. Down at the tram depot a
+night watchman walks his round, and when a bell rings he stops dead. It is only one, and he goes on.
 
 (Who: Manako, whom the six meet tomorrow afternoon, on the Errand, without knowing who he is; Hori, who was the
 constable; and the flute, which is Rupiah at his night music (D135), though nobody, the mind's eye included, looks
@@ -2873,16 +2874,17 @@ Each of them comes into Kurose by one of five roads (two may share one), and eac
 the place.
 
 On the ferry a deckhand, an athamaru called Saba, names everything from the rail. A seasick knight asks him which
-way the end of the world is, and he points her at the hiring hall. As they clear the breakwater a bell rings on
-the hill. That one is the Dreamer, he says, for something arriving. That will be us. Off the island's point a dark
-tug tips three crates into the water and runs.
+way the end of the world is, and he points her at the hiring hall. As the ferry clears the breakwater, a bell
+rings on the hill. That one is the Dreamer, he says, for something arriving. That will be us. Off the island's
+point a dark tug tips three crates into the water and runs.
 
 On a lorry full of crates a police sergeant, an unhurried lizardfolk, reads a delivery slip and waves the load
-through. A different bell rings as he does it. He looks up at the hill, and then down at the paper in his hand.
+through. As he waves it on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his
+hand.
 
-On the tram, nobody gets on at the stop for the temples, and four people get off who look as if they have not
-slept. On the train Old Bragga, an orc who served in the garrison, tells the carriage that the Directorate is a
-foreign army in the harbour, and that all it ever did was shoot a woman in Bell Street last spring and call it a
+On the tram, nobody gets on at the stop for the temples. Four people get off there, and they look as if they have
+not slept. On the train Old Bragga, an orc who served in the garrison, tells the carriage that the Directorate is
+a foreign army in the harbour, and that all it ever did was shoot a woman in Bell Street last spring and call it a
 séance. A player who lives in Kurose has the letter on the mat, and somebody at home with an opinion; from now on
 that player is the table's ear for the bells.
 
