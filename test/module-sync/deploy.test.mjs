@@ -568,3 +568,37 @@ test("the repo's own bundle is fresh, and a missing or dev bundle is refused wit
     await rm(fake, { recursive: true, force: true });
   }
 });
+
+// Old material never goes up again (D76). Found 2026-11-24: an outside tool moved four quarantined old-plot files back
+// to their old paths, one as "npc-roster (1).json", and a deploy shipped the three in data/ within seconds.
+test("deploy: a copy of a quarantined file is REFUSED wherever it reappears, and nothing is sent", async () => {
+  const old = JSON.stringify({ id: "npc-roster", note: "the old plot's roster, quarantined on purpose: it must never go up again" });
+  const repo = await repoTree({
+    "quarantine/old-plot/data/campaign/npc-roster.json": old,
+    "data/campaign/npc-roster (1).json": old
+  });
+  const server = fakeServer();
+  try {
+    const { result, lines, exitCode } = await deploy(config(repo.root), server);
+    assert.equal(result.ok, false);
+    assert.equal(exitCode, 1);
+    assert.equal(server.calls.uploadFiles.length, 0, "nothing sent");
+    assert.equal(server.files.size, 0);
+    assert.ok(lines.some((l) => l.includes("REFUSED")));
+    assert.equal(result.errors.length, 1);
+    assert.ok(result.errors[0].includes("data campaign/npc-roster (1).json (= quarantine/old-plot/data/campaign/npc-roster.json)"), result.errors[0]);
+  } finally {
+    await repo.cleanup();
+  }
+});
+
+test("deploy: tiny quarantined files stop nothing, since two copies of '{}' prove nothing", async () => {
+  const repo = await repoTree({ "quarantine/old-plot/data/empty.json": "{}" });
+  const server = fakeServer();
+  try {
+    const { result } = await deploy(config(repo.root), server);
+    assert.equal(result.ok, true, "the harness's own '{}' files still go up");
+  } finally {
+    await repo.cleanup();
+  }
+});

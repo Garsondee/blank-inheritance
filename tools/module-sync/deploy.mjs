@@ -259,6 +259,33 @@ export async function gitInfo(repoRoot) {
  *
  * @returns {Promise<object>} what happened, channel by channel
  */
+/**
+ * Old material is a possible pathogen (D76): a file in quarantine/ never goes up again, whatever path it reappears at.
+ * Found 2026-11-24: an outside tool moved four quarantined old-plot files back to their old paths, one of them as
+ * "npc-roster (1).json", and a deploy shipped the three in data/ within seconds. Files smaller than
+ * QUARANTINE_MIN_BYTES are left out: two copies of "{}" prove nothing.
+ */
+export const QUARANTINE_MIN_BYTES = 64;
+
+/** Every quarantined file's content hash -> its path under quarantine/ (the first, when two share content). */
+export async function quarantineIndex(repoRoot) {
+  const dir = path.join(repoRoot, "quarantine");
+  if (!existsSync(dir)) return new Map();
+  const sources = new Map([...(await listSources(dir))].filter(([, absolute]) => statSync(absolute).size >= QUARANTINE_MIN_BYTES));
+  const index = new Map();
+  for (const [relative, hash] of await hashSources(sources)) if (!index.has(hash)) index.set(hash, relative);
+  return index;
+}
+
+/** The files about to be sent that are byte-for-byte copies of quarantined ones, as [{ channel, path, quarantined }]. */
+export function quarantinedCopies(localMaps, index) {
+  const found = [];
+  for (const [channel, map] of localMaps) {
+    for (const [relative, hash] of map) if (index.has(hash)) found.push({ channel, path: relative, quarantined: index.get(hash) });
+  }
+  return found;
+}
+
 export async function runDeploy(
   config = DEFAULT_CONFIG,
   remote = { uploadFiles, remoteChecksums, remoteDirectoryExists, deleteRemoteFiles, readRemoteText },
@@ -382,11 +409,25 @@ export async function runDeploy(
 
   // 1-3. Channels ------------------------------------------------------------
   const channels = await gatherChannels(config);
+  const localMaps = new Map();
+  for (const channel of channels) localMaps.set(channel.name, await hashSources(channel.sources));
+
+  // 0. The quarantine: nothing old goes up again (D76), checked before any channel sends.
+  const copies = quarantinedCopies(localMaps, await (deps.quarantineIndex ?? quarantineIndex)(config.repoRoot));
+  if (copies.length) {
+    const where = copies.map((c) => `${c.channel} ${c.path} (= quarantine/${c.quarantined})`).join("; ");
+    const error = `${copies.length} file(s) about to go up are copies of quarantined old material: ${where}. Put them back in quarantine/ (or change them, if they are meant to be new), then deploy again.`;
+    log(`REFUSED: ${error}`);
+    result.errors.push(error);
+    process.exitCode = 1;
+    return result;
+  }
+
   const finalMaps = {};
   let allVerified = true;
   for (const [index, channel] of channels.entries()) {
     log(`=== ${index + 1}. ${channel.name}: ${channel.sources.size} local file(s) -> ${channel.remoteDir} ===`);
-    const localMap = await hashSources(channel.sources);
+    const localMap = localMaps.get(channel.name);
     const before = diffChecksums(localMap, await readRemoteMap(remote, config, channel));
     // The scene-edits ledger goes last, so it never says an edit of Ingram's
     // is merged before the file holding her words has arrived.
