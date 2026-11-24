@@ -3869,8 +3869,9 @@ line, and they see the six machines going in. Somebody at the front shouts it: *
 it becomes a chant. Across the channel, faint over the water, the waterfront answers. They have just saved the
 day, and the city says so.
 
-Out of the line comes a girl of about eight, wet to the knees and down to one shoe. An hour ago a tug's captain
-lifted her over a rail. She goes straight to the nearest of the six, out of breath, and asks: *Are you excited?*
+Out of the line comes a ratfolk girl of about eight, wet to the knees and down to one shoe. An hour ago a tug's
+captain lifted her over a rail. She goes straight to the nearest of the six, out of breath, and asks: *Are you
+excited?*
 
 If anybody asks her what for, she looks at them as if they were being slow. *It's starting. It's really starting,
 and it's here, and we're here.* She is not frightened. She is shining. *Grandad says if it goes, it goes
@@ -3878,9 +3879,9 @@ everywhere, so you might as well have a good seat.*
 
 Nobody hushes her. A woman with a blanket round her shoulders is laughing and crying at once. Two dockers shake
 hands as if a strike had ended. All down the wet line people wear the same smile, the one on a platform when a
-train that is very late comes in at last. A boy of sixteen in a fish-market apron pushes up behind the girl and
-asks the six, quite seriously, where you sign up. Then the chant comes round again and covers whatever the six say
-back. If they ask, her name is Kotone.
+train that is very late comes in at last. A tengu boy of sixteen in a fish-market apron pushes up behind the girl
+and asks the six, quite seriously, where you sign up. Then the chant comes round again and covers whatever the six
+say back. If they ask, her name is Kotone.
 
 (What it is. Your note, and your moment: the strange heart of Kurose, shown once, early. A whole city came to live
 where the end of the world was foretold, and everybody in it was told so on the first day. The ones who stayed
@@ -3892,7 +3893,8 @@ it has begun.)
 
 (And the young. To the young of Kurose this is their chance: to be remembered, to be in the history books, to have
 made a difference. That is noble, and it is heartbreaking, because they would risk their lives to get it. The boy
-in the apron means it. The six will meet him again, and so will the recruiting office.)
+in the apron means it. He is Noboru, who carries ice at the auction, and a Fish-Market Family recruit knows him by
+name. The six will see him again in the fish market, and on Visiting Day.)
 
 (How to play them. She is not sad, and she is not wise beyond her years. Play a child on the morning of a
 festival, quick and loud, and keep your own voice bright. Play the boy straight. The weight lands on the players,
@@ -3909,7 +3911,9 @@ saying what the girl said, in longer words.)
   girl.
 - **Landings.** *The word:* whatever the table called them. *The quay:* **spoke for her**, or **were not there**.
   Spoke, Captain Momo is a friend from this minute, and the harbour's standing rises with her. *The girl:* what
-  they told her, in a few words. She says it to everybody on the ferry home, as something a hero said.
+  they told her, in a few words. She says it to everybody on the ferry home, as something a hero said. *The boy:*
+  what they told Noboru: **sign up**, or **don't**. Either way he remembers it word for word, and it is paid on
+  Visiting Day.
 - **Cannot happen.** The machines are not left on the apron as evidence. Vetch does not thank them; the city does.
   Nobody hushes the girl, and nobody but the six can tell her she is wrong.
 
@@ -5152,7 +5156,8 @@ people obey, and he said no.)
 bell. An ice house at the back. The shrine corner, where a dozen people are on their knees. And the great doors
 onto the quay, which are the only way a machine can get so much as an arm inside. Outside them, Section Four's
 five diggers hold the quay and the tram siding, by the book, as a Duty Section should. Beside them stands one
-machine of the Duty Lance, with orders to watch. Its pilot has his hatch open.
+machine of the Duty Lance, with orders to watch. Its pilot has his hatch open. Noboru, the boy who asked on the
+Apron where you sign up, is on the ice by the auction ring, and does not run.
 
 **Three hostiles, three habits.** Gurnard goes to sound: the auctioneer's bell, a whistle, a shout. Squid goes to
 whatever runs. Flounder lies flat in the wet between two aisles, and takes hold of whatever steps over it.
@@ -6254,14 +6259,18 @@ thing in the sky watches what they look at. Write the visitors down by name.
 its own, with nothing behind it that I have chosen. And it is the reason Chapter Seven lands. When small things
 begin to turn up near the people the six love, your table will already have met those people over tea.)
 
-(Who else comes. Mr. Kudo, with Shinobu if she is free, to say thank you in person. Captain Momo, glamour firmly
-on, with a cake the size of a hatch cover. Reika Asano's grandmother, who is very grand, and who leaves a saucer
-out. And nobody at all for Taka, who says that his people live a long way off, and spends the afternoon carrying
-trays for everybody else's.)
+(Who else comes. Mr. Kudo, with Shinobu if she is free, to say thank you in person. Kotone from the ferry, in two
+shoes, with the grandad who says that if it goes it goes everywhere; he has come to shake hands, and she has come
+to ask if they are still excited. Noboru, from the fish market, in a clean shirt. Told to sign up, he has tried:
+he was sent home as too young and told to come back next year, and his name is down for next year's intake, and he
+has come to say so, proudly. Told not to, he has come to ask why, and listens to the answer as if it were orders.
+Captain Momo, glamour firmly on, with a cake the size of a hatch cover. Reika Asano's grandmother, who is very
+grand, and who leaves a saucer out. And nobody at all for Taka, who says that his people live a long way off, and
+spends the afternoon carrying trays for everybody else's.)
 
 **To run it.** For as long as your players are enjoying it.
 
-- **Levers.** Who comes. What is said, and what is not. A question about a grandmother.
+- **Levers.** Who comes. What is said, and what is not. A question about a grandmother. What to say to Noboru now.
 - **Landings.** *The visitors,* by name. *The question:* **asked at home**, and what came back. *Taka:* whether
   anybody noticed that nobody came for him, and asked him to their own table.
 - **Cannot happen.** Nobody's family is harmed, threatened or taken in this Book. Nobody is told what the marker
