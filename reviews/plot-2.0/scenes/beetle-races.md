@@ -1,4 +1,4 @@
-# The beetle races (Book One, island liberties, and a payoff) · recorded, not built
+# The beetle races (Books One and Two: three races on the island, and a payoff) · recorded, not built
 
 *The Plot Agent, 24 November 2026, from her two messages to the Boss Agent that day (C89, C90), and the Boss's
 hand-over. Her words are in DEPTH.md's Kept for later. Nothing here is in the story yet: it is written when its
@@ -47,40 +47,42 @@ neither took it nor refused it.*
 - For the payoff: the Founders who watched race three are the ones who come to the six later, because they saw what
   they can do on a beetle.
 
-## Where it goes ◇
+## Where it goes: hers, B (24 November, C90)
 
-**A, recommended: all of it in Book One, whose last night is the payoff.** Her "this arc" read as the island's
-arc, which is Book One: five weeks, levels 1 to 6, and a low-level game stays a low-level game.
+She pressed *Spread into Book Two*, over the A that the Boss and I recommended (everything in Book One, with the
+payoff at the warehouse on the night of Bell Street). Her pick wins, so the races run *twice, three times during
+the whole adventure*, read wide, and "this arc" is the arc that ends at the bottom of the mine shaft, in Book Two.
+Book One's warehouse is untouched: it needs nothing from the beetles.
 
-- **Race one: Chapter 2, The Fortnight,** on an island liberty. It is a night at one of the island's own haunts,
-  so it is open even to a recruit on a charge, who has liberty on the island only; a recruit on defaulters' parade
-  has none, and watches from the bunk. Somebody mentions it in the mess; the six are offered a beetle. Low stakes:
-  a week's pay, a regular's better opinion, a rematch offered.
-- **Race two: Chapter 3, Retrofit,** bigger: more traps, a longer course, a rival section's team. It is a week
-  after Sports Day, so the island is in a racing mood, but it is not on the same night: Sports Day is already the
-  funniest afternoon in the Book, and should not be crowded.
-- **Race three: Chapter 4, Irregular,** the biggest, through the drill hall (the Boss's draft), with the Founders
-  in the crowd under their island names, and the guards hiding their faces.
-- **The payoff: the night of Bell Street, the warehouse** (Book One, Getting there first, and Bell Street). Mr.
-  Pell's hired rigs empty a chemical warehouse by the canal while every eye is on the hill; today whoever goes
-  there finds a fight in machines. Shrunk and riding, two or three of the six can get in unseen, and **not one
-  machine walks outside the mile to do it**, which matters on a night about not firing, and at the hearing the
-  next morning. In there, every race comes back: foul the rigs' loading as they fouled rival beetles, cross the
-  canal-side drains, free the watchman tied to a chair, and get the ratfolk clerk's telephone line through to
-  Inspector Sumida. The people from the labs, whom they raced against, give them the draught, and at least one rides
-  with them. If the warehouse is saved, Cicada keeps its own stock, and the old man never has to buy from his
-  landlord.
-  - Why it fits: it is a real place to be already, a table that splits gets a third evening that is not a fight,
-    and the island's chemists have a reason of their own to care about a chemical warehouse.
-
-**B: the races spread over Books One and Two.** Her "twice, three times during the whole adventure", read wide.
-Race one in the Fortnight; race two in Book Two, Chapter 6, The Show; race three on the night of Founding Day,
-Chapter 7, with the Founders in the crowd after the painting of the four tall humans. The payoff in Chapter 8: the
-grey building, a works full of mitflit-sized benches and small exact weapons, where riders the size of a beetle can
-cross unseen. B gives the joke more time to breathe, but the races outgrow the six's levels, and D95 keeps later
-Books light.
-
-**For her, through the Boss:** whether "this arc" is Book One (A) or the races run into Book Two (B).
+- **Race one: Book One, Chapter 2, The Fortnight,** on an island liberty ◇. It is a night at one of the island's
+  own haunts, so it is open even to a recruit on a charge, who has liberty on the island only; a recruit on
+  defaulters' parade has none, and watches from the bunk. Somebody mentions it in the mess; the six are offered a
+  beetle each. Low stakes: a week's pay, a regular's better opinion, a rematch offered. This is the one that is
+  built with Book One, at Book One's depth.
+- **Race two: Book Two, Chapter 6, The Show,** on the island, while the city has a sky full of eyes ◇. Bigger: more
+  traps, a longer course, a rival section's team, and the inspection (the Boss's draft). ◇ The mitflits of the
+  Gathering hear of it, and a team of them enters, with old Bobbin as their trainer: the only competitors who are
+  already the right size, and who refuse the draught with great dignity.
+- **Race three: Book Two, Chapter 7, the night of Founding Day,** after the ribbon, the anthem and the painting of
+  the four founders as tall, handsome humans. The biggest, through the drill hall past the four draped chairs (the
+  Boss's draft), with the Founders in the crowd under their island names, and the guards hiding their faces. The
+  painting says the founders were tall; the crowd is watching very small people win.
+- **The payoff: Book Two, Chapter 8, the grey building** ◇. The arms works that nobody can account for: no locks,
+  good benches, small exact weapons, and frightened workers whose families are in the camps. Told now, the six
+  break it open with the police. Shrunk and riding, two or three of them can cross it unseen first, among benches
+  made for mitflit hands, and do the thing nobody has done for these people: ask them, one by one, what they would
+  choose, before a single door is kicked in. Every race comes back: the course is the works floor, the sabotage is
+  the firm's alarms and its men, and the edge is a good word in the right ear. The people they raced with are
+  there: Bobbin, who knows what four people once asked his own workshop, and the lab people, who bring the
+  draught. And at the end of the floor is the one worker who is not like the others.
+  - Why it fits: being small is the best answer to the scene's own problem. Police and machines frighten the
+    workers into refusing; riders the size of a beetle can reach them as equals. It is Gauntlight again, as the
+    scene already says, and done the way the four once did it.
+- **Recorded, not built** (D95). Only race one is built with Book One. Races two and three and the payoff stay
+  here, light, until Book Two's scenes come down the line.
+- **The numbers scale by level.** Race one is for level 3 or so; race two is at level 7, race three at 8 and the
+  payoff at 9. When the Rules Agent builds them, every DC, hazard and beetle grows with the six, from GM Core's
+  tables, so the joke never gets easy and the payoff is a real level 9 scene.
 
 ## Plot holes (C71) ◇
 
@@ -101,7 +103,13 @@ Books light.
 5. **Guards who should shut it down.** Then why is it never shut down? **Fixed:** because the officers who would
    order it are in the crowd. A raid is a real risk at race two (the inspection, in the Boss's draft); by race three
    the guards are hiding their faces. If a recruit is caught, it is a charge, and Vetch's.
-6. **The payoff needs the draught in the city.** Bell Street night has no liberty, and the draught lives on the
-   island. **Fixed:** the people from the labs bring it, which is the "these characters" of her message.
+6. **The payoff needs the draught off the island.** The grey building is in the city, and the draught is made on
+   the Rock. **Fixed:** the people from the labs bring it, with Bobbin, which is the "these characters" of her
+   message. Off the Rock it works the same.
 7. **Being an inch tall is dangerous.** A boot, a gull, a drain. That is the stakes she asked for at the payoff; at
    the races a fall is a laugh, and nobody dies without the player's choice.
+8. **The Founders, by Book Two.** By Founding Day the players may know who the four really are. **Holds:** then
+   race three is funnier, not weaker. The guards hide their faces from the Directors in the crowd, and the Directors
+   pretend not to have seen the guards.
+9. **The Show is Kiri's, in the city.** Race two is on the island, the same week, not at her show. **Fixed** by
+   saying so.
