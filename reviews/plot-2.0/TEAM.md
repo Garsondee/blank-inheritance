@@ -30,7 +30,7 @@ do one job two ways.
 | **NPC** | A statblock and a token for every person, creature and hazard; the attitude ledger |
 | **Stagecraft and Scene** | Each scene's Foundry scene and stage: the scene list, the stages, scene geometry, the cast on the stage and its animations; each scene's soundscape and cues (from 23 November); the Stagecraft module |
 | **SF2E Combat / Encounter Map** | Every top-down scene: its map, walls, light, foes, hazards and notes |
-| **Book** (new) | The GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives |
+| **Book** (new) | The GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives; the read-aloud pass over every line Ingram reads to the table (`READ-ALOUD.md`), for every scene now and to come (24 November) |
 | **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
 | **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, and asks the Audio Technician Agent for any sound the library lacks |
 | **Video Director** (new) | The opening titles, made new (bi-aw6, D165): the cut, the type, the motion and the render, to "Heroes". Its pictures come from the Midjourney Agent, its sound from the Audio Technician Agent, and any hint at a secret goes past the Plot Agent first |
@@ -57,7 +57,8 @@ Each agent owns its files. An agent who needs something in another's files asks 
    name lives only in the actor, the registry and GM data, because a file's path reaches every player's browser
    (H11, 23 November).
 5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast; the handouts and objectives;
-   the way in and the way out. All of it in the playtest rig first.
+   the way in and the way out. All of it in the playtest rig first. Every line she will say aloud passes the read-aloud
+   pass (`READ-ALOUD.md`) before go-live; `tools/book/aloud.mjs` holds what a machine can hear in `npm test`.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. Its page is read
    against `DEPTH.md`, and read again for holes and weak writing, with fresh eyes. Every finding goes to its owner, who
    fixes it, and QA checks it again.
@@ -140,6 +141,11 @@ November).
 - **A big hole: bring it to her.** A hole that touches what a person is or wants, when a secret comes out, one of her
   decisions, or what the players can find out, is brought to her by the Boss, told from the ground up with the ways
   to mend it, and solved together.
+- **Read aloud (24 November).** Every line Ingram reads or says to the table passes the Book Agent's read-aloud pass
+  before it goes live, by her two lodestones: good science-fiction and fantasy prose, and the speechwriter's ear
+  (`READ-ALOUD.md`). A rewrite that keeps the meaning is not a blocker, even in a sealed scene: "just make a decision
+  and move on". The Book Agent and the Plot Agent decide it between them, the Plot Agent mirrors it into `DEPTH.md`,
+  and the Boss re-validates any sealed section whose words change (`validate <section> --note C..`, as in C94).
 
 ## Done (D153)
 
