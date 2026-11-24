@@ -88,7 +88,7 @@ check: Medicine or Society DC 13
 gets: What the island's staff know of him, and no more.
 Rolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).
 crit: As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.
-success: He is the head of Medical. He tells a patient the truth about their blood, or says that he may not. He does everything left-handed.
+success: He is the head of Medical. He never lies: what he may not tell you, he says he may not. He does everything left-handed.
 fail: He is the doctor, and that is all anybody says.
 critfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.
 A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
@@ -137,7 +137,7 @@ comes on: screen-folds
 
 ## Secrets
 - Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.
-- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He does not lie to a patient about their blood: what he may not say, he says he may not. That is how he keeps a rule, and not a vow. He has kept the founders' secrets for two hundred years, and he lies, when he must, to keep them.
+- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He never lies: what he may not say, he says he may not, or leaves unsaid. That is how he has kept the founders' secrets for two hundred years.
 - Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.
 - The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.
 - A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.

@@ -23,7 +23,7 @@ is: A founder: an elf oracle, the son of elvish nobility, who asked the gods whe
 ## shucks · Shucks
 kind: person
 names: Shucks | Doctor Mordant | Mordant
-is: A founder: a skeleton with a rogue's past and a doctor's hands. Head of medical. He takes the six's blood, and tells them the truth about it, or that he may not say. His blood screen is new this spring: the six were the first people he ever tried it on.
+is: A founder: a skeleton with a rogue's past and a doctor's hands. Head of medical. He takes the six's blood, and never lies. His blood screen is new this spring: the six were the first people he ever tried it on.
 
 ## rand · Rand
 kind: person

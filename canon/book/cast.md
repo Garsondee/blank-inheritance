@@ -143,9 +143,9 @@ is: Somebody at home with an opinion about the letter on the mat: who they are i
 ## Doctor Mordant {#mordant}
 npc: mordant
 short: Mordant
-is: The island's head of Medical, a skeleton in a white coat who does everything left-handed: one of the four founders, the very thin one of the cold open, under the name the island knows. He tells a patient the truth about their blood, or says that he may not. His blood screen is new this spring, and the six are the first people he has ever tried it on.
+is: The island's head of Medical, a skeleton in a white coat who does everything left-handed: one of the four founders, the very thin one of the cold open, under the name the island knows. He takes the six's blood, and never lies. His blood screen is new this spring, and the six are the first people he has ever tried it on.
 wants: To keep six recruits together and alive, and to know what his screen is looking at.
-never: Lie to a patient about their own blood: what he may not say, he says he may not.
+never: Lie: what he may not say, he says he may not, or leaves unsaid.
 start: indifferent
 
 ## Mr. Seki {#seki}

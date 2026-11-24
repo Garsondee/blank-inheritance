@@ -2555,9 +2555,9 @@ indifferent.
 - **Statblock.** The NPC Agent's, data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier,
   level 2, reworded for Kurose (provisional).
 
-**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, who tells a patient the
-truth about their blood, or says that he may not. Starts indifferent to the six, and friendly to a hidden recruit
-once he has told them (D161).
+**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, who never lies: what he may
+not say, he says he may not. Starts indifferent to the six, and friendly to a hidden recruit once he has told them
+(D161).
 
 - **Wins.** Honesty; and accepting the rule he keeps without pushing him to break it.
 - **Loses.** Trying to trick or press him into breaking it; going through his papers.
@@ -2565,8 +2565,8 @@ once he has told them (D161).
   else talks to them. Friendly: he answers fully, inside his rule, and keeps their secrets. Indifferent: he
   answers by the book. Unfriendly or worse: he says only that he is not allowed to.
 - **Known by.** Medicine or Society, easy (13), at the six's level, not his: what the island's staff know of him
-  (head of Medical, tells a patient the truth or that he may not say, does everything left-handed). Nothing deeper
-  is learned this way: his level for talk (15) guards the rest.
+  (head of Medical, never lies, does everything left-handed). Nothing deeper is learned this way: his level for
+  talk (15) guards the rest.
 - **Knows.** Freely: what his screen does in general, and the cuff's answer. Pressed: that he is not allowed to
   say what irregular means. Never: what it means, or whose initial the S. is.
 - **Level.** 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
@@ -3000,15 +3000,14 @@ Talk to me before anyone talks to them. S.*
 
 (Who he is. One of the four founders, and the only one your players meet at once. He cannot tell them what
 irregular means, because the Directorate does not want anybody to know who its compatible pilots are before it
-does. He thinks the rule is stupid, says so, and keeps it. He does not lie to them about their blood: what he may
-not say, he says he may not. That is how he keeps a rule, and not a vow: he has kept the founders' secrets for two
-hundred years, and he lies, when he must, to keep them. He asks for mothers' names because he suspects that the
-marker runs through mothers. The screen is new this spring. These six are the first people he has ever tried it
-on, and six of six is why his note is so short. A new screen that says yes six times running is either broken or
-looking at something, so he folds it away after the six, and Section Eight, behind them on the benches, get the
-ordinary medical: the scales, a chest, a light in the eyes. T. is Takamine, the Deputy Director, who stands in for
-the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose
-initial it is, and nothing in the room tells them.)
+does. He thinks the rule is stupid, says so, and keeps it. He never lies: what he may not say, he says he may not,
+or leaves unsaid. That is how he has kept the founders' secrets for two hundred years. He asks for mothers' names
+because he suspects that the marker runs through mothers. The screen is new this spring. These six are the first
+people he has ever tried it on, and six of six is why his note is so short. A new screen that says yes six times
+running is either broken or looking at something, so he folds it away after the six, and Section Eight, behind
+them on the benches, get the ordinary medical: the scales, a chest, a light in the eyes. T. is Takamine, the
+Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten.
+A sharp table may wonder whose initial it is, and nothing in the room tells them.)
 
 (A made recruit. A recruit who was made, not born, has no mother's maiden name to write, and leaves the line
 blank, or writes their maker's. The doctor reads that line first, and is not surprised by what comes back: he
@@ -6809,9 +6808,9 @@ misses everything.
 (What it says. The island looks after its own, and keeps the paper. The ward's book is the only place where every
 bruise in Book One is written down.)
 
-**Regulars.** *Doctor Mordant,* who keeps late hours, works one-handed, and tells a patient the truth, or that he
-may not say. Friendly, he sees any of the six at any hour, and a pilot who is hurt is patched before a walk. He is
-never unfriendly: he only becomes more exact. *The hand,* which keeps its own hours.
+**Regulars.** *Doctor Mordant,* who keeps late hours, works one-handed, and never lies. Friendly, he sees any of
+the six at any hour, and a pilot who is hurt is patched before a walk. He is never unfriendly: he only becomes
+more exact. *The hand,* which keeps its own hours.
 
 **The boon.** *Patched.* You wake with all your Hit Points, and whatever a night's rest and a doctor can mend is
 mended. That is all that it gives.
