@@ -2395,6 +2395,20 @@
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-home-letter-on-the-mat.png",
       "note": "Plot 2.0 painting for The Road In (B1.C1.E1.S2), stage b1c1e1s2-home. A Stagecraft stage, measured by scene geometry first (D117)."
+    },
+    {
+      "id": "mordant",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/mordant.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "mordant"
+      },
+      "stagedAs": "portrait-7ca84f1d",
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-mordant.png",
+      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-mordant.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Intake Medicals (B1.C1.E1.S3). Ships only under its neutral id (the Boss's H11), so no player-visible path names him. The older entries under his held-back name are the old plot's art, left as they are."
     }
   ]
 }

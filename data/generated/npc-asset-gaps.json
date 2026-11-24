@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-24T00:06:10.429Z",
+  "generatedAt": "2026-11-24T20:21:36.298Z",
   "generatedBy": "tools/npc-gaps/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
-    "total": 13,
+    "total": 14,
     "missingPortrait": 0,
-    "missingFacts": 13,
+    "missingFacts": 14,
     "placeholderName": 0
   },
   "missingPortraitIds": [],
@@ -18,6 +18,7 @@
     "manako",
     "marit",
     "mayor",
+    "mordant",
     "pell",
     "saba",
     "seasick-knight",
@@ -109,6 +110,16 @@
       "id": "mayor",
       "name": "Mayor Okabe",
       "role": "The mayor of Kurose",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "mordant",
+      "name": "Doctor Mordant",
+      "role": "Head of Medical on the island",
       "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,

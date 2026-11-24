@@ -113,6 +113,23 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     const add = reskin.senses.filter((s) => !have.some((h) => h.type === s.type)).map((s) => ({ ...s }));
     system.perception.senses = [...have, ...add];
   }
+  // `immunities` (2026-11-24): what this person's people are immune to, where the borrowed NPC is not (a skeleton doctor is
+  // immune to poison and disease); a resistance to the same thing goes, since an immunity covers it. Types as in PF2E's own
+  // undead (Monster Core's skeletons): death-effects, disease, paralyzed, poison, unconscious, bleed.
+  if (reskin.immunities) {
+    system.attributes ??= {};
+    const types = new Set(reskin.immunities);
+    const have = system.attributes.immunities ?? [];
+    system.attributes.immunities = [...have, ...[...types].filter((t) => !have.some((h) => h.type === t)).map((type) => ({ type, exceptions: [] }))];
+    if (Array.isArray(system.attributes.resistances)) system.attributes.resistances = system.attributes.resistances.filter((r) => !types.has(r.type));
+  }
+  // `allSaves` (2026-11-24): the note sf2e prints under the saves ("+2 status vs. poison and disease"), rewritten or, with "",
+  // cleared, where it no longer holds (an immunity covers it, or the ability behind it was dropped).
+  if (reskin.allSaves !== undefined) {
+    if (typeof reskin.allSaves !== "string") throw new Error(`allSaves is text ("" clears it), not ${JSON.stringify(reskin.allSaves)}`);
+    system.attributes ??= {};
+    system.attributes.allSaves = { ...(system.attributes.allSaves ?? {}), value: reskin.allSaves };
+  }
   // `perception` (2026-11-23): a borrowed NPC's Perception modifier set to fit who this person is (a hall-keeper is sharp-eyed)
   if (reskin.perception !== undefined) {
     if (!Number.isInteger(reskin.perception)) throw new Error(`perception is a whole number, not ${JSON.stringify(reskin.perception)}`);

@@ -94,7 +94,11 @@ A person's recipe can also fit the borrowed NPC to who they are: `skills` (a mod
 data); an elite or weak base starts at full HP, as sf2e's own switch leaves it. Spend effort by importance, but build for how they
 are met (Ingram, 2026-11-23): Manako is NPC Core's Exiled Revolutionary at level 10 with every weapon and Sneak Attack dropped, a
 chemist's skills and Kurose Lore, because he is met in talk. All thirteen of The Road In's and the Mind's Eye's people are built
-this way.
+this way. A person whose people are not the base's own can also take `immunities` (a resistance to the same thing goes) and
+`allSaves`, the note under the saves, rewritten or cleared with "" where it no longer holds: Doctor Mordant (2026-11-24) is NPC
+Core's Peerless Healer at level 15 made a skeleton, with Monster Core's skeleton immunities, darkvision and Necril, and the
+"+2 status vs. poison and disease" cleared. A person with a held-back true name ships under their public one: the file id, the
+Actor, the token and every path name only that.
 
 Choosing between the two: reskin when a Paizo creature already does the job (the closer `--like` is to 1, the less there is to
 change), because its abilities were designed and tested; build from bands when nothing fits, or when the creature is simple.

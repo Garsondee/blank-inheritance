@@ -561,6 +561,89 @@
         "B1.C1.E1.S1"
       ],
       "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Priest of Sarenrae (L6), made weak (L5): her own goddess's priest, with healing and light. Level raised from the NPC Agent's first guess of 3, because no Sarenrae priest in the galleries sits lower. Leshy, Small, plant."
+    },
+    {
+      "npcId": "mordant",
+      "level": 15,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.02hCP1sCfUXXjW5B",
+        "drop": [
+          "Staff",
+          "+1 Striking Staff of Healing (Greater)",
+          "Breastplate",
+          "+2 Status vs. Poison and Disease"
+        ],
+        "rename": {
+          "Community Healer": "Island Medical",
+          "Doctor's Hand": "Steady Hand",
+          "Medical Specialist": "Head of Medical",
+          "Healer's Toolkit (Expanded)": "Doctor's Bag"
+        },
+        "replace": {
+          "peerless healers": "island doctors",
+          "peerless healer": "doctor",
+          "humanitarian healer": "doctor",
+          "Peerless healers": "Island doctors"
+        },
+        "traits": {
+          "remove": [
+            "human",
+            "humanoid"
+          ],
+          "add": [
+            "skeleton",
+            "undead"
+          ]
+        },
+        "immunities": [
+          "death-effects",
+          "disease",
+          "paralyzed",
+          "poison",
+          "unconscious",
+          "bleed"
+        ],
+        "allSaves": "",
+        "languages": [
+          "common",
+          "necril"
+        ],
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "skills": {
+          "nature": null,
+          "thievery": 23,
+          "deception": 23
+        },
+        "notes": {
+          "publicNotes": "<p>The island's head of Medical: a skeleton in a white coat, who keeps late hours and works one-handed. He tells a patient the truth about their blood, or says plainly that he may not.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Kurose Lore",
+              "band": "high"
+            },
+            {
+              "name": "Island Records Lore",
+              "band": "high"
+            }
+          ],
+          "abilities": [
+            {
+              "name": "Void Healing",
+              "effectText": "The doctor is undead: void energy heals him and vitality energy harms him, as for any skeleton (PF2E Monster Core). The vitality in his Heal goes to his patients, never to himself."
+            }
+          ]
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S3"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S3 stage 4): level 15 for talk only (the Plot Agent's H9), built for how he is met (Ingram: \"the current use case is more important than the overall importance to the plot\"). Reskinned from NPC Core's Peerless Healer (L15): a 17th-level challenge in any contest of medicine, Medicine +33, divine healing; the staff, the breastplate and the status bonus against poison dropped (he is immune), the fist kept. A skeleton (Monster Core's skeletons): undead traits and immunities, darkvision, Necril, Void Healing. Nature gives way to a rogue's past (Thievery and Deception +23, GM Core's low band at 15, since it is long behind him: a GUESS from his card), with Kurose Lore and Island Records Lore high. His held-back name stays off the sheet."
     }
   ],
   "existing": []

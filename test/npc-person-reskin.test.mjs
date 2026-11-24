@@ -99,3 +99,12 @@ test("a reskin gives a person their own people's tongues, speeds and senses (an 
   const twice = applyReskin({ ...base, system: { ...base.system, perception: { mod: 3, senses: [{ type: "low-light-vision" }] } } }, { name: "X", senses: [{ type: "low-light-vision" }] });
   assert.equal(twice.system.perception.senses.length, 1, "a sense the base already has is not doubled");
 });
+
+test("a skeleton doctor: immunities replace a resistance to the same thing, and the saves note can be cleared (Doctor Mordant, 2026-11-24)", () => {
+  const base = { type: "npc", system: { details: { level: { value: 15 } }, attributes: { immunities: [], resistances: [{ type: "poison", value: 15 }, { type: "fire", value: 5 }], allSaves: { value: "+2 status vs. poison and disease" } }, perception: { mod: 25 }, traits: { value: ["human", "humanoid"] } }, items: [] };
+  const out = applyReskin(base, { name: "Doctor Mordant", immunities: ["disease", "poison", "poison"], allSaves: "", traits: { remove: ["human", "humanoid"], add: ["skeleton", "undead"] } });
+  assert.deepEqual(out.system.attributes.immunities, [{ type: "disease", exceptions: [] }, { type: "poison", exceptions: [] }], "each once");
+  assert.deepEqual(out.system.attributes.resistances, [{ type: "fire", value: 5 }], "the poison resistance goes: the immunity covers it");
+  assert.equal(out.system.attributes.allSaves.value, "", "the +2 against poison and disease no longer holds");
+  assert.throws(() => applyReskin(base, { name: "X", allSaves: null }));
+});
