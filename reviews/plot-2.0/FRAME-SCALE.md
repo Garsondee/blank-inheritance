@@ -253,30 +253,46 @@ of reach.
 **The painting** is 12.4 km square at one metre a pixel (`data/map/campaign-map.json` gives it as 12,400 pixels, in
 four quarters). Its own grid, of 200 m squares, is for travel.
 
-**◇ My proposal.**
+**Your ruling of 24 November (D180): a reskin, not a rethink.** Foundry and SF2E keep "the real numbers that SF2E
+would normally accept": a square is 5 feet, a thrown weapon's range is 15 feet, a Speed is 25 feet, and sf2e measures
+and judges every range, reach, flank and area exactly as it always does. Only what the players and you see is scaled
+up, "superficially", so that the fight reads as Frame scale, while SF2E's own combat stays whole. The little things
+that make it feel different (the boiler, the tools, the tricks) are bolted on, never a new combat. Measured on 24
+November and settled by me (◇):
 
-- **A square is 10 m:** the footprint of one Frame, a machine "the height of a house". So at Frame scale a Frame is
-  what a person is at personnel scale, one square, and SF2E's rules for reach, flanking and areas read the same.
-- **A round is six seconds,** as at personnel scale, so both scales share one initiative, and a recruit on foot and a
-  Frame act in the same round.
-- **Speeds,** for one Stride:
+- **The shown scale: one SF2E foot reads as two metres.** A 5-foot square is shown as 10 m, the footprint of one Frame,
+  a machine "the height of a house". So a Frame is a one-square creature to sf2e, as a person is at personnel scale,
+  and reach, flanking and areas need nothing new. A thrown weapon's 15 feet reads as 30 m, a rifle's 60-foot range
+  increment as 120 m, and a 20-foot burst as a 40 m blast.
+- **The shown round: about half a minute.** To sf2e a round is a round, and nothing in it changes. Only the told time
+  changes, so that the speeds below are true to a machine the height of a house (at six seconds, a Frame would stride
+  at a hundred kilometres an hour). A recruit on foot and a Frame still share one initiative and act in the same
+  round.
+- **Speeds,** in SF2E's feet underneath, and as shown:
 
-| Who | Squares a Stride | Metres | What it means |
+| Who | Speed in SF2E | Shown for one Stride | A round of three Strides, as told |
 | --- | ---: | ---: | --- |
-| A Frame | 1 (2 with the boiler pushed) | 10 | a walk, for a machine the height of a house: about 18 km/h |
-| A vehicle on land | 3 to 5 | 30 to 50 | a truck at the low end, the motorcycle at the top: about 55 to 90 km/h |
-| A vehicle on water | 2 | 20 | the amphibious jeep, swimming |
-| The helicopter | 8 | 80 | about 145 km/h: nothing else on the field comes close |
-| A recruit on foot | under 1 | 7.5 | cannot keep up: on foot, you act where you stand |
+| A Frame | 30 feet (pushed: one more Stride, by the boiler) | 60 m | about 20 km/h: a walk, for a machine that size |
+| Somebody on foot | their own, 10 feet less (most often 15) | 30 m | a run through rubble and crowds: slow, never stuck |
+| A truck, scout car, searchlight truck or amphibious jeep | 50 feet (the jeep 25 feet swimming) | 100 m | about 35 km/h in city streets |
+| A jeep or a field ambulance | 60 feet | 120 m | about 45 km/h |
+| The dispatch rider's motorcycle | 70 feet | 140 m | about 50 km/h, and the narrowest lanes |
+| The helicopter | 120 feet, flying | 240 m | about 85 km/h: nothing else on the field comes close |
 
-(Corrected on 23 November. My first speeds counted a Stride, one action of about two seconds, as if it were a whole
-round, and so had a slow digger walking at forty or fifty kilometres an hour.)
-
-- **Where it is fought.** A Frame-scale fight is a scene of its own: a crop of the city map about 150 to 250 m across
-  (15 to 25 squares, the size of an ordinary battle map), cut by the Atlas from the painting of record, and scaled up
-  so that a square is easy to see. A Frame needs several rounds to cross it, a vehicle one, the helicopter a Stride or
-  two. The painting's own streets, roofs and water are the ground. The Combat / Encounter Map Agent builds and keys
-  it, and I rule on its terrain.
+- **On foot, slow but never stuck.** Your brief: "players outside vehicles/frames should be slow but not so slow that
+  they become completely compromised". ◇ So on a Frame-scale scene, anybody out of a machine takes a 10-foot status
+  penalty to all their Speeds (to no less than 5 feet), which is SF2E's own penalty, applied by the module as an
+  effect. That leaves half a Frame's pace: enough to run for cover, climb a foe (D178), reach a downed friend or a
+  vehicle, and commandeer one (step 7). Everything else about them is untouched.
+- **Where it is fought.** A Frame-scale fight is a scene of its own: a crop of the city map cut by the Atlas from the
+  painting of record, the size of an ordinary SF2E battle map, 25 to 40 squares across (250 to 400 m shown), because
+  SF2E's speeds and ranges were built for a map that size. The crop is scaled up ten times, so that one painted
+  metre is ten scene pixels and a square is 100 pixels, and every twentieth grid line falls on the painting's own
+  200 m grid, which is the "line up perfectly" you asked for. A Frame crosses it in two or three rounds, a vehicle in
+  one, and the helicopter in a Stride or two. The painting's own streets, roofs and water are the ground. The Combat /
+  Encounter Map Agent builds and keys it, and I rule on its terrain. ◇ Two things to watch there: the painting is one
+  metre a pixel, so a crop scaled up ten times is soft, and may want a pass of its own; and fights are never on The
+  City itself, where a square is 50 m (by the module's own pawn code) and a Frame would be a fifth of one.
 - **The ground, read from the painting:**
   - a street is open, and a narrow or stepped lane is closed to a Frame (the door);
   - a low building, of one or two storeys, is difficult terrain, and every roof a Frame wades through is counted;
@@ -406,16 +422,16 @@ higher (step 2).
 D156): simple scout and recon vehicles, jeeps, and one very early helicopter. The Frames walk (D70); of the vehicles,
 only the helicopter flies.
 
-| Vehicle | Squares a Stride | Its trick | Carries |
+| Vehicle | Speed (SF2E feet; shown m a Stride) | Its trick | Carries |
 | --- | ---: | --- | ---: |
-| A jeep, with a mounted machine gun | 4 | Spotter: from its open seat, it marks a weak point | 3 |
-| A dispatch rider's motorcycle with a sidecar | 5 | Relay: the net's runner, lending a pilot its reaction | 1 |
-| A light armoured scout car, with a small turret | 3 | Screen: armour enough to draw the foe and take one blow more | 2 |
-| An amphibious jeep, for a harbour city | 3, or 2 on water | Runner: carries three out, over land or water | 3 |
-| A canvas-backed light truck | 3 | Supply and Tow: spares, cables, and a crew chief aboard | 6 |
-| An anti-aircraft searchlight truck | 3 | Spotter, by light: it dazzles and reveals | 2 |
-| A field ambulance | 4 | Runner, with a medic for the downed | 3 |
-| A very early helicopter, with a bubble canopy | 8 | Eyes, and a platform: one passenger spots, shoots or casts from it | 1 |
+| A jeep, with a mounted machine gun | 60 (120 m) | Spotter: from its open seat, it marks a weak point | 3 |
+| A dispatch rider's motorcycle with a sidecar | 70 (140 m) | Relay: the net's runner, lending a pilot its reaction | 1 |
+| A light armoured scout car, with a small turret | 50 (100 m) | Screen: armour enough to draw the foe and take one blow more | 2 |
+| An amphibious jeep, for a harbour city | 50, or 25 swimming (100 m, 50 m) | Runner: carries three out, over land or water | 3 |
+| A canvas-backed light truck | 50 (100 m) | Supply and Tow: spares, cables, and a crew chief aboard | 6 |
+| An anti-aircraft searchlight truck | 50 (100 m) | Spotter, by light: it dazzles and reveals | 2 |
+| A field ambulance | 60 (120 m) | Runner, with a medic for the downed | 3 |
+| A very early helicopter, with a bubble canopy | 120, flying (240 m) | Eyes, and a platform: one passenger spots, shoots or casts from it | 1 |
 
 **The helicopter** is your "super fast but incredibly fragile" one. ◇ Half its pilot's Hit Points and AC 4 higher,
 so that it is hard to hit and cannot take a hit. One good hit and it must come down, autorotating: pilot and
@@ -460,7 +476,7 @@ the module's own pure logic, so a new level, a new suit of armour or a better gu
 | Perception | its pilot's | its pilot's, and the helicopter's Eyes | the pilot looks out through it |
 | Skills | its pilot's, with Piloting in place of Athletics | its pilot's | ◇ new: the grab's Grapple and the hauler's Shove are worked from the controls |
 | Strikes | its weapon and tools, at its pilot's attack bonus; they ignore toughness | its weapon, at its pilot's attack bonus; it takes half the toughness | step 2, part 2 |
-| Speed | 30 feet, one square | 90 to 150 feet; the helicopter 240, flying | step 3, in feet (below) |
+| Speed | 30 feet | 50 to 70 feet; the helicopter 120, flying | step 3 (D180): SF2E's feet, shown at two metres a foot |
 | Actions | its tools, its quirk, the boiler | its trick | steps 4 and 5 |
 
 **For the players:**
@@ -498,10 +514,15 @@ one out or take it back.
 3. **Hardness,** as resistance to all damage. It is the same as hardness in nearly every hit, and differs only when
    one hit mixes two kinds of damage.
 4. **Wrecked, not dying:** at 0 Hit Points a machine is wrecked, and its pilot is thrown clear (D148).
-5. **The scale:** ◇ in Foundry a Frame-scale square is 30 feet (9 m, near enough step 3's 10 m), because sf2e
-   measures range and reach in feet. At 30 feet a square, every SF2E range increment, reach and Speed reads true
-   unchanged. A Frame's melee tools carry SF2E's own reach of 30 feet, and the module sizes machine tokens by the
-   scene, not by creature size. To be proved in the playtest rig.
+5. **The scale, shown and not changed** (D180, replacing my 30-foot square of 22 November). A Frame-scale scene keeps
+   sf2e's own 5 feet a square, since sf2e reads the scene's grid distance as feet: two tokens are adjacent when their
+   distance equals it, so a scene set to "10 m" would break reach and range. Every number sf2e uses is its own; only
+   what is shown changes, at two metres a foot, in four places: Foundry's ruler and the distance shown when a token is
+   dragged; the Frame-scale panel; the machine's sheet, whose distances a render hook on machine actors relabels (the
+   one new touch point here, held by a contract test); and the words we write ourselves, for the machines' tools,
+   tricks, feats and munitions. The pilots' own sheets keep feet. Machines are Medium, one square each, and a person
+   on foot is Medium too, holding a square of street, as a crowd does (step 3). The on-foot penalty is an effect of
+   sf2e's own. To be proved in the playtest rig.
 6. **The button** hooks into sf2e's character sheet. sf2e still builds its sheets on Foundry's older window framework,
    which Foundry means to remove in version 16; when sf2e moves to the new one, the button must move with it.
 
@@ -523,6 +544,28 @@ Atlas (step 3).
 - **The quartermaster** can make a tool of a player's own design (D149).
 - **Vehicles** are swapped, and improved with promotion, freely.
 - **Gen Two machines** come with the story, later.
+
+**What only this adventure has** (your note of 24 November, D180). Unique feats, unique equipment, and unique
+munitions that play like spells; and the parts for Frames and vehicles, which are not in the official compendium.
+How they are made, so that they stay inside SF2E's rules (◇, mine):
+
+- **Feats** are sf2e's own feat items, uncommon, open only to this adventure's characters, chosen at the levels SF2E
+  already gives feats, from a short list that grows with the story. The first is the one you named: *Commandeer*, a
+  skill feat for Diplomacy or Intimidation ("I need to commandeer this tram for official state business"). ◇ Two
+  actions, at a civilian vehicle in sight and its driver: a check against the driver's Will DC. On a critical success
+  the driver stays and helps; on a success the vehicle is yours for the fight, with its own Speed and no trick (a tram
+  keeps to its rails); on a failure they refuse; on a critical failure they refuse, and the city's count marks it
+  against you (D179).
+- **Equipment** is sf2e's own items, reskinned or made new by me at the quartermaster's (D149), "balanced and fair".
+- **Munitions** play like spells but are never spells, because a spell needs a tradition and slots that sf2e would
+  have to be bent to give a machine. ◇ They are consumables, as SF2E's grenades already are: a few loaded into a
+  Frame's tool or a vehicle's mount before a fight, each with its actions, its area, its save and its damage, and a
+  stronger version at higher levels, restocked at the hangar.
+- **Machine parts, asked for at level-up.** Your process: a player describes what they would like, and "when they
+  level up they'll get it or some version of it that feels like a gameplay safe fun compromise". ◇ Since a player
+  cannot write to me themselves, a button in the motor pool window, *Ask for a part*, files their request as a note
+  for you, and I turn each into a tool, a refit or a munition at their next level mark, with its numbers tested
+  against step 2's. A request I cannot give as asked comes back as its nearest safe version, with the reason.
 
 ---
 
@@ -610,7 +653,9 @@ What I would most like your feel on, in the order I think matters:
    gets one big moment a fight (step 4).
 4. **The brave fool on foot.** Answered on 24 November (D178): kept (step 4).
 5. **The city watching.** Answered on 24 November (D179): counted, one step at most (step 4).
-6. **The scale.** A 10 m square, a six-second round, and fights on crops of the city map.
+6. **The scale.** Answered on 24 November (D180): a reskin. SF2E's real numbers stay underneath, shown at two metres
+   a foot and about half a minute a round; somebody on foot moves at half a Frame's pace; and the adventure has its
+   own feats, gear, munitions and parts (steps 3, 6 and 7).
 
 ---
 

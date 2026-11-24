@@ -1422,3 +1422,10 @@ topic: method
 from: C99
 in: pending, doc:FRAME-SCALE.md
 status: fixed
+
+## D180 · Frame scale reskins SF2E's real numbers: two metres a foot, half a minute a round
+says: A Frame-scale scene keeps SF2E's own numbers underneath (5 feet a square, every Speed, range, reach and area as sf2e gives them), and shows them at two metres a foot, so a square reads as 10 m, a Frame's one square; a round is told as about half a minute and is an ordinary round to sf2e. A Frame has Speed 30 feet, vehicles 50 to 70, the helicopter 120 flying, and anybody on foot takes a 10-foot status penalty to their Speeds, slow but never stuck. Fights are on Atlas crops of the city map 25 to 40 squares across, scaled up ten times so that the painting's 200 m grid falls on every twentieth line. The adventure has its own uncommon feats (the first, Commandeer), equipment, munitions made as consumables rather than spells, and machine parts that players ask for and receive at their level marks as a safe version. Details in FRAME-SCALE.md steps 3, 5, 6 and 7.
+topic: method
+from: C100
+in: pending, doc:FRAME-SCALE.md
+status: fixed

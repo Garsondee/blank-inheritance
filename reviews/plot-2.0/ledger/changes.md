@@ -111,3 +111,5 @@
 - 2026-11-24 · C98: the brave fool on foot stays (D178) · added D178 · changed none · removed none
 
 - 2026-11-24 · C99: the city damage counts (D179) · added D179 · changed none · removed none
+
+- 2026-11-24 · C100: Frame scale is a reskin of SF2E's real numbers · added D180 · changed none · removed none
