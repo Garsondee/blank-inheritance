@@ -228,9 +228,17 @@ function assertSafeRemotePath(p) {
   }
 }
 
+/**
+ * The remote listing behind remoteChecksums: every file under remoteDir, its name passed NUL-separated from find to
+ * sha256sum, so that a name with a space in it survives (`-r`: an empty folder runs nothing). Found 2026-11-24: an
+ * outside tool put "npc-roster (1).json" back into data/, a deploy shipped it, and `find | sort | xargs sha256sum`
+ * split its name in two, so every deploy after it failed at verification.
+ */
+export const remoteChecksumCommand = (remoteDir) => `cd '${remoteDir}' && find . -type f -print0 | sort -z | xargs -0 -r sha256sum`;
+
 /** Runs sha256sum over every file under remoteDir, returns the same Map shape as computeLocalChecksums(). */
 export async function remoteChecksums({ remoteDir, keyPath, hostKey, remoteHost }) {
-  const remoteCommand = `cd '${remoteDir}' && find . -type f | sort | xargs sha256sum`;
+  const remoteCommand = remoteChecksumCommand(remoteDir);
   const { stdout } = await execFileAsync(PLINK, [
     "-ssh",
     "-i", keyPath,

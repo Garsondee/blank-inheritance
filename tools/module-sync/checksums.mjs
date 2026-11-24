@@ -18,11 +18,14 @@ export function parseChecksumLines(text) {
   for (const rawLine of text.split("\n")) {
     const line = rawLine.trim();
     if (!line) continue;
-    const match = line.match(/^([0-9a-fA-F]+)[ *]+(.+)$/);
+    // GNU sha256sum starts a line with "\" when the name holds a backslash or a newline, and escapes those two.
+    const escaped = line.startsWith("\\");
+    const match = (escaped ? line.slice(1) : line).match(/^([0-9a-fA-F]+)[ *]+(.+)$/);
     if (!match) {
       throw new Error(`Could not parse checksum line: ${JSON.stringify(rawLine)}`);
     }
-    const [, hash, rawPath] = match;
+    const [, hash] = match;
+    const rawPath = escaped ? match[2].replace(/\\(\\|n)/g, (_, c) => (c === "n" ? "\n" : "\\")) : match[2];
     const normalizedPath = rawPath.replace(/^\.\//, "").replace(/\\/g, "/");
     result.set(normalizedPath, hash.toLowerCase());
   }
