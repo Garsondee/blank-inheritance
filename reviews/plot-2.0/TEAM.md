@@ -23,26 +23,50 @@ do one job two ways.
 | Agent | Owns |
 | --- | --- |
 | **Boss** | The line: which scene is next and who works on it; Ingram's questions; the live server; both modules; the sweep of old material; the board; the commits |
-| **Plot** | `DEPTH.md` and the story's ledger, with the only pen on `DEPTH.md`; the narrative pass; every new edition; the reader |
-| **Paizo Rules and Mechanics** | The mechanics pass: each scene's card and the gallery entries it needs; every ruling on the rules, for the whole team; the machines (`FRAME-SCALE.md`) |
+| **Plot** | The story: `DEPTH.md` and the story's ledger, with the only pen on `DEPTH.md`; the narrative pass, which judges whether each scene is a good story and hangs together; every new edition; the reader |
+| **Paizo Rules and Mechanics** | The rules and the numbers: the mechanics pass, each scene's card and the gallery entries it needs; every ruling on the rules, for the whole team; every line, anywhere, that states a rule, a number or a named mechanic, before it changes (24 November); the machines (`FRAME-SCALE.md`) |
 | **Map** | `ledger/places.md`, and every place on the live map (the locations and the Atlas). Only the Map Agent sites anything |
 | **Midjourney** | Every picture, chosen with the Boss (`ART.md`), with its upscale and its repairs |
 | **NPC** | A statblock and a token for every person, creature and hazard; the attitude ledger |
 | **Stagecraft and Scene** | Each scene's Foundry scene and stage: the scene list, the stages, scene geometry, the cast on the stage and its animations; each scene's soundscape and cues (from 23 November); the Stagecraft module |
 | **SF2E Combat / Encounter Map** | Every top-down scene: its map, walls, light, foes, hazards and notes |
-| **Book** (new) | The GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives; the read-aloud pass over every line Ingram reads to the table (`READ-ALOUD.md`), for every scene now and to come (24 November) |
+| **Book** (new) | The words: the GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives; readability and good writing in every line Ingram reads at the table, aloud or to herself, by the read-aloud pass (`READ-ALOUD.md`), for every scene now and to come (24 November) |
 | **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
 | **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, and asks the Audio Technician Agent for any sound the library lacks |
 | **Video Director** (new) | The opening titles, made new (bi-aw6, D165): the cut, the type, the motion and the render, to "Heroes". Its pictures come from the Midjourney Agent, its sound from the Audio Technician Agent, and any hint at a secret goes past the Plot Agent first |
 
 Each agent owns its files. An agent who needs something in another's files asks the owner.
 
+## Who judges what (24 November)
+
+Ingram asked whether every agent is used on every scene, and whether each knows its domain: the Plot Agent's is "good
+story", the Book Agent's "readability and good writing" (24 November). So each kind of judgement has one owner, and
+every scene meets all of them on the line below.
+
+- **The story** is the Plot Agent's: whether the scene is a good story and hangs together; why each person acts; what
+  the players can see, change and sway; the holes. It writes `DEPTH.md` in plain words, but it is not the judge of
+  the prose.
+- **The words** are the Book Agent's: whether every line Ingram reads at the table, aloud or to herself, is readable
+  and well written (`READ-ALOUD.md`'s two lodestones, and the checklist's first question, plain words).
+- **The rules and the numbers** are the Paizo Rules and Mechanics Agent's: the card, every DC, level, threat and
+  reward, every named mechanic, and the machines.
+- **The place, the picture, the sheets, the stage, the sound and the grid** are the Map, Midjourney, NPC, Stagecraft
+  and Scene, Audio Technician and Combat / Encounter Map Agents'.
+- **The proof** is QA's: all of it again, with fresh eyes, in the playtest rig.
+
+**Crossing a border.** A change made in one domain that reaches into another goes past that domain's owner before it
+is made, and nobody decides another's domain alone. A rewrite for the ear that could change what a line means goes
+past the Plot Agent; one that touches a line stating a rule or a number goes past the Rules Agent too (in C94 the
+players' page's machine rule went past the Plot Agent only: bi-a67.37). A story change that adds or alters a check, a
+fight or a reward goes back to the Rules Agent. A rules change that alters what a person does, or what the players
+learn, goes past the Plot Agent.
+
 ## The line, for one scene
 
-0. **Opened** (Boss). The scene's working file is made in the scenes folder, named by its section id, with this
-   checklist at its head, and the scene's card on the board is claimed.
+0. **Opened** (Boss). The scene's working file is made by `node tools/line.mjs open <section id> "<Scene N · Title>"`,
+   with this checklist at its head, and the scene's card on the board is claimed and marked stage 1.
 1. **Narrative pass** (Plot). PROTOCOL section 15, steps 1 and 2: gather, read, judge, with the checklist's questions on
-   the writing and a hunt for holes (Plot holes, and the writing, below). Out: numbered findings with their
+   the story and the hunt for holes (Plot holes, and the writing, below). Out: numbered findings with their
    directions; small things decided and fixed, and listed for Ingram; any new or moved place asked of the Map Agent; questions for Ingram sent
    to the Boss.
 2. **Mechanics pass** (Paizo Rules and Mechanics). Section 15, step 3, written into the working file: the mechanics
@@ -53,19 +77,23 @@ Each agent owns its files. An agent who needs something in another's files asks 
 4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
    (Midjourney, then Stagecraft and Scene). A stage picture never paints a person who will stand on the stage as a card
    (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC). Its top-down
-   map (Combat Map). Every person's pictures (token, stage card, sheet) ship under a neutral id, never a name: a
-   name lives only in the actor, the registry and GM data, because a file's path reaches every player's browser
-   (H11, 23 November).
-5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast; the handouts and objectives;
-   the way in and the way out. All of it in the playtest rig first. Every line she will say aloud passes the read-aloud
-   pass (`READ-ALOUD.md`) before go-live; `tools/book/aloud.mjs` holds what a machine can hear in `npm test`.
-6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. Its page is read
-   against `DEPTH.md`, and read again for holes and weak writing, with fresh eyes. Every finding goes to its owner, who
-   fixes it, and QA checks it again.
+   map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), and any sound the library lacks,
+   asked of the Audio Technician (24 November). Every person's pictures (token, stage card, sheet) ship under a
+   neutral id, never a name: a name lives only in the actor, the registry and GM data, because a file's path reaches
+   every player's browser (H11, 23 November).
+5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast, every card with some life
+   (her standing order: "give plenty of life to the scenes", 23 November); its soundscape bound; the handouts and
+   objectives; the way in and the way out. All of it in the playtest rig first. Every line she will read at the table,
+   aloud or to herself, passes the Book Agent's pass for readability and good writing (`READ-ALOUD.md`) before
+   go-live; `tools/book/aloud.mjs` holds what a machine can hear in `npm test`.
+6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. A fight is
+   played on the grid, won and lost, the loss ending in its way out that is not death. The cards move and the sound
+   plays. Its page is read against `DEPTH.md` and its card, and read again for holes and weak writing, with fresh
+   eyes. Every finding goes to its owner, who fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
-   login so that the scene is seen there: its page, its stage, its people and its handouts. The in-depth description
-   is written in the working file, the scene is stamped (D153), a commit is made, its card on the board is closed, and
-   Ingram gets one line.
+   login so that the scene is seen there: its page, its stage, its people, its sound and its handouts. The in-depth
+   description is written in the working file, the scene is stamped (D153), its table shows every stage done (the
+   line's check holds it to the seal), a commit is made, its card on the board is closed, and Ingram gets one line.
 
 After the last scene of an episode, the reaction pass (PROTOCOL section 12) runs before the next episode starts. After
 the last scene of a level, the level is counted against the checklist's Across a level.
@@ -74,8 +102,17 @@ the last scene of a level, the level is counted against the checklist's Across a
 
 - **In play order.** The Induction (E0); then Episode One, the cold open and Scenes 1 to 11; then Episode Two, Scenes 1
   to 10; then the reaction pass; then Episodes Three and Four.
-- **A line, not a queue.** A scene moves on as soon as its stage is done, so several scenes are on the line at once,
-  never two at the same stage. While one scene is in its mechanics pass, the next can be in its narrative pass.
+- **One scene at a time** (her words: "ideally we would only work a single scene at a time giving each scene lots of
+  attention and love", 22 November; "A small next step, a single scene", 23 November). A scene goes through every
+  stage, to the live server, before the next is opened; within a stage, the agents it names may work on it side by
+  side. Until 24 November this file let the next scene start while the one before was further down, and Scenes 3 and
+  4 of Episode One had their narrative passes on the same day: Scene 4 is held at stage 2 until Scene 3 is live, and
+  its pass is read again for ripples when it moves on. The board chains each scene's card to the one before it, so
+  `bd ready` shows only the next.
+- **What the line needs before it gets there** (24 November). The first fight, the storm drain in Episode One's
+  Scene 11, needs Ingram's list of top-down battle maps (bi-a67.35); it is the Combat / Encounter Map Agent's first
+  scene on the line, and QA's first fight on the grid. Episode Two's Scenes 4 to 8 use the machines, which wait on
+  `FRAME-SCALE.md` being settled with her and on someone to build them into Foundry (bi-a67.36, and New agents).
 - **Paced by Ingram's usage, at any hour.** "You may work whenever you like" (22 November), nights included. But
   slowly: "work slower and less intensely" (23 November), after the line hit her five-hour limit twice in a night.
   So at most two agents are busy at once, besides the Boss, and every agent runs at medium effort. The Boss reads her plan's limits before every hand-over,
@@ -130,8 +167,10 @@ The rig is one Foundry world on port 30100, with one Gamemaster seat, so it has 
 Ingram asked for the prose and the narrative to be QA'd as the work goes, "and work together on the solution" (23
 November).
 
-- **Every scene is asked whether it is good writing.** In its narrative pass, by the questions in
-  `PAIZO-CONTENT-COMPLETE.md` (The writing); and again, with fresh eyes, when QA proves it.
+- **Every scene is asked whether it is a good story and good writing.** The story in its narrative pass, by the
+  questions in `PAIZO-CONTENT-COMPLETE.md` (The writing, 2 to 7, and the hunt for holes); the words in the Book
+  Agent's pass (the first question, plain words, and `READ-ALOUD.md`); and both again, with fresh eyes, when QA
+  proves it (Who judges what, above).
 - **Awkward questions are part of the job.** Every agent who reads a scene asks what does not add up. Why would they
   do that? How could they know that? Where did that come from? What stops the obvious way round it? What happens if
   the players simply ask? Whoever finds a possible hole writes it under Holes in the scene's working file, and tells
@@ -144,14 +183,21 @@ November).
 - **Read aloud (24 November).** Every line Ingram reads or says to the table passes the Book Agent's read-aloud pass
   before it goes live, by her two lodestones: good science-fiction and fantasy prose, and the speechwriter's ear
   (`READ-ALOUD.md`). A rewrite that keeps the meaning is not a blocker, even in a sealed scene: "just make a decision
-  and move on". The Book Agent and the Plot Agent decide it between them, the Plot Agent mirrors it into `DEPTH.md`,
-  and the Boss re-validates any sealed section whose words change (`validate <section> --note C..`, as in C94).
+  and move on". The Book Agent and the Plot Agent decide it between them, with the Rules Agent wherever the line
+  states a rule or a number; the Plot Agent mirrors it into `DEPTH.md`, and the Boss re-validates any sealed section
+  whose words change (`validate <section> --note C..`, as in C94).
 
 ## Done (D153)
 
 A scene is done when stage 7 is over: it is on the live server, the Boss has seen it there, and it is stamped and
 committed. Until play begins, a done scene may still change. Once play has begun, only the scenes the players have not
 reached are changed.
+
+**The line's check** (24 November). `tools/line.mjs`, in this folder, with its tests in `npm test`, holds each
+working file to its record: a sealed scene shows stage 7 done and a scene showing it is sealed; a stage called done
+has its section written; the stages are done in order; and only one scene is worked at a time, the rest held. On 24
+November it found all four finished scenes still showing stages "waiting" that were long done. `node tools/line.mjs
+--board` shows where every scene stands beside its card, and what is still open for it.
 
 A scene that is live stays live while it is being fixed. Taking it off the build ("rig only" again) makes the world
 sync retire it into "Old plot (retired)" in Ingram's world, and bring it back later as a duplicate. So the fix is made
@@ -198,4 +244,5 @@ agents do not commit.
   Its first task: to say which libraries and tools it would like.
 - **Video Director Agent**, above, started by the Boss at Ingram's word on 24 November (Opus 5.5, medium effort), free to
   install the libraries and fonts it needs, with "plenty of artistic freedom" for its first pass.
-- Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry.
+- Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry
+  (bi-a67.36): Episode Two's Scenes 4 to 8 wait on them. Its start is Ingram's word.

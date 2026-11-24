@@ -177,7 +177,9 @@ Children of the Watcher appear (C70). Where a core question already asks somethi
 the world does, who watches them), these do not ask it again.
 
 They are asked twice: in the narrative pass, and again with fresh eyes when QA proves the scene (`TEAM.md`, stages 1
-and 6). Every one belongs to the narrative pass. Most are answered by reading. Where a machine can see the fault, the
+and 6). Every one belongs to the narrative pass but the first, plain words, which since 24 November is the Book
+Agent's, with `READ-ALOUD.md`: the Plot Agent judges the story, the Book Agent the words (`TEAM.md`, Who judges what).
+Most are answered by reading. Where a machine can see the fault, the
 check finds it too: every wording you have struck, from `ledger/corrections.md`, and every quotation of yours, which
 must be in your own words (`tools/quotes.mjs`).
 
