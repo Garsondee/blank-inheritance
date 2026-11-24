@@ -3865,10 +3865,9 @@ rifle up. One sentence from any of the six settles it.
 to her was a gun. It is a small thing, and at the very end of Book Four she is the only ship left in the harbour.)
 
 Then the ferry's people are walked up past the hangars to the mess for blankets, two hundred of them in a long wet
-line, and they see the six machines going in. Somebody at the front starts the chant that the whole city knows,
-the one every school sings for the four on Founding Day: *Heroes. Heroes.* The line takes it up. Across the
-channel, faint over the water, the waterfront answers. For the first time anybody can remember, Kurose is singing
-it for somebody else.
+line, and they see the six machines going in. Somebody at the front shouts it: *Heroes!* The line takes it up, and
+it becomes a chant. Across the channel, faint over the water, the waterfront answers. They have just saved the
+day, and the city says so.
 
 Out of the line comes a girl of about eight, wet to the knees and down to one shoe. An hour ago a tug's captain
 lifted her over a rail. She goes straight to the nearest of the six, out of breath, and asks: *Are you excited?*
@@ -3879,23 +3878,30 @@ everywhere, so you might as well have a good seat.*
 
 Nobody hushes her. A woman with a blanket round her shoulders is laughing and crying at once. Two dockers shake
 hands as if a strike had ended. All down the wet line people wear the same smile, the one on a platform when a
-train that is very late comes in at last. Then the chant comes round again and covers whatever the six say back.
-If they ask, her name is Kotone.
+train that is very late comes in at last. A boy of sixteen in a fish-market apron pushes up behind the girl and
+asks the six, quite seriously, where you sign up. Then the chant comes round again and covers whatever the six say
+back. If they ask, her name is Kotone.
 
 (What it is. Your note, and your moment: the strange heart of Kurose, shown once, early. A whole city came to live
 where the end of the world was foretold, and everybody in it was told so on the first day. The ones who stayed
 decided that if the rift opens here and spreads, it ends Golarion too, so there is no further away to run to. They
-have lived all their lives with a bag packed by the door. This morning something came out of the sea, and what
-goes through the city is not fear. It is relief. The waiting is over. They cheer the six for the fight, and they
-cheer because it has begun.)
+have lived all their lives with a bag packed by the door, and many of them with work that never ends and never
+satisfies. This morning something came out of the sea, and what goes through the city is not fear. It is relief.
+The waiting is over, and so, perhaps, is everything else. They cheer the six for the fight, and they cheer because
+it has begun.)
 
-(How to play her. She is not sad, and she is not wise beyond her years. Play a child on the morning of a festival,
-quick and loud, and keep your own voice bright. The weight lands on the players, never in her. Do not explain her,
-and let nobody near her explain her. The chant ends it.)
+(And the young. To the young of Kurose this is their chance: to be remembered, to be in the history books, to have
+made a difference. That is noble, and it is heartbreaking, because they would risk their lives to get it. The boy
+in the apron means it. The six will meet him again, and so will the recruiting office.)
 
-(What you know and she does not. The count was nought. This is not the rift. It is the Watcher, made to look by
-six guns that fired first. She is wrong this morning. By evening the papers are saying what she said, in longer
-words.)
+(How to play them. She is not sad, and she is not wise beyond her years. Play a child on the morning of a
+festival, quick and loud, and keep your own voice bright. Play the boy straight. The weight lands on the players,
+never in them. Do not explain them, and let nobody near them explain them. The chant ends it.)
+
+(What you know and they do not. The count was nought. This is not the rift. It is the Watcher, made to look by six
+guns that fired first. The things they cheered the six for beating were doing nothing wrong until they were
+struck. The six are heroes all the same: people were in the way, and they were saved. By evening the papers are
+saying what the girl said, in longer words.)
 
 **To run it.** About twenty minutes.
 
