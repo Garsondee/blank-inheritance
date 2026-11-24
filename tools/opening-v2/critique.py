@@ -60,6 +60,7 @@ _SIZE = (384, 216)
 def _init(size):
     global _CUT, _SIZE
     import render as R
+    R.lower_priority()
     _SIZE = size
     _CUT = R.load_cut()
 
@@ -73,7 +74,10 @@ def _frame(i):
 def scan(size=(384, 216), workers=None):
     """Render every frame at `size` and return the change of each from the one before."""
     import render as R
+    import shots as S
+    R.lower_priority()
     cut = R.load_cut()
+    S.prepare_clips(cut["shots"])
     n = int(round(cut["duration"] * 24))
     diffs = np.zeros(n, np.float32)
     prev, pending, nxt = None, {}, 0

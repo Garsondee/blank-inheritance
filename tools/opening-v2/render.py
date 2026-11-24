@@ -92,6 +92,7 @@ _CFG = None
 
 def _init(cfg):
     global _CUT, _CFG
+    lower_priority()
     _CFG = cfg
     _CUT = load_cut(cfg["cut"], cfg.get("face"), cfg.get("variant"))
 
@@ -161,6 +162,26 @@ SIZES = {"draft": (1280, 720, 40), "full": (1920, 1080, 60), "final": (1920, 108
 MAX_WORKERS = 12
 
 
+def lower_priority():
+    """Run below normal priority, so that everything else on the machine comes first: a full-quality render pinned
+    the CPU and froze the Midjourney Agent's Chrome (2026-11-24). On Windows the workers and ffmpeg, started from
+    here, inherit it."""
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.windll.kernel32
+        # handles are 64-bit: without these declarations ctypes passes a 32-bit int and the call quietly fails
+        k.GetCurrentProcess.restype = ctypes.c_void_p
+        k.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        k.SetPriorityClass.restype = ctypes.c_int
+        if not k.SetPriorityClass(k.GetCurrentProcess(), 0x00004000):     # BELOW_NORMAL_PRIORITY_CLASS
+            print("could not lower the render's priority", flush=True)
+    else:
+        try:
+            os.nice(5)
+        except OSError:
+            pass
+
+
 def default_workers():
     """Most of the CPU, but never more than MAX_WORKERS: each worker holds a shot's pictures and the title's layers."""
     return max(1, min(MAX_WORKERS, (os.cpu_count() or 4) - 4))
@@ -182,8 +203,10 @@ def frame_segments(shots, times):
 
 
 def render_video(mode, only=None, workers=None, fps=24, out=None, face=None, cut_path=None, variant=None):
+    lower_priority()
     cut_path = cut_path or os.path.join(HERE, "cut.json")
     cut = load_cut(cut_path, face=face, variant=variant)
+    S.prepare_clips(cut["shots"])
     W, H, strip = SIZES[mode]
     label = strip > 0
     shots = cut["shots"]
@@ -219,7 +242,7 @@ def render_video(mode, only=None, workers=None, fps=24, out=None, face=None, cut
         else:
             cmd = src + ["-map", "0:v", "-map", "1:a"] + enc + aud + [out]
             outs = [out]
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
     cfg = dict(W=W, H=H, label=label, strip=strip, cut=cut_path, face=face, variant=variant)
     started = time.time()
     i = 0
@@ -252,7 +275,9 @@ def render_video(mode, only=None, workers=None, fps=24, out=None, face=None, cut
 def render_stills(only=None, face=None, at=None, full=False, times=None, out_dir=None):
     """PNG stills: by default the middle of each shot at 1280x720 with the strip; `full` makes them 1920x1080 with no
     strip and no tape finish's label, for a critique at the size she sees. `times` gives track times instead."""
+    lower_priority()
     cut = load_cut(face=face)
+    S.prepare_clips(cut["shots"])
     d = out_dir or os.path.join(OUT, "stills")
     os.makedirs(d, exist_ok=True)
     from PIL import Image

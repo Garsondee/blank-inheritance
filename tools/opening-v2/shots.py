@@ -484,6 +484,58 @@ def _strike_rings(T, t0, x, y, W, H):
     return np.clip(N.fit(light, W, H, cover=True), 0, 1)
 
 
+FRAMES = os.path.join(ART, "_frames")       # a video's frames, pulled out once (prepare_clips), read one at a time
+
+
+def clip_dir(name):
+    return os.path.join(FRAMES, os.path.splitext(name)[0])
+
+
+def prepare_clips(shots):
+    """Pull every frame of each shot's `clip` (a video in the art folder) out to PNGs, once, before the workers start:
+    a worker then reads only the frame it needs, instead of holding the whole video."""
+    import subprocess
+    for sh in shots:
+        name = sh.get("clip")
+        src = art_path(name) if name else None
+        if not src:
+            continue
+        d = clip_dir(name)
+        if os.path.isdir(d) and any(n.endswith(".png") for n in os.listdir(d)):
+            continue
+        os.makedirs(d, exist_ok=True)
+        ff = os.path.join(os.environ.get("BI_FFMPEG_DIR", ""), "ffmpeg")
+        subprocess.run([ff, "-v", "error", "-y", "-i", src, "-fps_mode", "passthrough", os.path.join(d, "f%04d.png")],
+                       check=True)
+
+
+@lru_cache(maxsize=4)
+def clip_frames(name):
+    """The frames of a clip pulled out by prepare_clips, in order (empty if it hasn't been)."""
+    d = clip_dir(name)
+    if not os.path.isdir(d):
+        return ()
+    return tuple(os.path.join(d, n) for n in sorted(os.listdir(d)) if n.endswith(".png"))
+
+
+@lru_cache(maxsize=3)
+def clip_image(path):
+    """One frame of a clip as float32 RGB (read directly, so a clip's frames don't push the paintings out of
+    `picture`'s cache)."""
+    im = cv2.imread(path, cv2.IMREAD_COLOR)
+    return np.ascontiguousarray(im[:, :, ::-1]).astype(np.float32) / 255.0
+
+
+def clip_frame(T, go, hit, crawl, last, fps=24):
+    """Which frame of the strike clip shows at track time T. Its calm start plays at its own speed, ending at frame
+    `crawl` (where its lightning begins) at track time `go`; from there it runs at one even speed, faster than
+    life, so that its `last` frame lands on the hit. Before its calm start, its first frame holds."""
+    if T >= go:
+        rate = (last - crawl) / max(1e-6, (hit - go) * fps)
+        return min(float(last), crawl + (T - go) * fps * rate)
+    return max(0.0, crawl - (go - T) * fps)
+
+
 def s_strike(T, u, sh, W, H):
     """The ship in the night sky; the moon brightens; its lightning crawls across the sky on the cymbal swell and
     strikes as the choir comes in; the frame goes to white. With the Midjourney Agent's pair (ship-night, then
@@ -510,7 +562,18 @@ def s_strike(T, u, sh, W, H):
         ssx, ssy = W / 2 + dx + (shx * iw - cx) * s, H / 2 + dy + (shy * ih - cy) * s
         ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
         g = MO.lin(T - ev["lash"], hit - ev["lash"], 0.0, 1.0) if T >= ev["lash"] else -1.0
-        if strike:
+        frames = clip_frames(sh["clip"]) if sh.get("clip") else []
+        if frames and T < hit:
+            # the Midjourney Agent's video of the strike: only the light it adds is taken (each frame less its calm
+            # first frame), and laid over the full-size night painting, so the lightning moves and all else stays
+            # sharp; its calm start at its own speed, its crawl sped up evenly so its last frame lands on the hit
+            f = int(round(clip_frame(T, sh["clipGo"], hit, sh.get("clipCrawl", 17), len(frames) - 1)))
+            c0, cf = clip_image(frames[0]), clip_image(frames[f])
+            ch, cw = c0.shape[:2]
+            light = np.clip((cf - c0 - 0.03) * 1.15, 0, 1)
+            lv = view(light, W, H, cx * cw / iw, cy * ch / ih, s * iw / cw, dx, dy, border=cv2.BORDER_CONSTANT)
+            img = 1 - (1 - a) * (1 - lv)
+        elif strike:
             # their lightning, revealed along the line from the moon to the ship as the swell builds
             b = view(strike, W, H, cx, cy, s, dx, dy)
             rsx, rsy = W / 2 + dx + (rx * iw - cx) * s, H / 2 + dy + (ry * ih - cy) * s

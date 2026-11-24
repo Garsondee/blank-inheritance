@@ -75,6 +75,16 @@ listed in `opening-v3b-strokes.json`, and the picture lands on them. The song's 
 choir peaks at bar 11 (35.446 s, the ship struck); horns on bar 12 beat 2, bar 14, bar 16 beat 2 and bar 18; the last
 note dies at about 84 s.
 
+**The strike is a Midjourney video** (`ship-strike-clip.mp4`, made in Fast mode with her yes): from ship-night to
+ship-strike, 5 s at 1344x672. Its frames are pulled out once (`shots.prepare_clips`, into `art/_frames/`), and only
+the light each adds to its calm first frame is laid over the full-size night painting, so the lightning moves and the
+cliffs stay sharp. Its calm start plays at its own speed; its crawl is sped up evenly so its last frame lands on the
+hit (`shots.clip_frame`), where the flash hides the cut to the full-size strike.
+
+**Renders run below normal priority** (`render.lower_priority`, on the workers and ffmpeg too): a full-quality
+render pinned the CPU and froze the Midjourney Agent's Chrome. Tell that agent before any render longer than a minute
+or two.
+
 **Needs on this machine.** Python with numpy, opencv-python and Pillow; ffmpeg at `BI_FFMPEG_DIR`; the fonts in
 `third-party/fonts/` and JMdict in `third-party/jmdict/` (both gitignored, licences in `CREDITS.md`); the old
 opening's timeline `data/title-sequences/opening.json` and engine. CPU only: Ingram games on the same GPU.

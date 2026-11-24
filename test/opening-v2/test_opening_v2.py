@@ -344,6 +344,24 @@ class Motion(unittest.TestCase):
         self.assertAlmostEqual(sx, bx, places=3)                          # the island lands under the burst
         self.assertAlmostEqual(sy, by, places=3)
 
+    def test_the_strike_clip_lands_its_last_frame_on_the_hit(self):
+        # the Midjourney Agent's video: calm, then the lightning crawls from frame `crawl`; sped up evenly so that its
+        # last frame (which is ship-strike.png) is on screen at the hit, the cymbal's peak
+        import shots as S
+        cut = R.load_cut()
+        sh = next(s for s in cut["shots"] if s["kind"] == "strike")
+        go, hit, crawl = sh["clipGo"], sh["events"]["strike"], sh["clipCrawl"]
+        last = 121
+        self.assertEqual(S.clip_frame(go, go, hit, crawl, last), crawl)
+        self.assertEqual(S.clip_frame(hit, go, hit, crawl, last), last)
+        self.assertEqual(S.clip_frame(hit + 1, go, hit, crawl, last), last)
+        self.assertEqual(S.clip_frame(go - 2, go, hit, crawl, last), 0.0)        # the calm first frame holds
+        self.assertAlmostEqual(S.clip_frame(go - 0.5, go, hit, crawl, last), crawl - 12)   # calm at its own speed
+        steps = np.diff([S.clip_frame(t, go, hit, crawl, last) for t in np.arange(go, hit, 1 / FPS)])
+        self.assertLess(np.ptp(steps), 1e-9)                                       # one even speed
+        self.assertGreater(steps[0], 1.0)                                          # faster than life
+        self.assertLess(sh["start"] + 0.4, go)                                     # after the dissolve has begun
+
     def test_the_title_pulls_back_at_one_ratio_then_leans_in(self):
         import shots as S
         cut = R.load_cut()
@@ -626,6 +644,16 @@ class Frames(unittest.TestCase):
         frame = S.view(S.art_path("place-from-up-here.png"), 64, 36, 1536, 768, 0.03)
         self.assertEqual(frame.dtype, np.float32)
         self.assertLessEqual(frame.max(), 1.0)
+
+    @unittest.skipUnless(os.name == "nt", "the priority class is Windows's")
+    def test_renders_run_below_normal_priority(self):
+        # a full-quality render pinned the CPU and froze the Midjourney Agent's Chrome
+        import subprocess
+        code = ("import sys, ctypes; sys.path.insert(0, %r); import render as R; R.lower_priority(); "
+                "k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; "
+                "k.GetPriorityClass.argtypes = [ctypes.c_void_p]; print(k.GetPriorityClass(k.GetCurrentProcess()))" % TOOL)
+        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(out.stdout.strip(), str(0x00004000), out.stderr)
 
     def test_full_quality_is_full_size(self):
         self.assertEqual(R.SIZES["full"][:2], (1920, 1080))
