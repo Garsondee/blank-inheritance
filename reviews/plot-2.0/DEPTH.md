@@ -2579,8 +2579,9 @@ once he has told them (D161).
 before anyone talks to them. S.*, or, if one recruit is made, *T. Five of six. The sixth is made. Keep them
 together. Talk to me before anyone talks to them. S.* Any other count follows the scene's rule: how many came back
 irregular, of how many he tested, then a line for a made recruit (*The sixth is made*, or the fifth, by that
-count) and *One declined* for a refusal, as in *T. Four of five. The fifth is made. One declined.* Read with no
-roll.
+count) and *One declined* for a refusal, as in *T. Four of five. The fifth is made. One declined.* A made recruit
+who refuses has told him already, on the form, so the made line shows and no refusal is written: *T. Five of five.
+The sixth is made.* Read with no roll.
 
 ### How a scene is written here
 
