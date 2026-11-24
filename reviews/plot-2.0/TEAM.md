@@ -79,7 +79,9 @@ learn, goes past the Plot Agent.
    (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC). Its top-down
    map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), worked out with the Audio
    Technician for every scene with ambience or music ("scenes with background ambience and music will need to work
-   with the audio technician too", 24 November), which also makes or finds any sound the library lacks. Every person's pictures (token, stage card, sheet) ship under a
+   with the audio technician too", 24 November), which also makes or finds any sound the library lacks. For now a
+   sound to be found is flagged on the Audio Technician's wanted list, not fetched ("You only need to flag sounds
+   you'd like for now", 24 November), and the GM says it at the table until it comes. Every person's pictures (token, stage card, sheet) ship under a
    neutral id, never a name: a name lives only in the actor, the registry and GM data, because a file's path reaches
    every player's browser (H11, 23 November).
 5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast, every card with some life
