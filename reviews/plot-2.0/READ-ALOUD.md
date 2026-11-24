@@ -179,6 +179,15 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 24 November 2026 · the machine's three names (bi-a67.37, the Paizo Rules and Mechanics Agent)
+
+- *Your machine*: the Rules Agent asked for the three names the table will hear in play (the plate, the mile, the
+  door) in front of the plain words, so that "the plate" is known the first time it is said. Its draft put the plain
+  words in brackets, which cannot be read aloud (E-rules; `aloud.mjs` finds them), so each name has a short sentence
+  of its own: "It goes out only when three things are true. The plate: the island's fitter has signed it off. The
+  mile: it stays where it has leave to go. The door: it fits where it is going." To stay under the corpus cap, "a
+  second character sheet that you play" lost "that you play", which the words "character sheet" already say.
+
 ### 24 November 2026 · a fix to the first pass (the Boss's ear)
 
 - *How long* (P3): a trim to stay under the corpus word cap made it "Book One is twenty to forty of them". Aloud,

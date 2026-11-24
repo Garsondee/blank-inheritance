@@ -28,7 +28,7 @@ Read the page for the players to the whole table first, before anybody makes a r
 >
 > Gear. You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. From your second level, each level brings promotion, and credits to spend at the stores. For something nobody stocks, ask the quartermaster.
 >
-> Your machine. At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet that you play. A machine goes out only when three things are true: the island's fitter has signed it off, it stays where it has leave to go, and it fits where it is going.
+> Your machine. At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet. It goes out only when three things are true. The plate: the island's fitter has signed it off. The mile: it stays where it has leave to go. The door: it fits where it is going.
 >
 > Liberty and standing. An hour a day in the city is yours, and brings small boons. What the city's groups think of Section Nine changes with what you do.
 >
