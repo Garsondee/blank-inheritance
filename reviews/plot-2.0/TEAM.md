@@ -32,6 +32,7 @@ do one job two ways.
 | **SF2E Combat / Encounter Map** | Every top-down scene: its map, walls, light, foes, hazards and notes |
 | **Book** (new) | The GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives |
 | **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
+| **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, and asks the Audio Technician for any sound the library lacks |
 
 Each agent owns its files. An agent who needs something in another's files asks the owner.
 
@@ -185,4 +186,6 @@ agents do not commit.
 ## New agents
 
 - **Book Agent** and **QA Agent**, above, started by Ingram from the Boss's proposals.
+- **Audio Technician**, above, started by the Boss at Ingram's word on 24 November (Opus 5.5, medium effort), with the
+  Kamo-ya quack song as the example of its work. Its first task: to say which libraries and tools it would like.
 - Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry.
