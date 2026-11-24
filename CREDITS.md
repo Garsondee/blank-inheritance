@@ -112,6 +112,28 @@ All of these permit embedding in rendered output, so rendering them into a video
   (`module/stagecraft/fonts/OFL.txt`) and the module's `LICENSE` names it. Embedding and modifying are permitted; the font
   is never sold by itself.
 
+## Sound effects
+
+### "Duck Quack" — iedurodrigues (Pixabay Content License)
+
+One clean quack, 1.4 s at 48 kHz, that Ingram chose and downloaded herself on 2026-11-24, from Pixabay:
+https://pixabay.com/sound-effects/duck-quack-112941/, by iedurodrigues (https://pixabay.com/users/iedurodrigues-27915902/),
+published 9 June 2022 under the Pixabay Content License (https://pixabay.com/service/license-summary/). It may be
+modified and used in our own work without attribution (credited here all the same), but never sold or passed on by
+itself, unchanged. Kept as she downloaded it, with a 48 kHz WAV decoded from it for the sampler, in
+`third-party/audio/iedurodrigues-duck-quack-112941/` (gitignored). It sings the Kamo-ya quack song
+(`tools/audio-sketches/quack-song.mjs --sample`; the sketch is `reviews/plot-2.0/sketches/kamo-ya-quack-song-real-duck.ogg`),
+which is our own work built from it.
+
+### "Domestic duck sound 01.wav" — Ganesh Mohan T (CC BY-SA 4.0): kept, not used
+
+A field recording of a domestic duck in Kerala, the recorder's own work, from Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Domestic_duck_sound_01.wav, licensed CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Fetched 2026-11-24 at Ingram's word into
+`third-party/audio/domestic-duck-sound-01/` (gitignored); her own duck above replaced it the same day, so nothing
+made from it ships. Anything that ever does is a derivative, shared under CC BY-SA 4.0 too, with this credit:
+*made from "Domestic duck sound 01" by Ganesh Mohan T, CC BY-SA 4.0.*
+
 ## Session and scene music (`design/audio-system.md`)
 
 ### Source material: private table use only

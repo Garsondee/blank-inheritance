@@ -1,15 +1,34 @@
 // The Kamo-ya quack song (Ingram, 24 November 2026): "JUST QUACKS at different pitches in something approaching a
-// song format", played by a Fey illusion once a minute, day and night. Generated from nothing: every quack is
-// synthesised here (a falling nasal buzz with a 'k' at the front), and the tune is our own, in F major at 132 bpm.
+// song format", played by a Fey illusion once a minute, day and night. The tune is our own, in F major at 132 bpm.
 // The file is exactly sixty seconds: about thirty-one seconds of song, then silence, so it loops once a minute.
 //
-//   node tools/audio-sketches/quack-song.mjs [out.wav]
+//   node tools/audio-sketches/quack-song.mjs [out.wav]                      every quack synthesised, 22.05 kHz
+//   node tools/audio-sketches/quack-song.mjs [out.wav] --sample duck.wav    a real duck sings it, 48 kHz
 //
-// Deterministic: the noise comes from a seeded generator, so the same file comes out every time.
+// Synthesised, a quack is a falling nasal buzz with a 'k' at the front, its noise from a seeded generator, so the same
+// file comes out every time. Sampled (Ingram asked for "a real duck noise" and sent her own, Pixabay's "Duck Quack" by
+// iedurodrigues: see CREDITS.md), the cleanest quack in the recording is found (quack-sampler.mjs) and replayed
+// faster for higher notes and slower for lower ones, as a record would; at its own speed it sings the tune's A. The
+// sampled bass plays an octave up, since a quack slowed past half speed stops sounding like a duck.
 import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { pickQuack, playQuack, readWav } from "./quack-sampler.mjs";
 
-const SR = 22050; // quacks need no more; it keeps the file small
+const args = process.argv.slice(2);
+const sampleAt = args.indexOf("--sample");
+const SAMPLE_PATH = sampleAt >= 0 ? args[sampleAt + 1] : null;
+if (sampleAt >= 0 && !SAMPLE_PATH) throw new Error("--sample needs a 16-bit PCM WAV of a duck");
+const positional = args.filter((_, i) => sampleAt < 0 || (i !== sampleAt && i !== sampleAt + 1));
+// A real recording keeps the project's own rate (Ogg Opus at 48 kHz, design/audio-system.md); the synthetic quack needs no more than 22.05.
+const SR = SAMPLE_PATH ? 48000 : 22050;
+const SAMPLE = SAMPLE_PATH ? pickQuack(readWav(SAMPLE_PATH)) : null;
+if (SAMPLE) {
+  console.log(
+    `the real quack: ${SAMPLE.found > 1 ? `the cleanest of ${SAMPLE.found}` : "the only one"} in channel ${SAMPLE.channel + 1}, ` +
+      `at ${SAMPLE.at.toFixed(2)} s, ${(SAMPLE.quack.length / SAMPLE.sr).toFixed(2)} s long, ${SAMPLE.snr.toFixed(0)} dB above its quiet`,
+  );
+}
+
 const LENGTH_S = 60;
 const BPM = 132;
 const BEAT = 60 / BPM;
@@ -25,12 +44,21 @@ const rand = () => {
 
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 const N = { F2: 41, G2: 43, Bb2: 46, C3: 48, D3: 50, E3: 52, F3: 53, E4: 64, F4: 65, G4: 67, A4: 69, Bb4: 70, C5: 72, D5: 74, E5: 76, F5: 77 };
+const OWN_SPEED = "A4"; // the note the real duck sings unaltered: the middle of the tune, so it is never pushed far
 
 // A duck's nasal voice: two formant peaks over a buzzy harmonic series.
 const formant = (x) => 0.22 + Math.exp(-(((x - 1100) / 360) ** 2)) + 0.75 * Math.exp(-(((x - 2600) / 480) ** 2));
 
-/** One quack into `buf` at `start` seconds: `f` Hz, `dur` seconds, `gain`, and how far its pitch falls. */
-function quack(buf, start, f, dur, gain, fall = 0.16) {
+/**
+ * One quack into `buf` at `start` seconds: `f` Hz, `dur` seconds, `gain`, how far its pitch falls, and whether it is
+ * the song's last. A real quack falls by itself, so when sampled only the last note's long fall is added, and only
+ * the last note rings to its natural end.
+ */
+function quack(buf, start, f, dur, gain, fall = 0.16, last = false) {
+  if (SAMPLE) {
+    const rate = f / hz(N[OWN_SPEED]);
+    return playQuack(buf, SR, SAMPLE, { start, rate, gain, hold: last ? null : Math.max(dur, 0.26), glide: last ? fall : 0 });
+  }
   const n = Math.floor(dur * SR);
   const at = Math.floor(start * SR);
   const raspPhase = rand() * Math.PI * 2;
@@ -71,19 +99,20 @@ const melody = [
 // The oom-pah underneath: root on beat one, the fifth on beat three, in low bass quacks.
 const chords = [null, "F", "C", "C", "C", "F", "C", ["Bb", "C"], "F", "Bb", "F", "C", "C", "F", "C", ["Bb", "C"], "F"];
 const BASS = { F: ["F3", "C3"], C: ["C3", "G2"], Bb: ["Bb2", "F3"] };
+const BASS_UP = SAMPLE ? 2 : 1; // the sampled bass an octave up (see the top)
 
 const buf = new Float32Array(LENGTH_S * SR);
 melody.forEach((bar, b) => {
   for (const [beat, note, beats, last] of bar) {
     const start = (b * 4 + beat) * BEAT;
     const dur = last ? 1.1 : Math.min(0.62, 0.2 + beats * 0.13);
-    quack(buf, start, hz(N[note]), dur, last ? 0.75 : 0.62, last ? 0.42 : 0.16);
+    quack(buf, start, hz(N[note]), dur, last ? 0.75 : 0.62, last ? 0.42 : 0.16, Boolean(last));
   }
   const c = chords[b];
   if (!c) return;
   const [first, second] = Array.isArray(c) ? [BASS[c[0]][0], BASS[c[1]][0]] : BASS[c];
-  quack(buf, (b * 4) * BEAT, hz(N[first]), 0.17, 0.34, 0.1);
-  quack(buf, (b * 4 + 2) * BEAT, hz(N[second]), 0.17, 0.3, 0.1);
+  quack(buf, (b * 4) * BEAT, hz(N[first]) * BASS_UP, 0.17, 0.34, 0.1);
+  quack(buf, (b * 4 + 2) * BEAT, hz(N[second]) * BASS_UP, 0.17, 0.3, 0.1);
 });
 
 // Gentle limiting, then 16-bit PCM.
@@ -98,7 +127,7 @@ header.write("fmt ", 12); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 
 header.writeUInt32LE(SR, 24); header.writeUInt32LE(SR * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34);
 header.write("data", 36); header.writeUInt32LE(pcm.length, 40);
 
-const out = process.argv[2] ?? "reviews/plot-2.0/sketches/kamo-ya-quack-song.wav";
+const out = positional[0] ?? `reviews/plot-2.0/sketches/kamo-ya-quack-song${SAMPLE ? "-real-duck" : ""}.wav`;
 mkdirSync(path.dirname(out), { recursive: true });
 writeFileSync(out, Buffer.concat([header, pcm]));
 const songEnd = (melody.length * 4) * BEAT;
