@@ -1747,14 +1747,14 @@ Twelve short parts follow. They are the machinery under the four chapters, and t
 Book One covers about five weeks in the city, four chapters and six levels. At your table it should take between
 twenty evenings and forty.
 
-(How long, and how sure. Yours: the whole adventure should not run much past four to five years; your table misses
-about five weeks a year; it took about thirteen months over a published adventure of four levels; and you once
-guessed that an evening would get a third to two thirds of the way through Episode One. Mine: the arithmetic, and
-it is rough. Four and a half years is about two hundred and ten evenings: about forty a Book, and about ten a
-level. That is a ceiling, and not a target. By the times on its own scene cards, Book One is about sixty hours of
-play. By your guess about Episode One, that is between twenty evenings and forty. By the pace your table kept over
-that adventure, which was about a dozen evenings a level, it is nearer forty. So Book One is already about as long
-as it should be. From here it should get deeper, and not longer.)
+(How long, and how sure. The whole adventure should not run much past four to five years; your table misses about
+five weeks a year; it took about thirteen months over a published adventure of four levels; and by the table's own
+guess an evening gets a third to two thirds of the way through Episode One. The arithmetic is rough. Four and a
+half years is about two hundred and ten evenings: about forty a Book, and about ten a level. That is a ceiling,
+and not a target. By the times on its own scene cards, Book One is about sixty hours of play. By that guess about
+Episode One, that is between twenty evenings and forty. By the pace your table kept over that adventure, which was
+about a dozen evenings a level, it is nearer forty. So Book One is already about as long as it should be. From
+here it should get deeper, and not longer.)
 
 | | In the story | Level | What the six are | Evenings, at most |
 | --- | --- | --- | --- | --- |
@@ -1857,12 +1857,12 @@ same place. That is the point of it. For an hour the campaign stops being a sect
 young people trying to live in a city that expects to end. Each of them goes somewhere, alone or with whoever
 chose the same, and comes back with something small.
 
-(Yours: that a part of each day is the players' own, and that the party should split, so that each player has a
-little time alone; that it should feel less like a typical D&D adventure and more like people who are really
-trying to live in the city; that a night out can give a benefit to the dice, somebody's better opinion, a bit of
-role-play, or a problem that the player invents and then solves; that most nights are only the city, and about
-three in ten are the plot in disguise; and that it is written for however many come. Mine: the word liberty, the
-ten places in The haunts of Kurose, and how all of it is run.)
+(What it rests on: a part of each day is the players' own, and the party should split, so that each player has a
+little time alone; it should feel less like a typical D&D adventure and more like people who are really trying to
+live in the city; a night out can give a benefit to the dice, somebody's better opinion, a bit of role-play, or a
+problem that the player invents and then solves; most nights are only the city, and about three in ten are the
+plot in disguise; and it is written for however many come. The word liberty, the ten places in The haunts of
+Kurose, and how all of it is run are built on that.)
 
 **When it comes.** At the end of any day that has an hour to spare, and most days do. The first night has one,
 after the drain, though on a three the trams have stopped and the city has gone home, so it is the island or
@@ -1951,11 +1951,11 @@ all of them wrong. On a failure, two that are wrong and one that is true. On a s
 a critical success, all three are true. The sets for each week are at the end of The haunts of Kurose, and at most
 one rumour in a set touches the plot.
 
-(Yours, from your notes about the old night rests and the old haunts: the rumour rule; a hospital that mends
-everything and gives nothing else, so that a hurt recruit chooses every night between a gamble and the sensible
-thing; a regular's attitude as a promise, so that people who dislike the group make its life harder the next time
-they meet it; new places carrying the bigger risks; and fights in the mind's eye, in which an enemy may surrender.
-Mine: how each of them is used here.)
+(From the old notes about the night rests and the haunts: the rumour rule; a hospital that mends everything and
+gives nothing else, so that a hurt recruit chooses every night between a gamble and the sensible thing; a
+regular's attitude as a promise, so that people who dislike the group make its life harder the next time they meet
+it; new places carrying the bigger risks; and fights in the mind's eye, in which an enemy may surrender. Each of
+them is used here.)
 
 ### Machines, and when they may walk
 
@@ -2036,9 +2036,9 @@ open again under new management, with the same agent's brass plate by the door. 
 owns the steelworks may own the tugs, the night rooms, the permits and the guns as well, and six decorated
 recruits did it for him.
 
-(Yours: that Baldwin comes back to the world as a crime boss in Kurose, and that the six can be set up to do his
-work against Cicada. Mine: that the raids are how. It turns each raid from a fight into a choice, and it gives
-your players a pattern to catch.)
+(Baldwin comes back to the world as a crime boss in Kurose, and the six can be set up to do his work against
+Cicada. The raids are how. It turns each raid from a fight into a choice, and it gives your players a pattern to
+catch.)
 
 Each target has three ways to go. A **raid** does what the city asked, and feeds the landlord. **Leaving it** lets
 the gang lean on somebody the six like. And each has a **third answer**, which keeps the gang its own master and
@@ -2094,9 +2094,9 @@ The price is that City Hall looks away from the Salt Dogs' smuggling. He knows, 
 glamour, and every household in Mrs. Sen's book has a place in his plan. He has told nobody, least of all Mr.
 Ibuki, who cannot lie, and who would answer anybody who asked him: Mr. Pell included.
 
-(Yours since 22 November (D130): the two of them, as a recurring pair, and the lifeboat, with the deal with the
-Salt Dogs. Mine, and new here: the half of the plan that waits on Vetch's desk in Book Four. A decent man is doing
-a crooked thing for a good reason, and the person he trusts most is the one he cannot tell.)
+(The two of them, as a recurring pair, and the lifeboat, with the deal with the Salt Dogs (D130). New here: the
+half of the plan that waits on Vetch's desk in Book Four. A decent man is doing a crooked thing for a good reason,
+and the person he trusts most is the one he cannot tell.)
 
 **What it does in this Book.** One of Mr. Pell's lunchtime tips sends the six to raid the Salt Dogs' yard. So the
 mayor's own lifeboat is sent for, through the mayor's own office, written up by the secretary he cannot tell. He
@@ -2120,10 +2120,9 @@ that proves the broom. And on the day, in Book Four, the city empties by the may
 
 ### The people of Book One
 
-Everybody your players can make a friend or an enemy of in these four chapters. The ones marked with a star, or
-with ◇, are mine. Most of them are not human, and nor is most of Kurose: the next part, Who is from here, and who
-is hiding, says how that works, and the one after it, Faces in the crowd, names the people in the scenes who had
-no names.
+Everybody your players can make a friend or an enemy of in these four chapters. Most of them are not human, and
+nor is most of Kurose: the next part, Who is from here, and who is hiding, says how that works, and the one after
+it, Faces in the crowd, names the people in the scenes who had no names.
 
 **The island**
 
@@ -2136,18 +2135,18 @@ no names.
 | Rand | His right hand, gone rogue: it lives hidden somewhere in the city, and he does not know where | A goddess's arm, out of a rift, and pilots to fetch it |
 | The Test Pilot | A founder, though nobody says so: a gnoll in the worst machine on the island | Pilots who are harder to kill |
 | Section Officer Vetch | Petty, frightened, and never right on the merits | Two more years, and his pension |
-| Section Officer Kanbara ★ | What Vetch might have been: a young strix, exact to the minute. She has Section Four | The same promotion Vetch wants |
+| Section Officer Kanbara | What Vetch might have been: a young strix, exact to the minute. She has Section Four | The same promotion Vetch wants |
 | Wren | The voice in their ear | For them to choose well, and to choose for themselves |
-| Major Hesk ★ | The duty officer the net calls Plot. He declared the Event for nothing last spring | Never to be the man who got it wrong twice |
-| Hulda Brack, and Chief Marrow ★ | The machine shop, and its loudest crew chief: a minotaur, and a dwarf | Machines that come home |
-| The crew chiefs ◇: Gribble, Little Dragon, Tomo, Moss and Sachi | Each pilot's own: a goblin, a kobold, a ratfolk, a leshy, and a woman in a headscarf | Their machine home, with their pilot in it |
+| Major Hesk | The duty officer the net calls Plot. He declared the Event for nothing last spring | Never to be the man who got it wrong twice |
+| Hulda Brack, and Chief Marrow | The machine shop, and its loudest crew chief: a minotaur, and a dwarf | Machines that come home |
+| The crew chiefs: Gribble, Little Dragon, Tomo, Moss and Sachi | Each pilot's own: a goblin, a kobold, a ratfolk, a leshy, and a woman in a headscarf | Their machine home, with their pilot in it |
 | Nobu | The quartermaster, who is generous | To go on paying for something he saw at seventeen |
 | Evangeline Bright | The Certifying Fitter | To be asked. And something else |
-| Mister Ota · Instructor Dreng ★ · Advocate Kagami ★ | Their teachers: the city, civil defence, civics. A gnome, a hobgoblin and a nagaji | Pupils who notice |
+| Mister Ota · Instructor Dreng · Advocate Kagami | Their teachers: the city, civil defence, civics. A gnome, a hobgoblin and a nagaji | Pupils who notice |
 | Taka | Their friend, a year ahead | Nothing. He likes them |
-| Section Four ★: Reika Asano, Kage Ibuse, Big Oto, Hanae | The best section on the island, and Taka's own: Reika of the first families, Kage a tengu, Oto a tanuki, Hanae a wayang | To be what they were before their leader walked away |
-| Section Eight ◇: Thunderclap Mitsu, Ren, Lark Ibuse | Their own year: the rival, the friend and the fan. Orc-blooded, elf-blooded, and a tengu | To beat Section Nine; to be left alone with Mitsu; an autograph |
-| The Duty Lance: Captain Oshiro ★, Bonfire Kessel ★, the Young One, and Silver Heron, Iron Plum, Gale and Thimble ◇ | The film stars | A fight worth twenty years of waiting. One of them wants something else |
+| Section Four: Reika Asano, Kage Ibuse, Big Oto, Hanae | The best section on the island, and Taka's own: Reika of the first families, Kage a tengu, Oto a tanuki, Hanae a wayang | To be what they were before their leader walked away |
+| Section Eight: Thunderclap Mitsu, Ren, Lark Ibuse | Their own year: the rival, the friend and the fan. Orc-blooded, elf-blooded, and a tengu | To beat Section Nine; to be left alone with Mitsu; an autograph |
+| The Duty Lance: Captain Oshiro, Bonfire Kessel, the Young One, and Silver Heron, Iron Plum, Gale and Thimble | The film stars | A fight worth twenty years of waiting. One of them wants something else |
 
 **The city**
 
@@ -2156,19 +2155,19 @@ no names.
 | Manako | A kind old chemist with a tea house | To be asked a real question |
 | Miss Tanuma | The Bell Office's patient clerk | Somebody to tell her what the two was for |
 | Dame Ottoline Marsh | A knight with a tram stop | To have crossed the world for something |
-| Auntie Chalk ★ | The goblin who runs the Day Board | Wages paid, and nobody dead on her floor |
-| Lucky Drago ★ | Captain of the Red Sashes | A paid war |
-| Brother Nine ◇ | An automaton: the face of the Ninth Hour, the third company | A receipt for everything, and the end on time |
-| Inspector Sumida, and Sergeant Banba ★ | The police: the careful one, and the one who follows paper, a lizardfolk | Nobody hurt in Bell Street again. And where a delivery slip came from |
-| Sister Marit · Dame Sabine Ardier ★ · Brother Calder ★ | The hill: its question, its sword, and its slide rule. A sunflower leshy, a centaur and a tripkee | To know what their gods did not see |
-| Lieutenant Arima ★ | The garrison, and the Bargain | The letter of the treaty, kept |
-| Mayor Okabe ★, and Mr. Ibuki ★ | City hall: a tanuki and a kitsune, the two great tricksters of the old stories, and both of them are being played | Kurose open for business |
+| Auntie Chalk | The goblin who runs the Day Board | Wages paid, and nobody dead on her floor |
+| Lucky Drago | Captain of the Red Sashes | A paid war |
+| Brother Nine | An automaton: the face of the Ninth Hour, the third company | A receipt for everything, and the end on time |
+| Inspector Sumida, and Sergeant Banba | The police: the careful one, and the one who follows paper, a lizardfolk | Nobody hurt in Bell Street again. And where a delivery slip came from |
+| Sister Marit · Dame Sabine Ardier · Brother Calder | The hill: its question, its sword, and its slide rule. A sunflower leshy, a centaur and a tripkee | To know what their gods did not see |
+| Lieutenant Arima | The garrison, and the Bargain | The letter of the treaty, kept |
+| Mayor Okabe, and Mr. Ibuki | City hall: a tanuki and a kitsune, the two great tricksters of the old stories, and both of them are being played | Kurose open for business |
 | Mr. Kudo, and Shinobu | A father on the radio, and a daughter in a cell. Tengu, both, and she can copy any sound | A hearing |
-| Captain Momo · O-Riku ★ | The tug *Second Helping*, and the Paper Lantern. A skittermander under a glamour, and an azarketi | To be left in peace, with their own faces on |
+| Captain Momo · O-Riku | The tug *Second Helping*, and the Paper Lantern. A skittermander under a glamour, and an azarketi | To be left in peace, with their own faces on |
 | Nozomi | The pilot who said no | Not to be made into a slogan |
 | Hori | A night watchman, who was a constable | Somebody to ask him |
 | Pip | A furious young mitflit | To be asked in |
-| Granny Kame ★ | She runs the Tortoise Bath: a yaoguai, who was a tortoise for her first hundred years | That nobody looks, in the second water |
+| Granny Kame | She runs the Tortoise Bath: a yaoguai, who was a tortoise for her first hundred years | That nobody looks, in the second water |
 
 **The other side**
 
@@ -2176,14 +2175,14 @@ no names.
 | --- | --- | --- |
 | Kiri | Stage magician. Cicada's shows | The whole city to look up, tonight |
 | The Soldier | Once an instructor called Kuze. Cicada's armed wing | Nobody dead, ever again |
-| The Anchor ★ | Genta, a hungerseed docker with a hook. Cicada's street crews | Every name on a list to answer |
-| Mr. Nezu, the Bookkeeper ★ | A ratfolk who was a bank clerk. Cicada's money | The circle solvent, and not to look at who pays |
+| The Anchor | Genta, a hungerseed docker with a hook. Cicada's street crews | Every name on a list to answer |
+| Mr. Nezu, the Bookkeeper | A ratfolk who was a bank clerk. Cicada's money | The circle solvent, and not to look at who pays |
 | Doctor Hirata | A retired physician, on her knees at a shrine corner | For somebody in a uniform to read the strip |
-| Dry Jiro ★, and Whistle Sanza ★ | The Salt Dogs: tugs, crates, and tickets for the last boat. A catfolk who cannot swim, and an orc who whistles through his tusks | The harbour left as it is |
-| Madam Suzume ★ | A tengu torch singer. The Blue Pigeon, and the Pigeons | Her club, and her old stage partner safe |
-| Abacus ★ | A kobold bookmaker. The Tally Men | A hill that behaves, so the book balances |
-| Big Sister Shimazu ★ | The Magnet: a sarangay, horned like a water buffalo. The Scrap Sisters, and their loader rigs | To be owed an apology by the island that sacked her |
-| Mr. Pell ★ | Company secretary of Croglang Works. Grey gloves | Whatever his employer wants, delivered with a gift |
+| Dry Jiro, and Whistle Sanza | The Salt Dogs: tugs, crates, and tickets for the last boat. A catfolk who cannot swim, and an orc who whistles through his tusks | The harbour left as it is |
+| Madam Suzume | A tengu torch singer. The Blue Pigeon, and the Pigeons | Her club, and her old stage partner safe |
+| Abacus | A kobold bookmaker. The Tally Men | A hill that behaves, so the book balances |
+| Big Sister Shimazu | The Magnet: a sarangay, horned like a water buffalo. The Scrap Sisters, and their loader rigs | To be owed an apology by the island that sacked her |
+| Mr. Pell | Company secretary of Croglang Works. Grey gloves | Whatever his employer wants, delivered with a gift |
 
 (Why so many. Your players choose who matters by who they go back to. The ones they love to fight get away, and
 come back. The ones they like are still there at Bell Street. Nobody on this list is spent in one scene.)
@@ -2207,10 +2206,9 @@ world at all, and they are hiding.
   any magic at all. The pawnbroker is taken for one of Kurose's ratfolk, and the tailor and her daughter for
   androids a long way from Numeria.
 
-(Yours: that the peoples of the Pathfinder books are of this world, that those of the Starfinder books are hiding
-who they are, and that your players can find them out; and that the cast should lean away from human, so that
-Kurose feels like a world of fantasy and science fiction (D126). Mine: everything else here, and every ancestry in
-these chapters that your notes did not give.)
+(The peoples of the Pathfinder books are of this world, those of the Starfinder books are hiding who they are, and
+your players can find them out; and the cast leans away from human, so that Kurose feels like a world of fantasy
+and science fiction (D126).)
 
 **Every hidden person has a tell.** It is something your players can notice if they look: an organ that plays more
 notes than two hands could; a headscarf that moves when there is no wind; a fishmonger who does not purr right. A
@@ -2226,9 +2224,8 @@ Five begins as one of their troubles.)
 ### Faces in the crowd
 
 The people in these chapters who had no names, and four who are new. Each has a people, a way of being, and a
-reason to be in a room with somebody else, because a crowd is remembered by its quarrels. All of it is mine (◇),
-from your note asking for it (C40), and any of it can be struck. Dry Jiro's ties to Nib and to Tama are yours
-since 22 November (D132).
+reason to be in a room with somebody else, because a crowd is remembered by its quarrels. They answer a note that
+asked for them (C40), and Dry Jiro's ties to Nib and to Tama come from D132.
 
 **The machine shop.** Every pilot has a crew chief, who runs beside the machine in every fight and is the bravest
 person in most of them. Deal them out at Hangar Two. Chief Marrow goes to whoever was made to wait.
@@ -2288,10 +2285,10 @@ Visiting Day.
   admirer. She collects the Lance's cigarette cards and the Navvies' photographs from the papers, and Kage would
   rather be shot than be seen with her.
 
-(New, and mine. The gap was the six's own year: nobody of their age who is neither on their side nor against them.
-Mitsu is the rival who is not an enemy, Ren the friend, and Lark the fan who embarrasses everybody. Mitsu and Ren
-are the two first-years holding hands in the second queue, so they carry the marker. At the Board, Section Eight
-goes in first, and what Mitsu answers tells your players what the rest of their year said.)
+(New. The gap was the six's own year: nobody of their age who is neither on their side nor against them. Mitsu is
+the rival who is not an enemy, Ren the friend, and Lark the fan who embarrasses everybody. Mitsu and Ren are the
+two first-years holding hands in the second queue, so they carry the marker. At the Board, Section Eight goes in
+first, and what Mitsu answers tells your players what the rest of their year said.)
 
 **The hall of names.**
 
@@ -2302,7 +2299,7 @@ goes in first, and what Mitsu answers tells your players what the rest of their 
 corrects his of the elven ones. And for you: Saelith's husband went into the rift in 4721, and his name is on the
 wall. She came to Kurose because the gods said that next time would be here, and she means to be at the door when
 it opens. He is one of the taken, alive behind the bead, and if the door opens in Book Five, she is still waiting.
-Mine, as a seed for that Book, and nothing more.)
+It is a seed for that Book, and nothing more.)
 
 **The harbour.**
 
@@ -2334,9 +2331,9 @@ does not purr right. It is the one secret he has never sold.)
   will come at the ninth hour of a day that nobody has named. He wants a receipt for everything, and holds the
   harbour seal until he gets one. He means it kindly.
 
-(New, and mine. The Ninth Hour had no face, and it is one of the three companies in the side streets of Bell
-Street. He, Dame Ottoline and Lucky Drago are the hiring hall's three faces: the receipt, the vow and the wage.
-Whatever Brother Nine has a receipt for, his thirty do.)
+(New. The Ninth Hour had no face, and it is one of the three companies in the side streets of Bell Street. He,
+Dame Ottoline and Lucky Drago are the hiring hall's three faces: the receipt, the vow and the wage. Whatever
+Brother Nine has a receipt for, his thirty do.)
 
 **From elsewhere.** Every household in the laundress's book has a name now, in the table at the reopening rally.
 One more is on this page, because he plays in public:
@@ -2348,9 +2345,9 @@ and the organ is playing more notes than two hands could.)
 
 ### The gallery
 
-(Mine ◇, the way the mechanics are written (D139, D143): everything that a scene's card names is written once,
-here, and the reader opens it wherever it is named. The Induction brings the first entries; each scene's edition
-adds its own.)
+(The way the mechanics are written (D139, D143): everything that a scene's card names is written once, here, and
+the reader opens it wherever it is named. The Induction brings the first entries; each scene's edition adds its
+own.)
 
 **Handout · The page for the players.** Read aloud at the start of the Induction, with a copy for each player. Its
 words:
@@ -2383,11 +2380,8 @@ words:
 - **Your recruit's hope and fear.** The GM will ask what your recruit hopes for here and what they fear, and will
   ask again at each new level.
 
-(Mine ◇, all of its words: the narrative half by the Plot Agent, and how deadly, levels, talking, hero points,
-gear and the machine by the Paizo Rules and Mechanics Agent.)
-
 **Handout · The letter.** One for each recruit, with their name typed on it, given at the end of the Induction.
-Its words (◇):
+Its words:
 
 > THE DIRECTORATE · INTAKE OFFICE · THE ISLAND, KUROSE
 >
@@ -2395,7 +2389,7 @@ Its words (◇):
 >
 > *for the Adjutant*
 
-**Rule · No death without the player's choice.** D148, as a rule at the table (◇).
+**Rule · No death without the player's choice.** D148, as a rule at the table.
 
 - **When a recruit would die** (dying 4, or anything that kills outright), they do not. They fall unconscious and
   stable at 0 Hit Points, their wounded value goes up by 1, and the fight ends by its Net: capture, rescue,
@@ -2406,7 +2400,7 @@ Its words (◇):
   better, because it adds no wounded.
 - **The machines.** A wrecked machine throws its pilot clear, hurt, never dead (`FRAME-SCALE.md`).
 
-**Rule · Promotion.** D149 and D156, in credits (◇), from GM Core's treasure and starting wealth by level.
+**Rule · Promotion.** D149 and D156, in credits, from GM Core's treasure and starting wealth by level.
 
 - **At Session 0.** Each recruit has 150 credits, GM Core's starting wealth for level 1, spent in the terminal on
   what they bring from home. A Fish-Market Family recruit has 170, from Bargain Hunter.
@@ -2424,7 +2418,7 @@ Its words (◇):
 - **What it replaces.** Promotion takes the place of treasure found in play. The gifts that a level mark already
   carries (six pairs of waders, a box of the first catch) stay, as small things on top.
 
-**Rule · A hidden recruit's tell.** For a recruit of a people that is hiding (◇).
+**Rule · A hidden recruit's tell.** For a recruit of a people that is hiding.
 
 - **Among the six.** No roll ever reveals it to the other players' recruits. When the others find out, and whether
   they ever do, is the hidden recruit's player's choice.
@@ -2435,7 +2429,7 @@ Its words (◇):
 - **At Intake Medicals.** The doctor sees it with no roll, and tells the recruit privately that he will keep it
   (D161).
 
-**Rule · A made recruit.** D160, any people, in the rules (◇).
+**Rule · A made recruit.** D160, any people, in the rules.
 
 - **Which peoples are made.** The android, the leshy, and an automaton or a poppet if one is built: any people the
   books say was built or grown rather than born. A people that was born and changed afterwards keeps the mother's
@@ -2449,18 +2443,18 @@ Its words (◇):
   result is the story's.
 - **The machines.** Through Book One a made recruit picks a Frame or a vehicle at the live-fire exercise and plays
   it as everybody does; its numbers come from its pilot (D158), so it is never weaker. At Book One's end five of
-  the six machines wake (D160). The made recruit's seat is then their own machine from Hangar Two (◇), and their
-  way into a Gen Two is the makers' medicine, offered later and at a price. Their machine keeps every refit
-  meanwhile, and Book Two weighs it against the Gen Twos, so that it is never a lesser seat (`FRAME-SCALE.md`,
-  requirement 4).
+  the six machines wake (D160). The made recruit's seat is then their own machine from Hangar Two, and their way
+  into a Gen Two is the makers' medicine, offered later and at a price. Their machine keeps every refit meanwhile,
+  and Book Two weighs it against the Gen Twos, so that it is never a lesser seat (`FRAME-SCALE.md`, requirement
+  4).
 - **On the page.** Nothing of the marker, the screen or the machines. The page says only that any people may be a
   recruit, made peoples too. Which recruit is made goes in the record of the six.
 
-**Rule · The adventure's own backgrounds.** D150 (◇). Each is built as SF2E builds a background (Player Core pg.
-92): two boosts, one of two attributes and one free; training in one skill and in one Lore; and a skill feat of
-level 1 whose prerequisite that skill meets, each checked in sf2e's compendium. Its payoff is written as what the
-recruit knows without a roll, or as a step of attitude, so that a later scene's card can name it. Every attribute
-appears in at least one background's pair.
+**Rule · The adventure's own backgrounds.** D150. Each is built as SF2E builds a background (Player Core pg. 92):
+two boosts, one of two attributes and one free; training in one skill and in one Lore; and a skill feat of level 1
+whose prerequisite that skill meets, each checked in sf2e's compendium. Its payoff is written as what the recruit
+knows without a roll, or as a step of attitude, so that a later scene's card can name it. Every attribute appears
+in at least one background's pair.
 
 | Background | Boosts | Skill | Lore | Feat | Its payoff, in the rules |
 | --- | --- | --- | --- | --- | --- |
@@ -2475,7 +2469,7 @@ appears in at least one background's pair.
 | Behind the Curtain | Dexterity or Charisma, and one free | Deception | Glamour Lore | Favored Disguise | Knows a hidden neighbour's tell when they see it, without a roll, but never another recruit's (Rule · A hidden recruit's tell); the Paper Lantern's people meet them one step warmer |
 | Back-Street Showman | Charisma or Intelligence, and one free | Performance | Stage Magic Lore | Fascinating Performance | Knows the back-street shows and their people: gets in, and backstage, with no roll; Kiri's card and her show mean to them what those scenes say they mean |
 
-**Rule · Kurose's own Lore.** D150 (◇). Seven Lore skills are this adventure's own, offered on the page and in the
+**Rule · Kurose's own Lore.** D150. Seven Lore skills are this adventure's own, offered on the page and in the
 terminal: Kurose Lore (the city as a whole, and the one to take where an sf2e background offers the Lore of one
 city), Tramway Lore, Temple Hill Lore, Hospital Lore, Old Kurose Lore, Glamour Lore and Stage Magic Lore. Each is
 as narrow as GM Core asks a Lore to be (pg. 52). The others the backgrounds use (Mercenary, Fishing, Sailing and
@@ -2486,7 +2480,7 @@ Legal Lore) are ordinary ones.
 - **How a recruit gets one.** Through a background, or through Additional Lore, a skill feat of level 1 with no
   prerequisite.
 
-**Rule · The record of the six.** What you keep from the Induction (◇). For each recruit:
+**Rule · The record of the six.** What you keep from the Induction. For each recruit:
 
 - **Who.** Name; people, and whether hidden (with their tell) or made.
 - **What they chose.** Background, Lore and feat; what is left of their 150 credits.
@@ -2497,8 +2491,8 @@ Legal Lore) are ordinary ones.
 
 **Handout · Steve's five lines.** For Steve alone, before the first evening: in Foundry a journal page that only
 his user can see, or a whisper, never the shared screen. Its words: *Go down. Find what is left of it. Pick it up.
-Look back at your friends. Put it in your coat.* (◇ *Look back*, without *at your friends*, so that whom he looks
-back at, the three or all five, is Steve's to choose: waiting for you, `FOUNDERS.md` section 11.6.)
+Look back at your friends. Put it in your coat.* (Waiting for you, in `FOUNDERS.md` section 11.6: *Look back*,
+without *at your friends*, so that whom he looks back at, the three or all five, is Steve's to choose.)
 
 **Rule · The count.** How many of the twenty bells rang in the night, drawn by the Bell Office's twenty pens and
 read on every kitchen wireless at dawn, with the weather. The rhyme that every child in Kurose knows teaches it,
@@ -2506,13 +2500,13 @@ and each card that changes with the count names this rule.
 
 - **Its numbers.** One for a bad day; three and run home; seven's the red count; twenty's the end. On a three the
   Duty Lance is at one hour's notice, with its crews in the mess; on a nought it stands down altogether.
-- **In the rules.** ◇ The count is never rolled. It is the story's, set day by day, and the GM reads it out. What
+- **In the rules.** The count is never rolled. It is the story's, set day by day, and the GM reads it out. What
   changes with it in a scene is written in that scene's own card, never here.
 - **What it keeps back.** What a nought can mean is the story's secret, and no card may let a check find it before
   the story does.
 
-**Rule · What the table saw.** ◇ The Mind's Eye, and every Book's opening that follows its pattern (D140), shows
-the players things their recruits have not seen.
+**Rule · What the table saw.** The Mind's Eye, and every Book's opening that follows its pattern (D140), shows the
+players things their recruits have not seen.
 
 - **The recruits.** A recruit learns any of it in play. A face is a stranger until met. A tell shown in a glimpse
   is read by Perception against the person's Deception DC (Sense Motive, Player Core pg. 409), unless somebody
@@ -2523,55 +2517,55 @@ the players things their recruits have not seen.
 
 **Person · Saba.** The ferry's deckhand (card `saba`). Starts indifferent.
 
-- **Wins.** ◇ Asking him, and listening: he names the bells and the harbour for anybody who will hear it.
-- **Loses.** ◇ Laughing at the bells, or at his name.
+- **Wins.** Asking him, and listening: he names the bells and the harbour for anybody who will hear it.
+- **Loses.** Laughing at the bells, or at his name.
 - **Each step.** Friendly or better: on the ferry at First Contact, he does first what a recruit asks of him.
   Indifferent: he does his job. Unfriendly or worse: he does his job, and nothing more.
-- **Level.** ◇ 0, a deckhand, for his statblock; nothing here is rolled against it.
+- **Level.** 0, a deckhand, for his statblock; nothing here is rolled against it.
 - **Known by.** Society, or Sailing Lore: the ferry's crews.
 - **Statblock.** The NPC Agent's, data/npcs/saba.json in the repository: NPC Core's Dockhand, level 0, reworded
-  for Kurose (provisional, ◇).
+  for Kurose (provisional).
 
 **Person · Sergeant Banba.** The police's hard voice (card `banba`; the police, in Standing). Starts indifferent.
 
 - **Wins.** Telling him what was seen, early and plainly; paper that is what it says.
 - **Loses.** Going round the police; a slip that lies.
-- **Each step.** Friendly or better: ◇ he trades a look at his paper for a look at theirs, a stores slip for
-  preference. Indifferent: he answers by the book. Unfriendly or worse: ◇ he writes down their names and section.
-- **Level.** ◇ 2, a police sergeant, for his statblock.
+- **Each step.** Friendly or better: he trades a look at his paper for a look at theirs, a stores slip for
+  preference. Indifferent: he answers by the book. Unfriendly or worse: he writes down their names and section.
+- **Level.** 2, a police sergeant, for his statblock.
 - **Known by.** Society, or Legal Lore.
 - **Statblock.** The NPC Agent's, data/npcs/banba.json in the repository: NPC Core's Watch Officer, weak, level 2,
-  reworded for Kurose (provisional, ◇).
+  reworded for Kurose (provisional).
 
 **Person · Old Bragga.** A face in the crowd (card `bragga`). Starts indifferent to the six, and unfriendly to the
 Directorate.
 
-- **Wins.** ◇ Hearing him out, which nobody has done in years.
-- **Loses.** ◇ Telling him he is wrong.
-- **Each step.** Friendly or better: ◇ he tells a recruit the whole of his version, and who told it him.
-  Indifferent: he tells the carriage, not them. Unfriendly or worse: ◇ he tells the carriage about them.
-- **Level.** ◇ 1, an old soldier, for his statblock.
+- **Wins.** Hearing him out, which nobody has done in years.
+- **Loses.** Telling him he is wrong.
+- **Each step.** Friendly or better: he tells a recruit the whole of his version, and who told it him.
+  Indifferent: he tells the carriage, not them. Unfriendly or worse: he tells the carriage about them.
+- **Level.** 1, an old soldier, for his statblock.
 - **Statblock.** The NPC Agent's, data/npcs/bragga.json in the repository: NPC Core's Infantry Soldier, weak,
-  level 1, reworded for Kurose (provisional, ◇).
+  level 1, reworded for Kurose (provisional).
 
 **Person · The seasick knight.** A freelance off the ferry, bound for the hiring hall. She has no card yet. Starts
 indifferent.
 
-- **Wins.** ◇ Kindness to a seasick stranger.
-- **Loses.** ◇ Pulling rank, as the Day Board's freelances all feel it.
-- **Each step.** Friendly or better: ◇ at the Day Board she is a face who nods to them. Indifferent: a freelance
-  like any other. Unfriendly or worse: ◇ she tells the hall about the uniforms who laughed.
-- **Level.** ◇ 2, a freelance knight, for her statblock.
+- **Wins.** Kindness to a seasick stranger.
+- **Loses.** Pulling rank, as the Day Board's freelances all feel it.
+- **Each step.** Friendly or better: at the Day Board she is a face who nods to them. Indifferent: a freelance
+  like any other. Unfriendly or worse: she tells the hall about the uniforms who laughed.
+- **Level.** 2, a freelance knight, for her statblock.
 - **Statblock.** The NPC Agent's, data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier,
-  level 2, reworded for Kurose (provisional, ◇).
+  level 2, reworded for Kurose (provisional).
 
 **Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, who tells a patient the
 truth about their blood, or says that he may not. Starts indifferent to the six, and friendly to a hidden recruit
 once he has told them (D161).
 
-- **Wins.** ◇ Honesty; and accepting the rule he keeps without pushing him to break it.
-- **Loses.** ◇ Trying to trick or press him into breaking it; going through his papers.
-- **Each step.** Helpful: ◇ he tells them everything he is allowed, before they ask, and warns them before anybody
+- **Wins.** Honesty; and accepting the rule he keeps without pushing him to break it.
+- **Loses.** Trying to trick or press him into breaking it; going through his papers.
+- **Each step.** Helpful: he tells them everything he is allowed, before they ask, and warns them before anybody
   else talks to them. Friendly: he answers fully, inside his rule, and keeps their secrets. Indifferent: he
   answers by the book. Unfriendly or worse: he says only that he is not allowed to.
 - **Known by.** Medicine or Society, easy (13), at the six's level, not his: what the island's staff know of him
@@ -2579,7 +2573,7 @@ once he has told them (D161).
   is learned this way: his level for talk (15) guards the rest.
 - **Knows.** Freely: what his screen does in general, and the cuff's answer. Pressed: that he is not allowed to
   say what irregular means. Never: what it means, or whose initial the S. is.
-- **Level.** ◇ 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
+- **Level.** 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
   equals of the founders". The table never sees it. What it tells them comes through play: nothing they try on him
   works, he sees what they hide with no roll, and no check of theirs finds out who he is.
 - **Statblock.** The NPC Agent's, data/npcs/mordant.json in the repository: NPC Core's Peerless Healer, raised to

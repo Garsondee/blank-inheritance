@@ -25,6 +25,19 @@ test('her words, quotations, code, speech and a mine in the ground are left alon
   assert.deepEqual(kinds("They dug a mine, and the family's mine grew."), []);
 });
 
+test("a handout's own words are left alone, and the paragraph after it is read again", () => {
+  const page = [
+    '**Handout · The page for the players.** Read aloud.',
+    '',
+    '- **How deadly.** If yours would die, they drop out.',
+    '  When the others find out is yours to decide.',
+    '',
+    '(Mine ◇, all of its words.)',
+  ].join('\n');
+  assert.deepEqual(kinds(page), ['◇', 'Mine']);
+  assert.deepEqual(kinds('**Handout · The letter.** Its words (◇):'), ['◇']);
+});
+
 test('counted by section, with the section of her own words skipped (D174)', () => {
   const sections = [
     { id: 'P1.1', title: '1. The offer', line: 10, text: 'One.\n(Mine. Why.)\n(Yours: that.)' },

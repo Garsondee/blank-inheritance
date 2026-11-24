@@ -24,6 +24,16 @@ const RULES = [
 /** Blank out what may say anything: her quotations, quoted words and code. Keeps every offset and line. */
 function maskQuoted(text) {
   const blank = (s) => s.replace(/[^\n]/g, ' ');
+  // A handout's own words, the list under its lead-in (the page for the players says "yours" to the player).
+  let inHandout = false;
+  let afterBlank = false;
+  text = text.split('\n').map((line) => {
+    if (/^\*\*Handout · /.test(line)) { inHandout = true; afterBlank = false; return line; }
+    if (!line.trim()) { afterBlank = true; return line; }
+    if (inHandout && afterBlank && !/^(?:- |\s|>)/.test(line)) inHandout = false;
+    afterBlank = false;
+    return inHandout && /^(?:- |\s|>)/.test(line) ? blank(line) : line;
+  }).join('\n');
   return text
     .replace(/^>.*$/gm, blank)
     .replace(/`[^`\n]*`/g, blank)
