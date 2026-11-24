@@ -1127,3 +1127,10 @@ summary: Prose and spoken-word changes to what she reads aloud: shorter sentence
 words: none of hers: the Book Agent's pass, under her standing job
 did: DEPTH.md, 28 lines: the page for the players (ten items, labels kept), the cold open's cut, the Mind's Eye (dawn, morning, late morning, afternoon, evening, night), the lorry (fitted to the third person), the tram and the ferry's breakwater. Not mirrored, because DEPTH words them for the GM and the Book turned them into read-aloud: the Mind's Eye close, the five roads' opening, the ferry's and the train's first lines, the train's told line, and the round-the-table questions. The pairs are kept in tools/edition/c94-read-aloud.json. From now on my read-aloud drafts pass through the Book Agent before the Book. Rider, the Boss's catch: on the page for the players, "Book One is twenty to forty of them" became "of those evenings", because aloud "them" reached back to "years". A second rider (bi-a67.37, the Rules Agent's request, through the Book Agent): "Your machine" names its three conditions first, the plate, the mile and the door, each in its own sentence, since brackets cannot be read aloud, and drops "that you play" for the page's 420-word cap.
 status: done
+
+## C95 · The crew chiefs are her NPCs
+when: 24 Nov 2026
+where: the talk on the machines study (C69), answering, through the Boss Agent, "Who should play the crew chiefs: your NPCs, or each player?"
+summary: She pressed the button "Your NPCs" (its wording was the Boss Agent's). Each machine's crew chief is one of the GM's people, not a third character for its player.
+words: 2026-11-24 · Boss Agent session
+status: open

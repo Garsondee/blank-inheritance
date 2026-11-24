@@ -1387,3 +1387,10 @@ topic: method
 from: C82
 in: doc:DEPTH.md, doc:ledger/PROTOCOL.md
 status: fixed
+
+## D175 · Each machine's crew chief is one of the GM's people
+says: Each recruit's machine has a crew chief, played by the GM as one of her people, not by the player, who already runs a pilot and a machine (D158). Who they are is the Plot Agent's, drawn from people already in the cast; what they do in the rules is in FRAME-SCALE.md.
+topic: method
+from: C95
+in: pending, doc:FRAME-SCALE.md
+status: fixed

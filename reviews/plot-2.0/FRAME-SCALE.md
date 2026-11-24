@@ -299,6 +299,21 @@ these are the things bolted on. Every one is mine (◇), for our talk.
    left), a temper that its boiler sets (steady, strained, redlined), and a crew chief: somebody who runs beside it,
    with a want of their own. The GM gives the machine a moment in most fights. Between fights it has needs (parts,
    repairs, its crew chief's want), so it is a character in the city as well as a tool.
+   **The crew chief is yours (D175, 24 November).** Each machine's crew chief is one of your people, played by you;
+   the six already exist in Book One's cast, dealt one to each pilot at Hangar Two by Kit Issue's landing (Chief
+   Marrow always to the pilot the fitter made wait). In the rules (◇, mine):
+   - *In a fight,* a Frame's crew chief runs beside it, on the net, never in its way; a vehicle's rides aboard, as
+     the light truck's does. Once a
+     fight, they shout a warning or a fix down the net: SF2E's Aid, already prepared, which succeeds without a roll
+     (+1 circumstance to one check or save of their pilot's).
+   - *Between fights,* they do the Repair (step 8), and a night in the hangar with them mends the machine fully. The regulars' boon *Tuned* is as `DEPTH.md` gives it: once, roll twice and keep the better on a check made
+     with the machine (a fortune effect, so it does not stack with another).
+   - *What they want* is a Want on SF2E's own terms, written where the Plot Agent places them, and done or broken by
+     how their machine comes home: a wrecked machine is their grief, and the stakes of a fight without a death
+     (D148).
+   - *They cannot be ordered into danger,* and they are never one of the fight's foes or targets unless a scene says
+     so.
+
 2. **The pilot drives, and the machine acts.** In a Frame, the pilot spends three actions a turn on the machine: a
    Stride, a Strike (with the pilot's own attack bonus), a tool, or a push of the boiler. The pilot's own skills still
    count: Piloting for tight ground, Crafting for a field repair, Perception for a weak point, Diplomacy or
@@ -561,7 +576,7 @@ already writes, now with numbers under it.
 What I would most like your feel on, in the order I think matters:
 
 1. **The second character.** Answered on 23 November (D158): a full second sheet, a statblock its pilot moves into
-   and out of (step 6). Still open: who plays the crew chief, you or the player.
+   and out of (step 6). And on 24 November (D175): the crew chiefs are your people, not the players' (step 4).
 2. **The boiler.** Is a heat track that you push for power, at the risk of blowing it, fun, or one more thing to track?
 3. **Vehicles as support.** With the old 1950s military catalogue and the helicopter's Eyes, is the support game
    (spotting, running, screening, relaying, towing) fun enough for a player who picks a vehicle, or will they feel

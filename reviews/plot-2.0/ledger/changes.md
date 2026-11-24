@@ -101,3 +101,5 @@
 - 2026-11-23 · C81: at the ransom, blackmail first, then exposure · added D173 · changed none · removed none
 
 - 2026-11-23 · C82: a section of DEPTH.md keeps her far-off ideas in her own words · added D174 · changed none · removed none
+
+- 2026-11-24 · C95: the crew chiefs are her NPCs (D175) · added D175 · changed none · removed none
