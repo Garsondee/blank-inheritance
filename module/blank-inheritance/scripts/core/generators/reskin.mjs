@@ -86,6 +86,16 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     if (base.type !== "npc") throw new Error("only a creature takes an elite or weak adjustment");
     if (![null, "elite", "weak"].includes(reskin.adjustment)) throw new Error(`an adjustment is "elite", "weak" or null, not "${reskin.adjustment}"`);
     system.attributes.adjustment = reskin.adjustment;
+    // the current HP moves with the maximum, as sf2e moves it when a GM switches the adjustment on (sf2e.mjs about line 33108),
+    // so an elite reskin does not start the scene hurt (found on Mayor Okabe, 2026-11-23: 50 of 65)
+    const hp = system.attributes?.hp;
+    const delta = hpAdjustment(Number(system.details?.level?.value ?? 0), reskin.adjustment);
+    if (hp && Number.isInteger(hp.value) && delta) hp.value = Math.max(1, hp.value + delta);
+  }
+  // `perception` (2026-11-23): a borrowed NPC's Perception modifier set to fit who this person is (a hall-keeper is sharp-eyed)
+  if (reskin.perception !== undefined) {
+    if (!Number.isInteger(reskin.perception)) throw new Error(`perception is a whole number, not ${JSON.stringify(reskin.perception)}`);
+    system.perception = { ...(system.perception ?? {}), mod: reskin.perception };
   }
   if (reskin.traits) {
     const drop = new Set(reskin.traits.remove ?? []);
@@ -184,4 +194,11 @@ export async function buildReskinActorData(entity, { tokenImage = null, portrait
     ...(portraitImage ? { img: portraitImage } : {}),
     prototypeToken: buildPrototypeToken(kind, { ...entity, traits: data.system.traits?.value ?? [] }, { tokenImage })
   });
+}
+
+/** sf2e's own getHpAdjustment (gamesystems/sf2e/sf2e.mjs, function getHpAdjustment): what elite adds and weak takes, by level. */
+export function hpAdjustment(level, adjustment) {
+  if (adjustment === "elite") return level >= 20 ? 30 : level >= 5 ? 20 : level >= 2 ? 15 : 10;
+  if (adjustment === "weak") return level >= 21 ? -30 : level >= 6 ? -20 : level >= 3 ? -15 : level >= 1 ? -10 : 0;
+  return 0;
 }

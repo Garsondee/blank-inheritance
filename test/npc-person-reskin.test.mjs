@@ -76,3 +76,14 @@ test("REAL DATA: every reskinned person on the roster builds, with nothing forei
     assert.deepEqual(gaps(actor), [], `${person.npcId}: nothing foreign or unknown`);
   }
 });
+
+test("an elite or weak reskin starts whole (current HP moves with the maximum, as sf2e's own switch does), and Perception can be set", async () => {
+  const { hpAdjustment } = await import("../module/blank-inheritance/scripts/core/generators/reskin.mjs");
+  assert.deepEqual([hpAdjustment(1, "elite"), hpAdjustment(3, "elite"), hpAdjustment(5, "elite"), hpAdjustment(20, "elite")], [10, 15, 20, 30], "sf2e's getHpAdjustment, elite");
+  assert.deepEqual([hpAdjustment(0, "weak"), hpAdjustment(2, "weak"), hpAdjustment(3, "weak"), hpAdjustment(6, "weak"), hpAdjustment(21, "weak")], [0, -10, -15, -20, -30], "and weak");
+  const base = { type: "npc", system: { details: { level: { value: 3 } }, attributes: { hp: { value: 50, max: 50 } }, perception: { mod: 4 }, traits: { value: [] } }, items: [] };
+  assert.equal(applyReskin(base, { name: "X", adjustment: "elite" }).system.attributes.hp.value, 65, "the Mayor's case: 50 + 15, not left at 50 of 65");
+  assert.equal(applyReskin(base, { name: "X", adjustment: "weak" }).system.attributes.hp.value, 35);
+  assert.equal(applyReskin(base, { name: "X", perception: 10 }).system.perception.mod, 10);
+  assert.throws(() => applyReskin(base, { name: "X", perception: "sharp" }));
+});
