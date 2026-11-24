@@ -9,40 +9,53 @@
   "people": [
     {
       "npcId": "saba",
-      "archetype": "tough-worker",
       "level": 0,
-      "traits": [
-        "humanoid",
-        "amphibious"
-      ],
-      "skills": [
-        {
-          "skill": "athletics",
-          "band": "high"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Wv4jaiD6X8negvH2",
+        "rename": {
+          "Labor Lore": "Ferry Lore",
+          "Work Clothes (Functions as Leather Armor)": "Deckhand's Oilskins"
         },
-        {
-          "skill": "society",
-          "band": "moderate"
-        }
-      ],
-      "note": "The Road In's ferry (◇ level 0, a deckhand; nothing in the scene is rolled against it). Athletics for the rail and the ropes, Society for naming the harbour and its bells. Drafted by the NPC Agent, 2026-11-23.",
+        "replace": {
+          "dockhands": "deckhands",
+          "dockhand": "deckhand",
+          "ships": "ferries"
+        },
+        "traits": {
+          "add": [
+            "amphibious"
+          ],
+          "remove": [
+            "human"
+          ]
+        },
+        "languages": [
+          "common",
+          "thalassic"
+        ],
+        "speeds": {
+          "land": 20,
+          "swim": 25
+        },
+        "senses": [
+          {
+            "type": "low-light-vision"
+          }
+        ],
+        "notes": {
+          "publicNotes": "<p>The ferry's deckhand, an athamaru, who names everything from the rail, the bells included. Saba means mackerel, and he takes hostile mackerel personally.</p>"
+        },
+        "drop": [
+          "Swig",
+          "Whiskey",
+          "Empty Bottle",
+          "Bottle"
+        ]
+      },
       "appearsIn": [
         "B1.C1.E1.S2"
       ],
-      "languages": [
-        "common",
-        "thalassic"
-      ],
-      "speeds": {
-        "land": 20,
-        "swim": 25
-      },
-      "senses": [
-        {
-          "name": "low-light-vision"
-        }
-      ],
-      "notes": "Athamaru, a PF2E people (Howl of the Wild, read from pf2e's own ancestry): Speed 20, swim Speed 25, low-light vision, amphibious; Common and Thalassic. sf2e has no athamaru, so these are set here, not by a trait."
+      "note": "The Road In (the Rules Agent's level). Reskinned from NPC Core's Dockhand (L0): Heft Crate and a deckhand's Lore; the drinking (Swig, whiskey, bottles) dropped. Athamaru (PF2E, Howl of the Wild): Speed 20, swim 25, low-light vision, amphibious; Common and Thalassic."
     },
     {
       "npcId": "banba",
@@ -77,6 +90,9 @@
         },
         "unautomate": [
           "Air of Authority"
+        ],
+        "languages": [
+          "common"
         ]
       },
       "appearsIn": [
@@ -86,65 +102,81 @@
     },
     {
       "npcId": "bragga",
-      "archetype": "tough-worker",
       "level": 1,
-      "traits": [
-        "humanoid",
-        "orc"
-      ],
-      "skills": [
-        {
-          "skill": "intimidation",
-          "band": "moderate"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.8ZkfzgUmN06j4jIu",
+        "adjustment": "weak",
+        "drop": [
+          "Crossbow",
+          "Bolts",
+          "Wooden Shield",
+          "Shield Block",
+          "Guardian Shield"
+        ],
+        "rename": {
+          "Shortsword": "Old Service Knife",
+          "Chain Mail": "Old Service Coat",
+          "Warfare Lore": "Garrison Lore"
         },
-        {
-          "skill": "athletics",
-          "band": "moderate"
-        }
-      ],
-      "note": "The Road In's train (◇ level 1, an old soldier). Talk only: an old garrison hand who still carries himself like one, so a strong working adult rather than a brawler. Drafted by the NPC Agent, 2026-11-23.",
-      "appearsIn": [
-        "B1.C1.E1.S2"
-      ],
-      "languages": [
-        "common",
-        "orcish"
-      ],
-      "senses": [
-        {
-          "name": "darkvision"
-        }
-      ],
-      "notes": "Orc, a PF2E people (Player Core, read from pf2e's own ancestry): darkvision; Common and Orcish."
-    },
-    {
-      "npcId": "seasick-knight",
-      "archetype": "brawler",
-      "level": 2,
-      "skills": [
-        {
-          "skill": "athletics",
-          "band": "high"
+        "replace": {
+          "infantry soldiers": "old soldiers",
+          "infantry soldier": "old soldier",
+          "infantry": "old soldiers"
         },
-        {
-          "skill": "intimidation",
-          "band": "low"
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "orc"
+          ]
+        },
+        "languages": [
+          "common",
+          "orcish"
+        ],
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "notes": {
+          "publicNotes": "<p>An old orc who served in the garrison, and tells the causeway train the version of Bell Street that the city tells.</p>"
         }
-      ],
-      "strike": {
-        "name": "Longsword",
-        "strikeType": "melee",
-        "attack": "high",
-        "damage": "moderate",
-        "damageType": "slashing",
-        "traits": [
-          "versatile-p"
-        ]
       },
       "appearsIn": [
         "B1.C1.E1.S2"
       ],
-      "note": "The Road In's ferry (◇ level 2, a freelance knight). A fighter by trade, so the brawler's numbers, with a sword rather than a club; Athletics for armour and the sea legs she lacks today. Talk only in this scene, so neutral. Drafted by the NPC Agent, 2026-11-23."
+      "note": "The Road In (the Rules Agent's level). Reskinned from NPC Core's Infantry Soldier (L2), made weak: retired, so the shield and crossbow are gone; Garrison Lore. Orc: darkvision; Common and Orcish."
+    },
+    {
+      "npcId": "seasick-knight",
+      "level": 2,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.8ZkfzgUmN06j4jIu",
+        "drop": [
+          "Crossbow",
+          "Bolts"
+        ],
+        "rename": {
+          "Shortsword": "Arming Sword",
+          "Chain Mail": "Knight's Harness",
+          "Wooden Shield": "Heater Shield",
+          "Warfare Lore": "Mercenary Lore"
+        },
+        "replace": {
+          "infantry soldiers": "freelance knights",
+          "infantry soldier": "freelance knight",
+          "infantry": "freelances"
+        },
+        "notes": {
+          "publicNotes": "<p>A freelance off the ferry, bound for the hiring hall, who came to be there when the world ends and to fight it. Seasick, today.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S2"
+      ],
+      "note": "The Road In (the Rules Agent's level). Reskinned from NPC Core's Infantry Soldier (L2): a freelance knight with a shield and a sword, Guardian Shield and Reactive Strike. Her people are not decided, so the human trait stays until they are."
     },
     {
       "npcId": "manako",
@@ -208,53 +240,68 @@
     },
     {
       "npcId": "hori",
-      "archetype": "brawler",
       "level": 1,
-      "skills": [
-        {
-          "skill": "athletics",
-          "band": "moderate"
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Aktz95gNNzfAiTzk",
+        "drop": [
+          "Crossbow",
+          "Bolts"
+        ],
+        "rename": {
+          "Sap": "Night Truncheon",
+          "Scale Mail": "Watchman's Greatcoat",
+          "Signal Whistle": "Watchman's Whistle",
+          "Dagger": "Pocket Knife"
         },
-        {
-          "skill": "intimidation",
-          "band": "low"
+        "replace": {
+          "guards": "watchmen",
+          "guard": "watchman"
         },
-        {
-          "skill": "society",
-          "band": "low"
+        "notes": {
+          "publicNotes": "<p>The night watchman at the tram depot, with a lantern and a whistle: a constable once, and still stands like one.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Tramway Lore",
+              "band": "moderate"
+            }
+          ]
         }
-      ],
-      "strike": {
-        "name": "Truncheon",
-        "strikeType": "melee",
-        "attack": "high",
-        "damage": "moderate",
-        "damageType": "bludgeoning",
-        "traits": []
       },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). A former constable, trained to keep the peace, so the brawler's numbers with a watchman's truncheon. Level 1: three weeks into his posting when it went wrong. Met again at the bell-post. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Guard (L1): a former constable keeps his Legal Lore and his truncheon; the crossbow goes; Tramway Lore for the depot."
     },
     {
       "npcId": "tanuma",
-      "archetype": "skilled-professional",
-      "level": 0,
-      "skills": [
-        {
-          "skill": "society",
-          "band": "high"
+      "level": -1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.GkatOjGPdFT9z0od",
+        "rename": {
+          "Library Lore": "Bell Office Lore",
+          "Academia Lore": "Bell Lore",
+          "Book": "Bell Register"
         },
-        {
-          "skill": "diplomacy",
-          "band": "moderate"
+        "replace": {
+          "librarians": "clerks",
+          "librarian": "clerk",
+          "stacks of books": "the Bell Office's records"
+        },
+        "skills": {
+          "arcana": null,
+          "nature": null,
+          "society": 8
+        },
+        "notes": {
+          "publicNotes": "<p>The patient clerk of the Bell Office, who writes down every bell the city rings, at what minute, and for what. A friend at her hatch is worth more than a clearance.</p>"
         }
-      ],
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). A clerk: Society for the Bell Office's records, Diplomacy at her hatch. Level 0. Met again at the Bell Office. Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Librarian (L-1), unadjusted (sf2e’s elite would add two levels at this level): a keeper of records, Methodical Research and a research specialist's edge; Bell Office Lore and Bell Lore; Society for the clerk's work in place of Arcana and Nature."
     },
     {
       "npcId": "brother-nine",
@@ -289,7 +336,16 @@
         },
         "notes": {
           "publicNotes": "<p>An automaton, the face of the Ninth Hour: zealots of no particular god, who want a receipt for everything, and hold a harbour seal until they get one.</p>"
-        }
+        },
+        "languages": [
+          "common",
+          "utopian"
+        ],
+        "senses": [
+          {
+            "type": "low-light-vision"
+          }
+        ]
       },
       "appearsIn": [
         "B1.C1.E1.S1"
@@ -364,7 +420,16 @@
         "notes": {
           "publicNotes": "<p>The goblin who runs the Day Board with a stick of chalk and a hand bell: the only goblin in Kurose with any authority, and tired of being asked about her cousins.</p>"
         },
-        "perception": 10
+        "perception": 10,
+        "languages": [
+          "common",
+          "goblin"
+        ],
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ]
       },
       "appearsIn": [
         "B1.C1.E1.S1"
@@ -406,7 +471,10 @@
         },
         "notes": {
           "publicNotes": "<p>The mayor of Kurose, a tanuki who was a fish auctioneer first, with a voice like a foghorn and a plan for everything. People love him, and he knows it.</p>"
-        }
+        },
+        "languages": [
+          "common"
+        ]
       },
       "appearsIn": [
         "B1.C1.E1.S1"
@@ -415,35 +483,46 @@
     },
     {
       "npcId": "ibuki",
-      "archetype": "skilled-professional",
-      "level": 1,
-      "skills": [
-        {
-          "skill": "diplomacy",
-          "band": "moderate"
+      "level": 2,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.9wdaQ6ZuBAZx9Vjk",
+        "adjustment": "elite",
+        "rename": {
+          "Letter of Diplomatic Status": "Liaison Office Pass",
+          "Signet Ring": "Office Lapel Pin",
+          "Dagger": "Letter Opener",
+          "Diplomatic Specialist": "Liaison Specialist",
+          "Diplomatic Immunity": "On the Mayor's Business"
         },
-        {
-          "skill": "society",
-          "band": "moderate"
+        "replace": {
+          "envoys": "liaison officers",
+          "envoy": "liaison officer",
+          "diplomatic status": "the Mayor's authority"
+        },
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "kitsune"
+          ]
+        },
+        "languages": [
+          "common"
+        ],
+        "senses": [
+          {
+            "type": "low-light-vision"
+          }
+        ],
+        "notes": {
+          "publicNotes": "<p>The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests and smiles while you read them.</p>"
         }
-      ],
-      "traits": [
-        "humanoid",
-        "kitsune"
-      ],
-      "languages": [
-        "common"
-      ],
-      "senses": [
-        {
-          "name": "low-light-vision"
-        }
-      ],
-      "notes": "Kitsune, a PF2E people (Lost Omens Ancestry Guide, read from pf2e's own ancestry): low-light vision; Common.",
+      },
       "appearsIn": [
         "B1.C1.E1.S1"
       ],
-      "note": "PROVISIONAL (◇). A tidy young liaison officer who brings the city's polite requests: Diplomacy and Society. Level 1. Met again at the fish market (Episode Four). Drafted by the NPC Agent, 2026-11-23."
+      "note": "PROVISIONAL (◇) until the scene where the six meet them has its mechanics pass. Reskinned from NPC Core's Envoy (L0), elite (two levels at this level, so L2): a liaison officer is a 6th-level challenge in negotiation, with +6 to Sense Motive. Kitsune, low-light vision."
     },
     {
       "npcId": "marit",
@@ -467,7 +546,16 @@
         },
         "notes": {
           "publicNotes": "<p>A priestess of Sarenrae, grown from a sunflower in her temple's garden, sent by the twenty temples of the hill to ask a question their gods did not answer.</p>"
-        }
+        },
+        "languages": [
+          "common",
+          "fey"
+        ],
+        "senses": [
+          {
+            "type": "low-light-vision"
+          }
+        ]
       },
       "appearsIn": [
         "B1.C1.E1.S1"

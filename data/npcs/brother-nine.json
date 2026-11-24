@@ -650,7 +650,16 @@
       },
       "notes": {
         "publicNotes": "<p>An automaton, the face of the Ninth Hour: zealots of no particular god, who want a receipt for everything, and hold a harbour seal until they get one.</p>"
-      }
+      },
+      "languages": [
+        "common",
+        "utopian"
+      ],
+      "senses": [
+        {
+          "type": "low-light-vision"
+        }
+      ]
     }
   }
 }

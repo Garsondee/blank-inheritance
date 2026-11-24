@@ -87,3 +87,15 @@ test("an elite or weak reskin starts whole (current HP moves with the maximum, a
   assert.equal(applyReskin(base, { name: "X", perception: 10 }).system.perception.mod, 10);
   assert.throws(() => applyReskin(base, { name: "X", perception: "sharp" }));
 });
+
+test("a reskin gives a person their own people's tongues, speeds and senses (an athamaru deckhand swims)", () => {
+  const base = { type: "npc", system: { details: { level: { value: 0 }, languages: { value: ["common"] } }, attributes: { speed: { value: 25, otherSpeeds: [] } }, perception: { mod: 3, senses: [] }, traits: { value: ["human", "humanoid"] } }, items: [] };
+  const out = applyReskin(base, { name: "Saba", languages: ["common", "thalassic"], speeds: { land: 20, swim: 25 }, senses: [{ type: "low-light-vision" }], traits: { remove: ["human"], add: ["amphibious"] } });
+  assert.deepEqual(out.system.details.languages.value, ["common", "thalassic"]);
+  assert.equal(out.system.attributes.speed.value, 20);
+  assert.deepEqual(out.system.attributes.speed.otherSpeeds, [{ type: "swim", value: 25 }]);
+  assert.deepEqual(out.system.perception.senses, [{ type: "low-light-vision" }]);
+  assert.deepEqual(out.system.traits.value, ["humanoid", "amphibious"]);
+  const twice = applyReskin({ ...base, system: { ...base.system, perception: { mod: 3, senses: [{ type: "low-light-vision" }] } } }, { name: "X", senses: [{ type: "low-light-vision" }] });
+  assert.equal(twice.system.perception.senses.length, 1, "a sense the base already has is not doubled");
+});

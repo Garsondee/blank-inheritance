@@ -89,6 +89,12 @@ people, `notes`), and `level` equal to what it comes out at. `npm run npcs` writ
 linked token, their art). An ability whose automation points at a pf2e effect sf2e has no copy of keeps its aura and words and
 loses only the effect: `unautomate: ["Air of Authority"]` (the GM applies it by hand). Sergeant Banba is the worked example:
 NPC Core's Watch Officer, made weak, his warhammer a long truncheon, his crossbow a service carbine, a lizardfolk.
+A person's recipe can also fit the borrowed NPC to who they are: `skills` (a modifier, or null to remove), `perception`,
+`languages`, `speeds` (`{ land, swim, ... }`) and `senses`, the last three from their people (looked up in PF2E's own ancestry
+data); an elite or weak base starts at full HP, as sf2e's own switch leaves it. Spend effort by importance, but build for how they
+are met (Ingram, 2026-11-23): Manako is NPC Core's Exiled Revolutionary at level 10 with every weapon and Sneak Attack dropped, a
+chemist's skills and Kurose Lore, because he is met in talk. All thirteen of The Road In's and the Mind's Eye's people are built
+this way.
 
 Choosing between the two: reskin when a Paizo creature already does the job (the closer `--like` is to 1, the less there is to
 change), because its abilities were designed and tested; build from bands when nothing fits, or when the creature is simple.

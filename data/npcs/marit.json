@@ -2109,7 +2109,16 @@
       },
       "notes": {
         "publicNotes": "<p>A priestess of Sarenrae, grown from a sunflower in her temple's garden, sent by the twenty temples of the hill to ask a question their gods did not answer.</p>"
-      }
+      },
+      "languages": [
+        "common",
+        "fey"
+      ],
+      "senses": [
+        {
+          "type": "low-light-vision"
+        }
+      ]
     }
   }
 }

@@ -756,7 +756,10 @@
       },
       "notes": {
         "publicNotes": "<p>The mayor of Kurose, a tanuki who was a fish auctioneer first, with a voice like a foghorn and a plan for everything. People love him, and he knows it.</p>"
-      }
+      },
+      "languages": [
+        "common"
+      ]
     }
   }
 }

@@ -92,6 +92,27 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     const delta = hpAdjustment(Number(system.details?.level?.value ?? 0), reskin.adjustment);
     if (hp && Number.isInteger(hp.value) && delta) hp.value = Math.max(1, hp.value + delta);
   }
+  // `languages`, `speeds`, `senses` (2026-11-23): a person's own people, where the borrowed NPC's differ (an athamaru swims and
+  // speaks Thalassic; an orc sees in the dark). Looked up in PF2E's own ancestry data, as for a person made from bands.
+  if (reskin.languages) {
+    system.details ??= {};
+    system.details.languages = { ...(system.details.languages ?? {}), value: [...reskin.languages] };
+  }
+  if (reskin.speeds) {
+    const { land, ...others } = reskin.speeds;
+    system.attributes ??= {};
+    const speed = { ...(system.attributes.speed ?? {}) };
+    if (Number.isInteger(land)) speed.value = land;
+    const kept = (speed.otherSpeeds ?? []).filter((s) => !(s.type in others));
+    speed.otherSpeeds = [...kept, ...Object.entries(others).map(([type, value]) => ({ type, value }))];
+    system.attributes.speed = speed;
+  }
+  if (reskin.senses) {
+    system.perception ??= {};
+    const have = system.perception.senses ?? [];
+    const add = reskin.senses.filter((s) => !have.some((h) => h.type === s.type)).map((s) => ({ ...s }));
+    system.perception.senses = [...have, ...add];
+  }
   // `perception` (2026-11-23): a borrowed NPC's Perception modifier set to fit who this person is (a hall-keeper is sharp-eyed)
   if (reskin.perception !== undefined) {
     if (!Number.isInteger(reskin.perception)) throw new Error(`perception is a whole number, not ${JSON.stringify(reskin.perception)}`);

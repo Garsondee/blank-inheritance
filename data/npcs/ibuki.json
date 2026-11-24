@@ -13,68 +13,685 @@
   "canon": null,
   "designNotes": "Plot 2.0 (card `ibuki` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the fish market (Episode Four). Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
-  "statblock": {
-    "level": 1,
-    "traits": [
-      "humanoid",
-      "kitsune"
-    ],
-    "size": "medium",
-    "adjustment": "none",
-    "abilityModifiers": {
-      "str": 1,
-      "dex": 1,
-      "con": 1,
-      "int": 3,
-      "wis": 3,
-      "cha": 3
+  "reskin": {
+    "level": 2,
+    "source": {
+      "uuid": "Compendium.pf2e.pathfinder-npc-core.Actor.9wdaQ6ZuBAZx9Vjk",
+      "name": "Envoy",
+      "package": "pf2e",
+      "pack": "pathfinder-npc-core",
+      "packLabel": "NPC Core",
+      "license": "ORC",
+      "title": "Pathfinder NPC Core"
     },
-    "perception": {
-      "proficiency": {
-        "rank": "expert",
-        "modifier": 7
+    "base": {
+      "_id": "9wdaQ6ZuBAZx9Vjk",
+      "img": "systems/pf2e/icons/default-icons/npc.svg",
+      "items": [
+        {
+          "_id": "2bp5rXTdCuHpanx2",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "vfMxMVHaYQQ23y3A"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Dagger",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 5
+            },
+            "damageRolls": {
+              "ameeZYCspolXavQh": {
+                "damage": "1d4+2",
+                "damageType": "piercing"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": "dagger",
+            "traits": {
+              "value": [
+                "agile",
+                "thrown-10",
+                "versatile-s"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "379jj0HoHNpaVQhM",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "+6 to Sense Motive",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "interaction",
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [
+              {
+                "key": "FlatModifier",
+                "predicate": [
+                  "action:sense-motive"
+                ],
+                "selector": "perception",
+                "value": 6
+              }
+            ],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "69nufdhQyVAN6M8M",
+          "img": "icons/equipment/chest/breastplate-purple.webp",
+          "name": "Clothing (Fine)",
+          "system": {
+            "baseItem": null,
+            "bulk": {
+              "value": 0.1
+            },
+            "containerId": null,
+            "description": {
+              "value": "<p>Fine clothing, suitable for a noble or royal, is made with expensive fabrics, precious metals, and intricate patterns.</p>"
+            },
+            "equipped": {
+              "carryType": "worn",
+              "invested": null
+            },
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "gp": 2
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "size": "med",
+            "slug": "clothing-fine",
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "usage": {
+              "value": "worn"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "equipment",
+          "effects": []
+        },
+        {
+          "_id": "Fw7uUAqAdQb4dQRD",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "vfMxMVHaYQQ23y3A"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Dagger",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 5
+            },
+            "damageRolls": {
+              "AciGxsJg1UZWe8gs": {
+                "damage": "1d4+2",
+                "damageType": "piercing"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": "dagger",
+            "traits": {
+              "value": [
+                "agile",
+                "finesse",
+                "versatile-s"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "H6CdBVCMjMzOG9R3",
+          "img": "systems/pf2e/icons/actions/OneAction.webp",
+          "name": "Diplomatic Immunity",
+          "system": {
+            "actionType": {
+              "value": "action"
+            },
+            "actions": {
+              "value": 1
+            },
+            "category": "offensive",
+            "description": {
+              "value": "<p>The envoy invokes their diplomatic status. Until the end of the envoy's next turn, any creature that attempts to attack them must succeed at a @Check[will|dc:15] save or have their attack disrupted. The attacker gains weakness 2 to all damage from the envoy's allies while Diplomatic Immunity lasts, whether their attack was disrupted or not.</p><hr /><p>@UUID[Compendium.pf2e.bestiary-effects.Item.reA6nqZH7Rj5OJ0E]{Effect: Diplomatic Immunity}</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "auditory",
+                "concentrate",
+                "emotion",
+                "linguistic",
+                "mental"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "eecWk3JnhmkEFuAP",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Diplomatic Specialist",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "interaction",
+            "description": {
+              "value": "<p>When dealing with matters of statecraft and negotiation, the envoy is a 6th-level challenge.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "loMUja42pwhtbI74",
+          "img": "icons/sundries/documents/document-sealed-red-yellow.webp",
+          "name": "Letter of Diplomatic Status",
+          "system": {
+            "baseItem": null,
+            "bulk": {
+              "value": 0.1
+            },
+            "containerId": null,
+            "description": {
+              "value": ""
+            },
+            "equipped": {
+              "carryType": "worn"
+            },
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {}
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "quantity": 1,
+            "rules": [],
+            "size": "med",
+            "slug": null,
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "treasure",
+          "effects": []
+        },
+        {
+          "_id": "u5pjL2GX4Z28JAbo",
+          "img": "icons/equipment/finger/ring-band-gold-purple.webp",
+          "name": "Signet Ring",
+          "system": {
+            "baseItem": null,
+            "bulk": {
+              "value": 0.1
+            },
+            "containerId": null,
+            "description": {
+              "value": ""
+            },
+            "equipped": {
+              "carryType": "worn"
+            },
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {}
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "quantity": 1,
+            "rules": [],
+            "size": "med",
+            "slug": null,
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "treasure",
+          "effects": []
+        },
+        {
+          "_id": "vfMxMVHaYQQ23y3A",
+          "img": "icons/weapons/daggers/dagger-straight-blue.webp",
+          "name": "Dagger",
+          "system": {
+            "baseItem": "dagger",
+            "bonus": {
+              "value": 0
+            },
+            "bonusDamage": {
+              "value": 0
+            },
+            "bulk": {
+              "value": 0.1
+            },
+            "category": "simple",
+            "containerId": null,
+            "damage": {
+              "damageType": "piercing",
+              "dice": 1,
+              "die": "d4"
+            },
+            "description": {
+              "value": "<p>This small, bladed weapon is held in one hand and used to stab a creature in close combat. It can also be thrown.</p>"
+            },
+            "equipped": {
+              "carryType": "held",
+              "handsHeld": 1,
+              "invested": null
+            },
+            "expend": null,
+            "group": "knife",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "sp": 2
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "range": null,
+            "reload": {
+              "value": "-"
+            },
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "striking": 0
+            },
+            "size": "med",
+            "slug": "dagger",
+            "splashDamage": {
+              "value": 0
+            },
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "agile",
+                "finesse",
+                "thrown-10",
+                "versatile-s"
+              ]
+            },
+            "usage": {
+              "canBeAmmo": false,
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "weapon",
+          "effects": []
+        },
+        {
+          "_id": "yUMaQnat6oU8tLTd",
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Fist",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 5
+            },
+            "damageRolls": {
+              "HpVZa1Yk9imLndHG": {
+                "damage": "1d4+2",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "agile",
+                "finesse",
+                "nonlethal",
+                "unarmed"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        }
+      ],
+      "name": "Envoy",
+      "system": {
+        "abilities": {
+          "cha": {
+            "mod": 3
+          },
+          "con": {
+            "mod": 0
+          },
+          "dex": {
+            "mod": 1
+          },
+          "int": {
+            "mod": 4
+          },
+          "str": {
+            "mod": 0
+          },
+          "wis": {
+            "mod": 3
+          }
+        },
+        "attributes": {
+          "ac": {
+            "details": "",
+            "value": 13
+          },
+          "allSaves": {
+            "value": ""
+          },
+          "hp": {
+            "details": "",
+            "max": 12,
+            "temp": 0,
+            "value": 12
+          },
+          "speed": {
+            "otherSpeeds": [],
+            "value": 25
+          },
+          "weaknesses": []
+        },
+        "details": {
+          "blurb": "",
+          "languages": {
+            "details": "plus two additional languages",
+            "value": [
+              "common"
+            ]
+          },
+          "level": {
+            "value": 0
+          },
+          "privateNotes": "",
+          "publicNotes": "<p>Envoys are guests of a given court, representing the interests of another court or organization. Some envoys stay in one place so long they're practically considered locals, though those with whom they parley are swiftly reminded where their loyalty lies.</p><hr /><p>The denizens of a noble court are the most powerful people in a civilization, primed with wealth, station, and authority above the common people.</p>",
+          "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder NPC Core"
+          }
+        },
+        "initiative": {
+          "statistic": "perception"
+        },
+        "perception": {
+          "details": "(+13 to Sense Motive)",
+          "mod": 7,
+          "senses": []
+        },
+        "resources": {},
+        "saves": {
+          "fortitude": {
+            "saveDetail": "",
+            "value": 2
+          },
+          "reflex": {
+            "saveDetail": "",
+            "value": 3
+          },
+          "will": {
+            "saveDetail": "",
+            "value": 11
+          }
+        },
+        "skills": {
+          "deception": {
+            "base": 13
+          },
+          "diplomacy": {
+            "base": 15
+          },
+          "intimidation": {
+            "base": 7
+          },
+          "society": {
+            "base": 15
+          }
+        },
+        "traits": {
+          "rarity": "common",
+          "size": {
+            "value": "med"
+          },
+          "value": [
+            "human",
+            "humanoid"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
       },
+      "type": "npc",
+      "effects": []
+    },
+    "recipe": {
+      "kind": "reskin",
+      "id": "ibuki",
+      "name": "Mr. Ibuki",
+      "authoring": {
+        "status": "drafted"
+      },
+      "from": "Compendium.pf2e.pathfinder-npc-core.Actor.9wdaQ6ZuBAZx9Vjk",
+      "adjustment": "elite",
+      "rename": {
+        "Letter of Diplomatic Status": "Liaison Office Pass",
+        "Signet Ring": "Office Lapel Pin",
+        "Dagger": "Letter Opener",
+        "Diplomatic Specialist": "Liaison Specialist",
+        "Diplomatic Immunity": "On the Mayor's Business"
+      },
+      "replace": {
+        "envoys": "liaison officers",
+        "envoy": "liaison officer",
+        "diplomatic status": "the Mayor's authority"
+      },
+      "traits": {
+        "remove": [
+          "human"
+        ],
+        "add": [
+          "kitsune"
+        ]
+      },
+      "languages": [
+        "common"
+      ],
       "senses": [
         {
-          "name": "low-light-vision"
+          "type": "low-light-vision"
         }
-      ]
-    },
-    "skills": {
-      "diplomacy": {
-        "rank": "expert",
-        "modifier": 6
-      },
-      "society": {
-        "rank": "expert",
-        "modifier": 6
+      ],
+      "notes": {
+        "publicNotes": "<p>The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests and smiles while you read them.</p>"
       }
-    },
-    "ac": 13,
-    "savingThrows": {
-      "fortitude": {
-        "rank": "trained",
-        "modifier": 4
-      },
-      "reflex": {
-        "rank": "trained",
-        "modifier": 4
-      },
-      "will": {
-        "rank": "expert",
-        "modifier": 7
-      }
-    },
-    "hitPoints": {
-      "max": 15,
-      "current": 15
-    },
-    "speed": {
-      "land": 25
-    },
-    "languages": [
-      "common"
-    ],
-    "notes": "Kitsune, a PF2E people (Lost Omens Ancestry Guide, read from pf2e's own ancestry): low-light vision; Common."
+    }
   }
 }

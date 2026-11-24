@@ -784,7 +784,16 @@
       "notes": {
         "publicNotes": "<p>The goblin who runs the Day Board with a stick of chalk and a hand bell: the only goblin in Kurose with any authority, and tired of being asked about her cousins.</p>"
       },
-      "perception": 10
+      "perception": 10,
+      "languages": [
+        "common",
+        "goblin"
+      ],
+      "senses": [
+        {
+          "type": "darkvision"
+        }
+      ]
     }
   }
 }
