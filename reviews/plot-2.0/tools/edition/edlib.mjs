@@ -34,6 +34,21 @@ export function wrap(text, indent = '', width = 114) {
   return lines.join('\n');
 }
 
+/**
+ * Write a file, and try again if Windows holds it for a moment just after an earlier write (Defender or a sync
+ * client): the error is UNKNOWN, EBUSY, EPERM or EACCES. Five tries, a short pause between them; any other error,
+ * or the fifth failure, is thrown. `write` is for the tests.
+ */
+export function writeSafe(file, text, { tries = 5, pauseMs = 250, write = fs.writeFileSync } = {}) {
+  for (let i = 1; ; i++) {
+    try { return write(file, text); } catch (e) {
+      if (i >= tries || !['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(e.code)) throw e;
+      console.error(`${path.basename(String(file))} was held (${e.code}); trying again (${i + 1} of ${tries}).`);
+      if (pauseMs) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, pauseMs);
+    }
+  }
+}
+
 export function edit(rel, changes, root = ROOT) {
   let text = lf(fs.readFileSync(root + rel, 'utf8'));
   const problems = [];
@@ -56,6 +71,6 @@ export function edit(rel, changes, root = ROOT) {
     else text = text.slice(0, at) + c.to + text.slice(at + len);
   });
   if (problems.length) { console.error(`STOPPED. ${rel} was not changed.\n  ${problems.join('\n  ')}`); process.exit(1); }
-  fs.writeFileSync(root + rel, text);
+  writeSafe(root + rel, text);
   console.log(`${rel}: ${changes.length} changes made.`);
 }

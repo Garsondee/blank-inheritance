@@ -10,7 +10,7 @@
 // the line before it running on, and was folded into it: E0's edition found it.)
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ROOT, lf, wrap } from './edlib.mjs';
+import { ROOT, lf, wrap, writeSafe } from './edlib.mjs';
 
 const WIDTH = 114;
 
@@ -59,6 +59,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(proces
   const before = lf(fs.readFileSync(file, 'utf8'));
   const { out, changed, skipped } = rewrapText(before);
   if (words(out) !== words(before)) { console.error('STOPPED: wrapping would have changed a word. Nothing was written.'); process.exit(1); }
-  if (!dry) fs.writeFileSync(file, out);
+  if (!dry) writeSafe(file, out);
   console.log(`${changed} paragraphs ${dry ? 'would be' : 'were'} wrapped again; ${skipped} unusual blocks left alone; not one word changed.`);
 }
