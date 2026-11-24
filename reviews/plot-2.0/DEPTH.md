@@ -3095,16 +3095,16 @@ them a ship. She is taking their measure. None of that shows, and nothing she sa
 
 (The nine crests are the Nine Gifts. Three of the plates under them have Baldwin's stamp behind the brass.)
 
-(Yours since 22 November (D138): the four draped chairs. They are the Directors' chairs, kept for the four
-founders, and the island takes them for a memorial. Nobody has sat in them since 4808. One of the people on the
-platform is standing beside his own.)
+(The four draped chairs (D138). They are the Directors' chairs, kept for the four founders, and the island takes
+them for a memorial. Nobody has sat in them since 4808. One of the people on the platform is standing beside his
+own.)
 
 At the back of the hall the second-years sit by sections. One section sits like a ruled line: five recruits with
 their eyes front, and a space at the end of the row that nobody has closed up. Their officer, a young strix with
 her wings folded like a closed umbrella, holding a clipboard exactly level, has not sat down.
 
-(Mine. That is Section Four, the best section on the island, and their officer, Kanbara. The space is where their
-leader sat until this month. She is the pilot the staff were whispering about this morning.)
+(That is Section Four, the best section on the island, and their officer, Kanbara. The space is where their leader
+sat until this month. She is the pilot the staff were whispering about this morning.)
 
 **To run it.** About ten minutes.
 
@@ -3175,7 +3175,7 @@ shows. Never give her a pause, a look, or a line that means two things.)
 
 (How she talks: politely, exactly, and with very little filter. If anybody is surprised that the fitter is a
 mitflit, she says it for them, in the word the queue was thinking: yes, a goblin, with a pen. Then she asks her
-question again. Yours: the voice. Mine: the line.)
+question again.)
 
 (Nobu was the boy washing glassware in 4879. He never knew what he saw, and his not knowing helped to cost a young
 chemist his career. He has been making up for it ever since, by being kind to recruits and by quietly paying for a
@@ -3215,10 +3215,10 @@ founder came east sixty years ago: the son of ironworkers at that hold, ruined w
 name, the brochure says, so that he would never forget what a lying stamp costs. The firm is in its third
 generation now: grandfather, father and son, each a Mr. W. Croglang. It has never failed an inspection. The Deputy
 Director knows all of this, and finds it reassuring: the one supplier with a family reason never to cheat. A
-recruit who runs to him with the name is thanked, and shown the file. Mine: the brochure, and the three
-generations. It is the best kind of wall, because every question has an answer, and every answer is true as far as
-it goes. What a sharp table can hold on to is small. Nobody they ask has ever seen two of the three Mr. Croglangs
-in the same room.)
+recruit who runs to him with the name is thanked, and shown the file. The brochure, and the three generations, are
+the best kind of wall, because every question has an answer, and every answer is true as far as it goes. What a
+sharp table can hold on to is small. Nobody they ask has ever seen two of the three Mr. Croglangs in the same
+room.)
 
 **To run it.** About twenty minutes.
 
@@ -3377,17 +3377,17 @@ friends. Kage, a tengu with a gunner's eyes, has looked at nothing else. Big Oto
 waves. The fourth, Hanae, a wayang whose shadow is never quite where the lamp says it should be, is reading a tram
 timetable.
 
-(Mine, all of it. Taka belongs to Section Four, and is its odd one out: the best section on the island has one
-member who would rather make friends. It costs your table nothing, and it gives them an ear among their rivals.
-The empty chair was Nozomi's. Tonight Section Four gets the posting every recruit wants, harbour patrol in real
-machines, and the six get a drain.)
+(Taka belongs to Section Four, and is its odd one out: the best section on the island has one member who would
+rather make friends. It costs your table nothing, and it gives them an ear among their rivals. The empty chair was
+Nozomi's. Tonight Section Four gets the posting every recruit wants, harbour patrol in real machines, and the six
+get a drain.)
 
 At the hatch the cook, whom the whole hall calls Lady Ladle, gives a second bowl to anybody who looks homesick.
 Two tables down sits Section Eight, the other first-years, pretending not to watch: Thunderclap Mitsu, loudly;
 Ren, who is writing something on a napkin and hiding it; and Lark, a young tengu, who waves at her cousin Kage
 until he wishes he were dead.
 
-(Mine: Section Eight, the six's own year, and Lady Ladle. Faces in the crowd has them.)
+(Section Eight, the six's own year, and Lady Ladle: Faces in the crowd has them.)
 
 The radio reads the count: three at eighteen hundred, the Dreamer, the Banker and Old Salt. The Dawnflower was
 also heard. Then a phone-in, and a father trying not to shout about a daughter who has been held for three weeks
@@ -3450,11 +3450,11 @@ whistles through his tusks when he is thinking of hitting somebody, and a goblin
 They were told to sit on the load until the tide went out. They would much rather not fight six uniforms, and they
 offer a share to forget it. If that is refused, they try for the outfall.
 
-(Mine. The man is Whistle Sanza, the Salt Dogs' collector, and this is your table's first sight of the gang whose
-yard it will be asked to raid. The boy is Nib, Auntie Chalk's nephew, though at the Day Board she will swear she
-has never seen him. It is also a first fight, if you want one before the room fills: an orc with a club and a boy
-with a boat-hook, who run the moment they are losing. Whatever the six do with them, the Salt Dogs know the number
-nine by morning.)
+(The man is Whistle Sanza, the Salt Dogs' collector, and this is your table's first sight of the gang whose yard
+it will be asked to raid. The boy is Nib, Auntie Chalk's nephew, though at the Day Board she will swear she has
+never seen him. It is also a first fight, if you want one before the room fills: an orc with a club and a boy with
+a boat-hook, who run the moment they are losing. Whatever the six do with them, the Salt Dogs know the number nine
+by morning.)
 
 Then a company of freelances comes up the outfall from the sea, the knight from the tram stop among them. Their
 ward association has paid them to find out what the three is for. They find lamps, uniforms in waders, and a stack
@@ -3536,9 +3536,9 @@ does not mention them at all.
 (This is a breather with a joke in it. The roster is also a map of Chapter Two: every miserable item on it is a
 door into the city. And the notice is the first time a small choice from yesterday comes back with a name on it.)
 
-(Mine, on what Vetch is afraid of. He is two years from a pension. The budget has just been cut, and a section
-officer is the cheapest thing on the island to let go. One more black mark and he is out, with a family on the
-Slope. Kanbara, who has Section Four, is ten years younger, and will get the promotion he has waited for. He hazes
+(What Vetch is afraid of: he is two years from a pension. The budget has just been cut, and a section officer is
+the cheapest thing on the island to let go. One more black mark and he is out, with a family on the Slope.
+Kanbara, who has Section Four, is ten years younger, and will get the promotion he has waited for. He hazes
 because he was hazed, and he checks buckles because a buckle is something he can be right about. None of it makes
 him right. It is why he is still worth something in Book Four, when a city has to be got out by one road, and the
 only thing that works is a man who knows every form.)
@@ -3575,9 +3575,9 @@ city: on one side of the causeway a mitflit is a person, and on the other she is
 lucky. Your table hears First Impact, Whale Night and Baldwin's Law in one morning, and never from one mouth. The
 pieces only fit when they compare notes in the corridor.)
 
-(Mine: their names. Civil defence is taught by Instructor Dreng, a hobgoblin, who has put in for that drill four
-times and been refused four times. Civics is taught by Advocate Kagami, an old nagaji lawyer. He gives the island
-two mornings a week and the Harbour Court the rest, defending people held under the very statute he has just
+(Their names: civil defence is taught by Instructor Dreng, a hobgoblin, who has put in for that drill four times
+and been refused four times. Civics is taught by Advocate Kagami, an old nagaji lawyer. He gives the island two
+mornings a week and the Harbour Court the rest, defending people held under the very statute he has just
 described. Both come back.)
 
 **To run it.** About twenty minutes.
@@ -3650,10 +3650,10 @@ her. They can talk: Whistle Sanza is a collector, and a collector would always r
 fight. They can fetch the captain with six arms, who ends most arguments by picking them up. Or they can stand up,
 and then it is stools and fists in a room full of bottles, and the first brawl of their careers.
 
-(Mine. It is a fight on foot that nobody can call wrong, against a man they may have met in a drain. It also loads
-the first real choice of the fortnight. In Chapter Two the city asks the six to raid these people's yard. A table
-that has seen what the Salt Dogs do to O-Riku will want to. A table that has also seen what the harbour does
-without the Salt Dogs will hesitate. Both should be true.)
+(It is a fight on foot that nobody can call wrong, against a man they may have met in a drain. It also loads the
+first real choice of the fortnight. In Chapter Two the city asks the six to raid these people's yard. A table that
+has seen what the Salt Dogs do to O-Riku will want to. A table that has also seen what the harbour does without
+the Salt Dogs will hesitate. Both should be true.)
 
 (The order is Rand's. A medical department may order fitness familiarisation, and nobody may refuse it. The hand
 has put six carriers into machines on its own authority, because the doctor would not.)
@@ -3694,9 +3694,9 @@ that they would otherwise have had.
 (She has just done something plainly competent on a player's behalf, and embarrassed them doing it. That is how
 she makes friends.)
 
-(Mine. The crew chief who swears is Chief Marrow, a dwarf with thirty years in this shop and a horror of mitflits,
-which he calls gremlins. He goes to whichever pilot was made to wait. By the end of the Book he would give an arm
-for that pilot, and may be asked to.)
+(The crew chief who swears is Chief Marrow, a dwarf with thirty years in this shop and a horror of mitflits, which
+he calls gremlins. He goes to whichever pilot was made to wait. By the end of the Book he would give an arm for
+that pilot, and may be asked to.)
 
 **To run it.** About fifteen minutes.
 
@@ -3720,10 +3720,10 @@ and says nothing, which from her is praise. They have walked dry: second-years d
 demonstration. Then Kage leans out of his hatch and offers the new section a wager. If any one of the six beats
 Section Four's slowest time, Four will scrub out Nine's spoil chutes for a week. If not, Nine scrubs Four's.
 
-(Mine. It gives the morning something to lose, and it puts the island's best section on the range, in machines,
-with empty guns. When the sea stands up, Kanbara orders her section back, and they go, in good order, because it
-is the right order. So the best pilots of their year obey, and watch six recruits become heroes for refusing.
-Nobody in Section Four will say that this is unfair. All of them will think it.)
+(It gives the morning something to lose, and it puts the island's best section on the range, in machines, with
+empty guns. When the sea stands up, Kanbara orders her section back, and they go, in good order, because it is the
+right order. So the best pilots of their year obey, and watch six recruits become heroes for refusing. Nobody in
+Section Four will say that this is unfair. All of them will think it.)
 
 Something enormous and badly painted tears past the other way at a dead run, with a gnoll whooping over the open
 net, and Range Officer Grell orders it off his range, with his whistle. At the edge of the island they fire out to
@@ -3864,13 +3864,12 @@ The other is at the far end of the range. The badly painted prototype is lying o
 air, and somebody very large is standing on it, shouting. Nobody can hear what. A hard Perception check, or a
 hatch opened in that direction, gets five words: *the last one that fired*.
 
-(Mine, and it comes from a question of yours: can the six notice who is watching them? Neither of these two can be
-stopped from seeing. Both can be seen. One knew something before the siren did. The other is shouting the whole
-trick of the beach road, which is that the thing follows whoever fired last. And one of them can be spoken to. If
-any of the six hails the Lance machine on the net, its pilot answers at once. *Lance Six. I am stood down, and I
-have drawn no rounds. I can stand where you tell me.* He does. He puts the best machine on the island between a
-thing and whoever it is walking at, and he does not fire. For the second half of the fight, six machines can be
-seven.)
+(It answers a question: can the six notice who is watching them? Neither of these two can be stopped from seeing.
+Both can be seen. One knew something before the siren did. The other is shouting the whole trick of the beach
+road, which is that the thing follows whoever fired last. And one of them can be spoken to. If any of the six
+hails the Lance machine on the net, its pilot answers at once. *Lance Six. I am stood down, and I have drawn no
+rounds. I can stand where you tell me.* He does. He puts the best machine on the island between a thing and
+whoever it is walking at, and he does not fire. For the second half of the fight, six machines can be seven.)
 
 Keep it easy. It is their first fight in machines, against something nobody has ever seen, and they should come
 out of it feeling like heroes. The scolding comes afterwards.
@@ -3994,10 +3993,10 @@ garrison's leave. They did not: the fight was on the island's own shore, and in 
 not be, and everybody in that room knows it. How the six speak to him is how the garrison first hears the
 Directorate ask for anything.
 
-(Mine: the lieutenant, and what comes of him. Within the week there is a standing leave for the harbour mile, and
-he renews it himself. If the six were civil to him, he does it gladly, and tells them so. If they were not, he
-does it to the letter, and is standing at the edge of the mile with a notebook every time they walk. He is not
-their enemy. He is the treaty, in a pressed uniform. His family claims descent from the hero of the coast's oldest
+(The lieutenant, and what comes of him: within the week there is a standing leave for the harbour mile, and he
+renews it himself. If the six were civil to him, he does it gladly, and tells them so. If they were not, he does
+it to the letter, and is standing at the edge of the mile with a notebook every time they walk. He is not their
+enemy. He is the treaty, in a pressed uniform. His family claims descent from the hero of the coast's oldest
 story, the one who subdued the tall strangers, and nobody has ever thought that worth mentioning.)
 
 Then the Deputy Director hears every one of them out, and rules in three sentences. You were wrong. I would give
@@ -4087,8 +4086,7 @@ the same job from three clients, and one has arrested a harbour seal.
 - Among the Faithful: *guests*.
 - Among mitflits, when no big person is listening: *eyes*.
 
-(Yours: hostiles, the Unrung, and that every faction has its own word for them. The other five are mine. "Guests"
-is the truest of them, and only the Faithful use it.)
+(Every faction has its own word for them. "Guests" is the truest of them, and only the Faithful use it.)
 
 ### The world answers
 
@@ -4100,10 +4098,9 @@ answer is allowed to say no to the first. The two episodes that follow are built
 done again after every episode, and after every evening at your table, from what your players really did. The
 voices are kept in `ledger/voices.md`.
 
-(Yours: that the world should answer; that each faction is its own advocate; and that the people in it say what
-they would and would not do. And that each answer is asked at once whether the six can witness it, change it or
-influence it: where they must not be able to prevent a thing, they can still learn from it. Mine: the answers, and
-the windows. Argue with any of them as that person would.)
+(The world answers; each faction is its own advocate; and the people in it say what they would and would not do.
+Each answer is asked at once whether the six can witness it, change it or influence it: where they must not be
+able to prevent a thing, they can still learn from it. Argue with any of them as that person would.)
 
 **What happened, and who saw it.** A thing that nobody saw changes nothing. A thing that three thousand people saw
 changes everything.
@@ -4370,8 +4367,8 @@ came back, and his first thought was that the screen was broken. So he is trying
 are the gnoll's. He has decided that these six are worth teaching, and he wanted to know what they sat in. And
 Brack's five days are the reason that this episode is played on foot.)
 
-(Yours: that more testing follows as soon as the six test positive. Mine: that it is the whole island, in one
-morning, and what the mess makes of it.)
+(More testing follows as soon as the six test positive. It is the whole island, in one morning, and this is what
+the mess makes of it.)
 
 (Two things here can be changed. Whoever waits up in Hangar Two that night finds a gnoll sitting in a digger with
 his eyes shut, a fortnight before anybody else meets him, and is the first he teaches. And Taka knows who asked
@@ -4406,17 +4403,16 @@ roll of the lost, and calls them the dead. In Abadar's there is a bank with an a
 clerks with slide rules, who are reading the bells. In Iomedae's, a knight will tell anyone who asks that her
 goddess was a mortal once, and passed a test in a cathedral on the far side of the world.
 
-(Mine. Three versions of the lost, in a quarter of a mile. Sarenrae's church says that what is gone is not dead,
-and nobody outside it takes that seriously. The window's guide says it shows the lost going into the light. It
-shows two people coming out. It is the only public trace of what the council sealed, and it has been read the
-wrong way round for two hundred years. And Pharasma's priest says "the dead" because what his church really knows
-is worse. Not one of the lost ever came to judgement. Her highest clergy have known that since 4721. They took it
-to mean that a rift unmakes souls, and they have kept it from their own congregations ever since, as the kinder
-lie.)
+(Three versions of the lost, in a quarter of a mile. Sarenrae's church says that what is gone is not dead, and
+nobody outside it takes that seriously. The window's guide says it shows the lost going into the light. It shows
+two people coming out. It is the only public trace of what the council sealed, and it has been read the wrong way
+round for two hundred years. And Pharasma's priest says "the dead" because what his church really knows is worse.
+Not one of the lost ever came to judgement. Her highest clergy have known that since 4721. They took it to mean
+that a rift unmakes souls, and they have kept it from their own congregations ever since, as the kinder lie.)
 
-(Mine ◇, for D125 and D128. Under the eaves of Sarenrae's temple a child's kite is tied off, and on the sill above
-the door a sheet of paper is drying, written in green ink. The priests say that nothing lives up there. Rand does:
-this is the first trace of where. The door to the roof is locked from the inside, and nobody is at home today.)
+(Under the eaves of Sarenrae's temple (D125, D128) a child's kite is tied off, and on the sill above the door a
+sheet of paper is drying, written in green ink. The priests say that nothing lives up there. Rand does: this is
+the first trace of where. The door to the roof is locked from the inside, and nobody is at home today.)
 
 In the Bell Office's back room are the strips: every stroke for a hundred and thirty years. A friend at the hatch
 lets them look. Three finds are in there, and the third is the one that matters.
@@ -4430,12 +4426,12 @@ And one evening last spring. Nought all day. One mark in the narrow column, at n
 on the drum at once, for four minutes. Then nothing. Then the narrow column again, from two minutes past five the
 next morning, for over an hour. Miss Tanuma says: we were told that one was a séance.
 
-(This is the campaign's first real research scene, and I have tried to make it worth the climb. Your players can
-take three things from one roll of paper. The hill has failed before: it gave no warning of whatever stood in Bell
-Street last spring. The one bell nobody counts rang on the third day, and rang last spring, a minute before
-everything else. And nineteen bells rang last spring for *something*. Nobody at the Bell Office can say for what.
-To find out, somebody has to set this strip beside a police file that the Directorate has never seen, and read the
-times. That is Chapter Two's long thread, and it ends in Bell Street.)
+(This is the campaign's first real research scene, and it is made worth the climb. Your players can take three
+things from one roll of paper. The hill has failed before: it gave no warning of whatever stood in Bell Street
+last spring. The one bell nobody counts rang on the third day, and rang last spring, a minute before everything
+else. And nineteen bells rang last spring for *something*. Nobody at the Bell Office can say for what. To find
+out, somebody has to set this strip beside a police file that the Directorate has never seen, and read the times.
+That is Chapter Two's long thread, and it ends in Bell Street.)
 
 (The Readers will tell them, kindly, that the narrow column means nothing. The Dawnflower rings for anything. It
 has been taken out of every table since 4798, because it spoils the figures.)
@@ -4446,8 +4442,8 @@ The form has no line for a bell that is recorded and not counted, and Miss Tanum
 o'clock. So the six can press a tired priestess to sign something that is not true. Or they can go back down the
 hill with nineteen signatures and a refusal, and see what a patient clerk does with it.
 
-(Mine. It is the Dawnflower's whole position in this city, on one sheet of paper. If they carry the refusal down,
-Miss Tanuma looks at it for some time. Then she rules a twentieth line on the form with her own pen, and writes:
+(It is the Dawnflower's whole position in this city, on one sheet of paper. If they carry the refusal down, Miss
+Tanuma looks at it for some time. Then she rules a twentieth line on the form with her own pen, and writes:
 recorded, and not counted. It is the first time since Whale Night that the Bell Office has put that bell in
 writing where the public can read it.)
 
@@ -4464,12 +4460,11 @@ And at Iomedae's door stands Dame Sabine Ardier, a centaur, the best sword the t
 called on her goddess, and for the first time in her life nothing was there. She has not told her congregation.
 She has doubled the guard.
 
-(Mine: the four silences. They are the hill's own evidence against the word on the Deputy Director's form. A
-counterfeit has a maker, and when a man made a false Event the Banker knew it an hour ahead. The Directorate has
-an answer: the gods cannot see anything that runs through the makers' work, so their silence proves nothing either
-way. Both sides are arguing honestly from a true fact, and your players are the only people in Kurose who will
-hear both. Dame Sabine is the hill's hard voice. What the six told Sister Marit decides which of the two the
-conclave listens to.)
+(The four silences are the hill's own evidence against the word on the Deputy Director's form. A counterfeit has a
+maker, and when a man made a false Event the Banker knew it an hour ahead. The Directorate has an answer: the gods
+cannot see anything that runs through the makers' work, so their silence proves nothing either way. Both sides are
+arguing honestly from a true fact, and your players are the only people in Kurose who will hear both. Dame Sabine
+is the hill's hard voice. What the six told Sister Marit decides which of the two the conclave listens to.)
 
 **To run it.** An evening, with the climb.
 
@@ -4504,7 +4499,7 @@ the island has treated the six as people who know something.
 Kessel wants to know what it felt like. The Young One asks only one question, quietly, near the end. What was it
 doing before you fired?
 
-(Mine. The Lance would not let this pass. It was forty minutes late in front of the whole city, by order, and its
+(The Lance would not let this pass. It was forty minutes late in front of the whole city, by order, and its
 Captain is too good an officer to resent the people who did her work. She wants what they know. She has also asked
 the Deputy Director for one thing, and been given it: a Lance machine at every call from now on, to watch, with
 orders not to engage. Her youngest pilot volunteered before she had finished the sentence.)
@@ -4554,11 +4549,11 @@ educated goblins are some of the best engineers in Golarion. An uneducated mitfl
 caveman is to some Absalom lord. But there are people in Kurose who think that I probably eat fish guts and shit
 in a ditch." Then she finds the miscount.
 
-(That speech is yours, and it is the moment your table changes its mind about her. Say it in her words, and do not
-soften the last of them: she is a polite woman, and the word is chosen. Everything in it is true, and she means
-it. It is also, for her, a step in something. She is letting them think they have got past a gruff surface and
-made a friend. The seduction is running the other way. And yet she has not been stood up for in a shop in a
-hundred and fifty years, and whoever does it goes into a part of her memory that her patron has no key to.)
+(That speech is the moment your table changes its mind about her. Say it in her words, and do not soften the last
+of them: she is a polite woman, and the word is chosen. Everything in it is true, and she means it. It is also,
+for her, a step in something. She is letting them think they have got past a gruff surface and made a friend. The
+seduction is running the other way. And yet she has not been stood up for in a shop in a hundred and fifty years,
+and whoever does it goes into a part of her memory that her patron has no key to.)
 
 (One line in the audit: the books are forty-one short on small ceramic cradle seals. She initials it. "Written off
 in ninety-seven. Before my time." It is true. In Book Three somebody will count a vault and come up forty-one
@@ -4658,17 +4653,17 @@ by the side door.
 somebody with a uniform to say that the thing did not seem evil. And anything typed to him is read twice: once by
 him, and once by the Directorate, which reads its recruits' messages under a clause none of them noticed signing.)
 
-(Mine: the letter, and one more question. He asked first, as she would have, and for the third time this
-institution did not answer him. If a recruit comes in place of an answer, he takes that as the answer. He shows
-them nothing today: he would need leave, and they cannot give it. But before they go he asks what a young pilot
-asked in a ready room, because that pilot has told him what he saw. What was it doing, before the guns? He knows.
-He wants to hear whether they will say it to him.)
+(The letter, and one more question. He asked first, as she would have, and for the third time this institution did
+not answer him. If a recruit comes in place of an answer, he takes that as the answer. He shows them nothing
+today: he would need leave, and they cannot give it. But before they go he asks what a young pilot asked in a
+ready room, because that pilot has told him what he saw. What was it doing, before the guns? He knows. He wants to
+hear whether they will say it to him.)
 
-(Mine ◇, for D127: how he answers. He would rather say a true thing that names nobody than tell a lie. Asked how
-he knows what the thing was doing, he says that somebody who was watching the birds told him. It is true, and it
-is all that he will say, and a table that remembers a pilot at the butts, looking at the gulls, has a crumb. When
-the truth would put one of his people in a cell, he lies. Before he does, he glances at her photograph on the
-shelf, as if to ask her pardon. It is the only tell he has.)
+(How he answers (D127). He would rather say a true thing that names nobody than tell a lie. Asked how he knows
+what the thing was doing, he says that somebody who was watching the birds told him. It is true, and it is all
+that he will say, and a table that remembers a pilot at the butts, looking at the gulls, has a crumb. When the
+truth would put one of his people in a cell, he lies. Before he does, he glances at her photograph on the shelf,
+as if to ask her pardon. It is the only tell he has.)
 
 (If somebody asks him the other question now. The plan has him found out in three stages, across two Books. Your
 table is sharp, and by this point it may already have fresh flowers every Thursday, a shop closed every Thursday
@@ -4702,12 +4697,12 @@ that is not Mr. Ibuki's, somebody has added a line: half the harbour's lighters 
 for this fortnight only the Salt Dogs' tugs can bring the fishing fleet's catch in to the market. Raid them, and
 the city goes without fish. Leave them, and they lean harder on a bar the six may have come to like.
 
-(Mine: why the request comes now. Before the third day the landlord had nobody to send. Now the city has six
-heroes, and a mayor who will lend them.)
+(Why the request comes now: before the third day the landlord had nobody to send. Now the city has six heroes, and
+a mayor who will lend them.)
 
-(Yours since 22 November (D130): the second hand is the mayor's. The Salt Dogs' tugs are his secret lifeboat, and
-he cannot stop this raid without saying why. The part called The mayor's lifeboat, in How Book One is built, has
-it. Turn one of Dry Jiro's brass tallies over, and there is a small City Hall stamp on the back.)
+(The second hand is the mayor's (D130). The Salt Dogs' tugs are his secret lifeboat, and he cannot stop this raid
+without saying why. The part called The mayor's lifeboat, in How Book One is built, has it. Turn one of Dry Jiro's
+brass tallies over, and there is a small City Hall stamp on the back.)
 
 Meanwhile the Harbour Office has served notice on the *Second Helping*: a vessel crewed by an undeclared person,
 seen at the ferry during a counterfeit event, to be impounded. The six saw her pull children out of the water.
@@ -4719,10 +4714,10 @@ comes twice a day to see that she is still there. So do the mothers of the eleve
 curtain at the Paper Lantern, where the shutters have been down all week, the price of the Salt Dogs' silence has
 doubled.
 
-(Mine. She would not have stayed. A sensible captain whose arms had been seen by two hundred people would have
-slipped her moorings the same night. She stays because her tug has needed one part for twelve years and cannot go
-far, because she is chained, and because eleven families have made that quay their own. It gives your players
-something to walk into: a vigil.)
+(She would not have stayed. A sensible captain whose arms had been seen by two hundred people would have slipped
+her moorings the same night. She stays because her tug has needed one part for twelve years and cannot go far,
+because she is chained, and because eleven families have made that quay their own. It gives your players something
+to walk into: a vigil.)
 
 (Something to notice on that quay, and it takes a second look. Every saucer along the waterfront is full. It looks
 like a street that has grown generous. It is a street where nobody small has eaten for a week. Nobody in Kurose
@@ -4746,21 +4741,20 @@ never once fallen in. He sells two things. One is carriage, of anything, with no
 a brass tally with a number on it, sold by the week to frightened families, good for one place on a Salt Dog tug
 on the day the city ends. Half the old town carries one. He has every intention of honouring them.
 
-(Mine. A city that expects to end grows trades of its own, and this is the one I like best: a gangster who sells
-seats in the lifeboat. He is a bully and a smuggler, and on the day he will be at his yard with steam up, calling
-numbers. He has no idea what was in the grey crates. He was paid to move them on a stores slip, and he moved
-them.)
+(A city that expects to end grows trades of its own, and this is the best of them: a gangster who sells seats in
+the lifeboat. He is a bully and a smuggler, and on the day he will be at his yard with steam up, calling numbers.
+He has no idea what was in the grey crates. He was paid to move them on a stores slip, and he moved them.)
 
 (What the third day did to him. Two things. Half the old town wants a tally this week, so a raid on his yard is
 now a raid on a great many families' way out. And the things stood up exactly where one of his tugs tipped a load.
 He does not know why, and he does not mean to find out with the island watching. He wants all three crates gone.)
 
-(Yours since 22 November (D132): who he is. His rule is that he sells silence, and never a secret. So he takes
-O-Riku's money every week to keep her curtain quiet, and he has never told anybody that Tama the fishmonger is not
-catfolk. He pays Whistle Sanza to be frightening, so that he never has to be. He is teaching Nib the tide tables.
-He buys his fish from Tama every morning, and she is the one person on the waterfront he is gentle with. For
-twenty years his tugs brought in the catch, and Okabe auctioned it, before anybody made him mayor. And his rival
-is Captain Momo, who is always in the water, where he has never once been.)
+(Who he is (D132). His rule is that he sells silence, and never a secret. So he takes O-Riku's money every week to
+keep her curtain quiet, and he has never told anybody that Tama the fishmonger is not catfolk. He pays Whistle
+Sanza to be frightening, so that he never has to be. He is teaching Nib the tide tables. He buys his fish from
+Tama every morning, and she is the one person on the waterfront he is gentle with. For twenty years his tugs
+brought in the catch, and Okabe auctioned it, before anybody made him mayor. And his rival is Captain Momo, who is
+always in the water, where he has never once been.)
 
 **Three ways it goes.** If the six **raid** it, it is a fight on foot among hulls and coal, against boat-hooks and
 a swivel gun that has not been fired in thirty years, and the harbour police take the tugs. Within the week they
@@ -4828,16 +4822,16 @@ her stores: I am not signing that. It goes to Medical, and comes back as two wor
 Day Board, where an unnamed client pays three times what it is worth, and a kind old man learns that somebody
 tipped his chemical into the sea.
 
-(Yours since 22 November (D132): whose tug it was. Ask the men in the boats, and they say whose men they are.
-Press Dry Jiro, out here or at his yard, and he admits that the tug was his. A patrol was coming round the point
-that morning, and by the smugglers' rule the cargo went over the side. He fears what it did, and he does not know
-what the grey does. It is the one fact that would give the official line its culprit. *Persons unknown* would have
-a name, and it would be half true: the crates went in off his tug, but nothing that stood up was his doing. So the
-six have something to decide. **Report it,** and the official line has its villain. The police take his tugs, the
-mayor's lifeboat goes with them, and the hunt for whoever filled the grey crate begins, on a road that runs to
-Cicada. **Keep it,** and they are shielding a man who takes money every week from a bar they like. Or **use it**:
-*we know whose tug it was, so stop taking O-Riku's money.* That one works. It is his own trade, silence for
-silence, and he respects it.)
+(Whose tug it was (D132). Ask the men in the boats, and they say whose men they are. Press Dry Jiro, out here or
+at his yard, and he admits that the tug was his. A patrol was coming round the point that morning, and by the
+smugglers' rule the cargo went over the side. He fears what it did, and he does not know what the grey does. It is
+the one fact that would give the official line its culprit. *Persons unknown* would have a name, and it would be
+half true: the crates went in off his tug, but nothing that stood up was his doing. So the six have something to
+decide. **Report it,** and the official line has its villain. The police take his tugs, the mayor's lifeboat goes
+with them, and the hunt for whoever filled the grey crate begins, on a road that runs to Cicada. **Keep it,** and
+they are shielding a man who takes money every week from a bar they like. Or **use it**: *we know whose tug it
+was, so stop taking O-Riku's money.* That one works. It is his own trade, silence for silence, and he respects
+it.)
 
 **To run it.** About an hour.
 
@@ -4883,9 +4877,9 @@ could miss him. And on the day before the Plot Room calls, whatever else they ar
 fish market: a dozen people on their knees at the shrine corner, a puff of grey like incense, a prayer, and home.
 Nothing rises. Nothing ever has.
 
-(Mine. Neither can be stopped, and both can be seen. The boy is the Anchor's eyes, and he is the way into Scene 5.
-The dozen are tomorrow's fish market. A table that saw them kneel knows something at the siren that nobody else in
-the harbour knows: these people were here yesterday, and nothing came while they were.)
+(Neither can be stopped, and both can be seen. The boy is the Anchor's eyes, and he is the way into Scene 5. The
+dozen are tomorrow's fish market. A table that saw them kneel knows something at the siren that nobody else in the
+harbour knows: these people were here yesterday, and nothing came while they were.)
 
 **Ask each player, once this week:** what have you started carrying in your pockets since the third day?
 
@@ -4919,9 +4913,9 @@ a paid war, and are betting on the bells in the meantime. **The Ninth Hour** are
 by an automaton who calls himself Brother Nine. They have arrested a harbour seal on suspicion, and are holding it
 in a horse trough until somebody in authority will come and look.
 
-(Mine. The seal is there because this city's comedy should be played with a straight face. The Ninth Hour will
-hand it over only to the Directorate, in person, against a receipt. If the six go, and are solemn about it, forty
-more swords think well of them. If they laugh, forty do not.)
+(The seal is there because this city's comedy should be played with a straight face. The Ninth Hour will hand it
+over only to the Directorate, in person, against a receipt. If the six go, and are solemn about it, forty more
+swords think well of them. If they laugh, forty do not.)
 
 **To run it.** About forty minutes.
 
@@ -4949,8 +4943,8 @@ in the harbour pays out on a red count, and the count on the third was nought. N
 with nothing left of his boat but the tiller wants to know what, in that case, he has been paying for. Then
 somebody sees the uniforms. Was it the Event, or was it not? If the island calls it a counterfeit, nobody is paid.
 
-(Mine. It is what the Deputy Director's one careful word costs, in a street. It is also the city finding out, in
-its pocket, that a nought is no longer a quiet day. And it is said within sight of the flowers.)
+(It is what the Deputy Director's one careful word costs, in a street. It is also the city finding out, in its
+pocket, that a nought is no longer a quiet day. And it is said within sight of the flowers.)
 
 **The file.** The public record is a morning's reading at the Harbour Court. The police file is another matter,
 and there are two ways to it. Inspector Sumida will show it to people who told him plainly what they saw on the
@@ -4960,12 +4954,11 @@ third. Sergeant Banba will trade a look at it for a look at something of theirs:
 asked him anything in a year. If the six ask him now, he gives them half of it. He had been three weeks in the
 city. He had been told that when the bells ring, something is coming. And he heard a bell begin.
 
-(Mine. A table that has also read the strip knows which bell he heard. If they tell him, it does to him what you
-would expect: the one bell on that hill that was asking him not to shoot is the one that made him fire. He says
-very little. But he is in Bell Street on the anniversary, at the far end, as he would have been anyway. If he has
-been told, he does not stay at the far end. He walks up to the police cordon, and says to an inspector who was
-once his own: that bell. Listen to it this time. It holds the police, without one of your players lifting a
-finger.)
+(A table that has also read the strip knows which bell he heard. If they tell him, it does to him what you would
+expect: the one bell on that hill that was asking him not to shoot is the one that made him fire. He says very
+little. But he is in Bell Street on the anniversary, at the far end, as he would have been anyway. If he has been
+told, he does not stay at the far end. He walks up to the police cordon, and says to an inspector who was once his
+own: that bell. Listen to it this time. It holds the police, without one of your players lifting a finger.)
 
 **To run it.** About forty minutes, in two or three places.
 
@@ -4998,11 +4991,11 @@ shoot something for looking at me.
 
 And one thing more, if she is pressed about that night: I did not go alone. She will not say who took her.
 
-(Mine, nearly all of it. Yours: that she went to a show, saw the sky, and refused. It was the Young One who took
-her, and whose lens it was. He did not expect her to walk out. He has been bringing her supper at the terminus
-ever since, out of uniform, and a table that waits at the end of the line may see the island's film star sitting
-on a tram step with a box of noodles. It will look like kindness, or like a romance. It is the first crumb of his
-trail that is not on the island.)
+(She went to a show, saw the sky, and refused. It was the Young One who took her, and whose lens it was. He did
+not expect her to walk out. He has been bringing her supper at the terminus ever since, out of uniform, and a
+table that waits at the end of the line may see the island's film star sitting on a tram step with a box of
+noodles. It will look like kindness, or like a romance. It is the first crumb of his trail that is not on the
+island.)
 
 (What she is for. She is the first person to tell your table plainly what is in the sky, and she tells it as
 somebody their own age who had everything to lose. She and the Young One saw the same thing. She walked out, and
@@ -5049,7 +5042,7 @@ made by persons unknown?
 That is the official line, and they are on oath. If they affirm it, it is in the court's record, under their own
 name. If they say that they do not know what those things were, it is in the evening papers.
 
-(Mine. It is the hearing they were taught about, run for somebody else. Play it, and do not roll it: a good speech
+(It is the hearing they were taught about, run for somebody else. Play it, and do not roll it: a good speech
 should pass without one. What wins is whatever is true and plain: for one, that nobody who has heard the real
 siren could mistake a paper cone for it, said by somebody who has. Advocate Kagami sits beside them, says nothing,
 and nods once when they find it.)
@@ -5086,11 +5079,11 @@ hook himself, where his right hand was, and a length of chain wound round the ot
 on a roof. He wants the boy. He says one thing, and waits. He is a child. Give him to me, or give him to them. You
 choose which of us is worse.
 
-(Mine. He is the Anchor: Genta, a hungerseed, with an oni's horns and a docker's shoulders, who lost a hand to a
-winch, and whom nobody would hire until a woman called Aoi made a tea house find work for him. He was in Bell
-Street last spring, carrying the trestles. He runs Cicada's street crews, and of the four lieutenants he is the
-one who loves the old man more than the cause. Your table is told none of that. It is told that a very large man
-came for a frightened boy, and asked them a fair question.)
+(He is the Anchor: Genta, a hungerseed, with an oni's horns and a docker's shoulders, who lost a hand to a winch,
+and whom nobody would hire until a woman called Aoi made a tea house find work for him. He was in Bell Street last
+spring, carrying the trestles. He runs Cicada's street crews, and of the four lieutenants he is the one who loves
+the old man more than the cause. Your table is told none of that. It is told that a very large man came for a
+frightened boy, and asked them a fair question.)
 
 (What the marks are for. Yuu knows the rule he was given: where the trams stop, where there is a wall, and where
 you can see the hill. A table that turns him, and does not hand him over, gets the next three walls before they
@@ -5123,10 +5116,10 @@ time, and her face shows nothing. Or they can say both: this is what the book sa
 answer she cannot mark at all. That afternoon her fifth request for a proper drill goes upstairs, with six
 recruits' answers pinned to it.
 
-(Mine. It is the Book's subject in a classroom. A careful institution asks six people to repeat a rule that they
-have watched fail, and the person asking knows that it failed. Dreng is not their enemy. She has to mark by the
-book until the book is changed, and she has been trying to change it since last spring. If the Board falls after
-the fish market, there is a fourth answer, and she writes it down word for word: on a nought, stand still.)
+(It is the Book's subject in a classroom. A careful institution asks six people to repeat a rule that they have
+watched fail, and the person asking knows that it failed. Dreng is not their enemy. She has to mark by the book
+until the book is changed, and she has been trying to change it since last spring. If the Board falls after the
+fish market, there is a fourth answer, and she writes it down word for word: on a nought, stand still.)
 
 (What Vetch makes of it. A section that fails the Board is a black mark against its officer. If the six told the
 truth, he has them on defaulters' parade by nightfall, and that is how they come to stand a night's pump watch
@@ -5237,12 +5230,11 @@ years, and has a voice that still carries to the back of it. For one breath, whe
 was, he stops being a showman: they worked this hall together all that time. He shakes six hands, says that Kurose
 is open for business, and has Mr. Ibuki take their names down properly.
 
-(Mine: the arrest. It is the choice that answers the next chapter's question before it is asked. If the six
-**speak for the kneeling dozen**, and say what they saw, that everybody who kept still was passed over, the
-inspector lets them go. One of the dozen is a retired physician called Hirata, and she asks the six for the number
-of their section, so as to thank the right people. That is one of the ways a cult comes to know it. If they **let
-it happen**, twelve schoolteachers and shopkeepers go down under the statute, and the Slope remembers who stood
-by.)
+(The arrest is the choice that answers the next chapter's question before it is asked. If the six **speak for the
+kneeling dozen**, and say what they saw, that everybody who kept still was passed over, the inspector lets them
+go. One of the dozen is a retired physician called Hirata, and she asks the six for the number of their section,
+so as to thank the right people. That is one of the ways a cult comes to know it. If they **let it happen**,
+twelve schoolteachers and shopkeepers go down under the statute, and the Slope remembers who stood by.)
 
 **To run it.** A whole evening.
 
@@ -5263,16 +5255,15 @@ The Deputy Director cannot file that last one, and will not burn it. He keeps it
 To any of the three they can add a fourth line: the hill has failed before, with the date from the strip. That
 sentence is the first thing the six know that the Directorate does not.
 
-(Yours since 22 November (D132). If they learned at the Point whose tug it was, they can write that in too. It is
-the line the Deputy Director would most like to read, because it gives *persons unknown* a name. The Point says
-what that costs.)
+(If they learned at the Point whose tug it was (D132), they can write that in too. It is the line the Deputy
+Director would most like to read, because it gives *persons unknown* a name. The Point says what that costs.)
 
 On his desk, face up, is a wire from the people who pay. Reading it upside down is a hard Perception check, and
 gives its last line: *What are we paying for?* And within the week the carbon of their report comes back for the
 section's file, with one line underlined in pencil. The Deputy Director does not use pencil.
 
-(Mine. Two people far above the six have just answered them, and neither can be argued with yet. Both can be seen.
-The pencil is the elf's. They meet him in Chapter Three, and by then he has read every word.)
+(Two people far above the six have just answered them, and neither can be argued with yet. Both can be seen. The
+pencil is the elf's. They meet him in Chapter Three, and by then he has read every word.)
 
 **To run it.** About twenty minutes.
 

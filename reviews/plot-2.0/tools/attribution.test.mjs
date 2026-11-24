@@ -23,6 +23,9 @@ test('her words, quotations, code, speech and a mine in the ground are left alon
   assert.deepEqual(kinds('The card `mine-yours` is named.'), []);
   assert.deepEqual(kinds('The mayor laughs: *not mine!* I am not brave enough, she says.'), []);
   assert.deepEqual(kinds("They dug a mine, and the family's mine grew."), []);
+  assert.deepEqual(kinds('- **Nobu.** *That slip is mine. I would tell the doctor\nbefore a policeman.* He is grey.'), []);
+  assert.deepEqual(kinds('**Yours.** That the rift takes.'), ['Yours']);
+  assert.deepEqual(kinds('Brack tells them: they were diggers; now they\nare yours. Yours: the voice.'), ['Yours']);
 });
 
 test("a handout's own words are left alone, and the paragraph after it is read again", () => {

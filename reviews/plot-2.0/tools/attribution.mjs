@@ -21,9 +21,15 @@ const RULES = [
   ['is mine', /\b(?:is|are|was|were) mine\b/g],
 ];
 
+/** Speech in the story, set in neither italics nor quotation marks, that says "yours" to somebody in the room. */
+export const SPOKEN = [
+  'they were diggers; now they are yours', // Hulda Brack, to the six, at Hangar Two
+];
+
 /** Blank out what may say anything: her quotations, quoted words and code. Keeps every offset and line. */
 function maskQuoted(text) {
   const blank = (s) => s.replace(/[^\n]/g, ' ');
+  for (const said of SPOKEN) text = text.replace(new RegExp(said.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'g'), blank);
   // A handout's own words, the list under its lead-in (the page for the players says "yours" to the player).
   let inHandout = false;
   let afterBlank = false;
@@ -37,6 +43,8 @@ function maskQuoted(text) {
   return text
     .replace(/^>.*$/gm, blank)
     .replace(/`[^`\n]*`/g, blank)
+    // People speaking, in italics (*That slip is mine.*); bold (**) is a lead-in, and is read.
+    .replace(/(?<![*\w])\*(?!\*)[^*]{1,600}?\*(?![*\w])/g, blank)
     .replace(/"[^"\n]*(?:\n[^"\n]*){0,6}"/g, blank)
     .replace(/“[^”]*”/g, blank);
 }
