@@ -33,7 +33,7 @@ import { deriveFoundryId } from "../core/ids.mjs";
 import { displayName } from "../core/scene-brief.mjs";
 import { isNameProtected, rawStageId, stagePortraitKey } from "../core/stage-names.mjs";
 import { isDiagnosticName } from "../core/diagnostic-content.mjs";
-import { WAY_IDS, cardActionIds, castPlaced, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
+import { WAY_IDS, cardActionIds, castPlaced, cueChanges, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
@@ -570,6 +570,13 @@ async function onTrigger({ trigger }) {
   for (const who of summonsForTrigger(entry, trigger.id)) {
     await summonToStage(scene, { id: who.id, name: who.name, img: who.img, isPc: false, sting: who.sting ?? "quiet" });
   }
+  // the page's own people who leave or step on at this cue (`goes off:`, `comes on:`; QA Q3, 2026-11-24), after the
+  // present people were put on, so the two never write the cast at once
+  await placed(scene);
+  const brief = await briefOfScene(scene);
+  const { on, off } = cueChanges({ cast: brief?.cast ?? [], triggerId: trigger.id, published: scene.getFlag(MODULE_ID, "stage")?.cast ?? [], idOf: portraitIdFor });
+  for (const member of off) await removeFromStage(scene, portraitIdFor(member));
+  for (const member of on) await summonToStage(scene, summonDescriptorFor(member, member.arrival ?? "quiet"));
   // a trigger can also play one of the scene's moments (the fight board goes up, everyone takes their places)
   const moment = entry?.onTrigger?.[trigger.id]?.moment;
   if (moment) {

@@ -88,3 +88,15 @@ test("the action names avoid the ones ApplicationV2 keeps for itself", () => {
   const actions = src.match(/actions: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
   for (const reserved of ["tab", "close", "minimize", "toggleControls"]) assert.doesNotMatch(actions, new RegExp(`\\b${reserved}:`), `"${reserved}" is ApplicationV2's own action`);
 });
+
+test("the Book's prose shows its italics: every prose field goes through biProse, which escapes first (QA's Q4, Intake Medicals)", async () => {
+  const plain = [...hbs.matchAll(/(=")?\{\{(this|text|gets|ask|told|blurb|consequence|opens)\}\}/g)].filter((m) => !m[1]);
+  assert.deepEqual(plain.map((m) => m[0]), [], "a prose field printed with {{…}} shows its asterisks raw");
+  assert.match(src, /HB\?\.registerHelper\("biProse", \(text\) => new HB\.SafeString\(renderProse\(/);
+  const { renderProse } = await import("../../module/blank-inheritance/scripts/core/emphasis.mjs");
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  assert.equal(renderProse("stamps each form. *Thump.* He is Mr. Seki", esc), "stamps each form. <em>Thump.</em> He is Mr. Seki");
+  assert.equal(renderProse("The note: *That is mine, and I cannot talk about it.* His screen", esc), "The note: <em>That is mine, and I cannot talk about it.</em> His screen");
+  assert.equal(renderProse("*<b>x</b>*", esc), "<em>&lt;b&gt;x&lt;/b&gt;</em>", "authored text can never add a tag");
+  assert.ok(story.includes("paragraphs.map((p) => `<p>${renderProse(p, escape)}</p>`)"), "the Story So Far files the italics too");
+});

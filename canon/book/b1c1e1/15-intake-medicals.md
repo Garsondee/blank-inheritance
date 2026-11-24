@@ -9,10 +9,10 @@ cast: mordant, seki, mitsu, ren, lark
 rig only: yes
 ---
 
-The point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. On his desk, for anyone who looks, is a note.
+The point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.
 
 ## Open
-Every road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself.
+Every road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself. Section Eight wait in the wings until the screen folds, though the read-aloud has them on the benches: the hall holds only three cards beside the six. If a player walks over to one of them before then, bring that one on from Waiting in the wings: drag their card to where the player is talking to them.
 
 > The first morning on the island is a school crossed with a passport office. There is a form to fill in, and it asks for your mother's maiden name twice.
 >
@@ -33,8 +33,11 @@ gets: Each recruit's word, said to that player alone: in their ear, or as a whis
 
 To a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.
 
+A recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.
+mark: A recruit refused. [+refused-the-needle]
+
 ### Talk · To a hidden recruit, once {#told-privately}
-gets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle still in. He sees it with no roll (D161).
+gets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle in, or as they refuse it. He sees it with no roll (D161).
 > He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*
 
 Say it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.
@@ -50,35 +53,52 @@ His screen: a fitness screen, new this spring. He says no more about it.
 Write down every question they ask him.
 mark: A recruit asked about his hand. [+asked-about-the-hand]
 
-### Look · The note on his desk {#the-note}
-gets: The note, face up on his desk, for anyone who looks. Nothing is rolled. Give the one that fits your table.
+### Give · The note: six of six {#note-six}
+handout: the-note-six-of-six
+gets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born.
+The note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.
 mark: A recruit read the note. [+read-the-note]
 
-### Give · The note, six of six {#note-six}
-handout: the-note-six-of-six
-gets: The note as it reads when all six recruits were born.
-
-### Give · The note, five of six {#note-five}
+### Give · The note: five of six, the sixth made {#note-five-made}
 handout: the-note-five-of-six
-gets: The note as it reads when one of the six was made.
+gets: Nobody refused, and one of the six was made.
+mark: A recruit read the note. [+read-the-note]
+
+### Give · The note: five of five, one declined {#note-five-declined}
+handout: the-note-five-of-five
+gets: One born recruit refused, and the rest were born.
+mark: A recruit read the note. [+read-the-note]
+
+### Give · The note: five of five, the sixth made {#note-five-five-made}
+handout: the-note-five-of-five-made
+gets: The made recruit refused, and the rest were born.
+mark: A recruit read the note. [+read-the-note]
+
+### Give · The note: four of five, the fifth made, one declined {#note-four-declined}
+handout: the-note-four-of-five
+gets: One born recruit refused, and one of the five he tested was made.
+mark: A recruit read the note. [+read-the-note]
 
 ### Talk · Compare your words {#compare}
 ask: Do any of you tell the others what he said to you?
-gets: If all six were born, each heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.
+gets: Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.
 mark: The six compared their words, and one heard clean. [+compared-words]
 
 ### Look · What the island knows of him {#known-by}
 check: Medicine or Society DC 13
 gets: What the island's staff know of him, and no more.
-crit: As a success, and the staff's own whisper too: his blood screen is new this spring, and these six are the first people he has tried it on.
+Rolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).
+crit: As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.
 success: He is the head of Medical. He tells a patient the truth about their blood, or says that he may not. He does everything left-handed.
 fail: He is the doctor, and that is all anybody says.
 critfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.
-A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one harmless wrong thing of your choosing. Nothing deeper is learned this way.
+A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
 
 ### Do · The screen folds away {#screen-away}
 gets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.
 > When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.
+
+On the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.
 
 ## People
 ### Doctor Mordant {#mordant}
@@ -86,29 +106,43 @@ here: Behind his screen at the end of the hall, and at his desk of sample tubes.
 wants: Each recruit's blood, and to say no more than he is allowed.
 opens: Sleeve up, please. One of you at a time.
 portrait: portrait-7ca84f1d
+goes off: screen-folds
 
 ### Mr. Seki {#seki}
 here: At the grilled counter, stamping the forms and humming.
+wants: Every form stamped, with the right stamp for the mood.
+opens: Both boxes, please. Yes, both.
 portrait: portrait-1c5cdb4a
+goes off: screen-folds
 
 ### Thunderclap Mitsu {#mitsu}
-here: On the benches with Section Eight, talking loudly.
+here: On the benches with Section Eight, talking loudly; on the stage when the screen folds.
+wants: To beat Section Nine at everything, starting this morning.
+opens: So you're Section Nine. We'll see.
 portrait: portrait-cf46c478
+comes on: screen-folds
 
 ### Ren {#ren}
-here: On the benches with Section Eight, writing on something.
+here: On the benches with Section Eight, writing on something; on the stage when the screen folds.
+wants: To be left alone with Mitsu.
+opens: It isn't finished. Please don't read it.
 portrait: portrait-59af7d67
+comes on: screen-folds
 
 ### Lark Ibuse {#lark}
-here: On the benches with Section Eight, waiting her turn.
+here: On the benches with Section Eight, waiting her turn; on the stage when the screen folds.
+wants: An autograph from a pilot of the Duty Lance.
+opens: Have you seen any of the Lance yet? Up close?
 portrait: portrait-9ea49a6a
+comes on: screen-folds
 
 ## Secrets
 - Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.
 - Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He does not lie to a patient about their blood: what he may not say, he says he may not. That is how he keeps a rule, and not a vow. He has kept the founders' secrets for two hundred years, and he lies, when he must, to keep them.
-- Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes six times running is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.
-- The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. If one recruit is made, his screen said yes five times running, and the sixth was as clean as he expected.
-- The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section must be kept together at any cost. Where it lives is for the six to find, in Book Two.
+- Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.
+- The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.
+- A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.
+- The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section, however many the note counts, must be kept together at any cost. Where it lives is for the six to find, in Book Two.
 - Why a hidden recruit is told. He knows what it is to be looked at: he is a skeleton in a white coat.
 
 ## Stage
@@ -122,15 +156,15 @@ portrait: portrait-9ea49a6a
 - ask another recruit what they heard: Only that recruit can tell them.
 
 ## Landings
-### Six of six {#six-of-six}
-looks like: All six recruits were born, and each heard irregular.
-becomes: The note said six of six. Tonight his hand reads it, and decides that the six must be kept together. Every question they asked him is written down.
+### Every one born {#all-born}
+looks like: No recruit was made: each one he tested heard irregular.
+becomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
-### Five of six {#five-of-six}
-looks like: One of the six was made, and heard clean.
-becomes: The note said five of six, the sixth made. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Every question they asked him is written down.
+### One made {#one-made}
+looks like: One of the six was made, and heard clean, or refused.
+becomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ## Notes
-Cannot happen: he cannot be made to say what irregular means, and he does not lie to get out of it; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.
+Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means, and he does not lie to get out of it; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.

@@ -427,6 +427,14 @@ minute, while the deploy never builds the Book itself. So, until this, building 
     undeclared flag, and the flag counts as read. Take each hidden identity from the ledger through the Plot Agent,
     never from memory.
   If the GM's seat cannot say what is known, no name is searched, and the scan files that once a run as a rig finding.
+- **On and off the stage** (2026-11-24, Q3 on Intake Medicals). A person in a page's `## People` may say `comes on:
+  <cue id>` (in the wings when the stage opens, on when that cue fires) or `goes off: <cue id>` (off when it fires). Each
+  names a cue in the page's own `## Stage`, or the build refuses it; `core/book-stage-cast.mjs` (the Stagecraft and Scene
+  Agent's) seats them. They are cue ids, not words anybody reads, so the leak scan has nothing to search in them.
+- **Italics and bold** (2026-11-24, QA's Q4 on Intake Medicals). The pages' `*italics*` and `**bold**` are drawn as such:
+  every prose field in `templates/book/book.hbs` prints through the `biProse` helper (foundry/book.mjs), which escapes the
+  text first and then turns only those marks into `<em>` and `<strong>` (`core/emphasis.mjs#renderProse`), and the
+  Story So Far files its paragraphs the same way. Before, every asterisk showed raw. Test: `test/book/foundry-contract.test.mjs`.
 - **Faces and file names** (2026-11-23, H11). A held-back person's look on the stage is the page's: `portrait: <stage art
   id>` in its `## People`; with none, their card is faceless (core/stage-names.mjs#stagePortraitKey). The build refuses a
   held-back person's `portrait:` in cast.md, and a page portrait whose art id holds one of their held-back names, since

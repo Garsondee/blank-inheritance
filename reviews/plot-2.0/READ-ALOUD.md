@@ -189,6 +189,9 @@ Newest first. Each entry gives the page, what was found by rule, and what change
   itself.
 - *Each word* (E9, big things in small words; E12, the speaker's own voice): "It came back irregular. Nothing to worry about." The doctor's answers are short
   and plain, so the GM can say them to one player in a low voice.
+- *Five first lines, after QA's Q5* (E11, E12): short, and each in its speaker's mouth. Seki: "Both boxes, please. Yes,
+  both." Mitsu: "So you're Section Nine. We'll see." Ren: "It isn't finished. Please don't read it." Lark: "Have you seen
+  any of the Lance yet? Up close?" The refusal: "Then not today. It is your arm."
 - *The private word* (M, no "quietly"): "He says it plainly, and only once. *I have seen what you are hiding. It stays
   with me.*"
 

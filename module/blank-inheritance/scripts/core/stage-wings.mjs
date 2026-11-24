@@ -57,6 +57,25 @@ export function castPlaced({ stage = null, placed = false } = {}) {
   return (stage?.cast ?? []).some((m) => m && m.kind !== "pc");
 }
 
+/**
+ * Who a fired cue brings on and takes off: the cast members whose page says `comes on: <cue>` and are not on the stage
+ * now, and those whose page says `goes off: <cue>` and are on it (core/book-stage-cast.mjs). `published` is the stage's
+ * published cast ([{ portraitId }]), `idOf` a member's stage id.
+ * @returns {{ on: object[], off: object[] }}
+ */
+export function cueChanges({ cast = [], triggerId, published = [], idOf }) {
+  const up = new Set((published ?? []).map((m) => m?.portraitId).filter(Boolean));
+  const on = [], off = [];
+  if (!triggerId) return { on, off };
+  for (const member of cast ?? []) {
+    if (!member || typeof member !== "object") continue;
+    const id = idOf(member);
+    if (member.comesOn === triggerId && !up.has(id)) on.push(member);
+    if (member.goesOff === triggerId && up.has(id)) off.push(member);
+  }
+  return { on, off };
+}
+
 export function presentOnOpen({ cast = [], kind = null, staged = false }) {
   if (staged || kind === "sub") return [];
   return (cast ?? []).filter((m) => m && m.present === true);

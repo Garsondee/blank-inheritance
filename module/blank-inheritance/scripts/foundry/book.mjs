@@ -22,6 +22,7 @@
  */
 
 import { bookView, indexBook, TABS } from "../core/book/view.mjs";
+import { renderProse } from "../core/emphasis.mjs";
 import { BOOK_WIDTH, bookWidthCss, clampBookWidth, stepTextSize, textSizeOf, textSizeView } from "../core/book/layout.mjs";
 import {
   clearLanding,
@@ -150,6 +151,13 @@ for (const hook of ["createJournalEntryPage", "updateJournalEntryPage", "deleteJ
 }
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+// The Book's prose is written with *italics* and **bold** (the pages' own Markdown, and every quoted line a person says):
+// biProse escapes the text first and then turns only those marks into <em> and <strong> (core/emphasis.mjs#renderProse),
+// so nothing authored can add a tag. Before it, every asterisk showed raw (QA's Q4 on Intake Medicals, 2026-11-24).
+// Foundry's own Handlebars is a global; a test that loads this file without Foundry has none, and needs no helper.
+const { Handlebars: HB } = globalThis;
+HB?.registerHelper("biProse", (text) => new HB.SafeString(renderProse(typeof text === "string" ? text : String(text ?? ""), foundry.utils.escapeHTML)));
 
 const MODULE_ID = "blank-inheritance";
 const TEMPLATE = `modules/${MODULE_ID}/templates/book/book.hbs`;

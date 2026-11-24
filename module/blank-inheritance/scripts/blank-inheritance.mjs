@@ -96,6 +96,7 @@ import { registerAudioEnricher } from "./foundry/audio-enricher.mjs";
 import { ensureBronzeTokenRingStyle } from "./foundry/token-ring-style.mjs";
 import { healStuckTiles } from "./foundry/tile-resilience.mjs";
 import { registerTravelCameraHook } from "./foundry/travel-camera.mjs";
+import { registerSceneRetry } from "./foundry/scene-retry.mjs";
 import { registerTravelTrailHook } from "./foundry/travel-trail.mjs";
 import { mountSessionRail, noteSceneActivated, refreshSessionRail, registerSessionRailSettings } from "./foundry/session-rail.mjs";
 import { playOpeningForTable, registerOpeningSocket, registerOpeningTitleSettings } from "./foundry/opening-titles.mjs";
@@ -269,6 +270,10 @@ Hooks.once("init", () => {
   // driven by the SAME updateToken event Foundry already sends everyone
   // for the marker's own movement, not a second, parallel broadcast.
   registerTravelCameraHook();
+
+  // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
+  // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).
+  registerSceneRetry();
 
   // The travel trail (foundry/travel-trail.mjs) — same updateToken event,
   // same reasoning: a real line behind and ahead of every in-motion token,

@@ -37,7 +37,18 @@ const bookPages = (() => {
         // the page's `## Stage` cues (design/gm-book.md §14: `- <cue id> [@lever]: what happens`) are the triggers it fires
         const stage = text.split(/\r?\n## Stage\r?\n/)[1]?.split(/\r?\n## /)[0] ?? "";
         const cues = [...stage.matchAll(/^- ([a-z0-9][a-z0-9-]*)/gm)].map((m) => m[1]);
-        if (id) out.set(id, { cast: (head.match(/^cast:\s*(.+)$/m)?.[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean), cues });
+        // who steps on or leaves at a cue: `comes on: <cue>` / `goes off: <cue>` under a `### Name {#id}` in ## People
+        const people = text.split(/\r?\n## People\r?\n/)[1]?.split(/\r?\n## /)[0] ?? "";
+        const comesOn = new Map(), goesOff = new Map();
+        let who = null;
+        for (const line of people.split(/\r?\n/)) {
+          const h = line.match(/^### .*\{#([^}]+)\}\s*$/);
+          if (h) { who = h[1]; continue; }
+          const on = line.match(/^comes on:\s*(\S+)/), off = line.match(/^goes off:\s*(\S+)/);
+          if (who && on) comesOn.set(who, on[1]);
+          if (who && off) goesOff.set(who, off[1]);
+        }
+        if (id) out.set(id, { cast: (head.match(/^cast:\s*(.+)$/m)?.[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean), cues, comesOn, goesOff });
       }
     }
   };
@@ -228,13 +239,13 @@ test("the deck's cover over a stage is where the deck really is: measured on the
  * ferry and lorry people as 79-90% hidden when the real rack hid them 14-23%; the Boss took the party off those two stages
  * on that misread, and it was put back.
  */
-async function sceneCards(entry, moment = null) {
+async function sceneCards(entry, moment = null, only = null) {
   const { Stage } = await import("../module/stagecraft/scripts/core/stage.mjs");
   const d = describeScene(descriptionFor(stages, entry)).scene;
   const { peopleOnStage } = await import("../module/stagecraft/scripts/core/scene.mjs");
   // the party as Stagecraft draws it: none at all on a stage the party is not in (description.party "none")
   const people = peopleOnStage([
-    ...Object.entries(entry.places ?? {}).map(([key, at]) => ({ id: key, name: key, at: moment?.places?.[key]?.at ?? at, size: entry.sizes?.[key] })),
+    ...Object.entries(entry.places ?? {}).filter(([key]) => !only || only.has(key)).map(([key, at]) => ({ id: key, name: key, at: moment?.places?.[key]?.at ?? at, size: entry.sizes?.[key] })),
     ...Array.from({ length: 6 }, (_, n) => ({ id: `pc-${n + 1}`, name: `PC ${n + 1}`, pc: true }))
   ], d);
   const s = new Stage(d, people, { card: { w: 280, h: 468 } });
@@ -248,14 +259,62 @@ async function sceneCards(entry, moment = null) {
   return { s, cards };
 }
 
-test("every scene with everyone in it and six in the party: no card is hidden by another more than the rule allows", async () => {
+/**
+ * Who stands on a stage together: everyone, or, where its GM Book page has people who step on or leave at a cue
+ * (`comes on:` / `goes off:`), the line-up at the open and after each of its cues in order. Keyed as the entry's places are
+ * (a person's id on the page; QA Q3, 2026-11-24, Intake Medicals: Section Eight come on when the screen folds, and the
+ * doctor and the clerk go off).
+ */
+function lineUps(id, entry) {
+  const keys = Object.keys(entry.places ?? {});
+  const set = sceneSet.scenes?.find((s) => s.id === id);
+  const page = bookPages.get(set?.briefRef ?? id);
+  if (!page || (!page.comesOn.size && !page.goesOff.size)) return [{ when: "everyone", on: new Set(keys) }];
+  let on = new Set(keys.filter((k) => !page.comesOn.has(k)));
+  const out = [{ when: "the open", on }];
+  for (const cue of page.cues) {
+    const next = new Set([...on].filter((k) => page.goesOff.get(k) !== cue));
+    for (const k of keys) if (page.comesOn.get(k) === cue) next.add(k);
+    if (next.size !== on.size || [...next].some((k) => !on.has(k))) out.push({ when: `after ${cue}`, on: (on = next) });
+  }
+  return out;
+}
+
+test("every scene, as each line-up stands on it, with six in the party: no card is hidden by another more than the rule allows", async () => {
   // Ingram, 2026-10-03: people placed "fully in view", and anything in front of a card hiding no more than its bottom 15%;
   // with cards half as big again, a party of six standing across the front hid the room behind it
   const { hiddenShares, HIDDEN_AT_MOST } = await import("../module/stagecraft/scripts/core/visibility.mjs");
   const problems = [];
   for (const [id, entry] of Object.entries(stages.stages)) {
-    const { s, cards } = await sceneCards(entry);
-    for (const [who, v] of hiddenShares(s.rig, cards)) if (v.hidden > HIDDEN_AT_MOST + 0.001) problems.push(`${id}: ${who} is ${Math.round(v.hidden * 100)}% hidden by ${v.by.join(", ")}`);
+    for (const { when, on } of lineUps(id, entry)) {
+      const { s, cards } = await sceneCards(entry, null, on);
+      for (const [who, v] of hiddenShares(s.rig, cards)) if (v.hidden > HIDDEN_AT_MOST + 0.001) problems.push(`${id} (${when}): ${who} is ${Math.round(v.hidden * 100)}% hidden by ${v.by.join(", ")}`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("no scene person stands in the columns of the party's rack, where its cards would cover their nameplate", async () => {
+  // QA Q3, 2026-11-24 (Intake Medicals, live in the rig): the rack covered Section Eight's nameplates while the whole-card rule
+  // above passed. A nameplate is a card's bottom strip, and live the rack stands taller and the scene's people lower than this
+  // model draws them (the rack's tops at 0.57 of the painting against the model's 0.63; people's feet 0.05 lower), so a
+  // person anywhere in a racked card's columns loses their plate. Measured on reviews/plot-2.0/scenes/shots/
+  // qa-medicals-P1-rack-covers-plates.png. Allowed: a sliver at the edges (EDGE of the page).
+  const EDGE = 0.01;
+  const problems = [];
+  for (const [id, entry] of Object.entries(stages.stages)) {
+    if (describeScene(descriptionFor(stages, entry)).scene.party === "none") continue;
+    for (const { when, on } of lineUps(id, entry)) {
+      const { s, cards } = await sceneCards(entry, null, on);
+      const W = s.rig.ref.W;
+      const span = (c) => [s.rig.screenOf(c.X - c.w / 2, c.lift, c.Z).x / W, s.rig.screenOf(c.X + c.w / 2, c.lift, c.Z).x / W];
+      const racked = cards.filter((c) => c.racked).map(span);
+      for (const c of cards.filter((c) => !c.racked)) {
+        const [l, r] = span(c);
+        const hit = racked.find(([rl, rr]) => Math.min(r, rr) - Math.max(l, rl) > EDGE);
+        if (hit) problems.push(`${id} (${when}): ${c.id} (${l.toFixed(2)}-${r.toFixed(2)}) stands in the rack's columns (${hit.map((v) => v.toFixed(2)).join("-")})`);
+      }
+    }
   }
   assert.deepEqual(problems, []);
 });

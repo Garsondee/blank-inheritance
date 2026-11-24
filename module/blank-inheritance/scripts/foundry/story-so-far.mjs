@@ -1,3 +1,4 @@
+import { renderProse } from "../core/emphasis.mjs";
 /**
  * The Story So Far: what the table has heard, kept where every player can read it again (design/gm-book.md §7).
  *
@@ -57,7 +58,8 @@ export async function fileToStory({ sceneId, n, title, key, kind, paragraphs = [
   const page = await pageFor(entry, { sceneId, n, title });
   const html = page.text?.content ?? "";
   if (html.includes(`data-bi-story="${key}"`)) return page;
-  const body = paragraphs.map((p) => `<p>${escape(p)}</p>`).join("");
+  // The players read it again here, so its *italics* are italics (core/emphasis.mjs, escaped first; QA's Q4).
+  const body = paragraphs.map((p) => `<p>${renderProse(p, escape)}</p>`).join("");
   const block = kind === "told" ? `<blockquote data-bi-story="${escape(key)}" class="bi-story-told">${body}</blockquote>` : `<div data-bi-story="${escape(key)}" class="bi-story-read">${body}</div>`;
   await page.update({ "text.content": html + block });
   return page;

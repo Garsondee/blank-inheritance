@@ -57,6 +57,8 @@ export function validateBook(books, known = {}) {
   for (const book of books) for (const p of book.cast ?? []) cast.set(p.id, p);
   // The Book's own handouts (canon/book/<episode>/handouts/, bi-a67.19): one id each, and a body that renders for a reader.
   const bookHandouts = new Set();
+  const handoutTitle = new Map();
+  for (const book of books) for (const h of book.handouts ?? []) if (h?.id) handoutTitle.set(h.id, h.title ?? h.id);
   for (const book of books) {
     for (const h of book.handouts ?? []) {
       const at = { file: h.file ?? `${book.episode.id}/handouts/${h.id}.md`, line: 1 };
@@ -118,6 +120,17 @@ export function validateBook(books, known = {}) {
         }
       }
 
+      // When a person steps on or off this page's stage (Q3 on Intake Medicals, 2026-11-24): `comes on: <cue>` keeps them in
+      // the wings until that cue fires, `goes off: <cue>` takes them off when it does (core/book-stage-cast.mjs reads both).
+      // Each names a cue in the page's own ## Stage, so a typo can never leave somebody stranded in the wings.
+      const pageCues = new Set((scene.stage ?? []).map((c) => c.id));
+      for (const p of scene.people ?? []) {
+        for (const key of ["comes on", "goes off"]) {
+          if (p[key] !== undefined && !pageCues.has(p[key])) finding(out, "error", at(p.line), `"${p.name}" ${key}: "${p[key]}" is not a cue in this page's ## Stage`);
+        }
+        if (p["comes on"] !== undefined && p["comes on"] === p["goes off"]) finding(out, "error", at(p.line), `"${p.name}" comes on and goes off on the same cue, "${p["comes on"]}"`);
+      }
+
       // the Open
       const readWords = (scene.open?.read ?? []).reduce((n, r) => n + r.paragraphs.reduce((m, p) => m + wordCount(p), 0), 0);
       if (!(scene.open?.read ?? []).length) finding(out, "error", at(), "a scene needs read-aloud in its ## Open (lines starting with >)");
@@ -126,7 +139,10 @@ export function validateBook(books, known = {}) {
       if ((scene.levers ?? []).length && !(scene.open?.say ?? []).length) finding(out, "error", at(), 'a scene with levers needs "### Then say": the options, said out loud');
 
       // budgets
-      if ((scene.levers ?? []).length > BUDGET.levers) finding(out, "error", at(), `${scene.levers.length} levers; at most ${BUDGET.levers}`);
+      // The budget is the GM's attention: Give cards that hand out the same paper in its versions (the note on the desk,
+      // counted as it fell at Intake Medicals) are one choice, "give the one that fits", and count as one card.
+      const cards = new Set((scene.levers ?? []).map((l) => (l.handout && !l.handout.briefRef && handoutTitle.has(l.handout.handoutId) ? `paper:${handoutTitle.get(l.handout.handoutId)}` : `lever:${l.id}`)));
+      if (cards.size > BUDGET.levers) finding(out, "error", at(), `${cards.size} levers; at most ${BUDGET.levers} (the versions of one paper count as one)`);
       const people = new Set([...(scene.cast ?? []), ...(scene.people ?? []).map((p) => p.id)]);
       if (people.size > BUDGET.people) finding(out, "error", at(), `${people.size} people; at most ${BUDGET.people} in one scene`);
       if ((scene.landings ?? []).length > BUDGET.landings) finding(out, "error", at(), `${scene.landings.length} landings; at most ${BUDGET.landings}`);

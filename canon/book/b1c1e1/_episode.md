@@ -21,3 +21,4 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - asked-about-the-hand (log): Asked about the hand. A recruit asked the doctor about his empty cuff: his hand hears of it, and that player sees the green ink first.
 - compared-words (log): Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.
 - kept-their-secret (log): The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.
+- refused-the-needle (log): Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.

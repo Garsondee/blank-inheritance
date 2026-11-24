@@ -274,10 +274,10 @@
         "party": "rack"
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
-      "places": {"saba": [0.72, 0.86], "seasick-knight": [0.31, 0.88]},
+      "places": {"saba": [0.59, 0.86], "seasick-knight": [0.41, 0.87]},
       "yaws": {"saba": 30, "seasick-knight": -45},
-      "life": {"saba": {"kind": "pace", "width": 0.03, "every": 9, "restless": 0.4, "gait": "stroll"}, "seasick-knight": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["shake"], "gestureChance": 0.3}},
-      "moments": {"dreamer-bell": {"label": "A bell on the hill", "tip": "As the ferry clears the breakwater a bell rings on the hill: the deckhand turns to it, and even the knight lifts his head.", "places": {"saba": {"at": [0.72, 0.86], "gait": "walk", "yaw": 0}, "seasick-knight": {"at": [0.31, 0.88], "gait": "walk", "yaw": 10}}}, "tug-tips-crates": {"label": "The tug tips its crates", "tip": "Off the island's point a dark tug tips three crates into the water and runs: the deckhand goes to the rail to watch it.", "places": {"saba": {"at": [0.8, 0.84], "gait": "walk", "yaw": 40}}}},
+      "life": {"saba": {"kind": "wander", "radius": 0.008, "every": 6, "restless": 0.6, "gestures": ["nod", "shake"], "gestureChance": 0.4}, "seasick-knight": {"kind": "wander", "radius": 0.006, "every": 5, "restless": 0.7, "gestures": ["shake", "bow"], "gestureChance": 0.5}},
+      "moments": {"dreamer-bell": {"label": "A bell on the hill", "tip": "As the ferry clears the breakwater a bell rings on the hill: the deckhand turns to it, and even the knight lifts his head.", "places": {"saba": {"at": [0.59, 0.86], "gait": "walk", "yaw": 0}, "seasick-knight": {"at": [0.41, 0.87], "gait": "walk", "yaw": 10}}}, "tug-tips-crates": {"label": "The tug tips its crates", "tip": "Off the island's point a dark tug tips three crates into the water and runs: the deckhand goes to the rail to watch it.", "places": {"saba": {"at": [0.6, 0.84], "gait": "walk", "yaw": 40}}}},
       "onTrigger": {"dreamer-bell": {"moment": "dreamer-bell"}, "tug-tips-crates": {"moment": "tug-tips-crates"}}
     },
     "b1c1e1s2-lorry": {
@@ -295,11 +295,11 @@
         "party": "rack"
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
-      "places": {"banba": [0.34, 0.9], "lorry-driver": [0.6, 0.92]},
+      "places": {"banba": [0.42, 0.89], "lorry-driver": [0.58, 0.89]},
       "yaws": {"banba": 20, "lorry-driver": -20},
       "demeanours": {"banba": "proud"},
-      "life": {"banba": {"kind": "wander", "radius": 0.005, "every": 10, "restless": 0.2, "gestures": ["nod"], "gestureChance": 0.25}, "lorry-driver": {"kind": "pace", "width": 0.025, "every": 8, "restless": 0.5, "gait": "stroll"}},
-      "moments": {"banker-bell": {"label": "A different bell", "tip": "A different bell rings as the sergeant reads the slip: he looks up at the hill, and the driver with him.", "places": {"banba": {"at": [0.34, 0.9], "gait": "walk", "yaw": -30}, "lorry-driver": {"at": [0.6, 0.92], "gait": "walk", "yaw": -35}}}},
+      "life": {"banba": {"kind": "wander", "radius": 0.006, "every": 8, "restless": 0.4, "gestures": ["nod"], "gestureChance": 0.35}, "lorry-driver": {"kind": "wander", "radius": 0.008, "every": 5, "restless": 0.7, "gestures": ["nod", "shake"], "gestureChance": 0.45}},
+      "moments": {"banker-bell": {"label": "A different bell", "tip": "A different bell rings as the sergeant reads the slip: he looks up at the hill, and the driver with him.", "places": {"banba": {"at": [0.42, 0.89], "gait": "walk", "yaw": -30}, "lorry-driver": {"at": [0.58, 0.89], "gait": "walk", "yaw": -35}}}},
       "onTrigger": {"banker-bell": {"moment": "banker-bell"}}
     },
     "b1c1e1s2-tram": {
@@ -378,11 +378,10 @@
         "party": "rack"
       },
       "partyRow": {"y": 0.975, "wings": [0.14, 0.86], "step": 0.118, "back": 0.012, "of": 6},
-      "places": {"mordant": [0.68, 0.85], "seki": [0.53, 0.75], "mitsu": [0.14, 0.75], "ren": [0.25, 0.79], "lark": [0.37, 0.77]},
-      "yaws": {"mordant": -15, "seki": 0, "mitsu": 15, "ren": -15, "lark": 20},
-      "life": {"mordant": {"kind": "visit", "spots": [[0.72, 0.81]], "every": 8, "restless": 0.55, "gait": "walk", "gestures": ["shake", "nod"], "gestureChance": 0.4}, "seki": {"kind": "wander", "radius": 0.008, "every": 4, "restless": 0.75, "gestures": ["hop", "nod"], "gestureChance": 0.55}, "mitsu": {"kind": "wander", "radius": 0.03, "every": 4, "restless": 0.8, "gestures": ["hop", "shake", "nod"], "gestureChance": 0.6}, "ren": {"kind": "wander", "radius": 0.006, "every": 9, "restless": 0.35, "gestures": ["nod"], "gestureChance": 0.3}, "lark": {"kind": "pace", "width": 0.03, "every": 5, "restless": 0.7, "gait": "stroll", "gestures": ["hop", "nod"], "gestureChance": 0.5}},
-      "moments": {"screen-folds": {"label": "The screen folds away", "tip": "The last of the six comes out, and the doctor folds his screen away and steps out toward Section Eight for the ordinary medical: they get up from the benches.", "places": {"mordant": {"at": [0.63, 0.84], "gait": "walk", "yaw": -30}, "mitsu": {"at": [0.15, 0.77], "gait": "stroll", "yaw": 20}, "ren": {"at": [0.26, 0.8], "gait": "stroll", "yaw": 15}, "lark": {"at": [0.4, 0.78], "gait": "stroll", "yaw": 25}}}},
-      "onTrigger": {"screen-folds": {"moment": "screen-folds"}}
+      "places": {"mordant": [0.59, 0.84], "seki": [0.5, 0.74], "mitsu": [0.4, 0.73], "ren": [0.48, 0.74], "lark": [0.56, 0.73]},
+      "yaws": {"mordant": -20, "seki": 10, "mitsu": 15, "ren": -15, "lark": 20},
+      "life": {"mordant": {"kind": "wander", "radius": 0.012, "every": 6, "restless": 0.6, "gestures": ["shake", "nod"], "gestureChance": 0.45}, "seki": {"kind": "wander", "radius": 0.008, "every": 4, "restless": 0.75, "gestures": ["hop", "nod"], "gestureChance": 0.55}, "mitsu": {"kind": "wander", "radius": 0.012, "every": 4, "restless": 0.8, "gestures": ["hop", "shake", "nod"], "gestureChance": 0.6}, "ren": {"kind": "wander", "radius": 0.006, "every": 9, "restless": 0.35, "gestures": ["nod"], "gestureChance": 0.3}, "lark": {"kind": "wander", "radius": 0.01, "every": 5, "restless": 0.7, "gestures": ["hop", "nod"], "gestureChance": 0.5}},
+      "onTrigger": {"screen-folds": {}}
     }
   }
 }
