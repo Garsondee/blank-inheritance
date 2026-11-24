@@ -1053,7 +1053,7 @@ status: fixed
 says: Manako lies if he needs to. Saying that he never lies isn't right, if it is taken to extremes: it was a pithy and confusing way to hint that he is actually correct about what he sees, and that he is not trying to spread disinformation. Manako is not a typical lying bad guy.
 topic: manako
 from: N050
-in: manako, V-manako, S-manako, Q04, P0/the-whole-plot-on-one-page, P1.14, B1.C1.E1.S8, B1.C2.E3.S6, B1/home-and-the-tea-house, B2.C7/the-corner-table, B3.C12/the-empty-cradle, P3/yours-and-mine
+in: manako, V-manako, S-manako, Q04, P0/the-whole-plot-on-one-page, P1.14, B1.C1.E1.S8, B1.C2.E3.S6, B1/home-and-the-tea-house, B2.C7/the-corner-table, B3.C12/the-empty-cradle
 status: fixed
 
 ## D126 · Ancestries: PF2E people are of this world, SF2E people are hiding, and the cast leans away from human

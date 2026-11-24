@@ -7494,8 +7494,8 @@ Book One hands it.
   a player acts on it, ask how their character could know. If they find a way, it is a road, and they have earned
   it.
 
-**Still to build, before your table is here.** (Mine: what the red team of 16 November found thin in this Book and
-is still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
+still open. It is a work list, and none of it is story yet.)
 
 - **One evening imagined in full.** For each later level, one evening written out as a sample, and the rest as a
   list. Without it the later Books prove the story, and not the play.
@@ -7549,16 +7549,15 @@ it is a pair of eyes for a ship. It is also a microphone: the Watcher hears what
 The six find Rand at last, where it lives in the city, and it mimes at them, furiously, until somebody
 understands. What it wants is simple, once you know: it wants to find a goddess's arm.
 
-(Yours, D125: that it has gone rogue, that the doctor does not know where it is, and that the group has to
-discover it. Yours, D128: where. It lives under the roof of Sarenrae's temple on the hill, beside the temple
-line's last stop. Mine ◇: a loft full of paper among her one-armed images, with its kite tied off under the eaves,
-and the trail laid in Book One: an empty cuff, and a doctor who truthfully does not know; the green ink on the
-island's paper; a kite going out of the night-ward window towards the lights of the city; and the kite under those
-eaves on the day of the bell-post. Whenever the six follow it up to that roof, this scene can come, early or on
-time.)
+(It has gone rogue, the doctor does not know where it is, and the group has to discover it (D125). Where: under
+the roof of Sarenrae's temple on the hill, beside the temple line's last stop (D128), in a loft full of paper
+among her one-armed images, with its kite tied off under the eaves. The trail is laid in Book One: an empty cuff,
+and a doctor who truthfully does not know; the green ink on the island's paper; a kite going out of the night-ward
+window towards the lights of the city; and the kite under those eaves on the day of the bell-post. Whenever the
+six follow it up to that roof, this scene can come, early or on time.)
 
-(Yours: that the hand gives the six a quest by an elaborate game of charades. This is that scene, and it is
-written out when your table is near it.)
+(The hand gives the six a quest by an elaborate game of charades. This is that scene, and it is written out when
+your table is near it.)
 
 ### The two-hundredth reading
 
@@ -7573,12 +7572,12 @@ The wall has two gaps in it: two names, in different columns, which were cut out
 smoothed over. The guard pauses at each, for about the length of a name, and goes on. The oldest sergeant says the
 guard has always paused there. Nobody ever told him why.
 
-(Mine. Seventeen days of reading because the rift ran for seventeen; the two-hundredth year is simply what the
-calendar gives you. The gaps are the two who came back. Somebody honest, in 4721 or soon after, could not leave
-two living people on a list of the lost, and was not allowed to say why he was taking them off. Your table played
-those two walking out of the light a few weeks ago, and will know at the first pause. Their characters now have
-three odd things: a gap in a wall, a window that does not match its story, and a goddess who says she can feel her
-fingers. It is enough to start asking Rand.)
+(Seventeen days of reading because the rift ran for seventeen; the two-hundredth year is simply what the calendar
+gives you. The gaps are the two who came back. Somebody honest, in 4721 or soon after, could not leave two living
+people on a list of the lost, and was not allowed to say why he was taking them off. Your table played those two
+walking out of the light a few weeks ago, and will know at the first pause. Their characters now have three odd
+things: a gap in a wall, a window that does not match its story, and a goddess who says she can feel her fingers.
+It is enough to start asking Rand.)
 
 ### The fitter's questions
 
@@ -7633,13 +7632,13 @@ The fitter is very helpful. She keeps the register of every mitflit who arrives:
 real work, and she does it well. She does not ask anybody where they would like to go. She writes down what they
 are good at, and the Home sends for the ones she marks. They go thinking themselves lucky.
 
-(Yours: Baldwin's way with mitflits, and the protection promised to the elders, which is what wins them. Mine: the
-Home, the lawyers, the register as the Home's list, and that the best of those it takes are moved on, quietly, to
-his workshops. In the Harbour Court the firm's lawyer argues that its workers are its property, because in Minkai
-that is the argument that wins. Your players may come to think the fitter has been bewitched. She has not. She
-chose her side long ago, and to her it is her people's side: they are fed, housed and defended, which is more than
-the city or the camps have done for them, and she is right about that. What they make also brings closer the day
-she needs. Part One, section 13, and Book Four, The rug, say why.)
+(Baldwin's way with mitflits, and the protection promised to the elders, is what wins them. The Home keeps the
+register as its list, and the best of those it takes are moved on, quietly, to his workshops. In the Harbour Court
+the firm's lawyer argues that its workers are its property, because in Minkai that is the argument that wins. Your
+players may come to think the fitter has been bewitched. She has not. She chose her side long ago, and to her it
+is her people's side: they are fed, housed and defended, which is more than the city or the camps have done for
+them, and she is right about that. What they make also brings closer the day she needs. Part One, section 13, and
+Book Four, The rug, say why.)
 
 Anabala and the fitter have worked together for twenty-five years, since the machines under the tarpaulin were
 built. Anybody can see that they do not get on. They are correct with each other, they talk past each other, and
@@ -7652,8 +7651,8 @@ true. And she fears that the fitter will do whatever the Directorate asks of her
 used to watching mitflits do what powerful things want. That the fitter works for anybody else is too preposterous
 to cross her mind, and she cannot prove that anything is wrong at all.
 
-(Yours: the years, the bad feeling, that it cannot be proved, and how hard it is to hear. Mine: what else the six
-can get out of her here. Ask Anabala why the machines answer them and nobody on the Lance, and she says that she
+(The years together and the bad feeling are real, it cannot be proved, and it is hard to hear. What else the six
+can get out of her here: ask Anabala why the machines answer them and nobody on the Lance, and she says that she
 proved those machines herself, and knew why they died. Ask whether anybody else ever sat in one, and she says:
 once. Then she tells them about the evening, the argument, and the programme she ended. Ask why the world thinks
 her people are goblins, and she says that she has helped it to. That is the table's first sight of two things: one
@@ -7687,7 +7686,7 @@ A girl called Shinobu, the daughter of the father on the radio, walks away from 
 evening. And on a school trip to the city museum, a mislabelled lump in a glass case whispers to anybody who stops
 beside it.
 
-(Mine: how she comes to be there. If she was freed in Book One, she is called up in the next draft, as a clerk: a
+(How she comes to be there. If she was freed in Book One, she is called up in the next draft, as a clerk: a
 department doing an ordinary thing, again. She walks away from the lorry, as Nozomi walked away over the causeway.
 By evening she is in the island's new observation ward, where people who have looked through a lens are kept until
 a doctor says that they are well. It has glass walls, clean sheets and kind nurses. If she was never freed, she is
@@ -7699,8 +7698,8 @@ display case under the wrong label ever since. It is small and sane. It remember
 they answered to. Given time, it also remembers that it is a small piece of something, and that the rest is a long
 way west, with a great many people kneeling round it.)
 
-(Yours: that the Starstone may suit this better than a lump in a museum. Mine: how the two are squared. The lump
-stays, because Books Two and Three use it, and it becomes the crumb that leads to the stone.)
+(The Starstone may suit this better than a lump in a museum, and the two are squared: the lump stays, because
+Books Two and Three use it, and it becomes the crumb that leads to the stone.)
 
 ### Flashback 2 · Gauntlight
 
@@ -7750,18 +7749,18 @@ hear his voice, and go very quiet.
 (He can step out because he is young. A year of the still has rebuilt him. He is courting the six, because the
 ship's bridge answers people who carry the marker, and he means to own a ship.)
 
-(Yours: that by now he carries it himself. He is so full of the makers' medicine that their machines answer him.
-Mine: why he still courts the six. A ship wants a crew, and theirs are the only machines on the island that could
-one day stand against his. He would rather own six pilots than fight them.)
+(By now he carries it himself. He is so full of the makers' medicine that their machines answer him. Why he still
+courts the six: a ship wants a crew, and theirs are the only machines on the island that could one day stand
+against his. He would rather own six pilots than fight them.)
 
-(Mine: what the penny is. Every polite request in Book One came through the mayor's office. Every tip behind them
-came from the steelworks whose chairman is now shaking their hands. And every gang they broke for the city is
-under his agent's brass plate. Book One, The landlord's broom, has the count.)
+(What the penny is: every polite request in Book One came through the mayor's office. Every tip behind them came
+from the steelworks whose chairman is now shaking their hands. And every gang they broke for the city is under his
+agent's brass plate. Book One, The landlord's broom, has the count.)
 
-(Yours since 22 November (D130). The penny drops for Mr. Ibuki too, and in front of everybody. Mr. Croglang greets
-him like an old friend, and the foxfire at his ears tells the whole square that something is wrong. Afterwards he
-wants to confess. The mayor stops him: Croglang's money keeps the city open, and the lifeboat afloat. The six are
-the people who can bring the two of them back together, or who can choose not to.)
+(The penny drops for Mr. Ibuki too (D130), and in front of everybody. Mr. Croglang greets him like an old friend,
+and the foxfire at his ears tells the whole square that something is wrong. Afterwards he wants to confess. The
+mayor stops him: Croglang's money keeps the city open, and the lifeboat afloat. The six are the people who can
+bring the two of them back together, or who can choose not to.)
 
 ### Flashback 3 · The Charter
 
@@ -7779,9 +7778,9 @@ who got away from his hunters near Otari, and she has come to say what she saw. 
 and what they say for her, is theirs. The court hears her out. Then it reminds everybody that it is sitting on the
 four, and not on him.
 
-(Yours: the nun who got away, and the day in court she was meant to have. Mine: that it comes here, behind closed
-doors, and that her sworn statement is sealed with everything else. Your four old players can make sure that she
-is heard. They cannot make it count, yet. Her statement waits in the strongbox for the six, in Book Four.)
+(The nun who got away has the day in court she was meant to have here, behind closed doors, and her sworn
+statement is sealed with everything else. Your four old players can make sure that she is heard. They cannot make
+it count, yet. Her statement waits in the strongbox for the six, in Book Four.)
 
 Then the record is sealed, and they are in another room, where the powers of the world are arguing about what to
 do with a starship. They hear Anabala make the makers' own offer: freely, evenly, slowly. They hear it refused,
@@ -7811,10 +7810,9 @@ fought on, and the spirits he carries all have opinions. If he wins, he gets up 
 joins the others. If she wins, he is a ghost at her shoulder for the rest of her life, bound to advise her, and
 the island's worst test pilot is a girl.
 
-(Yours: the custom, and that there are quests in it. Mine: that one is played here, and how. It is the one evening
-of the campaign in which your four old players can walk about inside an old character's memories, and meet the
-people he has been. It teaches your table what he is without anybody explaining it. Either ending is a good one.
-Do not decide it.)
+(The custom has quests in it, and one is played here. It is the one evening of the campaign in which your four old
+players can walk about inside an old character's memories, and meet the people he has been. It teaches your table
+what he is without anybody explaining it. Either ending is a good one. Do not decide it.)
 
 ### The corner table
 
@@ -7826,10 +7824,9 @@ look again, and that makes them his own. If he once told them no, at the tea hou
 they were in the Directorate's uniform, and forty kind people would have gone to prison on their word. Then he
 asks what they propose instead, and he means it.
 
-(This is the second stage of how he is found out, and it is the one I would protect. Nobody hands the table the
-answer. They ask him, at his own table, beside the shrine, with the bells in earshot. What they do with it is
-theirs. The Directorate does not know, unless they tell it, or unless the people who read their messages work it
-out first.)
+(This is the second stage of how he is found out, and it is the one to protect. Nobody hands the table the answer.
+They ask him, at his own table, beside the shrine, with the bells in earshot. What they do with it is theirs. The
+Directorate does not know, unless they tell it, or unless the people who read their messages work it out first.)
 
 ### Close to home
 
@@ -7871,18 +7868,17 @@ talking.
 first your players have seen, and the first that any mitflit of the Gathering has seen in nearly five thousand
 years.)
 
-(Mine: the choice in it. Shut the works, and the families in the camps lose the only protection anybody has
-offered them. Leave it, and the weapons go on being made. Or do what nobody has done for these people: ask them,
-one by one, what they would choose, and make it possible to choose it. Bobbin can tell the six that four people
-once asked his workshop that, and that he went with them. It is Gauntlight again, and your old players will see
-it.)
+(The choice in it: shut the works, and the families in the camps lose the only protection anybody has offered
+them. Leave it, and the weapons go on being made. Or do what nobody has done for these people: ask them, one by
+one, what they would choose, and make it possible to choose it. Bobbin can tell the six that four people once
+asked his workshop that, and that he went with them. It is Gauntlight again, and your old players will see it.)
 
-(Mine: the fitter. She is not shocked. She is annoyed, for an afternoon, that something of value has been exposed.
-Except for one thing. She has spent a hundred years wanting the world to see what mitflits are, and the finest
-mitflit anybody has seen in five thousand years was kept at a bench by a man who emptied its head. It is the first
-time she thinks of Baldwin as wasteful, and it is the first thing between them that is not the stone. It stops
-talking because she tells it, kindly, that it is safe now and need say nothing to anybody, and nobody has ever
-given it a reason to doubt whoever looks after it.)
+(The fitter is not shocked. She is annoyed, for an afternoon, that something of value has been exposed. Except for
+one thing. She has spent a hundred years wanting the world to see what mitflits are, and the finest mitflit
+anybody has seen in five thousand years was kept at a bench by a man who emptied its head. It is the first time
+she thinks of Baldwin as wasteful, and it is the first thing between them that is not the stone. It stops talking
+because she tells it, kindly, that it is safe now and need say nothing to anybody, and nobody has ever given it a
+reason to doubt whoever looks after it.)
 
 ### The line on the map
 
@@ -7923,9 +7919,9 @@ ship it crossed the world for, and cannot get in.)
 why, and it learns how from whoever is in front of it. By the end of this Book it is playing your players' own
 tactics back at them.)
 
-**How it opens** (D140). In the past, with Flashback 4, and then as Book One did. ◇ The mind's eye goes round a
-city that has two kinds of people in it since LOOK UP: those who have seen the sky, and those who think the others
-have gone mad. Then it finds the six, who are officers now.
+**How it opens** (D140). In the past, with Flashback 4, and then as Book One did. The mind's eye goes round a city
+that has two kinds of people in it since LOOK UP: those who have seen the sky, and those who think the others have
+gone mad. Then it finds the six, who are officers now.
 
 **Carried in from Book One.**
 
@@ -7943,8 +7939,8 @@ have gone mad. Then it finds the six, who are officers now.
 - **Whale Night's parade,** promised on the first day, is held in this Book. Play the flashback on the night of
   it.
 
-**Still to build, before your table is here.** (Mine: what the red team of 16 November found thin in this Book and
-is still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
+still open. It is a work list, and none of it is story yet.)
 
 - **Too many answers at once.** Chapters 11 to 13 give the table the Returned, the arm, what the Watcher is,
   Baldwin's name, the accusation, the empty cradle, command and the first night: nine answers in three levels.
@@ -7957,16 +7953,15 @@ is still open. It is a work list, and none of it is story yet.)
   described.
 - **The Lid.** What it is, where it stands, and why it has that name.
 - **Manako, once he is named.** Nothing follows yet, and two chapters later he is making Sap for the Directorate.
-- **Mr. Ibuki's curse** (yours, C83; the timing is open). A side quest: the six help him track down the Fey who
-  cursed him, and turn the tables or force the curse undone. They get a good reward; unseen, he can now lie
-  without the foxfire, and tells nobody (S-ibuki-free). The Fey is Ondine Ninebells, who cursed him because he
-  once lied to save a family of runaway gnomes, and whose song still plays over Kamo-ya: lifting his curse means
-  facing her for him and for Hinata, the girl he lied for, who never knew his name (C87). When it happens changes
-  what his honesty means elsewhere, and is not decided: before Founding Day (Book Two), his falling out with the
-  mayor there could rest on a lie; between Founding Day and the audit (Book Three), the book of promises that
-  proves the broom could be one he has doctored; after the audit and before the day (Book Four), the city empties
-  on the word of a man who no longer has to tell the truth; or after Book Four, it waits for Book Five, or for
-  never.
+- **Mr. Ibuki's curse** (C83; the timing is open). A side quest: the six help him track down the Fey who cursed
+  him, and turn the tables or force the curse undone. They get a good reward; unseen, he can now lie without the
+  foxfire, and tells nobody (S-ibuki-free). The Fey is Ondine Ninebells, who cursed him because he once lied to
+  save a family of runaway gnomes, and whose song still plays over Kamo-ya: lifting his curse means facing her for
+  him and for Hinata, the girl he lied for, who never knew his name (C87). When it happens changes what his
+  honesty means elsewhere, and is not decided: before Founding Day (Book Two), his falling out with the mayor
+  there could rest on a lie; between Founding Day and the audit (Book Three), the book of promises that proves the
+  broom could be one he has doctored; after the audit and before the day (Book Four), the city empties on the word
+  of a man who no longer has to tell the truth; or after Book Four, it waits for Book Five, or for never.
 
 ## Flashback 4 · First on the Rock
 
@@ -8004,10 +7999,10 @@ of every batch has been keeping one rich man young. The rest of it is feeding so
 audit can say what. Your players can now prove that Manako is a tenant, and that he does not know who his landlord
 is. They should find that out before he does. It will hurt him more than anything else they could tell him.)
 
-(Yours since 22 November (D130). The paper that proves the broom is Mr. Ibuki's book of promises: every tip in it,
-with its date and the lunch it came from. If the two at City Hall made it up after Founding Day, he brings it to
-the six himself. If not, they must ask him for it, and he cannot lie about having it. Either way, the mayor
-chooses here between the city's paymaster and the truth.)
+(The paper that proves the broom (D130) is Mr. Ibuki's book of promises: every tip in it, with its date and the
+lunch it came from. If the two at City Hall made it up after Founding Day, he brings it to the six himself. If
+not, they must ask him for it, and he cannot lie about having it. Either way, the mayor chooses here between the
+city's paymaster and the truth.)
 
 ### The raid
 
@@ -8191,11 +8186,10 @@ She took it weeks ago.
 
 (Nothing in the scene says so. The only sign there will ever be is that the fitter is not surprised.)
 
-(Yours since 22 November (D136): nothing gets out of Anabala here. What she carries stays hidden until the
-Starstone, in Book Five.)
+(Nothing gets out of Anabala here (D136). What she carries stays hidden until the Starstone, in Book Five.)
 
-(Mine ◇, for D127. His no is the truth, and it proves nothing. By now your players may know that he lies when his
-people are at stake, and tonight he has every reason to. While they weigh his word, nobody looks at the fitter.)
+(His no is the truth (D127), and it proves nothing. By now your players may know that he lies when his people are
+at stake, and tonight he has every reason to. While they weigh his word, nobody looks at the fitter.)
 
 (What she did with it. She went down alone, to the hull, with a spark of the ship's own fuel, and the hull opened
 for her. She is the first person to stand on that bridge in nine thousand years. She found ninety-six rescuers
@@ -8213,8 +8207,8 @@ when they wake.)
 (The answer, for you. Not from here. The rift that opens over Kurose cannot be closed from Golarion, and the only
 thing that could have helped leaves without them.)
 
-**How it opens** (D140). As Book One did. ◇ The mind's eye goes round a city that knows there is a ship: a queue
-at every shipping office, fleets in the roads, and people in the streets who are not quite people. On the Slope an
+**How it opens** (D140). As Book One did. The mind's eye goes round a city that knows there is a ship: a queue at
+every shipping office, fleets in the roads, and people in the streets who are not quite people. On the Slope an
 old man at an open window looks down, and a woman with a paper umbrella looks up at him, and she has his wife's
 face. Then it finds the six, at a hearing, about to be given command. (It is the first time Manako sees the thing
 with Aoi's face.)
@@ -8231,8 +8225,8 @@ with Aoi's face.)
   her, by name: who answered her straight, who stood up in a shop, who checked her signature and was told that it
   was good.
 
-**Still to build, before your table is here.** (Mine: what the red team of 16 November found thin in this Book and
-is still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
+still open. It is a work list, and none of it is story yet.)
 
 - **The keeper of the stone** has one scene. It leaves no trace in Kurose before then, and has no plan of its own.
 - **Rand's mark** beside the fitter's signature. Rand suspects her from Chapter 4, and nothing comes of it.
@@ -8442,10 +8436,9 @@ thousand years nobody could open that door, and this spring, under his feet, the
 up. If your six understand that, they are standing in front of a man whose whole threat has gone out of date, and
 he does not know.
 
-(Yours: what he offers, what he wants, and what he threatens with. He thinks himself as strong as a god. He offers
-to rid the city of the Watcher. All he truly wants is to be a god himself, and he knows that two gods were
-"killed". No speech is written for him here. It is a long way off, and by then you will know how he talks to your
-table.)
+(He thinks himself as strong as a god. He offers to rid the city of the Watcher. All he truly wants is to be a god
+himself, and he knows that two gods were "killed". No speech is written for him here. It is a long way off, and by
+then you will know how he talks to your table.)
 
 (The Lid is the six's to fire, because they command, and it has three firings, none of them right. Fired at the
 gathering glow, it tears the sky at once. Not fired, the rift opens anyway, cleanly. Fired after the rift opens,
@@ -8507,8 +8500,8 @@ dark with two gods until the end of the campaign. He may be handed to the people
 table chooses, let it cost them something to choose it. He is the oldest enemy your old players have, and four of
 them have waited years for this.)
 
-(Mine: the four stages, and which threads close them. They are one way to make a single fight the end of many
-things, which is what you asked for. Change any of them.)
+(The four stages, and which threads close them, are one way to make a single fight the end of many things, as was
+asked for. Any of them can change.)
 
 ### The city empties
 
@@ -8516,21 +8509,21 @@ By the mayor's plan, or without it. The six must choose whether to sound every s
 feeds the thing, or go quiet and warn fewer, more slowly. Two of the founders walk to the edge of the rift to hold
 it, as all four once did.
 
-(Mine: the Bargain. Minkai gave the Rock on one condition: on the day, the city is to be sealed. So the garrison
-closes the road, as it did on Whale Night, when a hundred and sixty people died against it. The six command the
+(The Bargain. Minkai gave the Rock on one condition: on the day, the city is to be sealed. So the garrison closes
+the road, as it did on Whale Night, when a hundred and sixty people died against it. The six command the
 Directorate now, and the Directorate signed that Bargain. Whether the road opens is theirs to settle, with a
 lieutenant they have known since their third day, and a plan that Vetch has kept ready on a desk for a year.)
 
-(Yours since 22 November (D130): the mayor's plan is the lifeboat of Book One, The mayor's lifeboat. The plan on
-Vetch's desk is the half that the mayor could file: the trams and the roads, if the garrison ever lets them be
-used. The boats he never filed. Whether the Salt Dogs' tugs are at the quay on the day depends on what the six did
-at the tug yard. Mr. Ibuki and Vetch, who between them know every form, run the paper, and the mayor calls the
-city to the boats as he once called lots. On the day Mr. Ibuki does something wise, he grows his second tail.)
+(The mayor's plan is the lifeboat of Book One, The mayor's lifeboat (D130). The plan on Vetch's desk is the half
+that the mayor could file: the trams and the roads, if the garrison ever lets them be used. The boats he never
+filed. Whether the Salt Dogs' tugs are at the quay on the day depends on what the six did at the tug yard. Mr.
+Ibuki and Vetch, who between them know every form, run the paper, and the mayor calls the city to the boats as he
+once called lots. On the day Mr. Ibuki does something wise, he grows his second tail.)
 
-(Yours since 22 November (D132). The day the cat gets wet. With tugs or without them, Dry Jiro is at his yard on
-the day, calling tally numbers: he sold them, and he means to honour every one. A child with a tally goes into the
-water, or Nib does, and for the first time in his life the cat goes in on purpose. He still cannot swim. Captain
-Momo pulls them both out with six arms, and every bet in Abacus's side book pays out.)
+(The day the cat gets wet (D132). With tugs or without them, Dry Jiro is at his yard on the day, calling tally
+numbers: he sold them, and he means to honour every one. A child with a tally goes into the water, or Nib does,
+and for the first time in his life the cat goes in on purpose. He still cannot swim. Captain Momo pulls them both
+out with six arms, and every bet in Abacus's side book pays out.)
 
 ### The descent
 
@@ -8571,9 +8564,8 @@ one thing that could help rising out of the ground without them, and her voice, 
 is personal because they made friends with her. And it has a thread left in it. She tells them about Bell Street
 because it is the one thing in a hundred and seventy years that surprised her.)
 
-(Yours: who goes with her, and what she tells them. Mine: that she saw the rift coming and kept quiet. It makes
-her the last person in this history to be handed a dangerous truth and to file it, which is the thing she most
-despises in the gods.)
+(She saw the rift coming and kept quiet. It makes her the last person in this history to be handed a dangerous
+truth and to file it, which is the thing she most despises in the gods.)
 
 ### The run back out
 
@@ -8613,19 +8605,19 @@ whether she sails with the tug or holds her people together at home. That choice
 
 *Chapters 16 to 20 · levels 17 to 20 · the players' question: what do we do with it?*
 
-This is the Book you have told me not to imagine too closely. So here it is in outline only, with the few places
+This is the Book that is not to be imagined too closely yet. So here it is in outline only, with the few places
 where this edition's history changes its shape.
 
-**How it opens** (D140). As Book One did. ◇ The mind's eye goes round the city that held while the six are away:
-the rift over the harbour, two founders at its edge, the people who would not go, and the hill with every bell
-silent but one. Then it finds the six, a very long way off, eating supper off a hatch cover.
+**How it opens** (D140). As Book One did. The mind's eye goes round the city that held while the six are away: the
+rift over the harbour, two founders at its edge, the people who would not go, and the hill with every bell silent
+but one. Then it finds the six, a very long way off, eating supper off a hatch cover.
 
 **Carried in from Book One.** The twelve households in the laundry woman's book are the ports of call. Each
 trouble on that page is somewhere the tug can go. And the bead that a gnoll picked up in the campaign's first
 picture is the door for everybody whom the first rift took. In the end he has to give it up.
 
-**Still to build, before your table is here.** (Mine: what the red team of 16 November found thin in this Book and
-is still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
+still open. It is a work list, and none of it is story yet.)
 
 - **Thin on purpose, and now too thin.** About a thousand words for four levels, and Chapters 18 and 19 are nearly
   empty, while Azlant inside the rift and the Test both reach into this Book.
@@ -8657,11 +8649,10 @@ to get one in a hurry is a crime among the peoples who sail the dark: strip a wr
 claimed, buy a navigator that nobody had the right to sell, or take a working one out of somebody else's ship. The
 ends justify the means, and she has to reach the makers' home.
 
-(Yours: that the missing eyes cripple her and do not stop her, that she sets out at once to steal or cobble
-together a way to see, that it is a crime out there, and that this is what the six chase. And that there is no
-bargain to be had with her: the six could not sensibly trust her, and she would never put herself aboard their
-ship. Mine: the three kinds of theft, and that the six carry the one thing that could grow into a new pair of
-eyes, so that they are on her list as well.)
+(The missing eyes cripple her and do not stop her: she sets out at once to steal or cobble together a way to see,
+it is a crime out there, and this is what the six chase. And there is no bargain to be had with her: the six could
+not sensibly trust her, and she would never put herself aboard their ship. There are three kinds of theft, and the
+six carry the one thing that could grow into a new pair of eyes, so that they are on her list as well.)
 
 So the six chase her, and the chase is made of her trail. A salvage yard that sold a ship of small blue strangers
 something it had no right to sell. A beacon station that let a polite blue crew see its controls, and has been
@@ -8700,10 +8691,10 @@ because the thing that drives her was taught to her by a man.
 
 *Levels 18 to 20*
 
-Where the makers' home is, and what is wrong there, is yours. Whether she is there before them depends on the
-chase: on every theft the six foiled, and every one they did not. One thing I would have them learn there,
-whatever else is true of the place: what a ship must have before it can open what it holds. It must have its
-Memory.
+Where the makers' home is, and what is wrong there, is still to be written. Whether she is there before them
+depends on the chase: on every theft the six foiled, and every one they did not. One thing they should learn
+there, whatever else is true of the place: what a ship must have before it can open what it holds. It must have
+its Memory.
 
 **The six reach level 19, and then level 20.**
 
@@ -8711,8 +8702,8 @@ Memory.
 
 *Level 20*
 
-Two things stand between your six and the last street of the campaign, and both are yours. They are in outline,
-like the rest of this Book.
+Two things stand between your six and the last street of the campaign, and both are still to be written. They are
+in outline, like the rest of this Book.
 
 ### The Test
 
@@ -8729,21 +8720,21 @@ with whatever it finds in them. That much is in every account of the Test that h
 account has is this. It was made for its makers' children, and in nearly five thousand years nobody with a trace
 of them has ever come to it. Your six are the first people it was built for.
 
-(Yours: that the six collect the Starstone, by a Test that is our own. It is an old kind of adventure, played by a
-new kind of character, and what is in it is for you to write. Two things I would keep. They have not come to take
-what it holds, but to carry it home, which nobody has ever asked of it. And any of them who lays a bare hand on it
-is offered what Aroden was offered. Whether one of them does is the most dangerous choice in the campaign, and it
-is not mine to guess.)
+(The six collect the Starstone, by a Test that is the adventure's own. It is an old kind of adventure, played by a
+new kind of character, and what is in it is for you to write. Two things to keep. They have not come to take what
+it holds, but to carry it home, which nobody has ever asked of it. And any of them who lays a bare hand on it is
+offered what Aroden was offered. Whether one of them does is the most dangerous choice in the campaign, and it is
+the players' to make.)
 
 (She wants it too. To her it is the school that was stolen from every mitflit child for five thousand years.
 Remember that in the last scene.)
 
-(Yours since 22 November (D136, D141, D142): Anabala goes with them, and others too. When they are close to the
-end, she is suddenly overpowered, and the six face Abraxas, and see that one mitflit has been two the whole time.
-The Memory is the ultimate prize for a demon that feeds on knowledge, and since Anabala learned to make her
-people's serum the demon has had no hold over her, so it is desperate. It can be a very dangerous fight at the top
-of the game, a very tense negotiation, or Abraxas stealing the Memory, so that the six must pursue it to get it
-back. At your old table only Pippa knew that the demon was there.)
+(Anabala goes with them (D136, D141, D142), and others too. When they are close to the end, she is suddenly
+overpowered, and the six face Abraxas, and see that one mitflit has been two the whole time. The Memory is the
+ultimate prize for a demon that feeds on knowledge, and since Anabala learned to make her people's serum the demon
+has had no hold over her, so it is desperate. It can be a very dangerous fight at the top of the game, a very
+tense negotiation, or Abraxas stealing the Memory, so that the six must pursue it to get it back. At your old
+table only Pippa knew that the demon was there.)
 
 ### Inside
 
@@ -8761,10 +8752,10 @@ They are not the only people in there. Everyone the first rift took is in that d
 stood. So are two gods, who do not yet know what one of them stole, and what the other's ward took. So, perhaps,
 is a very old man.
 
-(Yours: that the city was taken and not destroyed, that your six walk into a rift and find it, and that its people
-can tell them what they saw. Mine: where it falls. I have put it here because the Memory is what finds the place,
-and because your table should see with its own eyes what will come out when the door is opened, before it stands
-in the street and decides. Nothing can be carried out of there by hand. It all comes out together, or not at all.)
+(The city was taken and not destroyed, your six walk into a rift and find it, and its people can tell them what
+they saw. It falls here because the Memory is what finds the place, and because your table should see with its own
+eyes what will come out when the door is opened, before it stands in the street and decides. Nothing can be
+carried out of there by hand. It all comes out together, or not at all.)
 
 ### Bell Street again
 
@@ -8814,7 +8805,7 @@ dangerous gift is the only thing in the whole story that nobody has yet done wel
 And Anabala can at last make her own offer: a way home for every mitflit on Golarion, offered and never ordered.
 Many go. Some stay, and that is as it should be.
 
-(Yours: a people pushed about for their own good for five thousand years are not to be pushed home either.)
+(A people pushed about for their own good for five thousand years are not to be pushed home either.)
 
 ---
 
@@ -8852,94 +8843,6 @@ It is a story about being watched, and about machines that think, and about a di
 It gives your players a way to answer all three that is not smashing anything. They can give the thing in the sky
 someone worth reporting to. They can tell a hurt friend that she is right. And they can take an offer that has
 been refused twice, and make it again.
-
-## Yours, and mine
-
-So that you can argue with the right person.
-
-**Yours.** That the rift takes and does not kill. That a ship in the sky asked leave to land, that the gods were
-divided and afraid, and that its weapons only hold. Amaznen acting alone, and Acavna striking without knowing. A
-warning shot turned aside onto Azlant, and Azlant taken whole. The crew, falling. A ship that lay under the sea
-with its people asleep until Kortos rose, and the Starstone as a part of it. The alghollthu's boast, their fear of
-what mitflits were, their stone, and their making the world despise mitflits. Each god telling its own version.
-Two branches of one people, and the ones who drifted back to the ruins. The rescue ship buried, by gods who then
-knew where to send a prophecy; its crew inert; and home giving up. A black island born in an afternoon, and a
-coast's fear of it. The sealed door, the long dig, the sleepers, and the two halves of the Shaft. The keeper as a
-living enemy, its tablet prepared, and the Baldwins as its puppets. Croglang before Volkheed. A clan that needs no
-forcing. A horse made into a coat. The weeks the rift ran. The four's guilt, two strangers falling out of a
-splinter, and the council and the goddess choosing silence. A goddess who can still feel her fingers. The walls of
-names, and the honour guard. The argument over sharing. The Council, the Ban, and the kept guns. Baldwin's two
-lives, his false end of the world, his reading the stone long before your old campaign, and the machines in his
-blood. What he offers the gods, his own machine, and an end that is your table's to choose. Sarenrae's arm, and a
-hand to find it. The hill of bells, the nervous wrecks who live on it, the priests who read them, and the one that
-is laughed at. The quiet day, and the bells that rang afterwards. A city like a pressure pot. The Watcher, all of
-it, and the record of one flower. Manako, Aoi, the magic shows, and what he fears. That he says her name. That he
-lies if he needs to, and is right about what he has seen. Taka as the friend, and the Young One as the lever.
-Hostiles, and the Unrung. The two who came back, kept ageless. How a gnoll lives two hundred years. The Frames,
-the Duty Lance, and the six that answered nobody. Evangeline, all of her: the speech, the lived bitterness,
-reaching the rescue crew first, the theft of the ship, what she wants, and that empathy can save her. Who sails
-with her, and that Anabala does not. The tug, and the small start in space. That the elf is the administrator and
-the stern one, and that the gnoll's training is fast and dangerous. That Baldwin comes back to the world as a
-crime boss. That a good speech passes without a roll. That the six are not chosen, that the marker is common, why
-the second kind of Frame went dead, and who else can wake one. That Baldwin's kindness to mitflits is a cost of
-doing business: helped without being asked, defended as company property, and shown off as charity; and that under
-the charm he is the least redeemable person in the story. That Evangeline manages her own people as a resource,
-means to go home, and may mean to bring the makers' weapons back; that she talks with very little filter; and that
-her words, and yours, are never softened. That she and Anabala worked together for years and talk badly; Anabala's
-bad feeling, and how she misreads it; the evening a machine woke for the fitter, the argument, and that Anabala
-ended the programme she started. That Anabala keeps her people's gift a secret, and that the Council knows. The
-gnoll Baldwin killed for sport, the nuns, and the one who got away, whose day in court never came. That the world
-does not know Anabala is a mitflit, nor that mitflits had any part in First Impact, and that the history books
-tell it otherwise, to protect them. That going home is offered to every mitflit, and forced on none. And your old
-table's own records, as a source and not a law. A cold open of pure mystery, told by you. That the world answers,
-and that every power in it speaks for itself. That every answer is asked what the six can witness, change or
-influence, and that even what they cannot prevent should tell them something. And how long all of this should
-take. And everything that was in canon before I arrived.
-
-**Mine, and yours to strike.** That ships need a beacon to arrive. That a mitflit needs the ship's upkeep to grow
-to full form. That it was Acavna's own ward that turned the shot. The door-keepers left outside, and that they
-became the people who mend Kurose's drains. That the second ship was buried by moving the place it was stepping
-into. That nearly all of the sleepers were aboard on the first night, and that one of them is the fair witness.
-The stone's price. That the trial of the four was sealed. That the four were gone three days while the island
-lived through sixteen. That the boss your old table never reached was the newborn Watcher. That the petal spent on
-two strangers is why the rift can still be opened. Two names cut out of the walls, a window read the wrong way
-round, and a church of the dead that knows no souls arrived. That it was Sarenrae who answered Rupiah. That the
-Dawnflower lost its standing on Whale Night, and rings uncounted at every appearance of the Unrung. That Hori
-heard it. Nineteen, and the hour at dawn. That a nought can be a blind day. That the machine turns its head at the
-tarp, and what Anabala was testing on the evening a Gen Two machine woke for the fitter. The live rounds. That the
-ship's fuel is what opens its hull. That Rand reads the stone. That the room where the council chose silence is
-played in Book Four. That Manako can be a lighthouse keeper. The seventeen days of the two-hundredth reading. And
-that the end of the campaign is Bell Street again. That the Starstone is the ship's Memory, why it makes gods, and
-that a chip of it is the lump in the museum. That the wreck lay in the alghollthu's own sea. That the coast's war
-falls in Minkai's founding age. That the medicine is also a leash, and the second standing order. The Benefactor's
-name, its four stages, and where it stands. That the fitter saw the rift coming and said nothing. Five of the
-seven names for the Unrung, and the book of fish. The Young One's place in the Duty Lance, his name, and his
-trail. That a challenge to Hyuck is played, with the six as his seconds. And where the Test and the city fall in
-Book Five. That the workshop of 4721 needed no cages, and that its promise is the one offer the ones who stayed
-were ever made. That the old hands were emptied on purpose. The Croglang Home, its lawyers, and the elders'
-protection at the Gathering. That the grey building's workers do not want rescuing, and that the old hand is the
-fitter's first quarrel with Baldwin. That the nun was heard behind closed doors and sealed, and that opening her
-statement opens the four's guilt. That there is no mitflit in the picture of the four because Anabala asked. That
-the best of the register sail with the fitter, and that a vote of her crew is the resource getting a say. That the
-history books blame the Gauntlight. That Anabala goes by another name in the camps. And, from your old table's
-records: Esther Williams, Regina Key, Peregrine and Elusive Quill, Inicrium and its rule, Té Uruk, and Otari's mob
-at the siege.
-
-**Mine, in Book One, and yours to strike.** Standing with eight groups, and that Bell Street reads it. The
-landlord's broom, and Mr. Pell. Section Four, and that Taka belongs to it. That Nozomi led it, conducts a tram,
-and was lent a lens by the Young One. Three generations of Mr. Croglang. The harbour mile, and the lieutenant who
-renews it. The Board's question. The Sprats. The gangs, their bosses, and the third answer to each raid. The names
-and the quarrels of the four lieutenants, and that the Anchor keeps the list. The test pilot's three lessons. The
-benefactors' visit, and what the elf asks. Pump watch, and the door. Visiting Day. The twelve households. The two
-mornings after Bell Street. Where Vetch ends. Every card. Which moment the cold open is, and that the gnoll
-carries the bead. Every answer in The world answers, and the ten objections. The sack, and the letter in it. The
-Lance's one question. The four silences, and the refusal. The queue in Bell Street. The figures of one in five and
-one in twenty, that Reika Asano carries the marker, and the second queue. The two watchers on the range, and that
-one of them can be hailed. The second book, the promise, the full saucers, the boy at the edge of the street, the
-wire and the pencil. The photograph of the Croglang Home, the ruling in civics and the firm's lawyers, the
-chandler's word, and the fitter's one line at Kit Issue. When Manako lies, and for whom: the names at his trial, a
-true answer about the birds, the no that a careful table is given at the tea house, the glance at her photograph,
-and what his word is worth at the empty cradle.
 
 Every date here is kept in `ledger/spine.md`, where it is checked. This was the story.
 
