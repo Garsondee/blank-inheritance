@@ -9,6 +9,10 @@
  *   node tools/audio-pipeline/audio-pipeline.mjs upload  [--dry-run]
  *   node tools/audio-pipeline/audio-pipeline.mjs status
  *
+ * --sandbox <dir> (analyse, process, verify): write the library and its record into <dir> instead, so a sound can
+ * be processed and verified exactly as it would ship without reaching the live server (the auto-sync ships
+ * audio/library/ and data/ by itself). Made sounds held for Ingram's ear are processed only there (core/made.mjs).
+ *
  * Nothing in audio/in-tray/ is ever modified, moved or deleted. Processed
  * files go to audio/library/ (gitignored); what they are is recorded in
  * data/audio/library.json (tracked).
@@ -24,6 +28,7 @@ import { proposeClassification } from "./core/classify.mjs";
 import { planEncode, secondPassCorrection } from "./core/encode-plan.mjs";
 import { assignIds, libraryDocument, libraryEntry, needsEncode, summariseRun } from "./core/library-build.mjs";
 import { verifyEntry, summariseVerification } from "./core/verify.mjs";
+import { heldReason, isMade, madeProblems, pipelineAsset, runPaths } from "./core/made.mjs";
 import { analyseFile, decodeCheck, encodeFile, locateFfmpeg, probeFile } from "./adapters/ffmpeg.mjs";
 import { cachedSha256, listAudioFiles, mapLimit, openCache, readJson, sha256File, writeJson } from "./adapters/files.mjs";
 
@@ -40,12 +45,13 @@ export const PATHS = Object.freeze({
 
 function parseArgs(argv) {
   const [command = "status", ...rest] = argv;
-  const opts = { command, only: null, jobs: Math.max(2, Math.min(8, Math.floor(os.cpus().length / 2))), dryRun: false };
+  const opts = { command, only: null, jobs: Math.max(2, Math.min(8, Math.floor(os.cpus().length / 2))), dryRun: false, sandbox: null };
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === "--only") opts.only = rest[++i];
     else if (a === "--jobs") opts.jobs = Math.max(1, Number(rest[++i]) || opts.jobs);
     else if (a === "--dry-run") opts.dryRun = true;
+    else if (a === "--sandbox") opts.sandbox = rest[++i];
     else throw new Error(`Unknown option ${a}`);
   }
   return opts;
@@ -54,12 +60,13 @@ function parseArgs(argv) {
 const log = (...args) => console.log(...args);
 
 /** Scan, hash, probe and measure every source; propose a classification for each. */
-async function analyse({ only, jobs }, tools) {
-  const previous = readJson(PATHS.libraryJson, null);
-  const hashCache = openCache(PATHS.cache, "hashes");
-  const analysisCache = openCache(PATHS.cache, "analysis");
+async function analyse({ only, jobs, paths: P }, tools) {
+  const previous = readJson(P.libraryJson, null) ?? (P.previousLibraryJson ? readJson(P.previousLibraryJson, null) : null);
+  const review = readJson(P.reviewJson, { decisions: {} });
+  const hashCache = openCache(P.cache, "hashes");
+  const analysisCache = openCache(P.cache, "analysis");
 
-  const files = listAudioFiles(PATHS.inTray);
+  const files = listAudioFiles(P.inTray);
   log(`Found ${files.length} source files under audio/in-tray/.`);
 
   let hashed = 0;
@@ -86,6 +93,10 @@ async function analyse({ only, jobs }, tools) {
     // decodedDurationSec was added after the first full run, and without it
     // verification would compare against a header some files get wrong.
     if (cached && cached.analysis?.decodedDurationSec === undefined) cached = null;
+    // Nor is one that decoded much less than the header says: until 2026-11-24 the parser stopped counting at a
+    // window of exact digital silence (core/ffmpeg-parse.mjs), so such a reading is measured again. A source that
+    // really is truncated just measures the same again, which is cheap for the one or two there are.
+    if (cached && Number(cached.analysis?.decodedDurationSec) < Number(cached.probe?.durationSec) - 1) cached = null;
     const wanted = selected.includes(src);
     if (!cached && wanted) {
       const probe = await probeFile(tools, src.full);
@@ -120,23 +131,28 @@ async function analyse({ only, jobs }, tools) {
   });
   analysisCache.flush();
 
+  // Made sounds held for Ingram's ear stay out of the real library (core/made.mjs); a sandbox run keeps them.
+  const listed = entries.filter(Boolean);
+  const reasons = new Map(listed.map((e) => [e.id, heldReason(e.source?.path, review.decisions?.[e.id])]));
+  for (const e of listed) if (reasons.get(e.id)) log(`  held${P.sandbox ? " (kept in the sandbox)" : ""}: ${e.id}, ${reasons.get(e.id)}`);
+
   const doc = libraryDocument({
-    entries: entries.filter(Boolean),
+    entries: P.sandbox ? listed : listed.filter((e) => !reasons.get(e.id)),
     ffmpegVersion: tools.version,
     generatedAt: new Date().toISOString(),
     root: AUDIO_ROOT
   });
-  writeJson(PATHS.libraryJson, doc);
-  log(`Measured ${done} new file(s). Wrote ${path.relative(REPO_ROOT, PATHS.libraryJson)} (${doc.assets.length} assets).`);
+  writeJson(P.libraryJson, doc);
+  log(`Measured ${done} new file(s). Wrote ${path.relative(REPO_ROOT, P.libraryJson)} (${doc.assets.length} assets).`);
   return { doc, sources, ids };
 }
 
 /** Encode everything whose plan changed or whose output is missing, then measure the result. */
-async function processLibrary({ only, jobs }, tools) {
-  const { doc, sources, ids } = await analyse({ only: null, jobs }, tools);
-  const review = readJson(PATHS.reviewJson, { decisions: {} });
+async function processLibrary({ only, jobs, paths: P }, tools) {
+  const { doc, sources, ids } = await analyse({ only: null, jobs, paths: P }, tools);
+  const review = readJson(P.reviewJson, { decisions: {} });
   const sourceById = new Map(sources.map((s) => [ids.get(s.relPath), s]));
-  const encodeCache = openCache(PATHS.cache, "outputs");
+  const encodeCache = openCache(P.cache, "outputs");
 
   const work = doc.assets.filter((entry) => {
     if (only && !entry.source.path.toLowerCase().includes(only.toLowerCase()) && !entry.id.includes(only.toLowerCase())) return false;
@@ -149,14 +165,14 @@ async function processLibrary({ only, jobs }, tools) {
   let sinceCheckpoint = 0;
 
   await mapLimit(work, jobs, async (entry) => {
-    const asset = effectiveAsset(entry, review.decisions?.[entry.id]);
+    const asset = pipelineAsset(effectiveAsset(entry, review.decisions?.[entry.id]), review.decisions?.[entry.id]);
     const src = sourceById.get(entry.id);
     try {
       let plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis });
       if (entry.encode?.baseHash === plan.baseHash && entry.encode?.gainCorrectionDb) {
         plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis, gainCorrectionDb: entry.encode.gainCorrectionDb });
       }
-      const outputPath = path.join(PATHS.library, ...plan.outputRel.split("/"));
+      const outputPath = path.join(P.library, ...plan.outputRel.split("/"));
       const outputSha256 = existsSync(outputPath) ? await cachedOutputSha(encodeCache, outputPath) : null;
       const verdict = needsEncode({ plan, previousEncode: entry.encode, outputSha256 });
       if (!verdict.needed) {
@@ -191,6 +207,7 @@ async function processLibrary({ only, jobs }, tools) {
         shortfallDb: plan.shortfallDb,
         trim: plan.trim,
         loop: plan.loop,
+        ...(plan.loopAsIs ? { loopAsIs: true } : {}),
         kind: plan.kind,
         planHash: plan.hash,
         baseHash: plan.baseHash,
@@ -201,7 +218,7 @@ async function processLibrary({ only, jobs }, tools) {
       if (++sinceCheckpoint >= 10) {
         sinceCheckpoint = 0;
         // Checkpoint so an interrupted run keeps what it has already encoded.
-        writeJson(PATHS.libraryJson, doc);
+        writeJson(P.libraryJson, doc);
         encodeCache.flush();
         log(`  processed ${encoded} (latest ${entry.id})`);
       }
@@ -215,7 +232,7 @@ async function processLibrary({ only, jobs }, tools) {
 
   encodeCache.flush();
   doc.generatedAt = new Date().toISOString();
-  writeJson(PATHS.libraryJson, doc);
+  writeJson(P.libraryJson, doc);
   log(summariseRun(doc.assets, { encoded, skipped, failed }));
   if (failed.length) process.exitCode = 1;
   return doc;
@@ -246,29 +263,32 @@ async function measureOutput(tools, file) {
 }
 
 /** Re-check every processed file from scratch: present, unchanged, decodable, on target. */
-async function verify({ only, jobs }, tools) {
-  const doc = readJson(PATHS.libraryJson, null);
-  if (!doc) throw new Error("No data/audio/library.json yet — run `process` first.");
-  const review = readJson(PATHS.reviewJson, { decisions: {} });
+async function verify({ only, jobs, paths: P }, tools) {
+  const doc = readJson(P.libraryJson, null);
+  if (!doc) throw new Error(`No ${path.relative(REPO_ROOT, P.libraryJson)} yet — run process first.`);
+  const review = readJson(P.reviewJson, { decisions: {} });
   const entries = doc.assets.filter((e) => !only || e.id.includes(only.toLowerCase()));
   const results = await mapLimit(entries, jobs, async (entry) => {
     const asset = effectiveAsset(entry, review.decisions?.[entry.id]);
     if (asset.status === "rejected") return { id: entry.id, status: "skipped", problems: [] };
-    const file = entry.encode?.path ? path.join(PATHS.library, ...entry.encode.path.split("/")) : null;
+    const file = entry.encode?.path ? path.join(P.library, ...entry.encode.path.split("/")) : null;
     const exists = !!file && existsSync(file);
     const sha256 = exists ? await sha256File(file) : null;
     const decode = exists ? await decodeCheck(tools, file) : null;
-    return verifyEntry({ entry, asset, exists, sha256, decode });
+    const result = verifyEntry({ entry, asset, exists, sha256, decode });
+    // A made sound must say how it was made, so that it can be made again.
+    const missing = isMade(entry.source?.path) ? madeProblems(review.decisions?.[entry.id]) : [];
+    return missing.length ? { ...result, status: "fail", problems: [...result.problems, ...missing] } : result;
   });
   const report = { generatedAt: new Date().toISOString(), results };
-  writeJson(PATHS.verifyReport, report);
+  writeJson(P.verifyReport, report);
   log(summariseVerification(results));
   if (results.some((r) => r.status === "fail")) process.exitCode = 1;
   return report;
 }
 
-async function status() {
-  const doc = readJson(PATHS.libraryJson, null);
+async function status({ paths: P }) {
+  const doc = readJson(P.libraryJson, null);
   if (!doc) {
     log("No library yet. Run: node tools/audio-pipeline/audio-pipeline.mjs process");
     return;
@@ -278,7 +298,14 @@ async function status() {
 
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
-  if (opts.command === "status") return status();
+  opts.paths = runPaths(PATHS, opts.sandbox, REPO_ROOT);
+  if (opts.sandbox) log(`Sandbox: writing to ${opts.paths.sandbox}, not the library (nothing there reaches the server).`);
+  if (opts.command === "status") return status(opts);
+  if (opts.command === "upload") {
+    if (opts.sandbox) throw new Error("upload sends the real library; a sandbox is never uploaded");
+  }
+  // An empty sandbox has none of the library's files, so without --only a process run would re-encode all of it.
+  if (opts.sandbox && opts.command === "process" && !opts.only) throw new Error("--sandbox needs --only <text>: name the sound(s) to process");
   if (opts.command === "upload") {
     const { upload } = await import("./upload.mjs");
     return upload({ dryRun: opts.dryRun, paths: PATHS });

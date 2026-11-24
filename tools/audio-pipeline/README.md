@@ -14,7 +14,31 @@ node tools/audio-pipeline/audio-pipeline.mjs status    # what the library curren
 ```
 
 Options: `--only <text>` (limit to matching paths/ids), `--jobs N` (parallel
-ffmpeg processes, default half your cores), `--dry-run` (upload only).
+ffmpeg processes, default half your cores), `--dry-run` (upload only),
+`--sandbox <dir>` (below).
+
+## Made sounds, held for her ear, and the sandbox
+
+Sounds we make ourselves (`tools/audio-sketches/`, such as the Kamo-ya quack song) come in through
+`audio/in-tray/made/`: the sketch tool writes its WAV there, the same bytes every run
+(`core/made.mjs`, bi-uqd, 2026-11-24).
+
+- **How it was made** goes on its decision in `data/audio/review.json`, by hand: `made: { tool, args, sources }`,
+  every third-party source credited in `CREDITS.md`. `verify` fails a made sound without it.
+- **Held until Ingram confirms it by ear** (`status: "confirmed"`). A held sound is left out of
+  `data/audio/library.json` and `audio/library/`, because the auto-sync ships both to the live server by itself.
+- **`--sandbox <dir>`** writes the whole run (the library, its record, the verify report) into a folder outside
+  the repo's shipped paths, so a held sound can be processed and verified exactly as it would ship:
+
+  ```bash
+  node tools/audio-pipeline/audio-pipeline.mjs process --sandbox <dir> --only kamo
+  node tools/audio-pipeline/audio-pipeline.mjs verify  --sandbox <dir> --only kamo
+  ```
+
+  A sandbox inside `audio/library/`, `data/` or `module/` is refused, a sandboxed `process` needs `--only`, and a
+  sandbox is never uploaded.
+- **`loopAsIs: true`** (with `loop: true`) on a decision: the file was cut to loop exactly, so no crossfade is folded
+  over its start, and it keeps its whole length. The quack song stays sixty seconds, and plays once a minute.
 
 ## Dynamic music: a separate set of tools
 
@@ -52,9 +76,11 @@ audio codecs at all — the tool checks for `libopus` and says so if it finds a
 stripped build). Installed 2026-09-17 under `~/tools/ffmpeg-*/bin`; the tool
 looks there, then on `PATH`. Set `BI_FFMPEG_DIR` to point somewhere else.
 
-Note: the Windows "essentials" build has **no libsoxr**, so the pipeline uses
-ffmpeg's own swr resampler deliberately — a plan that depended on which build
-ran it would produce different bytes on different machines.
+Note: the Windows "essentials" build first installed had **no libsoxr**. The
+full build used since (`BI_FFMPEG_DIR`, `~/tools/ffmpeg-master-latest-win64-gpl/bin`)
+has it, and rubberband and LV2 too, but the pipeline still uses ffmpeg's own
+swr resampler deliberately: a plan that depended on which build ran it would
+produce different bytes on different machines.
 
 ## What comes out
 
@@ -88,6 +114,10 @@ ran it would produce different bytes on different machines.
   (up to +1.9 dB), so encoding aims a dB under the true-peak ceiling.
 - **A surround downmix changes measured loudness**, because R128 weights the
   rear channels. The second pass exists for exactly this and corrects it.
+- **Exact digital silence reads `nan`.** ffmpeg's ebur128 prints `M: nan` for a window of pure zeros, and the
+  parser used to stop counting frames there, so a made sound ending in silence measured short (the quack song read
+  as 31 s of its 60) and `verify` failed the right file. Fixed 2026-11-24 with a real captured log
+  (`test/audio-pipeline/fixtures/ebur128-digital-silence-tail.log`); readings cut short like that are measured again.
 - **Not every full build has `rubberband`.** Unlike `libopus`, it is left out
   of some distributable ffmpeg builds because linking it pulls in GPL code —
   `conform-music.mjs` checks for the filter itself (`adapters/ffmpeg.mjs#ensureRubberband`),

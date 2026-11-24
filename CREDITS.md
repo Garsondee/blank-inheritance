@@ -123,7 +123,8 @@ modified and used in our own work without attribution (credited here all the sam
 itself, unchanged. Kept as she downloaded it, with a 48 kHz WAV decoded from it for the sampler, in
 `third-party/audio/iedurodrigues-duck-quack-112941/` (gitignored). It sings the Kamo-ya quack song
 (`tools/audio-sketches/quack-song.mjs --sample`; the sketch is `reviews/plot-2.0/sketches/kamo-ya-quack-song-real-duck.ogg`),
-which is our own work built from it.
+which is our own work built from it. The song comes into the audio library as the made sound `kamo-ya-quack-song`
+(`audio/in-tray/made/`, recorded in `data/audio/review.json`), held until Ingram confirms it by ear.
 
 ### "Domestic duck sound 01.wav" — Ganesh Mohan T (CC BY-SA 4.0): kept, not used
 

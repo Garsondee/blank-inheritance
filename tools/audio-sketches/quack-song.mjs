@@ -5,6 +5,10 @@
 //   node tools/audio-sketches/quack-song.mjs [out.wav]                      every quack synthesised, 22.05 kHz
 //   node tools/audio-sketches/quack-song.mjs [out.wav] --sample duck.wav    a real duck sings it, 48 kHz
 //
+// The sampled song is a made sound: by default it is written to audio/in-tray/made/kamo-ya-quack-song.wav, where the
+// audio pipeline takes it in (tools/audio-pipeline/core/made.mjs), with how it was made recorded on its decision in
+// data/audio/review.json. It is held out of the shipped library until Ingram confirms it by ear.
+//
 // Synthesised, a quack is a falling nasal buzz with a 'k' at the front, its noise from a seeded generator, so the same
 // file comes out every time. Sampled (Ingram asked for "a real duck noise" and sent her own, Pixabay's "Duck Quack" by
 // iedurodrigues: see CREDITS.md), the cleanest quack in the recording is found (quack-sampler.mjs) and replayed
@@ -127,7 +131,7 @@ header.write("fmt ", 12); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 
 header.writeUInt32LE(SR, 24); header.writeUInt32LE(SR * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34);
 header.write("data", 36); header.writeUInt32LE(pcm.length, 40);
 
-const out = positional[0] ?? `reviews/plot-2.0/sketches/kamo-ya-quack-song${SAMPLE ? "-real-duck" : ""}.wav`;
+const out = positional[0] ?? (SAMPLE ? "audio/in-tray/made/kamo-ya-quack-song.wav" : "reviews/plot-2.0/sketches/kamo-ya-quack-song.wav");
 mkdirSync(path.dirname(out), { recursive: true });
 writeFileSync(out, Buffer.concat([header, pcm]));
 const songEnd = (melody.length * 4) * BEAT;

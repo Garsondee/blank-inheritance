@@ -15,6 +15,25 @@
     "eva-3-18": {
       "status": "rejected",
       "note": "Same corruption signature as eva-3-15 and eva-3-17: a brief full-scale digital static burst at ~1:13 (measured source true peak +3.0 dBTP). Not reported by ear — found 2026-09-27 by comparing measured true peak across the whole eva-3-* batch and the full library; no other track (in the batch or the other 378 library assets) shows this signature. Not repairable; source stays in audio/in-tray/music/mystery/ untouched, but excluded from every pool and will never be (re)processed."
+    },
+    "kamo-ya-quack-song": {
+      "status": "proposed",
+      "kind": "ambience",
+      "title": "Quack Song",
+      "loop": true,
+      "loopAsIs": true,
+      "made": {
+        "tool": "tools/audio-sketches/quack-song.mjs",
+        "args": [
+          "--sample",
+          "third-party/audio/iedurodrigues-duck-quack-112941/duck-quack-48k.wav"
+        ],
+        "sources": [
+          "third-party/audio/iedurodrigues-duck-quack-112941/iedurodrigues-duck-quack-112941.mp3"
+        ],
+        "note": "Ingram's own duck (Pixabay \"Duck Quack\" by iedurodrigues, Pixabay Content License, CREDITS.md), decoded to the 48 kHz WAV beside it. The same bytes every run (sha256 7e931139...)."
+      },
+      "note": "The Kamo-ya quack song (reviews/plot-2.0/scenes/B1-kamo-ya.md): a Fey illusion plays it over the shop once a minute, day and night, so it is a sound in the world on the environment channel, and loops exactly every 60 s (Stagecraft and Scene Agent, 24 November 2026). Held until Ingram confirms it by ear; Kamo-ya is not built yet."
     }
   }
 }

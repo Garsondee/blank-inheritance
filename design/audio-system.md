@@ -363,6 +363,11 @@ proposes a kind, a shelf, a title and tags from the file's own embedded
 description first and its filename second, and records why. Confirm or overrule
 in `data/audio/review.json`.
 
+**Adding a made sound** (one we synthesise or sample ourselves): its tool in `tools/audio-sketches/` writes a WAV
+to `audio/in-tray/made/`; how it was made goes on its decision in `review.json` (`made`); it stays out of the
+shipped library until Ingram confirms it by ear, and is tried in a sandbox until then. A file already cut to loop
+exactly takes `loopAsIs`. See the pipeline's README, "Made sounds".
+
 **Reserving a track:** add an `{ "kind": "audio", "id": "<asset id>",
 "assignedTo": {...} }` entry to `data/campaign/asset-registry.json`, then
 rebuild the playlists. It leaves its pool and joins `Music — Reserved`.

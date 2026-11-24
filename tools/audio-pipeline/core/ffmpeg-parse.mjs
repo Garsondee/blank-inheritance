@@ -34,7 +34,9 @@ export function createEbur128Accumulator() {
   let section = null;
   const summary = { integratedLufs: null, integratedThresholdLufs: null, lraLu: null, lraLowLufs: null, lraHighLufs: null, truePeakDbtp: null };
 
-  const frameRe = /\bt:\s*([\d.]+)\s+TARGET:\S+\s+LUFS\s+M:\s*(-?[\d.]+)\s+S:\s*(-?[\d.]+)/;
+  // A window of exact digital silence reads "nan" (made sounds end in it: the Kamo-ya quack song is 31 s of song and
+  // 29 s of zeros, found 2026-11-24). Such a frame still counts towards the decoded length, and has no loudness.
+  const frameRe = /\bt:\s*([\d.]+)\s+TARGET:\S+\s+LUFS\s+M:\s*(-?[\d.]+|-?nan|-?inf)\s+S:\s*(-?[\d.]+|-?nan|-?inf)/;
 
   return {
     push(line) {

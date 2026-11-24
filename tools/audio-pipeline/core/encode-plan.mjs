@@ -75,9 +75,14 @@ export function trimFor(kind, analysis, durationSec) {
  * The crossfade length for a seamless loop: about 6% of the bed, between one
  * and four seconds. Too short and the seam is audible as a bump; too long and
  * a recording with a distinct event near its end smears it over the start.
+ *
+ * `asIs`: the file was already cut to loop exactly (a made sound such as the
+ * Kamo-ya quack song, sixty seconds to the sample so that it plays once a
+ * minute), so nothing is folded: a fold would shorten it by the crossfade and
+ * fade in its first notes.
  */
-export function loopCrossfadeFor(kind, loop, durationSec) {
-  if (!loop || !Number.isFinite(durationSec) || durationSec < 12) return null;
+export function loopCrossfadeFor(kind, loop, durationSec, { asIs = false } = {}) {
+  if (asIs || !loop || !Number.isFinite(durationSec) || durationSec < 12) return null;
   if (kind !== "ambience" && kind !== "music") return null;
   const d = Math.min(4, Math.max(1, durationSec * 0.06));
   return { crossfadeSec: round3(d) };
@@ -101,7 +106,8 @@ export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0 }) {
   const gain = planGain({ kind, analysis, durationSec });
   const correction = Number(gainCorrectionDb) || 0;
   const trim = trimFor(kind, analysis, durationSec);
-  const loop = loopCrossfadeFor(kind, asset.loop === true, trim ? trim.endSec - trim.startSec : durationSec);
+  const loopAsIs = asset.loop === true && asset.loopAsIs === true;
+  const loop = loopCrossfadeFor(kind, asset.loop === true, trim ? trim.endSec - trim.startSec : durationSec, { asIs: loopAsIs });
 
   const plan = {
     version: PIPELINE_VERSION,
@@ -123,6 +129,9 @@ export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0 }) {
     loop,
     gainCorrectionDb: Math.round(correction * 10) / 10
   };
+  // Only when set, so that every plan built before this field existed keeps
+  // its hash and the library is not rebuilt for nothing.
+  if (loopAsIs) plan.loopAsIs = true;
   // Two fingerprints. `baseHash` ignores any second-pass correction, so a
   // later run can tell "the same plan as last time" apart from "a new plan"
   // and reuse the correction it already measured instead of re-deriving it
@@ -163,11 +172,12 @@ export function ffmpegArgsFor(plan, inputPath, outputPath) {
     label = "[looped]";
   }
   // ffmpeg's own swr resampler, deliberately, not soxr: the Windows
-  // "essentials" build this project installs has no libsoxr at all (it fails
-  // with "Requested resampling engine is unavailable" — found live
-  // 2026-09-17), and a plan that depended on which build ran it would produce
-  // different bytes, and different hashes, on different machines. swr's
-  // default windowed-sinc is transparent for 96k/44.1k -> 48k game audio.
+  // "essentials" build first installed had no libsoxr at all (it failed with
+  // "Requested resampling engine is unavailable", found live 2026-09-17). The
+  // full build used since has it, but a plan that depended on which build ran
+  // it would produce different bytes, and different hashes, on different
+  // machines. swr's default windowed-sinc is transparent for 96k/44.1k -> 48k
+  // game audio.
   chain.push(`aresample=48000`);
   chain.push(`aformat=sample_fmts=flt:channel_layouts=${layout}`);
   if (plan.gainDb !== 0) chain.push(`volume=${plan.gainDb}dB`);

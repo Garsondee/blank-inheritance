@@ -30,6 +30,19 @@
         "category": { "type": "string", "description": "The shelf it browses under; for music, the pool it shuffles in." },
         "tags": { "type": "array", "items": { "type": "string" } },
         "loop": { "type": "boolean", "description": "Whether the processed file gets a seamless crossfaded loop point." },
+        "loopAsIs": { "type": "boolean", "description": "With loop: the source was already cut to loop exactly (a made sound timed to the sample), so no crossfade is folded over its start and it keeps its whole length." },
+        "made": {
+          "type": "object",
+          "description": "How a made sound (audio/in-tray/made/) was made, so that it can be made again: the tool, its exact arguments, and every third-party file it was built from (each credited in CREDITS.md). Written by hand; the pipeline only checks it is there (tools/audio-pipeline/core/made.mjs).",
+          "required": ["tool", "args", "sources"],
+          "additionalProperties": false,
+          "properties": {
+            "tool": { "type": "string" },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "sources": { "type": "array", "items": { "type": "string" } },
+            "note": { "type": "string" }
+          }
+        },
         "markers": {
           "type": "array",
           "description": "Named moments inside the track. A cue can hang steps off one, so a reveal lands on the beat.",

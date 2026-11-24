@@ -12,6 +12,7 @@ import {
   secondPassCorrection,
   trimFor
 } from "../../tools/audio-pipeline/core/encode-plan.mjs";
+import { expectedDurationSec } from "../../tools/audio-pipeline/core/verify.mjs";
 
 const wav = { lossless: true, channels: 2, durationSec: 120, bitRate: 4608000 };
 const loud = { integratedLufs: -12, truePeakDbtp: -0.5, maxShortTermLufs: -9, maxMomentaryLufs: -7 };
@@ -39,6 +40,23 @@ test("loop crossfade: about 6% of a bed, clamped to 1-4 seconds, only for loopin
   assert.equal(loopCrossfadeFor("ambience", true, 10), null);
   assert.equal(loopCrossfadeFor("ambience", false, 120), null);
   assert.equal(loopCrossfadeFor("sfx", true, 120), null);
+});
+
+test("loop as is (bi-uqd): a file already cut to loop keeps its whole length, so the quack song still plays once a minute", () => {
+  assert.equal(loopCrossfadeFor("ambience", true, 60, { asIs: true }), null);
+  const song = { lossless: true, channels: 1, durationSec: 60, bitRate: 768000 };
+  const folded = planEncode({ asset: { id: "song", kind: "ambience", loop: true }, probe: song, analysis: loud });
+  const asIs = planEncode({ asset: { id: "song", kind: "ambience", loop: true, loopAsIs: true }, probe: song, analysis: loud });
+  assert.deepEqual(folded.loop, { crossfadeSec: 3.6 }, "without it, 3.6 s of the end would be folded over the start");
+  assert.equal(asIs.loop, null);
+  assert.equal(asIs.loopAsIs, true);
+  assert.ok(!ffmpegArgsFor(asIs, "in.wav", "out.ogg").join(" ").includes("acrossfade"), "no crossfade in the filter graph");
+  assert.notEqual(asIs.hash, folded.hash, "turning it on re-plans the file");
+  assert.equal(expectedDurationSec({ analysis: { decodedDurationSec: 60 }, encode: { loop: asIs.loop } }), 60, "verify expects the full minute");
+  assert.equal(expectedDurationSec({ analysis: { decodedDurationSec: 60 }, encode: { loop: folded.loop } }), 56.4);
+  const plain = planEncode({ asset: { id: "song", kind: "ambience", loop: true, loopAsIs: false }, probe: song, analysis: loud });
+  assert.equal(plain.hash, folded.hash, "an asset without it keeps the hash it always had, so nothing is rebuilt for nothing");
+  assert.equal(planEncode({ asset: { id: "s", kind: "ambience", loop: false, loopAsIs: true }, probe: song, analysis: loud }).loopAsIs, undefined, "as is means nothing without loop");
 });
 
 test("planEncode: output path by kind and id, channels capped, gain from the loudness plan", () => {

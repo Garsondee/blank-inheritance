@@ -53,6 +53,18 @@ test("decoded duration is what the parser reports, not what a container header c
   assert.equal(parseEbur128Log("no frames here").decodedDurationSec, null);
 });
 
+test("ebur128: exact digital silence reads 'nan', and still counts towards the decoded length (bi-uqd)", () => {
+  // Real output, captured 2026-11-24 from 9 s of the Kamo-ya quack song (27 s to 36 s): the song ends 4.1 s in,
+  // and from there every window is exact zeros. The parser used to stop counting at the first "nan", so the
+  // 60 s file read as 31 s long and verify failed the right output as the wrong length.
+  const r = parseEbur128Log(read("ebur128-digital-silence-tail.log"));
+  assert.equal(r.frames, 90, "every 100 ms frame of the 9 s, silent or not");
+  assert.equal(r.decodedDurationSec, 9.1);
+  assert.equal(r.integratedLufs, -14.9);
+  assert.ok(Number.isFinite(r.maxMomentaryLufs) && r.maxMomentaryLufs > -20, "the maxima come from the frames that had sound");
+  assert.ok(Number.isFinite(r.maxShortTermLufs));
+});
+
 test("ebur128: the streaming accumulator gives the same answer as parsing the whole log", () => {
   const text = read("ebur128-music-excerpt.log");
   const acc = createEbur128Accumulator();
