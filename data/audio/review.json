@@ -47,6 +47,99 @@
         "note": "Made from nothing: modal synthesis of 27 untuned swung bells and two tocsins in 18 towers, 380 m to 2.6 km away, seed 0x62656c6c (tools/audio-sketches/bells.mjs). The same bytes every run."
       },
       "note": "The cold open (bi-a67.31): every tower in the city ringing its bells at once, a ragged clamour of alarm and wonder, near and far; a one-shot of 80 s whose last 20 s are the tail (the Stagecraft and Scene Agent's brief, 24 November 2026). Its id names no city, because the players are not told where they are. Held until Ingram confirms it by ear."
+    },
+    "intake-hall-wall-clock": {
+      "status": "proposed",
+      "kind": "ambience",
+      "title": "Hall Wall Clock",
+      "loop": true,
+      "loopAsIs": true,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: modal synthesis of an escapement, tick and tock once a second each, heard across a large hard-floored hall; an exact 60 s loop whose echo is in its steady state at the join. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). The bed's wall clock, only just audible: set it well under the fan. Its ticks are 29 dB over its average, so the house loudness leaves it a few dB under -24 LUFS to keep them. Held until Ingram confirms it by ear."
+    },
+    "intake-hall-ceiling-fan": {
+      "status": "proposed",
+      "kind": "ambience",
+      "title": "Slow Ceiling Fan",
+      "loop": true,
+      "loopAsIs": true,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: a slow three-bladed ceiling fan, 0.8 turns a second, 48 whole turns in an exact 60 s loop: soft blade swish swelling with each blade, the motor's faint 100 Hz hum, the bearing's tick once a turn, high in the hall. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). The bed's ceiling fan, under talk. Held until Ingram confirms it by ear."
+    },
+    "intake-tube-cap": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Tube Cap Off, Into the Rack",
+      "loop": false,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: a rubber cap squeaked and popped off a glass sample tube, then, half a second later, the tube set into a wooden rack. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). The GM's cue for the needle-and-tube moment at the doctor's desk. Held until Ingram confirms it by ear."
+    },
+    "intake-glass-tube-clink-1": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Glass Tube in Rack 1",
+      "loop": false,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: a glass sample tube (its first mode near 1850 Hz) set down into a wooden rack, knocking its neighbour in two or three small bounces, at the doctor's desk. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). Scatter at the doctor's desk, one of four. Held until Ingram confirms it by ear."
+    },
+    "intake-glass-tube-clink-2": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Glass Tube in Rack 2",
+      "loop": false,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: a glass sample tube (its first mode near 2040 Hz) set down into a wooden rack, knocking its neighbour in two or three small bounces, at the doctor's desk. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). Scatter at the doctor's desk, one of four. Held until Ingram confirms it by ear."
+    },
+    "intake-glass-tube-clink-3": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Glass Tube in Rack 3",
+      "loop": false,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: a glass sample tube (its first mode near 1720 Hz) set down into a wooden rack, knocking its neighbour in two or three small bounces, at the doctor's desk. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). Scatter at the doctor's desk, one of four. Held until Ingram confirms it by ear."
+    },
+    "intake-glass-tube-clink-4": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Glass Tube in Rack 4",
+      "loop": false,
+      "made": {
+        "tool": "tools/audio-sketches/intake-hall.mjs",
+        "args": [],
+        "sources": [],
+        "note": "Made from nothing: a glass sample tube (its first mode near 2230 Hz) set down into a wooden rack, knocking its neighbour in two or three small bounces, at the doctor's desk. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
+      },
+      "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). Scatter at the doctor's desk, one of four. Held until Ingram confirms it by ear."
     }
   }
 }
