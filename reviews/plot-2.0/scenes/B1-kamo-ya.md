@@ -22,8 +22,9 @@ while the rest must go by more ordinary means.
 
 Book One, Chapter Two (The Fortnight) or Three: an errand found on a liberty, in the hour a day that is theirs. It
 needs nothing from the main plot, and it can sit in any week. Its place, a corner shop on a busy tram street, is the
-Map Agent's to site. Its song exists: `tools/audio-sketches/quack-song.mjs`, rendered as
-`sketches/kamo-ya-quack-song.wav`.
+Map Agent's to site. Its song exists, sung by Ingram's own duck (Pixabay's "Duck Quack", see CREDITS.md):
+`sketches/kamo-ya-quack-song-real-duck.ogg`, from `tools/audio-sketches/quack-song.mjs --sample`. The first,
+synthesised version is `sketches/kamo-ya-quack-song.wav`.
 
 ## The people ◇ (from the Boss's draft; her rule: both employees not human)
 
