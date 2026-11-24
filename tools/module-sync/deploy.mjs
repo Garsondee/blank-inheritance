@@ -68,6 +68,7 @@ import { deleteRemoteFiles, readRemoteText, remoteChecksums, remoteDirectoryExis
 import { campaignDataSources, ledgerLast } from "./stage-campaign-data.mjs";
 import { composeStamp, manifestFiles, STAMP_PATH_IN_DATA } from "./build-stamp.mjs";
 import { runPreflight } from "./preflight.mjs";
+import { personNamedArt, personNames } from "./person-art.mjs";
 import { DEFAULT_VIDEO_FOLDER, EPISODE_TITLE_FOLDER, OPENING_FILES } from "../../module/blank-inheritance/scripts/core/opening-titles.mjs";
 import { checkReversions, pathsFor, sceneEditsForDeploy } from "../scene-edits/edits.mjs";
 import { bookEditsForDeploy, checkReversions as checkBookReversions, pathsFor as bookEditPaths } from "../book/edits.mjs";
@@ -417,6 +418,17 @@ export async function runDeploy(
   if (copies.length) {
     const where = copies.map((c) => `${c.channel} ${c.path} (= quarantine/${c.quarantined})`).join("; ");
     const error = `${copies.length} file(s) about to go up are copies of quarantined old material: ${where}. Put them back in quarantine/ (or change them, if they are meant to be new), then deploy again.`;
+    log(`REFUSED: ${error}`);
+    result.errors.push(error);
+    process.exitCode = 1;
+    return result;
+  }
+
+  // 0b. No person's art under their name (H11; bi-a8g, 2026-11-24): a hand-run stager can never reach the server again.
+  const named = personNamedArt([...(localMaps.get("module")?.keys() ?? [])], (deps.personNames ?? personNames)(config.repoRoot));
+  if (named.length) {
+    const where = named.map((n) => `${n.path} (${n.who})`).join("; ");
+    const error = `${named.length} picture(s) about to go up are named for a person: ${where}. A person's art is staged only under its neutral portrait-<hash> (tools/token-ring/stage_npc_portraits.py and crop_ring_subject.py): delete these, then deploy again.`;
     log(`REFUSED: ${error}`);
     result.errors.push(error);
     process.exitCode = 1;

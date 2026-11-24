@@ -602,3 +602,45 @@ test("deploy: tiny quarantined files stop nothing, since two copies of '{}' prov
     await repo.cleanup();
   }
 });
+
+// No person's art goes up under their name (H11). Found 2026-11-24 (bi-a8g): an old stager, run by hand, put two dozen
+// person-named stage pictures back under assets/stage, one a held-back name, and the next deploy would have carried them.
+test("deploy: a stage picture or token named for a person is REFUSED, and nothing is sent", async () => {
+  const repo = await repoTree({
+    "reviews/plot-2.0/ledger/cards.md": "## shucks · Shucks\nkind: person\nnames: Shucks | Doctor Mordant | Mordant\nis: x\n",
+    "data/npcs/saba.json": "{\"id\":\"saba\"}",
+    "module/blank-inheritance/assets/stage/shucks-mordant.webp": "a held-back name",
+    "module/blank-inheritance/assets/tokens/saba.webp": "an npc id",
+    "module/blank-inheritance/assets/stage/portrait-7ca84f1d.webp": "neutral",
+    "module/blank-inheritance/assets/stage/generic-coat.webp": "names nobody"
+  });
+  const server = fakeServer();
+  try {
+    const { result, lines, exitCode } = await deploy(config(repo.root), server);
+    assert.equal(result.ok, false);
+    assert.equal(exitCode, 1);
+    assert.equal(server.calls.uploadFiles.length, 0, "nothing sent");
+    assert.ok(lines.some((l) => l.includes("REFUSED")));
+    assert.match(result.errors[0], /^2 picture\(s\) about to go up are named for a person/);
+    assert.ok(result.errors[0].includes("assets/stage/shucks-mordant.webp (shucks (shucks), shucks (mordant))"), result.errors[0]);
+    assert.ok(result.errors[0].includes("assets/tokens/saba.webp (saba.json (saba))"), result.errors[0]);
+    assert.ok(!result.errors[0].includes("portrait-7ca84f1d") && !result.errors[0].includes("generic-coat"), "neutral and generic art pass");
+  } finally {
+    await repo.cleanup();
+  }
+});
+
+test("deploy: neutral portraits and generic cards go up as before", async () => {
+  const repo = await repoTree({
+    "data/npcs/saba.json": "{\"id\":\"saba\"}",
+    "module/blank-inheritance/assets/tokens/portrait-bc7f2213.webp": "saba, neutrally",
+    "module/blank-inheritance/assets/stage/generic-coat.webp": "names nobody"
+  });
+  const server = fakeServer();
+  try {
+    const { result } = await deploy(config(repo.root), server);
+    assert.equal(result.ok, true, result.errors.join("; "));
+  } finally {
+    await repo.cleanup();
+  }
+});

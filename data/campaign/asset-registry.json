@@ -1817,13 +1817,12 @@
       "category": "character-portraits",
       "path": "reviews/plot-2.0/art/images/shape-huge-stooped.png",
       "assignedTo": {
-        "kind": "npc",
+        "kind": "generic",
         "ref": "shape-huge-stooped"
       },
-      "stagedAs": "portrait-1e8b3346",
       "assignedDate": "2026-11-23",
       "sourceFilename": "shape-huge-stooped.png",
-      "note": "A card picture, not a person file: a faceless dark shape, huge and stooped, in a long coat, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+      "note": "A card picture, not a person file: a faceless dark shape, huge and stooped, in a long coat, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. Kind generic (bi-a8g, 2026-11-24): it names nobody, so tools/token-ring/stage_npc_portraits.py stages it into assets/stage/ under its own id, which the cold open's Book page asks for, and never as a token."
     },
     {
       "id": "shape-tall",
@@ -1831,13 +1830,12 @@
       "category": "character-portraits",
       "path": "reviews/plot-2.0/art/images/shape-tall.png",
       "assignedTo": {
-        "kind": "npc",
+        "kind": "generic",
         "ref": "shape-tall"
       },
-      "stagedAs": "portrait-74d311b9",
       "assignedDate": "2026-11-23",
       "sourceFilename": "shape-tall.png",
-      "note": "A card picture, not a person file: a faceless dark shape, tall, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+      "note": "A card picture, not a person file: a faceless dark shape, tall, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. Kind generic (bi-a8g, 2026-11-24): it names nobody, so tools/token-ring/stage_npc_portraits.py stages it into assets/stage/ under its own id, which the cold open's Book page asks for, and never as a token."
     },
     {
       "id": "shape-very-thin",
@@ -1845,13 +1843,12 @@
       "category": "character-portraits",
       "path": "reviews/plot-2.0/art/images/shape-very-thin.png",
       "assignedTo": {
-        "kind": "npc",
+        "kind": "generic",
         "ref": "shape-very-thin"
       },
-      "stagedAs": "portrait-50e7df3e",
       "assignedDate": "2026-11-23",
       "sourceFilename": "shape-very-thin.png",
-      "note": "A card picture, not a person file: a faceless dark shape, very thin, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+      "note": "A card picture, not a person file: a faceless dark shape, very thin, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. Kind generic (bi-a8g, 2026-11-24): it names nobody, so tools/token-ring/stage_npc_portraits.py stages it into assets/stage/ under its own id, which the cold open's Book page asks for, and never as a token."
     },
     {
       "id": "shape-very-small",
@@ -1859,13 +1856,12 @@
       "category": "character-portraits",
       "path": "reviews/plot-2.0/art/images/shape-very-small.png",
       "assignedTo": {
-        "kind": "npc",
+        "kind": "generic",
         "ref": "shape-very-small"
       },
-      "stagedAs": "portrait-b43eab78",
       "assignedDate": "2026-11-23",
       "sourceFilename": "shape-very-small.png",
-      "note": "A card picture, not a person file: a faceless dark shape, very small, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. assignedTo npc/ref is its own id only so tools/assets/derive-stage-portraits.py stages it into assets/stage/."
+      "note": "A card picture, not a person file: a faceless dark shape, very small, rimmed by first light from low left, for the cold open (B1.C1.E1, H11). Chosen by the Midjourney Agent and the Boss under D153, round 25; Ingram checks it before play. Neutral by rule: a held-back person's art never carries a name. Kind generic (bi-a8g, 2026-11-24): it names nobody, so tools/token-ring/stage_npc_portraits.py stages it into assets/stage/ under its own id, which the cold open's Book page asks for, and never as a token."
     },
     {
       "id": "tanuma",
@@ -2422,6 +2418,20 @@
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-mordant.png",
       "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-mordant.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Intake Medicals (B1.C1.E1.S3). Ships only under its neutral id (the Boss's H11), so no player-visible path names him. The older entries under his held-back name are the old plot's art, left as they are."
+    },
+    {
+      "id": "mitsu",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/mitsu.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "mitsu"
+      },
+      "stagedAs": "portrait-cf46c478",
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-mitsu.png",
+      "note": "Plot 2.0's chosen picture of Thunderclap Mitsu (reviews/plot-2.0/art/images/person-mitsu.png, ART.md round 17), registered by the Stagecraft and Scene Agent 2026-11-24 for her card on Intake Medicals' stage (B1.C1.E1.S3)."
     }
   ]
 }

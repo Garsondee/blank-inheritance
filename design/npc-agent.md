@@ -140,7 +140,11 @@ secret later cannot leak through an old file) is staged as `portrait-<hash>.webp
 `stagedAs`; the crop tools write it, and the sync and `npc-agent actor` point the token and the sheet at it. A Book page names a
 person's card art by the same neutral id (`portrait: portrait-…`). Foes and hazards keep their ids. `test/staged-art.test.mjs`
 fails if any staged file name, or any Book page's art id, holds any person's npc id or any of their names in
-`reviews/plot-2.0/ledger/cards.md`.
+`reviews/plot-2.0/ledger/cards.md`. Since bi-a8g (2026-11-24) the deploy refuses the same files before anything is sent
+(`tools/module-sync/person-art.mjs`, one list shared with that test), because a stager run by hand put held-back names back
+under assets/stage. `tools/token-ring/stage_npc_portraits.py` is the one stager of stage pictures; the old
+`tools/assets/derive-stage-portraits.py` only runs it. A faceless card the Book asks for by its own id (the cold open's four
+shapes, the generic coats) is registered as kind `generic`.
 
 **What reaches the live world by itself:** everything in `data/npcs`, `data/creatures` and `data/hazards`, as GM-only Actors, at a
 GM's login and within a couple of minutes of a deploy (Ingram, 2026-11-22: "Yes, sync them"). Both new folders ship with the

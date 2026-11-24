@@ -147,5 +147,48 @@ class TestStage(unittest.TestCase):
         self.assertFalse(os.path.exists(out_dir), "--check must not even create the output directory")
 
 
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+class TestNoPersonByName(unittest.TestCase):
+    """bi-a8g (2026-11-24): a second, older stager, tools/assets/derive-stage-portraits.py, still wrote every person to
+    assets/stage/<npc id>.webp after H11, and put a held-back name back where the deploy would ship it. These hold that no stage
+    picture of a person is ever named for them, whichever script is run."""
+
+    def test_the_real_registry_stages_no_person_under_their_id(self):
+        import json
+        with open(os.path.join(REPO, "data", "campaign", "asset-registry.json"), encoding="utf-8") as handle:
+            registry = json.load(handle)
+        kinds = {}
+        for entry in registry["assets"]:
+            assigned = entry.get("assignedTo") or {}
+            if assigned.get("ref"):
+                kinds.setdefault(assigned["ref"], set()).add(assigned.get("kind"))
+        for item in stage_npc_portraits.plan(registry):
+            if item.out_name.startswith(crop_ring_subject.STAGED_ART_PREFIX):
+                continue
+            self.assertTrue(kinds[item.stable_id] <= crop_ring_subject.CARD_KINDS - crop_ring_subject.NEUTRAL_KINDS,
+                            f"{item.out_name}: only a generic faceless card keeps its own id, and {item.stable_id} is {kinds[item.stable_id]}")
+
+    def test_the_old_derive_script_is_only_a_wrapper_round_the_one_stager(self):
+        import importlib.util
+        path = os.path.join(REPO, "tools", "assets", "derive-stage-portraits.py")
+        with open(path, encoding="utf-8") as handle:
+            source = handle.read()
+        for writer in ("Image.open", ".save(", "OUT_DIR", "f\"{npc}.webp\""):
+            self.assertNotIn(writer, source, f"derive-stage-portraits.py must not write pictures itself ({writer})")
+        spec = importlib.util.spec_from_file_location("derive_stage_portraits", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        calls = []
+        real = stage_npc_portraits.main
+        stage_npc_portraits.main = lambda argv=None: calls.append(argv) or 0
+        try:
+            self.assertEqual(module.main(["--force", "--check"]), 0)
+        finally:
+            stage_npc_portraits.main = real
+        self.assertEqual(calls, [["--check"]], "it hands its run to stage_npc_portraits.main, the old --force dropped")
+
+
 if __name__ == "__main__":
     unittest.main()

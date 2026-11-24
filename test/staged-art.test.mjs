@@ -15,26 +15,13 @@ import { fileURLToPath } from "node:url";
 
 import { STAGED_ART_PREFIX, fnv1a32, stagedArtId } from "../module/blank-inheritance/scripts/core/staged-art.mjs";
 import { stagedArt } from "../tools/npc-agent/agent.mjs";
+import { leaksIn, personNames as sharedPersonNames, slug } from "../tools/module-sync/person-art.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (...p) => readFileSync(path.join(root, ...p), "utf8");
-const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace(/^the-/, "");
-
-/** Every person's id and every name the cards ledger gives them, as slugs of at least four letters, and every data/npcs id. */
-function personNames() {
-  const names = new Map();
-  for (const card of read("reviews", "plot-2.0", "ledger", "cards.md").replace(/\r\n/g, "\n").split(/\n(?=## )/)) {
-    const head = card.match(/^## ([a-z0-9-]+) · (.+)$/m);
-    if (!head || !/^kind: person$/m.test(card)) continue;
-    for (const n of [head[1], head[2], ...((card.match(/^names: (.+)$/m)?.[1] ?? "").split("|"))]) {
-      const s = slug(n);
-      if (s.length >= 4) names.set(s, head[1]);
-    }
-  }
-  for (const f of readdirSync(path.join(root, "data", "npcs")).filter((x) => x.endsWith(".json"))) names.set(f.replace(/\.json$/, ""), f);
-  return names;
-}
-const leaksIn = (stem, names) => [...names].filter(([s]) => `-${stem}-`.includes(`-${s}-`)).map(([s, who]) => `${who} (${s})`);
+// One list, shared with the deploy's guard (tools/module-sync/person-art.mjs, bi-a8g): every person's id and card names, and
+// every data/npcs id.
+const personNames = () => sharedPersonNames(root);
 
 test("a person's staged art id is neutral, stable, and the same as the crop tools' own", () => {
   assert.equal(stagedArtId("manako"), "portrait-0ada2bfb", "the Python tools give the same (test/token-ring/test_crop_ring_subject.py)");
