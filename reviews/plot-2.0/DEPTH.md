@@ -967,8 +967,11 @@ would not deal with him, so his work reached them under other people's crests.
 Every god on Golarion had seen what a rift did to Sarenrae. Whatever she said about her fingers, the others took
 it for the nearest thing to death that a god can suffer, and gods fear death more than mortals do. So between 4774
 and 4789 every faith built a temple at Kurose: twenty of them, on one hill above the harbour, each with a bell
-that no hand rings. The bells were cast in a short street at the foot of the hill, which is still called Bell
-Street.
+that no hand rings. The faiths came to Kurose from every nation that worships them, and each brought its bell in
+its own people's shape, so that no two on the hill are alike: a squat bronze temple bell hung under a roof, a tall
+church bell in an open tower, a bell shaped like a lantern, a ring of small bells on one frame. Some came across
+the sea from home. The rest were cast in a short street at the foot of the hill, each to its own people's pattern,
+and the street is still called Bell Street.
 
 When trouble is coming to the city, the bells ring by themselves, and the more that ring, the worse it will be.
 One is somebody's bad day. Three, and you go home. Seven is a red count. All twenty would be the end of the world,
@@ -3179,8 +3182,8 @@ It has five stops, and they choose how long to spend at each. They must be back 
 **Bell Street.** A short street of shops selling ear plugs, charms, and insurance against the count. At the foot
 of a tram pole there is a jar of flowers, four days old. Nobody near it looks at it.
 
-(This is where Aoi died, and where the bells were cast. The flowers are fresh every Thursday. Do not say so. The
-old soldier on the train said it already, wrongly.)
+(This is where Aoi died, and where most of the bells were cast. The flowers are fresh every Thursday. Do not say
+so. The old soldier on the train said it already, wrongly.)
 
 **The Bell Office.** A building the size of a tobacconist's, with a slate outside that says 2. A knot of residents
 is asking a patient clerk, Miss Tanuma, what the two is for. "We do not know what they are for, madam. We know
@@ -8887,7 +8890,8 @@ holds it: C83, S-ibuki-curse, S-ibuki-free.
 
 > "Stolen! Enslavement? What do you mean I can't keep gnomes as my pet servants? Look, in my part of the Fey Wild time barely even passes, so we spend a few hundred years together, they get to know and love me, eventually they escape and when they return here they haven't aged a day. Of course... all their friends and family is dead... but THEY should be thanking me for several hundred years of extra livin."
 
-**Beetle racing on the island** (24 November). Races on a barrack floor, and their payoff; the plan is in `scenes/beetle-races.md`, and the ledger holds C89 and C90.
+**Beetle racing on the island** (24 November). Races on a barrack floor, and their payoff; the plan is in
+`scenes/beetle-races.md`, and the ledger holds C89 and C90.
 
 > NEW FUN IDEA! (Can you tell I'm excited when I use all caps about a new story concept?) It's another fun, low stakes, hopefully mechanics rich and low level encounter. Someone on the artificial fortress island talks about beetle racing. It's partly controlled by the people from the islands chemistry and scientific labs because it requires access to some very fast beetles and also some specific chemicals to make a potion. The players are encouraged to enter the race themselves and told that a beetle could be provided for them. The joke is that the racetrack is very small (an obstacle course laid out across a barrack floor using crates and odds and ends from a soldiers bits and bobs) and to compete the player characters will need to be also. Every beetle gets a rider, so someone has to drink a potion and shrink down to be the correct size to ride astride the beetles back. This is even played for laughs, after the beetle is given to the group that they select the group will be asked to put it's saddle on it and will be given a very small saddle. Then the rest of the competitors will laugh, drink their potions, shrink down and start putting the saddle on that way. The players who are not riding can help from the outside by some methods (it's an extremely rowdy game so sabotage and foul play are happening all throughout the race from all sides, it's encouraged) and the players who are riders will have other ways to use a variety of skills to help their mount go fast enough to win against the competitors and each other. We offer the players an RP opportunity to describe something that aids their beetle or which gives them a unique edge in this race, awarding bonuses for good RP. We design something fun and competitive, if the players enjoy it then even if they lose we are winning because we can always offer them a rematch later in the adventure, with massively increased traps and dangers on the course, with everything bigger in scale. Eventually three rounds in and the Founders are in the crowd watching the beetle races and the guards on the island are afraid to be found out attending because they love it but should really be shutting it down and sending everyone to bed.
 

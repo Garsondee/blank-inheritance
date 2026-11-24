@@ -1095,3 +1095,11 @@ summary: The races run two or three times in the whole adventure, each bigger th
 words: 2026-11-24 · Boss Agent session
 did: Asked through the Boss whether "this arc" is Book One (A: the payoff at the warehouse on the night of Bell Street, recommended) or the races spread over Books One and Two (B). She pressed "Spread into Book Two" (24 Nov): B. So in scenes/beetle-races.md race one is Book One, Chapter 2; race two Book Two, Chapter 6; race three Founding Day night, Chapter 7; the payoff the grey building, Chapter 8, where riders cross unseen and ask the workers one by one. Book Two stays recorded, not built (D95); the race numbers scale by level when the Rules Agent builds them. Book One's warehouse is untouched. Decided small (mine): one beetle per volunteer wins over the first message's one beetle for the group, being the newer.
 status: done
+
+## C91 · The bells are all sorts of shapes: every nation that had a bell brought one
+when: 24 Nov 2026
+where: her words to the Midjourney Agent, while it made the bell mask for the opening titles (the first renders came out as one Western church-bell shape), passed to the Plot Agent by the Boss
+summary: The bells would be all sorts of shapes. Think if every nation that had a bell brought one.
+words: 2026-11-24 · Midjourney Agent session
+did: DEPTH.md section 11, The hill: the faiths came from every nation that worships them, and each brought its bell in its own people's shape, so no two on the hill are alike; some came across the sea from home, the rest were cast in Bell Street, each to its own people's pattern, so the street keeps its name. Episode One, Scene 8: Bell Street is where most of the bells were cast. Mine, small: the four example shapes. Ripples: none break. Bell Street's night and the Dawnflower say nothing of shape; each bell's own shape gives Stagecraft's plan for each god bell's own voice a body to match, and the opening's mask of many shapes is now right.
+status: done
