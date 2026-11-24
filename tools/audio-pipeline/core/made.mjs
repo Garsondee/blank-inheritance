@@ -18,8 +18,16 @@ import path from "node:path";
 /** The folder, under audio/in-tray/, where made sounds are written. */
 export const MADE_DIR = "made";
 
-/** Whether an in-tray path (relative, forward slashes) is a made sound. */
-export const isMade = (relPath) => typeof relPath === "string" && relPath.split("/")[0] === MADE_DIR;
+/**
+ * Whether a path is a made sound: relative to the in-tray ("made/x.wav"), or as library.json records a source
+ * ("audio/in-tray/made/x.wav"). The second form is the one the pipeline actually passes; the first version of this
+ * knew only the first, so nothing was ever held (found and fixed 2026-11-24, before any real run).
+ */
+export const isMade = (relPath) => {
+  if (typeof relPath !== "string") return false;
+  const p = relPath.replace(/\\/g, "/").replace(/^audio\/in-tray\//, "");
+  return p.split("/")[0] === MADE_DIR;
+};
 
 /**
  * What is missing from a made sound's `made` record, as plain sentences; empty when it is complete.

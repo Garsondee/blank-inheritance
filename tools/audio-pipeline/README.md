@@ -15,7 +15,16 @@ node tools/audio-pipeline/audio-pipeline.mjs status    # what the library curren
 
 Options: `--only <text>` (limit to matching paths/ids), `--jobs N` (parallel
 ffmpeg processes, default half your cores), `--dry-run` (upload only),
-`--sandbox <dir>` (below).
+`--sandbox <dir>` (below). `analyse --dry-run` and `process --dry-run` say what a real run would add, remove,
+correct and encode, and write nothing to the library or its record (`core/dry-run.mjs`): since `library.json` and
+`audio/library/` ship by themselves, a real `process` is shown to the Boss this way first.
+
+`audio/in-tray/music/modular_music/` is never taken into the library: it belongs to the dynamic-music tools below
+(`core/sources.mjs`, bi-1sv). Before that guard, a real run would have shuffled 270 stems into the music pools.
+
+A file in `audio/in-tray/sfx/` or `audio/in-tray/unorganised/` that the library has never recorded is held out of
+it, because those folders' source and licence are not yet known (`LICENCE_UNKNOWN`, card bi-9t6). Files already in
+the library stay. The run says why each file is held. Once Ingram answers bi-9t6, take the folder off the list.
 
 ## Made sounds, held for her ear, and the sandbox
 

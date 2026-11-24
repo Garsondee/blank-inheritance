@@ -3,8 +3,8 @@
  * The audio pipeline: intake -> analyse -> process -> verify -> upload.
  * See tools/audio-pipeline/README.md and design/audio-system.md §2.
  *
- *   node tools/audio-pipeline/audio-pipeline.mjs analyse [--only text] [--jobs N]
- *   node tools/audio-pipeline/audio-pipeline.mjs process [--only text] [--jobs N]
+ *   node tools/audio-pipeline/audio-pipeline.mjs analyse [--only text] [--jobs N] [--dry-run]
+ *   node tools/audio-pipeline/audio-pipeline.mjs process [--only text] [--jobs N] [--dry-run]
  *   node tools/audio-pipeline/audio-pipeline.mjs verify  [--only text] [--jobs N]
  *   node tools/audio-pipeline/audio-pipeline.mjs upload  [--dry-run]
  *   node tools/audio-pipeline/audio-pipeline.mjs status
@@ -12,6 +12,10 @@
  * --sandbox <dir> (analyse, process, verify): write the library and its record into <dir> instead, so a sound can
  * be processed and verified exactly as it would ship without reaching the live server (the auto-sync ships
  * audio/library/ and data/ by itself). Made sounds held for Ingram's ear are processed only there (core/made.mjs).
+ *
+ * --dry-run (analyse, process): what a real run would add, remove, correct and encode, with nothing written to the
+ * library or its record (core/dry-run.mjs). A real process run is shown this way first, to the Boss (bi-1sv).
+ * The in-tray's music/modular_music/ is never taken in: the dynamic-music tools own it (core/sources.mjs).
  *
  * Nothing in audio/in-tray/ is ever modified, moved or deleted. Processed
  * files go to audio/library/ (gitignored); what they are is recorded in
@@ -29,6 +33,8 @@ import { planEncode, secondPassCorrection } from "./core/encode-plan.mjs";
 import { assignIds, libraryDocument, libraryEntry, needsEncode, summariseRun } from "./core/library-build.mjs";
 import { verifyEntry, summariseVerification } from "./core/verify.mjs";
 import { heldReason, isMade, madeProblems, pipelineAsset, runPaths } from "./core/made.mjs";
+import { librarySources, licenceHold, ownedElsewhere } from "./core/sources.mjs";
+import { diffLibraries, describeDiff } from "./core/dry-run.mjs";
 import { analyseFile, decodeCheck, encodeFile, locateFfmpeg, probeFile } from "./adapters/ffmpeg.mjs";
 import { cachedSha256, listAudioFiles, mapLimit, openCache, readJson, sha256File, writeJson } from "./adapters/files.mjs";
 
@@ -60,14 +66,17 @@ function parseArgs(argv) {
 const log = (...args) => console.log(...args);
 
 /** Scan, hash, probe and measure every source; propose a classification for each. */
-async function analyse({ only, jobs, paths: P }, tools) {
+async function analyse({ only, jobs, paths: P, write = true }, tools) {
   const previous = readJson(P.libraryJson, null) ?? (P.previousLibraryJson ? readJson(P.previousLibraryJson, null) : null);
   const review = readJson(P.reviewJson, { decisions: {} });
   const hashCache = openCache(P.cache, "hashes");
   const analysisCache = openCache(P.cache, "analysis");
 
-  const files = listAudioFiles(P.inTray);
+  // Other tools' folders are never the library's (core/sources.mjs): the modular-music stems are layered by the
+  // dynamic-music tools and must never shuffle into a playlist pool.
+  const { kept: files, left } = librarySources(listAudioFiles(P.inTray));
   log(`Found ${files.length} source files under audio/in-tray/.`);
+  for (const { dir, count } of left) log(`  left alone: ${count} file(s) in ${dir}/, ${ownedElsewhere(dir).owner}'s`);
 
   let hashed = 0;
   const sources = await mapLimit(files, 4, async (file) => {
@@ -131,9 +140,15 @@ async function analyse({ only, jobs, paths: P }, tools) {
   });
   analysisCache.flush();
 
-  // Made sounds held for Ingram's ear stay out of the real library (core/made.mjs); a sandbox run keeps them.
+  // Made sounds held for Ingram's ear (core/made.mjs), and new files from folders whose licence is not yet known
+  // (core/sources.mjs), stay out of the real library; a sandbox run keeps them. "New" is judged against the real
+  // library on record, even in a sandbox.
   const listed = entries.filter(Boolean);
-  const reasons = new Map(listed.map((e) => [e.id, heldReason(e.source?.path, review.decisions?.[e.id])]));
+  const real = P.previousLibraryJson ? readJson(P.previousLibraryJson, null) : previous;
+  const recorded = new Set((real?.assets ?? []).map((e) => e.id));
+  const reasons = new Map(
+    listed.map((e) => [e.id, heldReason(e.source?.path, review.decisions?.[e.id]) ?? licenceHold(e.source?.path, recorded.has(e.id))])
+  );
   for (const e of listed) if (reasons.get(e.id)) log(`  held${P.sandbox ? " (kept in the sandbox)" : ""}: ${e.id}, ${reasons.get(e.id)}`);
 
   const doc = libraryDocument({
@@ -142,13 +157,18 @@ async function analyse({ only, jobs, paths: P }, tools) {
     generatedAt: new Date().toISOString(),
     root: AUDIO_ROOT
   });
+  if (!write) {
+    log(`Measured ${done} new file(s). Wrote nothing (dry run): ${doc.assets.length} assets would be recorded.`);
+    return { doc, sources, ids, previous };
+  }
   writeJson(P.libraryJson, doc);
   log(`Measured ${done} new file(s). Wrote ${path.relative(REPO_ROOT, P.libraryJson)} (${doc.assets.length} assets).`);
   return { doc, sources, ids };
 }
 
 /** Encode everything whose plan changed or whose output is missing, then measure the result. */
-async function processLibrary({ only, jobs, paths: P }, tools) {
+async function processLibrary({ only, jobs, paths: P, dryRun }, tools) {
+  if (dryRun) return dryRunProcess({ only, jobs, paths: P }, tools);
   const { doc, sources, ids } = await analyse({ only: null, jobs, paths: P }, tools);
   const review = readJson(P.reviewJson, { decisions: {} });
   const sourceById = new Map(sources.map((s) => [ids.get(s.relPath), s]));
@@ -238,6 +258,34 @@ async function processLibrary({ only, jobs, paths: P }, tools) {
   return doc;
 }
 
+/**
+ * `process --dry-run`: the analysis and every plan a real run would make, compared with the library on record, and
+ * nothing written to the library or its record (only the gitignored measurement cache fills up). A real process run
+ * is shown this way first, because library.json and audio/library/ reach the live server by themselves (bi-1sv).
+ */
+async function dryRunProcess({ only, jobs, paths: P }, tools) {
+  const before = readJson(P.libraryJson, null);
+  const { doc } = await analyse({ only: null, jobs, paths: P, write: false }, tools);
+  const review = readJson(P.reviewJson, { decisions: {} });
+  const encodes = [];
+  for (const entry of doc.assets) {
+    if (only && !entry.source.path.toLowerCase().includes(only.toLowerCase()) && !entry.id.includes(only.toLowerCase())) continue;
+    const decision = review.decisions?.[entry.id];
+    const asset = pipelineAsset(effectiveAsset(entry, decision), decision);
+    if (asset.status === "rejected") continue;
+    let plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis });
+    if (entry.encode?.baseHash === plan.baseHash && entry.encode?.gainCorrectionDb) {
+      plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis, gainCorrectionDb: entry.encode.gainCorrectionDb });
+    }
+    const outputPath = path.join(P.library, ...plan.outputRel.split("/"));
+    const outputSha256 = existsSync(outputPath) ? await sha256File(outputPath) : null;
+    const verdict = needsEncode({ plan, previousEncode: entry.encode, outputSha256 });
+    if (verdict.needed) encodes.push({ id: entry.id, reason: verdict.reason });
+  }
+  log(describeDiff(diffLibraries(before, doc), encodes));
+  return doc;
+}
+
 async function cachedOutputSha(cache, outputPath) {
   const st = statSync(outputPath);
   const hit = cache.get(outputPath);
@@ -312,7 +360,7 @@ export async function main(argv = process.argv.slice(2)) {
   }
   const tools = await locateFfmpeg();
   log(`Using ffmpeg ${tools.version}`);
-  if (opts.command === "analyse" || opts.command === "analyze") return analyse(opts, tools);
+  if (opts.command === "analyse" || opts.command === "analyze") return analyse({ ...opts, write: !opts.dryRun }, tools);
   if (opts.command === "process") return processLibrary(opts, tools);
   if (opts.command === "verify") return verify(opts, tools);
   throw new Error(`Unknown command "${opts.command}". Try: analyse, process, verify, upload, status.`);

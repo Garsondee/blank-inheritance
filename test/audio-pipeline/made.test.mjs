@@ -16,6 +16,26 @@ test("a made sound is one under made/, and only there", () => {
   assert.equal(isMade(undefined), false);
 });
 
+test("a made sound is recognised by the path library.json records, which is the one the pipeline passes", () => {
+  // The first version knew only "made/...", while every entry's source.path reads "audio/in-tray/made/...",
+  // so nothing was ever held. These are the real shapes, from libraryEntry().
+  assert.equal(isMade("audio/in-tray/made/kamo-ya-quack-song.wav"), true);
+  assert.equal(isMade("audio\\in-tray\\made\\kamo-ya-quack-song.wav"), true);
+  assert.equal(isMade("audio/in-tray/music/made/x.wav"), false);
+  assert.match(heldReason("audio/in-tray/made/kamo-ya-quack-song.wav", { made: record, status: "proposed" }), /waiting for Ingram's ear/);
+  assert.equal(heldReason("audio/in-tray/music/battle/a.mp3", undefined), null);
+});
+
+test("the pipeline holds made sounds by the entries it builds, and lists sources only through librarySources", async () => {
+  const { libraryEntry } = await import("../../tools/audio-pipeline/core/library-build.mjs");
+  const entry = libraryEntry({ id: "kamo-ya-quack-song", relPath: "made/kamo-ya-quack-song.wav", sha256: "x", bytes: 1, probe: {}, analysis: {}, proposal: {} });
+  assert.ok(heldReason(entry.source.path, { made: record }), `held by its own source.path (${entry.source.path})`);
+  const { readFileSync } = await import("node:fs");
+  const cli = readFileSync(new URL("../../tools/audio-pipeline/audio-pipeline.mjs", import.meta.url), "utf8");
+  assert.match(cli, /librarySources\(listAudioFiles\(P\.inTray\)\)/, "the in-tray is never listed without the modular-music guard (bi-1sv)");
+  assert.match(cli, /heldReason\(e\.source\?\.path/, "held by the entry's recorded source path");
+});
+
 test("how it was made: the tool, its exact arguments and its sources are all required", () => {
   assert.deepEqual(madeProblems({ made: record }), []);
   assert.deepEqual(madeProblems({ made: { ...record, sources: [] } }), [], "a sound made from nothing has an empty list");
