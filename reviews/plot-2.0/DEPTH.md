@@ -2597,7 +2597,8 @@ once he has told them (D161).
 - **Level.** ◇ 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
   equals of the founders". The table never sees it. What it tells them comes through play: nothing they try on him
   works, he sees what they hide with no roll, and no check of theirs finds out who he is.
-- **Statblock.** Wanted: asked of the NPC Agent.
+- **Statblock.** The NPC Agent's, data/npcs/mordant.json in the repository: NPC Core's Peerless Healer, raised to
+  level 15 and made a skeleton, for talk only (provisional).
 
 **Handout · The note on the desk.** Its words are the scene's: *T. Six of six. Keep them together. Talk to me
 before anyone talks to them. S.*, or, if one recruit is made, *T. Five of six. The sixth is made. Keep them

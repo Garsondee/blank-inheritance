@@ -140,7 +140,7 @@
    "closed": "2026-11-22T17:46:53.384Z",
    "seen": {
     "colour": "red",
-    "note": "\"Walk first\" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.\n\nAlso, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... ",
+    "note": "\"Walk first\" - what does this mean? A needlessly mysterious way of saying that Nozomi was meant to be a pilot.\n\nAlso, how can Nozomi be a leader of Section Four but also refuse the draft? I like the idea of a pilot choosing to turn away from their job because they see the Watcher but it makes no sense for them to lead a unit, but also be being drafted....... Plot inconsistency. We want there to be a mysterious gap in the roster, but what would happen to Nozomi if they refused to be a pilot? That's a court martial isn't it? Unless they disappear in which case they are AWOL. Both are interesting options.",
     "deleted": false
    }
   },
@@ -160,10 +160,15 @@
    "updated": "2026-11-23T17:09:19.311Z",
    "status": "open",
    "deleted": false,
-   "noteId": null,
-   "harvested": null,
+   "noteId": "N054",
+   "harvested": "2026-11-24T20:53:44.397Z",
    "did": "",
-   "closed": null
+   "closed": null,
+   "seen": {
+    "colour": "red",
+    "note": "We need to get rid of the Claude attribution in this document. Ideally we don't see 'This is yours' or 'this is mine' or 'Yours to strike' - we take these and naturally fold them into the prose. We can retain the reason for decisions but saying who wrote what isn't really helpful. If I read plot I don't like I'll mark it regardless of who wrote it. This is a complaint about the overall procedure and not this specific bit of text.\n",
+    "deleted": false
+   }
   }
  ]
 }
