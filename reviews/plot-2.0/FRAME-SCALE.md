@@ -331,6 +331,12 @@ these are the things bolted on. Every one is mine (◇), for our talk.
      foe from it.
 
    A player changes vehicle between fights to change their game.
+
+   **One player controls one machine** (your table preference of 24 November: several players controlling one
+   vehicle "doesn't tend to work very well"). Checked against the whole design: every Frame and every vehicle has
+   one pilot, who alone spends its actions and owns its sheet (D158). A recruit carried aboard (the helicopter's
+   passenger, the truck's crew, three pulled out by a Runner) acts with their own three actions from it: they shoot,
+   spot or cast, and never steer it. No machine here needs two players to work it.
 6. **Weak points turn teamwork into damage.** Every Frame-scale foe has one or two, hidden. A vehicle or anybody on
    foot finds them (Perception, or Recall Knowledge, against the foe's DC). A found weak point leaves the foe
    off-guard, and a critical hit on it adds an effect of its own: staggered, slowed, a tool torn away.
