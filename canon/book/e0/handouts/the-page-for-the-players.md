@@ -3,7 +3,7 @@ id: the-page-for-the-players
 title: The page for the players
 from: DEPTH.md, the gallery, Handout · The page for the players
 ---
-<p><strong>How long.</strong> The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty of them.</p>
+<p><strong>How long.</strong> The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty of those evenings.</p>
 <p><strong>What it holds.</strong> The people here talk as harshly as real people do. Before we start, we agree our lines and veils, and the table's safety tool.</p>
 <p><strong>How deadly.</strong> The hard fights are hard. But no recruit dies unless their player chooses it. If yours would die, they drop out of the fight alive instead, and the fight ends another way: they are captured or rescued, they surrender, or their side pulls back.</p>
 <p><strong>When you miss an evening.</strong> Your recruit is away on another duty, or kept in by the doctors, and comes to no harm.</p>

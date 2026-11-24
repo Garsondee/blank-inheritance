@@ -12,7 +12,7 @@ The point: Session 0, out of character, with nothing rolled: the six players hea
 ## Open
 Read the page for the players to the whole table first, before anybody makes a recruit. Each player keeps a copy. About twenty minutes.
 
-> How long. The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty of them.
+> How long. The adventure runs on Monday evenings, for about four or five years. Book One is twenty to forty of those evenings.
 >
 > What it holds. The people here talk as harshly as real people do. Before we start, we agree our lines and veils, and the table's safety tool.
 >

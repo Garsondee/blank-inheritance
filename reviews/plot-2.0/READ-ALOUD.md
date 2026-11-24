@@ -179,6 +179,12 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 24 November 2026 · a fix to the first pass (the Boss's ear)
+
+- *How long* (P3): a trim to stay under the corpus word cap made it "Book One is twenty to forty of them". Aloud,
+  "them" reaches back to the nearest plural, "years". It is "of those evenings" again. The lesson: re-read every
+  trim against the lodestones, since a cut can bring a fault back.
+
 ### 24 November 2026 · the first pass, from the Induction to the end of The Road In
 
 Every spoken line of the 15 live pages (119 lines) was read aloud against both lodestones. No plot fact, name or
