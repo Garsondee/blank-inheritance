@@ -33,6 +33,7 @@ do one job two ways.
 | **Book** (new) | The words: the GM Book page for each scene, made from `DEPTH.md` and the scene's card: Open, Play and Land, its checks and chips, its handouts and objectives; readability and good writing in every line Ingram reads at the table, aloud or to herself, by the read-aloud pass (`READ-ALOUD.md`), for every scene now and to come (24 November) |
 | **QA** (new) | The proof: it plays each built scene in the playtest rig and reads its page against `DEPTH.md` with fresh eyes. It reports, and never fixes |
 | **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, working with the Audio Technician Agent on every scene with ambience or music (24 November), and asks it for any sound the library lacks |
+| **Quartermaster** (new) | Everything the six can own and get (`QUARTERMASTER.md`): the budget for six by level and the ledger that keeps them on it; the stipend; promotion; what each scene holds to find and take, listed for the Rules Agent's mechanics pass; the stores' items, from sf2e's compendium in Kurose's words; the shops' stock; the players' requests for gear made for them (D149); and the Foundry pieces for giving items and paying credits. It proposes the story of it, and the Plot Agent writes it |
 | **Video Director** (new) | The opening titles, made new (bi-aw6, D165): the cut, the type, the motion and the render, to "Heroes". Its pictures come from the Midjourney Agent, its sound from the Audio Technician Agent, and any hint at a secret goes past the Plot Agent first. It is not on the line: "a special agent who isn't needed most of the time" (24 November) |
 
 Each agent owns its files. An agent who needs something in another's files asks the owner.
@@ -299,5 +300,9 @@ agents do not commit.
   Its first task: to say which libraries and tools it would like.
 - **Video Director Agent**, above, started by the Boss at Ingram's word on 24 November (Opus 5.5, medium effort), free to
   install the libraries and fonts it needs, with "plenty of artistic freedom" for its first pass.
+- **Quartermaster Agent**, above, started by the Boss on 25 November, when Ingram chose "New session" for it. She had
+  written: "We ALSO need to have someone (an agent) be in charge of making sure that scenes can contain items which the
+  players can take... We've almost certainly overlooked this", and asked for a stipend. Its first task, an audit and a
+  plan, is `QUARTERMASTER.md`.
 - Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry
   (bi-a67.36): Episode Two's Scenes 4 to 8 wait on them. Its start is Ingram's word.
