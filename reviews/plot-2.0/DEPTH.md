@@ -773,7 +773,8 @@ Then the record was sealed.
 (This does a great deal of work. The world was given four heroes who closed the rift. The powers kept the finding
 that those four opened it, and so did the accuser. They kept one thing even from him: that two people had come
 back. From that day the founders have been heroes on sufferance. It is why they do what the Council tells them. It
-is why the canon's school history "never says how the rift opened". And it is the lever Baldwin pulls in 4808.)
+is why the history every school teaches never says how the rift opened. And it is the lever Baldwin pulls in
+4808.)
 
 (The nun who got away: the four brought her to the Sitting. The court heard her behind closed doors, because it
 was sitting on the four and not on him, and her sworn statement went into the strongbox with everything else when
@@ -789,12 +790,12 @@ was lit again by those who still served her. Its last working tore the sky. Four
 fought the lighthouse's monsters all that spring, carried a goddess's gift into the rift and closed it, and the
 lost are mourned to this day. There is no ship in it, and no mitflit.
 
-(The world does not know that Anabala is a mitflit, nor that mitflits had any part in First Impact; any hint that
-mitflits can wake the makers' technology is kept secret; the Council knows, and told very little; and the official
-account is sanitized, and very different from what happened. The reason: if the world thought mitflits even partly
-to blame for the rift, it would punish them for a disaster they did not cause. The cover: the Gauntlight was a
-real horror, and the four really were there that spring, so the lie is made of true pieces, which is why it has
-lasted. Your four old players will laugh when they hear it. They know that it was a vial, and two natural ones.)
+(Why the account leaves the mitflits out. The world does not know that Anabala is a mitflit, or that mitflits had
+any part in First Impact, and any hint that they can wake the makers' technology is kept secret. The Council
+knows, and told very little. Its reason is protection: if the world thought mitflits even partly to blame for the
+rift, it would punish them for a disaster they did not cause. Its cover is the Gauntlight, a real horror, where
+the four really were that spring, so the lie is made of true pieces, and that is why it has lasted. Your four old
+players will laugh when they hear it. They know that it was a vial, and two natural ones.)
 
 (The approved picture (D138). It was painted in Absalom in 4726, to fit this account: four tall, handsome humans
 in old coats. It is four courtesies, agreed in one room. Anabala asked not to be painted as she is. The churches
@@ -809,14 +810,15 @@ and the island hangs it as four tall portraits down a corridor.)
 sealed. They could not be punished: they had done nothing but hold a line until it took them. So in 4726 the
 Council did something generous and careful at once. Among the things brought out of the opened ship were jars of
 the ship's own medicine, and the ship's own mind could say what they were for. The Council's physicians put it
-into the blood of two human mages, with whatever magic would hold it there, and those two stopped growing old.
+into the blood of the two, with whatever magic would hold it there, and those two stopped growing old.
 
 (The two are kept ageless, so that they are with the four in every flashback, and this is how your table first
 meets the ship's medicine: as a kindness, done to two of their own characters. It is also a leash. The machines in
-the blood must be fed, and the feed is in the Council's keeping. Two people who know the worst secret in the world
-will need the Council's stores for as long as they live. Where they are in 4921: alive, and still kept. What they
-have been doing all this time is the first thing you ask their two players, on the evening those characters are
-handed out.)
+the blood must be fed, and the feed is the Council's to give. Two people who know the worst secret in the world
+need the Council for as long as they live. Where the feed comes from changes in 4884, and section 13 says how, but
+it has always been the Council's money. Where they are in 4921: alive, and still kept. Who they are is their
+players' to say, and you ask those two players for it, a class and a few basic facts, on the evening those
+characters are handed out (D163).)
 
 **Second, the world tried to destroy what was in the ship.** It tried for a year and could not. Nothing on
 Golarion was strong enough, and much of it healed itself.
@@ -860,9 +862,9 @@ ever since to learn the day, and their magic gives no answer at all. The public 
 
 (Who answered: it was Sarenrae, one of the gods who kept silent when the second ship was buried. She gave the
 place, and not the reason. It is half a confession, from a goddess of honesty who had just lost an arm. It also
-gave the Compact's "one distant place" an address. That is why, fifty years later, the four carried the second
-vial of the ship's fuel across the world to the very spot where the next rift was foretold. The Compact required
-everything in one place, and this was the place.)
+gave the Compact's "one distant place" an address. That is why, in 4771, the four carried the second vial of the
+ship's fuel across the world to the very spot where the next rift was foretold. The Compact required everything in
+one place, and this was the place.)
 
 In 4726 the four signed a charter, and the Directorate existed. It had two jobs: be there next time, and make the
 answer faster. The charter made the four its Directors.
@@ -879,57 +881,57 @@ machine, each one able to mend itself and find its neighbours. For ten thousand 
 a ship. They watched, and they reported what they saw to a mind that decided what it meant. Now there was no hull,
 and the mind was back in the wreck, weakened and out of reach. What was left was the watching.
 
-(If you take the offer in section 8, it was strong enough within sixteen days to be fought on that same deck, by
-four people who took it for the ship's guardian, and was scattered a second time.)
+(Within sixteen days it was strong enough to be fought on that same deck, as section 8 tells, by four people who
+took it for the ship's guardian. It was scattered a second time.)
 
-Over the next three years it gathered itself, above the wreck, into a swarm as thin as breath. It is not a
-creature. It has no body, only numbers: a cloud of machines too small and too thinly spread to see, which pass
+Over the next three years it gathered itself, above the wreck, into a swarm as thin as breath. There is no
+creature in it: no body, only numbers, a cloud of machines too small and too thinly spread to see, which pass
 through walls and through people like smoke. It is invisible to the eye. It is also invisible to every kind of
-magic by which a god or a wizard sees, because it is the makers' work, and the makers' work is beyond them. All of
-Golarion's divination has looked straight through it for two hundred years.
+magic by which a god or a wizard sees, because it is the makers' work, and the makers' work lies outside them. All
+of Golarion's divination has looked straight through it for two hundred years.
 
 It has one purpose, the one it was built with: to observe, and to keep the record. And it could hear one thing it
-understood: a ship of its own kind, calling, on the far side of the world. It was a navigation system. Finding the
-way to a ship was the whole of what it was. So it went. It took more than forty years to drift across the world.
-In 4768 it arrived over an empty bay with a black rock in it, spread itself out above the water, and waited to be
-taken aboard and carried home.
+understood: a ship of its own kind, calling, a world away. It was a navigation system. Finding the way to a ship
+was the whole of what it was. So it went. It took more than forty years to drift across the world. In 4768 it
+arrived over an empty bay with a black rock in it, spread itself out above the water, and waited to be taken
+aboard and carried home.
 
 Nobody came. The ship beneath was sealed in rock, with no waking crew and no eyes of its own.
 
 (That is the centre of the whole campaign, put as plainly as it can be. Over Kurose there is a pair of eyes with
-no ship. Under Kurose there is a ship with no eyes. Each has been waiting for the other for two hundred years, and
-neither knows the other is there. Everything in Books One to Four that looks like an attack on the city is one
-half of that, trying to reach the other half. It is why the best ending brings them together, and destroys
-neither.)
+no ship. Under Kurose there is a ship with no eyes. The eyes have hung over the bay since 4768, and the ship has
+called from under it for nine thousand years, and neither knows the other is there. Everything in Books One to
+Four that looks like an attack on the city is one half of that, trying to reach the other half. It is why the best
+ending brings them together, and destroys neither.)
 
 Three years later people arrived, and started to build. The swarm has watched every day of Kurose's life since
 before there was a Kurose: every house going up, every birth, every tram. It watches with deep fascination and
 very little understanding, because it was never meant to decide what things mean. That was Mother's work, and the
 crew's. With no mitflit to guide it, it is an instrument left switched on in an empty room.
 
-It is not evil, and it wants nothing from anybody.
+It means no harm, and it wants nothing from anybody.
 
-(Your Core says that Claude plays the Watcher. This is why the part fits: it observes everything, and understands
-little until somebody guides it.)
+(Claude plays the Watcher. The part fits: it observes everything, and understands little until somebody guides
+it.)
 
 ## 11. Kurose · 4771 to 4797
 
 In 4771 the Directorate packed up everything it had and crossed the world: a convoy most of a year at sea, with
 the first five of its terrible weapons in the holds.
 
-The four rowed out to a black rock that no fisherman would land on. Under four thousand years of blown grit they
-found what nobody on that coast had ever known was there: a single enormous door, set flat into the rock, and
-sealed. One of them was a mitflit, so it opened. Beneath it a shaft went straight down, perfectly round, with
-walls as smooth as the inside of a gun barrel. At the bottom they found the dig face where the work had stopped,
-and hundreds of bodies lying in neat rows.
+The four rowed out to a black rock that no fisherman would land on. Under more than four thousand years of blown
+grit they found what nobody on that coast had ever known was there: a single enormous door, set flat into the
+rock, and sealed. One of them was a mitflit, so it opened. Beneath it a shaft went straight down, perfectly round,
+with walls as smooth as the inside of a gun barrel. At the bottom they found the dig face where the work had
+stopped, and hundreds of bodies lying in neat rows.
 
 They were not what Anabala expected. Every mitflit she had ever known, herself included, was small. These were
 tall, blue and fine-boned, like elves carved out of evening. She was looking at what her people had been. And she
 could tell that they were not dead.
 
-(What this moment is for her. Your canon calls the sleepers High mitflits. A very small old woman, who has spent
-five hundred years trying to lift her people back up, stands in front of three thousand of them as they were meant
-to be, switched off.)
+(What this moment is for her. A small blue woman, old in years and young in body, who has spent centuries trying
+to lift her people back up, stands in front of what they were meant to be: hundreds of them at the dig face, and
+thousands more in the sealed halls above, switched off. These are the High mitflits of section 4.)
 
 Three decisions were made at the bottom of that shaft, and the island your players walk on is built from them.
 
@@ -942,8 +944,8 @@ Then they struck a bargain with the court of Minkai. The Directorate told the co
 Minkai gave it the Rock, and nothing but the Rock, and made one condition of its own: on the day, the city is to
 be sealed.
 
-And they began, quietly, to dig. They have been digging for a hundred and fifty years. They have finished the job
-the diggers started.
+And from 4772 they dug on, down from where the diggers had stopped, and never said what they were digging towards.
+About two years ago they finished the job the diggers started.
 
 (What the Shaft looks like, because your players are meant to notice. The upper half is the makers' work: round,
 exact, the stone cut as cleanly as cheese. The lower half is the Directorate's, and beside the upper half the best
@@ -998,12 +1000,12 @@ away. The Banker, Abadar's, rings for a fraud. Old Salt, Gozreh's, rings for the
 count says how bad, and which bells says what kind. But the warning is vague. It comes an hour ahead, or a day. It
 never says where.
 
-That vagueness made a profession. In 4790 a small office opened at the foot of the hill, with two clerks and a
-brass recorder that marks every stroke of every bell on a strip of paper. It has kept every strip since. And in
-every temple, and in the back rooms of bookmakers and insurers, there are people who read the bells as others read
-rainfall. They can tell you that the Banker has rung on the eve of four of the harbour's last five bankruptcies,
-or that a two with Old Salt in it means a wreck six times in ten. Most of them are priests. They work like
-actuaries.
+That vagueness made a profession. In 4790 a small office opened at the foot of the hill, with two clerks, a
+ledger, and a brass recorder with twenty pens, one for each bell, that marks every stroke on a strip of paper. It
+has kept every strip since. And in every temple, and in the back rooms of bookmakers and insurers, there are
+people who read the bells as others read rainfall. They can tell you that the Banker has rung on the eve of four
+of the harbour's last five bankruptcies, or that a two with Old Salt in it means a wreck six times in ten. Most of
+them are priests. They work like actuaries.
 
 (Why the Readers are given this much room. They matter to the plot twice. They are how a clue can sit in plain
 figures for a hundred and thirty years without anyone seeing it. And they are the one group in the city whose
