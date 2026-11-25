@@ -66,6 +66,7 @@
     "book:check": "node tools/book/build.mjs check",
     "test:book": "node --test \"test/book/*.test.mjs\"",
     "book:edits": "node tools/book/edits.mjs",
+    "notes": "node tools/session-notes/home.mjs",
     "atlas": "node tools/atlas/atlas.mjs"
   },
   "devDependencies": {

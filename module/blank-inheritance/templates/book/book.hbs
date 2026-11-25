@@ -43,6 +43,7 @@
           <button type="button" class="bi-book__tool {{#if (eq drawer 'people')}}is-on{{/if}}" data-action="drawer" data-drawer="people" aria-pressed="{{#if (eq drawer 'people')}}true{{else}}false{{/if}}" title="Make someone, or bring one in from the compendium, and put them on the stage"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Bring on</button>
           <button type="button" class="bi-book__tool {{#if (eq drawer 'trackers')}}is-on{{/if}}" data-action="drawer" data-drawer="trackers" aria-pressed="{{#if (eq drawer 'trackers')}}true{{else}}false{{/if}}" title="Keep score of any task: progress, influence, a chase, an infiltration, a countdown"><i class="fa-solid fa-bars-progress" aria-hidden="true"></i> Trackers</button>
           <button type="button" class="bi-book__tool {{#if (eq drawer 'record')}}is-on{{/if}}" data-action="drawer" data-drawer="record" aria-pressed="{{#if (eq drawer 'record')}}true{{else}}false{{/if}}"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'notes')}}is-on{{/if}}" data-action="drawer" data-drawer="notes" aria-pressed="{{#if (eq drawer 'notes')}}true{{else}}false{{/if}}" title="Your notes for Claude: what the players want to do next, and what they thought. End the session here."><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Notes</button>
           <button type="button" class="bi-book__tool" data-action="locations" title="The Location Editor on the Campaign Map: place a scene, draw a building or a pin"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Map</button>
           <button type="button" class="bi-book__tool {{#if improvising}}is-on{{/if}}" data-action="improvise" aria-pressed="{{#if improvising}}true{{else}}false{{/if}}" title="The table went somewhere nobody planned: make a page for it now"><i class="fa-solid fa-plus" aria-hidden="true"></i> New scene</button>
           {{#if canEdit}}<button type="button" class="bi-book__tool {{#if editing}}is-on{{/if}}" data-action="editPage" aria-pressed="{{#if editing}}true{{else}}false{{/if}}" title="Rewrite this page. Your words are kept on the server the moment you save."><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit page</button>{{/if}}
@@ -814,6 +815,23 @@
       {{/if}}
 
       {{!-- ====================================================== drawers --}}
+      {{#if notes}}
+      <aside class="bi-book__drawer bi-notes" aria-label="Your notes for Claude">
+        <header class="bi-book__drawerhead">
+          <h2><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Notes for Claude</h2>
+          <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="notes">Close</button>
+        </header>
+        {{#if notes.ended}}<p class="bi-notes__ended" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Saved for Claude: the evening of {{notes.ended.day}}, ended {{notes.ended.at}}. Claude brings these notes home before planning the next evening.</p>{{/if}}
+        <textarea name="bi-notes" class="bi-notes__box" spellcheck="true" aria-label="Your notes for Claude" placeholder="What do they want to do next? What did they think? Anything for Claude.">{{notes.text}}</textarea>
+        <p class="bi-notes__status" aria-live="polite">{{notes.status}}</p>
+        <div class="bi-notes__end">
+          <button type="button" class="bi-book__oneway {{#if notes.armedEnd}}is-armed{{/if}}" data-action="notesEnd">
+            {{#if notes.armedEnd}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: end the session and save these notes for Claude{{else}}<i class="fa-solid fa-moon" aria-hidden="true"></i> End the session{{/if}}
+          </button>
+          <span class="bi-lever__hint">It saves your notes with tonight's record. It changes nothing in the world.</span>
+        </div>
+      </aside>
+      {{/if}}
       {{#if (eq drawer "stage")}}
       <aside class="bi-book__drawer bi-stagedrawer" aria-label="The stage">
         <header class="bi-book__drawerhead">

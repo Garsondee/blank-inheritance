@@ -18,6 +18,10 @@ Read-only in that direction: nothing here is ever pushed back.
   by `foundry/book.mjs` a moment after every change. A world setting never leaves the
   server, so this is how a debrief learns what the evening set (design/session-cycle.md).
   Flat under `storage/` for the same reason as the chat logs. Tracked.
+- **`session-notes/`** — Ingram's end-of-session notes from the GM Book's notepad, one evening per
+  `<date>.json` (as saved) and `<date>.md` (her notes word for word, then what went live, ticked, ended and
+  rolled). Brought home by `npm run notes` (design/session-notes.md); read the newest first when planning the
+  next evening. Tracked.
 - **`scene-edits/`** — every edit Ingram makes in the Scene Runner's edit sheet,
   byte for byte as it came off the server (hash-checked), pulled and merged by
   `tools/scene-edits` (design/scene-edits.md). Tracked in git: the record of

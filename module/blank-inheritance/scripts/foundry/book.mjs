@@ -82,6 +82,7 @@ import {
 } from "./book-haunts.mjs";
 import { sectionsOf } from "../core/book/sections.mjs";
 import { SOMETHING_ELSE, asksForEnding, endingLogLine, endingsOf, recordEnding } from "../core/book/endings.mjs";
+import { endSession, registerSessionNotesSettings, saveNotesText, sessionNotes } from "./session-notes.mjs";
 import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
@@ -174,6 +175,7 @@ const ARM_MS = 6000;
 /* ------------------------------------------------------------------ settings and state */
 
 export function registerBookSettings() {
+  registerSessionNotesSettings();
   // The haunts' decks, the places' attitudes and the factions' standing (core/event-deck.mjs, core/haunt-regulars.mjs,
   // D050 to D052): the Book runs the haunts now, so it registers them and redraws when they change.
   registerDeckSettings(() => refreshBook());
@@ -750,6 +752,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       endingPick: GMBook.#onEndingPick,
       endingElse: GMBook.#onEndingElse,
       endingDismiss: GMBook.#onEndingDismiss,
+      notesEnd: GMBook.#onNotesEnd,
       askPlayers: GMBook.#onAskPlayers,
       closeQuestion: GMBook.#onCloseQuestion,
       pickByHand: GMBook.#onPickByHand,
@@ -836,6 +839,14 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   #armed = null;
   // The section whose ending is being asked, in place on its card: { sceneId, key } (design/book-follows-the-table.md §1b).
   #asking = null;
+  // The notepad (design/session-notes.md): what she is typing, held here so a redraw never costs a word; when it was
+  // last saved; her place in the box across a redraw; and the evening End the session just closed, to say so.
+  #notesDraft = null;
+  #notesSaved = null;
+  #notesSaving = false;
+  #notesTimer = null;
+  #notesCaret = null;
+  #notesEnded = null;
   #armTimer = null;
   #readOut = null;
   #focus = null;
@@ -954,6 +965,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
           : id === "play" ? view.leverCounts?.available ?? 0 : id === "land" ? view.landings?.length ?? 0 : view.open?.read?.length ?? 0
       })),
       drawer: this.#drawer,
+      notes: this.#drawer === "notes" ? this.#notesContext() : null,
       textSize: textSizeView(setting(SETTING_TEXT, 1)),
       adminOpen: Boolean(foundry.applications.instances.get("bi-admin")?.rendered),
       armedGoLive: this.#armed === "goLive",
@@ -972,8 +984,31 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
+  async _preRender(context, options) {
+    await super._preRender?.(context, options);
+    const box = this.element?.querySelector?.("textarea[name='bi-notes']");
+    this.#notesCaret = box && document.activeElement === box ? { start: box.selectionStart, end: box.selectionEnd, scroll: box.scrollTop } : null;
+  }
+
   _onRender(context, options) {
     super._onRender?.(context, options);
+    // The notepad: every keystroke is held here, saved 0.6 s after she stops and when she leaves the box; her place in
+    // it survives a redraw (design/session-notes.md).
+    const notesBox = this.element.querySelector("textarea[name='bi-notes']");
+    if (notesBox) {
+      notesBox.addEventListener("input", () => {
+        this.#notesDraft = notesBox.value;
+        clearTimeout(this.#notesTimer);
+        this.#notesTimer = setTimeout(() => this.#saveNotes(), 600);
+      });
+      notesBox.addEventListener("blur", () => this.#saveNotes());
+      if (this.#notesCaret) {
+        const { start, end, scroll } = this.#notesCaret;
+        notesBox.focus({ preventScroll: true });
+        notesBox.setSelectionRange(start, end);
+        notesBox.scrollTop = scroll;
+      }
+    }
     this.element.classList.toggle("bi-book--open", this.#open);
     // The party while split: each player's destination, which the GM can still change after Go.
     for (const select of this.element.querySelectorAll("select[data-bi-reassign]")) {
@@ -1347,6 +1382,78 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await updateBook((s) => recordEnding(s, scene, asking.key, { ending, note, at, cast: castIndex(book), names: partyNames() }));
     const text = endingLogLine(section?.title ?? asking.key, scene, asking.key, ending, note);
     if (text) await recordLogEntry({ text, nowIso: new Date(at).toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+    this.render();
+  }
+
+  /* ---------------------------------------------------------------- the notepad (design/session-notes.md) */
+
+  #notesContext() {
+    const notes = sessionNotes();
+    const time = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) : null);
+    const ended = this.#notesEnded;
+    return {
+      text: this.#notesDraft ?? notes.current?.text ?? "",
+      status: this.#notesSaving ? "Saving…" : this.#notesSaved ? `Saved ${time(this.#notesSaved)}` : notes.current ? `Saved ${time(notes.current.updatedAt)}` : "",
+      armedEnd: this.#armed === "endSession",
+      ended: ended
+        ? {
+            day: new Date(ended.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" }),
+            at: time(ended.endedAt)
+          }
+        : null
+    };
+  }
+
+  /** Save what is in the box now (on a pause in typing, and when she leaves the box). */
+  async #saveNotes() {
+    clearTimeout(this.#notesTimer);
+    if (this.#notesDraft === null) return;
+    const text = this.#notesDraft;
+    this.#notesSaving = true;
+    this.#paintNotesStatus();
+    try {
+      await saveNotesText(text);
+      this.#notesSaved = new Date().toISOString();
+      if (this.#notesDraft === text) this.#notesDraft = null;
+    } catch (err) {
+      console.error("Blank Inheritance | The notes were not saved:", err);
+      ui.notifications.warn("Your notes could not be saved just now. They are still in the box; keep it open and try again.");
+    } finally {
+      this.#notesSaving = false;
+      this.#paintNotesStatus();
+    }
+  }
+
+  /** The "Saved 21:14" line changes in place: redrawing the Book for it would move her caret. */
+  #paintNotesStatus() {
+    const el = this.element?.querySelector(".bi-notes__status");
+    if (el) el.textContent = this.#notesContext().status;
+  }
+
+  /** End the session: one-way, armed by the first press (PAT-4). Stamps the end and saves the notes for Claude. */
+  static async #onNotesEnd() {
+    if (!game.user?.isGM) return;
+    if (!this.#arm("endSession")) return;
+    const box = this.element.querySelector("textarea[name='bi-notes']");
+    const text = box ? box.value : this.#notesDraft;
+    clearTimeout(this.#notesTimer);
+    try {
+      const ended = await endSession(text);
+      this.#notesEnded = ended;
+      this.#notesDraft = null;
+      this.#notesSaved = null;
+      this.#notesCaret = null;
+      if (ended) ui.notifications.info("Session ended. Your notes are saved for Claude.");
+    } catch (err) {
+      console.error("Blank Inheritance | The session could not be ended:", err);
+      ui.notifications.error("The session could not be ended just now. Your notes are still in the box.");
+    }
+    this.render();
+  }
+
+  /** Open the Book on the notepad (the GM's "Session notes" macro). */
+  showNotes() {
+    this.#drawer = "notes";
     this.render();
   }
 

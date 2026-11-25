@@ -173,6 +173,8 @@ Hooks.once("init", () => {
       // The admin panel: reset to the start, stand-in players, and the other
       // unusual things a GM testing alone needs (foundry/admin-panel.mjs).
       openAdminPanel,
+      // The GM's notepad (design/session-notes.md): the "Session notes" macro calls this.
+      openSessionNotes: async () => (await import("./foundry/book.mjs")).openBook().then((book) => book?.showNotes()),
       // The Location Editor (design/location-editor.md): drawing and
       // authoring data/locations/*.json inside Foundry. GM-only, enforced
       // inside openLocationEditor itself.
@@ -676,6 +678,7 @@ Hooks.once("ready", async () => {
     await createDirectorPanelMacroIfMissing();
     await createApprovalsDeskMacroIfMissing();
     await createAdminMacroIfMissing();
+    await (await import("./foundry/session-notes.mjs")).createSessionNotesMacroIfMissing();
     await createLocationEditorMacroIfMissing();
     await createInductionTerminalMacroIfMissing();
     await createDemoMacroIfMissing();
