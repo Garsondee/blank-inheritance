@@ -152,6 +152,8 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
       else if (Number(m[2]) - born !== Number(m[1])) err('age', `${c.id}: born ${born}, so ${Number(m[2]) - born} in ${m[2]}, not ${m[1]}`);
     }
     if (born !== null && c.fields.died && Number(c.fields.died) < born) err('age', `${c.id} dies before being born`);
+    // where DEPTH.md tells their story (D183, change 1): the card points there, and the pointer must hold
+    for (const t of list(c.fields.told)) if (!secIds.has(t)) err('ref', `${c.id}: "told" names ${t}, which is not a section of DEPTH.md`);
   }
 
   // voices: each names the pass that last worked it out, and a pass names the sections it covered and wrote

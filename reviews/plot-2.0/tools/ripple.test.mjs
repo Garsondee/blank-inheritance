@@ -13,6 +13,7 @@ import {
   lastPass, changedIn, passWarning, LEDGER_COPIES,
 } from './ripple.mjs';
 import { runChecks } from './checks.mjs';
+import { loadLedger } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const card = (id, names, title = names.split(' | ')[0]) => ({ id, title, fields: { names } });
@@ -196,6 +197,27 @@ test('the check: a change since the last commit lists its copies, the reminder c
     const clean = runChecks(dir, { history: { top: null, show: () => depth('It is 4921, and Anna is there.'), added: () => 'abc' } });
     assert.deepEqual(clean.warnings.filter((w) => w.code === 'ripple' || w.code === 'reaction-pass'), [], 'nothing changed since: nothing to say');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a card\'s told: names the sections of DEPTH.md that tell its story, and the check holds it there (D183, change 1)', () => {
+  const { dir } = folder();
+  try {
+    const cards = path.join(dir, 'ledger', 'cards.md');
+    const none = { history: { top: null, show: () => null, added: () => null } };
+    fs.writeFileSync(cards, fs.readFileSync(cards, 'utf8').replace('is: A person.', 'is: A person.\ntold: E0, B1.C1'));
+    assert.deepEqual(runChecks(dir, none).errors.filter((e) => e.code === 'ref'), [], 'sections that exist pass');
+    fs.writeFileSync(cards, fs.readFileSync(cards, 'utf8').replace('told: E0, B1.C1', 'told: E0, B9.C99'));
+    assert.deepEqual(runChecks(dir, none).errors.filter((e) => e.code === 'ref').map((e) => e.msg), ['anna: "told" names B9.C99, which is not a section of DEPTH.md']);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the real cards: every one says who or what it is in a line, and points at where DEPTH.md tells it', () => {
+  const cards = loadLedger(ROOT).byFile.cards;
+  assert.ok(cards.length > 150);
+  for (const c of cards) {
+    assert.ok(c.fields.told, `${c.id} has a told: line`);
+    assert.ok(c.fields.is.split(/\s+/).length <= 30, `${c.id}'s is: line is short (${c.fields.is.split(/\s+/).length} words): the story is in DEPTH.md`);
+  }
 });
 
 const run = (...args) => spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });

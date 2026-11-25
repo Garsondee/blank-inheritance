@@ -616,8 +616,7 @@ Three, The strike, shows them the same iron again.)
 ## 7. The old campaign · spring and summer 4721
 
 In the spring of 4721 four people who had no business being friends met at Otari, beside the ruined keep of
-Gauntlight. A gnoll called Hyuck Bonebox, who talked to his ancestors. A whisper elf called Rupiah, the Star
-Singer, an oracle travelling as a performer under a false name. A skeleton with a rogue's past and a doctor's
+Gauntlight. A gnoll called Hyuck Bonebox, who talked to his ancestors. A whisper elf called Rupiah, the Star Singer, of noble birth, an oracle travelling as a performer under a false name. A skeleton with a rogue's past and a doctor's
 hands, Shucks Mord, who had climbed out of his own tomb. And Anabala Macthata, a mitflit with fire in her blood,
 who had recruited the other three because of what a lord was doing to her people.
 
@@ -4108,7 +4107,7 @@ papers call the Young One, and tells them not to stare.
 His own section is at the next table, and he is not sitting with it. Section Four are second-years, and the best
 section on the island: four recruits eating in step, with an empty chair left at the head of the table. Reika
 Asano, who leads them now, has the manners of the bay's first families, and has not once looked at Taka's new
-friends. Kage, a tengu with a gunner's eyes, has looked at nothing else. Big Oto, a tanuki the size of a wardrobe,
+friends. Kage, a tengu with a gunner's eyes, has looked at nothing else. Big Oto, a tanuki the size of a wardrobe and always hungry,
 waves. The fourth, Hanae, a wayang whose shadow is never quite where the lamp says it should be, is reading a tram
 timetable.
 
