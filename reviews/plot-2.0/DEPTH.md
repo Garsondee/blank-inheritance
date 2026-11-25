@@ -4,7 +4,7 @@
 
 ---
 
-## Before you pour
+## Before you read
 
 This is the whole plan as a story, start to finish, and the one place where it is kept. When the plot changes, it
 changes here, and nowhere else.
@@ -94,9 +94,13 @@ evenings. Nothing after them needs to be in your head yet.
   faces if she is taken: a court martial, or a charge of absence without leave, and before which court. You have a
   brief on it. It is needed before the Canteen, where Taka can be asked about her, and until you answer, the plot
   says only that refusing service is a matter for the Harbour Court.
-- **Two founders at the rift, before Book Four is written in depth.** When a rift opens over the city in Book
-  Four, two of the founders walk to its edge. Book Five has the gnoll aboard the tug when the six leave, and
-  Anabala with them at the Test. That leaves Rupiah and Shucks. Is that so?
+- **Who stays at the rift, before Book Four is written in depth.** When a rift opens over the city in Book Four,
+  founders stay to stop it spreading, and the six go into space. Who stays is still open, and your ways are
+  examples: the four old players choose for their founders; the founders most fitting for the job stay; or those
+  least likely to do good in space stay behind. Maybe none of them goes to space, "but perhaps at least one
+  should". As Book Five stands, the gnoll goes to space, and so does Shucks's right hand, Rand, in a locker;
+  Anabala rejoins the six for the Starstone (D136, D141, D142). When the rewrite reaches Book Four, it brings you
+  a proposal from the four founders' whole stories, with the players' choice as one way.
 - **Time inside the dark, before Book Five's Inside is written.** Inside the dark, the people of Azlant can talk,
   the people the first rift took stand where they stood, and your note says the taken cannot move but can see. Is
   there one rule for every place that holds people, or does each differ?

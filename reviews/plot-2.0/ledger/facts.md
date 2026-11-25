@@ -168,9 +168,11 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
 1. **Nozomi.** Court martial, or absent without leave, and before which court. It is with her already, in a brief before
    the Canteen. The line at L5262 ("a matter for the Harbour Court, the provost has her name") had answered it, and is
    held as written until she does.
-2. **Which two founders walk to the edge of the rift in Book Four** (L8516). Book Five has a gnoll aboard the tug,
-   too large for the ship, who gives up the bead (Hyuck), and Anabala at the Test, which leaves Rupiah and Shucks. Is
-   that so?
+2. **Who stays at the rift in Book Four** (L8516; C107, not decided). Her ways, as examples: the four old players
+   choose for their founders; the founders most fitting for the job stay; or those least likely to do good in space
+   stay behind. Maybe none goes to space, "but perhaps at least one should". As Book Five stands, Hyuck goes to space,
+   so does Rand, in a locker, and Anabala rejoins the six for the Starstone (D136, D141, D142). The rewrite brings her
+   a proposal at Book Four, from the four founders' whole stories.
 3. **What time is like inside the dark** *(not needed until Book Five's Inside is written; it blocks nothing)* (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
    they stood, and her note says the taken "cannot move but they can see". Is there one rule, or does each held place
    differ?

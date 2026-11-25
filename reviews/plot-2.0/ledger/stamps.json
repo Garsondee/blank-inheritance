@@ -3564,6 +3564,7 @@
    "hyuck": "9a2d5c7d6847",
    "rupiah": "3129f5721102",
    "shucks": "9918f7effcb5",
+   "rand": "9685b00ccb26",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
    "keeper": "907fdf1cfc1b",
@@ -3579,7 +3580,8 @@
    "bell-street": "470a3d06ab14",
    "croglang-hold": "ac7e4d6b54d0",
    "azlant": "b495be6da341",
-   "night-tram": "475a5b2b27a1"
+   "night-tram": "475a5b2b27a1",
+   "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",
   "how": "re-read"
@@ -3647,6 +3649,13 @@
    "paper-lantern": "7eb6df0e2cd8",
    "gifts": "e91d7b42132f",
    "gen-two": "94b1a75472b6"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "P0/before-you-read": {
+  "refs": {
+   "the-six": "0e4cdaa988f2"
   },
   "on": "2026-11-25",
   "how": "re-read"
