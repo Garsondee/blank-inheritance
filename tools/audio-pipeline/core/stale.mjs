@@ -6,15 +6,21 @@
 // which verify then failed. Now any reading made by the old parser whose decoded length is off from the header by
 // more than the tolerance, in either direction, is measured again.
 //
-// The tolerance is the one verify allows a built file: 0.25 s for a lossless source, 0.45 s for a lossy one, whose
-// header rounds and whose decoder pads to whole frames. A reading made by the current parser is never re-taken for
+// The line is 0.1 s (OLD_READING_TOLERANCE_SEC), tighter than the 0.25 s or 0.45 s verify allows a built file. A reading made by the current parser is never re-taken for
 // its length alone, so a source whose header really lies (one MP3 here declares 358 s and holds 89) is measured once,
 // not on every run.
 
 /** The parser that cached readings are made with. 2: counts windows of digital silence ("nan"). */
 export const PARSER_VERSION = 2;
 
-/** How far a decoded length may differ from the header before a reading by the old parser is re-taken. */
+/**
+ * How far an old parser's decoded length may differ from the header before it is re-taken: 0.1 s, tighter than
+ * verify's allowance, because a reading 0.42 s short (eva-3-20, an MP3) sat inside the lossy 0.45 s and kept its
+ * stale length. Each old reading is re-taken at most once, so the tight line costs one re-measure, not one per run.
+ */
+export const OLD_READING_TOLERANCE_SEC = 0.1;
+
+/** Verify's allowance for a built file's length: lossy headers round and decoders pad to whole frames. */
 export function lengthToleranceSec(codec) {
   return codec && !/^(pcm_|flac|alac)/.test(codec) ? 0.45 : 0.25;
 }
@@ -28,5 +34,5 @@ export function isStale(cached) {
   if ((cached.parser ?? 1) >= PARSER_VERSION) return false;
   const declared = Number(cached.probe?.durationSec);
   if (!Number.isFinite(declared) || !Number.isFinite(Number(decoded))) return false;
-  return Math.abs(Number(decoded) - declared) > lengthToleranceSec(cached.probe?.codec);
+  return Math.abs(Number(decoded) - declared) > OLD_READING_TOLERANCE_SEC;
 }

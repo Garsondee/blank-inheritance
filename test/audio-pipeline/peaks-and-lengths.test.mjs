@@ -13,9 +13,9 @@ const reading = (decoded, declared, extra = {}) => ({ probe: { durationSec: decl
 test("a cached reading 0.6 s short, by the old parser, is measured again; a sound one is not", () => {
   assert.equal(isStale(reading(30.072, 30.672)), true, "hospital-life-support-48's shape");
   assert.equal(isStale(reading(30.672 + 0.6, 30.672)), true, "long counts too");
-  assert.equal(isStale(reading(30.6, 30.672)), false, "within the 0.25 s a lossless file is allowed");
+  assert.equal(isStale(reading(30.6, 30.672)), false, "within 0.1 s");
   assert.equal(isStale({ ...reading(30, 30.672), probe: { durationSec: 30.672, codec: "mp3" } }), true);
-  assert.equal(isStale({ ...reading(30.3, 30.672), probe: { durationSec: 30.672, codec: "mp3" } }), false, "0.45 s for a lossy one");
+  assert.equal(isStale({ ...reading(144.7, 145.124), probe: { durationSec: 145.124, codec: "mp3" } }), true, "eva-3-20: an MP3 0.42 s off, inside verify's 0.45 s, is re-taken");
   assert.equal(isStale({ probe: { durationSec: 30 }, analysis: {} }), true, "no decoded length at all");
   assert.equal(isStale(null), false);
 });
