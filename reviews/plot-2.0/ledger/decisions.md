@@ -1464,3 +1464,10 @@ topic: baldwin
 from: C118
 in: P1.6, B3.C10/the-strike
 status: fixed
+
+## D186 · The seasick knight on the ferry is Dame Ottoline Marsh, coming home
+says: The seasick knight on the first morning's ferry and Dame Ottoline Marsh, Three-a-Day, are one person. She keeps her year in Kurose: the ferry is her coming home from a job across the water that the Day Board found her, because three credits a day does not keep a knight. She is sick on every crossing, and on every crossing she asks Saba which way the end of the world is, and he points her at the hiring hall: it is their joke. On the ferry she gives no name, and her card is the seasick knight; at the tram stop she is met by name, and whoever was kind to her at the rail is the first face she knows. She did not mind it ("that's logical"), and a seal is no barrier to it; the shape is the Boss Agent's, under her licence
+topic: kurose
+from: C121
+in: B1.C1.E1.S2, B1.C1.E1.S8, B1/the-gallery, B1/the-people-of-book-one, B1/the-record-of-book-one
+status: fixed

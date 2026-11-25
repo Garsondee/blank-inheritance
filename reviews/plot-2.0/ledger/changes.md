@@ -127,3 +127,5 @@
 - 2026-11-25 · C116: cold iron does not hurt a mitflit, and they fear it all the same (D184) · added D184 · changed none · removed none
 
 - 2026-11-25 · C118: the Baldwins kept their mitflits with cold iron, and told them it kept the fey out (D185) · added D185 · changed none · removed none
+
+- 2026-11-25 · C121: the seasick knight on the ferry and Dame Ottoline Marsh are one person (D186) · added D186 · changed none · removed none

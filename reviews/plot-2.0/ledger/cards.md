@@ -442,9 +442,9 @@ told: B1/the-people-of-book-one, B1.C2.E3.S7
 
 ## marsh · Dame Ottoline Marsh
 kind: person
-names: Dame Ottoline Marsh | Ottoline Marsh | Three-a-Day
-is: A knight of the freelances, of the Second Dawn.
-told: B1/the-people-of-book-one, B1.C1.E1.S8
+names: Dame Ottoline Marsh | Ottoline Marsh | Three-a-Day | the seasick knight
+is: A knight of the freelances, of the Second Dawn; the seasick knight on the first morning's ferry, coming home (D186).
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S2, B1.C1.E1.S8
 
 ## hori · Hori
 kind: person
@@ -607,12 +607,6 @@ kind: person
 names: Granny Kame
 is: A yaoguai, who runs the Tortoise Bath.
 told: B1/the-people-of-book-one, B1/the-tortoise-bath
-
-## seasick-knight · The seasick knight
-kind: person
-names: the seasick knight
-is: A freelance knight, seasick on the first morning's ferry.
-told: B1/the-gallery, B1.C1.E1.S2
 
 ## saba · Saba
 kind: person

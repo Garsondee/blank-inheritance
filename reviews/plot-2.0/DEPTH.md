@@ -2288,7 +2288,7 @@ it, Faces in the crowd, names the people in the scenes who had no names.
 | --- | --- | --- |
 | Manako | A kind old chemist with a tea house | To be asked a real question |
 | Miss Tanuma | The Bell Office's patient clerk | Somebody to tell her what the two was for |
-| Dame Ottoline Marsh | A knight with a tram stop | To have crossed the world for something |
+| Dame Ottoline Marsh | A knight with a tram stop, and the seasick knight on the morning ferry | To have crossed the world for something |
 | Auntie Chalk | The goblin who runs the Day Board | Wages paid, and nobody dead on her floor |
 | Lucky Drago | Captain of the Red Sashes | A paid war |
 | Brother Nine | An automaton: the face of the Ninth Hour, the third company | A receipt for everything, and the end on time |
@@ -2739,16 +2739,20 @@ Directorate.
 - **Statblock.** data/npcs/bragga.json in the repository: NPC Core's Infantry Soldier, weak, level 1, reworded for
   Kurose (provisional).
 
-**Person · The seasick knight.** A freelance off the ferry, bound for the hiring hall (card `seasick-knight`).
-Starts indifferent.
+**Person · Dame Ottoline Marsh.** Three-a-Day, a knight of the freelances, of the Second Dawn, who has guarded a
+tram stop for a year at three credits a day (card `marsh`). On the first morning's ferry she is the seasick
+knight, coming home from a job across the water, and she gives nobody her name (Scene 2). At the tram stop she is
+met by name (Scene 8). Starts indifferent.
 
-- **Wins.** Kindness to a seasick stranger.
-- **Loses.** Pulling rank, as the Day Board's freelances all feel it.
+- **Wins.** Kindness to a seasick stranger, on the ferry. At the tram stop, being treated as a knight: saluted,
+  fought honestly, and her hand shaken afterwards.
+- **Loses.** Pulling rank, as the Day Board's freelances all feel it: the uniform used as a weapon, an order, a
+  threat of arrest, a name taken down.
 - **Each step.** Friendly or better: at the Day Board she is a face who nods to them. Indifferent: a freelance
   like any other. Unfriendly or worse: she tells the hall about the uniforms who laughed.
-- **Level.** 2, a freelance knight, for her statblock.
+- **Level.** 2, a freelance knight, better than any recruit, for her statblock.
 - **Statblock.** data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier, level 2, reworded
-  for Kurose (provisional).
+  for Kurose (provisional). The file still has the ferry's name.
 
 **Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, a very honest man: what he
 may not say, he says he may not, and what the founders keep, he leaves unsaid. Starts indifferent to the six, and
@@ -3233,6 +3237,12 @@ is that when a patrol comes round, the cargo goes over the side, and then you ru
 will know her again at the tug yard. She was carrying all three crates for Dry Jiro, and he has never known what
 was in the grey one. From the third day on, he is afraid that somebody will trace them to his tug.)
 
+(Who the knight is. She is Dame Ottoline Marsh, whom the six meet again this afternoon at a tram stop (Scene 8).
+She has lived in Kurose for a year, and she is coming home from a job across the water that the Day Board found
+her, because three credits a day does not keep a knight. She is sick on every crossing, and on every crossing she
+asks Saba which way the end of the world is, and he points her at the hiring hall. It is their joke. She is too
+busy being sick to give anybody her name, so on the ferry she is only the seasick knight.)
+
 (The old soldier has it nearly right and entirely wrong, and his is the version the city tells. It is planted in
 the first hour so that your players can feel the difference when they learn what happened.)
 
@@ -3253,7 +3263,7 @@ court the letter names.)
 (Ways it can go, and what to do.
 - **Nobody takes the ferry.** Nobody sees the tug, and nobody hears Saba name the Dreamer. The crates are still in
   the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand
-  still knows the tug by name when they see it.
+  still knows the tug by name when they see it. The knight is met for the first time at the tram stop.
 - **Nobody rides the lorry.** The Banker still rings at ten past six, and whoever is awake hears a bell. The ear
   for the bells, or a Temple-Hill Child, names it for whoever describes it. Banba keeps his counterfoil all the
   same, and is met later, with it in his pocket.
@@ -3271,12 +3281,12 @@ court the letter names.)
 - **A mitflit recruit,** on any road, meets the city's manners: the seat beside them left empty, the ticket clerk
   who serves the person behind them first (D182).)
 
-*On the stage* (D166). The ferry: Saba at the rail, and the seasick knight; the tug, far off, is a moment, with
-the woman at its wheel a small figure, never a card with a face. The lorry: Banba at the checkpoint, and the
-driver. The tram: the four who have not slept, as a few small cards, or felt; the empty stop. The train: Old
-Bragga, and the carriage felt by its noise. Home: somebody with an opinion, a card the player names. The moment
-that sells each road: the bell as the ferry clears the breakwater; the bell as the slip is read; the four stepping
-off; Bragga's séance; the letter on the mat.
+*On the stage* (D166). The ferry: Saba at the rail, and the seasick knight, whose card keeps that name until she
+gives hers at the tram stop; the tug, far off, is a moment, with the woman at its wheel a small figure, never a
+card with a face. The lorry: Banba at the checkpoint, and the driver. The tram: the four who have not slept, as a
+few small cards, or felt; the empty stop. The train: Old Bragga, and the carriage felt by its noise. Home:
+somebody with an opinion, a card the player names. The moment that sells each road: the bell as the ferry clears
+the breakwater; the bell as the slip is read; the four stepping off; Bragga's séance; the letter on the mat.
 
 **To run it.** About twenty minutes.
 
@@ -3285,9 +3295,10 @@ off; Bragga's séance; the letter on the mat.
 - **Landings.** *Who heard which bell.* The ferry heard the Dreamer, and the lorry heard the Banker. Whoever heard
   the Banker can solve it tonight, in a drain. *Who saw the tug.* It matters at Slack Water, on the third day, at
   the Salt Dogs' yard and at the Point. *Who reported it,* if anybody did: it is in the gate book on the third
-  day. *Whose home is in Kurose.* That player is the table's ear for the bells, all Book long. If no recruit lives
-  there, it is whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a
-  Temple-Hill Child, and failing those whoever chooses to learn.
+  day. *Who was kind to the knight,* or laughed at her: it matters at the tram stop this afternoon. *Whose home is
+  in Kurose.* That player is the table's ear for the bells, all Book long. If no recruit lives there, it is
+  whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a Temple-Hill Child, and
+  failing those whoever chooses to learn.
 - **Cannot happen.** Nobody learns what a bell was for. Nobody learns what the grey paste is.
 
 **The mechanics.** An arrival · level 1 · six players
@@ -3322,9 +3333,12 @@ off; Bragga's séance; the letter on the mat.
     called it a séance. Pressed, he only says it louder: he served in the garrison, and he knows. Nobody argues
     him round today.
 - **Person · The seasick knight.** At the ferry's rail, she wants to know which way the end of the world is, and
-  to be sick first.
-  - **Asked.** Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where
-    she is going: wherever Saba points her, the hiring hall.
+  to be sick first. She is Dame Ottoline Marsh, coming home (Scene 8).
+  - **Asked.** Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she
+    came a year ago. Where she is going: wherever Saba points her, the hiring hall, to be paid for a job across
+    the water, and then to her tram stop. Her name: she is too busy being sick to give it.
+  - **Opens.** Kindness to a seasick stranger. Whoever showed it is the first face she knows at the tram stop this
+    afternoon.
 - **Clue · The Banker rang for the lorry.** A bell for fraud rang while a stores slip was in a policeman's hand.
   - **Roads.** Two: whoever rode the lorry heard it, with the slip in Banba's hand; and the ear for the bells, or
     a Temple-Hill Child, names the bell for whoever describes it.
@@ -3929,6 +3943,11 @@ summer, when the world heard that nineteen bells had rung. The violet marks are 
 where crowds wait, as places to show a crowd something one day. Whether your players make a friend of her here, or
 pull rank on her, is read again tonight, on the third day, and at Bell Street. It is the most important small
 choice in the episode.)
+
+(If they met her on the ferry this morning. They know the plate before they reach the wall, and the sword too long
+for the pavement; she knows their faces. Whoever was kind to her at the rail is greeted first, and one sentence
+from them takes the blade out of it, as a Hiring-Hall Runner's does. Whoever laughed at her is the one she
+watches. Either way she gives her name now, and on the stage her card becomes Dame Ottoline Marsh.)
 
 **If a blade comes out.** It is not a fight to the death, and the street has a rule for it. Steel may be drawn in
 a Kurose street only to the first touch, with a ward steward counting. The city has put up with hundreds of armed
@@ -10673,7 +10692,7 @@ and the secrets keep the times their records give them.)
 | Where it is set | What is written down | Where it is read again |
 | --- | --- | --- |
 | The Mind's Eye | Each answer about the bells, and *nobody told me*; where each spent the night; any glimpse | The Errand's tea room; Bell Street |
-| The Road In | *Who heard which bell*; *who saw the tug*; *who reported it*; *whose home is in Kurose* | The drain; Slack Water; the tug yard; the Point; the gate book on the third day |
+| The Road In | *Who heard which bell*; *who saw the tug*; *who reported it*; *who was kind to the knight*; *whose home is in Kurose* | The drain; Slack Water; the tug yard; the Point; the gate book on the third day; the tram stop |
 | Intake Medicals | *Who read the note*; *who took it*; *who asked about the hand*; *who heard clean*; *who was told privately*; *who refused* | The green ink, from then on; What irregular means; the second queue; the doctor's friendship |
 | Assembly | *Each player's face*; *the first name in Vetch's book*; *a recruit who walked out*; *Mitsu*, paid or collecting; *Wren's ear* and *Brack's eye*; *the question that was asked*; *the three plates* and *the gap* | The Hearing; the Canteen; every scene in which that face speaks first |
 | First Period | *Who groaned*; *who asked why* | Bell Street; Mister Ota, at a back-street show |

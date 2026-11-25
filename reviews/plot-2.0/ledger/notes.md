@@ -1344,5 +1344,5 @@ when: 25 Nov 2026
 where: her answer to the Boss Agent, on the two freelance knights the Plot Agent found while thinning the voices
 summary: She does not mind if the unnamed seasick knight on the first morning's ferry and Dame Ottoline Marsh, Three-a-Day, the knight of the Second Dawn met at scene 8, are the same person: it is logical. And the ferry scene being sealed is no barrier to a plot improvement of this kind.
 words: 2026-11-25 · "I don't mind if they are the same character, that's logical."; "this shouldn't be a barrier to making this sort of plot improvement"
-status: open
-did: To the Plot Agent, as a small round of its own after change 1's step D: one person, with a D record; the ferry's scene may change if that makes it better, and is re-sealed after (the Book Agent updates its page, the Boss seals); the sheet and the Book pages to their owners.
+status: done
+did: D186, carried into DEPTH.md: The Road In (who the knight is, her card on the stage, a landing for who was kind to her, her Opens, and nobody on the ferry); the Errand's tram stop (if they met her on the ferry); the gallery (her entry, folded from the seasick knight's); the people of Book One; the record of Book One. The seasick-knight card folded into marsh. The Road In's seal follows: the Book Agent's ferry page, then the Boss. The sheet, the stage and the portrait's words to their owners.
