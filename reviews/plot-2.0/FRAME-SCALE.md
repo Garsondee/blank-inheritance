@@ -543,6 +543,22 @@ Atlas (step 3).
   promotion (D149) or by the Directorate.
 - **The quartermaster** can make a tool of a player's own design (D149).
 - **Vehicles** are swapped, and improved with promotion, freely.
+- **A Frame can be changed too, at a level mark** (ruled 25 November, bi-a67.36.18). It goes through Brack and the
+  fitter's plate, as a vehicle does, and only to a Frame that is free: one still on the row, one a wreck has freed,
+  or one two recruits trade because both want it. Section Nine stays last, so nobody gets a Frame that another
+  section holds.
+  - **It costs nothing in power or money.** A machine's numbers come from its pilot (steps 5 and 6), so the module
+    writes the new Frame's numbers in when they climb in. A machine is one of the story's assets, which cost no
+    credits (GM Core pg. 59). The price is Brack's time, as a wreck's is.
+  - **The refits move as a count, not as tools.** A pilot who has had a certain number of refits takes the same
+    number from the new Frame's own list, each at the level it was earned. This is Player Core's retraining (pg.
+    433): a choice can be made again only as it could have been made then. A part made to their own request moves
+    with them if it fits the new Frame. If it doesn't, it is remade as its nearest version at the same mark.
+  - **It takes the days of the refit,** as retraining takes about a week with a teacher (Player Core pg. 433). It is
+    done at the mark, never in the middle of a level, unless a Frame is wrecked beyond the shop's mending.
+  - **Between a Frame and a vehicle,** either way, the Frame's terms apply.
+  - **A made recruit's machine is their seat for the whole of Book One** (Rule · A made recruit). That stands.
+  - Nothing here waits on her taste: it lets the table follow what the players lean into.
 - **Gen Two machines** come with the story, later.
 
 **What only this adventure has** (your note of 24 November, D180). Unique feats, unique equipment, and unique
