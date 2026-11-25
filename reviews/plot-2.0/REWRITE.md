@@ -1,0 +1,129 @@
+# Rewriting DEPTH.md, end to end
+
+*The Boss Agent, 25 November 2026. Ingram, the same day, after reading the list of the sweep's findings
+(`reviews/depth-sweep-2026-11-25.md`):*
+
+> It sounds to me like you need to do a full end to end rewrite of DEPTH.md because I've looked through the list of
+> errors and it's very worrying. It's good we caught it now. We need to fix both this document first, then others that
+> might be causing issues, then your memory and protocols in order to try and avoid these things creeping back in.
+
+## In short
+
+- **Three steps, in her order:** DEPTH.md first; then the documents that feed it or are built from it; then memory and
+  the protocols.
+- **DEPTH.md is rewritten one part at a time, in its own order.** Each part is written fresh from its sources (her
+  decisions, her words, the ledger, the people's whole stories), not patched line by line.
+- **Every count, date, span and name comes from one table of facts,** built before the first part is written. The sweep
+  showed that nearly every slip is one fact told in two places, written at different times. One table is what stops
+  that.
+- **Each part is checked before the next begins,** by the Boss, against the table, the people's stories and the sweep's
+  checklist. At the end, a reader who wrote none of it sweeps the whole document again.
+- **Kept word for word:** her own words wherever they are quoted, and "Kept for later". The live scenes are rewritten
+  like the rest, but their meaning is kept, by her rule of 24 November ("Seals still guard meaning, not wording"). Their
+  Book pages follow.
+- **The live game is safe meanwhile.** DEPTH.md is not shipped to the server. A live page changes only when the Book
+  Agent updates it.
+
+## Step 1: DEPTH.md
+
+### Before a word is written (the Plot Agent)
+
+1. **The current text is kept.** The edition the sweep read goes to the archive, as every edition does.
+2. **Her reader marks are harvested and answered first,** so that none is lost under new text.
+3. **The table of facts** (`ledger/facts.md`). It holds every number, date, span, name, callsign and place the plot uses,
+   and who knows what, and from when. Each has its one value and where that value comes from: her decision, her words,
+   or the ledger. It starts from the spine (`ledger/spine.md`, the dates) and from the sweep's findings.
+   - Where the text disagrees with itself, the table settles it from the newest and best source, and says which.
+   - Where her decision settles it, the table cites it: the two strangers' classes (D163), Anabala's young body (her
+     words of 22 November), the amnesia (D163).
+   - Where only she can settle it, it goes on the short list below.
+   - It is the rewrite's own method. Whether it stays afterwards, and whether anything ever checks against it, is hers
+     to decide in step 3.
+4. **The people.** Before a part is written, each person in it has their whole story read: `plot.mjs brief`, whole, and
+   every passage it lists, as TEAM.md's "Research first" says.
+
+### The parts, in order
+
+1. The front page, with "Where it stands" made true.
+2. Part One, sections 1 to 15, in about five parts.
+3. Episode 0, and how Book One is built.
+4. The people of Book One: the lifeboat, the faces in the crowd, the gallery.
+5. Book One, an episode at a time. The cold open and Episode One's Scenes 1 to 4 come first; they are live or nearly
+   so, and their meaning is kept.
+6. The haunts, the turns, the rumours, and the record of Book One, completed against every scene's landings.
+7. Books Two to Five. They stay outlines by design (D95), written to the same standard.
+8. Part Three. "Kept for later" is her words, and stays exactly as it is.
+
+### How each part is written
+
+- **Fresh, from its sources.** Read the part's sources first: the ledger's decisions and notes for it, her words, the
+  table and the people. Then write the part whole. Only then compare it with the old text, for anything good that was
+  lost.
+- **Facts from the table.** No number, date, span or name is written from memory. A new fact goes into the table
+  first.
+- **Decided is written as decided.**
+  - A choice she has made is no longer offered as an option.
+  - An open question goes to "Waiting for you", with its context, and nowhere else.
+  - Sources and working notes go to the ledger, not into the plot.
+  - The old canon is never cited. Her decisions are, by number.
+- **People as people.** No absolute about a person unless her own words make one. Never the reverse either: nobody is
+  handed a secret to fill a gap. Each person is written from their whole story.
+- **Her words and her house style.** Read HOUSE-STYLE.md before the first part. Quote her exactly. Write plain prose, and
+  don't reach for the echoes the sweep counted: "quiet", the number eleven, "Is not X. It is Y".
+- **The sweep's findings.** Every finding that falls in the part is dealt with, and the part's report says how.
+
+### How each part is checked, before the next begins
+
+- The Boss reads it against the table, the people's stories and the sweep's checklist (its section 1), and checks every
+  quote of her words against the archive.
+- The plot check and the spine pass. The part is stamped against the ledger, section by section, and never in a loop.
+- A change of meaning in a live scene is listed for her. The Book Agent updates that scene's Book page, and the scene
+  is re-sealed only once the page is live.
+- The Boss commits each part. The report to her says what changed, what was settled and how, and what waits for her.
+
+### When the whole document is done
+
+A reader who wrote none of it sweeps DEPTH.md again, end to end, with the same checklist. Its findings are fixed the
+same way. Then Book One is ready for her to read.
+
+## Step 2: the documents around it
+
+The same checklist, and then the same kind of fix, on what feeds DEPTH.md or is built from it:
+
+- the ledger's cards, voices and secrets, where "Cannot happen" and `never:` lines made absolutes of people;
+- the scene working files (`scenes/`), and the live Book pages, which must say what the rewritten scenes say;
+- FOUNDERS.md, RIFTS.md, FRAME-SCALE.md, READ-ALOUD.md and the other study documents, for stale facts;
+- the GM notes on the NPC sheets.
+
+## Step 3: memory and the protocols
+
+What the sweep and the audit found becomes proposed changes, which she approves before they are made (D78 as
+changed):
+
+- the table of facts, kept up as the plot changes, or not;
+- no voice of a proposal left in a plot that has decided;
+- no old canon cited;
+- the forms that write characters (a required "Cannot happen", the `never:` field) reworked;
+- checks that prove form no longer taken as proof of substance;
+- the standing rules shortened, so that agents spend their reading on the story;
+- memory consolidated.
+
+## Waiting for her (none of it blocks the start)
+
+- **Nozomi's court.** Court martial, or absent without leave, and before which court. It is already with her (her brief
+  before the Canteen), and one line has already answered it (the sweep's L5262).
+- **Which two founders walk to the edge of the rift in Book Four** (the sweep's L8516). Book Five has Hyuck aboard the
+  tug and Anabala at the Test, which leaves Rupiah and Shucks.
+- Anything else the table cannot settle from her decisions, added here as the rewrite meets it.
+
+## Who does what, and what waits
+
+- **The Plot Agent writes,** at high effort, one part at a time. The Boss checks each part and commits it.
+- **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
+  asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
+- **Held until a slot is free:**
+  - the stage that follows the Book, and the roll catcher (parts 2 and 3 of the same plan);
+  - the NPC Agent's next sheets. Mr. Pell and Mr. Ibuki come up in the rewrite's research, and their sheets follow it;
+  - new scene work on the line.
+- **At most two agents busy at once besides the Boss,** as she asked. This is the largest single job so far, and it will
+  take days. The Boss tells her when the week's usage nears the top.
