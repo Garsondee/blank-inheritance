@@ -179,12 +179,16 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     if (!Number.isInteger(reskin.perception)) throw new Error(`perception is a whole number, not ${JSON.stringify(reskin.perception)}`);
     system.perception = { ...(system.perception ?? {}), mod: reskin.perception };
   }
-  // A total printed beside Perception ("(+17 to Sense Motive)", from a +7 item) moves with it, rebased or set (Mr. Pell, 2026-11-25)
+  // A total printed beside Perception ("(+17 to Sense Motive)", from a +7 item) moves with it, rebased or set (Mr. Pell, 2026-11-25),
+  // and by the elite or weak adjustment too: sf2e moves the modifier by 2 when it prepares the sheet, never this text (Mr. Ibuki
+  // printed +13 for a true +15, Sergeant Banba +9 for +7; the Boss, 25 November)
   {
     const from = base.system.perception?.mod, to = system.perception?.mod;
-    if (Number.isInteger(from) && Number.isInteger(to) && to !== from && typeof system.perception.details === "string") {
+    const adjust = system.attributes?.adjustment === "elite" ? 2 : system.attributes?.adjustment === "weak" ? -2 : 0;
+    const shift = Number.isInteger(from) && Number.isInteger(to) ? to - from + adjust : 0;
+    if (shift && typeof system.perception.details === "string") {
       system.perception.details = system.perception.details.replace(/\(([+-])(\d+) to /g, (m, sign, n) => {
-        const v = (sign === "-" ? -1 : 1) * Number(n) + (to - from);
+        const v = (sign === "-" ? -1 : 1) * Number(n) + shift;
         return `(${v < 0 ? "-" : "+"}${Math.abs(v)} to `;
       });
     }

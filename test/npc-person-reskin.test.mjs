@@ -96,6 +96,14 @@ test("a total printed beside Perception moves with a set Perception (Mr. Pell's 
   assert.equal(applyReskin(plain, { name: "X", perception: 19 }).system.perception.details, "+2 status vs. illusions", "a bonus is not a total");
 });
 
+test("an elite or weak adjustment moves the printed Perception total too, since sf2e moves only the modifier (Ibuki, Banba, 2026-11-25)", () => {
+  const base = { type: "npc", system: { details: { level: { value: 3 } }, attributes: { hp: { value: 40, max: 40 } }, perception: { mod: 7, details: "(+13 to Sense Motive)" }, traits: { value: [] } }, items: [] };
+  assert.equal(applyReskin(base, { name: "X", adjustment: "elite" }).system.perception.details, "(+15 to Sense Motive)", "Mr. Ibuki's case");
+  assert.equal(applyReskin(base, { name: "X", adjustment: "weak" }).system.perception.details, "(+11 to Sense Motive)");
+  assert.equal(applyReskin(base, { name: "X", adjustment: "weak", perception: 10 }).system.perception.details, "(+14 to Sense Motive)", "on top of a set Perception: 13 + 3 - 2");
+  assert.equal(applyReskin(base, { name: "X", adjustment: null }).system.perception.details, "(+13 to Sense Motive)");
+});
+
 test("a reskin gives a person their own people's tongues, speeds and senses (an athamaru deckhand swims)", () => {
   const base = { type: "npc", system: { details: { level: { value: 0 }, languages: { value: ["common"] } }, attributes: { speed: { value: 25, otherSpeeds: [] } }, perception: { mod: 3, senses: [] }, traits: { value: ["human", "humanoid"] } }, items: [] };
   const out = applyReskin(base, { name: "Saba", languages: ["common", "thalassic"], speeds: { land: 20, swim: 25 }, senses: [{ type: "low-light-vision" }], traits: { remove: ["human"], add: ["amphibious"] } });
