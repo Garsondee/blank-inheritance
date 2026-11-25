@@ -1338,3 +1338,11 @@ summary: The cold open's bells are the real Hamburg church peal she found (churc
 words: 2026-11-25 · "Use the Hamburg peal for the cold open - also, the modular music was all downloaded from Splice so I have permission to use all of it under that license."
 status: open
 did: CREDITS.md names Splice (5e9602bb), closing bi-j4u.10's vendor question. The peal enters the library in the Audio Technician's run, then the Stagecraft and Scene Agent puts it on the cold open: card bi-a67.77.
+
+## C121 · The seasick knight on the ferry and Dame Ottoline Marsh may be one person
+when: 25 Nov 2026
+where: her answer to the Boss Agent, on the two freelance knights the Plot Agent found while thinning the voices
+summary: She does not mind if the unnamed seasick knight on the first morning's ferry and Dame Ottoline Marsh, Three-a-Day, the knight of the Second Dawn met at scene 8, are the same person: it is logical. And the ferry scene being sealed is no barrier to a plot improvement of this kind.
+words: 2026-11-25 · "I don't mind if they are the same character, that's logical."; "this shouldn't be a barrier to making this sort of plot improvement"
+status: open
+did: To the Plot Agent, as a small round of its own after change 1's step D: one person, with a D record; the ferry's scene may change if that makes it better, and is re-sealed after (the Book Agent updates its page, the Boss seals); the sheet and the Book pages to their owners.
