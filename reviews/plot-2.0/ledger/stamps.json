@@ -2790,42 +2790,60 @@
  "B5": {
   "refs": {
    "B5": "0b0a89012132",
-   "the-six": "76202d237c4d",
+   "shucks": "9918f7effcb5",
+   "rand": "9685b00ccb26",
+   "anabala": "22a97940688c",
+   "evangeline": "22830a1e056c",
+   "manako": "0ba5c83e5414",
+   "young-one": "88a25d3051a4",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
+   "section-four": "f72b9ac97fd2",
    "kurose": "deb70d82ff29",
+   "glass-shoal": "af89e697717f",
+   "absalom": "9fcbe773d4a3",
    "azlant": "b495be6da341",
-   "knot": "24d306debbfa"
+   "knot": "24d306debbfa",
+   "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-21",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B5.C16": {
   "refs": {
    "B5.C16": "7d25c50302ed",
+   "rand": "9685b00ccb26",
+   "anabala": "22a97940688c",
    "manako": "0ba5c83e5414",
+   "pip": "63af8416b6d2",
+   "momo": "1b86f7aedaa3",
+   "the-six": "0e4cdaa988f2",
    "kurose": "deb70d82ff29"
   },
-  "on": "2026-11-22",
-  "how": "N050/D127, 22 Nov 2026, with her go-ahead: read in full this session against the changed manako card; nothing in it rests on his never lying; text unchanged since that read, and manako the only ref changed"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B5.C17": {
   "refs": {
    "B5.C17": "e259d116196d",
    "S-stray": "59950dec7757",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
+   "mrs-sen": "44ee7c29f627",
    "sleepers": "59aa9abf9c53",
    "rescue-crew": "592b18723428",
-   "kurose": "deb70d82ff29"
+   "kurose": "deb70d82ff29",
+   "first-ship": "30b9c277934d"
   },
-  "on": "2026-11-17",
-  "how": "tenth edition: changed paragraphs read back from the file; every mention of the nun re-read against D114; Chapter 17 rewritten from D115 and read back"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B5.C18-19": {
   "refs": {
    "B5.C18-19": "e597e226e34b",
-   "the-six": "76202d237c4d"
+   "the-six": "0e4cdaa988f2"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B5.C20": {
   "refs": {
@@ -2834,8 +2852,8 @@
    "S-mother": "aad5599eb3bd",
    "S-stray": "59950dec7757"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P3": {
   "refs": {},
@@ -2958,16 +2976,16 @@
    "B5.C20/the-test": "4a7756aa5a24",
    "S-starstone": "706d53698252",
    "anabala": "22a97940688c",
-   "abraxas": "6c690525edda",
+   "abraxas": "e0db07f8af4e",
    "mother": "1732ed2d08a3",
    "aroden": "e62d70adfe7a",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
    "absalom": "9fcbe773d4a3",
    "first-ship": "30b9c277934d",
    "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B5.C20/inside": {
@@ -2975,12 +2993,16 @@
    "B5.C20/inside": "317a60e25ef0",
    "E-warning-shot": "5d063893c69a",
    "S-azlant": "b502a15eb911",
+   "the-two": "bad6ea0f16f5",
+   "acavna": "acf7734e3945",
+   "the-six": "0e4cdaa988f2",
    "kurose": "deb70d82ff29",
    "azlant": "b495be6da341",
+   "knot": "24d306debbfa",
    "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B5.C20/bell-street-again": {
   "refs": {
@@ -2990,15 +3012,19 @@
    "S-gift": "ffbbfa7aa49a",
    "anabala": "22a97940688c",
    "watcher": "d462577a8f6a",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
    "kurose": "deb70d82ff29",
    "hill": "46dc8fff06a7",
    "bell-street": "470a3d06ab14",
+   "absalom": "9fcbe773d4a3",
    "azlant": "b495be6da341",
+   "knot": "24d306debbfa",
+   "first-ship": "30b9c277934d",
    "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/how-book-one-is-built": {
   "refs": {

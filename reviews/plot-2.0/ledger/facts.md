@@ -348,14 +348,23 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    a tram stop again. With the machines locked at the rug, the six can answer, plead or record, and the fitter names
    a mitflit recruit last; if Bell Street did not hold, she does not mention it. A mitflit recruit leads the run back
    out. The very small mechanic is Pip, an old hand who stayed, or Bobbin.
+32. **Book Five's small fills** (part 34). ◇ all, and none changes a secret. Whoever came down to the quay is on the
+   tug; whoever stayed holds the rift. The bead goes with Hyuck if he sails; if he stays, he gives it up from
+   Kurose's side, or hands it to one of the six on the quay, as whoever speaks for him chooses. Rand may be on the
+   tug, at the rift with Shucks, or still inside. Without Manako, whoever stayed learns to steady the lighthouse. The
+   six learn what the stray is in Chapter 17. A made recruit is tried by the Test as any pilgrim. The bead warms
+   inside the dark. The world learns the weapons hold, the Starstone, Azlant and the gift at Bell Street again, and
+   never the founders' faces.
 
 ## 9. Only she can settle
 
 1. **Who stays at the rift in Book Four** (L8516; C107, not decided). Her ways, as examples: the four old players
    choose for their founders; the founders most fitting for the job stay; or those least likely to do good in space
-   stay behind. Maybe none goes to space, "but perhaps at least one should". As Book Five stands, Hyuck goes to space,
-   so does Rand, in a locker, and Anabala rejoins the six for the Starstone (D136, D141, D142). The rewrite brings her
-   a proposal at Book Four, from the four founders' whole stories.
+   stay behind. Maybe none goes to space, "but perhaps at least one should". Hers, and fixed: Anabala goes with the
+   six to Absalom for the Starstone, where Abraxas comes in (D136; D141 and D142 say how the demon plays), and the
+   fitter takes others but never Anabala (D88). Only the old outline, and not hers: Book Five once had "two founders
+   at its edge", and on the tug "a gnoll who is too large for the ship" and "a hand in a locker". Books Four and Five
+   are now written for every one of her ways, and the proposal is proposals/C107-the-rift.md (part 33).
 2. **What time is like inside the dark** *(not needed until Book Five's Inside is written; it blocks nothing)* (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
    they stood, and her note says the taken "cannot move but they can see". Is there one rule, or does each held place
    differ?
