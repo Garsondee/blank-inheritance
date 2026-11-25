@@ -53,7 +53,7 @@ Every field of sf2e's Ancestry item, as the ysoki's has it, with this people's v
 | `boosts` | Dexterity; Intelligence; one free | the ysoki: nimble, small, and clever with their hands |
 | `flaws` | Strength | the ysoki |
 | `vision` | `darkvision` | the ruling (in place of the ysoki's low-light vision) |
-| `languages` | `common`, `minkaian` | ◇ the hill villages round Kurose are Minkai's. sf2e 1.4.1 has Minkaian (`minkaian`, among its rare languages), so no free text is needed. |
+| `languages` | `common`, with Minkaian in the free text (`languages.custom`) | the hill villages round Kurose are Minkai's. sf2e's own list has no Minkaian: its languages are `common` and its own set (`sf2e.mjs`, line 10442), and `minkaian` is only in pf2e's set, which the labels in `lang/en.json` also carry. The build looks at a character sheet to see that it is shown. |
 | `additionalLanguages` | count 1, plus the usual one for each point of Intelligence | the goblin's two plus one, as Paizo gives a Small people with two set languages |
 | `traits` | `humanoid`, `mitflit`; rarity uncommon | the ruling. Uncommon, as Paizo marks a people rarely met. The Induction grants access by D182. |
 | `items` | none | the ysoki's Sharp Teeth is left out |
@@ -69,18 +69,19 @@ Every field of sf2e's Ancestry item, as the ysoki's has it, with this people's v
 - Nothing else. No swim, burrow or flight Speed, and no ancestral resistance or unarmed attack, because the ruling
   gives a mitflit no resistance, and the bite is left out.
 
-**Mitflit Lore** knows what mitflits themselves know: the hill villages, their customs, the people and the roads.
-Never the secrets (D06). A Recall Knowledge with it answers from the world's picture above.
+**Mitflit Lore** (a note for the GM, the Plot Agent's) is the lore of mitflit customs, crafts and the hill villages
+as they are now. It never reaches where mitflits came from, because they do not know it themselves (D06). A Recall
+Knowledge with it answers as a hill villager would, never as a historian.
 
 ## The four heritages
 
 Each is a ysoki heritage of Starfinder Player Core or Galactic Ancestries, reskinned. The rules are copied whole,
-except where a change is named. ◇ The names and the flavour lines are mine, and the Plot Agent's to change.
+except where a change is named. The names and the flavour lines are signed off by the Plot Agent (25 November).
 
 | Heritage | From | What it gives |
 | --- | --- | --- |
 | **Hill mitflit.** From the hill villages, where mitflits keep the pumps going. | Akitonian Ysoki | Trained in Crafting, and Crafting can be used in place of Thievery to Disable a Device. If already trained in Crafting, the Quick Repair feat instead. The rules are unchanged. |
-| **Drain mitflit.** Grew up in the culverts and the ruins, where nobody looks. | Tunnel Ysoki | The Quick Squeeze feat, even untrained in Acrobatics. Tight spaces that do not need a Squeeze are not difficult terrain. The rules are unchanged. |
+| **Drain mitflit.** Grew up in the storm drains and culverts under the old town, where nobody looks. | Tunnel Ysoki | The Quick Squeeze feat, even untrained in Acrobatics. Tight spaces that do not need a Squeeze are not difficult terrain. The rules are unchanged. |
 | **Yard mitflit.** Grew up round the docks, the trams and the yards, riding whatever moves. | Shipborn Ysoki | Trained in Piloting (a skill of choice if already trained). A success to Navigate or Plot Course is a critical success. +1 circumstance to Tumble Through the space of a Medium or larger foe, whose presence is not difficult terrain. The rules are unchanged. |
 | **Rough mitflit.** Grew up hard, far from any bench. | Fierce Ysoki | A Strength boost in place of Dexterity and a Dexterity flaw in place of Strength, and 8 Hit Points from the ancestry in place of 6. **Changed:** the three rules that alter the ysoki's jaws are dropped, since a mitflit has none. That leaves the `ancestryhp` override and the swapped boost and flaw. |
 
@@ -107,16 +108,24 @@ The same shape as the other 51 entries (`data/campaign/ancestry-catalogue.json`)
 - `id` mitflit, `name` Mitflit, `hp` 6, `size` sm, `speed` 25
 - `boosts`: dex; int; one free (str, dex, con, int, wis or cha), written as the other entries write a free choice
 - `flaws`: str
-- `languages`: common, minkaian; `additionalLanguages`: 1
+- `languages`: common, with Minkaian in the free text; `additionalLanguages`: 1. No entry in the catalogue has a
+  free-text language yet, so the build adds one field for it (`languagesCustom`, say) and carries it through to the
+  sheet's `languages.custom`. The build's tests hold that it gets there.
 - `traits`: humanoid, mitflit; `rarity`: uncommon; `vision`: darkvision
 - `description`: the text below
 - `terrestrial`: true (the question below)
 
-**The description the terminal shows** (◇ a draft, for the Plot Agent to sign off, since a player reads it):
+**The description the terminal shows** (signed off by the Plot Agent, 25 November; all of it is public, from Part One,
+section 4, and the Errand):
 
-> Mitflits are a small, blue-skinned people of Kortos and the hills round Kurose. In the hill villages they keep the
-> pumps working and the water moving, and on the coast people still leave something out for them. In the city they
-> are served last and spoken of worse. Few have ever worn a uniform. Those who do are watched, by everybody.
+> Mitflits are a small, blue-skinned people of Kortos and the hills round Kurose, clever with their hands and quick
+> to anger. Most of Golarion calls them goblins. In the hill villages they keep the pumps working and the water
+> moving, and on the coast people still leave something out for them. In the city they are served last and spoken of
+> worse. Few have ever worn a uniform. Those who do are watched, by everybody.
+
+The word goblin appears there once, as what the world calls them. That is what the story says, and the Plot Agent
+checked it against the plot. The ruling keeps goblin and gremlin off a mitflit's sheet as a label. It does not stop
+a sentence that says what other people call them.
 
 **`terrestrial`: the one question for her.** The tag says whether a people is one of Golarion's own, and so skips the
 terminal's sub-flow for aliens in disguise (Page 6a). Her rule of 26 September, as the catalogue's
@@ -132,24 +141,24 @@ disguise (D182). ◇ My recommendation is `true`, as the one stated exception to
 - **The items.** An Ancestry, four Heritages and three Feats, each copied from the sf2e item named above. Each one
   keeps its rules and its publication, with its name, slug, trait and text changed as above. Its id comes from
   `deriveFoundryId`. Ancestral Skills and Climbing Specialist are sf2e's own, used as they are.
-- **What a player reads.** No public text on any of these items says gremlin, goblin, maker, ship, marker or Gen Two.
+- **What a player reads.** No public text on any of these items says gremlin, maker, ship, marker or Gen Two. Goblin
+  appears only in the description's one sentence above, and nowhere else.
 - **Tests, with the build.**
   - The ancestry and its items carry no `fey`, `gremlin` or `tech` trait, and no weakness or resistance (the
     ruling, as `test/npc-mitflit.test.mjs` holds it for people).
   - The catalogue entry matches the item.
-  - The public text holds none of the words above.
+  - The public text holds none of the words above, and goblin only in that one sentence.
   - The `terrestrial` exception, once she has answered.
-- **Evangeline's sheet, in passing.** The ruling put her Minkaian in the free text because sf2e was thought to have
-  no such language. sf2e 1.4.1 does have `minkaian`, among its rare languages. It is the NPC Agent's to move it into
-  her languages, if the NPC sheet accepts it. I will correct the ruling's line in `design/npc-agent.md` through the
-  Boss.
+- **Minkaian, and other tongues sf2e lacks,** go in the free text, as Evangeline's does (`design/npc-agent.md`, as
+  the NPC Agent corrected it, 144bb128). An earlier draft of this design said sf2e has `minkaian`. That was wrong:
+  it is pf2e's, read from the wrong list.
 
 ## Who decides what
 
 | What | Who |
 | --- | --- |
 | The numbers, heritages and feats above, and their balance | the Rules Agent (this design) |
-| The heritages' names and flavour lines, the terminal's description, and whether mitflits keep a tongue of their own (none is in the ledger, so none is given) | the Plot Agent |
+| The heritages' names and flavour lines, the terminal's description, the GM note on Mitflit Lore, and their tongue (none of their own: they speak the tongues of where they live) | the Plot Agent, signed off on 25 November |
 | `terrestrial` | Ingram, through the Boss |
 | The build, the trait registration and the tests | whoever the Boss assigns, with the auto-sync paused |
 
@@ -160,7 +169,7 @@ disguise (D182). ◇ My recommendation is `true`, as the one stated exception to
   - the heritages Akitonian, Tunnel, Shipborn and Fierce Ysoki;
   - the feats Tinkering Fingers, Extended Family, Pick On Someone My Size, Ancestral Skills, Climbing Specialist,
     Quick Squeeze and Quick Repair;
-  - `minkaian` in `sf2e.mjs`'s rare languages.
+  - sf2e's own language list in `sf2e.mjs` (line 10442), which has no Minkaian.
 - **The catalogue's 51 entries,** for Paizo's Small, 6-Hit-Point peoples with darkvision: the goblin and the bantrid.
 - **The story:** `node tools/plot.mjs brief mitflit`, read whole (D02 to D182, and the secrets it lists). The public
   picture above comes only from the facts the city has: the coast's custom, the hill villages, served last, the rude
