@@ -644,6 +644,347 @@
         "B1.C1.E1.S3"
       ],
       "note": "The Boss, 2026-11-24 (B1.C1.E1.S3 stage 4): level 15 for talk only (the Plot Agent's H9), built for how he is met (Ingram: \"the current use case is more important than the overall importance to the plot\"). Reskinned from NPC Core's Peerless Healer (L15): a 17th-level challenge in any contest of medicine, Medicine +33, divine healing; the staff, the breastplate and the status bonus against poison dropped (he is immune), the fist kept. A skeleton (Monster Core's skeletons): undead traits and immunities, darkvision, Necril, Void Healing. Nature gives way to a rogue's past (Thievery and Deception +23, GM Core's low band at 15, since it is long behind him: a GUESS from his card), with Kurose Lore and Island Records Lore high. His held-back name stays off the sheet."
+    },
+    {
+      "npcId": "evangeline",
+      "level": 6,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.jx5KZC2tbgJIJnOq",
+        "drop": [
+          "Crossbow",
+          "Bolts",
+          "Create Gadget"
+        ],
+        "rename": {
+          "Gadget Specialist": "Certifying Fitter",
+          "Heavy Wrench": "Fitter's Wrench",
+          "Leather Armor": "Leather Apron"
+        },
+        "replace": {
+          "Crafting gadgets": "Crafting machines",
+          "crafting gadgets": "machines, their plates or their kit",
+          "gadgeteers": "fitters",
+          "gadgeteer": "fitter",
+          "Gadgeteers": "Fitters"
+        },
+        "size": "small",
+        "traits": {
+          "remove": [
+            "human",
+            "humanoid"
+          ],
+          "add": [
+            "fey",
+            "gremlin"
+          ]
+        },
+        "languages": [
+          "common",
+          "fey"
+        ],
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "notes": {
+          "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter. She does not lie.</p>",
+          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Certification Lore",
+              "band": "high"
+            }
+          ]
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): built for how she is met, a look and no words. NPC Core's Gadgeteer (L6): Perception +14 (moderate), Crafting +16, Engineering Lore +18, a 9th-level challenge where machines, plates or kit are concerned; the crossbow and Create Gadget's bombs dropped, the wrench kept as a tool. A mitflit (Monster Core's): Small, fey and gremlin, darkvision, Common and Fey (sf2e has no Sakvroth). No Deception (she does not lie, C102). The look: her Perception +14 against a level 1 recruit's Deception DC (about 16 or 17), so she sees on a 2 or 3 or better: a GUESS at the level, for the Rules Agent to weigh, since the card calls the look optional where the table enjoys the danger; made weak (L5, +12) she sees on about a 5."
+    },
+    {
+      "npcId": "takamine",
+      "level": 5,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.14yAShROmGYdRS1Z",
+        "drop": [
+          "Light",
+          "Cleanse Affliction",
+          "Occult Spontaneous Spells",
+          "Soothe",
+          "Stupefy",
+          "Ring of Truth",
+          "Mind Reading",
+          "Dagger",
+          "Rallying Anthem",
+          "Prestidigitation",
+          "Small Harp",
+          "Force Barrage",
+          "Whip",
+          "Command",
+          "Protection",
+          "Bard Composition Spells",
+          "Shield",
+          "Healing Potion (Minor)",
+          "Uplifting Overture",
+          "Augury",
+          "Void Warp",
+          "Courageous Anthem",
+          "Counter Performance",
+          "Daze"
+        ],
+        "rename": {
+          "Placate": "A Careful Answer",
+          "Legal Lore": "Directorate Lore",
+          "Clothing (Fine)": "Directorate Uniform"
+        },
+        "replace": {
+          "An advisor is well versed in soothing agitated nobles. Their claming voice gives them": "The Deputy Director is used to answering the Council's envoys and the founders' families. His careful voice gives him",
+          "members of the nobility": "the Council, its envoys, or the founders' families"
+        },
+        "skills": {
+          "occultism": null,
+          "performance": null,
+          "deception": null
+        },
+        "notes": {
+          "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, and never lies; what he may not say, he says he may not.</p>",
+          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Kurose Lore",
+              "band": "moderate"
+            }
+          ]
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who stands in for absent founders: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; no Deception, Occultism or Performance (he never lies, C102); Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
+    },
+    {
+      "npcId": "wren",
+      "level": 2,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.z1tLeckmpJuStmlx",
+        "adjustment": "elite",
+        "drop": [
+          "Express Messenger",
+          "Road Runner",
+          "Special Delivery",
+          "Satchel of Mail",
+          "Sling",
+          "Sling Bullets",
+          "Dagger"
+        ],
+        "rename": {
+          "Don't Shoot the Messenger": "The Facts, Once"
+        },
+        "replace": {
+          "Messengers": "Comms officers",
+          "messengers": "comms officers",
+          "Messenger": "Comms officer",
+          "messenger": "comms officer",
+          "news they deliver": "facts they report"
+        },
+        "skills": {
+          "acrobatics": null,
+          "survival": null
+        },
+        "notes": {
+          "publicNotes": "<p>The comms officer: the voice on the net, who calls herself Wren. She gives the count, the siren's four tones and who may declare the Event, once and clearly, and will not choose for anybody.</p>",
+          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Signals Lore",
+              "band": "high"
+            }
+          ]
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Messenger (L1) made elite (L2), the one gallery entry whose job is carrying word: Society and Diplomacy kept, Don't Shoot the Messenger made The Facts, Once (+2 to Diplomacy so nobody blames her for what she reports); the road, mail, daggers and sling dropped, Acrobatics and Survival gone; Signals Lore high. Level 2 is a GUESS, an officer a step above the intake."
+    },
+    {
+      "npcId": "vetch",
+      "level": 3,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.lqg82WmGcps3BEcd",
+        "drop": [
+          "Unavoidable Question",
+          "Sense Demise",
+          "Shortsword",
+          "Investigation Specialist"
+        ],
+        "rename": {
+          "Legal Lore": "Regulations Lore",
+          "Leather Armor": "Section Officer's Uniform"
+        },
+        "replace": {
+          "inspectors": "section officers",
+          "inspector": "section officer",
+          "Inspector": "Section officer"
+        },
+        "skills": {
+          "medicine": null,
+          "athletics": null
+        },
+        "notes": {
+          "publicNotes": "<p>Section Nine's section officer, of long standing: thin, exact about forms, and frightened of everyone above him. He knows every form on the island, and writes in a little book the name of every recruit he catches.</p>",
+          "privateNotes": "<p>Starts unfriendly to Section Nine (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Inspector (L3), for an officer who catches recruits and never solves anything: Perception +12 with the +3 to Sense Motive, Seek or Search kept (his book), Intimidation +13, Society +12, Legal Lore made Regulations Lore; Unavoidable Question, Sense Demise, the investigator's challenge and the sword dropped (he is never right on the merits), Medicine and Athletics gone. B2's danger is a fixed DC, so nothing here is rolled at Assembly."
+    },
+    {
+      "npcId": "brack",
+      "level": 8,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.fadWrz7SnifBx4yz",
+        "drop": [
+          "Sworn Duty",
+          "Call to Action",
+          "Tax Ledgers"
+        ],
+        "rename": {
+          "Light Hammer": "Heavy Gauge",
+          "Bureaucracy Lore": "Certificates Lore",
+          "Architecture Lore": "Machine Shop Lore",
+          "Construction Schematics": "Shop Drawings",
+          "Guildmaster's Uniform": "Shop Overalls",
+          "Craft Specialist": "Shop Chief"
+        },
+        "replace": {
+          "architecture": "machine work",
+          "guildmasters": "shop chiefs",
+          "guildmaster": "shop chief",
+          "Guildmaster": "Shop chief",
+          "guild": "shop"
+        },
+        "size": "large",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "minotaur"
+          ]
+        },
+        "languages": [
+          "common",
+          "jotun"
+        ],
+        "notes": {
+          "publicNotes": "<p>The minotaur woman who runs the machine shop: the fitter's queue, the certificates and the plates, and Whale Night's nineteen burst guns. She says what she means, throws things to see who is paying attention, and wants her machines brought back.</p>",
+          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Guildmaster (L8), a master artisan who runs a trade: Crafting +25, Machine Shop Lore +25 (was Architecture), Certificates Lore +19 (was Bureaucracy), Intimidation +22, a 12th-level challenge in machine work; the light hammer (thrown 20 feet) made the Heavy Gauge she throws at B4, whose catch is the recruit's Reflex against a fixed DC 15; Sworn Duty and Call to Action dropped (no fight). A minotaur (Monster Core's): Large, Jotun and Common. Level 8 is a GUESS for the island's chief fitter of machines."
+    },
+    {
+      "npcId": "mitsu",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.TXu9W2jQezwQNT5k",
+        "adjustment": "weak",
+        "drop": [
+          "Gnome Flickmace",
+          "Composite Shortbow",
+          "Arrows",
+          "Daredevil Strike"
+        ],
+        "size": "medium",
+        "traits": {
+          "remove": [
+            "gnome"
+          ],
+          "add": [
+            "human",
+            "orc"
+          ]
+        },
+        "languages": [
+          "common"
+        ],
+        "notes": {
+          "publicNotes": "<p>Of Section Eight, the six's own year: orc-blooded, named for her voice, and set on beating Section Nine at everything. She takes any dare and makes plenty.</p>",
+          "privateNotes": "<p>Starts unfriendly to the six, their first rival (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): a recruit of the six's year, level 1. NPC Core's Gnome Daredevil (L2) made weak: Acrobatics, Athletics, Performance (her voice) and Thievery, Reflex extreme; the flickmace, the bow and Daredevil Strike dropped for now (no fight in Book One yet); orc-blooded, so human and orc, Medium, Common. Her dare at B2 is the six's roll against a fixed DC 15, so nothing here is rolled at Assembly."
+    },
+    {
+      "npcId": "ren",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Y0MSOv0l5ePhP3Co",
+        "adjustment": "weak",
+        "drop": [
+          "Gentle Landing",
+          "Detect Magic",
+          "Spellbook",
+          "Phantasmal Minion",
+          "Telekinetic Projectile",
+          "Sleep",
+          "Arcane Prepared Spells",
+          "Telekinetic Hand",
+          "Staff",
+          "Alarm",
+          "Sigil",
+          "Reject Myth",
+          "Read Aura",
+          "Living Sextant"
+        ],
+        "rename": {
+          "Astronomy Lore": "Mathematics Lore",
+          "Astrolabe": "Slide Rule"
+        },
+        "traits": {
+          "add": [
+            "aiuvarin",
+            "elf"
+          ]
+        },
+        "skills": {
+          "arcana": null,
+          "occultism": null
+        },
+        "notes": {
+          "publicNotes": "<p>Of Section Eight, the six's own year: elf-blooded, brilliant at sums and terrible at verse, and Thunderclap Mitsu's sweetheart. There is usually a pencil behind his ear and a poem in his pocket.</p>",
+          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        },
+        "add": {
+          "lore": [
+            {
+              "name": "Poetry Lore",
+              "band": "low"
+            }
+          ]
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4"
+      ],
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): a recruit of the six's year, level 1. NPC Core's Astronomer (L2) made weak, the gallery's one who wants truth from numbers: Perception high, Astronomy Lore made Mathematics Lore, the astrolabe a slide rule; every spell, the staff, Reject Myth and Living Sextant dropped, Arcana and Occultism gone; Poetry Lore low (terrible at verse); elf-blooded (aiuvarin and elf)."
     }
   ],
   "existing": []

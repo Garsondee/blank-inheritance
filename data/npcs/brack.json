@@ -1,0 +1,856 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "brack",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Hulda Brack",
+  "role": "Chief of the machine shop",
+  "pole": null,
+  "ancestry": null,
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Hulda Brack) and her card in reviews/plot-2.0/ledger/cards.md. Speaks on the shop and the plate at Assembly (B1.C1.E1.S4), and throws the gauge (B4). Talk only (D145); she runs the shop at Hangar Two. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
+  "reskin": {
+    "level": 8,
+    "source": {
+      "uuid": "Compendium.pf2e.pathfinder-npc-core.Actor.fadWrz7SnifBx4yz",
+      "name": "Guildmaster",
+      "package": "pf2e",
+      "pack": "pathfinder-npc-core",
+      "packLabel": "NPC Core",
+      "license": "ORC",
+      "title": "Pathfinder NPC Core"
+    },
+    "base": {
+      "_id": "fadWrz7SnifBx4yz",
+      "img": "systems/pf2e/icons/default-icons/npc.svg",
+      "items": [
+        {
+          "_id": "3CHnQSHfFAroFmAn",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "lo1kjTX2r4gJJ3gT"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Light Hammer",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 14
+            },
+            "damageRolls": {
+              "0": {
+                "damage": "2d6+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "agile",
+                "magical",
+                "thrown-20"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "5k5GzulFg2JiC4hd",
+          "img": "icons/tools/medical/toolkit-surgical-pink.webp",
+          "name": "Artisan's Tools",
+          "system": {
+            "baseItem": null,
+            "bulk": {
+              "value": 2
+            },
+            "containerId": null,
+            "description": {
+              "value": "<p>You need these tools to create items from raw materials with the Craft skill. Different sets are needed for different work, as determined by the GM; for example, a blacksmith's toolkit differs from a woodworker's toolkit. If you wear your artisan's toolkit, you can draw and replace it as part of the action that uses it.</p>"
+            },
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "invested": null
+            },
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "gp": 4
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "size": "med",
+            "slug": "artisans-toolkit",
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "usage": {
+              "value": "other"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "equipment",
+          "effects": []
+        },
+        {
+          "_id": "BRt0eTPvm8Gdvdd5",
+          "img": "systems/pf2e/icons/default-icons/lore.svg",
+          "name": "Bureaucracy Lore",
+          "system": {
+            "description": {
+              "value": ""
+            },
+            "mod": {
+              "value": 19
+            },
+            "proficient": {
+              "value": 0
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {},
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "lore",
+          "effects": []
+        },
+        {
+          "_id": "Bk9v9oLDZmh7ITsB",
+          "img": "icons/tools/navigation/map-chart-tan.webp",
+          "name": "Construction Schematics",
+          "system": {
+            "baseItem": null,
+            "bulk": {
+              "value": 0
+            },
+            "containerId": null,
+            "description": {
+              "value": ""
+            },
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "invested": null
+            },
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {}
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder NPC Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "size": "med",
+            "slug": null,
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "usage": {
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "equipment",
+          "effects": []
+        },
+        {
+          "_id": "F9lM0H0vX25rlQiB",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Sworn Duty",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "offensive",
+            "description": {
+              "value": "<p>While within the guild or presiding over guild business, the guildmaster gains a +2 circumstance bonus to weapon attack rolls and deals an additional 2d6 damage on a successful weapon attack.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [
+              {
+                "key": "RollOption",
+                "option": "sworn-duty",
+                "toggleable": true
+              },
+              {
+                "key": "FlatModifier",
+                "predicate": [
+                  "sworn-duty"
+                ],
+                "selector": "attack",
+                "type": "circumstance",
+                "value": 2
+              },
+              {
+                "diceNumber": 2,
+                "dieSize": "d6",
+                "key": "DamageDice",
+                "predicate": [
+                  "sworn-duty"
+                ],
+                "selector": "weapon-damage"
+              }
+            ],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "J5FixRIfCOBKKsk3",
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Fist",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 16
+            },
+            "damageRolls": {
+              "umXy30LylexApvLT": {
+                "damage": "1d4+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "agile",
+                "nonlethal",
+                "unarmed"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "MGSxc2vgOsjBpioT",
+          "img": "icons/equipment/chest/vest-leather-tattered-white.webp",
+          "name": "Guildmaster's Uniform",
+          "system": {
+            "acBonus": 3,
+            "baseItem": "hide-armor",
+            "bulk": {
+              "value": 2
+            },
+            "category": "medium",
+            "checkPenalty": -2,
+            "containerId": null,
+            "description": {
+              "value": "<p>A mix of furs, sturdy hide, and sometimes molded boiled leather, this armor provides protection due to its layers of leather, though its bulkiness slows the wearer down and decreases mobility.</p>"
+            },
+            "dexCap": 2,
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "inSlot": true,
+              "invested": null
+            },
+            "group": "leather",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "gp": 2
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "resilient": 0
+            },
+            "size": "med",
+            "slug": "hide-armor",
+            "speedPenalty": -5,
+            "strength": 2,
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "armor",
+          "effects": []
+        },
+        {
+          "_id": "SHCWDZKcHBeqUqMh",
+          "img": "icons/sundries/books/book-worn-blue.webp",
+          "name": "Tax Ledgers",
+          "system": {
+            "baseItem": null,
+            "bulk": {
+              "value": 0.1
+            },
+            "containerId": null,
+            "description": {
+              "value": ""
+            },
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "invested": null
+            },
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "sp": 1
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder NPC Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "size": "med",
+            "slug": "basic-crafters-book",
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "usage": {
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "equipment",
+          "effects": []
+        },
+        {
+          "_id": "ZuDGBQWUf1cSV69U",
+          "img": "systems/pf2e/icons/actions/OneAction.webp",
+          "name": "Call to Action",
+          "system": {
+            "actionType": {
+              "value": "action"
+            },
+            "actions": {
+              "value": 1
+            },
+            "category": "offensive",
+            "description": {
+              "value": "<p>The guildmaster gives a speech to inspire themself and all guild-member allies within 60 feet, granting them a +1 status bonus to attack and damage rolls until the start of the guildmaster's next turn.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.kdZEZ6iBYQPVGzYD]{Effect: Call to Action}</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "auditory",
+                "concentrate",
+                "emotion",
+                "mental"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "lo1kjTX2r4gJJ3gT",
+          "img": "icons/weapons/hammers/shorthammer-embossed-white.webp",
+          "name": "Light Hammer",
+          "system": {
+            "baseItem": "light-hammer",
+            "bonus": {
+              "value": 0
+            },
+            "bonusDamage": {
+              "value": 0
+            },
+            "bulk": {
+              "value": 0.1
+            },
+            "category": "martial",
+            "containerId": null,
+            "damage": {
+              "damageType": "bludgeoning",
+              "dice": 1,
+              "die": "d6"
+            },
+            "description": {
+              "value": "<p>This smaller version of the warhammer has a wooden or metal shaft ending in a metal head. Unlike its heavier cousin, it is light enough to throw.</p>"
+            },
+            "equipped": {
+              "carryType": "held",
+              "handsHeld": 1,
+              "invested": null
+            },
+            "expend": null,
+            "group": "hammer",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "sp": 3
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "range": null,
+            "reload": {
+              "value": "-"
+            },
+            "rules": [],
+            "runes": {
+              "potency": 1,
+              "property": [],
+              "striking": 1
+            },
+            "size": "med",
+            "slug": "light-hammer",
+            "splashDamage": {
+              "value": 0
+            },
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "agile",
+                "thrown-20"
+              ]
+            },
+            "usage": {
+              "canBeAmmo": false,
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "weapon",
+          "effects": []
+        },
+        {
+          "_id": "oCtz8yhPSdjymz3m",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Craft Specialist",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "interaction",
+            "description": {
+              "value": "<p>For encounters involving matters of crafting or architecture, the guildmaster is a 12th-level challenge.</p>"
+            },
+            "publication": {
+              "license": "OGL",
+              "remaster": false,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "vZlRJzB7o08xfLuI",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "lo1kjTX2r4gJJ3gT"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Light Hammer",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 16
+            },
+            "damageRolls": {
+              "0": {
+                "damage": "2d6+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "agile",
+                "magical"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "y6XpXIXPKaxphOrA",
+          "img": "systems/pf2e/icons/default-icons/lore.svg",
+          "name": "Architecture Lore",
+          "system": {
+            "description": {
+              "value": ""
+            },
+            "mod": {
+              "value": 25
+            },
+            "proficient": {
+              "value": 0
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {},
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "lore",
+          "effects": []
+        }
+      ],
+      "name": "Guildmaster",
+      "system": {
+        "abilities": {
+          "cha": {
+            "mod": 3
+          },
+          "con": {
+            "mod": 2
+          },
+          "dex": {
+            "mod": 1
+          },
+          "int": {
+            "mod": 4
+          },
+          "str": {
+            "mod": 3
+          },
+          "wis": {
+            "mod": 2
+          }
+        },
+        "attributes": {
+          "ac": {
+            "details": "",
+            "value": 26
+          },
+          "allSaves": {
+            "value": ""
+          },
+          "hp": {
+            "details": "",
+            "max": 135,
+            "temp": 0,
+            "value": 135
+          },
+          "speed": {
+            "otherSpeeds": [],
+            "value": 25
+          }
+        },
+        "details": {
+          "blurb": "",
+          "languages": {
+            "details": "",
+            "value": [
+              "common"
+            ]
+          },
+          "level": {
+            "value": 8
+          },
+          "privateNotes": "",
+          "publicNotes": "<p>In cities, artisans working in a common trade often form guilds to set standards of quality, establish common prices, engage in collective bargaining with business owners, and lobby local governments for favorable laws. The guildmaster—often a master artisan in their own right—also acts as an administrator and politician, advocating for artisans in their trade.</p><hr /><p>Expertise is forged through years of effort and often tedious work. Artisans are masters of their craft, able to create works both practical and beautiful.</p>",
+          "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder NPC Core"
+          }
+        },
+        "initiative": {
+          "statistic": "perception"
+        },
+        "perception": {
+          "details": "",
+          "mod": 16,
+          "senses": []
+        },
+        "resources": {},
+        "saves": {
+          "fortitude": {
+            "saveDetail": "",
+            "value": 14
+          },
+          "reflex": {
+            "saveDetail": "",
+            "value": 14
+          },
+          "will": {
+            "saveDetail": "",
+            "value": 17
+          }
+        },
+        "skills": {
+          "athletics": {
+            "base": 13
+          },
+          "crafting": {
+            "base": 25
+          },
+          "diplomacy": {
+            "base": 24
+          },
+          "intimidation": {
+            "base": 22
+          },
+          "society": {
+            "base": 21
+          }
+        },
+        "traits": {
+          "rarity": "common",
+          "size": {
+            "value": "med"
+          },
+          "value": [
+            "human",
+            "humanoid"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "npc",
+      "effects": []
+    },
+    "recipe": {
+      "kind": "reskin",
+      "id": "brack",
+      "name": "Hulda Brack",
+      "authoring": {
+        "status": "drafted"
+      },
+      "from": "Compendium.pf2e.pathfinder-npc-core.Actor.fadWrz7SnifBx4yz",
+      "drop": [
+        "Sworn Duty",
+        "Call to Action",
+        "Tax Ledgers"
+      ],
+      "rename": {
+        "Light Hammer": "Heavy Gauge",
+        "Bureaucracy Lore": "Certificates Lore",
+        "Architecture Lore": "Machine Shop Lore",
+        "Construction Schematics": "Shop Drawings",
+        "Guildmaster's Uniform": "Shop Overalls",
+        "Craft Specialist": "Shop Chief"
+      },
+      "replace": {
+        "architecture": "machine work",
+        "guildmasters": "shop chiefs",
+        "guildmaster": "shop chief",
+        "Guildmaster": "Shop chief",
+        "guild": "shop"
+      },
+      "size": "large",
+      "traits": {
+        "remove": [
+          "human"
+        ],
+        "add": [
+          "minotaur"
+        ]
+      },
+      "languages": [
+        "common",
+        "jotun"
+      ],
+      "notes": {
+        "publicNotes": "<p>The minotaur woman who runs the machine shop: the fitter's queue, the certificates and the plates, and Whale Night's nineteen burst guns. She says what she means, throws things to see who is paying attention, and wants her machines brought back.</p>",
+        "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+      }
+    }
+  }
+}

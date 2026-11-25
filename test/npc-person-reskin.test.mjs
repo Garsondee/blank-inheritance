@@ -108,3 +108,11 @@ test("a skeleton doctor: immunities replace a resistance to the same thing, and 
   assert.equal(out.system.attributes.allSaves.value, "", "the +2 against poison and disease no longer holds");
   assert.throws(() => applyReskin(base, { name: "X", allSaves: null }));
 });
+
+test("a skill's special case takes the reskin's words, since the sheet shows it (Evangeline's \"+20 when Crafting gadgets\", 2026-11-25)", () => {
+  const base = { type: "npc", system: { details: { level: { value: 6 } }, skills: { crafting: { base: 16, special: [{ base: 20, label: "when Crafting gadgets", predicate: ["crafting-gadgets"] }] } }, traits: { value: [] } }, items: [] };
+  const out = applyReskin(base, { name: "The Fitter", replace: { "Crafting gadgets": "Crafting machines" } });
+  assert.equal(out.system.skills.crafting.special[0].label, "when Crafting machines");
+  assert.deepEqual(out.system.skills.crafting.special[0].predicate, ["crafting-gadgets"], "the rule's own predicate is left as sf2e reads it");
+  assert.equal(out.system.skills.crafting.special[0].base, 20);
+});

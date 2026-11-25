@@ -26,6 +26,10 @@
       "disposition": "history",
       "note": "twenty-five documents, each pointing into quarantine/; searched for ideas, never cited"
     },
+    "data/campaign/npc-roster.json": {
+      "disposition": "tooling",
+      "note": "each statblocked person's Paizo base, reskin and level (the NPC Agent); the story lives in DEPTH.md and the cards ledger"
+    },
     "data/campaign/open-questions.json": {
       "disposition": "tooling",
       "note": "design and mechanics questions; a story question closes with a pointer to canon (D079)"

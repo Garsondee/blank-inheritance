@@ -5,6 +5,9 @@
     "banba": {
       "blurb": "The police sergeant at the checkpoint"
     },
+    "brack": {
+      "blurb": "Chief of the machine shop"
+    },
     "bragga": {
       "blurb": "An old garrison soldier on the causeway train"
     },
@@ -13,6 +16,9 @@
     },
     "chalk": {
       "blurb": "The goblin who runs the Day Board"
+    },
+    "evangeline": {
+      "blurb": "The Directorate's Certifying Fitter"
     },
     "hori": {
       "blurb": "Night watchman at the tram depot, once a constable"
@@ -29,11 +35,17 @@
     "mayor": {
       "blurb": "The mayor of Kurose"
     },
+    "mitsu": {
+      "blurb": "Recruit of Section Eight"
+    },
     "mordant": {
       "blurb": "Head of Medical on the island"
     },
     "pell": {
       "blurb": "Company secretary of Croglang Works"
+    },
+    "ren": {
+      "blurb": "Recruit of Section Eight"
     },
     "saba": {
       "blurb": "The ferry's deckhand"
@@ -41,8 +53,17 @@
     "seasick-knight": {
       "blurb": "A freelance knight off the ferry, bound for the hiring hall"
     },
+    "takamine": {
+      "blurb": "Deputy Director of the Directorate on Kurose"
+    },
     "tanuma": {
       "blurb": "The patient clerk of the Bell Office"
+    },
+    "vetch": {
+      "blurb": "Section Nine's section officer"
+    },
+    "wren": {
+      "blurb": "Comms officer, the voice on the net"
     }
   }
 }

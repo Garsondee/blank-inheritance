@@ -150,6 +150,12 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
       else throw new Error(`skills.${skill} is a whole number or null, not ${JSON.stringify(mod)}`);
     }
   }
+  // a skill's special case is read on the sheet too ("+20 when Crafting gadgets"), so its label takes the replacements
+  for (const skill of Object.values(system.skills ?? {})) {
+    for (const special of Array.isArray(skill?.special) ? skill.special : []) {
+      if (typeof special.label === "string") special.label = replaceWords(special.label, replace);
+    }
+  }
   // the words of the creature itself: its notes, rewritten or kept with the replacements applied
   const details = system.details ?? {};
   for (const k of ["blurb", "publicNotes", "privateNotes", "description"]) {

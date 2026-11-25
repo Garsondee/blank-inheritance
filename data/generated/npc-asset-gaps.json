@@ -1,28 +1,35 @@
 {
-  "generatedAt": "2026-11-24T20:21:36.298Z",
+  "generatedAt": "2026-11-24T23:45:14.052Z",
   "generatedBy": "tools/npc-gaps/generate.mjs -- do not hand-edit this file, rerun the script instead",
   "counts": {
-    "total": 14,
+    "total": 21,
     "missingPortrait": 0,
-    "missingFacts": 14,
+    "missingFacts": 21,
     "placeholderName": 0
   },
   "missingPortraitIds": [],
   "missingFactsIds": [
     "banba",
+    "brack",
     "bragga",
     "brother-nine",
     "chalk",
+    "evangeline",
     "hori",
     "ibuki",
     "manako",
     "marit",
     "mayor",
+    "mitsu",
     "mordant",
     "pell",
+    "ren",
     "saba",
     "seasick-knight",
-    "tanuma"
+    "takamine",
+    "tanuma",
+    "vetch",
+    "wren"
   ],
   "placeholderNameIds": [],
   "npcs": [
@@ -30,6 +37,16 @@
       "id": "banba",
       "name": "Sergeant Banba",
       "role": "The police sergeant at the checkpoint",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "brack",
+      "name": "Hulda Brack",
+      "role": "Chief of the machine shop",
       "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,
@@ -60,6 +77,16 @@
       "id": "chalk",
       "name": "Auntie Chalk",
       "role": "The goblin who runs the Day Board",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "evangeline",
+      "name": "Evangeline Bright",
+      "role": "The Directorate's Certifying Fitter",
       "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,
@@ -117,6 +144,16 @@
       "namingPlaceholderRef": null
     },
     {
+      "id": "mitsu",
+      "name": "Thunderclap Mitsu",
+      "role": "Recruit of Section Eight",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
       "id": "mordant",
       "name": "Doctor Mordant",
       "role": "Head of Medical on the island",
@@ -130,6 +167,16 @@
       "id": "pell",
       "name": "Mr. Pell",
       "role": "Company secretary of Croglang Works",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "ren",
+      "name": "Ren",
+      "role": "Recruit of Section Eight",
       "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,
@@ -157,9 +204,39 @@
       "namingPlaceholderRef": null
     },
     {
+      "id": "takamine",
+      "name": "Deputy Director Takamine",
+      "role": "Deputy Director of the Directorate on Kurose",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
       "id": "tanuma",
       "name": "Miss Tanuma",
       "role": "The patient clerk of the Bell Office",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "vetch",
+      "name": "Section Officer Vetch",
+      "role": "Section Nine's section officer",
+      "hasPortrait": true,
+      "hasSocialProfile": false,
+      "factCount": 0,
+      "nameIsPlaceholder": false,
+      "namingPlaceholderRef": null
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "role": "Comms officer, the voice on the net",
       "hasPortrait": true,
       "hasSocialProfile": false,
       "factCount": 0,

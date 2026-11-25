@@ -2460,6 +2460,76 @@
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-lark.png",
       "note": "Plot 2.0's picture of Lark Ibuse of Section Eight (reviews/plot-2.0/art/images/person-lark.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
+    },
+    {
+      "id": "evangeline",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/evangeline.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "evangeline"
+      },
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-evangeline.png",
+      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-evangeline.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "stagedAs": "portrait-c543f5a0"
+    },
+    {
+      "id": "takamine",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/takamine.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "takamine"
+      },
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-takamine.png",
+      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-takamine.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "stagedAs": "portrait-1b324c52"
+    },
+    {
+      "id": "wren",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/wren.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "wren"
+      },
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-wren.png",
+      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-wren.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "stagedAs": "portrait-efa3f4fc"
+    },
+    {
+      "id": "vetch",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/vetch.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "vetch"
+      },
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-vetch.png",
+      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-vetch.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "stagedAs": "portrait-12c91462"
+    },
+    {
+      "id": "brack",
+      "kind": "image",
+      "category": "character-portraits",
+      "path": "artwork/character-portraits/brack.png",
+      "assignedTo": {
+        "kind": "npc",
+        "ref": "brack"
+      },
+      "assignedDate": "2026-11-24",
+      "sourceFilename": "person-hulda.png",
+      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-hulda.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "stagedAs": "portrait-e43e5c0f"
     }
   ]
 }
