@@ -203,17 +203,14 @@ distributed. Same private-table-use terms as the opening titles' song above.
 Already credited on screen in the opening titles, above; the credit there stands for this broader,
 in-session use too.
 
-### Modular music (`design/dynamic-music.md`): vendor not yet confirmed
+### Modular music (`design/dynamic-music.md`): Splice
 
-`audio/in-tray/music/modular_music/` — 270 stem files, 18 songs, filenames prefixed `DBK_`/`DBM_` plus a pack
-code (e.g. `DBK_LI_109…`, `DBM_TC_87…`) — is Ingram's own 2026-10-24 download (`canon/sources/S002.md`, the same
-entry: *"I have downloaded into the audio intray some 'modular music'"*), used to build the dynamic-music engine
-(`design/dynamic-music.md`). **Checked and not resolved**: no license file, readme or vendor name travels with
-the files themselves, and nothing elsewhere in this repo records where they were obtained or under what terms. A
-web search for the pack and song names found no matching product. Until the source and its license are
-confirmed, treat these exactly as the *Giant Robo*/*Evangelion* session music above: **private table use only,
-never committed, uploaded anywhere public, or distributed** (the files already live only in the gitignored
-`audio/in-tray/`; processed stems in the equally gitignored `audio/library/music/`). **Needs Ingram**: where
-these came from (a purchased pack, a bundle, a free giveaway) and whether its terms actually cover a private,
-non-commercial six-player campaign aid — the same question Noisehead's kits above went through before anything
-built from them shipped.
+`audio/in-tray/music/modular_music/`: 270 stem files, 18 songs, with filenames prefixed `DBK_`/`DBM_` plus a pack
+code (e.g. `DBK_LI_109…`, `DBM_TC_87…`, and "Heroes", which opens the titles). They are Ingram's own 2026-10-24
+download, used to build the dynamic-music engine (`design/dynamic-music.md`) and the opening titles' sound.
+**Source and licence, confirmed by Ingram on 2026-11-25:** "the modular music was all downloaded from Splice so I
+have permission to use all of it under that license". Splice's sounds licence covers use in her own productions,
+and forbids redistributing the samples on their own, as they are. So the raw files stay in the gitignored
+`audio/in-tray/` and their processed stems in the equally gitignored `audio/library/music/`. They are never
+committed or shared as loose files, and are played only inside the campaign.
+
