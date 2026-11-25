@@ -539,10 +539,14 @@ Atlas (step 3).
 
 - **A refit at every level mark:** one new tool, or a tool improved (a new role action), from the machine's own list.
   Chapter 3 is called Retrofit, so the story is already set up for it.
-- **The weapon keeps pace** with its pilot's grade (commercial, then tactical at 2, advanced at 4), paid from
-  promotion (D149) or by the Directorate.
+- **The weapon keeps pace** with its pilot's grade (commercial, then tactical at 2, advanced at 4). A machine's
+  Strike is its pilot's own weapon, bought with promotion as the core step and fitted by the shop overnight.
+  Promotion pays for nothing else on a machine: the machine keeps pace at the Directorate's cost (Rule · Promotion,
+  and `GM-CORE.md`, direction 13, as ruled).
 - **The quartermaster** can make a tool of a player's own design (D149).
-- **Vehicles** are swapped, and improved with promotion, freely.
+- **Vehicles** take the refit like every machine. They are swapped at a level mark, as a Frame is changed (below),
+  and the vehicles are many, so one is nearly always free. (Corrected 25 November: this line said that vehicles were
+  improved with promotion, freely, which the money ruling has since replaced.)
 - **A Frame can be changed too, at a level mark** (ruled 25 November, bi-a67.36.18). It goes through Brack and the
   fitter's plate, as a vehicle does, and only to a Frame that is free: one still on the row, one a wreck has freed,
   or one two recruits trade because both want it. Section Nine stays last, so nobody gets a Frame that another
