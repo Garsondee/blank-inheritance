@@ -78,7 +78,13 @@ the brief meant to rebuild it). Ingram: "Can we not just assume that characters 
 they don't want to speak about or things that they are covering up? If I ever said she didn't lie it was
 specifically in that she tells the players the truth which is that the few Mitflits in the city are treated like
 vermin." The one literal case is Mr. Ibuki's Fey curse, her own idea (C83). The plot check and the NPC Agent's check
-fail on the phrase anywhere else.
+fail on the phrase anywhere else. The same goes for any line that turns a person into their job in the scene ("the
+honest instruments in the room", "no agenda", "keeps back no fact"). In every scene, each person who speaks wants
+something from it, leaves something out for a reason of their own, and has a tell that a sharp table can catch.
+
+**The Plot Agent signs off every person.** No statblock, ruling or description of a person reaches Ingram until the
+Plot Agent, who owns their story, has read it against their whole brief and said so in the working file. At stage 6
+QA reads each person in the scene against their brief as well.
 
 ## The line, for one scene
 
@@ -111,7 +117,8 @@ fail on the phrase anywhere else.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. A fight is
    played on the grid, won and lost, the loss ending in its way out that is not death. The cards move and the sound
    plays. Its page is read against `DEPTH.md` and its card, and read again for holes and weak writing, with fresh
-   eyes. Every finding goes to its owner, who fixes it, and QA checks it again.
+   eyes. Each person in it is read against their whole brief (`plot.mjs brief <id>`): somebody with a want, a thing
+   left unsaid and a tell, never a function. Every finding goes to its owner, who fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
    login so that the scene is seen there: its page, its stage, its people, its sound and its handouts. The in-depth
    description is written in the working file, the scene is stamped (D153), its table shows every stage done (the
