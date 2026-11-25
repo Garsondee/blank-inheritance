@@ -324,6 +324,15 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    there. Close to home uses Visiting Day's names. The grey building's trail runs from Shimazu's cart, the broken
    scrapyard's agent, or Mr. Nezu. The beetle payoff is an infiltration at the grey building. At Down, more than a
    century of blasting, and the six hear the Lid as a word only.
+29. **Book Three's small fills** (part 31). ◇ all, and none changes a secret. Nozomi is found by her road: the night
+   tram, the island's prison, or a far posting. The Young One's machine is the one nobody woke, or a seventh. The
+   Lance is asked to fire in this Book. Ibuki's book of promises is honest unless his curse is already lifted, which
+   only he knows. A mitflit recruit is asked by both sides of the strike. The fitter can be caught copying the four's
+   notes, with an innocent reading; caught, the theft falls to Rand's archive (D170). If the six close the Glass
+   Shoal on order, Rand stays inside until Book Four. Rand's archive holds the surveyors' notebooks, if the four took
+   them. The six learn who the four founders are at the list. The Young One is sorry for the man, not for the cause.
+   The mitflit in the vault is Pip, a mitflit recruit, or Anabala. The cradle's seals were checked every day since
+   the founders laid it there.
 
 ## 9. Only she can settle
 
