@@ -62,7 +62,7 @@ is: The mayor's secretary. He cannot say a false thing without a little blue fir
 npc: pell
 short: Pell
 called: the man in grey gloves
-is: Of Croglang Works, the steelworks; later the six's landlord. The envelope he hands up "for the roof" is his first appearance.
+is: Of Croglang Works, the steelworks; later the face of the landlord's business. The envelope he hands up "for the roof" is his first appearance.
 
 ## The fishwife {#fishwife}
 is: A fishwife at the market steps who asks whether the mayor will keep his word.
@@ -133,7 +133,7 @@ start: indifferent
 
 ## The seasick knight {#seasick-knight}
 npc: seasick-knight
-is: A freelance off the ferry, she, bound for the hiring hall: she came to be there when the world ends, and to fight it. She wants to know which way the end of the world is, and to be sick first.
+is: A freelance off the ferry, bound for the hiring hall: she came to be there when the world ends, and to fight it. She wants to know which way the end of the world is, and to be sick first.
 wants: To know which way the end of the world is, and to be sick first.
 start: indifferent
 

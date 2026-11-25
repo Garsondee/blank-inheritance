@@ -8,7 +8,7 @@ where: Medical, the white building by the sea wall on the island, on the first m
 cast: mordant, seki, mitsu, ren, lark
 ---
 
-The point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.
+The point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled to make him talk: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.
 
 ## Open
 Every road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself. Section Eight wait in the wings until the screen folds, though the read-aloud has them on the benches: the hall holds only three cards beside the six. If a player walks over to one of them before then, bring that one on from Waiting in the wings: drag their card to where the player is talking to them.
@@ -46,7 +46,7 @@ mark: A hidden recruit was told. [+kept-their-secret]
 
 ### Talk · Ask the doctor {#ask-mordant}
 ask: What do you ask the doctor?
-gets: A true answer, or a plain "I may not say". Nothing is rolled, and no Diplomacy, Intimidation or Deception moves him.
+gets: A true answer, or a plain "I may not say". Nothing is rolled to make him talk: no Diplomacy, Intimidation or Deception moves him.
 The cuff: *It went its own way a long time ago. I do not know where it is.* That is true.
 What irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.*
 The note on his desk: *That is mine, and I cannot talk about it.*

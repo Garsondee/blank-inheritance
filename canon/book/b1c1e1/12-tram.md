@@ -26,4 +26,4 @@ looks like: The tram has passed the temples.
 told: The tram runs on into the city, and the road goes on to the causeway gate.
 
 ## Notes
-The four who have not slept are felt, not cards: nobody is on the tram stage, so stepping off is yours to tell. Nobody learns why the stop is empty. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.
+The four who have not slept are felt, not cards: nobody is on the tram stage, so stepping off is yours to tell. Whoever is beside a recruit, for the one question, is another recruit on the tram, if any: nobody else on it is a card, and nobody on it says why the stop is empty. Nobody learns why the stop is empty. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.

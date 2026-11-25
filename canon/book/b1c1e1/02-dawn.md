@@ -47,4 +47,4 @@ looks like: The count has been read, and the bag packed again.
 told: The mind's eye rises up the hill.
 
 ## Notes
-Cannot happen: nobody is named; the clerk is the patient young clerk. The skipping children are one small card, the skipping girl, and their rhyme. If a player asks what the count is, it is what any child in Kurose would say: how many of the twenty bells rang in the night. The wireless's line is this year's: the two-hundredth year.
+Cannot happen: nobody is named; the clerk is the patient young clerk. The skipping children are one small card, the skipping girl, and their rhyme. If a player asks what the count is, it is what any child in Kurose would say: how many bells rang in the night. Exactly: how many of the counted bells have rung; the Dawnflower is recorded and not counted, so the count runs to nineteen, and the rhyme's twenty is the day every bell rings (Rule · The count). The wireless's line is this year's: the two-hundredth year.
