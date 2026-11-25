@@ -153,6 +153,70 @@ disguise (D182). ◇ My recommendation is `true`, as the one stated exception to
   the NPC Agent corrected it, 144bb128). An earlier draft of this design said sf2e has `minkaian`. That was wrong:
   it is pf2e's, read from the wrong list.
 
+## Cold iron (C116, card bi-a67.75, 25 November)
+
+Her words, 25 November: "Mitflits don't get effected by cold iron the way other fey do. What we should do though is
+show Mitflits reacting to it at first." The fear is "all in their heads", and the mitflits who know it still treat
+cold iron "with something bordering fear or at least respect".
+
+**What Paizo has, looked up.**
+
+| Who | Traits | Cold iron | Source |
+| --- | --- | --- | --- |
+| Mitflit | fey, gremlin | weakness 2 | Pathfinder Monster Core (pf2e's packs, in the local Foundry) |
+| Mitflit (PFS 1-02), Mitflit Sneak | fey, gremlin | weakness 2 | Pathfinder Society Scenario #1-02 |
+| Prank Workshop Mitflit | fey, gremlin | weakness 2 | Pathfinder Kingmaker |
+| Boss Skrawng | fey, gremlin | weakness 3 | Pathfinder #163, Ruins of Gauntlight |
+| Mitflit Vermin Cavalry | fey, gremlin, troop | weakness 4 | Pathfinder Battlecry! |
+| (no mitflit at all) | | | sf2e 1.4.1's packs, and the SRD mirror (`reference/srd/`) |
+
+- In sf2e, cold iron weakness comes with the fey trait: GM Core gives every fey low-light vision and cold iron
+  weakness (pg. 130, its trait abilities), and sf2e's own gremlins carry it (Botnib 2, Clangit 1, both Alien Core).
+- sf2e's equipment pack sells nothing made of cold iron. It appears only as a damage material (the spell Impaling
+  Spike, the orc feat Alloyed Attacks). So cold iron on the Rock is a thing of the old world: a horseshoe, a nail, a
+  grandmother's knife. It is a prop, never a priced weapon.
+- Paizo already has a fey people a player can choose with no weakness at all: sf2e's Moyishuu (fey and humanoid,
+  Galactic Ancestries). So "no weakness" is Paizo's own practice for a player's people, not an exception of ours.
+
+**The ruling.**
+
+- **No mitflit takes cold iron weakness,** neither a person's sheet nor the player ancestry. This was already ruled
+  and is under test (`design/npc-agent.md`, Mitflits; `test/npc-mitflit.test.mjs`). Her words confirm it.
+- **The fear is roleplay only, with no rule attached.** A mitflit who still believes flinches, steps back, won't
+  touch it bare-handed, and goes quiet near it. One who knows better still handles it with tongs or a glove, and
+  doesn't joke about it. There is no condition (not frightened), no penalty and no bonus to anybody.
+  - Why no mechanical edge, even a light one. A rule here would be a weakness by another name, and the reveal that
+    it does not hurt only lands if nothing on the sheet changes. It would also hand the six a cheap lever against a
+    people the city already treats like vermin.
+  - If a player finds a use for a mitflit's fear (a nail held up to get a frightened mitflit to talk), it is the
+    ordinary rules: Intimidation, and Rule · Good RP is the roll (D143) for doing it well. It is never a special bonus.
+- **A player's own mitflit.** The player decides how their character takes cold iron. The GM never imposes it. The
+  ancestry's text says nothing about cold iron (it would point past what a player can know).
+- **Evangeline,** ◇ for the NPC Agent and the Plot Agent: a private-note line, "never touches cold iron bare-handed;
+  keeps tongs on the crate", is all her sheet would need, if the Plot Agent wants it. Her numbers do not change.
+
+**Do her words and the no-fey ruling disagree?** Not at the table. "The way other fey do" is how the world sees
+mitflits, and her own sentence says the burning is not real for them. The sheets agree with that: the cold iron
+doesn't bite because they aren't fey in body. In sf2e, the effects that key on the fey trait are few, and each one
+reads the same way under the ruling:
+- Summon Fey and Primal Call cannot call a mitflit;
+- Bloomguard (kalo) gives no defence against a mitflit's doings;
+- Mother Tongue (moyishuu) gives no Diplomacy opening with a mitflit;
+- Foul Fragrance (gnarefuroid) cannot choose fey to catch a mitflit, though it can choose the mitflit ancestry trait,
+  as with any people.
+
+Each of these reads "they aren't really fey", which is her point. The one place it shows is Recall Knowledge. GM
+Core's table identifies fey with Nature and humanoids with Society (pg. 54). So a mitflit is identified with Society.
+The GM may also allow Nature at a hard DC, which brings back the hill-country folklore: the fey story and the fear of
+iron, the world's belief rather than the truth. That is GM Core's own leeway, and it plays her misconception at the
+table. ◇ No question for her is needed. If the Boss wants it confirmed, the one question is: are mitflits fey in
+body, or only in what Golarion believes? Her "all in their heads" already answers it.
+
+**The sheets.** In `data/npcs/`, only `evangeline.json` is a mitflit (`ancestry: "Mitflit"`). She already carries no
+fey or gremlin trait and no weakness, so the ruling needs no change to her sheet. A private note is optional, as
+above. `chalk.json` (Auntie Chalk) is a goblin, a different people in this story (her card), and is untouched.
+Nothing else in `data/npcs/` names a mitflit.
+
 ## Who decides what
 
 | What | Who |
