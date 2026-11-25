@@ -53,7 +53,7 @@ Each counted from the spine. Book One's spans count from 4921, Book Four's from 
 | Since the Ban | A hundred and thirteen years in 4921; a hundred and fourteen in 4922 | spine (4808) | L8694: a year short |
 | The founders out of their chairs | Since 4808, the Ban. Never said aloud by anybody who does not know who they are (Assembly, H4) | spine; plot | |
 | Baldwin | Born 4676; takes the medicine in 4741, at sixty-five, and stops ageing; 245 in 4921. Made young by the great still's supply from Rova 4920 | spine (E-baldwin-born, E-baldwin-medicine, E-column) | L1526, "young for the first time in a century": he was last young about 4700, so it is two centuries |
-| Baldwin's arms trade before the Ban | From 4722 to 4808: most of a century | spine (4722; 4808) | L1081, "sixty years": wrong |
+| The Council's buying of Baldwin's guns, before the Ban | No start date in the plot. Baldwin sold arms from 4722, and three of the Nine Gifts crossed in 4771, so the plot says only that the Council had been buying them, with no span | spine (4722; E-crossing, 4771); the Boss's review | L1081, "for sixty years": nothing anchors it, so it goes |
 | Evangeline | Born about 4750; 171 in 4921; found by Baldwin's people in 4863, at 113; hired by the Directorate's works in 4885; Certifying Fitter since 4906; Baldwin's eyes on the island for thirty-six years | spine; her card | |
 | Manako | Born 4859; his errand in 4879; forty years and more working out what he should have done | spine | |
 | Hori | Three weeks into his posting, last spring | his card; S-envoy | |
@@ -149,12 +149,19 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Directorate's stores, carried him, rationed, and he aged a little in those years. The great still made him young
    (L1152 and L1312; L1526).
 3. **The Bell Office's recorder** at the instrument makers on the first day (L3555). Its yearly service is real. While
-   it is away the clerks count from the slate by hand, so the first day's three is the clerks' own count. Nothing hangs
-   on it.
+   it is away the clerks count from the slate by hand, so the first day's three is the clerks' own count, and it is
+   back on its drum by the third day. Nothing hangs on it: the bell-post's three strips are the ninth of Rova 4797, the
+   third day, and one evening last spring, and none of them is the first day (checked, 25 November).
 4. **Shinobu's charge.** Held for three weeks without a hearing, then charged under the Calm Statute with raising a
    false alarm of the Event, for the four-tone siren done with a paper cone at a demonstration (L3670, L5303).
 5. **The technician who shared a bench** (L8366). He shared Manako's bench. The shy boy washing glass at the sink was
    Nobu.
+6. **The dig's dead** (section 4). Of about nine thousand who reached the Rock, about five and a half thousand died in
+   two and a half centuries of the coast's war and the work, on medicine that could not be renewed: more than half its
+   walkers. It is weighty, so she is told. It holds with Book Five's "scattered over a world" and with the door-keepers:
+   the world's other mitflits come from the roughly twenty-eight thousand who never walked (checked by the Boss).
+7. **Book Five's bargain** (L8930 against L8938). D115 settles it: "Not a deal between the six and Evangeline". So
+   every stop on her trail is a chance to meet her face to face, and the words "and bargain" go.
 
 ## 9. Only she can settle
 
@@ -164,9 +171,6 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
 2. **Which two founders walk to the edge of the rift in Book Four** (L8516). Book Five has a gnoll aboard the tug,
    too large for the ship, who gives up the bead (Hyuck), and Anabala at the Test, which leaves Rupiah and Shucks. Is
    that so?
-3. **Book Five's bargain with her.** "There is no bargain to be had with her" (L8930), and then every stop on her trail is
-   a chance "to meet her face to face and bargain" (L8938). Her D115 says no deal. Is bargaining for something less than a deal (a trade, a word,
-   a truce for an hour) meant, or is it out?
-4. **What time is like inside the dark** (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
+3. **What time is like inside the dark** *(not needed until Book Five's Inside is written; it blocks nothing)* (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
    they stood, and her note says the taken "cannot move but they can see". Is there one rule, or does each held place
    differ?

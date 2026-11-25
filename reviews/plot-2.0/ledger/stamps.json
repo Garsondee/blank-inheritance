@@ -6,10 +6,10 @@
  },
  "P0/before-you-pour": {
   "refs": {
-   "the-six": "76202d237c4d"
+   "the-six": "0e4cdaa988f2"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1": {
   "refs": {},
@@ -3563,22 +3563,25 @@
   "refs": {
    "hyuck": "9a2d5c7d6847",
    "rupiah": "3129f5721102",
-   "shucks": "59f3c4f22fea",
+   "shucks": "9918f7effcb5",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
    "keeper": "907fdf1cfc1b",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "watcher": "d462577a8f6a",
    "taka": "7cc0c6a0023d",
-   "the-six": "76202d237c4d",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
    "shaft": "30df390ee62d",
    "bell-street": "470a3d06ab14",
    "croglang-hold": "ac7e4d6b54d0",
-   "knot": "24d306debbfa"
+   "azlant": "b495be6da341",
+   "night-tram": "475a5b2b27a1"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B1/home-and-the-tea-house": {
