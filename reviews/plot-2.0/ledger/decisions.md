@@ -1471,3 +1471,10 @@ topic: kurose
 from: C121
 in: B1.C1.E1.S2, B1.C1.E1.S8, B1/the-gallery, B1/the-people-of-book-one, B1/the-record-of-book-one
 status: fixed
+
+## D187 · The organisation research is applied where sensible, and a standing watch keeps the house in order
+says: The Boss reads the QA Agent's research on how others keep large document piles in order (bi-a67.79), and applies every proposal in it that is sensible, through the agent who owns each file, without bringing them back to her one by one; then tells her what was applied, what was left out, and why. Because the project will only grow, a standing process watches for the same problems creeping back: copies that drift, rules nobody enforces, checks taken for proof, the reading load, absolutes in the forms, people read from part of their record, old material leaking in. It is fixed as soon as possible and as well as possible.
+topic: method
+from: C123
+in: pending
+status: fixed

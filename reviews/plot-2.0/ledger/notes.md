@@ -1354,3 +1354,11 @@ summary: She approved the page as drafted: it becomes the one page every writer 
 words: 2026-11-25 · she pressed "Yes, use it"
 status: done
 did: HOW-WE-WRITE.md lost its draft mark, and stands first in CLAUDE.md, PROTOCOL section 3 and the README. The rest of change 5 follows: memory's pointers, the trade notes kept to their trades, and the seven unused house-style rules moved to an appendix.
+
+## C123 · Apply the organisation research's sensible proposals, and keep a standing watch
+when: 25 Nov 2026
+where: her message to the Boss Agent, after step 3 was done and while the QA Agent's research on organisation ran (bi-a67.79)
+summary: Whatever the QA Agent's research suggests, the Boss reads it, and applies it to the project as long as it is sensible, without bringing it back to her proposal by proposal. The house must be kept in order, because it will only grow bigger and more complicated; fix it as soon as possible and as well as possible, and set up a process that keeps watch for the same problems creeping in again.
+words: 2026-11-25 · "Whatever the QA agent suggests, read it and as long as it all is sensible I want you to apply it to this project."; "it's only going to get bigger and more complicated so we need to fix this as soon as possible as best we can AND we need a process that keeps an eye on this sort of problem creeping in again in future."
+status: open
+did: D187. Card bi-a67.80. Closed when the research's sensible proposals are applied and the standing watch is running.

@@ -129,3 +129,5 @@
 - 2026-11-25 · C118: the Baldwins kept their mitflits with cold iron, and told them it kept the fey out (D185) · added D185 · changed none · removed none
 
 - 2026-11-25 · C121: the seasick knight on the ferry and Dame Ottoline Marsh are one person (D186) · added D186 · changed none · removed none
+
+- 2026-11-25 · C123: apply the organisation research where sensible, and keep a standing watch (D187) · added D187 · changed none · removed none
