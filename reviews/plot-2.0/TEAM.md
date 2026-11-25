@@ -205,7 +205,9 @@ the last scene of a level, the level is counted against the checklist's Across a
 
 ## Between agents
 
-- **A hand-over** is a message to the next owner. Its first line says which scene, and what is wanted. The same
+- **A hand-over** is a message to the Boss, for the next owner: the Boss sends it on, with its effort, when a slot
+  is free, so that no more than two agents are busy at once (25 November). An instruction of hers meant for another
+  agent goes the same way. Its first line says which scene, and what is wanted. The same
   hand-over is written in the scene's working file (who, what, when), so that nothing lives only in a message.
 - **When your stage is done,** tell the Boss in one line. **When you are blocked,** tell the Boss at once, with what
   would unblock you.
