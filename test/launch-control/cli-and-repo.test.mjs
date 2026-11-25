@@ -42,7 +42,9 @@ test("the real repository reads into a whole snapshot (needs bd)", { skip: !hasB
   const s = buildSnapshot(input);
   assert.equal(s.v, SNAPSHOT_VERSION);
   assert.ok(input.cards.length > 50, "the board has cards");
-  assert.ok(s.clock.gates.length >= 1, "at least one gate is dated");
+  // The launch gates may have no dates: Ingram, 25 November, "Do not worry about exactly when things will start any
+  // more", so their due dates were cleared. The clock still reads whatever gates are dated.
+  assert.ok(Array.isArray(s.clock.gates), "the clock reads the gates, dated or not");
   assert.ok(s.queue.totals.count > 0 && s.queue.totals.minutes > 0);
   assert.ok(s.scenes.rows.length > 20, "the plan has scenes");
   assert.ok(s.scenes.rows.every((r) => Object.keys(r.rungs).length === 8));

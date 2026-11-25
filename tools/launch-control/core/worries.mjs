@@ -65,6 +65,9 @@ export function worriesOf(facts, custom = []) {
 
   const last = pace[pace.length - 1];
   if (last) out.push(W("too-much", "It is just too much", !last.fits ? "red" : last.ratio > 0.7 ? "amber" : "green", last.line, "queue"));
+  // With no dated gate there is no pace to measure, but the worry stays hers to see (Ingram, 25 November: "Do not worry
+  // about exactly when things will start any more", and the launch dates were cleared).
+  else out.push(W("too-much", "It is just too much", "grey", "No start date is set, so there is no pace to measure yet.", "queue"));
 
   for (const c of custom) out.push(W(c.id, c.label, "grey", c.note || "Yours. No check is attached yet; say what would settle it.", "home"));
   return out;

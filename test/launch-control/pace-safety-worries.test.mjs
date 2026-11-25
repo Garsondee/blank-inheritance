@@ -109,6 +109,14 @@ test("a broken seam is red; the burn-out worry turns red only when the first ses
   assert.equal(worriesOf(facts({ pace: [{ gate: "S", fits: false, ratio: 1.4, slackDays: -3, line: "Too much." }] })).find((x) => x.id === "too-much").light, "red");
 });
 
+test("with no dated gate, 'It is just too much' stays on the panel, grey, and says there is no pace yet", () => {
+  const w = worriesOf(facts({ pace: [], daysToFirstSession: null }));
+  assert.equal(w.length, 8);
+  const tooMuch = w.find((x) => x.id === "too-much");
+  assert.equal(tooMuch.light, "grey");
+  assert.match(tooMuch.evidence, /No start date is set/);
+});
+
 test("no written scenes is grey, not green, and her own worries are added with no light", () => {
   const w = worriesOf(facts({ scenes: { total: 5, written: 0, ready: 0, seamFail: 0, seamWarn: 0 } }), [{ id: "mine", label: "I keep forgetting the players' names", note: "" }]);
   assert.equal(w.find((x) => x.id === "bad-scene").light, "grey");
