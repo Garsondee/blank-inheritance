@@ -333,6 +333,14 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    them. The six learn who the four founders are at the list. The Young One is sorry for the man, not for the cause.
    The mitflit in the vault is Pip, a mitflit recruit, or Anabala. The cradle's seals were checked every day since
    the founders laid it there.
+30. **Book Four's first small fills** (part 32). ◇ all, and none changes a secret. Manako is at his window, in a
+   cell, or at the island's bench, by whom the six told at the list, and the Waking needs him wherever he is. Mrs.
+   Sen's households bring the six a crew list, or go to whoever asks. Flashback 7 is ten years (4798 to 4808), played
+   by all six. Without Rand, the stone shows each of the six a different part of the night. The bead's morning
+   follows Flashback 8, and why the four kept it is where their secret work began. The tall worker is known at the
+   Waking for one of the crew's own. At the ransom Baldwin blackmails the four in private first (D173), and his notes
+   came to him he does not say how. Sarenrae, without her arm, is as afraid as the rest. The Ban is a hundred and
+   fourteen years back in the spring of 4922.
 
 ## 9. Only she can settle
 
