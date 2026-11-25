@@ -229,6 +229,22 @@ test('the real voices keep what DEPTH.md cannot hold: each knows and does next, 
   }
 });
 
+test('each in-depth description kept in a working file points to its scene in DEPTH.md (D183, change 1, step D)', () => {
+  const dir = path.join(ROOT, 'scenes');
+  let seen = 0;
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.md'))) {
+    const text = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n');
+    const at = text.indexOf('### The in-depth description');
+    if (at < 0) continue;
+    seen += 1;
+    const next = text.indexOf('\n### ', at + 1);
+    const body = text.slice(at, next < 0 ? undefined : next).replace(/\s+/g, ' ');
+    assert.match(body, /\*\*[^*\n]+:\*\* in `DEPTH\.md`, /, `${f}: the description says where its scene is in DEPTH.md`);
+    assert.match(body, /only what `DEPTH\.md` does not hold/, `${f}: the description keeps only what DEPTH.md does not hold`);
+  }
+  assert.ok(seen >= 5, 'the five live scenes each keep a description');
+});
+
 const run = (...args) => spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });
 
 test('the stamp command is retired, and says what to use instead', () => {

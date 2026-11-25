@@ -334,7 +334,7 @@ as-of: R2
 speaks: Auntie Chalk, Dame Ottoline Marsh, and Lucky Drago
 wants: The hall-master: wages paid, and nobody dead on her floor. The knight: to have crossed the world for something. The captain of the Red Sashes: a paid war.
 never: Cheat a company. Break her word. Work for nothing.
-knows: *If they went:* That thirty of them charged one, and that it followed them into a crowd. *If they obeyed:* That they fought the waterfront's thing alone, while the island's machines stood on its shore, and that the hall has its own dead to count.
+knows: *If they went:* That thirty of them charged one, and that it followed them into a crowd, unless the six were on the waterfront and the knight was their friend: then one shout hauled her company back, and it made a fence between the thing and the crowd. *If they obeyed:* That they fought the waterfront's thing alone, while the island's machines stood on its shore, and that the hall has its own dead to count.
 next: Three companies take the same job. One arrests a seal. The knight says, to anybody, what the six did for her, or did to her. *If they obeyed:* The quarrel is harder to end: one sentence will not do it, and a good speech must.
 see: On the board itself: a bounty, a seal held against a receipt, and three companies on one job.
 change: If they made the Day Board theirs, one shout puts a company in a line with its swords grounded.

@@ -397,10 +397,11 @@ the edition.
    and its card changed by script; every new or changed paragraph read back from the file; the check passing;
    every quotation found.
 5. **The in-depth description.** A report written to be read on its own: what the scene is now, from the ground up
-   (who is there, what they want, what they do, and what it puts in front of the players); what changed in each pass,
-   and why; the checklist's verdict, question by question; the numbers for six; what it has in Foundry, and what is
-   still asked of whom; what is still hers to decide, each with its brief; and where to look in the reader. It is
-   kept in the scene's file too.
+   (who is there, what they want, what they do, and what it puts in front of the players); what changed in each
+   pass, and why; the checklist's verdict, question by question; the numbers for six; what it has in Foundry, and
+   what is still asked of whom; what is still hers to decide, each with its brief; and where to look in the
+   reader. It is kept in the scene's file too, thinned (D183): there it points to the scene in `DEPTH.md` for what
+   the scene is, and keeps only what `DEPTH.md` does not hold.
 6. **The stamp** (D153). When the scene is on the live server and the Boss has seen it there (`TEAM.md`, stage 7),
    the Boss runs `validate <section> --note C67`, and the stamp is written into the scene's file. Her stamp is no
    longer needed: "I don't want anything to get in the way of you being able to call a scene done" (C67). `validate`

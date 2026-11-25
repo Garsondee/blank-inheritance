@@ -145,7 +145,8 @@ therefore we need to get the scene generation process perfect".
    written as that story makes them, never as a function, and never handed a secret to fill a box. Every finding goes to its owner, who fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
    login so that the scene is seen there: its page, its stage, its people, its sound and its handouts. The in-depth
-   description is written in the working file, the scene is sealed (D153), its table shows every stage done (the
+   description is written in the working file, thinned (D183): it points to the scene in `DEPTH.md` and keeps only
+   what `DEPTH.md` does not hold, chiefly what each stage changed and why. The scene is sealed (D153), its table shows every stage done (the
    line's check holds it to the seal), a commit is made, and its card on the board is closed. Then Ingram gets the
    scene's report: how the scene improved (what it was before the line, what it is now, what each stage changed and
    why, and what is still open), and the next scene waits for her word: "you report back to me at the end and tell
