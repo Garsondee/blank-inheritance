@@ -213,9 +213,10 @@ the live file is edited. The script is kept with the Boss's working files (depth
 - **L520 to L522, a maybe where the GM needs a fact.** "Most likely the ore is what grows in the ground near a buried
   ship... If so, the Baldwins' whole fortune was dug out of the first ship's roots". The plot can decide this. As it
   stands, the GM doesn't know whether to use it. *D8, low.*
-- **L566 to L568, "probably the least redeemable person in this story".** The one-page summary says it without the
-  "probably", and so does her taste. A small wobble in the one judgement she has been firmest about (rule 14). *D8,
-  low.*
+- *(Checked and cleared, after the sweep: L566 to L568, "probably the least redeemable person in this story". A
+  first reading took the "probably" for a wobble. It is her own word: "under the surface he's probably the least
+  redeemable character because he has chosen to put his power and profit above all other considerations and will
+  always do so" (her answer on Baldwin, 17 November). The rewrite keeps it.)*
 - **L553 to L556, a long leap.** From the tablet, his clan's gift and the dark ore, Baldwin "understood whose ship it
   had been". It is told as cleverness, but nothing he has seen links a falling star to small blue miners, and the
   tablet "showed nothing of the offer". *B3, low.*
@@ -966,19 +967,20 @@ pattern names its places, so that each can be fixed where it is.
 
 ## 6. Summary
 
-**87 findings in the text**, and five more from the mechanical scans (section 3). Seven first readings were checked
-and cleared, two passages are fixed since, and two items are notes for her rather than faults.
+**86 findings in the text**, and five more from the mechanical scans (section 3). Eight first readings were checked
+and cleared (one of them after the sweep, when the rewrite found her own words), two passages are fixed since, and
+two items are notes for her rather than faults.
 
 | | High | Medium | Low to medium | Low | All |
 |---|---|---|---|---|---|
 | A. Facts and continuity | 1 | 12 | 10 | 20 | 43 |
 | B. Cause and plot logic | | | 3 | 3 | 6 |
 | C. People | | 3 | | 3 | 6 |
-| D. Prose, and a model's habits | | 2 | 3 | 18 | 23 |
+| D. Prose, and a model's habits | | 2 | 3 | 17 | 22 |
 | E. Concepts and the world | | | | | 0 |
 | F. Unexpected gaps | 1 | 3 | | 3 | 7 |
 | G. At the table | | | | 2 | 2 |
-| **All** | **2** | **20** | **16** | **49** | **87** |
+| **All** | **2** | **20** | **16** | **48** | **86** |
 
 Half the findings are facts and continuity, as the research predicted. No concept fell over at the first question a
 player would ask. The nearest is the Lid, which has no explanation yet.
