@@ -42,4 +42,6 @@ looks like: The lamps are on across the water.
 told: The mind's eye climbs the Slope in the dark.
 
 ## Notes
-Cannot happen: nobody is named. The bronze gnoll is a statue, in the painting. The shape climbing out of the far machine is a small silhouette in that moment, never a card with a face.
+Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).
+
+On the stage: the bronze gnoll is a statue, in the painting. The shape climbing out of the far machine is a small silhouette in that moment, never a card with a face.

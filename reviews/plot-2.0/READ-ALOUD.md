@@ -179,6 +179,12 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 25 November 2026 · "Cannot happen" becomes "Kept back" (D183, change 4)
+
+No spoken line moved. On the eleven live pages that had one, the GM's "Cannot happen" became "Kept back", in DEPTH.md's
+new words, or went where DEPTH.md's went (the ferry's and the lorry's to their bell levers, the induction's date to its
+If they). The glimpses' stage notes are kept, under "On the stage".
+
 ### 25 November 2026 · the page for the players names all three roads under Gear (1a966688)
 
 Two spoken sentences added to the Induction's Gear, word for word from DEPTH.md's Handout · The page for the players, in the
@@ -191,7 +197,7 @@ as the item's other sentences do. "Twenty to forty of those evenings" is her que
 One spoken line changed, The Road In's opening: "Two of you may share one." became "Any number of you may share
 one." (DEPTH.md: any number may share a road, and it is played once, for all of them). Every other change is the GM's:
 Episode 0's mitflit ancestry named by its file, a hidden recruit's family, a recruit who never thought of running, and
-its Cannot happen now matching the letter's rumour.
+its guard on the date (its "Cannot happen" then, in its If they since D183) now matching the letter's rumour.
 
 ### 25 November 2026 · the five live pages carry the rewrite (bi-a67.65)
 
@@ -205,7 +211,7 @@ Every other change in the batch is the GM's (If they, levers' notes, landings, N
 
 One spoken line changed, the Known by success the table hears: "He never lies: what he may not tell you, he says he may
 not." became "He is plain-spoken: what he may not tell you, he says he may not." (DEPTH.md's own word for what the staff
-know). The GM-only lines (Secrets, If they, Cannot happen, the cast entry) follow DEPTH.md's Scene 3 as C103 left it.
+know). The GM-only lines (Secrets, If they, Kept back (then "Cannot happen", D183), the cast entry) follow DEPTH.md's Scene 3 as C103 left it.
 aloud.mjs: 0 findings on 136 lines.
 
 ### 24 November 2026 · Intake Medicals, written to the lodestones (B1.C1.E1.S3)

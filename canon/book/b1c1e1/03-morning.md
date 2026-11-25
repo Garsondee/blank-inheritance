@@ -42,4 +42,6 @@ looks like: The sister has answered the boy, and the loft is still.
 told: The mind's eye goes down to the fish market.
 
 ## Notes
-Cannot happen: nobody is named. The man counting the towers is told, not a card.
+Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).
+
+On the stage: the man counting the towers is told, not a card.

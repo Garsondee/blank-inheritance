@@ -25,7 +25,7 @@ The point: The lorry's road: a carrier gives a recruit a lift down the hill road
 ### Talk · Ask the sergeant {#ask-banba}
 ask: What do you ask the police sergeant?
 gets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.
-Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.
+Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. Nobody learns what a bell was for. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.
 
 ### Talk · Ask the driver {#ask-the-driver}
 ask: What do you ask the driver?
@@ -67,4 +67,4 @@ looks like: Nobody told him anything.
 told: The lorry rolls on down to the city, and the road goes on to the causeway gate.
 
 ## Notes
-Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.
+A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.

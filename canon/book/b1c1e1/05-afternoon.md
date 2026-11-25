@@ -51,4 +51,6 @@ looks like: The two companies have taken the job at half the pay.
 told: The mind's eye goes along the water to the harbour square.
 
 ## Notes
-Cannot happen: nobody is named. The two companies are told, not cards; the rest of the twenty swords are told.
+Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).
+
+On the stage: the two companies are told, not cards; the rest of the twenty swords are told.

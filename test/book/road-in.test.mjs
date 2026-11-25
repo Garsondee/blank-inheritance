@@ -84,7 +84,7 @@ test("nothing is rolled; a crate opened is a matter for the Harbour Court, and n
   assert.match(JSON.stringify(open), /a grey paste that nobody can name/, "a recruit who insists may open one (second sweep, fix 3)");
   assert.match(JSON.stringify(open), /writes the recruit's name on his counterfoil beside the slip/);
   assert.deepEqual(open.outcomes.mark.effects.map((e) => e.flag), ["opened-a-crate"]);
-  assert.match(JSON.stringify(lorry), /nobody learns what the grey paste is/);
+  assert.match(JSON.stringify(lorry), /Nobody learns what the grey paste is/);
   assert.doesNotMatch(JSON.stringify(lorry), /nobody opens a crate/);
   assert.ok(lorry.secrets.some((s) => /quartermaster/.test(s)), "the quartermaster's slip is a secret");
   assert.ok(page("b1c1e1s2-ferry").secrets.some((s) => /Sap/.test(s)), "the Sap is a secret");

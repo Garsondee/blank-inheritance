@@ -175,6 +175,8 @@ becomes: The note counts the rest, and says the made one is made if he tested th
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ## Notes
-Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.
+Kept back: each recruit's word, and who is hiding. Nobody hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their player chooses (D161).
+
+Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.
 
 An old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.

@@ -31,7 +31,7 @@ test("Episode 0, the second sweep's fix round part 2: the ancestry by its file, 
   assert.match(hidden, /born in Kurose, to a hidden family, has a family who know what they are, because they are the same/);
   const never = e0.ifThey.find((i) => i.when === "say they never thought of running");
   assert.match(never.then, /Nozomi asks them the same question turned round: what they wanted it for/);
-  assert.match(all(e0), /nobody official says why the date was brought forward, and the rumour says only that a pilot walked out, never who/);
+  assert.match(e0.ifThey.find((i) => i.when === "ask why the date moved").then, /a pilot walked out, never who\. Nobody official says why the date was brought forward\./, "the guard went to its If they (D183)");
   assert.doesNotMatch(all(e0), /nobody is told why the date was brought forward/);
 });
 
@@ -85,4 +85,24 @@ test("Scene 3: a mitflit recruit behind the screen, the pocketed note, and the o
   assert.match(all(pocket), /he writes it again when they have gone, and that is the one his hand reads tonight/);
   assert.deepEqual(pocket.outcomes.mark.effects.map((e) => e.flag), ["took-the-note"]);
   assert.match(all(s3), /An old player knows him/);
+});
+
+test("D183: no live page says Cannot happen; Kept back where DEPTH.md keeps one, and the glimpses' stage notes stay", () => {
+  const scenes = books.flatMap((b) => b.scenes);
+  for (const s of scenes) assert.doesNotMatch(all(s), /Cannot happen/, s.id);
+  const kept = {
+    "e0-the-induction": /Kept back: the marker, the screen and the machines/,
+    "b1c1e1-cold-open-first-light": /Kept back: names, the bead and the place/,
+    "b1c1e1s1-dawn": /Kept back: names\. Nobody in a glimpse is named[\s\S]*How the rift began/,
+    "b1c1e1s1-late-morning": /except the mayor, whom his market names for him/,
+    "b1c1e1s1-night": /What the nineteen were for: a player who asks gets what any child in Kurose would say, nobody knows/,
+    "b1c1e1s3-intake-medicals": /Kept back: each recruit's word, and who is hiding/
+  };
+  for (const [id, re] of Object.entries(kept)) assert.match(all(scene(id)), re, id);
+  for (const id of ["b1c1e1s2-ferry", "b1c1e1s2-lorry"]) {
+    assert.doesNotMatch(all(scene(id)), /Kept back/, `${id}: S2's line went whole`);
+    assert.match(all(scene(id).levers), /Nobody learns what a bell was for\./, `${id}: in its bell lever, as DEPTH.md's Knows`);
+  }
+  assert.match(all(scene("b1c1e1s1-dawn")), /On the stage: the clerk is the patient young clerk/);
+  assert.match(all(scene("b1c1e1s1-morning")), /the man counting the towers is told, not a card/);
 });

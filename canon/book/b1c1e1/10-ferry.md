@@ -27,7 +27,7 @@ The point: The ferry's road: a deckhand who names everything from the rail, a se
 ### Talk · Ask the deckhand {#ask-saba}
 ask: What do you ask the deckhand?
 gets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.
-Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.
+Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. Nobody learns what a bell was for. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.
 
 ### Talk · Ask the knight {#ask-the-knight}
 ask: What do you ask the seasick knight?
@@ -78,4 +78,4 @@ looks like: Nobody asked him anything, or somebody laughed at the bells.
 told: The ferry comes in to the terminal, and the road goes on to the causeway gate.
 
 ## Notes
-Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.
+Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.

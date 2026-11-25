@@ -113,7 +113,7 @@ gets: A copy of the page for each player to keep, in their Papers.
 Give it once you have read it out, at the start of the evening.
 
 ## If they
-- ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out.
+- ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out, never who. Nobody official says why the date was brought forward.
 - ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines, beyond the machine they will pick at the live-fire exercise.
 - want a people the terminal does not have: An automaton or a poppet can be built for Foundry, faithful to Pathfinder's own, if the player asked a week before Session 0; otherwise, any of sf2e's 51.
 - name somebody their recruit knows: The recruit knows that person's public face, and nothing the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would. Write it in the record of the six.
@@ -139,6 +139,8 @@ becomes: That recruit is finished with you before Episode One, with the same fou
 told: Those of you with a letter report on Moonday next; the rest will have theirs before then.
 
 ## Notes
-Cannot happen: nothing on the page or in the terminal says anything of the marker, the screen or the machines; no roll by another player reveals a hidden recruit; nobody official says why the date was brought forward, and the rumour says only that a pilot walked out, never who. Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
+Kept back: the marker, the screen and the machines. Nothing on the page or in the terminal says anything of them, since each is met in its own scene, and the marker is told only in Book Two.
+
+Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
 
 The week after. The Induction comes a week before the first evening of play. In that week you read the record of the six, and bend the opening scenes to the six who were made: their backgrounds' payoffs, the people they already know, a made recruit, a mitflit. Each scene of Book One marks where it bends, and how, so that the week is spent choosing, and not writing.

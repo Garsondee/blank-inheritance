@@ -42,4 +42,4 @@ looks like: The wireless is off, and the watchman has gone on.
 told: Then the mind's eye goes looking for somebody.
 
 ## Notes
-Cannot happen: nobody is named. If a player asks what the nineteen were for, they get what any child in Kurose would say: nobody knows.
+Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw). What the nineteen were for: a player who asks gets what any child in Kurose would say, nobody knows.

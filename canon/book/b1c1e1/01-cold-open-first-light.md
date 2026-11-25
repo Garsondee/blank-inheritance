@@ -90,4 +90,6 @@ told: Then the opening titles play.
 - he-looks-back @what-is-left: With the bead in his hand, he turns and looks back at the rim.
 
 ## Notes
-Cannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.
+Kept back: names, the bead and the place. Nobody is named, nobody says what the bead is or where this is, and the two who stand apart are not explained: the cold open is a mystery to all six of your players, and the bead waits for Flashback 8.
+
+Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.

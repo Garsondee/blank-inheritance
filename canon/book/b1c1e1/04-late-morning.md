@@ -52,4 +52,6 @@ looks like: The market has shouted the catchphrase back.
 told: The mind's eye goes down to the waterfront.
 
 ## Notes
-Cannot happen: only the mayor is named, by his market. The market is felt, never painted: its roar, and the shadows of its awnings and crates. The porter and his eels are a moment, not a card. The six hear the catchphrase again at the fish market in Episode Four, and at the reopening rally in Chapter Four.
+Kept back: names. Nobody in a glimpse is named except the mayor, whom his market names for him, because a face is a stranger until it is met (Rule · What the table saw).
+
+On the stage: the market is felt, never painted: its roar, and the shadows of its awnings and crates. The porter and his eels are a moment, not a card. The six hear the catchphrase again at the fish market in Episode Four, and at the reopening rally in Chapter Four.
