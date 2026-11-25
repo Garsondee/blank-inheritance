@@ -5,6 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-morning
 where: The temple hill, and Sarenrae's temple. Seen, never travelled to.
+clock: day 0, morning
 cast: marit, small-boy
 ---
 

@@ -5,6 +5,7 @@ shape: arrival, talk
 minutes: 5
 backdrop: b1c1e1s1-close
 where: Over the From Up Here painting, at night, with each recruit's card where their player says they are tonight. Seen, never travelled to.
+clock: day 0, night
 ---
 
 The point: The mind's eye finds the six, the night before they report: each player says where their recruit is tonight and what they are doing with the letter, and answers one question about the bells. Nothing is rolled.

@@ -29,6 +29,7 @@
       "minutes": 180,
       "where": "Out of character, over the landing scene, From Up Here.",
       "when": null,
+      "clock": null,
       "backdrop": "lobby",
       "sound": null,
       "cast": [],

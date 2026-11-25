@@ -5,6 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-afternoon
 where: The Day Board, on the waterfront. Seen, never travelled to.
+clock: day 0, afternoon
 cast: chalk, brother-nine, the-freelance, the-archer, three-brothers
 ---
 

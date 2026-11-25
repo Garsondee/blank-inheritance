@@ -7,6 +7,8 @@
  * on strings.
  */
 
+import { QUARTER_IDS } from "../day-ring.mjs";
+
 export const LEVER_KINDS = Object.freeze(["talk", "look", "do", "choice", "fight", "give"]);
 export const ATTITUDES = Object.freeze(["hostile", "unfriendly", "indifferent", "friendly", "helpful"]);
 export const DEGREES = Object.freeze(["crit", "success", "fail", "critfail"]);
@@ -419,6 +421,21 @@ function parseOpen(section, file) {
 
 /* ------------------------------------------------------------------ pages */
 
+/**
+ * A page's `clock:` is the story's time of day when the scene is played: "day 2, morning". The day ring at the centre
+ * of the console moves to it when the table goes live on the page (forward only). A page outside the story's clock (the
+ * Induction, a cold open in the past, a haunt) has none, and leaves the ring alone. Day 1 is the first day, the morning the
+ * six report; day 0 is the day before (core/day-ring.mjs START_MOMENT).
+ */
+export function parseClock(text, file = "scene.md") {
+  const m = String(text).trim().match(/^day\s+(\d+)\s*,\s*([a-z]+)$/i);
+  const quarter = m?.[2].toLowerCase();
+  if (!m || !QUARTER_IDS.includes(quarter)) {
+    throw new BookParseError(file, 1, `a clock is "day <n>, <${QUARTER_IDS.join("|")}>", n from 0, the day before (got "${text}")`);
+  }
+  return { day: Number(m[1]), quarter };
+}
+
 /** A scene page. `file` is for error messages; `order` comes from the file name's number. */
 export function parseScene(source, { file = "scene.md", order = null } = {}) {
   const lines = String(source).replace(/\r\n?/g, "\n").split("\n");
@@ -434,6 +451,7 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     minutes: front.minutes ? Number(String(front.minutes).replace(/[^\d]/g, "")) || null : null,
     where: front.where ?? null,
     when: front.when ?? null,
+    clock: front.clock ? parseClock(front.clock, file) : null,
     backdrop: front.backdrop ?? null,
     sound: front.sound ?? null,
     cast: front.cast ?? [],
@@ -454,7 +472,7 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
   };
   for (const key of Object.keys(front)) {
     // "rig only": a page still on the line, which the build keeps out of the live Book (tools/book/build.mjs).
-    if (!["id", "title", "shape", "minutes", "where", "when", "backdrop", "sound", "cast", "next", "status", "rig only"].includes(key)) {
+    if (!["id", "title", "shape", "minutes", "where", "when", "clock", "backdrop", "sound", "cast", "next", "status", "rig only"].includes(key)) {
       throw new BookParseError(file, 1, `"${key}" is not a front matter field of a scene`);
     }
   }

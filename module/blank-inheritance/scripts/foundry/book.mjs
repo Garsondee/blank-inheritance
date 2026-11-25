@@ -84,7 +84,7 @@ import { sectionsOf } from "../core/book/sections.mjs";
 import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
-import { isLaterMoment } from "../core/day-ring.mjs";
+import { ringMoveFor } from "../core/day-ring.mjs";
 import { loadAuthored, objectiveStates } from "./objectives-store.mjs";
 import { runObjectiveTrigger } from "./objectives-runner.mjs";
 
@@ -389,23 +389,16 @@ async function storyPlace(scene) {
   return { sceneId: scene.id, n: number * 100 + (scene.order ?? 0), title: `E${number} · ${scene.order ?? ""}. ${scene.title}` };
 }
 
-const episodeFiles = new Map();
-
 /**
  * The day ring follows the story (design/ux-doctrine.md §7a, "the ring is the fiction's time of day"): when the table
- * goes live on a scene, the ring moves to that scene's day and quarter, from its episode file (data/episodes, written by
- * `story quarters` from the chapter plan). Forward only: going back to an earlier scene never winds the day back, and
- * a scene with no time of its own (a haunt, a narration) leaves the ring alone.
+ * goes live on a scene, the ring moves to the page's own `clock:` (bi-a67.72). Forward only, and a page with no clock
+ * (the Induction, a cold open, a haunt) leaves it alone: core/day-ring.mjs ringMoveFor is the rule.
  */
-async function followDayRing(scene, episodeId) {
-  if (!scene?.backdrop || scene.kind === "haunt" || !game.user?.isGM) return;
-  const ref = (await loadEpisode(episodeId))?.episode?.ref;
-  if (!ref) return;
-  if (!episodeFiles.has(ref)) episodeFiles.set(ref, await fetchModuleJson(`data/campaign/episodes/${ref}.json`).catch(() => null));
-  const entry = (episodeFiles.get(ref)?.scenes ?? []).find((s) => s.briefRef === scene.backdrop);
-  if (!Number.isInteger(entry?.day) || !entry?.quarter) return;
+async function followDayRing(scene) {
+  if (!game.user?.isGM) return;
   const { currentMoment, setMoment } = await import("./campaign-state.mjs");
-  if (isLaterMoment({ day: entry.day, quarter: entry.quarter }, currentMoment())) await setMoment({ day: entry.day, quarter: entry.quarter });
+  const next = ringMoveFor(scene, currentMoment());
+  if (next) await setMoment(next);
 }
 
 /** Which Book a scene id belongs to: its episode id, or null. */
@@ -537,7 +530,7 @@ async function goLiveTo(scene, { goers = null } = {}) {
     const here = joined && !isEveryone(roster, joined) ? joined : null;
     return goLive(s, scene.id, Date.now(), { episodeId, isHaunt, here });
   });
-  await followDayRing(scene, episodeId).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
+  await followDayRing(scene).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   await recordLogEntry({ text: `Live: ${scene.title}.`, nowIso: new Date().toISOString(), scene: target?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
 }
 
@@ -564,7 +557,7 @@ Hooks.on("updateScene", async (doc, change) => {
   const isHaunt = found.scene.kind === "haunt";
   const readingHaunt = state.episode === "haunts";
   const follow = isHaunt || readingHaunt;
-  await followDayRing(found.scene, found.episodeId).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
+  await followDayRing(found.scene).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   if (state.live === found.scene.id && (!follow || state.reading === found.scene.id)) return;
   // When The City runs one group's scene after a split, the scene's people are that group.
   let here;

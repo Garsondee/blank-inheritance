@@ -130,7 +130,7 @@ export class DirectorBar extends CommandBar {
     await recordLogEntry({
       text: newDay
         ? `Day ${after.day} begins — ${quarterAt(quarterIndex(after.quarter)).id}.`
-        : `${quarterAt(quarterIndex(after.quarter)).id} of day ${after.day}.`,
+        : `${quarterAt(quarterIndex(after.quarter)).id} of ${after.day === 0 ? "the day before" : `day ${after.day}`}.`,
       nowIso: new Date().toISOString(),
       scene: canvas?.scene?.name ?? null,
       mode: currentMode(),

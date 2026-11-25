@@ -258,7 +258,7 @@ export function canEdit(state, { userId = null, isGM = false } = {}) {
 /*  Deadlines against the world's clock                                */
 /* ------------------------------------------------------------------ */
 
-const absQuarter = (day, quarter) => (Math.max(1, Number(day) || 1) - 1) * 4 + Math.max(0, QUARTER_IDS.indexOf(quarter));
+const absQuarter = (day, quarter) => (Math.max(0, Number.isFinite(Number(day)) ? Number(day) : 1) - 1) * 4 + Math.max(0, QUARTER_IDS.indexOf(quarter));
 
 /**
  * Where a deadline stands against the world's moment (the orb's Day N · quarter). The clock runs in quarters, so a

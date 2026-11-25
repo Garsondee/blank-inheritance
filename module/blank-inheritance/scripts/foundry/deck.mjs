@@ -41,7 +41,7 @@ import {
   ORB_FACE_TYPE,
   QUARTER_GLYPHS
 } from "../core/orb-geometry.mjs";
-import { quarterAt, quarterIndex, ringFlare, ringNotches, ringSlices, ringState } from "../core/day-ring.mjs";
+import { dayLabelKey, quarterAt, quarterIndex, ringFlare, ringNotches, ringSlices, ringState } from "../core/day-ring.mjs";
 import { actionListFor, actionRows } from "../core/deck-actions.mjs";
 import { initiativeKeyState, pageForIndex, turnCaptionName, turnKeyState } from "../core/deck-combat.mjs";
 import { buildTurnOrder } from "../core/cast.mjs";
@@ -298,7 +298,7 @@ function bezelFor(actor, { mode, canAdvance }) {
           previewSub: game.i18n.localize(next.labelKey)
         }]
       : [],
-    caption: `${game.i18n.format("BLANKINHERITANCE.Console.Ring.Day", { day: ring.day })} · ${game.i18n.localize(ring.quarterLabelKey)}`
+    caption: `${game.i18n.format(dayLabelKey(ring.day, "BLANKINHERITANCE.Console.Ring.Day"), { day: ring.day })} · ${game.i18n.localize(ring.quarterLabelKey)}`
   };
 }
 

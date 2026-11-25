@@ -5,6 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-evening
 where: The harbour square, with the island's causeway gate and its range across the water. Seen, never travelled to.
+clock: day 0, evening
 cast: whale-seller, gnoll-child
 ---
 

@@ -79,6 +79,7 @@
       },
       "Ring": {
         "Day": "Day {day}",
+        "DayBefore": "The day before",
         "Advance": "Advance to the next quarter"
       },
       "Segment": {

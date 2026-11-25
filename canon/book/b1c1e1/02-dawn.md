@@ -5,6 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-dawn
 where: The Bell Office, at the foot of the temple hill, and a lane on the Slope. Seen, never travelled to.
+clock: day 0, morning
 cast: tanuma, bag-woman, skipping-girl
 ---
 

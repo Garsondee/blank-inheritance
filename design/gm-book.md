@@ -113,6 +113,7 @@ title: Assembly
 shape: speech, choice
 minutes: 20
 where: The drill hall, on the island.
+clock: day 2, morning
 backdrop: episode-c1e1--assembly
 sound: episode-c1e1--assembly
 cast: takamine, vetch, brack, wren
@@ -281,6 +282,13 @@ pages live in `canon/book/haunts/` (the Book's third "episode", `kind: haunts`, 
 place, in the order The City offers them after Flood Tunnel Clearance. `tools/book/import-haunts.mjs` brought the
 twelve in from their scene briefs and checked each against the brief it came from through the engine's own readers;
 `check` re-runs that comparison.
+
+A scene page's `clock: day <n>, <morning|afternoon|evening|night>` is the story's time when it is played
+(bi-a67.72). Going live on the page moves the day ring at the centre of the console to it, forward only: an earlier
+page never winds the day back (core/day-ring.mjs `ringMoveFor`). A page outside the story's clock (the Induction, a cold
+open in the past) has no clock and leaves the ring alone, and so does a haunt. Day 1 is the first day, the morning the six report, as DEPTH.md counts it; Day 0 is the day
+before (Episode One's Mind's Eye), which the readout shows as "The day before", never "Day 0". A new world, and the
+admin reset, start the ring at Day 0, morning.
 
 A haunt page says `kind: haunt` in its front matter, and `place:` (the location its regulars are remembered at; a
 converted page keeps its brief's, so the attitudes already stored carry on), and optionally `discovery: yes`, `one time:

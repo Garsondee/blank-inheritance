@@ -15,12 +15,17 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
 import {
+  DAY_BEFORE_KEY,
   QUARTERS,
   QUARTER_IDS,
+  START_MOMENT,
   SLICES_PER_QUARTER,
   advance,
+  dayLabelKey,
+  isLaterMoment,
   isNewDay,
   momentKey,
   normalizeMoment,
@@ -61,11 +66,24 @@ test("every quarter carries a localisation key, because the ring prints them", (
 /* ------------------------------------------------------------------ */
 
 test("a malformed moment degrades to the start of the campaign rather than throwing", () => {
-  for (const bad of [null, undefined, {}, { day: 0 }, { day: -4 }, { day: "x" }, { quarter: "dusk" }]) {
+  for (const bad of [null, undefined, {}, { day: -4 }, { day: "x" }, { quarter: "dusk" }]) {
     const moment = normalizeMoment(bad);
-    assert.ok(moment.day >= 1, `day should be at least 1 for ${JSON.stringify(bad)}`);
+    assert.ok(moment.day >= 0, `day should be at least 0, the day before, for ${JSON.stringify(bad)}`);
     assert.ok(QUARTER_IDS.includes(moment.quarter), `quarter should be real for ${JSON.stringify(bad)}`);
   }
+});
+
+test("Day 0 is the day before (bi-a67.72): kept, the start of the campaign, and never shown as \"Day 0\"", () => {
+  assert.deepEqual(normalizeMoment({ day: 0, quarter: "evening" }), { day: 0, quarter: "evening" });
+  assert.deepEqual(normalizeMoment({}), { ...START_MOMENT });
+  assert.deepEqual({ ...START_MOMENT }, { day: 0, quarter: "morning" });
+  assert.equal(normalizeMoment({ day: -4 }).day, 0);
+  assert.equal(dayLabelKey(0, "K.Day"), DAY_BEFORE_KEY);
+  assert.equal(dayLabelKey(1, "K.Day"), "K.Day");
+  assert.ok(isLaterMoment({ day: 1, quarter: "morning" }, { day: 0, quarter: "night" }), "the first day comes after the day before");
+  assert.equal(momentKey({ day: 0, quarter: "night" }), "d0:night");
+  const lang = JSON.parse(fs.readFileSync(new URL("../module/blank-inheritance/lang/en.json", import.meta.url), "utf8"));
+  assert.equal(DAY_BEFORE_KEY.split(".").reduce((o, k) => o?.[k], lang), "The day before");
 });
 
 test("a fractional day is floored, not rounded — day 3.9 is still day 3", () => {

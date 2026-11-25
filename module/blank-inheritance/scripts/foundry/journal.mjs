@@ -12,7 +12,7 @@
 
 import { validateDraft, journalModel, recordModel, canEdit } from "../core/objectives.mjs";
 import { currentMoment } from "./campaign-state.mjs";
-import { QUARTERS } from "../core/day-ring.mjs";
+import { QUARTERS, dayLabelKey } from "../core/day-ring.mjs";
 import { actOnObjective, deleteOwnObjective, fileOwnObjective, objectiveStates, objectivesEntry } from "./objectives-store.mjs";
 import { SETTING_SEEN, SETTING_TRACKED } from "./objectives-deck.mjs";
 
@@ -126,7 +126,7 @@ export class Journal extends HandlebarsApplicationMixin(ApplicationV2) {
     const moment = currentMoment();
     const tabs = TABS.map((id) => ({ id, on: id === this.#tab, label: L(TAB_KEYS[id]) }));
     const ctx = { tabs, tab: this.#tab, isGM: game.user.isGM, ready: Boolean(objectivesEntry()), mark: MARK };
-    ctx.tele = { day: game.i18n.format("BLANKINHERITANCE.Journal.Day", { day: moment.day }), quarter: game.i18n.localize(QUARTERS.find((q) => q.id === moment.quarter)?.labelKey ?? QUARTERS[0].labelKey) };
+    ctx.tele = { day: game.i18n.format(dayLabelKey(moment.day, "BLANKINHERITANCE.Journal.Day"), { day: moment.day }), quarter: game.i18n.localize(QUARTERS.find((q) => q.id === moment.quarter)?.labelKey ?? QUARTERS[0].labelKey) };
 
     if (this.#tab === "objectives") {
       const model = journalModel(states, { ...user, selectedId: this.#selectedId, trackedId: getSetting(SETTING_TRACKED), moment, lastSeenIso: getSetting(SETTING_SEEN) });

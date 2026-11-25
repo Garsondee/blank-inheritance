@@ -52,16 +52,28 @@ export function quarterAt(index) {
 /**
  * A stored moment, made safe to render.
  *
- * Anything unrecognised degrades to Day 1, morning, rather than throwing: this
- * reads a world setting a GM can edit by hand and that an older module version
- * may have written, and a console refusing to draw because the clock is
- * malformed is worse than one showing the start of the campaign.
+ * Anything unrecognised degrades to the start of the campaign, START_MOMENT,
+ * rather than throwing: this reads a world setting a GM can edit by hand and
+ * that an older module version may have written, and a console refusing to
+ * draw because the clock is malformed is worse than one showing the start.
+ *
+ * Day 0 is "the day before" (bi-a67.72): DEPTH.md counts Day 1 as the first
+ * day, the morning the six report, and Episode One's Mind's Eye is the whole
+ * day before it. The readout never shows "Day 0" (dayLabelKey).
  */
+export const START_MOMENT = Object.freeze({ day: 0, quarter: "morning" });
+
 export function normalizeMoment(moment) {
   const rawDay = Number(moment?.day);
-  const day = Number.isFinite(rawDay) ? Math.max(1, Math.floor(rawDay)) : 1;
-  const quarter = QUARTER_IDS.includes(moment?.quarter) ? moment.quarter : QUARTER_IDS[0];
+  const day = moment?.day !== null && moment?.day !== undefined && moment?.day !== "" && Number.isFinite(rawDay) ? Math.max(0, Math.floor(rawDay)) : START_MOMENT.day;
+  const quarter = QUARTER_IDS.includes(moment?.quarter) ? moment.quarter : START_MOMENT.quarter;
   return { day, quarter };
+}
+
+/** The readout's words for a day: "The day before" for Day 0, never "Day 0"; otherwise the caller's "Day {day}" key. */
+export const DAY_BEFORE_KEY = "BLANKINHERITANCE.Console.Ring.DayBefore";
+export function dayLabelKey(day, everyDayKey) {
+  return Number(day) === 0 ? DAY_BEFORE_KEY : everyDayKey;
 }
 
 /**
@@ -95,6 +107,17 @@ export function isLaterMoment(next, before) {
     return (n.day - 1) * QUARTER_IDS.length + quarterIndex(n.quarter);
   };
   return at(next) > at(before);
+}
+
+/**
+ * Where the ring goes when the table goes live on a Book page: the page's own `clock` (core/book/parse.mjs), if it has
+ * one and it is later than now. Null leaves the ring where it is: a page with no clock (the Induction, a cold open, a
+ * narration), a haunt, or an earlier page, since going back to read an earlier scene never winds the day back.
+ */
+export function ringMoveFor(scene, current) {
+  if (!scene?.clock || scene.kind === "haunt") return null;
+  const next = normalizeMoment(scene.clock);
+  return isLaterMoment(next, current) ? next : null;
 }
 
 export function isNewDay(before, after) {

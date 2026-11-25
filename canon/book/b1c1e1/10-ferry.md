@@ -5,6 +5,7 @@ shape: arrival, talk
 minutes: 4
 backdrop: b1c1e1s2-ferry
 where: The morning ferry across the bay, to the ferry terminal.
+clock: day 1, morning
 cast: saba, seasick-knight
 ---
 

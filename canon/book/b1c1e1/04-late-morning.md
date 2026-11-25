@@ -5,6 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-late-morning
 where: The market steps, in the fish market district. Seen, never travelled to.
+clock: day 0, morning
 cast: mayor, ibuki, pell, fishwife
 ---
 

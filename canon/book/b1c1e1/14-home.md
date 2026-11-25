@@ -5,6 +5,7 @@ shape: arrival, talk
 minutes: 3
 backdrop: b1c1e1s2-home
 where: The recruit's own home in Kurose, with no place on the map.
+clock: day 1, morning
 cast: home-opinion
 ---
 

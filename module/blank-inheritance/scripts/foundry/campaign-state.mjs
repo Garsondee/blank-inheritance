@@ -65,7 +65,7 @@ export function registerCampaignSettings(onChange = () => {}) {
     scope: "world",
     config: false,
     type: Object,
-    default: { day: 1, quarter: "morning" },
+    default: { day: 0, quarter: "morning" },
     onChange
   });
 

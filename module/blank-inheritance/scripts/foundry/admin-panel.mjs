@@ -144,7 +144,7 @@ export class AdminPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const state = collectState();
     const autopilot = autopilotSettings();
     const snapshot = lastSnapshot();
-    const moment = state.moment ?? { day: 1, quarter: "morning" };
+    const moment = state.moment ?? { day: 0, quarter: "morning" };
     const roster = state.roster;
     const jumpEpisode = this.#episodes.find((e) => e.id === this.#jumpEpisode) ?? this.#episodes[0] ?? null;
 

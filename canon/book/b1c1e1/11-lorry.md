@@ -5,6 +5,7 @@ shape: arrival, talk
 minutes: 4
 backdrop: b1c1e1s2-lorry
 where: The checkpoint on the hill road, north of the city station.
+clock: day 1, morning
 cast: banba, lorry-driver
 ---
 

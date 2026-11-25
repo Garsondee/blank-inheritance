@@ -47,9 +47,9 @@ const readJson = (rel) => JSON.parse(readFileSync(path.join(repoRoot, rel), "utf
 /*  The start                                                          */
 /* ------------------------------------------------------------------ */
 
-test("the start follows the data: an undated episode starts on day 1's first quarter", () => {
+test("the start follows the data: an undated episode starts on the day before's first quarter (Day 0, bi-a67.72)", () => {
   const start = episodeStart({ id: "ep", scenes: [{ order: 2, briefRef: "b" }, { order: 1, briefRef: "a" }] });
-  assert.deepEqual(start, { episodeId: "ep", briefId: "a", moment: { day: 1, quarter: "morning" } });
+  assert.deepEqual(start, { episodeId: "ep", briefId: "a", moment: { day: 0, quarter: "morning" } });
   const dated = episodeStart({ id: "ep", scenes: [{ order: 0, briefRef: "a" }, { order: 1, briefRef: "b", day: 3, quarter: "evening" }] });
   assert.deepEqual(dated.moment, { day: 3, quarter: "evening" });
 });

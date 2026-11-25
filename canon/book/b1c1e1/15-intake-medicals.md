@@ -5,6 +5,7 @@ shape: talk
 minutes: 15
 backdrop: b1c1e1s3-intake-medicals
 where: Medical, the white building by the sea wall on the island, on the first morning.
+clock: day 1, morning
 cast: mordant, seki, mitsu, ren, lark
 ---
 

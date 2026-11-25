@@ -5,6 +5,7 @@ shape: arrival, speech
 minutes: 3
 backdrop: b1c1e1s1-night
 where: A tea house on the Slope, closed for the night, with the tram depot below its window. Seen, never travelled to.
+clock: day 0, night
 cast: manako, hori
 ---
 
