@@ -885,7 +885,8 @@
    "S-founders": "e97ab5e64a28",
    "S-nobu": "c97b5fda4684",
    "rand": "9685b00ccb26",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
+   "nobu": "bd7009854fdd",
    "the-six": "0e4cdaa988f2",
    "chalk": "5f135470a3d8",
    "sanza": "8ff7dd636272",
@@ -903,7 +904,7 @@
    "banker": "5c27167deb5a"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
  },
  "B1.C1.E2": {
   "refs": {
@@ -1118,21 +1119,22 @@
    "B1.C1.E2.S10": "a786dd5bedbd",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
+   "nobu": "bd7009854fdd",
    "tanuma": "da8742b3bef7",
    "the-six": "0e4cdaa988f2",
    "slope": "80f1bea5b11e",
    "bell-office": "362f799b9d92",
-   "minkai": "df39ad054172",
+   "minkai": "69f1addc595a",
    "empress": "b848239525be"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
  },
  "B1.C2": {
   "refs": {
    "B1.C2": "777b1f19d879",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "nobu": "bd7009854fdd",
    "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
@@ -1145,7 +1147,7 @@
    "calm-statute": "139a4e6aa06f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
  },
  "B1.C2/the-bell-post": {
   "refs": {
@@ -2520,7 +2522,7 @@
    "nozomi": "65642352f814",
    "the-six": "0e4cdaa988f2",
    "arima": "42b743a2fbd4",
-   "ibuki": "9c16aee6fca1",
+   "ibuki": "a6c0b28fd6c4",
    "pell": "e9da0752b934",
    "council": "3f6d66ba991e",
    "mitflits": "32b8166c4e19",
@@ -2528,11 +2530,11 @@
    "kurose": "deb70d82ff29",
    "slope": "80f1bea5b11e",
    "glass-shoal": "af89e697717f",
-   "minkai": "df39ad054172",
+   "minkai": "69f1addc595a",
    "sap": "50e28c15bb62"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
  },
  "B4.C13": {
   "refs": {
@@ -4143,7 +4145,7 @@
    "gen-two": "94b1a75472b6"
   },
   "on": "2026-11-25",
-  "how": "the third sweep's rest (tools/edition/sweep3-rest.mjs): the changed passage read back in its section, against the ledger as this round leaves it"
+  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
  },
  "P0/before-you-read": {
   "refs": {

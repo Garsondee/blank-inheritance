@@ -90,6 +90,7 @@ Each counted from the spine. Book One's spans count from 4921, Book Four's from 
 | The turns | Thirteen, among about thirty ordinary nights | plot | |
 | The evenings of Book One | Thirty-nine at most | plot (The shape) | |
 | How Book One is built | Thirteen parts | plot | L1741, "Twelve short parts" |
+| Each recruit's finds, by level | About 50, 285, 480, 780, 1,235 and 1,850 credits, levels 1 to 6 | plot (Rule · Found and taken; the heads of Chapters 2 and 3; the marks to 5 and 6); QUARTERMASTER.md; GM-CORE.md, direction 13 | Level 3's was stated nowhere until the Quartermaster found it (ee1eda86) |
 | Book Three's answers | As many as the list names: eight (the Returned, the arm, what the Watcher is, Baldwin's name, the accusation, the empty cradle, command, the first night) | plot | L8223, "nine answers" |
 | The crew chiefs | Six: Gribble, Little Dragon, Tomo, Moss and Sachi, dealt at Hangar Two, and Chief Marrow to whoever was made to wait | plot; C95 | |
 | The marker | About one recruit in five born round the bay carries it; it is common (D96) | plot (the second queue; What irregular means) | |

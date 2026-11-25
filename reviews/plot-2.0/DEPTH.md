@@ -2479,8 +2479,9 @@ words:
 - **Hero points.** You get one at the start of every evening, and more for heroic moments, up to three. Spend one
   to reroll a check, or all of them to come back from the brink.
 - **Gear.** You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section
-  Nine is last in every queue. From your second level, each level brings promotion, and credits to spend at the
-  stores. For something nobody stocks, ask the quartermaster.
+  Nine is last in every queue. Every day you draw kit money at the stores hatch. From your second level, each
+  level brings promotion, and credits to spend at the stores. What you find, win or are given in the story is
+  yours to use. For something nobody stocks, ask the quartermaster.
 - **Your machine.** At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet.
   It goes out only when three things are true. The plate: the island's fitter has signed it off. The mile: it
   stays where it has leave to go. The door: it fits where it is going.
@@ -4282,7 +4283,9 @@ hand at a desk.) At midnight the Bell Office closes the day's count at three: ca
 that. It is why nobody on the hill sleeps.
 
 By morning somebody has chalked a 9 with a centipede's legs on the stores hatch, and six pairs of proper waders
-have come over from the machine shop, on the shop's account.
+have come over from the machine shop, on the shop's account. At the stores Nobu has their promotion ready (Rule ·
+Promotion): the core step first, a tactical weapon, 350 credits' worth, which the machine shop fits before the
+day's duties.
 
 ## Episode Two · Scheduled Exercise
 
@@ -5129,6 +5132,9 @@ whoever was going to come in, and nobody did.
 
 **The six reach level 3.**
 
+In the morning, at the stores, Nobu has their promotion ready (Rule · Promotion): the core step first, a +1 skill
+item, 600 credits' worth.
+
 ---
 
 ## Chapter 2 · The Fortnight
@@ -5164,6 +5170,9 @@ the same job from three clients, and one has arrested a harbour seal.
 
 **The allowance.** From the first day, at the stores hatch before liberty, Nobu pays each of them their day's kit
 money (Rule · The allowance). It is one line on every liberty page, and never a scene.
+
+**What there is to find this fortnight.** Level 3's finds come to about 480 credits a recruit across the fortnight
+(Rule · Found and taken). Each scene says what it holds, and the Quartermaster prices it.
 
 ### The world answers
 
@@ -11757,8 +11766,6 @@ is story yet.)
 - **Rand's mark** beside the fitter's signature. Rand suspects her from Chapter 4, and nothing comes of it.
 - **The thing with Aoi's face.** Manako sees it from his window as the Book opens; what he does about it is still
   to write.
-- **The rug.** Their machines lock for one scene. Say what they can still do while she speaks: answer her, plead
-  with her, record it.
 - **Waiting for you.** The clause your players write in the Charter: what it must do can be fixed now, and its
   words left to them. And who stays at the rift, which waits on your word (C107), with a proposal brought to you
   from the four founders' whole stories.
