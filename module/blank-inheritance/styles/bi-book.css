@@ -1499,3 +1499,16 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-book .bi-person__head { display: flex; flex-wrap: wrap; align-items: center; }
 #bi-book .bi-person__head > div { flex: 1 1 12em; }
 #bi-book .bi-landing__head > h3 { margin-right: auto; }
+
+/* The ending strip (design/book-follows-the-table.md §1b): in place on the ticked card, never a modal (PAT-4). Big and
+   plain: 18 px and up, with room between the buttons. */
+#bi-book .bi-ending { margin: 10px 14px 14px; padding: 16px 18px; border: 2px solid var(--book-green); border-radius: 10px; background: var(--book-green-bg); display: flex; flex-direction: column; gap: 14px; }
+#bi-book .bi-ending__ask { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600; }
+#bi-book .bi-ending__ask i { margin-right: 6px; }
+#bi-book .bi-ending__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+#bi-book .bi-ending__pick { font-size: 19px; min-height: 58px; padding: 8px 14px; line-height: 1.25; white-space: normal; border-radius: 8px; }
+#bi-book .bi-ending__else { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: stretch; }
+#bi-book .bi-ending__else input { font-size: 18px; min-height: 52px; padding: 0 14px; }
+#bi-book .bi-ending__dismiss { align-self: flex-start; font-size: 18px; min-height: 44px; padding: 6px 14px; background: none; border: 1px solid currentColor; opacity: .8; }
+#bi-book .bi-ending__dismiss span { opacity: .7; }
+#bi-book .bi-ending__pick--else { font-weight: 600; }

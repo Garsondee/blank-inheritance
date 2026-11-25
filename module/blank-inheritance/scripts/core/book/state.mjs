@@ -19,6 +19,8 @@
  * - `read`      the read-aloud blocks already read: { scene: [readId] }
  * - `ticks`     the sections the GM has ticked off as presented: { scene: { sectionKey: at } } (core/book/sections.mjs
  *               for the keys). The GM's own: it files nothing for the players, unlike `read`.
+ * - `endings`   "Something else" noted when a ticked section that can end several ways asked what the players did:
+ *               { scene: { sectionKey: { note, at } } } (core/book/endings.mjs). A named ending is a result or picks.
  * - `threads`   { thread: { touched: [scene], answered, answer } }
  * - `events`    the episode's record in plain words, newest last.
  * - `story`     the Book episode the table was last live in (not the haunts): which rumour sets and events apply.
@@ -50,6 +52,7 @@ export function emptyBookState() {
     results: {},
     read: {},
     ticks: {},
+    endings: {},
     threads: {},
     events: [],
     story: null,
@@ -190,7 +193,9 @@ export function closeVisit(state, hauntId, { at = null, title = hauntId } = {}) 
   delete read[hauntId];
   const ticks = { ...state.ticks };
   delete ticks[hauntId];
-  return withEvent({ ...state, haunts, read, ticks, picks: drop(state.picks), results: drop(state.results) }, at, hauntId, `${title}: the night is over.`);
+  const endings = { ...(state.endings ?? {}) };
+  delete endings[hauntId];
+  return withEvent({ ...state, haunts, read, ticks, endings, picks: drop(state.picks), results: drop(state.results) }, at, hauntId, `${title}: the night is over.`);
 }
 
 /* ------------------------------------------------------------------ the read-aloud */
@@ -218,7 +223,15 @@ export function tickSection(state, sceneId, key, on = true, { at = null, title =
   else delete page[key];
   const ticks = { ...(state.ticks ?? {}), [sceneId]: page };
   if (!Object.keys(page).length) delete ticks[sceneId];
-  return withEvent({ ...state, ticks }, at, sceneId, `${on ? "Ticked" : "Unticked"}: ${title}.`);
+  let endings = state.endings ?? {};
+  // Unticking clears a "Something else" note on it (a named ending is a result, taken back by the card's own Undo).
+  if (!on && endings[sceneId]?.[key]) {
+    const notes = { ...endings[sceneId] };
+    delete notes[key];
+    endings = { ...endings, [sceneId]: notes };
+    if (!Object.keys(notes).length) delete endings[sceneId];
+  }
+  return withEvent({ ...state, ticks, endings }, at, sceneId, `${on ? "Ticked" : "Unticked"}: ${title}.`);
 }
 
 export const isTicked = (state, sceneId, key) => Object.prototype.hasOwnProperty.call(state.ticks?.[sceneId] ?? {}, key);

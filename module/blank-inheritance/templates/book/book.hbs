@@ -394,6 +394,19 @@
               </span>
               <i class="fa-solid {{#if focused}}fa-chevron-up{{else}}fa-chevron-down{{/if}} bi-lever__chev" aria-hidden="true"></i>
             </button>
+            {{#if asking}}
+            <div class="bi-ending" role="group" tabindex="-1" aria-label="How did it end?">
+              <p class="bi-ending__ask"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> How did it end? What did the players do?</p>
+              <div class="bi-ending__choices">
+                {{#each asking.endings}}<button type="button" class="bi-ending__pick" data-action="endingPick" data-ending="{{id}}">{{label}}</button>{{/each}}
+              </div>
+              <div class="bi-ending__else">
+                <input type="text" name="bi-ending-note" autocomplete="off" placeholder="In a few words" aria-label="Something else, in a few words">
+                <button type="button" class="bi-ending__pick bi-ending__pick--else" data-action="endingElse">Something else</button>
+              </div>
+              <button type="button" class="bi-ending__dismiss" data-action="endingDismiss">Just the tick <span>(Esc)</span></button>
+            </div>
+            {{/if}}
 
             {{#each because}}<p class="bi-lever__because"><i class="fa-solid fa-link" aria-hidden="true"></i> <strong>Because{{#if who}} {{who}}{{/if}}:</strong> {{{biProse text}}}</p>{{/each}}
             {{#unless focused}}

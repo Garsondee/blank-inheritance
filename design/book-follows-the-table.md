@@ -43,6 +43,44 @@ Asked whether to plan all three, she chose "Yes, plan all three".
   - A read block's "Mark as read" (`markRead`, `state.read`) puts it into The Story So Far for the players. A tick has
     no such consequence, so the two stay separate.
 
+## 1b. A tick that can end several ways asks what the players did (the Book Agent, bi-a67.73)
+
+Ingram, 25 November 2026 (C117): "We could also make it so that some of the check boxes for the Book automatically
+bring up a dialogue to let me record what the players did if that checkbox could end in multiple ways." The Boss's
+calls, the same day: only sections the page gives two or more endings ask, and a press records through the card's own
+buttons (one record, one truth).
+
+- **Which ticks ask** (core/book/endings.mjs `asksForEnding`, read from the page, never guessed). A lever's card, when
+  its page names two or more endings:
+  - a check's outcomes (critical success, success, failure, critical failure: those the card writes);
+  - a choice's options, or a fight's endings.
+- **Which never ask.**
+  - A read-aloud, Then say, a person or a landing.
+  - A lever with one ending or none.
+  - A per-player question (`each: yes`, or a check every recruit rolls): its own picks panel asks each player, and one
+    press cannot say what six people each did.
+  - A lever the Book already has an answer for (a result or picks recorded, or a note): it is answered.
+  - Unticking.
+  - On the live pages today, only Mordant's Known by asks.
+- **The question, in place.** The ticked card opens a strip, "How did it end?", under its head. It is in place and never
+  a modal window, because the Book never opens one (design/gm-book.md §3, PAT-4: the old Runner's modals stacked four deep,
+  G7). On it: one big button per ending, in the page's own words, and "Something else" with a line for a note.
+  - One press records it, and the strip goes. "Just the tick", or Escape, records nothing more: the tick is made before
+    the strip opens, so it never blocks the tick (Scene Close's lesson, core/scene-close.mjs).
+  - Nothing is a default: a stray Enter records no ending. Enter in the note is "Something else".
+  - Reading another page, or unticking the section, closes the strip.
+  - Big and plain: 18 px and up, with room between the buttons.
+- **The record.** A named ending goes through exactly the path of the card's own buttons:
+  - a degree goes to `recordResult` (who: the table), as the card's "Success" button does;
+  - an option goes to `recordPicks` as the table's answer, as the option's pick button does.
+  - So its effects fire as they would from the card, and the card's Undo, or the pick pressed again, takes it back the
+    same way. The dialogue adds no one-way door.
+  - "Something else" fires nothing. Its note is kept in `endings[page][sectionKey] = { note, at }` (on `emptyBookState`,
+    so a reload keeps it). Unticking the section clears the note, and closing a haunt's night drops it with the ticks.
+- **The log.** One line in the session log, after the tick's own line: "Ended: What the island knows of him · Success."
+  or "Ended: What the island knows of him · Something else: <her note>." The Book's own record (`events`) gets the
+  card's usual line from `recordResult` or `recordPicks`, so the debrief reads it in order with the ticks.
+
 ## 2. The stage moves with the Book, by itself (the Stagecraft and Scene Agent; the cue syntax with the Book Agent)
 
 A page's `## Stage` cue gains anchors that the Book's own progress fires, with no press:

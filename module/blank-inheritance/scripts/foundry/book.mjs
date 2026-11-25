@@ -81,6 +81,7 @@ import {
   toggleHauntUpgrade
 } from "./book-haunts.mjs";
 import { sectionsOf } from "../core/book/sections.mjs";
+import { SOMETHING_ELSE, asksForEnding, endingLogLine, endingsOf, recordEnding } from "../core/book/endings.mjs";
 import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
@@ -746,6 +747,9 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       readClose: GMBook.#onReadClose,
       markRead: GMBook.#onMarkRead,
       tick: GMBook.#onTick,
+      endingPick: GMBook.#onEndingPick,
+      endingElse: GMBook.#onEndingElse,
+      endingDismiss: GMBook.#onEndingDismiss,
       askPlayers: GMBook.#onAskPlayers,
       closeQuestion: GMBook.#onCloseQuestion,
       pickByHand: GMBook.#onPickByHand,
@@ -830,6 +834,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   #tab = "open";
   #drawer = null;
   #armed = null;
+  // The section whose ending is being asked, in place on its card: { sceneId, key } (design/book-follows-the-table.md §1b).
+  #asking = null;
   #armTimer = null;
   #readOut = null;
   #focus = null;
@@ -874,6 +880,12 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const view = book ? bookView(book, state, { now: Date.now(), partyNames: partyNames(), liveTitle: game.scenes?.active?.name ?? null, haunt, objectives, subsystems }) : { empty: true };
     if (!view.empty) {
       for (const c of [...(view.objectives ?? []), ...view.levers.flatMap((l) => l.objectives ?? [])]) c.armed = this.#armed === `objective:${c.index}`;
+      // The card being asked how it ended carries its endings, in the page's words, while the question is still open.
+      const asking = this.#asking;
+      if (asking && reading?.id === asking.sceneId && asksForEnding(reading, state, asking.key)) {
+        const lever = view.levers.find((l) => `lever:${l.id}` === asking.key);
+        if (lever) lever.asking = { endings: endingsOf(reading, asking.key), somethingElse: SOMETHING_ELSE };
+      }
     }
     if (view.haunt) {
       for (const r of [...view.haunt.regulars, ...view.haunt.walkOns]) r.portrait = r.npc ? stagePortraitFor(r.npc) ?? null : null;
@@ -896,6 +908,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         this.#armed = null;
         this.#goers = null;
         this.#choosing = null;
+        this.#asking = null;
       }
       this.#shown = shown;
     }
@@ -982,6 +995,22 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     });
     if (this.#readOut) this.element.querySelector(".bi-book__readout")?.focus();
+    // The ending strip takes the focus itself, not a button, so a stray Enter or Space records no ending. Escape is
+    // "Just the tick", and Enter in the note is "Something else".
+    const ending = this.element.querySelector(".bi-ending");
+    if (ending) {
+      ending.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          GMBook.#onEndingDismiss.call(this);
+        } else if (event.key === "Enter" && event.target.matches("input[name='bi-ending-note']")) {
+          event.preventDefault();
+          ending.querySelector("[data-action='endingElse']")?.click();
+        }
+      });
+      ending.focus({ preventScroll: false });
+    }
     // The sheet's Where and its kind of place change what it offers: read what is typed, find a building, draw again.
     for (const el of this.element.querySelectorAll("[data-improv-refresh]")) {
       el.addEventListener("change", () => this.#refreshImprov({ skip: 0 }));
@@ -1283,6 +1312,42 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const nowIso = new Date().toISOString();
     await updateBook((st) => tickSection(st, scene.id, key, on, { at: nowIso, title: section.title }));
     await recordLogEntry({ text: `${on ? "Ticked" : "Unticked"}: ${section.title}.`, nowIso, scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+    // A section the page gives several endings asks what the players did, in place on its card, never in a modal
+    // (design/book-follows-the-table.md §1b; PAT-4). The tick is already made: "Just the tick", or Escape, leaves it so.
+    if (on && asksForEnding(scene, bookState(), key)) this.#asking = { sceneId: scene.id, key };
+    else if (this.#asking?.sceneId === scene.id && this.#asking?.key === key) this.#asking = null;
+    this.render();
+  }
+
+  /** The ending strip: one press on an ending the page names records it through the card's own path. */
+  static async #onEndingPick(event, target) {
+    await this.#recordEnding(target.dataset.ending, null);
+  }
+
+  /** "Something else", with the line typed beside it: a note, which fires nothing. */
+  static async #onEndingElse(event, target) {
+    const note = target.closest(".bi-ending")?.querySelector("input[name='bi-ending-note']")?.value ?? null;
+    await this.#recordEnding(SOMETHING_ELSE, note);
+  }
+
+  /** "Just the tick": the strip goes, and nothing is recorded beyond the tick. */
+  static #onEndingDismiss() {
+    this.#asking = null;
+    this.render();
+  }
+
+  async #recordEnding(ending, note) {
+    const asking = this.#asking;
+    this.#asking = null;
+    if (!asking || !ending) return this.render();
+    const { book, scene } = await this.#current();
+    if (!scene || scene.id !== asking.sceneId) return this.render();
+    const section = sectionsOf(scene).find((x) => x.key === asking.key);
+    const at = Date.now();
+    await updateBook((s) => recordEnding(s, scene, asking.key, { ending, note, at, cast: castIndex(book), names: partyNames() }));
+    const text = endingLogLine(section?.title ?? asking.key, scene, asking.key, ending, note);
+    if (text) await recordLogEntry({ text, nowIso: new Date(at).toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+    this.render();
   }
 
   static async #onMarkRead(event, target) {
