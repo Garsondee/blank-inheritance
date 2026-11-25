@@ -2608,7 +2608,8 @@ the question he is asked, and never lies. Starts indifferent to the six.
   one who signs).
 - **Knows.** Freely: the official history, the rules and the day. Pressed: *operational requirements*. Never: what
   he does not know himself, the Council's sealed record of 4721.
-- **Statblock.** Wanted: asked of the NPC Agent, talk only.
+- **Statblock.** The NPC Agent's, data/npcs/takamine.json in the repository: NPC Core's Advisor, level 5, reworded
+  for Kurose, talk only (provisional).
 
 **Person · Wren.** The comms officer, the voice in the six's ear, who gives them the facts and will not choose for
 them. Starts indifferent.
@@ -2620,7 +2621,8 @@ them. Starts indifferent.
 - **Known by.** Society, easy (13): the voice on the net, who calls herself Wren.
 - **Knows.** Freely: the count, the siren's four tones, and who may declare the Event. Never: an opinion on what
   they should do.
-- **Statblock.** Wanted: asked of the NPC Agent, talk only.
+- **Statblock.** The NPC Agent's, data/npcs/wren.json in the repository: NPC Core's Messenger, level 2, reworded
+  for Kurose, talk only (provisional).
 
 **Person · Section Officer Vetch.** The six's section officer: petty, frightened of his superiors, and never once
 right on the merits. Starts unfriendly to Section Nine.
@@ -2632,7 +2634,8 @@ right on the merits. Starts unfriendly to Section Nine.
   the offence of the other kind.
 - **Known by.** Society, easy (13): a section officer of long standing, who knows every form on the island.
 - **Knows.** Freely: every rule and every form. Pressed: *operational requirements*, which is all he knows.
-- **Statblock.** Wanted: asked of the NPC Agent, talk only.
+- **Statblock.** The NPC Agent's, data/npcs/vetch.json in the repository: NPC Core's Inspector, level 3, reworded
+  for Kurose, talk only (provisional).
 
 **Person · Hulda Brack.** The minotaur woman who runs the machine shop, the one adult with no agenda. Starts
 indifferent.
@@ -2643,7 +2646,8 @@ indifferent.
   and Section Nine is last in every queue. Unfriendly: the back of the queue, and the long way round.
 - **Known by.** Crafting or Society, easy (13): the fitter's shop, Whale Night's nineteen burst guns, the plate.
 - **Knows.** Freely: certificates, plates and the shop. Never: what the machines are, before the third morning.
-- **Statblock.** Wanted: asked of the NPC Agent, talk only.
+- **Statblock.** The NPC Agent's, data/npcs/brack.json in the repository: NPC Core's Guildmaster, level 8,
+  reworded for Kurose, talk only (provisional).
 
 **Person · Thunderclap Mitsu.** Of Section Eight, the six's own year, named for her voice and set on beating
 Section Nine at everything: the six's first rival, from Assembly. Starts unfriendly to the six.
@@ -2653,7 +2657,8 @@ Section Nine at everything: the six's first rival, from Assembly. Starts unfrien
 - **Each step.** Indifferent: a rival who respects them, and says so loudly. Friendly: she takes their side
   against anybody but themselves. Unfriendly: every dare and every bet. Hostile: she tells on them.
 - **Known by.** Society, easy (13): Section Eight's loudest recruit.
-- **Statblock.** Wanted: asked of the NPC Agent; met again at the Canteen.
+- **Statblock.** The NPC Agent's, data/npcs/mitsu.json in the repository: NPC Core's Gnome Daredevil, level 1,
+  reworded for Kurose and made orc-blooded, talk only (provisional); met again at the Canteen.
 
 **Person · Ren.** Of Section Eight, brilliant at sums, terrible at verse, and Thunderclap Mitsu's sweetheart.
 Starts indifferent.
@@ -2661,7 +2666,8 @@ Starts indifferent.
 - **Wins.** Kindness about his poems; help with anything but sums.
 - **Loses.** His poem read aloud (an enemy for a day).
 - **Known by.** Society, easy (13): Section Eight's mathematician.
-- **Statblock.** Wanted: asked of the NPC Agent; met again at the Canteen.
+- **Statblock.** The NPC Agent's, data/npcs/ren.json in the repository: NPC Core's Astronomer, level 1, reworded
+  for Kurose, talk only (provisional); met again at the Canteen.
 
 **Person · Section Officer Kanbara.** Section Four's officer, a young strix, exact and fair. Seen at Assembly, not
 spoken to: met later.
@@ -2682,7 +2688,8 @@ Nothing she says in this Book is a lie. At Assembly she does not speak. Starts i
 - **Each step.** Friendly: she fits their kit herself, and it fits. Indifferent: the queue, and Section Nine is
   last in it. Unfriendly or worse: every plate of theirs is checked twice, and everything takes longer.
 - **Known by.** Crafting or Society, easy (13): the Certifying Fitter, whose plate is on every machine.
-- **Statblock.** Wanted: asked of the NPC Agent, for the fitter's look (her Perception).
+- **Statblock.** The NPC Agent's, data/npcs/evangeline.json in the repository: NPC Core's Gadgeteer, reworded for
+  Kurose, for the fitter's look (her Perception); its level is to be ruled (provisional).
 
 ### How a scene is written here
 
