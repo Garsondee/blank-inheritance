@@ -43,8 +43,6 @@ neither took it nor refused it.*
 - The beetles are kabutomushi and stag beetles, a real Japanese childhood pastime, each with a quirk.
 - An inspection: boots in the corridor, everyone into bed, the tiny riders frozen under crates.
 - A fumbled draught means a rider grows back mid-course.
-- The mitflit Founder's beetles all turn to face him (unverified lore, with the Rules Agent from 25 November: this
-  campaign's mitflits are not gremlins, so Pathfinder's vermin lore may not apply).
 - For the payoff: whichever Founders watched race three have seen what the six can do on a beetle, and remember it.
   Which of the Founders come to the six later is hers, and open (C107). Nothing here settles it. (Corrected 25
   November: this line said that the ones who watched are the ones who come, a draft of the Boss's that leaned on
