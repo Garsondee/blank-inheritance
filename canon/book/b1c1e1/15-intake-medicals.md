@@ -88,7 +88,7 @@ check: Medicine or Society DC 13
 gets: What the island's staff know of him, and no more.
 Rolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).
 crit: As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.
-success: He is the head of Medical. He never lies: what he may not tell you, he says he may not. He does everything left-handed.
+success: He is the head of Medical. He is plain-spoken: what he may not tell you, he says he may not. He does everything left-handed.
 fail: He is the doctor, and that is all anybody says.
 critfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.
 A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
@@ -137,7 +137,7 @@ comes on: screen-folds
 
 ## Secrets
 - Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.
-- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He never lies: what he may not say, he says he may not, or leaves unsaid. That is how he has kept the founders' secrets for two hundred years.
+- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid.
 - Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.
 - The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.
 - A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.
@@ -148,7 +148,7 @@ comes on: screen-folds
 - screen-folds @screen-away: When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.
 
 ## If they
-- press him to say what irregular means: He says that he is not allowed to, every time, and does not lie to get out of it.
+- press him to say what irregular means: He says that he is not allowed to say, every time.
 - go through his papers: He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him.
 - ask what the screen is for: A fitness screen, new this spring. He is not allowed to say more.
 - ask about the pilot who walked out: The staff stop whispering. Nobody in this hall will say.
@@ -166,4 +166,4 @@ becomes: The note counts the rest, and says the made one is made if he tested th
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ## Notes
-Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means, and he does not lie to get out of it; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.
+Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.

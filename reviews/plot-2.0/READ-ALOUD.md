@@ -179,6 +179,13 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 25 November 2026 · Doctor Mordant, people are people (C103, bi-a67.61)
+
+One spoken line changed, the Known by success the table hears: "He never lies: what he may not tell you, he says he may
+not." became "He is plain-spoken: what he may not tell you, he says he may not." (DEPTH.md's own word for what the staff
+know). The GM-only lines (Secrets, If they, Cannot happen, the cast entry) follow DEPTH.md's Scene 3 as C103 left it.
+aloud.mjs: 0 findings on 136 lines.
+
 ### 24 November 2026 · Intake Medicals, written to the lodestones (B1.C1.E1.S3)
 
 - A new page, so the pass shaped it rather than mended it. Thirteen spoken lines, 0 `aloud.mjs` findings.
