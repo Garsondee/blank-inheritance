@@ -189,28 +189,28 @@
   },
   "validated": {
     "E0": {
-      "text": "d4be843cf66c",
-      "note": "C110",
+      "text": "cc225330d700",
+      "note": "C115",
       "on": "2026-11-25"
     },
     "B1.C1.E1/cold-open-first-light": {
-      "text": "6b2e449716df",
-      "note": "C110",
+      "text": "6f92cee6bf83",
+      "note": "C115",
       "on": "2026-11-25"
     },
     "B1.C1.E1.S1": {
-      "text": "342dcd89aa46",
-      "note": "C110",
+      "text": "71e17ea9fa84",
+      "note": "C115",
       "on": "2026-11-25"
     },
     "B1.C1.E1.S2": {
-      "text": "a022a90aa0b0",
-      "note": "C121",
+      "text": "36cfdefbca6e",
+      "note": "C115",
       "on": "2026-11-25"
     },
     "B1.C1.E1.S3": {
-      "text": "8c07729f67ee",
-      "note": "C110",
+      "text": "f577dcdddc12",
+      "note": "C115",
       "on": "2026-11-25"
     }
   }
