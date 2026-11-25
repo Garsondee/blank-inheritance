@@ -89,3 +89,23 @@ test("nothing is rolled; a crate opened is a matter for the Harbour Court, and n
   assert.ok(lorry.secrets.some((s) => /quartermaster/.test(s)), "the quartermaster's slip is a secret");
   assert.ok(page("b1c1e1s2-ferry").secrets.some((s) => /Sap/.test(s)), "the Sap is a secret");
 });
+
+test("the seasick knight is Dame Ottoline Marsh, coming home, and keeps that name on the ferry (D186, C121)", async () => {
+  const { readBook } = await import("../../tools/book/build.mjs");
+  const { books } = await readBook();
+  const ferry = books.flatMap((b) => b.scenes).find((s) => s.id === "b1c1e1s2-ferry");
+  const all = JSON.stringify(ferry);
+  assert.match(all, /On the ferry, a deckhand calls out the name of everything you pass/, "the read-aloud stays word for word");
+  assert.match(JSON.stringify(ferry.open.read), /A seasick knight asks him which way the end of the world is, and he points her at the hiring hall\./);
+  assert.doesNotMatch(JSON.stringify(ferry.open.read), /Ottoline/, "the players never hear her name on the ferry");
+  const ask = JSON.stringify(ferry.levers.find((l) => l.id === "ask-the-knight"));
+  assert.match(ask, /to be paid for a job across the water, and then to her tram stop/);
+  assert.match(ask, /Her name: she is too busy being sick to give it/);
+  assert.ok(ferry.secrets.some((s) => /She is Dame Ottoline Marsh/.test(JSON.stringify(s))), "who she is, for the GM alone");
+  const kind = ferry.landings.find((l) => l.id === "kind-to-the-knight");
+  assert.deepEqual(kind.effects.map((e) => e.flag), ["met-the-knight"]);
+  assert.match(kind.becomes, /the first face she knows there/);
+  const knight = books.flatMap((b) => b.cast ?? []).find((p) => p.id === "seasick-knight");
+  assert.equal(knight.name, "The seasick knight", "her card keeps that name until the tram stop");
+  assert.match(JSON.stringify(knight), /Dame Ottoline Marsh, coming home on the morning ferry/);
+});

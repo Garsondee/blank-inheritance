@@ -19,7 +19,7 @@ test("cast: Mr. Pell is the face of the landlord's business, not the six's landl
   const cast = all(books.flatMap((b) => b.cast ?? []));
   assert.match(cast, /later the face of the landlord's business/);
   assert.doesNotMatch(cast, /the six's landlord/);
-  assert.match(all(person("seasick-knight")), /A freelance off the ferry, bound for the hiring hall/);
+  assert.doesNotMatch(all(person("seasick-knight")), /ferry, she,/, "no stray pronoun (the entry is Dame Ottoline's since D186)");
 });
 
 test("Dawn: the count is the counted bells, nineteen at most, and the rhyme's twenty is the day every bell rings", () => {

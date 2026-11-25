@@ -50,88 +50,95 @@
         "line": 15
       },
       {
+        "id": "met-the-knight",
+        "log": true,
+        "means": "Met the knight. A recruit on the ferry was kind to the seasick knight, or laughed at her: write down who, and which. At the tram stop this afternoon she is Dame Ottoline Marsh, and whoever was kind is the first face she knows.",
+        "short": "Met the knight",
+        "line": 16
+      },
+      {
         "id": "opened-a-crate",
         "log": true,
         "means": "Opened a crate. A recruit broke the island's seal on a crate on the lorry, and saw a grey paste nobody can name: the sergeant wrote their name on his counterfoil beside the slip, and asks them about it when he crosses to the island.",
         "short": "Opened a crate",
-        "line": 16
+        "line": 17
       },
       {
         "id": "took-the-lorry",
         "log": true,
         "means": "Took the lorry. Heard the Banker as the sergeant read the slip, and saw the island's seal: whoever heard the Banker can solve it tonight, in the storm drain.",
         "short": "Took the lorry",
-        "line": 17
+        "line": 18
       },
       {
         "id": "took-the-tram",
         "log": true,
         "means": "Took the tram. Saw the empty stop for the temples, and the four who had not slept.",
         "short": "Took the tram",
-        "line": 18
+        "line": 19
       },
       {
         "id": "took-the-train",
         "log": true,
         "means": "Took the train. Heard the old soldier's Bell Street.",
         "short": "Took the train",
-        "line": 19
+        "line": 20
       },
       {
         "id": "came-from-home",
         "log": true,
         "means": "Came from home. Whose home is in Kurose: the table's ear for the bells.",
         "short": "Came from home",
-        "line": 20
+        "line": 21
       },
       {
         "id": "ear-for-the-bells",
         "log": true,
         "means": "The ear for the bells. Who the table's ear for the bells is, all Book long.",
         "short": "The ear for the bells",
-        "line": 21
+        "line": 22
       },
       {
         "id": "read-the-note",
         "log": true,
         "means": "Read the note. A recruit read the note on the doctor's desk at Intake Medicals: they know that somebody wants the six kept together.",
         "short": "Read the note",
-        "line": 22
+        "line": 23
       },
       {
         "id": "asked-about-the-hand",
         "log": true,
         "means": "Asked about the hand. A recruit asked the doctor about his empty cuff: his hand hears of it, and that player sees the green ink first.",
         "short": "Asked about the hand",
-        "line": 23
+        "line": 24
       },
       {
         "id": "compared-words",
         "log": true,
         "means": "Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.",
         "short": "Compared words",
-        "line": 24
+        "line": 25
       },
       {
         "id": "kept-their-secret",
         "log": true,
         "means": "The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.",
         "short": "The doctor keeps their secret",
-        "line": 25
+        "line": 26
       },
       {
         "id": "took-the-note",
         "log": true,
         "means": "Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.",
         "short": "Took the note",
-        "line": 26
+        "line": 27
       },
       {
         "id": "refused-the-needle",
         "log": true,
         "means": "Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.",
         "short": "Refused the needle",
-        "line": 27
+        "line": 28
       }
     ],
     "notThreads": [],
@@ -1291,10 +1298,10 @@
       "threads": [],
       "objectives": [],
       "stage": [],
-      "notes": "A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.",
+      "notes": "A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it. The knight is met for the first time at the tram stop.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.",
       "file": "canon/book/b1c1e1/09-roads.md",
-      "source": "---\nid: b1c1e1s2-roads\ntitle: The Road In · Five roads\nshape: arrival, choice\nminutes: 3\nbackdrop: b1c1e1s1-close\nwhere: Over the city, the morning the six report. Off the map: each road is its own page.\nclock: day 1, morning\n---\n\nThe point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; any number may share one. Then each road is played once, on its own page, for all of its recruits.\n\n## Open\n> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Any number of you may share one.\n\n### Then say\n- Where your recruit spent the night says which road brings them in.\n- Every road ends at the causeway gate, before eight o'clock.\n\n## Levers\n### Choice · Which road {#which-road}\nask: Which road brings your recruit into Kurose this morning?\neach: yes\n- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]\n- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]\n- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]\n- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]\n- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]\nEach player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.\n\n## If they\n- come by some other road: Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell.\n\n## Landings\n### Five roads {#roads}\nlooks like: Every player has picked a road.\ntold: Then the first road.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table this morning.\nbecomes: Their recruit came in by whichever road their player says next time, and reports with the rest.\ntold: Then the first road.\n\n## Notes\nA made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.\n",
-      "sourceHash": "621c26352df07f0a"
+      "source": "---\nid: b1c1e1s2-roads\ntitle: The Road In · Five roads\nshape: arrival, choice\nminutes: 3\nbackdrop: b1c1e1s1-close\nwhere: Over the city, the morning the six report. Off the map: each road is its own page.\nclock: day 1, morning\n---\n\nThe point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; any number may share one. Then each road is played once, on its own page, for all of its recruits.\n\n## Open\n> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Any number of you may share one.\n\n### Then say\n- Where your recruit spent the night says which road brings them in.\n- Every road ends at the causeway gate, before eight o'clock.\n\n## Levers\n### Choice · Which road {#which-road}\nask: Which road brings your recruit into Kurose this morning?\neach: yes\n- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]\n- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]\n- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]\n- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]\n- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]\nEach player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.\n\n## If they\n- come by some other road: Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell.\n\n## Landings\n### Five roads {#roads}\nlooks like: Every player has picked a road.\ntold: Then the first road.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table this morning.\nbecomes: Their recruit came in by whichever road their player says next time, and reports with the rest.\ntold: Then the first road.\n\n## Notes\nA made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it. The knight is met for the first time at the tram stop.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.\n",
+      "sourceHash": "8d8fe5d82fa450ae"
     },
     {
       "id": "b1c1e1s2-ferry",
@@ -1319,7 +1326,7 @@
       ],
       "next": null,
       "status": "drafted",
-      "point": "The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.",
+      "point": "The ferry's road: a deckhand who names everything from the rail, a seasick knight coming home, who asks the way to the end of the world, a bell for something arriving, and a dark tug tipping three crates off the island's point.",
       "because": [],
       "open": {
         "read": [
@@ -1360,8 +1367,8 @@
           "kind": "talk",
           "title": "Ask the knight",
           "line": 32,
-          "text": null,
-          "gets": "Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.",
+          "text": "Kindness to a seasick stranger opens her: whoever showed it is the first face she knows at the tram stop this afternoon (the landing Kind to the knight). Her card keeps the name the seasick knight all morning: she gives hers only at the tram stop.",
+          "gets": "Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she came a year ago. Where she is going: wherever the deckhand points her, the hiring hall, to be paid for a job across the water, and then to her tram stop. Her name: she is too busy being sick to give it.",
           "ask": "What do you ask the seasick knight?"
         }
       ],
@@ -1369,19 +1376,20 @@
         {
           "id": "saba",
           "name": "Saba",
-          "line": 37,
+          "line": 38,
           "here": "At the rail, naming every bell and the harbour.",
           "portrait": "portrait-bc7f2213"
         },
         {
           "id": "seasick-knight",
           "name": "The seasick knight",
-          "line": 41,
+          "line": 42,
           "here": "At the rail, asking which way the end of the world is, and about to be sick.",
           "portrait": "portrait-c06f9a67"
         }
       ],
       "secrets": [
+        "Who the knight is. She is Dame Ottoline Marsh, whom the six meet again this afternoon at a tram stop (Scene 8). She has lived in Kurose for a year, and she is coming home from a job across the water that the Day Board found her, because three credits a day does not keep a knight. She is sick on every crossing, and on every crossing she asks the deckhand which way the end of the world is, and he points her at the hiring hall. It is their joke. She is too busy being sick to give anybody her name, so on the ferry she is only the seasick knight.",
         "The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.",
         "The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up."
       ],
@@ -1403,7 +1411,7 @@
         {
           "id": "remembered",
           "title": "He remembers them",
-          "line": 59,
+          "line": 61,
           "looksLike": "A recruit asked the deckhand, and listened.",
           "becomes": "He remembers them by name, for the ferry at First Contact.",
           "effects": [
@@ -1419,7 +1427,7 @@
         {
           "id": "reported",
           "title": "Reported the tug",
-          "line": 64,
+          "line": 66,
           "looksLike": "A recruit reported the tug, to the deckhand or at the causeway gate.",
           "becomes": "Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there.",
           "effects": [
@@ -1432,9 +1440,24 @@
           "next": null
         },
         {
+          "id": "kind-to-the-knight",
+          "title": "Kind to the knight",
+          "line": 71,
+          "looksLike": "A recruit was kind to the seasick knight, or laughed at her.",
+          "becomes": "Write down who, and which. It matters at the tram stop this afternoon: whoever was kind is the first face she knows there, and whoever laughed she knows too.",
+          "effects": [
+            {
+              "type": "set",
+              "flag": "met-the-knight"
+            }
+          ],
+          "told": "The ferry comes in to the terminal, and the road goes on to the causeway gate.",
+          "next": null
+        },
+        {
           "id": "in",
           "title": "Into the terminal",
-          "line": 69,
+          "line": 76,
           "looksLike": "Nobody asked him anything, or somebody laughed at the bells.",
           "becomes": null,
           "effects": [],
@@ -1449,19 +1472,19 @@
           "id": "dreamer-bell",
           "lever": null,
           "label": "As the ferry clears the breakwater, a bell rings on the hill.",
-          "line": 50
+          "line": 52
         },
         {
           "id": "tug-tips-crates",
           "lever": null,
           "label": "Off the island's point a dark tug tips three crates into the water and runs.",
-          "line": 51
+          "line": 53
         }
       ],
       "notes": "Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.",
       "file": "canon/book/b1c1e1/10-ferry.md",
-      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\nclock: day 1, morning\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
-      "sourceHash": "1c0fc81b7578a18d"
+      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\nclock: day 1, morning\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight coming home, who asks the way to the end of the world, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she came a year ago. Where she is going: wherever the deckhand points her, the hiring hall, to be paid for a job across the water, and then to her tram stop. Her name: she is too busy being sick to give it.\nKindness to a seasick stranger opens her: whoever showed it is the first face she knows at the tram stop this afternoon (the landing Kind to the knight). Her card keeps the name the seasick knight all morning: she gives hers only at the tram stop.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- Who the knight is. She is Dame Ottoline Marsh, whom the six meet again this afternoon at a tram stop (Scene 8). She has lived in Kurose for a year, and she is coming home from a job across the water that the Day Board found her, because three credits a day does not keep a knight. She is sick on every crossing, and on every crossing she asks the deckhand which way the end of the world is, and he points her at the hiring hall. It is their joke. She is too busy being sick to give anybody her name, so on the ferry she is only the seasick knight.\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Kind to the knight {#kind-to-the-knight}\nlooks like: A recruit was kind to the seasick knight, or laughed at her.\nbecomes: Write down who, and which. It matters at the tram stop this afternoon: whoever was kind is the first face she knows there, and whoever laughed she knows too. [+met-the-knight]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
+      "sourceHash": "d3e90a191acae399"
     },
     {
       "id": "b1c1e1s2-lorry",
@@ -2608,7 +2631,7 @@
       "name": "The seasick knight",
       "line": 134,
       "npc": "seasick-knight",
-      "is": "A freelance off the ferry, bound for the hiring hall: she came to be there when the world ends, and to fight it. She wants to know which way the end of the world is, and to be sick first.",
+      "is": "Dame Ottoline Marsh, coming home on the morning ferry (D186): she has lived in Kurose for a year, and is back from a job across the water that the Day Board found her. She came to be there when the world ends, and to fight it. She is sick on every crossing, and on every crossing asks the deckhand which way the end of the world is, and he points her at the hiring hall: it is their joke. On the ferry she is only the seasick knight; she gives her name at the tram stop that afternoon (Scene 8).",
       "wants": "To know which way the end of the world is, and to be sick first.",
       "start": "indifferent"
     },

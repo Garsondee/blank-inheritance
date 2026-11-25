@@ -46,7 +46,7 @@ A made recruit or a hidden one takes any road. Each road's page has only the rec
 
 A mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.
 
-If nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it.
+If nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it. The knight is met for the first time at the tram stop.
 
 If nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.
 

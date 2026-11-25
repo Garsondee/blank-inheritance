@@ -133,7 +133,7 @@ start: indifferent
 
 ## The seasick knight {#seasick-knight}
 npc: seasick-knight
-is: A freelance off the ferry, bound for the hiring hall: she came to be there when the world ends, and to fight it. She wants to know which way the end of the world is, and to be sick first.
+is: Dame Ottoline Marsh, coming home on the morning ferry (D186): she has lived in Kurose for a year, and is back from a job across the water that the Day Board found her. She came to be there when the world ends, and to fight it. She is sick on every crossing, and on every crossing asks the deckhand which way the end of the world is, and he points her at the hiring hall: it is their joke. On the ferry she is only the seasick knight; she gives her name at the tram stop that afternoon (Scene 8).
 wants: To know which way the end of the world is, and to be sick first.
 start: indifferent
 
