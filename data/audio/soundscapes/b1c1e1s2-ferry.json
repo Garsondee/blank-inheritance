@@ -3,7 +3,10 @@
   "id": "b1c1e1s2-ferry",
   "type": "audio-soundscape",
   "title": "The Road In · The ferry",
-  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). The sea under the bow and the gulls over the harbour. Music is left alone: the GM's telling carries the journey.",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). The sea under the bow and the gulls over the harbour. Silksong music by Ingram's word (25 November 2026, through the Audio Technician): Silksong's Sands of Karak, this road's own face of the place.",
+  "music": {
+    "track": "43-sands-of-karak"
+  },
   "ambience": [
     {
       "track": "shs-oat-beach-waves-shore-night-sea-spain-malaga",

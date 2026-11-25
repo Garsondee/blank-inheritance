@@ -3,7 +3,10 @@
   "id": "b1c1e1s2-lorry",
   "type": "audio-soundscape",
   "title": "The Road In · The lorry at the checkpoint",
-  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). A quiet road at dusk on the edge of the city. Music is left alone: the GM's telling carries the journey.",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). A quiet road at dusk on the edge of the city. Silksong music by Ingram's word (25 November 2026, through the Audio Technician): Silksong's Sinner's Road, this road's own face of the place.",
+  "music": {
+    "track": "19-sinner-s-road"
+  },
   "ambience": [
     {
       "track": "city-street-1724",

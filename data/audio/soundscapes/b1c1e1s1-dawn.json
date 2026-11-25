@@ -3,7 +3,10 @@
   "id": "b1c1e1s1-dawn",
   "type": "audio-soundscape",
   "title": "The Mind's Eye · Dawn: the count",
-  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). Children at a distance, as the skipping rhyme's place until a recording of the rhyme itself exists, and early birds. Music is left alone: the GM's telling carries the montage.",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). Children at a distance, as the skipping rhyme's place until a recording of the rhyme itself exists, and early birds. Silksong music by Ingram's word (25 November 2026, through the Audio Technician): Silksong's Moss Grotto starts at dawn and carries the montage through the day (the later glimpses name no music, so it plays on unbroken).",
+  "music": {
+    "track": "02-moss-grotto"
+  },
   "ambience": [
     {
       "track": "ff-efx-ambience-children-schoolyard-distant",

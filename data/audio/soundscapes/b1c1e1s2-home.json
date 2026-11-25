@@ -3,7 +3,10 @@
   "id": "b1c1e1s2-home",
   "type": "audio-soundscape",
   "title": "The Road In · Home",
-  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). Morning birds outside a quiet hall. Music is left alone: the GM's telling carries the journey.",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S2). Morning birds outside a quiet hall. Silksong music by Ingram's word (25 November 2026, through the Audio Technician): Silksong's Bellhart, this road's own face of the place.",
+  "music": {
+    "track": "14-bellhart"
+  },
   "ambience": [
     {
       "track": "esm-wnl-fx-birds-loop-song-musical-breeze-lively-forest-01",

@@ -3,16 +3,32 @@
   "id": "b1c1e1s3-intake-medicals",
   "type": "audio-soundscape",
   "title": "Intake Medicals · The hall on the first morning",
-  "note": "The Stagecraft and Scene Agent with the Audio Technician Agent, 2026-11-24 (B1.C1.E1.S3). A quiet, slightly bored official hall: the ceiling fan turning, the wall clock just audible, now and then a glass tube set in its rack at the doctor's desk. No music: the room carries it. The four sounds are made by the Audio Technician and reach the library once Ingram has heard them; until then they do not play. Still to come, on her yes to the Freesound downloads (bi-a67.58): the hall's room tone, and the stamps, paper, benches, coughs and the clerk's hum as scatter; meanwhile the GM says the stamp and the screen folding away.",
-  "music": { "silence": true },
+  "note": "The Stagecraft and Scene Agent with the Audio Technician Agent, 2026-11-24 (B1.C1.E1.S3). A quiet, slightly bored official hall: the ceiling fan turning, the wall clock just audible, now and then a glass tube set in its rack at the doctor's desk. The four sounds are made by the Audio Technician and reach the library once Ingram has heard them; until then they do not play. Still to come, on her yes to the Freesound downloads (bi-a67.58): the hall's room tone, and the stamps, paper, benches, coughs and the clerk's hum as scatter; meanwhile the GM says the stamp and the screen folding away. Silksong music by Ingram's word (25 November 2026, through the Audio Technician): Silksong's High Halls, low and stately under the fan and the clock.",
+  "music": {
+    "track": "36-high-halls"
+  },
   "ambience": [
-    { "track": "intake-hall-ceiling-fan", "level": -14 },
-    { "track": "intake-hall-wall-clock", "level": -31 }
+    {
+      "track": "intake-hall-ceiling-fan",
+      "level": -14
+    },
+    {
+      "track": "intake-hall-wall-clock",
+      "level": -31
+    }
   ],
   "scatter": [
     {
-      "tracks": ["intake-glass-tube-clink-1", "intake-glass-tube-clink-2", "intake-glass-tube-clink-3", "intake-glass-tube-clink-4"],
-      "every": [45, 120],
+      "tracks": [
+        "intake-glass-tube-clink-1",
+        "intake-glass-tube-clink-2",
+        "intake-glass-tube-clink-3",
+        "intake-glass-tube-clink-4"
+      ],
+      "every": [
+        45,
+        120
+      ],
       "level": -20
     }
   ],

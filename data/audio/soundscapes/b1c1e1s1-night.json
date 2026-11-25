@@ -3,7 +3,10 @@
   "id": "b1c1e1s1-night",
   "type": "audio-soundscape",
   "title": "The Mind's Eye · Night: the open window",
-  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). Crickets through the open window. The flute below is a sound nobody looks for; the library has no flute, so the GM gives it until one is added. Music is left alone: the GM's telling carries the montage.",
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 (B1.C1.E1.S1). Crickets through the open window. The flute below is a sound nobody looks for; the library has no flute, so the GM gives it until one is added. Silksong music by Ingram's word (25 November 2026, through the Audio Technician): Silksong's Reprieve takes over for the night and carries into the close.",
+  "music": {
+    "track": "40-reprieve"
+  },
   "ambience": [
     {
       "track": "esm-wnl-fx-insect-loop-crisp-air-bugs-cricket-cicada-chirp-03",
