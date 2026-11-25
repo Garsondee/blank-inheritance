@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Hulda Brack) and her card in reviews/plot-2.0/ledger/cards.md. Speaks on the shop and the plate at Assembly (B1.C1.E1.S4), and throws the gauge (B4). Talk only (D145); she runs the shop at Hangar Two. Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Hulda Brack) and her card in reviews/plot-2.0/ledger/cards.md. Speaks on the shop and the plate at Assembly (B1.C1.E1.S4), and throws the gauge (B4). Talk only (D145); she runs the shop at Hangar Two. The private note gives only the starting attitude, from that gallery entry; the rest of the GM notes wait on Ingram (the NPC Agent, 24 November). Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 8,
@@ -849,7 +849,7 @@
       ],
       "notes": {
         "publicNotes": "<p>The minotaur woman who runs the machine shop: the fitter's queue, the certificates and the plates, and Whale Night's nineteen burst guns. She says what she means, throws things to see who is paying attention, and wants her machines brought back.</p>",
-        "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        "privateNotes": "<p>Starts indifferent.</p>"
       }
     }
   }

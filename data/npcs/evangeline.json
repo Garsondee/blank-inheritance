@@ -11,7 +11,7 @@
   "ancestry": "Mitflit",
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Evangeline Bright) and her card in reviews/plot-2.0/ledger/cards.md. Met at Assembly (B1.C1.E1.S4), where she does not speak: her one number there is her Perception, for the fitter's look at a hidden recruit. Nothing on this sheet says what she is besides the fitter. Her GM-only picture (person-evangeline-agent) is never her token. Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Evangeline Bright) and her card in reviews/plot-2.0/ledger/cards.md. Met at Assembly (B1.C1.E1.S4), where she does not speak: her one number there is her Perception, for the fitter's look at a hidden recruit. Nothing on this sheet says what she is besides the fitter. Her GM-only picture (person-evangeline-agent) is never her token. Her starting attitude, in the private note, is that gallery entry's. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 12,
@@ -727,7 +727,7 @@
       ],
       "notes": {
         "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter.</p>",
-        "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). Her face gives nothing away (Deception DC 38), and when covering what she does needs a lie, she tells one without a flicker. She reads people above all (Perception DC 35).</p>"
+        "privateNotes": "<p>Starts indifferent. Her face gives nothing away (Deception DC 38), and when covering what she does needs a lie, she tells one without a flicker. She reads people above all (Perception DC 35).</p>"
       },
       "add": {
         "lore": [

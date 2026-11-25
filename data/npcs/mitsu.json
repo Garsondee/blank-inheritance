@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Thunderclap Mitsu) and her card in reviews/plot-2.0/ledger/cards.md. Of the six's own year: their first rival, from her dare at Assembly (B1.C1.E1.S4, B2); met again at the Canteen. Talk only for now (D145). Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Thunderclap Mitsu) and her card in reviews/plot-2.0/ledger/cards.md. Of the six's own year: their first rival, from her dare at Assembly (B1.C1.E1.S4, B2); met again at the Canteen. Talk only for now (D145). The private note gives only the starting attitude, from that gallery entry; the rest of the GM notes wait on Ingram (the NPC Agent, 24 November). Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 1,
@@ -593,7 +593,7 @@
       ],
       "notes": {
         "publicNotes": "<p>Of Section Eight, the six's own year: orc-blooded, named for her voice, and set on beating Section Nine at everything. She takes any dare and makes plenty.</p>",
-        "privateNotes": "<p>Starts unfriendly to the six, their first rival (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        "privateNotes": "<p>Starts unfriendly to the six, their first rival.</p>"
       }
     }
   }

@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: The Road In's ferry (reviews/plot-2.0/scenes/B1.C1.E1.S2.md, the mechanics pass, \"For the gallery\"). She has no card yet and no name: whether the six meet her again is the Plot Agent's to say, so she is named for what the table calls her, and her people are not decided (null). Talk only here, so neutral. No canon/world link (D76). Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: The Road In's ferry (reviews/plot-2.0/scenes/B1.C1.E1.S2.md, the mechanics pass, \"For the gallery\"). Her card is `seasick-knight` in reviews/plot-2.0/ledger/cards.md: no name, and not Dame Ottoline Marsh; kindness to her at the rail makes her a face who nods to the six at the Day Board. She is named for what the table calls her, and her people are not decided (null). Talk only here, so neutral. No canon/world link (D76). Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-23 by the NPC Agent from The Road In's mechanics pass",
   "reskin": {
     "level": 2,

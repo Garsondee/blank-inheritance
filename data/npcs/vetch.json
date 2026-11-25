@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Section Officer Vetch) and his card in reviews/plot-2.0/ledger/cards.md. Gives the rules and the two offences at Assembly (B1.C1.E1.S4), and watches the rows with his little book (B2). Talk only (D145). Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Section Officer Vetch) and his card in reviews/plot-2.0/ledger/cards.md. Gives the rules and the two offences at Assembly (B1.C1.E1.S4), and watches the rows with his little book (B2). Talk only (D145). The private note gives only the starting attitude, from that gallery entry; the rest of the GM notes wait on Ingram (the NPC Agent, 24 November). Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 3,
@@ -643,7 +643,7 @@
       },
       "notes": {
         "publicNotes": "<p>Section Nine's section officer, of long standing: thin, exact about forms, and frightened of everyone above him. He knows every form on the island, and writes in a little book the name of every recruit he catches.</p>",
-        "privateNotes": "<p>Starts unfriendly to Section Nine (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        "privateNotes": "<p>Starts unfriendly to Section Nine.</p>"
       }
     }
   }

@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Ren) and his card in reviews/plot-2.0/ledger/cards.md. Of the six's own year, Mitsu's sweetheart; at Assembly (B1.C1.E1.S4) his poem may be read aloud; met again at the Canteen. Talk only for now (D145). Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Ren) and his card in reviews/plot-2.0/ledger/cards.md. Of the six's own year, Mitsu's sweetheart; at Assembly (B1.C1.E1.S4) his poem may be read aloud; met again at the Canteen. Talk only for now (D145). The private note gives only the starting attitude, from that gallery entry; the rest of the GM notes wait on Ingram (the NPC Agent, 24 November). Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 1,
@@ -1352,7 +1352,7 @@
       },
       "notes": {
         "publicNotes": "<p>Of Section Eight, the six's own year: elf-blooded, brilliant at sums and terrible at verse, and Thunderclap Mitsu's sweetheart. There is usually a pencil behind his ear and a poem in his pocket.</p>",
-        "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+        "privateNotes": "<p>Starts indifferent.</p>"
       },
       "add": {
         "lore": [

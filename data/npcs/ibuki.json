@@ -11,7 +11,7 @@
   "ancestry": "Kitsune",
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0 (card `ibuki` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the fish market (Episode Four). Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0 (card `ibuki` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the fish market (Episode Four). Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. His curse is S-ibuki-curse in the ledger: the private note says only that it is a curse, six years old, and not for the table. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
   "reskin": {
     "level": 2,
@@ -691,7 +691,7 @@
       ],
       "notes": {
         "publicNotes": "<p>The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests and smiles while you read them.</p>",
-        "privateNotes": "<p>He cannot lie: when he says anything untrue, foxfire flickers at the tips of his ears, and all of City Hall knows it. Show it at the table whenever he does. He has learned what a man whose lies show must learn: to choose his words, to say nothing when nothing is safer, and to answer a question he dislikes with a better one. From him a refusal to answer reads as a yes.</p><p>Asked straight out where his tips come from, he tells the truth, because he has never thought it a secret: a gentleman from the steelworks, a very public-spirited firm: Mr. Pell, the company secretary, over lunch. It is all true.</p><p>(Why his ears are as they are: a curse, six years old, and he has never told anybody why. The ledger has it, S-ibuki-curse; it is not for the table.)</p>"
+        "privateNotes": "<p>His lies show: when he says anything untrue, foxfire flickers at the tips of his ears, and all of City Hall knows it. Show it at the table whenever he does. He has learned what a man whose lies show must learn: to choose his words, to say nothing when nothing is safer, and to answer a question he dislikes with a better one. From him a refusal to answer reads as a yes.</p><p>Asked straight out where his tips come from, he tells the truth, because he has never thought it a secret: a gentleman from the steelworks, a very public-spirited firm: Mr. Pell, the company secretary, over lunch. It is all true.</p><p>(Why his ears are as they are: a curse, six years old, and he has never told anybody why. It is not for the table.)</p>"
       },
       "languageDetails": "Minkaian"
     }

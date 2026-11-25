@@ -300,7 +300,7 @@
           "society": 8
         },
         "notes": {
-          "publicNotes": "<p>The patient clerk of the Bell Office, who writes down every bell the city rings, at what minute, and for what. A friend at her hatch is worth more than a clearance.</p>"
+          "publicNotes": "<p>The patient clerk of the Bell Office, who writes down every bell the city rings, and at what minute. A friend at her hatch is worth more than a clearance.</p>"
         }
       },
       "appearsIn": [
@@ -379,7 +379,7 @@
         },
         "notes": {
           "publicNotes": "<p>The company secretary of Croglang Works: grey gloves, a soft voice, and always a small gift, chosen as if he knew you.</p>",
-          "privateNotes": "<p>Level 4 in a fight, level 8 for talk (the Rules Agent's ruling, PEOPLE-NUMBERS.md). Nothing in his story fights: cornered, he gives up or gets away, and his hired rigs fight for him. For talk, his Deception is DC 31, his Perception DC 29 and his Will DC 29.</p><p>He is Baldwin's face in Book One, and his whole art is a trail that ends at a lunch table: he tips the mayor's office over lunch with Mr. Ibuki, and buys what the raids break. He reads a careful silence, and has it by the next lunch. The six get at him by deeds, never by a roll against his face: Mr. Ibuki's answer about the tips, the money, the grey gloves at the Counting House fire, the motor car by the canal.</p><p>Sense Motive against him is a long shot, and runs as Player Core's (pg. 409), rolled in secret against his Deception DC 31 (PEOPLE-NUMBERS.md, corrected 25 November). <strong>Critical success:</strong> his true intentions in that moment (what he wants them to believe and do, and why he wants to leave the room liked), not his secrets: not who employs him, what he knows of the grey, or the landlord's name. <strong>Success:</strong> he is not behaving normally; he is steering them. <strong>Failure:</strong> what he wants believed, a public-spirited man with a gift. <strong>Critical failure:</strong> that he is on their side, and a friend worth keeping.</p>"
+          "privateNotes": "<p>Level 4 in a fight, level 8 for talk. Nothing in his story fights: cornered, he gives up or gets away, and his hired rigs fight for him. For talk, his Deception is DC 31, his Perception DC 29 and his Will DC 29.</p><p>He is Baldwin's face in Book One, and his whole art is a trail that ends at a lunch table: he tips the mayor's office over lunch with Mr. Ibuki, and buys what the raids break. He reads a careful silence, and has it by the next lunch. The six get at him by deeds, never by a roll against his face: Mr. Ibuki's answer about the tips, the money, the grey gloves at the Counting House fire, the motor car by the canal.</p><p>Sense Motive against him is a long shot, and runs as Player Core's (pg. 409), rolled in secret against his Deception DC 31. <strong>Critical success:</strong> his true intentions in that moment (what he wants them to believe and do, and why he wants to leave the room liked), not his secrets: not who employs him, what he knows of the grey, or the landlord's name. <strong>Success:</strong> he is not behaving normally; he is steering them. <strong>Failure:</strong> what he wants believed, a public-spirited man with a gift. <strong>Critical failure:</strong> that he is on their side, and a friend worth keeping.</p>"
         },
         "perception": 19,
         "skills": {
@@ -534,7 +534,7 @@
         ],
         "notes": {
           "publicNotes": "<p>The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests and smiles while you read them.</p>",
-          "privateNotes": "<p>He cannot lie: when he says anything untrue, foxfire flickers at the tips of his ears, and all of City Hall knows it. Show it at the table whenever he does. He has learned what a man whose lies show must learn: to choose his words, to say nothing when nothing is safer, and to answer a question he dislikes with a better one. From him a refusal to answer reads as a yes.</p><p>Asked straight out where his tips come from, he tells the truth, because he has never thought it a secret: a gentleman from the steelworks, a very public-spirited firm: Mr. Pell, the company secretary, over lunch. It is all true.</p><p>(Why his ears are as they are: a curse, six years old, and he has never told anybody why. The ledger has it, S-ibuki-curse; it is not for the table.)</p>"
+          "privateNotes": "<p>His lies show: when he says anything untrue, foxfire flickers at the tips of his ears, and all of City Hall knows it. Show it at the table whenever he does. He has learned what a man whose lies show must learn: to choose his words, to say nothing when nothing is safer, and to answer a question he dislikes with a better one. From him a refusal to answer reads as a yes.</p><p>Asked straight out where his tips come from, he tells the truth, because he has never thought it a secret: a gentleman from the steelworks, a very public-spirited firm: Mr. Pell, the company secretary, over lunch. It is all true.</p><p>(Why his ears are as they are: a curse, six years old, and he has never told anybody why. It is not for the table.)</p>"
         },
         "languageDetails": "Minkaian"
       },
@@ -703,7 +703,7 @@
         ],
         "notes": {
           "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter.</p>",
-          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). Her face gives nothing away (Deception DC 38), and when covering what she does needs a lie, she tells one without a flicker. She reads people above all (Perception DC 35).</p>"
+          "privateNotes": "<p>Starts indifferent. Her face gives nothing away (Deception DC 38), and when covering what she does needs a lie, she tells one without a flicker. She reads people above all (Perception DC 35).</p>"
         },
         "add": {
           "lore": [
@@ -778,8 +778,8 @@
           "deception": 13
         },
         "notes": {
-          "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, honestly and with care, and keeps back what the Directorate will not say.</p>",
-          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "publicNotes": "<p>The Deputy Director, who deputises for four Directors who never sit: a fair and careful man, and the one who signs. He answers the question he is asked, honestly and with care, and keeps back what the Directorate will not say.</p>",
+          "privateNotes": "<p>Starts indifferent.</p>"
         },
         "add": {
           "lore": [
@@ -793,7 +793,7 @@
       "appearsIn": [
         "B1.C1.E1.S4"
       ],
-      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who stands in for absent founders: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; Deception +13 (DC 23), GM Core's high band at level 5, by the Rules Agent's ruling of 25 November (it corrected its own +14; the Advisor has +14), with the Plot Agent's agreement: very honest and careful, but he keeps the founders' secrets for an institution that is very good at not talking, and like everybody he has things he will not speak about, so a read of him is against a real Deception DC (Ingram, 25 November: every person can lie); no Occultism or Performance; Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who deputises for four Directors who never sit: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; Deception +13 (DC 23), GM Core's high band at level 5, by the Rules Agent's ruling of 25 November (it corrected its own +14; the Advisor has +14), with the Plot Agent's agreement: very honest and careful, but he keeps the founders' secrets for an institution that is very good at not talking, and like everybody he has things he will not speak about, so a read of him is against a real Deception DC (Ingram, 25 November: every person can lie); no Occultism or Performance; Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
     },
     {
       "npcId": "wren",
@@ -826,7 +826,7 @@
         },
         "notes": {
           "publicNotes": "<p>The comms officer: the voice on the net, who calls herself Wren. She gives the count, the siren's four tones and who may declare the Event, once and clearly, and will not choose for anybody.</p>",
-          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "privateNotes": "<p>Starts indifferent.</p>"
         },
         "add": {
           "lore": [
@@ -868,7 +868,7 @@
         },
         "notes": {
           "publicNotes": "<p>Section Nine's section officer, of long standing: thin, exact about forms, and frightened of everyone above him. He knows every form on the island, and writes in a little book the name of every recruit he catches.</p>",
-          "privateNotes": "<p>Starts unfriendly to Section Nine (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "privateNotes": "<p>Starts unfriendly to Section Nine.</p>"
         }
       },
       "appearsIn": [
@@ -916,7 +916,7 @@
         ],
         "notes": {
           "publicNotes": "<p>The minotaur woman who runs the machine shop: the fitter's queue, the certificates and the plates, and Whale Night's nineteen burst guns. She says what she means, throws things to see who is paying attention, and wants her machines brought back.</p>",
-          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "privateNotes": "<p>Starts indifferent.</p>"
         }
       },
       "appearsIn": [
@@ -951,7 +951,7 @@
         ],
         "notes": {
           "publicNotes": "<p>Of Section Eight, the six's own year: orc-blooded, named for her voice, and set on beating Section Nine at everything. She takes any dare and makes plenty.</p>",
-          "privateNotes": "<p>Starts unfriendly to the six, their first rival (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "privateNotes": "<p>Starts unfriendly to the six, their first rival.</p>"
         }
       },
       "appearsIn": [
@@ -997,7 +997,7 @@
         },
         "notes": {
           "publicNotes": "<p>Of Section Eight, the six's own year: elf-blooded, brilliant at sums and terrible at verse, and Thunderclap Mitsu's sweetheart. There is usually a pencil behind his ear and a poem in his pocket.</p>",
-          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "privateNotes": "<p>Starts indifferent.</p>"
         },
         "add": {
           "lore": [
