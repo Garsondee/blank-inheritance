@@ -258,9 +258,105 @@ right when they were written, and each was mended in the next stage. The finding
   recruit is Small too. Either the scene's line says "a Small rider, a mitflit recruit above all", or the rule is
   for mitflits only, with its reason. *H4, low. The Plot Agent, with the Rules Agent.*
 
-### The studies and the sheets
+### The studies, for stale facts only
 
-*Not yet read: stretches 4 and 5.*
+Read whole: RIFTS.md, FOUNDERS.md, PEOPLE-NUMBERS.md and MITFLIT-ANCESTRY.md. Read by section where a fact of the
+plot is stated: QUARTERMASTER.md, READ-ALOUD.md and FRAME-SCALE.md. GM-CORE.md and KINGMAKER.md were read only where
+the scans or a fact of our plot led. Their method was not weighed, as the Boss asked.
+
+Most of these are proposals, dated and marked ◇, and much of what they propose still waits for her. A proposal that
+DEPTH.md has not taken is not stale. A study's statement of what the plot is now, where DEPTH.md has since moved, is.
+
+Checked and cleared:
+- MITFLIT-ANCESTRY.md's "quick to anger", which is DEPTH.md's own "quick-tempered" (L393);
+- READ-ALOUD.md's pass log, which is current to the second sweep's fix round;
+- FRAME-SCALE.md's account of the forty minutes, which DEPTH.md has.
+
+- **QUARTERMASTER.md section 2, "What there is today" (L64 to L138), and L6, "Nothing in DEPTH.md ... changes until
+  the Boss and she have said so".**
+  - Since the treasure ruling's small edition (7d233a95), DEPTH.md's gallery carries Rule · Promotion at 350, 600,
+    800, 1,600 and 1,900, Rule · The allowance at 25, 60 and 100 a day, and Rule · Found and taken.
+  - Section 2 still says "Nothing in the story ... pays the six between level marks". It still gives the old
+    figures, 750 to 5,000, as "what there is" (L72 to L74). And its gaps 1 and 2 are now closed.
+  - Its question to the Plot Agent, whether the allowance is a wage (L208 to L212), is answered: DEPTH.md calls it
+    kit money, "not a wage".
+
+  A reader who opens the plan on hold to see where things stand is told the opposite. *A1, low. Quartermaster.*
+- **E0.md L361 to L362 and L614: the old promotion figures, in the in-depth description for Ingram.** "Promotion
+  from level 2 (750, 1,250, 2,125, 3,375 and 5,000 credits each)". Superseded by the same ruling. *A1, low. Plot
+  Agent, counted here with the Quartermaster's because it is one change.*
+- **RIFTS.md L19, "they kept three of the ship's guns", and L27, "The Benefactor ... carries one of the founders'
+  kept guns".** DEPTH.md has the Council vote to keep Baldwin's guns (L1118 to L1124), and S-gifts has three of the
+  Nine Gifts of Baldwin's make. None of the ship's guns is kept anywhere in DEPTH.md. "Three of the Gifts, his work
+  under the donors' crests" is what DEPTH.md says. *A3, low. Plot Agent.*
+- **RIFTS.md L168 to L179, "Breadcrumbs, scene by scene".** Four of the nine are Book One's:
+  - the count read with the weather;
+  - the elf's "thin book of tables" at Assembly;
+  - the fitter's two books at the audit;
+  - a file marked *Gently* at What irregular means.
+
+  The file says "DEPTH.md takes it in at each scene's edition", but those editions are done. DEPTH.md has neither
+  the book of tables, nor the *Gently* file, nor "the Almanac" anywhere. Either Book One takes them, or RIFTS.md
+  marks them as not taken. Book Two's shelf "labelled *Almanac*" rests on the same name. *F4, low. Plot Agent.*
+- **RIFTS.md L147, "Baldwin has lived on the makers' medicine for a century".** He took it in 4741, so for 180
+  years. *A3, low. Plot Agent.*
+- **FOUNDERS.md section 11.6 (L614 to L630): "Q17 still waits for you", "Q18 still waits for the two players", and
+  "the two will be handed level-eight casters for the Proof".**
+  - She answered both: the bead (D167) and the two's amnesia (D163).
+  - D163 makes the two's classes their players' own, so "casters" is the old reading the first sweep found high.
+
+  *A6, low. Plot Agent.*
+- **FOUNDERS.md L176 to L177, "In Book One nobody shows him the grey paste: it goes to the police under its stores
+  slip".** DEPTH.md gives the drain's crate several roads (to the stores with the job sheet, to Medical, to the Board,
+  to the police; V-bookkeeper's `change:`). The doctor learns whose crates they are in Chapter Four, which still
+  holds. *H1, low. Plot Agent.*
+- **PEOPLE-NUMBERS.md L26, Mr. Pell: "His never is to leave a trail that ends at his own gate."** The second sweep's
+  broken sentence (DEPTH.md L6172), copied into the ruling. *D5, low. Rules Agent.*
+- **GM-CORE.md L377: "Liberty is short (about a quarter of an hour for all six)".** facts.md 8.34 and DEPTH.md L1939
+  now say about half an hour. *A3, low. Rules Agent.*
+- **KINGMAKER.md L335: "Book One is five weeks for six levels".** DEPTH.md has Bell Street about four weeks after
+  the first morning (facts.md section 2), and Kage says four weeks (facts.md 8.20). *A3, low. Plot Agent.*
+- Left alone: KINGMAKER.md L357 and GM-CORE.md L535, "twenty to forty evenings", which is the second sweep's question
+  3.
+
+### The NPC sheets (NPC Agent)
+
+Read the GM-facing text of all 21 sheets on `data/campaign/npc-roster.json`: each sheet's `role`, `designNotes`,
+`status` and the reskin's `notes` (the public and private notes the built sheet carries). Each was read against that
+person's card, voice and secrets, and against DEPTH.md where it shows them. The base creatures' own Paizo text is
+replaced by the reskin's notes on the built sheet, and was not weighed (Mitsu's base is a gnome daredevil; her
+reskin removes the gnome and adds orc and human, as her card has her).
+
+The sheets agree with their people nearly everywhere. Some notes follow C103 and the Rules Agent's rulings well:
+- Evangeline lies "when covering what she does needs a lie", with her Deception DC 38 and her Perception DC 35, as
+  DEPTH.md L3619 has it;
+- Takamine is "very honest and careful";
+- Mr. Pell's private note carries PEOPLE-NUMBERS.md's ruling, the corrected Sense Motive included.
+
+- **ibuki.json, the private note: "He cannot lie: when he says anything untrue, foxfire flickers at the tips of his
+  ears".** The same absolute as his card (cards.md L436), on the sheet she reads at the table. The rest of the note
+  is right, and better than the card: "He has learned what a man whose lies show must learn". "His lies show" in the
+  first sentence would make it one note. *C2, low.*
+- **tanuma.json, the public note: "who writes down every bell the city rings, at what minute, and for what".** The
+  Bell Office writes the stroke and the minute, never what a bell was for. Her voice's `never:` is "Say what a bell
+  was for", and the Road In's Cannot happen is "Nobody learns what a bell was for". A public note is one that a
+  player may read. "At what minute, and for whom it rang" is not right either. "At what minute" alone says it. *A6,
+  low.*
+- **takamine.json, the public note: "The Deputy Director, standing in for four absent founders".** The city mourns
+  the four as long dead, and their chairs as a memorial. DEPTH.md has the founders out of their chairs "never said
+  aloud by anybody who does not know who they are" (facts.md section 3). "Absent", in a note a player may read,
+  says that they are somewhere. The island's own words are "a Deputy Director who deputises for four Directors who
+  never sit" (spine.md, E-commander). *A6, low.*
+- **seasick-knight.json, the design note: "She has no card yet and no name".** She has a card now (cards.md L513, "the
+  seasick knight", with her nod at the Day Board). *A1, low.*
+- **pell.json, the design note and status: "PROVISIONAL: the scene where the six meet this person has not had its
+  mechanics pass ... provisional until its scene's mechanics pass".** His private note on the same sheet carries the
+  Rules Agent's ruling of 25 November (level 4 for a fight, 8 for talk). The sheet calls itself provisional and ruled
+  at once. *A1, low.*
+- **Seven sheets' private notes (brack, mitsu, ren, takamine, vetch, wren; and ibuki's "The ledger has it,
+  S-ibuki-curse"): "The NPC Agent's note; the rest of the GM notes wait on Ingram."** A private note is what the GM
+  reads on the sheet at the table. It names an agent, the ledger and a secret's id there, the same kind as the
+  Induction's seed. The design note is the place for it. *D7, low.*
 
 ---
 
@@ -280,12 +376,21 @@ did not reach. They are listed so that the right agent can see them, and are not
 
 ## 6. Questions for her, not for the text
 
-None yet from this sweep. The second sweep's four questions still wait on her, and the passages that turn on them
-are left alone.
+**None new.** Every finding in this sweep can be mended from DEPTH.md, facts.md and her decisions, by its owner.
+Two need a choice from the team rather than a fix, and the Boss can make both:
+- whether voices.md gets a reaction pass (R3) after the rewrite, or its `knows:`, `says:` and `next:` lines are
+  mended by hand where they assume the disobeying table;
+- whether the founders' surnames from her old table (Hyuck Bonebox, Anabala Macthata) go into the cards.
+
+The second sweep's four questions still wait on her. The passages that turn on them were left alone:
+- a recruit of a Starfinder people and the marker;
+- a mitflit recruit's letter;
+- how many evenings Book One runs, which shows up here in the players' page, GM-CORE.md and KINGMAKER.md;
+- who stays at the rift, which shows up in FOUNDERS.md.
 
 ---
 
-## 7. Progress, and the totals so far
+## 7. Progress, and the totals
 
 **Read:**
 - **Stretch 1, the ledger,** whole: cards.md, voices.md, secrets.md, spine.md and facts.md.
@@ -293,11 +398,15 @@ are left alone.
 - **Stretch 3, the scene working files:**
   - E0, Kamo-ya and the beetle races, whole;
   - for the other five, their state, their descriptions for Ingram, Assembly's sources, and every scan hit.
+- **Stretch 4, the studies,** for stale facts: four whole, and the rest where a fact of the plot is stated.
+- **Stretch 5, the 21 NPC sheets:** their roles, design notes, status and GM and public notes, whole.
 
-**Totals so far:**
+The whole of step 2's scope has been read.
+
+**Totals:**
 - **High: 0.**
 - **Medium: 7.**
-  - The ledger, six:
+  - The ledger, six, all the Plot Agent's:
     - Vetch's "never once right on the merits" (cards.md).
     - Mr. Ibuki "cannot lie" (cards.md, with secrets.md).
     - The voices, written for one road (voices.md).
@@ -305,9 +414,29 @@ are left alone.
     - "Two human mages" (spine.md).
     - The stewards' row (facts.md).
   - The scene files, one: Assembly's working file, with four facts that DEPTH.md has since changed.
-- **Low: 37:**
+- **Low: 53:**
   - 23 in the ledger;
   - 7 on the Book pages, the seed among them;
-  - 7 in the scene files.
+  - 7 in the scene files;
+  - 10 in the studies;
+  - 6 on the sheets.
 
-**Next:** stretch 4, the studies, for stale facts only.
+**By owner:**
+- **The Plot Agent:** all 7 mediums, and 36 of the lows: the ledger's 23, the scene files' 6 (the seventh is
+  the Boss's), and the studies' 7.
+- **The Book Agent:** 7 lows.
+- **The NPC Agent:** 6 lows.
+- **The Rules Agent:** 2 lows (PEOPLE-NUMBERS.md and GM-CORE.md).
+- **The Quartermaster:** 1 low.
+- **The Boss:** 1 low (the status rows of the scene files).
+- Three of DEPTH.md's own leftovers, met in passing and not counted (section 5).
+
+**What it comes to.** Wherever a fix round changed DEPTH.md, the documents read beside it did not follow. Two kinds
+of finding come of that:
+- facts.md's rows against its own later sections;
+- the cards, voices and spine against the rewritten scenes.
+
+The absolutes that REWRITE.md named are in the ledger (Vetch and Mr. Ibuki, in their cards and in two secrets),
+in Assembly's working file (Vetch again), and on one sheet (Mr. Ibuki's). No secret was found leaked to a player,
+except in two public notes on the sheets: Miss Tanuma's "for what", and the Deputy Director's "absent founders".
+Both are a word's fix.
