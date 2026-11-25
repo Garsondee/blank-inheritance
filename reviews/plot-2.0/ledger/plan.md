@@ -463,6 +463,10 @@ beat: The record of one flower: how finely something on this world can see.
 
 ## B2.C6/two-small-things · Two small things
 kind: scene
+## B2.C6/the-second-beetle-race · The second beetle race
+kind: scene
+beat: Race two, on the island, in the week of the sky full of eyes: bigger, with a rival section, an inspection, and a team of mitflits from the Gathering who are already the right size (scenes/beetle-races.md, C90).
+
 
 ## F2 · Flashback 2 · Gauntlight
 kind: flashback

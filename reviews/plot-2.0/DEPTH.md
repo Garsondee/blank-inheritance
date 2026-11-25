@@ -10707,37 +10707,56 @@ From here on this is a plan and not a script: your Core says everything after Ep
 the players. Each chapter is given its scenes, and the reason each is there.
 
 **How it opens** (D140). As Book One did: before the six are seen, the mind's eye goes round the city on the
-morning after the Proof, and shows how each power took Bell Street, from what the record of Book One says. The
-papers' first editions; the Slope, opening its shutters or keeping them shut; the hill; the island; City Hall.
-Then it finds the six.
+morning after the evening of the Proof, and shows how each power took Bell Street, from what the record of Book
+One says. The papers' first editions; the Slope, opening its shutters or keeping them shut; the hill; the island;
+City Hall. And one small thing, for any table that went to Kamo-ya: a duck shop's owner, home from safari and very
+tanned, standing in his doorway with his suitcase, listening to his shop (`Kept for later`: Kamo-ya, the quacking
+shop). Then it finds the six.
 
 **Carried in from Book One.** Book Two is written in depth when your table is near it. Until then, this is what
-Book One hands it.
+Book One hands it, by route, from the record.
 
 - **The morning after.** If Bell Street held, the six are the people who held their fire, Manako is a man who
   heard a bell stop, and Cicada is still arguing about asking first. If it did not, the Slope is closed to them,
-  the knight is hurt or gone, Kiri has her martyrs, and the fitter's experiment gave the result she expected.
+  the knight is hurt or gone, Kiri has her martyrs, and the fitter's experiment gave the result she expected. If
+  some of it held and some did not, both are true in different streets.
 - **The eight standings,** as they stood that morning. Any scene in this Book that leans on the police, the hill,
   the garrison, the harbour, the Day Board, the island, the Slope or the little ones begins from them.
 - **The people come forward.** Wren has the six on her roster, and gives them their calls. Taka stands the watch
-  before theirs. Section Four is the section beside them, as allies or as rivals. The knight walks the Slope.
-  Inspector Sumida wants to know what LOOK UP is before it happens. Dame Sabine wants a fight that she can win,
-  and Sister Marit wants a window explained. Lieutenant Arima still renews the mile every week. Vetch is at a
-  desk, with the plan for emptying the city. Nozomi is still on a tram. Captain Oshiro's Lance has still never
-  fired a shot.
+  before theirs. Section Four is the section beside them, as allies or as rivals, as the ready room left it. The
+  knight walks the Slope, if she is well. Inspector Sumida wants to know what LOOK UP is before it happens. Dame
+  Sabine wants a fight that she can win, and Sister Marit wants a window explained. Lieutenant Arima still renews
+  the mile every week. Vetch is at a desk, with the plan for emptying the city. Captain Oshiro's Lance has still
+  never fired a shot.
+- **Nozomi, by route** (D181). If she was turned in, her court martial sits in the first week of this Book, before
+  officers senior to her own. The six's word to those officers is read, if they gave one, and so is Section
+  Four's. What it rules is the table's to find out, from what it hears: dismissal from the service, the island's
+  prison, or a reprimand and a posting far from the bay. Whatever it rules, she says nothing about who took her to
+  the show. If she was never taken, she is on the night tram, and the provost's notice is still on the board, or
+  gone from it. If she kept a promise at the Bell Street tram stop, the people who were there know her face now.
 - **The calls go on.** One call from the Plot Room in every chapter, each showing what the thing in the sky
   learned from the last. The table in Book One, What the thing in the sky learns, goes on growing.
-- **The new machines** are the new thing to play with. They mend, they feel, and they answer what a pilot means.
+- **The new machines** are the new thing to play with, for whoever took one at the tarp. They mend, they feel, and
+  they answer what a pilot means. Whoever kept their own machine, and a made recruit, walk the machines they know.
 - **The landlord's broom.** Count the six targets. Where a gang was broken, its trade is the landlord's by now.
   Where the six found the third answer, a boss owes them: Dry Jiro, Madam Suzume, Abacus, Big Sister Shimazu.
-- **The enemies who got away** come back, each with one new trick: the Soldier, the Anchor, Kiri, Whistle Sanza,
-  Lucky Drago and Mr. Pell.
+  Where it was spared, the gang is its own master still, and leans on whoever it leaned on.
+- **The enemies who got away** come back, each with one new trick: the Soldier, the Anchor, Kiri, Whistle Sanza
+  (if he is not in a cell), Lucky Drago and Mr. Pell, who in Book One was only ever glimpsed and left gifts.
 - **The marker is common.** The Young One carries it. So does Reika Asano, and so does a good part of the old
   town. He is next in line for a machine from under the tarpaulin, and by Book Three he has one. When the mitflits
   arrive in Chapter Six, they greet a great many people as family, and not only the six.
+- **Captain Momo's part.** If anybody asks her what it is, she draws it for them on a napkin, and it is nothing
+  that anybody on Golarion makes. It is fitted in Book Four, by a very small mechanic.
 - **Two clocks.** From the Proof on, your players know that the taken are alive, and their characters do not. When
   a player acts on it, ask how their character could know. If they find a way, it is a road, and they have earned
   it.
+
+**What each level brings.** Promotion at each mark, the core step first (Rule · Promotion; the Quartermaster sets
+Book Two's figures from GM Core's table, as Book One's were set), fitted overnight. The allowance stays at a
+hundred a day unless the Quartermaster rules a rise. Every machine's refit at each mark, from its own list
+(`FRAME-SCALE.md`, step 7). And each level's finds, across the level, unpriced, by the three roads (`GM-CORE.md`,
+direction 13, as ruled).
 
 **Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
 still open. It is a work list, and none of it is story yet.)
@@ -10746,7 +10765,8 @@ still open. It is a work list, and none of it is story yet.)
   list. Without it the later Books prove the story, and not the play.
 - **A standing job.** The calls go on, and there is still no job that only a Duty Section can do.
 - **The fitter at every level.** One scene a chapter in which she does something competent and kind for one of the
-  six, by name. The rug hurts only if she has been their friend all the way.
+  six, by name. The rug hurts only if she has been their friend all the way. If one of the six is a mitflit, she
+  has been watching them since the tarp, and her kindness to them is the hardest to read.
 - **Choices that come back.** The stray, Kiri's show and the corner table each need a consequence written into the
   chapter after them.
 - **The stray** is the seed of the whole ending, and has no scene after Chapter 5. It needs one in every Book.
@@ -10762,10 +10782,15 @@ still open. It is a work list, and none of it is story yet.)
 
 ### The first walk
 
-The six take out the machines from under the tarpaulin. Inside one it feels like being inside a giant body. The
-seat is flesh as much as metal, and shapes itself to its pilot's true form, which is awkward for anybody who has
-been living under a glamour. When they show the others is each player's own choice. The first time in a new
-machine makes a pilot sick, and slow.
+Whoever took a machine from under the tarpaulin takes it out for the first time. Inside one it feels like being
+inside a giant body. The seat is flesh as much as metal, and shapes itself to its pilot's true form, which is
+awkward for anybody who has been living under a glamour. When they show the others is each player's own choice.
+The first time in a new machine makes a pilot sick, and slow.
+
+(Who walks what. A pilot who kept their own machine walks it beside the new ones, and their crew chief is very
+proud of them. A made recruit walks their own seat, as they always have: no machine under the tarpaulin answers
+them (D160), and their way into one is the makers' medicine, offered later, and at a price. The machine nobody
+woke is the Young One's by the end of the month, and he walks it once, at dusk, on the far range, alone.)
 
 ### The contact that should not be possible
 
@@ -10778,6 +10803,10 @@ still has now fed the swarm for more than a year, and it is strong enough to mak
 gathers. And six machines made of its own ship's technology have just been switched on. To something that crossed
 the world to find a ship, that is the loudest sound it has heard in two hundred years. It has come for them
 because they are made of home.)
+
+(If none of the six took one. The machines are still under the tarpaulin, switched on once at the tarp and never
+since, and the thing comes for the hangar all the same. The six defend machines they chose not to fly, and the
+Young One's is among them.)
 
 ### The stray
 
@@ -10801,6 +10830,9 @@ and a doctor who truthfully does not know; the green ink on the island's paper; 
 window towards the lights of the city; and the kite under those eaves on the day of the bell-post. Whenever the
 six follow it up to that roof, this scene can come, early or on time.)
 
+(What the six learn here, and no more. That the arm Sarenrae lost in 4721 was taken, not destroyed, and that Rand
+has looked for it for two hundred years. Not where it is, and not what holds it. Those are Book Three's.)
+
 (The hand gives the six a quest by an elaborate game of charades. This is that scene, and it is written out when
 your table is near it.)
 
@@ -10811,7 +10843,8 @@ the island, and on the same days in Absalom. An honour guard reads them from the
 two-hundredth time, and half the city crosses the causeway to stand and listen for an hour.
 
 It takes seventeen days. Every section on the island takes a turn in the guard, and so do the six. Taka's section
-stands the watch before theirs, and he has kept them a flask.
+stands the watch before theirs, and he has kept them a flask. If one of the six stood a relay for Sergeant Orrin
+on liberty, he gives them the column with Saelith's husband's name in it, and she is there to hear it read.
 
 The wall has two gaps in it: two names, in different columns, which were cut out of the stone long ago and
 smoothed over. The guard pauses at each, for about the length of a name, and goes on. The oldest sergeant says the
@@ -10830,7 +10863,8 @@ She still cannot sign for these machines. But she starts asking the six small, e
 inside one. They are good questions, and your players will enjoy answering them.
 
 (She is finding out what she was allowed to try for one evening, and never again. She is also learning what it is
-like to be answered by the makers' technology, which will matter to her on a bridge.)
+like to be answered by the makers' technology, which will matter to her on a bridge. If one of the six is a
+mitflit, her questions to them are the most exact of all, and she writes their answers down.)
 
 **The six reach level 7.**
 
@@ -10848,6 +10882,10 @@ Lance's youngest pilot is in the crowd, out of uniform. He is the only person th
 about it: tell the city, expose her, stay silent, or be persuaded. The city now has two kinds of people in it:
 those who have seen, and those who think the others have gone mad.)
 
+(How Book One bends it. A player who looked through a lens at the basin has seen this sky before, and is not
+surprised either. If the six reported Kiri's back room, she does not ask them in, and the evening is angrier. If
+one of them said yes at her show, she wants them on the platform beside her.)
+
 (A crumb. A man who is not surprised by that sky has seen it before.)
 
 ### The Gathering
@@ -10863,6 +10901,11 @@ They greet the six as kin: quite simply, as people who are pleased to see family
 (That is how your table learns what irregular means. Nobody tells them. A crowd of small blue strangers is glad to
 see them.)
 
+(Who they greet. A mitflit recruit is family in plain fact, and is fussed over, and asked which hill their people
+came from. A made recruit is the one of the six they do not greet as family, and they are sorry about it, and very
+polite, and one old woman gives them a sweet anyway. Reika, if she is with them, is greeted too, and does not know
+what to do with her face.)
+
 In Minkai's courts a mitflit is not a person, so the camps have no law but the police. Within the week there are
 arrests, for things that would earn a human a warning. Within the fortnight there is a lawyer in the Harbour Court
 for every one of them, paid by Croglang Works. Then the Croglang Home opens its doors to the newcomers, with the
@@ -10877,16 +10920,16 @@ The fitter is very helpful. She keeps the register of every mitflit who arrives:
 real work, and she does it well. She does not ask anybody where they would like to go. She writes down what they
 are good at, and the Home sends for the ones she marks. They go thinking themselves lucky.
 
-(Baldwin's way with mitflits, and the protection promised to the elders, is what wins them. The Home keeps the
-register as its list, and the best of those it takes are moved on, quietly, to his workshops. In the Harbour Court
-the firm's lawyer argues that its workers are its property, because in Minkai that is the argument that wins. Your
-players may come to think the fitter has been bewitched. She has not. She chose her side long ago, and to her it
-is her people's side: they are fed, housed and defended, which is more than the city or the camps have done for
-them, and she is right about that. What they make also brings closer the day she needs. Part One, section 13, and
-Book Four, The rug, say why.)
+(Baldwin's way with mitflits, and the protection promised to the elders, is what wins them. He gives everyone he
+meets something they need. The Home keeps the register as its list, and the best of those it takes are moved on,
+without a word, to his workshops. In the Harbour Court the firm's lawyer argues that its workers are its property,
+because in Minkai that is the argument that wins. Your players may come to think the fitter has been bewitched.
+She has not. She chose her side long ago, and to her it is her people's side: they are fed, housed and defended,
+which is more than the city or the camps have done for them, and she is right about that. What they make also
+brings closer the day she needs. Part One, section 13, and Book Four, The rug, say why.)
 
 Anabala and the fitter have worked together for twenty-five years, since the machines under the tarpaulin were
-built. Anybody can see that they do not get on. They are correct with each other, they talk past each other, and
+begun. Anybody can see that they do not get on. They are correct with each other, they talk past each other, and
 each is cleverer than anybody else in the room. Anybody who asks Anabala can learn that she is not happy with the
 fitter, and nothing more.
 
@@ -10914,16 +10957,19 @@ It takes them most of that evening to understand what they are looking at. It is
 a ship's hull, a very long time ago. It grows, and opens, and wilts. Every drop of rain that fell on it is there,
 and how the petals moved under each one. Every insect that came to it is there, to the hairs on its legs. The
 reader can show them a piece the size of a thumbnail at a time. The pawnbroker, who crossed the dark in a ship
-built by people far ahead of Golarion, says quietly that the record of that one flower is larger than everything
-that ship could hold. Those people could not have gathered a day of it, let alone made sense of it.
+built by people far ahead of Golarion, says under his breath that the record of that one flower is larger than
+everything that ship could hold. Those people could not have gathered a day of it, let alone made sense of it.
 
 Anabala cannot do anything useful with it either. She had hoped for a map.
 
 (What it is for. Nothing in it is a clue, and your players cannot use it. It tells your table one thing, a whole
 Book before they learn what the Watcher is: something on this world was built to read matter, moment by moment,
 this finely, over everything in its reach. The record was made by the first ship's eyes, when they were still part
-of its hull. When your players learn what has hung over Kurose for a hundred and fifty years, they will already
-know how well it can see.)
+of its hull. When your players learn what has hung over Kurose since before the island was poured, they will
+already know how well it can see.)
+
+(If the six opened Mrs. Sen's book at the rally, the pawnbroker is Mr. Kaji, whom they have met, and the evening
+is easier to arrange. If they did not, Anabala has to ask the laundress herself, and it takes a week.)
 
 ### Two small things
 
@@ -10946,13 +10992,27 @@ way west, with a great many people kneeling round it.)
 (The Starstone may suit this better than a lump in a museum, and the two are squared: the lump stays, because
 Books Two and Three use it, and it becomes the crumb that leads to the stone.)
 
+### The second beetle race
+
+Race two, on the island, in the same week as the city's sky full of eyes: bigger than the first, with more traps,
+a longer course, a rival section's team, and an inspection to dodge. A team of mitflits from the Gathering enters,
+already the right size, and refuses the draught with great dignity. The numbers grow with the six, at level 7. It
+is recorded, and built when the table is near (`scenes/beetle-races.md`; `Kept for later`: Beetle racing on the
+island).
+
+(It reads Book One's race: who rode, who won, and whether a rematch was offered. A rival who was refused a rematch
+has been training since.)
+
 ### Flashback 2 · Gauntlight
 
 *The last week of Sarenith, 4721*
 
-A furious young mitflit tells the six the one story every mitflit child knows, and your table plays it: the four
-coming home to a keep under siege by a lord's army, with half of Otari up the hill beside it, frightened of what
-the small blue people are making behind those walls.
+A furious young mitflit tells the six the one story every mitflit child knows, and your table plays it: the four,
+and the two who came out of the light with them, coming home to a keep under siege by a lord's army, with half of
+Otari up the hill beside it, frightened of what the small blue people are making behind those walls.
+
+(Who tells it. Pip, if Pip is a friend by now. If not, a child from the camps of the Gathering, who tells it to
+the mitflit recruit first, if there is one, and to the rest because they asked.)
 
 In the workshops behind that army's lines there are no cages, and no need of any. There are good benches, good
 tools, warm stoves and full bowls, and a ledger that lists each worker by skill. The hunters' standing order is on
@@ -10962,15 +11022,17 @@ and nobody has ever offered them anything else. On the wall of the lord's tent i
 carving: a moon wrapped in lines like lightning, and two shapes falling into rings. Nobody in that age knows what
 it is.
 
-The four break the siege, and offer the workshop the one thing it has never been given: a choice. Some go with
-them. Some stay at their benches, because the lord has fed them, and the four are strangers with nothing to offer
-but a keep under siege. To both, the four make a promise, in the players' own words.
+The six of them break the siege, and offer the workshop the one thing it has never been given: a choice. Some go
+with them. Some stay at their benches, because the lord has fed them, and the six are strangers with nothing to
+offer but a keep under siege. To both, the four make a promise, in the players' own words.
 
 (Two things are being planted. Your old players start to see that the man they fought was not culling mitflits. He
 was collecting them, and keeping them so well that some would not leave. That is the shape of every workshop he
 has had since, the one your six break open in Chapter 8 included. And the words of that promise are what the ones
 who stayed will stamp, in script too small to read, into every weapon he ever has them build: the only offer
-anybody ever made them. Tell your players to choose their words with care. Do not tell them why.)
+anybody ever made them. Tell your players to choose their words with care. Do not tell them why. If a mitflit
+recruit read that script in Book One, it said that somebody would come back for them, so whatever words the four
+choose, they promise that: the words are the players', and the promise is the script's.)
 
 (From your old table's own records: the angry mob of Otari beside the soldiers, on the map of the siege you
 prepared and never played. It is this whole story in small.)

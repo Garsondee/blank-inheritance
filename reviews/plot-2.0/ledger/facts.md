@@ -309,6 +309,13 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    turned in, has no outcome in Book One: it waits for Book Two, where the six's word to its officers is read. The
    Young One's six signs are listed as the trail to him. The record is for the GM alone, and nothing on it is read
    aloud.
+27. **Book Two's first small fills** (part 29). ◇ all, and none changes a secret. Kamo is seen home, tanned, in the
+   opening's mind's eye. Nozomi's court martial sits in Book Two's first week if she was taken; what it rules is the
+   table's (dismissal, the island's prison, or a reprimand and a far posting), and she keeps the Young One's secret.
+   Momo draws her part on a napkin, and it is nothing Golarion makes. The Young One walks the machine nobody woke
+   once, at dusk, alone. The mitflits greet a made recruit politely, not as family, and fuss over a mitflit recruit.
+   Race two is a scene of Chapter 6. Pip, or a child from the camps, tells Gauntlight. The four's promise at
+   Gauntlight is, in the players' words, that somebody will come back for them, as the old hands' script says.
 
 ## 9. Only she can settle
 
