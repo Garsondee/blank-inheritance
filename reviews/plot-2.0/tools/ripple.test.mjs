@@ -287,7 +287,12 @@ test('the real folder: the check says what a pass proves, and the ripple command
   const check = run('tools/plot.mjs', 'check');
   assert.match(check.stdout, /\n(PASSED \(form only: dates, names, references, locks and seals agree; it does not read the story\)|FAILED): \d+ errors, \d+ warnings\n/);
   assert.doesNotMatch(check.stdout, /warning · (stale|unstamped)/);
+  // with the arrow's marker (D187), plain ripple reads from it; --since HEAD reads from the last commit, as before
   const rip = run('tools/plot.mjs', 'ripple');
   assert.equal(rip.status, 0, rip.stderr);
-  assert.match(rip.stdout, /^DEPTH\.md has (not )?changed since its last commit/);
+  const marked = fs.existsSync(path.join(ROOT, 'ledger', 'arrow.json'));
+  assert.match(rip.stdout, marked ? /^DEPTH\.md has (not )?changed since the marker \([0-9a-f]{8}, set [\d-]+\)/ : /^DEPTH\.md has (not )?changed since its last commit/);
+  const head = run('tools/plot.mjs', 'ripple', '--since', 'HEAD');
+  assert.equal(head.status, 0, head.stderr);
+  assert.match(head.stdout, /^DEPTH\.md has (not )?changed since its last commit/);
 });

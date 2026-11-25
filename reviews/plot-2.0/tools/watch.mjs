@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { passages, nameTest, readCopies } from './ripple.mjs';
+import { loadLedger } from './lib.mjs';
 
 const lf = (s) => s.replace(/\r\n/g, '\n');
 const readText = (f) => lf(fs.readFileSync(f, 'utf8'));
@@ -94,12 +95,23 @@ const TITLES = new Set(['Captain', 'Sister', 'Brother', 'Doctor', 'Mister', 'Mad
 export const KINDS = {
   date: {
     file: 'ledger/spine.md', what: 'a date one year out, in the spine',
-    plant(lines, rnd) {
-      const at = lines.map((l, i) => (/^when: .*\b(4\d{3})\b/.test(l) ? i : -1)).filter((i) => i >= 0);
+    // Only an event whose year DEPTH.md prints, in a passage that names somebody the event names: then the watch
+    // can show the event under the passage that gives its year, and a reader can catch it. The passage is `home`.
+    plant(lines, rnd, ctx = {}) {
+      const ps = ctx.depth ? passages(ctx.depth).filter((p) => !/^#/.test(p.text.trim())) : [];
+      const tests = (ctx.cards || []).map((c) => nameTest(c)).filter(Boolean);
+      const text = lines.join('\n');
+      const at = [];
+      lines.forEach((l, i) => {
+        const m = /^when: .*\b(4\d{3})\b/.exec(l);
+        if (!m) return;
+        const rec = recordAt(text, i + 1);
+        const home = ps.filter((p) => new RegExp(`\\b${m[1]}\\b`).test(p.text) && tests.some((re) => re.test(rec) && re.test(p.text)));
+        if (home.length) at.push({ i, y: m[1], home });
+      });
       if (!at.length) return null;
-      const i = pick(at, rnd);
-      const y = /\b(4\d{3})\b/.exec(lines[i])[1];
-      return { i, after: lines[i].replace(new RegExp(`\\b${y}\\b`, 'g'), String(Number(y) + 1)), token: String(Number(y) + 1) };
+      const { i, y, home } = pick(at, rnd);
+      return { i, after: lines[i].replace(new RegExp(`\\b${y}\\b`, 'g'), String(Number(y) + 1)), token: String(Number(y) + 1), home: pick(home, rnd).line };
     },
   },
   age: {
@@ -184,6 +196,7 @@ export function plant(src, dest, { seed = 1, count, repo = null } = {}) {
   const rnd = seeded(seed);
   const want = count || 3 + Math.floor(rnd() * 3);
   const order = Object.keys(KINDS).map((k) => [rnd(), k]).sort((a, b) => a[0] - b[0]).map(([, k]) => k);
+  const ctx = { depth: readText(path.join(tree, 'DEPTH.md')), cards: loadLedger(tree).byFile.cards };
   const faults = [];
   for (const kind of order) {
     if (faults.length >= want) break;
@@ -191,9 +204,9 @@ export function plant(src, dest, { seed = 1, count, repo = null } = {}) {
     const f = path.join(tree, k.file);
     if (!fs.existsSync(f)) continue;
     const lines = readText(f).split('\n');
-    const p = k.plant(lines, rnd);
+    const p = k.plant(lines, rnd, ctx);
     if (!p || p.after === lines[p.i]) continue;
-    faults.push({ n: faults.length + 1, kind, what: k.what, file: k.file, line: p.i + 1, before: lines[p.i], after: p.after, token: p.token });
+    faults.push({ n: faults.length + 1, kind, what: k.what, file: k.file, line: p.i + 1, before: lines[p.i], after: p.after, token: p.token, ...(p.home ? { home: p.home } : {}) });
     lines[p.i] = p.after;
     fs.writeFileSync(f, lines.join('\n'));
   }
@@ -249,12 +262,17 @@ export function copyRows(copies, who, planted = []) {
       const re = nameTest(card);
       if (c.rel.startsWith('ledger/')) {
         const starts = lines.map((l, i) => (/^## /.test(l) ? i : -1)).filter((i) => i >= 0);
-        const recs = starts.map((a, k) => [a, k + 1 < starts.length ? starts[k + 1] : lines.length]).filter(([a, b]) => re.test(lines.slice(a, b).join('\n')));
+        // the voices' rounds (R1, R2...) are records of a pass, not copies of anybody: left out
+        const recs = starts.map((a, k) => [a, k + 1 < starts.length ? starts[k + 1] : lines.length])
+          .filter(([a]) => !(c.rel === 'ledger/voices.md' && !/^## V-/.test(lines[a])))
+          .filter(([a, b]) => re.test(lines.slice(a, b).join('\n')));
         const holds = ([a, b]) => planted.some((pl) => { const [f, l] = pl.split(':'); return f === c.rel && Number(l) > a && Number(l) <= b; });
         const chosen = [...recs.filter(holds), ...recs.filter((r) => !holds(r))].slice(0, 2);
         for (const [a, b] of chosen) {
+          // a record that holds a planted line is kept whole, so that a date is seen with its event
+          const whole = holds([a, b]);
           for (let i = a; i < b; i += 1) {
-            if (lines[i].trim() && !rows.some((r) => r.rel === c.rel && r.line === i + 1)) rows.push({ rel: c.rel, line: i + 1, text: lines[i].trim().slice(0, 300), planted: planted.includes(`${c.rel}:${i + 1}`) });
+            if (lines[i].trim() && !rows.some((r) => r.rel === c.rel && r.line === i + 1)) rows.push({ rel: c.rel, line: i + 1, text: lines[i].trim().slice(0, 300), planted: whole });
           }
         }
       } else {
@@ -292,9 +310,11 @@ export function watchPacket({ tree, repo, cards, key, seed = 1, n = 10 }) {
   for (const f of key.faults) {
     if (f.file === 'DEPTH.md') add(ps.filter((p) => p.line <= f.line).pop(), 'planted');
     else {
+      // a planted date has its home: the passage that prints its year
+      const given = f.home ? ps.filter((p) => p.line <= f.home).pop() : null;
       const who = named(recordAt(readText(path.join(tree, f.file)), f.line));
       const home = ps.filter((p) => FACT.test(p.text) && who.some((c) => nameTest(c).test(p.text)));
-      add(home.length ? pick(home, rnd) : null, 'planted');
+      add(given || (home.length ? pick(home, rnd) : null), 'planted');
     }
   }
   const pool = ps.filter((p) => FACT.test(p.text) && named(p.text).length);

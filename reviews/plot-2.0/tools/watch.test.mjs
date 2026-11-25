@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { runChecks, teamWordsOnPages } from './checks.mjs';
 import { loadLedger } from './lib.mjs';
 import { readMarker, writeMarker, unreadSince, MARKER } from './ripple.mjs';
-import { recordCounts, neverFell, countByCode, plant, score, watchPacket, copyRows, seeded, COUNTS } from './watch.mjs';
+import { recordCounts, neverFell, countByCode, plant, score, watchPacket, copyRows, seeded, COUNTS, KINDS } from './watch.mjs';
 import { findTeamWords, sheetNotes } from './attribution.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -147,6 +147,34 @@ test("the watch's packet holds facts with every copy of their people, and the pl
     const rows = copyRows([{ rel: 'ledger/cards.md', text: '## anna · Anna\nkind: person\nages: 21@4921\n\n## b · B\nis: B.' }], [{ id: 'anna', title: 'Anna', fields: { names: 'Anna' } }]);
     assert.deepEqual(rows.map((r) => r.line), [1, 2, 3], "a ledger record whole, so that its age is seen; another person's record is not");
     assert.ok(seeded(1)() !== seeded(2)(), 'seeds differ');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(out, { recursive: true, force: true }); }
+});
+
+test("the watch's notes (aab5dfc8): a planted date is shown with its event and the passage that prints its year; the voices' rounds are no copy", () => {
+  const { dir } = folder();
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'watch-date-'));
+  try {
+    // only E-a can carry it: its year, 4920, is printed in a passage naming Anna, whom E-a names; E-b names nobody
+    const lines = fs.readFileSync(path.join(dir, 'ledger', 'spine.md'), 'utf8').split('\n');
+    const ctx = { depth: fs.readFileSync(path.join(dir, 'DEPTH.md'), 'utf8'), cards: loadLedger(dir).byFile.cards };
+    for (let s = 1; s <= 20; s += 1) {
+      const p = KINDS.date.plant(lines, seeded(s), ctx);
+      assert.equal(lines[p.i], 'when: 4920 | 4920', 'never an event whose year the story does not print with its people');
+      assert.match(ctx.depth.split('\n')[p.home - 1], /4920/, 'its home prints the year');
+    }
+    assert.equal(KINDS.date.plant(lines, seeded(1), {}), null, 'without the story, no date is planted');
+    const key = { faults: [] };
+    for (let s = 1; !key.faults.some((f) => f.kind === 'date'); s += 1) Object.assign(key, plant(dir, out, { seed: s, count: 5 }));
+    const tree = path.join(out, 'tree');
+    const p = watchPacket({ tree, repo: null, cards: loadLedger(tree).byFile.cards, key, seed: 1, n: 10 });
+    const date = key.faults.find((f) => f.kind === 'date');
+    const fact = p.text.split('\n## Fact ').find((f) => f.includes(`The home, DEPTH.md:${date.home}:`));
+    assert.ok(fact, "the planted date's home is a fact of the packet");
+    assert.match(fact, /> .*4920/, 'the passage prints the true year');
+    assert.ok(fact.includes(`${date.file}:${date.line}: when: 4921 | 4921`), 'the drifted date is beneath it');
+    assert.match(fact, /ledger\/spine\.md:\d+: what: Anna hears/, 'with its event');
+    const rows = copyRows([{ rel: 'ledger/voices.md', text: '## R1 · After a test\nfound: Anna was asked.\n\n## V-a · A force\nspeaks: Anna' }], [{ id: 'anna', title: 'Anna', fields: { names: 'Anna' } }]);
+    assert.deepEqual(rows.map((r) => r.text), ['## V-a · A force', 'speaks: Anna'], "a voices round is a pass's record, not a copy of anybody");
   } finally { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(out, { recursive: true, force: true }); }
 });
 
