@@ -191,6 +191,13 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    wherever it is taken, and Ondine watches what it watches; Gon's coupons; a gnome hears the Bleaching in the song. At
    the race: two unnamed technicians from the labs keep the book; Tomo and Taka a side book; Nobu's tiny saddles; Wren
    calls it; a week's pay to enter; a mitflit needs half a capful.
+13. **Episode Three's small fills, Scenes 1 to 4** (part 15). ◇ all, and none changes a secret. The Empress's temple
+   signs the bell-post's statement without a pause, because her stroke fell on the fourth day's count. If they
+   obeyed, the papers' photograph is the waterfront after, with no name for the pilots; on the hill Dame Sabine asks
+   why the island's machines stood on the shore; the Lance asks six recruits who watched. The reporter with the camera
+   on a pole leaves a card. Sister Marit gives a Sarenrae candle to whoever carried her refusal down. The fitter gives
+   a good spanner ("It is to pattern"). Madam Asano takes the name of a recruit who stood up in her sight, and leaves a
+   fuller saucer for a mitflit recruit.
 
 ## 9. Only she can settle
 
