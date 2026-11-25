@@ -305,6 +305,10 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    held; the organist stops laughing at the Dawnflower in Chapter Four. The tea house: pilots from the island drink
    at every tea house on the Slope, which is true. The city's rumours carry an obeyed variant, and the late bell
    after midnight.
+26. **The record's small fills** (part 28). ◇ all, and none changes a secret. Nozomi's court martial, if she was
+   turned in, has no outcome in Book One: it waits for Book Two, where the six's word to its officers is read. The
+   Young One's six signs are listed as the trail to him. The record is for the GM alone, and nothing on it is read
+   aloud.
 
 ## 9. Only she can settle
 
