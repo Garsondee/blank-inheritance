@@ -27,6 +27,9 @@ each: yes
 - From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]
 Each player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.
 
+## If they
+- come by some other road: Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell.
+
 ## Landings
 ### Five roads {#roads}
 looks like: Every player has picked a road.
@@ -39,5 +42,11 @@ told: Then the first road.
 
 ## Notes
 A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.
+
+A mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.
+
+If nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it.
+
+If nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.
 
 One road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.

@@ -43,74 +43,88 @@
         "line": 14
       },
       {
+        "id": "reported-the-tug",
+        "log": true,
+        "means": "Reported the tug. A recruit on the ferry reported the tug that tipped three crates off the point: it is in the gate book in their name, as a tug dumping rubbish, on the third day.",
+        "short": "Reported the tug",
+        "line": 15
+      },
+      {
         "id": "took-the-lorry",
         "log": true,
         "means": "Took the lorry. Heard the Banker as the sergeant read the slip, and saw the island's seal: whoever heard the Banker can solve it tonight, in the storm drain.",
         "short": "Took the lorry",
-        "line": 15
+        "line": 16
       },
       {
         "id": "took-the-tram",
         "log": true,
         "means": "Took the tram. Saw the empty stop for the temples, and the four who had not slept.",
         "short": "Took the tram",
-        "line": 16
+        "line": 17
       },
       {
         "id": "took-the-train",
         "log": true,
         "means": "Took the train. Heard the old soldier's Bell Street.",
         "short": "Took the train",
-        "line": 17
+        "line": 18
       },
       {
         "id": "came-from-home",
         "log": true,
         "means": "Came from home. Whose home is in Kurose: the table's ear for the bells.",
         "short": "Came from home",
-        "line": 18
+        "line": 19
       },
       {
         "id": "ear-for-the-bells",
         "log": true,
         "means": "The ear for the bells. Who the table's ear for the bells is, all Book long.",
         "short": "The ear for the bells",
-        "line": 19
+        "line": 20
       },
       {
         "id": "read-the-note",
         "log": true,
         "means": "Read the note. A recruit read the note on the doctor's desk at Intake Medicals: they know that somebody wants the six kept together.",
         "short": "Read the note",
-        "line": 20
+        "line": 21
       },
       {
         "id": "asked-about-the-hand",
         "log": true,
         "means": "Asked about the hand. A recruit asked the doctor about his empty cuff: his hand hears of it, and that player sees the green ink first.",
         "short": "Asked about the hand",
-        "line": 21
+        "line": 22
       },
       {
         "id": "compared-words",
         "log": true,
         "means": "Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.",
         "short": "Compared words",
-        "line": 22
+        "line": 23
       },
       {
         "id": "kept-their-secret",
         "log": true,
         "means": "The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.",
         "short": "The doctor keeps their secret",
-        "line": 23
+        "line": 24
+      },
+      {
+        "id": "took-the-note",
+        "log": true,
+        "means": "Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.",
+        "short": "Took the note",
+        "line": 25
       },
       {
         "id": "refused-the-needle",
         "log": true,
         "means": "Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.",
         "short": "Refused the needle",
-        "line": 24
+        "line": 26
       }
     ],
     "notThreads": [],
@@ -256,7 +270,7 @@
           "then": "Let it go. The founders are famous, and the names are kept back for effect, not as a secret. Ask your old players beforehand to keep them to themselves if they can."
         },
         {
-          "when": "ask who these people are",
+          "when": "ask who they are, or where this is",
           "then": "You will see."
         }
       ],
@@ -277,9 +291,24 @@
           "next": null
         },
         {
+          "id": "his-own-way",
+          "title": "His own way",
+          "line": 78,
+          "looksLike": "Steve has the gnoll do something the lines do not say: speak, hesitate, show it to the others, nearly throw it back.",
+          "becomes": "Let him. The five lines still happen, in his way, and whatever he adds, the bead ends in the coat, because it is in the coat for two hundred years. If the gnoll speaks, he names nobody, and says nothing of what the bead is. Write down what he did. It is true from now on.",
+          "effects": [
+            {
+              "type": "set",
+              "flag": "hyuck-added"
+            }
+          ],
+          "told": "Then the opening titles play.",
+          "next": null
+        },
+        {
           "id": "told-by-you",
           "title": "Told by you",
-          "line": 78,
+          "line": 83,
           "looksLike": "Steve is not at the table, and you told the gnoll from the five lines.",
           "becomes": "Nothing was added. Steve can fill it in when the table plays this morning in full, in Flashback 8.",
           "effects": [],
@@ -294,19 +323,19 @@
           "id": "the-gnoll-goes-down",
           "lever": "the-gnoll-goes-down",
           "label": "The huge one walks down into the crater alone, to the bottom of the glass.",
-          "line": 84
+          "line": 89
         },
         {
           "id": "he-looks-back",
           "lever": "what-is-left",
           "label": "With the bead in his hand, he turns and looks back at the rim.",
-          "line": 85
+          "line": 90
         }
       ],
       "notes": "Cannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.",
       "file": "canon/book/b1c1e1/01-cold-open-first-light.md",
-      "source": "---\nid: b1c1e1-cold-open-first-light\ntitle: Cold open · First light\nshape: arrival\nminutes: 5\nbackdrop: b1c1e1-cold-open-first-light\nwhere: The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.\ncast: hyuck, rupiah, shucks, anabala, stranger-one, stranger-two\n---\n\nThe point: Before anybody plays their recruit, the table is shown one picture from another place and another time, with no explanation: the four heroes and two strangers on the rim of a crater, and the gnoll going down alone to pick up what is left. It ends on the discovery, and then the story moves to Kurose.\n\n## Open\nThe table has gathered on the From Up Here painting. When everybody is in, the screen leaves Kurose. Say nothing about where this is, or when.\n\n> It is first light, on the longest day of the year. In the fields under the walls of a great city there is a crater, and it is still warm. The ground in it has turned to glass.\n>\n> For seventeen days there has been a sound in the world like a river going over a weir. This morning it has stopped. Across the fields, every tower in the city is ringing its bells, all at once.\n>\n> Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and keep looking at their own hands.\n>\n> The one in horsehide goes down into the crater alone.\n\n### Then say\n- Steve, he's yours.\n\n## Levers\n### Give · Five lines, for Steve alone {#five-lines}\nhandout: steves-five-lines\nBefore the evening, give it to Steve's player account alone: the Book asks whose it is. It never goes on the shared screen.\n\n### Do · The gnoll goes down {#the-gnoll-goes-down}\ngets: Steve's few moments: the gnoll goes down, finds what is left, picks it up, looks back, and puts it in his coat, however Steve likes. He may add one thing of his own.\nNothing is rolled. If Steve is not at the table, you tell the gnoll yourself, from the five lines, and nobody adds a thing.\n\n### Look · What is left {#what-is-left}\ngets: What the gnoll finds, read when his hand reaches it.\n> At the very bottom, in the glass, there is a dark bead with a violet heart, about the size of a plum stone. It is warm. Nothing else remains.\n\n## People\n### Hyuck Bonebox {#hyuck}\nhere: Played by Steve from his five lines; told by you if Steve is not here.\nportrait: shape-huge-stooped\n\n### Rupiah {#rupiah}\nhere: Stands on the rim with the other two of the four, and watches him go down.\nportrait: shape-tall\n\n### Shucks {#shucks}\nhere: Stands on the rim with the other two of the four, and watches him go down.\nportrait: shape-very-thin\n\n### Anabala Macthata {#anabala}\nhere: Stands on the rim with the other two of the four, and watches him go down.\nportrait: shape-very-small\n\n### The first who stands apart {#stranger-one}\nhere: Looks at their own hands. Is not explained.\n\n### The second who stands apart {#stranger-two}\nhere: Looks at their own hands. Is not explained.\n\n## Secrets\n- The bead is what was left when the first rift was crushed, and not destroyed. Everybody it took is behind it. History says the rift was destroyed or changed into something else, and that nobody who was there ever confirmed which.\n- The gnoll has carried it for two hundred years, and through six or seven bodies. The worst test pilot on the island has it sewn into the lining of his coat.\n- The two who stand apart came out of the rift at noon the day before, with a sort of amnesia. They are your two new players' own characters from the past, shown to them most of a year before they know it.\n\n## If they\n- name one of the four aloud: Let it go. The founders are famous, and the names are kept back for effect, not as a secret. Ask your old players beforehand to keep them to themselves if they can.\n- ask who these people are: You will see.\n\n## Landings\n### What he added {#what-he-added}\nlooks like: Steve played the gnoll's moments and added one thing of his own.\nbecomes: Write down what he added. It is true from now on. [+hyuck-added]\ntold: Then the opening titles play.\n\n### Told by you {#told-by-you}\nlooks like: Steve is not at the table, and you told the gnoll from the five lines.\nbecomes: Nothing was added. Steve can fill it in when the table plays this morning in full, in Flashback 8.\ntold: Then the opening titles play.\n\n## Stage\n- the-gnoll-goes-down @the-gnoll-goes-down: The huge one walks down into the crater alone, to the bottom of the glass.\n- he-looks-back @what-is-left: With the bead in his hand, he turns and looks back at the rim.\n\n## Notes\nCannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.\n",
-      "sourceHash": "d6aace5682dc4aa6"
+      "source": "---\nid: b1c1e1-cold-open-first-light\ntitle: Cold open · First light\nshape: arrival\nminutes: 5\nbackdrop: b1c1e1-cold-open-first-light\nwhere: The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.\ncast: hyuck, rupiah, shucks, anabala, stranger-one, stranger-two\n---\n\nThe point: Before anybody plays their recruit, the table is shown one picture from another place and another time, with no explanation: the four heroes and two strangers on the rim of a crater, and the gnoll going down alone to pick up what is left. It ends on the discovery, and then the story moves to Kurose.\n\n## Open\nThe table has gathered on the From Up Here painting. When everybody is in, the screen leaves Kurose. Say nothing about where this is, or when.\n\n> It is first light, on the longest day of the year. In the fields under the walls of a great city there is a crater, and it is still warm. The ground in it has turned to glass.\n>\n> For seventeen days there has been a sound in the world like a river going over a weir. This morning it has stopped. Across the fields, every tower in the city is ringing its bells, all at once.\n>\n> Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and keep looking at their own hands.\n>\n> The one in horsehide goes down into the crater alone.\n\n### Then say\n- Steve, he's yours.\n\n## Levers\n### Give · Five lines, for Steve alone {#five-lines}\nhandout: steves-five-lines\nBefore the evening, give it to Steve's player account alone: the Book asks whose it is. It never goes on the shared screen.\n\n### Do · The gnoll goes down {#the-gnoll-goes-down}\ngets: Steve's few moments: the gnoll goes down, finds what is left, picks it up, looks back, and puts it in his coat, however Steve likes. He may add one thing of his own.\nNothing is rolled. If Steve is not at the table, you tell the gnoll yourself, from the five lines, and nobody adds a thing.\n\n### Look · What is left {#what-is-left}\ngets: What the gnoll finds, read when his hand reaches it.\n> At the very bottom, in the glass, there is a dark bead with a violet heart, about the size of a plum stone. It is warm. Nothing else remains.\n\n## People\n### Hyuck Bonebox {#hyuck}\nhere: Played by Steve from his five lines; told by you if Steve is not here.\nportrait: shape-huge-stooped\n\n### Rupiah {#rupiah}\nhere: Stands on the rim with the other two of the four, and watches him go down.\nportrait: shape-tall\n\n### Shucks {#shucks}\nhere: Stands on the rim with the other two of the four, and watches him go down.\nportrait: shape-very-thin\n\n### Anabala Macthata {#anabala}\nhere: Stands on the rim with the other two of the four, and watches him go down.\nportrait: shape-very-small\n\n### The first who stands apart {#stranger-one}\nhere: Looks at their own hands. Is not explained.\n\n### The second who stands apart {#stranger-two}\nhere: Looks at their own hands. Is not explained.\n\n## Secrets\n- The bead is what was left when the first rift was crushed, and not destroyed. Everybody it took is behind it. History says the rift was destroyed or changed into something else, and that nobody who was there ever confirmed which.\n- The gnoll has carried it for two hundred years, and through six or seven bodies. The worst test pilot on the island has it sewn into the lining of his coat.\n- The two who stand apart came out of the rift at noon the day before, with a sort of amnesia. They are your two new players' own characters from the past, shown to them most of a year before they know it.\n\n## If they\n- name one of the four aloud: Let it go. The founders are famous, and the names are kept back for effect, not as a secret. Ask your old players beforehand to keep them to themselves if they can.\n- ask who they are, or where this is: You will see.\n\n## Landings\n### What he added {#what-he-added}\nlooks like: Steve played the gnoll's moments and added one thing of his own.\nbecomes: Write down what he added. It is true from now on. [+hyuck-added]\ntold: Then the opening titles play.\n\n### His own way {#his-own-way}\nlooks like: Steve has the gnoll do something the lines do not say: speak, hesitate, show it to the others, nearly throw it back.\nbecomes: Let him. The five lines still happen, in his way, and whatever he adds, the bead ends in the coat, because it is in the coat for two hundred years. If the gnoll speaks, he names nobody, and says nothing of what the bead is. Write down what he did. It is true from now on. [+hyuck-added]\ntold: Then the opening titles play.\n\n### Told by you {#told-by-you}\nlooks like: Steve is not at the table, and you told the gnoll from the five lines.\nbecomes: Nothing was added. Steve can fill it in when the table plays this morning in full, in Flashback 8.\ntold: Then the opening titles play.\n\n## Stage\n- the-gnoll-goes-down @the-gnoll-goes-down: The huge one walks down into the crater alone, to the bottom of the glass.\n- he-looks-back @what-is-left: With the bead in his hand, he turns and looks back at the rim.\n\n## Notes\nCannot happen: nobody is named; nobody says what the bead is, or where this is; the two who stand apart are not explained. Then the opening titles play, and Scene 1 begins on the From Up Here painting, with every kitchen wireless saying that a rift opened two hundred years ago on the far side of the world, and four heroes closed it. The four old players know their own characters by their shapes, with no roll.\n",
+      "sourceHash": "ea7790e4e42cff69"
     },
     {
       "id": "b1c1e1s1-dawn",
@@ -981,8 +1010,8 @@
           "kind": "talk",
           "title": "Where they are tonight",
           "line": 22,
-          "text": "Ask each player in turn. Nothing is rolled; the answer is the player's.",
-          "gets": "Each recruit's place tonight, which Scene 2 begins from, and what they do with the letter; their card appears there on the painting.",
+          "text": "Ask each player in turn. Nothing is rolled; the answer is the player's. A player may say their recruit was in one of the glimpses, as one of the crowd (If they, below).",
+          "gets": "Each recruit's place tonight, which Scene 2 begins from, what they do with the letter, and any glimpse they were in; their card appears there on the painting.",
           "ask": "Where is your recruit tonight, and what are they doing with the letter?"
         },
         {
@@ -990,7 +1019,7 @@
           "kind": "choice",
           "title": "The bells",
           "line": 27,
-          "text": "Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.",
+          "text": "Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is \"Somebody told me\", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, \"Nobody told me\" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.",
           "ask": "What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?",
           "each": true,
           "options": [
@@ -1026,7 +1055,7 @@
           "title": "Write it down",
           "line": 34,
           "text": null,
-          "gets": "Where each recruit spent the night, and their answer about the bells, in the record of the six.",
+          "gets": "Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.",
           "tool": "record-of-the-six"
         }
       ],
@@ -1036,15 +1065,23 @@
         {
           "when": "ask about the rift or the nineteen",
           "then": "Nobody knows, which is what any child in Kurose would say."
+        },
+        {
+          "when": "say their recruit was in a glimpse",
+          "then": "In the market crowd, on the ferry, at the Day Board: let them, as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and no more. Write it down."
+        },
+        {
+          "when": "ask who somebody in a glimpse is",
+          "then": "Only the mayor has a name, because his market shouts it. Anybody else is a stranger until met."
         }
       ],
       "landings": [
         {
           "id": "found",
           "title": "The six are found",
-          "line": 42,
+          "line": 44,
           "looksLike": "Every player has said where their recruit is tonight, and answered about the bells.",
-          "becomes": "Each answer is in the record of the six, and each newcomer to the bells is marked by name.",
+          "becomes": "Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.",
           "effects": [],
           "told": "Then it is morning.",
           "next": null
@@ -1052,7 +1089,7 @@
         {
           "id": "away",
           "title": "Somebody is away",
-          "line": 47,
+          "line": 49,
           "looksLike": "A player is not at the table tonight.",
           "becomes": "Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.",
           "effects": [],
@@ -1065,8 +1102,8 @@
       "stage": [],
       "notes": "What the table saw is not what the recruits know: no later card gives a recruit a Knows for something only a glimpse showed. A tell shown in a glimpse is read in play by Perception against the person's Deception DC, unless somebody tells them. Every recruit has their letter from the Induction.",
       "file": "canon/book/b1c1e1/08-close.md",
-      "source": "---\nid: b1c1e1s1-close\ntitle: The Mind's Eye · The six\nshape: arrival, talk\nminutes: 5\nbackdrop: b1c1e1s1-close\nwhere: Over the From Up Here painting, at night, with each recruit's card where their player says they are tonight. Seen, never travelled to.\n---\n\nThe point: The mind's eye finds the six, the night before they report: each player says where their recruit is tonight and what they are doing with the letter, and answers one question about the bells. Nothing is rolled.\n\n## Open\nThe mind's eye rises back over the From Up Here painting, by night, and each recruit's card appears on it, small, wherever that player says their recruit is tonight.\n\n> It finds you, all six of you, on the night before you report.\n\n### Then say\n- Where is your recruit tonight? On a night ferry, in a lodging house, at home, on a bench?\n- You have the letter, with its reporting date ruled through, Moonday next written beside it in pen, and BROUGHT FORWARD in red. What are you doing with it?\n\n## Levers\n### Talk · Where they are tonight {#tonight}\nask: Where is your recruit tonight, and what are they doing with the letter?\ngets: Each recruit's place tonight, which Scene 2 begins from, and what they do with the letter; their card appears there on the painting.\nAsk each player in turn. Nothing is rolled; the answer is the player's.\n\n### Choice · The bells {#the-bells}\nask: What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?\neach: yes\n- Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]\n- Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]\nOnce round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.\n\n### Do · Write it down {#write-it-down}\ntool: record-of-the-six\ngets: Where each recruit spent the night, and their answer about the bells, in the record of the six.\n\n## If they\n- ask about the rift or the nineteen: Nobody knows, which is what any child in Kurose would say.\n\n## Landings\n### The six are found {#found}\nlooks like: Every player has said where their recruit is tonight, and answered about the bells.\nbecomes: Each answer is in the record of the six, and each newcomer to the bells is marked by name.\ntold: Then it is morning.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table tonight.\nbecomes: Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.\ntold: Then it is morning.\n\n## Notes\nWhat the table saw is not what the recruits know: no later card gives a recruit a Knows for something only a glimpse showed. A tell shown in a glimpse is read in play by Perception against the person's Deception DC, unless somebody tells them. Every recruit has their letter from the Induction.\n",
-      "sourceHash": "806524008a3bd767"
+      "source": "---\nid: b1c1e1s1-close\ntitle: The Mind's Eye · The six\nshape: arrival, talk\nminutes: 5\nbackdrop: b1c1e1s1-close\nwhere: Over the From Up Here painting, at night, with each recruit's card where their player says they are tonight. Seen, never travelled to.\n---\n\nThe point: The mind's eye finds the six, the night before they report: each player says where their recruit is tonight and what they are doing with the letter, and answers one question about the bells. Nothing is rolled.\n\n## Open\nThe mind's eye rises back over the From Up Here painting, by night, and each recruit's card appears on it, small, wherever that player says their recruit is tonight.\n\n> It finds you, all six of you, on the night before you report.\n\n### Then say\n- Where is your recruit tonight? On a night ferry, in a lodging house, at home, on a bench?\n- You have the letter, with its reporting date ruled through, Moonday next written beside it in pen, and BROUGHT FORWARD in red. What are you doing with it?\n\n## Levers\n### Talk · Where they are tonight {#tonight}\nask: Where is your recruit tonight, and what are they doing with the letter?\ngets: Each recruit's place tonight, which Scene 2 begins from, what they do with the letter, and any glimpse they were in; their card appears there on the painting.\nAsk each player in turn. Nothing is rolled; the answer is the player's. A player may say their recruit was in one of the glimpses, as one of the crowd (If they, below).\n\n### Choice · The bells {#the-bells}\nask: What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?\neach: yes\n- Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]\n- Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]\nOnce round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is \"Somebody told me\", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, \"Nobody told me\" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.\n\n### Do · Write it down {#write-it-down}\ntool: record-of-the-six\ngets: Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.\n\n## If they\n- ask about the rift or the nineteen: Nobody knows, which is what any child in Kurose would say.\n- say their recruit was in a glimpse: In the market crowd, on the ferry, at the Day Board: let them, as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and no more. Write it down.\n- ask who somebody in a glimpse is: Only the mayor has a name, because his market shouts it. Anybody else is a stranger until met.\n\n## Landings\n### The six are found {#found}\nlooks like: Every player has said where their recruit is tonight, and answered about the bells.\nbecomes: Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.\ntold: Then it is morning.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table tonight.\nbecomes: Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.\ntold: Then it is morning.\n\n## Notes\nWhat the table saw is not what the recruits know: no later card gives a recruit a Knows for something only a glimpse showed. A tell shown in a glimpse is read in play by Perception against the person's Deception DC, unless somebody tells them. Every recruit has their letter from the Induction.\n",
+      "sourceHash": "d3bac1c596a85fad"
     },
     {
       "id": "b1c1e1s2-roads",
@@ -1183,12 +1220,17 @@
       ],
       "people": [],
       "secrets": [],
-      "ifThey": [],
+      "ifThey": [
+        {
+          "when": "come by some other road",
+          "then": "Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell."
+        }
+      ],
       "landings": [
         {
           "id": "roads",
           "title": "Five roads",
-          "line": 31,
+          "line": 34,
           "looksLike": "Every player has picked a road.",
           "becomes": null,
           "effects": [],
@@ -1198,7 +1240,7 @@
         {
           "id": "away",
           "title": "Somebody is away",
-          "line": 35,
+          "line": 38,
           "looksLike": "A player is not at the table this morning.",
           "becomes": "Their recruit came in by whichever road their player says next time, and reports with the rest.",
           "effects": [],
@@ -1209,10 +1251,10 @@
       "threads": [],
       "objectives": [],
       "stage": [],
-      "notes": "A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.",
+      "notes": "A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.",
       "file": "canon/book/b1c1e1/09-roads.md",
-      "source": "---\nid: b1c1e1s2-roads\ntitle: The Road In · Five roads\nshape: arrival, choice\nminutes: 3\nbackdrop: b1c1e1s1-close\nwhere: Over the city, the morning the six report. Off the map: each road is its own page.\n---\n\nThe point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; two may share one. Then each road is played on its own page, with only its recruits.\n\n## Open\n> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Two of you may share one.\n\n### Then say\n- Where your recruit spent the night says which road brings them in.\n- Every road ends at the causeway gate, before eight o'clock.\n\n## Levers\n### Choice · Which road {#which-road}\nask: Which road brings your recruit into Kurose this morning?\neach: yes\n- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]\n- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]\n- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]\n- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]\n- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]\nEach player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.\n\n## Landings\n### Five roads {#roads}\nlooks like: Every player has picked a road.\ntold: Then the first road.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table this morning.\nbecomes: Their recruit came in by whichever road their player says next time, and reports with the rest.\ntold: Then the first road.\n\n## Notes\nA made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.\n",
-      "sourceHash": "2e35cff7b3b76308"
+      "source": "---\nid: b1c1e1s2-roads\ntitle: The Road In · Five roads\nshape: arrival, choice\nminutes: 3\nbackdrop: b1c1e1s1-close\nwhere: Over the city, the morning the six report. Off the map: each road is its own page.\n---\n\nThe point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; two may share one. Then each road is played on its own page, with only its recruits.\n\n## Open\n> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Two of you may share one.\n\n### Then say\n- Where your recruit spent the night says which road brings them in.\n- Every road ends at the causeway gate, before eight o'clock.\n\n## Levers\n### Choice · Which road {#which-road}\nask: Which road brings your recruit into Kurose this morning?\neach: yes\n- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]\n- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]\n- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]\n- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]\n- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]\nEach player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.\n\n## If they\n- come by some other road: Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell.\n\n## Landings\n### Five roads {#roads}\nlooks like: Every player has picked a road.\ntold: Then the first road.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table this morning.\nbecomes: Their recruit came in by whichever road their player says next time, and reports with the rest.\ntold: Then the first road.\n\n## Notes\nA made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.\n",
+      "sourceHash": "c8d2243696db0dab"
     },
     {
       "id": "b1c1e1s2-ferry",
@@ -1307,13 +1349,17 @@
         {
           "when": "want to stop the tug",
           "then": "It is far off across the water, and gone before the ferry turns."
+        },
+        {
+          "when": "report the tug",
+          "then": "To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look."
         }
       ],
       "landings": [
         {
           "id": "remembered",
           "title": "He remembers them",
-          "line": 57,
+          "line": 58,
           "looksLike": "A recruit asked the deckhand, and listened.",
           "becomes": "He remembers them by name, for the ferry at First Contact.",
           "effects": [
@@ -1327,9 +1373,24 @@
           "next": null
         },
         {
+          "id": "reported",
+          "title": "Reported the tug",
+          "line": 63,
+          "looksLike": "A recruit reported the tug, to the deckhand or at the causeway gate.",
+          "becomes": "Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there.",
+          "effects": [
+            {
+              "type": "set",
+              "flag": "reported-the-tug"
+            }
+          ],
+          "told": "The ferry comes in to the terminal, and the road goes on to the causeway gate.",
+          "next": null
+        },
+        {
           "id": "in",
           "title": "Into the terminal",
-          "line": 62,
+          "line": 68,
           "looksLike": "Nobody asked him anything, or somebody laughed at the bells.",
           "becomes": null,
           "effects": [],
@@ -1355,8 +1416,8 @@
       ],
       "notes": "Cannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.",
       "file": "canon/book/b1c1e1/10-ferry.md",
-      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
-      "sourceHash": "e47b6d3c91727262"
+      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
+      "sourceHash": "67783285f5d0bf4c"
     },
     {
       "id": "b1c1e1s2-lorry",
@@ -1445,7 +1506,7 @@
       "ifThey": [
         {
           "when": "try to open a crate",
-          "then": "The seal is the island's, and breaking it is a matter for the Harbour Court."
+          "then": "The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on."
         },
         {
           "when": "ask what the bell rang for",
@@ -1492,8 +1553,8 @@
       ],
       "notes": "Cannot happen: nobody learns what a bell was for; nobody opens a crate. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
       "file": "canon/book/b1c1e1/11-lorry.md",
-      "source": "---\nid: b1c1e1s2-lorry\ntitle: The Road In · The lorry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-lorry\nwhere: The checkpoint on the hill road, north of the city station.\ncast: banba, lorry-driver\n---\n\nThe point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.\n\n## Open\n> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.\n>\n> At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.\n>\n> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the sergeant {#ask-banba}\nask: What do you ask the police sergeant?\ngets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.\n\n### Talk · Ask the driver {#ask-the-driver}\nask: What do you ask the driver?\ngets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.\n\n## People\n### Sergeant Banba {#banba}\nhere: At the checkpoint, reading the slip; he keeps the counterfoil.\nportrait: portrait-02608786\n\n### The lorry's driver {#lorry-driver}\nhere: At the wheel, waiting to be waved through.\nportrait: portrait-3ef63ca3\n\n## Secrets\n- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has been paying for a secret for forty-two years. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.\n- Whoever heard the Banker can solve it tonight, in the storm drain.\n\n## Stage\n- banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.\n\n## If they\n- try to open a crate: The seal is the island's, and breaking it is a matter for the Harbour Court.\n- ask what the bell rang for: Nobody knows: it is the Banker, for fraud.\n\n## Landings\n### He knows their name {#remembered}\nlooks like: A recruit told the sergeant plainly what they saw.\nbecomes: He remembers them by name, as the police do. [banba +1]\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n### Waved through {#through}\nlooks like: Nobody told him anything.\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody opens a crate. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
-      "sourceHash": "0eb0268a70f9b2dc"
+      "source": "---\nid: b1c1e1s2-lorry\ntitle: The Road In · The lorry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-lorry\nwhere: The checkpoint on the hill road, north of the city station.\ncast: banba, lorry-driver\n---\n\nThe point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.\n\n## Open\n> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.\n>\n> At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.\n>\n> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the sergeant {#ask-banba}\nask: What do you ask the police sergeant?\ngets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.\n\n### Talk · Ask the driver {#ask-the-driver}\nask: What do you ask the driver?\ngets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.\n\n## People\n### Sergeant Banba {#banba}\nhere: At the checkpoint, reading the slip; he keeps the counterfoil.\nportrait: portrait-02608786\n\n### The lorry's driver {#lorry-driver}\nhere: At the wheel, waiting to be waved through.\nportrait: portrait-3ef63ca3\n\n## Secrets\n- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has been paying for a secret for forty-two years. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.\n- Whoever heard the Banker can solve it tonight, in the storm drain.\n\n## Stage\n- banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.\n\n## If they\n- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on.\n- ask what the bell rang for: Nobody knows: it is the Banker, for fraud.\n\n## Landings\n### He knows their name {#remembered}\nlooks like: A recruit told the sergeant plainly what they saw.\nbecomes: He remembers them by name, as the police do. [banba +1]\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n### Waved through {#through}\nlooks like: Nobody told him anything.\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody opens a crate. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
+      "sourceHash": "3cac12de1efc621e"
     },
     {
       "id": "b1c1e1s2-tram",
@@ -1860,7 +1921,7 @@
           "kind": "do",
           "title": "Behind the screen, one at a time",
           "line": 28,
-          "text": "To a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.",
+          "text": "To a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA mitflit recruit hears *irregular*, as the others do. The needle tells him more about them than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says nothing more. The note's count is the same.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.",
           "read": [
             "He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*"
           ],
@@ -1882,7 +1943,7 @@
           "id": "told-privately",
           "kind": "talk",
           "title": "To a hidden recruit, once",
-          "line": 38,
+          "line": 40,
           "text": "Say it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.",
           "read": [
             "He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*"
@@ -1904,7 +1965,7 @@
           "id": "ask-mordant",
           "kind": "talk",
           "title": "Ask the doctor",
-          "line": 45,
+          "line": 47,
           "text": "The cuff: *It went its own way a long time ago. I do not know where it is.* That is true. What irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.* The note on his desk: *That is mine, and I cannot talk about it.* His screen: a fitness screen, new this spring. He says no more about it. Write down every question they ask him.",
           "gets": "A true answer, or a plain \"I may not say\". Nothing is rolled, and no Diplomacy, Intimidation or Deception moves him.",
           "outcomes": {
@@ -1924,7 +1985,7 @@
           "id": "note-six",
           "kind": "give",
           "title": "The note: six of six",
-          "line": 55,
+          "line": 57,
           "text": "The note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.",
           "gets": "The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born.",
           "outcomes": {
@@ -1947,7 +2008,7 @@
           "id": "note-five-made",
           "kind": "give",
           "title": "The note: five of six, the sixth made",
-          "line": 61,
+          "line": 63,
           "text": null,
           "gets": "Nobody refused, and one of the six was made.",
           "outcomes": {
@@ -1970,7 +2031,7 @@
           "id": "note-five-declined",
           "kind": "give",
           "title": "The note: five of five, one declined",
-          "line": 66,
+          "line": 68,
           "text": null,
           "gets": "One born recruit refused, and the rest were born.",
           "outcomes": {
@@ -1993,7 +2054,7 @@
           "id": "note-five-five-made",
           "kind": "give",
           "title": "The note: five of five, the sixth made",
-          "line": 71,
+          "line": 73,
           "text": null,
           "gets": "The made recruit refused, and the rest were born.",
           "outcomes": {
@@ -2016,7 +2077,7 @@
           "id": "note-four-declined",
           "kind": "give",
           "title": "The note: four of five, the fifth made, one declined",
-          "line": 76,
+          "line": 78,
           "text": null,
           "gets": "One born recruit refused, and one of the five he tested was made.",
           "outcomes": {
@@ -2039,7 +2100,7 @@
           "id": "compare",
           "kind": "talk",
           "title": "Compare your words",
-          "line": 81,
+          "line": 83,
           "text": null,
           "gets": "Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.",
           "outcomes": {
@@ -2059,7 +2120,7 @@
           "id": "known-by",
           "kind": "look",
           "title": "What the island knows of him",
-          "line": 86,
+          "line": 88,
           "text": "Rolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13). A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.",
           "gets": "What the island's staff know of him, and no more.",
           "check": {
@@ -2093,10 +2154,29 @@
           }
         },
         {
+          "id": "pocket-the-note",
+          "kind": "do",
+          "title": "A recruit pockets the note",
+          "line": 98,
+          "text": "If they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.",
+          "gets": "Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.",
+          "outcomes": {
+            "mark": {
+              "text": "A recruit took the note.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "took-the-note"
+                }
+              ]
+            }
+          }
+        },
+        {
           "id": "screen-away",
           "kind": "do",
           "title": "The screen folds away",
-          "line": 96,
+          "line": 103,
           "text": "On the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.",
           "read": [
             "When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes."
@@ -2108,7 +2188,7 @@
         {
           "id": "mordant",
           "name": "Doctor Mordant",
-          "line": 103,
+          "line": 110,
           "here": "Behind his screen at the end of the hall, and at his desk of sample tubes.",
           "wants": "Each recruit's blood, and to say no more than he is allowed.",
           "opens": "Sleeve up, please. One of you at a time.",
@@ -2118,7 +2198,7 @@
         {
           "id": "seki",
           "name": "Mr. Seki",
-          "line": 110,
+          "line": 117,
           "here": "At the grilled counter, stamping the forms and humming.",
           "wants": "Every form stamped, with the right stamp for the mood.",
           "opens": "Both boxes, please. Yes, both.",
@@ -2128,7 +2208,7 @@
         {
           "id": "mitsu",
           "name": "Thunderclap Mitsu",
-          "line": 117,
+          "line": 124,
           "here": "On the benches with Section Eight, talking loudly; on the stage when the screen folds.",
           "wants": "To beat Section Nine at everything, starting this morning.",
           "opens": "So you're Section Nine. We'll see.",
@@ -2138,7 +2218,7 @@
         {
           "id": "ren",
           "name": "Ren",
-          "line": 124,
+          "line": 131,
           "here": "On the benches with Section Eight, writing on something; on the stage when the screen folds.",
           "wants": "To be left alone with Mitsu.",
           "opens": "It isn't finished. Please don't read it.",
@@ -2148,7 +2228,7 @@
         {
           "id": "lark",
           "name": "Lark Ibuse",
-          "line": 131,
+          "line": 138,
           "here": "On the benches with Section Eight, waiting her turn; on the stage when the screen folds.",
           "wants": "An autograph from a pilot of the Duty Lance.",
           "opens": "Have you seen any of the Lance yet? Up close?",
@@ -2171,6 +2251,10 @@
           "then": "He says that he is not allowed to say, every time."
         },
         {
+          "when": "trick or threaten an answer out of him",
+          "then": "Nothing they try on him works, and he says so, without heat. He thinks the rule is stupid, and keeps it. The same if the six press him together."
+        },
+        {
           "when": "go through his papers",
           "then": "He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him."
         },
@@ -2191,9 +2275,9 @@
         {
           "id": "all-born",
           "title": "Every one born",
-          "line": 158,
+          "line": 166,
           "looksLike": "No recruit was made: each one he tested heard irregular.",
-          "becomes": "The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.",
+          "becomes": "The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.",
           "effects": [],
           "told": "Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.",
           "next": null
@@ -2201,9 +2285,9 @@
         {
           "id": "one-made",
           "title": "One made",
-          "line": 163,
+          "line": 171,
           "looksLike": "One of the six was made, and heard clean, or refused.",
-          "becomes": "The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.",
+          "becomes": "The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.",
           "effects": [],
           "told": "Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.",
           "next": null
@@ -2216,13 +2300,13 @@
           "id": "screen-folds",
           "lever": "screen-away",
           "label": "When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.",
-          "line": 148
+          "line": 155
         }
       ],
-      "notes": "Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.",
+      "notes": "Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n\nAn old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.",
       "file": "canon/book/b1c1e1/15-intake-medicals.md",
-      "source": "---\nid: b1c1e1s3-intake-medicals\ntitle: Intake Medicals\nshape: talk\nminutes: 15\nbackdrop: b1c1e1s3-intake-medicals\nwhere: Medical, the white building by the sea wall on the island, on the first morning.\ncast: mordant, seki, mitsu, ren, lark\n---\n\nThe point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.\n\n## Open\nEvery road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself. Section Eight wait in the wings until the screen folds, though the read-aloud has them on the benches: the hall holds only three cards beside the six. If a player walks over to one of them before then, bring that one on from Waiting in the wings: drag their card to where the player is talking to them.\n\n> The first morning on the island is a school crossed with a passport office. There is a form to fill in, and it asks for your mother's maiden name twice.\n>\n> At a grilled counter, a clerk from the registry stamps each form. *Thump.* He is Mr. Seki, who hums as he works, and has a rubber stamp for every mood.\n>\n> On the benches, waiting their turn, sit the other first-years, Section Eight. Thunderclap Mitsu is talking, loudly. Ren is writing on something. Lark, a young tengu, waits with them. Somewhere behind the counter, the staff are whispering about a pilot who walked out.\n>\n> At the end of the hall stands a screen. Behind it, a skeleton in a white coat takes your blood, one of you at a time. His badge says MORDANT. He does everything left-handed, and his right cuff is buttoned over nothing.\n\n### Then say\n- He will see each of you alone. Who goes first?\n\n## Levers\n### Do · Behind the screen, one at a time {#the-blood}\neach: yes\ngets: Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it.\n> He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*\n\nTo a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.\nmark: A recruit refused. [+refused-the-needle]\n\n### Talk · To a hidden recruit, once {#told-privately}\ngets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle in, or as they refuse it. He sees it with no roll (D161).\n> He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*\n\nSay it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.\nmark: A hidden recruit was told. [+kept-their-secret]\n\n### Talk · Ask the doctor {#ask-mordant}\nask: What do you ask the doctor?\ngets: A true answer, or a plain \"I may not say\". Nothing is rolled, and no Diplomacy, Intimidation or Deception moves him.\nThe cuff: *It went its own way a long time ago. I do not know where it is.* That is true.\nWhat irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.*\nThe note on his desk: *That is mine, and I cannot talk about it.*\nHis screen: a fitness screen, new this spring. He says no more about it.\nWrite down every question they ask him.\nmark: A recruit asked about his hand. [+asked-about-the-hand]\n\n### Give · The note: six of six {#note-six}\nhandout: the-note-six-of-six\ngets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born.\nThe note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of six, the sixth made {#note-five-made}\nhandout: the-note-five-of-six\ngets: Nobody refused, and one of the six was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, one declined {#note-five-declined}\nhandout: the-note-five-of-five\ngets: One born recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, the sixth made {#note-five-five-made}\nhandout: the-note-five-of-five-made\ngets: The made recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: four of five, the fifth made, one declined {#note-four-declined}\nhandout: the-note-four-of-five\ngets: One born recruit refused, and one of the five he tested was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Talk · Compare your words {#compare}\nask: Do any of you tell the others what he said to you?\ngets: Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.\nmark: The six compared their words, and one heard clean. [+compared-words]\n\n### Look · What the island knows of him {#known-by}\ncheck: Medicine or Society DC 13\ngets: What the island's staff know of him, and no more.\nRolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).\ncrit: As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.\nsuccess: He is the head of Medical. He is plain-spoken: what he may not tell you, he says he may not. He does everything left-handed.\nfail: He is the doctor, and that is all anybody says.\ncritfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.\nA Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.\n\n### Do · The screen folds away {#screen-away}\ngets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.\n> When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.\n\nOn the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.\n\n## People\n### Doctor Mordant {#mordant}\nhere: Behind his screen at the end of the hall, and at his desk of sample tubes.\nwants: Each recruit's blood, and to say no more than he is allowed.\nopens: Sleeve up, please. One of you at a time.\nportrait: portrait-7ca84f1d\ngoes off: screen-folds\n\n### Mr. Seki {#seki}\nhere: At the grilled counter, stamping the forms and humming.\nwants: Every form stamped, with the right stamp for the mood.\nopens: Both boxes, please. Yes, both.\nportrait: portrait-1c5cdb4a\ngoes off: screen-folds\n\n### Thunderclap Mitsu {#mitsu}\nhere: On the benches with Section Eight, talking loudly; on the stage when the screen folds.\nwants: To beat Section Nine at everything, starting this morning.\nopens: So you're Section Nine. We'll see.\nportrait: portrait-cf46c478\ncomes on: screen-folds\n\n### Ren {#ren}\nhere: On the benches with Section Eight, writing on something; on the stage when the screen folds.\nwants: To be left alone with Mitsu.\nopens: It isn't finished. Please don't read it.\nportrait: portrait-59af7d67\ncomes on: screen-folds\n\n### Lark Ibuse {#lark}\nhere: On the benches with Section Eight, waiting her turn; on the stage when the screen folds.\nwants: An autograph from a pilot of the Duty Lance.\nopens: Have you seen any of the Lance yet? Up close?\nportrait: portrait-9ea49a6a\ncomes on: screen-folds\n\n## Secrets\n- Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.\n- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid.\n- Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.\n- The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.\n- A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.\n- The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section, however many the note counts, must be kept together at any cost. Where it lives is for the six to find, in Book Two.\n- Why a hidden recruit is told. He knows what it is to be looked at: he is a skeleton in a white coat.\n\n## Stage\n- screen-folds @screen-away: When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.\n\n## If they\n- press him to say what irregular means: He says that he is not allowed to say, every time.\n- go through his papers: He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him.\n- ask what the screen is for: A fitness screen, new this spring. He is not allowed to say more.\n- ask about the pilot who walked out: The staff stop whispering. Nobody in this hall will say.\n- ask another recruit what they heard: Only that recruit can tell them.\n\n## Landings\n### Every one born {#all-born}\nlooks like: No recruit was made: each one he tested heard irregular.\nbecomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n### One made {#one-made}\nlooks like: One of the six was made, and heard clean, or refused.\nbecomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n## Notes\nCannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n",
-      "sourceHash": "d1dabd9830ac69ef"
+      "source": "---\nid: b1c1e1s3-intake-medicals\ntitle: Intake Medicals\nshape: talk\nminutes: 15\nbackdrop: b1c1e1s3-intake-medicals\nwhere: Medical, the white building by the sea wall on the island, on the first morning.\ncast: mordant, seki, mitsu, ren, lark\n---\n\nThe point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.\n\n## Open\nEvery road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself. Section Eight wait in the wings until the screen folds, though the read-aloud has them on the benches: the hall holds only three cards beside the six. If a player walks over to one of them before then, bring that one on from Waiting in the wings: drag their card to where the player is talking to them.\n\n> The first morning on the island is a school crossed with a passport office. There is a form to fill in, and it asks for your mother's maiden name twice.\n>\n> At a grilled counter, a clerk from the registry stamps each form. *Thump.* He is Mr. Seki, who hums as he works, and has a rubber stamp for every mood.\n>\n> On the benches, waiting their turn, sit the other first-years, Section Eight. Thunderclap Mitsu is talking, loudly. Ren is writing on something. Lark, a young tengu, waits with them. Somewhere behind the counter, the staff are whispering about a pilot who walked out.\n>\n> At the end of the hall stands a screen. Behind it, a skeleton in a white coat takes your blood, one of you at a time. His badge says MORDANT. He does everything left-handed, and his right cuff is buttoned over nothing.\n\n### Then say\n- He will see each of you alone. Who goes first?\n\n## Levers\n### Do · Behind the screen, one at a time {#the-blood}\neach: yes\ngets: Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it.\n> He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*\n\nTo a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA mitflit recruit hears *irregular*, as the others do. The needle tells him more about them than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says nothing more. The note's count is the same.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.\nmark: A recruit refused. [+refused-the-needle]\n\n### Talk · To a hidden recruit, once {#told-privately}\ngets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle in, or as they refuse it. He sees it with no roll (D161).\n> He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*\n\nSay it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.\nmark: A hidden recruit was told. [+kept-their-secret]\n\n### Talk · Ask the doctor {#ask-mordant}\nask: What do you ask the doctor?\ngets: A true answer, or a plain \"I may not say\". Nothing is rolled, and no Diplomacy, Intimidation or Deception moves him.\nThe cuff: *It went its own way a long time ago. I do not know where it is.* That is true.\nWhat irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.*\nThe note on his desk: *That is mine, and I cannot talk about it.*\nHis screen: a fitness screen, new this spring. He says no more about it.\nWrite down every question they ask him.\nmark: A recruit asked about his hand. [+asked-about-the-hand]\n\n### Give · The note: six of six {#note-six}\nhandout: the-note-six-of-six\ngets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born.\nThe note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of six, the sixth made {#note-five-made}\nhandout: the-note-five-of-six\ngets: Nobody refused, and one of the six was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, one declined {#note-five-declined}\nhandout: the-note-five-of-five\ngets: One born recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, the sixth made {#note-five-five-made}\nhandout: the-note-five-of-five-made\ngets: The made recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: four of five, the fifth made, one declined {#note-four-declined}\nhandout: the-note-four-of-five\ngets: One born recruit refused, and one of the five he tested was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Talk · Compare your words {#compare}\nask: Do any of you tell the others what he said to you?\ngets: Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.\nmark: The six compared their words, and one heard clean. [+compared-words]\n\n### Look · What the island knows of him {#known-by}\ncheck: Medicine or Society DC 13\ngets: What the island's staff know of him, and no more.\nRolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).\ncrit: As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.\nsuccess: He is the head of Medical. He is plain-spoken: what he may not tell you, he says he may not. He does everything left-handed.\nfail: He is the doctor, and that is all anybody says.\ncritfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.\nA Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.\n\n### Do · A recruit pockets the note {#pocket-the-note}\ngets: Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.\nIf they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.\nmark: A recruit took the note. [+took-the-note]\n\n### Do · The screen folds away {#screen-away}\ngets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.\n> When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.\n\nOn the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.\n\n## People\n### Doctor Mordant {#mordant}\nhere: Behind his screen at the end of the hall, and at his desk of sample tubes.\nwants: Each recruit's blood, and to say no more than he is allowed.\nopens: Sleeve up, please. One of you at a time.\nportrait: portrait-7ca84f1d\ngoes off: screen-folds\n\n### Mr. Seki {#seki}\nhere: At the grilled counter, stamping the forms and humming.\nwants: Every form stamped, with the right stamp for the mood.\nopens: Both boxes, please. Yes, both.\nportrait: portrait-1c5cdb4a\ngoes off: screen-folds\n\n### Thunderclap Mitsu {#mitsu}\nhere: On the benches with Section Eight, talking loudly; on the stage when the screen folds.\nwants: To beat Section Nine at everything, starting this morning.\nopens: So you're Section Nine. We'll see.\nportrait: portrait-cf46c478\ncomes on: screen-folds\n\n### Ren {#ren}\nhere: On the benches with Section Eight, writing on something; on the stage when the screen folds.\nwants: To be left alone with Mitsu.\nopens: It isn't finished. Please don't read it.\nportrait: portrait-59af7d67\ncomes on: screen-folds\n\n### Lark Ibuse {#lark}\nhere: On the benches with Section Eight, waiting her turn; on the stage when the screen folds.\nwants: An autograph from a pilot of the Duty Lance.\nopens: Have you seen any of the Lance yet? Up close?\nportrait: portrait-9ea49a6a\ncomes on: screen-folds\n\n## Secrets\n- Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.\n- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid.\n- Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.\n- The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.\n- A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.\n- The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section, however many the note counts, must be kept together at any cost. Where it lives is for the six to find, in Book Two.\n- Why a hidden recruit is told. He knows what it is to be looked at: he is a skeleton in a white coat.\n\n## Stage\n- screen-folds @screen-away: When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.\n\n## If they\n- press him to say what irregular means: He says that he is not allowed to say, every time.\n- trick or threaten an answer out of him: Nothing they try on him works, and he says so, without heat. He thinks the rule is stupid, and keeps it. The same if the six press him together.\n- go through his papers: He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him.\n- ask what the screen is for: A fitness screen, new this spring. He is not allowed to say more.\n- ask about the pilot who walked out: The staff stop whispering. Nobody in this hall will say.\n- ask another recruit what they heard: Only that recruit can tell them.\n\n## Landings\n### Every one born {#all-born}\nlooks like: No recruit was made: each one he tested heard irregular.\nbecomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n### One made {#one-made}\nlooks like: One of the six was made, and heard clean, or refused.\nbecomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n## Notes\nCannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n\nAn old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.\n",
+      "sourceHash": "0910cefbbd5b8207"
     }
   ],
   "cast": [

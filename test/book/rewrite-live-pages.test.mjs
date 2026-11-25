@@ -1,0 +1,56 @@
+// The five live pages carry DEPTH.md as the rewrite left them (bi-a67.65, rewrite parts 7 to 9, D182, C112, C113):
+// Episode 0, the cold open, Scene 1's close, Scene 2's roads, and Scene 3, Intake Medicals.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readBook } from "../../tools/book/build.mjs";
+import { RECORD_FIELDS } from "../../module/blank-inheritance/scripts/core/record-of-six.mjs";
+
+const { books } = await readBook();
+const scene = (id) => books.flatMap((b) => b.scenes).find((s) => s.id === id);
+const ifThey = (id) => scene(id).ifThey.map((i) => i.when);
+const all = (x) => JSON.stringify(x);
+
+test("Episode 0: mitflit among the peoples, the evening's other ways, whom each knows and any ties, and the week after", () => {
+  const e0 = scene("e0-the-induction");
+  assert.match(all(e0.open.read), /and the mitflits of Kurose's hills/, "the page for the players offers mitflit (D182, C112)");
+  const page = books.flatMap((b) => b.handouts ?? []).find((h) => h.id === "the-page-for-the-players");
+  assert.match(page.body, /and the mitflits of Kurose's hills/, "and so does the copy each player keeps");
+  for (const when of ["name somebody their recruit knows", "tie two recruits together", "say their recruit nearly ran", "would rather not answer one tonight", "miss the evening"]) assert.ok(ifThey("e0-the-induction").includes(when), when);
+  assert.match(e0.landings.find((l) => l.id === "six-made").becomes, /whom they already know; and any tie between two of them/);
+  assert.ok(RECORD_FIELDS.some((f) => f.id === "known") && RECORD_FIELDS.some((f) => f.id === "ties"), "the record of the six has a line for each");
+  assert.match(all(e0.notes ?? e0), /The week after\. The Induction comes a week before the first evening of play/);
+});
+
+test("the cold open: Steve's own way is a landing, beside Steve not at the table", () => {
+  const cold = scene("b1c1e1-cold-open-first-light");
+  const own = cold.landings.find((l) => l.id === "his-own-way");
+  assert.ok(own && cold.landings.some((l) => l.id === "told-by-you"));
+  assert.match(own.becomes, /the bead ends in the coat/);
+  assert.deepEqual(own.effects.map((e) => e.flag), ["hyuck-added"]);
+});
+
+test("Scene 1's close: the bells' answers for a made, mitflit or hidden recruit stay off the players' screen, and the glimpses are recorded", () => {
+  const close = scene("b1c1e1s1-close");
+  const bells = close.levers.find((l) => l.id === "the-bells");
+  assert.deepEqual(bells.options.map((o) => o.label), ["Somebody told me", "Nobody told me"], "no option marks what a recruit is");
+  assert.match(all(bells), /A made recruit answers for whoever made or kept them\. A mitflit recruit may answer for the hills/);
+  assert.match(close.levers.find((l) => l.id === "tonight").gets, /and any glimpse they were in/);
+  assert.ok(ifThey("b1c1e1s1-close").includes("say their recruit was in a glimpse"));
+});
+
+test("Scene 2: the other roads, the tug reported, the driver's guard on the crates, and the city's manners to a mitflit", () => {
+  assert.ok(ifThey("b1c1e1s2-roads").includes("come by some other road"));
+  assert.match(all(scene("b1c1e1s2-roads")), /A mitflit recruit, on any road, meets the city's manners/);
+  const reported = scene("b1c1e1s2-ferry").landings.find((l) => l.id === "reported");
+  assert.deepEqual(reported.effects.map((e) => e.flag), ["reported-the-tug"]);
+  assert.match(scene("b1c1e1s2-lorry").ifThey.find((i) => i.when === "try to open a crate").then, /he is not losing his licence for a recruit/);
+});
+
+test("Scene 3: a mitflit recruit behind the screen, the pocketed note, and the old players", () => {
+  const s3 = scene("b1c1e1s3-intake-medicals");
+  assert.match(all(s3.levers.find((l) => l.id === "the-blood")), /A mitflit recruit hears \*irregular\*, as the others do/);
+  const pocket = s3.levers.find((l) => l.id === "pocket-the-note");
+  assert.match(all(pocket), /he writes it again when they have gone, and that is the one his hand reads tonight/);
+  assert.deepEqual(pocket.outcomes.mark.effects.map((e) => e.flag), ["took-the-note"]);
+  assert.match(all(s3), /An old player knows him/);
+});

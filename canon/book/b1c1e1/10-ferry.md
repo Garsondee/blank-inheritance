@@ -52,11 +52,17 @@ portrait: portrait-c06f9a67
 ## If they
 - ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.
 - want to stop the tug: It is far off across the water, and gone before the ferry turns.
+- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.
 
 ## Landings
 ### He remembers them {#remembered}
 looks like: A recruit asked the deckhand, and listened.
 becomes: He remembers them by name, for the ferry at First Contact. [saba +1]
+told: The ferry comes in to the terminal, and the road goes on to the causeway gate.
+
+### Reported the tug {#reported}
+looks like: A recruit reported the tug, to the deckhand or at the causeway gate.
+becomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]
 told: The ferry comes in to the terminal, and the road goes on to the causeway gate.
 
 ### Into the terminal {#in}

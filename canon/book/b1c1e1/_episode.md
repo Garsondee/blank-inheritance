@@ -12,6 +12,7 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - bells-answered (log): The bells answered. Each recruit's answer to what they were told to do when the bells ring three, in the record of the six; said back tomorrow afternoon, when a tea room empties on a three, and in Bell Street.
 - newcomer-to-the-bells (log): A newcomer to the bells. A recruit was never told what to do when the bells ring three; Bell Street reads it.
 - took-the-ferry (log): Took the ferry. Heard the Dreamer, and saw the tug tip three crates off the island's point: it matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point.
+- reported-the-tug (log): Reported the tug. A recruit on the ferry reported the tug that tipped three crates off the point: it is in the gate book in their name, as a tug dumping rubbish, on the third day.
 - took-the-lorry (log): Took the lorry. Heard the Banker as the sergeant read the slip, and saw the island's seal: whoever heard the Banker can solve it tonight, in the storm drain.
 - took-the-tram (log): Took the tram. Saw the empty stop for the temples, and the four who had not slept.
 - took-the-train (log): Took the train. Heard the old soldier's Bell Street.
@@ -21,4 +22,5 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - asked-about-the-hand (log): Asked about the hand. A recruit asked the doctor about his empty cuff: his hand hears of it, and that player sees the green ink first.
 - compared-words (log): Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.
 - kept-their-secret (log): The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.
+- took-the-note (log): Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.
 - refused-the-needle (log): Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.

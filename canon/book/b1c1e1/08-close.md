@@ -21,27 +21,29 @@ The mind's eye rises back over the From Up Here painting, by night, and each rec
 ## Levers
 ### Talk · Where they are tonight {#tonight}
 ask: Where is your recruit tonight, and what are they doing with the letter?
-gets: Each recruit's place tonight, which Scene 2 begins from, and what they do with the letter; their card appears there on the painting.
-Ask each player in turn. Nothing is rolled; the answer is the player's.
+gets: Each recruit's place tonight, which Scene 2 begins from, what they do with the letter, and any glimpse they were in; their card appears there on the painting.
+Ask each player in turn. Nothing is rolled; the answer is the player's. A player may say their recruit was in one of the glimpses, as one of the crowd (If they, below).
 
 ### Choice · The bells {#the-bells}
 ask: What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?
 each: yes
 - Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]
 - Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]
-Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.
+Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is "Somebody told me", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, "Nobody told me" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.
 
 ### Do · Write it down {#write-it-down}
 tool: record-of-the-six
-gets: Where each recruit spent the night, and their answer about the bells, in the record of the six.
+gets: Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.
 
 ## If they
 - ask about the rift or the nineteen: Nobody knows, which is what any child in Kurose would say.
+- say their recruit was in a glimpse: In the market crowd, on the ferry, at the Day Board: let them, as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and no more. Write it down.
+- ask who somebody in a glimpse is: Only the mayor has a name, because his market shouts it. Anybody else is a stranger until met.
 
 ## Landings
 ### The six are found {#found}
 looks like: Every player has said where their recruit is tonight, and answered about the bells.
-becomes: Each answer is in the record of the six, and each newcomer to the bells is marked by name.
+becomes: Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.
 told: Then it is morning.
 
 ### Somebody is away {#away}

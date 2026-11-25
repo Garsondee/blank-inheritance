@@ -31,8 +31,10 @@ Read the page for the players to the whole table first, before anybody makes a r
 > Your machine. At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet. It goes out only when three things are true. The plate: the island's fitter has signed it off. The mile: it stays where it has leave to go. The door: it fits where it is going.
 >
 > Liberty and standing. An hour a day in the city is yours, and brings small boons. What the city's groups think of Section Nine changes with what you do.
->
-> Who you can be. Any people in the books, the made peoples too, like the android. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
+
+Take any questions on the terms, then read on: the rest is about their recruits.
+
+> Who you can be. Any people in the books, the made peoples too, like the android, and the mitflits of Kurose's hills. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
 >
 > A secret, if yours has one. If your recruit is hiding who they are, you choose their tell, and no roll by another player will ever reveal it. When the others find out, if ever, is yours to decide.
 >
@@ -49,7 +51,7 @@ Then the evening runs: the recruits made in the terminal (ninety minutes to two 
 ## Levers
 ### Do · Make the recruits {#make-the-recruits}
 gets: A recruit each, made in the terminal: their people, their background, its Lore and feat, and 150 credits of their own things.
-Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books'. A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's.
+Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the terminal offers like any other people (D182): built from the Rules Agent's ancestry, and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's.
 
 ### Look · The ten backgrounds {#the-backgrounds}
 gets: What each of Kurose's own backgrounds pays, which its recruit knows with no roll, wherever it falls in Book One.
@@ -98,6 +100,8 @@ Once the recruits are made, ask each player four things, and write the answers d
 - "Why do they report on Moonday next, when they could have run?"
 - "One more, and only if you like: who in the city does your recruit already know?"
 
+Whom a recruit already knows, and any tie two players make between their recruits, go on the record too (If they, below).
+
 ### Give · The letter {#the-letters}
 handout: the-letter
 gets: A letter to each player, their own copy, with their recruit's name typed on it: where and when, all six placed in Section Nine, and the date ruled through by hand.
@@ -112,7 +116,11 @@ Give it once you have read it out, at the start of the evening.
 - ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out.
 - ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines, beyond the machine they will pick at the live-fire exercise.
 - want a people the terminal does not have: An automaton or a poppet can be built for Foundry, faithful to Pathfinder's own, if the player asked a week before Session 0; otherwise, any of sf2e's 51.
-- miss the evening: Their recruit is made with you before Episode One, with the same four questions, and their letter waits for them.
+- name somebody their recruit knows: The recruit knows that person's public face, and nothing the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would. Write it in the record of the six.
+- tie two recruits together: Siblings, neighbours, a debt, an old quarrel: let them. It goes in the record, and the two arrive by the same road.
+- say their recruit nearly ran: That is a good answer. Ask what stopped them, and write that down instead.
+- would rather not answer one tonight: Leave it blank. Ask it again at that recruit's first liberty, and write it in then.
+- miss the evening: Make their recruit with them before the first evening of play, and ask the four questions then. Their letter is waiting for them.
 
 ## Secrets
 - Why the date was brought forward. Nozomi led Section Four, the best section on the island, and she was the best pilot of last year's intake. She went to one of Cicada's magic shows with the Young One, the Duty Lance's youngest pilot, whom she trusted, and at the end of it he put a lens in her hand. She saw what is in the sky, handed in her brassard the next morning, and walked out over the causeway. One pilot like her was worth a section, so the island moved everybody up a rung, and needs this intake two weeks sooner than it planned. The true story is Taka's to tell at the Canteen, and the notice's, in Chapter Two; that the Young One took her, nobody tells the six.
@@ -121,7 +129,7 @@ Give it once you have read it out, at the start of the evening.
 ## Landings
 ### The six are made {#six-made}
 looks like: Every player has a recruit, has answered the four questions, and has a letter.
-becomes: The record of the six is written. For each recruit: their name; their people, and whether hidden (with their tell) or made; their background, Lore and feat, and what is left of their 150 credits; their road in, who is home, their hope and fear, and why they report on Moonday next. And for you alone, the six classes read against each other: support that stacks, jobs that two players both do, what a telepath does to an intrigue.
+becomes: The record of the six is written. For each recruit: their name; their people, and whether hidden (with their tell) or made; their background, Lore and feat, and what is left of their 150 credits; their road in, who is home, their hope and fear, and why they report on Moonday next; whom they already know; and any tie between two of them. And for you alone, the six classes read against each other: support that stacks, jobs that two players both do, what a telepath does to an intrigue.
 told: Each of you has been called up to the Directorate's spring intake, and placed in Section Nine. You report on Moonday next.
 
 ### Not all six are finished {#not-finished}
@@ -131,3 +139,5 @@ told: Those of you with a letter report on Moonday next; the rest will have thei
 
 ## Notes
 Cannot happen: nothing on the page or in the terminal says anything of the marker, the screen or the machines; no roll by another player reveals a hidden recruit; nobody is told why the date was brought forward. Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
+
+The week after. The Induction comes a week before the first evening of play. In that week you read the record of the six, and bend the opening scenes to the six who were made: their backgrounds' payoffs, the people they already know, a made recruit, a mitflit. Each scene of Book One marks where it bends, and how, so that the week is spent choosing, and not writing.

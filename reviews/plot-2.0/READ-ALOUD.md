@@ -179,6 +179,14 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 25 November 2026 · the five live pages carry the rewrite (bi-a67.65)
+
+One spoken line changed, the page for the players' "Who you can be": "Any people in the books, the made peoples too,
+like the android, and the mitflits of Kurose's hills." (D182, C112, in DEPTH.md's gallery words), in the read-aloud and
+in the copy each player keeps. That took the page's one block to 426 words, over the Book's cap of 420, so it is now two
+blocks, the terms and then their recruits, with a direction between ("Take any questions on the terms, then read on").
+Every other change in the batch is the GM's (If they, levers' notes, landings, Notes). aloud.mjs: 0 findings on 138 lines.
+
 ### 25 November 2026 · Doctor Mordant, people are people (C103, bi-a67.61)
 
 One spoken line changed, the Known by success the table hears: "He never lies: what he may not tell you, he says he may

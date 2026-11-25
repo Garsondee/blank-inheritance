@@ -47,7 +47,7 @@ portrait: portrait-3ef63ca3
 - banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.
 
 ## If they
-- try to open a crate: The seal is the island's, and breaking it is a matter for the Harbour Court.
+- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on.
 - ask what the bell rang for: Nobody knows: it is the Banker, for fraud.
 
 ## Landings

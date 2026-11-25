@@ -32,6 +32,8 @@ gets: Each recruit's word, said to that player alone: in their ear, or as a whis
 
 To a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.
 
+A mitflit recruit hears *irregular*, as the others do. The needle tells him more about them than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says nothing more. The note's count is the same.
+
 A recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.
 mark: A recruit refused. [+refused-the-needle]
 
@@ -93,6 +95,11 @@ fail: He is the doctor, and that is all anybody says.
 critfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.
 A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
 
+### Do · A recruit pockets the note {#pocket-the-note}
+gets: Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.
+If they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.
+mark: A recruit took the note. [+took-the-note]
+
 ### Do · The screen folds away {#screen-away}
 gets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.
 > When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.
@@ -149,6 +156,7 @@ comes on: screen-folds
 
 ## If they
 - press him to say what irregular means: He says that he is not allowed to say, every time.
+- trick or threaten an answer out of him: Nothing they try on him works, and he says so, without heat. He thinks the rule is stupid, and keeps it. The same if the six press him together.
 - go through his papers: He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him.
 - ask what the screen is for: A fitness screen, new this spring. He is not allowed to say more.
 - ask about the pilot who walked out: The staff stop whispering. Nobody in this hall will say.
@@ -157,13 +165,15 @@ comes on: screen-folds
 ## Landings
 ### Every one born {#all-born}
 looks like: No recruit was made: each one he tested heard irregular.
-becomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.
+becomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ### One made {#one-made}
 looks like: One of the six was made, and heard clean, or refused.
-becomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Every question they asked him is written down.
+becomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ## Notes
 Cannot happen: nobody is made to give blood; he cannot be made to say what irregular means: he says that he is not allowed to say; nobody hears another recruit's word unless that recruit tells it; no roll tells the others that a recruit is hiding. Who read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.
+
+An old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.

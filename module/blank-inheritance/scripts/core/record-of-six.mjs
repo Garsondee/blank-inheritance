@@ -23,7 +23,8 @@ export const RECORD_FIELDS = Object.freeze([
   { id: "hope", label: "Hope", hint: "What they hope for here." },
   { id: "fear", label: "Fear", hint: "What they are afraid of." },
   { id: "why", label: "Why they report", hint: "On Moonday next, when they could have run." },
-  { id: "known", label: "Who they already know", hint: "Only if the player said; never because they must." }
+  { id: "known", label: "Who they already know", hint: "Only if the player said; never because they must." },
+  { id: "ties", label: "Ties to the others", hint: "Only if two players made one: siblings, neighbours, a debt, an old quarrel. Write it on both pages." }
 ]);
 
 const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

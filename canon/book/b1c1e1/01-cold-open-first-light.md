@@ -67,12 +67,17 @@ here: Looks at their own hands. Is not explained.
 
 ## If they
 - name one of the four aloud: Let it go. The founders are famous, and the names are kept back for effect, not as a secret. Ask your old players beforehand to keep them to themselves if they can.
-- ask who these people are: You will see.
+- ask who they are, or where this is: You will see.
 
 ## Landings
 ### What he added {#what-he-added}
 looks like: Steve played the gnoll's moments and added one thing of his own.
 becomes: Write down what he added. It is true from now on. [+hyuck-added]
+told: Then the opening titles play.
+
+### His own way {#his-own-way}
+looks like: Steve has the gnoll do something the lines do not say: speak, hesitate, show it to the others, nearly throw it back.
+becomes: Let him. The five lines still happen, in his way, and whatever he adds, the bead ends in the coat, because it is in the coat for two hundred years. If the gnoll speaks, he names nobody, and says nothing of what the bead is. Write down what he did. It is true from now on. [+hyuck-added]
 told: Then the opening titles play.
 
 ### Told by you {#told-by-you}
