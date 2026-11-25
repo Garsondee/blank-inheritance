@@ -34,7 +34,7 @@ are the rules that make that true. Where a habit of mine and a rule here disagre
 | `HOUSE-STYLE.md` | What she responds to, from her own notes | Claude must read it. Ingram may correct it |
 | `ART.md` | The pictures (D116): redoing the artwork is part of the plan. The look, how a picture is made, what is checked before one is chosen, and the official selection, each picture tied to its section of `DEPTH.md` so that the plan can one day be printed illustrated | Ingram judges the pictures; Claude makes them |
 | `art/` | The pictures themselves: the chosen ones in `art/images/`, every round in `art/rounds/`, the review pages in `art/pages/`. Kept out of git by `art/.gitignore`, as `artwork/` is | Claude |
-| `ledger/` | Dates, secrets, names, her decisions, her notes, corrections, the published history beside ours, what each power in the city wants and does next (`ledger/voices.md`), where each place stands on the map (`ledger/places.md`, section 14), this protocol, the state, the run log | Claude |
+| `ledger/` | Dates, secrets, names, her decisions, her notes, corrections, the published history beside ours, what each power in the city wants and does next (`ledger/voices.md`), where each place stands on the map (`ledger/places.md`, section 14), this protocol, and the state | Claude |
 | `sources/the-trouble-with-mitflits.md` | The records of her old table, from her own Foundry world (D111): who played whom, the order of the campaign, her log of every evening, her plans and handouts. Built by `tools/old-table/` | A source, as her rants are. Claude reads it for the flashbacks and for ideas. Not part of the story |
 | `tools/` | `tools/plot.mjs`: check, ripple, build, brief, notes, marks, lock, validate, selftest. `tools/quotes.mjs`: every quotation in a review is real. `tools/edition/`: the scripts a new edition is made with | Claude |
 | `Read the plot.cmd`, `tools/reader/` | The reader (C32): `DEPTH.md` as a book in her browser, with the pictures of `ART.md`, a bookmark and three marker pens. Her reading and her marks are kept in `ledger/reader.json`, with an append-only `ledger/reader-log.jsonl` and the words of each section as she read it in `ledger/reader-snapshots.json`. Section 13 | Ingram reads and marks; Claude answers |
@@ -149,8 +149,9 @@ A rant is her saying how she feels when she reads something. A correction is app
 1. `node tools/plot.mjs build` writes `ledger/STATE.md`, which also says how far she has read and what she has marked.
 2. `node tools/plot.mjs check` must print PASSED. A failing check is reported as failing, with its output.
 3. The stamp was retired on 25 November (D183); the seal is unchanged (section 7).
-4. `ledger/RUN-LOG.md` gets an entry: what she asked, what changed, what was opened from old material, what is
-   not done.
+4. The record of a round is its commit (D155): the report gives the Boss a draft commit message that says what she
+   asked, what changed, what was opened from old material, and what is not done. The run log until 25 November is
+   `archive/retired-2026-11-25/RUN-LOG.md` (D183).
 5. The report names: what changed in `DEPTH.md`, the open questions, and every warning the check still gives.
 6. If the shape of a Book, its ending or one of the people on it changed, **The whole plot on one page** at the front of `DEPTH.md` is brought up to date, and stays one page (C20). So is a later Book's list of what is still to build, when an item on it is done.
 7. The report leads with the one thing that matters, and stays short. She has said that working with LLMs often leaves her "adrift in too much information" (C20).

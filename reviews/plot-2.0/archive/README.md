@@ -10,7 +10,7 @@ vanished. Where any of them disagrees with the files in the folder above, the fi
 | `history-sweep-one/` | The history as it stood on 14 November | `01-history.md` |
 | `what-falls-out.md` | A report on what followed from your notes of 15 November | `06-the-weave.md` |
 | `brief-the-turn.md` | Six options for how Evangeline turns. You answered it: she steals the ship | `07-decisions.md`, section 3.1 |
-| `RUN-LOG-to-15-November.md` | The run log of every earlier pass | `RUN-LOG.md` |
+| `RUN-LOG-to-15-November.md` | The run log of every earlier pass | `RUN-LOG.md`, itself retired on 25 November (`retired-2026-11-25/`) |
 | `FABLE-BRIEF.md`, `briefing-pack.md` | The original brief and the pack of canon it was given | — |
 
 **Things in these files that are now wrong,** so nobody builds on them by accident:

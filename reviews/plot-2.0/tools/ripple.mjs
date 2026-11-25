@@ -89,9 +89,9 @@ export function nameTest(card) {
 
 /**
  * The ledger's files that index DEPTH.md (PROTOCOL section 1), the voices first. Her decisions and notes are records,
- * never copies.
+ * never copies. The table of facts was one until 25 November, when it was retired (D183).
  */
-export const LEDGER_COPIES = ['voices', 'cards', 'secrets', 'spine', 'golarion', 'plan', 'places', 'facts'].map((f) => `ledger/${f}.md`);
+export const LEDGER_COPIES = ['voices', 'cards', 'secrets', 'spine', 'golarion', 'plan', 'places'].map((f) => `ledger/${f}.md`);
 const BUILT = /"\$comment":\s*"Built by /;
 
 /**

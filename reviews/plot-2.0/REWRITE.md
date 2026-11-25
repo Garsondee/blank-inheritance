@@ -30,7 +30,8 @@
 
 1. **The current text is kept.** The edition the sweep read goes to the archive, as every edition does.
 2. **Her reader marks are harvested and answered first,** so that none is lost under new text.
-3. **The table of facts** (`ledger/facts.md`). It holds every number, date, span, name, callsign and place the plot uses,
+3. **The table of facts** (`ledger/facts.md`, retired on 25 November once every fact in it was found in DEPTH.md:
+   `archive/retired-2026-11-25/`, D183). It held every number, date, span, name, callsign and place the plot uses,
    and who knows what, and from when. Each has its one value and where that value comes from: her decision, her words,
    or the ledger. It starts from the spine (`ledger/spine.md`, the dates) and from the sweep's findings.
    - Where the text disagrees with itself, the table settles it from the newest and best source, and says which.
@@ -158,7 +159,7 @@ likely to be something we'll have to keep returning to".
 - **Nozomi's court: settled.** She left it to the Boss ("You decide. I don't mind. Whatever seems sensible"), and D181
   made it a court martial on the island.
 - **Who stays at the rift, and which founders come to space** (the sweep's L8516). It is kept open, as she wished. Her
-  options are in C107 and in `ledger/facts.md` section 9.
+  options are in C107 and on DEPTH.md's front page.
 - **A recruit of a Starfinder people, and the marker** (the second sweep's section 7, question 1): do they carry the
   mitflit marker, or test clean, as a made recruit does?
 - **A mitflit recruit's call-up letter** (question 2): who put a mitflit on the register, and why did the call-up

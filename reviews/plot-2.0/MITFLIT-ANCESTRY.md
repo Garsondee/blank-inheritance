@@ -21,8 +21,8 @@ Boss assigns step 2, and the auto-sync is paused first. Nothing in `module/` or 
   Specialist). Four heritages and three more first-level feats, each one a ysoki heritage or feat reskinned, with its
   rules unchanged.
 - **The boundary.** What the story does for a mitflit stays out of the mechanics and out of everything a player
-  reads. That covers the things passing a mitflit by on foot, as they pass the fitter (part 13; `ledger/facts.md`,
-  section 8, number 11), the marker in full, the makers, the ship and the Gen Two machines. It is the GM's and the
+  reads. That covers the things passing a mitflit by on foot, as they pass the fitter (part 13 of the rewrite;
+  DEPTH.md carries it, since the table of facts was retired on 25 November), the marker in full, the makers, the ship and the Gen Two machines. It is the GM's and the
   plot's, never a rule.
 - **One question for her** (below): whether the terminal treats a mitflit as one of Golarion's own peoples. ◇ I
   recommend that it should.

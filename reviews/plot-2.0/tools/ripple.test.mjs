@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   passages, changedPassages, nameTest, ripple, readCopies, personLines, rippleSummary, lineNaming,
-  lastPass, changedIn, passWarning,
+  lastPass, changedIn, passWarning, LEDGER_COPIES,
 } from './ripple.mjs';
 import { runChecks } from './checks.mjs';
 
@@ -205,6 +205,14 @@ test('the stamp command is retired, and says what to use instead', () => {
   assert.equal(out.status, 1);
   assert.match(out.stdout, /retired on 25 November \(D183\).*ripple/s);
   assert.ok(!fs.existsSync(path.join(ROOT, 'ledger', 'stamps.json')), 'ledger/stamps.json is in the archive');
+});
+
+test('the table of facts and the run log are in the archive, and the arrow reads neither (D183, change 1)', () => {
+  for (const f of ['facts.md', 'RUN-LOG.md']) {
+    assert.ok(!fs.existsSync(path.join(ROOT, 'ledger', f)), `ledger/${f} is retired`);
+    assert.ok(fs.existsSync(path.join(ROOT, 'archive', 'retired-2026-11-25', f)), `archive/retired-2026-11-25/${f} keeps it as it was`);
+  }
+  assert.ok(!LEDGER_COPIES.some((f) => /facts|RUN-LOG/.test(f)), 'no retired file is listed as a copy');
 });
 
 test('the real folder: the check says what a pass proves, and the ripple command reads git', () => {

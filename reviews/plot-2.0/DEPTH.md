@@ -2702,8 +2702,8 @@ players things their recruits have not seen.
   Indifferent: he does his job. Unfriendly or worse: he does his job, and nothing more.
 - **Level.** 0, a deckhand, for his statblock; nothing here is rolled against it.
 - **Known by.** Society, or Sailing Lore: the ferry's crews.
-- **Statblock.** The NPC Agent's, data/npcs/saba.json in the repository: NPC Core's Dockhand, level 0, reworded
-  for Kurose (provisional).
+- **Statblock.** data/npcs/saba.json in the repository: NPC Core's Dockhand, level 0, reworded for Kurose
+  (provisional).
 
 **Person · Sergeant Banba.** The police's hard voice (card `banba`; the police, in Standing). Starts indifferent.
 
@@ -2713,8 +2713,8 @@ players things their recruits have not seen.
   preference. Indifferent: he answers by the book. Unfriendly or worse: he writes down their names and section.
 - **Level.** 2, a police sergeant, for his statblock.
 - **Known by.** Society, or Legal Lore.
-- **Statblock.** The NPC Agent's, data/npcs/banba.json in the repository: NPC Core's Watch Officer, weak, level 2,
-  reworded for Kurose (provisional).
+- **Statblock.** data/npcs/banba.json in the repository: NPC Core's Watch Officer, weak, level 2, reworded for
+  Kurose (provisional).
 
 **Person · Old Bragga.** A face in the crowd (card `bragga`). Starts indifferent to the six, and unfriendly to the
 Directorate.
@@ -2724,8 +2724,8 @@ Directorate.
 - **Each step.** Friendly or better: he tells a recruit the whole of his version, and who told it him.
   Indifferent: he tells the carriage, not them. Unfriendly or worse: he tells the carriage about them.
 - **Level.** 1, an old soldier, for his statblock.
-- **Statblock.** The NPC Agent's, data/npcs/bragga.json in the repository: NPC Core's Infantry Soldier, weak,
-  level 1, reworded for Kurose (provisional).
+- **Statblock.** data/npcs/bragga.json in the repository: NPC Core's Infantry Soldier, weak, level 1, reworded for
+  Kurose (provisional).
 
 **Person · The seasick knight.** A freelance off the ferry, bound for the hiring hall (card `seasick-knight`).
 Starts indifferent.
@@ -2735,8 +2735,8 @@ Starts indifferent.
 - **Each step.** Friendly or better: at the Day Board she is a face who nods to them. Indifferent: a freelance
   like any other. Unfriendly or worse: she tells the hall about the uniforms who laughed.
 - **Level.** 2, a freelance knight, for her statblock.
-- **Statblock.** The NPC Agent's, data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier,
-  level 2, reworded for Kurose (provisional).
+- **Statblock.** data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier, level 2, reworded
+  for Kurose (provisional).
 
 **Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, a very honest man: what he
 may not say, he says he may not, and what the founders keep, he leaves unsaid. Starts indifferent to the six, and
@@ -2756,8 +2756,8 @@ island knows, and nobody on the island says so.
 - **Level.** 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
   equals of the founders". The table never sees it. What it tells them comes through play: nothing they try on him
   works, he sees what they hide with no roll, and no check of theirs finds out who he is.
-- **Statblock.** The NPC Agent's, data/npcs/mordant.json in the repository: NPC Core's Peerless Healer, raised to
-  level 15 and made a skeleton, for talk only (provisional).
+- **Statblock.** data/npcs/mordant.json in the repository: NPC Core's Peerless Healer, raised to level 15 and made
+  a skeleton, for talk only (provisional).
 
 **Handout · The note on the desk.** Its words are the scene's: *T. Six of six. Keep them together. Talk to me
 before anyone talks to them. S.*, or, if one recruit is made, *T. Five of six. The sixth is made. Keep them
@@ -2793,8 +2793,8 @@ indifferent to the six.
   one who signs).
 - **Knows.** Freely: the official history, the rules and the day. Pressed: *operational requirements*. Never: what
   he does not know himself, the Council's sealed record of 4721.
-- **Statblock.** The NPC Agent's, data/npcs/takamine.json in the repository: NPC Core's Advisor, level 5, reworded
-  for Kurose, talk only (provisional).
+- **Statblock.** data/npcs/takamine.json in the repository: NPC Core's Advisor, level 5, reworded for Kurose, talk
+  only (provisional).
 
 **Person · Wren.** The comms officer, the voice in the six's ear, who gives them the facts and will not choose for
 them. Starts indifferent.
@@ -2806,8 +2806,8 @@ them. Starts indifferent.
 - **Known by.** Society, easy (13): the voice on the net, who calls herself Wren.
 - **Knows.** Freely: the count, the siren's four tones, and who may declare the Event. Never: an opinion on what
   they should do.
-- **Statblock.** The NPC Agent's, data/npcs/wren.json in the repository: NPC Core's Messenger, level 2, reworded
-  for Kurose, talk only (provisional).
+- **Statblock.** data/npcs/wren.json in the repository: NPC Core's Messenger, level 2, reworded for Kurose, talk
+  only (provisional).
 
 **Person · Section Officer Vetch.** The six's section officer: petty, frightened of his superiors, and hardly ever
 right on the merits. Starts unfriendly to Section Nine.
@@ -2820,8 +2820,8 @@ right on the merits. Starts unfriendly to Section Nine.
   the other kind.
 - **Known by.** Society, easy (13): a section officer of long standing, who knows every form on the island.
 - **Knows.** Freely: every rule and every form. Pressed: *operational requirements*, which is all he knows.
-- **Statblock.** The NPC Agent's, data/npcs/vetch.json in the repository: NPC Core's Inspector, level 3, reworded
-  for Kurose, talk only (provisional).
+- **Statblock.** data/npcs/vetch.json in the repository: NPC Core's Inspector, level 3, reworded for Kurose, talk
+  only (provisional).
 
 **Person · Hulda Brack.** The minotaur woman who runs the machine shop, who takes no side, and wants only machines
 that come home. Starts indifferent.
@@ -2833,8 +2833,8 @@ that come home. Starts indifferent.
 - **Known by.** Crafting or Society, easy (13): the fitter's shop, Whale Night's nineteen burst guns, the plate.
 - **Knows.** Freely: certificates, plates and the shop. Never, before the third morning: which machines will be
   theirs, and what each one is like. She keeps that for Hangar Two.
-- **Statblock.** The NPC Agent's, data/npcs/brack.json in the repository: NPC Core's Guildmaster, level 8,
-  reworded for Kurose, talk only (provisional).
+- **Statblock.** data/npcs/brack.json in the repository: NPC Core's Guildmaster, level 8, reworded for Kurose,
+  talk only (provisional).
 
 **Person · Thunderclap Mitsu.** Of Section Eight, the six's own year, named for her voice and set on beating
 Section Nine at everything: the six's first rival, from Assembly. Starts unfriendly to the six.
@@ -2844,8 +2844,8 @@ Section Nine at everything: the six's first rival, from Assembly. Starts unfrien
 - **Each step.** Indifferent: a rival who respects them, and says so loudly. Friendly: she takes their side
   against anybody but themselves. Unfriendly: every dare and every bet. Hostile: she tells on them.
 - **Known by.** Society, easy (13): Section Eight's loudest recruit.
-- **Statblock.** The NPC Agent's, data/npcs/mitsu.json in the repository: NPC Core's Gnome Daredevil, level 1,
-  reworded for Kurose and made orc-blooded, talk only (provisional); met again at the Canteen.
+- **Statblock.** data/npcs/mitsu.json in the repository: NPC Core's Gnome Daredevil, level 1, reworded for Kurose
+  and made orc-blooded, talk only (provisional); met again at the Canteen.
 
 **Person · Ren.** Of Section Eight, brilliant at sums, terrible at verse, and Thunderclap Mitsu's sweetheart.
 Starts indifferent.
@@ -2853,8 +2853,8 @@ Starts indifferent.
 - **Wins.** Kindness about his poems; help with anything but sums.
 - **Loses.** His poem read aloud (an enemy for a day).
 - **Known by.** Society, easy (13): Section Eight's mathematician.
-- **Statblock.** The NPC Agent's, data/npcs/ren.json in the repository: NPC Core's Astronomer, level 1, reworded
-  for Kurose, talk only (provisional); met again at the Canteen.
+- **Statblock.** data/npcs/ren.json in the repository: NPC Core's Astronomer, level 1, reworded for Kurose, talk
+  only (provisional); met again at the Canteen.
 
 **Person · Section Officer Kanbara.** Section Four's officer, a young strix, exact and fair. Seen at Assembly, not
 spoken to: met later.
@@ -2877,9 +2877,8 @@ speak. Starts indifferent.
 - **Each step.** Friendly: she fits their kit herself, and it fits. Indifferent: the queue, and Section Nine is
   last in it. Unfriendly or worse: every plate of theirs is checked twice, and everything takes longer.
 - **Known by.** Crafting or Society, easy (13): the Certifying Fitter, whose plate is on every machine.
-- **Statblock.** The NPC Agent's, data/npcs/evangeline.json in the repository: NPC Core's Gadgeteer, level 12,
-  reworded for Kurose, for talk, all Book One. Her Perception is +25, for the fitter's look
-  (`scenes/B1.C1.E1.S4.md`, The numbers).
+- **Statblock.** data/npcs/evangeline.json in the repository: NPC Core's Gadgeteer, level 12, reworded for Kurose,
+  for talk, all Book One. Her Perception is +25, for the fitter's look (`scenes/B1.C1.E1.S4.md`, The numbers).
 
 ### How a scene is written here
 

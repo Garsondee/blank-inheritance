@@ -33,7 +33,7 @@ export const norm = (s) => s.replace(/\s+/g, ' ').trim();
 export const noteKey = (raw) => hash(norm(raw.replace(/^\s*>\s?/gm, '').replace(/\*\*/g, '')));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
-const NOT_SCANNED = new Set(['ledger/notes.md', 'ledger/corrections.md', 'ledger/RUN-LOG.md', 'ledger/changes.md', 'ledger/STATE.md']);
+const NOT_SCANNED = new Set(['ledger/notes.md', 'ledger/corrections.md', 'ledger/changes.md', 'ledger/STATE.md']);
 
 export function cardNameTests(cards) {
   const out = [];
