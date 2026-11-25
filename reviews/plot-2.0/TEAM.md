@@ -70,6 +70,16 @@ read the characters actual story at all. This is a big red flag I'm afraid." Her
 anything, a high Deception DC, and her secret makes her Baldwin's eyes on the island, a high Perception; the sheet had
 neither. A hand-over that asks for a person names their brief, and the Boss reads it before reporting them.
 
+**People are people** (25 November). Every person in the plot has inner motives, things they won't speak about and
+things they cover up, and can lie. Their Deception fits their life. Nobody is written as somebody who "never lies"
+or "does not lie": the plot says what they tell truly, to whom, what they keep back, and why. This was the fourth time
+in four days that "never lies" had been read literally (Manako, Doctor Mordant, Takamine, then Evangeline's sheet and
+the brief meant to rebuild it). Ingram: "Can we not just assume that characters have internal motivations, things
+they don't want to speak about or things that they are covering up? If I ever said she didn't lie it was
+specifically in that she tells the players the truth which is that the few Mitflits in the city are treated like
+vermin." The one literal case is Mr. Ibuki's Fey curse, her own idea (C83). The plot check and the NPC Agent's check
+fail on the phrase anywhere else.
+
 ## The line, for one scene
 
 0. **Opened** (Boss). The scene's working file is made by `node tools/line.mjs open <section id> "<Scene N · Title>"`,

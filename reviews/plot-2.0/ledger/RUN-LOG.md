@@ -1478,7 +1478,7 @@ changed: the chemist, the contact that should not be possible, three parties und
 the Works Yard, Book Two and Book Three) became stale for the cast session's cards before they could be stamped,
 so they wait for that session, with the Manako part of each checked. Sixteen more are stale for other changes too,
 among them the empty cradle and Yours, and mine, which this pass changed. The fitter's card also says that she
-never lies; your own words for her (C17) support it, so it stands unless you say otherwise.
+never lies; your own words for her (C17) support it, so it stands unless you say otherwise. *Corrected 25 November (C103): she never said it. Her words for her were that she speaks the harsh truth, which is that the few mitflits in the city are treated like vermin, and the line is gone.*
 
 ---
 

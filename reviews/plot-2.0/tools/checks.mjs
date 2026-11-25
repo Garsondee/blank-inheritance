@@ -13,6 +13,7 @@ import { placesChecks } from './places.mjs';
 import { parseCard, judgeCard, cardContext } from './card.mjs';
 import { parseArt } from './reader/model.mjs';
 import { attributionBySection, ATTRIBUTION_IS_ERROR } from './attribution.mjs';
+import { findHonesty } from './honesty.mjs';
 
 /** What a scene's mechanics card is judged against (card.mjs): the gallery, ART.md's pictures, the places, the cards. */
 export function cardContextFor(root, sections, cards) {
@@ -347,6 +348,14 @@ export function runChecks(root = ROOT) {
   for (const a of attributionBySection(sections)) {
     const kinds = Object.entries(a.kinds).map(([k, n]) => `${k} ${n}`).join(', ');
     (ATTRIBUTION_IS_ERROR ? err : warn)('attribution', `${a.id} ("${a.title}"), from line ${a.line}: ${a.count} mark${a.count > 1 ? 's' : ''} of who wrote what (${kinds}). Fold the reason into the prose (N054)`);
+  }
+
+  // ------------------------------------------------------------ people are people: no "never lies" as a trait (C103)
+  for (const f of ['DEPTH.md', 'ledger/voices.md', 'ledger/cards.md']) {
+    if (!exists(root, f)) continue;
+    for (const h of findHonesty(read(root, f))) {
+      err('honesty', `${f}:${h.line}: "${h.text}". Say what the person tells truly, to whom, what they keep back, and why (C103, HOUSE-STYLE rule 17)`);
+    }
   }
 
   // ------------------------------------------------------------ files that are named must exist

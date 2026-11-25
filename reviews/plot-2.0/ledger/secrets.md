@@ -284,7 +284,7 @@ mark: ◆ D86, D87 · ◇ its name; the east shed; the four stages
 
 ## S-evangeline · Evangeline is Baldwin's spy, and will take the ship
 truth: The Certifying Fitter has been Baldwin's eyes on the island for thirty-six years, by her own choice, and thinks of herself as his heir. She signs the six out for Bell Street with live rounds. She takes the fuel, opens the buried ship alone and finds the rescue crew. In Book IV she wakes them herself, tells them that stopping the rifts comes before the rescue, and leaves with the ship. She also helped to build Baldwin's machine, and saw what the Watcher would do with its gun. She manages her own people as a resource: her register tells his charitable Home whom to send for, and the best of them go on to his workshops. They think they have been helped. The ends she has in view are the ship, and home.
-cover: A brisk, exact craftswoman, and the six's friend. Everything she says in Book I is true.
+cover: A brisk, exact craftswoman, and the six's friend, who says the harsh truth about how the city treats mitflits.
 holders: Baldwin. Nobody else.
 table: B4.C15/the-rug
 six: B4.C15/the-rug

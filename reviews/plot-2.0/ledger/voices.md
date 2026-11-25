@@ -141,7 +141,7 @@ as-of: R2
 speaks: Doctor Mordant
 wants: To keep six recruits together and alive, and to know what his screen is looking at.
 fears: That he has let six children into machines on the strength of a test he does not yet trust.
-never: Lie: what he may not say, he says he may not, or leaves unsaid. Say what the screen is for before he is permitted.
+never: Say what the screen is for before he is permitted. Tell what the founders keep.
 knows: Six of six, on the first six people he ever screened, or five of six if one of them was made, not born, because a made recruit tests clean (D160). And if one of them is of a hidden people, what they are: he has told that recruit, privately, that he has seen it and will keep it (D161).
 says: A new screen that says yes six times running is either broken, or it is looking at something. I would not tell six recruits which until I knew. So I am taking the island's blood.
 next: Screens everybody on the island in the week after the third day. Says what he found in Chapter Four.
@@ -155,7 +155,7 @@ as-of: R2
 speaks: Rand, in green ink
 wants: A goddess's arm, out of a rift. For that it needs pilots.
 fears: That the six will be split up, or kept safe.
-never: Speak. Trust anybody. Sign anything false.
+never: Speak. Trust anybody. Sign with any name but its own.
 knows: Everything on paper on the island, read at night: it crosses from the city on its kite. It read the doctor's note on the night it was written. Where it lives, nobody on the island knows, the doctor included.
 says: Kept together. Kept in machines. The grabs and the winches, and no heroics.
 next: Orders the six to the Point, as a matter of medical fitness.
@@ -169,7 +169,7 @@ as-of: R2
 speaks: Evangeline Bright
 wants: To be asked. And the ship.
 fears: Nothing that shows.
-never: Sign for something unsafe. Say anything false. Let her face tell anybody anything.
+never: Sign for something unsafe. Let her face tell anybody anything.
 knows: Six carriers in one section. That one of the things walked past her. That the recruits came back from the city with one man's handwriting.
 says: One of them went past me as if I were a post. I told the Deputy Director what I told the recruits: I stood still. I have told somebody else rather more.
 next: Audits the stores, because a policeman asked a question. Finds what the quartermaster has been doing, and certifies only what is true. Signs six machines back.
@@ -210,7 +210,7 @@ as-of: R2
 ## V-taka · Taka
 speaks: Taka
 wants: Nothing. He likes them.
-never: Lie to them. Betray them. Turn on his own section either.
+never: Betray them. Turn on his own section either.
 knows: What the mess says, table by table.
 says: Half the mess wants you shot and the other half wants to shake your hand, and it is the same half before and after supper.
 next: Tells them what nobody official will.
@@ -485,7 +485,7 @@ as-of: R2
 ## V-kiri · Kiri
 speaks: Kiri
 wants: The whole city to look up, at once.
-never: Wait for a letter to be answered. Lie to a room.
+never: Wait for a letter to be answered. Ask a room to look without telling it why.
 knows: That twenty gods looked at the harbour, and not one bell rang.
 says: No bell rang. I am going to write that on every wall with a violet mark on it, and then I am going to ask people in.
 next: The slogan. Shows without lenses, for now.

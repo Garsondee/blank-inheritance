@@ -150,7 +150,7 @@ evening he was given it, and the evening it slapped somebody in the face for cha
 yours in the present.
 
 **What two hundred years did.** The rogue became a doctor, the steadiest hand on the island. He became the man who
-keeps the rules he thinks stupid, says so, and keeps them (yours: he never lies). ◇ But he keeps the island's
+keeps the rules he thinks stupid, says so, and keeps them (yours: he is very honest). ◇ But he keeps the island's
 silences, and in the autumn of 4879 two of them crossed his desk in one week. The Lid's test had taken three
 technicians, and the Directorate filed them as dead in a boiler explosion: he knew that what a rift takes is not
 dead. And a young chemist had struck at something with an eye in a clean laboratory, and he signed him out for
@@ -192,7 +192,7 @@ Book Four: Rand reads the stone.
 
 **What he gives, if he is theirs.** ◇ Between the stages of the fight against the Benefactor, the six are patched.
 And his signature on the Charter needs his right hand: the old signature is "a two-hundred-year-old signature on a
-charter that looked like a doctor's scrawl", because the hand wrote it. Rand signs nothing false.
+charter that looked like a doctor's scrawl", because the hand wrote it. Rand signs everything with its own name.
 
 ---
 

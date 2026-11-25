@@ -1199,8 +1199,10 @@ comfortable for anybody. It makes people uneasy. It also makes her the last pers
 would suspect of keeping a secret.
 
 (How she talks: "like an autistic person with very little filter on what they say". How that squares with a spy:
-she has no filter on what she thinks of people, and a perfect one on what she does. She never lies. She simply
-never mentions it, and the most outspoken person on the island is never asked what she has left out.)
+she has no filter on what she thinks of people, and a perfect one on what she does. What she says plainly is the
+harsh truth about how the few mitflits in the city are treated, which is like vermin, even when it makes the room
+uncomfortable. What she does, she never mentions, and when covering it needs a lie she tells one without a
+flicker. The most outspoken person on the island is never asked what she has left out.)
 
 She treats other mitflits as the heads of great firms treat their workers: as a noisy, complicated resource, to be
 counted, placed and managed. She does not wish them harm. She thinks most of them would be better off told what to
@@ -2555,9 +2557,9 @@ indifferent.
 - **Statblock.** The NPC Agent's, data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier,
   level 2, reworded for Kurose (provisional).
 
-**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, who never lies: what he may
-not say, he says he may not. Starts indifferent to the six, and friendly to a hidden recruit once he has told them
-(D161).
+**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, a very honest man: what he
+may not say, he says he may not, and what the founders keep, he leaves unsaid. Starts indifferent to the six, and
+friendly to a hidden recruit once he has told them (D161).
 
 - **Wins.** Honesty; and accepting the rule he keeps without pushing him to break it.
 - **Loses.** Trying to trick or press him into breaking it; going through his papers.
@@ -2565,7 +2567,7 @@ not say, he says he may not. Starts indifferent to the six, and friendly to a hi
   else talks to them. Friendly: he answers fully, inside his rule, and keeps their secrets. Indifferent: he
   answers by the book. Unfriendly or worse: he says only that he is not allowed to.
 - **Known by.** Medicine or Society, easy (13), at the six's level, not his: what the island's staff know of him
-  (head of Medical, never lies, does everything left-handed). Nothing deeper is learned this way: his level for
+  (head of Medical, plain-spoken, does everything left-handed). Nothing deeper is learned this way: his level for
   talk (15) guards the rest.
 - **Knows.** Freely: what his screen does in general, and the cuff's answer. Pressed: that he is not allowed to
   say what irregular means. Never: what it means, or whose initial the S. is.
@@ -2596,7 +2598,8 @@ offence of the scrubbing-brush kind, with the day. An entry is answered with a s
 The book is read again at the Hearing, whose pass decides what its entries weigh there.
 
 **Person · Deputy Director Takamine.** A fair and careful man, standing in for four absent founders, who answers
-the question he is asked, and never lies. Starts indifferent to the six.
+the question he is asked as plainly as he can, and leaves unsaid what the island does not talk about. Starts
+indifferent to the six.
 
 - **Card.** `takamine`
 - **Wins.** A straight question, asked respectfully; a recruit who does their duty without being told twice.
@@ -2680,7 +2683,8 @@ he says one word: met later, at Hangar Two.
 - **Statblock.** Met later: at Hangar Two.
 
 **Person · Evangeline Bright.** The Certifying Fitter, on her crate by the stores door, measuring the recruits.
-Nothing she says in this Book is a lie. At Assembly she does not speak. Starts indifferent.
+She says the harsh truth about how the city treats mitflits, and keeps what she does to herself. At Assembly she
+does not speak. Starts indifferent.
 
 - **Wins.** Kit kept as it should be (boots, belts, buckles); a machine brought back; a plate checked without
   being told.
@@ -3108,14 +3112,14 @@ Talk to me before anyone talks to them. S.*
 
 (Who he is. One of the four founders, and the only one your players meet at once. He cannot tell them what
 irregular means, because the Directorate does not want anybody to know who its compatible pilots are before it
-does. He thinks the rule is stupid, says so, and keeps it. He never lies: what he may not say, he says he may not,
-or leaves unsaid. That is how he has kept the founders' secrets for two hundred years. He asks for mothers' names
-because he suspects that the marker runs through mothers. The screen is new this spring. These six are the first
-people he has ever tried it on, and six of six is why his note is so short. A new screen that says yes six times
-running is either broken or looking at something, so he folds it away after the six, and Section Eight, behind
-them on the benches, get the ordinary medical: the scales, a chest, a light in the eyes. T. is Takamine, the
-Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten.
-A sharp table may wonder whose initial it is, and nothing in the room tells them.)
+does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says
+he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid. He asks for
+mothers' names because he suspects that the marker runs through mothers. The screen is new this spring. These six
+are the first people he has ever tried it on, and six of six is why his note is so short. A new screen that says
+yes six times running is either broken or looking at something, so he folds it away after the six, and Section
+Eight, behind them on the benches, get the ordinary medical: the scales, a chest, a light in the eyes. T. is
+Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island
+has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them.)
 
 (A made recruit. A recruit who was made, not born, has no mother's maiden name to write, and leaves the line
 blank, or writes their maker's. The doctor reads that line first, and is not surprised by what comes back: he
@@ -3159,9 +3163,9 @@ counts, must be kept together at any cost. Where it lives is for the six to find
   heard a different word; nobody can say why, and it is a road to what irregular means. *Who was told privately.*
   A hidden recruit has the doctor for a friend, and he keeps their secret always. *Who refused.* The doctor writes
   *deferred*, and asks once more at the second queue.
-- **Cannot happen.** He cannot be made to say what irregular means, and he does not lie to get out of it. He says
-  that he is not allowed to say. Nobody hears another recruit's word unless that recruit tells it, and no roll
-  tells the others that a recruit is hiding. Nobody is made to give blood.
+- **Cannot happen.** He cannot be made to say what irregular means: he says that he is not allowed to say. Nobody
+  hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is
+  hiding. Nobody is made to give blood.
 
 **The mechanics.** A talk · level 1 · six players
 
@@ -3273,12 +3277,12 @@ forward, and the joining fortnight went with it. Every speaker assumes nothing, 
 them. First Period, the next scene, has the count, the founders' picture and Whale Night, so nobody here teaches
 them: each speaker points at Mister Ota instead.)
 
-(What each of them leaves out. Takamine never lies, and he still gives a modified truth. He is one of the senior
-staff, who know who the four are, but not the Council's sealed record of 4721. So his history of 4721 is the
-official account, which he believes: the lighthouse, and the lost. The four's fumbled vial is sealed, and the lost
-are alive. What the rift left behind was a ship and its makers' work. His chairs are a true sentence that the hall
-takes for a memorial, and he says no date that would tell a sharp table how long the four have lived. Who asked
-the gods was Rupiah. The dig's purpose, the Gifts' makers, and what stood in Bell Street, a guest and a
+(What each of them leaves out. Takamine is a very honest man, and he still gives a modified truth. He is one of
+the senior staff, who know who the four are, but not the Council's sealed record of 4721. So his history of 4721
+is the official account, which he believes: the lighthouse, and the lost. The four's fumbled vial is sealed, and
+the lost are alive. What the rift left behind was a ship and its makers' work. His chairs are a true sentence that
+the hall takes for a memorial, and he says no date that would tell a sharp table how long the four have lived. Who
+asked the gods was Rupiah. The dig's purpose, the Gifts' makers, and what stood in Bell Street, a guest and a
 constable's shot, are left out, and every sentence that he says is true. Wren and Brack leave nothing out: they
 are the honest instruments in the room. Vetch reads what he knows, which is only what the card says.)
 
@@ -3287,7 +3291,7 @@ came back irregular, a made recruit's *clean*, and a refusal's *deferred*. What 
 he keeps. Her key opens everything on the island that carries a plate, and that includes a filing cabinet. She
 knows how many carry the marker, she knows what irregular means, and she knows what her patron will want: people
 who might one day be able to wake the machines under the tarpaulin, and after them a ship. She is taking their
-measure. None of that shows, and nothing she says in this Book is a lie.)
+measure. None of that shows.)
 
 (The nine crests are the Nine Gifts. Three of the plates under them have Baldwin's stamp behind the brass, and a
 sharp eye can see that those three sit a hair proud of the others, as if they had once been lifted. Nobody on the
@@ -3691,8 +3695,8 @@ matter, and Chapter Three says why.)
   **kept**, or **broken**. If one of the six says the girl's name aloud in that hall, somebody at the staff table
   makes a note, and somebody in the kitchen tells Mr. Kudo that a recruit asked. *Section Four:* the first word
   between the two sections, and who said it.
-- **Cannot happen.** Taka does not lie, boast, or go quiet on them. Nobody tells them more about the Young One
-  than the papers print.
+- **Cannot happen.** Taka does not boast, or go quiet on them: he likes them, and tells them what he knows. Nobody
+  tells them more about the Young One than the papers print.
 
 ### Scene 11 · Flood Tunnel Clearance
 
@@ -4856,8 +4860,8 @@ name.)
   memory that her patron has no key to, and she says so, in her own way, on the night she takes the ship. *The
   forty-one:* **asked about**, or missed. *Nobu:* who noticed, and what he said: that he has not been sleeping.
   *The promise:* **asked for**, or not.
-- **Cannot happen.** She does not thank anybody. She does not lose her temper. Nothing she says is false. The
-  audit finds nothing against the quartermaster.
+- **Cannot happen.** She does not thank anybody. She does not lose her temper. She certifies only what is true.
+  The audit finds nothing against the quartermaster.
 
 ### Scene 5 · The sack
 
@@ -5813,8 +5817,8 @@ personally.)
   heard it, and Kiri respects them for it. **Reported:** forty kind people are arrested under the statute within
   the week, on the six's word. The Slope's standing falls two steps, and Kiri never forgives it. **Kept to
   themselves:** the clock that nobody can see goes on running.
-- **Cannot happen.** There is no monster, no lens and no crime in that room. Kiri does not lie to them. Nobody
-  says the old man's name.
+- **Cannot happen.** There is no monster, no lens and no crime in that room. Kiri tells them plainly what Cicada
+  believes, because she wants them to look up, and a lie would spoil it. Nobody says the old man's name.
 
 ### The Counting House
 
@@ -6242,8 +6246,8 @@ else, and is the hard voice on the island from then on.)
 - **Landings.** *Section Four:* **allies**, or **rivals**. Allies, they hold the small square for the six on the
   night of Bell Street. Rivals, they are sent there anyway, and do it by the book. *The Lance:* what each of the
   three made of them. *The case:* who noticed, and who asked.
-- **Cannot happen.** The Young One says nothing false about the case: it is for his eyes. Captain Oshiro does not
-  resent them aloud.
+- **Cannot happen.** The Young One will not discuss the case: it is for his eyes. Captain Oshiro does not resent
+  them aloud.
 
 ### The discredited papers
 
@@ -6549,7 +6553,7 @@ learns it in Book Two, from people who are simply glad to see family.)
 - **Landings.** *What he told them:* a marker, a kind of Frame, and that they are far from the only ones. *What
   they asked that he could not answer,* in their own words. He writes each question down, and in Book Two he
   answers every one of them, in order.
-- **Cannot happen.** He does not say what the marker is a trace of. He does not lie about it.
+- **Cannot happen.** He does not say what the marker is a trace of: he says that he may not.
 
 ### Visiting Day
 
@@ -7074,8 +7078,8 @@ misses everything.
 (What it says. The island looks after its own, and keeps the paper. The ward's book is the only place where every
 bruise in Book One is written down.)
 
-**Regulars.** *Doctor Mordant,* who keeps late hours, works one-handed, and never lies. Friendly, he sees any of
-the six at any hour, and a pilot who is hurt is patched before a walk. He is never unfriendly: he only becomes
+**Regulars.** *Doctor Mordant,* who keeps late hours, works one-handed, and is very honest. Friendly, he sees any
+of the six at any hour, and a pilot who is hurt is patched before a walk. He is never unfriendly: he only becomes
 more exact. *The hand,* which keeps its own hours.
 
 **The boon.** *Patched.* You wake with all your Hit Points, and whatever a night's rest and a doctor can mend is
@@ -7428,11 +7432,12 @@ who came to look at it kindly. They saw it at a magic show, and cannot prove tha
 is the right amount.)
 
 (If the room knows them. A recruit whose face has been in the papers, or who has arrested somebody's friend, is
-recognised, and the room goes quiet. Kiri does not lie to a room. She says that one of them is from the island,
-that they came in a coat like everybody else, and that they are welcome. A few people go quietly down the stair.
-Then she asks the player, in front of the rest: will you stay, and look? You can still report us in the morning.
-The Anchor watches them all the way down, and from tonight he knows that face. And if the six reported her back
-room in Chapter Three, he turns that player away at the stair, politely, and the basin is somebody else's.)
+recognised, and the room goes quiet. Kiri wants the room to trust what it is about to see, so she tells it the
+truth: she says that one of them is from the island, that they came in a coat like everybody else, and that they
+are welcome. A few people go quietly down the stair. Then she asks the player, in front of the rest: will you
+stay, and look? You can still report us in the morning. The Anchor watches them all the way down, and from tonight
+he knows that face. And if the six reported her back room in Chapter Three, he turns that player away at the
+stair, politely, and the basin is somebody else's.)
 
 **To run it.** About five minutes for a show, and twenty for the basin.
 
@@ -8830,7 +8835,7 @@ tells them what she passed on, one thing from each Book, by name. If she signed 
 so, and says what she expected to happen there, and that it did not. And she tells them why. They stole from us.
 They killed the ship. I am going to save their world for them, and then they are going to say thank you.
 
-She does not gloat, and she does not lie.
+She does not gloat, and this time she tells them the whole truth.
 
 (Why here. She turns at the worst possible moment, and it is meant to hurt: the sky open, the city emptying, the
 one thing that could help rising out of the ground without them, and her voice, which they like, explaining it. It

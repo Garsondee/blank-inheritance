@@ -23,7 +23,7 @@ is: A founder: an elf oracle, the son of elvish nobility, who asked the gods whe
 ## shucks · Shucks
 kind: person
 names: Shucks | Doctor Mordant | Mordant
-is: A founder: a skeleton with a rogue's past and a doctor's hands. Head of medical. He takes the six's blood, and never lies. His blood screen is new this spring: the six were the first people he ever tried it on.
+is: A founder: a skeleton with a rogue's past and a doctor's hands. Head of medical. He takes the six's blood. He is very honest: what he may not say, he says he may not, and the founders' secrets he leaves unsaid. His blood screen is new this spring: the six were the first people he ever tried it on.
 
 ## rand · Rand
 kind: person
@@ -66,7 +66,7 @@ kind: person
 names: Evangeline Bright | Evangeline | the Certifying Fitter | the fitter
 born: 4750~
 ages: 21@4771, 113@4863, 135@4885, 156@4906, 171@4921
-is: The Directorate's Certifying Fitter: a mitflit of the door-keepers' line, brisk, exact and likeable. Baldwin's spy and heir, by her own choice. She helped to build his machine. She steals the ship, and takes its crew with her. She manages her own people as a resource, and means to go home. She talks with very little filter, never lies, and uses the harsh word when it is the true one. As Anabala's junior assistant she sat in a Gen Two machine one evening, and it woke for her; nobody asked again. She and Anabala have worked together for years, and do not get on. She is hurt, and right to be, and can be saved by empathy.
+is: The Directorate's Certifying Fitter: a mitflit of the door-keepers' line, brisk, exact and likeable. Baldwin's spy and heir, by her own choice. She helped to build his machine. She steals the ship, and takes its crew with her. She manages her own people as a resource, and means to go home. She talks with very little filter, and uses the harsh word when it is the true one: above all the truth about how the few mitflits in the city are treated, like vermin. She lies when she needs to, as a spy does. As Anabala's junior assistant she sat in a Gen Two machine one evening, and it woke for her; nobody asked again. She and Anabala have worked together for years, and do not get on. She is hurt, and right to be, and can be saved by empathy.
 
 ## manako · Manako
 kind: person
