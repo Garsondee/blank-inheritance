@@ -282,6 +282,11 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    stayed on the island or went on foot, there is no hearing. The knight's sword-knot; the Slope's ward purse;
    Kagami's card; Vetch's last roster. At level 6: a memento from the Slope, or from a family whose child they
    brought out.
+23. **The Proof's small fills** (part 25). ◇ all, and none changes a secret. The two's first memory of themselves is
+   whether they were holding or running when it took them. In the void they could not move. The surveyors know only
+   their instructions, and name the lord if pressed; their guard may fight for the notebooks, with a way out for both
+   sides. Every petal spent at the Proof is one the flower lacks at the walls. The flashback's sheets are outside the
+   six's budget, at the four's level, in gold.
 
 ## 9. Only she can settle
 
