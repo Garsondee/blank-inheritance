@@ -38,7 +38,7 @@ None: `DEPTH.md` has no change since the marker that names anybody, or every cop
 
 After each episode, ten facts and every copy of them are checked on a cheap model, with planted faults among them, so that the count of drifts can be seen to fall (D187).
 
-No watch has run yet. After each episode: `node tools/plot.mjs watch`, a cheap model checks the packet, then `--score` and `--record`.
+- 2026-11-25 (40412250): 10 facts checked, 2 of 3 planted faults caught, **0 drifts** found in the real story.
 
 ## In the ledger, and not in the story
 

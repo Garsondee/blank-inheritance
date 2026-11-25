@@ -1,0 +1,12 @@
+{
+ "runs": [
+  {
+   "on": "2026-11-25",
+   "commit": "4041225049ab6d30ffc1372258fb016ad9f09313",
+   "sampled": 10,
+   "planted": 3,
+   "caught": 2,
+   "drifts": 0
+  }
+ ]
+}
