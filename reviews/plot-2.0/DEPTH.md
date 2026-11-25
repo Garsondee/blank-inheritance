@@ -2558,12 +2558,13 @@ Its words:
 **Rule · Found and taken.** What the six find, are given, win or take in scenes.
 
 - **What it is.** The permanent items a level above them, every consumable, and every winning and reward: a wager,
-  a purse, a group's thanks. Each scene says what it holds and why; the Quartermaster prices it.
+  a purse, a group's thanks. Each scene says what it holds and why, and its price comes with the scene's mechanics
+  card.
 - **How much, across a level.** Placed finds run from the level's share up to about 1.4 times it, because some
   will be missed. Level 1's finds come to about 50 credits a recruit, all in the storm drain. Level 2's come to
   about 285 a recruit, across the level.
-- **The gifts at a level mark** (six pairs of waders, a box of the first catch) are finds, made by the
-  Quartermaster as small items worth having.
+- **The gifts at a level mark** (six pairs of waders, a box of the first catch) are finds: small items worth
+  having, whose items come with the scene's mechanics card.
 
 **Rule · A hidden recruit's tell.** For a recruit of a people that is hiding.
 
@@ -4255,7 +4256,7 @@ Orderly gets the hurt up the ladder in the right order.)
 - *Nothing from the ledge.* The small tools on it are the little ones'. If somebody takes one, write it down: the
   little ones' standing falls a step, as a thrown spanner's does, and what comes back in Chapter Three does not.
 - *By morning: six pairs of proper waders,* from the machine shop, on the shop's account, the level's gift (GM Core's
-  touchstone: a memento of the adventure that earned it). What they do in water is the Quartermaster's to make.
+  touchstone: a memento of the adventure that earned it). What they do in water comes with the scene's mechanics card.
 
 **Room to show off.** All of it, at once: the room each of them took this afternoon is the tool they have now, and
 the knight's word, the panel, the light and the pipe each need a different recruit. A hero point, if you give one,
@@ -5172,7 +5173,7 @@ the same job from three clients, and one has arrested a harbour seal.
 money (Rule · The allowance). It is one line on every liberty page, and never a scene.
 
 **What there is to find this fortnight.** Level 3's finds come to about 480 credits a recruit across the fortnight
-(Rule · Found and taken). Each scene says what it holds, and the Quartermaster prices it.
+(Rule · Found and taken). Each scene says what it holds, and its price comes with the scene's mechanics card.
 
 ### The world answers
 
@@ -7114,11 +7115,10 @@ done more than a check could.
 
 Next morning there is a box at the causeway gate from the fish porters' guild: the first of the catch, on ice,
 with a tag. If they held the market still, it says: *for the ones who said stand still.* If they did not, it says:
-*for the ones who came.* Under the ice, wrapped in oilcloth, the guild has put something for each of them, which
-the Quartermaster makes: a memento of the market, and worth having. In the Plot Room their callsigns go up on the
-wall slate in paint. At the stores, Nobu has their promotion ready (Rule · Promotion): the core step first, an
-advanced weapon, which the machine shop fits overnight. And from today their allowance is sixty a day (Rule · The
-allowance).
+*for the ones who came.* Under the ice, wrapped in oilcloth, the guild has put something for each of them: a
+memento of the market, and worth having. In the Plot Room their callsigns go up on the wall slate in paint. At the
+stores, Nobu has their promotion ready (Rule · Promotion): the core step first, an advanced weapon, which the
+machine shop fits overnight. And from today their allowance is sixty a day (Rule · The allowance).
 
 ---
 
@@ -7153,7 +7153,7 @@ allowance). This week a night at the Tortoise Bath can turn, and so can the even
 the night the Counting House burns. From the night after Kiri's card, a back-street show can turn as well.
 
 **What there is to find this week.** Level 4's finds come to about 780 credits a recruit across the chapter (Rule
-· Found and taken). Each scene says what it holds, and the Quartermaster prices it.
+· Found and taken). Each scene says what it holds, and its price comes with the scene's mechanics card.
 
 **Ask each player, once this week:** what did you put on your machine that is not for fighting, and who is it for?
 
@@ -8257,13 +8257,13 @@ between one fight and the next. The first line of the first log is the one they 
 **The six reach level 5.**
 
 The next morning there is something for each of them at the causeway gate from the mill's night shift, made from
-the yard's own steel, which the Quartermaster makes: a memento of the Works Yard, and worth having. At the stores,
-Nobu has their promotion ready (Rule · Promotion): the core step first, tactical armour, 1,600 credits' worth,
-which the machine shop fits overnight. Section Nine is given the Duty Section's brassard, and from today their
-allowance is a hundred a day (Rule · The allowance). Brack's shop does every machine's refit, from its own list,
-in the first days of the week (`FRAME-SCALE.md`, step 7), and a recruit who wants another machine, and has a free
-one, changes it then, on the refit's terms. Level 5's finds come to about 1,235 credits a recruit across the level
-(Rule · Found and taken), and the mill's gift is the first of them.
+the yard's own steel: a memento of the Works Yard, and worth having. At the stores, Nobu has their promotion ready
+(Rule · Promotion): the core step first, tactical armour, 1,600 credits' worth, which the machine shop fits
+overnight. Section Nine is given the Duty Section's brassard, and from today their allowance is a hundred a day
+(Rule · The allowance). Brack's shop does every machine's refit, from its own list, in the first days of the week
+(`FRAME-SCALE.md`, step 7), and a recruit who wants another machine, and has a free one, changes it then, on the
+refit's terms. Level 5's finds come to about 1,235 credits a recruit across the level (Rule · Found and taken),
+and the mill's gift is the first of them.
 
 ---
 
@@ -8292,8 +8292,8 @@ allowance). This week a back-street show can still turn, if it has not already; 
 is in the city; and the Spoil Heap can, on the night the fitter signs the walk.
 
 **What there is to find this week.** Level 5's finds come to about 1,235 credits a recruit across the level (Rule
-· Found and taken), and the mill's gift at the mark was the first of them. Each scene says what it holds, and the
-Quartermaster prices it.
+· Found and taken), and the mill's gift at the mark was the first of them. Each scene says what it holds, and its
+price comes with the scene's mechanics card.
 
 **Ask each player, once this week:** who comes for you on Visiting Day, and what do you not tell them?
 
@@ -9518,15 +9518,15 @@ one, is for whoever gives him the word he writes on the form.
 
 **The six reach level 6.**
 
-The next morning there is something for each of them, which the Quartermaster makes: a memento of Bell Street, and
-worth having. If the street held, it is from the Slope, left at the causeway gate. If it did not, it is from a
-family whose child one of them brought out. At the stores, Nobu has their promotion ready (Rule · Promotion):
-1,900 credits, and the stores offer the core step first, a start towards advanced armour at level 8. Their
-allowance stays at a hundred a day (Rule · The allowance). Brack's shop does every machine's refit from its own
-list (`FRAME-SCALE.md`, step 7). A recruit who woke a machine at the tarp, and chose to take it, changes into it
-at this mark, on the refit's terms, and walks it for the first time at the opening of Book Two. Anybody else who
-wants another machine, and has a free one, changes it then too. Level 6's finds come to about 1,850 credits a
-recruit across the level (Rule · Found and taken), and the memento is the first of them.
+The next morning there is something for each of them: a memento of Bell Street, and worth having. If the street
+held, it is from the Slope, left at the causeway gate. If it did not, it is from a family whose child one of them
+brought out. At the stores, Nobu has their promotion ready (Rule · Promotion): 1,900 credits, and the stores offer
+the core step first, a start towards advanced armour at level 8. Their allowance stays at a hundred a day (Rule ·
+The allowance). Brack's shop does every machine's refit from its own list (`FRAME-SCALE.md`, step 7). A recruit
+who woke a machine at the tarp, and chose to take it, changes into it at this mark, on the refit's terms, and
+walks it for the first time at the opening of Book Two. Anybody else who wants another machine, and has a free
+one, changes it then too. Level 6's finds come to about 1,850 credits a recruit across the level (Rule · Found and
+taken), and the memento is the first of them.
 
 ---
 
@@ -9692,7 +9692,8 @@ plan for Bell Street. Track each regular's attitude as you would any person's. A
 Chapter One may not be in Chapter Four, and the haunt says why.
 
 **What can be found there.** The boons are the haunts' own. Anything a regular gives or a player wins is a find,
-and counts with the level it was found in (Rule · Found and taken). The Quartermaster prices it.
+and counts with the level it was found in (Rule · Found and taken). Its price comes with each haunt's mechanics
+card.
 
 ### The Spoil Heap
 
@@ -10807,11 +10808,10 @@ Book One hands it, by route, from the record.
   a player acts on it, ask how their character could know. If they find a way, it is a road, and they have earned
   it.
 
-**What each level brings.** Promotion at each mark, the core step first (Rule · Promotion; the Quartermaster sets
-Book Two's figures from GM Core's table, as Book One's were set), fitted overnight. The allowance stays at a
-hundred a day unless the Quartermaster rules a rise. Every machine's refit at each mark, from its own list
-(`FRAME-SCALE.md`, step 7). And each level's finds, across the level, unpriced, by the three roads (`GM-CORE.md`,
-direction 13, as ruled).
+**What each level brings.** Promotion at each mark, the core step first (Rule · Promotion; Book Two's figures are
+not set yet, and come from GM Core's table, as Book One's did), fitted overnight. The allowance stays at a hundred
+a day unless a rise is set. Every machine's refit at each mark, from its own list (`FRAME-SCALE.md`, step 7). And
+each level's finds, across the level, unpriced, by the three roads (`GM-CORE.md`, direction 13, as ruled).
 
 **Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
 is story yet.)
@@ -11378,7 +11378,7 @@ gone mad. Then it finds the six, who are officers now.
   it.
 
 **What each level brings.** As Book Two's: promotion's core step first, the allowance, the refit, and the level's
-finds, unpriced. The figures above level 6 wait for the Rules Agent and the Quartermaster (card bi-a67.71).
+finds, unpriced. The figures above level 6 are not set yet.
 
 **Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
 is story yet.)
@@ -11756,8 +11756,7 @@ with Aoi's face.)
   Glass Shoal, Baldwin's blackmail at the ransom has nothing to hold (D173).
 
 **What each level brings.** As the earlier Books': promotion's core step first, the allowance, the refit, and the
-level's finds, unpriced. The figures above level 6 wait for the Rules Agent and the Quartermaster (card
-bi-a67.71).
+level's finds, unpriced. The figures above level 6 are not set yet.
 
 **Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
 is story yet.)
@@ -12256,8 +12255,7 @@ silent but one. Then it finds the six, a very long way off, eating supper off a 
   home from the Glass Shoal and went with the six, or at the rift's edge with Shucks if it stayed, or still inside
   the dark. The stray, raised kindly, handed in, or starved.
 
-**What each level brings.** As the earlier Books': the figures above level 6 wait for the Rules Agent and the
-Quartermaster (card bi-a67.71).
+**What each level brings.** As the earlier Books': the figures above level 6 are not set yet.
 
 **Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
 is story yet.)

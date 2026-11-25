@@ -904,7 +904,7 @@
    "banker": "5c27167deb5a"
   },
   "on": "2026-11-25",
-  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1.C1.E2": {
   "refs": {
@@ -1147,7 +1147,7 @@
    "calm-statute": "139a4e6aa06f"
   },
   "on": "2026-11-25",
-  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1.C2/the-bell-post": {
   "refs": {
@@ -1295,20 +1295,20 @@
  "B1.C3": {
   "refs": {
    "B1.C3": "d58c67d1d862",
-   "S-young-one": "a4fd5c5abb3e",
+   "S-young-one": "53059b310883",
    "S-mail": "ddf3f6dcb350",
-   "hyuck": "9a2d5c7d6847",
-   "shucks": "9918f7effcb5",
+   "hyuck": "db6c70a633e5",
+   "shucks": "48e91f4d3c45",
    "evangeline": "22830a1e056c",
    "aoi": "81c35f2cb189",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "brack": "3e5c75476b55",
    "nobu": "bd7009854fdd",
    "taka": "7cc0c6a0023d",
    "dreng": "886b6477c171",
    "kiri": "2c4fd74612bd",
-   "soldier": "20b60d0240ea",
+   "soldier": "156c9952b518",
    "fixer": "7a683d8d095a",
    "young-one": "88a25d3051a4",
    "anchor": "ec36422736f6",
@@ -1329,7 +1329,7 @@
    "count-book": "91179b4a5ac9"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1.C3/the-refit": {
   "refs": {
@@ -1503,7 +1503,7 @@
    "S-sap": "aa037ef47af4",
    "S-benefactor": "fc9e3f3ea69c",
    "S-unrung": "af39390e8a3a",
-   "hyuck": "9a2d5c7d6847",
+   "hyuck": "db6c70a633e5",
    "baldwin": "0fca87556af7",
    "manako": "0ba5c83e5414",
    "watcher": "d462577a8f6a",
@@ -1514,12 +1514,12 @@
    "reika": "65ef1233003b",
    "hesk": "488a20041892",
    "kiri": "2c4fd74612bd",
-   "soldier": "20b60d0240ea",
+   "soldier": "156c9952b518",
    "pip": "63af8416b6d2",
    "croglang-home": "9f4498da07f6",
    "mayor": "26bcbf8f55ff",
    "the-six": "0e4cdaa988f2",
-   "ibuki": "9c16aee6fca1",
+   "ibuki": "a6c0b28fd6c4",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
    "freelances": "6a40245aa8c6",
@@ -1534,7 +1534,7 @@
    "laughing-stock": "45b308ada6bc"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1.C4": {
   "refs": {
@@ -1543,12 +1543,12 @@
    "manako": "0ba5c83e5414",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "nobu": "bd7009854fdd",
    "commander": "5377cfc9cb81",
    "hesk": "488a20041892",
    "kiri": "2c4fd74612bd",
-   "soldier": "20b60d0240ea",
+   "soldier": "156c9952b518",
    "fixer": "7a683d8d095a",
    "anchor": "ec36422736f6",
    "pip": "63af8416b6d2",
@@ -1571,7 +1571,7 @@
    "spoil-heap": "eb46bf4acc3e"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1.C4/the-discredited-papers": {
   "refs": {
@@ -1806,7 +1806,7 @@
    "evangeline": "22830a1e056c",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "brack": "3e5c75476b55",
    "nobu": "bd7009854fdd",
    "commander": "5377cfc9cb81",
@@ -1821,7 +1821,7 @@
    "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "F1": {
   "refs": {
@@ -1851,12 +1851,12 @@
    "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "taka": "7cc0c6a0023d",
    "reika": "65ef1233003b",
    "oshiro": "c74640e1f9e4",
    "kiri": "2c4fd74612bd",
-   "soldier": "20b60d0240ea",
+   "soldier": "156c9952b518",
    "young-one": "88a25d3051a4",
    "anchor": "ec36422736f6",
    "momo": "1b86f7aedaa3",
@@ -1883,7 +1883,7 @@
    "night-tram": "475a5b2b27a1"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B2.C5": {
   "refs": {
@@ -2208,7 +2208,7 @@
    "gifts": "e91d7b42132f"
   },
   "on": "2026-11-25",
-  "how": "the third sweep's closing re-check (tools/edition/sweep3-recheck.mjs): the changed passage read back in its section"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "F4": {
   "refs": {
@@ -2534,7 +2534,7 @@
    "sap": "50e28c15bb62"
   },
   "on": "2026-11-25",
-  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B4.C13": {
   "refs": {
@@ -2795,9 +2795,9 @@
  "B5": {
   "refs": {
    "B5": "0b0a89012132",
-   "shucks": "9918f7effcb5",
+   "shucks": "48e91f4d3c45",
    "rand": "9685b00ccb26",
-   "anabala": "22a97940688c",
+   "anabala": "d17a01ad4665",
    "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "young-one": "88a25d3051a4",
@@ -2812,7 +2812,7 @@
    "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B5.C16": {
   "refs": {
@@ -4027,7 +4027,7 @@
    "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1.C4/the-second-queue": {
   "refs": {
@@ -4145,7 +4145,7 @@
    "gen-two": "94b1a75472b6"
   },
   "on": "2026-11-25",
-  "how": "the Quartermaster's holes (tools/edition/qm-holes.mjs): the changed passage read back in its section, against Rule · Promotion, Rule · The allowance and Rule · Found and taken"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "P0/before-you-read": {
   "refs": {
@@ -4303,7 +4303,7 @@
    "counting-house": "7fa3f5479756"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the Quartermaster named in the GM's text (tools/edition/quartermaster-d7.mjs): the changed passage read back in its section"
  },
  "B1/the-spoil-heap": {
   "refs": {
