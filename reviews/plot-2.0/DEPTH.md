@@ -1722,7 +1722,11 @@ tram.)
 - **A player would rather not answer one of the four tonight.** Leave it blank. Ask it again at that recruit's first
   liberty, and write it in then.
 - **A player cannot come tonight.** Make their recruit with them before the first evening of play, and ask the four
-  questions then. Their letter is waiting for them.)
+  questions then. Their letter is waiting for them.
+- **A player asks to play a mitflit.** Yes (D182). Nothing on the page or in the terminal offers it, so ask nothing
+  of the others. The Rules Agent builds the ancestry, and the scenes that carry a mitflit in the intake bend for them:
+  the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone. Write it in
+  the record of the six.)
 
 **The letter.** At the end of the evening each player is given a letter with their recruit's name typed on it
 (Handout · The letter). The printed reporting date has been ruled through, *Moonday next* is written beside it in
@@ -2153,8 +2157,13 @@ bluffing: an auctioneer's tell, which a player can learn.
 Mr. Ibuki is a kitsune, with one tail folded neatly into his coat: the youngest clerk in City Hall, who took the
 Liaison Office when nobody else would. He keeps the mayor's book of promises. Every promise that Okabe makes from
 his box, Ibuki writes down, and sees kept. He cannot lie: when he says anything untrue, foxfire flickers at the
-tips of his ears, and all of City Hall knows it. Every week he lunches with Mr. Pell at a corner table on the
+tips of his ears, and all of City Hall knows it. He is clever enough to have made that his fortune, and he has
+learned what a man must learn whose lies show: to choose his words, to say nothing when nothing is safer, and to
+answer a question he dislikes with a better one. Every week he lunches with Mr. Pell at a corner table on the
 waterfront: two secretaries, and Mr. Pell always brings a gift.
+
+(Why his ears are as they are. A curse, six years old, laid on him for the bravest lie ever told in the city
+(S-ibuki-curse). He has never told anybody why.)
 
 They are a double act: the showman and the stickler, *Your Worship* and *Fox*. Okabe talks over every speech that
 Ibuki writes him, and Ibuki corrects his grammar from the wings. The papers draw them as a badger and a fox, the
@@ -2168,12 +2177,14 @@ So he is building a way out in secret, from what the city already has: the trams
 Salt Dogs' tugs. Dry Jiro already sells brass tallies, each good for a seat on a Salt Dog tug on the day the city
 ends. City Hall quietly pays him to honour every one, and buys tallies for the families who cannot afford them.
 The price is that City Hall looks away from the Salt Dogs' smuggling. He knows, too, who lives in Kurose under a
-glamour, and every household in Mrs. Sen's book has a place in his plan. He has told nobody, least of all Mr.
-Ibuki, who cannot lie, and who would answer anybody who asked him: Mr. Pell included.
+glamour, and every household in Mrs. Sen's book has a place in his plan.
 
-(The two of them, as a recurring pair, and the lifeboat, with the deal with the Salt Dogs (D130). New here: the
-half of the plan that waits on Vetch's desk in Book Four. A decent man is doing a crooked thing for a good reason,
-and the person he trusts most is the one he cannot tell.)
+He has told nobody, least of all Mr. Ibuki. A man who cannot lie can still refuse to answer, but from him a
+refusal is as good as a yes, and he lunches every week with Mr. Pell.
+
+(The two of them are a pair who come back in every Book, and the lifeboat and its deal with the Salt Dogs are
+D130. Half of the plan waits on Vetch's desk in Book Four. A decent man is doing a crooked thing for a good
+reason, and the person he trusts most is the one he cannot tell.)
 
 **What it does in this Book.** One of Mr. Pell's lunchtime tips sends the six to raid the Salt Dogs' yard. So the
 mayor's own lifeboat is sent for, through the mayor's own office, written up by the secretary he cannot tell. He
@@ -2181,15 +2192,26 @@ hears of it too late to stop it without saying why, so he adds one line to the f
 for this fortnight only the Salt Dogs' tugs can bring in the catch. The tug yard has the rest.
 
 - **What the six can see.** Two hands in one folder. A small City Hall stamp on the back of a brass tally. A mayor
-  who pats his belly when he says that the line was about fish. Mr. Ibuki's ears, whenever anybody asks him
-  something he would rather not answer.
+  who pats his belly when he says that the line was about fish. Mr. Ibuki choosing his words with great care, and
+  his ears, if anybody ever pushes him into saying something untrue.
 - **What they can change.** Whether the lifeboat survives the tug yard. Raided, the tugs are the landlord's by the
   end of the week. Left alone, or saved by the third answer, they are still the city's.
 - **What sways him.** A good speech, or a hard Perception check, and he admits that he needs those tugs for
   something, and asks them to leave the yard standing. Earn his trust, and he tells them the rest. Then the secret
-  is theirs to keep, or not. Kept, they are part of the plan. Reported, the Directorate must seal the city by the
-  Bargain: the mayor is ruined, and the plan dies. Told to Mr. Ibuki, it is the honest thing to do, and Mr. Pell
-  hears it at his next lunch.
+  is theirs to keep, or not.
+
+**Where the secret can go.** Each of these is written down, and read again at Founding Day.
+
+- **Kept.** They are part of the plan, and from then on the mayor asks them for small things on the quiet.
+- **Reported to the island.** The Directorate must seal the city by the Bargain. The mayor is ruined, and the plan
+  dies.
+- **Told to Mr. Ibuki.** It is the honest thing to do. He does not repeat it, but he can no longer say that he
+  knows of no plan, and Mr. Pell, who knows how to read a careful silence, has it by the next lunch.
+- **Told to the police, the garrison, or anybody else in a uniform.** They are bound by the same law as the
+  island, and it ends where reporting it ends, a day or two later.
+- **Told to Dry Jiro.** He knows already. He is pleased that they asked, and owes them nothing for it.
+- **Used against the mayor.** He pays what is asked, and never trusts them again. His office goes on sending them
+  requests, and his warmth goes out of every one.
 
 **What comes of it.** At Founding Day, in Book Two, the penny drops for Mr. Ibuki in front of the whole city, and
 the two of them fall out over whether to confess. At the audit, in Book Three, his book of promises is the paper
@@ -2211,7 +2233,7 @@ it, Faces in the crowd, names the people in the scenes who had no names.
 | Doctor Mordant | A founder, the head of Medical | To keep six carriers together, and alive |
 | Rand | His right hand, gone rogue: it lives hidden somewhere in the city, and he does not know where | A goddess's arm, out of a rift, and pilots to fetch it |
 | The Test Pilot | A founder, though nobody says so: a gnoll in the worst machine on the island | Pilots who are harder to kill |
-| Section Officer Vetch | Petty, frightened, and never right on the merits | Two more years, and his pension |
+| Section Officer Vetch | Petty, frightened, and never right on the merits | Two more years, his pension, and the promotion he has waited for |
 | Section Officer Kanbara | What Vetch might have been: a young strix, exact to the minute. She has Section Four | The same promotion Vetch wants |
 | Wren | The voice in their ear | For them to choose well, and to choose for themselves |
 | Major Hesk | The duty officer the net calls Plot. He declared the Event for nothing last spring | Never to be the man who got it wrong twice |
@@ -2300,9 +2322,9 @@ Five begins as one of their troubles.)
 
 ### Faces in the crowd
 
-The people in these chapters who had no names, and four who are new. Each has a people, a way of being, and a
-reason to be in a room with somebody else, because a crowd is remembered by its quarrels. They answer a note that
-asked for them (C40), and Dry Jiro's ties to Nib and to Tama come from D132.
+The people in these chapters who would otherwise have no names. Each has a people, a way of being, and a reason to
+be in a room with somebody else, because a crowd is remembered by its quarrels (C40). Dry Jiro's ties to Nib and
+to Tama are D132.
 
 **The machine shop.** Every pilot has a crew chief, who runs beside the machine in every fight and is the bravest
 person in most of them. Deal them out at Hangar Two. Chief Marrow goes to whoever was made to wait.
@@ -2319,9 +2341,9 @@ person in most of them. Deal them out at Hangar Two. Chief Marrow goes to whoeve
   asked.
 
 (Sachi is a lashunta, from another world, and the scarf hides her antennae: on the island a glamour would wear
-through. Her tells are the scarf, which moves when there is no wind, and the answers. Doctor Mordant's screen
-found her out in its first week, and he has said nothing, and will not. Her sister is Miss Nami, the
-schoolmistress in the laundress's book.)
+through. Her tells are the scarf, which moves when there is no wind, and the answers. Doctor Mordant saw what she
+is the first time she came to Medical, as he sees every hidden person, and he has said nothing, and will not. Her
+sister is Miss Nami, the schoolmistress in the laundress's book.)
 
 (Put any two of them on one machine and they argue. Marrow and Gribble argue about who takes the spanners, and
 both are wrong. Little Dragon and Gribble argue about fire, which one of them worships and the other plays with.
@@ -2362,10 +2384,10 @@ Visiting Day.
   admirer. She collects the Lance's cigarette cards and the Navvies' photographs from the papers, and Kage would
   rather be shot than be seen with her.
 
-(New. The gap was the six's own year: nobody of their age who is neither on their side nor against them. Mitsu is
-the rival who is not an enemy, Ren the friend, and Lark the fan who embarrasses everybody. Mitsu and Ren are the
-two first-years holding hands in the second queue, so they carry the marker. At the Board, Section Eight goes in
-first, and what Mitsu answers tells your players what the rest of their year said.)
+(Why Section Eight. Without it the six would have nobody of their own year who is neither on their side nor
+against them. Mitsu is the rival who is not an enemy, Ren the friend, and Lark the fan who embarrasses everybody.
+Mitsu and Ren are the two first-years holding hands in the second queue, so they carry the marker. At the Board,
+Section Eight goes in first, and what Mitsu answers tells your players what the rest of their year said.)
 
 **The hall of names.**
 
@@ -2408,9 +2430,9 @@ does not purr right. It is the one secret he has never sold.)
   will come at the ninth hour of a day that nobody has named. He wants a receipt for everything, and holds the
   harbour seal until he gets one. He means it kindly.
 
-(New. The Ninth Hour had no face, and it is one of the three companies in the side streets of Bell Street. He,
-Dame Ottoline and Lucky Drago are the hiring hall's three faces: the receipt, the vow and the wage. Whatever
-Brother Nine has a receipt for, his thirty do.)
+(Why he has a face. The Ninth Hour is one of the three companies in the side streets of Bell Street. He, Dame
+Ottoline and Lucky Drago are the hiring hall's three faces: the receipt, the vow and the wage. Whatever Brother
+Nine has a receipt for, his thirty do.)
 
 **From elsewhere.** Every household in the laundress's book has a name now, in the table at the reopening rally.
 One more is on this page, because he plays in public:
@@ -2479,8 +2501,8 @@ Its words:
 
 **Rule · Promotion.** D149 and D156, in credits, from GM Core's treasure and starting wealth by level.
 
-- **At Session 0.** Each recruit has 150 credits, GM Core's starting wealth for level 1, spent in the terminal on
-  what they bring from home. A Fish-Market Family recruit has 170, from Bargain Hunter.
+- **At the Induction.** Each recruit has 150 credits, GM Core's starting wealth for level 1, spent in the terminal
+  on what they bring from home. A Fish-Market Family recruit has 170, from Bargain Hunter.
 - **At Kit Issue.** The Directorate issues each recruit about 440 credits of kit: one player's share of GM Core's
   treasure for level 1 (1,750 credits for four). Section Nine is last in the queue, so each player picks from what
   is left on the docket: commercial grade and second-hand, every kind of thing still there, never the best of it.
@@ -2513,9 +2535,9 @@ Its words:
   line it was born with.
 - **In the terminal.** Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder
   books'. The automaton and the poppet are not among them (both are Pathfinder's); either can be built for Foundry
-  on request, faithful to Pathfinder's own published ancestry, if the player asks the GM a week before Session 0.
-  The android, sf2e's own made people, has SF2E's Constructed feature (a +1 circumstance bonus to saves against
-  disease, poison and radiation), and otherwise plays as anybody does.
+  on request, faithful to Pathfinder's own published ancestry, if the player asks the GM a week before the
+  Induction. The android, sf2e's own made people, has SF2E's Constructed feature (a +1 circumstance bonus to saves
+  against disease, poison and radiation), and otherwise plays as anybody does.
 - **The marker screen.** At Intake Medicals it is not a check: a made recruit tests clean (D160), and the doctor's
   result is the story's.
 - **The machines.** Through Book One a made recruit picks a Frame or a vehicle at the live-fire exercise and plays
@@ -2559,17 +2581,18 @@ Legal Lore) are ordinary ones.
 
 **Rule · The record of the six.** What you keep from the Induction. For each recruit:
 
-- **Who.** Name; people, and whether hidden (with their tell) or made.
+- **Who.** Name; people, and whether hidden (with their tell), made, or a mitflit (D182).
 - **What they chose.** Background, Lore and feat; what is left of their 150 credits.
-- **Their answers.** Road in; who is home; hope and fear; why they report on Moonday next.
+- **Their answers.** Road in; who is home; hope and fear; why they report on Moonday next. A question left blank
+  tonight is asked at their first liberty.
+- **Who they know.** Anybody in the city they already know, and any tie between two of the six.
 - **For you alone.** The class read of the six together.
 - **Nothing else yet.** Hero points start at one each on the first evening of play. Standing, attitudes and
   liberty begin in Episode One.
 
 **Handout · Steve's five lines.** For Steve alone, before the first evening: in Foundry a journal page that only
 his user can see, or a whisper, never the shared screen. Its words: *Go down. Find what is left of it. Pick it up.
-Look back at your friends. Put it in your coat.* (Waiting for you, in `FOUNDERS.md` section 11.6: *Look back*,
-without *at your friends*, so that whom he looks back at, the three or all five, is Steve's to choose.)
+Look back at your friends. Put it in your coat.*
 
 **Rule · The count.** How many of the twenty bells rang in the night, drawn by the Bell Office's twenty pens and
 read on every kitchen wireless at dawn, with the weather. The rhyme that every child in Kurose knows teaches it,
@@ -2625,8 +2648,8 @@ Directorate.
 - **Statblock.** The NPC Agent's, data/npcs/bragga.json in the repository: NPC Core's Infantry Soldier, weak,
   level 1, reworded for Kurose (provisional).
 
-**Person · The seasick knight.** A freelance off the ferry, bound for the hiring hall. She has no card yet. Starts
-indifferent.
+**Person · The seasick knight.** A freelance off the ferry, bound for the hiring hall (card `seasick-knight`).
+Starts indifferent.
 
 - **Wins.** Kindness to a seasick stranger.
 - **Loses.** Pulling rank, as the Day Board's freelances all feel it.
@@ -2719,8 +2742,8 @@ right on the merits. Starts unfriendly to Section Nine.
 - **Statblock.** The NPC Agent's, data/npcs/vetch.json in the repository: NPC Core's Inspector, level 3, reworded
   for Kurose, talk only (provisional).
 
-**Person · Hulda Brack.** The minotaur woman who runs the machine shop, the one adult with no agenda. Starts
-indifferent.
+**Person · Hulda Brack.** The minotaur woman who runs the machine shop, who takes no side, and wants only machines
+that come home. Starts indifferent.
 
 - **Wins.** Paying attention; bringing a machine back; checking the plate.
 - **Loses.** Not listening; breaking a machine through carelessness.

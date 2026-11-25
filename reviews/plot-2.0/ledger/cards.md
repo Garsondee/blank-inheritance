@@ -132,7 +132,7 @@ is: The six's section officer: petty, frightened of his superiors, and never onc
 ## brack · Hulda Brack
 kind: person
 names: Hulda Brack | Brack
-is: The minotaur woman who runs the machine shop. The one adult with no agenda.
+is: The minotaur woman who runs the machine shop. She takes no side, and wants only machines that come home.
 
 ## nobu · Nobu
 kind: person
@@ -509,6 +509,11 @@ is: A vanara boy of sixteen who repaints the violet marks for two credits a wall
 kind: person
 names: Granny Kame
 is: A yaoguai, who was a tortoise for her first hundred years. She runs the Tortoise Bath from the high desk between the two sides, who knows everybody's business and tells none of it, and keeps the second water after midnight.
+
+## seasick-knight · The seasick knight
+kind: person
+names: the seasick knight
+is: A freelance knight off the ferry on the first morning, bound for the hiring hall, seasick at the rail, who asks which way the end of the world is. Not Dame Ottoline Marsh. Kindness to a seasick stranger makes her a face who nods to the six at the Day Board.
 
 ## saba · Saba
 kind: person

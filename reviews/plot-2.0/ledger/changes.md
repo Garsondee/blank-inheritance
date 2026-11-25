@@ -117,3 +117,5 @@
 - 2026-11-25 · C106: her 'Yes Make them' to the audit: D78 now applies a correction wherever the same mistake actually is, and never turns it into a blanket rule, a required field or a check without asking her · added none · changed D78 · removed none
 
 - 2026-11-25 · C108: she left Nozomi to us; the Boss chose a court martial on the island · added D181 · changed none · removed none
+
+- 2026-11-25 · C111: a player may play a mitflit, if they ask · added D182 · changed none · removed none

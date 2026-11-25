@@ -1258,3 +1258,11 @@ summary: The fear she names: a scene that has natural alternative ways to conclu
 words: 2026-11-25 · "Also, a separate pass we might want to make over the content. "What assumptions are we making about the player's choices?" - I'll try and be clearer by naming the fear I want to avoid. What if a scene has natural alternative ways to conclude it or resolve threads within it but the scene is written to assume the players only take one route. Do we cover a range of ways in which the players might resolve a scene or resolve a challenge and do we describe the outcomes in a consistent way with that decision rippling forwards through the scene?"
 status: open
 did: REWRITE.md's "No scene assumes one route": for every scene from Book One on, list the natural ways its challenges and threads can be resolved, including ones the scene did not plan; make its landings cover them, told the same way everywhere; make each landing ripple forward, through the scene, into later scenes and into the record of Book One. Each part's report has a line on it. Closed after the separate pass that a fresh reader makes when the rewrite is done.
+
+## C111 · A player may play a mitflit, if they ask
+when: 25 Nov 2026
+where: her answer, through the Boss Agent, to "Can a player choose to play a mitflit?", raised by the rewrite of Episode 0 (part 7): D160's "any people in the books" does not settle it, since the books have no mitflit for players
+summary: Yes, if they ask. It is not offered openly at the Induction, and it is not NPCs only.
+words: 2026-11-25 · she pressed "Yes, if they ask" (the other choices shown: "offered openly at the Induction", "no, NPCs only")
+status: done
+did: D182, and a line in Episode 0's routes. The Boss filed bi-a67.66 for the ancestry, in case a player asks before the Induction.

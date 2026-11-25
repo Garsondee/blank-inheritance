@@ -1436,3 +1436,10 @@ topic: kurose
 from: C108
 in: P0/the-whole-plot-on-one-page, B1.C2.E4.S3, B1.C4/the-cells, B1/the-record-of-book-one, B1.C1.E1.S10
 status: fixed
+
+## D182 · A player may play a mitflit if they ask
+says: A player may play a mitflit if they ask. It is not offered openly at the Induction, so the Induction does not single mitflits out. If one asks, the Rules Agent builds a mitflit ancestry for players within its ruling (Small, humanoid, darkvision, no fey or gremlin traits), and the Plot Agent bends the scenes that carry it: the marker in full, which wakes the Gen Two machines (D97); the city's treatment, served last and the saucer; Evangeline and Pip seeing one of their own in the intake; and the Starstone, made for its makers' children. Nothing is built unless a player asks.
+topic: table
+from: C111
+in: E0, pending
+status: fixed
