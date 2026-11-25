@@ -1372,84 +1372,100 @@
   "refs": {
    "B1.C3/kiris-card-and-her-show": "36d689aff3a3",
    "S-bells-blind": "4924ac1b30a2",
+   "manako": "0ba5c83e5414",
    "aoi": "81c35f2cb189",
    "marrow": "da980970b0a8",
    "kiri": "2c4fd74612bd",
    "kudo": "9715b4952a86",
    "shinobu": "3ae2dea1bbf1",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
+   "suzume": "9f027a4b5a9f",
    "plink": "3394a27b94d1",
    "pomme": "be8097fb25a6",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
+   "mitflits": "32b8166c4e19",
    "slope": "80f1bea5b11e",
-   "bell-street": "470a3d06ab14"
+   "bell-street": "470a3d06ab14",
+   "blue-pigeon": "00f9032f2da2"
   },
-  "on": "2026-11-22",
-  "how": "C47: re-read NO BELL RANG and the Directorate's answer (the makers' work is invisible to the gods) against S-bells-blind's new wording; they agree, and no idiom is used"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C3/the-counting-house": {
   "refs": {
    "B1.C3/the-counting-house": "490f644e6484",
-   "S-broom": "55ea0fa8a18d",
-   "S-nobu": "5d8198b4d8c2",
-   "manako": "52029b39c23a",
+   "S-broom": "328cb1bec425",
+   "S-nobu": "c97b5fda4684",
+   "manako": "0ba5c83e5414",
    "fixer": "7a683d8d095a",
-   "the-six": "76202d237c4d",
+   "sumida": "193ef1f1a103",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
    "pell": "e9da0752b934",
    "abacus": "1ff4a3cf073a",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
+   "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
+   "sleepers": "59aa9abf9c53",
    "tally-men": "5b7e9ea2e923",
+   "kurose": "deb70d82ff29",
    "slope": "80f1bea5b11e",
+   "croglang-works": "f5e624a2c676",
    "croglang-hold": "ac7e4d6b54d0",
-   "blue-pigeon": "00f9032f2da2"
+   "blue-pigeon": "00f9032f2da2",
+   "count-book": "91179b4a5ac9"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C3/the-interview": {
   "refs": {
    "B1.C3/the-interview": "12ae62fc10f4",
+   "soldier": "20b60d0240ea",
    "sumida": "193ef1f1a103",
    "hirata": "4d9ed92be9c0",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "slope": "80f1bea5b11e",
    "bell-office": "362f799b9d92"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C3/the-ambush": {
   "refs": {
    "B1.C3/the-ambush": "43ddd28200cf",
-   "S-young-one": "92f83b24b486",
+   "S-young-one": "a4fd5c5abb3e",
+   "hyuck": "9a2d5c7d6847",
    "aoi": "81c35f2cb189",
+   "kiri": "2c4fd74612bd",
    "soldier": "20b60d0240ea",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C3/the-wall-trap": {
   "refs": {
    "B1.C3/the-wall-trap": "f9a9be14e106",
    "S-door-keepers": "a545ac0ccb9c",
    "S-gift": "ffbbfa7aa49a",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "ota": "55043055f568",
    "marrow": "da980970b0a8",
    "pip": "63af8416b6d2",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
    "alghollthu": "5ae2b13694a6",
    "door-keepers": "ef609b37e70a",
    "kurose": "deb70d82ff29"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C3/sports-day": {
   "refs": {
@@ -3164,14 +3180,15 @@
    "S-door-keepers": "a545ac0ccb9c",
    "vetch": "dd94a2f79c1a",
    "pip": "63af8416b6d2",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
+   "mitflits": "32b8166c4e19",
    "door-keepers": "ef609b37e70a",
    "rock": "c715517c895e",
    "shaft": "30df390ee62d"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C4/the-ready-room": {
   "refs": {

@@ -233,6 +233,18 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Suzume knows and never sells it. The third answer takes the crates as well, and one holds a lens; a raid's
    strongbox brings the city's reward; Suzume's card; the Pigeons keep a cloakroom for hidden people; a mitflit
    recruit walks into the back room unseen.
+18. **Chapter 3's deck, small fills** (part 20). ◇ all, and none changes a secret. Kiri's card goes through Suzume if
+   she is in their debt, or by post to the one Kiri has heard most of; if Manako's letter was answered in person, her
+   slogan is on the Slope's walls only. Abacus has taken bets on what comes on a nought since the third day. The
+   press was written off twelve years ago. The fire is run as a hazard with a clock. The newspaper seller: a note, no
+   change, the evening paper every afternoon, a motor car from the steelworks; a table that waits at the stall the
+   next afternoon finds only a parcel he left, a gift for each and his card, and at the works he is at a meeting.
+   Abacus's thanks are the evening's pot; the brigade's axe and smoke hood. Hirata, if the dozen were taken, has been
+   held since the market; her notepaper and her doctor's bag. The drain backs up because the little ones stopped
+   coming after the third day; Pip went in alone; asked in, they come back. The Soldier taught the Young One's fall;
+   he uses nets for a table that spoke for the dozen; a net and a stave left behind. Pump watch needs a line in
+   Vetch's book; the logbook goes back to the island's first winter; the knock is work left half done; the hoist
+   gate's emergency locker.
 
 ## 9. Only she can settle
 
