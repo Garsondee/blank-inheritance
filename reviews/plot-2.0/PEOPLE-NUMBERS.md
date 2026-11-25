@@ -46,7 +46,17 @@ first, and Book Two's enemies who got away.
 **How the six can get at him.** By deeds, never by a roll against his face. Asking Mr. Ibuki where the tip came
 from gives them *a gentleman from the steelworks* and his name a chapter early (the tug yard's sway). Following the
 money gets there too, as do the grey gloves at the Counting House fire, and the motor car by the canal. A Sense
-Motive against him is the long shot it should be. A critical success knows that he is lying, not what about.
+Motive against him is the long shot it should be, and it works as Player Core's Sense Motive does (pg. 409),
+rolled in secret by the GM against his Deception DC of 31 (corrected 25 November: an earlier line held a critical
+success back, and no rule allows that).
+- **Critical success.** His true intentions in that moment. What he wants them to believe, what he wants them to do,
+  and why he wants to leave the room liked. At a tip, for instance: he wants the gang broken, and its trade on the
+  market by the end of the week. That is his intention, not his secrets. It does not tell them who employs him, what
+  he knows of the grey, or the landlord's name. It is a strong lead, about a chapter early, like asking Mr. Ibuki
+  where the tip came from.
+- **Success.** That he is not behaving normally: he is steering them. Not what he wants.
+- **Failure.** What he wants them to believe: a public-spirited man with a gift.
+- **Critical failure.** A false sense of him: that he is on their side, and a friend worth keeping.
 
 **For the NPC Agent.** His sheet keeps the Mastermind at level 4 for a fight, with the talk numbers above, as
 Doctor Mordant's keeps his fight build with his talk numbers. Nothing in his public text says spy, landlord or
