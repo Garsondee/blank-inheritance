@@ -389,7 +389,7 @@ See design/npc-agent.md, "Attitudes".
 
 ## 16. Pages on the line: `rig only: yes` (2026-11-22, bd bi-a67.7)
 
-Since 22 November each 2.0 scene goes down a line (reviews/plot-2.0/TEAM.md): its Book page is built and played in the
+Since 22 November each 2.0 scene goes down a line (story/TEAM.md): its Book page is built and played in the
 playtest rig (stages 5 and 6), and reaches the live server only at stage 7, when the Boss Agent puts it there and
 confirms it. But `npm run book` writes `data/book/`, and the auto-sync deploys `data/` to the live server within about a
 minute, while the deploy never builds the Book itself. So, until this, building a page put it live.

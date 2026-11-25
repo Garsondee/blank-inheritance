@@ -24,7 +24,7 @@ import { carryRenamed } from './renamed.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 export function createReader({ root = path.resolve(HERE, '..', '..'), quiet = false, warm = true } = {}) {
-  const repo = path.resolve(root, '..', '..');
+  const repo = path.resolve(root, '..');
   const fontsDir = path.join(repo, 'module', 'blank-inheritance', 'assets', 'fonts');
   const imagesDir = path.join(root, 'art', 'images');
   const cacheDir = path.join(HERE, 'cache');

@@ -816,7 +816,7 @@
       "stagedAs": "portrait-0ada2bfb",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-manako.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-manako.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this. Until 2026-11-23 this entry was Ingram's own commissioned portrait (artwork/character-portraits/manako.png, kept, untouched); the Boss Agent named person-manako his face for 2.0, the Errand included."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-manako.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this. Until 2026-11-23 this entry was Ingram's own commissioned portrait (artwork/character-portraits/manako.png, kept, untouched); the Boss Agent named person-manako his face for 2.0, the Errand included."
     },
     {
       "id": "manako--masked",
@@ -1644,7 +1644,7 @@
       "stagedAs": "portrait-59af7d67",
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-ren.png",
-      "note": "Plot 2.0's picture of Ren of Section Eight (reviews/plot-2.0/art/images/person-ren.png, the Midjourney Agent's round 34; ART.md section 4), for his card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24. It replaces the old plot's halfling fitter, whose file is kept as artwork/character-portraits/ren-old-plot.png."
+      "note": "Plot 2.0's picture of Ren of Section Eight (story/art/images/person-ren.png, the Midjourney Agent's round 34; ART.md section 4), for his card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24. It replaces the old plot's halfling fitter, whose file is kept as artwork/character-portraits/ren-old-plot.png."
     },
     {
       "id": "tamsin",
@@ -1789,33 +1789,33 @@
       "id": "place-from-up-here",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-from-up-here.png",
+      "path": "story/art/images/place-from-up-here.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "lobby"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-from-up-here.png",
-      "note": "Plot 2.0 painting (reviews/plot-2.0/ART.md section 4): the whole city and the artificial island from very high up. The landing scene \"Blank Inheritance\" shows it; Ingram, 2026-11-23, comparing it with the old episode-c1e1--from-up-here art: \"I prefer the new one\". The old art stays for the retired scene."
+      "note": "Plot 2.0 painting (story/ART.md section 4): the whole city and the artificial island from very high up. The landing scene \"Blank Inheritance\" shows it; Ingram, 2026-11-23, comparing it with the old episode-c1e1--from-up-here art: \"I prefer the new one\". The old art stays for the retired scene."
     },
     {
       "id": "place-first-light",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-first-light.png",
+      "path": "story/art/images/place-first-light.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1-cold-open-first-light"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-first-light.png",
-      "note": "Plot 2.0 painting (reviews/plot-2.0/ART.md): the rim of a glass crater under the walls of a great city at first light, for the cold open (B1.C1.E1/cold-open-first-light). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting (story/ART.md): the rim of a glass crater under the walls of a great city at first light, for the cold open (B1.C1.E1/cold-open-first-light). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "shape-huge-stooped",
       "kind": "image",
       "category": "character-portraits",
-      "path": "reviews/plot-2.0/art/images/shape-huge-stooped.png",
+      "path": "story/art/images/shape-huge-stooped.png",
       "assignedTo": {
         "kind": "generic",
         "ref": "shape-huge-stooped"
@@ -1828,7 +1828,7 @@
       "id": "shape-tall",
       "kind": "image",
       "category": "character-portraits",
-      "path": "reviews/plot-2.0/art/images/shape-tall.png",
+      "path": "story/art/images/shape-tall.png",
       "assignedTo": {
         "kind": "generic",
         "ref": "shape-tall"
@@ -1841,7 +1841,7 @@
       "id": "shape-very-thin",
       "kind": "image",
       "category": "character-portraits",
-      "path": "reviews/plot-2.0/art/images/shape-very-thin.png",
+      "path": "story/art/images/shape-very-thin.png",
       "assignedTo": {
         "kind": "generic",
         "ref": "shape-very-thin"
@@ -1854,7 +1854,7 @@
       "id": "shape-very-small",
       "kind": "image",
       "category": "character-portraits",
-      "path": "reviews/plot-2.0/art/images/shape-very-small.png",
+      "path": "story/art/images/shape-very-small.png",
       "assignedTo": {
         "kind": "generic",
         "ref": "shape-very-small"
@@ -1875,7 +1875,7 @@
       "stagedAs": "portrait-f65f78fe",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-tanuma.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-tanuma.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-tanuma.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "brother-nine",
@@ -1889,7 +1889,7 @@
       "stagedAs": "portrait-a5f2eee7",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-brother-nine.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-brother-nine.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-brother-nine.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "pell",
@@ -1903,7 +1903,7 @@
       "stagedAs": "portrait-db4ed4dd",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-pell.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-pell.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-pell.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "chalk",
@@ -1917,7 +1917,7 @@
       "stagedAs": "portrait-09224eb9",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-auntie-chalk.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-auntie-chalk.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-auntie-chalk.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "mayor",
@@ -1931,7 +1931,7 @@
       "stagedAs": "portrait-4a803072",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-okabe.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-okabe.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-okabe.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "ibuki",
@@ -1945,7 +1945,7 @@
       "stagedAs": "portrait-18a19be8",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-ibuki.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-ibuki.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-ibuki.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "marit",
@@ -1959,7 +1959,7 @@
       "stagedAs": "portrait-19d6fd53",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-sister-marit.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-sister-marit.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-sister-marit.png; story/ART.md), registered by the NPC Agent 2026-11-23 for the token and the sheet. The stage card draws the art its Book page names, not this."
     },
     {
       "id": "hori",
@@ -1973,98 +1973,98 @@
       "stagedAs": "portrait-235d2ee2",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-hori.png",
-      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-hori.png; chosen with the Boss, round 27, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet. Staged under its neutral id (core/staged-art.mjs); the stage card draws the art its Book page names."
+      "note": "Plot 2.0 chosen picture (story/art/images/person-hori.png; chosen with the Boss, round 27, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet. Staged under its neutral id (core/staged-art.mjs); the stage card draws the art its Book page names."
     },
     {
       "id": "place-minds-eye-bell-office",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-minds-eye-bell-office.png",
+      "path": "story/art/images/place-minds-eye-bell-office.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-dawn"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-minds-eye-bell-office.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-dawn (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-dawn (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "place-minds-eye-temple",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-minds-eye-temple.png",
+      "path": "story/art/images/place-minds-eye-temple.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-morning"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-minds-eye-temple.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-morning (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-morning (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "place-minds-eye-market-steps",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-minds-eye-market-steps.png",
+      "path": "story/art/images/place-minds-eye-market-steps.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-late-morning"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-minds-eye-market-steps.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-late-morning (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-late-morning (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "place-minds-eye-day-board",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-minds-eye-day-board.png",
+      "path": "story/art/images/place-minds-eye-day-board.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-afternoon"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-minds-eye-day-board.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-afternoon (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-afternoon (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "place-minds-eye-harbour-gnoll",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-minds-eye-harbour-gnoll.png",
+      "path": "story/art/images/place-minds-eye-harbour-gnoll.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-evening"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-minds-eye-harbour-gnoll.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-evening (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-evening (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "place-minds-eye-tea-house-night",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-minds-eye-tea-house-night.png",
+      "path": "story/art/images/place-minds-eye-tea-house-night.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-night"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-minds-eye-tea-house-night.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-night (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-night (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "place-from-up-here-night",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-from-up-here-night.png",
+      "path": "story/art/images/place-from-up-here-night.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s1-close"
       },
       "assignedDate": "2026-11-23",
       "sourceFilename": "place-from-up-here-night.png",
-      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-close (reviews/plot-2.0/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
+      "note": "Plot 2.0 painting for The Mind's Eye (B1.C1.E1.S1), stage b1c1e1s1-close (story/ART.md section 4). A Stagecraft stage, measured by scene geometry first (D117)."
     },
     {
       "id": "the-archer",
@@ -2078,7 +2078,7 @@
       "stagedAs": "portrait-bf445667",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-archer.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id the-archer: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-archer.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id the-archer: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-archer.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
     },
     {
       "id": "bag-woman",
@@ -2092,7 +2092,7 @@
       "stagedAs": "portrait-b31f036f",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-bag-woman.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id bag-woman: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-bag-woman.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id bag-woman: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-bag-woman.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
     },
     {
       "id": "fishwife",
@@ -2106,7 +2106,7 @@
       "stagedAs": "portrait-3a155dd1",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-fishwife.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id fishwife: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-fishwife.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (a dwarf, beard removed), same file name, re-staged under the same id."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id fishwife: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-fishwife.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (a dwarf, beard removed), same file name, re-staged under the same id."
     },
     {
       "id": "the-freelance",
@@ -2120,7 +2120,7 @@
       "stagedAs": "portrait-f3101631",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-freelance.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id the-freelance: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-freelance.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id the-freelance: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-freelance.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
     },
     {
       "id": "gnoll-child",
@@ -2134,7 +2134,7 @@
       "stagedAs": "portrait-cd7e2d3f",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-gnoll-child.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id gnoll-child: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-gnoll-child.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id gnoll-child: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-gnoll-child.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule)."
     },
     {
       "id": "skipping-girl",
@@ -2148,7 +2148,7 @@
       "stagedAs": "portrait-1468aab6",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-skipping-girl.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id skipping-girl: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-skipping-girl.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a goblin), same file name, re-staged under the same id."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id skipping-girl: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-skipping-girl.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a goblin), same file name, re-staged under the same id."
     },
     {
       "id": "small-boy",
@@ -2162,7 +2162,7 @@
       "stagedAs": "portrait-26e547a6",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-small-boy.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id small-boy: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-small-boy.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a gnome), same file name, re-staged under the same id."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id small-boy: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-small-boy.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a gnome), same file name, re-staged under the same id."
     },
     {
       "id": "whale-seller",
@@ -2176,7 +2176,7 @@
       "stagedAs": "portrait-5313faa5",
       "assignedDate": "2026-11-23",
       "sourceFilename": "card-whale-seller.png",
-      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id whale-seller: a stage card only, no Actor and no token. Plot 2.0 chosen picture (reviews/plot-2.0/art/images/card-whale-seller.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a tengu), same file name, re-staged under the same id. Redrawn again (Ingram: the tengu had human hands and feet; now taloned bird hands and feet), re-staged under the same id."
+      "note": "A crowd figure of The Mind's Eye (B1.C1.E1.S1), Book cast id whale-seller: a stage card only, no Actor and no token. Plot 2.0 chosen picture (story/art/images/card-whale-seller.png), staged by the NPC Agent 2026-11-23 under its neutral id (core/staged-art.mjs; the Boss Agent's standing rule). Redrawn in round 28 (now a tengu), same file name, re-staged under the same id. Redrawn again (Ingram: the tengu had human hands and feet; now taloned bird hands and feet), re-staged under the same id."
     },
     {
       "id": "saba",
@@ -2190,7 +2190,7 @@
       "stagedAs": "portrait-bc7f2213",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-saba.png",
-      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-saba.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
+      "note": "Plot 2.0 chosen picture (story/art/images/person-saba.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
     },
     {
       "id": "banba",
@@ -2204,7 +2204,7 @@
       "stagedAs": "portrait-02608786",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-banba.png",
-      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-banba.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs). Redrawn (Ingram: a stray third hand on his lower back, now gone; his tail kept), re-staged under the same id."
+      "note": "Plot 2.0 chosen picture (story/art/images/person-banba.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs). Redrawn (Ingram: a stray third hand on his lower back, now gone; his tail kept), re-staged under the same id."
     },
     {
       "id": "bragga",
@@ -2218,7 +2218,7 @@
       "stagedAs": "portrait-8081dc02",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-bragga.png",
-      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-bragga.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
+      "note": "Plot 2.0 chosen picture (story/art/images/person-bragga.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
     },
     {
       "id": "seasick-knight",
@@ -2232,7 +2232,7 @@
       "stagedAs": "portrait-c06f9a67",
       "assignedDate": "2026-11-23",
       "sourceFilename": "person-seasick-knight.png",
-      "note": "Plot 2.0 chosen picture (reviews/plot-2.0/art/images/person-seasick-knight.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
+      "note": "Plot 2.0 chosen picture (story/art/images/person-seasick-knight.png; round 28, chosen with the Boss, D153; Ingram checks it before play), registered by the NPC Agent 2026-11-23 for the token and the sheet, staged under its neutral id (core/staged-art.mjs)."
     },
     {
       "id": "three-brothers",
@@ -2331,7 +2331,7 @@
       "id": "place-the-road-in",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-the-road-in.png",
+      "path": "story/art/images/place-the-road-in.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s2-ferry"
@@ -2344,7 +2344,7 @@
       "id": "place-intake-medicals",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-intake-medicals.png",
+      "path": "story/art/images/place-intake-medicals.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s3-intake-medicals"
@@ -2357,7 +2357,7 @@
       "id": "place-the-checkpoint",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-the-checkpoint.png",
+      "path": "story/art/images/place-the-checkpoint.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s2-lorry"
@@ -2370,7 +2370,7 @@
       "id": "place-the-temple-tram-stop",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-the-temple-tram-stop.png",
+      "path": "story/art/images/place-the-temple-tram-stop.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s2-tram"
@@ -2383,7 +2383,7 @@
       "id": "place-the-train-in",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-the-train-in.png",
+      "path": "story/art/images/place-the-train-in.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s2-train"
@@ -2396,7 +2396,7 @@
       "id": "place-home-letter-on-the-mat",
       "kind": "image",
       "category": "scenes",
-      "path": "reviews/plot-2.0/art/images/place-home-letter-on-the-mat.png",
+      "path": "story/art/images/place-home-letter-on-the-mat.png",
       "assignedTo": {
         "kind": "scene",
         "ref": "b1c1e1s2-home"
@@ -2417,7 +2417,7 @@
       "stagedAs": "portrait-7ca84f1d",
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-mordant.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-mordant.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Intake Medicals (B1.C1.E1.S3). Ships only under its neutral id (the Boss's H11), so no player-visible path names him. The older entries under his held-back name are the old plot's art, left as they are."
+      "note": "Plot 2.0's chosen picture (story/art/images/person-mordant.png; story/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Intake Medicals (B1.C1.E1.S3). Ships only under its neutral id (the Boss's H11), so no player-visible path names him. The older entries under his held-back name are the old plot's art, left as they are."
     },
     {
       "id": "mitsu",
@@ -2431,7 +2431,7 @@
       "stagedAs": "portrait-cf46c478",
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-mitsu.png",
-      "note": "Plot 2.0's chosen picture of Thunderclap Mitsu (reviews/plot-2.0/art/images/person-mitsu.png, ART.md round 17), registered by the Stagecraft and Scene Agent 2026-11-24 for her card on Intake Medicals' stage (B1.C1.E1.S3)."
+      "note": "Plot 2.0's chosen picture of Thunderclap Mitsu (story/art/images/person-mitsu.png, ART.md round 17), registered by the Stagecraft and Scene Agent 2026-11-24 for her card on Intake Medicals' stage (B1.C1.E1.S3)."
     },
     {
       "id": "seki",
@@ -2445,7 +2445,7 @@
       "stagedAs": "portrait-1c5cdb4a",
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-seki.png",
-      "note": "Plot 2.0's picture of Mr. Seki, the registry's clerk (reviews/plot-2.0/art/images/person-seki.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
+      "note": "Plot 2.0's picture of Mr. Seki, the registry's clerk (story/art/images/person-seki.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
     },
     {
       "id": "lark",
@@ -2459,7 +2459,7 @@
       "stagedAs": "portrait-9ea49a6a",
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-lark.png",
-      "note": "Plot 2.0's picture of Lark Ibuse of Section Eight (reviews/plot-2.0/art/images/person-lark.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
+      "note": "Plot 2.0's picture of Lark Ibuse of Section Eight (story/art/images/person-lark.png, the Midjourney Agent's round 34; ART.md section 4), for the card on Intake Medicals' stage (B1.C1.E1.S3); registered by the Stagecraft and Scene Agent 2026-11-24."
     },
     {
       "id": "evangeline",
@@ -2472,7 +2472,7 @@
       },
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-evangeline.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-evangeline.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "note": "Plot 2.0's chosen picture (story/art/images/person-evangeline.png; story/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
       "stagedAs": "portrait-c543f5a0"
     },
     {
@@ -2486,7 +2486,7 @@
       },
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-takamine.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-takamine.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "note": "Plot 2.0's chosen picture (story/art/images/person-takamine.png; story/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
       "stagedAs": "portrait-1b324c52"
     },
     {
@@ -2500,7 +2500,7 @@
       },
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-wren.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-wren.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "note": "Plot 2.0's chosen picture (story/art/images/person-wren.png; story/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
       "stagedAs": "portrait-efa3f4fc"
     },
     {
@@ -2514,7 +2514,7 @@
       },
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-vetch.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-vetch.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "note": "Plot 2.0's chosen picture (story/art/images/person-vetch.png; story/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
       "stagedAs": "portrait-12c91462"
     },
     {
@@ -2528,7 +2528,7 @@
       },
       "assignedDate": "2026-11-24",
       "sourceFilename": "person-hulda.png",
-      "note": "Plot 2.0's chosen picture (reviews/plot-2.0/art/images/person-hulda.png; reviews/plot-2.0/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
+      "note": "Plot 2.0's chosen picture (story/art/images/person-hulda.png; story/ART.md), registered by the NPC Agent 2026-11-24 for the token and the sheet, for Assembly (B1.C1.E1.S4). Ships only under its neutral id (the Boss's H11).",
       "stagedAs": "portrait-e43e5c0f"
     }
   ]

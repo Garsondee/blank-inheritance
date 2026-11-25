@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "background.schema.json",
   "title": "One of Kurose's own backgrounds",
-  "description": "A background of this adventure's own (D150; E0's Rule · The adventure's own backgrounds, reviews/plot-2.0/scenes/E0.md), built as SF2E builds one (Player Core pg. 92): two boosts, one of two attributes and one free; training in one skill and in one Lore; a skill feat of level 1. The world sync builds each as a real sf2e background Item (module core/generators/background.mjs), and the induction terminal offers them first, marked as the city's own. `who` and `knows` are what the player reads; `payoff` and `paysIn` are the GM's, never shown to a player.",
+  "description": "A background of this adventure's own (D150; E0's Rule · The adventure's own backgrounds, story/scenes/E0.md), built as SF2E builds one (Player Core pg. 92): two boosts, one of two attributes and one free; training in one skill and in one Lore; a skill feat of level 1. The world sync builds each as a real sf2e background Item (module core/generators/background.mjs), and the induction terminal offers them first, marked as the city's own. `who` and `knows` are what the player reads; `payoff` and `paysIn` are the GM's, never shown to a player.",
   "type": "object",
   "required": ["$schema", "id", "name", "boosts", "skill", "lore", "feat", "who", "knows", "payoff", "paysIn", "source"],
   "additionalProperties": false,

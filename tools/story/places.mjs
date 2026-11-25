@@ -42,10 +42,10 @@ export function usedLocations(root, { scenes = null } = {}) {
 }
 
 // A 2.0 scene (D152 to D155) is judged against the 2.0 place store, never canon/ (old material, D76). Its siting id
-// begins with its DEPTH.md section (b1c1e1s2-ferry is B1.C1.E1.S2), and a record of reviews/plot-2.0/ledger/places.md must
+// begins with its DEPTH.md section (b1c1e1s2-ferry is B1.C1.E1.S2), and a record of story/ledger/places.md must
 // stand at that location (its map: line), cite the section in its meant: line, and be valid or off the map
 // (2026-11-23: The Road In, the first 2.0 scene sited at real places).
-export const PLACES_STORE = "reviews/plot-2.0/ledger/places.md";
+export const PLACES_STORE = "story/ledger/places.md";
 const PLACED = new Set(["valid", "off the map"]);
 
 /** The DEPTH.md section a 2.0 siting belongs to ("siting:b1c1e1s2-ferry" -> "B1.C1.E1.S2"), or null for anything else. */

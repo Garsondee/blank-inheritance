@@ -10,11 +10,11 @@ story, and never for how to work.
 
 ## Blank Inheritance 2.0: start here
 
-- **The plot is `reviews/plot-2.0/DEPTH.md`**, its one source of truth, with its ledger in `reviews/plot-2.0/ledger/`.
+- **The plot is `story/DEPTH.md`**, its one source of truth, with its ledger in `story/ledger/`.
   Ingram reads it in the reader (`Read the plot.cmd` in that folder, or `preview_start` "plot-reader").
-- **How the work is done:** `reviews/plot-2.0/HOW-WE-WRITE.md` first, the one page every writer reads before a job
-  (C122). Its references, read when a task needs them: `reviews/plot-2.0/TEAM.md` (how the agents work together),
-  `reviews/plot-2.0/ledger/PROTOCOL.md` (how the plot is written and changed) and `reviews/plot-2.0/HOUSE-STYLE.md`
+- **How the work is done:** `story/HOW-WE-WRITE.md` first, the one page every writer reads before a job
+  (C122). Its references, read when a task needs them: `story/TEAM.md` (how the agents work together),
+  `story/ledger/PROTOCOL.md` (how the plot is written and changed) and `story/HOUSE-STYLE.md`
   (what she responds to).
 - **A team of agent sessions under a Boss Agent** (D152 to D155). Each session titled "Blank Inheritance - … Agent"
   owns one job: Boss, Plot, Paizo Rules and Mechanics, Map, Midjourney, NPC, Stagecraft and Scene, SF2E Combat /
@@ -24,7 +24,7 @@ story, and never for how to work.
   her (C71, D157).
 - **Old material is a possible pathogen** (D76): the old plot in `canon/` (except the GM Book's build folder,
   `canon/book/`, which is being emptied for 2.0's pages), the story files in `data/`, the story documents in `design/`
-  and `ideas/`, `quarantine/`, and `reviews/plot-2.0/archive/`. Don't open it by default, never copy its wording, and
+  and `ideas/`, `quarantine/`, and `story/archive/`. Don't open it by default, never copy its wording, and
   never let it correct DEPTH.md. Memory notes filed under "Old plot only" are the same. Technical documents about the
   modules and tools are not old material: they are the reference for how things work.
 - **The six player characters belong to their players** (D75). Never invent their names, classes or stories.
@@ -62,8 +62,8 @@ story, and never for how to work.
   and the shipped data a few seconds after edits settle (`npm run autosync -- status | pause | resume`). Never push a
   hand-picked subset. `npm run deploy` forces a deploy; `--prune` only after `npm run deploy:check`.
 - **The Boss confirms each scene there** with its own GM login, "The Watcher", reached through the `live-foundry`
-  tunnel in `.claude/launch.json` (nginx's password stands in front of the site). Only the Boss goes in, only when
-  Ingram is not in the world, and it leaves at once. `npm run deploy:probe` looks at the server read-only. Nobody else
+  tunnel in `.claude/launch.json` (nginx's password stands in front of the site). Only the Boss goes in. By her word of 25 November
+  it may be in the world while she is, and may watch a whole session; otherwise it leaves once its check is done. `npm run deploy:probe` looks at the server read-only. Nobody else
   logs into her live world.
 - **Her edits come first.** She rewrites GM Book pages on the server with Edit page; `npm run book:edits` brings them
   home, and is step 0 of every deploy. A clash is settled her way; never put back a line she replaced.
@@ -74,7 +74,7 @@ story, and never for how to work.
 
 - **Every feature ships with an automated test, in the same commit,** and every bug found becomes a regression test
   (`design/testing-strategy.md`). `npm test` takes about 25 to 30 seconds, runs the plot tools' own tests too
-  (`reviews/plot-2.0/tools`), and leaves out the battle simulator's fights; `npm run test:all` runs everything;
+  (`story/tools`), and leaves out the battle simulator's fights; `npm run test:all` runs everything;
   `npm run test:stagecraft` runs Stagecraft's.
 - **Only the Boss commits,** on this machine, and nobody pushes (D155).
 - **The board is Beads** (`bd`). File new work as a card, never as a GitHub issue: GitHub issues are retired, and
@@ -85,7 +85,7 @@ story, and never for how to work.
   `reference/tables/`; the sf2e system in `gamesystems/sf2e/` and Foundry in `foundryvtt/` (both gitignored, readable
   source). Elite and weak adjustments are applied by sf2e itself (`system.attributes.adjustment`). The Paizo Rules and
   Mechanics Agent is the team's decider on rules.
-- **The machines are the adventure's own hybrid system** (D151, `reviews/plot-2.0/FRAME-SCALE.md`), never SF2E's
+- **The machines are the adventure's own hybrid system** (D151, `story/FRAME-SCALE.md`), never SF2E's
   vehicle rules. Resonance, Bleed, Anchors, Suppression and the ground roles were cut in September 2026, and never
   come back.
 - **Data files** (`data/`): one JSON file per entity, named by its `id`; every file has a `$schema`; `null` means not

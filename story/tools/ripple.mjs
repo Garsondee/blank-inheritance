@@ -240,10 +240,20 @@ export function gitHistory(root) {
     } catch { return null; }
   };
   const top = git(['rev-parse', '--show-toplevel']);
+  // a file of the folder as git knew it at its former homes, from the top of the repository (D189)
+  const before = (rel) => FORMER_HOMES.map((home) => `${home}/${rel}`);
   return {
     top: top ? top.trim() : null,
-    show: (rev, rel) => { const t = top ? git(['show', `${rev}:./${rel}`]) : null; return t === null ? null : lf(t); },
-    added: (rel, id) => (top ? (git(['log', '--reverse', '--format=%H', '-S', `## ${id} `, '--', rel]) || '').split('\n')[0].trim() || null : null),
+    // the file as it stood at `rev`: where it is now, or, in a commit before the folder moved, where it was then
+    show: (rev, rel) => {
+      if (!top) return null;
+      let t = git(['show', `${rev}:./${rel}`]);
+      for (const old of before(rel)) if (t === null) t = git(['show', `${rev}:${old}`]);
+      return t === null ? null : lf(t);
+    },
+    // the commit that first wrote `## <id> ` in the file, at either home; -M pairs the move's deletion and addition, so
+    // the move is never taken for the day a record was written
+    added: (rel, id) => (top ? (git(['log', '-M', '--reverse', '--format=%H', '-S', `## ${id} `, '--', rel, ...before(rel).map((p) => `:(top)${p}`)]) || '').split('\n')[0].trim() || null : null),
     // the commit a name stands for, with its subject: { sha, subject }, or null
     commit: (rev) => {
       const t = top ? git(['log', '-1', '--format=%H%n%s', rev]) : null;
@@ -251,13 +261,25 @@ export function gitHistory(root) {
       const [sha, subject = ''] = t.trim().split('\n');
       return { sha, subject };
     },
-    // the files, as paths in the repository, that differ between a commit and the working tree, or null
+    // the files, as paths in the repository, whose words differ between a commit and the working tree, or null. A
+    // file that only moved (git's R100: the folder's move, D189) is not changed; one moved and edited is, under its new
+    // path; and a path that is gone (D, as git calls a move it cannot pair with its edit) is no copy anybody reads
     changed: (rev) => {
-      const t = top ? git(['diff', '--name-only', rev]) : null;
-      return t === null ? null : t.split('\n').map((s) => s.trim()).filter(Boolean);
+      const t = top ? git(['diff', '--name-status', '-M', rev]) : null;
+      if (t === null) return null;
+      return t.split('\n').filter((l) => l.trim()).map((l) => l.split('\t'))
+        .filter(([status]) => status !== 'R100' && !status.startsWith('D'))
+        .map((parts) => parts[parts.length - 1].trim());
     },
   };
 }
+
+/**
+ * Where the plot's folder lived before, from the top of the repository: reviews/plot-2.0/ until D189 (25 November
+ * 2026), when it moved to story/. git keeps a file's past under the path it had then, so a question about an older
+ * commit is asked there too.
+ */
+export const FORMER_HOMES = ['reviews/plot-2.0'];
 
 // ---------------------------------------------------------------- the marker (practice 1 of research/ORGANISATION.md)
 

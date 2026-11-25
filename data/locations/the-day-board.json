@@ -85,7 +85,7 @@
   "lore": {
     "summary": "The hiring hall on the old waterfront, where freelances are hired by the day; after the last job is chalked up it is a bar.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md: Episode Four, The Day Board; and The haunts of Kurose). Its story lives there, not in canon. A hall on the warehouse quay, facing the transit sheds; the Counting House is at the quay's corner."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md: Episode Four, The Day Board; and The haunts of Kurose). Its story lives there, not in canon. A hall on the warehouse quay, facing the transit sheds; the Counting House is at the quay's corner."
   },
   "scene": {
     "hooks": [],

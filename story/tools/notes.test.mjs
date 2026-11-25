@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/notes.test.mjs
+// node --test story/tools/notes.test.mjs
 // Closing a record of the notes (found with C36). A harvested N record has an empty did line to fill. A C record written
 // by hand has none, and `notes close` used to set its status and drop the words it was given, without a sound. Both now
 // keep what was done, exactly as it was written.

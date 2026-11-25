@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Wren) and her card in reviews/plot-2.0/ledger/cards.md. Calls the radio check at Assembly (B1.C1.E1.S4, B3), and is the voice in the six's ear in every Episode after. Talk only (D145). The private note gives only the starting attitude, from that gallery entry; the rest of the GM notes wait on Ingram (the NPC Agent, 24 November). Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Wren) and her card in story/ledger/cards.md. Calls the radio check at Assembly (B1.C1.E1.S4, B3), and is the voice in the six's ear in every Episode after. Talk only (D145). The private note gives only the starting attitude, from that gallery entry; the rest of the GM notes wait on Ingram (the NPC Agent, 24 November). Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 2,

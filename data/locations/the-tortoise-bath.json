@@ -84,7 +84,7 @@
   "lore": {
     "summary": "A public bath on the Slope, behind a curtain with a tortoise painted on it.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: The Tortoise Bath). Its story lives there, not in canon. Where several lanes meet in the old quarter."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md, The haunts of Kurose: The Tortoise Bath). Its story lives there, not in canon. Where several lanes meet in the old quarter."
   },
   "scene": {
     "hooks": [],

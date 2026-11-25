@@ -106,7 +106,7 @@ change), because its abilities were designed and tested; build from bands when n
 ## A person's whole story first, and everybody can lie
 
 **Read the whole story before the statblock.** Before building, ruling on or describing a person, read their whole brief
-(`node reviews/plot-2.0/tools/plot.mjs brief <card id>`: card, decisions, secrets, voices, events) and every section of
+(`node story/tools/plot.mjs brief <card id>`: card, decisions, secrets, voices, events) and every section of
 DEPTH.md it lists. Never build from one scene's gallery entry alone. On 25 November Evangeline Bright was built from her
 Assembly entry as "a mitflit, very perceptive, with no Deception skill, since she never lies", and Ingram called it "a big red
 flag", proof of not having read "the characters actual story at all": her own record makes her Baldwin's eyes on the island for
@@ -123,7 +123,7 @@ more effort should go into it": "Manako needs a rich statblock and very high lev
   as talk, which was right, but as a stock level 6 with no Deception, which her story contradicts;
 - a major person waits for the Plot Agent's short "who they are"; the working file says what was read (the brief and the
   sections it lists), and the Plot Agent reads the finished sheet against the person's story before it goes to Ingram
-  (`reviews/plot-2.0/TEAM.md`).
+  (`story/TEAM.md`).
 
 **Everybody can lie, and nobody is a template.** Ingram, 25 November: "Can we not just assume that characters have internal
 motivations, things they don't want to speak about or things that they are covering up?" That is a default, not a quota: nobody
@@ -194,7 +194,7 @@ secret later cannot leak through an old file) is staged as `portrait-<hash>.webp
 `stagedAs`; the crop tools write it, and the sync and `npc-agent actor` point the token and the sheet at it. A Book page names a
 person's card art by the same neutral id (`portrait: portrait-…`). Foes and hazards keep their ids. `test/staged-art.test.mjs`
 fails if any staged file name, or any Book page's art id, holds any person's npc id or any of their names in
-`reviews/plot-2.0/ledger/cards.md`. Since bi-a8g (2026-11-24) the deploy refuses the same files before anything is sent
+`story/ledger/cards.md`. Since bi-a8g (2026-11-24) the deploy refuses the same files before anything is sent
 (`tools/module-sync/person-art.mjs`, one list shared with that test), because a stager run by hand put held-back names back
 under assets/stage. `tools/token-ring/stage_npc_portraits.py` is the one stager of stage pictures; the old
 `tools/assets/derive-stage-portraits.py` only runs it. A faceless card the Book asks for by its own id (the cold open's four
@@ -253,7 +253,7 @@ The rule: when a question is about what sf2e or Foundry does, read the source, d
 | Token dispositions, display modes, document schemas | `foundryvtt/.../common/constants.mjs`, `common/documents/token.mjs` |
 | Inline rolls | `design/foundry-technical-reference.md` (@Check, @Damage, @Template, with examples from the packs) |
 | GM Core's numbers | the extracted tables above; the SRD mirror `reference/srd/gm-core/` (Building Creatures 989-1014, Building Hazards 979); the PDF in `third-party/pdfs/` |
-| Encounter budget for six | `reviews/plot-2.0/GM-CORE.md` (120 / 180 / 240 XP) and `reference/tables/encounter-and-rewards-math.json` |
+| Encounter budget for six | `story/GM-CORE.md` (120 / 180 / 240 XP) and `reference/tables/encounter-and-rewards-math.json` |
 
 ## How the work is proved
 
@@ -279,14 +279,14 @@ The rule: when a question is about what sf2e or Foundry does, read the source, d
   agent (the id, which scenes). How a card finds its actor is `foundry/stage-figures.mjs#actorForCard`: tell that agent before
   changing it; `tools/stagecraft/foundry-npc-check.mjs` sits between the two.
 - **Map Agent** owns places. A person's home, shop or haunt that needs a place on the map goes to it (the person, the place in their
-  own words, anything that fixes where it is); it does not get sited here. `reviews/plot-2.0/ledger/places.md` already names who is
+  own words, anything that fixes where it is); it does not get sited here. `story/ledger/places.md` already names who is
   found where: if a change to a person makes a place's line wrong, tell the Map Agent.
 - **Paizo Rules and Mechanics Agent** decides SF2E (and, for the flashbacks, PF2E) rules for Plot 2.0. Ingram has ruled that a scene
   is not complete while anyone or anything in it has no stat block. As it takes a scene through its process, it sends each missing
   one with the section id, who or what it is, its level and job (a fight, a talk, a hazard) and what it must be able to do; this agent
   makes it and answers with the id and the `show` stat block. Rules questions about a stat block (a building table, a routine, elite
   and weak) can go to it, and it answers with the source.
-- Plot 2.0's scene mechanics (`reviews/plot-2.0/SCENE-MECHANICS.md`) name a **Foe** in a gallery entry with "its level and where its
+- Plot 2.0's scene mechanics (`story/SCENE-MECHANICS.md`) name a **Foe** in a gallery entry with "its level and where its
   numbers come from: SF2E's compendium, or a stat block written here". This agent is what writes that stat block.
 
 ## Not done yet

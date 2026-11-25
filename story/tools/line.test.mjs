@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/line.test.mjs
+// node --test story/tools/line.test.mjs
 // The line's own check (TEAM.md, 24 November 2026): each scene's working file agrees with its seal, records every
 // stage it calls done, keeps its stages in order, and only one scene is worked at a time.
 import test from 'node:test';

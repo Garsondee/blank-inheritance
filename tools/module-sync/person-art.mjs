@@ -19,7 +19,7 @@ export const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").r
  */
 export function personNames(repoRoot) {
   const names = new Map();
-  const ledger = path.join(repoRoot, "reviews", "plot-2.0", "ledger", "cards.md");
+  const ledger = path.join(repoRoot, "story", "ledger", "cards.md");
   if (existsSync(ledger)) {
     for (const card of readFileSync(ledger, "utf8").replace(/\r\n/g, "\n").split(/\n(?=## )/)) {
       const head = card.match(/^## ([a-z0-9-]+) · (.+)$/m);

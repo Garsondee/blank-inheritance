@@ -17,11 +17,11 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, read, write, exists, parseRecords, depthSections, alternatives } from './lib.mjs';
-import { decodeIndex } from '../../../module/blank-inheritance/scripts/core/buildings-index.mjs';
+import { decodeIndex } from '../../module/blank-inheritance/scripts/core/buildings-index.mjs';
 
 export const PLACES_FILE = 'ledger/places.md';
 export const PICTURES = 'map';
-export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const STATUSES = ['valid', 'to check', 'to place', 'her call', 'off the map'];
 const FIELDS = ['card', 'meant', 'about', 'stands', 'at', 'map', 'checked', 'status'];
 const today = () => new Date().toISOString().slice(0, 10);

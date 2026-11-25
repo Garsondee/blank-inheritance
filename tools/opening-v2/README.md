@@ -66,7 +66,7 @@ give the ones that happen more weight.
 `ship-night` and `ship-strike` (her offer picture at night, one framing, before and at the strike), `ship-falls`,
 `digger-tall` (her digger, extended upwards), `bells-hill-b` (the cut's bells; `bells-hill` and its empty ridge are
 the other take), and upscales of her chosen history pictures. If one is missing, its shot uses her approved picture
-from the Artwork Bible (`reviews/plot-2.0/art/images/`) or a drawn stand-in, and the cut still renders.
+from the Artwork Bible (`story/art/images/`) or a drawn stand-in, and the cut still renders.
 
 **The music.** `artwork/title-sequences/opening/v2/audio/heroes-v3b.wav` from the Audio Technician Agent (87.754 s):
 tape hiss and a distant siren, then the snare's first accent at 1.60 s, its energy dying over one bar into a slow

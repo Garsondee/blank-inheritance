@@ -379,7 +379,7 @@ Sent after the three contact sheets of the scene-geometry prototype (`reviews/sc
 
 > This is perfect. This is the tool that we need to improve scenes visually in Stagecraft. For now I just want you to make this part of the 2.0 process, record it all formally, every scene when it gets new visuals (which all scenes will do when we go 2.0) will need to be carefully analysed by this system first to work out scale, perspective and the lighting positions and generally each scene deserves careful care and attention. You don't have to undertake this work now however because we're in the process of recreating the scene artwork, no point in doing much work yet but don't forget this tool and approach are now a key part of making Stage Craft look really good in Blank Inheritance.
 
-Recorded as Plot 2.0's D117 (`reviews/plot-2.0/ART.md` section 2a). Waits for the new scene art.
+Recorded as Plot 2.0's D117 (`story/ART.md` section 2a). Waits for the new scene art.
 
 | # | Idea | Where | Plates |
 |---|---|---|---|

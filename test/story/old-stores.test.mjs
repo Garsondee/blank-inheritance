@@ -92,9 +92,9 @@ test("a 2.0 scene's siting is judged by the 2.0 place store, never canon: the pl
   try {
     fs.mkdirSync(path.join(root, "data/locations"), { recursive: true });
     fs.mkdirSync(path.join(root, "data/campaign"), { recursive: true });
-    fs.mkdirSync(path.join(root, "reviews/plot-2.0/ledger"), { recursive: true });
+    fs.mkdirSync(path.join(root, "story/ledger"), { recursive: true });
     for (const id of ["the-ferry-terminal", "the-city-station", "the-old-pier"]) fs.writeFileSync(path.join(root, `data/locations/${id}.json`), "{}");
-    fs.writeFileSync(path.join(root, "reviews/plot-2.0/ledger/places.md"), [
+    fs.writeFileSync(path.join(root, "story/ledger/places.md"), [
       "# Places", "",
       "## at-ferry-terminal · The ferry terminal", "meant: Where the ferry comes in on the road in (B1.C1.E1.S2, B1.C1.E1.S11).", "map: the-ferry-terminal (The ferry terminal), the live map's place there", "status: valid", "",
       "## at-city-station · The city station", "meant: Where the train comes in (B1.C1.E1.S21).", "map: the-city-station (The city station)", "status: valid", "",
@@ -117,7 +117,7 @@ test("a 2.0 scene's siting is judged by the 2.0 place store, never canon: the pl
     fs.writeFileSync(path.join(root, "data/locations/nowhere-in-the-store.json"), "{}");
     const unknown = checkPlaces({ root, world: [{ id: "nowhere-in-the-store", kind: "place" }], scenes: [] });
     assert.equal(unknown.length, 1, "an unknown place fails, and a canon file does not rescue a 2.0 scene");
-    assert.match(unknown[0].message, /b1c1e1s2-lorry \(B1\.C1\.E1\.S2\).*no record of reviews\/plot-2\.0\/ledger\/places\.md stands at nowhere-in-the-store/);
+    assert.match(unknown[0].message, /b1c1e1s2-lorry \(B1\.C1\.E1\.S2\).*no record of story\/ledger\/places\.md stands at nowhere-in-the-store/);
 
     site([{ id: "e1-x", locationRef: "the-ferry-terminal" }]);
     assert.match(checkPlaces({ root, world: [], scenes: [] })[0].message, /canon\/world\/the-ferry-terminal\.md/, "anything not 2.0 keeps the canon rule");

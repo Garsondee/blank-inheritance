@@ -5,7 +5,7 @@
 //
 // This reads OUR words about each person: their file in data/npcs/ (everything but the Paizo creature kept word for word under
 // reskin.source and reskin.base) and their roster row in data/campaign/npc-roster.json (its notes, rewordings, abilities and
-// note). The phrases are the plot side's one rule (reviews/plot-2.0/tools/honesty.mjs, C103: "never lies", "does not lie", "no
+// note). The phrases are the plot side's one rule (story/tools/honesty.mjs, C103: "never lies", "does not lie", "no
 // Deception", "the Lie action" and the rest, with anything in quotation marks allowed), and a few more ways a sheet's notes might
 // say it. It also reports a roster row that drops Deception (`skills.deception: null`). `npm run check:npc-agent` prints what it
 // finds as warnings before it opens Foundry (Ingram approved a warning, not a failure, on 25 November): each hit is read against
@@ -14,7 +14,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-import { findHonesty } from "../../reviews/plot-2.0/tools/honesty.mjs";
+import { findHonesty } from "../../story/tools/honesty.mjs";
 
 /** Whose sheet may say it: Mr. Ibuki cannot lie, by a Fey's curse, literally and by Ingram's design (C83, S-ibuki-curse). */
 export const HONESTY_ALLOW = new Set(["ibuki"]);

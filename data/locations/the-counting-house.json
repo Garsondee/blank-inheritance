@@ -84,7 +84,7 @@
   "lore": {
     "summary": "A narrow building at the corner of the old waterfront, with three brass plates on one door, and a kiosk across the street.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md: The Counting House; and The haunts of Kurose, The count book). Its story lives there, not in canon. The kiosk across the street is the small corner shop opposite (building 90e5f14c52907f1c)."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md: The Counting House; and The haunts of Kurose, The count book). Its story lives there, not in canon. The kiosk across the street is the small corner shop opposite (building 90e5f14c52907f1c)."
   },
   "scene": {
     "hooks": [],

@@ -174,7 +174,7 @@
           "rigOnly": {
             "type": "boolean",
             "default": false,
-            "description": "A 2.0 scene still on the line (reviews/plot-2.0/TEAM.md; the Book's own `rig only: yes`): built in the playtest rig's world only, and skipped by every other world's sync, Ingram's live world included, so nothing reaches her table before the Boss confirms the scene. The Book Agent's \"go live\" removes it with the page's line. core/generators/scene-set.mjs#scenesForWorld; the Boss Agent, 2026-11-23."
+            "description": "A 2.0 scene still on the line (story/TEAM.md; the Book's own `rig only: yes`): built in the playtest rig's world only, and skipped by every other world's sync, Ingram's live world included, so nothing reaches her table before the Boss confirms the scene. The Book Agent's \"go live\" removes it with the page's line. core/generators/scene-set.mjs#scenesForWorld; the Boss Agent, 2026-11-23."
           },
           "offMap": {
             "type": "object",

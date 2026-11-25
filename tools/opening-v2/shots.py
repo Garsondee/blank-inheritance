@@ -33,7 +33,7 @@ CUT = {}            # shot id -> shot, filled by render.load_cut, so cached plat
 STROKES = {}        # the snare's strokes, when present
 
 ART = os.path.join(K.ROOT, "artwork", "title-sequences", "opening", "v2", "art")
-BIBLE = os.path.join(K.ROOT, "reviews", "plot-2.0", "art", "images")
+BIBLE = os.path.join(K.ROOT, "story", "art", "images")
 OLD_ART = os.path.join(K.ROOT, "artwork", "title-sequences", "opening", "art")
 
 

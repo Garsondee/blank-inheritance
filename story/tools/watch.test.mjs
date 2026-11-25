@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/watch.test.mjs
+// node --test story/tools/watch.test.mjs
 // The organisation research's tool changes (D187, research/ORGANISATION.md): the arrow's marker, the brief that opens
 // with the life, the count of warnings by commit, planted faults with their key and score, the watch's sampler, and
 // the team's words on the Book's pages and the sheets.

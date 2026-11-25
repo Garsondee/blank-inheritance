@@ -9,7 +9,7 @@
  *   node tools/playtest/checks/scene-retry-check.mjs [--runs 8] [--gap 6000] [--cpu 6] [--within 90000]
  *
  * The player is "PT Player 1", slowed with Chrome's CPU throttle as the rig's CPU-only player is. The world's active scene is
- * put back afterwards. Run it only while you hold the rig (reviews/plot-2.0/TEAM.md).
+ * put back afterwards. Run it only while you hold the rig (story/TEAM.md).
  */
 import { joinFoundry, launchChrome, sleep } from "../browser/chrome.mjs";
 

@@ -607,7 +607,7 @@ test("deploy: tiny quarantined files stop nothing, since two copies of '{}' prov
 // person-named stage pictures back under assets/stage, one a held-back name, and the next deploy would have carried them.
 test("deploy: a stage picture or token named for a person is REFUSED, and nothing is sent", async () => {
   const repo = await repoTree({
-    "reviews/plot-2.0/ledger/cards.md": "## shucks · Shucks\nkind: person\nnames: Shucks | Doctor Mordant | Mordant\nis: x\n",
+    "story/ledger/cards.md": "## shucks · Shucks\nkind: person\nnames: Shucks | Doctor Mordant | Mordant\nis: x\n",
     "data/npcs/saba.json": "{\"id\":\"saba\"}",
     "module/blank-inheritance/assets/stage/shucks-mordant.webp": "a held-back name",
     "module/blank-inheritance/assets/tokens/saba.webp": "an npc id",

@@ -174,7 +174,7 @@ const graphPath = path.join(repo, "data", "map", "travel-graph.json");
 const haveGraph = existsSync(graphPath);
 
 // Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/. These are centres, in map px, of real
-// buildings that Plot 2.0's places stand on (reviews/plot-2.0/ledger/places.md), spread over the island and the city.
+// buildings that Plot 2.0's places stand on (story/ledger/places.md), spread over the island and the city.
 function realPlaces() {
   return Object.entries({
     "the causeway gate": [6400, 6298], "Medical": [7223, 5183], "the drill hall": [6913, 5592], "the school": [6797, 6244],

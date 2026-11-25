@@ -1,6 +1,6 @@
 # The Mind's Eye on the stage: the Stagecraft and Scene Agent's plan
 
-*B1.C1.E1.S1, working file `reviews/plot-2.0/scenes/B1.C1.E1.S1.md`. Written 23 November 2026 after Ingram's change,
+*B1.C1.E1.S1, working file `story/scenes/B1.C1.E1.S1.md`. Written 23 November 2026 after Ingram's change,
 relayed by the Boss Agent: "the initial slide of scenes shouldn't just be Midjourney images they should be full
 stagecraft scenes with the cards in them". A plan only: nothing is built until the Mind's Eye has its edition (stage 3)
 and its pictures are chosen (stage 4). My part is stage 5, with the Book Agent.*

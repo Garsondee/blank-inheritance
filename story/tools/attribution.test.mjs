@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/attribution.test.mjs
+// node --test story/tools/attribution.test.mjs
 // Who wrote what is kept out of DEPTH.md (N054): the marks and labels are found, and her own words, quotations,
 // code, people speaking, and a mine in the ground are not.
 import test from 'node:test';

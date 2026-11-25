@@ -131,7 +131,7 @@ header.write("fmt ", 12); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 
 header.writeUInt32LE(SR, 24); header.writeUInt32LE(SR * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34);
 header.write("data", 36); header.writeUInt32LE(pcm.length, 40);
 
-const out = positional[0] ?? (SAMPLE ? "audio/in-tray/made/kamo-ya-quack-song.wav" : "reviews/plot-2.0/sketches/kamo-ya-quack-song.wav");
+const out = positional[0] ?? (SAMPLE ? "audio/in-tray/made/kamo-ya-quack-song.wav" : "story/sketches/kamo-ya-quack-song.wav");
 mkdirSync(path.dirname(out), { recursive: true });
 writeFileSync(out, Buffer.concat([header, pcm]));
 const songEnd = (melody.length * 4) * BEAT;

@@ -1,4 +1,4 @@
-// A page still on the line (reviews/plot-2.0/TEAM.md, stages 5 and 6) says `rig only: yes`: the playtest rig's Book has it,
+// A page still on the line (story/TEAM.md, stages 5 and 6) says `rig only: yes`: the playtest rig's Book has it,
 // the live server's does not. data/book is what the auto-sync deploys, so the plain build must leave such a page out of
 // it, and only `--rig` may write it, into the rig (bd bi-a67.7, design/gm-book.md §16).
 import { test, after } from "node:test";

@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/art-sizes.test.mjs
+// node --test story/tools/art-sizes.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pngSize, isLow, kindOf, render, splice, START, END } from './art-sizes.mjs';

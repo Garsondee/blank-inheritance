@@ -11,7 +11,7 @@
   "ancestry": "Goblin",
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0 (card `chalk` in reviews/plot-2.0/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the Day Board. Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0 (card `chalk` in story/ledger/cards.md); a returning face of The Mind's Eye (B1.C1.E1.S1, \"For the stage\", answer 6), met again at the Day Board. Neutral. No canon/world link (D76): the 2.0 store is the card. PROVISIONAL: the scene where the six meet this person has not had its mechanics pass, so this level and role are the NPC Agent's own (◇) from the card; the Paizo Rules and Mechanics Agent's pass may change them. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-23 by the NPC Agent; provisional until its scene's mechanics pass",
   "reskin": {
     "level": 2,

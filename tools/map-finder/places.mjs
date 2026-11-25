@@ -125,7 +125,7 @@ export function placeFileText(name, { names = [] } = {}) {
 /**
  * Whether adopting a building writes its canon place file, and the line to print. A canon scene needs one (`story check` refuses a scene set
  * in a place canon has not got), so it is written by default. `--no-canon` leaves canon alone, for a place only a story outside canon uses yet:
- * Plot 2.0's protocol keeps its story out of canon/ until Ingram says the old plot is replaced (reviews/plot-2.0/ledger/PROTOCOL.md section 8).
+ * Plot 2.0's protocol keeps its story out of canon/ until Ingram says the old plot is replaced (story/ledger/PROTOCOL.md section 8).
  */
 export function canonPlaceStep(locationId, { noCanon = false, exists = false, written = true } = {}) {
   const file = `canon/world/${locationId}.md`;

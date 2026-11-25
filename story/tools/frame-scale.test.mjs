@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/frame-scale.test.mjs
+// node --test story/tools/frame-scale.test.mjs
 // The damage model of Frame-scale combat (FRAME-SCALE.md, step 2): its dice, its degrees of success, the order in
 // which a critical hit and a reduction apply, and SF2E's numbers as the SRD mirror and GM Core give them.
 import test from 'node:test';
@@ -13,7 +13,7 @@ import {
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 const mean = (dist) => dist.reduce((s, [v, p]) => s + v * p, 0);
-const BANDS = path.resolve(ROOT, '..', '..', 'tools', 'reference-extract', 'output', 'creature-building-math.json');
+const BANDS = path.resolve(ROOT, '..', 'tools', 'reference-extract', 'output', 'creature-building-math.json');
 
 test('dice: a distribution that sums to one, with the right mean', () => {
   near(dice(1, 8).reduce((s, [, p]) => s + p, 0), 1);

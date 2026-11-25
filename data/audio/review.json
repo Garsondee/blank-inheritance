@@ -33,7 +33,7 @@
         ],
         "note": "Ingram's own duck (Pixabay \"Duck Quack\" by iedurodrigues, Pixabay Content License, CREDITS.md), decoded to the 48 kHz WAV beside it. The same bytes every run (sha256 7e931139...)."
       },
-      "note": "The Kamo-ya quack song (reviews/plot-2.0/scenes/B1-kamo-ya.md): a Fey illusion plays it over the shop once a minute, day and night, so it is a sound in the world on the environment channel, and loops exactly every 60 s (Stagecraft and Scene Agent, 24 November 2026). Held until Ingram confirms it by ear; Kamo-ya is not built yet."
+      "note": "The Kamo-ya quack song (story/scenes/B1-kamo-ya.md): a Fey illusion plays it over the shop once a minute, day and night, so it is a sound in the world on the environment channel, and loops exactly every 60 s (Stagecraft and Scene Agent, 24 November 2026). Held until Ingram confirms it by ear; Kamo-ya is not built yet."
     },
     "bells-many-towers": {
       "status": "proposed",

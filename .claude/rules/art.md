@@ -1,7 +1,7 @@
 ---
 paths:
-  - "reviews/plot-2.0/ART.md"
-  - "reviews/plot-2.0/art/**"
+  - "story/ART.md"
+  - "story/art/**"
   - "tools/art-grade/**"
   - "artwork/**"
 ---
@@ -9,7 +9,7 @@ paths:
 # Campaign art: the 1990s OVA cel look, and how a picture is made
 
 Moved from the memory note `art-facelift-ova.md` (D187, ORGANISATION.md practice 3). It loads when an art file is read
-or edited. The plan, the house sentence, the checks and the official selection are in `reviews/plot-2.0/ART.md`, which
+or edited. The plan, the house sentence, the checks and the official selection are in `story/ART.md`, which
 also links the Artwork Bible. Who and what to draw comes from `DEPTH.md` and the person's brief (`plot.mjs brief <id>`),
 never from this file.
 
@@ -17,8 +17,8 @@ never from this file.
 because that was when I was growing up". Print, woodblock, ink and gouache read "far too somber", and the old art read as
 generic concept art. Her taste file keeps the rest of what she wants of art.
 
-**Where things are.** `reviews/plot-2.0/art/`: `images/` (chosen), `rounds/` (every round), `pages/` (review pages), all
-gitignored; ART.md is the only tracked file from a round. `node tools/art-sizes.mjs --write` (in reviews/plot-2.0, with
+**Where things are.** `story/art/`: `images/` (chosen), `rounds/` (every round), `pages/` (review pages), all
+gitignored; ART.md is the only tracked file from a round. `node tools/art-sizes.mjs --write` (in story, with
 tests) keeps ART.md's list of what still needs upscaling current: run it after filing pictures.
 
 **Midjourney.** Her plan has unlimited slow (Relax) generation and some fast hours: send every job with `--relax`. Upscale
@@ -71,6 +71,6 @@ calm mid-tone floor; clutter in clusters with clear lanes; a soft irregular bord
 ways in and out; no grid, no text; the start area off the bottom fifth, which the GM deck covers.
 
 **The Artwork Bible** (a standing duty, 23 November): every approved picture, in story order, GM only. When a picture is
-approved, add it to the lists in `reviews/plot-2.0/art/pages/cast/build_bible.py` (template `template-bible.html`), run
+approved, add it to the lists in `story/art/pages/cast/build_bible.py` (template `template-bible.html`), run
 it, and republish. A publish holds at most 255 files and 64 MB, and a version at most 511 files: publish `img/` and part
 of `full/`, then the rest.

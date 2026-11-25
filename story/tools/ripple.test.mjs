@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/ripple.test.mjs
+// node --test story/tools/ripple.test.mjs
 // The arrow (D183, step 3's change 2): a change in DEPTH.md lists the copies that name the same people and things.
 // The stamp it replaced is retired (change 3). And the reaction pass's reminder (PROTOCOL section 12).
 import test from 'node:test';
@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   passages, changedPassages, nameTest, ripple, readCopies, personLines, rippleSummary, lineNaming,
-  lastPass, changedIn, passWarning, LEDGER_COPIES,
+  lastPass, changedIn, passWarning, LEDGER_COPIES, gitHistory, FORMER_HOMES,
 } from './ripple.mjs';
 import { runChecks, oldFormLines } from './checks.mjs';
 import { loadLedger } from './lib.mjs';
@@ -295,4 +295,35 @@ test('the real folder: the check says what a pass proves, and the ripple command
   const head = run('tools/plot.mjs', 'ripple', '--since', 'HEAD');
   assert.equal(head.status, 0, head.stderr);
   assert.match(head.stdout, /^DEPTH\.md has (not )?changed since its last commit/);
+});
+
+test('git is read across the folder\'s move (D189): an old edition, when a record was written, and what changed since', () => {
+  assert.deepEqual(FORMER_HOMES, ['reviews/plot-2.0']);
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'ripple-move-'));
+  const git = (...args) => {
+    const r = spawnSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'core.autocrlf=false', ...args], { cwd: repo, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    return r.stdout.trim();
+  };
+  const put = (rel, s) => { fs.mkdirSync(path.dirname(path.join(repo, rel)), { recursive: true }); fs.writeFileSync(path.join(repo, rel), s); };
+  git('init', '-q');
+  put('reviews/plot-2.0/DEPTH.md', '# The story\n\nThe first edition.\n');
+  put('reviews/plot-2.0/ledger/voices.md', '# V\n\n## R1 · A pass\nwhen: today\n');
+  put('reviews/plot-2.0/ledger/plan.md', '# P\n\nA plan.\n');
+  git('add', '-A');
+  git('commit', '-q', '-m', 'first');
+  const first = git('rev-parse', 'HEAD');
+  // the move, staged as git mv leaves it, and then committed; one file edited after
+  git('mv', 'reviews/plot-2.0', 'story');
+  const root = path.join(repo, 'story');
+  for (const stage of ['staged', 'committed']) {
+    if (stage === 'committed') git('commit', '-q', '-m', 'the move');
+    const h = gitHistory(root);
+    assert.equal(h.show(first, 'DEPTH.md'), '# The story\n\nThe first edition.\n', `${stage}: an old edition, found at the old path`);
+    assert.equal(h.added('ledger/voices.md', 'R1'), first, `${stage}: the record was written in the first commit, not by the move`);
+    assert.deepEqual(h.changed(first), [], `${stage}: a file that only moved is not changed`);
+  }
+  put('story/ledger/plan.md', '# P\n\nA plan, edited.\n');
+  assert.deepEqual(gitHistory(root).changed(first), ['story/ledger/plan.md'], 'a file moved and edited is changed, under its new path');
+  assert.equal(gitHistory(root).show('HEAD', 'DEPTH.md'), '# The story\n\nThe first edition.\n', 'and a commit after the move is read where the file is now');
 });

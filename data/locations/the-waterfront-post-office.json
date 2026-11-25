@@ -84,7 +84,7 @@
   "lore": {
     "summary": "The post office on the old waterfront.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: Home, and the tea house). A night at home, for a player whose character has no family in Kurose, is an hour here writing a letter."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md, The haunts of Kurose: Home, and the tea house). A night at home, for a player whose character has no family in Kurose, is an hour here writing a letter."
   },
   "scene": {
     "hooks": [],

@@ -11,7 +11,7 @@
  * Foundry scenes are the backdrops, soundscapes, handouts), and writes one compiled file per episode plus an index. The
  * output is deterministic: the same pages always give the same bytes.
  *
- * A page still on the line (reviews/plot-2.0/TEAM.md, stages 5 and 6) says `rig only: yes` in its front matter. data/book
+ * A page still on the line (story/TEAM.md, stages 5 and 6) says `rig only: yes` in its front matter. data/book
  * is what the auto-sync deploys to the live server, so the plain build leaves such a page out of it, and `--rig` writes
  * the whole Book straight into the playtest rig's module instead, never touching data/book. The checks judge the whole
  * Book; what fails only in the live part, because its other half is still on the line, is a warning there.

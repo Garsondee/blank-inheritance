@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * What the GM says aloud, and the faults a machine can hear in it (reviews/plot-2.0/READ-ALOUD.md, Ingram 2026-11-24).
+ * What the GM says aloud, and the faults a machine can hear in it (story/READ-ALOUD.md, Ingram 2026-11-24).
  *
  * `spokenLines(books)` lists every line the GM reads or says to the table, page by page in play order: a page's read-aloud
  * and Then say, a lever's question, read-aloud and choice labels and blurbs, a person's first line, a landing's told line,

@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const { readPackDocuments } = await import(new URL('../../../../tools/pack-extractor/read-pack.mjs', import.meta.url));
+const { readPackDocuments } = await import(new URL('../../../tools/pack-extractor/read-pack.mjs', import.meta.url));
 const [, , worldDir, outDir] = process.argv;
 if (!worldDir || !outDir) { console.log('usage: node dump.mjs <unpacked world dir> <out dir>'); process.exit(1); }
 fs.mkdirSync(outDir, { recursive: true });

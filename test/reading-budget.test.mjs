@@ -32,7 +32,7 @@ test("words are counted as wc -w counts them", () => {
 });
 
 test(`HOW-WE-WRITE.md stays under ${HOW_WE_WRITE_MAX} words`, () => {
-  const n = words(read("reviews/plot-2.0/HOW-WE-WRITE.md"));
+  const n = words(read("story/HOW-WE-WRITE.md"));
   assert.ok(n <= HOW_WE_WRITE_MAX, `HOW-WE-WRITE.md is ${n} words, over its budget of ${HOW_WE_WRITE_MAX}: merge or retire a rule to make room`);
 });
 

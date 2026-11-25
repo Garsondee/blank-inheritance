@@ -96,7 +96,7 @@ README says how to run it), tests in `test/scene-geometry/`, contact sheets and 
 
 > This is perfect. This is the tool that we need to improve scenes visually in Stagecraft. [...] every scene when it gets new visuals (which all scenes will do when we go 2.0) will need to be carefully analysed by this system first to work out scale, perspective and the lighting positions and generally each scene deserves careful care and attention.
 
-- **It is now a step of making a scene for 2.0** (Plot 2.0 D117, `reviews/plot-2.0/ART.md` section 2a): a new scene
+- **It is now a step of making a scene for 2.0** (Plot 2.0 D117, `story/ART.md` section 2a): a new scene
   painting is measured, judged by eye with reasons, proved on the bench and approved by her before the stage uses it.
 - **It waits for the new art.** The scene paintings are being remade in the 2.0 look, so today's paintings are not
   measured further; the prototype's three were a test of the method.

@@ -92,7 +92,7 @@ test("the exported land grid is a valid grid of the painted map, mostly land and
 });
 
 // Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/. These are the centres, in map px, of real
-// buildings that Plot 2.0's places stand on (reviews/plot-2.0/ledger/places.md); the regions, like the inner harbour, stay.
+// buildings that Plot 2.0's places stand on (story/ledger/places.md); the regions, like the inner harbour, stay.
 const REAL_BUILDINGS = {
   "the causeway gate": [6400, 6298], "the long hall": [6806, 5774], "Hangar Two": [7279, 5789], "the Plot Room": [6952, 6164],
   "the stores": [6353, 6405], "the causeway station": [5809, 6018], "the ferry terminal": [5470, 6058], "the Paper Lantern": [5198, 5982],

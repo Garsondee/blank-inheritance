@@ -1,5 +1,5 @@
 // Kurose's own ten backgrounds (D150; E0's Rule · The adventure's own backgrounds; card bi-a67.9.1, QA's D5): the data files
-// match the Paizo Rules and Mechanics Agent's table in reviews/plot-2.0/scenes/E0.md exactly; each feat is a real sf2e level-1
+// match the Paizo Rules and Mechanics Agent's table in story/scenes/E0.md exactly; each feat is a real sf2e level-1
 // skill feat whose prerequisite the background's own skill meets; the Item is shaped as sf2e's own backgrounds are; the player's
 // text names none of the GM's payoffs; and the terminal offers them first, marked, and embeds them from the world.
 
@@ -32,7 +32,7 @@ const NAMES = { Strength: "str", Dexterity: "dex", Constitution: "con", Intellig
 
 /** The Rules Agent's table, row by row, from E0.md. */
 function specTable() {
-  const md = read("reviews/plot-2.0/scenes/E0.md").replace(/\r\n/g, "\n");
+  const md = read("story/scenes/E0.md").replace(/\r\n/g, "\n");
   const start = md.indexOf("| Background | Boosts | Skill | Lore | Feat |");
   assert.ok(start > 0, "E0.md still has its backgrounds table");
   const lines = md.slice(start).split("\n").slice(2);

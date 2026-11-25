@@ -1,4 +1,4 @@
-// What the GM reads aloud (reviews/plot-2.0/READ-ALOUD.md; Ingram, 2026-11-24): the faults a machine can hear, and the
+// What the GM reads aloud (story/READ-ALOUD.md; Ingram, 2026-11-24): the faults a machine can hear, and the
 // whole Book held to them, so that a new page that breaks a rule fails the suite. Each regression case is a line the first
 // pass found and mended.
 import { test } from "node:test";

@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/honesty.test.mjs
+// node --test story/tools/honesty.test.mjs
 // People are people (C103): "never lies" as a trait is refused, Mr. Ibuki's curse and quoted words are not.
 import test from 'node:test';
 import assert from 'node:assert/strict';

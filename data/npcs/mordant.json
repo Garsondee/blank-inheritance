@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 3 gallery entry (Person · Doctor Mordant) and his card in reviews/plot-2.0/ledger/cards.md, which is filed under his held-back name: that name is kept out of this file, the Actor, its token and every path (the Boss, 2026-11-24). Met at Intake Medicals (B1.C1.E1.S3). Level 15 for talk and none for a fight in Book One (the Plot Agent's H9): nothing of the six's works on him. Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 3 gallery entry (Person · Doctor Mordant) and his card in story/ledger/cards.md, which is filed under his held-back name: that name is kept out of this file, the Actor, its token and every path (the Boss, 2026-11-24). Met at Intake Medicals (B1.C1.E1.S3). Level 15 for talk and none for a fight in Book One (the Plot Agent's H9): nothing of the six's works on him. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S3's stage 4",
   "reskin": {
     "level": 15,

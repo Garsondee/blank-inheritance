@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/places.test.mjs
+// node --test story/tools/places.test.mjs
 // Where each place stands on the map (C35): the record format, the commands that write it, and the check. On a stand-in
 // map, so that nothing here depends on the real one; the last test reads the real map, and only reads it.
 import test from 'node:test';

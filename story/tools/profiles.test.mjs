@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/profiles.test.mjs
+// node --test story/tools/profiles.test.mjs
 // The profiles in DEPTH.md (D188, from C125): the three blocks the tools write from the ledger, a secret told whole
 // once, the check's view of a stale block, and the tools that must not read a built block as the story's own words.
 // Several were bugs found on the first real run, and are kept here so that they stay found.

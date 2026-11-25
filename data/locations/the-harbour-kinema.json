@@ -148,7 +148,7 @@
   "lore": {
     "summary": "A picture house on the high street of the new town.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: The Harbour Kinema). Its story lives there, not in canon. A large hall in the grid of the new town, near the park."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md, The haunts of Kurose: The Harbour Kinema). Its story lives there, not in canon. A large hall in the grid of the new town, near the park."
   },
   "scene": {
     "hooks": [],

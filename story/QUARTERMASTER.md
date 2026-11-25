@@ -279,7 +279,7 @@ entry is written once in the gallery, as a Foe's and a Hazard's are. As an examp
 > **Item · Medpatch (commercial).** Level 1, 30 credits, a consumable. **Statblock.** SF2E's compendium: Medpatch
 > (Commercial), in Kurose's words; or *Wanted*.
 
-**The count** is built (bi-a67.68, 77ef141e): `node reviews/plot-2.0/tools/plot.mjs level <n|all>`, the Rules
+**The count** is built (bi-a67.68, 77ef141e): `node story/tools/plot.mjs level <n|all>`, the Rules
 Agent's, fed by these figures, with the Item reading in `tools/card.mjs`. For each level it adds up the items'
 prices (a beaten foe's kit, winnings and rewards included), the promotion, and the allowance for the level's days.
 It holds each recruit's running total within a fifth of GM Core's, and above the lump sum of a new character of the

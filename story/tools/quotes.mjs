@@ -21,7 +21,7 @@ import { ROOT, exists, read } from './lib.mjs';
 
 const outside = {
   'her rants archive': path.join(os.homedir(), '.claude', 'rants', 'Blank Inheritance.md'),
-  'her story talk (canon/sources/S002.md)': path.resolve(ROOT, '..', '..', 'canon', 'sources', 'S002.md'),
+  'her story talk (canon/sources/S002.md)': path.resolve(ROOT, '..', 'canon', 'sources', 'S002.md'),
 };
 // A review quotes the edition it read. Earlier editions of DEPTH.md are kept in archive/editions/ for exactly
 // this, and for nothing else: they are searched for quotations, and never read for facts.

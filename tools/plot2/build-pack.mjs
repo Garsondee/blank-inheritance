@@ -2,7 +2,7 @@
 // Plot 2.0 briefing pack (2026-11-13, Ingram's request): one file a fresh model can read to learn the whole story so far.
 // Everything below the hand-written opening is canon copied word for word, or a canon tool's own output, so the only
 // part a human needs to check for mistakes is the opening (OPENING below) and the research map at the end.
-// Usage: node tools/plot2/build-pack.mjs [--out reviews/plot-2.0/briefing-pack.md]
+// Usage: node tools/plot2/build-pack.mjs [--out story/briefing-pack.md]
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -144,7 +144,7 @@ export function buildPack() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf("--out");
-  const out = path.join(ROOT, i > 0 ? process.argv[i + 1] : "reviews/plot-2.0/briefing-pack.md");
+  const out = path.join(ROOT, i > 0 ? process.argv[i + 1] : "story/briefing-pack.md");
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const md = buildPack();
   fs.writeFileSync(out, md);

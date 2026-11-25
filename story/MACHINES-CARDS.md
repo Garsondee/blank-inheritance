@@ -169,7 +169,7 @@ all under contract tests. Blocks bi-a67.49 (Hangar Two).
 - **Touches (sf2e):** the feat, equipment and consumable item models.
 - **Test:** Tier 2: every item validates against sf2e's data model; Tier 3: the traits and fields they use exist.
 - **And:** re-run step 2's numbers with boiler pushes counted, and with the munitions, before they go in
-  (`reviews/plot-2.0/tools/frame-scale.mjs` and its tests; the Rules Agent's).
+  (`story/tools/frame-scale.mjs` and its tests; the Rules Agent's).
 
 ## 17 · The proof: First Contact in the playtest rig (QA)
 

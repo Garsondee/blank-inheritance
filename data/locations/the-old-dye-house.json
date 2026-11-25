@@ -92,7 +92,7 @@
   "lore": {
     "summary": "An old dye-house on the Slope, by the stream under the hill, with a drying loft over it.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: A back-street show, The basin). Its story lives there, not in canon. The loft is the basin's room; the shows move, and the Slope Market Hall is another of their rooms."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md, The haunts of Kurose: A back-street show, The basin). Its story lives there, not in canon. The loft is the basin's room; the shows move, and the Slope Market Hall is another of their rooms."
   },
   "scene": {
     "hooks": [],

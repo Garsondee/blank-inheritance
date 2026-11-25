@@ -120,7 +120,7 @@
       "name": "plot-reader",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "reviews/plot-2.0/tools/reader/server.mjs",
+        "story/tools/reader/server.mjs",
         "--port",
         "4196"
       ],

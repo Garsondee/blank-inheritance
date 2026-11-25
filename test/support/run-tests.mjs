@@ -15,7 +15,7 @@
  *
  * Flags: --all (also sets BI_SLOW=1: the full-size fuzz sweeps, test/support/slow.mjs), --battle-sim (only the simulator), --fast (never
  * the simulator, even if it changed). Besides test/, the module's own suite (module/stagecraft/test) and the plot's tools
- * (reviews/plot-2.0/tools, whose tests sit beside their code) are always included: see TEST_ROOTS.
+ * (story/tools, whose tests sit beside their code) are always included: see TEST_ROOTS.
  *
  * Why a runner and not a list in package.json: `node --test <directory>` fails here (this Node treats a directory argument as a file), a
  * hand-kept list goes stale (it did, by 20+ files, in September), and a shell glob is not expanded by cmd.exe. Discovery here is the real
@@ -39,7 +39,7 @@ export const BATTLE_SIM_TESTS = "test/battle-simulator/";
  * code, and were added on 2026-11-24, when it was found that none of their 90 tests (the reader, the cards, the places, the edition
  * tools) had ever run in the suite: Ingram's word, "Yes, wire them in".
  */
-export const TEST_ROOTS = ["test", "module/stagecraft/test", "reviews/plot-2.0/tools"];
+export const TEST_ROOTS = ["test", "module/stagecraft/test", "story/tools"];
 
 const SKIP = new Set(["node_modules", ".git", "dist"]);
 

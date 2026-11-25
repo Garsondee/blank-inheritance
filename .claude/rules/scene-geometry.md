@@ -9,7 +9,7 @@ paths:
 # Scene geometry: every new scene painting is measured before the stage
 
 Moved from the memory note `scene-geometry-process.md` (D187, ORGANISATION.md practice 3). It loads when a
-scene-geometry file is read or edited. The decision is D117 (`reviews/plot-2.0/ART.md` section 2a;
+scene-geometry file is read or edited. The decision is D117 (`story/ART.md` section 2a;
 `design/stagecraft/scene-geometry.md` §7).
 
 Ingram, 21 November 2026, on the prototype's contact sheets: "This is perfect. This is the tool that we need to improve

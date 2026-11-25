@@ -11,7 +11,7 @@
   "ancestry": "Lizardfolk",
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0 (card `banba` in reviews/plot-2.0/ledger/cards.md; reviews/plot-2.0/scenes/B1.C1.E1.S2.md (the mechanics pass, \"For the gallery\") and ledger/cards.md). Talk only, so neutral and never a fight's foe. Lizardfolk is a PF2E people, not in sf2e's ancestry catalogue: a person of the city, as Ingram wants PF2E peoples to read (non-alien). No canon/world link: canon/ is the old plot (D76); the 2.0 store is the card. Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0 (card `banba` in story/ledger/cards.md; story/scenes/B1.C1.E1.S2.md (the mechanics pass, \"For the gallery\") and ledger/cards.md). Talk only, so neutral and never a fight's foe. Lizardfolk is a PF2E people, not in sf2e's ancestry catalogue: a person of the city, as Ingram wants PF2E peoples to read (non-alien). No canon/world link: canon/ is the old plot (D76); the 2.0 store is the card. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-23 by the NPC Agent from The Road In's mechanics pass",
   "reskin": {
     "level": 2,

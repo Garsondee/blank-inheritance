@@ -317,7 +317,7 @@ test("no scene person stands in the columns of the party's rack, where its cards
   // QA Q3, 2026-11-24 (Intake Medicals, live in the rig): the rack covered Section Eight's nameplates while the whole-card rule
   // above passed. A nameplate is a card's bottom strip, and live the rack stands taller and the scene's people lower than this
   // model draws them (the rack's tops at 0.57 of the painting against the model's 0.63; people's feet 0.05 lower), so a
-  // person anywhere in a racked card's columns loses their plate. Measured on reviews/plot-2.0/scenes/shots/
+  // person anywhere in a racked card's columns loses their plate. Measured on story/scenes/shots/
   // qa-medicals-P1-rack-covers-plates.png. Allowed: a sliver at the edges (EDGE of the page).
   const EDGE = 0.01;
   const problems = [];

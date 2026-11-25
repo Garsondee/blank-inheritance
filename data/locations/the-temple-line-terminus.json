@@ -84,7 +84,7 @@
   "lore": {
     "summary": "The last stop of the temple line: the top of the hill above the Slope, beside a temple.",
     "playerFacing": "",
-    "gmOnly": "Placed for Plot 2.0 (reviews/plot-2.0/DEPTH.md, The haunts of Kurose: The night tram). Its story lives there, not in canon. The tram line is not among the map's roads, so a token rides the streets up the hill."
+    "gmOnly": "Placed for Plot 2.0 (story/DEPTH.md, The haunts of Kurose: The night tram). Its story lives there, not in canon. The tram line is not among the map's roads, so a token rides the streets up the hill."
   },
   "scene": {
     "hooks": [],

@@ -27,6 +27,10 @@ export const DISPOSITIONS = Object.freeze({
 });
 
 const SKIP_DIRS = new Set(["node_modules", ".git", ".beads", "canon", "quarantine", "foundryvtt", "gamesystems", "third-party", "artwork", "audio", "reference", "out", "dist", "playtests", "ui", "stagecraft", "research", "tmp", "foundry-data", "harvest", "reviews"]);
+// The plot's home, by its path from the top: story/ since D189 (25 November 2026), which was reviews/plot-2.0/ and skipped
+// with reviews/ above. Its own protocol keeps its story, not canon's register. By path, so that tools/story/ and
+// test/story/ are still swept as before.
+const SKIP_PATHS = new Set(["story"]);
 const TEXT = /\.(md|json)$/i;
 const MAX_BYTES = 600_000;
 /**
@@ -61,7 +65,7 @@ function* walk(dir, root) {
     const rel = path.relative(root, full).split(path.sep).join("/");
     let st;
     try { st = fs.statSync(full); } catch { continue; }
-    if (st.isDirectory()) { if (!SKIP_DIRS.has(name) && !name.startsWith(".")) yield* walk(full, root); } else if (TEXT.test(name) && st.size <= MAX_BYTES) yield rel;
+    if (st.isDirectory()) { if (!SKIP_DIRS.has(name) && !SKIP_PATHS.has(rel) && !name.startsWith(".")) yield* walk(full, root); } else if (TEXT.test(name) && st.size <= MAX_BYTES) yield rel;
   }
 }
 

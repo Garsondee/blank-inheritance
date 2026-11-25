@@ -237,4 +237,4 @@ tools/atlas/out/
 tools/npc-agent/output/
 
 # The plot check's warning counts by commit (plot.mjs warnings): local telemetry, rewritten by every check run (D187)
-reviews/plot-2.0/ledger/warning-counts.json
+story/ledger/warning-counts.json

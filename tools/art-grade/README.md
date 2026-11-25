@@ -1,6 +1,6 @@
 # art-grade: one film stock for the campaign's pictures
 
-Built 2026-11-21 for the art facelift (Plot 2.0, `reviews/plot-2.0/ART.md`), where the campaign's portraits and backdrops are
+Built 2026-11-21 for the art facelift (Plot 2.0, `story/ART.md`), where the campaign's portraits and backdrops are
 being remade in an early-1990s OVA cel style in Midjourney.
 
 ## What it does, and why

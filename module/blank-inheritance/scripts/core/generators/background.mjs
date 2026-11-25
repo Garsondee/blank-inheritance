@@ -1,5 +1,5 @@
 /**
- * Kurose's own backgrounds (D150; E0's Rule · The adventure's own backgrounds, reviews/plot-2.0/scenes/E0.md): from a
+ * Kurose's own backgrounds (D150; E0's Rule · The adventure's own backgrounds, story/scenes/E0.md): from a
  * data/backgrounds/<id>.json file to a real sf2e background Item, and to the entry the induction terminal lists.
  *
  * The Item is shaped exactly as sf2e's own (its 154 in gamesystems/sf2e/packs/backgrounds, e.g. Absalom Local):

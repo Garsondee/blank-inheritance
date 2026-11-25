@@ -1,4 +1,4 @@
-// node --test reviews/plot-2.0/tools/card.test.mjs
+// node --test story/tools/card.test.mjs
 // The mechanics card (SCENE-MECHANICS.md; D139, D143, D145): GM Core's numbers, the card read from plain Markdown,
 // what the check finds missing, and the scene's Foundry content (its place, its picture, its statblocks).
 import test from 'node:test';
@@ -12,8 +12,8 @@ import {
   cardContext, findEntry, judgeCard, stillMissing, degreesOf,
 } from './card.mjs';
 
-const TABLES = path.resolve(ROOT, '..', '..', 'reference', 'tables');
-const SRD = path.resolve(ROOT, '..', '..', 'reference', 'srd', 'player-core');
+const TABLES = path.resolve(ROOT, '..', 'reference', 'tables');
+const SRD = path.resolve(ROOT, '..', 'reference', 'srd', 'player-core');
 
 // The storm drain (Episode One, Scene 11) as SCENE-MECHANICS.md writes it out, with the results, Wins and Net that a
 // finished card gives.
@@ -295,7 +295,7 @@ import {
   scaled, scenesByLevel, readShape, countLevels,
 } from './card.mjs';
 
-const GM_CORE = path.resolve(ROOT, '..', '..', 'reference', 'srd', 'gm-core');
+const GM_CORE = path.resolve(ROOT, '..', 'reference', 'srd', 'gm-core');
 
 test("GM Core's treasure, prices and starting wealth are the SRD mirror's, wherever reference/ is present", { skip: !fs.existsSync(path.join(TABLES, 'encounter-and-rewards-math.json')) }, () => {
   const t = JSON.parse(fs.readFileSync(path.join(TABLES, 'encounter-and-rewards-math.json'), 'utf8'));

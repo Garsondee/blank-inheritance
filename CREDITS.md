@@ -137,7 +137,7 @@ published 9 June 2022 under the Pixabay Content License (https://pixabay.com/ser
 modified and used in our own work without attribution (credited here all the same), but never sold or passed on by
 itself, unchanged. Kept as she downloaded it, with a 48 kHz WAV decoded from it for the sampler, in
 `third-party/audio/iedurodrigues-duck-quack-112941/` (gitignored). It sings the Kamo-ya quack song
-(`tools/audio-sketches/quack-song.mjs --sample`; the sketch is `reviews/plot-2.0/sketches/kamo-ya-quack-song-real-duck.ogg`),
+(`tools/audio-sketches/quack-song.mjs --sample`; the sketch is `story/sketches/kamo-ya-quack-song-real-duck.ogg`),
 which is our own work built from it. The song comes into the audio library as the made sound `kamo-ya-quack-song`
 (`audio/in-tray/made/`, recorded in `data/audio/review.json`), held until Ingram confirms it by ear.
 
