@@ -1242,3 +1242,11 @@ summary: She left it to us. The Boss chose a court martial on the island (D181).
 words: 2026-11-25 · "You decide. I don't mind. Whatever seems sensible."
 status: done
 did: D181. The front page's Waiting for you loses the question, and facts.md section 6 holds the answer, with the places that change when the rewrite reaches them.
+
+## C109 · Kamo-ya and the beetle races go into DEPTH.md as the rewrite reaches them
+when: 25 Nov 2026
+where: her question to the Boss Agent, during the rewrite of DEPTH.md (REWRITE.md, C106)
+summary: Write the duck-themed shop (Kamo-ya, scenes/B1-kamo-ya.md, C84 to C88) and the beetle races (scenes/beetle-races.md, C89, C90) into DEPTH.md, not leave them as stub ideas.
+words: 2026-11-25 · "Something to consider as you go through, have we added the scenes around Beetle Racing and the Duck Themed store to the DEPTH.md yet or not? Ideally we should add those in too instead of just leaving them as stub ideas."
+status: open
+did: REWRITE.md's "The parts, in order" says where each goes: Kamo-ya as a full liberty scene in Book One, Chapter 2, The Fortnight; race one there as a full scene, race two in Book Two, Chapter 6, the payoff at the end of the shaft arc. Their facts go to ledger/facts.md first, the Map Agent sites the shop, open questions go to Waiting for you, and Kept for later says where each went (D174). Closed when both are written in.

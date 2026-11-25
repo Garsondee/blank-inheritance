@@ -163,6 +163,13 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    the world's other mitflits come from the roughly twenty-eight thousand who never walked (checked by the Boss).
 7. **Book Five's bargain** (L8930 against L8938). D115 settles it: "Not a deal between the six and Evangeline". So
    every stop on her trail is a chance to meet her face to face, and the words "and bargain" go.
+8. **What the ore is** (L520, "Most likely"). Inicrium grows in the ground near a buried ship: the dark metal that
+   threads the Rock, and like the Rock it drinks magic. So the Baldwins' fortune was dug out of the first ship's roots.
+   Told as fact in Part One, section 6.
+9. **How Baldwin knew whose ship it was** (L553, a leap). The tablet showed only something from the stars. He joined it
+   to three things he had grown up beside: the clan's gift, an ore no other hills held, and the tale that small blue
+   people tell only among themselves, that their people came from the stars (Part One, section 4: telling it aloud
+   got them hurt). He was the first with a reason to believe it ◇.
 
 ## 9. Only she can settle
 

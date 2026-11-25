@@ -535,9 +535,9 @@ protection for the innocent. They are slaves who do not know that freedom is on 
 with better manners, and that is the point of having Croglang come first: these people never catch a break, under
 crude masters or polite ones.)
 
-(Most likely the ore is what grows in the ground near a buried ship: the same dark metal that threads the Rock. If
-so, the Baldwins' whole fortune was dug out of the first ship's roots, by the first ship's own people, and nobody
-knew.)
+(What the ore is. It grows in the ground near a buried ship: the same dark metal that threads the Rock, and like
+the Rock it drinks magic. The Baldwins' whole fortune was dug out of the first ship's roots, by the first ship's
+own people, and nobody knew.)
 
 Something else had been watching those hills.
 
@@ -558,8 +558,8 @@ fourth generation, there was not much left in a Baldwin to love anybody with.
 weapons will keep them at benches for ever, and make sure they never rise. That was the first purpose. The second
 is plainer. The creature covets what mitflits make, and cannot bear to keep mitflits itself, so the Baldwins keep
 them for it. For generations the house has done its bidding in return for dark favours, and has believed itself
-the master. The Baldwins are puppets too. He has never known it, he would rather die than know it, and that is a
-thing your players can one day tell him.)
+the master. The Baldwins are puppets too. William Baldwin has never known it, he would rather die than know it,
+and that is a thing your players can one day tell him.)
 
 (What it is in the campaign. A second great enemy, older and colder than Baldwin, still in the water off Kurose,
 with one aim: that mitflits stay small. It is the natural hand behind anything that goes wrong for them without an
@@ -568,10 +568,13 @@ obvious cause. Your players reach it in Book Four.)
 William Charles Baldwin was born in 4676 and laid his hand on the stone in 4696, at twenty. He came away sure of
 two things. Weapons exist that kill gods. And a man who owned them would stand where gods stand.
 
-He was clever, and the next step he worked out for himself. He looked at the small blue clan in his family's mine,
-with their strange gift for making things; and at the dark ore; and at the picture in his head; and he understood
-whose ship it had been. From that day he tightened the family's hold on the clan, and sent hunters across Kortos
-for more, with a standing order: alive, and with their tools.
+He was clever, and the next step he worked out for himself. He had grown up beside the small blue clan in his
+family's mine, and had seen them make things nobody else on Kortos could make, out of an ore nobody else's hills
+held. And as a boy he had heard the thing small blue people say only among themselves, because saying it aloud
+gets them hurt: that their people came from the stars. Nobody had ever believed it. He was the first with a reason
+to. He put the clan's gift, the ore and the tale beside the picture in his head, and he understood whose ship it
+had been. From that day he tightened the family's hold on the clan, and sent hunters across Kortos for more, with
+a standing order: alive, and with their tools.
 
 Twenty-five years later your old players met those hunters round the town of Otari, and were meant to think him a
 cruel man who hunted small people for sport. They were half right. He did hunt for sport, and what he hunted was
@@ -581,9 +584,11 @@ plan that was already older than he was.
 (This is the whole of him. His hunters do not drag anybody off in chains. They find mitflits in the hills, hungry
 and hunted, and bring them in: fed, housed, given a bench and good tools, and told that they have been rescued,
 which by the standards of that age they have. Nobody asks them, and nobody offers them anything else. To him the
-kindness is a cost of doing business, like oiling a press. He knows exactly what they are worth, and he never once
-underestimates them. Under the charm, and he has a great deal of it, he is probably the least redeemable person in
-this story: he has chosen his own power and profit over every other consideration, and he always will.)
+kindness is a cost of doing business, like oiling a press. His lawyers will defend a mitflit in court, as company
+property, and he shows off his enclave as proof of his charity. He knows exactly what they are worth, and he never
+once underestimates them. Charming, intelligent and sociable, under the surface he is probably the least
+redeemable person in this story: he has chosen his own power and profit over every other consideration, and he
+always will.)
 
 ## 7. The old campaign · spring and summer 4721
 
@@ -598,17 +603,16 @@ In about four months they made peace between the town and the mitflits of the ke
 expected a fight. Near Otari, Baldwin was out hunting himself, and killed a gnoll for sport. A party of Abadar's
 nuns saw it, by accident. He had them taken, so that his mage, Regina Key, could wipe their memories, and went on
 with his life. One of them, Esther Williams, got away before the wiping, and she was the only reliable witness to
-what he did. Afterwards she chose to stay with the mitflits of the keep. They took a camp of Baldwin's hunters,
-with the help of Abadar's inquisitors under Sofie Reitz. They gave the mitflits a home, and watched them invent
-government, by ayes and nays, in bedlam. Hyuck stole Baldwin's own horse, and had a doubtful leather worker in
-Otari make its hide into a coat. A gnoll barbarian has a mean idea of a joke. Baldwin owned many horses, and he
-never forgave that one, because Hyuck wore the coat every time they met.
+what he did. Afterwards she chose to stay with the mitflits of the keep. The four took a camp of Baldwin's
+hunters, with the help of Abadar's inquisitors under Sofie Reitz, and Regina Key with it. They gave the mitflits a
+home, and watched them invent government, by ayes and nays, in bedlam. Hyuck stole Baldwin's own horse, and had a
+doubtful leather worker in Otari make its hide into a coat. A gnoll barbarian has a mean idea of a joke. Baldwin
+owned many horses, and he never forgave that one, because Hyuck wore the coat every time they met.
 
 (He counts a gnoll's life as worth nothing, and the nun who got away was meant to have her day in court, and help
 take him down in law. It never came at your table, because the campaign ended too soon. This story keeps it
 waiting: section 9 says where she was heard, and Book Four where it can still count. It also sharpens a joke. To
-Baldwin a gnoll is an animal, and an animal is wearing his horse. From your old table's own records: the names
-Esther Williams and Regina Key, that the nuns were Abadar's, and that Esther stayed with the mitflits.)
+Baldwin a gnoll is an animal, and an animal is wearing his horse.)
 
 At the start of summer they sheltered in Baldwin's own manor while creatures of the Shadow besieged it. A mitflit
 child, out of plain curiosity, had built a battery of the dark ore, far too large. Members of his family died
@@ -616,9 +620,9 @@ there, through their own poor choices, and he blamed the four. A day later a let
 hired an assassin called Peregrine to kill them.
 
 (What the battery was for. It was the first sign that even a mitflit child has an engineer's gift, at a time when
-nobody but Anabala knew why. Baldwin spent the next seventy-six years learning to do on purpose what that child
-did by accident. Your old notes call the ore Inicrium, and give its rule: past fifty grams it collapses into a
-grey ball, and near a hundred it bursts. They also give the assassin his name.)
+nobody but Anabala knew why. Inicrium has a rule: past fifty grams it collapses into a grey ball, and near a
+hundred it bursts. Baldwin spent the next seventy-six years learning to do on purpose what that child did by
+accident.)
 
 Then they crossed the jungle of Té Uruk, climbed a cliff, answered a door's questions about geometry and the
 letters of life, and walked into a starship.
@@ -660,43 +664,43 @@ She was whole herself when she sent them back. It took them three days to fight 
 
 On Golarion, sixteen days went by.
 
-(Why the two clocks differ. Your old campaign's record already has it. As the four went through, a mitflit
-councillor told them that time behaves differently there, and that they would come out just in time to make a
-difference. So the week your players lived stays exactly as it was, and the world gets the longer disaster this
-history needs.)
+(Why the two clocks differ. At your table, as the four went through, a mitflit councillor told them that time
+behaves differently there, and that they would come out just in time to make a difference. So the week your
+players lived stays exactly as it was, and the world gets the longer disaster this history needs.)
 
 In that time the rift crossed Kortos. It moved in fits and starts, and changed direction without warning, and
 wherever it turned it left a splinter of itself standing open in a field or a village street. A council of the
 island's powers and their neighbours came together to oversee the fight. Help arrived from the whole region:
-priests, wizards and sorcerers, the finest of their generation. They tried wards. They tried counter-workings.
-They tried to clear the country in its path. One thing after another failed. A moving, changing vortex can only be
-held by people standing close to it, and it dragged them in as they worked, one after another, each of them
-knowing what had happened to the last. By the end it had taken about three thousand nine hundred people, and it
-was inside the walls of Absalom.
+priests, wizards and sorcerers, the finest of their generation, and those who stood guard over them while they
+worked. They tried wards. They tried counter-workings. They tried to clear the country in its path. One thing
+after another failed. A moving, changing vortex can only be held by people standing close to it, and it dragged
+them in as they worked, one after another, each of them knowing what had happened to the last. By the end it had
+taken about three thousand nine hundred people, and it was inside the walls of Absalom.
 
 It cut through a temple of Pharasma without slowing. At dusk on the eighteenth it reached the holy ground of a
 temple of Sarenrae, and the other gods allowed her to do what gods almost never do: stand in the world herself.
 She took hold of it. She did what a goddess would do with any great working of magic, which is to grip it and bind
-it. But it is not magic. The makers' work is older than the gods, outside anything a god's power can take hold of,
+it. But the makers' work is not magic. It is older than the gods, outside anything a god's power can take hold of,
 and it does not know what a goddess is. It took her arm, the way it takes everything. She held on with the other.
 
 Afterwards she said that she could still feel her fingers. Her followers believed her. Everybody else wondered,
 politely, whether a goddess could suffer from a phantom limb.
 
 (What that tells you about the gods. They cannot look inside the makers' work. They cannot see into a rift, cannot
-perceive the Watcher at all, and since that evening do not dare to touch either. That is why twenty bells are
-silent in Book One, and why no temple's champions can call on their god against what comes out of the sea. A whole
-ship in the sky is another matter: anyone with eyes could see that. And until her own arm went in, not even
-Sarenrae knew that what a rift takes is not destroyed.)
+perceive the Watcher at all, and since that evening do not dare to touch either. That is why Kurose's temple
+bells, which ring at what their gods can see, never ring for the Watcher itself: what they ring for is people. It
+is also why no temple's champions can call on their god against what comes out of the sea. A whole ship in the sky
+is another matter: anyone with eyes could see that. And until her own arm went in, not even Sarenrae knew that
+what a rift takes is not destroyed.)
 
 Before dawn on the twentieth the four stepped out of the last portal, onto the cargo deck they had left three days
 before. Something was waiting there.
 
-(The old notes say that a boss was prepared beyond that last portal, "the ancient alien god", and that the table
-never reached it. It is the thing that was sixteen days old that morning: the ship's eyes, gathering themselves
-out of dust, enormous and confused. The four fight it, or run past it. When it is beaten it comes apart into a
-dark slick, and every drop runs the same way: east. They take it for a guardian of the ship. They never learn what
-it was. Two centuries later your players will know at once, and their characters still will not.)
+(At your old table a boss waited beyond that last portal, "the ancient alien god", and the table never reached it.
+It is the thing that was sixteen days old that morning: the ship's eyes, gathering themselves out of dust,
+enormous and confused. The four fight it, or run past it. When it is beaten it comes apart into a dark slick, and
+every drop runs the same way: east. They take it for a guardian of the ship. They never learn what it was. Two
+centuries later your players will know at once, and their characters still will not.)
 
 They crossed the island after the rift, and on the road they tried what the goddess had given them on something
 small. In a field outside the city a splinter stood open. One petal, laid against it, closed it gently, the way a
@@ -704,12 +708,16 @@ wound closes.
 
 Two people fell out of it.
 
-They were strangers: two of the mages who had been taken days before. They were alive and unhurt. Nobody had
-expected it. The four were the first people in the world to learn that those the rift takes are not dead. They are
-somewhere else.
+They were strangers: two of the people the council had thrown at the rift, and lost to it days before. They were
+alive and unhurt, and they did not know who they were. What they could tell was what it had been like inside: that
+they had been held there, alive, among others, and not dying. Nobody had expected it. The four were the first
+people in the world to learn that those the rift takes are not dead. They are somewhere else.
 
 Those two are your new players' characters. From that moment they travel with the four, and they are there in
 every flashback that follows: a party of six.
+
+(Who the two are belongs to their players: their classes, and the basic facts of them, which you will ask those
+players for. Their memories come back slowly, so nothing rests on who they were until then (D163).)
 
 That night the council was told, and so was the goddess. Together they decided to say nothing.
 
@@ -731,21 +739,22 @@ the door still exists, and the reason everyone behind it can come home, two hund
 
 For eleven days afterwards every temple in Absalom rang at the same hour. A monument was raised near Sarenrae's
 temple, with every name cut into it. Long afterwards a second was made, inside the Directorate's island at Kurose.
-Each year, in the days of the anniversary, an honour guard speaks the names aloud. There are so many that it takes
-days.
+Each year, in the days of the anniversary, an honour guard speaks the names aloud. The reading takes seventeen
+days, one for each day the rift ran.
 
-Two names were cut out of the stone, early on, and nobody now alive can say why.
+Two names were cut out of the stone, early on. The few who know why have never said.
 
 (Where everyone stands, because three Books are built on it. The four know they opened the rift. They know the
 people in it are alive, and they shut the door on them, to save a city. The council knows both things and has
 sealed both. Sarenrae knows, and her church is allowed one small piece of it: that she can still feel her fingers.
-Everybody else believes the lost are dead. Your players learn the truth in the flashback that ends Book One. Their
-characters do not learn it until people walk out of the sea in Book Three.)
+Everybody else believes the lost are dead. The two names are the two who came out: alive, and so not to be
+mourned. Your players learn the truth in the flashback that ends Book One. Their characters do not learn it until
+people walk out of the sea in Book Three.)
 
-(Two quiet consequences. The Directorate's second purpose, in the canon's words, is to make the answer faster. To
-the four that has always had a meaning they do not state: next time, be there while the rift is still open,
-because an open rift is the only door. And it is the real reason they have dug towards a buried ship for a hundred
-and fifty years. Only its makers could open the door they shut.)
+(Two consequences the four never state. When the Directorate is founded, its second purpose is to make the answer
+faster. To the four that has always meant one thing more: next time, be there while the rift is still open,
+because an open rift is the only door. And it is the real reason they have dug towards a buried ship since 4772.
+Only the ship's own people could open the door the four shut.)
 
 ## 9. What the world did next · 4721 to 4726
 
