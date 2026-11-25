@@ -568,6 +568,14 @@ const spy = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '0px 0px -60% 0px' });
 for (const s of sections) spy.observe($('.sec-head', s));
+// A link to a profile (D188) goes there as the contents does. It is a plain link, so it never makes a mark.
+story.addEventListener('click', (e) => {
+  const a = e.target.closest('a.to-profile');
+  if (!a || !getSelection().isCollapsed) return;
+  e.preventDefault();
+  const sec = secById.get(a.dataset.sec);
+  if (sec) { sec.scrollIntoView({ block: 'start' }); history.pushState(null, '', `#s-${a.dataset.sec}`); }
+});
 $('#toc').addEventListener('click', (e) => {
   const a = e.target.closest('a[data-sec]');
   if (!a) return;

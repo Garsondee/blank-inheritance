@@ -19,6 +19,7 @@ import { buildModel, positions, findBlock, sectionTexts } from './model.mjs';
 import { renderPage } from './render.mjs';
 import { openStore, upsertMark, moveBookmark } from './store.mjs';
 import { diffHtml } from './diff.mjs';
+import { carryRenamed } from './renamed.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -83,8 +84,18 @@ export function createReader({ root = path.resolve(HERE, '..', '..'), quiet = fa
     });
   }
 
+  /**
+   * What she has read, as the reader shows it: a record left under the old id of a renamed section is carried to the
+   * section it became (renamed.mjs), so its change is shown to her. Only shown, never written back to her file.
+   */
+  function readNow(read) {
+    const c = current();
+    if (Object.keys(read).every((id) => c.model.sections.some((s) => s.id === id))) return read;
+    return carryRenamed(read, c.model.sections.map((s) => ({ id: s.id, text: sectionText(s) })), (h) => store.snapshots.get(h));
+  }
+
   function publicState(state) {
-    return { ...state, marks: state.marks.filter((m) => !m.deleted) };
+    return { ...state, read: readNow(state.read || {}), marks: state.marks.filter((m) => !m.deleted) };
   }
 
   // ---------------------------------------------------------------- pictures, at reading size
@@ -198,7 +209,7 @@ export function createReader({ root = path.resolve(HERE, '..', '..'), quiet = fa
     if (req.method === 'GET' && p === '/api/diff') {
       const c = current();
       const sec = c.model.sections.find((s) => s.id === url.searchParams.get('sec'));
-      const read = sec && store.load().read[sec.id];
+      const read = sec && readNow(store.load().read)[sec.id];
       if (!sec || !read) return json(res, 404, { error: 'that section has not been read yet' });
       const before = store.snapshots.get(read.hash);
       if (before === null) return json(res, 200, { missing: true });
@@ -219,8 +230,11 @@ export function createReader({ root = path.resolve(HERE, '..', '..'), quiet = fa
           const key = findBlock(c.model, input);
           if (!key) return json(res, 400, { error: 'no such place in the story' });
           const order = (w) => { const k = findBlock(c.model, w); const at = k && c.pos.get(k); return at ? at.n : -1; };
-          const prior = store.load().read;
-          const passed = passedBy(c, key).filter((s) => !prior[s.id] || prior[s.id].hash !== s.hash || (prior[s.id].mech || '') !== s.mechHash)
+          // Only a section she has no record of becomes read by the bookmark passing it. One she read before, and that
+          // has changed since, stays changed until she says "I have read it again", or the next step forward would
+          // stamp it read and its change would never be shown (found with the renamed sections, 25 November).
+          const prior = readNow(store.load().read);
+          const passed = passedBy(c, key).filter((s) => !prior[s.id])
             .map((s) => ({ id: s.id, hash: s.hash, mech: s.mechHash, text: sectionText(s) }));
           store.snapshots.put(passed);
           const state = store.update((s) => moveBookmark(s, { ...input, k: key }, { order, passed }));

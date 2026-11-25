@@ -493,6 +493,9 @@ body.pen-red .story ::selection { background: var(--pen-red); }
 .goal-row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .toc { list-style: none; margin: 0; padding: 6px 0 60px; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
+/* A link to a profile (D188): the words as DEPTH.md has them, quietly marked as a way through */
+a.to-profile { color: inherit; text-decoration: underline dotted var(--vermilion); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a.to-profile:hover { color: var(--vermilion); text-decoration-style: solid; }
 .toc a { display: block; color: var(--ink-2); text-decoration: none; padding: 3px 8px; border-radius: 6px; line-height: 1.35; flex: 1; min-width: 0; }
 .toc a:hover { color: var(--ink); background: var(--paper-3); }
 .toc a.here { color: var(--ink); background: var(--paper-3); box-shadow: inset 3px 0 0 var(--vermilion); }

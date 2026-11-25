@@ -27,8 +27,13 @@ export function inline(md) {
   s = s.replace(/◆/g, '<span class="by-her" title="Yours">◆</span>');
   s = s.replace(/★/g, '<span class="star" title="New in this edition">★</span>');
   s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[Number(i)])}</code>`);
+  // a link the model made (linkProfiles): the words stay exactly as DEPTH.md has them, so a mark on them still holds
+  s = s.replace(/\u0001([^\u0001\u0002\u0003]*)\u0002([\w./-]+)\u0003/g, (_, t, id) => `<a class="to-profile" href="#s-${id}" data-sec="${id}">${t}</a>`);
   return s;
 }
+
+/** A link to a section, in a block's words, for inline() to draw. */
+export const LINK = (text, id) => `\u0001${text}\u0002${id}\u0003`;
 
 /** The text a reader sees: exactly the textContent of inline(md). */
 export function plain(md) {
@@ -290,6 +295,77 @@ export function peopleWithFaces(cards, art, haveFile) {
   return [...out.values()];
 }
 
+// ---------------------------------------------------------------- links to the profiles (D188)
+
+const PROFILE_MARK = /^<!-- profile ([\w-]+) · /m;
+
+/** The profiles in DEPTH.md: { card, id, title, re }, found by their hidden markers; `re` finds them by name. */
+export function profileIndex(raw, cards) {
+  const out = [];
+  for (const s of raw) {
+    const m = PROFILE_MARK.exec(s.text);
+    if (!m) continue;
+    const card = cards.find((c) => c.id === m[1]);
+    out.push({ card: m[1], id: s.id, title: s.title, re: namePattern([...(card ? alternatives(card.fields.names) : []), s.title]) });
+  }
+  return out;
+}
+
+/**
+ * The pointers DEPTH.md writes in words become links to the profile they mean, from what the reader already knows
+ * (the profiles' markers and the cards' names), with nothing new in DEPTH.md: "profile: The people" and "In the
+ * profile" in a row of a people table, "Told whole in the profile of …", "the Young One's profile", and in a gallery
+ * entry, "her profile". A pointer that names nobody with a profile is left as words.
+ */
+export function linkProfiles(sections, profiles) {
+  if (!profiles.length) return;
+  const named = (text) => profiles.map((p) => { const m = p.re && p.re.exec(text); return m ? { p, i: m.index, name: m[0] } : null; })
+    .filter(Boolean).sort((a, b) => a.i - b.i || b.name.length - a.name.length)
+    .filter((x, j, all) => all.findIndex((y) => y.p.id === x.p.id) === j);
+  const byName = (name) => profiles.find((p) => p.title.toLowerCase() === name.trim().toLowerCase()) || (named(name)[0] || {}).p;
+  const words = (md, lead = null) => {
+    // the name runs to the full stop that ends the sentence ("Mr. Ibuki." has one inside it)
+    let s = md.replace(/(Told whole in the profile of )([^\u0001]+?)\.(?=\s+\*|\s*$)/g, (all, a, name) => { const p = byName(name); return p ? `${a}${LINK(name, p.id)}.` : all; });
+    // "NAME's profile": each profile's own names, right before it; where two overlap, the longer ("Mr. Ibuki", not "Ibuki")
+    const hits = profiles.flatMap((p) => (p.re ? [...s.matchAll(new RegExp(`(?:${p.re.source})'s profile\\b`, 'gu'))].map((m) => ({ p, i: m.index, t: m[0] })) : []))
+      .sort((a, b) => a.i - b.i || b.t.length - a.t.length)
+      .filter((h, j, all) => !all.slice(0, j).some((o) => h.i < o.i + o.t.length && o.i < h.i + h.t.length));
+    for (const h of hits.reverse()) s = s.slice(0, h.i) + LINK(h.t, h.p.id) + s.slice(h.i + h.t.length);
+    if (lead && /\bin The people\b/.test(s)) s = s.replace(/\b(?:her|his|its|their) profile\b/, (all) => LINK(all, lead.id));
+    return s;
+  };
+  const row = (r) => {
+    const at = r.cells.findIndex((c) => /\bprofiles?: The people\b/.test(c));
+    if (at < 0) { r.cells = r.cells.map((c) => words(c)); return; }
+    const as = /\bprofiles?: The people, as (.+)$/.exec(r.cells[at]);
+    const who = as ? named(as[1]).slice(0, 1) : named(r.cells[0]);
+    if (!who.length) return;
+    r.cells = r.cells.map((c, i) => {
+      let s = words(c);
+      if (i === at) s = s.replace(/(profiles?: )The people/, (all, x) => `${x}${LINK('The people', who[0].p.id)}`);
+      s = s.replace(/^In the profiles?$/, (all) => LINK(all, who[0].p.id));
+      return s;
+    });
+    // two people with a profile in one row: each name is a link to its own
+    if (who.length > 1) for (const w of [...who].sort((a, b) => b.i - a.i)) r.cells[0] = r.cells[0].slice(0, w.i) + LINK(w.name, w.p.id) + r.cells[0].slice(w.i + w.name.length);
+  };
+  const item = (it, lead) => { it.md = words(it.md, lead); for (const s of it.sub || []) s.md = words(s.md, lead); };
+  // a gallery entry, as a paragraph or a card's item, is about the person it opens with
+  const leadOf = (md) => { const m = /^\*\*Person · ([^*]+?)\.\*\*/.exec(md); return m ? (named(m[1])[0] || {}).p : null; };
+  for (const sec of sections) {
+    for (const b of sec.blocks) {
+      if (b.t === 'p') b.md = words(b.md, leadOf(b.md));
+      else if (b.t === 'level') b.md = words(b.md);
+      else if (b.t === 'aside') b.body = words(b.body);
+      else if (b.t === 'table') b.rows.forEach(row);
+      else if (b.items) {
+        if (b.md) b.md = words(b.md);
+        for (const it of b.items) item(it, leadOf(it.md));
+      }
+    }
+  }
+}
+
 // ---------------------------------------------------------------- the model
 
 /**
@@ -407,6 +483,7 @@ export function buildModel({ depth, art = '', cards = '', places = '', image = (
   placeFigures(sections, artItems, image);
   placePortraits(sections, people, artItems, image);
   placeFaces(sections, people);
+  linkProfiles(sections, profileIndex(raw, cardRecords));
   const units = [];
   for (const sec of sections) {
     let u = units.find((x) => x.id === sec.unit);
