@@ -155,6 +155,14 @@ changed):
   made it a court martial on the island.
 - **Who stays at the rift, and which founders come to space** (the sweep's L8516). It is kept open, as she wished. Her
   options are in C107 and in `ledger/facts.md` section 9.
+- **A recruit of a Starfinder people, and the marker** (the second sweep's section 7, question 1): do they carry the
+  mitflit marker, or test clean, as a made recruit does?
+- **A mitflit recruit's call-up letter** (question 2): who put a mitflit on the register, and why did the call-up
+  reach them? It touches D182.
+- **How long Book One runs** (question 3): at her table's old pace it is about seventy evenings, not "nearer forty",
+  and her players' page says twenty to forty.
+- **A mitflit as one of Golarion's own peoples** (`MITFLIT-ANCESTRY.md`, `terrestrial`): the one exception to her rule
+  that a people with no PF2E ancestry is an alien one? Building the ancestry waits on it.
 - Anything else the table cannot settle from her decisions, added here as the rewrite meets it.
 
 ## Who does what, and what waits
@@ -165,12 +173,15 @@ changed):
   gallery between them (7d233a95). The record holds a row for every one of Book One's 78 landings, in the scenes'
   own words. The five live scenes (Episode 0, the cold open and Scenes 1 to 3) carry the rewrite on their pages and
   were re-sealed (98e9fd4b). Parts 10 to 28 touched no live scene, as the line check confirmed at every commit.
-- **Next, Books Two to Five** (this plan's part 7). They stay outlines by design (D95), written to the same standard, a
-  Book at a time. Each carries Book One's landings forward from the record, and holds each secret to its record's
-  time. Book Two begins with its own preamble, whose stale lines (for one, "Nozomi is still on a tram", whatever the
-  route) follow the record.
-- **Then, when the whole document is done:** the full independent sweep, and the choices pass she asked for ("What
-  assumptions are we making about the player's choices?"). Then step 2, and step 3.
+- **Books Two to Five** were rewritten in parts 29 to 34 (the last, 744f00b4), to the outline standard (D95), each
+  carrying Book One's landings forward from the record. Part Three is her words, unchanged.
+- **The second sweep** (`reviews/depth-sweep-2.md`, 0f6775c7) read the whole document again, by a reader who wrote
+  none of it, with her choices pass ("What assumptions are we making about the player's choices?") folded in. Its
+  findings are fixed: the mediums (461e8271) and the lows (fcfa3fbc). The live pages follow them, and every seal is
+  closed again (b6145db7). **Step 1 is done** (25 November), except the three questions in the sweep's section 7,
+  which wait for her below; their passages are left as they were.
+- **Now, step 2.** The QA Agent sweeps the documents around DEPTH.md with the same checklist, into
+  `reviews/depth-sweep-3-documents.md`, and each finding goes to its owner to fix. Then step 3.
 - **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
   asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
 - **Held until a slot is free:**
