@@ -1,0 +1,172 @@
+# The facts
+
+*Plot 2.0 · the rewrite's table of facts (REWRITE.md, step 1; C106). Built by the Plot Agent on 25 November 2026, before
+a word of the rewrite, from the spine, the cards, the secrets, her decisions and words, and the sweep's findings
+(`../depth-sweep-2026-11-25.md`, whose line numbers are those of `archive/editions/DEPTH.before-c106-sweep.md`).*
+
+Every number, span, count and callsign the plot uses has one value here, with its source. The rewrite writes no fact
+from memory: it takes it from here, and a new fact comes here first. Where the plot disagreed with itself, the value
+below settles it, says from which source, and names the places that change. Whether this table stays after the
+rewrite, and whether anything checks against it, is hers to decide (REWRITE.md, step 3).
+
+Marks: **her** (her decision, by number, or her words, by date) · **ledger** (the spine, a card, a secret) · **plot**
+(DEPTH.md's own better or newer place) · ◇ (mine, small, decided as PROTOCOL section 9 allows, and told to her).
+
+## 1. Where the other facts live
+
+This table does not copy them. Two copies of one fact is what the sweep found again and again.
+
+- **Dates before the story:** `ledger/spine.md`, one record per event, already checked against DEPTH.md by the plot
+  check. This table holds only the spans the prose counts from them (section 3).
+- **Names:** `ledger/cards.md` (a person's names, and their one line). **Places:** `ledger/places.md`.
+- **Who knows what, from when:** `ledger/secrets.md` (each secret's holders, when the table learns it, when the six
+  do, and whether the world ever does). Section 7 adds only what the rewrite needs beside it.
+- **Her decisions:** `ledger/decisions.md`. **Her words:** her rants archive, quoted through the notes.
+
+## 2. The present: years and seasons
+
+| What | Value | Source |
+| --- | --- | --- |
+| Book One begins | Spring 4921. The letter's date, the 27th of Pharast, is ruled through for *Moonday next* and stamped BROUGHT FORWARD: two weeks early | plot (the letter; Episode 0); ledger (E-nozomi) |
+| The first morning | A Moonday. The flowers in Bell Street are "four days old" and "fresh every Thursday" | plot (the Errand) |
+| The day before | The Mind's Eye: the day before the first morning | plot (Scene 1) |
+| The third day | First Contact. No bell rang; the Dawnflower rang for eleven minutes | plot (Episode Two) |
+| The count on the third day | Nought for the day. The one counted bell that rings "late that night" rings after midnight, on the fourth day's count | ◇, from the Range's "nought on both days" (sweep L3797) |
+| The fortnight | Chapter 2: the fortnight after the third day | plot |
+| The night of nineteen | 14 Gozran 4920, "last spring": nineteen bells for four minutes, at 19:43; the Dawnflower at 19:41; Aoi dies at 19:42 | ledger (S-nineteen; the spine); plot (the bell-post) |
+| Bell Street | The night of nineteen's first anniversary, 14 Gozran 4921, in Chapter 4: about four weeks after the first morning | plot (Chapter 4) |
+| Book Two | Early summer 4921: the two-hundredth reading of the names | plot (Book Two, the hall of names) |
+| Book Four | "This spring": spring 4922 at the earliest | plot (Book Four); Book Two's summer comes first |
+
+## 3. Spans the prose counts
+
+Each counted from the spine. Book One's spans count from 4921, Book Four's from 4922.
+
+| Span | Value | From | Places that drifted (sweep) |
+| --- | --- | --- | --- |
+| Since the first rift | Two hundred years (4721 to 4921) | spine | |
+| Kurose, and Evangeline served last in its shops | A hundred and fifty years (4771 to 4921) | spine | the phrase repeats nine times (D4) |
+| The eyes over Kurose | About a hundred and fifty years (they arrived in 4768) | spine (E-swarm-arrives) | L872, "two hundred years": wrong |
+| The ship under the Rock | Over nine thousand years (−4294) | spine | |
+| The first ship under the sea | About five thousand years (−5293 to the year 1) | spine | |
+| Since Whale Night | A hundred and twenty-four years in 4921; a hundred and twenty-five in 4922 | spine (4797) | L8740: Book Four's count is a year short |
+| Since the Ban | A hundred and thirteen years in 4921; a hundred and fourteen in 4922 | spine (4808) | L8694: a year short |
+| The founders out of their chairs | Since 4808, the Ban. Never said aloud by anybody who does not know who they are (Assembly, H4) | spine; plot | |
+| Baldwin | Born 4676; takes the medicine in 4741, at sixty-five, and stops ageing; 245 in 4921. Made young by the great still's supply from Rova 4920 | spine (E-baldwin-born, E-baldwin-medicine, E-column) | L1526, "young for the first time in a century": he was last young about 4700, so it is two centuries |
+| Baldwin's arms trade before the Ban | From 4722 to 4808: most of a century | spine (4722; 4808) | L1081, "sixty years": wrong |
+| Evangeline | Born about 4750; 171 in 4921; found by Baldwin's people in 4863, at 113; hired by the Directorate's works in 4885; Certifying Fitter since 4906; Baldwin's eyes on the island for thirty-six years | spine; her card | |
+| Manako | Born 4859; his errand in 4879; forty years and more working out what he should have done | spine | |
+| Hori | Three weeks into his posting, last spring | his card; S-envoy | |
+| Section Four | Second-years: a year ahead of the six, and a little over a year on the island | plot (the Canteen) | L6233, Kage's "two years": wrong |
+| The booking office's calendar | Read in Chapter 4, about four weeks after the first morning | plot | L3597, "Months later": "weeks later" |
+| The gods in the dark | Since the first night, −5293, when Azlant's city stood | spine; Part One | L9071, "since before the first city was built": wrong |
+| Hyuck's bodies | His sixth or seventh, each won in his people's wrestling match of wills | his card; S-hyuck | L1427: kept as his card has it |
+
+## 4. Counts
+
+| What | Value | Source | Places that drifted (sweep) |
+| --- | --- | --- | --- |
+| The first ship | About sixty thousand aboard when it arrives; about forty thousand come out in the year 1 | spine (E-ship-sent); Part One | |
+| The Company | About twelve thousand set out in the year 4; about nine thousand arrive in the year 62 | spine | |
+| The dig | Two hundred and forty-seven years. In the year 309 about three thousand lie down; about six hundred are left outside. The rest, about five and a half thousand, died over those two and a half centuries: in the coast's attacks, "on and off, for generations", and of the work, on medicine that could not be renewed | spine; ◇ for the rest, from Part One's own causes | L364 to L436: unaccounted |
+| The rescue ship's crew | Ninety-six | spine; Part One | |
+| The first rift | Seventeen days; about three thousand nine hundred taken | spine (E-rift-crosses) | |
+| The hall of names | About three thousand nine hundred names. Their reading takes seventeen days, one for each day the rift ran: a rite, not a measure of the count | plot (Book Two: "Seventeen days of reading because the rift ran for seventeen") | L716, "so many that it takes days", and L7121, "more than anybody could read in a lifetime": overstated |
+| Whale Night | Seven bells; two hundred and twelve dead, fifty-two by the thing and a hundred and sixty in the crush on the road; nineteen guns burst on stamps that lied; the Nine fired for the only time; forty-one sleepers taken | spine; Part One | |
+| The Nine Gifts | Nine great weapons, given by nations and churches; three of them of Baldwin's make (S-gifts). The Lid is the Directorate's tenth, its own (S-lid) | ledger | |
+| The Lid | A weapon that fights a rift with a rift, built from study of the second vial. Its one test, in 4879, took three technicians and left a scar at sea; the cover is a boiler explosion | ledger (S-lid) | L1234 and L1240: met with no gloss |
+| The bells | Twenty, one for each temple on the hill. The Bell Office counts them; the Dawnflower is recorded, and not counted (since 4798) | spine (E-six-changes); plot | |
+| The first morning's count | Three: four bells rang, and the Dawnflower is not counted | plot (the day's bells) | |
+| What the bells sense | They ring for people, and cannot sense the makers' work, so they cannot sense the Watcher | plot (Part One 14, the nineteen) | L668, "twenty bells are silent in Book One": wrong as written |
+| Book Four's last bells | All twenty ring; nineteen stop; the Dawnflower goes on | plot (Book Four, "To twenty") | L8763, "All twenty bells stop. One goes on": wrong |
+| Brother Calder's silences on the third day | Three bells silent that ought not to have been (the Banker, Old Salt, the Dreamer), and the Dawnflower, which rang | plot (the bell-post) | L4503 and L4729, "four bells were silent" |
+| The crates | Three, tipped off the island's point on the morning of the first day, as the ferry sees. One was grey, and held Sap | plot (the Road In, live) | L3882, "the day before they arrived", and L4068, "three days ago": both wrong; L5021, "the grey crates": one |
+| The freelances | Hundreds, and more on every ferry | Part One 15 | L3544, "a thousand armed strangers" |
+| The stewards in Bell Street | Three companies, thirty each: ninety | plot (Bell Street, the newest and fullest) | L6406 and L6664, "thirty": they mean one company, or all ninety |
+| The Ninth Hour | Brother Nine's thirty | plot (Faces in the crowd) | L5194, "forty more swords": the hall's other swords, not the Ninth Hour; say so |
+| Cicada's circle | About forty, who meet at the tea house's Thursday "private party" and fill Kiri's back room in Chapter 3: one circle | plot; ◇ that they are one | L4926 against L2318 |
+| The Young One's signs by Chapter Four | Four: on the range, on the Apron, one quiet question in the Lance's ready room, an open hatch at the fish market | plot (Chapter 3, which lists them) | L4177, "the first of three" |
+| Twelve households | Mrs. Sen's twelve | plot | |
+| The turns | Thirteen, among about thirty ordinary nights | plot | |
+| The evenings of Book One | Thirty-nine at most | plot (The shape) | |
+| How Book One is built | Thirteen parts | plot | L1741, "Twelve short parts" |
+| Book Three's answers | As many as the list names: eight (the Returned, the arm, what the Watcher is, Baldwin's name, the accusation, the empty cradle, command, the first night) | plot | L8223, "nine answers" |
+| The crew chiefs | Six: Gribble, Little Dragon, Tomo, Moss and Sachi, dealt at Hangar Two, and Chief Marrow to whoever was made to wait | plot; C95 | |
+| The marker | About one recruit in five born round the bay carries it; it is common (D96) | plot (the second queue; What irregular means) | |
+| Answered with fire | In Kurose's own history three times: a chemist's burner, a constable's revolver, and the six's guns. Across the whole history, six | plot (First Contact; Part Three) | L4079: say "in this city" |
+
+## 5. The net, the siren and the words for things
+
+| What | Value | Source | Places that drifted |
+| --- | --- | --- | --- |
+| The comms officer's callsign | Wren. "On the net I am Wren, and you are Nine" | plot (Assembly; the gallery) | L4060, L6181, L6758, "Control": wrong |
+| The duty officer | Plot (Major Hesk). He declares the Event | plot | |
+| The six | Nine (Section Nine) | plot | |
+| The Young One on the net | Lance Six | plot (First Contact) | |
+| The first bodies | Mackerel, Bream, Eel (the third day); Sprats (the Point); Gurnard, Squid, Flounder (the fish market); Plaice, Whiting, Conger (the Works Yard) | plot (What the thing in the sky learns) | |
+| What the city calls them | The Unrung. The net says hostiles. The form says counterfeit | plot | |
+| The siren | Four tones, sounded only by the Directorate, since 4798 | spine (E-six-changes) | L3837, "State three sounded on Whale Night": the siren came after Whale Night; on the night the Event was declared. State four, the Event, has sounded once, last spring |
+| What the Watcher learns, in order | The third day: nothing yet, only that it was struck. The Point: some things strike, some only watch. The fish market: what moves is alive, and what comes at it strikes. The Works Yard: machines matter | plot (What the thing in the sky learns, the design table) | L4559, The world answers gives the fish market's lesson after the third day |
+
+## 6. Settled from her decisions and words
+
+| What | Value | Source |
+| --- | --- | --- |
+| The two who came out | A sort of amnesia; their memories come back slowly. Their classes are their players' choice, any class: "if non-magical they were there to protect or there as adventurers". Never "mages" | her (D163; her words of 23 November) |
+| Anabala's body | Old, with a young body: "Anabala is old, but still has a young body presumably because she understands how to make the Mitflit life elongation serum" | her (22 November; C59) |
+| Abraxas | "Abraxas is female" | her (13 November) |
+| Mitflits and revenge | "The thing mitflits don't usually feel or do, not cultured or educated ones": a habit of a people, with her two limits, never a law | her (16 November) |
+| Evangeline and the truth | She tells the players the truth that the few mitflits in the city are treated like vermin. She lies when covering what she does needs it | her (C103; 17 November) |
+| Mr. Ibuki | He cannot say an untrue thing without foxfire at his ears (C83). It shows a lie. It does not make him answer anybody | her (C83); the plot (L2076) |
+| Which discovery ends the cold open | The bead in the crater, and why the four kept it | her (D167) |
+| Hori's bell | It stays. He heard the Dawnflower, and it helped him fire. The bell-post's strip and Bell Street by daylight are built on it | plot; the Boss's check, 25 November |
+| The cargo deck fight | It is in the plot: in Part One, section 8, and in Flashback 8 | plot; the Boss's check, 25 November |
+| The six are not chosen | Many carry the marker; six of them happened to walk through one door (D96) | her (D96) |
+
+## 7. Who knows what, beside the secrets ledger
+
+- **Takamine** is one of the senior staff, who know who the four are (S-founders). He does not know the Council's sealed
+  record of 4721, or what the screen is for.
+- **The four's names on the wall.** Two names were cut out of the list of the lost, early on, because the two are
+  alive (S-taken-live). The founders know why, and so does the Council. "Nobody now alive can say why" (L719) is wrong;
+  what is true is that nobody who reads the wall can.
+- **The hall's two smoothed names.** They were gone from the list before Kurose's wall was cut, so Saelith has never
+  seen them there: they were gone when she first came to read ◇ (L7152, "before her grandmother's time": wrong).
+- **Sachi.** Doctor Mordant saw what she is the first time she came to Medical, as he sees every hidden person (D161).
+  His screen is not how ◇ (L2242, "Doctor Mordant's screen found her out in its first week": wrong).
+- **Evangeline** knows from the doctor's sheet how many came back irregular, a made recruit's *clean* and a refusal's
+  *deferred*, and nothing he saw behind the screen (Assembly, H6).
+
+## 8. Settled by me, small, for her to know
+
+Each is a gap the plot left, filled from its own facts. None changes a secret or an event.
+
+1. **The feed of the two who came back.** The Council holds the leash: the medicine in their blood must be fed, and the
+   feed is the island's to give. Since about 4884 the island's share has come from Manako's still, on the doctor's
+   standing order, paid from the island's own account, which is the Council's money. So both of Part One's sentences
+   are true together (L787 and L1321).
+2. **Baldwin between his empty casks and Manako's still** (about 4860 to 4884). The few jars he came east for, from the
+   Directorate's stores, carried him, rationed, and he aged a little in those years. The great still made him young
+   (L1152 and L1312; L1526).
+3. **The Bell Office's recorder** at the instrument makers on the first day (L3555). Its yearly service is real. While
+   it is away the clerks count from the slate by hand, so the first day's three is the clerks' own count. Nothing hangs
+   on it.
+4. **Shinobu's charge.** Held for three weeks without a hearing, then charged under the Calm Statute with raising a
+   false alarm of the Event, for the four-tone siren done with a paper cone at a demonstration (L3670, L5303).
+5. **The technician who shared a bench** (L8366). He shared Manako's bench. The shy boy washing glass at the sink was
+   Nobu.
+
+## 9. Only she can settle
+
+1. **Nozomi.** Court martial, or absent without leave, and before which court. It is with her already, in a brief before
+   the Canteen. The line at L5262 ("a matter for the Harbour Court, the provost has her name") had answered it, and is
+   held as written until she does.
+2. **Which two founders walk to the edge of the rift in Book Four** (L8516). Book Five has a gnoll aboard the tug,
+   too large for the ship, who gives up the bead (Hyuck), and Anabala at the Test, which leaves Rupiah and Shucks. Is
+   that so?
+3. **Book Five's bargain with her.** "There is no bargain to be had with her" (L8930), and then every stop on her trail is
+   a chance "to meet her face to face and bargain" (L8938). Her D115 says no deal. Is bargaining for something less than a deal (a trade, a word,
+   a truce for an hour) meant, or is it out?
+4. **What time is like inside the dark** (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
+   they stood, and her note says the taken "cannot move but they can see". Is there one rule, or does each held place
+   differ?
