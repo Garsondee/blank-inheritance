@@ -1665,7 +1665,8 @@ Pathfinder books walk as themselves. A recruit of a people of the Starfinder boo
 glamour in the city, and on the island, where a glamour wears thin, by plainer means, with a scarf, gloves, or a
 story told often enough. Like every hidden person in Kurose they have a tell, and the player chooses it. When the
 others find out, if they ever do, is that player's choice alone (Rule · A hidden recruit's tell). A recruit may
-also be of a made people (Rule · A made recruit).
+also be of a made people (Rule · A made recruit), or a mitflit, which the terminal offers like any other people
+(D182).
 
 (What follows from each. The doctor tells a hidden recruit privately, at Intake Medicals, that he has seen what
 they are and will keep it. Their family knows only that they came to Kurose because they heard a call (D161). A
@@ -1673,7 +1674,9 @@ hidden recruit comes out to the others when their player chooses, as people come
 friends, and no roll by anybody else decides it. A made recruit was built or grown, not born: an android, a leshy,
 an automaton or a poppet if one is built, or any people the books say was made. They have no mother's line, so no
 marker, and their blood comes back clean (D160). A people that was born and changed afterwards keeps the mother's
-line it was born with.)
+line it was born with. A mitflit recruit is built from the Rules Agent's ancestry, and the scenes that carry one
+in the intake bend for them: the marker in full, the city's treatment, Evangeline and Pip seeing one of their own,
+and the Starstone (D182).)
 
 **The backgrounds.** Ten backgrounds are Kurose's own. The terminal offers them first and marks them as the
 adventure's own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of
@@ -1722,11 +1725,7 @@ tram.)
 - **A player would rather not answer one of the four tonight.** Leave it blank. Ask it again at that recruit's first
   liberty, and write it in then.
 - **A player cannot come tonight.** Make their recruit with them before the first evening of play, and ask the four
-  questions then. Their letter is waiting for them.
-- **A player asks to play a mitflit.** Yes (D182). Nothing on the page or in the terminal offers it, so ask nothing
-  of the others. The Rules Agent builds the ancestry, and the scenes that carry a mitflit in the intake bend for them:
-  the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone. Write it in
-  the record of the six.)
+  questions then. Their letter is waiting for them.)
 
 **The letter.** At the end of the evening each player is given a letter with their recruit's name typed on it
 (Handout · The letter). The printed reporting date has been ruled through, *Moonday next* is written beside it in
@@ -2472,8 +2471,9 @@ words:
   stays where it has leave to go. The door: it fits where it is going.
 - **Liberty and standing.** An hour a day in the city is yours, and brings small boons. What the city's groups
   think of Section Nine changes with what you do.
-- **Who you can be.** Any people in the books, the made peoples too, like the android. Ten backgrounds are
-  Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
+- **Who you can be.** Any people in the books, the made peoples too, like the android, and the mitflits of
+  Kurose's hills. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do
+  seven Lore skills of the city's own.
 - **A secret, if yours has one.** If your recruit is hiding who they are, you choose their tell, and no roll by
   another player will ever reveal it. When the others find out, if ever, is yours to decide.
 - **Your recruit's hope and fear.** The GM will ask what your recruit hopes for here and what they fear, and will

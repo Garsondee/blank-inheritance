@@ -119,3 +119,5 @@
 - 2026-11-25 · C108: she left Nozomi to us; the Boss chose a court martial on the island · added D181 · changed none · removed none
 
 - 2026-11-25 · C111: a player may play a mitflit, if they ask · added D182 · changed none · removed none
+
+- 2026-11-25 · C112: the Induction offers mitflit openly, like any people · added none · changed D182 · removed none

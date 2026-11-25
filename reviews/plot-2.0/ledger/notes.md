@@ -1266,3 +1266,11 @@ summary: Yes, if they ask. It is not offered openly at the Induction, and it is 
 words: 2026-11-25 · she pressed "Yes, if they ask" (the other choices shown: "offered openly at the Induction", "no, NPCs only")
 status: done
 did: D182, and a line in Episode 0's routes. The Boss filed bi-a67.66 for the ancestry, in case a player asks before the Induction.
+
+## C112 · The Induction offers mitflit openly, like any people
+when: 25 Nov 2026
+where: her word to the Boss Agent after her answer in C111 ("Yes, if they ask")
+summary: She has no problem with the Induction offering mitflit as a choice. D182 is widened: mitflit is offered like any other people.
+words: 2026-11-25 · "I have no problem with the induction offering Mitflit as a choice."
+status: done
+did: D182 changed and re-locked. Episode 0 names mitflit among the peoples a recruit can be, and the page for the players says so. The ancestry must now exist before the Induction (bi-a67.66, the Rules Agent's).
