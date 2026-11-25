@@ -254,6 +254,15 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    never been inside the shed. The mill's thanks in a helmet; the crust of grey, which the Day Board's bounty still pays
    for. At level 5: the night shift's memento from the yard's steel, tactical armour, the brassard and a hundred a
    day, the refits in the first days of Chapter 4.
+20. **Chapter 4's first small fills** (part 22). ◇ all, and none changes a secret. Nozomi's court martial, if she was
+   turned in, is set for the week after the anniversary; if not, the provost's notice is on the Duty Section's board,
+   theirs to serve. The island's cells are behind the provost's office, and the visitors' book shows Hanae and Lance
+   Six every evening. The Young One's question in the ready room, and his true, unfinished answer, a friend at a tea
+   house on the Slope: the trail's sixth sign, paying part 19's promise. Kage's line is four weeks against a year and
+   more. If the market ran, the mayor reopens it anyway. The Lance's maps and drill; the instrument makers' barometer
+   and crystal set; Manako's signed offprint; Yuu's brush; Hirata's notebook; the city's bounty on rigs; Shimazu's
+   rebuilt parts; the households' thanks; the mayor's gilt scissors. A mitflit recruit reads the old hands' script as
+   a promise, without its makers' names, and is not in Mrs. Sen's book.
 
 ## 9. Only she can settle
 
