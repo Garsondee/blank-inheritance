@@ -179,6 +179,13 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 25 November 2026 · the page for the players names all three roads under Gear (1a966688)
+
+Two spoken sentences added to the Induction's Gear, word for word from DEPTH.md's Handout · The page for the players, in the
+read-aloud and in the copy each player keeps: "Every day you draw kit money at the stores hatch." and "What you find,
+win or are given in the story is yours to use." Both are short, concrete and end on their strong word (the hatch, use),
+as the item's other sentences do. "Twenty to forty of those evenings" is her question 3, and is left alone.
+
 ### 25 November 2026 · the second sweep's fix round, part 2 (Episode 0, The Road In)
 
 One spoken line changed, The Road In's opening: "Two of you may share one." became "Any number of you may share

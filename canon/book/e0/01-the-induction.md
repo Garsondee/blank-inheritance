@@ -26,7 +26,7 @@ Read the page for the players to the whole table first, before anybody makes a r
 >
 > Hero points. You get one at the start of every evening, and more for heroic moments, up to three. Spend one to reroll a check, or all of them to come back from the brink.
 >
-> Gear. You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. From your second level, each level brings promotion, and credits to spend at the stores. For something nobody stocks, ask the quartermaster.
+> Gear. You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. Every day you draw kit money at the stores hatch. From your second level, each level brings promotion, and credits to spend at the stores. What you find, win or are given in the story is yours to use. For something nobody stocks, ask the quartermaster.
 >
 > Your machine. At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet. It goes out only when three things are true. The plate: the island's fitter has signed it off. The mile: it stays where it has leave to go. The door: it fits where it is going.
 >

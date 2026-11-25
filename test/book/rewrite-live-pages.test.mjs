@@ -46,6 +46,13 @@ test("Scene 2: any number may share a road, and it is played once, for all of th
   assert.doesNotMatch(all(roads), /[Tt]wo (of you )?may share/);
 });
 
+test("Episode 0: Gear names all three roads, kit money, promotion and the story, read aloud and in each player's copy (1a966688)", () => {
+  const gear = "You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. Every day you draw kit money at the stores hatch. From your second level, each level brings promotion, and credits to spend at the stores. What you find, win or are given in the story is yours to use. For something nobody stocks, ask the quartermaster.";
+  assert.ok(all(scene("e0-the-induction").open.read).includes(gear), "the read-aloud");
+  const page = books.flatMap((b) => b.handouts ?? []).find((h) => h.id === "the-page-for-the-players");
+  assert.ok(page.body.includes(gear), "the copy each player keeps");
+});
+
 test("the cold open: Steve's own way is a landing, beside Steve not at the table", () => {
   const cold = scene("b1c1e1-cold-open-first-light");
   const own = cold.landings.find((l) => l.id === "his-own-way");
