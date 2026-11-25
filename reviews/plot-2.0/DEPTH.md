@@ -9319,7 +9319,7 @@ If somebody says the true thing out loud, that nothing in this street is attacki
 roll. Otherwise there is a job for every seat. Countermand Vetch, and accept the hearing that follows. Talk the
 police out of drawing. Put a machine, slowly, between the street and the guns. Keep the crowd on its knees and the
 tram's doors shut. Keep the Duty Lance on the island by telling Wren the truth. And hold the heroes: somebody has
-to stop ninety people who crossed the world for this.
+to stop about a hundred people who crossed the world for this.
 
 If your players made a friend of the knight at the tram stop, and showed her at the fish market how stillness
 works, she walks out into the middle of the road, turns her back on four monsters, grounds her sword, and tells
@@ -11375,7 +11375,7 @@ finds, unpriced. The figures above level 6 wait for the Rules Agent and the Quar
 is story yet.)
 
 - **Too many answers at once.** Chapters 11 to 13 give the table the Returned, the arm, what the Watcher is,
-  Baldwin's name, the accusation, the empty cradle, command and the first night: nine answers in three levels.
+  Baldwin's name, the accusation, the empty cradle, command and the first night: eight answers in three levels.
   Spread them, so that each gets an evening of consequences.
 - **The comedy is all in Book One.** One wonderfully silly thing a chapter, played straight, in this Book and the
   next.
