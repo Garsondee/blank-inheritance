@@ -151,15 +151,28 @@ changed):
 
 ## Waiting for her (none of it blocks the start)
 
-- **Nozomi's court.** Court martial, or absent without leave, and before which court. It is already with her (her brief
-  before the Canteen), and one line has already answered it (the sweep's L5262).
-- **Which two founders walk to the edge of the rift in Book Four** (the sweep's L8516). Book Five has Hyuck aboard the
-  tug and Anabala at the Test, which leaves Rupiah and Shucks.
+- **Nozomi's court: settled.** She left it to the Boss ("You decide. I don't mind. Whatever seems sensible"), and D181
+  made it a court martial on the island.
+- **Who stays at the rift, and which founders come to space** (the sweep's L8516). It is kept open, as she wished. Her
+  options are in C107 and in `ledger/facts.md` section 9.
 - Anything else the table cannot settle from her decisions, added here as the rewrite meets it.
 
 ## Who does what, and what waits
 
 - **The Plot Agent writes,** at high effort, one part at a time. The Boss checks each part and commits it.
+- **Next, part 13: Episode Two's Scenes 7 to 10, First Contact to the Names.** Part 12 is in (26c59337). Part 13 is held
+  for the five-hour reset at 06:00 UTC on 25 November, because the window stood at 96%. Its brief, from the Boss:
+  - **The late bell** follows `ledger/facts.md` section 2. It rings after midnight, on the fourth day's count, so the
+    third day closes at nought. The Names is set past midnight: the radio closes the day at nought, and then the Empress
+    rings. The episode's opening line says "after midnight" in plain words. Why: in Episode Three's bell-post,
+    nineteen temples sign that their bell did not ring on the third, and only Sarenrae's refuses.
+  - **Hangar Two's ripples.** The six now choose from nine odd machines, Frames and vehicles together (D156). So First
+    Contact's table follows the nine. Wherever the six are described as "six digging machines" (L4991, L5132, L5220
+    and L6249, met in later parts), the text describes what they took, and assumes no one choice (C110).
+  - **"Three days ago"** in First Contact (L4665) is checked against when the crates were tipped (part 12, and the
+    sweep's L3882).
+  - **D181's places:** the one who said no, the cells, the record.
+  - **Whether a Frame can be changed later** is with the Rules Agent (bi-a67.36.18). Hangar Two's line follows its ruling.
 - **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
   asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
 - **Held until a slot is free:**
