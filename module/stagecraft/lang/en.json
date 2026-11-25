@@ -287,7 +287,8 @@
       "Choose": "Choose for a formation",
       "Unchoose": "Unchoose",
       "Sheet": "Open their sheet",
-      "NoGM": "An emote is put on a card by the game master's screen, and no game master is on."
+      "NoGM": "An emote is put on a card by the game master's screen, and no game master is on.",
+      "Deck": "Back to the deck"
     },
     "Rail": {
       "Label": "Stage controls",
@@ -347,6 +348,11 @@
       "diceNumerals_signika": "Signika",
       "diceReact_Name": "Cards react to results",
       "diceReact_Hint": "The roller's card is delighted, pleased, annoyed or upset at a check's result. A player can still turn reactions off on their own screen."
+    },
+    "PartyDeck": {
+      "Label": "The party’s deck",
+      "Yours": "{name}: yours. Drag onto the stage to bring them on",
+      "Back": "Back to the deck"
     }
   }
 }

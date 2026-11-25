@@ -309,7 +309,11 @@ export class ThreeBackend {
       this.post?.setGrade(snapshot.lighting.look);
     }
     this.world.update(t);
-    for (const c of snapshot.cards) this.views.get(c.id)?.pose(c);
+    // a card the snapshot leaves out is not on the stage (a party card in the party's deck): hidden whole, and not picked
+    const shown = (this.shownIds ??= new Set());
+    shown.clear();
+    for (const c of snapshot.cards) { const v = this.views.get(c.id); if (!v) continue; shown.add(c.id); v.setShown(true); v.pose(c); }
+    for (const [id, v] of this.views) if (!shown.has(id)) v.setShown(false);
     this.zones.update(snapshot.zones, this.zoneSetting, t, snapshot.board ?? null);
     this.boardLabels.update(snapshot.board ?? null);
     this.marks.update(snapshot.marks, this.views, t);
@@ -363,7 +367,7 @@ export class ThreeBackend {
     if (!this.ready) return null;
     const meshes = (this.pickList ??= []);              // kept from one pointer move to the next: this runs at every one
     meshes.length = 0;
-    for (const v of this.views.values()) for (const m of v.pickables) meshes.push(m);
+    for (const v of this.views.values()) if (v.shown !== false) for (const m of v.pickables) meshes.push(m);
     if (this.chalkBox?.group.visible) for (const m of this.chalkBox.pickables) meshes.push(m);
     if (!meshes.length) return null;
     const hit = this.#ray(x, y).intersectObjects(meshes, false)[0];

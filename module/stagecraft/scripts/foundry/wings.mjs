@@ -17,7 +17,7 @@
 
 import { NS } from "./scene-data.mjs";
 import { marginsNow } from "./margins.mjs";
-import { describeWings, describeFound, stillWaiting, ghostBox, isDrag, trayTop, bringEvent } from "../core/wings.mjs";
+import { describeWings, describeFound, stillWaiting, ghostBox, ghostClear, isDrag, trayTop, bringEvent } from "../core/wings.mjs";
 import { menuPlace } from "../core/card-menu.mjs";
 
 const providers = new Set();
@@ -292,10 +292,17 @@ export class Wings {
     this.framed = { view, people: this.people, cast: stage.cards.size };
     this.ghostEls ??= new Map();
     const seen = new Set();
+    // the cards on the stage now: a ghost lying over one of them is not drawn (core/wings.mjs#ghostClear)
+    const onStage = [];
+    for (const c of stage.cards.values()) {
+      if (c.racked) continue;
+      const b = this.#boxOf(stage, { at: null, size: c.person?.size, X: c.puppet.x, Z: c.Z });
+      if (b) onStage.push(b);
+    }
     for (const p of this.waiting()) {
       if (!p.at) continue;
       const box = this.#boxOf(stage, p);
-      if (!box) continue;
+      if (!box || !ghostClear(box, onStage)) continue;
       seen.add(p.id);
       let el = this.ghostEls.get(p.id);
       if (!el) { el = this.#ghost(p); layer.append(el); this.ghostEls.set(p.id, el); }
@@ -315,7 +322,7 @@ export class Wings {
 
   /** Where a waiting person's card would stand on the screen: the stage's own sizes, depth and riser for that place. */
   #boxOf(stage, p) {
-    const placed = stage.rig?.place?.(p.at);
+    const placed = Number.isFinite(p.X) && Number.isFinite(p.Z) ? { X: p.X, Z: p.Z } : stage.rig?.place?.(p.at);
     if (!placed) return null;
     const s = (stage.scene?.cardScale ?? 1) * (p.size ?? 1);
     const w = (stage.opts?.card?.w ?? 280) * s;

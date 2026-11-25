@@ -52,9 +52,10 @@ export function foundryMargins(doc = globalThis.document) {
 }
 
 /** The margins Foundry's interface and every provider ask for, the widest along each edge; a provider that throws asks for nothing. */
-export function marginsNow() {
+export function marginsNow({ except = null } = {}) {
   const out = { left: 0, right: 0, top: 0, bottom: 0 };
   for (const provider of [foundryMargins, ...providers]) {
+    if (provider === except) continue;          // a provider asking what everyone else covers (the party's deck)
     try {
       const m = provider();
       for (const edge of Object.keys(out)) if (Number.isFinite(m?.[edge]) && m[edge] > out[edge]) out[edge] = m[edge];

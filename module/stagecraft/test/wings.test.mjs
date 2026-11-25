@@ -109,3 +109,13 @@ test("providers and finders as the api registers them: asked with the scene, one
   assert.throws(() => registerWings("not a function"), TypeError);
   assert.throws(() => registerFinder(null), TypeError);
 });
+
+test("a ghost is not drawn where a card on the stage covers more than a quarter of it", async () => {
+  const { ghostClear } = await import("../scripts/core/wings.mjs");
+  const ghost = { x: 100, y: 100, w: 100, h: 160 };
+  assert.equal(ghostClear(ghost, []), true);
+  assert.equal(ghostClear(ghost, [{ x: 300, y: 100, w: 100, h: 160 }]), true, "a card beside it");
+  assert.equal(ghostClear(ghost, [{ x: 180, y: 100, w: 100, h: 160 }]), true, "a fifth of it covered");
+  assert.equal(ghostClear(ghost, [{ x: 110, y: 110, w: 100, h: 160 }]), false, "the card that came on where they stood");
+  assert.equal(ghostClear(null, []), false);
+});

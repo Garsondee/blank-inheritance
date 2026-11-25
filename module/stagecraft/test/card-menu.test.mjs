@@ -194,3 +194,9 @@ test("an emote is timed on the clock every screen shares, as a move is, not on t
   shared += EMOTE_SHOWN;
   assert.equal(emoteOf(stage, "a"), null, "and once is once");
 });
+
+test("a party card on the stage offers \"Back to the deck\" to whoever may pull it (the party's deck), after the sheet", () => {
+  assert.deepEqual(cardMenu({ isGM: false, mayEmote: true, person: {}, deck: true }).actions.map((a) => a.id), ["deck"]);
+  assert.deepEqual(cardMenu({ isGM: true, person: {}, sheet: true, deck: true }).actions.map((a) => a.id), [...CARD_ACTIONS, "deck"]);
+  assert.equal(cardMenu({ isGM: false, mayEmote: false, person: {}, deck: false }), null, "nothing to offer without it");
+});

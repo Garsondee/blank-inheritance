@@ -4,6 +4,26 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.22.0 — 2026-11-24
+
+**The party's deck.** Ingram, 2026-11-23: "I feel like we need a 'deck' for the players to be in so they are held
+together, only a player pulling a card from the deck removes their card allowing them to place it into the scene. That
+means we can have a dedicated area for them which is out of the way." A party card waiting in the rack is no longer drawn
+on the picture: it is a tile in the party's deck, in the plain strip a lifted painting leaves below it (beside it, or a
+strip of its own, when there is none). Its own player drags it onto the stage (the GM may drag anyone's), lets go over the
+deck to put it back, or picks "Back to the deck" from its menu. The rack itself, its slots and every published place are
+unchanged, so a reload and saved stages behave as before. Named `partyDeck` in code and "the party's deck" on screen.
+
+- core/party-deck.mjs (where the tiles stand, who may pull, what the stage draws) and foundry/party-deck.mjs (the tiles);
+  the host takes a card out (`pullFromDeck`) and puts it back (`backToDeck`, a release over the deck).
+- **Fixed:** a release dropped its rack slot, on the holder's screen and over the wire, so a card put back in the rack was
+  racked on no screen until a reload recognised it by where it stood. The slot now travels with the release.
+- The wings' faded cards are not drawn where a card on the stage now covers more than a quarter of them (core/wings.mjs
+  `ghostClear`).
+- `marginsNow({ except })`: what everyone else covers, for a provider working out its own.
+- Behind `PARTY_DECK` (core/party-deck.mjs) until it has been seen in a real Foundry; the host bench turns it on with
+  `?partydeck=1`, and tools/stagecraft/bench/party-deck-check.mjs drags cards in and out on two screens.
+
 ## 0.18.0 — 2026-10-24
 
 **Breaking.** `api.blocking` had become six different things in one noun (vocabulary, movement, whole-stage

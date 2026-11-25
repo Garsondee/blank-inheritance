@@ -209,6 +209,18 @@ export class CardView {
   }
 
   /** Lay the card out as the snapshot says. */
+  /**
+   * Whether the card is on the stage at all. A party card waiting in the party's deck is drawn there, off the picture
+   * (core/party-deck.mjs), so on the stage it is hidden whole: the card, its floor blob, its ring, its reticle and its emote.
+   */
+  setShown(on) {
+    if (this.shown === on) return;
+    this.shown = on;
+    this.root.visible = on;
+    this.blob.visible = on;
+    if (!on) { this.ring.visible = false; this.reticle.visible = false; if (this.emote) this.emote.sprite.visible = false; }
+  }
+
   pose(c) {
     const g = c.grip;
     const grow = c.grow ?? 1;                  // drawn bigger further back (rigspace.mjs depthGrow)

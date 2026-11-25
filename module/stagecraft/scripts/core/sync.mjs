@@ -95,17 +95,23 @@ export class StageSync {
     this.send({ type: "verb", id, verb });
   }
 
-  /** The local hand lets go. Returns what the stage did with the card. */
-  release(id) {
+  /**
+   * The local hand lets go. Returns what the stage did with the card. `toRack`: true when it was let go over the party's
+   * deck (put away, in a free slot), false when the deck is on and it was not (never put away by being near a slot), null as
+   * before (put away when let go near a slot).
+   */
+  release(id, { toRack = null } = {}) {
     if (!this.mine.has(id)) return null;
     this.mine.delete(id);
-    const where = this.stage.landingFor(id);
+    const where = this.stage.landingFor(id, { toRack });
     if (!where) return null;
     // The place is rounded BEFORE it is used, here and on the wire, so every screen puts the card in the identical place.
-    const landing = { X: px(where.X), Z: px(where.Z), mark: where.mark };
+    // The rack slot goes with it: without it a card put away stood at its slot's place on every screen but was not racked
+    // there until a reload recognised it by where it stood (found 2026-11-24, building the party's deck).
+    const landing = { X: px(where.X), Z: px(where.Z), mark: where.mark, rack: where.rack ?? null };
     const result = this.stage.release(id, landing);
     if (result) {
-      this.send({ type: "release", id, t: ms(this.now()), X: landing.X, Z: landing.Z, mark: landing.mark });
+      this.send({ type: "release", id, t: ms(this.now()), X: landing.X, Z: landing.Z, mark: landing.mark, rack: landing.rack });
       this.onDrop(result);
     }
     return result;
@@ -157,7 +163,7 @@ export class StageSync {
     const r = this.remote.get(message.id);
     if (!r || r.by !== from) return;
     this.remote.delete(message.id);
-    const result = this.stage.release(message.id, { X: message.X, Z: message.Z, mark: message.mark ?? null });
+    const result = this.stage.release(message.id, { X: message.X, Z: message.Z, mark: message.mark ?? null, rack: message.rack ?? null });
     if (result) this.onDrop(result);
   }
 

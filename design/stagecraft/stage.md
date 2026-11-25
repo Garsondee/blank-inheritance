@@ -333,9 +333,16 @@ home are hers.
 
 ### 4.2 Where they live
 
-- **The wings**: two small racks at the bottom corners of the stage, either side of the deck, each holding three
-  cards at half size, standing with their handles slotted in. Seat order, left to right. This is where a card is
-  whenever its player isn't using it, so the party is always visible without taking the stage.
+- **The party's deck** (0.22.0, core/party-deck.mjs): two groups of three tiles off the picture, in the plain strip a
+  lifted painting leaves below it (else beside it, else a strip of its own), in seat order. This is where a card is
+  whenever its player isn't using it, so the party is always visible without covering anyone on the stage. Ingram,
+  2026-11-23: "only a player pulling a card from the deck removes their card allowing them to place it into the scene.
+  That means we can have a dedicated area for them which is out of the way." A player drags their own tile onto the stage
+  (the GM may drag anyone's), and lets go over the deck, or picks "Back to the deck" from the card's menu, to put it
+  away. In the data it is still the rack (core/rack.mjs): a waiting card is `racked` in its slot, as before. *Was:* two
+  small racks at the bottom corners of the stage, holding three cards each at half size; on a crowded painting they
+  covered the scene's own people (QA, Intake Medicals, 2026-11-24). The rack is drawn that way only while the deck's
+  switch is off.
 - **On the stage**, at full size, where its player last put it down (§6.4), in line with everyone else.
 - **In a zone,** if they have moved there (§8).
 - **In the "elsewhere" tray** if their character is in another part of this scene (§8.5), or absent from it.

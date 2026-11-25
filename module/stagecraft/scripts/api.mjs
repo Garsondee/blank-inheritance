@@ -24,7 +24,7 @@ import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 import { setDiceChooser, throwDice, DIE_KINDS } from "./foundry/dice.mjs";
 import { MOODS } from "./core/dice/decide.mjs";
 
-export const API_VERSION = "0.21.0";
+export const API_VERSION = "0.22.0";
 
 export function createApi({ skins, current }) {
   return {

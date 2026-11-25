@@ -31,10 +31,12 @@ import { StageBar } from "./bar.mjs";
 import { LightDesk } from "./light-desk.mjs";
 import { BlockingBar } from "./blocking-bar.mjs";
 import { Wings } from "./wings.mjs";
+import { PartyDeck, partyDeckOn } from "./party-deck.mjs";
 import { StageControls } from "./rail.mjs";
 import { sharedNow, serially, lifeOn, boardOn, speakerOf, setSpeaker, turnOf, setDown, coverShapes, coverOnPage } from "./blocking.mjs";
 import { lightCueOf, authoredLooksOf } from "./lighting.mjs";
 import { boxSpot, boxClear, DEFAULT_BOX } from "../core/chalk.mjs";
+import { onStage, mayPull } from "../core/party-deck.mjs";
 import { homeLook, viewOf, clampLook, zoomAt, panBy, wheelFactor, tweenLook, sameLook, marginsMoved } from "../core/look.mjs";
 import { marginsNow } from "./margins.mjs";
 
@@ -166,6 +168,8 @@ export class StageHost {
     this.menu = new CardMenu(this);             // a right-click on a card: its emotes, and for the GM a few things to change about it
     this.tokens = new CardTokens(this);         // every card has a token on the scene: a click controls it, a T aims at one (module.md section 39)
     this.tokens.ensure();
+    // the party's waiting cards, off the picture (core/party-deck.mjs): every screen, the GM's included
+    this.partyDeck = partyDeckOn() ? new PartyDeck(this) : null;
 
     this.#watchSize();
     this.#watchPointer();
@@ -265,6 +269,7 @@ export class StageHost {
     this.healthBoard?.dispose();
     this.editor?.dispose();
     this.wings?.dispose();
+    this.partyDeck?.dispose();
     this.tip?.dispose();
     this.menu?.dispose();
     this.tokens?.dispose();
@@ -277,7 +282,7 @@ export class StageHost {
     this.dice = null;
     this.backend?.dispose();
     this.root?.remove();
-    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.rail = this.backend = this.root = null;
+    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.partyDeck = this.rail = this.backend = this.root = null;
     this.targeting = false;
     this.hoverCard = null;
   }
@@ -309,7 +314,8 @@ export class StageHost {
       this.chalk?.wall?.flush?.();
       this.health?.frame(now, this.pace.scale(now));
       this.dice?.frame();                    // the dice, as they are at the shared clock, drawn with the stage
-      this.backend.draw(snap);
+      this.backend.draw(onStage(snap, partyDeckOn()));   // a party card waiting in the party's deck is drawn there, not on the stage
+      this.partyDeck?.frame();               // who waits in the party's deck
       this.wings?.frame();                   // the GM's faded cards stand where the picture now puts their places
       this.rail?.frame();                    // the chosen cards' toolbar stands over them
       this.chalk?.afterDraw?.();             // a stroke that has ended is on the wall now: its wet ink (render/paint/wet.mjs) goes
@@ -317,7 +323,7 @@ export class StageHost {
       this.frames++;
       // what covers the stage can change without the window changing (the deck folded away, the GM's drawer dragged wider):
       // the box keeps clear of it (the view itself is refitted by the margins' own watch, #watchMargins)
-      if (this.frames % 60 === 0) { this.#placeBox(); this.wings?.place(); this.rail?.place(); }
+      if (this.frames % 60 === 0) { this.#placeBox(); this.wings?.place(); this.rail?.place(); this.partyDeck?.place(); }
       for (const e of this.stage.drain()) {
         if (e.type === "visit") this.#visitCaption(e);
         Hooks.callAll(`stagecraft.${e.type}`, e, this);
@@ -541,7 +547,9 @@ export class StageHost {
         return;
       }
       if (!this.dragging) return;
-      this.sync.release(this.dragging.id);
+      // with the party's deck: let go over it puts the card away; anywhere else leaves it on the stage
+      const toRack = this.partyDeck ? this.partyDeck.over(e.clientX, e.clientY) : null;
+      this.sync.release(this.dragging.id, { toRack });
       this.dragging = null;
       canvas.style.cursor = "default";
     };
@@ -665,6 +673,7 @@ export class StageHost {
     this.home();
     this.#placeBox();
     this.wings?.place();
+    this.partyDeck?.place();
   }
 
   /** The home look on this screen now: the whole stage, clear of whatever another module's interface takes (margins.mjs). */
@@ -749,6 +758,36 @@ export class StageHost {
     const person = this.stage.cards.get(id)?.person;
     const user = game.users.get(by);
     return !!person && !!user && canHold(person, user, { handsOff: handsOff(this.scene) });
+  }
+
+  /**
+   * A press on a tile in the party's deck (foundry/party-deck.mjs): its own player (or the GM) takes the card out. It is held
+   * like any card picked up on the stage, its foot under the pointer, and from here the stage's own drag carries it: the
+   * canvas takes the pointer, so moving and letting go are the same as for every card.
+   */
+  pullFromDeck(id, e) {
+    const card = this.stage?.cards.get(id);
+    const canvas = this.backend?.canvas;
+    if (!card?.racked || !canvas || !mayPull(card.person, game.user, { handsOff: handsOff(this.scene) })) return false;
+    if (!this.sync.grab(id)) return false;          // someone has it already
+    this.dragging = { id, offX: 0, offY: 0 };
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* the pointer already let go */ }
+    canvas.style.cursor = "grabbing";
+    const p = this.#local(e);
+    const v = this.backend.view;
+    const at = this.stage.floorUnderHand(id, p.x / v.s + v.ox, p.y / v.s + v.oy);
+    this.sync.move(id, at.x, at.z);
+    this.pace.poke(performance.now());
+    e.preventDefault();
+    return true;
+  }
+
+  /** A card is put back in the party's deck from its menu ("Back to the deck"): taken up and let go over the deck. */
+  backToDeck(id) {
+    const card = this.stage?.cards.get(id);
+    if (!card || card.racked || !mayPull(card.person, game.user, { handsOff: handsOff(this.scene) })) return false;
+    if (!this.sync.grab(id)) return false;
+    return !!this.sync.release(id, { toRack: true });
   }
 
   /** The local user's grab lost to an earlier one: the card is no longer theirs to carry. */
@@ -893,6 +932,7 @@ export class StageHost {
       this.#applyLook();
       this.#placeBox();
       this.wings?.place();
+      this.partyDeck?.place();
       this.rail?.place();
     };
     this.resizeObserver = new ResizeObserver(fit);

@@ -163,6 +163,8 @@ window.benchChalkStore = chalkStore;
 
 const { SkinRegistry } = await import("/module/stagecraft/scripts/skins/registry.mjs");
 const { registerKeys } = await import("/module/stagecraft/scripts/foundry/keys.mjs");
+// ?partydeck=1: the party's deck off the picture (core/party-deck.mjs), while the module's own switch is still off
+if (params.get("partydeck") === "1") globalThis.STAGECRAFT_PARTY_DECK = true;
 const { StageHost } = await import("/module/stagecraft/scripts/foundry/host.mjs");
 const { registerMoments, publishMoves, arrange } = await import("/module/stagecraft/scripts/foundry/blocking.mjs");
 const { brass } = await import("/module/blank-inheritance/scripts/foundry/stagecraft-brass-skin.mjs");

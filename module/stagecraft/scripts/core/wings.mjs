@@ -120,3 +120,20 @@ export function trayTop(bottoms, top = 84, gap = 8) {
 export function bringEvent({ scene, id, way = null, at = null, found = false }) {
   return { scene, id, way: typeof way === "string" && way ? way : null, at: pointOf(at), found: found === true };
 }
+
+/**
+ * Whether a faded card (a ghost: where someone waiting would stand) is drawn: not where a card on the stage now covers more
+ * than `most` of it. Found 2026-11-24 on a scene whose people change at a cue: two who had gone off left their ghosts on the
+ * places of the two who came on, lying over their cards on the GM's screen. `box` and `cards` are window boxes { x, y, w, h }.
+ */
+export function ghostClear(box, cards, most = 0.25) {
+  if (!box) return false;
+  const area = box.w * box.h;
+  if (!(area > 0)) return false;
+  for (const c of cards ?? []) {
+    const w = Math.min(box.x + box.w, c.x + c.w) - Math.max(box.x, c.x);
+    const h = Math.min(box.y + box.h, c.y + c.h) - Math.max(box.y, c.y);
+    if (w > 0 && h > 0 && (w * h) / area > most) return false;
+  }
+  return true;
+}

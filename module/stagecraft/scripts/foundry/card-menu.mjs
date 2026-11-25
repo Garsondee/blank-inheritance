@@ -24,7 +24,8 @@
 
 import { EMOTES } from "../core/emotes.mjs";
 import { cardMenu, menuPlace, EMOTE_GROUPS } from "../core/card-menu.mjs";
-import { NS, canHold, actingGM } from "./scene-data.mjs";
+import { NS, canHold, actingGM, handsOff } from "./scene-data.mjs";
+import { mayPull } from "../core/party-deck.mjs";
 import { setEmote, setSpeaker, setDown } from "./blocking.mjs";
 
 const KEEP_KEY = "stagecraft.emoteKeep";
@@ -102,6 +103,7 @@ export class CardMenu {
       down: !!c.downTo,
       chosen: !!host.selected?.has(id),
       sheet: !!sheetOf(c.person, user),
+      deck: !!host.partyDeck && !c.racked && mayPull(c.person, user, { handsOff: handsOff(host.scene) }),
       extra: this.extra.map((a) => ({ id: a.id, label: a.label }))
     });
     if (!menu) return false;
@@ -223,6 +225,7 @@ export class CardMenu {
     if (id === "floor") return on ? "FloorTake" : "FloorGive";
     if (id === "down") return on ? "DownStand" : "DownKnock";
     if (id === "choose") return on ? "Unchoose" : "Choose";
+    if (id === "deck") return "Deck";
     return "Sheet";
   }
 
@@ -260,5 +263,6 @@ export class CardMenu {
       if (host.selected.has(id)) host.selected.delete(id); else host.selected.add(id);
       host.blocking?.selectionChanged();
     } else if (action === "sheet") sheetOf(c.person, game.user)?.sheet.render(true);
+    else if (action === "deck") host.backToDeck(id);
   }
 }

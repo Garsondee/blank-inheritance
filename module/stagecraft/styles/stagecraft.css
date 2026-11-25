@@ -1801,3 +1801,45 @@
 /* a thrown roll's chat card waits until its dice are up (foundry/dice.mjs, dice.md §7) */
 .chat-message.stagecraft-dice-wait { display: none !important; }
 #stagecraft-dice-settings .scope { opacity: 0.6; font-size: 0.85em; }
+
+/* The party's deck (foundry/party-deck.mjs): the party's waiting cards, off the picture, in the band below it */
+#stagecraft-stage .stagecraft-party-deck {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#stagecraft-stage .stagecraft-deck-tile {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #8a6a3a;
+  border-radius: 6px;
+  background: #1a130c;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  cursor: default;
+  transition: transform 120ms ease-out, border-color 120ms ease-out;
+}
+#stagecraft-stage .stagecraft-deck-tile .deck-face {
+  flex: 1;
+  background: #2a2016 center 20% / cover no-repeat;
+}
+#stagecraft-stage .stagecraft-deck-tile .deck-name {
+  padding: 2px 4px;
+  font: 600 14px/1.2 var(--font-primary, sans-serif);
+  color: #f0e2c4;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #3a2a18;
+  border-top: 2px solid var(--deck-colour, #8a6a3a);
+}
+#stagecraft-stage .stagecraft-deck-tile.is-mine {
+  border-color: #e8c06a;
+  cursor: grab;
+}
+#stagecraft-stage .stagecraft-deck-tile.is-mine:hover {
+  transform: translateY(-4px);
+}

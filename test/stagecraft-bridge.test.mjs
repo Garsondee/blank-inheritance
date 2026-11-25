@@ -15,6 +15,9 @@ const moduleDir = path.join(root, "module", "blank-inheritance");
 const stages = JSON.parse(readFileSync(path.join(moduleDir, "stagecraft", "stages.json"), "utf8"));
 const sceneSet = JSON.parse(readFileSync(path.join(root, "data", "campaign", "scene-set.json"), "utf8"));
 const { describeScene } = await import("../module/stagecraft/scripts/core/scene.mjs");
+// the party's deck (module/stagecraft core/party-deck.mjs): with it on, a party card waiting in the rack is drawn off the
+// picture, so it hides nobody on the stage
+const { PARTY_DECK, onStage } = await import("../module/stagecraft/scripts/core/party-deck.mjs");
 
 /* ------------------------------------------------------------------ the file that says which scenes are stages */
 
@@ -259,6 +262,21 @@ async function sceneCards(entry, moment = null, only = null) {
   return { s, cards };
 }
 
+test("with the party's deck on, no party card waiting in it is drawn on the picture", async () => {
+  // Ingram, 2026-11-23: the party "held together" in "a dedicated area for them which is out of the way"; the rack covered a
+  // scene's people (QA, Intake Medicals, 2026-11-24). The stage draws what onStage leaves of a snapshot.
+  const { Stage } = await import("../module/stagecraft/scripts/core/stage.mjs");
+  const { peopleOnStage } = await import("../module/stagecraft/scripts/core/scene.mjs");
+  for (const [id, entry] of Object.entries(stages.stages)) {
+    const d = describeScene(descriptionFor(stages, entry)).scene;
+    if (d.party === "none") continue;
+    const people = peopleOnStage(Array.from({ length: 6 }, (_, n) => ({ id: `pc-${n + 1}`, name: `PC ${n + 1}`, pc: true })), d);
+    const snap = new Stage(d, people, { card: { w: 280, h: 468 } }).snapshot();
+    assert.equal(snap.cards.filter((c) => c.racked).length, 6, `${id}: the six wait in the rack`);
+    assert.equal(onStage(snap, true).cards.filter((c) => c.id.startsWith("pc-")).length, 0, `${id}: none of them is drawn on the stage`);
+  }
+});
+
 /**
  * Who stands on a stage together: everyone, or, where its GM Book page has people who step on or leave at a cue
  * (`comes on:` / `goes off:`), the line-up at the open and after each of its cues in order. Keyed as the entry's places are
@@ -288,7 +306,8 @@ test("every scene, as each line-up stands on it, with six in the party: no card 
   for (const [id, entry] of Object.entries(stages.stages)) {
     for (const { when, on } of lineUps(id, entry)) {
       const { s, cards } = await sceneCards(entry, null, on);
-      for (const [who, v] of hiddenShares(s.rig, cards)) if (v.hidden > HIDDEN_AT_MOST + 0.001) problems.push(`${id} (${when}): ${who} is ${Math.round(v.hidden * 100)}% hidden by ${v.by.join(", ")}`);
+      const drawn = PARTY_DECK ? cards.filter((c) => !c.racked) : cards;
+      for (const [who, v] of hiddenShares(s.rig, drawn)) if (v.hidden > HIDDEN_AT_MOST + 0.001) problems.push(`${id} (${when}): ${who} is ${Math.round(v.hidden * 100)}% hidden by ${v.by.join(", ")}`);
     }
   }
   assert.deepEqual(problems, []);
@@ -302,6 +321,7 @@ test("no scene person stands in the columns of the party's rack, where its cards
   // qa-medicals-P1-rack-covers-plates.png. Allowed: a sliver at the edges (EDGE of the page).
   const EDGE = 0.01;
   const problems = [];
+  if (PARTY_DECK) return;      // with the party's deck on, no racked card stands on the picture (the next test)
   for (const [id, entry] of Object.entries(stages.stages)) {
     if (describeScene(descriptionFor(stages, entry)).scene.party === "none") continue;
     for (const { when, on } of lineUps(id, entry)) {

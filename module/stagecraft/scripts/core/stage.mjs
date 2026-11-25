@@ -522,16 +522,18 @@ export class Stage {
   }
 
   /** Where a held card would come to rest if it were let go this instant: { X, Z, mark, rack } (`mark`/`rack` are an id or null). */
-  landingFor(id) {
+  landingFor(id, { toRack = null } = {}) {
     const c = this.cards.get(id);
     if (!c || c.holder === null) return null;
     const x = c.puppet.x;
     const z = c.hand?.z ?? c.Z;
     // a party card dropped near the rack goes back in it, ahead of a mark or the open floor — the rack sits well
-    // outside the room, so there is no real scene where this could compete with where the author meant a mark to be
-    if (c.person?.pc === true) {
+    // outside the room, so there is no real scene where this could compete with where the author meant a mark to be.
+    // With the party's deck (core/party-deck.mjs) the screen says: let go over the deck (`toRack` true) puts it away in
+    // the nearest free slot however far, and anywhere else (false) never does
+    if (c.person?.pc === true && toRack !== false) {
       const taken = slotsTaken([...this.cards.values()].filter((o) => o.id !== id));
-      const slot = nearestFreeSlot(this.rackSlots, taken, x, z);
+      const slot = nearestFreeSlot(this.rackSlots, taken, x, z, toRack === true ? Infinity : undefined);
       if (slot) return { X: slot.X, Z: slot.Z, mark: null, rack: slot.id };
     }
     let mark = nearestFree(this.marks, this.resting, x, z, this.scene.reach.snap);

@@ -27,13 +27,14 @@ export const CARD_ACTIONS = Object.freeze(["floor", "down", "choose", "sheet"]);
  * @param o.down      the card is down
  * @param o.chosen    the card is chosen for a formation
  * @param o.sheet     the card has a sheet this viewer may open
+ * @param o.deck      the card is a party card on the stage that this viewer may put back in the party's deck (its own player, or the GM)
  * @param o.extra     another module's own things for the GM to do to this card: [{ id, label }] (a GM's menu only)
  * @returns null when there is nothing to offer this viewer, else
  *          { emotes: boolean, kept: emote id or null, actions: [{ id, on, label? }] }
  *          where an action of another module's is `extra:<its id>` with its own `label`
  *          where `kept` is an emote the card keeps showing (chosen and kept, or an authored habit): the one "Clear" takes off.
  */
-export function cardMenu({ isGM = false, mayEmote = false, person = null, speaker = false, down = false, chosen = false, sheet = false, extra = [] } = {}) {
+export function cardMenu({ isGM = false, mayEmote = false, person = null, speaker = false, down = false, chosen = false, sheet = false, deck = false, extra = [] } = {}) {
   const actions = [];
   if (isGM) {
     actions.push({ id: "floor", on: !!speaker });
@@ -41,6 +42,7 @@ export function cardMenu({ isGM = false, mayEmote = false, person = null, speake
     actions.push({ id: "choose", on: !!chosen });
   }
   if (sheet) actions.push({ id: "sheet", on: false });
+  if (deck) actions.push({ id: "deck", on: false });
   if (isGM) {
     const seen = new Set();
     for (const x of Array.isArray(extra) ? extra : []) {
