@@ -1362,3 +1362,11 @@ summary: Whatever the QA Agent's research suggests, the Boss reads it, and appli
 words: 2026-11-25 · "Whatever the QA agent suggests, read it and as long as it all is sensible I want you to apply it to this project."; "it's only going to get bigger and more complicated so we need to fix this as soon as possible as best we can AND we need a process that keeps an eye on this sort of problem creeping in again in future."
 status: open
 did: D187. Card bi-a67.80. Closed when the research's sensible proposals are applied and the standing watch is running.
+
+## C124 · Is there a free system, made for LLM agents, that already solves this?
+when: 25 Nov 2026
+where: her message to the QA Agent, during its research on organisation (bi-a67.79)
+summary: Is there already a free system, designed to work with LLM agents, that helps with the sort of problem we have? Has somebody else met this problem and solved it?
+words: 2026-11-25 · "Is there already a system out there designed to work with LLM agents which is free and designed to help with the sort of issue we are having? Has someone else already encountered this problem and solved it?"
+status: done
+did: Answered in research/ORGANISATION.md, section 2: others have met it (users of spec-driven tools report our problems almost exactly), but no one free system solves it. Worth using: Beads, already our board, and Claude Code's own rules, skills and hooks. Not worth adopting: memory databases such as Graphiti, which would be a second home for the plot. Applied under D187.

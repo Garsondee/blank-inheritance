@@ -16,8 +16,9 @@ rule is written in full.
   other file keeps only what `DEPTH.md` cannot hold, and points to it for the rest (D183).
 - **One home for each fact** (D183). The ledger keeps the dates (`spine.md`), the secrets and who holds them, her
   decisions, and a card for each person and thing: who or what it is, in a line, and in `told:` the sections of
-  `DEPTH.md` that tell its story. The voices keep what each force knows and will do next, between scenes; what a
-  force says is in `DEPTH.md`. A scene's working file keeps how the scene was made, and why each stage changed it.
+  `DEPTH.md` that tell its story. The voices keep what each force knows and will do next; a scene's working file,
+  how the scene was made. A fact enters any other file only as a pointer to `DEPTH.md`, unless that file exists to
+  tell it another way, as read-aloud or as a statblock (D187).
 - **The arrow** (D183). When you change a passage of `DEPTH.md`, `node tools/plot.mjs check` warns with the copies
   that name the same people and things, and `node tools/plot.mjs ripple` lists them all. Read each one. Mend your
   own, and send the rest to their owners, by owner. The arrow warns and never blocks, and it cannot tell you
@@ -102,6 +103,7 @@ rule is written in full.
 - **A gallery entry's Knows** says what the person tells freely and what they tell when pressed, and, where they
   have something, what they keep: **Keeps to himself**, or **Keeps to herself**.
 - **A card** in `ledger/cards.md` says who or what each is in a line, and `told:` names where `DEPTH.md` tells it.
+  Any field may say "not decided yet", and a field is required only where the table needs it (D187).
 - The check refuses the old forms (`renamed`): **Cannot happen**, `never:`, and a Knows that says Never. Each
   asked for an absolute about a person, and got one.
 
