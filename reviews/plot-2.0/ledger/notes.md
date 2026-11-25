@@ -1346,3 +1346,11 @@ summary: She does not mind if the unnamed seasick knight on the first morning's 
 words: 2026-11-25 · "I don't mind if they are the same character, that's logical."; "this shouldn't be a barrier to making this sort of plot improvement"
 status: done
 did: D186, carried into DEPTH.md: The Road In (who the knight is, her card on the stage, a landing for who was kind to her, her Opens, and nobody on the ferry); the Errand's tram stop (if they met her on the ferry); the gallery (her entry, folded from the seasick knight's); the people of Book One; the record of Book One. The seasick-knight card folded into marsh. The Road In's seal follows: the Book Agent's ferry page, then the Boss. The sheet, the stage and the portrait's words to their owners.
+
+## C122 · The "How we write" page is the first thing every writer reads
+when: 25 Nov 2026
+where: her answer to the Boss Agent, on the draft of HOW-WE-WRITE.md (c9fbdffe), D183's change 5
+summary: She approved the page as drafted: it becomes the one page every writer reads before starting a job on the story, and PROTOCOL.md, HOUSE-STYLE.md and TEAM.md become its references.
+words: 2026-11-25 · she pressed "Yes, use it"
+status: done
+did: HOW-WE-WRITE.md lost its draft mark, and stands first in CLAUDE.md, PROTOCOL section 3 and the README. The rest of change 5 follows: memory's pointers, the trade notes kept to their trades, and the seven unused house-style rules moved to an appendix.

@@ -12,7 +12,8 @@ story, and never for how to work.
 
 - **The plot is `reviews/plot-2.0/DEPTH.md`**, its one source of truth, with its ledger in `reviews/plot-2.0/ledger/`.
   Ingram reads it in the reader (`Read the plot.cmd` in that folder, or `preview_start` "plot-reader").
-- **How the work is done:** `reviews/plot-2.0/TEAM.md` (how the agents work together; read it first),
+- **How the work is done:** `reviews/plot-2.0/HOW-WE-WRITE.md` first, the one page every writer reads before a job
+  (C122). Its references, read when a task needs them: `reviews/plot-2.0/TEAM.md` (how the agents work together),
   `reviews/plot-2.0/ledger/PROTOCOL.md` (how the plot is written and changed) and `reviews/plot-2.0/HOUSE-STYLE.md`
   (what she responds to).
 - **A team of agent sessions under a Boss Agent** (D152 to D155). Each session titled "Blank Inheritance - … Agent"

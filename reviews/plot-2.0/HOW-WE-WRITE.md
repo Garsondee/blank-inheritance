@@ -1,6 +1,6 @@
 # How we write
 
-*Plot 2.0 · a draft for Ingram, 25 November 2026 · in no reading list until she has seen it (D183, change 5)*
+*Plot 2.0 · the page every writer reads first · approved by Ingram on 25 November 2026 (C122; D183, change 5)*
 
 This is the one page every writer reads before starting a job on the story. It holds the rules that exist and have
 held, and the ways of working that stand today, each with the number of the decision or note it comes from. The

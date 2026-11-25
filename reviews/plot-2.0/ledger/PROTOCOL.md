@@ -65,7 +65,8 @@ including the earlier Plot 2.0 documents.
 
 ## 3. Session start, in this order
 
-1. Read `HOUSE-STYLE.md`, this file, and `ledger/STATE.md`.
+1. Read `HOW-WE-WRITE.md` and `ledger/STATE.md`. This file and `HOUSE-STYLE.md` are its references, read when a
+   task needs them (C122).
 2. `node tools/plot.mjs check`. If it fails before any work has been done, say so first.
 3. `node tools/plot.mjs notes harvest`. Every new **IB:** note, and every new mark she made in the reader, is numbered before anything else happens. Then `node tools/plot.mjs marks` shows her open marks in their place (section 13).
 4. File what she typed, word for word, in the rants archive, and add a **C** record to `ledger/notes.md`.

@@ -52,12 +52,14 @@ answer also says what your six can see of it, change in it and sway: nothing her
 have noticed. The answers are told in `DEPTH.md` under **The world answers**, and kept in `ledger/voices.md`. Argue
 with any of them as that person would.
 
-## Eleven files beside it
+## Twelve files beside it
 
+- `HOW-WE-WRITE.md` is the one page every writer reads before starting a job on the story (C122): the rules
+  that held, today's ways of working, and where to look in the long documents below.
 - `TEAM.md` is how the agents work together (D152 to D155, 22 November): who owns what, the line every scene goes
   down from the plan to the live server, when a scene is done, and how the old plot leaves the live server.
-- `HOUSE-STYLE.md` is my reading of what you respond to, built from your own notes. I read it before I write
-  anything. Correct it whenever it is wrong.
+- `HOUSE-STYLE.md` is my reading of what you respond to, built from your own notes. Its heart is on
+  `HOW-WE-WRITE.md`, and the whole is read when a task needs it. Correct it whenever it is wrong.
 - `ART.md` is the pictures: the look, how each is made, and the chosen ones, each tied to its section of
   `DEPTH.md`.
 - `KINGMAKER.md` is a study of Paizo's Kingmaker, from level 1 to 20: what twenty levels hold, a yardstick to
