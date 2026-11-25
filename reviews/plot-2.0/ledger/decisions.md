@@ -1450,3 +1450,10 @@ topic: method
 from: C115
 in: pending, doc:proposals/step3-memory-and-protocols.md
 status: fixed
+
+## D184 · Cold iron does not hurt a mitflit, and they fear it all the same
+says: Mitflits are not hurt by cold iron the way other fey are, but they are shown reacting badly to it at first. They were brought up among fey whom it did burn, so they show the same fear and distress, and it is all in their heads; even the mitflits who know this still treat cold iron with something near fear, or at least respect. Evangeline speaks of it, and of the cold iron some mitflits carry in their own heads, which holds them back and keeps them civil when they should be furious. At the table it is the Rules Agent's ruling: no mitflit takes cold iron weakness, and the fear is played, with no rule (Rule · Cold iron). ◇ They are not fey but a people from the stars; the small ones took the fear from the gremlins and little fey they lived among, and the world, seeing them flinch, called them gremlins. It is cold iron only, never the iron and steel they mend every night. The table first sees it at the stores audit, where the fitter counts the crate she sits on, cold-forged pins, with tongs, and says plainly that it cannot hurt her; at the Spoil Heap, where Chief Marrow's horseshoe keeps the little ones from his trap; and at the wall trap, where Pip will not pass Marrow's horseshoe over the hangar door, the fitter takes it down, and finishes her answer: Pip has none of it in the head, only in the hands. She has it only in her hands, because her patron put getting even where it was in her head. In Book Four the woken tall ones, who were never small, take Marrow's horseshoe down bare-handed.
+topic: mitflits
+from: C116
+in: P1.4, B1/the-gallery, B1.C2.E3.S4, B1.C3/the-wall-trap, B1/the-spoil-heap, B4.C14/the-waking
+status: fixed

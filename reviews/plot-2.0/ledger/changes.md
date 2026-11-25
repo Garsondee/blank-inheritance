@@ -123,3 +123,5 @@
 - 2026-11-25 · C112: the Induction offers mitflit openly, like any people · added none · changed D182 · removed none
 
 - 2026-11-25 · C115: she took step 3 whole, every change as recommended · added D183 · changed none · removed none
+
+- 2026-11-25 · C116: cold iron does not hurt a mitflit, and they fear it all the same (D184) · added D184 · changed none · removed none

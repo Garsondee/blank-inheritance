@@ -1304,8 +1304,8 @@ when: 25 Nov 2026
 where: her message to the Boss Agent, after her answer on step 3
 summary: Cold iron does not affect mitflits the way it affects other fey, but they are shown reacting badly to it at first. They were brought up among fey whom it did burn, so they show the same fear and distress, and it is all in their heads; even the mitflits who know this still treat cold iron with something near fear, or at least respect. It is to be found a place in the wider plot: Evangeline might talk of it, and of the "cold iron" some mitflits carry in their own heads, which holds them back and keeps them civil when they should be furious.
 words: 2026-11-25 · "Mitflits don't get effected by cold iron the way other fey do. What we should do though is show Mitflits reacting to it at first."; "it's all in their heads and even the Mitflits who know this still treat Cold Iron with something bordering fear or at least respect"; "the 'Cold Iron' that some Mitflits have in their own heads, holding them back and making them civil when they should be furious"
-status: open
-did: Card bi-a67.75. The Rules Agent rules what it means at the table; the Plot Agent then carries it into DEPTH.md, after step 3's tool work: where mitflits first meet cold iron, the reason, and Evangeline. Closed when it is in DEPTH.md.
+status: done
+did: D184, carried into DEPTH.md: the reason in section 4; Rule · Cold iron, and the fitter's crate, in the gallery; the stores audit (the crate she sits on, counted with tongs); the Spoil Heap's gremlin trap (Chief Marrow's horseshoe); the wall trap (Pip under Marrow's horseshoe at the hangar door, and the rest of the fitter's answer); and Book Four's waking (the tall ones take it down bare-handed).
 
 ## C117 · A notepad for her notes at the end of an evening; tickboxes that ask how a section ended; the clock
 when: 25 Nov 2026

@@ -69,3 +69,8 @@ source: https://pathfinderwiki.com/wiki/Absalom_Reckoning
 published: A lighthouse on Kortos, raised between 4230 and 4234 by the sorcerer Belcorra Haruvex above a buried shrine of Nhimbaloth, from which she meant to attack Absalom. The Roseguard killed her in 4244, and founded the town of Otari. In 4719 she wakes as a ghost, and by 4721 the lighthouse is ready to glow again.
 ours: The four came to Otari in the spring of 4721 and took the side of the mitflits in the keep. The account of First Impact that the Council gave out blames the Gauntlight, so that the ship and the mitflits are never in it (D109).
 source: Abomination Vaults (Paizo), its Campaign Timeline, as kept in her old Foundry world The Trouble with Mitflits
+
+## G-cold-iron · Mitflits and cold iron
+published: Mitflits are fey and gremlins, and cold iron hurts them, as it hurts every fey (weakness 2, on the common mitflit).
+ours: Mitflits are not fey but a people from the stars, and cold iron does them no harm. They fear it all the same: the small ones learned the fear from the gremlins and little fey they lived among, and the world, seeing them flinch, took them for gremlins (D184).
+source: Pathfinder Monster Core, Mitflit; Pathfinder Kingmaker; Pathfinder #163, Ruins of Gauntlight; Pathfinder Battlecry!, as the Rules Agent looked them up (MITFLIT-ANCESTRY.md, Cold iron)

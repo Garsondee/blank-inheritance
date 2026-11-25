@@ -399,6 +399,16 @@ spent centuries on, can work at all.)
 Within a few centuries the Scattered were everywhere and were nothing: angry, primitive goblinoids with blue skin,
 the least of races, exactly as the alghollthu had said. The lie had made itself true.
 
+(And it made itself true in a second way. Away from the ship the small ones lived where Golarion's small fey live,
+at the edge of every village, among gremlins and the other little fey whom cold iron really burns, and they took
+on their neighbours' ways, the fear of cold iron first. It does nothing to a mitflit, whatever the world calls
+them: they are not fey, but a people from the stars. But a people seen to flinch from a horseshoe as gremlins do
+was called gremlins, and came to believe it. The door-keepers' children learned the same fear from the small fey
+of the hills behind the bay. So most of the small mitflits your players meet are afraid of cold iron, and those
+who know that it cannot hurt them still handle it with tongs. It is the old kind they fear, a horseshoe or a nail
+forged cold, and never the iron of a pump or the steel of a machine, which they mend every night. Your table first
+sees it at the stores audit, in Chapter Two, and learns why only in pieces. Rule · Cold iron has it at the table.)
+
 The wreck was not empty for long. As the Landing failed, scattered mitflits from all over Kortos drifted back to
 it, and made a life in its ruins. The walls spoke to them there, and things felt right. They never knew that
 anyone had gone away to go home. They had been left behind without knowing it. Their descendants are the village
@@ -2598,6 +2608,22 @@ Its words:
 - **On the page.** Nothing of the marker, the screen or the machines. The page says only that any people may be a
   recruit, made peoples too. Which recruit is made goes in the record of the six.
 
+**Rule · Cold iron.** D184 (`MITFLIT-ANCESTRY.md`, Cold iron).
+
+- **It does not hurt a mitflit.** No mitflit takes cold iron weakness, on a person's sheet or on a player's,
+  though Paizo's own mitflits carry it. The fear is real, and the harm is not (section 4).
+- **The fear is played, with no rule.** A mitflit who believes it flinches, steps back, goes quiet, and will not
+  touch it bare-handed. One who knows better still uses tongs or a glove, and does not joke about it. There is no
+  condition, no penalty and no bonus.
+- **Using it.** A nail held up to a frightened mitflit is Intimidation, as any threat is, and Rule · Good RP is
+  the roll for doing it well. It is never a bonus of its own.
+- **A mitflit recruit** (D182) takes cold iron however their player decides. The GM never sets it, and the page
+  for the players says nothing of it.
+- **What it is.** Old iron forged cold: a horseshoe, a nail, a grandmother's knife, the pins in a crate. The
+  island's steel and the pumps' cast iron are not it. Nothing in sf2e's catalogue is sold in it.
+- **Known by.** A mitflit is recalled with Society. Nature, at a hard DC for their level, gives the world's story
+  instead: a fey, who fears iron.
+
 **Rule · The adventure's own backgrounds.** D150. Each is built as SF2E builds a background (Player Core pg. 92):
 two boosts, one of two attributes and one free; training in one skill and in one Lore; and a skill feat of level 1
 whose prerequisite that skill meets, each checked in sf2e's compendium. Its payoff is written as what the recruit
@@ -2841,8 +2867,9 @@ he says one word: met later, at Hangar Two.
 - **Statblock.** Met later: at Hangar Two.
 
 **Person · Evangeline Bright.** The Certifying Fitter, on her crate by the stores door, measuring the recruits.
-She says the harsh truth about how the city treats mitflits, and keeps what she does to herself. At Assembly she
-does not speak. Starts indifferent.
+The crate is cold iron, and she touches it only with the tongs she keeps on its lid (Rule · Cold iron). She says
+the harsh truth about how the city treats mitflits, and keeps what she does to herself. At Assembly she does not
+speak. Starts indifferent.
 
 - **Wins.** Kit kept as it should be (boots, belts, buckles); a machine brought back; a plate checked without
   being told.
@@ -5961,8 +5988,18 @@ island's answer is an audit: every shelf in the stores, counted against the book
 the section that found the crates to do the lifting.
 
 A day counting a shed of spares for the old machines beside the fitter. Every crate is stencilled SHAFT and a
-number. She counts faster than the six together, and talks only about the work. Then a part is short, and she
-takes one of them into town for it.
+number. She counts faster than the six together, and talks only about the work. One crate she counts from a step
+back, with a pair of tongs, and has one of the six tip it out for her: the crate she sits on by the stores door.
+It holds cold-forged pins for the first diggers' winches, which is to say cold iron, kept because nothing in the
+stores is ever thrown away, and she does not touch a pin of it with her hand. Then a part is short, and she takes
+one of them into town for it.
+
+(Your players will think they know why. Every bestiary on Golarion says that a mitflit cannot bear cold iron, and
+so do the ones your players own. Let them think it. If one of them asks, she answers plainly, as she answers
+everything: it cannot hurt her, and she does not touch it. It is the truth, and it sounds exactly like a lie. She
+sits on that crate every working day because it cannot hurt her, and keeps the tongs on its lid because she was
+taught to fear it before she was taught to read. The rest of her answer waits for the wall trap, in Chapter Three.
+Rule · Cold iron has what is true at the table.)
 
 By the Harbour Office door there is a hand-lettered notice asking the public to report mitflits, and not to handle
 them. She walks past it. At the chandler's, the man serves three customers who came in after her. Then he says, to
@@ -6022,7 +6059,8 @@ name.)
 the law, only somebody's notice. A Night-Ward Orderly sees what is wrong with Nobu at once, and that it is not
 illness. A mitflit recruit (D182) is served after the fitter at the chandler's, or not at all, and the speech is
 said to two of them. Madam Asano looks at that recruit for a long time, and leaves a saucer out that night that is
-fuller than usual.)
+fuller than usual. If she asks that recruit to tip out her crate, the player decides how their recruit takes the
+cold iron, and she watches which, and says nothing.)
 
 **What can be found, given or taken.** *The part,* which the fitter buys and the six carry. *A good spanner,* from
 the fitter, to whoever did most of the lifting, because the shop's ones are a disgrace: "Keep it. It is to
@@ -6035,11 +6073,11 @@ the grey face. And the moment at the chandler's, which is the most important sma
 **To run it.** About forty minutes.
 
 - **Levers.** Count. Talk about the work, or about her. At the chandler's: step in, wait, or look at the floor.
-  Ask about the forty-one. Ask the quartermaster what the matter is. Watch what she writes.
+  Ask about the forty-one. Ask the quartermaster what the matter is. Watch what she writes. Ask about the tongs.
 - **Landings.** *The chandler's:* **stood up for her**, or **said nothing**. Whoever stood up is in a part of her
   memory that her patron has no key to, and she says so, in her own way, on the night she takes the ship. *The
   forty-one:* **asked about**, or missed. *Nobu:* who noticed, and what he said: that he has not been sleeping.
-  *The promise:* **asked for**, or not.
+  *The promise:* **asked for**, or not. *The tongs:* **asked about**, or not.
 - **Cannot happen.** She does not thank anybody. She does not lose her temper. She certifies only what is true.
   The audit finds nothing against the quartermaster.
 
@@ -7827,6 +7865,21 @@ Sooner or later Pip and the fitter are in the same shed. She tells Pip to wash. 
 being asked, to teach Pip to read a gauge. Pip calls her Plate. They have the same ancestry and nothing else in
 common, and each plainly thinks the other is what is wrong with their people.
 
+Once things begin to be mended, Chief Marrow blames the gremlins, and nails an old horseshoe over the hangar door.
+If Pip is a friend by then, Pip stops under it, grey and swearing, and will not come in. The fitter fetches the
+tongs from her crate, takes the horseshoe down, and drops it off the end of the slip. It cannot hurt you, she
+tells Pip. Pip does not believe her, and comes in by the window. Chief Marrow does not argue with the fitter.
+
+(If one of the six asked about her tongs at the stores audit, or asks now, she finishes the answer. Her people's
+grandmothers lived beside fey whom cold iron burns, she says, and learned to be afraid of it from them, and her
+people have kept that fear longer than they have kept anything but the drains. Most of them carry a piece of it in
+their heads as well. It holds them back, and keeps them civil when they should be furious. Then she looks at Pip.
+This one has none in the head, she says. Only in the hands.)
+
+(What the fitter has herself. Her patron took the cold iron out of her head and put getting even in its place, so
+her stillness at the chandler's was a choice, not a fear. The table cannot know that yet. It is the most dangerous
+thing about her, and the one thing in her that her own people would not recognise. Only the tongs are left.)
+
 (Nobody set that trap for a mitflit. Kurose has never hunted them. Pip is one of the hill people, the
 door-keepers' line, who have kept this coast's water moving for more than four thousand years. Pip can also read
 the tiny script that turns up on certain weapons in the next chapter, and will not say what it says.)
@@ -7862,8 +7915,9 @@ rescuing.)
 (Where it bends for the six you have. A Saucer Family recruit is the one Pip trusts first, without knowing why,
 and knows what a full saucer means at a glance. A Tug-Yard Hand knows eel traps and how they open. A mitflit
 recruit (D182) is spoken to first, and in private, and Pip asks them which side they are on, which is a hard
-question; Pip says *eyes* only to them. A made recruit is looked at very hard by Pip, who says nothing about it. A
-Night-Ward Orderly knows how to hold a frightened patient still, and Pip hates it, and it works.)
+question; Pip says *eyes* only to them. Under Marrow's horseshoe, the player decides how their recruit takes it,
+and Pip watches. A made recruit is looked at very hard by Pip, who says nothing about it. A Night-Ward Orderly
+knows how to hold a frightened patient still, and Pip hates it, and it works.)
 
 **What can be found, given or taken.** *The brass hinge,* which Pip went in for, and which Pip will not part with.
 *Something mended,* later, for whoever freed Pip with nothing asked: a thing of theirs left out at night, and made
@@ -7875,7 +7929,7 @@ give one, is for whoever makes Pip laugh, which Pip will deny.
 **To run it.** About thirty minutes, and then whenever a mug goes missing.
 
 - **Levers.** Free it, or report it. Ask for something in return, or for nothing. Ask why the drain backed up.
-  What to do when things begin to be mended. Whether to tell Chief Marrow.
+  What to do when things begin to be mended. Whether to tell Chief Marrow. The horseshoe over the hangar door.
 - **Landings.** **Freed, with nothing asked:** Pip comes back. The little ones are friendly, and helpful if
   something was left on the ledge on the first night. **Freed, for a price:** Pip pays it, exactly, and does not
   come back. **Reported:** the Harbour Office sends a man with a sack, and everything mended is gone for a month.
@@ -9721,9 +9775,11 @@ that you make with it.
 - *Dig.* The crews' card game, played with a pack of old plate certificates, in which the fitter's plate is
   trumps. They think that is funny. She would not. Lose with good grace and you are one of them. Win, and you fill
   the kettle for everybody.
-- *The gremlin trap.* Marrow is building a trap for whatever takes his spanners. Help him, laugh at him, or spring
-  it empty when he is not looking. (If somebody leaves a biscuit in it, the biscuit is gone by morning, and
-  nothing else goes missing that week.)
+- *The gremlin trap.* Marrow is building a trap for whatever takes his spanners, with an old horseshoe of cold
+  iron nailed inside, because everybody knows that a gremlin cannot abide iron. Help him, laugh at him, or spring
+  it empty when he is not looking. (A biscuit left beside the horseshoe is still there in the morning. Take the
+  horseshoe out, and the biscuit is gone by morning, and nothing else goes missing that week. It could not have
+  hurt the little ones, and they would not go near it: Rule · Cold iron.)
 - *Knock the plate.* The oldest crew chief in the shop tells the player about Whale Night and the nineteen guns,
   and teaches them to knock.
 
@@ -9774,8 +9830,9 @@ Moss's sprig. *A pack of old plate certificates,* for whoever wins a whole eveni
 
 - **Levers.** Play, help with the trap or spoil it, learn to knock, fill the kettle. Listen to a quartermaster. Go
   and read a load sheet.
-- **Landings.** *Chief Marrow,* and why. *The trap:* what was left in it. *The end of the bench:* who heard, and
-  **the promise**, asked or not. *Live:* who heard, and whether anybody **checked the load**.
+- **Landings.** *Chief Marrow,* and why. *The trap:* what was left in it, and whether anybody took the horseshoe
+  out. *The end of the bench:* who heard, and **the promise**, asked or not. *Live:* who heard, and whether
+  anybody **checked the load**.
 - **Cannot happen.** Nothing is ever caught in the trap, and nobody sees one of the little ones here. Nobu says
   nothing about what was in the crates: he never opened one.
 
@@ -10635,7 +10692,7 @@ and the secrets keep the times their records give them.)
 | The morning after | *The papers:* **spoke**, or **kept silent**; *the queue*; *the roster*; *the hangar:* who **waited up** | Every scene on the Slope; the test pilot's school |
 | The bell-post | *The form:* **nineteen and a refusal**, or **twenty**; *the strips:* **all three finds**, **some**, or **none**; *Calder:* **shown the column**, or not; *Dame Sabine* | Bell Street by daylight; the interview; the conclave; the fish market; Book Two |
 | The Lance wants a word | *What they told the Lance:* **what they saw**, **the official line**, or **a good story**; *the question:* **answered truly**, or **turned aside**; *Kessel*; *the gulls* | The ready room; a corner table, the same night |
-| The stores audit | *The chandler's:* **stood up for her**, or **said nothing**; *the forty-one*; *Nobu*; *the promise:* **asked for**, or not | The scrapyard; the night she takes the ship; the end of the bench; the discredited papers |
+| The stores audit | *The chandler's:* **stood up for her**, or **said nothing**; *the forty-one*; *Nobu*; *the promise:* **asked for**, or not; *the tongs:* **asked about**, or not | The scrapyard; the night she takes the ship; the end of the bench; the discredited papers; the wall trap |
 | The sack | *The letter from the tea house:* **carried up**, **answered in person**, **put back**, **burned**, or **never noticed**; *what else they kept out*; *the scarf* | The tea house again; Kiri's walls; the discredited papers; the tea house, on liberty |
 | The tea house again | *His question:* **answered honestly**, or turned aside; *the letter*; *the other question:* **asked**, **yes** or **no**, and whom they told; *typed, or said* | The kind message before Bell Street; every Book after it |
 | The tug yard, and the captain | *The captain:* **spoke for her**, or not. *The yard:* **broken**, **spared**, or **third**. *Mr. Ibuki:* **asked**. *The mayor:* **asked about his line**. *His tug:* **known again** and pressed | The Paper Lantern; the Point; Founding Day; the city empties, in Book Four |
@@ -11950,6 +12007,15 @@ By the end of the chapter a few dozen of the first ship's own people are awake: 
 have never in their lives met one of their own kind who lies. They look at the small, rough mitflits of this
 world, their own children two hundred generations on, with a grief they cannot hide. What happened to you? they
 ask. Nobody looked after us, says the fitter. She helps with every waking. She is very good with them.
+
+Chief Marrow has nailed a horseshoe over the door of the waking hall, against whatever is down there. The small
+mitflits who come to look go round by the other door. The watch officer, the first of the tall ones to walk out,
+takes it down with a bare hand to see what it is, turns it over, and hangs it back up crooked. Then she asks why
+everybody has gone quiet.
+
+(The tall ones were never small, and never lived beside the fey. Nobody taught them to be afraid of cold iron, and
+they are not. It is the plainest proof your table will have that the fear was learned. The fitter says nothing,
+and keeps her tongs in her pocket.)
 
 (Every waking feeds the thing in the sky, because it uses Sap. That is a real price, paid in the open. It also
 turns round at the end: the cost of the crew turns out to have been growing the eyes.)
