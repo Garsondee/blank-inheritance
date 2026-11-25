@@ -907,23 +907,23 @@
   "refs": {
    "B1.C1.E2": "16bb98790e51"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S1": {
   "refs": {
    "B1.C1.E2.S1": "3d0c79d249e9",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "vetch": "dd94a2f79c1a",
    "kanbara": "39e3124507aa",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "freelances": "6a40245aa8c6",
-   "section-four": "3c19a2a54c15",
+   "section-four": "f72b9ac97fd2",
    "slope": "80f1bea5b11e",
    "bell-office": "362f799b9d92"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S2": {
   "refs": {
@@ -931,12 +931,16 @@
    "S-first-night": "f52ab3588ea2",
    "S-starstone": "706d53698252",
    "S-four-caused": "c226b3d4b9f7",
-   "S-taken-live": "d8e55a99a6d7",
-   "shucks": "59f3c4f22fea",
+   "S-taken-live": "7b5ce8671482",
+   "shucks": "9918f7effcb5",
+   "rand": "9685b00ccb26",
    "baldwin": "0fca87556af7",
-   "ota": "a256386907c2",
+   "ota": "55043055f568",
    "dreng": "886b6477c171",
    "kagami": "f2ea2bd21a3c",
+   "shinobu": "3ae2dea1bbf1",
+   "the-six": "0e4cdaa988f2",
+   "directorate": "d7751d33258b",
    "mitflits": "32b8166c4e19",
    "croglang-works": "f5e624a2c676",
    "croglang-hold": "ac7e4d6b54d0",
@@ -945,8 +949,8 @@
    "azlant": "b495be6da341",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S3": {
   "refs": {
@@ -957,7 +961,10 @@
    "rand": "9685b00ccb26",
    "evangeline": "22830a1e056c",
    "vetch": "dd94a2f79c1a",
+   "the-six": "0e4cdaa988f2",
    "cicada": "65c03f029e40",
+   "mitflits": "32b8166c4e19",
+   "salt-dogs": "6f40a8bd7b65",
    "rock": "c715517c895e",
    "sap": "50e28c15bb62"
   },
@@ -971,35 +978,40 @@
    "S-shaft": "17596ead4986",
    "rand": "9685b00ccb26",
    "anabala": "22a97940688c",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "vetch": "dd94a2f79c1a",
    "momo": "1b86f7aedaa3",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "jiro": "52cb1be30b35",
    "sanza": "8ff7dd636272",
    "riku": "d14bea7b79f6",
    "duty-lance": "edc7d8e11d74",
+   "mitflits": "32b8166c4e19",
    "salt-dogs": "6f40a8bd7b65",
+   "kurose": "deb70d82ff29",
    "shaft": "30df390ee62d",
    "paper-lantern": "7eb6df0e2cd8",
    "second-helping": "2636cb24424d"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards; it agrees with them. Manako's part was read in full and checked by the N050 session (D127). With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S5": {
   "refs": {
    "B1.C1.E2.S5": "7b9b9adcb8c8",
    "evangeline": "22830a1e056c",
-   "brack": "2867452c008d",
+   "brack": "3e5c75476b55",
    "marrow": "da980970b0a8",
    "gribble": "1f5c1e26aacd",
    "little-dragon": "ba0a962e95b2",
    "tomo": "2ec2987fd923",
    "moss": "811846fe9344",
    "sachi": "8127d4cb81b2",
-   "mitflits": "32b8166c4e19"
+   "the-six": "0e4cdaa988f2",
+   "duty-lance": "edc7d8e11d74",
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2"
   },
   "on": "2026-11-25",
   "how": "re-read"
@@ -1007,19 +1019,20 @@
  "B1.C1.E2.S6": {
   "refs": {
    "B1.C1.E2.S6": "69d1b9622166",
-   "S-founders": "f865ad24f2cf",
+   "S-founders": "e97ab5e64a28",
    "S-hyuck": "3b2bf8b4f481",
-   "S-young-one": "92f83b24b486",
-   "hyuck": "25398c6087d3",
+   "S-young-one": "a4fd5c5abb3e",
+   "hyuck": "9a2d5c7d6847",
    "wren": "0f12aa3d9436",
-   "kanbara": "21895cefe8f6",
+   "kanbara": "39e3124507aa",
    "kage": "31b5d7c200dc",
-   "the-six": "76202d237c4d",
+   "grell": "bd77f1241d9e",
+   "the-six": "0e4cdaa988f2",
    "duty-lance": "edc7d8e11d74",
-   "section-four": "3c19a2a54c15"
+   "section-four": "f72b9ac97fd2"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S7": {
   "refs": {

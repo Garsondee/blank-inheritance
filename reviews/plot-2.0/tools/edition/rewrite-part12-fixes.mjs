@@ -1,0 +1,9 @@
+import { edit } from 'file:///C:/Users/Hivemind/Documents/Mythica%20Machina%20Business/Blank%20Inheritance/reviews/plot-2.0/tools/edition/edlib.mjs';
+edit('tools/edition/rewrite-part12.md', [
+  { name: 'no allowance before it is ruled', find: 'It is a week of their allowance, and O-Riku will not forget it.', to: 'It is everything they have in their pockets, and O-Riku will not forget it.' },
+  { name: 'nobody is armed: no knuckles', find: '*Sanza\'s brass knuckles,* if the brawl goes their way and somebody picks them\nup off the floor.', to: '*Sanza\'s collecting book,* if it falls out of his coat in the brawl and somebody\npicks it up: who on the harbour pays the Salt Dogs, and how much, which the tug yard will want back.' },
+  { name: 'no numbers in the crane', find: 'Its hook takes hold of things three squares away, and nothing shoves it.', to: 'Its hook reaches further than anything in the hangar, and nothing shoves it.' },
+  { name: 'the float: no new cause', find: 'The round goes in, and the float does not sink. Wren logs it. Within the hour it is the first shot of the third day.', to: 'The round goes in, and the float does not sink. Wren logs it, and asks them to cease firing until the range\n  officer has looked.' },
+  { name: 'a Frame, not decided', find: 'A vehicle can be changed (D151); a Frame is a pilot\'s for the Book. Either way\n  it goes through Brack, and through the fitter\'s plate.)', to: 'A vehicle can be changed (D151). Either way it goes through Brack, who asks why,\n  and through the fitter\'s plate.)' },
+  { name: 'a mitflit at Hangar Two', find: 'A mitflit recruit (D182) feels the old Frames\' controls come\nalive under their hands a breath quicker than anybody\'s, and the fitter, at the door, sees it.)', to: 'A mitflit recruit (D182) is the first mitflit ever to sign for a machine on\nthis island. The fitter writes their name on the plate herself. Chief Marrow says *gremlins*, and Brack hears him.)' },
+]);
