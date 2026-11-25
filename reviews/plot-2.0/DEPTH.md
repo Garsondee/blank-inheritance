@@ -11982,7 +11982,7 @@ planet that could.
 This is the fight the whole of Book Four has been walking towards: six pilots against one machine, in a harbour,
 in front of a city. It is fought in stages, and each stage is something he stole.
 
-- **The dark.** He made Whale Night, and he has had a hundred and twenty-four years to improve on it. The harbour
+- **The dark.** He made Whale Night, and he has had a hundred and twenty-five years to improve on it. The harbour
   goes black, and shadows with weight in them come down. Your players have fought this before, in a flashback, as
   other people.
 - **The small exact weapons.** The old hands' work, by the thousand. They do to a Frame what they did at the
@@ -11994,9 +11994,15 @@ in front of a city. It is fought in stages, and each stage is something he stole
 Each stage ends when the six have done something that only they could do, and each of those is a thread you have
 been holding since Book One. The words of a promise, which the people at his benches have stamped into every
 weapon for two hundred years, said aloud to the people who built this one: the first offer of a choice that
-anybody has made them since 4721. A chemist who has just learned who his landlord is. Four old heroes who once
-caught this man red-handed, and watched him sail. A gnoll in a coat that was once a certain horse. Use the ones
-your table earned, and leave out the ones it did not.
+anybody has made them since the year 4721. A chemist who has just learned who his landlord is. Four old heroes who
+once caught this man red-handed, and watched him sail. A gnoll in a coat that was once a certain horse. Use the
+ones your table earned, and leave out the ones it did not.
+
+(The threads, by their roads. The promise is said by whoever can say it: a mitflit recruit who read the script,
+Pip, the tall worker from the grey building, or the four themselves. The man who can stop the feed is Manako,
+wherever the list's fork left him: from his window by telephone, from a cell if somebody lets him out, or from the
+island's bench. If the ransom exposed the four, the old heroes come to the harbour all the same, with the city
+watching them.)
 
 He is bluffing with the gun. A man who wants to rule a world has no use for a hole in it. But the Benefactor is
 made of the makers' living technology, and so is the medicine in his blood, and the Watcher has spent this whole
@@ -12029,24 +12035,45 @@ asked for. Any of them can change.)
 ### The city empties
 
 By the mayor's plan, or without it. The six must choose whether to sound every siren and warn everybody, which
-feeds the thing, or go quiet and warn fewer, more slowly. Two of the founders walk to the edge of the rift to hold
-it, as all four once did.
+feeds the thing, or stay silent and warn fewer, more slowly. And some of the founders walk to the edge of the rift
+to hold it, as all four once held the first.
+
+(Who holds the rift (C107). This is not decided, and the text works for each of the ways it can be. Before the
+night, settle which way your table is using, and with whom:
+- **The four old players choose,** each for their own founder, on the night or the evening before: stay at the
+  edge, or go with the six. Ask them in the room, in character, with the rift open.
+- **The most fitting stay:** the founders best able to hold a rift, chosen by you, from who they are.
+- **Those least likely to do good in space stay behind:** chosen by you, from what each would bring to the tug.
+- **Perhaps none goes, but perhaps at least one should.** Whoever goes is on the tug in Book Five.)
+
+(Whichever way it is, whoever stays walks to the edge, and whoever goes comes down to the quay. Three things bound
+the choice. Anabala goes with the six to Absalom for the Starstone, in Book Five (D136), so she cannot be fixed at
+the edge for good. Book Five as it stands has a gnoll on the tug who is too large for the ship, and a hand in a
+locker. And the bead that the gnoll picked up in the campaign's first picture is in his coat, wherever he is. A
+way that keeps him at the edge changes who carries the bead into the dark, and Book Five changes with it.)
 
 (The Bargain. Minkai gave the Rock on one condition: on the day, the city is to be sealed. So the garrison closes
 the road, as it did on Whale Night, when a hundred and sixty people died against it. The six command the
 Directorate now, and the Directorate signed that Bargain. Whether the road opens is theirs to settle, with a
-lieutenant they have known since their third day, and a plan that Vetch has kept ready on a desk for a year.)
+lieutenant they have known since their third day, and a plan that Vetch has kept ready on a desk for a year. If
+the garrison's standing is friendly, Arima opens it on their word, and writes it in his notebook as an order
+received. If it is not, somebody has to stand in front of him on the road.)
 
 (The mayor's plan is the lifeboat of Book One, The mayor's lifeboat (D130). The plan on Vetch's desk is the half
 that the mayor could file: the trams and the roads, if the garrison ever lets them be used. The boats he never
-filed. Whether the Salt Dogs' tugs are at the quay on the day depends on what the six did at the tug yard. Mr.
-Ibuki and Vetch, who between them know every form, run the paper, and the mayor calls the city to the boats as he
-once called lots. On the day Mr. Ibuki does something wise, he grows his second tail.)
+filed. Whether the Salt Dogs' tugs are at the quay on the day depends on what the six did at the tug yard: broken,
+and the agent's tugs sailed with the fleets; spared or third, and the tugs are there, with Dry Jiro's tallies
+honoured. Mr. Ibuki and Vetch, who between them know every form, run the paper, and the mayor calls the city to
+the boats as he once called lots. On the day Mr. Ibuki does something wise, he grows his second tail. Whether the
+city can still trust his word depends on whether his curse was lifted, which only he knows.)
 
 (The day the cat gets wet (D132). With tugs or without them, Dry Jiro is at his yard on the day, calling tally
 numbers: he sold them, and he means to honour every one. A child with a tally goes into the water, or Nib does,
 and for the first time in his life the cat goes in on purpose. He still cannot swim. Captain Momo pulls them both
 out with six arms, and every bet in Abacus's side book pays out.)
+
+(The households from elsewhere crew what they can, if the six opened Mrs. Sen's book. The knight, if she is well,
+holds a tram stop, again, and this time it matters.)
 
 ### The descent
 
@@ -12082,13 +12109,25 @@ They killed the ship. I am going to save their world for them, and then they are
 
 She does not gloat, and this time she tells them the whole truth.
 
+(What the six learn here, and the world with them. The Certifying Fitter has been Baldwin's eyes on the island for
+thirty-six years, by her own choice, and thought of herself as his heir. She signed them out for Bell Street with
+live rounds. She took the fuel, opened the buried ship alone, and has woken its crew. Everything she tells them
+now is true.)
+
+(What they can still do while she speaks, with their machines locked. Answer her. Plead with her. Record every
+word. Each of them hears what she did for them, by name: who answered her straight on the first day, who stood up
+for her in a shop, who checked her signature and was told it was good, whom she signed at night. If one of the six
+is a mitflit, she says their name last, and tells them she would have asked them to come, and did not, because
+they would have said no.)
+
 (Why here. She turns at the worst possible moment, and it is meant to hurt: the sky open, the city emptying, the
 one thing that could help rising out of the ground without them, and her voice, which they like, explaining it. It
 is personal because they made friends with her. And it has a thread left in it. She tells them about Bell Street
-because it is the one thing in a hundred and seventy years that surprised her.)
+because it is the one thing in a hundred and seventy years that surprised her. If Bell Street did not hold, she
+does not mention it, and that silence is the thread.)
 
-(She saw the rift coming and kept quiet. It makes her the last person in this history to be handed a dangerous
-truth and to file it, which is the thing she most despises in the gods.)
+(She saw the rift coming and said nothing about it. It makes her the last person in this history to be handed a
+dangerous truth and to file it, which is the thing she most despises in the gods.)
 
 ### The run back out
 
@@ -12099,7 +12138,9 @@ The doors that opened for a mitflit are shut. The old defences were built agains
 now everyone else.
 
 Unless they have another. If Pip came down with them, the smallest person in the campaign opens every door on the
-way out, and something left on a ledge in a storm drain on the first night has saved their lives.
+way out, and something left on a ledge in a storm drain on the first night has saved their lives. If one of the
+six is a mitflit, the doors open for them too, and the run back out is theirs to lead. If neither, it is the
+hardest climb in the campaign, and every yes on the way down is waiting for them.
 
 ### The tug
 
@@ -12110,15 +12151,22 @@ told by a very small mechanic that the part she has needed for twelve years is f
 
 Need a hand, she says. I've got spares.
 
-Somebody else is on the quay. Anabala did not go, and was never asked. She has just watched the ship she spent a
-hundred and fifty years digging towards leave without her, with a mitflit at the helm whom she never liked, and
+(The very small mechanic is Pip, if Pip is a friend, or one of the old hands who stayed when the fitter's ship
+went, or Bobbin. If the six ever asked Captain Momo what the part was, they recognise it from her napkin.)
+
+Somebody else is on the quay. Anabala did not go, and was never asked. She has just watched the ship she spent all
+her years on the island digging towards leave without her, with a mitflit at the helm whom she never liked, and
 misread. She feared that the fitter would do whatever the Directorate asked of her, because mitflits are used to
 obeying powerful things. Now she knows that the fitter has obeyed nobody but herself.
 
 (Your ruling: the fitter may take others with her, and never Anabala. From here on she is the mitflit your six
 still have. She can explain Evangeline to them now: she has worked beside her for twenty-five years, and has just
 learned what she got wrong about her. And she keeps mitflit matters open to them for the rest of the campaign,
-whether she sails with the tug or holds her people together at home. That choice is your table's.)
+whether she sails with the tug or holds her people together at home. That choice is your table's, and whichever it
+is, she goes with the six to Absalom for the Starstone (D136).)
+
+(Who comes down to the quay. Whichever founders are going, by the way your table chose at the edge. The stray, if
+it was raised. Rand, in a locker, if Rand is home. The six, and whoever of their own people they bring.)
 
 **The six reach level 17.**
 

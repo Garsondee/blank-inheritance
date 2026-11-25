@@ -2689,8 +2689,8 @@
   "refs": {
    "B4.C15": "de71ef6d92e3"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C15/he-never-meant-to-fire": {
   "refs": {
@@ -2707,69 +2707,85 @@
   "refs": {
    "B4.C15/the-city-empties": "726fe39c49e3",
    "S-lifeboat": "d882f1ac56f0",
+   "anabala": "22a97940688c",
    "vetch": "dd94a2f79c1a",
    "momo": "1b86f7aedaa3",
    "mayor": "26bcbf8f55ff",
-   "the-six": "76202d237c4d",
-   "ibuki": "9d919c113ffa",
+   "the-six": "0e4cdaa988f2",
+   "arima": "42b743a2fbd4",
+   "ibuki": "9c16aee6fca1",
    "jiro": "52cb1be30b35",
    "abacus": "1ff4a3cf073a",
    "nib": "04170362f291",
+   "mrs-sen": "44ee7c29f627",
    "directorate": "d7751d33258b",
    "salt-dogs": "6f40a8bd7b65",
    "rock": "c715517c895e",
-   "minkai": "df39ad054172"
+   "absalom": "9fcbe773d4a3",
+   "minkai": "df39ad054172",
+   "knot": "24d306debbfa",
+   "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-22",
-  "how": "C49: read in full on 22 Nov with the new D132 paragraph (the day the cat gets wet) against the jiro, momo, nib and abacus cards."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C15/the-descent": {
   "refs": {
    "B4.C15/the-descent": "f40c98a3bf6b",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
    "rock": "c715517c895e"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C15/the-rug": {
   "refs": {
    "B4.C15/the-rug": "373dffc8b4c8",
-   "S-evangeline": "782d5cf026da",
-   "S-gen-two": "ee139906a36d",
+   "S-evangeline": "742d3d5f1218",
+   "S-gen-two": "7f8dfdfdbe16",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
+   "evangeline": "22830a1e056c",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
    "rock": "c715517c895e",
    "bell-street": "470a3d06ab14",
    "croglang-hold": "ac7e4d6b54d0",
    "sap": "50e28c15bb62"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C15/the-run-back-out": {
   "refs": {
    "B4.C15/the-run-back-out": "9d2e83fd5dd9",
    "S-door-keepers": "a545ac0ccb9c",
    "pip": "63af8416b6d2",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C15/the-tug": {
   "refs": {
    "B4.C15/the-tug": "3a356a322d5e",
+   "rand": "9685b00ccb26",
    "anabala": "22a97940688c",
-   "evangeline": "494735d9d6dd",
-   "the-six": "76202d237c4d",
+   "evangeline": "22830a1e056c",
+   "pip": "63af8416b6d2",
+   "bobbin": "af57c7f540a7",
+   "momo": "1b86f7aedaa3",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
-   "mitflits": "32b8166c4e19"
+   "mitflits": "32b8166c4e19",
+   "old-hands": "3be2e0c68d40",
+   "absalom": "9fcbe773d4a3",
+   "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B5": {
   "refs": {
@@ -2919,10 +2935,13 @@
    "E-benefactor": "fb1f26173db7",
    "S-witness": "f49abc257bbe",
    "baldwin": "0fca87556af7",
+   "manako": "0ba5c83e5414",
    "aoi": "81c35f2cb189",
    "watcher": "d462577a8f6a",
+   "pip": "63af8416b6d2",
    "the-nun": "4809806fe1fd",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
    "old-hands": "3be2e0c68d40",
    "kurose": "deb70d82ff29",
    "glass-shoal": "af89e697717f",
@@ -2931,8 +2950,8 @@
    "sap": "50e28c15bb62",
    "benefactor": "37ad90cfe035"
   },
-  "on": "2026-11-17",
-  "how": "tenth edition: changed paragraphs read back from the file; every mention of the nun re-read against D114; Chapter 17 rewritten from D115 and read back"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B5.C20/the-test": {
   "refs": {

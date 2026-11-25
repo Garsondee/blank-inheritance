@@ -341,6 +341,13 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Waking for one of the crew's own. At the ransom Baldwin blackmails the four in private first (D173), and his notes
    came to him he does not say how. Sarenrae, without her arm, is as afraid as the rest. The Ban is a hundred and
    fourteen years back in the spring of 4922.
+31. **Chapter 15's small fills** (part 33). ◇ all, and none changes a secret. The Benefactor's promise is said by a
+   mitflit recruit, Pip, the tall worker or the four; Manako stops the feed from wherever the list's fork left him.
+   Who holds the rift is written for each of her ways (C107), bounded by D136 and by Book Five's tug and the bead.
+   Arima opens the road on a friendly standing. The tugs are at the quay unless the yard was broken. The knight holds
+   a tram stop again. With the machines locked at the rug, the six can answer, plead or record, and the fitter names
+   a mitflit recruit last; if Bell Street did not hold, she does not mention it. A mitflit recruit leads the run back
+   out. The very small mechanic is Pip, an old hand who stayed, or Bobbin.
 
 ## 9. Only she can settle
 
