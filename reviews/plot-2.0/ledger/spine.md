@@ -706,7 +706,7 @@ told: P1.11, F4
 ## E-gen-one · The dig resumes: Gen One Frames
 when: 4772 | 4772
 what: The Directorate goes on digging where the diggers stopped. The upper half of the Shaft is the makers' work, and impossibly neat. The lower half is the Directorate's, and crude beside it. The dig has a purpose the four have never stated: to reach the only people who could open the door they shut. Anabala's first production machines are built for that hole: **Gen One Frames.** Huge, hulking, in many shapes, pilotable by anyone, clumsy and horrible to sit in
-leaves: The recruits' machines in 4921 are these diggers, with guns bolted where the booms were
+leaves: The recruits' Frames in 4921 are the leftovers of this line, with guns bolted where the booms were, beside old vehicles (D156)
 mark: ● first Gen 1 at Kurose · ◆ she built them · ◇ the year
 told: P1.11, P1.11/the-machines
 

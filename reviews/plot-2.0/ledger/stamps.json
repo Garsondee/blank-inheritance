@@ -267,7 +267,7 @@
    "E-crossing": "3b98bb71ef1e",
    "E-first-on-the-rock": "eafd58df2d7f",
    "E-bargain": "4f6fbe98c9cf",
-   "E-gen-one": "5edd1a37d37d",
+   "E-gen-one": "d6c5a349bc25",
    "E-town-grows": "078d13e831be",
    "anabala": "22a97940688c",
    "directorate": "d7751d33258b",
@@ -286,8 +286,9 @@
   "refs": {
    "E-anabala-engineer": "8be0a275d8db",
    "E-first-machine": "5fc1d04f3dac",
-   "E-gen-one": "5edd1a37d37d",
+   "E-gen-one": "d6c5a349bc25",
    "anabala": "22a97940688c",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "council": "3f6d66ba991e",
    "duty-lance": "edc7d8e11d74",
@@ -582,17 +583,18 @@
    "night-tram": "475a5b2b27a1",
    "dawnflower": "56e8809aaf9f"
   },
-  "on": "2026-11-23",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B1": {
   "refs": {
    "B1": "1adbbcdbf179",
+   "S-hinata": "e14fff1fec61",
    "baldwin": "0fca87556af7",
    "directorate": "d7751d33258b"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1": {
   "refs": {
@@ -2713,8 +2715,8 @@
    "B1/how-book-one-is-built": "9ead81668c86",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/the-shape": {
   "refs": {
@@ -2722,23 +2724,25 @@
    "wren": "0f12aa3d9436",
    "brack": "2867452c008d",
    "kage": "31b5d7c200dc",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "duty-lance": "edc7d8e11d74",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/the-engine": {
   "refs": {
    "B1/the-engine": "e7d78440e48e",
    "vetch": "dd94a2f79c1a",
-   "mayor": "bfe5c59fec96",
-   "the-six": "76202d237c4d",
-   "ibuki": "12ad1922aebd"
+   "mayor": "26bcbf8f55ff",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
+   "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/standing": {
   "refs": {
@@ -2753,7 +2757,7 @@
    "marit": "80283ecc3134",
    "tanuma": "da8742b3bef7",
    "mayor": "26bcbf8f55ff",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "arima": "42b743a2fbd4",
    "banba": "b4d5582855e6",
    "sabine": "12c9f8e35d82",
@@ -2761,7 +2765,7 @@
    "jiro": "52cb1be30b35",
    "freelances": "6a40245aa8c6",
    "mitflits": "32b8166c4e19",
-   "section-four": "3c19a2a54c15",
+   "section-four": "f72b9ac97fd2",
    "salt-dogs": "6f40a8bd7b65",
    "companies": "3866a46b523f",
    "slope": "80f1bea5b11e",
@@ -2770,18 +2774,18 @@
    "croglang-hold": "ac7e4d6b54d0",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/machines-and-when-they-may-walk": {
   "refs": {
    "B1/machines-and-when-they-may-walk": "582b10576bcc",
-   "hyuck": "25398c6087d3",
-   "evangeline": "494735d9d6dd",
+   "hyuck": "9a2d5c7d6847",
+   "evangeline": "22830a1e056c",
    "brack": "2867452c008d",
    "soldier": "20b60d0240ea",
    "anchor": "ec36422736f6",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "arima": "42b743a2fbd4",
    "directorate": "d7751d33258b",
    "slope": "80f1bea5b11e",
@@ -2791,20 +2795,20 @@
    "blue-pigeon": "00f9032f2da2",
    "harbour-mile": "450d859727ea"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/what-the-thing-in-the-sky-learns": {
   "refs": {
    "B1/what-the-thing-in-the-sky-learns": "8a5dd14282b0",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "wren": "0f12aa3d9436",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "unrung": "6532d462c93e",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/the-landlords-broom": {
   "refs": {
@@ -2815,8 +2819,8 @@
    "anchor": "ec36422736f6",
    "momo": "1b86f7aedaa3",
    "mayor": "26bcbf8f55ff",
-   "the-six": "76202d237c4d",
-   "ibuki": "9d919c113ffa",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
    "pell": "e9da0752b934",
    "chalk": "5f135470a3d8",
    "jiro": "52cb1be30b35",
@@ -2835,8 +2839,8 @@
    "blue-pigeon": "00f9032f2da2",
    "counting-house": "7fa3f5479756"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards; it agrees with them. Manako's part was read in full and checked by the N050 session (D127). With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/the-people-of-book-one": {
   "refs": {
@@ -3662,6 +3666,17 @@
  "P0/before-you-read": {
   "refs": {
    "the-six": "0e4cdaa988f2"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/liberty-and-the-haunts": {
+  "refs": {
+   "B1/liberty-and-the-haunts": "73732fbd0b18",
+   "vetch": "dd94a2f79c1a",
+   "the-six": "0e4cdaa988f2",
+   "kurose": "deb70d82ff29",
+   "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
   "how": "re-read"

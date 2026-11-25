@@ -970,8 +970,9 @@ fight, and formed into **the Duty Lance:** a team of combat Frames, kept at read
 the Second Impact. The Duty Lance is the prestige posting on the island. Its pilots are the nearest thing Kurose
 has to film stars.
 
-What your six are given in Episode Two is not that. It is six of the old diggers, with a gun bolted where the boom
-used to be and more tools on them than weapons, and a promise that better will follow.
+What your six are given in Episode Two is not that. Section Nine chooses last, so each of them gets what is left:
+an old utility Frame with a gun bolted where the boom used to be and more tools on it than weapons, or an old
+vehicle, and a promise that better will follow (D151, D156).
 
 ### The Gifts
 
@@ -1644,38 +1645,40 @@ so that it can bend when your players do something better.
 
 *Before play · one evening, about three hours · the six are made · level 1*
 
-Before the first evening of the story there is one evening without it. Your six players hear the terms of the
+There is one evening before the story starts, and the story is not in it. Your six players hear the terms of the
 game, make their recruits, tell you a little about them, and go home with a letter each. Nothing is rolled.
 
-**The page for the players.** You read it aloud at the start, and each player keeps a copy (Handout · The page for
-the players, in the gallery). It says how long the adventure runs, what it holds, how deadly it is, what happens
-when somebody misses an evening, the house rules, who a recruit can be, and that you will ask each of them what
-their recruit hopes for and fears.
+**The page for the players.** You read it aloud first, and each player keeps a copy (Handout · The page for the
+players, in the gallery). It says how long the adventure runs and what it holds, how deadly it is, what happens
+when somebody misses an evening, the house rules, and who a recruit can be. It also says that you will ask each of
+them what their recruit hopes for and fears.
 
-(No recruit dies unless the player chooses it (D148); levels come by milestone only (D147); gear comes as
-promotion, with the quartermaster for what nobody stocks (D149); and the adventure's own backgrounds and Lore are
-picked at the Induction (D150). It is a page, read first, as GM Core's session zero settles the terms of a game
-before anybody makes a character.)
+(The terms it settles. No recruit dies unless the player chooses it (D148). Levels come by milestone only (D147).
+Gear comes as promotion, and the quartermaster makes what nobody stocks (D149). The adventure's own backgrounds
+and Lore are chosen tonight (D150). It is read first, before anybody makes a recruit, as GM Core's session zero
+settles the terms of a game.)
 
 **Who a recruit can be.** Anybody, of any people in the books (D160). A recruit is a young person who has just
-been called up. The call-up takes the young people of Kurose and the country round it, in the spring they come of
-age, and a recruit from further away came to live or work here and was called up as a resident. The peoples of the
+been called up. The call-up takes the young people of Kurose and the country round it in the spring they come of
+age, and a recruit from further away came here to live or work and was called up as a resident. The peoples of the
 Pathfinder books walk as themselves. A recruit of a people of the Starfinder books is hiding who they are: under a
-glamour in the city, and by plainer means on the island, where a glamour wears thin, with a scarf, gloves, or a
+glamour in the city, and on the island, where a glamour wears thin, by plainer means, with a scarf, gloves, or a
 story told often enough. Like every hidden person in Kurose they have a tell, and the player chooses it. When the
-others find out, if they ever do, is that player's alone (Rule · A hidden recruit's tell). And a recruit may be of
-a made people (Rule · A made recruit).
+others find out, if they ever do, is that player's choice alone (Rule · A hidden recruit's tell). A recruit may
+also be of a made people (Rule · A made recruit).
 
-(A recruit can be of any people, a made one included (D160). The doctor tells a hidden recruit privately, at
-Intake Medicals, that he has seen what they are and will keep it, and their family knows only of the call (D161).
-A hidden player character comes out to the others only when their player chooses, as people coming out of their
-shells to their friends. Which peoples count as made: the android, the leshy, and an automaton or a poppet if one
-is built, or any people the books say was built or grown rather than born. A people that was born and changed
-afterwards keeps the mother's line it was born with.)
+(What follows from each. The doctor tells a hidden recruit privately, at Intake Medicals, that he has seen what
+they are and will keep it. Their family knows only that they came to Kurose because they heard a call (D161). A
+hidden recruit comes out to the others when their player chooses, as people come out of their shells to their
+friends, and no roll by anybody else decides it. A made recruit was built or grown, not born: an android, a leshy,
+an automaton or a poppet if one is built, or any people the books say was made. They have no mother's line, so no
+marker, and their blood comes back clean (D160). A people that was born and changed afterwards keeps the mother's
+line it was born with.)
 
-**The backgrounds.** Ten backgrounds are Kurose's own, offered first in the terminal and marked as the adventure's
-own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of SF2E's
-backgrounds are there too, except those that are Paizo's own story; the everyday ones are reskinned to Kurose.
+**The backgrounds.** Ten backgrounds are Kurose's own. The terminal offers them first and marks them as the
+adventure's own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of
+SF2E's backgrounds are there too, except those that belong to Paizo's own stories, and the everyday ones are
+reskinned to Kurose.
 
 | Background | Who they are | Where it pays |
 | --- | --- | --- |
@@ -1690,8 +1693,8 @@ backgrounds are there too, except those that are Paizo's own story; the everyday
 | **Behind the Curtain** | Grew up around the Paper Lantern, where the glamours come off | O-Riku's curtain; the hidden neighbours, and their tells |
 | **Back-Street Showman** | Worked the illusion shows that nobody admits to going to | A back-street show; Kiri's card, and her show |
 
-(The backgrounds and Lore are unique, with fun payoffs in the plot, each explained in the terminal, and the
-adventure's own are marked (D150).)
+(Each of the ten, and each of the adventure's own Lore skills, is explained in the terminal, with a payoff in the
+plot that is worth having (D150).)
 
 **Round the table.** Once the recruits are made, ask each player four things, and write the answers down.
 
@@ -1703,8 +1706,23 @@ adventure's own are marked (D150).)
 
 And, if they like, and never because they must: who in the city do they already know?
 
-(Each answer is read again. The road, at once, in The Road In. Who is home, on every liberty, at Home. Hope and
-fear, at each level mark. And why they stayed, on the night they meet the one who ran: Nozomi, on the night tram.)
+(Each answer comes back. The road, at once, in The Road In. Who is home, on every liberty, at Home. Hope and fear,
+at each level mark. And why they stayed, on the night they meet the one who walked out: Nozomi, on the night
+tram.)
+
+(Ways the evening can go that these questions do not plan for, and what to do.
+- **A player names somebody the recruit already knows.** The recruit knows that person's public face, and nothing
+  the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of
+  Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would.
+  Write it in the record of the six.
+- **Two players tie their recruits together:** siblings, neighbours, a debt, an old quarrel. Let them. It goes in
+  the record, and the two arrive by the same road.
+- **A player's answer to the last question is that their recruit nearly ran.** That is a good answer. Ask what
+  stopped them, and write that down instead.
+- **A player would rather not answer one of the four tonight.** Leave it blank. Ask it again at that recruit's first
+  liberty, and write it in then.
+- **A player cannot come tonight.** Make their recruit with them before the first evening of play, and ask the four
+  questions then. Their letter is waiting for them.)
 
 **The letter.** At the end of the evening each player is given a letter with their recruit's name typed on it
 (Handout · The letter). The printed reporting date has been ruled through, *Moonday next* is written beside it in
@@ -1722,25 +1740,26 @@ with more freelances on every ferry. So the island moved everybody up a rung: Se
 year early, and the drains down to the next intake, which it now needs two weeks sooner than it planned. Your
 players can find her in Chapter Two, conducting a tram, and she will not say who took her.)
 
-(It is said plainly (N053): she is not refusing a call-up, because she answered hers a year ago. She has walked
-out of a service she was already in. The Young One took her to the show, which nobody tells the six (D162).)
+(Said plainly, so that nobody mistakes it (N053). She is not refusing a call-up: she answered hers a year ago, and
+has walked out of a service she was already in. The Young One took her to the show, and nobody tells the six that
+(D162).)
 
-(Why these six. No reason at all. Each of them who was born carries, somewhere up a mother's line, a mitflit
-ancestor, and so do a great many people in this city. A recruit who was made carries nothing, and tests clean
-(D160). Nobody chose them: the letters went out before anybody had their blood. They are not chosen ones. They
-drew the same section, and that is luck. What the marker is good for comes at the end of this Book. What it means
-comes in Book Two, when a crowd of mitflits greets them as family, and a good many of their neighbours besides.)
+(Why these six. For no reason at all. Each of them who was born carries a mitflit ancestor somewhere up a mother's
+line, and so do a great many people in this city. A recruit who was made carries nothing, and tests clean (D160).
+Nobody chose them: the letters went out before anybody had their blood. They drew the same section, and that is
+luck (D96). What the marker is good for comes at the end of this Book. What it means comes in Book Two, when a
+crowd of mitflits greets them as family, and greets a good many of their neighbours the same way.)
 
 **To run it.** One evening, about three hours: the page (twenty minutes), the recruits made in the terminal
 (ninety minutes to two hours), the questions round the table (twenty minutes), and the letters (ten minutes). Your
 two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit.
 
 - **Levers.** Everything about their own recruit: their people, their background, their tell if they are hiding,
-  and their four answers.
+  their four answers, and anybody they already know.
 - **Landings.** *The record of the six* (Rule · The record of the six): each recruit's name, their people (hidden,
-  with their tell, or made), their background, their road in, who is home, their hope and fear, and why they
-  report. And for you alone, afterwards: the six classes read against each other (support that stacks, jobs that
-  two players both do, what a telepath does to an intrigue).
+  with their tell, or made), their background, their road in, who is home, their hope and fear, why they report,
+  whom they already know, and any tie between two of them. And for you alone, afterwards: the six classes read
+  against each other (support that stacks, jobs that two players both do, what a telepath does to an intrigue).
 - **Cannot happen.** Nothing on the page or in the terminal says anything of the marker, the screen or the
   machines. No roll by another player reveals a hidden recruit. Nobody is told why the date was brought forward.
 
@@ -1764,10 +1783,10 @@ two new players have your help at the terminal, and nobody needs to know the rul
 
 *Chapters 1 to 4 · levels 1 to 6 · the players' question: what is attacking the city?*
 
-(The answer, for you. Nothing is attacking the city. Something lost has spent a hundred and fifty years trying to
-look closely at it, and every time it comes near enough to be seen, somebody shoots it. The Directorate has only
-one drawer for such a thing, built for Baldwin, so it decides a cult is making monsters. Book One is the story of
-that filing mistake, and it ends when six recruits refuse to make it a second time.)
+(The answer, for you. Nothing is attacking the city. Something lost has been trying to look closely at it since
+before there was a city, and every time it comes near enough to be seen, somebody shoots it. The Directorate has
+only one drawer for such a thing, built for Baldwin, so it decides that a cult is making monsters. Book One is the
+story of that filing mistake, and it ends when six recruits refuse to make it a second time.)
 
 ## How Book One is built
 
@@ -1777,21 +1796,21 @@ dealt in any order, a few to an evening, with one fixed scene at the end of each
 the world has answered what comes before them, as Chapter 2 was. Every scene ends with a short card that says what
 your players can do in it, how it can end, and what it must never be allowed to break.
 
-Twelve short parts follow. They are the machinery under the four chapters, and the chapters lean on them.
+Thirteen short parts follow. They are the machinery under the four chapters, and the chapters lean on them.
 
 ### The shape
 
 Book One covers about five weeks in the city, four chapters and six levels. At your table it should take between
 twenty evenings and forty.
 
-(How long, and how sure. The whole adventure should not run much past four to five years; your table misses about
-five weeks a year; it took about thirteen months over a published adventure of four levels; and by the table's own
-guess an evening gets a third to two thirds of the way through Episode One. The arithmetic is rough. Four and a
-half years is about two hundred and ten evenings: about forty a Book, and about ten a level. That is a ceiling,
-and not a target. By the times on its own scene cards, Book One is about sixty hours of play. By that guess about
-Episode One, that is between twenty evenings and forty. By the pace your table kept over that adventure, which was
-about a dozen evenings a level, it is nearer forty. So Book One is already about as long as it should be. From
-here it should get deeper, and not longer.)
+(How long, and how sure. The whole adventure should not run much past four to five years, and your table misses
+about five weeks a year (D98). It took about thirteen months over a published adventure of four levels, and by the
+table's own guess an evening gets a third to two thirds of the way through Episode One. The arithmetic is rough.
+Four and a half years is about two hundred and ten evenings: about forty a Book, and about ten a level. That is a
+ceiling, and not a target. By the times on its own scene cards, Book One is about sixty hours of play, which by
+that guess is between twenty evenings and forty. By the pace your table kept over that adventure, about a dozen
+evenings a level, it is nearer forty. So Book One is already about as long as it should be. From here it should
+get deeper, and not longer.)
 
 | | In the story | Level | What the six are | Evenings, at most |
 | --- | --- | --- | --- | --- |
@@ -1806,7 +1825,7 @@ here it should get deeper, and not longer.)
 (Even at the slow end, the first two levels take six evenings, which you wanted to be fast, and each of the next
 three takes about ten. A lead that is never dealt leaves its people where they were, and they can still be met.)
 
-A level never arrives as only a line of bold type. Each one is marked by something the world does.
+A level never arrives as a line of bold type and nothing else. Each one is marked by something the world does.
 
 - **Level 2,** after the storm drain. By morning somebody has chalked a 9 with centipede's legs on the stores
   hatch. It is the island's first joke about them, and it is meant kindly. Hulda Brack sends over six pairs of
@@ -1884,7 +1903,8 @@ friendly from the first day, whatever the six do, and that is the danger.)
 (Why this is not a points system. Your own complaint about published adventures is that their conversations are
 counted like fights, and that what a player actually says does not matter. Nothing here is counted. A good speech
 passes without a roll, as it does in every scene of this Book, and a standing moves when a group has a reason to
-remember the six.)
+remember the six. A deed that pleases one group and angers another moves both, each by one step, and both are
+written down.)
 
 ### Liberty, and the haunts
 
@@ -1894,12 +1914,12 @@ same place. That is the point of it. For an hour the campaign stops being a sect
 young people trying to live in a city that expects to end. Each of them goes somewhere, alone or with whoever
 chose the same, and comes back with something small.
 
-(What it rests on: a part of each day is the players' own, and the party should split, so that each player has a
-little time alone; it should feel less like a typical D&D adventure and more like people who are really trying to
-live in the city; a night out can give a benefit to the dice, somebody's better opinion, a bit of role-play, or a
-problem that the player invents and then solves; most nights are only the city, and about three in ten are the
-plot in disguise; and it is written for however many come. The word liberty, the ten places in The haunts of
-Kurose, and how all of it is run are built on that.)
+(What it is built on, from your own decisions. A part of each day is the players' own, and the party should split,
+so that each player has a little time alone and it feels less like a typical D&D adventure and more like people
+trying to live in the city; and it is written for however many come (D118). A night out can give a benefit to the
+dice, a better opinion from somebody, a little role-play, or a problem that the player invents and then solves
+(D119). Most nights are only the city, and about three in ten are the plot in disguise (D120). The word liberty,
+the ten places in The haunts of Kurose, and everything below are built on that.)
 
 **When it comes.** At the end of any day that has an hour to spare, and most days do. The first night has one,
 after the drain, though on a three the trams have stopped and the city has gone home, so it is the island or
@@ -1965,8 +1985,8 @@ players see you choosing.
 
 **However many come.** Nothing here needs a number. Every haunt works for one person, and says what changes for
 two or three, and for all six. Whoever goes together shares the scene, and each of them takes the boon. A
-character whose player is not at the table tonight had a quiet night: no boon, and no harm. A turn is never dealt
-to a character whose player is away.
+character whose player is not at the table tonight had an ordinary night: no boon, and no harm. A turn is never
+dealt to a character whose player is away.
 
 **Alone, at night.** A turned night can leave one recruit alone in a bad place, and that is the fun of it. Two
 rules keep it fair. Nobody alone is put in a fight with no way out of it. And if it comes to blows, play it in the
@@ -1988,33 +2008,44 @@ all of them wrong. On a failure, two that are wrong and one that is true. On a s
 a critical success, all three are true. The sets for each week are at the end of The haunts of Kurose, and at most
 one rumour in a set touches the plot.
 
-(From the old notes about the night rests and the haunts: the rumour rule; a hospital that mends everything and
-gives nothing else, so that a hurt recruit chooses every night between a gamble and the sensible thing; a
-regular's attitude as a promise, so that people who dislike the group make its life harder the next time they meet
-it; new places carrying the bigger risks; and fights in the mind's eye, in which an enemy may surrender. Each of
-them is used here.)
+(Why these rules, at the table. The rumours give the city a voice without handing a fact over on a plate. The
+night ward mends everything and gives nothing else, so that a hurt recruit chooses every night between a gamble
+and the sensible thing. A regular's attitude is a promise, kept the next time they meet. The new places carry the
+bigger risks. And a fight in the mind's eye can end with an enemy who simply gives up.)
 
 ### Machines, and when they may walk
 
 The six are pilots, so every level from the second has a fight that only a machine can win. It also has one that
 no machine can enter, because the two games should push against each other.
 
-**What a digger is.** A hulk of riveted plate the height of a house, built to dig a shaft. It has a gun where the
-boom was, and it still has everything else: a grab, a winch, a spoil chute welded shut, a boiler with a whistle
-that carries across the harbour, work lamps and a loudhailer. It is hot, deafening and slow to turn. Its pilot can
-hear nothing but the net. Its crew chief runs beside it on foot, and is the bravest person in most fights. In
-every machine fight in this Book there is a job for a tool that is not the gun: a grab to steady a ferry, a winch
-to drag a tram clear, lamps and a whistle to hold a crowd's eye. Ask your players what the tools are doing.
+**What the six are given.** Each of them pilots one machine: a Frame or a vehicle (D151). Section Nine comes last
+for gear (D156), and the island's good diggers and good jeeps have gone to the sections above them. So the six
+pick from what is left, at Hangar Two on the morning of the live-fire exercise, and take their machines straight
+out onto the Range. A Frame is one of the old utility machines, never built to fight: riveted plate the height of
+a house, made to dig a shaft or lift a load, with a gun bolted on and everything else still there. A vehicle is
+old military surplus, of the look of the 1950s: scout and recon cars, jeeps and light trucks, and one very early
+helicopter that nobody else will sign for. Frames are big, heavy and tough, and stand toe to toe with the worst
+that comes out of the sea. Vehicles are quick, reach a fight long before the Frames do, scout it, and help the
+pilots beside them; a player may change vehicle. Of the vehicles only the helicopter flies, and a Frame never
+does. What each one does at the table is in FRAME-SCALE.md.
 
-**Three rules say when a machine may walk.** Each is a real rule of the city, and each can be broken at a price.
+**What a Frame is like inside.** Hot, deafening and slow to turn, and its pilot hears nothing but the net. A
+digger still has its grab, a winch, a spoil chute welded shut, a boiler with a whistle that carries across the
+harbour, work lamps and a loudhailer, and the other old machines have tools of their own. Every machine has a crew
+chief, who keeps it running and is the bravest person in most fights. In every machine fight in this Book there is
+a job for a tool that is not the gun: a grab to steady a ferry, a winch to drag a tram clear, lamps and a whistle
+to hold a crowd's eye, a jeep to carry three people out. Ask your players what the tools are doing.
 
-- **The plate.** Nothing walks without the Certifying Fitter's signature. That is one person's word, and Book One
-  teaches your players to trust it.
+**Three rules say when a machine may go out.** Each is a real rule of the city, and each can be broken at a price.
+
+- **The plate.** Nothing walks or drives without the Certifying Fitter's signature. That is one person's word, and
+  Book One teaches your players to trust it.
 - **The mile.** By the Bargain, no machine of the Directorate leaves the island without the garrison's leave.
   Since the third day there is a standing leave for **the harbour mile:** the quays, the yards and the first
   street back from the water. Lieutenant Arima renews it every week, in person, with a chop. Anywhere else, a
   machine in the street is a foreign army in Minkai. Bell Street is two tram stops outside the mile.
-- **The door.** A digger does not fit into a market hall, up the stepped lanes of the Slope, or under a tram wire.
+- **The door.** A Frame does not fit into a market hall, up the stepped lanes of the Slope, or under a tram wire,
+  and nothing on wheels climbs the Slope's steps.
 
 **So each level has three kinds of fight.**
 
@@ -2026,7 +2057,7 @@ to drag a tram clear, lamps and a whistle to hold a crowd's eye. Ask your player
 | 4 | The Works Yard | The Blue Pigeon, and the ambush | The test pilot's school, and Sports Day |
 | 5 | The scrapyard | The booking office | Bell Street, where the machines have no leave to be |
 
-**What breaks, and who mends it.** Damage falls on the machine before it falls on the pilot. A wrecked digger is
+**What breaks, and who mends it.** Damage falls on the machine before it falls on the pilot. A wrecked machine is
 days in Hulda Brack's shop, and her time is the only budget in this Book that cannot be argued with. Write down
 what the six break. She will mention it.
 
@@ -2047,7 +2078,7 @@ it makes is an answer to the last fight.
 | The third day | Mackerel, Bream, Eel | Nothing yet. It was struck where it was thickest, and made bodies to look | They walk at the most interesting thing in sight, and turn on whoever strikes them | Nobody knows yet. The fitter finds out by accident |
 | The Point | Sprats: Plot has no fish small enough | That some things strike, and some only watch | They sit in the grey water like herons, and look | Leave them, and the tide takes them |
 | The fish market | Gurnard, Squid, Flounder | That things which move are alive, and that things which come at it strike it | They take hold of whatever moves, and look closely. What they pick up, they break | Stillness. Movement of the six's own choosing draws them out |
-| The Works Yard | Plaice, Whiting, Conger | That machines matter, and how these six fight | They go for the same joint on every digger, and for whatever each refit leans on | They are after two things, and neither is the workers. Lead them, and the yard empties behind them |
+| The Works Yard | Plaice, Whiting, Conger | That machines matter, and how these six fight | They go for the same joint on every Frame, and for whatever each refit leans on | They are after two things, and neither is the workers. Lead them, and the yard empties behind them |
 | Bell Street | Four hostiles. Nobody names them | Nothing new. It is attending to one man | They stand round a paving stone, and do nothing | They need no beating |
 
 **Bend it to your table.** The table above is what it learns if your players do the likeliest things. Change the
@@ -2058,6 +2089,7 @@ next kind to answer what they really did.
 - If they stood still, the next kind nudges whatever is still, to test it.
 - If they struck first every time, the next kind arrives already turned on anything in a uniform.
 - If they never struck first, one body in each group hangs back, and watches the six and nobody else.
+- If they did some of each, take the one they did most in the last fight. It learns from the last thing it saw.
 
 At the end of Chapter Three, Wren asks them what the things changed between one fight and the next. Whatever they
 answer, they are describing themselves.
@@ -2088,9 +2120,17 @@ puts its boss in the six's debt. Those bosses are big, vain, dangerous people, a
 | The Counting House, in Chapter 3 | Permits, and clean money | It burns the night before the raid. A new counting house pays out the book | Save the ledgers, and the bookmaker | Abacus, and Mr. Nezu |
 | The scrapyard, in Chapter 4 | Nothing. But the old hands' weapons pass through it | The stock and the customers' book, bought as scrap | Beat the rigs, and spare the yard | Big Sister Shimazu |
 | The booking office, in Chapter 4 | It is Cicada's own | Cicada's street crews, leaderless a week before Bell Street | Read the calendar, and leave the office standing | Nobody. The Anchor remembers either way |
-| The warehouse, on the night of Bell Street | Cicada's own stock of what the still runs on | Manako must buy from his landlord from then on | Somebody is there | Mr. Nezu, and through him the old man |
+| The warehouse, on the night of Bell Street | Cicada's own stock of what the still runs on | Nobody asks the six to raid it: the landlord's own hired rigs empty it while every eye is on the hill, and Manako must buy from his landlord from then on | Some of the six go, and win the fight by the canal | Mr. Nezu, and through him the old man |
 
-For each of the six, write down one word: **broken**, **spared**, or **third**. Book Three counts them.
+For each target, write down one word for what became of the gang's own trade: **broken** if it changed hands,
+**spared** if the gang kept it and leaned on somebody, **third** if the gang kept it and owes the six. At the
+warehouse, nobody going is **broken**, and a won fight is **third**. Book Three counts them.
+
+(A table will find other ways than these three, and each still comes down to one word. If they warn the gang
+before the raid, it moves its trade and keeps it: **spared**, and its boss knows who warned him. If they report
+the tip upwards instead of acting on it, the request is withdrawn without a word, and the gang is left:
+**spared**, and Mr. Ibuki is hurt. If some of them raid and some refuse, write what became of the trade, and let
+the island see the split.)
 
 **What your players can catch.** After the first raid: the Salt Dogs' tugs come back with a new house flag. After
 the second: a brass plate by the Blue Pigeon's door, *Harbour & General Agency*, which is also on the tug office.
