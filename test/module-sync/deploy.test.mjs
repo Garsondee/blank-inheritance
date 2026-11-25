@@ -79,6 +79,8 @@ async function repoTree(extra = {}) {
     "artwork/title-sequences/opening/renders/opening-reduced.mp4": "reduced",
     "artwork/title-sequences/opening/renders/opening-so-far-14.mp4": "a draft",
     "artwork/title-sequences/episode-titles/episode-c1e1-mothers-maiden-name.mp4": "card",
+    // The portrait guard's names, as in the real tree: it refuses without them (D189). Never shipped.
+    "story/ledger/cards.md": "## fixture-person · Fixture Person\nkind: person\nnames: Fixture Person\nis: x\n",
     ...extra
   };
   for (const [relative, content] of Object.entries(layout)) {
@@ -627,6 +629,27 @@ test("deploy: a stage picture or token named for a person is REFUSED, and nothin
     assert.ok(!result.errors[0].includes("portrait-7ca84f1d") && !result.errors[0].includes("generic-coat"), "neutral and generic art pass");
   } finally {
     await repo.cleanup();
+  }
+});
+
+// A guard that cannot read its names must not pass quietly (D189): the ledger moved once, and a missing file would have
+// left the guard checking nothing while every deploy went through.
+test("deploy: when the portrait guard cannot read the cards ledger, or it names no person, the deploy is REFUSED, and nothing is sent", async () => {
+  for (const [what, cards] of [["missing", null], ["no person", "## old-salt · Old Salt\nkind: thing\nnames: Old Salt\n"]]) {
+    const repo = await repoTree(cards ? { "story/ledger/cards.md": cards } : {});
+    if (!cards) await rm(path.join(repo.root, "story", "ledger", "cards.md"));
+    const server = fakeServer();
+    try {
+      const { result, lines, exitCode } = await deploy(config(repo.root), server);
+      assert.equal(result.ok, false, what);
+      assert.equal(exitCode, 1, what);
+      assert.equal(server.calls.uploadFiles.length, 0, `${what}: nothing sent`);
+      assert.ok(lines.some((l) => l.includes("REFUSED")), what);
+      assert.match(result.errors[0], cards ? /^The portrait guard cannot check any name: story\/ledger\/cards\.md names no person/
+        : /^The portrait guard cannot check any name: story\/ledger\/cards\.md is not there/, what);
+    } finally {
+      await repo.cleanup();
+    }
   }
 });
 

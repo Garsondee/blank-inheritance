@@ -93,3 +93,21 @@ test("the sync and the actor command point a person's token and sheet at the neu
   if (art.portraitImage) assert.equal(art.portraitImage, "modules/blank-inheritance/assets/stage/portrait-0ada2bfb.webp");
   assert.equal(stagedArt("manako", root).tokenImage, null, "never by the name");
 });
+
+test("the guard's names come from the cards ledger, which it requires: missing, or naming no person, it throws rather than check nothing (D189)", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+  const os = await import("node:os");
+  const { CARDS } = await import("../tools/module-sync/person-art.mjs");
+  assert.equal(CARDS, "story/ledger/cards.md");
+  const tree = (cards) => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), "person-art-"));
+    if (cards !== null) { mkdirSync(path.join(dir, "story", "ledger"), { recursive: true }); writeFileSync(path.join(dir, "story", "ledger", "cards.md"), cards); }
+    return dir;
+  };
+  assert.throws(() => sharedPersonNames(tree(null)), /story\/ledger\/cards\.md is not there/);
+  assert.throws(() => sharedPersonNames(tree("## old-salt · Old Salt\nkind: thing\nnames: Old Salt\n")), /names no person/);
+  const names = sharedPersonNames(tree("## shucks · Shucks\nkind: person\nnames: Shucks | Doctor Mordant\n"));
+  assert.equal(names.get("shucks"), "shucks");
+  assert.equal(names.get("doctor-mordant"), "shucks");
+  assert.ok(personNames().size > 50, "and the real tree has them, at story/");
+});

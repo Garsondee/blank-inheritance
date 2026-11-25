@@ -425,7 +425,18 @@ export async function runDeploy(
   }
 
   // 0b. No person's art under their name (H11; bi-a8g, 2026-11-24): a hand-run stager can never reach the server again.
-  const named = personNamedArt([...(localMaps.get("module")?.keys() ?? [])], (deps.personNames ?? personNames)(config.repoRoot));
+  // A guard that cannot read its names refuses, loudly, rather than check nothing (D189, 2026-11-25).
+  let names;
+  try {
+    names = (deps.personNames ?? personNames)(config.repoRoot);
+  } catch (e) {
+    const error = `The portrait guard cannot check any name: ${e.message}. Nothing is sent until it can.`;
+    log(`REFUSED: ${error}`);
+    result.errors.push(error);
+    process.exitCode = 1;
+    return result;
+  }
+  const named = personNamedArt([...(localMaps.get("module")?.keys() ?? [])], names);
   if (named.length) {
     const where = named.map((n) => `${n.path} (${n.who})`).join("; ");
     const error = `${named.length} picture(s) about to go up are named for a person: ${where}. A person's art is staged only under its neutral portrait-<hash> (tools/token-ring/stage_npc_portraits.py and crop_ring_subject.py): delete these, then deploy again.`;

@@ -13,23 +13,30 @@ export const PERSON_ART_DIRS = ["assets/tokens/", "assets/stage/"];
 
 export const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace(/^the-/, "");
 
+/** The plot's cards ledger, from the top of the repository: story/ since D189 (it was reviews/plot-2.0/ before). */
+export const CARDS = "story/ledger/cards.md";
+
 /**
  * Every person's id and every name the cards ledger gives them, as slugs of at least four letters, and every data/npcs id:
- * Map slug -> who. A tree without the ledger or data/npcs gives what it has (an empty map checks nothing).
+ * Map slug -> who. The cards ledger is required: without it, or with no person in it, the guard would check nothing and
+ * pass quietly (as it would have after D189 moved the ledger, had its path not moved with it), so it throws, and the
+ * deploy refuses with the reason. data/npcs adds what it has.
  */
 export function personNames(repoRoot) {
   const names = new Map();
-  const ledger = path.join(repoRoot, "story", "ledger", "cards.md");
-  if (existsSync(ledger)) {
-    for (const card of readFileSync(ledger, "utf8").replace(/\r\n/g, "\n").split(/\n(?=## )/)) {
-      const head = card.match(/^## ([a-z0-9-]+) · (.+)$/m);
-      if (!head || !/^kind: person$/m.test(card)) continue;
-      for (const n of [head[1], head[2], ...((card.match(/^names: (.+)$/m)?.[1] ?? "").split("|"))]) {
-        const s = slug(n);
-        if (s.length >= 4) names.set(s, head[1]);
-      }
+  const ledger = path.join(repoRoot, ...CARDS.split("/"));
+  if (!existsSync(ledger)) throw new Error(`${CARDS} is not there, so no person's name could be checked (the plot's cards ledger)`);
+  let people = 0;
+  for (const card of readFileSync(ledger, "utf8").replace(/\r\n/g, "\n").split(/\n(?=## )/)) {
+    const head = card.match(/^## ([a-z0-9-]+) · (.+)$/m);
+    if (!head || !/^kind: person$/m.test(card)) continue;
+    people += 1;
+    for (const n of [head[1], head[2], ...((card.match(/^names: (.+)$/m)?.[1] ?? "").split("|"))]) {
+      const s = slug(n);
+      if (s.length >= 4) names.set(s, head[1]);
     }
   }
+  if (!people) throw new Error(`${CARDS} names no person, so no person's name could be checked`);
   const npcs = path.join(repoRoot, "data", "npcs");
   if (existsSync(npcs)) for (const f of readdirSync(npcs).filter((x) => x.endsWith(".json"))) names.set(f.replace(/\.json$/, ""), f);
   return names;
