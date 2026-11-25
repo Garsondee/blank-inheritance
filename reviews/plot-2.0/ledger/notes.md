@@ -1370,3 +1370,11 @@ summary: Is there already a free system, designed to work with LLM agents, that 
 words: 2026-11-25 · "Is there already a system out there designed to work with LLM agents which is free and designed to help with the sort of issue we are having? Has someone else already encountered this problem and solved it?"
 status: done
 did: Answered in research/ORGANISATION.md, section 2: others have met it (users of spec-driven tools report our problems almost exactly), but no one free system solves it. Worth using: Beads, already our board, and Claude Code's own rules, skills and hooks. Not worth adopting: memory databases such as Graphiti, which would be a second home for the plot. Applied under D187.
+
+## C125 · Profiles in DEPTH.md for the plot-critical people, each opening with their timeline; and the .ignore file
+when: 25 Nov 2026
+where: her message to the Boss Agent, after the organisation research was applied
+summary: The .ignore file, done too. And a profile in DEPTH.md for every plot-critical person, with their timeline and history at the start: at least Baldwin, Evangeline and the four founders, and probably many more, anyone plot-critical or holding important private information to be revealed only at the right time.
+words: 2026-11-25 · "Do the .ignore file too"; "Should we include profiles in DEPTH.md for all the most plot important characters with their timeline / history at the start of that profile?"; "any that are plot critical or who are holding important private information that needs to be revealed only at the correct time"
+status: open
+did: The .ignore file (a68ed787). The profiles to the Plot Agent as D188: each opens with the person's dated events and the secrets they hold with when each is revealed, both built from the ledger so they cannot drift, then who they are, said once. Closed when the profiles are in DEPTH.md.
