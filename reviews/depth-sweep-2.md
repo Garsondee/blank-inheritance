@@ -54,7 +54,7 @@ none.
 Where a finding of the first sweep has been fixed by the rewrite, section 6 says so. Where it is still there, it is
 listed again below as "still there".
 
-**Progress:** see section 7.
+**Progress:** see section 8.
 
 ---
 
@@ -460,117 +460,299 @@ entry in Vetch's book.
   helpful") and that the reason for a decision be kept instead. Each of these has its reason beside it already; the
   "your" can go. *D7, low, as a group.*
 
+### Chapter 2 · The Fortnight: the world answers, Kamo-ya, the beetle race (L5094 to L5595)
+
+The world answers is the best-made page in the Book. Every power speaks for itself, says what it does in the first
+half hour, the first day and the first week, and says what the six can see, change or sway. Each answer is written
+for the table that went, with *If they obeyed* wherever the world would answer differently. The ten who said no each
+changed the plan. Kamo-ya follows her note closely: six ideas for stopping the song, Ondine and Hinata underneath, the
+letter, and its forty days, which run out the week after Bell Street, as the Book's later pages agree.
+
+- **L5340 to L5343, and L6174 to L6175, the landlord and Mr. Pell: "He knows what the grey is, so he knows why they
+  stood up where they did."** Knowing what Sap is (he lives on it) is not the same as knowing that a swarm nobody can
+  see gathers where it is spilt. Manako needed forty years and a lens to learn that. If Baldwin knows it, from the
+  makers' medicine in him or from the keeper of the stone, a clause should say how; if he does not, he knows only
+  that the grey was in the water. *A4, low.*
+- **L5550, the beetle race: "A week's pay to enter (Rule · The allowance)".** The rule for the allowance says it is
+  kit money and "not a wage" (L2536). "A week's allowance" is what is meant. *A1, low.*
+
+### Chapter 2: Episode Three · Persons Unknown (L5596 to L6394)
+
+Each of its eight scenes answers the third day as it came out, and the bell-post's three finds are the best research
+scene in the Book. The tea house again carries every way the sack's letter could have gone.
+
+- **L6172, "His never is to leave a trail that ends at his own gate".** A broken sentence: a word is missing ("His
+  rule is never to leave"). *D5, low.*
+- **L6301 to L6302 against L4401 to L4402, the split crate.** The Point finds "the split one that was in the rocks by
+  the sea wall, which a week of tides has carried out here". But Slack Water lets the six open that crate, and then
+  "It goes to the stores with the job sheet". A table that sent it to the stores meets it again on the shoal. The
+  Point works with two crates and a stave; it needs one clause for the table that took the split one away. *H3, low.*
+
+### Chapter 2: Episode Four · Recorded, and Not Counted (L6395 to L7068)
+
+Strong throughout. Bell Street by daylight lets the table do the sum (a bell at forty-one, a shot at forty-two,
+nineteen bells at forty-three), and every other scene has someone who caused it. The fish market teaches stillness
+under pressure and covers fighting by blows as a real win.
+
+- **L6577, the notice on the board: "REFUSED SERVICE, and a name".** Episode 0's bracket takes care to say that
+  Nozomi "is not refusing a call-up: she answered hers a year ago, and has walked out of a service she was already in"
+  (L1746, N053). The notice's two words say the thing that bracket warns against, and the scene's title, The one who
+  said no, leans the same way. A notice may be wrong, but if it is meant to be, the scene should say so. *D5, low.*
+
+### Chapter 3 · Retrofit (L7071 to L8212)
+
+Every scene in the deck has its *If they went*, *If they obeyed* and *If some of each* where it matters, and its
+broom target has its three answers plus the others (warned, reported upwards, some raid and some refuse). The ambush
+is the fair fight that is meant to be lost, with a stranger in the lane to win it. The Works Yard makes the extreme
+fight's way out the things' own aim.
+
+- **L7417 to L7418 against L3071 and L3077, the elf's instrument.** The Blue Pigeon: "His instrument is not named:
+  name it at the table." The Mind's Eye has already named it: "Somewhere below, a flute is playing", and "the flute,
+  which is Rupiah at his night music (D135)". *A1, low.*
+- **L7762 to L7763, Pip: "It is furious, foul-mouthed, terrified, and refusing the help it obviously needs."** The
+  GM's text calls Pip *it*, in the one scene whose whole point is that mitflits are people the city looks through.
+  Every later line says "Pip". If *it* is how the six first see the creature in the trap, the text can say that; as
+  written it is the narrator's own word. *D5 and E4, low.*
+
+### Chapter 4 · Irregular (L8215 to L9152)
+
+The chapter pays off nearly every thread it promised: the calendar "for A.", the discredited papers, the second
+queue (a cook has it), the tarp, and a Getting there first whose plan is laid on the fitter's bench with everything the
+six have made. The tarp handles a made recruit, a mitflit recruit, and a player who keeps their own machine.
+
+- **L9169, "Three companies of stewards ... each of them thirty people", and L9223, "one player has to hold ninety
+  people".** The Day Board says that the Second Dawn is "forty idealists" (L6457), and the Ninth Hour thirty. The
+  stewards are three companies, so the count is about a hundred, or the Second Dawn sent thirty of its forty. *A3,
+  low.*
+- **L10682 against L9005 to L9007, the machine left over.** The record: "The machine left over goes to the Young
+  One." The tarp: if one of the six keeps their own machine, or one was made, the spare is his; "If all six are taken,
+  he waits, and the engineer who built them is asked for a seventh." The record should carry the condition. *H3,
+  low.*
+
+### Bell Street, Out From Under, and Flashback 1 · The Proof (L9155 to L9615)
+
+Bell Street reads as the sum of the Book, party by party, by standing, and its *If they obeyed* and *went on foot*
+cases are complete. Out From Under brings both mornings to one door for Book Two. The Proof keeps the two strangers'
+classes, names and pasts theirs (D163), which answers the first sweep's high finding.
+
+- **L1847 against L9414 to L9419, the mark to level 6.** How Book One is built: level 6 comes after Bell Street, and
+  "a word is struck from a form". Out From Under strikes *counterfeit* only if Bell Street held. If it did not, "The
+  word *counterfeit* stays on the form". The level mark speaks for one road. *H3, low.*
+- **L9407, "writes in whatever word they gave him on the third day".** The Hearing records whether the six gave him a
+  word at all (L5048). A table that gave none has no word for him to write. One clause (their report's word, or
+  *occurrence*, the police's) covers it. *H2, low.*
+
+### The haunts of Kurose, the turns and the rumours (L9616 to L10525)
+
+The haunts are complete: each has its regulars and their attitudes, a boon, three nights, three troubles, how it
+changes with the number who come, what the Book does to it, and its turn. Several of them already carry the fixes
+that scenes elsewhere lack. The Paper Lantern's collector is "Whistle Sanza, if he is free. If he is in a cell, a
+younger Salt Dog", which is the line the Night Off needs.
+
+- **L9792 to L9794, the hall of names: "more than anybody could read in a lifetime. In summer an honour guard reads
+  every one of them aloud, and it takes days."** Still there from the first sweep. The rift took "about three thousand
+  nine hundred people" (L678). That many names are read aloud in an afternoon, and Part One's own account says the
+  reading takes seventeen days "one for each day the rift ran" (L742), as a rite. "More than anybody could read in a
+  lifetime" is a thing a table will test. *A3, medium.*
+- **L9833, Saelith: "they were gone before her grandmother's time".** Still there from the first sweep. She is an elf
+  whose husband went into the rift in 4721 (L2402), and the wall at Kurose was made long afterwards (L741). The names
+  cannot have been gone before her grandmother's time. "They were gone before she came" is true. *A1, medium.*
+- **L10474, "(About three in ten should turn, and the magic show does.)"** Still there from the first sweep. The
+  second half reads as a fragment. *D1, low.*
+
+### The record of Book One (L10526 to L10697)
+
+It now has a row for every scene with landings, which answers the first sweep's finding that half of Episode One was
+missing from it. Its threads, Nozomi's routes and "What Book One leaves open" agree with the scenes, except the one
+low above (the machine left over).
+
+### Across Chapters 2 to 4
+
+- **A standing that moves two steps at once.** The rule: a standing "moves by one step, and only because of something
+  the six did" (L1898). Five places move it further: the drain ("the Day Board is friendly from tonight, whatever
+  happened at the tram stop", L4239, already listed); the Day Board ("friendly, or helpful if it was friendly
+  already", L6502, which jumps from unfriendly); Kiri's show and the basin ("The Slope's standing falls two steps",
+  L7572 and L10242); and the wall trap ("The little ones are friendly, and helpful if something was left on the
+  ledge", L7825). Each may be meant as a great deed, but the rule should then say that a great deed moves two.
+  *A1, low, counted once with L4239.*
+- **More of the GM's own words given back as authority, and the team named in the plot.** "Your ruling: he is not
+  Taka" (L7084); "as her race note has it" (L5547); "The course and its numbers are built by the Rules Agent"
+  (L5548). With the four places listed under Chapter 1, and "the Rules Agent's ancestry" in Episode 0. *D7, low,
+  counted with those.*
+
+#### Choices (Chapters 2 to 4)
+
+Her choices pass finds almost nothing to fault after Chapter 1. Every scene from the world answers to Out From Under
+has a "Ways it can go" list and a "Where it bends for the six you have"; every broom target has its warned, reported
+and split cases; and the record carries each landing to where it is read. The four lows above (the split crate, the
+level mark, the word not given, the machine left over) are the places where one road was assumed.
+
 ---
 
-## 5. The ledger of facts, carried forward
+### Books Two to Five, and Part Three (L10699 to L12527)
 
-Facts that later Books must agree with. Checked so far against everything up to L1789.
+At the Boss's direction this sweep did not read Books Two to Five by hand. They were read only to check the ledger's
+promises from Book One and Part One, and Part Three was read whole.
 
-**Dates and counts that hold.**
+- **Part Three is her words, untouched.** Every one of the ten blockquoted paragraphs under Kept for later was matched,
+  whole, against her archive (`~/.claude/rants/Blank Inheritance.md`), and each is there word for word, her typos
+  included. "What it is about" counts its two sixes correctly.
+- **Kept for later's pointers point true.** The founders' secret research: the Glass Shoal (L11500), the ransom
+  (Chapter 14) and Flashback 8 (L11838) are all there, and `RIFTS.md` exists. What the taken see: the Proof (L9535 to
+  L9539). Mr. Ibuki's curse: Book Three's Still to build names it (L11342 to L11346). Kamo-ya and the beetle race:
+  both now in Book One, Chapter 2, and `scenes/B1-kamo-ya.md` and `scenes/beetle-races.md` exist.
+- **L4877, Captain Momo "is the only ship left in the harbour" at the very end of Book Four.** Book Four has her
+  pulling Dry Jiro out of the water on the day the city empties (L12072), and Book Five has her aboard (L12225), but no
+  line of Book Four puts her alone in the harbour. Either the promise goes, or Book Four, when it is written in depth,
+  keeps it. *F4, low.*
+
+---
+
+## 5. The ledger of facts, checked across the whole document
+
+The facts carried forward from Part One were checked against every later place that names them, through the end of
+Book One, and in Books Two to Five wherever a promise reaches them.
+
+**Dates and counts that hold, everywhere they are used.**
 - The ship arrives in −5293, with about 60,000 aboard; about 40,000 live and 20,000 die. The rescue ship arrives in
   −4294, with 96 crew. "About ten thousand years ago" and "nine thousand years" both hold from 4921.
 - The year 1: Aroden and the Starstone. The year 4: about 12,000 set out. The year 62: about 9,000 arrive. The year
-  309: about 3,000 lie down and about 600 stay out. "Forty-six centuries" since then holds.
-- About 3,900 taken by First Impact, 4 to 21 Sarenith 4721; seventeen days; the reading of the names takes
-  seventeen days.
+  309: about 3,000 lie down and about 600 stay out (a hundred over the count, section 4). "Forty-six centuries" holds.
+- About 3,900 taken by First Impact, 4 to 21 Sarenith 4721: sixteen days to the twentieth, seventeen in all, and a
+  reading of seventeen days. The Proof's "for sixteen days a whole island has believed that the rift kills" holds.
 - Baldwin: born 4676, the stone in 4696, the medicine in 4741 at sixty-five, "dead" in 4829 at 153, east about 4860.
-- Evangeline: born about 4750, found 4863, the works 4885, Certifying Fitter 4906, 171 now.
-- Manako: born 4859, conscripted 4879, the lens 4881, the congress 4882, Baldwin's order from about 4884, Aoi 4917,
-  the night of nineteen 14 Gozran 4920.
-- Nobu: seventeen in 4879, so about fifty-nine now.
-- Anabala: born about eight hundred years ago (about 4120); the serum about 4235; the Council's engineer from 4727;
-  the six machines 4896 to 4903.
-- The bells: twenty, built 4774 to 4789; the Bell Office from 4790; Whale Night, 9 Rova 4797, seven rang, 212 dead.
-- Kurose: twenty thousand in 4797, nine hundred thousand now.
-- The Gifts: nine, three of them Baldwin's mitflits' work. The Lid is the tenth weapon, finished 4786.
+  Croglang Works' founder "came east sixty years ago" holds.
+- Evangeline: born about 4750; found 4863; the works 4885; Certifying Fitter 4906; 171 now. "A hundred and seventy
+  years" of watching big people, at Getting there first, holds.
+- Manako: born 4859; conscripted 4879; the lens 4881; the congress 4882; Baldwin's order from about 4884; Aoi 4917;
+  the night of nineteen, 14 Gozran 4920, at 19.41 (one bell), 19.42 (the shot), 19.43 (nineteen bells), and the
+  Dawnflower again from 5.02 the next morning. The strip, the police file and Doctor Hirata all agree.
+- Nobu: seventeen in 4879; "forty-two years" of paying, and "most of forty years" off the books.
+- The bells: twenty, built 4774 to 4789; the Bell Office from 4790, so "a hundred and thirty years" of strips; Whale
+  Night, 9 Rova 4797, seven rang, the Banker first and the Dawnflower last; 212 dead; "a hundred and twenty-four
+  years" of laughing at the Dawnflower, said three times and right each time.
+- Book One's calendar: the letter's crossed-out date is 27 Pharast, brought forward two weeks, and the first day is
+  a Moonday. Five weeks later Bell Street is 14 Gozran, a year to the night. The Mind's Eye's "next month it will be a
+  year" and Kamo's forty days (out the week after Bell Street) both fit.
+- The first day's bells: the Dreamer 5.40, the Banker 6.10, Old Salt about 3.40, the Dawnflower a moment later. The
+  slate says 2 in the afternoon, and the radio says three at six. The second and third days are nought, and the
+  Empress's one stroke falls just after midnight, on the fourth day's strip. Every later scene agrees.
+- Shinobu: held three weeks at the Canteen, and "five weeks ago" at her hearing in the second week. It holds.
+- The Duty Lance: seven, with Oshiro, Kessel (Lance Three), the Young One (Lance Six), Silver Heron (Two), Iron Plum
+  (Four), Gale (Five) and Thimble (Seven). Section Four: four and Taka, and Nozomi's gap. Section Eight: three.
+- Carriers of the marker named in Book One: Lady Ladle, Mr. Seki, Mitsu, Ren, Reika Asano and the Young One. Taka is
+  tested, and is not one. About one in five born round the bay carry it, and one in twenty elsewhere.
+- The tarpaulin is in Hangar Four, the far hangar (one slip, at Assembly, section 4). Nine leftovers in Hangar Two.
+- Promotion and the allowance agree in every place they are named: 150 credits at the Induction (170 for a
+  Fish-Market Family recruit), about 440 at Kit Issue, then 350, 600, 800, 1,600 and 1,900 at the marks; an
+  allowance of 25 a day, then 60 from level 4, and 100 from level 5.
 
-- The first day: a Moonday (flowers four days old, fresh every Thursday). Its bells: the Dreamer 5.40, the Banker
-  6.10, Old Salt about 3.40 and the Dawnflower; the count three. The second and third days: nought; the Empress once,
-  just after midnight, so on the fourth day's strip.
-- The Duty Lance: seven, Captain Oshiro (Lance One), Silver Heron (Two), Iron Plum (Four), Gale (Five), the Young One
-  (Lance Six), Thimble (Seven), and Bonfire Kessel. At one hour's notice on a three, stood down on a nought.
-- Section Four: Reika, Kage, Big Oto, Hanae and Taka, and Nozomi's gap. Section Eight: Mitsu, Ren, Lark. Carriers of
-  the marker named so far: Lady Ladle, Mr. Seki, Mitsu and Ren.
-- The tarpaulin is in Hangar Four (the far hangar); the six's leftovers are in Hangar Two. Nine machines on the row.
-- Allowance 25 a day, 60 from level 4, 100 from level 5. Kit Issue about 440 credits each; level 1's finds about 50
-  each, all in the drain.
+**Who knows what: holds.** The taken are alive: the founders, the Council and Sarenrae know; the players learn it at
+the Proof; the characters learn it in Book Three. The doctor learns whose crates they are in Chapter Four, when Nobu
+keeps his promise. Nobody tells the six that the Young One took Nozomi to the show (D162), and every scene that could
+break it keeps it. The fitter knows Manako's hand from the invoices. The one break is Part One's own sentence about
+three people who did not know each other (L1149, medium).
 
-**Who knows what (to check later).**
-- Only the founders, the Council and Sarenrae know that the taken are alive. "Your players learn the truth in the
-  flashback that ends Book One. Their characters do not learn it until people walk out of the sea in Book Three"
-  (L751).
-- Kurose does not connect the tall invaders of its old story with today's mitflits.
-- The doctor knows he buys from Manako; Manako does not know who buys. From Chapter Four the doctor knows Manako is
-  behind Cicada (L1366 to L1370).
-- Nobody tells the six that the Young One took Nozomi to the show (D162).
+**Promises to later parts.**
 
-- The fitter knows Manako's handwriting from the invoices for her patron's Sap (L4002), and has read the doctor's
-  sheet: she knows how many carry the marker (L3477).
-- Captain Momo's glamour goes in front of two hundred passengers at First Contact; her later scenes allow for an
-  impounded tug (L8655).
-
-**Promises to later parts (to check when read).**
-- Every door opens for the fitter in Book Three; the six are shut in in Book Four; "the smallest person in the
-  campaign lets them out" (L436 to L438).
-- Esther Williams's statement can still count in Book Four (L614).
-- A young gnoll in Book Two looks for the harbour statue (L1093). Found at L11135.
-- The Benefactor: "your table has stood on top of it since Chapter Three" (L1449).
-- Hyuck's challenge in Chapter Seven, with the six as his seconds (L1472). Chapter 7 is The Test Pilot.
-- What the marker is good for, at the end of Book One; what it means, in Book Two (L1753).
-- The hall of names: Part One makes it 3,900 names, read in seventeen days. The first sweep found it called "more than
-  anybody could read in a lifetime" in the haunts. That line is still there at L9793, to be listed when read.
-
-- What was left on the drain's ledge comes back in Chapter Three and in Book Four (L4142).
-- Kage says six levels in five weeks is very fast, in Chapter Four (L1850); Wren asks what the things changed, at the
-  end of Chapter Three (L2102).
-- The bead "is read again in Flashback 8" (L2945).
-- "In a ledger, your players will find out that [the Dawnflower] has rung at every one of these" (L4716).
-- A calendar reading "Bell Street", a date and "for A.", in Chapter Four (L3925).
-- Captain Momo "is the only ship left in the harbour" at the very end of Book Four (L4877).
+| Promise | Where it is made | Kept? |
+| --- | --- | --- |
+| A gift left on the drain's ledge comes back in Chapter Three, and in Book Four | L4142 | Yes: the wall trap (L7765), and Book Four's way out (L11690) |
+| The doors open for a mitflit, for the fitter in Book Three, and the smallest person lets the six out | L436 to L438 | Yes: L11632, L11637, L12140 |
+| Esther Williams is heard | L614 | Yes: in a flashback of the Sitting, in Book Two (L11106) |
+| A young gnoll looks for the harbour statue; Hyuck's challenge in Chapter Seven | L1093, L1472 | Yes: L11133 to L11151 |
+| The Benefactor: "your table has stood on top of it since Chapter Three" | L1449 | Yes: under the east shed, at the Works Yard (L8085) |
+| What the marker is good for, and what it means | L1753 | Yes: What irregular means and the tarp; the Gathering, in Book Two |
+| Kage says that six levels in five weeks is fast, in Chapter Four | L1850 | Yes, near enough: "Four weeks" at the ready room (L8313) |
+| Wren asks what the things changed, at the end of Chapter Three | L2102 | Yes: L8199 |
+| The bead is read again in Flashback 8 | L2945 | Yes: L11838 |
+| A ledger shows that the Dawnflower rang at every one | L4716 | Yes: Calder's table (L5827) |
+| A calendar reads "Bell Street", a date and "for A.", in Chapter Four | L3925 | Yes: the booking office (L8700) |
+| Forty-one short, in a vault, in Book Three | L5936 | Yes: L11644 |
+| Captain Momo is the only ship left in the harbour, at the end of Book Four | L4877 | Not yet (section 4, low) |
 
 ---
 
-## 6. The first sweep's findings in this stretch: answered or still there
+## 6. The first sweep's findings: answered or still there
 
-**Answered by the rewrite:** Amaznen's motive; the notes about drafting (L255, L421); the old canon cited as
-authority (all eight places); the five thousand walkers; the ore as a "maybe"; Baldwin's leap to the ship (he now
-heard the clan's own story as a boy); "twenty bells are silent in Book One"; the two strangers fixed as mages; "nobody
-now alive can say why"; "If you take the offer in section 8"; "waiting for two hundred years"; Anabala pictured old;
-"sixty years" of guns; the Lid with no introduction; the leash against the purchase; the years with no Sap; revenge
-as a law of mitflit nature; the eleven minutes in the congress hall (now "nearly a quarter of an hour"); the bell left
-undecided on the night of nineteen; "young for the first time in a century"; "exactly one whom everybody respects";
-the notes left as lists in brackets.
+The first sweep (`reviews/depth-sweep-2026-11-25.md`) made two high and twenty medium findings, and many lows. Within
+what this sweep read (Part One to the end of Book One, and Part Three), the rewrite has answered nearly all of them.
 
-From How Book One is built to the end of Chapter 1: the old notes named as sources; the warehouse's third answer
-("Somebody is there"); Kanbara's promotion; Mr. Ibuki "who would answer anybody"; Sachi found out by the screen;
-the "Waiting for you" in the gallery; Brack "the one adult with no agenda"; the seasick knight with no card; the cold
-open's voice of a proposal and its two alternative endings; the Bell Office's recorder away on the day it counts;
-First Period's Cannot happen about the fitter and Vetch; "a thousand armed strangers"; the fitter seeing the trick
-"exactly once before"; "State three sounded on Whale Night"; the crates tipped on two different days; a counted bell
-"late that night" on a nought; Wren as "Control".
+**Answered.** Both highs: the two strangers fixed as mages (now of their players' classes, D163, in every place), and
+the front page's stale questions. Then: the old canon cited as authority, in all eight places, and the old notes named
+as sources; Amaznen's motive; the walkers who never arrived; the ore as a "maybe"; Baldwin's leap to the ship;
+"twenty bells are silent in Book One"; "nobody now alive can say why"; "if you take the offer"; the eyes "waiting for
+two hundred years"; Anabala pictured old; the Lid with no introduction; the leash against the purchase, and the years
+with no Sap; revenge as a law of mitflit nature; the bell left undecided on the night of nineteen; "young for the
+first time in a century"; Kanbara's promotion; Mr. Ibuki "who would answer anybody"; Sachi found out by the screen;
+Brack "the one adult with no agenda"; the seasick knight with no card; the cold open's voice of a proposal; the
+recorder away on the day it counts; "a thousand armed strangers"; the fitter seeing the trick "exactly once before";
+"state three sounded on Whale Night"; the crates tipped on two days; a counted bell "late that night"; Wren as
+"Control"; the Watcher's lessons out of order; Dry Jiro's "two of them"; Calder's "four bells"; which "forty"; the
+grey crates; refusing service as a matter for the Harbour Court; the Ninth Hour's numbers; Shinobu's charge; the count
+of the Young One's signs; the eleven minutes everywhere; Kage's "Five weeks. Some of us have been here two years";
+"months later a calendar"; "a thought: the two might come out remembering nothing"; and the record of Book One missing
+half of Episode One.
 
-**Still there:** "sixth or seventh body" (L1467); "## Chapter 1" with no body (L2854); "Still to build ... red team"
-(four Books); the front page's word counts and status line, which have moved again; Vetch "never once right on the
-merits"; Brack "Never: what the machines are, before the third morning" (L2790), a woman who runs the machine shop and
-does not know what the machines are, still with no word of why (*G1, low, not counted again*); and "by night if a
-night version can be made" (L3091), a production note in the Mind's Eye (*D7, low, not counted again*).
+**Still there** (each listed again in section 4, where it is counted, unless marked):
+- "Sixth or seventh body" (L1467).
+- "## Chapter 1" with no body (L2854).
+- "Still to build ... the red team of 16 November", in four Books.
+- The front page's word counts and status line, which have moved again.
+- Vetch "never once right on the merits" (three times).
+- Mr. Ibuki "cannot lie", where his lies only show.
+- Brack "Never: what the machines are, before the third morning" (L2790): the woman who runs the machine shop does not
+  know what the machines are, and nothing says why. *G1, low, not counted again.*
+- "By night if a night version can be made" (L3091), a production note in the Mind's Eye. *D7, low, not counted
+  again.*
+- The hall of names, "more than anybody could read in a lifetime" (L9793), medium.
+- Saelith's "before her grandmother's time" (L9833), medium.
+- "About three in ten should turn, and the magic show does" (L10474).
+- How many stewards there are in Bell Street (now thirty a company, against the Second Dawn's forty).
 
 ---
 
-## 7. Progress, and counts so far
+## 7. Questions for her, not for the text
 
-**Read by hand:** L1 to L5093: the opening pages, Part One, Episode 0, How Book One is built, and Chapter 1
-(Episodes One and Two). **Next:** Chapter 2 · The Fortnight, from L5094.
+Most findings are slips that a fix can mend without her. These need her word first, because the answer changes what
+the story is, or how long it runs.
 
-**Counts so far** (sections 3 and 4 together; four first readings were checked and cleared, and are not counted):
-- High: 0
-- Medium: 9, plus one low to medium (L91, the front page's proposal):
-  - Part One and Episode 0: L1149 (three who did not know each other), L1157 ("the third human"), L1750 (the marker
-    in a recruit from another world), the mitflit recruit's letter.
+1. **A recruit of a Starfinder people, and the marker** (L1750, medium). The Induction lets a recruit be of a people
+   from another world, hiding who they are. The plot gives every recruit who was born a small blue grandmother up the
+   mother's line, and Book One's last chapter wakes the living machines only for the marked. Should such a recruit
+   carry the marker (a family on Golarion for generations), or test clean, as a made recruit does, and take the made
+   recruit's road to a machine?
+2. **A mitflit recruit's letter** (L1668, medium). Minkai's courts do not count mitflits as people off the Rock, yet
+   a mitflit recruit is called up like anybody. Is the letter the first time a Minkai office has written a mitflit's
+   name (a hook for that recruit), or does the Directorate send it, under the ruling of 4721? The Plot Agent can
+   propose either; it touches D182, which is hers.
+3. **How long Book One runs** (L1814 to L1821, medium). At her table's old pace, about a dozen evenings a level, Book
+   One is about seventy evenings, not "nearer forty", and her players' page promises twenty to forty. Does she want
+   Book One cut to fit, the ceiling raised, or the players' page changed?
+4. **Who stays at the rift** (L91 to L97). Already hers, as C107, with a proposal waiting in Book Four. The front
+   page only needs to say so.
+
+---
+
+## 8. Progress, and the totals
+
+**Read by hand:** all of Part One, Episode 0 and Book One (L1 to L10698), and Part Three (L12443 to L12527). Books
+Two to Five (L10699 to L12442) were read only for the ledger's promises, by the Boss's direction.
+
+**Four first readings were checked and cleared** (L1066, L1426, L1675, and Nobu's still at L3728). Each has its
+reason written where it was found.
+
+**Totals** (sections 3 and 4 together):
+- **High: 0.**
+- **Medium: 11, and one low to medium.**
+  - Part One and Episode 0: L1149 (three people who did not know each other); L1157 ("the third human"); L1750 (the
+    marker in a recruit from another world); the mitflit recruit's letter.
   - How Book One is built: L1814 to L1821 (the evenings do not add up to forty).
-  - Chapter 1: the crate on the lorry (Road In); the one road to the tea house (Errand); Whistle Sanza free after
-    an arrest (Night Off); a machine on the city's waterfront (Hearing).
-- Low: 37
+  - Chapter 1: the crate on the lorry (the Road In); the one road to the tea house (the Errand); Whistle Sanza free
+    after an arrest (the Night Off); a machine on the city's waterfront (the Hearing).
+  - The haunts: the hall of names (L9793) and Saelith's grandmother (L9833), both still there from the first sweep.
+  - Low to medium: the front page's proposal (L91).
+- **Low: 50.**
 
-Six of the nine mediums are from her choices pass: a choice taken away, a road assumed, or a landing that is not
-carried into the next scene.
+Six of the eleven mediums come from her choices pass. After Chapter 1 the pass finds only lows: from the world
+answers on, nearly every scene already carries its other roads.
