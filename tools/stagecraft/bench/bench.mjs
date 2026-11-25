@@ -26,7 +26,7 @@ const route = (p) => (typeof p === "string" && p.startsWith("modules/") ? `/modu
 const title = (key) => key.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).replace(/ (\d)$/, " $1");
 const PARTY = [
   ["sato-hiroshi", "Hiroshi", "#e3c45a"], ["kaneda-masaru", "Masaru", "#e06a5a"], ["kimura-etsuko", "Etsuko", "#5fb3d9"],
-  ["watanabe-yumiko", "Yumiko", "#c99be0"], ["nakamura-ren", "Ren", "#86c76a"], ["technical-track-student", "Kenji", "#f0a35e"]
+  ["watanabe-yumiko", "Yumiko", "#c99be0"], ["demo-sleeper", "Ren", "#86c76a"], ["technical-track-student", "Kenji", "#f0a35e"]
 ];
 
 // the fonts the brass skin writes with, as the adventure's own stylesheet would load them

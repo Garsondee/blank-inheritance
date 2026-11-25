@@ -77,7 +77,7 @@ const PEOPLE = {
   tama: { name: "Tama", src: `${STAGE}tama.webp` },
   etsuko: { name: "Etsuko", src: `${STAGE}kimura-etsuko.webp`, who: "#5fb3d9" },
   masaru: { name: "Masaru", src: `${STAGE}kaneda-masaru.webp`, who: "#e06a5a" },
-  nren: { name: "Ren", src: `${STAGE}nakamura-ren.webp`, who: "#86c76a" },
+  nren: { name: "Ren", src: `${STAGE}demo-sleeper.webp`, who: "#86c76a" },
   hiroshi: { name: "Hiroshi", src: `${STAGE}sato-hiroshi.webp`, who: "#e3c45a" },
   yumiko: { name: "Yumiko", src: `${STAGE}watanabe-yumiko.webp`, who: "#c99be0" }
 };

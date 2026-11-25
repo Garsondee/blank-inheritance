@@ -19,7 +19,7 @@ const PEOPLE = [
   { id: "long-text", name: "Sanzo", title: "He has sold tea at the east gate since before the Directorate had a name for the district, and he knows every face that has gone in and out of it since. Ask him anything.", portrait: `${ART}sanzo.webp`, colour: "#c99be0", why: "a paragraph of text: it is cut, the name is not made smaller for it" },
   { id: "japanese", name: "木村 悦子", title: "二年B組の学級委員。放課後はいつも図書室にいる。", portrait: `${ART}watanabe-yumiko.webp`, why: "Japanese: broken between characters, never a closing mark at the start of a line" },
   { id: "word", name: "Pneumonoultramicroscopicsilicovolcanoconiosis", title: "a very long word", portrait: `${ART}kaneda-masaru.webp`, why: "a word wider than the plate" },
-  { id: "summon-nobu", portrait: `${ART}nakamura-ren.webp`, why: "no name: the id, as the stage has always shown" },
+  { id: "summon-nobu", portrait: `${ART}demo-sleeper.webp`, why: "no name: the id, as the stage has always shown" },
   { id: "mixed", name: "Mr. 田中 🙂", title: "unit 第三艦隊 — on standby, back by six", portrait: `${ART}tama.webp`, why: "Latin, Japanese and an emoji together" }
 ];
 

@@ -13,7 +13,7 @@ export const CAST = [
   { id: "masaru", name: "Masaru", portrait: "kaneda-masaru.webp", colour: "#e06a5a", at: [0.43, 0.9], yaw: 168, demeanour: "slouch" },
   { id: "etsuko", name: "Etsuko", portrait: "kimura-etsuko.webp", colour: "#5fb3d9", at: [0.635, 0.89], yaw: 42, demeanour: "sly", emote: { id: "whisper", t0: 1.2 } },
   { id: "yumiko", name: "Yumiko", portrait: "watanabe-yumiko.webp", colour: "#c99be0", at: [0.695, 0.885], yaw: -24, demeanour: "calm" },
-  { id: "nren", name: "Ren", portrait: "nakamura-ren.webp", colour: "#86c76a", at: [0.1, 0.965], yaw: 34, size: 1.05, demeanour: "slouch", emote: { id: "sleep", t0: 0.2 } },
+  { id: "nren", name: "Ren", portrait: "demo-sleeper.webp", colour: "#86c76a", at: [0.1, 0.965], yaw: 34, size: 1.05, demeanour: "slouch", emote: { id: "sleep", t0: 0.2 } },
   { id: "tama", name: "Tama", portrait: "tama.webp", at: [0.865, 0.885], yaw: -30, demeanour: "nervous", emote: { id: "bowl", t0: 3.1 } }
 ].map((c) => ({ ...c, portrait: STAGE_ART + c.portrait }));
 

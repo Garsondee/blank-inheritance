@@ -32,7 +32,7 @@
       "source": "character-portraits/garsondee_hand-painted_gouache_and_watercolor_texture_muted_n_d7f8569e-1227-408e-99c0-c01b1291cbba_2.png"
     },
     {
-      "id": "nakamura-ren",
+      "id": "demo-sleeper",
       "label": "Nakamura Ren",
       "kind": "pc",
       "characterRef": "nakamura-ren",
@@ -142,7 +142,7 @@
           "revealed": true
         },
         {
-          "portraitId": "nakamura-ren",
+          "portraitId": "demo-sleeper",
           "revealed": true
         },
         {
@@ -186,7 +186,7 @@
           "revealed": true
         },
         {
-          "portraitId": "nakamura-ren",
+          "portraitId": "demo-sleeper",
           "side": "left",
           "revealed": true
         },

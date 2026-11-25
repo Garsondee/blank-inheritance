@@ -69,7 +69,7 @@ for (const [id, p] of Object.entries(NPC)) { p.id = id; p.src ??= `${STAGE_ART}$
 export const PCS = [
   { id: "etsuko", name: "Etsuko", img: "kimura-etsuko", who: "#5fb3d9", hp: 0.92 },
   { id: "masaru", name: "Masaru", img: "kaneda-masaru", who: "#e06a5a", hp: 0.64 },
-  { id: "nren", name: "Ren", img: "nakamura-ren", who: "#86c76a", hp: 1 },
+  { id: "nren", name: "Ren", img: "demo-sleeper", who: "#86c76a", hp: 1 },
   { id: "hiroshi", name: "Hiroshi", img: "sato-hiroshi", who: "#e3c45a", hp: 0.38 },
   { id: "yumiko", name: "Yumiko", img: "watanabe-yumiko", who: "#c99be0", hp: 0.81 },
   { id: "susumu", name: "Susumu", img: "ishikawa-susumu", who: "#5fd0c0", hp: 1 }
