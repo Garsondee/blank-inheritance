@@ -4094,5 +4094,136 @@
   },
   "on": "2026-11-25",
   "how": "re-read"
+ },
+ "B1/the-haunts-of-kurose": {
+  "refs": {
+   "B1/the-haunts-of-kurose": "9957af61a61a",
+   "nobu": "bd7009854fdd",
+   "shinobu": "3ae2dea1bbf1",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
+   "paper-lantern": "7eb6df0e2cd8",
+   "counting-house": "7fa3f5479756"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-spoil-heap": {
+  "refs": {
+   "B1/the-spoil-heap": "21cd2e1d98fc",
+   "S-evangeline": "742d3d5f1218",
+   "S-nobu": "c97b5fda4684",
+   "hyuck": "9a2d5c7d6847",
+   "evangeline": "22830a1e056c",
+   "brack": "3e5c75476b55",
+   "nobu": "bd7009854fdd",
+   "reika": "65ef1233003b",
+   "oto": "c74d1625ac33",
+   "marrow": "da980970b0a8",
+   "gribble": "1f5c1e26aacd",
+   "little-dragon": "ba0a962e95b2",
+   "tomo": "2ec2987fd923",
+   "moss": "811846fe9344",
+   "sachi": "8127d4cb81b2",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
+   "bell-street": "470a3d06ab14",
+   "gen-one": "42042945dd7d"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-night-ward": {
+  "refs": {
+   "B1/the-night-ward": "d9fdafd26b2c",
+   "S-marker": "983eecee7347",
+   "shucks": "9918f7effcb5",
+   "rand": "9685b00ccb26",
+   "vetch": "dd94a2f79c1a",
+   "brack": "3e5c75476b55",
+   "the-six": "0e4cdaa988f2"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-hall-of-names": {
+  "refs": {
+   "B1/the-hall-of-names": "58e13b66e58d",
+   "S-taken-live": "7b5ce8671482",
+   "the-two": "bad6ea0f16f5",
+   "orrin": "9af0ab0ceae5",
+   "the-six": "0e4cdaa988f2",
+   "saelith": "6b2f2d81acaf",
+   "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-paper-lantern": {
+  "refs": {
+   "B1/the-paper-lantern": "8c2efb1c8d60",
+   "S-call": "0f05b0724559",
+   "momo": "1b86f7aedaa3",
+   "the-six": "0e4cdaa988f2",
+   "jiro": "52cb1be30b35",
+   "sanza": "8ff7dd636272",
+   "riku": "d14bea7b79f6",
+   "mrs-sen": "44ee7c29f627",
+   "ando": "0ea3b8173de9",
+   "kinu": "724ac45e527e",
+   "tama": "92e4670580e9",
+   "sprout": "78bfe36f1820",
+   "zaa": "8e843a566aed",
+   "salt-dogs": "6f40a8bd7b65",
+   "kurose": "deb70d82ff29",
+   "bell-street": "470a3d06ab14"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-day-board-after-hours": {
+  "refs": {
+   "B1/the-day-board-after-hours": "e33b615760d1",
+   "fixer": "7a683d8d095a",
+   "marsh": "d36c978a9e6b",
+   "the-six": "0e4cdaa988f2",
+   "chalk": "5f135470a3d8",
+   "drago": "a22c94c2c2a2",
+   "brother-nine": "ea3c07084199",
+   "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
+   "companies": "3866a46b523f",
+   "kurose": "deb70d82ff29",
+   "absalom": "9fcbe773d4a3"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-count-book": {
+  "refs": {
+   "B1/the-count-book": "9ddcb6de3918",
+   "S-broom": "328cb1bec425",
+   "fixer": "7a683d8d095a",
+   "the-six": "0e4cdaa988f2",
+   "drago": "a22c94c2c2a2",
+   "jiro": "52cb1be30b35",
+   "abacus": "1ff4a3cf073a",
+   "cicada": "65c03f029e40",
+   "readers": "7a91625ac4ea",
+   "tally-men": "5b7e9ea2e923",
+   "companies": "3866a46b523f",
+   "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e",
+   "croglang-hold": "ac7e4d6b54d0",
+   "counting-house": "7fa3f5479756",
+   "dawnflower": "56e8809aaf9f"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
  }
 }

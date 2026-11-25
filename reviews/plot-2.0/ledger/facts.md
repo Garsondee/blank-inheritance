@@ -287,6 +287,15 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    their instructions, and name the lord if pressed; their guard may fight for the notebooks, with a way out for both
    sides. Every petal spent at the Proof is one the flower lacks at the walls. The flashback's sheets are outside the
    six's budget, at the four's level, in gold.
+24. **The haunts' first small fills** (part 26). ◇ all, and none changes a secret. Each haunt says what the Book does
+   to it. The Spoil Heap: bent machines and the kettle; the fitter's night-signed pilot gets the good chair; Big Oto
+   stops coming if Section Four was left in the crane track. The night ward's bed beside yours follows the last
+   fight; a made recruit is mended with Brack's help. The hall of names: Saelith's husband is one of the taken; new
+   flowers if the waterfront was hit; a second name read if Bell Street did not hold. The Paper Lantern's collector
+   is Sanza, a frightened younger Salt Dog, an agent's letter, or nobody, by the tug yard; the captain's laugh by the
+   Harbour Office. The Day Board's hall by the drain, the third day, the quarrel and the fish market; Drago names the
+   steelworks proudly. The count book's busiest weeks since the nought; after the fire, a back room two doors down,
+   or a new counting house.
 
 ## 9. Only she can settle
 
