@@ -194,11 +194,9 @@ trick or a beetle's quirk gives a +1 circumstance bonus to that check, and +2 wh
 Circumstance bonuses do not stack, so the higher of this and a helper's Aid applies (Player Core's rule for bonuses
 of one type).
 
-◇ **A question for her, through the Boss.** Rule · Good RP is the roll (D143) goes further at any check: doing it
-well is the success with no roll, and doing it brilliantly is the critical success. In a chase that is GM Core's
-own help without a check (pg. 214). Her note of 24 November says bonuses for this race, and the scene says a bonus.
-I have built it with the bonus, so that the dice and the foul play still decide a close race. If she would rather
-the Rule held here too, only this paragraph changes.
+**Why a bonus, and not Rule · Good RP is the roll** (settled by the Boss, 25 November, from her own words). The Rule
+(D143) is about a good speech: doing it well is the success with no roll. Her race note of 24 November is newer, and
+specific to the race, and it asks for bonuses. So the dice and the foul play still decide a close race.
 
 ### Foul play, from all sides
 
