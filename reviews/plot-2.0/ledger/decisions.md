@@ -1457,3 +1457,10 @@ topic: mitflits
 from: C116
 in: P1.4, B1/the-gallery, B1.C2.E3.S4, B1.C3/the-wall-trap, B1/the-spoil-heap, B4.C14/the-waking
 status: fixed
+
+## D185 · The Baldwins kept their mitflits with cold iron, and told them it kept the fey out
+says: The house of Baldwin used cold iron nails in every outside door, and cold iron in the bars on the windows, and told its mitflits that it was to keep intrusive, dangerous fey out of their buildings and their home. It was to keep them caged, because they would rather tinker with inventions, or make a weapon, than tamper with the things in the way of their freedom. She gave full support to the line that the house never chained a mitflit: it hung cold iron over the doors they were not to pass, and the fear did the rest. ◇ The order is the house's materials ledger of 4710, written for her old table: two hundred pounds of cold iron for the foundry, the delivery hurried, in the years his collecting of weaponsmiths filled the workshops (E-cold-iron). It squares D40 and D102: no chain, no lock and no cage to see, only iron that the clan was told protected it. In Book Three it is why Croglang's benches do not strike: the works carry the same iron, under the same story, and the six can see it. It holds with D184: the man whose house caged mitflits with the fear took it out of Evangeline's head, because he needed one mitflit who would get even; the nails say what he thinks of her people, and so of her, which is one of the roads by which she can be saved (D18).
+topic: baldwin
+from: C118
+in: P1.6, B3.C10/the-strike
+status: fixed

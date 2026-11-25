@@ -600,6 +600,19 @@ once underestimates them. Charming, intelligent and sociable, under the surface 
 redeemable person in this story: he has chosen his own power and profit over every other consideration, and he
 always will.)
 
+The house took no chances all the same. Every outside door of the manor and its works had cold iron nails in it,
+and every window had cold iron in its bars. The clan was told that the iron kept intrusive, dangerous fey out of
+its home, and believed it, because that is what any frightened people would want. It kept them in. The clan would
+not pass cold iron (section 4 says why, and why it cannot hurt them), and a mitflit would rather tinker with an
+invention, or make a weapon, than tamper with whatever stands between it and its freedom. So there was no chain,
+no lock and no cage to see. The house never chained a mitflit. It hung cold iron over the doors they were not to
+pass, and the fear did the rest.
+
+(From your old table's own records: the house's materials ledger for the first months of 4710, written for your
+table, shows two hundred pounds of cold iron bought for the foundry, and the delivery hurried. Those were the
+years the workshops filled with the weaponsmiths he was collecting. Your old players may remember the page. Book
+Three, The strike, shows them the same iron again.)
+
 ## 7. The old campaign · spring and summer 4721
 
 In the spring of 4721 four people who had no business being friends met at Otari, beside the ruined keep of
@@ -11559,6 +11572,16 @@ notice board says.
 
 (If one of the six is a mitflit, the strikers ask them to sit down beside Bobbin, and the fitter asks them to keep
 working. Whichever they choose is the first thing either side says to them for a week.)
+
+(Why Croglang's benches do not strike. Every outside door of the works has cold iron nails in it, and every window
+has cold iron in its bars: to keep out the fey, its mitflits have been told. It is the house's old method, with
+the house's old story (section 6). A table that goes to the works this week can see it, and Pip, or a Saucer
+Family recruit, knows at once what it means. Your old players will know the house.)
+
+(What it means for the fitter. She has walked through those doors for thirty-six years. The man who took the cold
+iron out of her head is the man who nails it into her people's doors: he keeps the fear in the many, and took it
+out of the one he needed, who would get even. She calls it management. A table that makes her look at the nails,
+as what they say about her people and so about her, is on one of the roads by which she can be saved (D18).)
 
 ### The nine doors
 

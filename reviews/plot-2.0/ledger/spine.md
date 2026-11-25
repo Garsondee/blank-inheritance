@@ -388,6 +388,13 @@ leaves: Your old party took him for a man who hunted small people for sport. He 
 mark: ◆ · ◆ D102, D108
 told: P1.6
 
+## E-cold-iron · The house buys cold iron
+when: 4710-01-22 | 22 Abadius 4710
+what: The house of Baldwin buys two hundred pounds of cold iron for its foundry, and asks for it early, in the years the workshops fill with the weaponsmiths he is collecting. It goes into nails in every outside door of the manor and its works, and into the bars on every window. The clan is told that it keeps intrusive, dangerous fey out of its home. It keeps the clan in, because they will not pass it, and would rather invent, or make a weapon, than tamper with what stands between them and their freedom
+leaves: A cage that nobody calls one. The same iron, and the same story, at Croglang Works in Kurose
+mark: ● the order, from the old table's records · ◆ what it was for (C118) · ◇ the years the workshops filled
+told: P1.6, B3.C10/the-strike
+
 # 4 · The old campaign, and First Impact
 
 ## E-otari · The four meet at Otari
