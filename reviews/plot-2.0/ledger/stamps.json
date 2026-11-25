@@ -333,8 +333,8 @@
    "kortos": "5328669d4e04",
    "minkai": "df39ad054172"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.12/the-bells-that-night": {
   "refs": {
@@ -345,8 +345,8 @@
    "dawnflower": "56e8809aaf9f",
    "banker": "5c27167deb5a"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.12/what-the-night-left-behind": {
   "refs": {
@@ -359,13 +359,13 @@
    "kurose": "deb70d82ff29",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "P1.12/the-morning-after": {
   "refs": {},
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.12/the-ban": {
   "refs": {
@@ -373,20 +373,25 @@
    "E-the-case": "1a3f8ebb8b1f",
    "E-ban": "8bde6f3149d8",
    "E-guns-kept": "76124abe0230",
+   "E-commander": "60f5f5c135da",
+   "shucks": "9918f7effcb5",
    "baldwin": "0fca87556af7",
-   "the-six": "76202d237c4d",
-   "council": "3f6d66ba991e"
+   "the-six": "0e4cdaa988f2",
+   "council": "3f6d66ba991e",
+   "mitflits": "32b8166c4e19",
+   "kurose": "deb70d82ff29",
+   "absalom": "9fcbe773d4a3"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.13": {
   "refs": {
    "E-city-grows": "3428b22a335c",
    "kurose": "deb70d82ff29"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.13/the-exile": {
   "refs": {
@@ -407,8 +412,8 @@
    "croglang-hold": "ac7e4d6b54d0",
    "sap": "50e28c15bb62"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.13/the-fitter": {
   "refs": {
@@ -418,9 +423,9 @@
    "E-certifying-fitter": "67b3f8236619",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "pip": "63af8416b6d2",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "mitflits": "32b8166c4e19",
    "door-keepers": "ef609b37e70a",
@@ -428,8 +433,8 @@
    "rock": "c715517c895e",
    "slope": "80f1bea5b11e"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.13/the-chemist": {
   "refs": {
@@ -437,13 +442,14 @@
    "E-inert-12": "bf0c3b44711c",
    "E-manako-born": "cdc09ba00fcd",
    "E-manako-conscripted": "049239061a2c",
-   "E-lid-test": "b145c0c874c8",
+   "E-lid-test": "a61619f60ad3",
    "E-inert-12-opened": "5b840de47211",
    "E-jar-taken": "2a5a54e3ff7a",
    "E-lens": "8aec1bf9ee9e",
    "E-congress": "745b85285643",
    "E-standing-order": "520ccf6afe3f",
    "E-shigure-an": "58764dd40aa8",
+   "the-two": "bad6ea0f16f5",
    "baldwin": "0fca87556af7",
    "manako": "0ba5c83e5414",
    "aoi": "81c35f2cb189",
@@ -453,24 +459,25 @@
    "council": "3f6d66ba991e",
    "kurose": "deb70d82ff29",
    "slope": "80f1bea5b11e",
+   "glass-shoal": "af89e697717f",
    "kortos": "5328669d4e04",
    "sap": "50e28c15bb62",
    "lid": "0cfacb0dcf95"
   },
-  "on": "2026-11-22",
-  "how": "N050/D127, 22 Nov 2026, with her go-ahead: read in full this session against the changed manako card; nothing in it rests on his never lying; text unchanged since that read, and manako the only ref changed"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.13/the-machines-nobody-could-wake": {
   "refs": {
    "E-gen-two": "7e932de45b93",
    "E-benefactor": "fb1f26173db7",
    "E-marker-found": "66f4a7c9faf6",
-   "shucks": "59f3c4f22fea",
+   "shucks": "9918f7effcb5",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "mother": "1732ed2d08a3",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "council": "3f6d66ba991e",
    "duty-lance": "edc7d8e11d74",
@@ -479,8 +486,8 @@
    "kurose": "deb70d82ff29",
    "benefactor": "37ad90cfe035"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.14": {
   "refs": {
@@ -497,7 +504,7 @@
    "E-envoy-dawn-bell": "b963cdd093b8",
    "E-two-trials": "bc0c7f04f84d",
    "E-freelances": "6e407d02f35e",
-   "E-column": "ec408d8aa182",
+   "E-column": "38aa5d8b3b9f",
    "E-review": "7e14844a1519",
    "baldwin": "0fca87556af7",
    "manako": "0ba5c83e5414",
@@ -515,24 +522,24 @@
    "sap": "50e28c15bb62",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-22",
-  "how": "N050/D127, 22 Nov 2026: read in full before the change; every changed paragraph read back from the file after it, against the manako card, V-manako, S-manako and D127"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.14/what-he-is-afraid-of": {
   "refs": {
    "directorate": "d7751d33258b",
    "kurose": "deb70d82ff29"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.15": {
   "refs": {
    "E-freelances": "6e407d02f35e",
    "E-marker-found": "66f4a7c9faf6",
-   "E-nozomi": "26b9abe06668",
-   "evangeline": "494735d9d6dd",
-   "young-one": "b522cafda3a1",
+   "E-nozomi": "618a95c7b72f",
+   "evangeline": "22830a1e056c",
+   "young-one": "88a25d3051a4",
    "directorate": "d7751d33258b",
    "freelances": "6a40245aa8c6",
    "mitflits": "32b8166c4e19",
@@ -540,8 +547,8 @@
    "rock": "c715517c895e",
    "minkai": "df39ad054172"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P2": {
   "refs": {},
@@ -2621,7 +2628,7 @@
    "hyuck": "9a2d5c7d6847",
    "anabala": "22a97940688c"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B2.C7/the-challenge": {

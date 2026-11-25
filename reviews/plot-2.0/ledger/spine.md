@@ -1077,7 +1077,7 @@ told: P1.14, P1.15
 ## E-column · The still, and the column
 when: 4920-09 | Rova 4920
 what: "Friends" help Manako in his grief, with money, venues and a great still. The column is lit. His circle becomes Cicada. A share of every batch goes up a pipe he has never seen
-leaves: Baldwin is young for the first time in a century
+leaves: Baldwin is young for the first time in two centuries
 mark: ● · ◆
 told: P1.14
 key: yes

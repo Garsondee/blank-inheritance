@@ -147,7 +147,8 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    standing order, paid from the island's own account, which is the Council's money. So both of Part One's sentences
    are true together (L787 and L1321).
 2. **Baldwin between his empty casks and Manako's still** (about 4860 to 4884). The few jars he came east for, from the
-   Directorate's stores, carried him, rationed, and he aged a little in those years. The great still made him young
+   Directorate's stores, carried him, rationed, and he aged a little in those years. The steelworks' men on the island's
+   contracts lifted them, and nobody missed jars that the stores called useless ◇ (Part One, section 13). The great still made him young
    (L1152 and L1312; L1526).
 3. **The Bell Office's recorder** at the instrument makers on the first day (L3555). Its yearly service is real. While
    it is away the clerks count from the slate by hand, so the first day's three is the clerks' own count, and it is

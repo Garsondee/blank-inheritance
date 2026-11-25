@@ -1068,8 +1068,8 @@ Remember that when a bell rings in a tea house in Episode One, and everybody but
 
 Six things, and your players can put a hand on all of them.
 
-- **A law.** To counterfeit the Event, or to raise a false alarm of it, became the gravest crime in Kurose. People
-  call it Baldwin's Law.
+- **A law.** To counterfeit the Event, or to raise a false alarm of it, became the gravest crime in Kurose, under
+  the Calm Statute. People call it Baldwin's Law.
 - **A siren** in four tones, which only the Directorate may sound.
 - **A Certifying Office.** On the night, nineteen guns burst on proof-stamps that lied. Since then nothing on the
   island may be issued or walked without a certificate.
@@ -1107,12 +1107,12 @@ him in the act, in a hidden works, with a second engine half built and the stole
 
 And then they found out what catching him was worth.
 
-He could not be tried in open court. An open trial would ask whose guns the Council had been buying for sixty
-years, and what was under the crests. It would ask how the first rift began, and the sealed record would come out.
-He made quite sure the Council understood that he would answer every question he was asked. So the Council sat
-behind closed doors, and reached the only sentence it could reach: banishment. His house was dissolved. His name
-was struck from every contract. The churches that had rung together in 4721 shut their doors on him in a single
-day. He was put aboard a ship.
+He could not be tried in open court. An open trial would ask whose guns the Council had been keeping since the
+first Gifts came, and what was under the crests. It would ask how the first rift began, and the sealed record
+would come out. He made quite sure the Council understood that he would answer every question he was asked. So the
+Council sat behind closed doors, and reached the only sentence it could reach: banishment. His house was
+dissolved. His name was struck from every contract. The twenty faiths of the hill, whose temples in Absalom had
+rung together in 4721, shut their doors on him in a single day. He was put aboard a ship.
 
 Banishment does not stop a man from living somewhere else. He went to Cheliax, which sat on the Council that had
 banished him, and for fifty years he made weapons there in secret, for dictators, tyrants and anarchists.
@@ -1182,7 +1182,9 @@ By about 4860 his casks of Sap were nearly empty. There was only one other store
 from the wreck, shelved as useless in the Directorate's stores at Kurose. So he came east, in secret, under the
 name his family's hold had carried before there were Baldwins in it: Croglang. He bought his way into the city's
 underworld. He opened a steelworks, which won the island's contracts by lowest tender. And he waited for a way to
-reach those jars.
+reach those jars. In the end the steelworks' men on the island's contracts lifted a few of them, and nobody missed
+jars that the stores called useless. Rationed, they carried him for twenty years, and he grew a little older on
+them.
 
 He did one thing more, and he has been doing it ever since. Under the east shed of that steelworks he began to
 build the last weapon he would ever need: a walking machine of his own, to stand over the city on the day and be
@@ -1200,12 +1202,12 @@ She remembers what her people were to the village. Not hunted, ever. Looked thro
 never a word. Children were told that the little ones would mend your pump if you were good and steal your spoons
 if you were not. A farmer whose sluice had jammed would leave it overnight with a rice ball beside it. In the
 morning it worked, and it never once crossed his mind to thank anybody, because you do not thank the weather. And
-she knew the older story, which her own people still told quietly among themselves: that they had come to this bay
-once in thousands, tall, and had been fought as invaders.
+she knew the older story, which her own people still told among themselves: that they had come to this bay once in
+thousands, tall, and had been fought as invaders.
 
 Then the city came, and with it people from the West, who had a cruder word. She has been called a goblin to her
 face more often than she could count. She has been taken for an animal that has learned to hold a spanner. She has
-been served last in every shop in Kurose for a hundred and fifty years.
+been served last in Kurose's shops for as long as there have been shops in Kurose.
 
 (Why her bitterness is lived, and not taught. She has had the saucer and the insult both, and it is the saucer she
 cannot forgive. It does not make her want anybody dead. It makes her want to be so plainly their superior that
@@ -1215,7 +1217,8 @@ When Baldwin's people found her she was a hundred and thirteen, mending farmers'
 than anyone on his payroll. He paid for her schooling, through other hands. She earned every certificate on her
 wall herself. He taught her other things as well: that the gods are frauds, that her people's misery is their
 doing, and that the proper answer to a wrong is to get even. That last lesson is the only thing in her that is not
-her own. Mitflits do not feel revenge. She learned it from a man.
+her own. Revenge is not a thing mitflits usually feel or do, the schooled ones least of all. She learned it from a
+man.
 
 She was apprenticed to the instrument makers on the Slope. In 4885 the Directorate's works hired her, the first
 mitflit on its payroll. In 4906 she became the Certifying Fitter, the one signature without which nothing on the
@@ -1260,14 +1263,20 @@ Manako was born in 4859 on the Slope, the old hillside district under the temple
 dye-house and a medicine counter. He was the clever one.
 
 In the spring of 4879, when he was twenty, the Directorate conscripted him as a junior chemist. It needed many
-that year. After ninety years the Council wanted proof that the Lid worked, and a test was being made ready. And
-the bank's assessor had named a batch of shelved samples from Kortos as safe to study.
+that year. The island had a weapon of its own by then, its tenth: the Lid, built from study of the second vial,
+which fights a rift with a rift. It had been finished in 4786 and never fired, and after ninety years the Council
+wanted proof that it worked. A test was being made ready. And the bank's assessor had named a batch of shelved
+samples from Kortos as safe to study.
 
 In his first weeks he was sent into the city for a compound levelling bubble, quantity one. He came back
-empty-handed, and was laughed at. He has spent forty years working out what he should have done.
+empty-handed, and was laughed at. He has spent more than forty years working out what he should have done.
 
-That autumn the Lid's test at sea took three technicians. One of them had shared his bench. The Directorate filed
-all three as dead in a boiler explosion.
+That autumn the Lid was tested at sea, with a reduced charge. The rift it opened took three technicians, and the
+scar it left on the water never closed. One of them had shared his bench. The Directorate filed all three as dead
+in a boiler explosion.
+
+(The scar is the Glass Shoal. For the four it was their first door to the taken, and they could not close it
+gently (D168).)
 
 In late autumn he was handed one of the shelved jars, labelled Inert 12, which nobody senior wanted. He did not
 drop it, and he did not spill it. He worked as he had been taught: under a hood, with a measured sample, his notes
@@ -1323,7 +1332,7 @@ In 4882 a scientific congress met in Kurose. He asked to present, and was refuse
 delegate. He checked that the thing was there, and it was, because six hundred people in one hall are loud. And he
 opened a canister, without asking anybody.
 
-For eleven minutes the whole hall saw it.
+For nearly a quarter of an hour the whole hall saw it.
 
 Then the hall decided what it had seen. A hallucinogen. Mass hysteria. A colleague gone off the deep end. He was
 expelled from every society he belonged to. He was not charged: the Directorate's old note about overwork turned a
@@ -1347,10 +1356,11 @@ stuff was wanted for, or by whom.
 before most of the city was born. Baldwin has the interest and the money to make Manako's circle grow, and no
 stake in whether it succeeds. That begins here, as an invoice.)
 
-(A small thing. There has been a second standing order for almost as long. It is smaller, it is paid from an
-account on the island, and it is collected by a porter who has never been told what it is. It feeds the machines
-in the blood of two very old mages. The doctor who signed Manako out of the Directorate has been his customer ever
-since. The doctor knows whom he buys from. Manako does not know who buys.)
+(A small thing. There has been a second standing order for almost as long. It is smaller, it is paid from the
+island's own account, which is the Council's money, and it is collected by a porter who has never been told what
+it is. It feeds the machines in the blood of the two who came back, so the leash of section 9 holds: the feed is
+still the Council's to give. The doctor who signed Manako out of the Directorate placed it, and has been his
+customer ever since. The doctor knows whom he buys from. Manako does not know who buys.)
 
 (What the doctor knows of the grey (D138). Nobody shows him the grey paste in Book One: it goes to the police
 under its stores slip. In Chapter Four the quartermaster keeps a promise and comes to him, and tells him whose
@@ -1358,11 +1368,11 @@ crates they are. From that night the doctor knows that the gentle old chemist he
 city fears, and he says nothing. Two friends of two hundred years live on that supply, and he believes that the
 old man means no harm, which is true.)
 
-Then came thirty quiet years above his sister's shop, which became a tea house. He turned a chemist's method on
-tea and on remedies, until half the Slope came to him before it went to a doctor. Every clear night he watched the
-sky and filled notebooks. He concluded that the thing was gentle, trusting and curious, and he was right. He also
-came to believe that it understood him. It did not. It had only handed his own wishes back to him, because he was
-the strongest signal it could find.
+Then came the long years above his sister's shop, which became a tea house. He turned a chemist's method on tea
+and on remedies, until half the Slope came to him before it went to a doctor. Every clear night he watched the sky
+and filled notebooks. He concluded that the thing was gentle, trusting and curious, and he was right. He also came
+to believe that it understood him. It did not. It had only handed his own wishes back to him, because he was the
+strongest signal it could find.
 
 ### The machines nobody could wake
 
@@ -1375,8 +1385,9 @@ was a mitflit, and none of them had what the machines were listening for. In the
 worse: one walked through a hangar wall with its pilot shouting that it would not stop. It was too dangerous to go
 on. The project was shut down, and the six machines were put under a tarpaulin in the far hangar.
 
-(How she came to build them here. She had left the Directorate nearly ninety years before, and has never gone back
-onto its books. She built these as the Council's engineer, in hangars that she borrowed.)
+(How she came to build them here. She had not sat as a Director since the Ban, nearly ninety years before, and she
+has never been on the Directorate's books. She built these as the Council's engineer, in hangars that she
+borrowed.)
 
 She did not build them quite alone. Her assistant was a junior fitter from the Directorate's works, the only
 mitflit on its payroll. One evening, near the end, Anabala asked her to sit in one, to learn whether the machines
@@ -1389,9 +1400,9 @@ the same thing, and wanted it. Mitflit pilots, she said, would be the most respe
 about time. Anabala refused. She handed the six machines to the Directorate's pilots, knowing that they would not
 answer, and said nothing while the programme she had started died. The two of them have not got on since.
 
-(It really happened, the players can find it out, Anabala started the programme and ended it, and the fitter
-argued for mitflit pilots. What it does for the story: the fitter was asked once, and then the asking was taken
-back. That is what her line means in The people of Book One: to be asked.)
+(This is a real event in the island's past, and the players can find it out: Anabala started the programme and
+ended it, and the fitter argued for mitflit pilots. What it does for the story: the fitter was asked once, and
+then the asking was taken back. That is what her line means in The people of Book One: to be asked.)
 
 It is of a piece with the rest of what Anabala does. She has feared the Directorate since she helped to found it:
 the most powerful technology on Golarion, on a black rock, with a fortress and troops to hand. So since the
@@ -1402,11 +1413,11 @@ will hunt them for their hands as the Baldwins did. The Council knows, and so so
 Golarion know too. Hardly anybody else does. There is no mitflit in the approved picture of the four founders,
 because one of the four asked not to be painted as she is.
 
-(Behind the picture: her fear of the Directorate, the secret, why mitflits are still thought primitive goblins two
-hundred years on, that the world must never blame them for First Impact, and that the Council knows. It gives the
-fitter's grievance a second author, and it is a founder. Anabala hid her people to keep them safe, and in doing so
-kept them despised. It is one more dangerous truth filed, by somebody decent, for good reasons, and the fitter
-despises it exactly as she despises it in the gods.)
+(Behind the picture is her fear of the Directorate. It is why mitflits are still thought primitive goblins two
+hundred years on: she would rather that than have the world blame them for First Impact. The Council knows the
+truth, and keeps it. It gives the fitter's grievance a second author, and it is a founder. Anabala hid her people
+to keep them safe, and in doing so kept them despised. It is one more dangerous truth filed, by somebody decent,
+for good reasons, and the fitter despises it exactly as she despises it in the gods.)
 
 For most of the island that was the end of it. For Doctor Mordant, and for one or two others, it was not. The
 machines had answered their builder perfectly, and nobody else at all. So what did she have that the pilots did
@@ -1416,14 +1427,13 @@ allowed to say what the screen is for.
 
 What it finds is a small blue grandmother, somewhere up a mother's line, whom a family stopped mentioning. There
 are a great many such grandmothers. The city says that it has only ever left a saucer out for the little ones. Its
-blood says that it has been asking them in, quietly, for forty-six centuries. The scattered ones have been in
+blood says that it has been asking them in, unspoken, for forty-six centuries. The scattered ones have been in
 every other country for as long. So the marker is common in the old families of Kurose, and it is not rare
 anywhere.
 
-(She tested them herself; the pilots had none of the right blood; the machines went dead, or dangerous; curiosity
-about why is where the screening comes from; and the screening is new. And there is nothing special about your
-six. They are not chosen. Many people in Kurose carry the same marker, and many across Golarion. Six of them
-happened to walk through one door on one morning.)
+(So the screening comes from one doctor's curiosity about why the machines went dead, and it is new. And there is
+nothing special about your six. They are not chosen. Many people in Kurose carry the same marker, and many across
+Golarion. Six of them happened to walk through one door on one morning.)
 
 One other person took something away from the trials. Before the tarpaulin went over those six machines, the
 fitter copied every drawing of them, and took the copies to a steelworks. Baldwin was glad that the programme had
@@ -1487,7 +1497,7 @@ show.)
 In two years she grew the circle from a dozen to about a hundred.
 
 On the fourteenth of Gozran, 4920, she held the largest evening yet, out of doors, in Bell Street. She checked the
-slate at the Bell Office that afternoon, as she always did. The count was nought. It was the quietest day of the
+slate at the Bell Office that afternoon, as she always did. The count was nought. It was the calmest day of the
 spring, and everybody was easy.
 
 (They went ahead because no bell had rung. They trusted the hill.)
@@ -1507,8 +1517,7 @@ and the thing came apart into nothing.
 
 (What Hori heard: one bell. It was the only bell on the hill that was telling him not to shoot, and because he was
 new and did not know which bell it was, it helped him pull the trigger. Anyone born in Kurose would have known the
-sound. If this is one turn of the screw too many, the bell can go and the rest stand: he was new, and nothing had
-rung.)
+sound.)
 
 Then the hill went off like a struck hive. Nineteen bells: every counted bell there is, for a little under four
 minutes. Then silence.
@@ -1534,11 +1543,11 @@ see that every bell rang after the thing was already gone. That is left for your
 
 Three things came of that night, besides a death.
 
-**The Directorate was broken by it, quietly.** It had sealed a city and frightened a world for nothing. The
-Council held a review. People who had always said the Directorate was an expensive superstition were suddenly
-listened to. Its budget was cut, and its Commander was put on notice. So it goes into your story short of money
-and authority, and far more afraid of being wrong again than of being late. (It was weakened at the worst moment,
-by a false alarm that was set off by something very bad happening. That is the Directorate your six join.)
+**The Directorate was weakened by it.** It had sealed a city and frightened a world for nothing. The Council held
+a review. People who had always said the Directorate was an expensive superstition were suddenly listened to. Its
+budget was cut, and its Commander was put on notice. So it goes into your story short of money and authority, and
+far more afraid of being wrong again than of being late. (It was weakened at the worst moment, by a false alarm
+that was set off by something very bad happening. That is the Directorate your six join.)
 
 **The world heard that nineteen bells had rung at Kurose.** Every sword on Golarion that had ever dreamed of
 standing between the world and its end bought a passage. They have been arriving ever since, more on every ferry.
@@ -1549,10 +1558,10 @@ charged with lethal force. Both were acquitted. Hori resigned from the police ou
 every day of Hori's trial, and found that he could not hate him.
 
 What he could do was stop asking first. The circle became Cicada. "Friends" came forward in his grief with money,
-venues and a great still, which has poured Sap into the sky day and night for a year. He does not look closely at
-what they want in return. A share of every batch goes up a pipe he has never seen.
+venues and a great still, which has poured Sap into the sky day and night since the autumn. He does not look
+closely at what they want in return. A share of every batch goes up a pipe he has never seen.
 
-(His landlord is young for the first time in a century, which is why he can step out. Baldwin is a corrupting
+(His landlord is young for the first time in two centuries, which is why he can step out. Baldwin is a corrupting
 force, and not a patron. He does not care whether Cicada wins. He wants the still. And he wants the city
 frightened, because frightened people buy guns, on every side. Each time Cicada does something a little more
 aggressive than Manako would have chosen, look for a helpful suggestion from the people who pay for the venues.)
@@ -1560,7 +1569,8 @@ aggressive than Manako would have chosen, look for a helpful suggestion from the
 (What he said at his own trial, that summer (D127). He told the court exactly what he had seen: a thing that came
 to her evening as a guest and harmed nobody, and a constable who fired. Nobody believed a word of it. Asked for
 the names of the others who came to her evenings, he said that he did not know them. He knew every one. It is the
-kind of lie he tells: about people, to keep them out of a cell, and never about what is in the sky.)
+kind of lie he tells: about people, to keep them out of a cell. About what is in the sky he spreads nothing
+false.)
 
 ### What he is afraid of
 
@@ -1569,7 +1579,7 @@ This is the fear behind everything he does.
 He has seen the thing whole. It is not over the city. It is as wide as the city: every street, every roof, the
 harbour, the island. And he knows what the Directorate keeps under its rock. So he knows what will happen on the
 day the Directorate finds out, by itself and by surprise, that something vast and unknown has hung over nine
-hundred thousand people for a hundred and fifty years. It will reach for its armoury. And you cannot shoot at
+hundred thousand people since before there was a city. It will reach for its armoury. And you cannot shoot at
 something that is everywhere without shooting at everything underneath it. He sees Kurose as a field of craters, a
 moonscape, killed by its own defenders in an afternoon, fighting a thing that meant it no harm and cannot be hurt.
 
@@ -1589,7 +1599,7 @@ It is 4921, and this is where your players come in.
 
 Kurose is the most protected city in the world, and the most frightened. Every family keeps a bag packed by the
 door. The count of the bells is read on the radio with the weather. A year ago nineteen rang for nothing, and
-nobody has trusted the quiet since.
+nobody has trusted a count of nought since.
 
 Five kinds of armed people turn out for every alarm: the Directorate, a very good police force, whatever fighters
 the temples send, a garrison that is never asked and always comes, and the freelances. Those are the people who
@@ -1603,15 +1613,15 @@ It means a scuffle outside a noodle shop can be street warfare inside a minute, 
 always within earshot. Your players will come to dread them. Half the fights in Book One are made worse by
 somebody brave arriving.)
 
-People from other worlds live here too, quietly, under cheap glamours bought on the high street. They pay their
-harbour dues, and drink at a bar where the disguises come off behind a curtain. Most of them, or their
+People from other worlds live here too, without fuss, under cheap glamours bought on the high street. They pay
+their harbour dues, and drink at a bar where the disguises come off behind a curtain. Most of them, or their
 grandparents, came because somebody was calling.
 
 Mitflits are rare in the city. Kurose has never hunted them. Nor do Minkai's courts count them as people: the
 ruling of 4721 holds on the Rock, and stops at the causeway. The old families leave them a saucer and do not see
 them. The newcomers call them goblins. Everybody agrees that they are rude: they skip the forms, ignore seniority,
-and address people wrongly. There is exactly one whom everybody respects. Evangeline Bright is the Certifying
-Fitter. She is brisk, exact, and the best at her trade that anyone has met.
+and address people wrongly. There is exactly one whom the island respects, whatever the shops think of her.
+Evangeline Bright is the Certifying Fitter. She is brisk, exact, and the best at her trade that anyone has met.
 
 On the island there are six machines under a tarpaulin that nobody can wake; a Duty Lance that has never fired in
 anger, whose youngest pilot the papers call the Young One; a budget that has just been cut; and a doctor with a
