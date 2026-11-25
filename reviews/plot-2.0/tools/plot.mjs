@@ -14,6 +14,7 @@
 //   node tools/plot.mjs selftest                      proves that the checks catch what they should
 //   node tools/plot.mjs places [show|look|set|valid]  where each place stands on the map, checked one by one (C35)
 //   node tools/plot.mjs card <section>                a scene's mechanics card: its numbers for six, and what is missing (D145)
+//   node tools/plot.mjs level <n|all>                 what a level holds, counted against the checklist; warns, never fails
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,7 +24,7 @@ import {
   LEDGER, NOTED, closeRecordBlock,
 } from './lib.mjs';
 import { runChecks, sectionRefs, cardNameTests, norm, noteKey, cardContextFor } from './checks.mjs';
-import { parseCard, judgeCard, stillMissing } from './card.mjs';
+import { parseCard, judgeCard, stillMissing, countLevels, readShape } from './card.mjs';
 import { buildOverview, whereIs } from './overview.mjs';
 import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
 import { harvestMarks, answerMark, describeMarks, readingSummary } from './reader/ledger.mjs';
@@ -157,6 +158,27 @@ function cmdCard(root) {
   const tag = { error: 'to finish', open: 'open', warning: 'look at' };
   for (const sev of ['error', 'open', 'warning']) for (const x of f.filter((y) => y.severity === sev)) console.log(`  ${tag[sev]} · ${x.msg}${x.agent ? ` (the ${x.agent})` : ''}`);
   console.log(`\n${stillMissing(f) || 'Nothing is missing.'}`);
+}
+
+/** What each level of Book One holds, counted (PAIZO-CONTENT-COMPLETE.md, Across a level; bi-a67.68). Warns only. */
+function cmdLevel(root) {
+  const which = args[1] || 'all';
+  const sections = depthSections(read(root, 'DEPTH.md'));
+  const shape = readShape(sections.find((s) => s.id === 'B1/the-shape')?.text);
+  const tag = { ok: 'ok  ', thin: 'thin', over: 'over', read: 'read' };
+  for (const l of countLevels(sections, { shape })) {
+    if (which !== 'all' && String(l.level) !== which) continue;
+    console.log(`Level ${l.level} · ${l.scenes} sections, ${l.carded} with a card · ${l.evenings ?? '?'} evenings, so a share of ${l.scale} of a full level`);
+    if (l.uncarded.length) console.log(`  not counted yet (no card): ${l.uncarded.join(', ')}`);
+    for (const m of l.mismatched) console.log(`  look at · ${m}`);
+    for (const m of l.measures) {
+      const want = m.want ? ` (wanted ${m.want[0]}${m.want[1] == null ? ' or more' : m.want[1] === m.want[0] ? '' : ` to ${m.want[1]}`})` : '';
+      console.log(`  ${tag[m.status]} · ${m.label}: ${m.count}${want}${m.kingmaker ? ` · Kingmaker: ${m.kingmaker}` : ''}`);
+      for (const d of m.detail) console.log(`         ${d}`);
+    }
+    console.log('');
+  }
+  console.log('A count finds what is thin; only reading finds what does not follow (D78).');
 }
 
 function cmdStamp(root) {
@@ -358,5 +380,6 @@ else if (cmd === 'marks') console.log(describeMarks(ROOT, { all: args.includes('
 else if (cmd === 'selftest') cmdSelftest();
 else if (cmd === 'places') cmdPlaces(ROOT, args.slice(1), { cards: loadLedger(ROOT).byFile.cards });
 else if (cmd === 'card') cmdCard(ROOT);
-else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+else if (cmd === 'level') cmdLevel(ROOT);
+else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 void LEDGER; void list; void recordHash;

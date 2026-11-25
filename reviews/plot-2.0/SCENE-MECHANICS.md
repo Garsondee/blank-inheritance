@@ -77,6 +77,7 @@ few lines under it, each with a lead-in of its own.
 | **Handout** | something put into the players' hands | when, and to whom | What it does (a key, a manual, a mystery) |
 | **Want** | a small want somebody has, written as a quest | who asks | Done (what done looks like); Gives (a boon on SF2E's own terms, or a warmer attitude) |
 | **Place** | a place keyed room by room | the place, and how many rooms | one line for each room, in order: what is there, who is there and what they do when they start to lose, any hazard, and what is found, with the check that finds it |
+| **Item** | something the six can take: a find, a gift, a beaten foe's kit, winnings | what it is, how many, its level and its price, as `Two medpatches (commercial), level 1, 30 credits each`; `counted at half` for archaic gear or a lower-level item given as currency | Why here; Found (in plain sight, or a check with its DC and its four results); Taken (by whom, and how: a Give card, a crate, a beaten foe); Later (a scene where it could be useful, if used creatively) |
 | **Pays** | what the scene gives that is not already a landing | a level at its milestone, treasure, a boon, a hero point: never XP, since the six level by milestone only (D147) | |
 
 **The gallery** uses the same lead-ins. **Person** there is the whole person: who they are, in a line; Wins and
@@ -89,7 +90,9 @@ talk, as GM Core gives a boss both. **Group** is a standing, as Book One's Stand
 a creature, with its level; a boss has a face, a look and a move nobody else has. **Hazard** is a hazard, simple or
 complex, with its level, how it is noticed and how it is disabled. **Machine** is one of the six's machines: its own
 sheet in the adventure's own system for Frames and vehicles (D151, `FRAME-SCALE.md`), never SF2E's vehicle rules.
-**Rule** is a rule used in many scenes. **Handout** carries its words.
+**Rule** is a rule used in many scenes. **Handout** carries its words. **Item** is an item that comes more than once,
+with its price (`Level 1, 30 credits, a consumable`) and a **Statblock** line: SF2E's compendium, by its name, in
+Kurose's words, or *Wanted* (the Quartermaster's plan, `QUARTERMASTER.md`, 3.5).
 
 A **Person**, a **Foe** and a **Hazard** each have a **Statblock** line (D145): where the statblock is (SF2E's
 compendium, by its name, or the NPC Agent's), or *Wanted* while the NPC Agent makes it. Its numbers are never
@@ -186,6 +189,15 @@ tables wherever `reference/` is present.
   Midjourney Agent or the NPC Agent, and `plot.mjs validate` will not stamp the scene while one is open.
 - That no card pays XP: the six level by milestone only (D147), so a scene pays a level at its milestone, treasure, a
   boon, standing or a hero point.
+- That every Item has a price that can be read.
+
+**Across a level** (built 25 November, bi-a67.68). `node tools/plot.mjs level <n|all>` counts the cards of a level's
+scenes against the checklist's eleven things (`PAIZO-CONTENT-COMPLETE.md`, Across a level). Each one comes out as
+ok, thin, over, or to be read. The numbers come from GM Core for six and Kingmaker's level, and a level shorter than
+ten evenings is scaled by its evenings (The shape). The six's gear is counted by its three roads, as ruled
+(`GM-CORE.md`, direction 13): promotion, the allowance, and the Items placed. It warns and never fails (D78 as
+changed): a count finds what is thin, and only reading finds what does not follow. The families of skill it counts
+are body, talk, knowledge, tools and machines, stealth and hands, care and the wild, and Perception.
 
 ## How it is built, and when
 

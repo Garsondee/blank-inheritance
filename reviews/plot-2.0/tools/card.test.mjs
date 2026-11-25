@@ -287,3 +287,138 @@ test("a person's entry says what moves them and what each step gives (core 3), o
   assert.equal(att.length, 1);
   assert.match(att[0].msg, /Whistle Sanza has no Loses and Each step/);
 });
+
+// ---------------------------------------------------------------- across a level (bi-a67.68)
+
+import {
+  TREASURE, PERMANENT_PRICE, CONSUMABLE_PRICE, CHARACTER_WEALTH, ROADS, treasureFor, gearFor, itemValue, familyOf,
+  scaled, scenesByLevel, readShape, countLevels,
+} from './card.mjs';
+
+const GM_CORE = path.resolve(ROOT, '..', '..', 'reference', 'srd', 'gm-core');
+
+test("GM Core's treasure, prices and starting wealth are the SRD mirror's, wherever reference/ is present", { skip: !fs.existsSync(path.join(TABLES, 'encounter-and-rewards-math.json')) }, () => {
+  const t = JSON.parse(fs.readFileSync(path.join(TABLES, 'encounter-and-rewards-math.json'), 'utf8'));
+  for (const [lv, [total, cur, each]] of Object.entries(TREASURE)) {
+    const r = t.partyTreasureByLevel[lv];
+    assert.deepEqual([total, cur, each], [r.totalValue, r.currency, r.currencyPerAdditionalPC], `treasure at level ${lv}`);
+  }
+  for (const [lv, sum] of Object.entries(CHARACTER_WEALTH)) assert.equal(sum, t.characterStartingWealthByLevel[lv].lumpSum, `wealth at level ${lv}`);
+  const items = path.join(GM_CORE, '1038-building-items.json');
+  if (!fs.existsSync(items)) return;
+  const text = JSON.parse(fs.readFileSync(items, 'utf8')).text;
+  const table = (from, to) => {
+    const part = text.slice(text.indexOf(from), to ? text.indexOf(to, text.indexOf(from)) : undefined);
+    return Object.fromEntries([...part.matchAll(/^(\d+)\t([\d,]+)\D+([\d,]+) credits/gm)]
+      .map((m) => [m[1], [Number(m[2].replace(/,/g, '')), Number(m[3].replace(/,/g, ''))]]));
+  };
+  const perm = table('Permanent Item Price', 'Consumables');
+  const cons = table('Consumable Price');
+  for (const [lv, r] of Object.entries(PERMANENT_PRICE)) assert.deepEqual(r, perm[lv], `permanent price at level ${lv}`);
+  for (const [lv, r] of Object.entries(CONSUMABLE_PRICE)) assert.deepEqual(r, cons[lv], `consumable price at level ${lv}`);
+});
+
+test('the treasure for six, and its three roads, are the figures of the ruling (GM-CORE.md, direction 13)', () => {
+  const shares = [1, 2, 3, 4, 5].map((l) => treasureFor(l).share);
+  assert.deepEqual(shares, [438, 750, 1250, 2125, 3375]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((l) => treasureFor(l).roads.finds), [166, 287, 481, 781, 1238]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((l) => treasureFor(l).roads.allowance), [100, 177, 300, 500, 800]);
+  assert.equal(treasureFor(1).total, 2625);
+  assert.equal(treasureFor(2).currency, 1060);
+  assert.equal(treasureFor(1, 4).currency, 400, 'four players add nothing');
+  assert.equal(treasureFor(30), null);
+  assert.deepEqual(Object.values(ROADS.promotion), [440, 350, 600, 800, 1600, 1900]);
+  const one = gearFor(1, 300);
+  assert.deepEqual([one.promotion, one.allowance, one.finds, one.findsTarget, one.total], [440, 25, 50, 50, 515]);
+  const three = gearFor(3, 6 * 480);
+  assert.deepEqual([three.allowance, three.findsTarget, three.total], [350, 481, 1430]);
+});
+
+test('an Item piece is priced from its first line, case-blind, and an unpriced one is work to finish', () => {
+  assert.equal(itemValue('Two medpatches (commercial), level 1, 30 credits each.').value, 60);
+  assert.equal(itemValue('Two medpatches (commercial), Level 1, 30 credits each.').level, 1);
+  assert.equal(itemValue('A purse of 1,200 credits, currency.').value, 1200);
+  assert.equal(itemValue('A purse of 1,200 credits, currency.').currency, true);
+  assert.equal(itemValue('Six pairs of waders, level 1, 20 credits each').value, 120);
+  assert.equal(itemValue('Six pairs of waders, level 1, 120 credits').value, 120, 'no "each": the price is the whole line\'s');
+  assert.equal(itemValue('An old crossbow, level 2, 300 credits (counted at half)').value, 150);
+  assert.equal(itemValue('A strange key').value, null);
+  const priced = withPiece('- **Item · A first-aid tin.** Two medpatches (commercial), level 1, 30 credits each.\n  - **Later.** The drain.');
+  assert.equal(card(priced).pieces.find((p) => p.kind === 'Item').item.value, 60);
+  assert.ok(!judgeCard(card(priced), {}, '').some((f) => f.code === 'item-price'));
+  const bare = withPiece('- **Item · A strange key.** It opens something.');
+  assert.ok(only(judgeCard(card(bare), {}, ''), 'error').some((f) => f.code === 'item-price'));
+});
+
+test('the families of skill, and a shorter level scaled by its evenings', () => {
+  assert.equal(familyOf('Athletics'), 'body');
+  assert.equal(familyOf('Sailing Lore'), 'knowledge');
+  assert.equal(familyOf('Fortitude'), null);
+  assert.deepEqual(scaled([5, 6], 1), [5, 6]);
+  assert.deepEqual(scaled([5, 6], 0.3), [2, 2]);
+  assert.deepEqual(scaled([1, null], 0.3), [1, null]);
+  assert.deepEqual(scaled([25, 35], 0.3), [8, 11]);
+});
+
+const SHAPE = `| | In the story | Level | What the six are | Evenings, at most |
+| --- | --- | --- | --- | --- |
+| Episode One | The first day | 1 | Recruits | 3 |
+| Episode Two | The second day | 2 | Recruits | 3 |
+
+- **Level 2,** after the storm drain. Somebody chalks a 9 on the hatch.
+- **Level 3,** after the third day.
+`;
+
+// A made-up book: the Induction, a quiet scene with an item, the storm drain (a severe fight that ends level 1), and
+// at level 2 a severe fight straight after it, a card that says the wrong level, and a scene with no card.
+const book = () => [
+  { id: 'E0', title: 'Episode 0', text: '**The mechanics.** A talk · level 1 · six players\n\n- **Check · The welcome.** Diplomacy, standard (15) · anyone · in the open\n  - **Success, critical success.** A friend.\n  - **Failure and critical failure.** Nothing changes.\n' },
+  { id: 'B1/the-gallery', title: 'The gallery', text: GALLERY },
+  { id: 'B1.C1.E1.S1', title: 'Scene 1', text: '**The mechanics.** A rest · level 1 · six players\n\n- **Check · The wall.** Athletics, standard (15) · anyone · in the open\n  - **Success, critical success.** Over.\n  - **Failure and critical failure.** Not over.\n- **Item · A first-aid tin.** Two medpatches (commercial), level 1, 30 credits each.\n' },
+  { id: 'B1.C1.E1.S11', title: 'Scene 11 · The storm drain', text: STORM, levelAfter: 2 },
+  { id: 'B1.C1.E2.S1', title: 'Scene 1 · Again', text: STORM.replace('level 1 · six players', 'level 2 · six players').replace('**The six reach level 2.**', '').replace('- **Pays.** The six reach level 2.', '- **Person · Saba.** She wants her lorry.') },
+  { id: 'B1.C1.E2.S2', title: 'Scene 2 · Wrong', text: '**The mechanics.** A talk · level 1 · six players\n\n- **Knows · Something.** Everybody.\n' },
+  { id: 'B1.C1.E2.S3', title: 'Scene 3 · Not yet', text: 'No card yet.' },
+];
+
+test('scenes by level: the Induction and the chapters, a level ending where the six reach the next', () => {
+  const s = scenesByLevel(book());
+  assert.deepEqual(s.map((x) => [x.section.id, x.level]), [['E0', 1], ['B1.C1.E1.S1', 1], ['B1.C1.E1.S11', 1],
+    ['B1.C1.E2.S1', 2], ['B1.C1.E2.S2', 2], ['B1.C1.E2.S3', 2]]);
+  const shape = readShape(SHAPE);
+  assert.deepEqual(shape.evenings, { 1: 3, 2: 3 });
+  assert.match(shape.marks[2], /chalks a 9/);
+});
+
+test('the count of a level: the eleven things, each ok, thin, over or to be read, and it never throws', () => {
+  const [one, two] = countLevels(book(), { shape: readShape(SHAPE) });
+  assert.equal(one.measures.length, 11);
+  const at = (lv, key) => lv.measures.find((x) => x.key === key);
+  assert.equal(at(one, 'deed').status, 'ok');
+  assert.equal(at(two, 'deed').status, 'thin', 'nothing ends level 2');
+  assert.deepEqual([at(one, 'fights').count, at(one, 'fights').want, at(one, 'fights').status], [1, [2, 2], 'thin']);
+  assert.ok(at(one, 'people').detail.some((d) => /Whistle Sanza/.test(d)));
+  assert.ok(!at(two, 'people').detail.some((d) => /Whistle Sanza/.test(d)), 'a person met before is not new');
+  assert.ok(at(two, 'people').detail.some((d) => /Saba/.test(d)));
+  assert.equal(at(one, 'rest').status, 'ok', 'the drain comes after a scene with no fight');
+  assert.equal(at(two, 'rest').status, 'thin', 'the second peak follows the drain with no rest');
+  const gear = at(one, 'gear');
+  assert.equal(gear.status, 'thin');
+  assert.ok(gear.detail.some((d) => /finds 10 placed of 50/.test(d)));
+  assert.ok(at(one, 'checks').detail[0].startsWith('1 of them talk only'));
+  assert.match(at(one, 'families').detail[0], /none for/);
+  assert.deepEqual(two.uncarded, ['B1.C1.E2.S3']);
+  assert.ok(two.mismatched.some((m) => /B1\.C1\.E2\.S2's card says level 1/.test(m)));
+  assert.equal(one.scale, 0.3);
+});
+
+test('the real DEPTH.md is counted level by level, from level 1', () => {
+  const secs = depthSections(read(ROOT, 'DEPTH.md'));
+  const shape = readShape(secs.find((s) => s.id === 'B1/the-shape')?.text);
+  assert.equal(shape.evenings[1], 3);
+  const levels = countLevels(secs, { shape });
+  assert.equal(levels[0].level, 1);
+  assert.ok(levels.length >= 5);
+  for (const l of levels) assert.equal(l.measures.length, 11);
+  assert.equal(levels[0].measures.find((x) => x.key === 'deed').status, 'ok');
+});

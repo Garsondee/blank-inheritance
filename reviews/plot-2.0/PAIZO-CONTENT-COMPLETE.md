@@ -461,10 +461,11 @@ what is thin; only reading finds what does not follow.
 - one scene of ordinary life, one step on a mystery from a clue the players find, and one new thing to play with;
 - rest and healing placed before each peak;
 - the six's gear for the level, as GM Core gives it for six (600 credits at level 1, 7,500 at level 6, with its
-  items), or automatic bonus progression;
+  items), by its three roads: promotion at the level mark, the allowance, and the Items placed in its scenes, from
+  its share up to about 1.4 times it (`GM-CORE.md`, direction 13, as ruled; no automatic bonus progression);
 - and a scene where each family of skills matters.
 
-*mechanics and narrative · counted by script, then read · from: Kingmaker, GM Core*
+*mechanics and narrative · counted by script (`node tools/plot.mjs level <n>`), then read · from: Kingmaker, GM Core*
 
 **Across the Book.**
 

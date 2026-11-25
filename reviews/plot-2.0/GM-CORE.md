@@ -425,6 +425,13 @@ and sf2e 1.4.1's grade tables.
   Core. At 50 it sits 18 in a hundred above, which is GM Core's big step at one level (pg. 60). That is harmless,
   because Kit Issue is commercial kit from the docket. The drain is where those finds are.
 - **Winnings and rewards found in scenes are counted with the finds,** never on top of them.
+- **A level's placed finds run from its share up to about 1.4 times it.** Some finds will be missed. For treasure
+  that can be missed, GM Core places as if for one more player, which for six is 7/6, or about 1.17. Where the
+  structure is especially loose, it places more again (pg. 58). The liberty evenings and the haunts are loose in
+  that way, so the band runs to 1.4. Above that, a group that takes everything ends up well ahead, which is GM
+  Core's own warning about a meticulous group. Below the share, the six fall behind even if they take it all. The
+  count warns at either edge. Its other check, the running total within a fifth of GM Core's, counts what is placed,
+  as if all of it were taken.
 - **A recruit whose core step costs more takes the difference from that level's finds,** with items aimed at them,
   never from a bigger promotion. Two weapons at level 2 cost 700, and a tactical shield at level 5 adds 750. This is
   GM Core's advice to look at which recruits are ahead and which are behind.
@@ -648,7 +655,7 @@ GM Core's recipe, and where Book One holds each step:
 | People and organisations | The people of Book One; Who is from here, and who is hiding; Faces in the crowd |
 | Places | The haunts of Kurose |
 | Encounters | Machines, and when they may walk: three kinds of fight at every level |
-| Treasure | not yet (step 3, direction 13) |
+| Treasure | the three roads (step 3, direction 13, as ruled), counted level by level by `plot.mjs level` |
 
 - **It knows its end, and builds only the next part.** Bell Street again ends the campaign. Book One is written to be
   run, and each later Book is written in depth only when your table is a few weeks from it. That is GM Core's
