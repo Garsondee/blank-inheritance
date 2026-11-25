@@ -1330,3 +1330,11 @@ summary: Use the Silksong tracks for scene music. Of the bells she found, the ca
 words: 2026-11-25 · "Use the Silksong tracks for scene music"; "the cash register sound is the sound of the bell of the church of Abadar"
 status: open
 did: Silksong is on Episode One's live scenes (26ea4c22). The bells are credited (c8ee5f39) and wait for the library run. The Banker's sound goes into DEPTH.md as a small round after change 1, and onto the stage wherever it rings: card bi-a67.77.
+
+## C120 · The Hamburg peal for the cold open; the modular music is from Splice
+when: 25 Nov 2026
+where: her message to the Audio Technician Agent, after the ten bells and the Silksong soundtrack
+summary: The cold open's bells are the real Hamburg church peal she found (church-bells-peal), in place of the bells the Audio Technician made. And the modular music was all downloaded from Splice, so she has permission to use all of it under that licence.
+words: 2026-11-25 · "Use the Hamburg peal for the cold open - also, the modular music was all downloaded from Splice so I have permission to use all of it under that license."
+status: open
+did: CREDITS.md names Splice (5e9602bb), closing bi-j4u.10's vendor question. The peal enters the library in the Audio Technician's run, then the Stagecraft and Scene Agent puts it on the cold open: card bi-a67.77.
