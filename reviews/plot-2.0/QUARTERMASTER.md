@@ -4,8 +4,8 @@
 Quartermaster Agent's plan, for the Boss and for Ingram · 25 November 2026*
 
 Everything marked ◇ is a proposal of mine. A D number is a decision of hers. Nothing in `DEPTH.md`, the Book or the
-modules changes until the Boss and she have said so, and every number here goes to the Paizo Rules and Mechanics
-Agent for its ruling.
+modules changes until the Boss and she have said so. The numbers in sections 3.1 to 3.3 are ruled by the Paizo Rules
+and Mechanics Agent (25 November; `GM-CORE.md`, step 3, under direction 13 as ruled).
 
 ---
 
@@ -30,8 +30,8 @@ Agent for its ruling.
   experience". Every kind of item is welcome, "flavour or RP items" included, "as long as these are things which
   could possibly be useful in some future scene if used creatively". A commission that is simple and reasonable
   is granted, and she is told; anything else is worked out with her between sessions.
-- **Against GM-CORE.md** (section 7): seven differences, each now settled in the plan or put to its owner. The one
-  still open is automatic bonus progression, which the study advised trying.
+- **Against GM-CORE.md** (section 7): seven differences, all now settled. The last, automatic bonus progression,
+  which the study had advised trying, is ruled out.
 
 ## 1. The budget for six
 
@@ -142,8 +142,8 @@ counterfoil). So every official thing the six are given must be on a slip, for h
 
 | GM Core's column | Road | When | Why this road |
 | --- | --- | --- | --- |
-| The permanent items of the level (four of the six) | Promotion | At each level mark | The core items, on time, chosen at the stores |
-| The permanent items a level above (two of the six), and every consumable | Found and taken | In scenes | GM Core's found treasure is a level above the party (pg. 58) |
+| The permanent items of the level | Promotion | At each level mark | Each recruit's core item, on time, chosen at the stores |
+| The permanent items a level above, every consumable, and winnings and rewards | Found and taken | In scenes | GM Core's found treasure is a level above the party (pg. 58) |
 | The currency | The allowance | Every day, before liberty | Money for the city, and the knob that keeps them topped up |
 
 Per recruit, in credits. Book One's days are the rewrite's table of facts: the first day; days two and three; the
@@ -152,17 +152,19 @@ prices.
 
 | Level | Promotion at the mark | Its core step | Allowance | Finds | The level | Running | GM Core's running |
 | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Kit Issue, about 440 | A first kit | 25 a day, 1 day | 165 | 630 | 630 | 440 |
-| 2 | 350 | Weapon to tactical | 25 a day, 2 days | 285 | 685 | 1,315 | 1,190 |
-| 3 | 600 | A +1 skill item | 25 a day, 14 days | 480 | 1,430 | 2,745 | 2,440 |
-| 4 | 800 | Weapon to advanced | 60 a day, 7 days | 780 | 2,000 | 4,745 | 4,560 |
-| 5 | 1,600 | Armour to tactical | 100 a day, 7 days | 1,235 | 3,535 | 8,280 | 7,940 |
-| 6 | 1,900 | A second skill item, and saving | Book Two's | 1,850 | | | 12,940 |
+| 1 | Kit Issue, about 440 | A first kit | 25 a day, 1 day | 50 | 515 | 515 | 440 |
+| 2 | 350 | Weapon to tactical | 25 a day, 2 days | 285 | 685 | 1,200 | 1,190 |
+| 3 | 600 | A +1 skill item | 25 a day, 14 days | 480 | 1,430 | 2,630 | 2,440 |
+| 4 | 800 | Weapon to advanced | 60 a day, 7 days | 780 | 2,000 | 4,630 | 4,560 |
+| 5 | 1,600 | Armour to tactical | 100 a day, 7 days | 1,235 | 3,535 | 8,165 | 7,940 |
+| 6 | 1,900 | None: saving towards advanced armour at level 8 (3,400 more) | Book Two's | 1,850 | | | 12,940 |
 
-From level 2, the running total sits 4 to 13 in a hundred above GM Core's, if the six take everything put in their
-way. Level 1 is generous because Kit Issue is. GM Core allows a big step at one level and a smaller one at the next
-(pg. 60), and level 2's promotion is the smaller one. For the six together, the finds placed come to about 1,000
-credits at level 1, 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at 6.
+As ruled, level 1 sits 18 in a hundred above GM Core's: Kit Issue is already the whole of level 1's share, and this
+is GM Core's big step at one level (pg. 60). From level 2 the running total sits 1 to 8 in a hundred above GM Core's,
+if the six take everything put in their way. A level is judged by its total value, never by counting items.
+Promotion buys every recruit their core item, six where GM Core's column has four, priced at the top of their range,
+and the allowance runs lower to match. For the six together, the finds come to about 300 credits at level 1, all in
+the storm drain, then 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at 6.
 
 ### 3.2 Promotion
 
@@ -172,6 +174,9 @@ credits at level 1, 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at
   fits it overnight: an item is improved in a day by paying the rest of its price (Player Core pg. 236), as
   GM-CORE.md's direction 13 has the machine shop fit the level's gear. A player who wants something else may take
   it, and the Book shows the GM that their kit is behind.
+- **A dearer core step.** A recruit whose core step costs more takes the difference from that level's finds, with
+  items aimed at them, never from a bigger promotion (ruled). Two weapons at level 2 cost 700, and a tactical shield
+  at level 5 adds 750.
 - **Last in the queue costs looks, never numbers.** Section Nine gets a scratched stock and somebody else's name on
   the strap, never a worse item.
 - **What they can buy.** Common items up to their level plus one, as the rule has it now. Anything uncommon or rare
@@ -191,14 +196,17 @@ credits at level 1, 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at
 - **When.** At the end of each day's duties, before liberty, so that the six have money for the city that night. In
   the Book it is one line on the liberty page, never a scene. A day with no visit to the hatch (the third day, a night
   in the city) is paid with the next.
-- **How much.** 25 credits a day as recruits, about the price of a medpatch. 60 a day from level 4, when their
-  callsigns go up in paint. 100 a day from level 5, with the Duty Section's brassard.
+- **How much** (ruled to stand). 25 credits a day as recruits, about the price of a medpatch. 60 a day from level 4,
+  when their callsigns go up in paint. 100 a day from level 5, with the Duty Section's brassard. What GM Core sets is
+  the level's total, not the day's rate: if the calendar moves, the rate changes at the next pay rise, and is never
+  taken back.
 - **Nothing stops it.** A charge, defaulters' parade or a missed evening never costs a recruit their allowance. It is
   kit money, not a privilege, so the budget never hangs on discipline. A recruit whose player is away is paid like
   the rest.
 - **What it gives a number to.** A week's pay is 175 credits at first: Drago's side bet, and the beetle race's stake.
-- **For the Plot Agent.** Twenty-five credits is about eight times a hired knight's day. As kit money in lieu of
-  issue, that holds; as a wage, it would not. The story should say which it is. D156 makes Section Nine last for
+- **For the Plot Agent.** Twenty-five credits is about eight times a hired knight's day, and Player Core puts
+  comfortable living at 10 credits a week (pg. 243). As kit money in lieu of issue, that holds, as ruled; as a wage,
+  it would not. The story should say which it is. D156 makes Section Nine last for
   gear at the start, so once they rise (the Plot Room's wall at level 4, the Duty Section at 5) the allowance needs a
   reason that outlasts the queue, such as an allowance that every section draws by its grade.
 
@@ -207,13 +215,15 @@ credits at level 1, 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at
 - **Kinds, as she asked** (25 November): loot, fun things, unique items of our own, and flavour or role-play items.
   They come as gifts (a regular's thanks, a Want's reward, and each level mark's gift, made an item by GM-CORE.md's
   direction 37); as finds (in a keyed room, or after a fight, as its Leaves); as a beaten foe's kit, as in any SF2E
-  game; as winnings and rewards, which are currency; and from shops.
+  game; as winnings and rewards, which are currency and count as finds, never on top of them (ruled); and from
+  shops.
 - **A use waiting.** Every item, a flavour item most of all, could be useful in some later scene if used creatively,
   and its card says where (3.5). She is generous with unusual uses, so the use is a hook for her, never a rule.
 - **A reason for each.** Each has a reason in the story, as the checklist asks of all treasure. Where it can be, it
   is also evidence or a threat.
-- **Placed as for seven.** Some will be missed, so finds are placed as if for one more player (GM Core's rule for
-  treasure that can be missed, pg. 58 to 59), and counted only when taken.
+- **Placed with room.** Some will be missed, so a level's placed finds run from its share up to about 1.4 times it
+  (ruled; GM Core's rule for treasure that can be missed places it as for one more player, pg. 58 to 59), and they
+  count only when taken.
 - **◇ Finder's issue.** Anything found on duty is booked in at the stores hatch and signed straight back to whoever
   found it. Evidence is the exception, and goes to the police. Off duty, a find or a gift is simply theirs. So every
   official thing is on a slip, as the constraint above needs.
@@ -233,9 +243,12 @@ as a Foe's and a Hazard's are. As an example only:
 > (Commercial), in Kurose's words; or *Wanted*.
 
 **The count** is card bi-a67.68, the Rules Agent's to build in `tools/card.mjs`, fed by these figures. For each
-level it adds up the items' prices (a beaten foe's kit included), the promotion, and the allowance for the level's
-days, and sets them against GM Core's total for six. It warns when a level's finds fall short of their share, or the
-running total drifts more than a fifth from GM Core's. It warns, and never stops a scene (D78 as changed).
+level it adds up the items' prices (a beaten foe's kit, winnings and rewards included), the promotion, and the
+allowance for the level's days. It holds each recruit's running total within a fifth of GM Core's, and above the
+lump sum of a new character of the next level (GM Core pg. 60 to 61): 300, 750, 1,400, 2,700, 4,500 and 7,200. It
+holds a level's placed finds between their share and about 1.4 times it. It reads each price in the form above,
+`level N, X credits`, with `each` for several; the Later line carries no price. The form stays fixed: any change is
+told to the Rules Agent before a card uses it. It warns, and never stops a scene (D78 as changed).
 
 ### 3.6 How it reaches a sheet in Foundry
 
@@ -301,8 +314,9 @@ The Stagecraft and Scene Agent needs to do nothing: an item lives on the Book's 
 
 ## 5. ◇ The order of work, with two agents busy at most
 
-1. **Now.** Her answers are in section 6. Next comes the Rules Agent's ruling on sections 3.1 to 3.3, when a slot
-   frees, and its count (bi-a67.68). Until then the Quartermaster holds.
+1. **Done.** Her answers are in section 6, and the Rules Agent's ruling is in sections 3.1 to 3.3. Next come its
+   count (bi-a67.68) and the gallery's small edition (item 2). The Quartermaster holds for the Boss's go on the build
+   (item 3).
 2. **Then the gallery.** The rewrite's part 8 (f21d5033) rewrote the gallery and kept Rule · Promotion as it was,
    with "Promotion takes the place of treasure found in play", which her note of 25 November reverses. Once the Rules
    Agent has ruled, the Plot Agent makes a small edition of that rule, with Rule · The allowance beside it.
@@ -370,9 +384,9 @@ is the plan's allowance from the stores hatch. And step 3's vehicles, which cost
 5. **Automatic bonus progression.** Direction 25 advises trying it, as the variant that matters most once the fights
    are a lot harder (D129), because gear that lags turns a severe fight into a deadly one. The plan set it aside on
    D149. Her answer of 25 November asks for "a normal SF2E experience", which points the same way, since it is a
-   variant. With it, the core steps would go, and promotion and finds would be fun things and unique items only. No
-   ruling of hers exists either way. ◇ Recommended: no, for the Rules Agent to confirm, since direction 25 is its own.
-   It becomes a question for her only if the Rules Agent still advises it.
+   variant. With it, the core steps would go, and promotion and finds would be fun things and unique items only.
+   Ruled: no (the Rules Agent, 25 November), and direction 25's advice is withdrawn. With the core step offered first
+   at each mark, the item bonuses arrive at the levels the variant would give them.
 6. **Flashbacks.** Direction 26 gives a flashback's sheets the gear of GM Core's wealth table for their level
    (pg. 61). They are not the six, so they stay outside this budget. The premade flashback sheets take their figures
    from that table, and I can supply them.
