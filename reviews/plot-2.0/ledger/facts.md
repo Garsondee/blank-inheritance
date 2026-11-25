@@ -206,6 +206,13 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    packet of his own tea. Momo's small want is the part her tug has needed for twelve years, which nobody on Golarion
    makes. The tug yard's word is broken, spared or third, as the broom's is. The Sprats turn only on the machine that
    struck, and look for a breath at whoever signals.
+15. **Episode Four's small fills, Scenes 1 to 4** (part 17). ◇ all, and none changes a secret. Drago's side bet, a
+   week's pay, that something comes on the next nought and the island fires first. Auntie Chalk's favour, a job card
+   with no tenth taken. The lighterman's tiller. Taken in, Nozomi stops the tram, hands the ticket punch to the
+   driver and walks; she will not come back of her own accord ("I would have to say that I was wrong, and I was not");
+   she gave the lens back; her night tram pass. Shinobu was held three weeks without a hearing, then charged. A
+   mitflit may not attest in the Harbour Court, having no standing there. Dreng sounds the first tone in court if
+   asked. Mr. Kudo's book of ferry tickets; Shinobu's paper cone.
 
 ## 9. Only she can settle
 

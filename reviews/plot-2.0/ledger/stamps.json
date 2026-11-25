@@ -3529,32 +3529,35 @@
   "refs": {
    "B1.C2.E4": "27539593aa54",
    "taka": "7cc0c6a0023d",
-   "anchor": "859dfef2165a",
-   "kudo": "73288835b3d7",
-   "the-six": "76202d237c4d",
-   "bell-street": "470a3d06ab14"
+   "anchor": "ec36422736f6",
+   "kudo": "9715b4952a86",
+   "the-six": "0e4cdaa988f2",
+   "kurose": "deb70d82ff29",
+   "bell-street": "470a3d06ab14",
+   "night-tram": "475a5b2b27a1"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S1": {
   "refs": {
    "B1.C2.E4.S1": "03ec2f4dc556",
    "manako": "0ba5c83e5414",
    "taka": "7cc0c6a0023d",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "chalk": "5f135470a3d8",
    "drago": "a22c94c2c2a2",
    "brother-nine": "ea3c07084199",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
    "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
    "companies": "3866a46b523f",
    "kurose": "deb70d82ff29",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards; it agrees with them. Manako's part was read in full and checked by the N050 session (D127). With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S2": {
   "refs": {
@@ -3564,53 +3567,63 @@
    "takamine": "66d333ef9697",
    "hori": "3b0a276d0e51",
    "sumida": "193ef1f1a103",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "banba": "b4d5582855e6",
+   "calder": "4ebc714134ff",
+   "salt-dogs": "6f40a8bd7b65",
    "bell-street": "470a3d06ab14",
-   "bell-office": "362f799b9d92"
+   "bell-office": "362f799b9d92",
+   "dawnflower": "56e8809aaf9f"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S3": {
   "refs": {
-   "B1.C2.E4.S3": "4181f95bb489",
-   "S-watcher": "5d362f728239",
-   "S-young-one": "92f83b24b486",
+   "B1.C2.E4.S3": "e01571b42bb4",
+   "E-nozomi": "618a95c7b72f",
+   "S-watcher": "8dcbcc07c807",
+   "S-young-one": "a4fd5c5abb3e",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
    "vetch": "dd94a2f79c1a",
    "taka": "7cc0c6a0023d",
    "reika": "65ef1233003b",
-   "hanae": "7e9e563218e9",
+   "hanae": "da79d82494c7",
    "kiri": "2c4fd74612bd",
-   "young-one": "b522cafda3a1",
-   "nozomi": "9d262b616bd7",
-   "the-six": "76202d237c4d",
-   "section-four": "3c19a2a54c15",
-   "slope": "80f1bea5b11e"
+   "young-one": "88a25d3051a4",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
+   "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
+   "night-tram": "475a5b2b27a1"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S4": {
   "refs": {
    "B1.C2.E4.S4": "56b3be815a4d",
    "takamine": "66d333ef9697",
    "vetch": "dd94a2f79c1a",
+   "dreng": "886b6477c171",
    "kagami": "f2ea2bd21a3c",
    "kiri": "2c4fd74612bd",
    "kudo": "9715b4952a86",
    "shinobu": "3ae2dea1bbf1",
    "hirata": "4d9ed92be9c0",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "ono": "3dad3ac55f57",
    "directorate": "d7751d33258b",
+   "mitflits": "32b8166c4e19",
    "slope": "80f1bea5b11e",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S5": {
   "refs": {
