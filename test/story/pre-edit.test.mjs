@@ -43,6 +43,16 @@ test("quarantine is read-only, and no new story file starts under ideas/story/",
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
+test("the attic is read-only, all but its index (D189)", () => {
+  const root = scratch();
+  try {
+    assert.ok(denied(hook(root, "attic/design/strategy-layer.md")));
+    assert.ok(denied(hook(root, "attic/tools/casebook/build.mjs")));
+    assert.equal(hook(root, "attic/README.md"), null, "the index is written as each batch moves in");
+    assert.equal(hook(root, "atticus.md"), null, "only the folder, not a name that starts the same");
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 test("her day records and the notes file are never edited by hand", () => {
   const root = scratch();
   try {

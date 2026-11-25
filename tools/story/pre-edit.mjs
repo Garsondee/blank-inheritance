@@ -91,6 +91,9 @@ export async function judge(relative, root = repoRoot) {
   if (relative.startsWith("quarantine/")) {
     return { deny: `${relative} is in quarantine/, which is read-only: search the old material for ideas, never edit it. A story fact belongs in canon/ (canon/README.md, the filing rules).` };
   }
+  if (relative.startsWith("attic/") && relative !== "attic/README.md") {
+    return { deny: `${relative} is in the attic, which is read-only (D189): what left the house is kept as it was, under its old path, so that it can be found again. Only its index, attic/README.md, is written. Search it for how something worked; never edit it, and never copy its wording into the live house.` };
+  }
   if (relative.startsWith("ideas/story/") && !fs.existsSync(path.join(root, relative))) {
     return { deny: `No new story files under ideas/story/ (canon/README.md, filing rule 2: one home). File it in canon/: a fact in canon/world/, a plan in canon/plan/, an idea or brainstorm in canon/ideas/. Run /lore for the routine.` };
   }
