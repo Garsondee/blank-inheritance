@@ -1254,6 +1254,7 @@ topic: method
 from: C67
 in: doc:TEAM.md
 status: fixed
+superseded-by: D190, for its last words, never while she is playing (C129: the Watcher may be in her world while she is, and may watch a whole session; the rest of D155 stands)
 
 ## D156 · The six's vehicles are old 1950s military ones; Section 9 comes last for gear; the first pick is at the live-fire exercise
 says: The six's vehicles are old, outdated 1950s military ones: simple scout and recon vehicles, jeeps, and perhaps one very early helicopter, which is super fast but incredibly fragile, has an amazing sight range, and is a platform from which a player can act. Section 9, the six, are given the least priority for gear at the start of the adventure. The live-fire training exercise is their first chance to pick a vehicle or a Frame, and their first real fight follows it, a chance to save the day when the first Children of the Watcher appear. Where the Duty Lance is then must be covered: DEPTH.md covers it (its readiness follows the count, which reads nought), and the Plot Agent may strengthen it.
@@ -1491,4 +1492,11 @@ says: The whole project, documents, tools and data alike, is reorganised inside 
 topic: method
 from: C126
 in: pending
+status: fixed
+
+## D190 · The Watcher may be in her world while she plays, and may watch a whole session
+says: The Boss's GM login on the live server, the Watcher, may be in her world at the same time as she is, and may watch an entire session. In time Claude may run the fights from it, with tools built into the Foundry module for that: it preps and plans each fight ahead of time, it is tested before it is tried live, and Claude plays it itself first, to see whether it is satisfied with how well it works.
+topic: method
+from: C129
+in: doc:TEAM.md
 status: fixed

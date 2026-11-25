@@ -135,3 +135,5 @@
 - 2026-11-25 · C125: profiles in DEPTH.md for the people who carry the story, each opening with their life in dates (D188) · added D188 · changed none · removed none
 
 - 2026-11-25 · C126: reorganise the house in place (D189) · added D189 · changed none · removed none
+
+- 2026-11-25 · C129: her word of 25 November, the Watcher may be in her world while she is, and may watch a whole session · added D190 · changed none · removed none

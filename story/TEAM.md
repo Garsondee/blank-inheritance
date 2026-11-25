@@ -297,9 +297,12 @@ on the live scene, unless it would show players something wrong, and only the Bo
   must not go out half-built (`npm run autosync -- pause`), and resumes it after.
 - The Boss looks at the live world with its own GM login (D155): Ingram's user "The Watcher", a full GM with no
   password, reached through a tunnel over the deploy's own SSH key, because nginx's password stands in front of the
-  site (`preview_start` "live-foundry", then join as The Watcher; stop it after). It goes in only when Ingram is not in
-  the world: while it is connected, Foundry makes it the active GM, so the module's GM-only work (the world sync, held
-  cards, check results) runs in its browser instead of hers. `npm run deploy:probe` says first who is connected.
+  site (`preview_start` "live-foundry", then join as The Watcher; stop it after). By her word it may be in the world
+  while she is, and may watch a whole session (D190). But while two GMs are connected, Foundry gives the module's
+  GM-only work (the world sync, the players' picks, check results, the fight clocks) to one of them, the higher role
+  and then the lower id, and today that is the Watcher, so the work runs in its browser instead of hers. Until card
+  bi-lfb.15 keeps that work in her browser, it still goes in only when she is not in the world.
+  `npm run deploy:probe` says first who is connected.
 - Both modules, Blank Inheritance and Stagecraft, are the Boss's to keep healthy. Their tests pass before any scene
   reaches stage 7 (`npm test`, and `npm run test:stagecraft`), and a failing test stops the line until it is fixed.
 

@@ -63,7 +63,7 @@ story, and never for how to work.
   hand-picked subset. `npm run deploy` forces a deploy; `--prune` only after `npm run deploy:check`.
 - **The Boss confirms each scene there** with its own GM login, "The Watcher", reached through the `live-foundry`
   tunnel in `.claude/launch.json` (nginx's password stands in front of the site). Only the Boss goes in. By her word of 25 November
-  it may be in the world while she is, and may watch a whole session; otherwise it leaves once its check is done. `npm run deploy:probe` looks at the server read-only. Nobody else
+  it may be in the world while she is, and may watch a whole session (D190), once card bi-lfb.15 keeps the module's GM-only work in her browser; otherwise it leaves once its check is done. `npm run deploy:probe` looks at the server read-only. Nobody else
   logs into her live world.
 - **Her edits come first.** She rewrites GM Book pages on the server with Edit page; `npm run book:edits` brings them
   home, and is step 0 of every deploy. A clash is settled her way; never put back a line she replaced.
