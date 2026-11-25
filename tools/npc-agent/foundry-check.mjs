@@ -19,6 +19,7 @@ import path from "node:path";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { make, actorFor } from "./agent.mjs";
+import { treeHonesty } from "./honesty.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..");
@@ -44,6 +45,11 @@ const actorData = await Promise.all(entities.map((e) => actorFor(e, ART[e.id] ??
 
 const results = [];
 const check = (name, pass, detail = "") => { results.push(!!pass); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  ${detail}` : ""}`); };
+
+// before Foundry: every person can lie (Ingram, 2026-11-25; tools/npc-agent/honesty.mjs), read from the files, so it needs no server
+const dishonest = treeHonesty(repo);
+check("every person has a Deception fitted to their life, and no sheet of ours says they never lie (Mr. Ibuki excepted, C83)",
+  dishonest.length === 0, dishonest.slice(0, 3).map((f) => `${f.where}: ${f.text}`).join(" | "));
 
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",

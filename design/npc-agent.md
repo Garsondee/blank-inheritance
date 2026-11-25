@@ -103,6 +103,31 @@ Actor, the token and every path name only that.
 Choosing between the two: reskin when a Paizo creature already does the job (the closer `--like` is to 1, the less there is to
 change), because its abilities were designed and tested; build from bands when nothing fits, or when the creature is simple.
 
+## A person's whole story first, and everybody can lie
+
+**Read the whole story before the statblock.** Before building, ruling on or describing a person, read their whole brief
+(`node reviews/plot-2.0/tools/plot.mjs brief <card id>`: card, decisions, secrets, voices, events) and every section of
+DEPTH.md it lists. Never build from one scene's gallery entry alone. On 25 November Evangeline Bright was built from her
+Assembly entry as "a mitflit, very perceptive, with no Deception skill, since she never lies", and Ingram called it "a big red
+flag", proof of not having read "the characters actual story at all": her own record makes her Baldwin's eyes on the island for
+thirty-six years, with a face that tells nobody anything.
+
+**Everybody can lie.** Ingram, 25 November: "Can we not just assume that characters have internal motivations, things they don't
+want to speak about or things that they are covering up?" Her "she never lies" was only ever about what a person tells the
+players (Evangeline tells them the truth: that the few mitflits in the city are treated like vermin), never a missing skill. So:
+
+- every person has inner motives, things they will not talk about, and things they cover up;
+- every person has a Deception fitted to their life, from their Paizo base or set to a GM Core band: high for a keeper of
+  secrets (Takamine keeps the Advisor's +14, high at level 5, DC 24), never dropped because someone is honest;
+- no text of ours on a person (their file, their roster row, its notes and rewordings) says they never lie, do not lie or have no
+  Deception, or gives them the Lie action as a trait of character. Say instead what they are: very honest, careful, and what
+  they keep back.
+
+The one exception is Mr. Ibuki, who cannot lie because of a Fey's curse, literally and by her design (C83, S-ibuki-curse). He is
+on the allowlist in `tools/npc-agent/honesty.mjs`. That file reads our words on every person, and a roster row that sets
+`skills.deception` to `null`. `test/npc-honesty.test.mjs` holds it on the real data in `npm test`, and `npm run check:npc-agent`
+runs it first, before it opens Foundry.
+
 ## How it becomes a Foundry Actor
 
 Pure generators in `module/blank-inheritance/scripts/core/generators/` (no Foundry globals) turn a file into Actor data:

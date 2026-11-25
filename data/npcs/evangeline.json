@@ -731,7 +731,7 @@
         }
       ],
       "notes": {
-        "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter. She does not lie.</p>",
+        "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter.</p>",
         "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
       },
       "add": {
@@ -743,7 +743,8 @@
             }
           }
         ]
-      }
+      },
+      "perception": 11
     }
   }
 }

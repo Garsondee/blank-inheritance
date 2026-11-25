@@ -688,7 +688,7 @@
           }
         ],
         "notes": {
-          "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter. She does not lie.</p>",
+          "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter.</p>",
           "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
         },
         "add": {
@@ -698,12 +698,13 @@
               "band": "high"
             }
           ]
-        }
+        },
+        "perception": 11
       },
       "appearsIn": [
         "B1.C1.E1.S4"
       ],
-      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): built for how she is met, a look and no words. NPC Core's Gadgeteer (L6): Perception +14 (moderate), Crafting +16, Engineering Lore +18, a 9th-level challenge where machines, plates or kit are concerned; the crossbow and Create Gadget's bombs dropped, the wrench kept as a tool. A mitflit (Monster Core's): Small, fey and gremlin, darkvision, Common and Fey (sf2e has no Sakvroth). No Deception (she does not lie, C102). The look: her Perception +14 against a level 1 recruit's Deception DC (about 16 or 17), so she sees on a 2 or 3 or better: a GUESS at the level, for the Rules Agent to weigh, since the card calls the look optional where the table enjoys the danger; made weak (L5, +12) she sees on about a 5."
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): built for how she is met, a look and no words. NPC Core's Gadgeteer (L6): Crafting +16, Engineering Lore +18, a 9th-level challenge where machines, plates or kit are concerned; the crossbow and Create Gadget's bombs dropped, the wrench kept as a tool. A mitflit (Monster Core's): Small, fey and gremlin, darkvision, Common and Fey (sf2e has no Sakvroth). Perception +11, GM Core's low band at level 6, by the Rules Agent's ruling of 25 November (B1.C1.E1.S4.md, The fitter's numbers): she reads kit perfectly and people less well. Against a level 1 recruit's Deception DC 17 she sees on a 6 or better; her optional look across the drill hall takes a -2. WITHDRAWN 25 November: to be rebuilt from her whole story (the Plot Agent's brief and the Rules Agent's ruling); do not use."
     },
     {
       "npcId": "takamine",
@@ -747,11 +748,10 @@
         },
         "skills": {
           "occultism": null,
-          "performance": null,
-          "deception": null
+          "performance": null
         },
         "notes": {
-          "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, and never lies; what he may not say, he says he may not.</p>",
+          "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, honestly and with care, and keeps back what the Directorate will not say.</p>",
           "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
         },
         "add": {
@@ -766,7 +766,7 @@
       "appearsIn": [
         "B1.C1.E1.S4"
       ],
-      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who stands in for absent founders: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; no Deception, Occultism or Performance (he never lies, C102); Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who stands in for absent founders: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; Deception +14 kept (high at level 5, DC 24, agreed with the Rules Agent 25 November): very honest and careful, but he keeps the founders' secrets for an institution that is very good at not talking, and like everybody he has things he will not speak about, so a read of him is against a real Deception DC (Ingram, 25 November: every person can lie); no Occultism or Performance; Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
     },
     {
       "npcId": "wren",

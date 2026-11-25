@@ -11,7 +11,7 @@
   "ancestry": null,
   "affiliation": null,
   "canon": null,
-  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Deputy Director Takamine) and his card in reviews/plot-2.0/ledger/cards.md. Gives the welcome at Assembly (B1.C1.E1.S4), twice, and takes the one question. Talk only (D145). Never lies, in Ingram's meaning (C102). Statblock from the roster (npm run npcs).",
+  "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Deputy Director Takamine) and his card in reviews/plot-2.0/ledger/cards.md. Gives the welcome at Assembly (B1.C1.E1.S4), twice, and takes the one question. Talk only (D145). Very honest and careful, and keeps back what the Directorate will not say. Statblock from the roster (npm run npcs).",
   "status": "drafted 2026-11-24 by the NPC Agent, for B1.C1.E1.S4's stage 4",
   "reskin": {
     "level": 5,
@@ -2156,11 +2156,10 @@
       },
       "skills": {
         "occultism": null,
-        "performance": null,
-        "deception": null
+        "performance": null
       },
       "notes": {
-        "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, and never lies; what he may not say, he says he may not.</p>",
+        "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, honestly and with care, and keeps back what the Directorate will not say.</p>",
         "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
       },
       "add": {
