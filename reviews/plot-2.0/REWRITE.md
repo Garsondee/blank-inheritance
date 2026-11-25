@@ -54,6 +54,18 @@
 7. Books Two to Five. They stay outlines by design (D95), written to the same standard.
 8. Part Three. "Kept for later" is her words, and stays exactly as it is.
 
+**No scene assumes one route.** Ingram, 25 November: "What assumptions are we making about the player's choices?
+... What if a scene has natural alternative ways to conclude it or resolve threads within it but the scene is
+written to assume the players only take one route." For every scene the rewrite touches:
+
+- list the natural ways its challenges and threads can be resolved, including the ones a table thinks of that the
+  scene did not plan;
+- see that its landings cover them, each described the same way wherever it is told;
+- see that each landing ripples forward, through the rest of the scene and into later scenes and the record of Book
+  One. Out From Under does this for Bell Street; Book Five's "what actually stopped the shooting" did not.
+
+After the rewrite, a separate pass over Book One asks only this question, by a reader who wrote none of it.
+
 **Her side quests are written in, not left as stubs.** Ingram, 25 November: "have we added the scenes around Beetle
 Racing and the Duck Themed store to the DEPTH.md yet or not? Ideally we should add those in too instead of just
 leaving them as stub ideas." Both have a plan with her decisions in it, and each becomes story where the rewrite
