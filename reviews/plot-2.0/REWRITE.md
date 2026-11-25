@@ -160,29 +160,17 @@ changed):
 ## Who does what, and what waits
 
 - **The Plot Agent writes,** at high effort, one part at a time. The Boss checks each part and commits it.
-- **First, the small edition that the Rules Agent's treasure ruling needs** (`GM-CORE.md`, "13, as ruled (25
-  November)"). Done on 25 November, after the reset. The gallery now has Rule · Promotion as ruled, Rule · The
-  allowance and Rule · Found and taken, and the storm drain gained the ward association's purse, so that level 1's
-  finds can reach their share.
-  - Rule · Promotion's figures become 350, 600, 800, 1,600 and 1,900, and its line "Promotion takes the place of
-    treasure found in play" goes.
-  - A Rule · The allowance goes beside it: 25 credits a day, 60 from level 4, and 100 from level 5. It is kit money,
-    never a wage, because 25 a day is seventeen times comfortable living.
-  - Level 1's finds come to about 50 credits each, and they are in the drain.
-- **Next, part 13: Episode Two's Scenes 7 to 10, First Contact to the Names.** Part 12 is in (26c59337). Part 13 was held
-  for the five-hour reset at 06:00 UTC on 25 November, and went to the Plot Agent once the small edition was in. Its
-  brief, from the Boss:
-  - **The late bell** follows `ledger/facts.md` section 2. It rings after midnight, on the fourth day's count, so the
-    third day closes at nought. The Names is set past midnight: the radio closes the day at nought, and then the Empress
-    rings. The episode's opening line says "after midnight" in plain words. Why: in Episode Three's bell-post,
-    nineteen temples sign that their bell did not ring on the third, and only Sarenrae's refuses.
-  - **Hangar Two's ripples.** The six now choose from nine odd machines, Frames and vehicles together (D156). So First
-    Contact's table follows the nine. Wherever the six are described as "six digging machines" (L4991, L5132, L5220
-    and L6249, met in later parts), the text describes what they took, and assumes no one choice (C110).
-  - **"Three days ago"** in First Contact (L4665) is checked against when the crates were tipped (part 12, and the
-    sweep's L3882).
-  - **D181's places:** the one who said no, the cells, the record.
-  - **Whether a Frame can be changed later** is with the Rules Agent (bi-a67.36.18). Hangar Two's line follows its ruling.
+- **Book One is complete** (25 November). Every scene, the haunts and the record were written fresh in parts 9 to 28,
+  each checked by the Boss and committed, the last as 33eb1ff5. The treasure ruling's small edition went into the
+  gallery between them (7d233a95). The record holds a row for every one of Book One's 78 landings, in the scenes'
+  own words. The five live scenes (Episode 0, the cold open and Scenes 1 to 3) carry the rewrite on their pages and
+  were re-sealed (98e9fd4b). Parts 10 to 28 touched no live scene, as the line check confirmed at every commit.
+- **Next, Books Two to Five** (this plan's part 7). They stay outlines by design (D95), written to the same standard, a
+  Book at a time. Each carries Book One's landings forward from the record, and holds each secret to its record's
+  time. Book Two begins with its own preamble, whose stale lines (for one, "Nozomi is still on a tram", whatever the
+  route) follow the record.
+- **Then, when the whole document is done:** the full independent sweep, and the choices pass she asked for ("What
+  assumptions are we making about the player's choices?"). Then step 2, and step 3.
 - **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
   asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
 - **Held until a slot is free:**
