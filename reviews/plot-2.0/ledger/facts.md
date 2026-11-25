@@ -245,6 +245,15 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    he uses nets for a table that spoke for the dozen; a net and a stave left behind. Pump watch needs a line in
    Vetch's book; the logbook goes back to the island's first winter; the knock is work left half done; the hoist
    gate's emergency locker.
+19. **Chapter 3's end, small fills** (part 21). ◇ all, and none changes a secret. The fitter's rulings for vehicles in
+   the relay. Sports Day's cup; Taka's book pays; Ren's poem with one sum right; the freelances' tram-stop sign. A
+   Saturday night and a Sunday morning between Sports Day and the call, the rest before the chapter's peak. Hesk calls
+   Section Four by the book and Section Nine because Wren asks. A vehicle is hunted for its own trick. The Works Yard
+   is the chapter's extreme fight: its way out is to let the things past to the shed, and its net is the Test Pilot,
+   who carries and does not fight. The hamper is Mr. Croglang's second, after the delegation's. The works manager has
+   never been inside the shed. The mill's thanks in a helmet; the crust of grey, which the Day Board's bounty still pays
+   for. At level 5: the night shift's memento from the yard's steel, tactical armour, the brassard and a hundred a
+   day, the refits in the first days of Chapter 4.
 
 ## 9. Only she can settle
 
