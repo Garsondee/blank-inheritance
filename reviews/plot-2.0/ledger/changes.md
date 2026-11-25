@@ -121,3 +121,5 @@
 - 2026-11-25 · C111: a player may play a mitflit, if they ask · added D182 · changed none · removed none
 
 - 2026-11-25 · C112: the Induction offers mitflit openly, like any people · added none · changed D182 · removed none
+
+- 2026-11-25 · C115: she took step 3 whole, every change as recommended · added D183 · changed none · removed none

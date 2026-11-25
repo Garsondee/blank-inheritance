@@ -4,6 +4,10 @@
 time if you like (D78, as you changed it). The evidence is the QA Agent's, `reviews/step3-evidence.md` (a5bc42c2),
 drawn from all three sweeps and the audit.*
 
+**Her answer, 25 November: yes to all of it, as recommended,** the five changes and the tool fixes (C115, D183): "I
+accept all your proposed recommendations entirely". And: "a continuous fixing of the process is likely to be
+something we'll have to keep returning to."
+
 ## The one thing that matters
 
 You asked for three steps: rewrite DEPTH.md, then fix "others that might be causing issues", then "your memory and

@@ -149,6 +149,10 @@ changed):
 - the standing rules shortened, so that agents spend their reading on the story;
 - memory consolidated.
 
+**She said yes to all of it on 25 November** (C115, D183): `proposals/step3-memory-and-protocols.md`, every change
+as recommended, with its three tool fixes. She expects to come back to it: "a continuous fixing of the process is
+likely to be something we'll have to keep returning to".
+
 ## Waiting for her (none of it blocks the start)
 
 - **Nozomi's court: settled.** She left it to the Boss ("You decide. I don't mind. Whatever seems sensible"), and D181
@@ -167,7 +171,8 @@ changed):
 
 ## Who does what, and what waits
 
-- **The Plot Agent writes,** at high effort, one part at a time. The Boss checks each part and commits it.
+- **The Plot Agent writes,** one part at a time, at the effort the Boss sets for each part (C115). The Boss checks
+  each part and commits it.
 - **Book One is complete** (25 November). Every scene, the haunts and the record were written fresh in parts 9 to 28,
   each checked by the Boss and committed, the last as 33eb1ff5. The treasure ruling's small edition went into the
   gallery between them (7d233a95). The record holds a row for every one of Book One's 78 landings, in the scenes'
@@ -186,9 +191,11 @@ changed):
   the live pages), and the QA Agent's closing re-check saw each one fixed (be1d3ed6). The small rounds that followed
   are in: the re-check's three lows, the Quartermaster's three holes, and the team's name taken out of the GM's text
   (532299a2). The live pages were seen served after each.
-- **Now, step 3:** the proposed changes to memory and the protocols, below, for her approval before any is made.
-  One more goes on its list: whether a ledger record brought into line with DEPTH.md should stamp the sections
-  that use it (about 115 stale-stamp warnings are left unstamped until she decides).
+- **Now, step 3, approved** (D183). In this order: the Plot Agent makes the three tool fixes, retires the stamps
+  (the 115 stale-stamp warnings go with them) and adds the check that tells the copies when DEPTH.md changes; then
+  it carries the mitflits' cold iron (C116) into DEPTH.md, the first real change the new check will see; then fewer
+  copies, then the forms. Last, the Boss writes the short "How we write" page, shown to her before anyone uses it,
+  and consolidates memory, with the Plot and Book Agents for their own documents.
 - **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
   asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
 - **Held until a slot is free:**

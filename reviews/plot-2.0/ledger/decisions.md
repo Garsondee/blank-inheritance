@@ -1443,3 +1443,10 @@ topic: table
 from: C111, C112
 in: E0, pending
 status: fixed
+
+## D183 · Step 3: one home for each fact, the stamps retired and the seals kept, and less to read
+says: Every change of the step 3 proposal (proposals/step3-memory-and-protocols.md, 204ce769), as recommended. (1) DEPTH.md is the one home: ledger/facts.md goes to the archive, and the cards' descriptions, the descriptions in the scenes' working files and the voices keep only what DEPTH.md does not say. (2) When a passage of DEPTH.md changes, the check lists the ledger records, Book pages and sheets that name the same people and things, as a warning. (3) The stamp (plot.mjs stamp, ledger/stamps.json) is retired, and the seal kept. (4) "Cannot happen" becomes an optional "Kept back", the voices' never: an optional would rather not:, and the gallery's "Knows · Never" becomes "Keeps to himself" or herself. (5) One short "How we write" page for every writer, shown to her before it is used, with PROTOCOL.md and HOUSE-STYLE.md kept as references; memory notes that say the same thing merged; a trade's notes read by that trade; and the seven house-style rules no sweep has needed moved to an appendix, word for word. With the three tool fixes: line.mjs fails, naming the file, when it cannot read a working file; reports say what a check proves; and a warning when the voices are older than the episodes they speak for. Her taste file's cap is raised a little. The process is expected to be fixed again.
+topic: method
+from: C115
+in: pending, doc:proposals/step3-memory-and-protocols.md
+status: fixed

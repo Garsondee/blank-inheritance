@@ -1290,3 +1290,27 @@ summary: Give the players loot, fun things, unique items we create, and flavour 
 words: 2026-11-25 · "The Quartermaster: Sure, let's give the players a normal SF2E experience, give them loot, give them fun things, give them unique items we create, give them flavour or RP items as long as these are things which could possibly be useful in some future scene if used creatively. I'm very generous with allowing items to be used in unusual ways. Also, please note that the fact the quartermaster found so many issues suggests that all the GM-CORE.md research and KINGMAKER.md research and the other research about the SF2E adventure is potentially wasted effort if none of our bots are regularly looking things up in there. If they had would they not have read about how scenes need things for players to claim as loot? The same with credits."; "Do not worry about exactly when things will start any more"
 status: open
 did: REWRITE.md (the Boss): for every scene from part 11 on, read its questions in PAIZO-CONTENT-COMPLETE.md and what GM-CORE.md and KINGMAKER.md say to it, and name in each report what was applied; each scene says what can be found, given or taken, and why, the Quartermaster pricing it; and each scene gives the six room to show off. Part 11 is the first. Closed when the rewrite of Book One is done.
+
+## C115 · Step 3 taken whole; the process will keep being fixed; the Boss sets each agent's effort
+when: 25 Nov 2026
+where: her message to the Boss Agent, answering the step 3 proposal (proposals/step3-memory-and-protocols.md)
+summary: She accepts every recommendation of the step 3 proposal, its five changes and its tool fixes, and expects the process to need fixing again. From now on the Boss sets each agent's effort for each piece of work: max for a big or huge task, lower by judgement for a smaller one, to preserve usage.
+words: 2026-11-25 · "I accept all your proposed recommendations entirely, all five bullet points and any tool fixes. You should also bear in mind that a continuous fixing of the process is likely to be something we'll have to keep returning to."; "if you think a task is big or even huge them set the effort of that agent to max, but if you think the request is smaller then make a judgement call and set the effort lower to preserve usage please. This is one of your boss responsibilities from now onwards."
+status: open
+did: D183, card bi-a67.74. The effort rule is in TEAM.md ("Paced by Ingram's usage") and in the Boss's memory. Closed when step 3's five changes are made.
+
+## C116 · Cold iron does not hurt mitflits, but they fear it
+when: 25 Nov 2026
+where: her message to the Boss Agent, after her answer on step 3
+summary: Cold iron does not affect mitflits the way it affects other fey, but they are shown reacting badly to it at first. They were brought up among fey whom it did burn, so they show the same fear and distress, and it is all in their heads; even the mitflits who know this still treat cold iron with something near fear, or at least respect. It is to be found a place in the wider plot: Evangeline might talk of it, and of the "cold iron" some mitflits carry in their own heads, which holds them back and keeps them civil when they should be furious.
+words: 2026-11-25 · "Mitflits don't get effected by cold iron the way other fey do. What we should do though is show Mitflits reacting to it at first."; "it's all in their heads and even the Mitflits who know this still treat Cold Iron with something bordering fear or at least respect"; "the 'Cold Iron' that some Mitflits have in their own heads, holding them back and making them civil when they should be furious"
+status: open
+did: Card bi-a67.75. The Rules Agent rules what it means at the table; the Plot Agent then carries it into DEPTH.md, after step 3's tool work: where mitflits first meet cold iron, the reason, and Evangeline. Closed when it is in DEPTH.md.
+
+## C117 · A notepad for her notes at the end of an evening; tickboxes that ask how a section ended; the clock
+when: 25 Nov 2026
+where: her message to the Boss Agent, after her answer on step 3
+summary: A GM-only macro opens a big notepad, one large text box, for notes for Claude, with a button to end the session once she has written down what the players want to do next and their thoughts. Some of the Book's tickboxes, where a section could end in several ways, open a dialogue to record what the players did. And does the clock in the middle of the screen change by itself to show the time of day? A gap to check, and to fix if it is one.
+words: 2026-11-25 · "I need a GM only macro button which is for bringing up a big notepad for me to record lots of information in for you"; "some of the check boxes for the Book automatically bring up a dialogue to let me record what the players did if that checkbox could end in multiple ways"; "Does the clock in the middle of the UI change automatically to show the time of day? This is a gap we need to check and fix if it's a gap."
+status: open
+did: The clock is a gap: the day ring moves forward by itself when a scene goes live, but only from the old plot's episode files, and no 2.0 Book page gives it a time (card bi-a67.72). The tickbox dialogue is card bi-a67.73, built on part 1's boxes (bi-a67.64); the notepad and its End the session button are card bi-lfb.13. All three for the Book Agent, in the team's second slot and never ahead of step 3, as she put them second to it.

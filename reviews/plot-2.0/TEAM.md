@@ -171,7 +171,10 @@ the last scene of a level, the level is counted against the checklist's Across a
   `FRAME-SCALE.md` being settled with her and on someone to build them into Foundry (bi-a67.36, and New agents).
 - **Paced by Ingram's usage, at any hour.** "You may work whenever you like" (22 November), nights included. But
   slowly: "work slower and less intensely" (23 November), after the line hit her five-hour limit twice in a night.
-  So at most two agents are busy at once, besides the Boss, and every agent runs at medium effort. The Boss reads her plan's limits before every hand-over,
+  So at most two agents are busy at once, besides the Boss. The Boss sets each agent's effort for each piece of work
+  it hands out (25 November, C115): "if you think a task is big or even huge them set the effort of that agent to
+  max", and a smaller one lower, by judgement, "to preserve usage"; "When you assign work you can put more thought
+  into changing the effort than I can". The Boss reads her plan's limits before every hand-over,
   and holds heavy work when the five-hour or the weekly window runs high, so that no session is cut off mid-task. The
   team may use the whole week ("Use it all", 23 November): nothing is kept back for her other projects. But near the
   top of either window, no heavy job starts that the rest of the window could not finish; it waits for the reset (the
