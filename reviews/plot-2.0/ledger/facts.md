@@ -316,6 +316,14 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    once, at dusk, alone. The mitflits greet a made recruit politely, not as family, and fuss over a mitflit recruit.
    Race two is a scene of Chapter 6. Pip, or a child from the camps, tells Gauntlight. The four's promise at
    Gauntlight is, in the players' words, that somebody will come back for them, as the old hands' script says.
+28. **Book Two's last small fills** (part 30). ◇ all, and none changes a secret. At Founding Day the penny drops for
+   the table, and the six can only suspect until the audit. Mr. Pell's new trick is the Home: its lawyers, its
+   register and the camps' letters cross his desk. Race three is a scene on Founding Day's night. At the Charter the
+   two are beside the four. The young gnoll is told a pilot who used his trick on the Soldier is his best pupil in a
+   century. The corner table gathers Book One's six roads to Manako, and he still does not say whether a pilot sits
+   there. Close to home uses Visiting Day's names. The grey building's trail runs from Shimazu's cart, the broken
+   scrapyard's agent, or Mr. Nezu. The beetle payoff is an infiltration at the grey building. At Down, more than a
+   century of blasting, and the six hear the Lid as a word only.
 
 ## 9. Only she can settle
 

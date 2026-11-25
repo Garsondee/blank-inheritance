@@ -2049,25 +2049,29 @@
   "refs": {
    "B2.C7": "2ec21fa0d4ae"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B2.C7/founding-day": {
   "refs": {
    "B2.C7/founding-day": "bb83c5554f61",
-   "S-founders": "f865ad24f2cf",
+   "S-founders": "e97ab5e64a28",
    "S-hyuck": "3b2bf8b4f481",
    "S-croglang": "4e4ef1e231dd",
-   "S-broom": "55ea0fa8a18d",
+   "S-broom": "328cb1bec425",
+   "S-lifeboat": "d882f1ac56f0",
    "S-gift": "ffbbfa7aa49a",
    "baldwin": "0fca87556af7",
-   "mayor": "bfe5c59fec96",
-   "the-six": "76202d237c4d",
+   "mayor": "26bcbf8f55ff",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
+   "pell": "e9da0752b934",
    "benefactors": "eee2c74cbbb1",
-   "croglang-hold": "ac7e4d6b54d0"
+   "croglang-hold": "ac7e4d6b54d0",
+   "counting-house": "7fa3f5479756"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "F3": {
   "refs": {
@@ -2080,69 +2084,78 @@
    "S-four-caused": "c226b3d4b9f7",
    "S-witness": "f49abc257bbe",
    "anabala": "22a97940688c",
+   "the-two": "bad6ea0f16f5",
    "the-nun": "4809806fe1fd",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "council": "3f6d66ba991e",
    "mitflits": "32b8166c4e19",
    "kurose": "deb70d82ff29",
    "otari": "0bad864fcc19"
   },
-  "on": "2026-11-17",
-  "how": "tenth edition: changed paragraphs read back from the file; every mention of the nun re-read against D114; Chapter 17 rewritten from D115 and read back"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B2.C7/the-corner-table": {
   "refs": {
    "B2.C7/the-corner-table": "0916c948d923",
    "S-manako": "36be3f6b3bb5",
    "manako": "0ba5c83e5414",
-   "directorate": "d7751d33258b"
+   "young-one": "88a25d3051a4",
+   "directorate": "d7751d33258b",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B2.C7/close-to-home": {
   "refs": {
    "B2.C7/close-to-home": "db4214cc5c08",
    "watcher": "d462577a8f6a",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
+   "chalk": "5f135470a3d8",
    "freelances": "6a40245aa8c6"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B2.C8": {
   "refs": {
    "B2.C8": "a7b6899b8e72"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B2.C8/the-grey-building": {
   "refs": {
    "B2.C8/the-grey-building": "8545bae1871a",
    "S-sleepers": "8c9a925e3a86",
-   "S-evangeline": "782d5cf026da",
+   "S-evangeline": "742d3d5f1218",
    "baldwin": "0fca87556af7",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
+   "fixer": "7a683d8d095a",
+   "pip": "63af8416b6d2",
    "bobbin": "af57c7f540a7",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
+   "shimazu": "cf820112cdd5",
    "mitflits": "32b8166c4e19",
    "old-hands": "3be2e0c68d40",
    "minkai": "df39ad054172",
-   "otari": "0bad864fcc19"
+   "otari": "0bad864fcc19",
+   "counting-house": "7fa3f5479756"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B2.C8/the-line-on-the-map": {
   "refs": {
    "B2.C8/the-line-on-the-map": "7e958896b595",
    "S-second-ship": "62283a048f35",
-   "S-watcher": "5d362f728239",
-   "S-call": "f5565661e2e5"
+   "S-watcher": "8dcbcc07c807",
+   "S-call": "0f05b0724559"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B2.C8/down": {
   "refs": {
@@ -2150,19 +2163,20 @@
    "E-hull-reached": "9b6e362c1831",
    "S-second-ship": "62283a048f35",
    "S-shaft": "17596ead4986",
-   "S-watcher": "5d362f728239",
-   "S-call": "f5565661e2e5",
-   "S-lid": "502fa695d5d6",
+   "S-watcher": "8dcbcc07c807",
+   "S-call": "0f05b0724559",
+   "S-lid": "6bc54cf098c6",
+   "S-research": "0f4376997b79",
    "S-mail": "ddf3f6dcb350",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "mitflits": "32b8166c4e19",
    "rock": "c715517c895e",
    "shaft": "30df390ee62d",
    "lid": "0cfacb0dcf95"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B3": {
   "refs": {
@@ -2825,10 +2839,11 @@
   "refs": {
    "B2.C7/the-challenge": "c16deecd07c8",
    "S-hyuck": "3b2bf8b4f481",
-   "the-six": "76202d237c4d"
+   "soldier": "20b60d0240ea",
+   "the-six": "0e4cdaa988f2"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C15/the-benefactor": {
   "refs": {
@@ -4417,6 +4432,15 @@
  "B2.C6/the-second-beetle-race": {
   "refs": {
    "B2.C6/the-second-beetle-race": "7f4e030bcc90",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B2.C7/the-third-beetle-race": {
+  "refs": {
+   "B2.C7/the-third-beetle-race": "9009e3303377",
    "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19"
   },

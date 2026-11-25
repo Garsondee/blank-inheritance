@@ -482,6 +482,10 @@ kind: scene
 key: yes
 beat: Mr. Croglang thanks the six warmly. Four players hear his voice, and go very quiet.
 
+## B2.C7/the-third-beetle-race · The third beetle race
+kind: scene
+beat: Race three, the night of Founding Day, through the drill hall past the four draped chairs, with the founders in the crowd under their island names (scenes/beetle-races.md, C90).
+
 ## F3 · Flashback 3 · The Charter
 kind: flashback
 key: yes
