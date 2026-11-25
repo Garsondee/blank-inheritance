@@ -1,7 +1,8 @@
-# Kamo-ya: the quacking shop (Book One, a liberty errand) · recorded, not built
+# Kamo-ya: the quacking shop (Book One, a liberty errand) · in the story, Book One, Chapter 2
 
 *The Plot Agent, 24 November 2026, from her story talk of that night (C84, C85). Her words are in DEPTH.md's Kept for
-later. Nothing here is in the story yet: it is written when its scene comes down the line. What is marked ◇ is mine.*
+later. Its scene is now in DEPTH.md (Liberty in the fortnight: Kamo-ya); this file is the record of how it was made,
+and DEPTH.md wins wherever they differ. What is marked ◇ is mine.*
 
 ## What it is
 
@@ -20,11 +21,11 @@ while the rest must go by more ordinary means.
 
 ## Where it goes ◇
 
-Book One, Chapter Two (The Fortnight) or Three: an errand found on a liberty, in the hour a day that is theirs. It
-needs nothing from the main plot, and it can sit in any week. Its place, a corner shop on a busy tram street, is the
-Map Agent's to site. Its song exists, sung by Ingram's own duck (Pixabay's "Duck Quack", see CREDITS.md):
-`sketches/kamo-ya-quack-song-real-duck.ogg`, from `tools/audio-sketches/quack-song.mjs --sample`. The first,
-synthesised version is `sketches/kamo-ya-quack-song.wav`.
+Book One, Chapter Two (The Fortnight), where DEPTH.md has put it: an errand found on a liberty, in the hour a day
+that is theirs. It needs nothing from the main plot, and it can sit in any week. Its place, a corner shop on a busy
+tram street, is the Map Agent's to site. Its song exists, sung by Ingram's own duck (Pixabay's "Duck Quack", see
+CREDITS.md): `sketches/kamo-ya-quack-song-real-duck.ogg`, from `tools/audio-sketches/quack-song.mjs --sample`. The
+first, synthesised version is `sketches/kamo-ya-quack-song.wav`.
 
 ## The people ◇ (from the Boss's draft; her rule: both employees not human)
 

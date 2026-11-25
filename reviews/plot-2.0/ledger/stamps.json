@@ -167,10 +167,10 @@
    "E-baldwin-manor": "151b1adb0cd3",
    "E-to-the-ship": "35f0a3c63be9",
    "E-vial-asked": "191844364be2",
-   "hyuck": "9a2d5c7d6847",
-   "rupiah": "3129f5721102",
-   "shucks": "9918f7effcb5",
-   "anabala": "22a97940688c",
+   "hyuck": "db6c70a633e5",
+   "rupiah": "858fb417a249",
+   "shucks": "48e91f4d3c45",
+   "anabala": "d17a01ad4665",
    "baldwin": "0fca87556af7",
    "the-nun": "4809806fe1fd",
    "regina-key": "90da1e4b1b4a",
@@ -182,7 +182,7 @@
    "otari": "0bad864fcc19"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the third sweep's rest (tools/edition/sweep3-rest.mjs): the changed passage read back in its section, against the ledger as this round leaves it"
  },
  "P1.8": {
   "refs": {
@@ -4108,12 +4108,12 @@
  "B1/the-gallery": {
   "refs": {
    "B1/the-gallery": "e760bc2fa642",
-   "shucks": "9918f7effcb5",
+   "shucks": "48e91f4d3c45",
    "evangeline": "22830a1e056c",
    "mother": "1732ed2d08a3",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "brack": "3e5c75476b55",
    "nobu": "bd7009854fdd",
    "kanbara": "39e3124507aa",
@@ -4137,11 +4137,12 @@
    "kurose": "deb70d82ff29",
    "bell-office": "362f799b9d92",
    "paper-lantern": "7eb6df0e2cd8",
+   "dawnflower": "56e8809aaf9f",
    "gifts": "e91d7b42132f",
    "gen-two": "94b1a75472b6"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the third sweep's rest (tools/edition/sweep3-rest.mjs): the changed passage read back in its section, against the ledger as this round leaves it"
  },
  "P0/before-you-read": {
   "refs": {
@@ -4254,7 +4255,7 @@
   "refs": {
    "B1.C2/liberty-in-the-fortnight-the-beetle-race": "af79679c5c8c",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "nobu": "bd7009854fdd",
    "taka": "7cc0c6a0023d",
    "tomo": "2ec2987fd923",
@@ -4264,7 +4265,7 @@
    "rock": "c715517c895e"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "the third sweep's rest (tools/edition/sweep3-rest.mjs): the changed passage read back in its section, against the ledger as this round leaves it"
  },
  "P3/kept-for-later-your-words-waiting-for-their-scenes": {
   "refs": {

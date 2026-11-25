@@ -331,10 +331,11 @@ war between kingdoms. Its own advice for a table that does not want army rules i
 the background, and to decide the war by the heroes' own fight. If a later Book of ours has a war, or a battle for
 the whole city, that is the trick to use.
 
-Time is the other difference. Kingmaker is years long in the story: months of rule between events, and a chapter
-may begin a year, or five, after the last. Book One is five weeks for six levels, and `DEPTH.md` says so itself:
-"Six levels in five weeks is very fast". A long campaign needs somewhere for time to pass. Kingmaker puts it in
-the kingdom's months. The later Books will need seasons of their own.
+Time is the other difference. Kingmaker is years long in the story: months of rule between events, and a chapter may
+begin a year, or five, after the last. Book One is about five weeks for six levels (Bell Street falls about four
+weeks after the first morning), and `DEPTH.md` says so itself: "Six levels in five weeks is very fast". A long
+campaign needs somewhere for time to pass. Kingmaker puts it in the kingdom's months. The later Books will need
+seasons of their own.
 
 ## 10. The yardstick
 

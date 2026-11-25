@@ -1,9 +1,10 @@
-# The beetle races (Books One and Two: three races on the island, and a payoff) · recorded, not built
+# The beetle races (Books One and Two: three races on the island, and a payoff) · in the story, Book One, Chapter 2, and Book Two
 
 *The Plot Agent, 24 November 2026, from her two messages to the Boss Agent that day (C89, C90), and the Boss's
-hand-over. Her words are in DEPTH.md's Kept for later. Nothing here is in the story yet: it is written when its
-scenes come down the line. What is marked ◇ is mine; what is marked "the Boss's draft" was offered to her, and she
-neither took it nor refused it.*
+hand-over. Her words are in DEPTH.md's Kept for later. The races are now in DEPTH.md (Book One's Liberty in the
+fortnight: the beetle race; Book Two's second and third races); this file is the record of how they were made, and
+DEPTH.md wins wherever they differ. What is marked ◇ is mine; what is marked "the Boss's draft" was offered to her,
+and she neither took it nor refused it.*
 
 ## The hand-over
 
@@ -58,7 +59,7 @@ Book One's warehouse is untouched: it needs nothing from the beetles.
 - **Race one: Book One, Chapter 2, The Fortnight,** on an island liberty ◇. It is a night at one of the island's
   own haunts, so it is open even to a recruit on a charge, who has liberty on the island only; a recruit on
   defaulters' parade has none, and watches from the bunk. Somebody mentions it in the mess; the six are offered a
-  beetle each. Low stakes: a week's pay, a regular's better opinion, a rematch offered. This is the one that is
+  beetle each. Low stakes: a week's allowance, a regular's better opinion, a rematch offered. This is the one that is
   built with Book One, at Book One's depth.
 - **Race two: Book Two, Chapter 6, The Show,** on the island, while the city has a sky full of eyes ◇. Bigger: more
   traps, a longer course, a rival section's team, and the inspection (the Boss's draft). ◇ The mitflits of the
@@ -241,7 +242,7 @@ effects: a rider's hero point is theirs, not a charm (plot hole 2, ruled).
   spell does. A Small drinker needs half a capful, and the labs write it down. A pocketed capful is a find worth 120
   credits, counted with the level's finds (`GM-CORE.md`, direction 13, as ruled). It works the same off the Rock. The
   Quartermaster prices it, and the NPC Agent or the builder makes it.
-- **The stake.** A week's pay to enter: 175 credits at level 3 (Rule · The allowance), into a pot that the winning
+- **The stake.** A week's allowance to enter: 175 credits at level 3 (Rule · The allowance), into a pot that the winning
   rider takes. A pot of six riders and three rivals is 1,575 credits. It is winnings, counted with the finds, and
   only what the six win counts. That is about half of level 3's finds for the six, so the Quartermaster places that
   much less elsewhere in the level when the six win it.
@@ -272,4 +273,4 @@ Every number grows with the six, from GM Core's tables. Only race one is built n
 | Obstacles | 6, GM Core's short chase | 8, its medium chase | 10, its long chase | ◇ GM Core's infiltration, not a chase: crossing unseen and asking each worker, built then |
 | Rivals | three of the labs' riders | the labs' three and a rival section's team of three, whose crew fouls every round from round 1 | both, and the guards, who must not be seen there | the firm's alarms and its men |
 | New | | the inspection, an obstacle for everyone at once (Stealth, easy, to freeze under a crate; Deception, standard, for a helper to cover) and two new traps; Bobbin's mitflits, who need no draught | the drill hall, past the four draped chairs; the Founders in the crowd | every trick of the races, for real |
-| The stake | a week's pay | ◇ a week's pay at level 7, and the rival section's pride | ◇ the island's pride | the workers' choice |
+| The stake | a week's allowance | ◇ a week's allowance at level 7, and the rival section's pride | ◇ the island's pride | the workers' choice |

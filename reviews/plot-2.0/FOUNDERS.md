@@ -164,25 +164,26 @@ them S.
 
 **What he carries, and how the six can help.**
 
-1. **The missing hand** (yours: C56; D125, D128). The six find where it lives, in Book Two. It will not go home.
-   ◇ What would bring it home is the thing it left over: the doctor saying out loud a truth he filed. The chance
-   comes at the Glass Shoal, where "One of the Returned will ask a founder why, and the founder cannot say that
-   they did not know." If the doctor is the founder asked, and answers truly in front of the beach, the hand comes
-   home, once it has fetched its goddess's arm out of the rift (yours: "Shuck's hand could be almost smitten with
-   what it sees is a hand, on it's own in need of rescue"). *Change:* yes, by Book Three. *Mechanics, later:* with
-   two hands again the night ward patches better.
-2. **The chemist he signed out, and the two who live on his chemistry.** ◇ The second standing order is already
-   mine in Part One, section 13: for thirty-seven years the doctor has bought Manako's preparation to keep the two
-   who came back alive, and "The doctor knows whom he buys from." In Book One nobody shows him the grey paste: it
-   goes to the police under its stores slip. In Chapter Four the quartermaster keeps his promise and tells him
-   whose crates they are. From that night he knows that the gentle old chemist he signed out is behind the cult the
-   city fears, and he says nothing. Two friends of two hundred years live on that supply, and he believes that the
-   old man means no harm, which is true. (The two who came back are your two new players' characters, so this
-   silence keeps two of your players' own past selves alive. Their players can know it long before the six do.)
-   *How the six can help:* find the two another supply (by Book Four the things "are making their own Sap now");
-   bring Manako in from the cold, which the Waking needs anyway; or tell the truth for him. And they can give him
-   the chance to say to the old man, in front of somebody: you saw what you saw, and I wrote overwork. He is on
-   Cicada's list because of that word.
+1. **The missing hand** (yours: C56; D125, D128). The six find where it lives, in Book Two. It will not go home. ◇
+   What would bring it home is the thing it left over: the doctor saying out loud a truth he filed. The chance comes
+   at the Glass Shoal, where "One of the Returned will ask a founder why, and the founder cannot say that they did
+   not know." If the doctor is the founder asked, and answers truly in front of the beach, the hand comes home, once
+   it has fetched its goddess's arm out of the rift (yours: "Shuck's hand could be almost smitten with what it sees
+   is a hand, on it's own in need of rescue"). *Change:* yes, by Book Three. *Mechanics, later:* with two hands again
+   the night ward patches better.
+2. **The chemist he signed out, and the two who live on his chemistry.** ◇ The second standing order is already mine
+   in Part One, section 13: for thirty-seven years the doctor has bought Manako's preparation to keep the two who
+   came back alive, and "The doctor knows whom he buys from." In Book One nobody shows him the grey paste: the
+   drain's crate goes to the police under its stores slip, and the Point's grey crate, if the six send it to Medical,
+   comes back as *Known. R.*, answered by his hand and not by him. In Chapter Four the quartermaster keeps his
+   promise and tells him whose crates they are. From that night he knows that the gentle old chemist he signed out is
+   behind the cult the city fears, and he says nothing. Two friends of two hundred years live on that supply, and he
+   believes that the old man means no harm, which is true. (The two who came back are your two new players'
+   characters, so this silence keeps two of your players' own past selves alive. Their players can know it long
+   before the six do.) *How the six can help:* find the two another supply (by Book Four the things "are making their
+   own Sap now"); bring Manako in from the cold, which the Waking needs anyway; or tell the truth for him. And they
+   can give him the chance to say to the old man, in front of somebody: you saw what you saw, and I wrote overwork.
+   He is on Cicada's list because of that word.
 3. **The screen** (yours). Six children in machines, on a test he does not trust. Every question they ask him is
    written down, and in Book Two he answers each of them, in order. It is in `DEPTH.md` already.
 
@@ -614,11 +615,12 @@ a city.
 ### 11.6 Q17 and Q18
 
 - **Q17,** the cold open. The reader agrees with my advice, the bead. One small thing from it is worth taking: the
-  lines on Steve's screen say *Look back at your friends*. Make it *Look back*, so that whom Hyuck looks back at,
-  the three or all five, is Steve's to choose. Q17 still waits for you.
+  lines on Steve's screen say *Look back at your friends*. Make it *Look back*, so that whom Hyuck looks back at, the
+  three or all five, is Steve's to choose. Q17 is answered: the bead (D167).
 - **Q18,** what the two remember. The reader's catch is real. Part One, section 9, keeps the two on a leash because
   they "know the worst secret in the world", and that breaks if they come out remembering nothing. **Direction** ◇:
   change one word, so that they *are* the worst secret in the world. Two people who walked out of a rift alive are
-  the proof, whatever they remember, and then either answer works. And for the mechanics pass: the four were about
-  level eight at your table, so the two will be handed level-eight casters for the Proof. Give them short sheets with
-  a few signature spells, made ready beforehand. Q18 still waits for the two players.
+  the proof, whatever they remember, and then either answer works. Q18 is answered: the two come out with a sort of
+  amnesia, and their memories come back slowly; their classes, names and pasts are their players' own (D163), and
+  their sheets are made for them and handed over complete (D164), of whatever class those players choose, never as
+  casters fixed in advance.

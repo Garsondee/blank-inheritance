@@ -291,7 +291,7 @@ fears: Failing a duty. His own goddess's bell rang once, on the night of the thi
 never: Bend the treaty. Fire first. Be discourteous.
 knows: That last spring the garrison sealed the city on the Directorate's word, for nothing. That this spring something came, and the Directorate calls it nothing. *If they went:* If one of the six put a machine on the waterfront, to lift the tram clear or stand in the street, he watched it from the garrison's steps. *If they obeyed:* No machine of theirs left the island's shore.
 says: Then the Empress rang, for a duty about to be failed. I take it that she meant mine. I will give them the harbour, one week at a time, and I will be standing in it.
-next: Grants the standing leave for the harbour mile within the week, and renews it in person. *If they went:* If a machine stood on the waterfront and the six tell him so plainly, the leave is born of it; if they deny it, he writes the denial down, and the leave comes a week later, to the letter. Is at the Point with a notebook.
+next: Grants the standing leave for the harbour mile within the week, and renews it in person. Is at the Point with a notebook. *If they went:* If a machine stood on the waterfront and the six tell him so plainly, the leave is born of it; if they deny it, he writes the denial down, and the leave comes a week later, to the letter.
 see: At the top of the shingle at the Point, exactly where the harbour mile begins, with a notebook.
 change: Whatever is done on that shoal goes into the notebook, and the notebook goes to the fort.
 sway: If the Sprats were left alone, it says so, and the mile is renewed without a question.

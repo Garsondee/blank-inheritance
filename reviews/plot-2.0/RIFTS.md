@@ -16,7 +16,8 @@ pieces together.
 - The four caused the first rift themselves. A vial of the ship's fuel was thrown in a fight and broken (D54). A
   court found them guilty, and the record was sealed.
 - They crushed the rift knowing that the people inside it were alive. They kept what was left of it, the bead, and
-  they kept three of the ship's guns. ("It says you kept the guns. Tell me why," history asks them after Whale Night.)
+  they kept three of the Nine Gifts that were Baldwin's work, under the donors' crests (S-gifts). ("It says you kept
+  the guns. Tell me why," history asks them after Whale Night.)
 - In 4771 they laid a second vial of that fuel down in the Shaft under the Rock, under a warning they carved
   themselves (Flashback 6).
 - In 4786 the Directorate finished a weapon of its own, built from study of that second vial: the Lid, which fights a
@@ -144,9 +145,9 @@ Directorate they founded: they risked causing the Second Impact themselves.
 oracle of the Cosmos, reads the future at full strength, so that the four would stop if their work would end in the
 Second Impact. Every reading came back clear. The blind spot is one the story already has: divine sight cannot see
 anything that runs through the makers' work, which is why the bells never ring for the Unrung. Baldwin has lived on
-the makers' medicine for a century, and his Benefactor is built from the makers' drawings. To the augury he is not
-there. The four covered themselves against every danger they could see, and the one that came was the one no god
-can see.
+the makers' medicine since 4741, a hundred and eighty years, and his Benefactor is built from the makers' drawings.
+To the augury he is not there. The four covered themselves against every danger they could see, and the one that came
+was the one no god can see.
 
 **Who could hold it over them, and when** ◇:
 
@@ -165,18 +166,24 @@ can see.
 - *Boiler work:* the cover for a test, since the first one was filed as a boiler explosion.
 - *The Lid:* the machine's public name.
 
-**Breadcrumbs, scene by scene** ◇, so that the table learns slowly:
+**Breadcrumbs, scene by scene** ◇, so that the table learns slowly. As DEPTH.md stands after the rewrite (25
+November), 1, 3, 6 and 8 are taken, 7 in part, and 2, 4, 5 and 9 are not: neither the elf's book of tables, nor a
+file marked *Gently*, nor the name *the Almanac*, nor Baldwin's use of the word is in the story. They stay here as
+proposals, and nothing rests on them:
 
-1. *The Mind's Eye:* the wireless reads the count with the weather. Nothing more, yet.
-2. *Assembly:* the elf on the platform, watching, with a thin book of tables under his arm.
-3. *The stores audit (Chapter Two):* the fitter keeps her count in two books.
-4. *What irregular means (Chapter Four):* a file in Medical with one word on its spine, *Gently*.
+1. *The Mind's Eye:* the wireless reads the count with the weather. Nothing more, yet. (Taken: Part One, section 15,
+   and the dawn.)
+2. *Assembly:* the elf on the platform, watching, with a thin book of tables under his arm. (Not taken.)
+3. *The stores audit (Chapter Two):* the fitter keeps her count in two books. (Taken.)
+4. *What irregular means (Chapter Four):* a file in Medical with one word on its spine, *Gently*. (Not taken.)
 5. *A hand on a kite (Book Two):* Rand's archive has a shelf labelled *Almanac*, every volume full of weather that
-   never happened.
-6. *Down (Book Two):* an official lets slip the word *the Lid*.
-7. *The nine doors (Book Three):* the Lid shown, and a requisition for *boiler work* signed by a founder.
+   never happened. (Not taken.)
+6. *Down (Book Two):* an official lets slip the word *the Lid*. (Taken.)
+7. *The nine doors (Book Three):* the Lid shown, and a requisition for *boiler work* signed by a founder. (The Lid
+   and its boiler-explosion cover are taken; the requisition is not.)
 8. *The Glass Shoal (Book Three):* the green ink, *gently*; the Returned, and what they saw; and a founder's answer.
-9. *The ransom (Book Four):* Baldwin knows the word, and uses it.
+   (Taken.)
+9. *The ransom (Book Four):* Baldwin knows the word, and uses it. (Not taken.)
 
 ## A second choice that is yours: what Baldwin does with the secret at the ransom
 

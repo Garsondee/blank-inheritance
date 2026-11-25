@@ -12,18 +12,18 @@ A card says only what `DEPTH.md` says. Nothing here was taken from the old plot.
 
 ## hyuck · Hyuck
 kind: person
-names: Hyuck | the Test Pilot | the Harbour Gnoll
+names: Hyuck | Hyuck Bonebox | the Test Pilot | the Harbour Gnoll
 is: A founder: a gnoll, who talks to his ancestors. He has lost count of his bodies (this is his sixth, he says, or his seventh), each won in his people's wrestling match of wills, and he carries the spirits of the young gnolls who lost to him and stayed. On the island he is only the Test Pilot: the worst one it has, in the worst machine it has. In Book One he teaches the six what is in no manual. He is also the hero of the harbour statue, which the city calls the Harbour Gnoll and takes for an unknown pilot of Whale Night: it shows a body he no longer wears. He has carried the bead in his coat for two hundred years.
 
 ## rupiah · Rupiah
 kind: person
-names: Rupiah
-is: A founder: an elf oracle, the son of elvish nobility, who asked the gods where it would happen again. The elf at the far end of the platform, who watches and does not speak. He is the administrator, and the stern boss, and at night, incognito, he plays his flute in the city: in Book One he takes charge of the benefactors' visit, and asks the six for an account of the third day that is worth paying for.
+names: Rupiah | the Star Singer
+is: A founder: a whisper elf, an oracle, the son of elvish nobility, who asked the gods where it would happen again. The elf at the far end of the platform, who watches and does not speak. He is the administrator, and the stern boss, and at night, incognito, he plays his flute in the city: in Book One he takes charge of the benefactors' visit, and asks the six for an account of the third day that is worth paying for.
 
 ## shucks · Shucks
 kind: person
-names: Shucks | Doctor Mordant | Mordant
-is: A founder: a skeleton with a rogue's past and a doctor's hands. Head of medical. He takes the six's blood. He is very honest: what he may not say, he says he may not, and the founders' secrets he leaves unsaid. His blood screen is new this spring: the six were the first people he ever tried it on.
+names: Shucks | Shucks Mord | Doctor Mordant | Mordant
+is: A founder: a skeleton with a rogue's past and a doctor's hands, who climbed out of his own tomb. Head of medical. He takes the six's blood. He is very honest: what he may not say, he says he may not, and the founders' secrets he leaves unsaid. His blood screen is new this spring: the six were the first people he ever tried it on.
 
 ## rand · Rand
 kind: person
@@ -32,10 +32,10 @@ is: Shucks's right hand, with a life of its own, gone rogue: it lives hidden som
 
 ## anabala · Anabala
 kind: person
-names: Anabala
+names: Anabala | Anabala Macthata
 born: 4130~
 ages: 591@4721, 791@4921
-is: A founder: a mitflit, and the Council's engineer. She designed the Frames. Not part of the Directorate. Everything she does is aimed at giving her people the chance to go home, as a choice and never an order. She started the Gen Two programme and ended it, so that her people would not be made soldiers, and she keeps their gift for the makers' technology as secret as she can. She and the fitter have worked together for years, and do not get on: she has a bad feeling, and misreads it. She does not sail with the fitter: from then on she is the mitflit the six still have. An NPC in the present, and played by her old player in the flashbacks.
+is: A founder: a mitflit with fire in her blood, and the Council's engineer. She designed the Frames. Not part of the Directorate. Everything she does is aimed at giving her people the chance to go home, as a choice and never an order. She started the Gen Two programme and ended it, so that her people would not be made soldiers, and she keeps their gift for the makers' technology as secret as she can. She and the fitter have worked together for years, and do not get on: she has a bad feeling, and misreads it. She does not sail with the fitter: from then on she is the mitflit the six still have. An NPC in the present, and played by her old player in the flashbacks.
 
 ## abraxas · Abraxas
 kind: person

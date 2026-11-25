@@ -190,7 +190,7 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Directorate "which has machines"; a Fey called by three knocks and a bowl of milk at midnight; the lucky duck sings
    wherever it is taken, and Ondine watches what it watches; Gon's coupons; a gnome hears the Bleaching in the song. At
    the race: two unnamed technicians from the labs keep the book; Tomo and Taka a side book; Nobu's tiny saddles; Wren
-   calls it; a week's allowance to enter (8.34); a mitflit needs half a capful.
+   calls it; a week's allowance to enter (8.34); a Small rider, a mitflit above all, needs half a capful.
 13. **Episode Three's small fills, Scenes 1 to 4** (part 15). ◇ all, and none changes a secret. The Empress's temple
    signs the bell-post's statement without a pause, because her stroke fell on the fourth day's count. If they
    obeyed, the papers' photograph is the waterfront after, with no name for the pilots; on the hill Dame Sabine asks
@@ -373,6 +373,13 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Point has two crates and a stave. The notice on the board reads LEFT SERVICE WITHOUT LEAVE. A table that gave
    Takamine no word gets the police's, *occurrence*. Bell Street's stewards are about a hundred. The elf's instrument
    is the flute.
+35. **The third sweep's rest** (reviews/depth-sweep-3-documents.md). ◇ all but the founders' names, and none changes
+   a secret. The count is of the counted bells, so it runs to nineteen: the night's count is read at dawn, and again
+   whenever it changes. The children's rhyme is older than the rule of 4798, and its twenty is the day that every
+   bell rings, the Dawnflower with them. The founders' full names are their players' own, from the old table's sheets
+   (sources/the-trouble-with-mitflits.md): Hyuck Bonebox; Rupiah, the Star Singer, a whisper elf; Shucks Mord, who
+   climbed out of his own tomb, Doctor Mordant on the island; Anabala Macthata, a mitflit with fire in her blood. A
+   Small rider needs half a capful, a mitflit above all.
 
 ## 9. Only she can settle
 

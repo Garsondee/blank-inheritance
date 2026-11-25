@@ -593,9 +593,10 @@ always will.)
 ## 7. The old campaign · spring and summer 4721
 
 In the spring of 4721 four people who had no business being friends met at Otari, beside the ruined keep of
-Gauntlight. A gnoll called Hyuck, who talked to his ancestors. An elf called Rupiah, an oracle travelling as a
-performer under a false name. A skeleton with a rogue's past and a doctor's hands, Shucks. And Anabala, who had
-recruited the other three because of what a lord was doing to her people.
+Gauntlight. A gnoll called Hyuck Bonebox, who talked to his ancestors. A whisper elf called Rupiah, the Star
+Singer, an oracle travelling as a performer under a false name. A skeleton with a rogue's past and a doctor's
+hands, Shucks Mord, who had climbed out of his own tomb. And Anabala Macthata, a mitflit with fire in her blood,
+who had recruited the other three because of what a lord was doing to her people.
 
 What follows really happened, at your own table, and is fixed.
 
@@ -2640,12 +2641,16 @@ Legal Lore) are ordinary ones.
 his user can see, or a whisper, never the shared screen. Its words: *Go down. Find what is left of it. Pick it up.
 Look back at your friends. Put it in your coat.*
 
-**Rule · The count.** How many of the twenty bells rang in the night, drawn by the Bell Office's twenty pens and
-read on every kitchen wireless at dawn, with the weather. The rhyme that every child in Kurose knows teaches it,
-and each card that changes with the count names this rule.
+**Rule · The count.** How many of the counted bells have rung. Through the night the Bell Office's twenty pens,
+one for each bell, draw every stroke on a strip; at dawn the night's count is read on every kitchen wireless, with
+the weather, and the radio reads it again whenever it changes. The Dawnflower is drawn with the rest, and is
+*recorded, and not counted* (since 4798), so the count runs to nineteen. The rhyme that every child in Kurose
+knows teaches it, and each card that changes with the count names this rule.
 
-- **Its numbers.** One for a bad day; three and run home; seven's the red count; twenty's the end. On a three the
-  Duty Lance is at one hour's notice, with its crews in the mess; on a nought it stands down altogether.
+- **Its numbers.** One for a bad day; three and run home; seven's the red count; twenty's the end. The rhyme is
+  older than the rule of 4798, from the years when all twenty were counted: its twenty is the day that every bell
+  rings, the Dawnflower with them. On a three the Duty Lance is at one hour's notice, with its crews in the mess;
+  on a nought it stands down altogether.
 - **In the rules.** The count is never rolled. It is the story's, set day by day, and the GM reads it out. What
   changes with it in a scene is written in that scene's own card, never here.
 - **What it keeps back.** What a nought can mean is the story's secret, and no card may let a check find it before
@@ -2707,7 +2712,8 @@ Starts indifferent.
 
 **Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, a very honest man: what he
 may not say, he says he may not, and what the founders keep, he leaves unsaid. Starts indifferent to the six, and
-friendly to a hidden recruit once he has told them (D161).
+friendly to a hidden recruit once he has told them (D161). He is the founder Shucks Mord, under the name the
+island knows, and nobody on the island says so.
 
 - **Wins.** Honesty; and accepting the rule he keeps without pushing him to break it.
 - **Loses.** Trying to trick or press him into breaking it; going through his papers.
@@ -5610,8 +5616,8 @@ trick of the races comes back once more, for real. `scenes/beetle-races.md` has 
 
 (Where it bends for the six you have. A Night-Ward Orderly can patch a rider between laps. A Hiring-Hall Runner
 knows which of the labs' technicians cheats, and how. A Back-Street Showman can make a beetle look faster than it
-is. A mitflit recruit (D182) is the one rider who needs only half a capful, and the labs write it down. A Tug-Yard
-Hand knows that a beetle turns the way a lighter does, against the current.)
+is. A recruit of a Small people, a mitflit (D182) above all, needs only half a capful, and the labs write it down.
+A Tug-Yard Hand knows that a beetle turns the way a lighter does, against the current.)
 
 **What can be found, given or taken.** *The pot,* for the winning rider: winnings, counted with the finds. *Tomo's
 side book's payout,* for anybody who bet well. *A tiny saddle,* each, from Nobu, which they keep, and which fits a
