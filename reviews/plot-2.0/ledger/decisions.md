@@ -1485,3 +1485,10 @@ topic: method
 from: C125
 in: P1/the-people, B1/the-people-of-book-one, B1/the-gallery, P0/before-you-read
 status: fixed
+
+## D189 · The house is reorganised in place: an inventory, the plot in a top-level home, and an attic for the old
+says: The whole project, documents, tools and data alike, is reorganised inside this repository, not in a fresh folder, because memory, the board, the deploy, the rig, the reader and the tests are tied to it, and git keeps every change recoverable. First an inventory sorts every folder and loose file into live, reference or old, with the evidence for each. Then the plot's folder leaves reviews/ for a top-level home, with every path that names it updated. Then what is old moves, in small batches with the tests passing after each and the auto-sync paused, into one attic folder with an index of what each thing was and why it left; default searches skip it. What the live game needs stays where the deploy expects it.
+topic: method
+from: C126
+in: pending
+status: fixed

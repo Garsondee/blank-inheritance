@@ -1378,3 +1378,11 @@ summary: The .ignore file, done too. And a profile in DEPTH.md for every plot-cr
 words: 2026-11-25 · "Do the .ignore file too"; "Should we include profiles in DEPTH.md for all the most plot important characters with their timeline / history at the start of that profile?"; "any that are plot critical or who are holding important private information that needs to be revealed only at the correct time"
 status: done
 did: The .ignore file (a68ed787). D188: twenty-four profiles in DEPTH.md's The people, at the end of Part One, and one of the four founders together. Each opens with the person's dated events and the secrets they hold or are, written from the ledger by plot.mjs profiles, then who they are and what they want, moved from The people of Book One and the gallery, which point to them, then where the story tells them. Ondine and Hinata gained cards, and the four founders a card together.
+
+## C126 · Sweep the whole project, documents and tools alike; give the plot an authoritative home; quarantine the old
+when: 25 Nov 2026
+where: her questions to the Boss Agent, and her answer to its recommendation
+summary: A sweep of every folder and loose file, documents, tools and everything else: quarantine what is outdated where it can be recovered, so bad things cannot infect good. The plot's documents live in a folder that reads as part of a review, which sounds less authoritative than somewhere more organised. Of a fresh project folder or a reorganisation in place, she chose in place.
+words: 2026-11-25 · "Would it make sense to do a sweep of directories and loose files?"; "notice how the whole of the project is now based on concepts which live inside of folder which indicates it's part of a review. That sounds less authoritative than if we have the same documents somewhere more organized."; "I'm talking documents, I'm talking about tools and everything else."; she pressed "Reorganise in place"
+status: open
+did: D189. Card bi-a67.83. Closed when the inventory is done, the plot has its new home and the old is in the attic.
