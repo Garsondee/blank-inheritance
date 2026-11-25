@@ -15,6 +15,7 @@ import {
   flagIsSet,
   isClosed,
   isRead,
+  isTicked,
   listNames,
   picksFor,
   resultsFor,
@@ -22,6 +23,9 @@ import {
 } from "./state.mjs";
 
 export const TABS = Object.freeze(["open", "play", "land"]);
+
+/** The tickbox at the head of a section (core/book/sections.mjs for the keys). */
+const tickOf = (state, sceneId, key) => ({ key, on: isTicked(state, sceneId, key) });
 
 export const SHAPES = Object.freeze({
   speech: { label: "Speech", icon: "fa-scroll" },
@@ -137,6 +141,7 @@ function leverView(scene, lever, state, idx, partyNames, because = []) {
   return {
     ...lever,
     askEach: lever.each === true,
+    tick: tickOf(state, scene.id, `lever:${lever.id}`),
     readId: lever.read?.length ? `lever:${lever.id}` : null,
     isRead: lever.read?.length ? isRead(state, scene.id, `lever:${lever.id}`) : false,
     because: because.filter((b) => b.lever === lever.id).map(({ text, who }) => ({ text, who })),
@@ -161,6 +166,7 @@ function personView(scene, person, state, idx) {
   const step = attitudeOf(state, person.id, idx.cast);
   return {
     ...merged,
+    tick: tickOf(state, scene.id, `person:${person.id}`),
     attitude: step,
     attitudeLabel: ATTITUDE_LABEL[step],
     attitudeIndex: ATTITUDES.indexOf(step),
@@ -183,6 +189,7 @@ function landingView(scene, landing, state, idx) {
     ...landing,
     effects: (landing.effects ?? []).map((e) => effectLabel(e, idx)),
     stamped: stamp?.id === landing.id,
+    tick: tickOf(state, scene.id, `landing:${landing.id}`),
     nextTitle: landing.next ? idx.byId[landing.next]?.title ?? landing.next : null
   };
 }
@@ -344,9 +351,10 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
         if (f.kind !== "read") return { isNote: true, text: f.text };
         const i = (scene.open?.read ?? []).findIndex((r) => r.id === f.id);
         const r = scene.open.read[i];
-        return { isRead: false, isNote: false, ...r, n: i + 1, done: isRead(state, scene.id, r.id) };
+        return { isRead: false, isNote: false, ...r, n: i + 1, done: isRead(state, scene.id, r.id), tick: tickOf(state, scene.id, `open:${r.id}`) };
       }),
       say: scene.open?.say ?? [],
+      sayTick: tickOf(state, scene.id, "open:say"),
       notes: scene.open?.notes ?? []
     },
     levers,

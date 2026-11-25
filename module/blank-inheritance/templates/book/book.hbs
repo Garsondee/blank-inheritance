@@ -212,7 +212,8 @@
         {{/if}}
         {{#each view.open.flow}}
           {{#if isNote}}<p class="bi-book__gmnote bi-book__direction"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> {{{biProse text}}}</p>{{else}}
-          <div class="bi-book__read {{#if done}}is-read{{/if}}">
+          <div class="bi-book__read {{#if done}}is-read{{/if}} {{#if tick.on}}is-ticked{{/if}}">
+            <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{tick.key}}" aria-pressed="{{#if tick.on}}true{{else}}false{{/if}}" title="{{#if tick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if tick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
             {{#each paragraphs}}<p>{{{biProse this}}}</p>{{/each}}
             <button type="button" class="bi-book__readmark" data-action="markRead" data-read-id="{{id}}" aria-pressed="{{#if done}}true{{else}}false{{/if}}">
               {{#if done}}<i class="fa-solid fa-check" aria-hidden="true"></i> Read · in The Story So Far{{else}}Mark as read{{/if}}
@@ -229,7 +230,8 @@
         {{/if}}
 
         {{#if view.open.say.length}}
-        <div class="bi-book__say">
+        <div class="bi-book__say {{#if view.open.sayTick.on}}is-ticked{{/if}}">
+          <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{view.open.sayTick.key}}" aria-pressed="{{#if view.open.sayTick.on}}true{{else}}false{{/if}}" title="{{#if view.open.sayTick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if view.open.sayTick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
           <span class="bi-book__label"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Then say</span>
           <ul>{{#each view.open.say}}<li>{{{biProse this}}}</li>{{/each}}</ul>
         </div>
@@ -379,7 +381,8 @@
         {{#if view.haunt}}<h2 class="bi-book__heading">A choice tonight</h2>{{/if}}
         <div class="bi-book__levers">
           {{#each view.levers}}
-          <article data-kind="{{kind}}" class="bi-lever {{#unless available}}is-unavailable{{/unless}} {{#if focused}}is-focused{{else}}is-tile{{/if}}" aria-label="{{kindLabel}}: {{title}}">
+          <article data-kind="{{kind}}" class="bi-lever {{#unless available}}is-unavailable{{/unless}} {{#if focused}}is-focused{{else}}is-tile{{/if}} {{#if tick.on}}is-ticked{{/if}}" aria-label="{{kindLabel}}: {{title}}">
+            <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{tick.key}}" aria-pressed="{{#if tick.on}}true{{else}}false{{/if}}" title="{{#if tick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if tick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
             <button type="button" class="bi-lever__head" data-action="focusLever" data-lever-id="{{id}}" aria-expanded="{{#if focused}}true{{else}}false{{/if}}">
               <span class="bi-lever__kind"><i class="fa-solid {{icon}}" aria-hidden="true"></i>{{kindLabel}}</span>
               <span class="bi-lever__title">{{title}}</span>
@@ -560,8 +563,9 @@
         <h2 class="bi-book__heading">People</h2>
         <div class="bi-book__people">
           {{#each view.people}}
-          <article class="bi-person">
+          <article class="bi-person {{#if tick.on}}is-ticked{{/if}}">
             <header class="bi-person__head">
+              <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{tick.key}}" aria-pressed="{{#if tick.on}}true{{else}}false{{/if}}" title="{{#if tick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if tick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
               {{#if portrait}}<img class="bi-person__portrait" src="{{portrait}}" alt="" loading="lazy">{{/if}}
               <div>
                 <h3 class="bi-person__name">{{name}}</h3>
@@ -748,8 +752,9 @@
         <p class="bi-book__gmnote">Stamp how the scene is landing as soon as you can see it; you can change your mind until you close the scene. Closing it makes it final, files what the players are told, and opens the next scene here, without moving the table.</p>
         <div class="bi-book__landings">
           {{#each view.landings}}
-          <article class="bi-landing {{#if stamped}}is-stamped{{/if}}">
+          <article class="bi-landing {{#if stamped}}is-stamped{{/if}} {{#if tick.on}}is-ticked{{/if}}">
             <header class="bi-landing__head">
+              <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{tick.key}}" aria-pressed="{{#if tick.on}}true{{else}}false{{/if}}" title="{{#if tick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if tick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
               <h3>{{title}}</h3>
               {{#unless ../view.closed}}
               <button type="button" class="bi-book__button {{#if stamped}}bi-book__button--primary{{/if}}" data-action="stamp" data-landing-id="{{id}}" aria-pressed="{{#if stamped}}true{{else}}false{{/if}}">

@@ -30,6 +30,7 @@ import {
   emptyBookState,
   goLive,
   markRead,
+  tickSection,
   normalizeBookState,
   recordPicks,
   recordResult,
@@ -79,6 +80,7 @@ import {
   toggleHauntSetback,
   toggleHauntUpgrade
 } from "./book-haunts.mjs";
+import { sectionsOf } from "../core/book/sections.mjs";
 import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
@@ -750,6 +752,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       readPage: GMBook.#onReadPage,
       readClose: GMBook.#onReadClose,
       markRead: GMBook.#onMarkRead,
+      tick: GMBook.#onTick,
       askPlayers: GMBook.#onAskPlayers,
       closeQuestion: GMBook.#onCloseQuestion,
       pickByHand: GMBook.#onPickByHand,
@@ -1274,6 +1277,19 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onReadClose() {
     this.#readOut = null;
     this.render();
+  }
+
+  /** The GM ticks a section off as presented (design/book-follows-the-table.md, part 1): kept in the Book's state, logged. */
+  static async #onTick(event, target) {
+    if (!game.user?.isGM) return;
+    const { scene, state } = await this.#current();
+    const key = target.dataset.tickKey ?? "";
+    const section = sectionsOf(scene).find((x) => x.key === key);
+    if (!scene || !section) return;
+    const on = !(state.ticks?.[scene.id] && Object.prototype.hasOwnProperty.call(state.ticks[scene.id], key));
+    const nowIso = new Date().toISOString();
+    await updateBook((st) => tickSection(st, scene.id, key, on, { at: nowIso, title: section.title }));
+    await recordLogEntry({ text: `${on ? "Ticked" : "Unticked"}: ${section.title}.`, nowIso, scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
   }
 
   static async #onMarkRead(event, target) {

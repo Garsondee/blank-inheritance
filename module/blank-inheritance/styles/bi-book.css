@@ -1468,3 +1468,34 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-trackers .bi-trk__road li.is-current { outline: 2px solid #f0b24a; }
 #bi-trackers .bi-trk__us { color: #f0b24a; } #bi-trackers .bi-trk__other { color: #e8654a; }
 @media (prefers-reduced-motion: reduce) { #bi-trackers .bi-trk__fill { transition: none; } }
+
+/* ------------------------------------------------------------------ the GM's ticks (design/book-follows-the-table.md, part 1)
+   A box at the head of each section the GM presents. A ticked section dims, so what is left stands out; it comes back
+   to full ink under the pointer. The GM's own: nothing is filed for the players. */
+#bi-book .bi-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--book-rule-2);
+  border-radius: 6px;
+  background: var(--book-card);
+  color: var(--book-ink-2);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+#bi-book .bi-tick[aria-pressed="true"] { border-color: var(--book-green); color: var(--book-green); background: var(--book-green-bg); }
+#bi-book .is-ticked { opacity: 0.6; transition: opacity 120ms ease-out; }
+#bi-book .is-ticked:hover, #bi-book .is-ticked:focus-within { opacity: 1; }
+#bi-book .bi-book__read, #bi-book .bi-book__say, #bi-book .bi-lever { position: relative; }
+#bi-book .bi-book__read > .bi-tick, #bi-book .bi-book__say > .bi-tick { position: absolute; top: 12px; right: 12px; }
+#bi-book .bi-lever > .bi-tick { position: absolute; top: 9px; left: 10px; z-index: 1; }
+#bi-book .bi-lever > .bi-lever__head { padding-left: 54px; }
+#bi-book .bi-person__head { display: flex; flex-wrap: wrap; align-items: center; }
+#bi-book .bi-person__head > div { flex: 1 1 12em; }
+#bi-book .bi-landing__head > h3 { margin-right: auto; }

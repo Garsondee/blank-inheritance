@@ -485,3 +485,20 @@ and the letter.
 `to: one player` (bi-a67.10) makes a paper one player's alone: pressing its Give card asks the GM whose it is, from
 every player account, connected or not (such a paper is often given before the evening), and the journal is opened to
 that player only; closing the picker gives nothing. It cannot also be `personal`. The cold open's five lines are one.
+
+## 19. The GM's ticks (2026-11-25, design/book-follows-the-table.md part 1)
+
+Ingram: "I need a tickbox for each section of the Book (scene runner) so that I can tick things off as I present them
+to the group." A box at the head of every section she presents: each read-aloud block, the Then say, each card, each
+person and each landing. A ticked section dims, and comes back to full ink under the pointer.
+
+- **Keys** (`core/book/sections.mjs`): `open:read-1` … `open:read-n`, `open:say`, `lever:<id>`, `person:<id>`,
+  `landing:<id>`. The kind leads, so a lever and a person sharing an id stay apart. Part 2's stage cues name these.
+- **State** (`core/book/state.mjs`, `ticks: { page: { key: at } }`, `tickSection`, `isTicked`): kept over a reload
+  (it is one of `emptyBookState`'s keys, which `normalizeBookState` keeps), cleared by the episode reset, and a
+  haunt's with its night. Each tick and untick is a line in the episode's record and the session log, so it comes
+  home with the harvest (`book-state-<day>.json`) for the debrief.
+- **Not "Mark as read".** That button files a read-aloud block into The Story So Far for the players; a tick files
+  nothing for anyone. The two stay apart.
+- **GM only.** The Book is the GM's, and the handler refuses anyone else.
+- **Tests:** `test/book/ticks.test.mjs`.

@@ -17,6 +17,8 @@
  * - `landings`  how each scene landed: { scene: { id, title, custom, at, closed } }. Provisional until the scene closes.
  * - `results`   the rolls the GM has recorded on a lever: { "<scene>/<lever>": [{ who, degree, at }] }
  * - `read`      the read-aloud blocks already read: { scene: [readId] }
+ * - `ticks`     the sections the GM has ticked off as presented: { scene: { sectionKey: at } } (core/book/sections.mjs
+ *               for the keys). The GM's own: it files nothing for the players, unlike `read`.
  * - `threads`   { thread: { touched: [scene], answered, answer } }
  * - `events`    the episode's record in plain words, newest last.
  * - `story`     the Book episode the table was last live in (not the haunts): which rumour sets and events apply.
@@ -47,6 +49,7 @@ export function emptyBookState() {
     landings: {},
     results: {},
     read: {},
+    ticks: {},
     threads: {},
     events: [],
     story: null,
@@ -185,7 +188,9 @@ export function closeVisit(state, hauntId, { at = null, title = hauntId } = {}) 
   const drop = (map) => Object.fromEntries(Object.entries(map).filter(([k]) => !k.startsWith(prefix)));
   const read = { ...state.read };
   delete read[hauntId];
-  return withEvent({ ...state, haunts, read, picks: drop(state.picks), results: drop(state.results) }, at, hauntId, `${title}: the night is over.`);
+  const ticks = { ...state.ticks };
+  delete ticks[hauntId];
+  return withEvent({ ...state, haunts, read, ticks, picks: drop(state.picks), results: drop(state.results) }, at, hauntId, `${title}: the night is over.`);
 }
 
 /* ------------------------------------------------------------------ the read-aloud */
@@ -198,6 +203,26 @@ export function markRead(state, sceneId, readId, isRead = true) {
 }
 
 export const isRead = (state, sceneId, readId) => (state.read[sceneId] ?? []).includes(readId);
+
+/* ------------------------------------------------------------------ the GM's ticks */
+
+/**
+ * Tick a section off as presented, or untick it. The time is kept, and the episode's record says so in plain words
+ * ("Ticked: Then say"), so the debrief can read what was presented and in what order. Unticking files nothing new
+ * beyond its own line, and fires nothing (design/book-follows-the-table.md).
+ */
+export function tickSection(state, sceneId, key, on = true, { at = null, title = key } = {}) {
+  const page = { ...(state.ticks?.[sceneId] ?? {}) };
+  if (on === Object.prototype.hasOwnProperty.call(page, key)) return state;
+  if (on) page[key] = at;
+  else delete page[key];
+  const ticks = { ...(state.ticks ?? {}), [sceneId]: page };
+  if (!Object.keys(page).length) delete ticks[sceneId];
+  return withEvent({ ...state, ticks }, at, sceneId, `${on ? "Ticked" : "Unticked"}: ${title}.`);
+}
+
+export const isTicked = (state, sceneId, key) => Object.prototype.hasOwnProperty.call(state.ticks?.[sceneId] ?? {}, key);
+export const tickedAt = (state, sceneId, key) => state.ticks?.[sceneId]?.[key] ?? null;
 
 /* ------------------------------------------------------------------ flags, attitudes, threads */
 
