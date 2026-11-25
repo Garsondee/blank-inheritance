@@ -10,7 +10,7 @@
 //   node tools/plot.mjs notes list                    notes that are still open
 //   node tools/plot.mjs lock --because "C7: why"      accepts the decisions as they now stand
 //   node tools/plot.mjs validate <section> --note N   records that she has validated a section of DEPTH.md
-//   node tools/plot.mjs stamp <section|all>           records that a section was re-read against the ledger
+//   node tools/plot.mjs ripple [--since <commit>]     the copies naming who is in what changed in DEPTH.md (D183)
 //   node tools/plot.mjs selftest                      proves that the checks catch what they should
 //   node tools/plot.mjs places [show|look|set|valid]  where each place stands on the map, checked one by one (C35)
 //   node tools/plot.mjs card <section>                a scene's mechanics card: its numbers for six, and what is missing (D145)
@@ -23,7 +23,8 @@ import {
   ROOT, read, write, exists, hash, list, alternatives, loadLedger, recordHash, decisionHash, depthSections, findNotes,
   LEDGER, NOTED, closeRecordBlock,
 } from './lib.mjs';
-import { runChecks, sectionRefs, cardNameTests, norm, noteKey, cardContextFor } from './checks.mjs';
+import { runChecks, cardNameTests, norm, noteKey, cardContextFor } from './checks.mjs';
+import { gitHistory, rippleSince, rippleSummary, personLines, SHOWN } from './ripple.mjs';
 import { parseCard, judgeCard, stillMissing, countLevels, readShape } from './card.mjs';
 import { buildOverview, whereIs } from './overview.mjs';
 import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
@@ -33,6 +34,9 @@ import { cmdPlaces } from './places.mjs';
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : null; };
 const today = () => new Date().toISOString().slice(0, 10);
+
+// What a pass of the check proves, said with it: "PASSED" had been read as "good" (D183).
+const PROVES = 'form only: dates, names, references, locks and seals agree; it does not read the story';
 
 function printResult(r) {
   const group = (items) => {
@@ -44,7 +48,7 @@ function printResult(r) {
   for (const [code, msgs] of group(r.warnings)) { console.log(`\nwarning · ${code} (${msgs.length})`); msgs.slice(0, 12).forEach((m) => console.log(`  ${m}`)); if (msgs.length > 12) console.log(`  ... and ${msgs.length - 12} more`); }
   const infos = group(r.info);
   if (infos.size) console.log(`\nnoted: ${[...infos].map(([c, m]) => `${c} ${m.length}`).join(' · ')}`);
-  console.log(`\n${r.errors.length ? 'FAILED' : 'PASSED'}: ${r.errors.length} errors, ${r.warnings.length} warnings`);
+  console.log(`\n${r.errors.length ? 'FAILED' : `PASSED (${PROVES})`}: ${r.errors.length} errors, ${r.warnings.length} warnings`);
 }
 
 function buildState(root, r) {
@@ -52,7 +56,7 @@ function buildState(root, r) {
   const lock = exists(root, 'ledger/lock.json') ? JSON.parse(read(root, 'ledger/lock.json')) : { decisions: {}, validated: {} };
   const count = (code, arr) => arr.filter((x) => x.code === code).length;
   const lines = ['# State', '', `*Plot 2.0 · where the rewrite stands · written by the tools on ${today()}. Do not edit it by hand.*`, ''];
-  lines.push('## The check', '', `**${r.errors.length ? 'FAILING' : 'Passing'}:** ${r.errors.length} errors, ${r.warnings.length} warnings.`, '');
+  lines.push('## The check', '', `**${r.errors.length ? 'FAILING' : 'Passing'}** (${PROVES}): ${r.errors.length} errors, ${r.warnings.length} warnings.`, '');
   if (r.errors.length) lines.push(...r.errors.slice(0, 40).map((e) => `- ${e.code}: ${e.msg}`), '');
   lines.push('## What there is', '');
   lines.push(`- \`DEPTH.md\`: ${read(root, 'DEPTH.md').split(/\s+/).length.toLocaleString('en-GB')} words, ${sections.length} sections.`);
@@ -65,8 +69,10 @@ function buildState(root, r) {
   const validated = Object.keys(lock.validated || {});
   lines.push('## What you have validated', '', validated.length ? validated.map((id) => `- ${id} (${lock.validated[id].note}, ${lock.validated[id].on})`).join('\n')
     : 'Nothing yet. Every section of `DEPTH.md` is a draft until you say otherwise. Say "validated" for a section, and its words are locked.', '');
-  lines.push('## Sections of DEPTH.md to re-read', '');
-  lines.push(r.stale.length ? r.stale.map((s) => `- ${s.id} · ${s.title}: ${s.changed.join(', ')} changed`).join('\n') : 'None: every section has been stamped against the ledger as it stands.', '');
+  lines.push('## Copies to look at', '', 'The people and things named where `DEPTH.md` has changed since its last commit, and the copies that name them (D183; `node tools/plot.mjs ripple` lists every file).', '');
+  const people = r.rippled?.people || [];
+  lines.push(people.length ? people.map((p) => `- ${p.card.title}: ${p.files.slice(0, SHOWN).map((f) => f.rel).join(', ')}${p.files.length > SHOWN ? ` and ${p.files.length - SHOWN} more` : ''}`).join('\n')
+    : 'None: `DEPTH.md` has no change since its last commit that names anybody.', '');
   const outside = r.warnings.filter((w) => w.code === 'not-in-story' || w.code === 'untold');
   lines.push('## In the ledger, and not in the story', '', 'Facts the ledger holds that `DEPTH.md` does not tell. Each is to be told in the story or dropped. Nothing here is trusted until then.', '');
   lines.push(outside.length ? outside.map((w) => `- ${w.msg}`).join('\n') : 'None.', '');
@@ -77,7 +83,7 @@ function buildState(root, r) {
   lines.push(imports.length ? imports.map((x) => `- ${x.id} · ${x.title} (from ${x.fields.origin})`).join('\n') : 'None.', '');
   const unused = r.info.filter((i) => i.code === 'unused-name');
   if (unused.length) lines.push('## Cards the story never names', '', unused.map((i) => `- ${i.msg}`).join('\n'), '');
-  lines.push(`*Other warnings: ${['reveal-order', 'note-left-in', 'unstamped'].map((c) => `${c} ${count(c, r.warnings)}`).join(' · ')}.*`, '');
+  lines.push(`*Other warnings: ${['reveal-order', 'note-left-in', 'reaction-pass'].map((c) => `${c} ${count(c, r.warnings)}`).join(' · ')}.*`, '');
   return lines.join('\n');
 }
 
@@ -181,20 +187,19 @@ function cmdLevel(root) {
   console.log('A count finds what is thin; only reading finds what does not follow (D78).');
 }
 
-function cmdStamp(root) {
-  const which = args[1];
-  if (!which) { console.log('usage: stamp <section id | all>'); process.exit(1); }
-  const L = loadLedger(root);
-  const tests = cardNameTests(L.byFile.cards);
-  const stamps = exists(root, 'ledger/stamps.json') ? JSON.parse(read(root, 'ledger/stamps.json')) : {};
-  let n = 0;
-  for (const s of depthSections(read(root, 'DEPTH.md'))) {
-    if (which !== 'all' && which !== s.id) continue;
-    stamps[s.id] = { refs: sectionRefs(s, L, tests), on: today(), how: flag('how') || (which === 'all' ? 'baseline' : 're-read') };
-    n += 1;
-  }
-  write(root, 'ledger/stamps.json', `${JSON.stringify(stamps, null, 1)}\n`);
-  console.log(`stamped ${n} sections`);
+/**
+ * The arrow (D183): the people and things named where DEPTH.md has changed since a commit (HEAD by default), and the
+ * copies that name them, one line per file. `--since <commit>` takes in a whole edition or a sweep; `--all` lists every
+ * file, where a person's list otherwise stops at SHOWN. It warns, and never fails.
+ */
+function cmdRipple(root) {
+  const since = flag('since') || 'HEAD';
+  const all = args.includes('--all');
+  const r = rippleSince(root, since, loadLedger(root).byFile.cards, gitHistory(root));
+  if (!r) { console.log(`git has no DEPTH.md at "${since}".`); process.exit(1); }
+  console.log(rippleSummary(r, since === 'HEAD' ? 'its last commit' : since));
+  for (const p of r.people) console.log(`\n${personLines(p, { all }).join('\n')}`);
+  if (!all && r.people.some((p) => p.files.length > SHOWN)) console.log(`\nA person's list stops at ${SHOWN} files; --all lists every one.`);
 }
 
 function cmdNotes(root) {
@@ -373,7 +378,11 @@ if (cmd === 'check') { const r = runChecks(ROOT); printResult(r); if (r.errors.l
 else if (cmd === 'build') { const r = cmdBuild(ROOT); printResult(r); if (r.errors.length) process.exit(1); }
 else if (cmd === 'lock') cmdLock(ROOT);
 else if (cmd === 'validate') cmdValidate(ROOT);
-else if (cmd === 'stamp') cmdStamp(ROOT);
+else if (cmd === 'stamp') {
+  console.log('The stamp was retired on 25 November (D183): nothing is stamped now. The seal (validate) is unchanged, and a change to DEPTH.md is followed by its copies: node tools/plot.mjs ripple');
+  process.exit(1);
+}
+else if (cmd === 'ripple') cmdRipple(ROOT);
 else if (cmd === 'notes') cmdNotes(ROOT);
 else if (cmd === 'brief') cmdBrief(ROOT);
 else if (cmd === 'marks') console.log(describeMarks(ROOT, { all: args.includes('--all') }));

@@ -5,7 +5,7 @@
 // An ERROR means the work is not finished. A WARNING is something to look at and say out loud in the report.
 
 import {
-  ROOT, read, exists, walk, hash, list, alternatives, loadLedger, recordHash, decisionHash, parseWhen, yearsIn,
+  ROOT, read, exists, walk, hash, list, alternatives, loadLedger, decisionHash, parseWhen, yearsIn,
   depthSections, findNotes, NOTED,
 } from './lib.mjs';
 import { buildOverview } from './overview.mjs';
@@ -14,6 +14,9 @@ import { parseCard, judgeCard, cardContext } from './card.mjs';
 import { parseArt } from './reader/model.mjs';
 import { attributionBySection, ATTRIBUTION_IS_ERROR } from './attribution.mjs';
 import { findHonesty } from './honesty.mjs';
+import {
+  gitHistory, ripple, readCopies, rippleSummary, personLines, lastPass, changedIn, passWarning,
+} from './ripple.mjs';
 
 /** What a scene's mechanics card is judged against (card.mjs): the gallery, ART.md's pictures, the places, the cards. */
 export function cardContextFor(root, sections, cards) {
@@ -32,21 +35,6 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 const NOT_SCANNED = new Set(['ledger/notes.md', 'ledger/corrections.md', 'ledger/RUN-LOG.md', 'ledger/changes.md', 'ledger/STATE.md']);
 
-/** What each section of DEPTH.md rests on in the ledger, as { id: fingerprint }. */
-export function sectionRefs(section, L, cardNames) {
-  const refs = {};
-  const add = (r) => { refs[r.id] = recordHash(r); };
-  if (L.all.has(section.id)) add(L.all.get(section.id));
-  for (const e of L.byFile.spine) if (list(e.fields.told).includes(section.id)) add(e);
-  for (const s of L.byFile.secrets) {
-    const where = [s.fields.table, s.fields.six, s.fields.world, ...list(s.fields.roads)];
-    if (where.includes(section.id)) add(s);
-  }
-  const flat = norm(section.text);
-  for (const [re, card] of cardNames) if (re.test(flat)) add(card);
-  return refs;
-}
-
 export function cardNameTests(cards) {
   const out = [];
   for (const c of cards) {
@@ -56,7 +44,11 @@ export function cardNameTests(cards) {
   return out;
 }
 
-export function runChecks(root = ROOT) {
+/**
+ * Every check, for the folder at `root`. `history` is what is read from git (tools/ripple.mjs, gitHistory); the tests
+ * hand in their own. Without git, the warnings that need it (ripple, reaction-pass) are not given.
+ */
+export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
   const errors = [];
   const warnings = [];
   const info = [];
@@ -306,17 +298,31 @@ export function runChecks(root = ROOT) {
   // did is kept as a check, because it fails when a record points at something that is not there.
   try { buildOverview(root, { L, sections }); } catch (e) { err('overview', `the ledger cannot be arranged: ${e.message}`); }
 
-  const stamps = exists(root, 'ledger/stamps.json') ? JSON.parse(read(root, 'ledger/stamps.json')) : {};
-  const stale = [];
-  let unstamped = 0;
-  for (const s of sections) {
-    const now = sectionRefs(s, L, cardTests);
-    const was = stamps[s.id];
-    if (!was) { if (Object.keys(now).length) unstamped += 1; continue; }
-    const changed = [...new Set([...Object.keys(now), ...Object.keys(was.refs)])].filter((id) => now[id] !== was.refs[id]);
-    if (changed.length) { stale.push({ id: s.id, title: s.title, changed }); warn('stale', `${s.id} ("${s.title}") must be re-read: ${changed.join(', ')} changed in the ledger`); }
+  // ------------------------------------------------------------ the arrow: a change in DEPTH.md tells its copies (D183)
+  // The stamp, which made a section stale when a ledger record it leaned on changed, was retired on 25 November (D183):
+  // it faced the wrong way, and its warnings had become noise. Now DEPTH.md is compared with its last commit, and the
+  // copies that name the people and things in what changed are listed (tools/ripple.mjs). Nothing is kept between
+  // runs, so nothing piles up. `node tools/plot.mjs ripple --since <commit>` lists a whole edition.
+  let rippled = null;
+  const head = depthText ? history.show('HEAD', 'DEPTH.md') : null;
+  if (head !== null && head !== depthText) {
+    rippled = ripple({ before: head, after: depthText, cards, copies: readCopies(root, history.top) });
+    if (rippled.people.length || rippled.everywhere.length) {
+      warn('ripple', `${rippleSummary(rippled, 'its last commit')} The whole list: node tools/plot.mjs ripple`);
+      for (const p of rippled.people) warn('ripple', personLines(p, { indent: '      ', shown: 5 }).join('\n'));
+    }
   }
-  if (unstamped) warn('unstamped', `${unstamped} sections of DEPTH.md have never been stamped against the ledger`);
+
+  // ------------------------------------------------------------ the reaction pass's reminder (PROTOCOL section 12)
+  // The voices stayed as of 17 November through the whole rewrite, because only memory reminded anyone to ask them
+  // again. The last pass is older than an episode it covers when DEPTH.md has changed there since the pass was added.
+  const pass = lastPass(L.byFile.voices);
+  const passAt = pass && depthText ? history.added('ledger/voices.md', pass.id) : null;
+  const atPass = passAt ? history.show(passAt, 'DEPTH.md') : null;
+  if (atPass !== null) {
+    const w = passWarning(pass, changedIn(list(pass.fields.covers), atPass, depthText));
+    if (w) warn('reaction-pass', w);
+  }
 
   // ------------------------------------------------------------ where the places stand (C35)
   const places = placesChecks(root, cards);
@@ -368,5 +374,5 @@ export function runChecks(root = ROOT) {
     }
   }
 
-  return { errors, warnings, info, L, sections, stale, ledgerYears };
+  return { errors, warnings, info, L, sections, rippled, ledgerYears };
 }

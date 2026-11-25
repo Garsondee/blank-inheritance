@@ -112,7 +112,7 @@ function main() {
   }
   for (const q of missing) console.log(`NOT FOUND: "${q}"`);
   for (const [q, name, n] of tidy) console.log(`spelling tidied (${n ? `${n} letter${n === 1 ? '' : 's'}` : 'spacing only'}), in ${name}: "${q}"`);
-  console.log(`${file}: ${quotations.length} quotations. ${missing.length} not found. ${tidy.length} found with the spelling tidied.`);
+  console.log(`${file}: ${quotations.length} quotations. ${missing.length} not found. ${tidy.length} found with the spelling tidied. (Found means word for word in a source; it does not judge how a quotation is used.)`);
   for (const [k, n] of from) console.log(`  ${String(n).padStart(4)} found first in ${k}`);
   if (missing.length) process.exit(1);
 }

@@ -1,5 +1,8 @@
 # Kamo-ya: the quacking shop (Book One, a liberty errand) · in the story, Book One, Chapter 2
 
+**Not on the line.** A record of how the errand was made. When its scene goes down the line, it gets a working file
+of its own (TEAM.md).
+
 *The Plot Agent, 24 November 2026, from her story talk of that night (C84, C85). Her words are in DEPTH.md's Kept for
 later. Its scene is now in DEPTH.md (Liberty in the fortnight: Kamo-ya); this file is the record of how it was made,
 and DEPTH.md wins wherever they differ. What is marked ◇ is mine.*

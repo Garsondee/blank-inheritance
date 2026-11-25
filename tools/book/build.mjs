@@ -405,6 +405,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   const line = onTheLine ? `; ${onTheLine} page(s) on the line (${RIG_ONLY}) ${rig ? "included" : "left out"}` : "";
-  console.log(`${check ? "CHECKED" : "BUILT"}${rig ? " FOR THE RIG" : ""}: ${target.length} episode(s), ${count(target)} scene(s), ${findings.length} warning(s)${line}${check ? "" : ` -> ${path.relative(REPO, out)}`}.`);
+  // What a clean check proves, said with it: a pass had been read as "good" (D183, 25 November 2026).
+  const proves = check ? " (form only: the pages parse, their flags, choices, landings and seals hold together, and each fits its budget; it does not read the prose)" : "";
+  console.log(`${check ? "CHECKED" : "BUILT"}${rig ? " FOR THE RIG" : ""}${proves}: ${target.length} episode(s), ${count(target)} scene(s), ${findings.length} warning(s)${line}${check ? "" : ` -> ${path.relative(REPO, out)}`}.`);
   if (removed?.length) console.log(`Removed, no longer built: ${removed.join(", ")}.`);
 }

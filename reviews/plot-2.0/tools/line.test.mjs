@@ -3,7 +3,12 @@
 // stage it calls done, keeps its stages in order, and only one scene is worked at a time.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, SECTION_OF, readScene, currentStage, lineFindings, playOrder, loadLine, workingFile } from './line.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  STAGES, SECTION_OF, readScene, currentStage, lineFindings, playOrder, loadLine, lineReport, workingFile, tableProblem,
+} from './line.mjs';
 
 // A working file, with its stages' states and the sections that hold a record.
 const scene = (id, states, written = []) => {
@@ -77,9 +82,46 @@ test('scenes sort in play order: the Induction, each cold open, then its scenes 
   assert.deepEqual([...ids].sort(order), ['E0', 'B1.C1.E1/cold-open-first-light', 'B1.C1.E1.S2', 'B1.C1.E1.S10', 'B1.C1.E2.S1']);
 });
 
-test('the real line: every working file agrees with its seal, and every sealed scene has its record', () => {
-  const { scenes, validated } = loadLine();
+test('a file the line cannot read fails the check and is named; only a file marked Not on the line is set aside', () => {
+  // The fault found on 25 November (D183): a table that was not exactly eight rows set its file aside in silence, and
+  // the line reported a pass without having read it.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'line-read-'));
+  try {
+    const put = (f, text) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), text); };
+    put('ledger/lock.json', JSON.stringify({ decisions: {}, validated: {} }));
+    const good = workingFile('B1.C1.E1.S5', 'Scene 5 · First Period', '24 November');
+    put('scenes/B1.C1.E1.S5.md', good);
+    const nine = good.replace('| 7. Live | Boss | waiting |', '| 7. Live | Boss | waiting |\n| 7. Live | Boss | waiting |');
+    put('scenes/B1.C1.E1.S6.md', nine.replace('B1.C1.E1.S5', 'B1.C1.E1.S6'));
+    put('scenes/no-table.md', '# B1.C1.E1.S7 · Scene 7 · A file with no table\n\nSome notes.\n');
+    put('scenes/kamo-ya.md', '# Kamo-ya\n\n**Not on the line.** A record of how the errand was made.\n\nNotes.\n');
+    // A numbered table in another section is not the stage table, and does not spoil it.
+    put('scenes/B1.C1.E1.S8.md', `${good.replace('B1.C1.E1.S5', 'B1.C1.E1.S8')}\n## Findings\n\n| No. | Finding |\n| --- | --- |\n| 1. One | a |\n| 2. Two | b |\n`);
+    const { scenes, aside, unread } = loadLine(root);
+    assert.deepEqual(scenes.map((s) => s.id), ['B1.C1.E1.S5', 'B1.C1.E1.S8']);
+    assert.deepEqual(aside.map((s) => s.file), ['kamo-ya.md']);
+    assert.deepEqual(unread.map((u) => u.file), ['B1.C1.E1.S6.md', 'no-table.md']);
+    const { findings } = lineReport(root);
+    const read = findings.filter((f) => f.rule === 'read');
+    assert.equal(read.length, 2, 'each file the line cannot read is a finding, so the check fails');
+    assert.equal(read[0].id, 'scenes/B1.C1.E1.S6.md');
+    assert.match(read[0].text, /has 9 stage rows .*\(0, 1, 2, 3, 4, 5, 6, 7, 7\), not the eight stages 0 to 7 in order/);
+    assert.match(read[1].text, /^has no "## Where it stands" table/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('a stage table out of order, or missing a stage, cannot be read', () => {
+  const table = (ns) => ({ table: true, rows: ns.map((n) => ({ n })) });
+  assert.equal(tableProblem(table([0, 1, 2, 3, 4, 5, 6, 7])), null);
+  assert.match(tableProblem(table([0, 1, 2, 4, 3, 5, 6, 7])), /^has 8 stage rows/);
+  assert.match(tableProblem(table([0, 1, 2, 3, 4, 5, 6])), /^has 7 stage rows/);
+  assert.match(tableProblem({ table: false, rows: [] }), /no "## Where it stands" table/);
+});
+
+test('the real line: every working file is read, agrees with its seal, and every sealed scene has its record', () => {
+  const { scenes, validated, unread } = loadLine();
   assert.ok(scenes.length >= 6, 'the scenes folder holds the line\'s working files');
+  assert.deepEqual(unread, [], 'every working file in scenes/ can be read by the line');
   assert.deepEqual(lineFindings(scenes, validated), []);
   const sealedScenes = Object.keys(validated).filter((id) => /^(E0|B\d+\.C\d+\.E\d+)/.test(id));
   for (const id of sealedScenes) assert.ok(scenes.some((s) => s.id === id), `${id} is sealed, so its working file is kept`);

@@ -1,5 +1,8 @@
 # The beetle races (Books One and Two: three races on the island, and a payoff) · in the story, Book One, Chapter 2, and Book Two
 
+**Not on the line.** A record of how the races were made. When each race goes down the line, it gets a working file
+of its own (TEAM.md).
+
 *The Plot Agent, 24 November 2026, from her two messages to the Boss Agent that day (C89, C90), and the Boss's
 hand-over. Her words are in DEPTH.md's Kept for later. The races are now in DEPTH.md (Book One's Liberty in the
 fortnight: the beetle race; Book Two's second and third races); this file is the record of how they were made, and

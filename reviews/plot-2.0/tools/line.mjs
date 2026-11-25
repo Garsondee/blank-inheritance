@@ -8,6 +8,10 @@
 //   record  a stage marked done has its section written, not only the line in brackets under the heading
 //   order   no stage is done while a stage before it is not
 //   one     one scene at a time: at most one unsealed scene is being worked; the rest are marked held
+//   read    every file in scenes/ is read: its "Where it stands" table holds the eight stages, 0 to 7, or the file
+//           says on a line of its own that it is **Not on the line.** (a record, such as how a scene was made).
+//           Until 25 November a table that could not be read set its file aside in silence, and the check passed
+//           without having read it (D183).
 //
 //   node tools/line.mjs                  where every scene on the line stands, and what the check finds
 //   node tools/line.mjs --board          the same, beside each scene's card on the board (runs bd)
@@ -33,13 +37,22 @@ export const STAGES = [
 export const SECTION_OF = { 1: 'Narrative pass', 2: 'Mechanics pass', 4: 'What it needs in Foundry', 5: 'Built', 6: 'Proved', 7: 'Live' };
 
 const PLACEHOLDER = /^\*\(.*\)\*$/;
+const TABLE = 'Where it stands';
 
-/** Reads a working file: its id and title, its stage rows, and which sections hold more than their placeholder. */
+/** A file in scenes/ that is a record and not a working file says so on a line of its own, and why. */
+export const NOT_ON_THE_LINE = /^\*\*Not on the line\.\*\*/m;
+
+/**
+ * Reads a working file: its id and title, its stage rows, and which sections hold more than their placeholder. The
+ * stage rows are read from the "Where it stands" table only, so that a numbered table elsewhere is not taken for it.
+ */
 export function readScene(text) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const [id, ...rest] = (lines[0] || '').replace(/^#\s+/, '').split(' · ');
   const rows = [];
-  for (const l of lines) {
+  const from = lines.findIndex((l) => l.trim() === `## ${TABLE}`);
+  const to = from < 0 ? from : lines.findIndex((l, i) => i > from && /^## /.test(l));
+  for (const l of from < 0 ? [] : lines.slice(from + 1, to < 0 ? lines.length : to)) {
     const m = /^\|\s*(\d)\.\s+([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*(.*?)\s*\|\s*$/.exec(l);
     if (!m) continue;
     const state = m[4];
@@ -56,7 +69,15 @@ export function readScene(text) {
     if (real.length && PLACEHOLDER.test(real[0].trim())) real.shift();
     filled[h[1].trim()] = real.length > 0;
   }
-  return { id: id.trim(), title: rest.join(' · ').trim(), rows, filled };
+  return { id: id.trim(), title: rest.join(' · ').trim(), rows, filled, table: from >= 0 };
+}
+
+/** Why the line cannot read a working file, or null when its table holds the eight stages, 0 to 7, in order. */
+export function tableProblem(scene) {
+  if (!scene.table) return `has no "## ${TABLE}" table`;
+  const ns = scene.rows.map((r) => r.n);
+  if (ns.length === STAGES.length && ns.every((n, i) => n === i)) return null;
+  return `has ${ns.length} stage row${ns.length === 1 ? '' : 's'} in its "${TABLE}" table (${ns.join(', ') || 'none'}), not the eight stages 0 to 7 in order`;
 }
 
 /** The first stage not yet done, or null when all eight are. */
@@ -102,16 +123,34 @@ const byPlay = (a, b) => {
   return 0;
 };
 
-/** Every working file on the line (one with a stage table); files without one are recorded, not on the line. */
+/**
+ * Every working file on the line. A file that says it is **Not on the line.** is a record, and set aside; any other
+ * file whose table cannot be read is `unread`, with the reason, and fails the check (lineReport).
+ */
 export function loadLine(root = ROOT) {
   const dir = path.join(root, 'scenes');
-  const scenes = [], aside = [];
+  const scenes = [], aside = [], unread = [];
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
-    const s = { file: f, ...readScene(fs.readFileSync(path.join(dir, f), 'utf8')) };
-    (s.rows.length === 8 ? scenes : aside).push(s);
+    const text = fs.readFileSync(path.join(dir, f), 'utf8');
+    const s = { file: f, ...readScene(text) };
+    if (NOT_ON_THE_LINE.test(text)) { aside.push(s); continue; }
+    const why = tableProblem(s);
+    if (why) unread.push({ file: f, why });
+    else scenes.push(s);
   }
   const lock = JSON.parse(fs.readFileSync(path.join(root, 'ledger', 'lock.json'), 'utf8'));
-  return { scenes: scenes.sort(byPlay), aside, validated: lock.validated || {} };
+  return { scenes: scenes.sort(byPlay), aside, unread, validated: lock.validated || {} };
+}
+
+/** The line's whole check for a folder: a finding for each file it cannot read, then what lineFindings finds. */
+export function lineReport(root = ROOT) {
+  const { scenes, aside, unread, validated } = loadLine(root);
+  const findings = [
+    ...unread.map((u) => ({ rule: 'read', id: `scenes/${u.file}`,
+      text: `${u.why}, so the line cannot read it. Mend the table; or, if the file is a record, say so on a line of its own that begins **Not on the line.**` })),
+    ...lineFindings(scenes, validated),
+  ];
+  return { scenes, aside, validated, findings };
 }
 
 /** A new working file, with the checklist at its head and every section's placeholder. */
@@ -155,7 +194,7 @@ function main(argv) {
     console.log(`Made ${path.relative(ROOT, file)}: stage 0 done, stage 1 next. Claim its card on the board.`);
     return 0;
   }
-  const { scenes, aside, validated } = loadLine();
+  const { scenes, aside, validated, findings } = lineReport();
   const cards = argv.includes('--board') ? board() : null;
   for (const s of scenes) {
     const now = currentStage(s);
@@ -176,8 +215,8 @@ function main(argv) {
     if (open.length) console.log(`    still open: ${open.map((c) => `${c.id} (P${c.priority})`).join(', ')}`);
   }
   if (aside.length) console.log(`\nRecorded, not on the line: ${aside.map((s) => s.file).join(', ')}`);
-  const findings = lineFindings(scenes, validated);
-  console.log(findings.length ? `\n${findings.length} finding(s):` : '\nThe line\'s check passes: every record agrees with its seal.');
+  console.log(findings.length ? `\n${findings.length} finding(s):`
+    : '\nThe line\'s check passes (form only: every working file was read, and each table agrees with its seal, its records and its order; it does not read the scenes).');
   for (const f of findings) console.log(`  ${f.rule}: ${f.id} ${f.text}`);
   return findings.length ? 1 : 0;
 }

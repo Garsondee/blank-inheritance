@@ -36,7 +36,7 @@ are the rules that make that true. Where a habit of mine and a rule here disagre
 | `art/` | The pictures themselves: the chosen ones in `art/images/`, every round in `art/rounds/`, the review pages in `art/pages/`. Kept out of git by `art/.gitignore`, as `artwork/` is | Claude |
 | `ledger/` | Dates, secrets, names, her decisions, her notes, corrections, the published history beside ours, what each power in the city wants and does next (`ledger/voices.md`), where each place stands on the map (`ledger/places.md`, section 14), this protocol, the state, the run log | Claude |
 | `sources/the-trouble-with-mitflits.md` | The records of her old table, from her own Foundry world (D111): who played whom, the order of the campaign, her log of every evening, her plans and handouts. Built by `tools/old-table/` | A source, as her rants are. Claude reads it for the flashbacks and for ideas. Not part of the story |
-| `tools/` | `tools/plot.mjs`: check, build, brief, notes, marks, lock, validate, stamp, selftest. `tools/quotes.mjs`: every quotation in a review is real. `tools/edition/`: the scripts a new edition is made with | Claude |
+| `tools/` | `tools/plot.mjs`: check, ripple, build, brief, notes, marks, lock, validate, selftest. `tools/quotes.mjs`: every quotation in a review is real. `tools/edition/`: the scripts a new edition is made with | Claude |
 | `Read the plot.cmd`, `tools/reader/` | The reader (C32): `DEPTH.md` as a book in her browser, with the pictures of `ART.md`, a bookmark and three marker pens. Her reading and her marks are kept in `ledger/reader.json`, with an append-only `ledger/reader-log.jsonl` and the words of each section as she read it in `ledger/reader-snapshots.json`. Section 13 | Ingram reads and marks; Claude answers |
 | `archive/` | Every older document | Nobody, by default |
 | `TEAM.md` | How the agents work together (D152 to D155): who owns what, the line every scene goes down, done, the live server, the old plot's retirement | Every agent reads it; the Boss keeps it |
@@ -148,7 +148,7 @@ A rant is her saying how she feels when she reads something. A correction is app
 
 1. `node tools/plot.mjs build` writes `ledger/STATE.md`, which also says how far she has read and what she has marked.
 2. `node tools/plot.mjs check` must print PASSED. A failing check is reported as failing, with its output.
-3. Stale sections are re-read, and then stamped: `stamp <section>`. Never stamp a section that was not re-read.
+3. The stamp was retired on 25 November (D183); the seal is unchanged (section 7).
 4. `ledger/RUN-LOG.md` gets an entry: what she asked, what changed, what was opened from old material, what is
    not done.
 5. The report names: what changed in `DEPTH.md`, the open questions, and every warning the check still gives.
@@ -224,7 +224,8 @@ When a set of her decisions is carried into `DEPTH.md`:
 2. Change the ledger first: dates, then secrets, cards and plan.
 3. Change the story with a script that makes every change or none.
 4. **Read back from the file every paragraph that is new or changed.** A list of them is made by comparing the two
-   editions paragraph by paragraph. Only then are sections stamped, and the stamp says how they were read.
+   editions paragraph by paragraph. The check's ripple warning then lists the copies that name the people and things
+   in what changed (D183); `plot.mjs ripple --since <commit>` lists them for an edition made over several commits.
 5. Change each decision from waiting to the sections that carry it out.
 6. A large rewrite is assembled from templates. Passages that stay are copied from the old edition by a script,
    word for word, and never retyped. The script lists every old paragraph that was not carried over, so that each
@@ -252,7 +253,8 @@ play begins: "I hope you will be very good at absorbing the fun things that the 
 things they grow attached to and continue to develop them." And of each reaction: "even if the players should not be allowed to prevent that from happening they should at least be able to gain some information".
 
 **When.** After an episode is written, and before the next one is. Once play begins: after every evening at the
-table, from what the players really did, and never from what was planned.
+table, from what the players really did, and never from what was planned. The check warns, in one line, when the
+last pass is older than an episode it covers: when `DEPTH.md` has changed there since the pass was added (D183).
 
 1. **List what happened, and how public each thing was.** Who saw it, and what the city is saying by supper. A
    thing that nobody saw changes nothing.
@@ -391,8 +393,8 @@ the edition.
    looked up, never remembered. Every person, creature and hazard it names has a gallery entry with its Statblock
    line (D145).
 4. **The new edition** (section 10a). The old edition copied into `archive/editions/`; the ledger first; the scene
-   and its card changed by script; every new or changed paragraph read back from the file; the sections stamped;
-   the check passing; every quotation found.
+   and its card changed by script; every new or changed paragraph read back from the file; the check passing;
+   every quotation found.
 5. **The in-depth description.** A report written to be read on its own: what the scene is now, from the ground up
    (who is there, what they want, what they do, and what it puts in front of the players); what changed in each pass,
    and why; the checklist's verdict, question by question; the numbers for six; what it has in Foundry, and what is

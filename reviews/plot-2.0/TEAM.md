@@ -145,7 +145,7 @@ therefore we need to get the scene generation process perfect".
    written as that story makes them, never as a function, and never handed a secret to fill a box. Every finding goes to its owner, who fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
    login so that the scene is seen there: its page, its stage, its people, its sound and its handouts. The in-depth
-   description is written in the working file, the scene is stamped (D153), its table shows every stage done (the
+   description is written in the working file, the scene is sealed (D153), its table shows every stage done (the
    line's check holds it to the seal), a commit is made, and its card on the board is closed. Then Ingram gets the
    scene's report: how the scene improved (what it was before the line, what it is now, what each stage changed and
    why, and what is still open), and the next scene waits for her word: "you report back to me at the end and tell
@@ -210,6 +210,11 @@ the last scene of a level, the level is counted against the checklist's Across a
   would unblock you.
 - **One writer for each file.** The ledger's C and D numbers are claimed by message before they are written.
 - **Rules questions** go to the Paizo Rules and Mechanics Agent, and its answer names its source.
+- **A change to DEPTH.md reaches its copies** (D183). The check's ripple warning lists the copies that name the
+  people and things in what changed. Whoever changed DEPTH.md mends the copies in their own files, and sends the
+  Boss the rest of the list (`node tools/plot.mjs ripple`). The Boss sends each copy to its owner, Book pages to the
+  Book Agent and NPC sheets to the NPC Agent, with the effort for the job. The list works by names, so a fact copied
+  without one is missed: reading still decides.
 
 ## The playtest rig
 
@@ -248,7 +253,7 @@ November).
 
 ## Done (D153)
 
-A scene is done when stage 7 is over: it is on the live server, the Boss has seen it there, and it is stamped and
+A scene is done when stage 7 is over: it is on the live server, the Boss has seen it there, and it is sealed and
 committed. Until play begins, a done scene may still change. Once play has begun, only the scenes the players have not
 reached are changed.
 
@@ -256,7 +261,9 @@ reached are changed.
 working file to its record: a sealed scene shows stage 7 done and a scene showing it is sealed; a stage called done
 has its section written; the stages are done in order; and only one scene is worked at a time, the rest held. On 24
 November it found all four finished scenes still showing stages "waiting" that were long done. `node tools/line.mjs
---board` shows where every scene stands beside its card, and what is still open for it.
+--board` shows where every scene stands beside its card, and what is still open for it. Since 25 November (D183)
+every file in `scenes/` is read: one whose table cannot be read fails the check, by name, unless it says on a line of
+its own that it is **Not on the line.**, as a record does (`scenes/B1-kamo-ya.md`, `scenes/beetle-races.md`).
 
 A scene that is live stays live while it is being fixed. Taking it off the build ("rig only" again) makes the world
 sync retire it into "Old plot (retired)" in Ingram's world, and bring it back later as a duplicate. So the fix is made
