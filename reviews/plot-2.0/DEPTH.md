@@ -92,9 +92,10 @@ evenings. Nothing after them needs to be in your head yet.
   founders stay to stop it spreading, and the six go into space. Who stays is still open, and your ways are
   examples: the four old players choose for their founders; the founders most fitting for the job stay; or those
   least likely to do good in space stay behind. Maybe none of them goes to space, "but perhaps at least one
-  should". As Book Five stands, the gnoll goes to space, and so does Shucks's right hand, Rand, in a locker;
-  Anabala rejoins the six for the Starstone (D136, D141, D142). When the rewrite reaches Book Four, it brings you
-  a proposal from the four founders' whole stories, with the players' choice as one way.
+  should". Two things in it are already settled: Anabala goes with the six to Absalom for the Starstone (D136),
+  and the fitter never takes her (D88). Books Four and Five are now written so that each of your ways works, and
+  the proposal from the four founders' whole stories is written too (`proposals/C107-the-rift.md`), with the
+  players' choice as one way. It waits on you.
 - **Time inside the dark, before Book Five's Inside is written.** Inside the dark, the people of Azlant can talk,
   the people the first rift took stand where they stood, and your note says the taken cannot move but can see. Is
   there one rule for every place that holds people, or does each differ?
@@ -1146,7 +1147,8 @@ ones and do not see them.)
 ## 13. The long quiet · 4808 to 4906
 
 For a hundred years after that, nothing threatened Kurose. A town of twenty thousand became a city of nine hundred
-thousand. And three people were making themselves ready, none of whom knew about the other two.
+thousand. And three people were making themselves ready. The exile knew the other two, and paid for both. The
+fitter knew him, and knew the chemist only by his hand on an invoice. The chemist knew neither of them.
 
 ### The exile
 
@@ -1154,7 +1156,7 @@ In 4741, when he was sixty-five and beginning to feel it, Baldwin had his mitfli
 no human had ever had done. Among the things his salvage crews had stolen from the opened ship were jars of the
 ship's own medicine, and casks of the stock it feeds on. His mitflits put the medicine into his blood. He stopped
 growing old. From that day he has been full of the makers' machines, and they keep him as he is, for as long as
-they are fed. (He was the third human to have it, and he has never known that.)
+they are fed. (He was the third person to have it, and he has never known that.)
 
 (Why this matters. The makers' medicine is the only reason he is alive, and it makes one clean chain. He needs the
 stock. The stock is called Sap. In the end only one man in the world can make it.)
@@ -3194,7 +3196,11 @@ court the letter names.)
   for the bells, or a Temple-Hill Child, names it for whoever describes it. Banba keeps his counterfoil all the
   same, and is met later, with it in his pocket.
 - **A recruit on the lorry tries to open a crate.** The driver stops them: breaking the seal is a matter for the
-  Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on.
+  Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit
+  who insists, or comes back to the lorry at the causeway gate, may open one. Inside are chemicals in island stores
+  packing, and in one of them a grey paste that nobody can name. The seal is broken, and that is now a matter for
+  the Harbour Court: Sergeant Banba writes the recruit's name on his counterfoil beside the slip, and asks them
+  about it when he crosses to the island.
 - **A recruit on the ferry reports the tug,** to Saba, or at the causeway gate. Saba saw it too, and shrugs: tugs
   dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and
   nobody goes to look. Write down who reported it. On the third day it is in the book, in their name.
@@ -3220,7 +3226,7 @@ off; Bragga's séance; the letter on the mat.
   day. *Whose home is in Kurose.* That player is the table's ear for the bells, all Book long. If no recruit lives
   there, it is whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a
   Temple-Hill Child, and failing those whoever chooses to learn.
-- **Cannot happen.** Nobody learns what a bell was for. Nobody opens a crate.
+- **Cannot happen.** Nobody learns what a bell was for. Nobody learns what the grey paste is.
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -3928,7 +3934,10 @@ name down will have earned the first half of the truth.)
 (Ways it can go, and what to do.
 - **They skip a stop, or go straight to the instrument makers.** Every stop but the tea house can be missed, and
   what it held comes again: the Bell Office's back room in Chapter Two, the knight tonight in the drain. Plink
-  always sends them on to Manako.
+  always sends them on to Manako. If they never reach Plink, or turn back once they see that the docket is a joke,
+  there is a second road. Miss Tanuma, if she was calmed, or the knight, if she is a friend, tells them that the old
+  man at Shigure-an has helped lost recruits with that docket for years. Or a shower comes over the Slope, and the
+  nearest awning is his, and he asks them in.
 - **They split up across the stops.** Each stop is played for whoever is there, and the clock is the same for all
   of them: whoever is not back by seven is late.
 - **They rub out the violet mark, or report it.** Dame Ottoline takes the name of whoever rubs it out, as she is
@@ -4452,6 +4461,10 @@ front is whistling through his tusks. They have come for the week's berth money 
 O-Riku, a retired harbour pilot, an azarketi with gills behind her ears, who pays the Salt Dogs every week so that
 nobody at the Harbour Office hears who drinks behind her curtain. This week it has gone up.
 
+(If Whistle Sanza was arrested in the drain last night, he is in a cell, and the one in front is a younger Salt
+Dog who has never collected alone, and whistles badly to make up for it. The room can see that the six's arrest
+cost the Salt Dogs a man. If Sanza was let go, he owes them one answer, and he looks at them first.)
+
 Rank does not matter past the curtain, and that cuts both ways. Nobody here is on duty, nobody is armed, and
 nobody behind that curtain can send for a constable. What the six do is their own business. They can pay it for
 her. They can talk: Whistle Sanza is a collector, and a collector would always rather have the money than the
@@ -4513,7 +4526,7 @@ of the six may spend the early evening in their own haunt, and that is where the
   Looked away, nothing happens tonight, and the price goes up again next week. *The captain:* how each of them
   took her. *Who looked the machines over* tonight.
 - **Cannot happen.** Nobody is knifed. No glamour is torn off in the brawl: these people have to be able to go on
-  living here. Whistle Sanza always gets out of the door.
+  living here. The collector always gets out of the door.
 
 ### Scene 5 · Hangar Two
 
@@ -4976,15 +4989,19 @@ what he is told. If he is told nothing, because recruits have been warned not to
 
 The lieutenant is called Arima. He is twenty-six and very correct, and he has one question, which he asks
 standing. Did the Directorate's machines enter the city this morning? By the Bargain they may not, without the
-garrison's leave. They did not: the fight was on the island's own shore, and in the channel. But the next one will
-not be, and everybody in that room knows it. How the six speak to him is how the garrison first hears the
-Directorate ask for anything.
+garrison's leave. If the six kept to the island's own shore and the channel, they did not. If one of them put a
+machine on the waterfront, to lift the tram clear or stand in the street, it did, and he watched it from the
+garrison's steps. Either way the next one will be in the city, and everybody in that room knows it. How the six
+speak to him is how the garrison first hears the Directorate ask for anything.
 
-(The lieutenant, and what comes of him. Within the week there is a standing leave for the harbour mile, and he
-renews it himself. If the six were civil to him, he does it gladly, and tells them so. If they were not, he does
-it to the letter, and is standing at the edge of the mile with a notebook every time they go out. He is not their
-enemy. He is the treaty, in a pressed uniform. His family claims descent from the hero of the coast's oldest
-story, the one who subdued the tall strangers, and nobody has ever thought that worth mentioning.)
+(The lieutenant, and what comes of him. If a machine stood on the waterfront, and the six tell him so plainly, the
+standing leave is born of it: he would rather sign a leave than watch the Bargain broken twice. If they deny it,
+he writes the denial down, and the leave comes a week later, to the letter. Within the week, either way, there is
+a standing leave for the harbour mile, and he renews it himself. If the six were civil to him, he does it gladly,
+and tells them so. If they were not, he does it to the letter, and is standing at the edge of the mile with a
+notebook every time they go out. He is not their enemy. He is the treaty, in a pressed uniform. His family claims
+descent from the hero of the coast's oldest story, the one who subdued the tall strangers, and nobody has ever
+thought that worth mentioning.)
 
 Then the door opens, and the Deputy Director hears every one of them out. Vetch reads his book first: every name
 in it since Assembly, each with its day. Each of those is answered with a scrubbing brush, and nothing more, and
@@ -9789,10 +9806,10 @@ the bed beside theirs. *His answer,* to one question, which he writes down.
 
 ### The hall of names
 
-A long, cold hall inside the island, with the wall of the lost along one side: names cut into black stone from the
-floor to higher than a ladder reaches, more than anybody could read in a lifetime. In summer an honour guard reads
-every one of them aloud, and it takes days. In spring the hall is empty but for a few. People come in the evening,
-touch a name, and go.
+A long, cold hall inside the island, with the wall of the lost along one side: about three thousand nine hundred
+names cut into black stone from the floor to higher than a ladder reaches. In summer an honour guard reads every
+one of them aloud, and it takes seventeen days, one for each day the rift ran. In spring the hall is empty but for
+a few. People come in the evening, touch a name, and go.
 
 (What it says. Kurose keeps a grief that is two hundred years old, by hand, and its word for the people on that
 wall is lost, never dead.)
@@ -9829,10 +9846,9 @@ hurt, and is glad. If it did not, she reads two names that night, and one of the
 
 (*Two smooth places.* A player who looks along the columns, or reads for the widow long enough, finds two places
 where a name was cut out of the stone and smoothed over, in different columns. The sergeant says that the guard
-has always paused there, and that nobody ever told him why. The widow says that they were gone before her
-grandmother's time. They are the two who came out of the light. Somebody honest, long ago, could not leave two
-living people on a list of the lost. Your table learns that in Flashback 1, and whoever found the gaps tonight
-will feel it land.)
+has always paused there, and that nobody ever told him why. The widow says that they were gone before she came.
+They are the two who came out of the light. Somebody honest, long ago, could not leave two living people on a list
+of the lost. Your table learns that in Flashback 1, and whoever found the gaps tonight will feel it land.)
 
 (Where it bends for the six you have. A Temple-Hill Child knows the summer reading, and has stood a relay before.
 A Saucer Family recruit leaves a saucer at the foot of the wall, as their family does on a step, and the sergeant

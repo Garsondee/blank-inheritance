@@ -355,6 +355,12 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    six learn what the stray is in Chapter 17. A made recruit is tried by the Test as any pilgrim. The bead warms
    inside the dark. The world learns the weapons hold, the Starstone, Azlant and the gift at Bell Street again, and
    never the founders' faces.
+33. **The second sweep's mediums** (reviews/depth-sweep-2.md). ◇ all, and none changes a secret. A recruit who
+   insists may open a crate on the lorry, and finds the grey paste nobody can name; Banba writes their name on his
+   counterfoil. A second road to Shigure-an: Miss Tanuma, the knight, or a shower and his awning. If Sanza was
+   arrested in the drain, a younger Salt Dog collects at the Lantern. If a machine stood on the waterfront, Arima
+   watched it from the garrison's steps, and the standing leave is born of a plain answer, or comes a week late to
+   the letter.
 
 ## 9. Only she can settle
 
