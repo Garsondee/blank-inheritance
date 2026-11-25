@@ -103,11 +103,14 @@ const BUILT = /"\$comment":\s*"Built by /;
  */
 export function readCopies(root, repo) {
   const out = [];
+  // `path` is the copy's path in the repository, as git names it, so that a copy edited since the marker is known
+  const inRepo = repo ? path.relative(repo, root).replace(/\\/g, '/') : '';
   const add = (base, rel) => {
     const full = path.join(base, rel);
     if (!fs.existsSync(full)) return;
     const text = lf(fs.readFileSync(full, 'utf8'));
-    if (!BUILT.test(text)) out.push({ rel, text });
+    const where = base === repo || !inRepo ? rel : `${inRepo}/${rel}`;
+    if (!BUILT.test(text)) out.push({ rel, path: where, text });
   };
   if (repo) {
     for (const rel of walk(repo, 'canon/book').filter((f) => f.endsWith('.md'))) add(repo, rel);
@@ -238,13 +241,48 @@ export function gitHistory(root) {
     top: top ? top.trim() : null,
     show: (rev, rel) => { const t = top ? git(['show', `${rev}:./${rel}`]) : null; return t === null ? null : lf(t); },
     added: (rel, id) => (top ? (git(['log', '--reverse', '--format=%H', '-S', `## ${id} `, '--', rel]) || '').split('\n')[0].trim() || null : null),
+    // the commit a name stands for, with its subject: { sha, subject }, or null
+    commit: (rev) => {
+      const t = top ? git(['log', '-1', '--format=%H%n%s', rev]) : null;
+      if (!t) return null;
+      const [sha, subject = ''] = t.trim().split('\n');
+      return { sha, subject };
+    },
+    // the files, as paths in the repository, that differ between a commit and the working tree, or null
+    changed: (rev) => {
+      const t = top ? git(['diff', '--name-only', rev]) : null;
+      return t === null ? null : t.split('\n').map((s) => s.trim()).filter(Boolean);
+    },
   };
 }
 
+// ---------------------------------------------------------------- the marker (practice 1 of research/ORGANISATION.md)
+
+/**
+ * The arrow's marker: the commit at which the copies were last read. The check compares DEPTH.md with that commit,
+ * not with the last one, so its list stays until the copies have been read; the Boss moves it with
+ * `plot.mjs ripple --mark` once they have been routed. A copy edited since the marker drops off the list, so that the
+ * list shrinks as the owners work. One line of record, in ledger/arrow.json, so that it cannot pile up.
+ */
+export const MARKER = 'ledger/arrow.json';
+export function readMarker(root) {
+  const f = path.join(root, MARKER);
+  if (!fs.existsSync(f)) return null;
+  try { const m = JSON.parse(fs.readFileSync(f, 'utf8')); return m && m.at ? m : null; } catch { return null; }
+}
+export function writeMarker(root, commit, on) {
+  fs.writeFileSync(path.join(root, MARKER), `${JSON.stringify({ at: commit.sha, on, subject: commit.subject })}\n`);
+}
+/** The copies not edited since the marker: a copy whose file git lists as changed has been looked at. */
+export const unreadSince = (copies, changed) => (changed ? copies.filter((c) => !changed.includes(c.path || c.rel)) : copies);
+
 /** The ripple of DEPTH.md as it is now against git's edition at `rev`, or null when git has no such edition. */
-export function rippleSince(root, rev, cards, history = gitHistory(root)) {
+export function rippleSince(root, rev, cards, history = gitHistory(root), { unreadOnly = false } = {}) {
   const before = history.show(rev, 'DEPTH.md');
   if (before === null) return null;
   const after = lf(fs.readFileSync(path.join(root, 'DEPTH.md'), 'utf8'));
-  return ripple({ before, after, cards, copies: readCopies(root, history.top) });
+  const copies = readCopies(root, history.top);
+  const r = ripple({ before, after, cards, copies: unreadOnly ? unreadSince(copies, history.changed?.(rev) ?? null) : copies });
+  if (unreadOnly) r.people = r.people.filter((p) => p.files.length);
+  return r;
 }

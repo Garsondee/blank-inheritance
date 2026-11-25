@@ -235,3 +235,6 @@ tools/map-finder/out/
 # The Atlas's pictures (tools/atlas, design/atlas.md): drawn on demand, never kept.
 tools/atlas/out/
 tools/npc-agent/output/
+
+# The plot check's warning counts by commit (plot.mjs warnings): local telemetry, rewritten by every check run (D187)
+reviews/plot-2.0/ledger/warning-counts.json

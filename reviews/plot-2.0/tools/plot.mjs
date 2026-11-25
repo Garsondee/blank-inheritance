@@ -11,6 +11,10 @@
 //   node tools/plot.mjs lock --because "C7: why"      accepts the decisions as they now stand
 //   node tools/plot.mjs validate <section> --note N   records that she has validated a section of DEPTH.md
 //   node tools/plot.mjs ripple [--since <commit>]     the copies naming who is in what changed in DEPTH.md (D183)
+//   node tools/plot.mjs ripple --mark                 the Boss, once the copies are routed: the arrow's marker moves to HEAD
+//   node tools/plot.mjs warnings                      which kinds of warning have fallen across commits, and which never have
+//   node tools/plot.mjs plant [--seed n] [--to dir]   a scratch copy with 3 to 5 known faults, and a key; --score <dir> <findings>
+//   node tools/plot.mjs watch [--seed n] [--to dir]   ten facts and their copies, planted faults among them, for a cheap model
 //   node tools/plot.mjs selftest                      proves that the checks catch what they should
 //   node tools/plot.mjs places [show|look|set|valid]  where each place stands on the map, checked one by one (C35)
 //   node tools/plot.mjs card <section>                a scene's mechanics card: its numbers for six, and what is missing (D145)
@@ -24,12 +28,13 @@ import {
   LEDGER, NOTED, closeRecordBlock,
 } from './lib.mjs';
 import { runChecks, cardNameTests, norm, noteKey, cardContextFor } from './checks.mjs';
-import { gitHistory, rippleSince, rippleSummary, personLines, SHOWN } from './ripple.mjs';
+import { gitHistory, rippleSince, rippleSummary, personLines, SHOWN, readMarker, writeMarker, MARKER } from './ripple.mjs';
 import { parseCard, judgeCard, stillMissing, countLevels, readShape } from './card.mjs';
 import { buildOverview, whereIs } from './overview.mjs';
 import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
 import { harvestMarks, answerMark, describeMarks, readingSummary } from './reader/ledger.mjs';
 import { cmdPlaces } from './places.mjs';
+import { recordCounts, describeCounts, plant, score, watchPacket, recordWatch, watchLines, WATCH } from './watch.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : null; };
@@ -69,10 +74,12 @@ function buildState(root, r) {
   const validated = Object.keys(lock.validated || {});
   lines.push('## What you have validated', '', validated.length ? validated.map((id) => `- ${id} (${lock.validated[id].note}, ${lock.validated[id].on})`).join('\n')
     : 'Nothing yet. Every section of `DEPTH.md` is a draft until you say otherwise. Say "validated" for a section, and its words are locked.', '');
-  lines.push('## Copies to look at', '', 'The people and things named where `DEPTH.md` has changed since its last commit, and the copies that name them (D183; `node tools/plot.mjs ripple` lists every file).', '');
+  const against = r.rippled?.against || (readMarker(root) ? 'the marker' : 'its last commit');
+  lines.push('## Copies to look at', '', `The people and things named where \`DEPTH.md\` has changed since ${against}, and the copies that name them, not yet edited since (D183, D187; \`node tools/plot.mjs ripple\` lists every file).`, '');
   const people = r.rippled?.people || [];
   lines.push(people.length ? people.map((p) => `- ${p.card.title}: ${p.files.slice(0, SHOWN).map((f) => f.rel).join(', ')}${p.files.length > SHOWN ? ` and ${p.files.length - SHOWN} more` : ''}`).join('\n')
-    : 'None: `DEPTH.md` has no change since its last commit that names anybody.', '');
+    : `None: \`DEPTH.md\` has no change since ${against} that names anybody, or every copy has been looked at.`, '');
+  lines.push('## The watch', '', 'After each episode, ten facts and every copy of them are checked on a cheap model, with planted faults among them, so that the count of drifts can be seen to fall (D187).', '', ...watchLines(root), '');
   const outside = r.warnings.filter((w) => w.code === 'not-in-story' || w.code === 'untold');
   lines.push('## In the ledger, and not in the story', '', 'Facts the ledger holds that `DEPTH.md` does not tell. Each is to be told in the story or dropped. Nothing here is trusted until then.', '');
   lines.push(outside.length ? outside.map((w) => `- ${w.msg}`).join('\n') : 'None.', '');
@@ -193,11 +200,24 @@ function cmdLevel(root) {
  * file, where a person's list otherwise stops at SHOWN. It warns, and never fails.
  */
 function cmdRipple(root) {
-  const since = flag('since') || 'HEAD';
+  const history = gitHistory(root);
+  if (args.includes('--mark')) {
+    // the Boss, once the copies have been routed: the marker moves to the last commit (practice 1, D187)
+    const c = history.commit('HEAD');
+    if (!c) { console.log('git has no commit here, so there is nothing to mark.'); process.exit(1); }
+    const was = readMarker(root);
+    writeMarker(root, c, today());
+    console.log(`The arrow's marker is now ${c.sha.slice(0, 8)} ("${c.subject}"), set ${today()}${was ? `; it was ${was.at.slice(0, 8)}, set ${was.on}` : ''}. It is kept in ${MARKER}, one line.`);
+    console.log('The check now lists the copies of what changes in DEPTH.md after this commit, until the marker moves again.');
+    return;
+  }
+  const marker = readMarker(root);
+  const since = flag('since') || (marker ? marker.at : 'HEAD');
   const all = args.includes('--all');
-  const r = rippleSince(root, since, loadLedger(root).byFile.cards, gitHistory(root));
+  const onMarker = !flag('since') && marker;
+  const r = rippleSince(root, since, loadLedger(root).byFile.cards, history, { unreadOnly: Boolean(onMarker) });
   if (!r) { console.log(`git has no DEPTH.md at "${since}".`); process.exit(1); }
-  console.log(rippleSummary(r, since === 'HEAD' ? 'its last commit' : since));
+  console.log(rippleSummary(r, onMarker ? `the marker (${marker.at.slice(0, 8)}, set ${marker.on}); copies edited since then are left out` : since === 'HEAD' ? 'its last commit' : since));
   for (const p of r.people) console.log(`\n${personLines(p, { all }).join('\n')}`);
   if (!all && r.people.some((p) => p.files.length > SHOWN)) console.log(`\nA person's list stops at ${SHOWN} files; --all lists every one.`);
 }
@@ -285,7 +305,14 @@ function cmdBrief(root) {
   const mentions = (text) => tests.some(([re]) => re.test(text)) || [...direct].some((id) => new RegExp(`(?<![\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(text));
   const flat = (r) => `${r.title}\n${Object.values(r.fields).join('\n')}\n${r.quote.join('\n')}`;
   const show = (r, keys) => console.log(`\n## ${r.id} · ${r.title}\n${keys.filter((k) => r.fields[k]).map((k) => `${k}: ${r.fields[k]}`).join('\n')}`);
-  console.log(`# Brief: ${terms.join(', ')}\n\nRead HOUSE-STYLE.md and ledger/PROTOCOL.md first. Everything below is from the ledger. Anything you use that is not here is new, and is marked ◇.`);
+  console.log(`# Brief: ${terms.join(', ')}\n\nRead HOW-WE-WRITE.md first (C122); HOUSE-STYLE.md and ledger/PROTOCOL.md when the task needs them. Everything below is from the ledger. Anything you use that is not here is new, and is marked ◇.`);
+  // The life first (practice 4, D187): who each is, in their card's line, and then the events in order, at the top,
+  // where a reader reads best. Printed fresh each time from the ledger, so it cannot drift.
+  console.log('\n# Who');
+  [...direct].map((id) => L.all.get(id)).filter(Boolean).forEach((r) => console.log(`- ${r.id} · ${r.title}${r.fields.is ? `: ${r.fields.is}` : ''}`));
+  console.log('\n# Events, in order');
+  const events = L.byFile.spine.filter((e) => mentions(flat(e)));
+  console.log(events.map((e) => `- ${e.id} · ${(e.fields.when.split(' | ')[1] || '').trim()} · ${e.fields.what}`).join('\n') || '- none in the spine');
   console.log('\n# Cards');
   [...direct].map((id) => L.all.get(id)).filter(Boolean).forEach((r) => show(r, Object.keys(r.fields)));
   console.log('\n# Decisions of hers that touch them');
@@ -294,8 +321,6 @@ function cmdBrief(root) {
   L.byFile.secrets.filter((s) => mentions(flat(s))).forEach((s) => console.log(`\n## ${s.id} · ${s.title}\ntruth: ${s.fields.truth}\nholders: ${s.fields.holders}\nplayers learn: ${whereIs(s.fields.table, secMap)} · the six learn: ${whereIs(s.fields.six, secMap)}`));
   console.log('\n# Voices: what each of these wants, would rather not do, and does next; and what the six can see, change and sway');
   (L.byFile.voices || []).filter((v) => v.id.startsWith('V-') && mentions(flat(v))).forEach((v) => show(v, ['speaks', 'wants', 'fears', 'would-rather-not', 'knows', 'next', 'see', 'change', 'sway', 'at', 'as-of']));
-  console.log('\n# Events, in order');
-  L.byFile.spine.filter((e) => mentions(flat(e))).forEach((e) => console.log(`- ${e.id} · ${(e.fields.when.split(' | ')[1] || '').trim()} · ${e.fields.what}`));
   console.log('\n# Sections of DEPTH.md that name them (read these before writing)');
   console.log(sections.filter((s) => mentions(s.text)).map((s) => `- ${s.id} · ${s.title} (line ${s.line})`).join('\n') || '- none');
   console.log('\n# Her last notes that name them');
@@ -374,8 +399,75 @@ function cmdSelftest() {
   if (!ok) process.exit(1);
 }
 
+// ---------------------------------------------------------------- the standing watch (D187; tools/watch.mjs)
+
+/** Each run of the check records its warnings by kind, against the commit (practice 2). Quiet unless it cannot. */
+function recordRun(root, r) {
+  const c = gitHistory(root).commit('HEAD');
+  if (c) recordCounts(root, c.sha, r.warnings, today());
+}
+
+function scratch(kind, seed) {
+  return flag('to') || path.join(os.tmpdir(), `plot-${kind}-${today()}-${seed}`);
+}
+
+function cmdPlant(root) {
+  if (args.includes('--score')) return cmdScore();
+  const seed = Number(flag('seed')) || Math.floor(Math.random() * 100000);
+  const dest = scratch('plant', seed);
+  const key = plant(root, dest, { seed, count: Number(flag('count')) || undefined, repo: gitHistory(root).top });
+  console.log(`Planted ${key.faults.length} faults (seed ${seed}) in a copy of DEPTH.md and the ledger:\n  ${path.join(dest, 'tree')}`);
+  console.log(`The key is beside it, not in it: ${path.join(dest, 'key.json')}. Hand the sweep the tree only.`);
+  console.log(`Then: node tools/plot.mjs plant --score ${dest} <findings file>, one finding to a line.`);
+}
+
+function cmdScore() {
+  const i = args.indexOf('--score');
+  const dest = args[i + 1];
+  const findings = args[i + 2];
+  if (!dest || !findings || !fs.existsSync(path.join(dest, 'key.json')) || !fs.existsSync(findings)) {
+    console.log('usage: --score <the planting\'s folder> <findings file>'); process.exit(1);
+  }
+  const key = JSON.parse(fs.readFileSync(path.join(dest, 'key.json'), 'utf8'));
+  const s = score(key, fs.readFileSync(findings, 'utf8'));
+  fs.writeFileSync(path.join(dest, 'score.json'), `${JSON.stringify(s, null, 1)}\n`);
+  console.log(`The sweep caught ${s.caught} of ${s.planted} planted faults.`);
+  for (const f of s.faults) console.log(`  ${f.caught ? 'caught' : 'MISSED'}  ${f.what} (${f.file}:${f.line})`);
+  console.log(s.others.length ? `\n${s.others.length} other finding${s.others.length === 1 ? '' : 's'}, matching no planted fault: each may be a real drift, to be read by hand:\n${s.others.map((o) => `  ${o}`).join('\n')}` : '\nNo other findings.');
+}
+
+function cmdWatch(root) {
+  if (args.includes('--score')) return cmdScore();
+  if (args.includes('--record')) {
+    const dest = args[args.indexOf('--record') + 1];
+    const drifts = Number(flag('drifts'));
+    const sf = dest ? path.join(dest, 'score.json') : '';
+    if (!sf || !fs.existsSync(sf) || !Number.isInteger(drifts)) { console.log('usage: watch --record <the watch\'s folder> --drifts <real drifts found, after reading>'); process.exit(1); }
+    const s = JSON.parse(fs.readFileSync(sf, 'utf8'));
+    const meta = JSON.parse(fs.readFileSync(path.join(dest, 'packet.json'), 'utf8'));
+    const c = gitHistory(root).commit('HEAD');
+    recordWatch(root, { on: today(), commit: c ? c.sha : 'none', sampled: meta.facts, planted: s.planted, caught: s.caught, drifts });
+    console.log(`Recorded in ${WATCH}: ${meta.facts} facts, ${s.caught} of ${s.planted} planted faults caught, ${drifts} real drift${drifts === 1 ? '' : 's'}. \`plot.mjs build\` puts it on ledger/STATE.md.`);
+    return;
+  }
+  const seed = Number(flag('seed')) || Math.floor(Math.random() * 100000);
+  const dest = scratch('watch', seed);
+  const repo = gitHistory(root).top;
+  const key = plant(root, dest, { seed, count: Number(flag('count')) || 3, repo });
+  const cards = loadLedger(path.join(dest, 'tree')).byFile.cards;
+  const p = watchPacket({ tree: path.join(dest, 'tree'), repo, cards, key, seed });
+  fs.writeFileSync(path.join(dest, 'packet.md'), `${p.text}\n`);
+  fs.writeFileSync(path.join(dest, 'packet.json'), `${JSON.stringify({ seed, facts: p.facts, planted: p.planted }, null, 1)}\n`);
+  console.log(`The watch (seed ${seed}): ${p.facts} facts, ${p.planted} of them carrying the ${key.faults.length} planted faults, with every copy that names their people:\n  ${path.join(dest, 'packet.md')}`);
+  console.log(`The key is beside it: ${path.join(dest, 'key.json')}. Give a cheap model the packet only.`);
+  console.log(`Then: node tools/plot.mjs watch --score ${dest} <findings file>, read the other findings, and node tools/plot.mjs watch --record ${dest} --drifts <n>.`);
+}
+
 const cmd = args[0];
-if (cmd === 'check') { const r = runChecks(ROOT); printResult(r); if (r.errors.length) process.exit(1); }
+if (cmd === 'check') { const r = runChecks(ROOT); printResult(r); recordRun(ROOT, r); if (r.errors.length) process.exit(1); }
+else if (cmd === 'warnings') console.log(describeCounts(ROOT));
+else if (cmd === 'plant') cmdPlant(ROOT);
+else if (cmd === 'watch') cmdWatch(ROOT);
 else if (cmd === 'build') { const r = cmdBuild(ROOT); printResult(r); if (r.errors.length) process.exit(1); }
 else if (cmd === 'lock') cmdLock(ROOT);
 else if (cmd === 'validate') cmdValidate(ROOT);
@@ -391,5 +483,5 @@ else if (cmd === 'selftest') cmdSelftest();
 else if (cmd === 'places') cmdPlaces(ROOT, args.slice(1), { cards: loadLedger(ROOT).byFile.cards });
 else if (cmd === 'card') cmdCard(ROOT);
 else if (cmd === 'level') cmdLevel(ROOT);
-else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 22).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 void LEDGER; void list; void recordHash;

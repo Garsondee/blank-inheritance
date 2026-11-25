@@ -62,6 +62,46 @@ export function findAttribution(text) {
   return hits.sort((a, b) => a.line - b.line);
 }
 
+// ---------------------------------------------------------------- the team's words, on a page (research, section 3)
+// The team's working notes in the GM's text were 26 findings of step 3 (kind e). DEPTH.md is checked for them; the
+// same scan reads the GM Book's pages (canon/book) and the sheets' notes (data/npcs: every notes or blurb field but
+// designNotes, which is the NPC Agent's own record). What is caught: an agent of the team by name ("the NPC Agent",
+// "Boss Agent", "the Book Agent's") and a Beads card id (bi-a67, bi-a67.58). Not "Claude": at her table Claude plays
+// the Watcher, and DEPTH.md says so. Masked as for attribution.
+
+const AGENTS = ['Boss', 'Plot', 'Book', 'NPC', 'QA', 'Map', 'Midjourney', 'Rules', 'Paizo Rules and Mechanics', 'Stagecraft and Scene',
+  'Stagecraft', 'Scene and Stagecraft', 'Combat Map', 'SF2E Combat / Encounter Map', 'Encounter Map', 'Quartermaster', 'Audio Technician',
+  'Video Director'];
+const TEAM = [
+  ['an agent', new RegExp(`\\b(?:${AGENTS.map((a) => a.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')}) Agent(?:'s)?\\b`, 'g')],
+  ['a card id', /\bbi-[a-z0-9]{2,5}(?:\.\d+)+\b|\bbi-a67\b/g],
+];
+
+/** Every team word in a page's text: [{ kind, line, word }]. */
+export function findTeamWords(text) {
+  const masked = maskQuoted(String(text).replace(/\r\n/g, '\n'));
+  const hits = [];
+  for (const [kind, re] of TEAM) {
+    for (const m of masked.matchAll(re)) hits.push({ kind, line: masked.slice(0, m.index).split('\n').length, word: m[0] });
+  }
+  return hits.sort((a, b) => a.line - b.line);
+}
+
+/** A sheet's notes, read for team words: every string under a key with "notes" or "blurb" in it, but designNotes. */
+export function sheetNotes(json) {
+  const out = [];
+  const walk = (o, at) => {
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      const here = at ? `${at}.${k}` : k;
+      if (typeof v === 'string' && /notes|blurb/i.test(k) && k !== 'designNotes') out.push({ field: here, text: v.replace(/<[^>]+>/g, ' ') });
+      else if (v && typeof v === 'object') walk(v, here);
+    }
+  };
+  walk(json, '');
+  return out;
+}
+
 /** A section that keeps her own words (D174), and is left alone. */
 export const keepsHerWords = (section) => /^kept for later\b/i.test(section.title || '');
 

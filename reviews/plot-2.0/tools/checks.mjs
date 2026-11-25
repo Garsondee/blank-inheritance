@@ -1,9 +1,12 @@
 // Every check the Plot 2.0 folder must pass. Nothing here reads the archive, or the old plot. The one thing read from
 // outside the folder is the map itself (the buildings and regions of the Campaign Map), so that a place in
-// ledger/places.md cannot stand on a building the map does not have (C35): geography, not story.
+// ledger/places.md cannot stand on a building the map does not have (C35): geography, not story. The copies of the
+// plot outside the folder (the GM Book's pages, the sheets) are read for the arrow and for the team's words (D187).
 //
 // An ERROR means the work is not finished. A WARNING is something to look at and say out loud in the report.
 
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   ROOT, read, exists, walk, hash, list, alternatives, loadLedger, decisionHash, parseWhen, yearsIn,
   depthSections, findNotes, NOTED,
@@ -12,7 +15,30 @@ import { buildOverview } from './overview.mjs';
 import { placesChecks } from './places.mjs';
 import { parseCard, judgeCard, cardContext } from './card.mjs';
 import { parseArt } from './reader/model.mjs';
-import { attributionBySection, ATTRIBUTION_IS_ERROR } from './attribution.mjs';
+import { attributionBySection, ATTRIBUTION_IS_ERROR, findTeamWords, sheetNotes } from './attribution.mjs';
+
+/**
+ * The team's words on the pages that reach the table outside DEPTH.md: the GM Book's pages (canon/book) and the
+ * sheets' notes (data/npcs), in the repository at `repo`. [{ owner, where, words }], one for each file or field.
+ */
+export function teamWordsOnPages(repo) {
+  if (!repo) return [];
+  const out = [];
+  const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : []);
+  for (const f of walk(path.join(repo, 'canon', 'book')).filter((x) => x.endsWith('.md'))) {
+    const hits = findTeamWords(fs.readFileSync(f, 'utf8'));
+    if (hits.length) out.push({ owner: 'the Book Agent', where: `${path.relative(repo, f).replace(/\\/g, '/')}:${hits[0].line}`, words: [...new Set(hits.map((h) => h.word))] });
+  }
+  for (const f of walk(path.join(repo, 'data', 'npcs')).filter((x) => x.endsWith('.json'))) {
+    let json;
+    try { json = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { continue; }
+    for (const n of sheetNotes(json)) {
+      const hits = findTeamWords(n.text);
+      if (hits.length) out.push({ owner: 'the NPC Agent', where: `${path.relative(repo, f).replace(/\\/g, '/')} (${n.field})`, words: [...new Set(hits.map((h) => h.word))] });
+    }
+  }
+  return out;
+}
 import { findHonesty, mask } from './honesty.mjs';
 
 /**
@@ -25,7 +51,7 @@ export function oldFormLines(text) {
   return [...masked.matchAll(/\bcannot\s+happen\b/gi)].map((m) => ({ line: masked.slice(0, m.index).split('\n').length }));
 }
 import {
-  gitHistory, ripple, readCopies, rippleSummary, personLines, lastPass, changedIn, passWarning,
+  gitHistory, ripple, readCopies, rippleSummary, personLines, lastPass, changedIn, passWarning, readMarker, unreadSince,
 } from './ripple.mjs';
 
 /** What a scene's mechanics card is judged against (card.mjs): the gallery, ART.md's pictures, the places, the cards. */
@@ -316,12 +342,22 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
   // it faced the wrong way, and its warnings had become noise. Now DEPTH.md is compared with its last commit, and the
   // copies that name the people and things in what changed are listed (tools/ripple.mjs). Nothing is kept between
   // runs, so nothing piles up. `node tools/plot.mjs ripple --since <commit>` lists a whole edition.
+  // Since the organisation research (practice 1, D187): when there is a marker (ledger/arrow.json), DEPTH.md is
+  // compared with the commit it names, the one at which the copies were last read, and a copy edited since then has
+  // been looked at, so it drops off the list. Without a marker, the last commit, as before.
   let rippled = null;
-  const head = depthText ? history.show('HEAD', 'DEPTH.md') : null;
+  const marker = readMarker(root);
+  const against = marker ? marker.at : 'HEAD';
+  const head = depthText ? history.show(against, 'DEPTH.md') : null;
+  if (marker && head === null && history.top) warn('ripple', `the arrow's marker names ${marker.at.slice(0, 8)}, which git cannot find. Set it again: node tools/plot.mjs ripple --mark`);
   if (head !== null && head !== depthText) {
-    rippled = ripple({ before: head, after: depthText, cards, copies: readCopies(root, history.top) });
+    const copies = readCopies(root, history.top);
+    rippled = ripple({ before: head, after: depthText, cards, copies: marker ? unreadSince(copies, history.changed?.(against) ?? null) : copies });
+    rippled.against = marker ? `the marker (${marker.at.slice(0, 8)}, set ${marker.on})` : 'its last commit';
+    // a person whose every copy has been looked at since the marker has nothing left to read
+    if (marker) rippled.people = rippled.people.filter((p) => p.files.length);
     if (rippled.people.length || rippled.everywhere.length) {
-      warn('ripple', `${rippleSummary(rippled, 'its last commit')} The whole list: node tools/plot.mjs ripple`);
+      warn('ripple', `${rippleSummary(rippled, rippled.against)} The whole list: node tools/plot.mjs ripple`);
       for (const p of rippled.people) warn('ripple', personLines(p, { indent: '      ', shown: 5 }).join('\n'));
     }
   }
@@ -368,6 +404,10 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
     const kinds = Object.entries(a.kinds).map(([k, n]) => `${k} ${n}`).join(', ');
     (ATTRIBUTION_IS_ERROR ? err : warn)('attribution', `${a.id} ("${a.title}"), from line ${a.line}: ${a.count} mark${a.count > 1 ? 's' : ''} of who wrote what (${kinds}). Fold the reason into the prose (N054)`);
   }
+  // The team's own words (an agent by name, a card id) on a page: an error in DEPTH.md; in the Book's pages and the
+  // sheets' notes a warning, by owner, since those files are the Book Agent's and the NPC Agent's (D187).
+  if (depthText) for (const h of findTeamWords(depthText)) err('attribution', `DEPTH.md:${h.line}: "${h.word}" is the team's word, not the story's (${h.kind}). Say what is meant without it (N054)`);
+  for (const t of teamWordsOnPages(history.top)) warn('team-words', `${t.owner}: ${t.where}: "${t.words.join('", "')}"`);
 
   // ------------------------------------------------------------ "never lies" as a trait (C103): a warning to read, never a rule
   // Ingram approved turning it from an error into a warning on 25 November: a check can catch a phrase, never tell an honest
