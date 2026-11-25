@@ -54,6 +54,21 @@
 7. Books Two to Five. They stay outlines by design (D95), written to the same standard.
 8. Part Three. "Kept for later" is her words, and stays exactly as it is.
 
+**Her side quests are written in, not left as stubs.** Ingram, 25 November: "have we added the scenes around Beetle
+Racing and the Duck Themed store to the DEPTH.md yet or not? Ideally we should add those in too instead of just
+leaving them as stub ideas." Both have a plan with her decisions in it, and each becomes story where the rewrite
+reaches its place:
+
+- **Kamo-ya, the quacking shop** (`scenes/B1-kamo-ya.md`, C84 to C88): a liberty errand in Book One, Chapter 2, The
+  Fortnight, written as a full scene with its card, Ondine and the kind lie included.
+- **The beetle races** (`scenes/beetle-races.md`, C89, and her choice C90, "Spread into Book Two"):
+  - race one in Book One, Chapter 2, as a full scene with its card, on an island liberty;
+  - race two in Book Two, Chapter 6;
+  - the payoff at the end of the arc that ends at the bottom of the shaft. These two are written to the outline
+    standard of Book Two.
+- When each is written, its "Kept for later" entry says where, and stays as the record of the idea (D174).
+- Any question still open in either plan goes to "Waiting for you".
+
 ### How each part is written
 
 - **Fresh, from its sources.** Read the part's sources first: the ledger's decisions and notes for it, her words, the
