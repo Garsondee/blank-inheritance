@@ -5373,10 +5373,11 @@ fight itself. A watcher whom the six could never have noticed is a cheat, and th
   what the old man hears.
 - **The landlord.** He does not speak, and Mr. Pell does. *Every court in the world will have read about the third
   by the end of the week, and the order book knows it already. And the city has six new heroes, whom the mayor
-  will lend to anybody with a tidy grievance.* He knows what the grey is, and where it went into the water, so he
-  can see that three things stood up exactly where it lay. Why, he does not know. He has told nobody. **The six:**
-  Only at second hand. A gentleman from the steelworks, if they ask Mr. Ibuki. Three crates, exactly where three
-  things stood.
+  will lend to anybody with a tidy grievance.* *If they obeyed:* *And the mayor has six recruits whom he would
+  like the city to forgive, and a raid is a good way to start.* He knows what the grey is, and where it went into
+  the water, so he can see that three things stood up exactly where it lay. Why, he does not know. He has told
+  nobody. **The six:** Only at second hand. A gentleman from the steelworks, if they ask Mr. Ibuki. Three crates,
+  exactly where three things stood.
 
 *The sky, and far away.*
 

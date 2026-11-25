@@ -3584,13 +3584,13 @@
   "refs": {
    "B1.C2/the-world-answers": "d6ece1929b52",
    "S-crates": "ddb149b32a53",
-   "hyuck": "9a2d5c7d6847",
+   "hyuck": "77d72f648f21",
    "shucks": "9918f7effcb5",
    "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
-   "vetch": "dd94a2f79c1a",
+   "vetch": "6922eb79a400",
    "brack": "3e5c75476b55",
    "nobu": "bd7009854fdd",
    "taka": "7cc0c6a0023d",
@@ -3599,7 +3599,7 @@
    "hesk": "488a20041892",
    "oshiro": "c74640e1f9e4",
    "kiri": "2c4fd74612bd",
-   "soldier": "20b60d0240ea",
+   "soldier": "156c9952b518",
    "fixer": "7a683d8d095a",
    "young-one": "88a25d3051a4",
    "anchor": "ec36422736f6",
@@ -3607,11 +3607,11 @@
    "sumida": "193ef1f1a103",
    "marit": "80283ecc3134",
    "tanuma": "da8742b3bef7",
-   "kudo": "9715b4952a86",
+   "kudo": "d55ee5dc8eb8",
    "mayor": "26bcbf8f55ff",
    "the-six": "0e4cdaa988f2",
    "arima": "42b743a2fbd4",
-   "ibuki": "9c16aee6fca1",
+   "ibuki": "a6c0b28fd6c4",
    "pell": "e9da0752b934",
    "banba": "b4d5582855e6",
    "sabine": "12c9f8e35d82",
@@ -3637,7 +3637,7 @@
    "empress": "b848239525be"
   },
   "on": "2026-11-25",
-  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
+  "how": "R3 (tools/edition/voices-r3.mjs): the section re-read whole against every voice of R3, on both roads, and the landlord's obeying half added"
  },
  "B1.C2.E3": {
   "refs": {
