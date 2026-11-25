@@ -1322,3 +1322,11 @@ summary: Yes, with full support, and huge approval for the writing: the house ne
 words: 2026-11-25 · "Absolutely perfect. This story writing gets huge approval. They used cold iron nails in every external door, they used it in the bars on the windows, they told the Mitflits it was to keep intrusive dangerous fey out of their buildings and home. It was to keep Mitflits caged because they'd rather do something else like tinker with inventions or make a weapon rather than try to tamper with the things in the way of their freedom. I give my full support to this idea."
 status: done
 did: D185, carried into DEPTH.md: section 6 (the cold iron in every outside door and window, the lie that it kept the fey out, and the 4710 ledger page from the old table's records); Book Three's strike (why Croglang's benches do not strike, and what the nails mean for the fitter); the spine's E-cold-iron (4710).
+
+## C119 · Silksong for the scenes' music; Abadar's bell is a cash register's ring
+when: 25 Nov 2026
+where: her messages to the Audio Technician Agent, with the Silksong soundtrack and the ten bells she downloaded from Freesound
+summary: Use the Silksong tracks for scene music. Of the bells she found, the cash register sound is the bell of the church of Abadar, which DEPTH.md already names The Banker, that rings for a fraud.
+words: 2026-11-25 · "Use the Silksong tracks for scene music"; "the cash register sound is the sound of the bell of the church of Abadar"
+status: open
+did: Silksong is on Episode One's live scenes (26ea4c22). The bells are credited (c8ee5f39) and wait for the library run. The Banker's sound goes into DEPTH.md as a small round after change 1, and onto the stage wherever it rings: card bi-a67.77.
