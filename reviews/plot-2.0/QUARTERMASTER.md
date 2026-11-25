@@ -26,8 +26,12 @@ Agent for its ruling.
 - **◇ Into Foundry.** Every item is Paizo's own, copied whole from sf2e's compendium and given Kurose's words. The
   Book gives an item the way it gives a paper. sf2e's own loot and shops do the rest. Credits go onto the sheet. One
   ledger keeps each recruit on the budget, and shows her where they stand.
-- **Two questions for her** (section 6): may the six take things from the people they beat; and does each
-  commission come to her before it is issued.
+- **Her answers** (25 November, section 6). The six may take what they find on the people they beat: "a normal SF2E
+  experience". Every kind of item is welcome, "flavour or RP items" included, "as long as these are things which
+  could possibly be useful in some future scene if used creatively". A commission that is simple and reasonable
+  is granted, and she is told; anything else is worked out with her between sessions.
+- **Against GM-CORE.md** (section 7): seven differences, each now settled in the plan or put to its owner. The one
+  still open is automatic bonus progression, which the study advised trying.
 
 ## 1. The budget for six
 
@@ -117,7 +121,8 @@ an item: their cards are people.
 8. **Uncounted loot on every foe.** With sf2e's setting on, a player can strip any beaten NPC. All 21 people built
    so far (`data/npcs/`) carry real gear, about 9,400 credits' worth, two of them items of level 8: the doctor's
    staff (4,700) and Manako's poison (800). Foes' kit is not held to GM Core's Safe Items table (pg. 120 to 121),
-   which keeps a creature of level 3 or lower to items of level 0.
+   which keeps a creature of level 3 or lower to items of level 0. Her answer to question 1: looting stays on, as in
+   any SF2E game, and the budget is kept by Safe Items and by counting what each planned foe carries.
 9. **No shops.** Nothing in the city sells anything in Foundry, so an allowance would have nowhere to go but the
    stores.
 10. **No way to ask the quartermaster.** D149's "direct contact with their quartermaster" has no channel, and
@@ -163,8 +168,10 @@ credits at level 1, 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at
 
 - **At each level mark from level 2,** each recruit gets the credits above, to spend at the stores. Kit Issue still
   covers level 1, as now.
-- **The core step comes first.** The stores offer the level's core step first, at its price. A player who wants
-  something else may take it, and the Book shows the GM that their kit is behind.
+- **The core step comes first.** The stores offer the level's core step first, at its price, and the machine shop
+  fits it overnight: an item is improved in a day by paying the rest of its price (Player Core pg. 236), as
+  GM-CORE.md's direction 13 has the machine shop fit the level's gear. A player who wants something else may take
+  it, and the Book shows the GM that their kit is behind.
 - **Last in the queue costs looks, never numbers.** Section Nine gets a scratched stock and somebody else's name on
   the strap, never a worse item.
 - **What they can buy.** Common items up to their level plus one, as the rule has it now. Anything uncommon or rare
@@ -197,9 +204,12 @@ credits at level 1, 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 at
 
 ### 3.4 What scenes hold
 
-- **Kinds:** gifts (a regular's thanks, a group's gift at a level mark, a Want's reward); finds (in a keyed room, or
-  after a fight, as its Leaves); a foe's own kit, only where the card says so; winnings and rewards, which are
-  currency; and shops.
+- **Kinds, as she asked** (25 November): loot, fun things, unique items of our own, and flavour or role-play items.
+  They come as gifts (a regular's thanks, a Want's reward, and each level mark's gift, made an item by GM-CORE.md's
+  direction 37); as finds (in a keyed room, or after a fight, as its Leaves); as a beaten foe's kit, as in any SF2E
+  game; as winnings and rewards, which are currency; and from shops.
+- **A use waiting.** Every item, a flavour item most of all, could be useful in some later scene if used creatively,
+  and its card says where (3.5). She is generous with unusual uses, so the use is a hook for her, never a rule.
 - **A reason for each.** Each has a reason in the story, as the checklist asks of all treasure. Where it can be, it
   is also evidence or a threat.
 - **Placed as for seven.** Some will be missed, so finds are placed as if for one more player (GM Core's rule for
@@ -216,14 +226,16 @@ as a Foe's and a Hazard's are. As an example only:
 > - **Item · A first-aid tin.** Two medpatches (commercial), level 1, 30 credits each.
 >   - **Why here.** Whose it is, and why it is there.
 >   - **Found.** In plain sight; or a check, with its DC and its four results.
->   - **Taken.** By whom, and how (a Give card, a crate, a body the card names), or left behind.
+>   - **Taken.** By whom, and how (a Give card, a crate, a beaten foe), or left behind.
+>   - **Later.** A scene where it could be useful, if used creatively.
 >
 > **Item · Medpatch (commercial).** Level 1, 30 credits, a consumable. **Statblock.** SF2E's compendium: Medpatch
 > (Commercial), in Kurose's words; or *Wanted*.
 
-**The count.** For each level, `tools/card.mjs` adds up the items' prices, the promotion, and the allowance for the
-level's days, and sets them against GM Core's total for six. It warns when a level's finds fall short of their share,
-or the running total drifts more than a fifth from GM Core's. That builds the checklist's level count for gear.
+**The count** is card bi-a67.68, the Rules Agent's to build in `tools/card.mjs`, fed by these figures. For each
+level it adds up the items' prices (a beaten foe's kit included), the promotion, and the allowance for the level's
+days, and sets them against GM Core's total for six. It warns when a level's finds fall short of their share, or the
+running total drifts more than a fifth from GM Core's. It warns, and never stops a scene (D78 as changed).
 
 ### 3.6 How it reaches a sheet in Foundry
 
@@ -231,12 +243,16 @@ or the running total drifts more than a fifth from GM Core's. That builds the ch
 | --- | --- | --- | --- |
 | **The stores** | Every item the six can get, copied whole from sf2e's equipment pack (its rules, grade and numbers kept), with its name and words made Kurose's. One recipe per item in `data/items/`, synced as GM-only world Items, retired and never deleted | The equipment pack and its item models | Quartermaster: an item reskin beside `reskin.mjs`, reusing its word and link helpers |
 | **Give an item** | A Give card names `item:`, how many, and to whom (one recruit, each of them, or the stash). Pressing it asks whose it is, as `to: one player` does for a paper, and puts the item on that sheet | Items made on the actor; the party stash | Book Agent (the grammar and the card), on the Quartermaster's core |
-| **Loot in places** | A crate, a locker, or a beaten foe the card says can be searched | Loot actors, their drag-and-drop, the per-foe lootable flag | Combat / Encounter Map Agent places them; Quartermaster fills them |
+| **Loot** | A crate or a locker in a place, and any beaten foe, as in any SF2E game (her answer to question 1) | Loot actors, and looting beaten NPCs (on by default), both by drag-and-drop | Combat / Encounter Map Agent places the crates; Quartermaster fills them; NPC Agent holds foes' kit to Safe Items |
 | **Shops** | A few of the city's own, which the Plot Agent picks (the chandler, the scrapyard's arms shelves and the pawnbroker are already in the story), opened from a haunt's page | Merchant actors, which take the buyer's credits | Quartermaster (the stock); Book Agent (the link); Map Agent only for a new place |
 | **Credits** | The allowance and promotion paid onto each sheet. The days owed are counted from the Book's day ring (`core/day-ring.mjs`) | `addCurrency` | Quartermaster (the core); Book Agent (the button on the liberty and level-mark pages) |
 | **Kit Issue and promotion** | The Equipment Locker, kept for its arithmetic and rebuilt on the stores' real items, with each level's budget and its core step offered first. Its "bonus" kind is Nobu's extra, off the books | As above | Quartermaster |
 | **Requisitions** | One form, *Write to the stores*, in the player's own words. The motor pool's *Ask for a part* is the same form. A command brings the requests home, as `npm run book:edits` brings her edits, and each becomes a card on the board | A world setting, written through the module's socket as the locker's grants are | Quartermaster |
 | **The ledger** | Every payment and every item given, with its level, its scene and its value. The Admin panel shows each recruit against the budget for their level. A read-only command reads it from the live server | A world setting, on `RESET_SETTINGS` | Quartermaster |
+
+sf2e cannot keep one item on a beaten NPC from being taken: with looting on, everything on the sheet can go. So
+anybody who may one day be beaten in a fight carries only kit the count can bear, held to Safe Items as a foe's is.
+A person who is only ever talked to keeps their own things, because they are never beaten.
 
 Each piece ships with its tests, in the same commit (`design/testing-strategy.md`): the arithmetic as pure logic (the
 split, the days owed, the running totals); every stores item checked against sf2e's item model; contract tests on
@@ -251,7 +267,11 @@ allowance pays, a player empties a crate, and the ledger adds up. The watcher is
 - **Designing.** I design it from Paizo first: the nearest sf2e item, reskinned or modified, or failing that made new
   by GM Core's Building Items (pg. 134 to 137), at the recruit's level and priced by its table. A request that cannot
   be met as asked comes back as its nearest fair version, with the reason, as `FRAME-SCALE.md` does for parts.
-- **Ruling.** The Rules Agent rules on its balance. Ingram's say is question 2.
+- **Two ways, by her answer to question 2.**
+  - **Simple and reasonable:** I design it, the Rules Agent rules on its balance, it is granted, and the Boss tells
+    her.
+  - **Anything else:** it is talked through with her between sessions, until there is a compromise that is fun for
+    the player. I bring the options, and the Boss carries them to her. When in doubt, a request goes this way.
 - **Issuing.** It is built into the stores, and issued at the next level mark, or after a week in the shop. It is
   paid from promotion, at its price.
 
@@ -271,7 +291,7 @@ allowance pays, a player empties a crate, and the ledger adds up. The watcher is
 | **Paizo Rules and Mechanics** | Rules on the split, the promotion figures, the allowance's scale and every commission's balance; the card's Item piece and the count, in its `tools/card.mjs`; each card's items, written from my list |
 | **Plot** | The story of it: who pays and why, finder's issue, each item's reason; Rule · Promotion and a Rule · The allowance in the gallery, by a small edition once they are ruled; the ripples (a week's pay, a knight's three credits, Nobu at the hatch every evening, the quartermaster's fork in Book Three) |
 | **Book** | Give cards that give an item; the pay button on the liberty and level-mark pages; the page for the players' Gear line, which is live; the read-aloud of anything said about it |
-| **NPC** | Foes' kit held to GM Core's Safe Items; a person's own things kept theirs |
+| **NPC** | Foes' kit held to GM Core's Safe Items, with its value passed to me for the count; anybody who may be beaten in a fight carries only kit the count can bear |
 | **Combat / Encounter Map** | Loot actors in keyed rooms and after fights, where the card says |
 | **Map** | Only a new shop that has no place yet |
 | **QA** | Proves each piece in the rig, and each scene's items on its line |
@@ -281,7 +301,8 @@ The Stagecraft and Scene Agent needs to do nothing: an item lives on the Book's 
 
 ## 5. ◇ The order of work, with two agents busy at most
 
-1. **Now.** The Boss brings section 6 to her, and gives sections 3.1 to 3.3 to the Rules Agent when it is free.
+1. **Now.** Her answers are in section 6. Next comes the Rules Agent's ruling on sections 3.1 to 3.3, when a slot
+   frees, and its count (bi-a67.68). Until then the Quartermaster holds.
 2. **Then the gallery.** The rewrite's part 8 (f21d5033) rewrote the gallery and kept Rule · Promotion as it was,
    with "Promotion takes the place of treasure found in play", which her note of 25 November reverses. Once the Rules
    Agent has ruled, the Plot Agent makes a small edition of that rule, with Rule · The allowance beside it.
@@ -295,39 +316,71 @@ The Stagecraft and Scene Agent needs to do nothing: an item lives on the Book's 
    only what they brought. But the page for the players, which is live, needs one more line on the allowance and on
    finds, once they are ruled (the Book Agent).
 
-## 6. For Ingram
+## 6. For Ingram: her answers (25 November)
 
-### Question 1 · May the six take things from the people they beat?
+### Question 1 · May the six take things from the people they beat? Yes
 
-- **Where it sits.** Any fight in Book One, from the storm drain on. Most of the six's foes are people: gang
-  bruisers, the Anchor's dockers, the Scrap Sisters' loader rigs. (What the things from the sea leave behind is a
-  question for the story, not this one.)
-- **What is true now.** Unless you have turned it off yourself, Foundry lets a player in your world drag the gear off
-  any person or creature at 0 Hit Points. sf2e's setting for looting NPCs is on by default, and the module leaves it
-  alone. All 21 people built so far carry real gear, about 9,400 credits' worth. Two of them carry items of level 8:
-  the doctor's staff (4,700 credits) and Manako's poison (800). At level 3, a recruit's whole budget is about 2,400.
-- **The choices.**
-  - (a) Keep it as it is: whatever a beaten foe carries is theirs.
-  - (b) ◇ Only what a card lists. The setting goes off, a foe whose card says it can be searched is marked so in
-    Foundry, and the rest of a beaten person's kit goes to the police or the stores, as it would from uniforms on
-    duty.
-- **What each does.** (a) puts treasure nobody counted in their hands, and invites them to strip a beaten docker, in a
-  Book whose theme is that the first blow is usually a mistake. (b) keeps every find on the budget, and gives each
-  one a reason.
-- **Recommended:** (b).
+Her words: "Sure, let's give the players a normal SF2E experience, give them loot, give them fun things, give them
+unique items we create, give them flavour or RP items as long as these are things which could possibly be useful in
+some future scene if used creatively. I'm very generous with allowing items to be used in unusual ways."
 
-### Question 2 · Does each commission come to you before it is issued?
+So sf2e's looting stays on, and nothing in Foundry changes for it. The budget is kept the normal way: foes' kit is
+held to GM Core's Safe Items (the NPC Agent), and what each planned foe carries is counted with its level's finds.
+Every kind of item is welcome, each with a use waiting in some later scene (3.4 and 3.5).
 
-- **Where it sits.** From the first level mark, after the storm drain.
-- **What is fixed** (D149). A player can ask their quartermaster for something "designed and built for them", a task
-  for Claude, "balanced and fair".
-- **◇ How it would run.** They write to the stores in Foundry. I design it from Paizo first. The Rules Agent rules on
-  its level and price. It is issued at the next level mark, paid from promotion.
-- **The choices.**
-  - (a) Each one comes to you in the Boss's report, and goes out on your word.
-  - (b) The Rules Agent's ruling is enough, and you are told after.
-- **Recommended:** (a) for the first few, because your players will hear it as your promise; then (b), once the
-  pattern is yours.
+(The question was put because sf2e lets a player loot any NPC at 0 Hit Points, by a setting that is on by default,
+and all 21 people built so far carry real gear, about 9,400 credits' worth, two of them items of level 8.)
+
+### Question 2 · Does each commission come to her before it is issued? Only if it is not simple
+
+Her words: "We'll talk about it back and forth between sessions and work out a good compromise that's fun for the
+player. Unless their request is both simple and reasonable, in which case just grant it and let me know."
+
+So a request that is both simple and reasonable is granted once the Rules Agent has ruled on it, and she is told.
+Anything else is worked out with her between sessions, from options I bring, until there is a compromise that is fun
+for the player (3.7). D149 fixes the rest: a player can ask their quartermaster for something "designed and built for
+them", a task for Claude, "balanced and fair".
+
+## 7. Against GM-CORE.md
+
+Re-read at the Boss's word (25 November): the study's step 3, its directions 13, 25, 26 and 37, and its step on
+anachronistic games. Its own table of GM Core's steps still shows treasure as not yet applied (step 3, direction 13),
+the one step it never applied. This plan and card bi-a67.68 are what fill it. The table is the Rules Agent's to mark
+done once the count is built.
+
+**Where they agree.** Step 3's treasure for six is section 1's table, row for row. Its finding that SF2E's maths
+expects items of the six's level is the plan's core steps. Its rule that treasure which can be missed is placed as if
+for one more player is 3.4's. Direction 25 already has the stores issuing pay with the kit and the consumables, which
+is the plan's allowance from the stores hatch. And step 3's vehicles, which cost no credits, are 3.2's machines.
+
+**Where they differ, and what the plan now does.**
+
+1. **All at the mark, or three roads.** Direction 13 puts each level's whole treasure on its level mark. The plan
+   spreads it over three roads, because her two notes of 25 November ask for a stipend and for loot in normal play.
+   The mark keeps the permanent items (promotion) and the gift.
+2. **The machine shop fits it.** Direction 13 has the stores issue the gear, the machine shop fit it and a grateful
+   group give it. The plan had only the stores. Now the machine shop fits each core step overnight (3.2).
+3. **The gifts as items.** Direction 37 makes each level mark's gift an item: a memento of the fight before it, with
+   a small ability born of that fight, within a level or two of the six (the waders for the next fight in water, the
+   brassard for holding a crowd). The plan had counted the gifts without making them items. Now each one is an item,
+   counted in its level's finds. That is her rule of a use waiting in some later scene, exactly.
+4. **Who sells what is rare.** Direction 13 has anything rare come only through a dealer. The plan had every uncommon
+   or rare thing as a quartermaster's commission (D149). Squared: rare things come by both doors, a commission made
+   for a recruit, and, through the story, a dealer in the city, whom the Plot Agent picks. Both are counted.
+5. **Automatic bonus progression.** Direction 25 advises trying it, as the variant that matters most once the fights
+   are a lot harder (D129), because gear that lags turns a severe fight into a deadly one. The plan set it aside on
+   D149. Her answer of 25 November asks for "a normal SF2E experience", which points the same way, since it is a
+   variant. With it, the core steps would go, and promotion and finds would be fun things and unique items only. No
+   ruling of hers exists either way. ◇ Recommended: no, for the Rules Agent to confirm, since direction 25 is its own.
+   It becomes a question for her only if the Rules Agent still advises it.
+6. **Flashbacks.** Direction 26 gives a flashback's sheets the gear of GM Core's wealth table for their level
+   (pg. 61). They are not the six, so they stay outside this budget. The premade flashback sheets take their figures
+   from that table, and I can supply them.
+7. **Archaic gear.** The study's step on anachronistic games: Pathfinder's gear is archaic, takes no upgrades unless
+   it is refitted (a week, and half its price), and antiques sell to collectors at a risk. Most of the people built so
+   far carry Pathfinder's gear, and looting stays on, so a looted crossbow or coat of mail is worth mostly its sale
+   price. The count values it at half (GM Core pg. 59, a lower-level item as currency), and a recruit who wants to
+   keep one has it refitted.
 
 ## Where the numbers come from
 
@@ -342,6 +395,8 @@ The Stagecraft and Scene Agent needs to do nothing: an item lives on the Book's 
   NPCs on by default (about line 114336); a dead NPC lootable by that setting or its flag (about line 34744);
   `ItemTransfer` (about line 29016); Loot and Merchant actors (about line 37714); `addCurrency` (about line 30557).
   The equipment pack holds 650 items, read with `tools/pack-extractor`.
+- **`GM-CORE.md`** (the Rules Agent's study): step 3; directions 13, 25, 26 and 37; the step on anachronistic games;
+  compared in section 7.
 - **The story:** `DEPTH.md` (The shape, Liberty, The gallery's rules, Kit Issue, the stores audit), the ledger's facts,
   voices and decisions (D149, D156, D181), and Nobu's and Vetch's briefs, read whole before anything here was written
   about them.
