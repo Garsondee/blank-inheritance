@@ -39,7 +39,10 @@ export const TRIGGER_EVENTS = Object.freeze({
   "combat-start": { keys: ["scene"] },
   "combat-end": { keys: ["scene"] },
   "segment-advance": { keys: ["quarter"] },
-  beat: { keys: ["brief", "beat"] }
+  beat: { keys: ["brief", "beat"] },
+  // A GM Book page's own `## Stage` cue, pressed in its Open (foundry/book.mjs#fireStageCue): `cue` is the cue's id
+  // on the page (`banker-bell`), `page` the Book scene's backdrop or id. So a bell rings on the press that rings it.
+  "stage-cue": { keys: ["page", "cue"] }
 });
 
 /**

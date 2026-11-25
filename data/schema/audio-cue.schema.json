@@ -20,12 +20,14 @@
         "required": ["on"],
         "additionalProperties": false,
         "properties": {
-          "on": { "enum": ["scene-activate", "splash", "stage-reveal", "combat-start", "combat-end", "segment-advance", "beat"] },
+          "on": { "enum": ["scene-activate", "splash", "stage-reveal", "combat-start", "combat-end", "segment-advance", "beat", "stage-cue"] },
           "scene": { "type": "string", "description": "A Scene's repo id, Foundry id or name." },
           "actor": { "type": "string", "description": "The Actor id of whoever takes the stage." },
           "quarter": { "type": "string", "description": "morning / afternoon / evening / night." },
           "brief": { "type": "string" },
-          "beat": { "type": "string" }
+          "beat": { "type": "string" },
+          "page": { "type": "string", "description": "stage-cue: the GM Book scene's backdrop or id; leave it out to match the cue on any page." },
+          "cue": { "type": "string", "description": "stage-cue: the cue's id in the page's ## Stage (banker-bell)." }
         }
       }
     },

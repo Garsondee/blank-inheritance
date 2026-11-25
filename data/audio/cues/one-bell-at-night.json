@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/audio-cue.schema.json",
+  "id": "one-bell-at-night",
+  "type": "audio-cue",
+  "title": "One bell at night, over the tram depot",
+  "note": "The Stagecraft and Scene Agent, 2026-11-25 (bi-a67.77). Night (B1.C1.E1.S1): one bell, far off; the watchman stops dead, and goes on. Which god's, the page does not say. The hill's bells each have their own people's shape (DEPTH.md): the Banker is the cash register, by Ingram's word (C119); the Dreamer is the tall church bell; a bell the page leaves unnamed is the squat bronze temple bell. Keep each god's bell the same wherever it rings.",
+  "triggers": [
+    {
+      "on": "stage-cue",
+      "cue": "bell-at-night"
+    }
+  ],
+  "steps": [
+    {
+      "do": "sting",
+      "track": "temple-bell-daitokuji",
+      "level": -8
+    }
+  ]
+}

@@ -292,3 +292,16 @@ test("categoryTitle", () => {
   assert.equal(categoryTitle("unexpected-enemy-reinforcements"), "Unexpected Enemy Reinforcements");
   assert.equal(categoryTitle(""), "");
 });
+
+test("cuesForEvent: a Book page's Stage cue fires the cue that names it, on any page unless one is named (bi-a67.77)", () => {
+  const cues = [
+    { id: "banker", triggers: [{ on: "stage-cue", cue: "banker-bell" }] },
+    { id: "lorry-only", triggers: [{ on: "stage-cue", page: "b1c1e1s2-lorry", cue: "banker-bell" }] },
+    { id: "dreamer", triggers: [{ on: "stage-cue", cue: "dreamer-bell" }] }
+  ];
+  assert.deepEqual(cuesForEvent(cues, { on: "stage-cue", page: "b1c1e1s2-lorry", cue: "banker-bell" }).map((c) => c.id), ["banker", "lorry-only"]);
+  assert.deepEqual(cuesForEvent(cues, { on: "stage-cue", page: "elsewhere", cue: "banker-bell" }).map((c) => c.id), ["banker"]);
+  assert.deepEqual(cuesForEvent(cues, { on: "stage-cue", page: "b1c1e1s2-ferry", cue: "tug-tips-crates" }), []);
+  assert.deepEqual(validateCue({ id: "banker", type: "audio-cue", triggers: [{ on: "stage-cue", page: "p", cue: "c" }], steps: [{ do: "music-stop" }] }), []);
+  assert.match(validateCue({ id: "bad", type: "audio-cue", triggers: [{ on: "stage-cue", beat: "c" }], steps: [{ do: "music-stop" }] }).join(), /has no field "beat"/);
+});

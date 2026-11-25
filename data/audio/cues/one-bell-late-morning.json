@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/audio-cue.schema.json",
+  "id": "one-bell-late-morning",
+  "type": "audio-cue",
+  "title": "One bell over the fish market",
+  "note": "The Stagecraft and Scene Agent, 2026-11-25 (bi-a67.77). Late morning (B1.C1.E1.S1): a single bell on the hill, and every face in the market turns up to it. Which god's, the page does not say. The hill's bells each have their own people's shape (DEPTH.md): the Banker is the cash register, by Ingram's word (C119); the Dreamer is the tall church bell; a bell the page leaves unnamed is the squat bronze temple bell. Keep each god's bell the same wherever it rings.",
+  "triggers": [
+    {
+      "on": "stage-cue",
+      "cue": "one-bell"
+    }
+  ],
+  "steps": [
+    {
+      "do": "sting",
+      "track": "temple-bell-daitokuji",
+      "level": -3
+    }
+  ]
+}

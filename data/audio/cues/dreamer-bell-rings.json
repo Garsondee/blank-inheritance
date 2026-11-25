@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/audio-cue.schema.json",
+  "id": "dreamer-bell-rings",
+  "type": "audio-cue",
+  "title": "The Dreamer rings, for something arriving",
+  "note": "The Stagecraft and Scene Agent, 2026-11-25 (bi-a67.77). The ferry (B1.C1.E1.S2): as the ferry clears the breakwater, the Dreamer, Desna's, rings on the hill, across the water. The hill's bells each have their own people's shape (DEPTH.md): the Banker is the cash register, by Ingram's word (C119); the Dreamer is the tall church bell; a bell the page leaves unnamed is the squat bronze temple bell. Keep each god's bell the same wherever it rings.",
+  "triggers": [
+    {
+      "on": "stage-cue",
+      "cue": "dreamer-bell"
+    }
+  ],
+  "steps": [
+    {
+      "do": "sting",
+      "track": "old-church-bell",
+      "level": -6
+    }
+  ]
+}

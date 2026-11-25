@@ -610,6 +610,13 @@ export function registerAudioTriggers() {
   });
   Hooks.on("combatStart", (combat) => onCombatStart(combat).catch((err) => console.error("Blank Inheritance | combat audio failed:", err)));
   Hooks.on("deleteCombat", (combat) => onCombatEnd(combat).catch((err) => console.error("Blank Inheritance | combat audio failed:", err)));
+  // A Book page's Stage cue, pressed (foundry/book.mjs#fireStageCue): the bell rings with the press. fireEvent runs
+  // on a GM only, and the hook is called only on the screen that pressed it, so it rings once.
+  Hooks.on("blankInheritance.triggerFired", (event) => {
+    const t = event?.trigger;
+    if (t?.kind !== "stage" || !t.id) return;
+    fireEvent({ on: "stage-cue", page: event.briefId ?? null, cue: t.id }).catch((err) => console.error("Blank Inheritance | stage-cue audio failed:", err));
+  });
 
   // Presentation lands on every client, each at its own playback position.
   onAudioMessage("audio.present", ({ payload, sync }) => {

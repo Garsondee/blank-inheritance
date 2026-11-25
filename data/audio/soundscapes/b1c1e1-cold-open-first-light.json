@@ -3,8 +3,19 @@
   "id": "b1c1e1-cold-open-first-light",
   "type": "audio-soundscape",
   "title": "Cold open · First light",
-  "note": "The Stagecraft and Scene Agent, 2026-11-23 (scene sound is that agent's, the Boss Agent's decision). The page's sound: a roar like a river over a weir that has just stopped, then a great many bells all at once, ringing from the city in front of the table (H8). The roar has stopped before the scene opens, so it is silence; the library has no bells yet, so they are asked of the audio pipeline and, until then, the GM says them. What plays: the overture stops, and the fields wake, birds at first light, quietly, under silence.",
-  "music": { "silence": true },
-  "ambience": [ { "track": "forest-morning-birds-75", "level": -10 } ],
+  "note": "The Stagecraft and Scene Agent, 2026-11-23 and 2026-11-25 (scene sound is that agent's, the Boss Agent's decision). The page's sound: a roar like a river over a weir that has just stopped, then a great many bells all at once, ringing from the city in front of the table (H8). The roar has stopped before the scene opens, so music is silence. The bells are the Hamburg peal, by Ingram's word (C120, 25 November 2026: \"Use the Hamburg peal for the cold open\"), CC BY and credited: it is up from the first moment, because every tower is already ringing when the picture comes up, and it is fullest in its first half-minute. It is the scene's lead, with the fields' first-light birds 5 dB under it. Six minutes is longer than the scene, and the opening titles' own sound takes over.",
+  "music": {
+    "silence": true
+  },
+  "ambience": [
+    {
+      "track": "church-bells-peal",
+      "level": -5
+    },
+    {
+      "track": "forest-morning-birds-75",
+      "level": -10
+    }
+  ],
   "fade": 4000
 }
