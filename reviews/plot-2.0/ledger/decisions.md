@@ -698,9 +698,9 @@ in: doc:DEPTH.md, doc:HOUSE-STYLE.md
 status: fixed
 
 ## D78 · Her rants ripple, and become a house style
-says: A rant is her saying how she feels when she reads something. Each one is applied across the whole of Plot 2.0, accurately, with its ripples, and developed in more depth than she suggested, to bring it to life for the players. Her feedback is tracked into a house style, which is required reading.
+says: A rant is her saying how she feels when she reads something. A correction is understood, and applied wherever the same mistake actually is, accurately, with its real ripples, and she is told where each was. It is never turned into a blanket rule, a required field or a check without asking her. An idea is still developed in more depth than she suggested, to bring it to life for the players. Her feedback is tracked into a house style, which is required reading.
 topic: method
-from: C8
+from: C8, C106
 in: doc:HOUSE-STYLE.md, doc:ledger/PROTOCOL.md
 status: fixed
 

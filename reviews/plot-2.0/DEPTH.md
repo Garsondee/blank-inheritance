@@ -79,14 +79,13 @@ listed in `ART.md`, each tied to its section here.
 **What you need right now.** Only the start: the Induction, and Episodes One and Two. That is the first handful of
 evenings. Nothing after them needs to be in your head yet.
 
-**Waiting for you.** Two questions. Each is told in full where it sits, with the reasons for the advice.
+**Settled since.** The two questions this page once kept for you are answered, and each is told in full where it
+sits.
 
-- **Q17 · Which discovery the cold open ends on.** As written, it ends on the bead in the crater. The other ways
-  are the brass crest unbolted on the morning after Whale Night, or the jar in a young chemist's laboratory,
-  forty-two years ago. The advice is the bead. See the Cold open, in Episode One.
-- **Q18 · Whether the two come out of the rift with their memories.** If they remember, their players build that
-  past. If they remember nothing, on sheets that you make, who they were becomes a mystery of their own. The
-  advice is to ask the two players, leaning to nothing. See Flashback 1, the Proof.
+- **Q17 · Which discovery the cold open ends on.** The bead in the crater, and why the four kept it (D167). See
+  the Cold open, in Episode One.
+- **Q18 · Whether the two come out of the rift with their memories.** With a sort of amnesia, and their memories
+  come back slowly; their classes are their players' choice (D163). See Flashback 1, the Proof.
 
 **How you will know it is good enough.**
 
@@ -2781,11 +2780,11 @@ changed into something else, and that nobody who was there ever confirmed which.
 is the gnoll who has carried it, for two hundred years and through six or seven bodies. The worst test pilot on
 the island has it sewn into the lining of his coat.)
 
-(Why the four kept it, even from the council. Q17 is still open on it. That night the council decided to tell
-nobody that the taken were alive, because nobody else could ever be reached. A door to thousands of living people
-is the one thing that silence could not survive: the council, or the church, would have had it destroyed, because
-Pharasma's highest clergy believe that a rift unmakes souls. So the four kept it, and said nothing, for the day
-the door could be opened. It is the first secret they keep from the people who keep secrets.)
+(Why the four kept it, even from the council (D167). That night the council decided to tell nobody that the taken
+were alive, because nobody else could ever be reached. A door to thousands of living people is the one thing that
+silence could not survive: the council, or the church, would have had it destroyed, because Pharasma's highest
+clergy believe that a rift unmakes souls. So the four kept it, and said nothing, for the day the door could be
+opened. It is the first secret they keep from the people who keep secrets.)
 
 (Two others that would do the same work. The morning after Whale Night: one of the four strips a gun that saved a
 town, unbolts its crest, reads the name underneath, and bolts the crest back on. Or a clean laboratory, forty-two

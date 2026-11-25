@@ -74,8 +74,7 @@ including the earlier Plot 2.0 documents.
 
 ## 4. Applying a rant or a note (D78)
 
-A rant is her saying how she feels when she reads something. It is applied across all of Plot 2.0, with its
-ripples, and developed further than she suggested.
+A rant is her saying how she feels when she reads something. A correction is applied wherever the same mistake actually is, and she is told where (D78, as changed by C106). It is never turned into a blanket rule, a required field or a check without asking her: a note about one person, or one scene, is a judgement about that case, and the same judgement applies only where the same mistake is. An idea is developed further than she suggested.
 
 1. **Log it** (section 3). Decide what it is: a decision, an idea, a question, or a correction.
 2. **Brief.** `node tools/plot.mjs brief <every name it touches>`. Read the sections of `DEPTH.md` the brief lists.
@@ -83,10 +82,8 @@ ripples, and developed further than she suggested.
 3. **A decision** becomes a **D** record, in her words, with `from:` her note. **A correction** also adds the wrong
    version to `ledger/corrections.md`, so that it cannot return.
 4. **Change the ledger first:** dates, secrets, cards, plan.
-5. **Follow the ripples.** `check` now lists every section of `DEPTH.md` that rests on what changed. Re-read each
-   one and rewrite what no longer holds. Ask of each ripple: who else knows this, what did it cause, and what does
-   it pay off later?
-6. **Develop it.** Ask what would bring it to life for the players at the table, and write that: a scene, a
+5. **Follow the ripples.** `check` now lists every section of `DEPTH.md` that rests on what changed. Re-read each one and rewrite what no longer holds. Ask of each ripple: who else knows this, what did it cause, and what does it pay off later? Look for the same mistake by reading, case by case, and fix it only where it truly is. Never make the fix the opposite rule for everybody (C105).
+6. **Develop it** (an idea, not a correction). Ask what would bring it to life for the players at the table, and write that: a scene, a
    person, a clue, a custom. What I add is recorded in the ledger as mine (◇ there), and `DEPTH.md` tells it plainly, with its reason (N054).
 7. **Close the note:** `notes close <id> --did "what changed, and where"`. The note leaves the text. No sentence
    in a view is ever a reply to a note.
