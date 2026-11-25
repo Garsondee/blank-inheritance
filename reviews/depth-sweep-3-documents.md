@@ -440,3 +440,118 @@ The absolutes that REWRITE.md named are in the ledger (Vetch and Mr. Ibuki, in t
 in Assembly's working file (Vetch again), and on one sheet (Mr. Ibuki's). No secret was found leaked to a player,
 except in two public notes on the sheets: Miss Tanuma's "for what", and the Deputy Director's "absent founders".
 Both are a word's fix.
+
+
+---
+
+## 8. The closing re-check (25 November, at a2decec4)
+
+*The QA Agent, at the Boss's word: every finding above, read again in today's tree, so that "fixed" means seen fixed.
+QUARTERMASTER.md is left out, as the Boss asked: its refresh is still uncommitted.*
+
+**How it was checked.**
+- **Each finding** became a script check (`s3-recheck.mjs`, in the QA Agent's scratchpad): the old words that must
+  be gone, and the new words that must be there, in the file the finding named, on the sheets in their notes. Every
+  check that did not hold at once was read in place.
+- **The section 3 scans** were run again over today's whole scope, with DEPTH.md added.
+- **The fixes' own risks** were read by hand: the half capful, the founders' full names, and the voices left as of R2.
+
+### What holds
+
+- **The ledger: all 23 lows and all 6 mediums, fixed** (30c61f55, 9e1c4a8c, 76289303).
+  - Vetch is "hardly ever right on the merits"; Mr. Ibuki's "lies show", in his card and in four secrets.
+  - Calder has "three of them, and a bell", the Dawnflower.
+  - The two are of their players' own making, with no "human mages" left in the spine.
+  - facts.md's rows now agree with its 8.34, the stewards at about a hundred among them, and row 91 waits on her.
+  - The voices have an R3 record. Eighteen voices that answer the obeying table differently now give both halves,
+    in DEPTH.md's own labels.
+- **The R2 voices that are left.** Twenty-six voices stay as of R2, and the R3 record says why: they say the same
+  on either road. I read the ones most likely to differ:
+  - Manako's "the guns fired first" holds on the obeying road too, since the gun crews are one of the three roads
+    First Contact hurts (DEPTH.md L4825).
+  - The Readers, the bells and the little ones are the same either way.
+
+  I agree.
+- **Section 5's three: fixed.** Book Four's last bells (all twenty ring, nineteen stop); the stewards at about a
+  hundred; the Returned man is no mage.
+- **The Book pages: all 7, fixed** (a2decec4).
+  - The seed is gone: the Induction's lever now tells the GM what to do until the ten backgrounds are items.
+  - Pell is "the face of the landlord's business".
+  - The stray "she" is gone.
+  - 02-dawn's gloss follows the settled Rule · The count (nineteen at most).
+  - Intake Medicals says "Nothing is rolled to make him talk".
+- **The scene files: all 7, and Assembly's medium, fixed** (76289303, 97fa6f44, 937ac0bc, 8de4e52b).
+  - Assembly has the names read on the island, the far hangar, and Vetch hardly ever right. Brack's "Never" is gone.
+  - The status tables record the rewrite and the re-seals.
+  - The descriptions for her carry the crate, "a very honest man", the made recruit's machine, and the new promotion
+    figures.
+  - Kamo-ya and the beetle races are in the story, and the race's stake is a week's allowance.
+- **The studies: all 9 within scope, fixed** (76289303, 937ac0bc). RIFTS.md, FOUNDERS.md, KINGMAKER.md,
+  PEOPLE-NUMBERS.md and GM-CORE.md.
+- **The sheets: all 6, fixed** (b73e4238).
+  - Ibuki's private note says "His lies show".
+  - Tanuma "at what minute" only.
+  - Takamine "deputises for four Directors who never sit".
+  - The knight's card is cited.
+  - Pell is no longer provisional.
+  - A scan of the nine sheets I flagged finds no agent, ledger, document, id or her name in their public or private
+    notes.
+
+### Fixed another way, and I agree
+
+- **The founders' surnames** stay on the live pages, and DEPTH.md (Part One, section 7; the gallery's Doctor
+  Mordant) and the cards now carry them, from her players' own sheets. The held-back name stays held back.
+  "Shucks Mord" is only in GM text, and Doctor Mordant's sheet still has no "Shucks" in it.
+- **12-tram** keeps its spoken line and says who can answer it: another recruit on the tram. That is better than new
+  words in a sealed scene.
+- **S3's seal note** keeps its history and closes under it ("Closed, 25 November ... re-sealed ... 98e9fd4b").
+- **RIFTS.md L28**, "one of the founders' kept guns", now reads true. L19 says the kept guns are three of the Gifts
+  of Baldwin's work, and S-gifts has one of them loaded for the ransom.
+- **RIFTS.md's breadcrumbs** are marked one by one, taken, in part, or not taken, as proposals that nothing rests on.
+- **Rule · The count** is settled in DEPTH.md (the counted bells, nineteen at most; the rhyme's twenty is the day
+  every bell rings), and the page, the description and the gallery all follow it. The Mind's Eye file's old gallery
+  draft (S1 L280) still says "twenty bells". It is that pass's history, under "For the gallery, for the edition",
+  and not the file's present state.
+
+### Judged not faults by the owners
+
+- **"Claude plays it"** (cards.md L88). Agreed. DEPTH.md says so itself, as her arrangement (L2111). It is a fact of
+  her table, not the team named in the plot.
+- **"◆ D09, N026"** (S-broom). Agreed. N026 is a note in today's ledger (`ledger/notes.md`), not old material. The ●
+  legend that sent readers into old material is fixed.
+- **The "is not X. It is Y" lines** (the second sweep). Agreed where the contrast is the point of the line, which is
+  how the fix round judged them.
+- **Momo, "the only ship left in the harbour" at the end of Book Four** (the second sweep). Agreed as a promise held
+  open, since Book Four is still an outline (D95). But nothing in Book Four yet names it: its Still to build carries
+  no line for it. One line there keeps the promise from being lost when Book Four is written in depth. *Low, Plot
+  Agent.*
+
+### What does not hold, or is new
+
+The fixes broke nothing that I could find.
+- **The half capful** now says the same in DEPTH.md (L5619: "A recruit of a Small people, a mitflit (D182) above
+  all"), the race's file (L242) and facts.md (8.12 and #35).
+- **The founders' full names** agree across Part One, the gallery, the cards, facts.md #35 and the live pages.
+  Nothing in them contradicts "S. is the doctor's own initial, from a name the island has forgotten", or the Test
+  Pilot who never gives his name.
+
+The rerun scans found two places in DEPTH.md, outside Book One's live scenes, that the fix rounds did not reach:
+- **L11378, Book Three's Still to build: "... command and the first night: nine answers in three levels".** The list
+  names eight, and facts.md row 93 settles it at eight. *A3, low, Plot Agent.*
+- **L9322, Bell Street: "somebody has to stop ninety people who crossed the world for this".** The stewards are
+  about a hundred (facts.md 8.34, and DEPTH.md L9208). *A3, low, Plot Agent.*
+
+Everything else the scans found is history in a working file's old pass, which was judged so in section 4, or
+the evenings, which wait on her.
+
+### The totals
+
+| | Medium | Low |
+| --- | --- | --- |
+| Found by this sweep (sections 4 and 5) | 7 | 53, and 3 in DEPTH.md |
+| Seen fixed, or fixed another way | 7 | 52, and 3 |
+| Left out: QUARTERMASTER.md, still uncommitted | | 1 |
+| New in this re-check | | 3 (two in DEPTH.md, and Momo's line for Book Four) |
+
+**Step 2's sweep holds.** Every finding in its scope is seen fixed, except QUARTERMASTER.md, which waits on its
+commit. Three new lows are left, all the Plot Agent's, and none of them touches a live scene.
