@@ -91,11 +91,11 @@
    "E-first-night-witnesses": "7e5ab02d2eb3",
    "E-door-keepers": "ce973ff06529",
    "anabala": "22a97940688c",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "mother": "1732ed2d08a3",
    "amaznen": "4136cec91754",
    "aroden": "e62d70adfe7a",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
    "alghollthu": "5ae2b13694a6",
    "sleepers": "59aa9abf9c53",
@@ -108,8 +108,8 @@
    "minkai": "df39ad054172",
    "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P1.5": {
   "refs": {
@@ -117,18 +117,18 @@
    "E-coast-memory": "0b8e4567040d",
    "E-long-silence": "33de93f70bd3",
    "E-anabala-born": "35017d77113c",
-   "E-abraxas": "8145451e5512",
-   "E-anabala-turns-tables": "5d7922decea8",
+   "E-abraxas": "c5e408463fcc",
+   "E-anabala-turns-tables": "8a31d1598676",
    "anabala": "22a97940688c",
-   "abraxas": "6c690525edda",
-   "the-two": "242b100694dd",
-   "baldwin": "0fca87556af7",
+   "abraxas": "e0db07f8af4e",
+   "the-two": "bad6ea0f16f5",
+   "council": "3f6d66ba991e",
    "mitflits": "32b8166c4e19",
    "kurose": "deb70d82ff29",
    "rock": "c715517c895e",
    "absalom": "9fcbe773d4a3"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "P1.6": {
@@ -3573,15 +3573,12 @@
    "manako": "0ba5c83e5414",
    "watcher": "d462577a8f6a",
    "taka": "7cc0c6a0023d",
-   "nozomi": "65642352f814",
    "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
-   "section-four": "f72b9ac97fd2",
    "shaft": "30df390ee62d",
    "bell-street": "470a3d06ab14",
    "croglang-hold": "ac7e4d6b54d0",
    "azlant": "b495be6da341",
-   "night-tram": "475a5b2b27a1",
    "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",

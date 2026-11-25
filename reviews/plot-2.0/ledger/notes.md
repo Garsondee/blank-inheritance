@@ -1234,3 +1234,11 @@ summary: Not decided. If it is a choice of which founders stay to stop the Secon
 words: 2026-11-25 · "We could let the players decide, the four original players could make a choice for their NPC counterparts."; "I should be more clear, what I was trying to say was if it's a choice about which Founders would stay to stop the Second Impact from expanding then we could let the original players decide who? Or just pick the most fitting characters for the job, or leave behind the characters which are least likely to have a good effect if they were brought into space with the group. All examples, maybe none of the Founders come to space, but perhaps at least one should."
 status: open
 did: The question stays with her, reframed in her words, on the front page's Waiting for you and in facts.md section 9. When the rewrite reaches Book Four it brings her a proposal from the four founders' whole stories: who is fittest to hold a rift, and who does most good in space, with the players' choice as one option.
+
+## C108 · Nozomi: what she faces if taken is ours to decide
+when: 25 Nov 2026
+where: her answer, through the Boss Agent, to the front page's Waiting for you ("Nozomi, before the Canteen": a court martial or a charge of absence without leave, and before which court) and its brief
+summary: She left it to us. The Boss chose a court martial on the island (D181).
+words: 2026-11-25 · "You decide. I don't mind. Whatever seems sensible."
+status: done
+did: D181. The front page's Waiting for you loses the question, and facts.md section 6 holds the answer, with the places that change when the rewrite reaches them.

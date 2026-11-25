@@ -122,6 +122,7 @@ Each counted from the spine. Book One's spans count from 4921, Book Four's from 
 | Hori's bell | It stays. He heard the Dawnflower, and it helped him fire. The bell-post's strip and Bell Street by daylight are built on it | plot; the Boss's check, 25 November |
 | The cargo deck fight | It is in the plot: in Part One, section 8, and in Flashback 8 | plot; the Boss's check, 25 November |
 | The six are not chosen | Many carry the marker; six of them happened to walk through one door (D96) | her (D96) |
+| Nozomi, if taken | A court martial on the island, before officers senior to her own (Vetch's rule at Assembly). The provost has her name; the notice and its small reward stay. The Harbour Court is the city's court (Shinobu), not hers. Changes when the rewrite reaches them: The one who said no, its "Turned in" landing and the line "a matter for the Harbour Court" (L5262); the cells in Chapter 4 (held on the island); the record of Book One ("the cells"); the Canteen (Taka can say what she faces) | her word, the Boss's choice (C108, D181) |
 
 ## 7. Who knows what, beside the secrets ledger
 
@@ -165,14 +166,11 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
 
 ## 9. Only she can settle
 
-1. **Nozomi.** Court martial, or absent without leave, and before which court. It is with her already, in a brief before
-   the Canteen. The line at L5262 ("a matter for the Harbour Court, the provost has her name") had answered it, and is
-   held as written until she does.
-2. **Who stays at the rift in Book Four** (L8516; C107, not decided). Her ways, as examples: the four old players
+1. **Who stays at the rift in Book Four** (L8516; C107, not decided). Her ways, as examples: the four old players
    choose for their founders; the founders most fitting for the job stay; or those least likely to do good in space
    stay behind. Maybe none goes to space, "but perhaps at least one should". As Book Five stands, Hyuck goes to space,
    so does Rand, in a locker, and Anabala rejoins the six for the Starstone (D136, D141, D142). The rewrite brings her
    a proposal at Book Four, from the four founders' whole stories.
-3. **What time is like inside the dark** *(not needed until Book Five's Inside is written; it blocks nothing)* (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
+2. **What time is like inside the dark** *(not needed until Book Five's Inside is written; it blocks nothing)* (L9024 to L9031). Azlant's people can talk, the first rift's people stand where
    they stood, and her note says the taken "cannot move but they can see". Is there one rule, or does each held place
    differ?

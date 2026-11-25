@@ -40,7 +40,7 @@ is: A founder: a mitflit, and the Council's engineer. She designed the Frames. N
 ## abraxas · Abraxas
 kind: person
 names: Abraxas
-is: A demon that feeds on knowledge, carried by Anabala since about 4165, in an uneasy alliance since about 4235. It kept her young at first; since she learned to make her people's serum it has had no power over her, and it is desperate. Only Pippa knew of it at the old table. It comes out at the Starstone.
+is: A demon that feeds on knowledge, carried by Anabala since about 4165, in an uneasy alliance since about 4235. Abraxas is female. She kept Anabala young at first; since Anabala learned to make her people's serum, Abraxas has had no power over her, and is desperate. Only Pippa knew of her at the old table. She comes out at the Starstone.
 
 ## the-two · The two who came back
 kind: person

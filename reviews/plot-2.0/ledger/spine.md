@@ -324,7 +324,7 @@ told: P1.6
 
 ## E-abraxas · Anabala hosts Abraxas
 when: 4165~ | c. 4165
-what: Anabala becomes the host of Abraxas, a demon who feeds on knowledge. For about seventy years the demon is in control, and it keeps her young
+what: Anabala becomes the host of Abraxas, a demon who feeds on knowledge. For about seventy years the demon is in control, and Abraxas keeps Anabala young
 leaves: Her youth, at first. Only Pippa knew of the demon at the old table, and it was never revealed there (D141)
 mark: ◆ hundreds of years before First Impact; many decades · ◇ the years
 told: P1.5
@@ -338,7 +338,7 @@ told: P1.6
 
 ## E-anabala-turns-tables · Anabala turns the tables
 when: 4235~ | c. 4235
-what: Anabala turns the tables on the demon: she works out how to make her people's life-elongation serum, which takes away its power over her. From then on she is young by her own hand. They have had an uneasy alliance ever since, and the demon is more desperate
+what: Anabala turns the tables on the demon: she works out how to make her people's life-elongation serum, which takes away the demon's power over her. From then on she is young by her own hand. They have had an uneasy alliance ever since, and the demon is more desperate
 leaves: A demon with a reason to want the Starstone (D136)
 mark: ◆ · ◆ D142, the serum and the desperation · ◇ the year, and that the serum is how she turned the tables
 told: P1.5

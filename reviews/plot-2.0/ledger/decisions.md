@@ -1429,3 +1429,10 @@ topic: method
 from: C100
 in: pending, doc:FRAME-SCALE.md
 status: fixed
+
+## D181 · Nozomi, if taken, faces a court martial on the island
+says: Nozomi walked out of a service she was already in, so if she is taken she faces a court martial on the island, before officers senior to her own, as Vetch's rule at Assembly says of disobeying a direct order. The provost has her name, and the notice and its small reward stay. The Harbour Court stays the city's court, where Shinobu is tried, and is no longer named for her. Why: it fits a service with a provost and officers; it is her own first instinct in N053 ("That's a court martial isn't it?"); and it gives weight to the six's choice whether to turn her in. The one who said no, the cells in Chapter 4 (if turned in, she is held on the island), the record of Book One and the Canteen (Taka can say what she faces) take it when the rewrite reaches them.
+topic: kurose
+from: C108
+in: P0/the-whole-plot-on-one-page, B1.C2.E4.S3, B1.C4/the-cells, B1/the-record-of-book-one, B1.C1.E1.S10
+status: fixed

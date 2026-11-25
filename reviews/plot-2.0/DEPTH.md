@@ -86,14 +86,8 @@ section here.
 **What you need right now.** Only the start: the Induction, and Episodes One and Two. That is the first handful of
 evenings. Nothing after them needs to be in your head yet.
 
-**Waiting for you.** Three questions, each needed by a different time.
+**Waiting for you.** Two questions, each needed by a different time.
 
-- **Nozomi, before the Canteen.** Nozomi led Section Four, the best section on the island, and was to be the first
-  of her year in a fighting machine. After a magic show showed her the sky, she handed in her brassard and walked
-  out of a service she was already in. She conducts the night tram now, and the provost has her name. What she
-  faces if she is taken: a court martial, or a charge of absence without leave, and before which court. You have a
-  brief on it. It is needed before the Canteen, where Taka can be asked about her, and until you answer, the plot
-  says only that refusing service is a matter for the Harbour Court.
 - **Who stays at the rift, before Book Four is written in depth.** When a rift opens over the city in Book Four,
   founders stay to stop it spreading, and the six go into space. Who stays is still open, and your ways are
   examples: the four old players choose for their founders; the founders most fitting for the job stay; or those
@@ -338,23 +332,23 @@ In the year 1 something changed.
 A man called Aroden went down to the floor of the sea. In the breach of a wreck, which he took for a strange reef,
 he found a stone that burned, and he laid his hand on it. He lived. He raised it into the air, and the sea bed
 rose under it: the Isle of Kortos. He carried the stone away to the place where he would build his city, and by
-the time he had done all that he was a god. The world calls it the Starstone. It still counts its years from that
+the time he had done all that he was a god. The world calls it the Starstone, and still counts its years from that
 day.
 
 (What the history books say. That the Starstone is a piece of the star the alghollthu called down: poisonous,
 holy, and able to make a god of anyone who passes its test. All of that is true except where it came from.
 `ledger/golarion.md` keeps the published account beside ours, so that the two are never confused.)
 
-(The Starstone is part of the ship, its poison is what the ship's engines give off, and Aroden took a thing of
-enormous power from a people he never knew existed. Which part: it is the Memory, the thing Amaznen had in his
-hands. It was built to give out the makers' knowledge slowly, to minds it had tried first, with Mother to pace it.
-Torn loose, it still does the only part of that it can. It tries whoever comes near, by whatever it finds in them.
-Then it gives them everything, at once. That is exactly what the makers refused to do, because it does harm, and
-most who touch it die. A few can hold all of it, and what walks away from the stone is no longer mortal. And a
-hull is bound to its Memory. When the stone rose, the wreck rose after it, inside the island.)
+(What it really is. The Starstone is the ship's Memory, the thing Amaznen had in his hands, and its poison is what
+the ship's engines give off. The Memory was built to give out the makers' knowledge slowly, to minds it had tried
+first, with Mother to pace it. Torn loose, it can still do one part of that. It tries whoever comes near, by
+whatever it finds in them, and then it gives them everything at once. That is exactly what the makers refused to
+do, because it does harm, and most who touch it die. A few can hold all of it, and what walks away from the stone
+is no longer mortal. And a hull is bound to its Memory, so when the stone rose, the wreck rose after it, inside
+the island.)
 
-(What it gives you. A reason of your own for the most famous object on Golarion. A god who was made by the makers'
-schooling, and never knew whom to thank. A second theft from the same people, by somebody who did not know he was
+(What it gives you. A reason of your own for the most famous object on Golarion. A god made by the makers'
+schooling, who never knew whom to thank. A second theft from the same people, by somebody who did not know he was
 stealing. And, at the far end of the campaign, an old kind of adventure for a new kind of character: your six go
 to Absalom, and take the Test.)
 
@@ -372,13 +366,13 @@ the world still says it, in nearly the same words.
 
 At first they held together. They camped round the wreck, in what is called here the Landing: walls of hull plate,
 lights that still burned, machines kept running by people who remembered how. They clung to their star-faring ways
-for as long as they could. And they were battered. The island was new land, a new god's city was going up at one
-end of it, and everybody who came wanted room. The alghollthu had turned whole peoples against the newcomers. They
-were not prepared for any of it. They were pacifists, armed only to protect themselves, and everything they built
-to defend the Landing turned attackers back and killed nobody.
+for as long as they could, and they were battered. The island was new land, a new god's city was going up at one
+end of it, and everybody who came wanted room. The alghollthu had turned whole peoples against the newcomers, and
+the newcomers were ready for none of it. They were pacifists, armed only to protect themselves, and everything
+they built to defend the Landing turned attackers back and killed nobody.
 
-The first thing Mother told them was that there was a second voice. Home had sent a ship. It was on the far side
-of the world, under the ground, and it had been calling for four thousand years.
+The first thing Mother told them was that there was a second voice. Home had sent a ship. It lay a world away,
+under the ground, and it had been calling for four thousand years.
 
 In the year 4 about twelve thousand set out to answer it. They were the crew, and everybody who was fit to march,
 and they went as a company, in order, carrying what tools and medicine they could.
@@ -389,17 +383,18 @@ off in a raid, or driven out, or went looking for food and never found the way b
 they are the first of the two branches your whole story turns on.
 
 Away from the ship, three things happened to them. They lost their tools, and then the knowledge of how tools are
-made, because the thing that should have taught their children was in a cathedral. They lost their history: it
+made, because the thing that should have taught their children was in a god's city. They lost their history: it
 became a tale told by small blue people about coming from the stars, which nobody believed, and which got them
 hurt when they told it. So they stopped telling it. And they lost their shape.
 
-(The Core says mitflits are organic robots, primitive only for lack of education. Their bodies need keeping as
-well. The ship's medicine is made of tiny machines that feed on a stock the ship carried, and it keeps a mitflit
-as it was built: tall, smooth, very long-lived. A child raised without it still grows up clever. But it grows up
-small, rough-skinned and quick-tempered. Unfinished. So the goblin-like mitflits that all Golarion knows are not a
-lesser kind, and never were. They are the same people after two hundred generations with no upkeep and no school.
-It gives the two branches one cause. It is also why a man who drinks the ship's medicine stops growing old, and
-why what Anabala calls uplift can work at all.)
+(Why they lost their shape. Mitflits are organic robots: a star-faring people with complex bodies, and minds of
+almost unlimited potential. Their bodies need keeping. The ship's medicine is made of tiny machines that feed on a
+stock the ship carried, and it keeps a mitflit as it was built: tall, smooth, very long-lived. A child raised
+without it still grows up clever, but small, rough-skinned and quick-tempered: unfinished. So the goblin-like
+mitflits that all Golarion knows are the same people as the tall ones, after two hundred generations with no
+upkeep and no school. It gives the two branches one cause. It is also why a man who drinks the ship's medicine
+stops growing old, and why the long work of lifting her people back towards what they were, which Anabala has
+spent centuries on, can work at all.)
 
 Within a few centuries the Scattered were everywhere and were nothing: angry, primitive goblinoids with blue skin,
 the least of races, exactly as the alghollthu had said. The lie had made itself true.
@@ -414,8 +409,8 @@ foot, and the last sea on rafts, and in the year 62 about nine thousand of them 
 
 (This is where the two branches part for good. From here on there are two peoples with one ancestry. The ones who
 scattered become everything Golarion means by the word mitflit. The ones who walked stay as they were: tall, blue,
-elegant, with their tools. Your canon calls those High mitflits, and says nobody on Golarion looks like that now.
-That is true, because of what happens next.)
+elegant, with their tools. They are the High mitflits, and almost nobody alive on Golarion has seen one, because
+of what happens next.)
 
 They went straight to the black island, which that coast had feared for four thousand years, and they camped on
 it. The ship lay directly beneath, and impossibly deep: twice as deep as dwarves have ever dug. So they cut a
@@ -427,42 +422,46 @@ could see a camp of strangers on the forbidden island. It never saw what they di
 shaft lay under a single enormous door, and the door was kept shut.
 
 The people of that coast saw thousands of tall blue strangers arrive out of nowhere and take possession of the one
-place everybody feared. They drew the conclusions frightened people draw. Distrust turned to fear, and fear to
-hatred, and they attacked the camp, on and off, for generations. So the shaft grew defences, more of them every
-year, all facing outward. They are a pacifist's defences. They turn people back, mislead them, wall them off and
-hold them. They kill nobody. And because they were built by mitflits against everyone else, a mitflit meets a door
-where anybody else meets a maze.
+place everybody feared. They drew the conclusion frightened people draw: strangers who came across the world for
+the evil place must have brought the evil, or want it. Distrust turned to fear, and fear to hatred, and they
+attacked the camp, on and off, for generations. Those were the generations in which the families who would rule
+Minkai were rising on that coast, so the war against the tall strangers is one of the country's own founding
+stories, with a hero's name on it.
 
-(That last sentence is the key to four scenes. The founders get to the bottom in 4771 because one of them is a
-mitflit. Every door opens for the fitter in Book Three. The six are shut in on the way out in Book Four. And the
-smallest person in the campaign lets them out.)
+So the shaft grew defences, more of them every year, all facing outward. They are a pacifist's defences: mazes,
+false doors and holding pits. They turn people back, mislead them, wall them off and hold them. They kill nobody.
+And because they were built by mitflits against everyone else, a mitflit meets a door where anybody else meets a
+maze.
 
-(From the new dates: those are the generations in which the families who would rule Minkai were rising on that
-coast. So the war against the tall strangers is not a myth from before history. It is one of the country's own
-founding stories, with a hero's name on it.)
+(That last sentence is the key to four scenes. The founders reach the bottom of the old shaft in 4771 because one
+of them is a mitflit. Every door opens for the fitter in Book Three. The six are shut in on the way out in Book
+Four. And the smallest person in the campaign lets them out.)
 
 They dug for two hundred and forty-seven years, with tools that could not be replaced and power that could not be
-renewed, and they got halfway. In the year 309 the power to go on digging ran out. By then they were sealed inside
-their own defences. About three thousand of them lay down in the cold and the dry, at the bottom of the shaft and
-in sealed halls up its length, and switched themselves off. They are not dead. Kept as they are, they can wait
-until somebody gives them the spark that brings them back.
+renewed, and they got halfway. It cost them. The medicine that kept them long-lived ran down with everything else,
+and the coast's attacks, the work and the years killed more than half of them: of the nine thousand who came,
+about five and a half thousand died in the shaft or at its mouth. In the year 309 the power to go on digging ran
+out. By then they were sealed inside their own defences. About three thousand of them lay down in the cold and the
+dry, at the bottom of the shaft and in sealed halls up its length, and switched themselves off. They are not dead.
+Kept as they are, they can wait until somebody gives them the spark that brings them back.
 
-(Almost every one of the three thousand was aboard on the first night. They slept through the five thousand years
-under the sea, and were awake for only three hundred after it. They are the fair witnesses that section 1
-promised. When the first of them is woken in Book Four, your table can hear that night from somebody who was there
-and has nothing to hide.)
+(Who the three thousand are. Almost every one of them was aboard on the first night. They slept through the five
+thousand years under the sea, and were awake for only three hundred after it. They are the fair witnesses that
+section 1 promised. When they are woken in Book Four, with their memories, your table can hear that night from
+somebody who was there and has no reason to shade it.)
 
 They left about six hundred outside.
 
-(Somebody had to keep the door, keep the pumps running so the sleepers did not drown, and wake them when help
-came. Help never came. The door-keepers had no upkeep, so within a few generations their children were small.
-Within a few hundred they had forgotten the shaft. What they never lost was the habit. Where there is a pump, a
-sluice or a drain, it must be kept working. Forty-six centuries later the mitflits of the hills round Kurose still
-creep into the city at night to mend its drains, and nobody, least of all they, knows why. It gives you the
-footprint in the storm drain on the first night. It gives the old town a reason to leave a saucer out. And it
-gives Evangeline a people: the ones who were left outside the door.)
+(Why six hundred stayed out. Somebody had to keep the door, keep the pumps running so the sleepers did not drown,
+and wake them when help came. Help never came. The door-keepers had no upkeep, so within a few generations their
+children were small. Within a few hundred years they had forgotten the shaft. What they never lost was the habit.
+Where there is a pump, a sluice or a drain, it must be kept working. Forty-six centuries later the mitflits of the
+hills round Kurose still creep into the city at night to mend its drains, and nobody, least of all they, knows
+why. It gives you the footprint in the storm drain on the first night. It gives the old town a reason to leave a
+saucer out. And it gives Evangeline a people: the ones who were left outside the door. She knows an older story
+than the drains, that her people came once, in their thousands, and were fought.)
 
-## 5. Forty quiet centuries · the year 309 to 4235
+## 5. The long silence · the year 309 to 4235
 
 Then, for a very long time, nothing in this story moved.
 
@@ -473,11 +472,11 @@ something out at night for the little ones who keep the water moving: a saucer b
 ledge.
 
 (Two things to hold on to. The first is that nobody connects the tall invaders of the old story with the small
-mitflits of today. That is how the canon's line stays true, that Kurose remembers no time when mitflits were
-hunted. The second is what the saucer is not. It looks like kindness, and it is meant kindly. But you leave a
-saucer out for a spirit or a stray. You ask a person in. In forty-six centuries nobody on that coast asked one of
-them in. Not openly, at least. A great many people in Kurose carry mitflit blood. So it happened quietly, and
-often, and the families stopped mentioning the grandmother.)
+mitflits of today, which is why Kurose can say, and believe, that it remembers no time when mitflits were hunted.
+The second is what the saucer means. It is meant kindly. But you leave a saucer out for a spirit or a stray. You
+ask a person in. In forty-six centuries nobody on that coast asked one of them in, not openly. A great many people
+in Kurose carry mitflit blood, so it happened all the same, often and in private, and the families stopped
+mentioning the grandmother.)
 
 Across the rest of the world the Scattered sank until the word mitflit meant a rude little goblin, and every
 language had the same insult for them.
@@ -491,26 +490,26 @@ getting taller.
 
 And both ships went on calling.
 
-(Who else heard. The call carried a long way beyond Golarion, and over thousands of years it brought visitors,
-some to help and some to pick over a wreck. The large loud ships were brought down by the gods who had resolved
-that nothing would arrive again, and their hulls hang in the dark for Book Five. The small quiet ones slipped
-through. They came down near the bay, because that is where the nearer voice is. That is why people from other
+(Who else heard. The calls carried a long way beyond Golarion, and over thousands of years they brought visitors,
+some to help and some to pick over a wreck. The large, loud ships were brought down by the gods who had resolved
+that nothing would arrive again, and their hulls hang in the dark for Book Five. The small ones slipped through
+unnoticed. They came down near the bay, because that is where the nearer voice is. That is why people from other
 worlds live in and round Kurose, and why not all of them mean well.)
 
 One more life belongs to these years. About eight hundred years ago a mitflit was born in the village in the ruins
 who would outlive everybody in this story: Anabala. As a young woman she became the host of a demon that feeds on
-knowledge, Abraxas, and for about seventy years the demon had the upper hand. At first the demon kept her young:
-it was the hold it had over her. Then she turned the tables. She worked out how to make her people's
-life-elongation serum, and from that day she was young by her own hand, and the only road to everything the demon
-wanted to know ran through her consent. It was good for her, and it made the demon more desperate. They have had
-an uneasy alliance ever since. It is why she carries more of her people's memory than anyone awake. But not all of
-it. No waking mitflit, and no demon, knows what brought either ship down.
+knowledge, Abraxas, and for about seventy years the demon had the upper hand. At first Abraxas kept her young.
+Then Anabala turned the tables. She worked out how to make her people's life-elongation serum, and from that day
+she was young by her own hand, and the demon's hold on her was gone. It was good for her, and it made the demon
+more desperate. They have had an uneasy alliance ever since. She is old, and still has a young body. She carries
+more of her people's memory than anyone awake, but not all of it. No waking mitflit, and no demon, knows what
+brought either ship down.
 
-(The demon kept her young at first, the serum she learned to make took its power away, and this made it more
-desperate (D142). The serum is how she turned the tables, about 4235; and it needs no feeding in her, when the two
-who came back and Baldwin must be fed, because a mitflit's body is the makers' own work. At your old table only
-Pippa knew of the demon (D141). It was meant to come out in that campaign, and never did, so it is owed. Book
-Five, The Test, says where (D136).)
+(Anabala and the demon, for you alone (D141, D142). Abraxas is a demon, and age means little to her. She kept
+Anabala young at first; the serum Anabala learned to make, about 4235, took the demon's power away, and made
+Abraxas more desperate. Anabala makes the serum herself, so nobody holds her leash, as the Council holds the leash
+of the two who came back, whose medicine must be fed. At your old table only Pippa knew of the demon. It was meant
+to come out in that campaign, and never did, so it is owed. Book Five, The Test, says where (D136).)
 
 ## 6. A lord with his hand on a stone · 3850 to 4720
 
