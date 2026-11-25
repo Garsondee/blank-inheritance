@@ -3630,6 +3630,30 @@ own wish, and Part One, section 13, The machines nobody could wake, says why. Ku
 politeness, and on the island the four use other names. Four of your players will hear the name Baldwin said aloud
 in a classroom, as a dead man in a history lesson. Watch their faces and say nothing.)
 
+(Ways it can go, and what to do.
+- **A player says the founders were not human,** because their old character was one of them. Their recruit cannot
+  know it. Ota is delighted by the theory, says that a picture is a picture, and asks for the source. There is none
+  a recruit could give.
+- **A recruit tries to ring the bells themselves, or rings the Dawnflower first.** Ota lets them, and the class
+  groans just the same. It is the bell, not the order.
+- **Nobody groans.** Then the table is not yet laughing at the Dawnflower, and that is fine: the Canteen's radio and
+  the tea house this afternoon will do it for them.)
+
+(Where it bends for the six you have. A Temple-Hill Child names every one of Ota's bells, and he hands them the
+rack for the last round. A mitflit recruit (D182) hears the room laugh at the tail on the picture, and nobody in
+the room connects either with the other.)
+
+**What can be found, given or taken.**
+- *A little hand bell: the Dawnflower's.* Ota has twenty, tuned to the real ones, and the Dawnflower's is the one
+  nobody wants to ring. He gives it to whoever asked why it is not counted, because they were the only one who
+  asked. It is a toy, and it rings true: whoever carries it can make a room hear the Dawnflower when nobody on the
+  hill is ringing it.
+- *A postcard of the approved picture,* from a stack on his desk, for anybody who wants one. The tail is not on it.
+
+**Room to show off.** A quick ear wins the count game, a historian knows Whale Night before Ota tells it, and a
+wit gets the room laughing at the tail. A hero point, if you give one, is for whoever asks why the Dawnflower is
+not counted, in a room that is groaning at it.
+
 **To run it.** About fifteen minutes.
 
 - **Levers.** Name the founders. Play the count. Ask about Whale Night. Ask why the Dawnflower is not counted.
@@ -3640,7 +3664,8 @@ in a classroom, as a dead man in a history lesson. Watch their faces and say not
 ### Scene 6 · Kit Issue
 
 They are kitted out by the quartermaster, Nobu, who is generous, and will find something extra off the books for
-anyone who asks him properly.
+anyone who asks him properly. Section Nine is last in the queue, so what is issued is what is left on the docket:
+second-hand, commercial grade, and every kind of thing still there (Rule · Promotion).
 
 Then every piece of kit passes the fitter's bench, because nothing leaves the stores without her plate. She picks
 up one thing each of them chose, and asks one question about it. An honest answer, including "I don't know", gets
@@ -3660,16 +3685,46 @@ player will like her. Her test is not a trick. She respects competence and plain
 respect is the truest thing about her. It is also, far down the road, the thing that can save her.)
 
 (What she is underneath. She is a hundred and seventy-one years old. She has been Baldwin's eyes on this island
-for thirty-six years. She has been called a goblin by half the people in that queue's grandparents. None of it
-shows. Never give her a pause, a look, or a line that means two things.)
+for thirty-six years. She has been called a goblin by the grandparents of half the people in that queue. None of
+it shows. Give her no pause, no look and no line that means two things: whatever she thinks of them, what the
+table sees is a fitter at her bench.)
 
 (How she talks: politely, exactly, and with very little filter. If anybody is surprised that the fitter is a
 mitflit, she says it for them, in the word the queue was thinking: yes, a goblin, with a pen. Then she asks her
 question again.)
 
 (Nobu was the boy washing glassware in 4879. He never knew what he saw, and his not knowing helped to cost a young
-chemist his career. He has been making up for it ever since, by being kind to recruits and by quietly paying for a
-still.)
+chemist his career. He has been making up for it ever since, by being kind to recruits, and, without a word to
+anybody, by paying for a still.)
+
+(Ways it can go, and what to do.
+- **A recruit bluffs her twice.** She says nothing the second time either, and the kit stays on her bench until
+  they come back and answer straight. It is there in the morning.
+- **A recruit argues with Vetch.** If they are right, he is not on the merits, and writes the name in his book all
+  the same, for the manner of it. If the fitter has already said the buckle is to pattern, he does not write it.
+- **A recruit asks Nobu improperly,** by rank, or by a threat. He is sorry, and the shelf is empty. Asked properly
+  the next day, it is not.
+- **A recruit refuses the docket,** because it is plainly a joke. Vetch says that it is an order. A recruit who
+  still refuses has disobeyed a direct order on their first day, over a spirit level, and the Hearing will ask
+  about it.)
+
+(Where it bends for the six you have. A hidden recruit's scarf or gloves pass her bench as kit, to pattern: she
+measures kit here, not people. A made recruit is one more name on her list. A mitflit recruit (D182) gets the same
+question as the rest, in the same voice, and the one useful thing she tells them is not about their kit: which
+shops in the city will serve them, and which will not. A Night-Ward Orderly or Tug-Yard Hand knows what to ask
+Nobu for, and how.)
+
+**What can be found, given or taken.**
+- *Their issue kit,* from what is left on the docket (Rule · Promotion): the Directorate's, signed for.
+- *Something extra, off the books,* from Nobu, for whoever asks him properly: something the docket does not have,
+  and which that recruit will want before the week is out. Write down what it was. It is on no slip.
+- *One true thing about their own kit,* from the fitter, for an honest answer: knowledge, not a thing, and it is
+  worth a check later.
+- *The docket,* for a compound levelling bubble, quantity one, in Vetch's hand: the scene's paper, and the Errand's
+  key.
+
+**Room to show off.** Honesty wins the fitter, charm wins Nobu, and nerve, or patience, gets them past Vetch. A
+recruit who knows their kit can show it at her bench.
 
 **To run it.** About twenty minutes.
 
@@ -3678,8 +3733,9 @@ still.)
 - **Landings.** One for each player. *Straight,* or *bluffed:* her regard for each of them starts here, and in
   Chapter Three her second answer to a refit depends on it. *What Nobu found them:* write it down. It was on no
   slip, and before the Book is out a police sergeant will be asking how things leave these stores without one.
-- **Cannot happen.** She never looks at any of them as more than kit to be passed. Vetch is never right, and never
-  cruel.
+  *Any name in Vetch's book,* and *a refused docket,* if there was one: both are read at the Hearing.
+- **Cannot happen.** The fitter shows nothing more than a fitter's interest in any of them. Vetch faults whatever
+  he can find, and is never cruel.
 
 ### Scene 7 · Second Period
 
@@ -3698,17 +3754,39 @@ Croglang Works. Lowest tender. Never failed me once, which is the annoying part.
 steel from him. Nobody at the table can know that yet. Four of your players will feel something walk over their
 grave, because Croglang was the name of a castle in a campaign they played years ago.)
 
-(If somebody goes to the library about that name. One of four players will, so decide now what is there. All of it
-is public, and all of it is respectable. Croglang was a hold on Kortos, and the seat of the Baldwins until their
-house was dissolved. Croglang Works says so itself, in a brochure that is in the island's own tender file. Its
-founder came east sixty years ago: the son of ironworkers at that hold, ruined when their master was. He took the
-name, the brochure says, so that he would never forget what a lying stamp costs. The firm is in its third
+(If somebody goes to the library about that name, and one of the four old players will, this is what is there. All
+of it is public, and all of it is respectable. Croglang was a hold on Kortos, and the seat of the Baldwins until
+their house was dissolved. Croglang Works says so itself, in a brochure that is in the island's own tender file.
+Its founder came east sixty years ago: the son of ironworkers at that hold, ruined when their master was. He took
+the name, the brochure says, so that he would never forget what a lying stamp costs. The firm is in its third
 generation now: grandfather, father and son, each a Mr. W. Croglang. It has never failed an inspection. The Deputy
 Director knows all of this, and finds it reassuring: the one supplier with a family reason never to cheat. A
 recruit who runs to him with the name is thanked, and shown the file. The brochure, and the three generations, are
 the best kind of wall, because every question has an answer, and every answer is true as far as it goes. What a
 sharp table can hold on to is small. Nobody they ask has ever seen two of the three Mr. Croglangs in the same
 room.)
+
+(Ways it can go, and what to do.
+- **Two or three choose the same room.** They share what it teaches, and tonight each of them can use it.
+- **Nobody chooses one of the rooms.** Then nobody has that room's answer in the drain, and the drain still has a
+  way through without it: slower, wetter, and louder.
+- **A recruit skips Second Period** to go somewhere else on the island. Vetch writes the name in his book, and they
+  bring nothing to the drain but what they already knew.)
+
+(Where it bends for the six you have. A recruit whose background already gives one of the rooms' answers (a
+Night-Ward Orderly's light, say, or a Tug-Yard Hand's sluices) is free to take another room, and brings both.)
+
+**What can be found, given or taken.**
+- *A screwdriver from the machine shop,* stamped with the fitter's plate and a small C.W., which Brack lets each of
+  her class keep, because safe hands start with their own tools. It is a good screwdriver, and it is also the first
+  thing in the six's hands with Croglang's mark on it.
+- *A spare lamp lens, of the hard white kind,* from natural history, where the centipedes are kept dark: the master
+  hands one to whoever asks what a centipede runs from.
+- *Three spent cases from the range,* if anybody picks them up, from a brick pipe where the range officer has been
+  showing what a shot does there.
+
+**Room to show off.** Hands. Each room has one thing to try, and a recruit who is good at it can show it to a
+teacher who notices.
 
 **To run it.** About twenty minutes.
 
@@ -3753,7 +3831,7 @@ pull rank on her, is read again tonight, on the third day, and at Bell Street. I
 choice in the episode.)
 
 **If a blade comes out.** It is not a fight to the death, and the street has a rule for it. Steel may be drawn in
-a Kurose street only to the first touch, with a ward steward counting. The city has put up with a thousand armed
+a Kurose street only to the first touch, with a ward steward counting. The city has put up with hundreds of armed
 strangers for a year on that custom, and everybody calls it tram-stop law. A shopkeeper in an apron steps out with
 a hand bell, delighted. Dame Ottoline salutes. She is better than any recruit, and she fights fair.
 
@@ -3771,10 +3849,15 @@ bench is a brass drum with twenty pens: the Bell Office's recorder, in for its y
 recorder, and he was always up the hill with it. And it once had a mitflit apprentice, who is now the Certifying
 Fitter.)
 
+(The recorder's service is real, and it is no clue. While it is away the clerks count from the slate by hand, so
+today's count is the clerks' own, and the drum is back on its stand by the third day. A table that asks who
+recorded today gets the true answer: two clerks with a pencil. Nothing hangs on it.)
+
 **Shigure-an.** And there is Manako, at a corner table by an open window, who reads the docket before they have
-finished explaining. He was sent for the same bubble, forty years ago. He shows them what he should have done:
+finished explaining. He was sent for the same bubble, forty-two years ago. He shows them what he should have done:
 take the docket at its word, and file a real requisition for a real glass vial, which is an expensive part and
-must be countersigned by a desk above the one that sent them. He is warm and funny and talks too much about
+must be countersigned by a desk above the one that sent them. He writes it out for them on the back of their own
+docket, in his careful chemist's hand, and they need only sign. He is warm and funny and talks too much about
 chemistry, and he is the kindest person they have met all day. He will not be paid. Tell me how it went, he says.
 That is the price.
 
@@ -3784,7 +3867,7 @@ wife, and her name was Aoi. She was the light of his life, he says, and she died
 They were married three years. It was long enough to know. If they ask for more than that, he smiles, and says it
 is a long story for a first cup of tea.
 
-While they sit with him, a bell begins to ring on the hill, and the room goes quiet. Someone counts: that is
+While they sit with him, a bell begins to ring on the hill, and the room falls still. Someone counts: that is
 three. Chairs scrape. People finish their cups and go, because on a three you go home, and the trams will stop at
 dusk.
 
@@ -3807,8 +3890,52 @@ times it rang for him, and it has just done so again.)
 (Your ruling on the shrine. He says her name to anyone who asks. His love of her is public, and his grief is
 private: he will not unload it on strangers at a first meeting, so he declines, politely, to say how she died.
 That history is learned across the whole plot, and is not given early. Nothing in the city connects the name to
-anything. Months later a calendar will read "Bell Street", a date, and "for A.", and a table that wrote the name
-down will have earned the first half of the truth.)
+anything. In Chapter Four a calendar will read "Bell Street", a date, and "for A.", and a table that wrote the
+name down will have earned the first half of the truth.)
+
+(Ways it can go, and what to do.
+- **They skip a stop, or go straight to the instrument makers.** Every stop but the tea house can be missed, and
+  what it held comes again: the Bell Office's back room in Chapter Two, the knight tonight in the drain. Plink
+  always sends them on to Manako.
+- **They split up across the stops.** Each stop is played for whoever is there, and the clock is the same for all
+  of them: whoever is not back by seven is late.
+- **They rub out the violet mark, or report it.** Dame Ottoline takes the name of whoever rubs it out, as she is
+  paid to. Reported to the island or the police, it is filed as vandalism: nobody has a drawer for Cicada's marks
+  yet, and the mark is back by morning.
+- **They tell the crowd at the Bell Office something frightening, or something false.** Miss Tanuma remembers that
+  too, and the crowd does not go home: **frightened** is a landing, and it is read again on the Slope.
+- **They pay Manako, or insist.** He refuses, warmly, twice, and then accepts a promise instead: come back and tell
+  me how it went.)
+
+(Where it bends for the six you have. A Tram Family recruit knows which tram stop has the violet mark before they
+see it, and that it was not there last year. A Hiring-Hall Runner knows Dame Ottoline by name, and one sentence
+from them takes the blade out of it. A Constable's Child knows tram-stop law, and who counts. A Temple-Hill Child
+knows the flowers have been there every Thursday since last spring, and not why. A Back-Street Showman knows the
+violet mark from the shows, and that it means a crowd will gather there. A mitflit recruit (D182) is served last
+in every shop in Bell Street, and first at Shigure-an, where Manako pours for them before anybody else, as if it
+were nothing.)
+
+**What can be found, given or taken.**
+- *The requisition,* on the back of their own docket, in Manako's careful hand: the scene's prize, and evidence of
+  who taught it.
+- *Manako's telephone number,* for whoever asks for it.
+- *A glass levelling vial,* from Madam Plink, who gives one away to every section that comes in with that docket,
+  because it is funny: a real vial with a real bubble in it, and nothing else. A thing to measure with, and to
+  laugh at.
+- *A carbon of last month's strip,* with the pencilled question mark beside the two, from Miss Tanuma, if they
+  calmed her crowd and ask what the two was: she would like somebody to tell her.
+- *A ribbon of the Second Dawn,* Dame Ottoline's company, for whoever treated her as a knight.
+- *From the shops of Bell Street, for their own money:* ear plugs, a charm against the count, and a policy against
+  it, with the small print.
+
+**Small wants, met here.** Manako's: *tell me how it went*, which a recruit who comes back to the tea house can
+give him. Miss Tanuma's: somebody to tell her what the two was for. Dame Ottoline's: to have crossed the world for
+something.
+
+**Room to show off.** Every kind of recruit gets a stop: a calm voice at the Bell Office, a blade or a joke at the
+tram stop, a clever reading of the docket, a good walker who knows the trams. A hero point, if you give one, is
+for whoever calms the crowd at the Bell Office, or treats Dame Ottoline as a knight in front of the people who pay
+her.
 
 **To run it.** An hour, or a whole evening if they like the walk.
 
@@ -3827,7 +3954,7 @@ down will have earned the first half of the truth.)
 
 ### Scene 9 · The Train Back
 
-A quiet ride across the causeway at dusk, on a train full of staff going back early because of the three. Halfway
+A slow ride across the causeway at dusk, on a train full of staff going back early because of the three. Halfway
 across, every charm on the train goes flat. A lamp dims. A glamour itches. Anyone with magic of their own feels it
 thin, like a held breath. A commuter, not looking up from the paper: everyone's luck goes flat on the causeway.
 You get used to it. Do not gamble on the island.
@@ -3840,10 +3967,24 @@ not look up.
 sleepers were never detected, why the temples on the hill are deaf to anything under the island, and why it is the
 safest vault in the world.)
 
-(What she makes of it. A real requisition for a real vial, on a hazing docket, is a trick she has seen exactly
-once before, in the hand of the one man her patron cannot do without. Six recruits have come back from their first
-afternoon in the city carrying Manako's handwriting. None of that reaches her face, and she writes nothing down.
-She will remember it.)
+(What she makes of it. A real requisition for a real vial, on a hazing docket, is a chemist's answer, and the hand
+it is written in is one she knows: she has seen it every season, on the invoices for the preparation that keeps
+her patron alive. Six recruits have come back from their first afternoon in the city carrying Manako's
+handwriting. None of that reaches her face, and she writes nothing down. She will remember it.)
+
+(Ways it can go, and what to do.
+- **They copied the requisition out in their own hand.** Then she sees only a chemist's answer, and wonders who
+  taught it. She remembers that too.
+- **They hand it to Vetch, not to the hatch.** He takes it, reads it twice, and cannot fault it. It goes up from his
+  desk, with his initial on it, and he is told at breakfast anyway.)
+
+(Where it bends for the six you have. A hidden recruit's glamour itches on the causeway, as every glamour does
+there. A recruit with magic of their own feels it thin. A made recruit feels nothing at all, and may notice that.)
+
+**What can be found, given or taken.** Nothing: it is a ride. A charm bought in Bell Street this afternoon goes
+flat on the causeway, and is itself again on the far shore.
+
+**Room to show off.** How to hand in a paper: quietly, or so that the whole queue hears.
 
 **To run it.** About ten minutes.
 
@@ -3887,9 +4028,10 @@ Because the count is three, the evening's orders are read out at supper. Every s
 city for the night: the ferry terminal, the tram depot, harbour patrol in real machines. Section Nine is given a
 blocked storm drain.
 
-(The father is Mr. Kudo, and his daughter Shinobu is held under Baldwin's Law for something she said at a
-demonstration. Nobody decided to make her disappear. A department did an ordinary thing. That is how the
-Directorate does harm, and your players will meet it again.)
+(The father is Mr. Kudo, and his daughter Shinobu is held under Baldwin's Law for something she did at a
+demonstration: the Directorate's four-tone siren, through a paper cone. Her hearing cannot be held until somebody
+from the Directorate will attest to what the siren is, and nobody has. Nobody decided to make her disappear. A
+department did an ordinary thing. That is how the Directorate does harm, and your players will meet it again.)
 
 (Where the Duty Lance is tonight. Its readiness follows the count. On a three it is at one hour's notice, with
 crews in the mess. On a nought it stands down altogether. That is not important tonight. It is the whole reason
@@ -3900,6 +4042,43 @@ them, who can be trusted, and who explains what nobody official will say. That i
 every Book. Nothing in it ever betrays the trust your players put in him. The pilot he points at is another
 matter, and Chapter Three says why.)
 
+**What Taka says, if asked.** Three true answers, and then: I have to live here.
+
+- **The empty chair.** Nozomi's. She led Section Four, the best pilot of last year's intake, and was to be the
+  first of her year in a fighting machine this spring. A week or two ago she handed in her brassard and walked out
+  over the causeway, and that is why their letters were brought forward. Nobody in Section Four says her name. The
+  provost has it, and there is a notice outside the adjutant's office with a small reward on it. If she is taken,
+  it is a court martial, on the island, in front of officers senior to her own (D181). Taka does not know why she
+  went, and says so.
+- **The Young One.** What the papers print: the youngest pilot of the Duty Lance, and its best. Do not stare.
+- **The drain.** Section Nine always gets the drain. So did his section, once.
+- **The father on the radio.** Shinobu Kudo, held three weeks for a siren done with a paper cone. The island could
+  attest, and has not. Taka thinks that is a disgrace, and says it under his breath, because he has to live here.
+- **Section Four.** Reika is fair and by the book, and will not look at them until they have done something worth
+  looking at. Kage says what everybody is thinking. Oto likes everybody. Hanae reads timetables.
+
+(Ways it can go, and what to do.
+- **They go over to the Lance's table.** Bonfire Kessel sells them an autograph and buys the first round. Captain
+  Oshiro is fair and brief. The Young One is courteous, and says almost nothing.
+- **They go over to Section Four's table.** Reika is polite, and cold, and asks which of them is the pilot who made
+  the drain worth giving them. Kage asks something worse. Oto pulls up a chair. What they answer is the first word
+  between the two sections.
+- **One of them says the girl's name aloud.** The silence is broken (the landing below).
+- **They ask Taka more than three things.** He answers a fourth, and then means it: he has to live here.)
+
+(Where it bends for the six you have. A recruit who already knows somebody in the hall sits with them for a
+moment, and comes back with whatever that table is saying. A mitflit recruit (D182) is served at Lady Ladle's
+hatch like anybody, and given the second bowl: hers is the one hatch on the island that does not make them wait. A
+Constable's Child knows what three weeks without a charge means, and that it is lawful.)
+
+**What can be found, given or taken.**
+- *A second bowl,* from Lady Ladle, for anybody who looks homesick.
+- *A signed cigarette card* of Bonfire Kessel, if they go to the Lance's table: he sells them. Lark collects them,
+  and would trade almost anything for one.
+
+**Room to show off.** Talk: with Taka, with a rival section, with a hall that has agreed not to notice. A hero
+point, if you give one, is for whoever says Shinobu's name aloud in that hall.
+
 **To run it.** About twenty minutes.
 
 - **Levers.** Ask Taka anything: he gives three true answers, and then says that he has to live here. Keep the
@@ -3907,8 +4086,8 @@ matter, and Chapter Three says why.)
 - **Landings.** *What they asked Taka:* write the three down. Later he asks whether he was right. *The silence:*
   **kept**, or **broken**. If one of the six says the girl's name aloud in that hall, somebody at the staff table
   makes a note, and somebody in the kitchen tells Mr. Kudo that a recruit asked. *Section Four:* the first word
-  between the two sections, and who said it.
-- **Cannot happen.** Taka does not boast, or go quiet on them: he likes them, and tells them what he knows. Nobody
+  between the two sections, and who said it. *The Lance's table,* if they went.
+- **Cannot happen.** Taka does not boast, or clam up on them: he likes them, and tells them what he knows. Nobody
   tells them more about the Young One than the papers print.
 
 ### Scene 11 · Flood Tunnel Clearance
@@ -3980,17 +4159,53 @@ The hand has just kept six carriers together, and made the rules bite the office
 Who signs is easy. Where it lives is not: nobody on the island knows, the doctor included, and that is the six's
 to find, in Book Two.)
 
+(Ways it can go, and what to do.
+- **They take the Salt Dogs' share.** Sanza and Nib go out by the outfall, pleased, and the Salt Dogs think they own
+  a small piece of Section Nine. They say so, to the six's faces, at the tug yard.
+- **They fight the freelances.** It is a bad fight in a flooding room, with centipedes in it, and the water does not
+  care who wins. Anybody who would go down drops out of it alive (Rule · No death without the player's choice), and
+  the Day Board hears it the freelances' way.
+- **They go back up the ladder and leave the room to the freelances.** The freelances get out by the outfall, wet
+  and furious, with the crates. The drain is still blocked, Vetch has a report to write, and the Day Board thinks
+  the island ran.
+- **They open a crate.** Inside are chemicals in island stores packing, and in one of them a grey paste that nobody
+  in the room can name. It goes to the police with the rest, under its stores slip.
+- **The sluice never opens.** The room floods to the waist, and everybody gets out by the ladder or the outfall,
+  soaked, with the crates left where they are. The drain is cleared in the morning, by another section.)
+
+(Where it bends for the six you have. A Saucer Family recruit knows, without being told, that you leave something
+on a ledge like that, and what. A Tug-Yard Hand knows Whistle Sanza by sight, and he knows them. A Hiring-Hall
+Runner knows the freelances' company by name, and one sentence from them is heard. A mitflit recruit (D182) knows
+at once why the tools are laid out in order of size: it is how a bench is laid out in the hills. A Night-Ward
+Orderly gets the hurt up the ladder in the right order.)
+
+**What can be found, given or taken.**
+- *The crates,* and what is in them, which is evidence and goes to the police under its stores slip. They are the
+  Banker's answer.
+- *The Salt Dogs' share,* if they take it: money, and a debt the Salt Dogs think runs the other way.
+- *Sanza's club and Nib's boat-hook,* if the two are arrested and the six keep what they were carrying. Nib wants
+  the boat-hook back more than he wants to be let go.
+- *Nothing from the ledge.* The small tools on it are the little ones'. If somebody takes one, write it down: the
+  little ones' standing falls a step, as a thrown spanner's does, and what comes back in Chapter Three does not.
+- *By morning: six pairs of proper waders,* from the machine shop, on the shop's account, the level's gift (GM Core's
+  touchstone: a memento of the adventure that earned it). What they do in water is the Quartermaster's to make.
+
+**Room to show off.** All of it, at once: the room each of them took this afternoon is the tool they have now, and
+the knight's word, the panel, the light and the pipe each need a different recruit. A hero point, if you give one,
+is for bringing every freelance up the ladder.
+
 **To run it.** About an hour.
 
 - **Levers.** What to leave on the ledge. What to do with two smugglers. One sentence to the knight, or none. The
   panel, the lamps, the pipe. Who is carried out first.
 - **Landings.** *The ledge:* **what was left**, in its exact words, or **nothing**. It is read in Chapter Three,
-  and in Book Four. *The Salt Dogs:* **arrested**, **let go**, or **got away**. Arrested, Whistle Sanza is in a
-  cell when the six are allowed to question detainees. Let go, he owes them one answer. *The freelances:*
-  **brought out**, or **hurt**. If the six get every one of them up the ladder, the Day Board is friendly from
-  tonight, whatever happened at the tram stop. *The bells:* **who said the Banker**, and **who said Old Salt**.
-- **Cannot happen.** Nobody sees a mitflit. Nobody learns what the grey paste in one of those crates is: it goes
-  to the police with the rest, under its stores slip. The knight leaves alive, even if she is carried.
+  and in Book Four. *The Salt Dogs:* **arrested**, **let go**, **paid off**, or **got away**. Arrested, Whistle
+  Sanza is in a cell when the six are allowed to question detainees. Let go, he owes them one answer. Paid off,
+  the Salt Dogs think they own a piece of the six. *The freelances:* **brought out**, or **hurt**. If the six get
+  every one of them up the ladder, the Day Board is friendly from tonight, whatever happened at the tram stop.
+  *The bells:* **who said the Banker**, and **who said Old Salt**. *The drain:* **cleared**, or **left**.
+- **Cannot happen.** Nobody sees one of the little ones. Nobody learns what the grey paste in one of those crates
+  is: it goes to the police with the rest, under its stores slip. The knight leaves alive, even if she is carried.
 
 **The six reach level 2.**
 

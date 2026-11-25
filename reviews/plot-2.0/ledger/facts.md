@@ -171,6 +171,10 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    to three things he had grown up beside: the clan's gift, an ore no other hills held, and the tale that small blue
    people tell only among themselves, that their people came from the stars (Part One, section 4: telling it aloud
    got them hurt). He was the first with a reason to believe it ◇.
+10. **How the fitter knows Manako's hand** (L3630, "exactly once before"). Manako writes the six's requisition on the
+   back of their own docket, and they sign it. She knows the hand from the season's invoices for the preparation that
+   keeps her patron alive, which she has seen every season ◇ (Episode One, the Errand and the Train Back). If they copy
+   it out in their own hand, she sees only a chemist's answer.
 
 ## 9. Only she can settle
 

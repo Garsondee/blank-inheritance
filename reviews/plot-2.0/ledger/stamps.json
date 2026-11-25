@@ -749,30 +749,36 @@
  "B1.C1.E1.S5": {
   "refs": {
    "B1.C1.E1.S5": "b417b131eaf4",
-   "S-founders": "f865ad24f2cf",
+   "E-picture": "4968c8b5fefb",
+   "S-founders": "e97ab5e64a28",
    "S-whale-night": "887ed24939c5",
    "S-bells-blind": "4924ac1b30a2",
    "S-gift": "ffbbfa7aa49a",
    "baldwin": "0fca87556af7",
    "ota": "55043055f568",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
+   "kurose": "deb70d82ff29",
+   "absalom": "9fcbe773d4a3",
    "dawnflower": "56e8809aaf9f"
   },
-  "on": "2026-11-22",
-  "how": "C47: re-read Ota's count lesson against S-bells-blind's new wording (asks them not to strike, for hold their hands); the Dawnflower groan, 'It is recorded' and the landings agree, and no idiom is used"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S6": {
   "refs": {
    "B1.C1.E1.S6": "5978c8ee84f6",
-   "S-nobu": "5d8198b4d8c2",
+   "S-nobu": "c97b5fda4684",
    "baldwin": "0fca87556af7",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "vetch": "dd94a2f79c1a",
    "nobu": "bd7009854fdd",
+   "the-six": "0e4cdaa988f2",
+   "directorate": "d7751d33258b",
    "mitflits": "32b8166c4e19"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S7": {
   "refs": {
@@ -783,7 +789,9 @@
    "baldwin": "0fca87556af7",
    "evangeline": "22830a1e056c",
    "takamine": "66d333ef9697",
-   "brack": "2867452c008d",
+   "vetch": "dd94a2f79c1a",
+   "brack": "3e5c75476b55",
+   "the-six": "0e4cdaa988f2",
    "croglang-works": "f5e624a2c676",
    "croglang-hold": "ac7e4d6b54d0",
    "kortos": "5328669d4e04"
@@ -796,19 +804,20 @@
    "B1.C1.E1.S8": "4f54fd78e8e4",
    "S-bells-blind": "4924ac1b30a2",
    "S-envoy": "7b0eb7261c8d",
-   "S-manako": "9aa264f40101",
-   "evangeline": "494735d9d6dd",
+   "S-manako": "36be3f6b3bb5",
+   "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "aoi": "81c35f2cb189",
    "vetch": "dd94a2f79c1a",
    "marsh": "d36c978a9e6b",
    "tanuma": "da8742b3bef7",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "plink": "3394a27b94d1",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
    "freelances": "6a40245aa8c6",
    "mitflits": "32b8166c4e19",
+   "companies": "3866a46b523f",
    "kurose": "deb70d82ff29",
    "slope": "80f1bea5b11e",
    "bell-street": "470a3d06ab14",
@@ -816,58 +825,69 @@
    "shigure-an": "14a6bb92bb03",
    "dawnflower": "56e8809aaf9f"
   },
-  "on": "2026-11-22",
-  "how": "C47: re-read the Errand's bells (the slate that says 2, the three that sends the tea room home, the Dawnflower joke Manako does not laugh at) against S-bells-blind's new wording; all agree, and no idiom is used"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S9": {
   "refs": {
    "B1.C1.E1.S9": "56243b9f4888",
-   "S-evangeline": "782d5cf026da",
-   "evangeline": "494735d9d6dd",
-   "manako": "52029b39c23a",
+   "S-evangeline": "742d3d5f1218",
+   "evangeline": "22830a1e056c",
+   "manako": "0ba5c83e5414",
    "vetch": "dd94a2f79c1a",
-   "rock": "c715517c895e"
+   "the-six": "0e4cdaa988f2",
+   "rock": "c715517c895e",
+   "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S10": {
   "refs": {
    "B1.C1.E1.S10": "b1718af2474e",
-   "S-young-one": "92f83b24b486",
+   "S-young-one": "a4fd5c5abb3e",
    "baldwin": "0fca87556af7",
    "taka": "7cc0c6a0023d",
    "reika": "65ef1233003b",
    "kage": "31b5d7c200dc",
    "oto": "c74d1625ac33",
-   "hanae": "7e9e563218e9",
-   "young-one": "b522cafda3a1",
-   "kudo": "73288835b3d7",
-   "shinobu": "06181011f4b1",
-   "nozomi": "9d262b616bd7",
-   "the-six": "76202d237c4d",
+   "hanae": "da79d82494c7",
+   "oshiro": "c74640e1f9e4",
+   "kessel": "1d68939d9725",
+   "fumi": "ec1113d8d305",
+   "mitsu": "999b689a949a",
+   "ren": "1a0fb8bba7b3",
+   "lark": "5c1248e90343",
+   "young-one": "88a25d3051a4",
+   "kudo": "9715b4952a86",
+   "shinobu": "3ae2dea1bbf1",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "duty-lance": "edc7d8e11d74",
-   "section-four": "3c19a2a54c15",
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
    "dawnflower": "56e8809aaf9f",
    "old-salt": "e33f98209a25",
    "banker": "5c27167deb5a",
    "dreamer": "737a7a4c7065",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S11": {
   "refs": {
    "B1.C1.E1.S11": "f7c1ca7d7026",
    "S-door-keepers": "a545ac0ccb9c",
-   "S-founders": "f865ad24f2cf",
-   "S-nobu": "5d8198b4d8c2",
-   "rand": "7074b7a00fac",
+   "S-founders": "e97ab5e64a28",
+   "S-nobu": "c97b5fda4684",
+   "rand": "9685b00ccb26",
    "vetch": "dd94a2f79c1a",
-   "the-six": "76202d237c4d",
-   "sanza": "08bbedb6c4fd",
+   "the-six": "0e4cdaa988f2",
+   "chalk": "5f135470a3d8",
+   "sanza": "8ff7dd636272",
+   "nib": "04170362f291",
    "directorate": "d7751d33258b",
    "freelances": "6a40245aa8c6",
    "mitflits": "32b8166c4e19",
@@ -876,11 +896,12 @@
    "kurose": "deb70d82ff29",
    "bell-street": "470a3d06ab14",
    "bell-office": "362f799b9d92",
+   "hall-of-names": "0de6b3ffcd2d",
    "old-salt": "e33f98209a25",
    "banker": "5c27167deb5a"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2": {
   "refs": {
