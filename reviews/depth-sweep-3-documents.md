@@ -202,9 +202,65 @@ plans for (a player away, nobody on the ferry, a recruit by another road) has a 
 Checked and cleared: Saba "met again on the ferry at First Contact" (cast.md L111), which DEPTH.md has (L4756, L4786,
 L4907); Lark as "she" (cast.md L164), which DEPTH.md does not contradict.
 
-### The scene files, the studies and the sheets
+### The scene working files (Plot Agent; the status rows, the Boss)
 
-*Not yet read: stretches 3 to 5.*
+Read: E0.md whole; Kamo-ya and the beetle races whole; for the cold open, Scenes 1 to 3 and Assembly, the status
+table, every "in-depth description, for Ingram", every card and gallery section that is still a source for a stage
+not yet done, and every line the scans found.
+
+A working file is the record of how its scene was made. Its old drafts are history, and are not findings: E0's
+"Monday next", its draft letter, its "theirs to answer", and the Road In's first "nobody opens a crate" were each
+right when they were written, and each was mended in the next stage. The findings are of two kinds:
+- the parts a reader takes as the scene's present state (the status table, the description for Ingram);
+- the working file of Assembly, the one scene still to be built from its file.
+
+- **B1.C1.E1.S4.md (Assembly), the source of stages 4 to 7: four facts DEPTH.md has since changed.**
+  - L230: "Their names are read on the hill every summer". DEPTH.md L3422: "here on the island".
+  - L393: "What is under the tarpaulin in Hangar Two?" DEPTH.md L3528: "in the far hangar".
+  - L629, L833 and L917: Vetch "never once right on the merits", "never right on the merits". DEPTH.md L2779:
+    "hardly ever".
+  - L647: Brack's "Never: what the machines are, before the third morning". DEPTH.md has dropped it; it was the
+    first sweep's.
+
+  Assembly is stage 4, in progress, and is the next scene the Book Agent builds. Its gallery and its "What the scene
+  is now" are what the builder reads beside DEPTH.md, and the Hangar Two line would send a GM's table to the wrong
+  hangar. *A1 and C2, medium.*
+- **Every live scene's status ends before the rewrite.** The tables of E0, the cold open and Scenes 1 to 3 end on 23
+  and 24 November. None of them records:
+  - the rewrite (C106);
+  - the two fix rounds;
+  - the live pages that followed them (3d41984d, 204f30e0, 3b021d43);
+  - the re-seals (98e9fd4b, b6145db7).
+
+  B1.C1.E1.S3.md's last section, "The seal, opened by C103" (L733 to L738), still says "The live GM Book page still
+  has the old wording, so the seal stays open". The page now says "very honest", and the scene was re-sealed. Her
+  standing wish is that a feature's state be legible at a glance, and that "closed" never stand in for "finished";
+  as they are, these files say less than the truth about five scenes that are done, and the wrong thing about one.
+  One dated row per stage that the rewrite reopened mends it. *F2, low. The Boss, for the rows; the Plot Agent, for
+  S3's note.*
+- **B1.C1.E1.S2.md L435, the in-depth description for Ingram: "Nobody learns what a bell was for, and nobody opens a
+  crate".** Since the second sweep's fix, a recruit who insists may open one (DEPTH.md L3216 to L3219). This is the
+  page she is pointed to. *A1, low.*
+- **B1.C1.E1.S3.md L648 and L661, the in-depth description for Ingram: "He never lies".** C103 replaced it with "a very
+  honest man" (the file's own L735), but the description above it was not changed. *C2, low.*
+- **B1.C1.E1.S1.md, the description's "The count. How many of the twenty bells rang in the night".** As the live page
+  02-dawn.md: the Dawnflower is not counted. *A1, low, counted with the page.*
+- **E0.md L590, the in-depth description for Ingram: a made people "tests clean at Intake Medicals and later wakes no
+  Gen Two".** D160 and DEPTH.md give the made recruit a way into a Gen Two: the makers' medicine, offered later and at
+  a price (and E0.md says so itself, at L392). "Wakes none at the tarp" is what is meant. *A1, low.*
+- **B1-kamo-ya.md L1 and L4, and beetle-races.md L1 and L4: "recorded, not built ... Nothing here is in the story
+  yet".** Kamo-ya and race one are now scenes of Book One, Chapter 2 (DEPTH.md L5430, L5551). Kamo-ya's "Chapter Two
+  ... or Three" (L23) is settled too. *A1, low.*
+- **beetle-races.md L61, L244 and L275: "a week's pay".** DEPTH.md now says "a week's allowance" (L5586), since the
+  allowance is "not a wage". *A1, low.*
+- **beetle-races.md L241 against DEPTH.md L5612, the half capful.** The file: "A Small drinker needs half a capful".
+  DEPTH.md: "A mitflit recruit (D182) is the one rider who needs only half a capful". A halfling, gnome or goblin
+  recruit is Small too. Either the scene's line says "a Small rider, a mitflit recruit above all", or the rule is
+  for mitflits only, with its reason. *H4, low. The Plot Agent, with the Rules Agent.*
+
+### The studies and the sheets
+
+*Not yet read: stretches 4 and 5.*
 
 ---
 
@@ -234,16 +290,24 @@ are left alone.
 **Read:**
 - **Stretch 1, the ledger,** whole: cards.md, voices.md, secrets.md, spine.md and facts.md.
 - **Stretch 2, the live Book pages,** whole: Episode 0 and its handouts, Episode One's fifteen pages, and cast.md.
+- **Stretch 3, the scene working files:**
+  - E0, Kamo-ya and the beetle races, whole;
+  - for the other five, their state, their descriptions for Ingram, Assembly's sources, and every scan hit.
 
 **Totals so far:**
 - **High: 0.**
-- **Medium: 6, all in the ledger.**
-  - Vetch's "never once right on the merits" (cards.md).
-  - Mr. Ibuki "cannot lie" (cards.md, with secrets.md).
-  - The voices, written for one road (voices.md).
-  - Brother Calder's "four" (voices.md).
-  - "Two human mages" (spine.md).
-  - The stewards' row (facts.md).
-- **Low: 30:** 23 in the ledger and 7 on the Book pages, the seed finding among them.
+- **Medium: 7.**
+  - The ledger, six:
+    - Vetch's "never once right on the merits" (cards.md).
+    - Mr. Ibuki "cannot lie" (cards.md, with secrets.md).
+    - The voices, written for one road (voices.md).
+    - Brother Calder's "four" (voices.md).
+    - "Two human mages" (spine.md).
+    - The stewards' row (facts.md).
+  - The scene files, one: Assembly's working file, with four facts that DEPTH.md has since changed.
+- **Low: 37:**
+  - 23 in the ledger;
+  - 7 on the Book pages, the seed among them;
+  - 7 in the scene files.
 
-**Next:** stretch 3, the scene working files.
+**Next:** stretch 4, the studies, for stale facts only.
