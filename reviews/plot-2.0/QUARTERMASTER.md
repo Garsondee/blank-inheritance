@@ -3,9 +3,9 @@
 *Plot 2.0 · what the six can own and get: their pay, their promotion, and the things they find and take · the
 Quartermaster Agent's plan, for the Boss and for Ingram · 25 November 2026*
 
-Everything marked ◇ is a proposal of mine. A D number is a decision of hers. Nothing in `DEPTH.md`, the Book or the
-modules changes until the Boss and she have said so. The numbers in sections 3.1 to 3.3 are ruled by the Paizo Rules
-and Mechanics Agent (25 November; `GM-CORE.md`, step 3, under direction 13 as ruled).
+Everything marked ◇ is a proposal of mine. A D number is a decision of hers. The numbers in sections 3.1 to 3.3 are
+ruled by the Paizo Rules and Mechanics Agent (25 November; `GM-CORE.md`, step 3, under direction 13 as ruled), and
+`DEPTH.md`'s gallery has taken them in (7d233a95). Nothing in the Book or the modules changes until the Boss says go.
 
 ---
 
@@ -14,15 +14,16 @@ and Mechanics Agent (25 November; `GM-CORE.md`, step 3, under direction 13 as ru
 - **What she asked** (25 November): that "someone from the Directorate will award them their stipend", in an amount
   that will "keep the group topped up to the correct amount of money", and that someone makes sure "scenes can
   contain items which the players can take", because that is "a way to let them acquire things during normal play".
-- **What there is.** After Kit Issue, Book One pays the six nothing, and puts nothing in their way to take. The
-  gallery's Rule · Promotion pays each recruit their whole share of GM Core's treasure at each level mark, and says
-  that promotion "takes the place of treasure found in play". Her note turns that round.
-- **◇ Three roads, one budget.** GM Core's treasure for six, split by GM Core's own three columns. Its permanent
-  items come as **promotion**, at each level mark. Its currency comes as an **allowance**, paid at the end of every
-  day. Its consumables, and the items a level above the six, are **found and taken** in scenes. Together they land
-  on GM Core's total, a little above it, as GM Core advises.
-- **◇ Who pays.** Nobu, the quartermaster, at the stores hatch, before liberty: kit money, in lieu of the issue that
-  Section Nine goes without, being last in every queue for gear (D156). The Plot Agent's to judge (section 3.3).
+- **What there is** (section 2). `DEPTH.md`'s gallery has the three roads (7d233a95): Rule · Promotion at the
+  ruled figures, Rule · The allowance, and Rule · Found and taken. From Episode One's Scene 5 on, Book One's scenes
+  and haunts list what can be found, given or taken, though nothing in those lists is priced yet. Nothing is built
+  in Foundry: that waits for the Boss's go.
+- **Three roads, one budget** (ruled, and in `DEPTH.md`). GM Core's treasure for six, split by GM Core's own three
+  columns. Its permanent items come as **promotion**, at each level mark. Its currency comes as an **allowance**,
+  paid at the end of every day. Its consumables, and the items a level above the six, are **found and taken** in
+  scenes. Together they land on GM Core's total, a little above it, as GM Core advises.
+- **Who pays** (in `DEPTH.md`). Nobu, the quartermaster, at the stores hatch, before liberty: kit money, in lieu of
+  the issue that Section Nine goes without, being last in every queue for gear (D156). It is not a wage (3.3).
 - **◇ Into Foundry.** Every item is Paizo's own, copied whole from sf2e's compendium and given Kurose's words. The
   Book gives an item the way it gives a paper. sf2e's own loot and shops do the rest. Credits go onto the sheet. One
   ledger keeps each recruit on the budget, and shows her where they stand.
@@ -63,31 +64,61 @@ makes gear the reward.)
 
 ## 2. What there is today
 
+*Brought up to date on 25 November, after the gallery's small edition (7d233a95) and the rest of the rewrite (its
+parts 10 to 34). The first audit (070c7a54) came just before both. Of its twelve gaps, four are now closed (1, 2, 5
+and 11) and three partly (3, 4 and 12).*
+
 ### In the story (`DEPTH.md`)
 
 - **Session 0:** 150 credits each of their own, Player Core's starting wealth (Fish-Market Family 170).
 - **Kit Issue:** about 440 credits of kit each, picked last from what is left on the docket, and Nobu's "something
-  extra off the books" for whoever asks him properly. That extra is a landing: *What Nobu found them*, paid off in
-  the Counting House, the cells and Book Three's audit.
-- **Rule · Promotion** (D149, with the numbers from E0's mechanics pass): 750, 1,250, 2,125, 3,375 and 5,000 credits
-  at the marks for levels 2 to 6, to spend at the island's stores on common items up to their level plus one.
-  Anything rare is designed to order. "Promotion takes the place of treasure found in play."
+  extra off the books" for whoever asks him properly. That extra is a landing: *What Nobu found them*, paid off at
+  the stores audit in Episode Three, where Sergeant Banba's counterfoil leads, and at Book Three's audit.
+- **Rule · Promotion** (D149 and D156, as ruled): 350, 600, 800, 1,600 and 1,900 credits at the marks for levels 2
+  to 6, to spend at the island's stores on common items up to their level plus one. Each is GM Core's core item at
+  its price, which the stores offer first and the machine shop fits overnight. A dearer core step comes from the
+  level's finds, the machine keeps pace at the Directorate's cost, and anything rare is designed to order. Its old
+  last line, that promotion took the place of treasure found in play, is gone: a level's treasure comes by three
+  roads, judged together by their value.
+- **Rule · The allowance** (new): kit money in lieu of issue, and not a wage. It is 25 credits a day, 60 from level
+  4 and 100 from level 5, never taken back. Nobu pays it at the stores hatch at the end of each day's duties,
+  before liberty, on a slip. Nothing stops it, and it is one line on the liberty page, never a scene.
+- **Rule · Found and taken** (new): the permanent items a level above the six, every consumable, and every winning
+  and reward. Each scene says what it holds and why, and the Quartermaster prices it. A level's placed finds run
+  from its share up to about 1.4 times it: about 50 credits a recruit at level 1, all in the storm drain, and about
+  285 at level 2. The opening of Chapter 3 and the marks to levels 5 and 6 give levels 4 to 6: about 780 a recruit,
+  1,235 and 1,850. Level 3's, about 480 a recruit across the fortnight, is stated nowhere yet. And the marks to
+  levels 2 and 3, unlike the later ones, do not say what promotion brings.
+- **What each scene holds.** Since the rewrite's part 11 (54e882dd), Book One's scenes from Episode One's Scene 5
+  on, and its haunts, carry a list headed *What can be found, given or taken*: 71 of them. They hold the kinds she
+  asked for: kit (the issue, Nobu's extra), flavour things with a use waiting (the Dawnflower's little hand bell in
+  First Period, a night tram pass, a book of ferry tickets, Kiri's card), consumables (a medpatch or two from the
+  doctor's cupboard), and a foe's kit (Sanza's club and Nib's boat-hook, if the two are arrested and the six keep
+  them).
 - **The level marks' gifts:** six pairs of proper waders from the machine shop (level 2), seven cups (level 3), a box
-  of the first catch (level 4), the Duty Section's brassard (level 5). None is counted.
+  of the first catch (level 4), the Duty Section's brassard and a memento of the Works Yard from the mill's night
+  shift (level 5), and a memento of Bell Street (level 6). Rule · Found and taken counts them as finds, and the
+  Quartermaster makes them. None is made yet.
 - **Liberty:** a boon can be "a thing", and a critical success on a player's own trouble gains "a thing".
-- **Money with no number:** a week's pay (Drago's side bet at the count book, and the beetle race's stake), the count
-  book's winnings, the notice's small reward for Nozomi (D181), the Day Board's bounties, Mr. Pell's gifts. The
-  city's own wage is three credits a day, what the shopkeepers pay a knight to guard a mark: SF2E's own scale for a
-  trained worker.
-- **Every mechanics card after E0** (the cold open, Episode One's Scenes 1 to 4) pays "Nothing in the rules".
+- **Money in the story.** The allowance gives a week's pay a number: 175 credits at first, the beetle race's stake
+  and Drago's side bet. The rest is named, and not yet priced: the ward association's purse and the Salt Dogs' share
+  in the drain, the ferry company's reward, the beetle race's pot, the count book's winnings and Abacus's pot, the
+  Day Board's bounty, the city's bounty on unlicensed rigs, the Slope's purse if Bell Street held, the provost's
+  small reward for Nozomi (D181), and Mr. Pell's gifts. The city's own wage is still three credits a day, what the
+  shopkeepers pay a knight to guard a mark: SF2E's own scale for a trained worker.
+- **Every mechanics card written after E0's** (the cold open, Episode One's Scenes 1 to 4) pays "Nothing in the
+  rules": they are arrivals. No card yet writes a find in the card's Item form.
 
 ### In the live Book, and on the stages
 
-The live pages (the Induction, the cold open, the Mind's Eye, the Road In, Intake Medicals) give no item and no credits
-beyond the Induction's 150. None of the 20 stages in `module/blank-inheritance/stagecraft/stages.json` has a prop or
-an item: their cards are people.
+Unchanged. The live pages (the Induction, the cold open, the Mind's Eye, the Road In, Intake Medicals) give no item
+and no credits beyond the Induction's 150. The Gear line of the page for the players names promotion and the
+quartermaster, and not yet the allowance or finds (section 5, item 6). None of the 20 stages in
+`module/blank-inheritance/stagecraft/stages.json` has a prop or an item: their cards are people.
 
 ### In Foundry
+
+Unchanged: the build waits for the Boss's go (section 5).
 
 - **sf2e's own (1.4.1).** Credits are a credstick on the sheet, added with `addCurrency`. There are Loot actors (a
   crate, a locker), Merchant actors (a shop, which takes the buyer's credits), and a party stash. A player can drag an
@@ -103,35 +134,41 @@ an item: their cards are people.
 
 ### The gaps
 
-1. **No pay.** Nothing in the story, the rules or Foundry pays the six between level marks. Her stipend exists
-   nowhere.
-2. **The promotion rule shuts the door on finds.** Rule · Promotion pays each recruit their whole share at each level
-   mark, and says it replaces treasure found in play. Her note reverses that, so its figures must come down to make
-   room. (RECOMMENDATIONS.md section 3 had proposed the currency column; E0's pass ruled the whole share.)
-3. **Nothing to take in any scene.** No written card has an item. Only the level marks carry gifts, and nobody counts
-   them. No live page and no stage has one.
-4. **Money in the story has no number.** A week's pay, the winnings, the reward, the bounties and the gifts are real
-   things in `DEPTH.md`, with no value and no place in the budget.
-5. **No card piece for an item, and no count.** `SCENE-MECHANICS.md` has Pays (one line) and a fight's Leaves, but no
-   way to name an item, its source, level and price, or how it is taken. `tools/card.mjs` counts no treasure. The
-   checklist's count of the six's gear for each level, which it says is to be counted by script, is not built.
-6. **No real items for the six in Foundry.** The locker's catalogue is hand-written and old. Nothing builds an sf2e
-   item from the compendium.
-7. **The Book can neither give an item nor pay credits.** Its Give cards give papers only.
-8. **Uncounted loot on every foe.** With sf2e's setting on, a player can strip any beaten NPC. All 21 people built
-   so far (`data/npcs/`) carry real gear, about 9,400 credits' worth, two of them items of level 8: the doctor's
-   staff (4,700) and Manako's poison (800). Foes' kit is not held to GM Core's Safe Items table (pg. 120 to 121),
-   which keeps a creature of level 3 or lower to items of level 0. Her answer to question 1: looting stays on, as in
-   any SF2E game, and the budget is kept by Safe Items and by counting what each planned foe carries.
-9. **No shops.** Nothing in the city sells anything in Foundry, so an allowance would have nowhere to go but the
-   stores.
-10. **No way to ask the quartermaster.** D149's "direct contact with their quartermaster" has no channel, and
+Each says where it stands on 25 November.
+
+1. **No pay. Closed** (7d233a95). Nothing paid the six between level marks, and her stipend existed nowhere. Rule ·
+   The allowance is it now. Paying it onto a sheet is gap 7.
+2. **The promotion rule shut the door on finds. Closed** (7d233a95). Rule · Promotion paid each recruit their whole
+   share at each mark, and said that it replaced treasure found in play. Its figures are now the ruled ones, and its
+   last line is the three roads.
+3. **Nothing to take in any scene. Closed in the prose, open in the numbers.** Since part 11 (54e882dd), 71 of Book
+   One's scenes and haunts list what can be found, given or taken. None of it is priced yet, or written in the
+   card's Item form, so `plot.mjs level` counts no finds placed at any level. Pricing them is mine, scene by scene,
+   at each mechanics pass (section 5, item 4). No live page and no stage has an item.
+4. **Money in the story has no number. Half closed.** A week's pay has one now, from the allowance. The purses,
+   rewards, bounties, winnings and pots do not: Rule · Found and taken counts them as finds, and leaves their prices
+   to me.
+5. **No card piece for an item, and no count. Closed** (77ef141e, bi-a67.68). `SCENE-MECHANICS.md` has the Item
+   piece that 3.5 proposed, and its gallery entry. `plot.mjs level <n|all>` counts each level's gear by the three
+   roads, reads each Item's price, and warns at either edge (3.5).
+6. **No real items for the six in Foundry. Open.** The locker's catalogue is hand-written and old. Nothing builds an
+   sf2e item from the compendium.
+7. **The Book can neither give an item nor pay credits. Open.** Its Give cards give papers only.
+8. **Uncounted loot on every foe. Open.** With sf2e's setting on, a player can strip any beaten NPC. All 21 people
+   built so far (`data/npcs/`) carry real gear, about 9,400 credits' worth, two of them items of level 8: the
+   doctor's staff (4,700) and Manako's poison (800). Her answer to question 1: looting stays on, as in any SF2E game,
+   and the budget is kept by counting what each planned foe carries, and by GM Core's Safe Items table (pg. 120 to
+   121), which keeps a creature of level 3 or lower to items of level 0. No sheet is held to it yet (the NPC Agent's).
+9. **No shops. Open.** Nothing in the city sells anything in Foundry, so the allowance would have nowhere to go but
+   the stores.
+10. **No way to ask the quartermaster. Open.** D149's "direct contact with their quartermaster" has no channel, and
     `FRAME-SCALE.md`'s *Ask for a part* is designed but not built. They should be one thing.
-11. **The machines could split the budget.** `FRAME-SCALE.md` step 7 pays a machine's weapon grade from promotion
-    (D149) or by the Directorate, and leaves the choice open. GM Core treats vehicles as assets of the story, which
-    cost no credits (pg. 59).
-12. **Nobody keeps count.** There is no ledger of what each recruit has had, so nobody can say whether the six are on
-    the budget, ahead or behind. That is the whole of her "keep the group topped up".
+11. **The machines could split the budget. Closed** (7d233a95, ab6b43d1). The machine keeps pace at the
+    Directorate's cost (Rule · Promotion), and `FRAME-SCALE.md` step 7 now agrees: promotion buys only the pilot's
+    own weapon, which the machine's Strike uses. GM Core treats vehicles as assets of the story (pg. 59).
+12. **Nobody keeps count. Half closed.** The count of what the plan places is built (gap 5). The ledger of what each
+    recruit has actually had in play is not: it is part of the Foundry build, and it is the whole of her "keep the
+    group topped up".
 
 And one constraint, which is not a gap: Nobu's off-the-books kindness is a thread the police follow (Sergeant Banba's
 counterfoil). So every official thing the six are given must be on a slip, for his extras to stand out against it.
@@ -185,14 +222,13 @@ the storm drain, then 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 
 
 ### 3.3 The allowance (her stipend)
 
-- **Who.** Nobu, at the stores hatch. There are four reasons. His voice says he would never let a recruit go short.
-  Kit money in lieu of issue is the stores' money, and Section Nine's place at the back of the queue (D156) is the
-  reason it exists. It puts him in front of the six every evening, so the stores audit in Episode Three, and his fork
-  in Book Three, fall on a man they know. And it is signed for on a slip, so his official issue is always on paper, and
-  his kindnesses off the books stand out against it. The alternative is Vetch at muster, from the pay book: he already
-  reads the orders there, and a petty man counting out other people's money is a scene in itself. But Vetch is
-  already the man the six see most. Which of the two, and how it is said, is the Plot Agent's to judge, with the
-  ripple to Book Three (if the fork takes Nobu away, somebody else pays).
+- **Who.** Nobu, at the stores hatch. `DEPTH.md`'s Rule · The allowance has it so (7d233a95), which settles what
+  this plan left to the Plot Agent: Nobu, or Vetch at muster. There were four reasons. His voice says he would never
+  let a recruit go short. Kit money in lieu of issue is the stores' money, and Section Nine's place at the back of the
+  queue (D156) is the reason it exists. It puts him in front of the six every evening, so the stores audit in
+  Episode Three, and his fork in Book Three, fall on a man they know. And it is signed for on a slip, so his official
+  issue is always on paper, and his kindnesses off the books stand out against it. The ripple to Book Three is
+  answered in the rule too: if Nobu is ever gone from the hatch, whoever has it pays.
 - **When.** At the end of each day's duties, before liberty, so that the six have money for the city that night. In
   the Book it is one line on the liberty page, never a scene. A day with no visit to the hatch (the third day, a night
   in the city) is paid with the next.
@@ -204,11 +240,12 @@ the storm drain, then 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 
   kit money, not a privilege, so the budget never hangs on discipline. A recruit whose player is away is paid like
   the rest.
 - **What it gives a number to.** A week's pay is 175 credits at first: Drago's side bet, and the beetle race's stake.
-- **For the Plot Agent.** Twenty-five credits is about eight times a hired knight's day, and Player Core puts
-  comfortable living at 10 credits a week (pg. 243). As kit money in lieu of issue, that holds, as ruled; as a wage,
-  it would not. The story should say which it is. D156 makes Section Nine last for
-  gear at the start, so once they rise (the Plot Room's wall at level 4, the Duty Section at 5) the allowance needs a
-  reason that outlasts the queue, such as an allowance that every section draws by its grade.
+- **Kit money, not a wage: answered.** This plan asked the Plot Agent which it is. Twenty-five credits is about
+  eight times a hired knight's day, and Player Core puts comfortable living at 10 credits a week (pg. 243), so as a
+  wage it would make them rich. `DEPTH.md` now says so outright (7d233a95): it is kit money, not a wage, about the
+  price of a medpatch a day, and the city sells medpatches. It also has the reason that outlasts the queue once the
+  six rise (the Plot Room's wall at level 4, the Duty Section at 5): every section draws it at its grade, and Section
+  Nine draws it from the first day because it is last in every queue.
 
 ### 3.4 What scenes hold
 
@@ -230,8 +267,8 @@ the storm drain, then 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 
 
 ### 3.5 How a card lists it
 
-◇ A new piece for `SCENE-MECHANICS.md`, which is the Rules Agent's syntax. Its entry is written once in the gallery,
-as a Foe's and a Hazard's are. As an example only:
+The Item piece is now in `SCENE-MECHANICS.md`, the Rules Agent's syntax, as this plan proposed it (77ef141e). Its
+entry is written once in the gallery, as a Foe's and a Hazard's are. As an example:
 
 > - **Item · A first-aid tin.** Two medpatches (commercial), level 1, 30 credits each.
 >   - **Why here.** Whose it is, and why it is there.
@@ -242,13 +279,15 @@ as a Foe's and a Hazard's are. As an example only:
 > **Item · Medpatch (commercial).** Level 1, 30 credits, a consumable. **Statblock.** SF2E's compendium: Medpatch
 > (Commercial), in Kurose's words; or *Wanted*.
 
-**The count** is card bi-a67.68, the Rules Agent's to build in `tools/card.mjs`, fed by these figures. For each
-level it adds up the items' prices (a beaten foe's kit, winnings and rewards included), the promotion, and the
-allowance for the level's days. It holds each recruit's running total within a fifth of GM Core's, and above the
-lump sum of a new character of the next level (GM Core pg. 60 to 61): 300, 750, 1,400, 2,700, 4,500 and 7,200. It
-holds a level's placed finds between their share and about 1.4 times it. It reads each price in the form above,
-`level N, X credits`, with `each` for several; the Later line carries no price. The form stays fixed: any change is
-told to the Rules Agent before a card uses it. It warns, and never stops a scene (D78 as changed).
+**The count** is built (bi-a67.68, 77ef141e): `node reviews/plot-2.0/tools/plot.mjs level <n|all>`, the Rules
+Agent's, fed by these figures, with the Item reading in `tools/card.mjs`. For each level it adds up the items'
+prices (a beaten foe's kit, winnings and rewards included), the promotion, and the allowance for the level's days.
+It holds each recruit's running total within a fifth of GM Core's, and above the lump sum of a new character of the
+next level (GM Core pg. 60 to 61): 300, 750, 1,400, 2,700, 4,500 and 7,200. It holds a level's placed finds between
+their share and about 1.4 times it. It reads each price in the form above, `level N, X credits`, with `each` for
+several and `counted at half` for archaic gear or a lower-level item given as currency; the Later line carries no
+price. The form stays fixed: any change is told to the Rules Agent before a card uses it. It warns, and never stops
+a scene (D78 as changed).
 
 ### 3.6 How it reaches a sheet in Foundry
 
@@ -301,34 +340,36 @@ allowance pays, a player empties a crate, and the ledger adds up. The watcher is
 | Agent | In this |
 | --- | --- |
 | **Quartermaster** | The budget and the ledger; the stores, every item from Paizo first in Kurose's words; each scene's list of what it holds, sent to the Rules Agent in its mechanics pass; the shops' stock; the commissions; the Foundry pieces above, unless the Boss gives one to another agent; the purses after each evening |
-| **Paizo Rules and Mechanics** | Rules on the split, the promotion figures, the allowance's scale and every commission's balance; the card's Item piece and the count, in its `tools/card.mjs`; each card's items, written from my list |
-| **Plot** | The story of it: who pays and why, finder's issue, each item's reason; Rule · Promotion and a Rule · The allowance in the gallery, by a small edition once they are ruled; the ripples (a week's pay, a knight's three credits, Nobu at the hatch every evening, the quartermaster's fork in Book Three) |
+| **Paizo Rules and Mechanics** | Rules on the split, the promotion figures, the allowance's scale and every commission's balance; the card's Item piece and the count (built: `plot.mjs level`, with `card.mjs`); each card's items, written from my list |
+| **Plot** | The story of it: who pays and why, finder's issue, each item's reason; Rule · Promotion, Rule · The allowance and Rule · Found and taken in the gallery (done, 7d233a95); the ripples (a week's pay, a knight's three credits, Nobu at the hatch every evening, the quartermaster's fork in Book Three) |
 | **Book** | Give cards that give an item; the pay button on the liberty and level-mark pages; the page for the players' Gear line, which is live; the read-aloud of anything said about it |
 | **NPC** | Foes' kit held to GM Core's Safe Items, with its value passed to me for the count; anybody who may be beaten in a fight carries only kit the count can bear |
 | **Combat / Encounter Map** | Loot actors in keyed rooms and after fights, where the card says |
 | **Map** | Only a new shop that has no place yet |
 | **QA** | Proves each piece in the rig, and each scene's items on its line |
-| **Boss** | Pauses the watcher for module work, commits, carries the questions, and adds the Quartermaster's row to `TEAM.md` |
+| **Boss** | Pauses the watcher for module work, commits, and carries the questions; the Quartermaster's row in `TEAM.md` is added (070c7a54) |
 
 The Stagecraft and Scene Agent needs to do nothing: an item lives on the Book's card, not on the stage.
 
 ## 5. ◇ The order of work, with two agents busy at most
 
-1. **Done.** Her answers are in section 6, and the Rules Agent's ruling is in sections 3.1 to 3.3. Next come its
-   count (bi-a67.68) and the gallery's small edition (item 2). The Quartermaster holds for the Boss's go on the build
-   (item 3).
-2. **Then the gallery.** The rewrite's part 8 (f21d5033) rewrote the gallery and kept Rule · Promotion as it was,
-   with "Promotion takes the place of treasure found in play", which her note of 25 November reverses. Once the Rules
-   Agent has ruled, the Plot Agent makes a small edition of that rule, with Rule · The allowance beside it.
-3. **Before Kit Issue (B1.C1.E1.S6, now at stage 0) reaches stage 5 on the line.** The stores, Give an item, the
-   credits and the ledger are built and proved in the rig. Kit Issue is the first scene where the six are given
-   things.
-4. **From Kit Issue on,** at each scene's mechanics pass, my list of what the scene holds goes to the Rules Agent.
+1. **Done.** Her answers are in section 6, and the Rules Agent's ruling is in sections 3.1 to 3.3. Its count is
+   built (bi-a67.68, 77ef141e), and the gallery's small edition is made (item 2). The Quartermaster holds for the
+   Boss's go on the build (item 3).
+2. **The gallery. Done** (7d233a95). The Plot Agent's small edition gave Rule · Promotion the ruled figures, and the
+   three roads in place of its old last line, and set Rule · The allowance and Rule · Found and taken beside it.
+3. **Before First Period (B1.C1.E1.S5, bi-a67.38, now at stage 0) reaches stage 5 on the line.** The stores, Give an
+   item, the credits and the ledger are built and proved in the rig. First Period is now the first scene that gives
+   the six something (the Dawnflower's little hand bell, a postcard), one scene before Kit Issue (B1.C1.E1.S6)
+   issues their kit.
+4. **From First Period on,** at each scene's mechanics pass, I price what its list of finds holds, as Item pieces,
+   and send them to the Rules Agent for the card.
 5. **As their scenes come:** the requisition form before the level-2 mark (after the storm drain), the shops by the
    Fortnight's liberties, and the Loot actors by the first keyed place.
 6. **The scenes already down the line** (E0 to Episode One's Scene 4) need nothing. They are arrivals, and the six own
-   only what they brought. But the page for the players, which is live, needs one more line on the allowance and on
-   finds, once they are ruled (the Book Agent).
+   only what they brought. But the page for the players, which is live, still names only promotion in its Gear line.
+   Now that the allowance and finds are ruled, it needs one more line on them: the Plot Agent's in `DEPTH.md`, then
+   the Book Agent's on the live page.
 
 ## 6. For Ingram: her answers (25 November)
 
@@ -358,9 +399,9 @@ them", a task for Claude, "balanced and fair".
 ## 7. Against GM-CORE.md
 
 Re-read at the Boss's word (25 November): the study's step 3, its directions 13, 25, 26 and 37, and its step on
-anachronistic games. Its own table of GM Core's steps still shows treasure as not yet applied (step 3, direction 13),
-the one step it never applied. This plan and card bi-a67.68 are what fill it. The table is the Rules Agent's to mark
-done once the count is built.
+anachronistic games. Its own table of GM Core's steps showed treasure as the one step never applied (step 3,
+direction 13). This plan and the count filled it, and the table now gives treasure as the three roads, counted level
+by level by `plot.mjs level`.
 
 **Where they agree.** Step 3's treasure for six is section 1's table, row for row. Its finding that SF2E's maths
 expects items of the six's level is the plan's core steps. Its rule that treasure which can be missed is placed as if
