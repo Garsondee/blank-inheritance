@@ -198,6 +198,14 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    on a pole leaves a card. Sister Marit gives a Sarenrae candle to whoever carried her refusal down. The fitter gives
    a good spanner ("It is to pattern"). Madam Asano takes the name of a recruit who stood up in her sight, and leaves a
    fuller saucer for a mitflit recruit.
+14. **Episode Three's small fills, Scenes 5 to 8** (part 16). ◇ all, and none changes a secret. If they obeyed, the
+   sack has angrier letters from the families of the hurt, and one from Kotone's grandfather, who is not angry; Manako
+   asks "You were there, and you stood back. Did it seem to you like something that meant us harm?" Mr. Ibuki names
+   Mr. Pell, the company secretary, if asked where the tip came from: it is true, and Pell's own name leads only to a
+   public-spirited firm. Kamo's letter, if it went to Ibuki, reached Pell at lunch as a curiosity. Manako gives a
+   packet of his own tea. Momo's small want is the part her tug has needed for twelve years, which nobody on Golarion
+   makes. The tug yard's word is broken, spared or third, as the broom's is. The Sprats turn only on the machine that
+   struck, and look for a breath at whoever signals.
 
 ## 9. Only she can settle
 
