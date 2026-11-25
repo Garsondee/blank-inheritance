@@ -179,6 +179,16 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     if (!Number.isInteger(reskin.perception)) throw new Error(`perception is a whole number, not ${JSON.stringify(reskin.perception)}`);
     system.perception = { ...(system.perception ?? {}), mod: reskin.perception };
   }
+  // A total printed beside Perception ("(+17 to Sense Motive)", from a +7 item) moves with it, rebased or set (Mr. Pell, 2026-11-25)
+  {
+    const from = base.system.perception?.mod, to = system.perception?.mod;
+    if (Number.isInteger(from) && Number.isInteger(to) && to !== from && typeof system.perception.details === "string") {
+      system.perception.details = system.perception.details.replace(/\(([+-])(\d+) to /g, (m, sign, n) => {
+        const v = (sign === "-" ? -1 : 1) * Number(n) + (to - from);
+        return `(${v < 0 ? "-" : "+"}${Math.abs(v)} to `;
+      });
+    }
+  }
   // `saves` (2026-11-25): a save set to fit who this person is, where a ruling gives one (Evangeline's Will, "nothing that shows")
   if (reskin.saves) {
     for (const [k, v] of Object.entries(reskin.saves)) {

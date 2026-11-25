@@ -88,6 +88,14 @@ test("an elite or weak reskin starts whole (current HP moves with the maximum, a
   assert.throws(() => applyReskin(base, { name: "X", perception: "sharp" }));
 });
 
+test("a total printed beside Perception moves with a set Perception (Mr. Pell's Sense Motive, 2026-11-25)", () => {
+  const base = { type: "npc", system: { details: { level: { value: 4 } }, attributes: {}, perception: { mod: 10, details: "(+17 to Sense Motive)" }, traits: { value: [] } }, items: [] };
+  assert.equal(applyReskin(base, { name: "X", perception: 19 }).system.perception.details, "(+26 to Sense Motive)");
+  assert.equal(applyReskin(base, { name: "X" }).system.perception.details, "(+17 to Sense Motive)", "untouched when Perception is");
+  const plain = { ...base, system: { ...base.system, perception: { mod: 10, details: "+2 status vs. illusions" } } };
+  assert.equal(applyReskin(plain, { name: "X", perception: 19 }).system.perception.details, "+2 status vs. illusions", "a bonus is not a total");
+});
+
 test("a reskin gives a person their own people's tongues, speeds and senses (an athamaru deckhand swims)", () => {
   const base = { type: "npc", system: { details: { level: { value: 0 }, languages: { value: ["common"] } }, attributes: { speed: { value: 25, otherSpeeds: [] } }, perception: { mod: 3, senses: [] }, traits: { value: ["human", "humanoid"] } }, items: [] };
   const out = applyReskin(base, { name: "Saba", languages: ["common", "thalassic"], speeds: { land: 20, swim: 25 }, senses: [{ type: "low-light-vision" }], traits: { remove: ["human"], add: ["amphibious"] } });
