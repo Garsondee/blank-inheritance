@@ -3408,7 +3408,8 @@ and all of you will carry. *Bring it back.*
 **A break: Brack's catch.** In the middle of her part, without warning, she throws a heavy gauge at whichever
 recruit is not listening.
 
-**Doctor Mordant.** Two lines. *You have all been seen, or will be. If anything hurts, come to me. Anything.*
+**Doctor Mordant.** Two lines. *You have all been seen, or will be. If anything hurts, come to me. Anything.* As
+he says it he looks along the intake's rows, and counts.
 
 **The thin officer: the rules.** Section Officer Vetch reads them off a card. The day: lessons in the morning, a
 second period of their choice, kit, and an hour a day in the city that is theirs. The harbour mile. By the Bargain
@@ -3418,25 +3419,28 @@ officers senior to their own. To break curfew is answered for with a scrubbing b
 Baldwin's Law again, because he likes it. The brought-forward date, he says, was *operational requirements*.
 
 **A break: the one question.** The Deputy Director takes one question from the floor, and answers it as plainly as
-he can. Asked why the date was brought forward, he says *operational requirements*, and means it kindly. Then the
-thin officer says: Section Nine, with me.
+he can. Then the thin officer says: Section Nine, with me.
 
 (Why there are six faces. There are six players, and whichever face a player chooses becomes that character's
 first thread into the base. The sixth is Evangeline Bright, and this is the first time your table sees her.)
 
 (Why it is all said aloud. The excuse is in the story's own facts: the red stamp on the letter brought the intake
-forward, and the joining fortnight went with it. Every speaker assumes nothing, and some leave out what suits
-them. First Period, the next scene, has the count, the founders' picture and Whale Night, so nobody here teaches
-them: each speaker points at Mister Ota instead.)
+forward, and the joining fortnight went with it. Every speaker assumes nothing. First Period, the next scene, has
+the count, the founders' picture and Whale Night, so nobody here teaches them: each speaker points at Mister Ota
+instead.)
 
-(What each of them leaves out. Takamine is a very honest man, and he still gives a modified truth. He is one of
-the senior staff, who know who the four are, but not the Council's sealed record of 4721. So his history of 4721
-is the official account, which he believes: the lighthouse, and the lost. The four's fumbled vial is sealed, and
-the lost are alive. What the rift left behind was a ship and its makers' work. His chairs are a true sentence that
-the hall takes for a memorial, and he says no date that would tell a sharp table how long the four have lived. Who
-asked the gods was Rupiah. The dig's purpose, the Gifts' makers, and what stood in Bell Street, a guest and a
-constable's shot, are left out, and every sentence that he says is true. Wren and Brack leave nothing out: they
-are the honest instruments in the room. Vetch reads what he knows, which is only what the card says.)
+(The speakers, each from their own story. Takamine is a very honest man, and his history of 4721 is still not the
+truth. He is one of the senior staff who know who the four are, but not the Council's sealed record of 4721, so
+what he tells is the official account, and he believes it: the lighthouse, and the lost. The four's fumbled vial
+is sealed, and the lost are alive. What the rift left behind was a ship and its makers' work. Who asked the gods
+was Rupiah. The dig's purpose, the Gifts' makers and what stood in Bell Street, a guest and a constable's shot,
+are not his to tell. Of the chairs he says only that they are the Directors' and that nobody else sits in them.
+That is true, the hall takes it for a memorial, and he gives no date that would tell a sharp table how long the
+four have lived. He keeps back one thing knowingly: why the date was brought forward. He knows that Nozomi walked
+out, and a hall of recruits would make a slogan of her by lunch. Wren is honest, and wants the six to choose for
+themselves. Brack says what she knows and what she was told, and says which is which. The doctor wants the six he
+has just bled kept together and alive, which is why he counts them. Vetch reads what the card says, and knows no
+more. The elf is watching for the people who pay.)
 
 (What she is doing. She has read the doctor's sheet, which carries the screen's results and nothing else: how many
 came back irregular, a made recruit's *clean*, and a refusal's *deferred*. What the doctor saw behind the screen
@@ -3454,10 +3458,58 @@ them for a memorial. One of the people on the platform is standing beside his ow
 
 (That is Section Four, the best section on the island, and their officer, Kanbara. The space is where their leader
 sat until this month. She is the pilot the staff were whispering about this morning, and the brought-forward date
-is hers: when she walked out, the island moved everybody up a rung.)
+is hers: when she walked out, the island moved everybody up a rung. Nobody in her section has said her name aloud
+since.)
 
 (The doctor's two lines. The second is for whoever he told privately, and *or will be* is for whoever refused the
 needle.)
+
+**The one question.** A table of six will ask one of these, or something near it. Takamine answers as plainly as
+he can, and no further.
+
+- **Why was our date brought forward?** *Operational requirements.* He means it kindly, and leaves out Nozomi, for
+  her sake.
+- **Who sat in that space in Section Four's row?** *A recruit who is no longer with us. I will not say more in
+  front of her section.*
+- **What is under the tarpaulin in Hangar Two?** (Some of the city knows the island has machines that nobody can
+  wake.) *Machines that did not work as designed. They are expensive, so they are kept.* He does not know why they
+  failed. Anabala does.
+- **Who are the draped chairs for?** *The Directors. Nobody else sits in them.* He leaves out that the Directors
+  are alive, and that two of them are within sight. The Council keeps it, and so does he.
+- **What happened in Bell Street?** *Something stood in the street, a woman died, and the island was blamed. The
+  inquiry is closed, and I may not say more.*
+- **Why us?** *Because you answered the letter.* He has not been told what the screen is for.
+- **What does irregular mean?** *That is Medical's to say. Ask the doctor.* The doctor, on the platform, does not
+  move.
+- **When will it come?** *Nobody knows the day. That is why there is a Directorate.*
+- **Is it true the island shoots people?** *Last spring a woman died, and it was not our order.* That is as far as
+  his careful truth goes. The police file is not his.
+
+(Ways it can go, and what to do. Each is written down, and read again where it says.
+- **Nobody will take the handset.** It goes along the row to the next of the six. If none of them answers, Wren
+  says *Nine, Wren. Nothing heard*, and logs it, and Vetch writes Section Nine in his book: the first entry, against
+  the whole section, of the scrubbing-brush kind.
+- **A recruit heckles.** Takamine answers the heckle as if it were a question, plainly and once, and goes on. Mitsu
+  laughs out loud, and Vetch writes the name.
+- **A recruit throws the gauge back.** Brack catches it, and grins for the first time this morning. That recruit is
+  a name to her, more than a catch would make them, and Chief Marrow says *gremlins* anyway.
+- **A recruit walks over to the fitter's crate.** She answers, brisk and exact: *Back to your row. Your left boot is
+  laced for a parade, and you will be in a machine.* It is one true thing about their kit, and it is her first word
+  to them. Vetch writes the name.
+- **A recruit speaks to the elf.** He inclines his head, and does not speak. Vetch writes the name.
+- **A recruit walks out.** Vetch says: *Sit down. That is an order.* A recruit who still walks has disobeyed a direct
+  order, the serious kind, on their first morning, and answers for it at the Hearing (Rule · The two offences).
+  Takamine lets them go without a word, and the hall watches the door close.)
+
+(Where it bends for the six you have, in the week after the Induction (C113).
+- **A hidden recruit.** The fitter's look, if you choose it (the card).
+- **A made recruit.** The fitter knows from the doctor's sheet that one of them is *clean*, and nothing more.
+- **A recruit who refused the needle.** *Or will be* is theirs, and nobody else in the hall knows why.
+- **A mitflit recruit** (D182). The fitter's measuring look stops on them longest, and gives nothing away. If the
+  gauge is dropped, Chief Marrow's *gremlins* is said in front of one of the people it is said about: write down what
+  that recruit does, and what Brack does next.
+- **A recruit who already knows somebody on the platform** (the record of the six). That face is the easy one to
+  choose, and its first word, whenever it comes, is to an acquaintance.)
 
 **To run it.** About thirty minutes: a few paragraphs from each speaker, and a break wherever a speech would sag.
 
@@ -3465,9 +3517,11 @@ needle.)
   catch, and the one question. Good RP is the roll at every one of them.
 - **Landings.** *Each player's face.* That person knows them by sight from today, and is the one who speaks to
   them first whenever that part of the base comes up: the doctor, Brack, Wren, Vetch, the elf, or the fitter. *The
-  first name in Vetch's book,* from the dare: read again at the Hearing. *Mitsu,* paid or collecting: the six's
-  first rival, met again at the Canteen. *Wren's ear* and *Brack's eye,* from the radio check and the catch. *The
-  three plates* and *the gap,* if anybody saw them.
+  first name in Vetch's book,* from the dare, a heckle, a walk to the crate or the elf, or a handset nobody took:
+  read again at the Hearing. *A recruit who walked out:* answered for at the Hearing, as the serious kind.
+  *Mitsu,* paid or collecting: the six's first rival, met again at the Canteen. *Wren's ear* and *Brack's eye,*
+  from the radio check and the catch. *The question that was asked,* and its answer. *The three plates* and *the
+  gap,* if anybody saw them.
 - **Cannot happen.** The fitter gives nothing away. The elf does not speak. Nobody explains the nine crests.
   Nobody on the platform names the four, says what the rift left behind really was, or teaches what First Period
   teaches.
@@ -3524,19 +3578,26 @@ needle.)
   - **Success.** Kanbara's wings tighten, and the elf looks once at the gap in Section Four's row.
   - **Failure.** Kanbara's wings tighten; the recruit does not see why.
   - **Critical failure.** Nothing on the platform moves that the recruit can see; nothing false is learned.
+- **Person · Deputy Director Takamine.** At the lectern, he wants an intake that trusts the island, and an answer
+  he can file without lying.
+  - **Asked.** The one question, as above: whatever is asked, as plainly as he can, and no further.
+  - **Opens.** A recruit who asks respectfully is answered in person, not by memo, from then on.
 - **Person · Evangeline Bright.** On her crate by the stores door, she wants each recruit's measure, and gives
   nothing away.
-  - **The look.** Optional, the GM's call, only where the table enjoys the danger: her Perception against a hidden
-    recruit's Deception DC, by the rule for a hidden recruit's tell, rolled in secret, because a hidden recruit
-    must not learn from the roll whether she saw. On a success she sees the tell: nothing shows on her face, and
-    it goes in her second book. On a failure she sees nothing, and nothing changes.
+  - **The look.** Optional, the GM's call, only where the table enjoys the danger: her Perception (+25, with a −2
+    circumstance penalty for the crowded hall) against a hidden recruit's Deception DC, by the rule for a hidden
+    recruit's tell, rolled in secret, because a hidden recruit must not learn from the roll whether she saw. It is
+    a glance at kit from her crate, not a search of that recruit, so the result is one step worse. A success sees
+    that something about the recruit is not as it seems, never what. A failure sees nothing. Whatever she sees
+    shows nowhere on her face, and goes in her second book. If you chose the look and want the danger, she knows
+    what it was by the next morning; it is never automatic.
 - **Clue · The three proud plates.** Three of the nine brass plates were once lifted.
   - **Roads.** Two: B1's critical success, by any of its skills; and a player who says they look at the brass
     rather than the arms, for whom B1 by Perception sees it on a success.
   - **Points to.** What is behind the brass, later.
 - **Clue · The gap in Section Four's row.** A space at the end of the row that nobody has closed up.
-  - **Roads.** Two: seeing it with no roll, as the scene's picture of Section Four gives it; and B5, which ties it
-    to the brought-forward date.
+  - **Roads.** Three: seeing it with no roll, as the scene's picture of Section Four gives it; B5, which ties it
+    to the brought-forward date; and asking Takamine who sat there.
   - **Points to.** The pilot the staff were whispering about at Intake Medicals.
 - **Pays.** Nothing in the rules beyond each break's results; the scene pays first impressions and two roads. The
   GM may give a hero point for the table's best break (Player Core pg. 405), since a good morning in front of the
