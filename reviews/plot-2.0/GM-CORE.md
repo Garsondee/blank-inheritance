@@ -408,6 +408,57 @@ issue it, the machine shop fits it, a grateful group gives it. For Kurose's mark
 city at the edge of what it can make: common gear in the shops, the island's issue through the stores, and anything
 rare only through somebody who deals in it.
 
+**13, as ruled (25 November).** Her two notes of 25 November ask for a stipend and for loot in normal play. So the
+Quartermaster's plan (`QUARTERMASTER.md`, sections 3.1 to 3.3) splits the level's treasure three ways in place of
+all at the mark. This is the ruling on that plan, from GM Core pg. 58 to 61 and 137, Player Core pg. 243 and 245,
+and sf2e 1.4.1's grade tables.
+
+- **The three roads are sound.** GM Core budgets treasure across a level, however it reaches the party: hoards,
+  beaten foes' gear, pay for work, or any other way. Its currency includes pay. Found treasure runs a
+  level above the party, and a recruit should have the core item at the level it belongs to. Promotion at each
+  level mark is the surest way to get it there.
+- **A level is judged by its total value, never by counting items.** Promotion buys every recruit their core item,
+  six items where GM Core's column has four. That is right: GM Core prices core items at the top of their level's
+  range, and the allowance runs lower to match.
+- **Level 1's finds come to about 50 credits each (about 300 for the six), not 165.** Kit Issue's 440 is already the
+  whole of level 1's share (Rule · Promotion). With 165 more in finds, level 1 would sit 44 in a hundred above GM
+  Core. At 50 it sits 18 in a hundred above, which is GM Core's big step at one level (pg. 60). That is harmless,
+  because Kit Issue is commercial kit from the docket. The drain is where those finds are.
+- **Winnings and rewards found in scenes are counted with the finds,** never on top of them.
+- **A recruit whose core step costs more takes the difference from that level's finds,** with items aimed at them,
+  never from a bigger promotion. Two weapons at level 2 cost 700, and a tactical shield at level 5 adds 750. This is
+  GM Core's advice to look at which recruits are ahead and which are behind.
+- **The promotion figures stand: 350, 600, 800, 1,600 and 1,900.** Each is GM Core's core item at its price.
+  - Level 2: a tactical weapon, 350.
+  - Level 3: a +1 skill item, the top of the range from 450 to 600.
+  - Level 4: an advanced weapon, 1,000 in all, so 650 more than a tactical one, with 150 to spare.
+  - Level 5: tactical armour, 1,600 more (Player Core pg. 245; sf2e's `weaponImprovements` and `armorImprovements`).
+  - Level 6 has no core item, so its 1,900 goes towards advanced armour at level 8, which costs 3,400 more.
+- **The allowance stands: 25 credits a day, 60 from level 4, 100 from level 5.** It runs below each level's share
+  of the currency (100, 177, 300, 500 and 800) at levels 1 and 2, where Kit Issue and promotion are generous, and
+  close to it at levels 3 to 5.
+  - What GM Core sets is the level's total, not the day's rate. If the calendar moves, the rate changes at the next
+    pay rise and is never taken back.
+  - As a wage it would make them rich. Player Core puts comfortable living at 10 credits a week, so 25 a day is
+    seventeen times that, and 100 a day is above fine living. As kit money it holds, as the plan already says.
+- **The plan, with level 1's finds cut.** Each recruit's figures, against GM Core's share for six. "Running" adds
+  up the levels so far.
+
+| Level | Promotion | Allowance | Finds | The level | GM Core's share | Running | GM Core's running |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 440 (Kit Issue) | 25 | 50 | 515 | 438 | 515 | 438 |
+| 2 | 350 | 50 | 285 | 685 | 750 | 1,200 | 1,188 |
+| 3 | 600 | 350 | 480 | 1,430 | 1,250 | 2,630 | 2,438 |
+| 4 | 800 | 420 | 780 | 2,000 | 2,125 | 4,630 | 4,563 |
+| 5 | 1,600 | 700 | 1,235 | 3,535 | 3,375 | 8,165 | 7,938 |
+
+- **The floor.** GM Core asks a GM to check each recruit against the wealth of a new character of their level, and
+  to keep them a bit above it (pg. 60). The count therefore holds each recruit's permanent items and currency
+  above that lump sum for the next level: 300, 750, 1,400, 2,700, 4,500 and 7,200.
+- **No automatic bonus progression.** Direction 25 advised trying it, and that advice is withdrawn. With the core
+  step offered first at each mark, the item bonuses arrive at the levels the variant would give them, so D129's
+  harder fights stay fair without it. Her "a normal SF2E experience" points the same way.
+
 **14. Say plainly how fast Book One levels.** GM Core's story-based levelling is three to four sessions a level.
 Book One keeps that pace for levels 1 and 2 (three evenings each), then takes about ten evenings a level, as The
 shape says. GM Core lets a table choose its speed, and this suits your wish for fast early levels and a slower pace
@@ -704,7 +755,7 @@ the variants that suit are the ones that take bookkeeping away.
 
 | Variant | What it would do at your table | ◇ My advice |
 | --- | --- | --- |
-| Automatic bonus progression | keeps the six's numbers up with their level, with no item bonuses to count, so that D129's harder fights stay fair; the gifts at each level mark can be things with a story, not numbers | try it |
+| Automatic bonus progression | keeps the six's numbers up with their level, with no item bonuses to count, so that D129's harder fights stay fair; the gifts at each level mark can be things with a story, not numbers | no (withdrawn 25 November, direction 13 as ruled: promotion brings the core step on time) |
 | Galactic hero points | makes the hero points under every hard fight (direction 11) a surer net | try it |
 | Free archetype | gives the section a shared side, and a little more power for harder fights, at no cost to anybody's class feats | try it, from a short list that suits the island |
 | Skill paragon | lets a player be the section's pilot or medic without trading away the feats they want for fights | later, if the section's jobs become fixed |
@@ -713,7 +764,9 @@ the variants that suit are the ones that take bookkeeping away.
 | Ancestry paragon | more ancestry feats | not needed: the hidden peoples are a story to uncover, not a sheet to grow |
 | Expanded space rules | zero gravity and vacuum | in Book Five only, if its derelicts are played in vacuum, with the first fights trivial |
 
-Automatic bonus progression is the one that matters most. SF2E's maths assumes that the six carry gear of their own
+(Automatic bonus progression is no longer advised: direction 13, as ruled on 25 November, gets the core items to
+the six on time by promotion. The reasoning below is kept as it was written.) Automatic bonus progression is the one
+that matters most. SF2E's maths assumes that the six carry gear of their own
 level (step 3). When the fights are a lot harder, gear that lags turns a severe fight into a deadly one, and this
 variant ties the numbers to the level instead. It also lightens direction 13: the stores still issue kit,
 consumables and pay, but nobody counts item bonuses, and the gifts at each level mark (the waders, the first catch,
