@@ -51,7 +51,7 @@ Then the evening runs: the recruits made in the terminal (ninety minutes to two 
 ## Levers
 ### Do · Make the recruits {#make-the-recruits}
 gets: A recruit each, made in the terminal: their people, their background, its Lore and feat, and 150 credits of their own things.
-Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the terminal offers like any other people (D182): built from the Rules Agent's ancestry, and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's.
+Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the terminal offers like any other people (D182): built from the adventure's own mitflit ancestry (MITFLIT-ANCESTRY.md), and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's.
 
 ### Look · The ten backgrounds {#the-backgrounds}
 gets: What each of Kurose's own backgrounds pays, which its recruit knows with no roll, wherever it falls in Book One.
@@ -83,7 +83,7 @@ Kurose Lore (the city as a whole, and the one to take where an sf2e background o
 
 ### Do · A recruit who is hiding {#a-hidden-recruit}
 gets: The terms for a recruit of a people of the Starfinder books, who hides who they are.
-Under a glamour in the city, and by plainer means on the island, where a glamour wears thin: a scarf, gloves, or a story told often enough. The player chooses their tell. Among the six, no roll ever reveals it, and when the others find out, if ever, is that player's choice. In the city nobody looks without a reason; when somebody has one, it is SF2E's disguise: their means of hiding are an Impersonate (Player Core pg. 198), and the person rolls Perception against the recruit's Deception DC, in secret. A success notices that something is not as it seems, never what; a critical success knows. At Intake Medicals the doctor sees it with no roll, and tells the recruit privately that he will keep it.
+Under a glamour in the city, and by plainer means on the island, where a glamour wears thin: a scarf, gloves, or a story told often enough. The player chooses their tell. Among the six, no roll ever reveals it, and when the others find out, if ever, is that player's choice. In the city nobody looks without a reason; when somebody has one, it is SF2E's disguise: their means of hiding are an Impersonate (Player Core pg. 198), and the person rolls Perception against the recruit's Deception DC, in secret. A success notices that something is not as it seems, never what; a critical success knows. At Intake Medicals the doctor sees it with no roll, and tells the recruit privately that he will keep it. Their family knows only that they came to Kurose because they heard a call (D161). A hidden recruit born in Kurose, to a hidden family, has a family who know what they are, because they are the same; of the call, and where it comes from, they know no more than anybody.
 
 ### Do · A made recruit {#a-made-recruit}
 gets: The terms for a recruit of a made people.
@@ -119,6 +119,7 @@ Give it once you have read it out, at the start of the evening.
 - name somebody their recruit knows: The recruit knows that person's public face, and nothing the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would. Write it in the record of the six.
 - tie two recruits together: Siblings, neighbours, a debt, an old quarrel: let them. It goes in the record, and the two arrive by the same road.
 - say their recruit nearly ran: That is a good answer. Ask what stopped them, and write that down instead.
+- say they never thought of running: That is a good answer too: they wanted this from the start. Write that down. On the night tram, Nozomi asks them the same question turned round: what they wanted it for.
 - would rather not answer one tonight: Leave it blank. Ask it again at that recruit's first liberty, and write it in then.
 - miss the evening: Make their recruit with them before the first evening of play, and ask the four questions then. Their letter is waiting for them.
 
@@ -138,6 +139,6 @@ becomes: That recruit is finished with you before Episode One, with the same fou
 told: Those of you with a letter report on Moonday next; the rest will have theirs before then.
 
 ## Notes
-Cannot happen: nothing on the page or in the terminal says anything of the marker, the screen or the machines; no roll by another player reveals a hidden recruit; nobody is told why the date was brought forward. Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
+Cannot happen: nothing on the page or in the terminal says anything of the marker, the screen or the machines; no roll by another player reveals a hidden recruit; nobody official says why the date was brought forward, and the rumour says only that a pilot walked out, never who. Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
 
 The week after. The Induction comes a week before the first evening of play. In that week you read the record of the six, and bend the opening scenes to the six who were made: their backgrounds' payoffs, the people they already know, a made recruit, a mitflit. Each scene of Book One marks where it bends, and how, so that the week is spent choosing, and not writing.

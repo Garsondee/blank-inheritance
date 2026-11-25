@@ -1,5 +1,5 @@
 // Episode One, Scene 2, The Road In (B1.C1.E1.S2), as the Book Agent built it from DEPTH.md and its working file: each
-// player picks one of five roads (two may share one), each road a page of its own on Stagecraft's stage with only its
+// player picks one of five roads (any number may share one), each road a page of its own on Stagecraft's stage with only its
 // recruits; the plants that pay later on their roads; nothing rolled; the why kept for the GM. Live since the Boss's go-live (2026-11-23).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -42,7 +42,7 @@ test("each player picks a road, and a table split across roads records every roa
   assert.deepEqual(which.options.map((o) => o.effects.map((e) => e.flag)), [["took-the-ferry"], ["took-the-lorry"], ["took-the-tram"], ["took-the-train"], ["came-from-home"]]);
   const ids = which.options.map((o) => o.id);
   const state = recordPicks(emptyBookState(), roads, which, { u1: ids[0], u2: ids[0], u3: ids[1], u4: ids[4] }, { names: { u1: "Aiko", u2: "Ren", u3: "Sam", u4: "Kim" }, at: 1 });
-  assert.deepEqual(state.flags["took-the-ferry"].who, ["Aiko", "Ren"], "two may share a road");
+  assert.deepEqual(state.flags["took-the-ferry"].who, ["Aiko", "Ren"], "any number may share a road");
   assert.deepEqual(state.flags["took-the-lorry"].who, ["Sam"], "whoever heard the Banker is named for the drain tonight");
   assert.deepEqual(state.flags["came-from-home"].who, ["Kim"]);
   assert.equal(state.flags["took-the-tram"], undefined);

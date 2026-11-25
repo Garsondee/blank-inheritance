@@ -21,6 +21,31 @@ test("Episode 0: mitflit among the peoples, the evening's other ways, whom each 
   assert.match(all(e0.notes ?? e0), /The week after\. The Induction comes a week before the first evening of play/);
 });
 
+test("Episode 0, the second sweep's fix round part 2: the ancestry by its file, a hidden family, never thought of running, the rumour's guard", () => {
+  const e0 = scene("e0-the-induction");
+  const make = all(e0.levers.find((l) => l.id === "make-the-recruits"));
+  assert.match(make, /mitflit ancestry \(MITFLIT-ANCESTRY\.md\)/);
+  assert.doesNotMatch(all(e0), /Rules Agent/, "the page names no agent");
+  const hidden = all(e0.levers.find((l) => l.id === "a-hidden-recruit"));
+  assert.match(hidden, /Their family knows only that they came to Kurose because they heard a call/, "D161");
+  assert.match(hidden, /born in Kurose, to a hidden family, has a family who know what they are, because they are the same/);
+  const never = e0.ifThey.find((i) => i.when === "say they never thought of running");
+  assert.match(never.then, /Nozomi asks them the same question turned round: what they wanted it for/);
+  assert.match(all(e0), /nobody official says why the date was brought forward, and the rumour says only that a pilot walked out, never who/);
+  assert.doesNotMatch(all(e0), /nobody is told why the date was brought forward/);
+});
+
+test("Scene 1's close rises over the painting by night", () => {
+  assert.match(all(scene("b1c1e1s1-close").open), /From Up Here painting, by night/);
+});
+
+test("Scene 2: any number may share a road, and it is played once, for all of them", () => {
+  const roads = scene("b1c1e1s2-roads");
+  assert.match(all(roads.open.read), /Any number of you may share one\./);
+  assert.match(all(roads), /each road is played once, on its own page, for all of its recruits/);
+  assert.doesNotMatch(all(roads), /[Tt]wo (of you )?may share/);
+});
+
 test("the cold open: Steve's own way is a landing, beside Steve not at the table", () => {
   const cold = scene("b1c1e1-cold-open-first-light");
   const own = cold.landings.find((l) => l.id === "his-own-way");

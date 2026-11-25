@@ -179,6 +179,13 @@ and every larger one is either settled with her or listed as open in the pass lo
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
 
+### 25 November 2026 · the second sweep's fix round, part 2 (Episode 0, The Road In)
+
+One spoken line changed, The Road In's opening: "Two of you may share one." became "Any number of you may share
+one." (DEPTH.md: any number may share a road, and it is played once, for all of them). Every other change is the GM's:
+Episode 0's mitflit ancestry named by its file, a hidden recruit's family, a recruit who never thought of running, and
+its Cannot happen now matching the letter's rumour.
+
 ### 25 November 2026 · the five live pages carry the rewrite (bi-a67.65)
 
 One spoken line changed, the page for the players' "Who you can be": "Any people in the books, the made peoples too,

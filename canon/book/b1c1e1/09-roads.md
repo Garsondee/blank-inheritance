@@ -7,10 +7,10 @@ backdrop: b1c1e1s1-close
 where: Over the city, the morning the six report. Off the map: each road is its own page.
 ---
 
-The point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; two may share one. Then each road is played on its own page, with only its recruits.
+The point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; any number may share one. Then each road is played once, on its own page, for all of its recruits.
 
 ## Open
-> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Two of you may share one.
+> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Any number of you may share one.
 
 ### Then say
 - Where your recruit spent the night says which road brings them in.
