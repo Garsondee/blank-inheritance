@@ -1274,3 +1274,11 @@ summary: She has no problem with the Induction offering mitflit as a choice. D18
 words: 2026-11-25 · "I have no problem with the induction offering Mitflit as a choice."
 status: done
 did: D182 changed and re-locked. Episode 0 names mitflit among the peoples a recruit can be, and the page for the players says so. The ancestry must now exist before the Induction (bi-a67.66, the Rules Agent's).
+
+## C113 · The Induction comes a week before the first evening, and the week is for bending the story to the six
+when: 25 Nov 2026
+where: her word to the Boss Agent, during the rewrite of Episode One
+summary: The players do the Induction, the Session 0, a week before the adventure starts: they talk about their characters, ask about the set-up and put their characters into the system. That gives a full week to look at the characters and make the adventure work around the six who were made.
+words: 2026-11-25 · "Something to bear in mind. The plan is to get players to do Induction a week before the adventure starts. It's the Session 0 - it gives players a chance to talk about their characters, ask questions about the setup and put their characters into the system. That means we have a full week to look at their characters and try to make the adventure work around the player characters we have. That's the plan."
+status: open
+did: Each scene is written for any six, and marks where it bends for the real ones (a background's payoff, a person they know, a made recruit, a mitflit) and how. The bending itself happens in the week after the Induction (bi-a67.67), from the record of the six, which Episode 0's landings keep complete. Episode 0 says so. Closed when that week's bending is done.

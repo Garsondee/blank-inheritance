@@ -603,13 +603,13 @@
   "refs": {
    "B1.C1": "64751c1420bd"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1": {
   "refs": {
    "B1.C1.E1": "bef5bedcb0fb",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "cicada": "65c03f029e40",
    "kurose": "deb70d82ff29",
    "dawnflower": "56e8809aaf9f",
@@ -617,8 +617,8 @@
    "banker": "5c27167deb5a",
    "dreamer": "737a7a4c7065"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S1": {
   "refs": {
@@ -626,6 +626,7 @@
    "S-four-caused": "c226b3d4b9f7",
    "S-bead": "8bc5e29d0734",
    "S-nineteen": "7d83f5a01114",
+   "S-ibuki-curse": "021f96fe6e87",
    "hyuck": "9a2d5c7d6847",
    "rupiah": "3129f5721102",
    "rand": "9685b00ccb26",
@@ -636,12 +637,13 @@
    "tanuma": "da8742b3bef7",
    "mayor": "26bcbf8f55ff",
    "the-six": "0e4cdaa988f2",
-   "ibuki": "9d919c113ffa",
+   "ibuki": "9c16aee6fca1",
    "pell": "e9da0752b934",
    "chalk": "5f135470a3d8",
    "brother-nine": "ea3c07084199",
    "directorate": "d7751d33258b",
    "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
    "companies": "3866a46b523f",
    "kurose": "deb70d82ff29",
    "rock": "c715517c895e",
@@ -652,7 +654,7 @@
    "croglang-works": "f5e624a2c676",
    "croglang-hold": "ac7e4d6b54d0"
   },
-  "on": "2026-11-23",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B1.C1.E1.S2": {
@@ -666,10 +668,12 @@
    "the-six": "0e4cdaa988f2",
    "banba": "b4d5582855e6",
    "jiro": "52cb1be30b35",
+   "seasick-knight": "de0e10748045",
    "saba": "cc0596d4732c",
    "bragga": "108186ea0001",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
+   "mitflits": "32b8166c4e19",
    "salt-dogs": "6f40a8bd7b65",
    "kurose": "deb70d82ff29",
    "bell-street": "470a3d06ab14",
@@ -677,7 +681,7 @@
    "dreamer": "737a7a4c7065",
    "sap": "50e28c15bb62"
   },
-  "on": "2026-11-23",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B1.C1.E1.S3": {
@@ -696,7 +700,8 @@
    "ren": "1a0fb8bba7b3",
    "lark": "5c1248e90343",
    "the-six": "0e4cdaa988f2",
-   "directorate": "d7751d33258b"
+   "directorate": "d7751d33258b",
+   "mitflits": "32b8166c4e19"
   },
   "on": "2026-11-25",
   "how": "re-read"
@@ -3199,7 +3204,7 @@
    "flower": "8eb30e4d3ad2",
    "knot": "24d306debbfa"
   },
-  "on": "2026-11-23",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "B1.C2/the-world-answers": {

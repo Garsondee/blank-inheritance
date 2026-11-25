@@ -1757,6 +1757,11 @@ crowd of mitflits greets them as family, and greets a good many of their neighbo
 (ninety minutes to two hours), the questions round the table (twenty minutes), and the letters (ten minutes). Your
 two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit.
 
+(The week after. The Induction comes a week before the first evening of play (C113). In that week you read the
+record of the six, and bend the opening scenes to the six who were made: their backgrounds' payoffs, the people
+they already know, a made recruit, a mitflit. Each scene of Book One marks where it bends, and how, so that the
+week is spent choosing, and not writing.)
+
 - **Levers.** Everything about their own recruit: their people, their background, their tell if they are hiding,
   their four answers, and anybody they already know.
 - **Landings.** *The record of the six* (Rule · The record of the six): each recruit's name, their people (hidden,
@@ -2838,21 +2843,21 @@ So the count is three, and on a three every armed party in the city goes out loo
 *Five minutes · two hundred years before, and a long way west · told by you, with one old player*
 
 The first evening begins on the From Up Here painting: the bay, the city under its mountains, and the island on
-its causeway, on the screen while the table gathers, and nobody is told that it is part of the story. When
-everybody is in, the screen leaves Kurose. Before anybody plays their recruit, the table is shown one picture.
+its causeway. It is on the screen while the table gathers, and nobody is told that it is part of the story. When
+everybody is in, the screen leaves Kurose, and before anybody plays a recruit the table is shown one picture.
 Nobody is told where it is, or when.
 
 It is first light, on the longest day of the year. In the fields under the walls of a great city there is a
 crater, and it is still warm. The ground in it has turned to glass. For seventeen days there has been a sound in
 the world like a river going over a weir, and this morning it has stopped. Across the fields, every tower in the
-city is ringing its bells, all at once.
+city is ringing its bells at once.
 
 Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of
 horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and
 keep looking at their own hands.
 
-(The two came out of the rift at noon the day before, with a sort of amnesia (D163): it is why they keep looking
-at their own hands. Nothing about them rests on who they are until you have asked their players.)
+(The two came out of the rift at noon the day before, with a sort of amnesia (D163), which is why they keep
+looking at their own hands. Nothing about them rests on who they are until you have asked their players.)
 
 The one in horsehide goes down into the crater alone.
 
@@ -2868,20 +2873,20 @@ Then the opening titles play, and Scene 1 begins: the mind's eye comes back to t
 first words anybody says in it come from every kitchen wireless: two hundred years since a rift opened on the far
 side of the world, and four heroes closed it.
 
-(A cold open of pure mystery, told by you, which asks nothing of your two new players, perhaps with one old player
-prepared in advance and a script on a screen. It ends on the discovery of something crucial, and then the story
-moves to Kurose. This discovery is chosen for four reasons. It is a mystery to all six of your players: your old
-table never played these days, because their campaign ended before the last portal. It makes the first words of
-Scene 1 a cover story, because the table has just watched one of the four heroes put the rift in his pocket. The
-two who stand apart are your two new players' own characters from the past, shown to them most of a year before
-they know it. And it is the campaign's last picture as well as its first: that bead is the door that everybody
-comes home through.)
+(Why it opens here. It is a cold open of pure mystery, told by you, which asks nothing of your two new players,
+with one old player prepared in advance and five lines on a screen. It ends on the discovery of something crucial,
+and then the story moves to Kurose. The bead is that discovery for four reasons (D167). It is a mystery to all six
+of your players, because your old table never played these days: their campaign ended before the last portal. It
+turns the first words of Scene 1 into a cover story, because the table has just watched one of the four heroes put
+the rift in his pocket. The two who stand apart are your two new players' own characters from the past, shown to
+them most of a year before they know it. And it is the campaign's last picture as well as its first: that bead is
+the door that everybody comes home through.)
 
-(What it is, for you. It is what was left when the flower was broken: the first rift, crushed and not destroyed.
-Part One, section 8, has it. Everybody it took is behind it. History says that the rift was either destroyed or
-changed into something else, and that nobody who was there ever confirmed which. If you use this opening, then it
-is the gnoll who has carried it, for two hundred years and through six or seven bodies. The worst test pilot on
-the island has it sewn into the lining of his coat.)
+(What it is, for you. It is what was left when the flower was broken: the first rift, crushed and not destroyed,
+as Part One, section 8, tells. Everybody it took is behind it. History says that the rift was either destroyed or
+changed into something else, and that nobody who was there ever confirmed which. The gnoll has carried it for two
+hundred years, through six or seven bodies, and the worst test pilot on the island has it sewn into the lining of
+his coat.)
 
 (Why the four kept it, even from the council (D167). That night the council decided to tell nobody that the taken
 were alive, because nobody else could ever be reached. A door to thousands of living people is the one thing that
@@ -2889,10 +2894,18 @@ silence could not survive: the council, or the church, would have had it destroy
 clergy believe that a rift unmakes souls. So the four kept it, and said nothing, for the day the door could be
 opened. It is the first secret they keep from the people who keep secrets.)
 
-(Two others that would do the same work. The morning after Whale Night: one of the four strips a gun that saved a
-town, unbolts its crest, reads the name underneath, and bolts the crest back on. Or a clean laboratory, forty-two
-years ago: a careful young chemist, a jar that nobody wanted, and a thread hanging over it with an eye at its
-tip.)
+(Ways it can go, and what to do.
+- **Steve has the gnoll do something the lines do not say:** speak, hesitate, show it to the others, nearly throw
+  it back. Let him. The five lines still happen, in his way, and whatever he adds, the bead ends in the coat,
+  because it is in the coat for two hundred years. If the gnoll speaks, he names nobody, and says nothing of what
+  the bead is.
+- **An old player says a name aloud.** Four of your players will know their old characters by their shapes. It
+  costs little: the founders are famous, and the mind's eye keeps their names back for effect, not as a secret. Ask
+  your old players beforehand to keep the names to themselves if they can, and let it go if they cannot.
+- **A new player asks who they are, or where this is.** The answer is: you will see.
+- **Steve is not at the table.** You tell the gnoll yourself, from the five lines, and nobody adds a thing.)
+
+The opening titles come between this and Scene 1, kept, and made new (D165).
 
 **To run it.** Five minutes.
 
@@ -2901,12 +2914,6 @@ tip.)
   wherever the bead is next seen.
 - **Cannot happen.** Nobody is named. Nobody says what the bead is, or where this is. The two who stand apart are
   not explained.
-
-(Four of your players will know their old characters by their shapes, and one of them may say a name aloud. It
-costs little: the founders are famous, and the mind's eye keeps their names back for effect, not as a secret. Ask
-your old players beforehand to keep the names to themselves if they can, and let it go if they cannot. If a new
-player asks who they are, the answer is: you will see. The opening titles come between this and Scene 1, kept, and
-made new (D165).)
 
 **The mechanics.** An arrival, told by the GM · level 8 · PF2E · six players
 
@@ -2920,19 +2927,19 @@ made new (D165).)
 
 *About twenty minutes · the day before · told by you, with a picture for each glimpse*
 
-Before anyone plays a character, the table watches the city for a day, the way a show begins. The mind's eye goes
-wherever it likes, and shows people who do not know that anybody is looking. Your players are not in any of it
-until the end.
+Before anybody plays a character, the table watches the city for a day, the way a television show begins. The
+mind's eye goes wherever it likes, and shows people who do not know that anybody is looking. Your players are in
+none of it until the end.
 
-(What the scene is (D140): a handful of scenes in place of one picture and a speech; the city shown and not told,
-through its people and their small trials and tribulations; first glimpses of people the six will only meet later;
-the mayor and his secretary at a rally in the fish market district, where he gets his catchphrase; the mind's eye
-going wherever it likes, as in a television show; and at the end it finds your players, and they begin to act.
-Each glimpse below says what it keeps back.)
+(What the scene is (D140). A handful of short scenes in place of one picture and a speech. The city is shown and
+not told, through its people and their small trials and tribulations, and the table has first glimpses of people
+the six will only meet later. The mayor and his secretary are at a rally in the fish market district, where he
+gets his catchphrase. The mind's eye goes wherever it likes, and at the end it finds your players, and they begin
+to act. Each glimpse below says what it keeps back.)
 
 (Each glimpse is a full Stagecraft scene (D166), with its people as cards on the stage, never painted into its
-picture. So each glimpse below ends with its cast: who stands there as a card, what each is doing, and the one
-moment that sells it.)
+picture. So each glimpse ends with its cast: who stands there as a card, what each is doing, and the one moment
+that sells it.)
 
 It begins where the table began: from very high up, over the From Up Here painting, the bay, the city under its
 mountains, and the black island on its causeway. Then it drops.
@@ -2945,9 +2952,9 @@ closed it. The count is nought. Fair, with showers.* In a lane on the Slope, chi
 child knows: one for a bad day, three and run home, seven's the red count, and twenty's the end. At the end of the
 lane a woman unpacks the bag that stands by her door, and packs it again.
 
-(Who the clerk is: Miss Tanuma, of the Bell Office, whom the six can visit. The woman with the bag is nobody in
-particular, which is the point: every family keeps one packed by the door. Pinned above her desk is a strip from
+(Who the clerk is: Miss Tanuma, of the Bell Office, whom the six can visit. Pinned above her desk is a strip from
 last month with a pencilled question mark beside a two, and that is what she would like somebody to explain. The
+woman with the bag is nobody in particular, which is the point: every family keeps one packed by the door. The
 wireless's line is this year's: it is the two-hundredth year, and the reading is in early summer. The rhyme
 teaches the count. What the glimpse keeps back: what a nought can mean.)
 
@@ -2969,7 +2976,7 @@ arm was holding.)
 
 *On the stage.* Sister Marit, a sunflower in a sister's habit, with her duster; the small boy, asking. The man
 counting the towers is a card on his step, or only told. The kite under the eaves is in the picture, and the pale
-thing in the loft is a movement there, never a card. The moment: something pale at the eaves, gone before anyone
+thing in the loft is a movement there, never a card. The moment: something pale at the eaves, gone before anybody
 looks twice.
 
 **Late morning: open for business.** In the fish market, the mayor of Kurose stands on a fish crate at the top of
@@ -3062,6 +3069,16 @@ deliberate: the founders' names, how the rift began, whose fault the seven were,
 what nineteen bells rang for last spring. That last is the first real mystery of the campaign, and it is given to
 them as an old embarrassment that everybody would rather forget.)
 
+(Ways it can go, and what to do.
+- **A player says their recruit was in a glimpse:** in the market crowd, on the ferry, at the Day Board. Let them,
+  as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and
+  no more (Rule · What the table saw). Write it down.
+- **A player asks who somebody in a glimpse is.** Only the mayor has a name, because his market shouts it. Anybody
+  else is a stranger until met.
+- **The bells question has no easy answer for a recruit.** A made recruit answers for whoever made or kept them. A
+  mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the
+  world they came from, or for the story they tell. Every answer is a landing, *nobody told me* included.)
+
 **To run it.** About twenty minutes: the picture from very high up, six glimpses of two or three minutes each,
 each a stage with a picture of its own and its people as cards (D166), and then the six.
 
@@ -3070,7 +3087,8 @@ each a stage with a picture of its own and its people as cards (D166), and then 
 - **Landings.** Write down each answer about the bells. They are said back to your players twice: tomorrow
   afternoon, when a tea room empties on a three, and in Bell Street, when they have to tell a crowd to do the
   opposite of what everybody was raised to do. An answer of *nobody told me* is a landing too: that recruit is the
-  table's newcomer to the bells. And write down where each recruit spent the night: Scene 2 begins from it.
+  table's newcomer to the bells. Write down where each recruit spent the night, because Scene 2 begins from it,
+  and any glimpse a recruit was in.
 - **Cannot happen.** Nobody in a glimpse is named, except the mayor, whom his market names for him. Nothing that
   the scene keeps back is given away. If a player asks how the rift began, or what the nineteen were for, they get
   what any child in Kurose would say: nobody knows.
@@ -3087,7 +3105,7 @@ each a stage with a picture of its own and its people as cards (D166), and then 
 
 ### Scene 2 · The Road In
 
-Each of them comes into Kurose by one of five roads (two may share one), and each road shows a different face of
+Each of them comes into Kurose by one of five roads, and two may share one. Each road shows a different face of
 the place.
 
 On the ferry a deckhand, an athamaru called Saba, names everything from the rail. A seasick knight asks him which
@@ -3114,7 +3132,7 @@ Salt Dogs to carry them. What is in them is made in the town, at the still, and 
 crates the tug tipped off the point matter most. One of them held Sap. It has been leaking into the water off the
 firing range ever since, and on the third day that is exactly where three things will stand up.)
 
-(Whose tug (D132): she is one of the Salt Dogs' four, and a patrol was coming round the point. The smugglers' rule
+(Whose tug (D132). She is one of the Salt Dogs' four, and a patrol was coming round the point. The smugglers' rule
 is that when a patrol comes round, the cargo goes over the side, and then you run. Whoever sees her from the ferry
 will know her again at the tug yard. She was carrying all three crates for Dry Jiro, and he has never known what
 was in the grey one. From the third day on, he is afraid that somebody will trace them to his tug.)
@@ -3136,6 +3154,23 @@ road: a kindness, and nobody looks twice at a lorry with a recruit in the cab. T
 either. Every crate carries the island's stores seal, and breaking one is a matter for the Harbour Court, the
 court the letter names.)
 
+(Ways it can go, and what to do.
+- **Nobody takes the ferry.** Nobody sees the tug, and nobody hears Saba name the Dreamer. The crates are still in
+  the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand
+  still knows the tug by name when they see it.
+- **Nobody rides the lorry.** The Banker still rings at ten past six, and whoever is awake hears a bell. The ear
+  for the bells, or a Temple-Hill Child, names it for whoever describes it. Banba keeps his counterfoil all the
+  same, and is met later, with it in his pocket.
+- **A recruit on the lorry tries to open a crate.** The driver stops them: breaking the seal is a matter for the
+  Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on.
+- **A recruit on the ferry reports the tug,** to Saba, or at the causeway gate. Saba saw it too, and shrugs: tugs
+  dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and
+  nobody goes to look. Write down who reported it. On the third day it is in the book, in their name.
+- **A recruit comes by some other road:** over the hills on foot, by their own boat. They meet the moment of the
+  nearest road: on foot, the checkpoint and the lorry; by boat, the breakwater and the bell.
+- **A mitflit recruit,** on any road, meets the city's manners: the seat beside them left empty, the ticket clerk
+  who serves the person behind them first (D182).)
+
 *On the stage* (D166). The ferry: Saba at the rail, and the seasick knight; the tug, far off, is a moment, with
 the woman at its wheel a small figure, never a card with a face. The lorry: Banba at the checkpoint, and the
 driver. The tram: the four who have not slept, as a few small cards, or felt; the empty stop. The train: Old
@@ -3149,9 +3184,10 @@ off; Bragga's séance; the letter on the mat.
   share a road.
 - **Landings.** *Who heard which bell.* The ferry heard the Dreamer, and the lorry heard the Banker. Whoever heard
   the Banker can solve it tonight, in a drain. *Who saw the tug.* It matters at Slack Water, on the third day, at
-  the Salt Dogs' yard and at the Point. *Whose home is in Kurose.* That player is the table's ear for the bells,
-  all Book long. If no recruit lives there, it is whoever answered the Mind's Eye's question about the bells from
-  a Kurose upbringing, or a Temple-Hill Child, and failing those whoever chooses to learn.
+  the Salt Dogs' yard and at the Point. *Who reported it,* if anybody did: it is in the gate book on the third
+  day. *Whose home is in Kurose.* That player is the table's ear for the bells, all Book long. If no recruit lives
+  there, it is whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a
+  Temple-Hill Child, and failing those whoever chooses to learn.
 - **Cannot happen.** Nobody learns what a bell was for. Nobody opens a crate.
 
 **The mechanics.** An arrival · level 1 · six players
@@ -3235,6 +3271,10 @@ screen, with the needle in, he says it plainly and once: that he has seen what t
 him. He says nothing more about it, then or later, unless the recruit raises it. He knows what it is to be looked
 at: he is a skeleton in a white coat. From then on he is that recruit's friend.)
 
+(A mitflit recruit (D182). They hear *irregular*, as the others do. The needle tells the doctor more about them
+than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says
+nothing more. The note's count is the same.)
+
 (A recruit who refuses. Nobody is made to give blood. A recruit may refuse the needle, or the screen, and the
 doctor does not press: *Then not today. It is your arm.* He writes *deferred* on the form in his own hand. That is
 his to give, and nobody above him hears of it. He sees what a hidden recruit hides without a needle, and still
@@ -3255,16 +3295,26 @@ archive with it when it went. It still crosses to the island at night on its kit
 Tonight it will read the note on that desk, and decide that the carriers in one section, however many the note
 counts, must be kept together at any cost. Where it lives is for the six to find: A hand on a kite, in Book Two.)
 
+(Ways it can go, and what to do.
+- **A recruit pockets the note.** The doctor notices, as he notices everything, and asks for it back: it is his,
+  and he cannot talk about it. If they keep it anyway, he writes it again when they have gone, and that is the one
+  Rand reads tonight. Write down who has the first one.
+- **An old player knows him.** The four old players will know a skeleton with a doctor's hands at once. The player
+  knows; the recruit does not (Rule · What the table saw). If the recruit asks him who he is, he answers as he
+  answers everything he may not say: that he is not allowed to say.
+- **The six press him together, or a recruit tries to trick or threaten an answer out of him.** Nothing they try on
+  him works, and he says so, without heat. He thinks the rule is stupid, and keeps it.)
+
 **To run it.** About fifteen minutes.
 
 - **Levers.** Ask about the cuff. Read the note on the desk. Ask what irregular means. Compare what each of them
   was told.
 - **Landings.** *Who read the note.* They know, before anybody has told them, that somebody wants the six kept
-  together. *Who asked about the hand.* Rand hears of it, and takes it as a compliment. From now on that player
-  sees the green ink first. *Who heard clean.* If one of the six was made, and the six compare their words, one
-  heard a different word; nobody can say why, and it is a road to what irregular means. *Who was told privately.*
-  A hidden recruit has the doctor for a friend, and he keeps their secret always. *Who refused.* The doctor writes
-  *deferred*, and asks once more at the second queue.
+  together. *Who took it,* if anybody did. *Who asked about the hand.* Rand hears of it, and takes it as a
+  compliment. From now on that player sees the green ink first. *Who heard clean.* If one of the six was made, and
+  the six compare their words, one heard a different word; nobody can say why, and it is a road to what irregular
+  means. *Who was told privately.* A hidden recruit has the doctor for a friend, and he keeps their secret always.
+  *Who refused.* The doctor writes *deferred*, and asks once more at the second queue.
 - **Cannot happen.** He cannot be made to say what irregular means: he says that he is not allowed to say. Nobody
   hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is
   hiding. Nobody is made to give blood.
