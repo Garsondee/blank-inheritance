@@ -12,7 +12,7 @@ import {
   passages, changedPassages, nameTest, ripple, readCopies, personLines, rippleSummary, lineNaming,
   lastPass, changedIn, passWarning, LEDGER_COPIES,
 } from './ripple.mjs';
-import { runChecks } from './checks.mjs';
+import { runChecks, oldFormLines } from './checks.mjs';
 import { loadLedger } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -231,13 +231,23 @@ test('the real voices keep what DEPTH.md cannot hold: each knows and does next, 
 
 test('the forms ask for what they are for: no Cannot happen, no never:, no Knows that says Never (D183, change 4)', () => {
   const depth = fs.readFileSync(path.join(ROOT, 'DEPTH.md'), 'utf8');
-  assert.equal((depth.match(/\*\*Cannot happen\.\*\*/g) || []).length, 0, 'a card keeps back what it must, as Kept back');
+  assert.deepEqual(oldFormLines(depth), [], 'a card keeps back what it must, as Kept back, and nothing says Cannot happen');
   assert.ok((depth.match(/\*\*Kept back\.\*\*/g) || []).length > 40, 'the cards that guard a secret or a closed road say so, as Kept back');
   const voices = loadLedger(ROOT).byFile.voices.filter((v) => v.id.startsWith('V-'));
   for (const v of voices) assert.equal(v.fields.never, undefined, `${v.id}: a habit is would-rather-not:`);
   assert.ok(voices.filter((v) => v.fields['would-rather-not']).length > 30);
   const { errors } = runChecks(ROOT);
   assert.deepEqual(errors.filter((e) => e.code === 'renamed').map((e) => e.msg), []);
+});
+
+test('the old form is found in any words, as a field or in a sentence, but not inside her quotations (D183, change 4)', () => {
+  assert.deepEqual(oldFormLines('- **Levers.** A.\n- **Cannot happen.** Nobody opens a crate.'), [{ line: 2 }]);
+  // the kind of sentence that slipped past the first test: prose that explains the old guard
+  assert.deepEqual(oldFormLines('Every scene ends with a card of three lines:\nlevers, landings and what cannot\nhappen.'), [{ line: 2 }]);
+  assert.deepEqual(oldFormLines('A guard that says what Cannot Happen.'), [{ line: 1 }]);
+  assert.deepEqual(oldFormLines('She wrote: "nothing else cannot happen here", and meant it.'), []);
+  assert.deepEqual(oldFormLines('> I said cannot happen once.'), []);
+  assert.deepEqual(oldFormLines('- **Kept back.** Who Croglang is: not here (S-croglang).'), []);
 });
 
 test('each in-depth description kept in a working file points to its scene in DEPTH.md (D183, change 1, step D)', () => {

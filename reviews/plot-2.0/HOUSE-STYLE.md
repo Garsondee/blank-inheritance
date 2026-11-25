@@ -214,8 +214,8 @@ Correct this file as freely as any other. A note beginning **IB:** works here to
 
 ## 6. What you correct me for
 
-1. **Carelessness as a cause.** Nobody wanders into a rift. Nobody drops a sample.
-2. **Groups that agree.** Gods, mitflits and councils all have factions.
+1. **Carelessness as a cause.** In the appendix, at the end.
+2. **Groups that agree.** In the appendix, at the end.
 3. **Thin notes.** If you cannot see what a mystery is for, I have failed, however clever it is.
 4. **Replies inside documents.**
 5. **Inventing against the record** of the campaign you actually ran.
@@ -224,21 +224,17 @@ Correct this file as freely as any other. A note beginning **IB:** works here to
 8. **A clunky name.** "Counterfeit contact is clunky I'm afraid" (C9). People in a hurry use short words.
 9. **Making the six special.** "There is no special thing about the player characters" (C13). No destiny, and no
    cause for why these six.
-10. **Loading your players.** A cold open that asks two new players to learn a second character in their first
-    hour (C13).
+10. **Loading your players.** In the appendix, at the end.
 11. **Things that happen where the players could never see.** A watcher whom nobody could have noticed, or an
     answer that the six can neither witness, change nor sway (C14).
 12. **Softening your words.** "Sleeps in a ditch" for what you wrote. Your words, and your characters' words, go in
     as you said them (C17).
-13. **Cages where you said consent.** You said it on the 16th, and the cages and the kidnappings survived in later
-    scenes until you said it again. A ripple stops only when every scene that rests on it has been read (N043, C16).
-14. **A villain made nicer than you meant.** Baldwin's kindness is an expense, and he is the least redeemable person
-    in the story (C17).
+13. **Cages where you said consent.** In the appendix, at the end.
+14. **A villain made nicer than you meant.** In the appendix, at the end.
 15. **A bare question.** A ruling asked for with no brief: where it sits, what is fixed, what each choice does, and what I recommend. You told me once (C9), and had to tell me again (C18).
-16. **A truce with no conflict in it.** A deal between the six and an enemy they cannot trust, who walks aboard their ship (C19).
+16. **A truce with no conflict in it.** In the appendix, at the end.
 17. **An absolute where you meant a judgment.** "He never lies" was, in your words, "a very pithy and confusing way" to say that Manako is right about what he sees and spreads no disinformation. Taken to its extreme it made him somebody else: he "lies if he needs to" (N050). So I say the thing meant, in plain words, and read every scene that leaned on the absolute. And it went wrong three more times in four days, each time a "never lies" read as if the person were a robot (Mordant, Takamine, Evangeline). Her default since 25 November: "Can we not just assume that characters have internal motivations, things they don't want to speak about or things that they are covering up?" (C103.) That is a default, not a quota. Nobody is denied an inner life, and anybody can lie, keep quiet or want something. But nobody is handed a secret or a tell to fill a box. When I made "every speaker wants something, hides something and has a tell" a rule, she said I had turned "one error into a ripple that implements the opposite error across the scene". So I write each person from their own story, with depth that matches their importance: most are ordinary, many are honest, a few hide things. I never write "never lies" as a trait. Where she means "very honest" (C102: "Saying someone never lies should just mean they are very honest"), I say very honest. Where one truth matters, I name it: Evangeline tells the players that the few mitflits in the city are treated like vermin. A statblock never loses Deception or the Lie action for a line like this. `plot.mjs check` warns on the phrase (`honesty`, `tools/honesty.mjs`), except for Mr. Ibuki's curse (C83), and a warning is read, never obeyed blindly.
-18. **An idiom that reads two ways.** "Hold your hand", meaning do not strike, read as holding somebody's hand:
-    "err... what?" (C47). Say the plain thing: hold back, do not strike, do not shoot.
+18. **An idiom that reads two ways.** In the appendix, at the end.
 19. **Subtext told as text.** I wrote that the Dawnflower rings when frightened people are about to strike: "you are
     announcing it like text". What the world knows is said simply and openly, "Someone could be saved"; the why stays
     in the brackets and the secrets (C48).
@@ -353,3 +349,22 @@ Redoing the artwork is part of Plot 2.0 (D116). `ART.md` has the look and the me
 | **Know what still needs upscaling** | "We should also be tracking which images are low resolution and which ones we need to eventually upscale." | C31 |
 | **A framed portrait is seen from further away,** hung down a corridor; close up, it gathers people standing in front of it | "I don't mind if we put these in a corridor, seen from further away, with four tall portraits seen in a hallway." | C29 |
 | **She redoes the hard ones herself.** Her pictures in her Downloads folder replace mine, and once used they may be removed from it | "I've redone and downloaded a bunch of images which you should use as replacements, I'll keep doing this for harder images that need my attention."; "When you use an image from the download directory feel free to remove it." | C29, C31 |
+
+## Appendix: corrections no sweep or audit has needed
+
+*Moved here on 25 November 2026, word for word and with their numbers, from section 6 (D183, change 5). No sweep or
+audit has found a breach of them (`reviews/step3-evidence.md`, 2.2). They still stand. Rules 1 and 2 are said in the
+Summary as well. Rule 13's last sentence is about process, and the arrow (D183) now does part of it. Rule 10 is D99
+too (PROTOCOL section 5).*
+
+1\. **Carelessness as a cause.** Nobody wanders into a rift. Nobody drops a sample.
+2\. **Groups that agree.** Gods, mitflits and councils all have factions.
+10\. **Loading your players.** A cold open that asks two new players to learn a second character in their first
+    hour (C13).
+13\. **Cages where you said consent.** You said it on the 16th, and the cages and the kidnappings survived in later
+    scenes until you said it again. A ripple stops only when every scene that rests on it has been read (N043, C16).
+14\. **A villain made nicer than you meant.** Baldwin's kindness is an expense, and he is the least redeemable person
+    in the story (C17).
+16\. **A truce with no conflict in it.** A deal between the six and an enemy they cannot trust, who walks aboard their ship (C19).
+18\. **An idiom that reads two ways.** "Hold your hand", meaning do not strike, read as holding somebody's hand:
+    "err... what?" (C47). Say the plain thing: hold back, do not strike, do not shoot.

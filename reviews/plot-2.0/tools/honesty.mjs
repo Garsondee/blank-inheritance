@@ -24,7 +24,8 @@ export const RULES = [
 
 const ALLOWED = /\bIbuki\b|foxfire/i;
 
-const mask = (text) => text
+// Her words and the people's are blanked out, keeping every line break, so that a line number still points home.
+export const mask = (text) => text
   .replace(/^>.*$/gm, (s) => s.replace(/[^\n]/g, ' '))
   .replace(/"[^"\n]*(?:\n[^"\n]*){0,6}"/g, (s) => s.replace(/[^\n]/g, ' '))
   .replace(/“[^”]*”/g, (s) => s.replace(/[^\n]/g, ' '));

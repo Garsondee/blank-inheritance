@@ -13,7 +13,17 @@ import { placesChecks } from './places.mjs';
 import { parseCard, judgeCard, cardContext } from './card.mjs';
 import { parseArt } from './reader/model.mjs';
 import { attributionBySection, ATTRIBUTION_IS_ERROR } from './attribution.mjs';
-import { findHonesty } from './honesty.mjs';
+import { findHonesty, mask } from './honesty.mjs';
+
+/**
+ * Where DEPTH.md still names the old form, in any words: "Cannot happen" as a card's field, or a sentence about it
+ * (D183, change 4). Her quotations and the people's are masked first, as the honesty check masks them. [{ line }]
+ */
+export function oldFormLines(text) {
+  const src = String(text).replace(/\r\n/g, '\n');
+  const masked = mask(src);
+  return [...masked.matchAll(/\bcannot\s+happen\b/gi)].map((m) => ({ line: masked.slice(0, m.index).split('\n').length }));
+}
 import {
   gitHistory, ripple, readCopies, rippleSummary, personLines, lastPass, changedIn, passWarning,
 } from './ripple.mjs';
@@ -375,9 +385,9 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
   // himself, or herself. The old names are refused where they come back, so that a writer working from an old note
   // writes the new form instead.
   if (exists(root, 'DEPTH.md')) {
+    for (const o of oldFormLines(read(root, 'DEPTH.md'))) err('renamed', `DEPTH.md:${o.line}: "Cannot happen" is now Kept back, and optional: a secret this scene must not let out, or a road the story truly closes, with its reason (D183). A sentence about the old form goes too`);
     const dl = read(root, 'DEPTH.md').replace(/\r\n/g, '\n').split('\n');
     dl.forEach((l, i) => {
-      if (/\*\*Cannot happen\.\*\*/.test(l)) err('renamed', `DEPTH.md:${i + 1}: "Cannot happen" is now Kept back, and optional: a secret this scene must not let out, or a road the story truly closes, with its reason (D183)`);
       if (!/^\s*- \*\*Knows\.\*\*/.test(l)) return;
       let item = l;
       for (let j = i + 1; j < dl.length && dl[j].trim() && !/^\s*- /.test(dl[j]); j += 1) item += ` ${dl[j].trim()}`;
