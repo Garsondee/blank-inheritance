@@ -154,7 +154,7 @@ made from it ships. Anything that ever does is a derivative, shared under CC BY-
 
 ### Source material: private table use only
 
-The pipeline's raw sources, `audio/in-tray/music/` (gitignored), draw on three copyrighted, unlicensed
+The pipeline's raw sources, `audio/in-tray/music/` (gitignored), draw on four copyrighted, unlicensed
 soundtracks, sorted by hand into folders named for dramatic use (`battle`, `briefing`, `playful`, and so
 on). Processed copies live in `audio/library/` (also gitignored) and are served, loudness-matched, from
 the private Foundry server to the six players only — never committed, uploaded anywhere public, or
@@ -172,6 +172,11 @@ distributed. Same private-table-use terms as the opening titles' song above.
   pool.
 - **Maurice Jarre — his waltz from *Is Paris Burning?* (1966)**, in
   `audio/in-tray/music/Directorate Theme Song - …mp3`. The Directorate's own theme.
+- **Christopher Larkin — the *Hollow Knight: Silksong* original soundtrack (2025)**, 53 tracks, in
+  `audio/in-tray/music/` as `01 Enter Pharloom.flac` to `53 Silksong.flac` (ids `01-enter-pharloom` …
+  `53-silksong`). Provided by Ingram on 2026-11-25 for any scene it suits ("these are all tracks that you
+  should feel free to use for scenes that they are suitable for"); encoded the house way, Opus 160k, at her
+  choice.
 
 Already credited on screen in the opening titles, above; the credit there stands for this broader,
 in-session use too.
