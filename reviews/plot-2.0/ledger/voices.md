@@ -565,7 +565,7 @@ as-of: R2
 speaks: Mr. Pell, for a man who does not show his face
 wants: A place among the gods. Until then: the still, a frightened city, and everything that the gangs own.
 never: Show his face. Ask for anything. Leave a trail that ends at his own gate.
-knows: What the grey is. So he knows what the island does not: why they stood up there. And, from the fitter, that there are six carriers in one section.
+knows: What the grey is, and where it went into the water. So he can see what the island cannot: that three things stood up exactly where it lay. Why, he does not know. And, from the fitter, that there are six carriers in one section.
 says: Every court in the world will have read about the third by the end of the week, and the order book knows it already. And the city has six new heroes, whom the mayor will lend to anybody with a tidy grievance.
 next: Lunch with the mayor's secretary. A word about the Salt Dogs.
 see: At second hand only: Mr. Ibuki's tip came from a gentleman at the steelworks. And at the Point three crates lie exactly where three things stood up.

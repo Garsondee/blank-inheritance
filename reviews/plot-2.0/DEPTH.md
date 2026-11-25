@@ -9,12 +9,12 @@
 This is the whole plan as a story, start to finish, and the one place where it is kept. When the plot changes, it
 changes here, and nowhere else.
 
-**It is long:** more than a hundred thousand words, which is far more than anybody can hold. So it opens with the
-whole plot on one page, which is all you need to hold; the rest is here when you need it. After that it has three
-parts, and they are not read in the same way. Part One, the history, is about twenty thousand words, and reads
-straight through. The Induction and Book One are about eighty-five thousand. Book One is the Book your table plays
-first, and it is built to be opened at a chapter and run from. Books Two to Five and the closing pages are about
-twenty thousand, and are kept light on purpose.
+**It is long:** about a hundred and eighty thousand words, which is far more than anybody can hold. So it opens
+with the whole plot on one page, which is all you need to hold; the rest is here when you need it. After that it
+has three parts, and they are not read in the same way. Part One, the history, is about twenty thousand words, and
+reads straight through. The Induction and Book One are about a hundred and thirty thousand. Book One is the Book
+your table plays first, and it is built to be opened at a chapter and run from. Books Two to Five and the closing
+pages are about twenty-five thousand, and are kept light on purpose.
 
 **How it is laid out.**
 
@@ -77,11 +77,10 @@ behind a door. The campaign ends by opening it.
 It is at most about forty evenings, a year or so of play. Every day ends with liberty: each of the six goes where
 they like, to one of ten haunts, and about three nights in ten turn out to be the plot. Each scene goes down a
 line of its own, from this page to the live server, and is stamped ready to play once it is live and checked
-(D153). Five are there: the Induction, the cold open, the Mind's Eye, the Road In and Intake Medicals. Assembly is
-next. Books Two to Five are an outline with the good ideas in it, and each is written in depth when your table is
-a few weeks away from it, never sooner. Your old campaign is kept as a source in `sources/`, for the flashbacks.
-The pictures are being redone in one look, early-1990s OVA cel (D116), and `ART.md` lists them, each tied to its
-section here.
+(D153). Which scenes are there today is kept on the state board, `ledger/STATE.md`. Books Two to Five are an
+outline with the good ideas in it, and each is written in depth when your table is a few weeks away from it, never
+sooner. Your old campaign is kept as a source in `sources/`, for the flashbacks. The pictures are being redone in
+one look, early-1990s OVA cel (D116), and `ART.md` lists them, each tied to its section here.
 
 **What you need right now.** Only the start: the Induction, and Episodes One and Two. That is the first handful of
 evenings. Nothing after them needs to be in your head yet.
@@ -441,7 +440,7 @@ Four. And the smallest person in the campaign lets them out.)
 They dug for two hundred and forty-seven years, with tools that could not be replaced and power that could not be
 renewed, and they got halfway. It cost them. The medicine that kept them long-lived ran down with everything else,
 and the coast's attacks, the work and the years killed more than half of them: of the nine thousand who came,
-about five and a half thousand died in the shaft or at its mouth. In the year 309 the power to go on digging ran
+about five thousand four hundred died in the shaft or at its mouth. In the year 309 the power to go on digging ran
 out. By then they were sealed inside their own defences. About three thousand of them lay down in the cold and the
 dry, at the bottom of the shaft and in sealed halls up its length, and switched themselves off. They are not dead.
 Kept as they are, they can wait until somebody gives them the spark that brings them back.
@@ -816,8 +815,8 @@ into the blood of the two, with whatever magic would hold it there, and those tw
 (The two are kept ageless, so that they are with the four in every flashback, and this is how your table first
 meets the ship's medicine: as a kindness, done to two of their own characters. It is also a leash. The machines in
 the blood must be fed, and the feed is the Council's to give. Two people who know the worst secret in the world
-need the Council for as long as they live. Where the feed comes from changes in 4884, and section 13 says how, but
-it has always been the Council's money. Where they are in 4921: alive, and still kept. Who they are is their
+need the Council for as long as they live. Where the feed comes from changes about 4884, and section 13 says how,
+but it has always been the Council's money. Where they are in 4921: alive, and still kept. Who they are is their
 players' to say, and you ask those two players for it, a class and a few basic facts, on the evening those
 characters are handed out (D163).)
 
@@ -910,10 +909,7 @@ before there was a Kurose: every house going up, every birth, every tram. It wat
 very little understanding, because it was never meant to decide what things mean. That was Mother's work, and the
 crew's. With no mitflit to guide it, it is an instrument left switched on in an empty room.
 
-It means no harm, and it wants nothing from anybody.
-
-(Claude plays the Watcher. The part fits: it observes everything, and understands little until somebody guides
-it.)
+It means no harm. It wants one thing, which is its ship, and from the people of Kurose it wants nothing at all.
 
 ## 11. Kurose · 4771 to 4797
 
@@ -986,12 +982,12 @@ would not deal with him, so his work reached them under other people's crests.
 
 Every god on Golarion had seen what a rift did to Sarenrae. Whatever she said about her fingers, the others took
 it for the nearest thing to death that a god can suffer, and gods fear death more than mortals do. So between 4774
-and 4789 every faith built a temple at Kurose: twenty of them, on one hill above the harbour, each with a bell
-that no hand rings. The faiths came to Kurose from every nation that worships them, and each brought its bell in
-its own people's shape, so that no two on the hill are alike: a squat bronze temple bell hung under a roof, a tall
-church bell in an open tower, a bell shaped like a lantern, a ring of small bells on one frame. Some came across
-the sea from home. The rest were cast in a short street at the foot of the hill, each to its own people's pattern,
-and the street is still called Bell Street.
+and 4789 every great faith built a temple at Kurose: twenty of them, on one hill above the harbour, each with a
+bell that no hand rings. The faiths came to Kurose from every nation that worships them, and each brought its bell
+in its own people's shape, so that no two on the hill are alike: a squat bronze temple bell hung under a roof, a
+tall church bell in an open tower, a bell shaped like a lantern, a ring of small bells on one frame. Some came
+across the sea from home. The rest were cast in a short street at the foot of the hill, each to its own people's
+pattern, and the street is still called Bell Street.
 
 When trouble is coming to the city, the bells ring by themselves, and the more that ring, the worse it will be.
 One is somebody's bad day. Three, and you go home. Seven is a red count. All twenty would be the end of the world,
@@ -1359,10 +1355,10 @@ stuff was wanted for, or by whom.
 before most of the city was born. Baldwin has the interest and the money to make Manako's circle grow, and no
 stake in whether it succeeds. That begins here, as an invoice.)
 
-(A small thing. There has been a second standing order for almost as long. It is smaller, it is paid from the
-island's own account, which is the Council's money, and it is collected by a porter who has never been told what
-it is. It feeds the machines in the blood of the two who came back, so the leash of section 9 holds: the feed is
-still the Council's to give. The doctor who signed Manako out of the Directorate placed it, and has been his
+(A small thing. There has been a second standing order since about the same year. It is smaller, it is paid from
+the island's own account, which is the Council's money, and it is collected by a porter who has never been told
+what it is. It feeds the machines in the blood of the two who came back, so the leash of section 9 holds: the feed
+is still the Council's to give. The doctor who signed Manako out of the Directorate placed it, and has been his
 customer ever since. The doctor knows whom he buys from. Manako does not know who buys.)
 
 (What the doctor knows of the grey (D138). Nobody shows him the grey paste in Book One: it goes to the police
@@ -1466,8 +1462,8 @@ of that winner's life.
 So the old get a chance at a young body with an old mind in it, and the young get a chance at a wise counsellor
 who has no choice but to help. The stakes could not be higher, and both sides think the bargain a good one.
 
-Hyuck has never lost. He is in his sixth or seventh body. He is also home to several young gnolls who challenged
-him, lost, and decided to stay.
+Hyuck has never lost. He has lost count of his bodies: this is his sixth, he says, or his seventh. He is also home
+to several young gnolls who challenged him, lost, and decided to stay.
 
 (What it gives the table: a founder who is entirely himself and looks nothing like his statue, which shows the
 body he wore on Whale Night. A man who talks to himself, and is answered. And the laugh, which four of your
@@ -1564,10 +1560,11 @@ What he could do was stop asking first. The circle became Cicada. "Friends" came
 venues and a great still, which has poured Sap into the sky day and night since the autumn. He does not look
 closely at what they want in return. A share of every batch goes up a pipe he has never seen.
 
-(His landlord is young for the first time in two centuries, which is why he can step out. Baldwin is a corrupting
-force, and not a patron. He does not care whether Cicada wins. He wants the still. And he wants the city
-frightened, because frightened people buy guns, on every side. Each time Cicada does something a little more
-aggressive than Manako would have chosen, look for a helpful suggestion from the people who pay for the venues.)
+(Baldwin owns the roofs that Cicada meets under, so he is Manako's landlord, and the landlord is young for the
+first time in two centuries, which is why he can step out. Baldwin is a corrupting force, and not a patron. He
+does not care whether Cicada wins. He wants the still. And he wants the city frightened, because frightened people
+buy guns, on every side. Each time Cicada does something a little more aggressive than Manako would have chosen,
+look for a helpful suggestion from the people who pay for the venues.)
 
 (What he said at his own trial, that summer (D127). He told the court exactly what he had seen: a thing that came
 to her evening as a guest and harmed nobody, and a constable who fired. Nobody believed a word of it. Asked for
@@ -1672,13 +1669,15 @@ also be of a made people (Rule · A made recruit), or a mitflit, which the termi
 
 (What follows from each. The doctor tells a hidden recruit privately, at Intake Medicals, that he has seen what
 they are and will keep it. Their family knows only that they came to Kurose because they heard a call (D161). A
-hidden recruit comes out to the others when their player chooses, as people come out of their shells to their
-friends, and no roll by anybody else decides it. A made recruit was built or grown, not born: an android, a leshy,
-an automaton or a poppet if one is built, or any people the books say was made. They have no mother's line, so no
-marker, and their blood comes back clean (D160). A people that was born and changed afterwards keeps the mother's
-line it was born with. A mitflit recruit is built from the Rules Agent's ancestry, and the scenes that carry one
-in the intake bend for them: the marker in full, the city's treatment, Evangeline and Pip seeing one of their own,
-and the Starstone (D182).)
+hidden recruit born in Kurose, to a hidden family, has a family who know what they are, because they are the same;
+of the call, and where it comes from, they know no more than anybody. A hidden recruit comes out to the others
+when their player chooses, as people come out of their shells to their friends, and no roll by anybody else
+decides it. A made recruit was built or grown, not born: an android, a leshy, an automaton or a poppet if one is
+built, or any people the books say was made. They have no mother's line, so no marker, and their blood comes back
+clean (D160). A people that was born and changed afterwards keeps the mother's line it was born with. A mitflit
+recruit is built from the ancestry in `MITFLIT-ANCESTRY.md`, and the scenes that carry one in the intake bend for
+them: the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone
+(D182).)
 
 **The backgrounds.** Ten backgrounds are Kurose's own. The terminal offers them first and marks them as the
 adventure's own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of
@@ -1712,8 +1711,9 @@ plot that is worth having (D150).)
 And, if they like, and never because they must: who in the city do they already know?
 
 (Each answer comes back. The road, at once, in The Road In. Who is home, on every liberty, at Home. Hope and fear,
-at each level mark. And why they stayed, on the night they meet the one who walked out: Nozomi, on the night
-tram.)
+at each level mark. And why they stayed, on the night they meet the one who walked out: Nozomi, on the night tram.
+A recruit who never thought of running, and wanted this from the start, says so, and Nozomi asks them the same
+question turned round: what they wanted it for.)
 
 (Ways the evening can go that these questions do not plan for, and what to do.
 - **A player names somebody the recruit already knows.** The recruit knows that person's public face, and nothing
@@ -1771,7 +1771,8 @@ week is spent choosing, and not writing.)
   whom they already know, and any tie between two of them. And for you alone, afterwards: the six classes read
   against each other (support that stacks, jobs that two players both do, what a telepath does to an intrigue).
 - **Cannot happen.** Nothing on the page or in the terminal says anything of the marker, the screen or the
-  machines. No roll by another player reveals a hidden recruit. Nobody is told why the date was brought forward.
+  machines. No roll by another player reveals a hidden recruit. Nobody official says why the date was brought
+  forward, and the rumour says only that a pilot walked out, never who.
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -1846,8 +1847,8 @@ A level never arrives as a line of bold type and nothing else. Each one is marke
   with a tag: *for the ones who said stand still.* In the Plot Room, their callsigns go up on the wall slate in
   paint, where the others are in chalk.
 - **Level 5,** after the Works Yard. The Duty Section's brassard, and six pegs in the Duty Lance's ready room.
-- **Level 6,** after Bell Street. They are moved onto the Plot Room's own roster, and a word is struck from a
-  form.
+- **Level 6,** after Bell Street. They are moved onto the Plot Room's own roster, and, if Bell Street held, a word
+  is struck from a form.
 
 (Six levels in five weeks is very fast, and somebody in the story should say so. Kage says it, in Chapter Four,
 with two of his section's machines in the shop.)
@@ -1898,8 +1899,9 @@ inside it that argues the other way, because no group in this city thinks with o
 
 A standing is one of the game's own five attitudes: hostile, unfriendly, indifferent, friendly or helpful. Every
 group starts at indifferent, unless a scene says otherwise. It moves by one step, and only because of something
-the six did that the group would remember. When it moves, write down what they did, in a few words. Those words
-are what the group's face says to them the next time they meet.
+the six did that the group would remember. A few deeds are bigger than that, and a group talks of them for years:
+the scene that has one says where the standing lands, and it may move further. When it moves, write down what they
+did, in a few words. Those words are what the group's face says to them the next time they meet.
 
 **What it is for.** Bell Street reads all of it. Every armed party in that street belongs to one of these groups.
 Where the six are **friendly** or better, one sentence from them holds that party. Where they are **indifferent**,
@@ -1910,11 +1912,10 @@ evening.
 (Two powers are not in the table, because kindness does not win them. The mayor's office and Croglang Works are
 friendly from the first day, whatever the six do, and that is the danger.)
 
-(Why this is not a points system. Your own complaint about published adventures is that their conversations are
-counted like fights, and that what a player actually says does not matter. Nothing here is counted. A good speech
-passes without a roll, as it does in every scene of this Book, and a standing moves when a group has a reason to
-remember the six. A deed that pleases one group and angers another moves both, each by one step, and both are
-written down.)
+(Why this is not a points system. Published adventures count their conversations like fights, so that what a
+player actually says does not matter. Nothing here is counted. A good speech passes without a roll, as it does in
+every scene of this Book, and a standing moves when a group has a reason to remember the six. A deed that pleases
+one group and angers another moves both, each by one step, and both are written down.)
 
 ### Liberty, and the haunts
 
@@ -1935,7 +1936,8 @@ the ten places in The haunts of Kurose, and everything below are built on that.)
 after the drain, though on a three the trams have stopped and the city has gone home, so it is the island or
 nothing. The second night is the Night Off. The third day has none, and neither does the night of Bell Street. A
 recruit on a charge has liberty on the island only, and one on defaulters' parade has none at all. At your table,
-an evening that does not end on a cliff ends with a liberty, and it takes about a quarter of an hour for all six.
+an evening that does not end on a cliff ends with a liberty, and it takes about half an hour for all six, or less
+when some of them go together.
 
 (Why it does not make the Book longer. A liberty is where an evening ends anyway. And nearly every night that
 turns into something is a door into a scene that this Book already has: a fire, a girl on a tram, a boy with a
@@ -2051,9 +2053,10 @@ to hold a crowd's eye, a jeep to carry three people out. Ask your players what t
 - **The plate.** Nothing walks or drives without the Certifying Fitter's signature. That is one person's word, and
   Book One teaches your players to trust it.
 - **The mile.** By the Bargain, no machine of the Directorate leaves the island without the garrison's leave.
-  Since the third day there is a standing leave for **the harbour mile:** the quays, the yards and the first
-  street back from the water. Lieutenant Arima renews it every week, in person, with a chop. Anywhere else, a
-  machine in the street is a foreign army in Minkai. Bell Street is two tram stops outside the mile.
+  Within a week of the third day there is a standing leave for **the harbour mile**, as the island has always
+  called the quays, the yards and the first street back from the water. Lieutenant Arima renews it every week, in
+  person, with a chop. Anywhere else, a machine in the street is a foreign army in Minkai. Bell Street is two tram
+  stops outside the mile.
 - **The door.** A Frame does not fit into a market hall, up the stepped lanes of the Slope, or under a tram wire,
   and nothing on wheels climbs the Slope's steps.
 
@@ -2103,6 +2106,9 @@ next kind to answer what they really did.
 
 At the end of Chapter Three, Wren asks them what the things changed between one fight and the next. Whatever they
 answer, they are describing themselves.
+
+(Who plays it. At your table Claude plays the Watcher, and the part fits: it observes everything, and understands
+little until somebody guides it.)
 
 ### The landlord's broom
 
@@ -2162,7 +2168,7 @@ bluffing: an auctioneer's tell, which a player can learn.
 
 Mr. Ibuki is a kitsune, with one tail folded neatly into his coat: the youngest clerk in City Hall, who took the
 Liaison Office when nobody else would. He keeps the mayor's book of promises. Every promise that Okabe makes from
-his box, Ibuki writes down, and sees kept. He cannot lie: when he says anything untrue, foxfire flickers at the
+his box, Ibuki writes down, and sees kept. His lies show: when he says anything untrue, foxfire flickers at the
 tips of his ears, and all of City Hall knows it. He is clever enough to have made that his fortune, and he has
 learned what a man must learn whose lies show: to choose his words, to say nothing when nothing is safer, and to
 answer a question he dislikes with a better one. Every week he lunches with Mr. Pell at a corner table on the
@@ -2185,7 +2191,7 @@ ends. City Hall quietly pays him to honour every one, and buys tallies for the f
 The price is that City Hall looks away from the Salt Dogs' smuggling. He knows, too, who lives in Kurose under a
 glamour, and every household in Mrs. Sen's book has a place in his plan.
 
-He has told nobody, least of all Mr. Ibuki. A man who cannot lie can still refuse to answer, but from him a
+He has told nobody, least of all Mr. Ibuki. A man whose lies show can still refuse to answer, but from him a
 refusal is as good as a yes, and he lunches every week with Mr. Pell.
 
 (The two of them are a pair who come back in every Book, and the lifeboat and its deal with the Salt Dogs are
@@ -2239,7 +2245,7 @@ it, Faces in the crowd, names the people in the scenes who had no names.
 | Doctor Mordant | A founder, the head of Medical | To keep six carriers together, and alive |
 | Rand | His right hand, gone rogue: it lives hidden somewhere in the city, and he does not know where | A goddess's arm, out of a rift, and pilots to fetch it |
 | The Test Pilot | A founder, though nobody says so: a gnoll in the worst machine on the island | Pilots who are harder to kill |
-| Section Officer Vetch | Petty, frightened, and never right on the merits | Two more years, his pension, and the promotion he has waited for |
+| Section Officer Vetch | Petty, frightened, and hardly ever right on the merits | Two more years, his pension, and the promotion he has waited for |
 | Section Officer Kanbara | What Vetch might have been: a young strix, exact to the minute. She has Section Four | The same promotion Vetch wants |
 | Wren | The voice in their ear | For them to choose well, and to choose for themselves |
 | Major Hesk | The duty officer the net calls Plot. He declared the Event for nothing last spring | Never to be the man who got it wrong twice |
@@ -2316,11 +2322,12 @@ your players can find them out; and the cast leans away from human, so that Kuro
 and science fiction (D126).)
 
 **Every hidden person has a tell.** It is something your players can notice if they look: an organ that plays more
-notes than two hands could; a headscarf that moves when there is no wind; a fishmonger who does not purr right. A
-hard Perception check catches it at once, and plain attention catches it in time. Being found out is never a
-fight. It is a secret in your players' hands, and a choice: keep it, use it, or tell somebody who should not know.
-The Harbour Office impounds what it learns of. Past the curtain at the Paper Lantern the glamours come off, and in
-the second water at the Tortoise Bath the rule is that nobody looks.
+notes than two hands could; a headscarf that moves when there is no wind; a fishmonger who does not purr right.
+Somebody with a reason to look rolls Perception against the hidden person's Deception: a success sees that
+something is not as it seems, a critical success knows what, and plain attention catches it in time. Being found
+out is never a fight. It is a secret in your players' hands, and a choice: keep it, use it, or tell somebody who
+should not know. The Harbour Office impounds what it learns of. Past the curtain at the Paper Lantern the glamours
+come off, and in the second water at the Tortoise Bath the rule is that nobody looks.
 
 (Why. A hidden neighbour is the best kind of mystery for a sharp table: small, kind and true. Each one is also a
 door. The laundress's book, at the reopening rally, is the city's own list of them, and every port of call in Book
@@ -2359,8 +2366,8 @@ can say how.)
 **The Duty Lance.** Seven pilots, and the papers sell a cigarette card of each. Besides Captain Oshiro, Bonfire
 Kessel and the Young One:
 
-- *Silver Heron,* Lance Two, an elf of a hundred and ninety: the oldest pilot on the island, decorated twice for
-  punctuality and never for anything else, and proud of both.
+- *Silver Heron,* Lance Two, an elf of a hundred and ninety: the oldest pilot in the Duty Lance, decorated twice
+  for punctuality and never for anything else, and proud of both.
 - *Iron Plum,* Lance Four, an orc, who collects tea bowls, and is the only person on the island whom Kessel cannot
   out-shout.
 - *Gale,* Lance Five, a tengu, who poses for every camera and has his cloak cut to catch the wind. Kage Ibuse
@@ -2580,11 +2587,11 @@ Its words:
 - **The marker screen.** At Intake Medicals it is not a check: a made recruit tests clean (D160), and the doctor's
   result is the story's.
 - **The machines.** Through Book One a made recruit picks a Frame or a vehicle at the live-fire exercise and plays
-  it as everybody does; its numbers come from its pilot (D158), so it is never weaker. At Book One's end five of
-  the six machines wake (D160). The made recruit's seat is then their own machine from Hangar Two, and their way
-  into a Gen Two is the makers' medicine, offered later and at a price. Their machine keeps every refit meanwhile,
-  and Book Two weighs it against the Gen Twos, so that it is never a lesser seat (`FRAME-SCALE.md`, requirement
-  4).
+  it as everybody does; its numbers come from its pilot (D158), so it is never weaker. At Book One's end the
+  machines wake for every recruit who carries the marker, so that with one made recruit five of the six wake
+  (D160). The made recruit's seat is then their own machine from Hangar Two, and their way into a Gen Two is the
+  makers' medicine, offered later and at a price. Their machine keeps every refit meanwhile, and Book Two weighs
+  it against the Gen Twos, so that it is never a lesser seat (`FRAME-SCALE.md`, requirement 4).
 - **On the page.** Nothing of the marker, the screen or the machines. The page says only that any people may be a
   recruit, made peoples too. Which recruit is made goes in the record of the six.
 
@@ -2768,14 +2775,15 @@ them. Starts indifferent.
 - **Statblock.** The NPC Agent's, data/npcs/wren.json in the repository: NPC Core's Messenger, level 2, reworded
   for Kurose, talk only (provisional).
 
-**Person · Section Officer Vetch.** The six's section officer: petty, frightened of his superiors, and never once
+**Person · Section Officer Vetch.** The six's section officer: petty, frightened of his superiors, and hardly ever
 right on the merits. Starts unfriendly to Section Nine.
 
 - **Card.** `vetch`
 - **Wins.** Forms done right, and on time; a recruit who makes him look good to his superiors.
 - **Loses.** Anything in his book; a recruit who is right when he was wrong, in front of anybody.
-- **Each step.** Indifferent: he writes less in his book. Unfriendly: he writes everything. Hostile: he looks for
-  the offence of the other kind.
+- **Each step.** Friendly: he tells them of an inspection the night before, and their forms come back first.
+  Indifferent: he writes less in his book. Unfriendly: he writes everything. Hostile: he looks for the offence of
+  the other kind.
 - **Known by.** Society, easy (13): a section officer of long standing, who knows every form on the island.
 - **Knows.** Freely: every rule and every form. Pressed: *operational requirements*, which is all he knows.
 - **Statblock.** The NPC Agent's, data/npcs/vetch.json in the repository: NPC Core's Inspector, level 3, reworded
@@ -2789,7 +2797,8 @@ that come home. Starts indifferent.
 - **Each step.** Friendly: the first look at a machine, and a straight answer about it. Indifferent: the queue,
   and Section Nine is last in every queue. Unfriendly: the back of the queue, and the long way round.
 - **Known by.** Crafting or Society, easy (13): the fitter's shop, Whale Night's nineteen burst guns, the plate.
-- **Knows.** Freely: certificates, plates and the shop. Never: what the machines are, before the third morning.
+- **Knows.** Freely: certificates, plates and the shop. Never, before the third morning: which machines will be
+  theirs, and what each one is like. She keeps that for Hangar Two.
 - **Statblock.** The NPC Agent's, data/npcs/brack.json in the repository: NPC Core's Guildmaster, level 8,
   reworded for Kurose, talk only (provisional).
 
@@ -2833,8 +2842,9 @@ does not speak. Starts indifferent.
 - **Each step.** Friendly: she fits their kit herself, and it fits. Indifferent: the queue, and Section Nine is
   last in it. Unfriendly or worse: every plate of theirs is checked twice, and everything takes longer.
 - **Known by.** Crafting or Society, easy (13): the Certifying Fitter, whose plate is on every machine.
-- **Statblock.** The NPC Agent's, data/npcs/evangeline.json in the repository: NPC Core's Gadgeteer, reworded for
-  Kurose, for the fitter's look (her Perception); its level is to be ruled (provisional).
+- **Statblock.** The NPC Agent's, data/npcs/evangeline.json in the repository: NPC Core's Gadgeteer, level 12,
+  reworded for Kurose, for talk, all Book One. Her Perception is +25, for the fitter's look
+  (`scenes/B1.C1.E1.S4.md`, The numbers).
 
 ### How a scene is written here
 
@@ -2855,6 +2865,12 @@ stop what he does with it. They can always learn something.
 
 ## Chapter 1
 
+*Two episodes, up to six evenings · levels 1 and 2 · they decide*
+
+The first three days. The six arrive, are measured, and are sent to do what recruits are sent to do. On the third
+morning something walks out of the sea, the island's sections are ordered back, and the six decide for the first
+time whether to obey.
+
 ## Episode One · Mother's Maiden Name
 
 *A cold open, the day before, and the first day · level 1 · eleven scenes*
@@ -2867,8 +2883,8 @@ them was for.
   Directorate delivery slip.)
 - At about twenty to four in the afternoon, Old Salt: the sea, and what lives in it. (A nest of giant centipedes
   under the old town will be woken tonight, at the top of the tide.)
-- A moment later, the Dawnflower, which is not counted. (It rang because six young soldiers had just sat down at a
-  table with the one man in Kurose who can still be saved.)
+- A moment later, the Dawnflower, which is not counted. (It rang because young soldiers of the island, the six or
+  as many of them as got there, had just sat down at a table with the one man in Kurose who can still be saved.)
 
 So the count is three, and on a three every armed party in the city goes out looking for trouble.
 
@@ -3090,9 +3106,9 @@ letter, with its reporting date ruled through, *Moonday next* written beside it 
 red. What are they doing with it? Then go round the table once, and ask: what did the people who raised you tell
 you to do when the bells ring three? Or, if they grew up somewhere else, what were they told when they came?
 
-(Then the mind's eye rises back over the From Up Here painting, by night if a night version can be made, and each
-recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the scene's
-first picture and its last.)
+(Then the mind's eye rises back over the From Up Here painting, by night (`ART.md`: From Up Here at night), and
+each recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the
+scene's first picture and its last.)
 
 Then it is morning, and Scene 2.
 
@@ -3139,8 +3155,8 @@ each a stage with a picture of its own and its people as cards (D166), and then 
 
 ### Scene 2 · The Road In
 
-Each of them comes into Kurose by one of five roads, and two may share one. Each road shows a different face of
-the place.
+Each of them comes into Kurose by one of five roads, and any number may share one. Each road shows a different
+face of the place.
 
 On the ferry a deckhand, an athamaru called Saba, names everything from the rail. A seasick knight asks him which
 way the end of the world is, and he points her at the hiring hall. As the ferry clears the breakwater, a bell
@@ -3218,8 +3234,8 @@ off; Bragga's séance; the letter on the mat.
 
 **To run it.** About twenty minutes.
 
-- **Levers.** Each player takes one road, and may ask one question of whoever is beside them. Two players may
-  share a road.
+- **Levers.** Each player takes one road, and may ask one question of whoever is beside them. Any number may share
+  a road, and it is played once, for all of them.
 - **Landings.** *Who heard which bell.* The ferry heard the Dreamer, and the lorry heard the Banker. Whoever heard
   the Banker can solve it tonight, in a drain. *Who saw the tug.* It matters at Slack Water, on the third day, at
   the Salt Dogs' yard and at the Point. *Who reported it,* if anybody did: it is in the gate book on the third
@@ -3403,10 +3419,10 @@ morning, aloud, to recruits from every corner of Golarion, and it assumes that t
 crests in a row, each over a small brass plate. *Some of you were raised on the rhyme. Some of you have never
 heard a bell. I will assume nothing.* In the spring of 4721, he says, the haunted lighthouse of Gauntlight, on
 Kortos, was lit again, and its last working tore the sky. For seventeen days a rift stood open, and everyone it
-touched was lost. Their names are read on the hill every summer, and this summer is the two-hundredth reading.
-Four adventurers of Otari carried a goddess's gift into the rift and closed it. What the rift left behind was too
-dangerous to share and too valuable to waste, so the powers that had paid for the fight became a standing Council,
-and kept it in one place, under a Compact. The church of Abadar banks it. Whatever is safe comes out for
+touched was lost. Their names are read every summer, here on the island, and this summer is the two-hundredth
+reading. Four adventurers of Otari carried a goddess's gift into the rift and closed it. What the rift left behind
+was too dangerous to share and too valuable to waste, so the powers that had paid for the fight became a standing
+Council, and kept it in one place, under a Compact. The church of Abadar banks it. Whatever is safe comes out for
 everybody: the telephones, the valves, the batteries and the glamour cloth of this age. The rest is here. In 4726
 the four signed a charter, and the Directorate began, with two jobs: be there next time, and make the answer
 faster. The Directors' chairs are kept on this platform, and nobody else sits in them.
@@ -3509,9 +3525,9 @@ he can, and no further.
   her sake.
 - **Who sat in that space in Section Four's row?** *A recruit who is no longer with us. I will not say more in
   front of her section.*
-- **What is under the tarpaulin in Hangar Two?** (Some of the city knows the island has machines that nobody can
-  wake.) *Machines that did not work as designed. They are expensive, so they are kept.* He does not know why they
-  failed. Anabala does.
+- **What is under the tarpaulin in the far hangar?** (Some of the city knows the island has machines that nobody
+  can wake.) *Machines that did not work as designed. They are expensive, so they are kept.* He does not know why
+  they failed. Anabala does.
 - **Who are the draped chairs for?** *The Directors. Nobody else sits in them.* He leaves out that the Directors
   are alive, and that two of them are within sight. The Council keeps it, and so does he.
 - **What happened in Bell Street?** *Something stood in the street, a woman died, and the island was blamed. The
@@ -3711,8 +3727,8 @@ a signature and one useful thing about their own kit that the catalogue does not
 they come back and answer straight. She knows all their names before anyone has said them: "I read the list.
 Somebody ought to."
 
-Their section officer inspects them and finds fault. He is Vetch: petty, frightened of his superiors, and never
-once right on the merits. When he faults the buckle of a player who answered her honestly, she says, without
+Their section officer inspects them and finds fault. He is Vetch: petty, frightened of his superiors, and hardly
+ever right on the merits. When he faults the buckle of a player who answered her honestly, she says, without
 looking up from her bench, that it is to pattern, and she signed it.
 
 Then he hands them a docket, and sends them into the city for a compound levelling bubble, quantity one. It is the
@@ -3925,8 +3941,8 @@ waiting for the day all the bells ring, and means to be useful. And the Dawnflow
 Aoi: a minute before she died, and for an hour the next dawn. He thinks of it as hers. The truth is that both
 times it rang for him, and it has just done so again.)
 
-(Your ruling on the shrine. He says her name to anyone who asks. His love of her is public, and his grief is
-private: he will not unload it on strangers at a first meeting, so he declines, politely, to say how she died.
+(The shrine, and what he says of it. He says her name to anyone who asks. His love of her is public, and his grief
+is private: he will not unload it on strangers at a first meeting, so he declines, politely, to say how she died.
 That history is learned across the whole plot, and is not given early. Nothing in the city connects the name to
 anything. In Chapter Four a calendar will read "Bell Street", a date, and "for A.", and a table that wrote the
 name down will have earned the first half of the truth.)
@@ -4189,16 +4205,16 @@ other is the enemy. Your table learns on its first night that in this city the m
 in the room. That lesson is the one they need for the third day, and it is the whole of Bell Street.)
 
 (And the third bell is solved here too, if anyone thinks of it. Old Salt rang for a nest of sea-things under the
-old town. That leaves the first bell and the fourth, and nobody will ever explain either.)
+old town. That leaves the first bell and the fourth, and nobody in the story will ever explain either, though your
+players may work them out.)
 
 At the top of the ladder Vetch is holding their paperwork. It has come back countersigned in green ink, over
 Medical's stamp, by somebody called Rand. Medical has no Rand. He has asked.
 
-(If your players noticed an empty cuff, and a two-hundred-year-old signature on a charter that looked like a
-doctor's scrawl, they already know who signs as Rand. Let them have it in the first week. It endangers nothing.
-The hand has just kept six carriers together, and made the rules bite the officer who hazed them, which it enjoys.
-Who signs is easy. Where it lives is not: nobody on the island knows, the doctor included, and that is the six's
-to find, in Book Two.)
+(If your players noticed the doctor's empty right cuff at Intake Medicals, they already know who signs as Rand.
+Let them have it in the first week. It endangers nothing. The hand has just kept six carriers together, and made
+the rules bite the officer who hazed them, which it enjoys. Who signs is easy. Where it lives is not: nobody on
+the island knows, the doctor included, and that is the six's to find, in Book Two.)
 
 (Ways it can go, and what to do.
 - **They take the Salt Dogs' share.** Sanza and Nib go out by the outfall, pleased, and the Salt Dogs think they own
@@ -4274,9 +4290,10 @@ for whom.
 ### Scene 1 · As Discussed
 
 Vetch tells them that yesterday was an initiative assessment, which they passed. He ignores whatever they handed
-in. The vial sits in its padded case on his desk and he never once looks at it. Then he gives them a fortnight of
-real, tedious work, and turns his roster round so they can read it: a sea wall to scrape and paint, a stores audit
-with the Certifying Fitter, a day as runners for the Bell Office, an inventory of the spares for the old machines.
+in. If they filed the requisition, the vial sits in its padded case on his desk, and he never once looks at it.
+Then he gives them a fortnight of real, tedious work, and turns his roster round so they can read it: a sea wall
+to scrape and paint, a stores audit with the Certifying Fitter, a day as runners for the Bell Office, an inventory
+of the spares for the old machines.
 
 Outside his office a notice from the freelances' hiring hall is pinned up. If the six made a friend of the knight,
 it thanks Section Nine by name, and Vetch has been congratulated on "co-operation between forces", which he hates
@@ -4456,10 +4473,11 @@ loudest laugh on the harbour. Need a hand? she says. I've got spares.
 Whoever has Manako's number gets an answer within the hour. He signs off: nought today. Sleep well.
 
 **Last orders.** Whoever went elsewhere comes to the Lantern at closing, to collect the others before the wire
-shuts. So all six are there when three men come in out of the rain and do not take off their coats. The one in
-front is whistling through his tusks. They have come for the week's berth money from the woman who keeps the bar:
-O-Riku, a retired harbour pilot, an azarketi with gills behind her ears, who pays the Salt Dogs every week so that
-nobody at the Harbour Office hears who drinks behind her curtain. This week it has gone up.
+shuts. If none of them chose it, it is the bar by the wire, and all six stop there on the way back. So all six are
+there when three men come in out of the rain and do not take off their coats. The one in front is whistling
+through his tusks. They have come for the week's berth money from the woman who keeps the bar: O-Riku, a retired
+harbour pilot, an azarketi with gills behind her ears, who pays the Salt Dogs every week so that nobody at the
+Harbour Office hears who drinks behind her curtain. This week it has gone up.
 
 (If Whistle Sanza was arrested in the drain last night, he is in a cell, and the one in front is a younger Salt
 Dog who has never collected alone, and whistles badly to make up for it. The room can see that the six's arrest
@@ -4623,8 +4641,8 @@ A jeep does not count, he says. A jeep is a jeep.
 
 (It gives the morning something to lose, and it puts the island's best section on the range, in machines, with
 empty guns. When the sea stands up, Kanbara orders her section back, and they go, in good order, because it is the
-right order. So the best pilots of their year obey, and watch six recruits become heroes for refusing. Nobody in
-Section Four will say that this is unfair. All of them will think it.)
+right order. So the best pilots of their year obey, and if the six go, they watch six recruits become heroes for
+refusing. Nobody in Section Four will say that this is unfair. All of them will think it.)
 
 Something enormous and badly painted tears past the other way at a dead run, with a gnoll whooping over the open
 net, and Range Officer Grell orders it off his range, with his whistle. At the edge of the island they fire out to
@@ -4697,12 +4715,12 @@ is doing, where it will be in two minutes, and who is in front of it. She refuse
 
 Then you ask for initiative.
 
-(Why hostiles. Your word, and the right one. A city that has waited since it was a fishing village to be attacked
-has no word for a visitor. The moment something unexpected stands up, the net calls it an enemy, and six
-frightened recruits hear it called one before they have decided anything. The names come from the Plot Room's
-book, which was written the year after Whale Night for the next thing in the bay, and runs down the fish market's
-price board. It is silly, and it is read out with a straight face. On the net your six are Nine-One to Nine-Six,
-the Duty Lance is Lance, and Wren is Wren.)
+(Why hostiles. It is the right word. A city that has waited since it was a fishing village to be attacked has no
+word for a visitor. The moment something unexpected stands up, the net calls it an enemy, and six frightened
+recruits hear it called one before they have decided anything. The names come from the Plot Room's book, which was
+written the year after Whale Night for the next thing in the bay, and runs down the fish market's price board. It
+is silly, and it is read out with a straight face. On the net your six are Nine-One to Nine-Six, the Duty Lance is
+Lance, and Wren is Wren.)
 
 (How to run this. It is the most important instruction in the Book. The scene must not push. The net has already
 done that for you, with one word. Roll initiative, put people in danger, and let six players do what six players
@@ -4909,13 +4927,12 @@ train that is very late comes in at last. A tengu boy of sixteen in a fish-marke
 and asks the six, quite seriously, where you sign up. Then the chant comes round again and covers whatever the six
 say back. If they ask, her name is Kotone.
 
-(What it is. Your note, and your moment: the strange heart of Kurose, shown once, early. A whole city came to live
-where the end of the world was foretold, and everybody in it was told so on the first day. The ones who stayed
-decided that if the rift opens here and spreads, it ends Golarion too, so there is no further away to run to. They
-have lived all their lives with a bag packed by the door, and many of them with work that never ends and never
-satisfies. This morning something came out of the sea, and what goes through the city is not fear. It is relief.
-The waiting is over, and so, perhaps, is everything else. They cheer the six for the fight, and they cheer because
-it has begun.)
+(What it is. The strange heart of Kurose, shown once, early. A whole city came to live where the end of the world
+was foretold, and everybody in it was told so on the first day. The ones who stayed decided that if the rift opens
+here and spreads, it ends Golarion too, so there is no further away to run to. They have lived all their lives
+with a bag packed by the door, and many of them with work that never ends and never satisfies. This morning
+something came out of the sea, and what goes through the city is not fear. It is relief. The waiting is over, and
+so, perhaps, is everything else. They cheer the six for the fight, and they cheer because it has begun.)
 
 (And the young. To the young of Kurose this is their chance: to be remembered, to be in the history books, to have
 made a difference. That is noble, and it is heartbreaking, because they would risk their lives to get it. The boy
@@ -5020,9 +5037,9 @@ your players, on their third day, that the official reading is a guess made by a
 
 (Why the ruling is what it is. He cannot reward a refused order, or the next section will refuse a sound one. He
 can see they were right. So he says both, out loud, in front of them, and writes it on their files in his own
-hand. It is your own wish of September, played by a man worth disobeying: that disobeying a direct order is the
-serious offence, answered for in front of somebody higher up, where the ones who did the right thing may be proven
-right.)
+hand. It is the rule that Vetch read out at Assembly, played by a man worth disobeying: that disobeying a direct
+order is the serious offence, answered for in front of somebody higher up, where the ones who did the right thing
+may be proven right.)
 
 (Ways it can go, and what to do.
 - **They obeyed.** Then there is nothing to rule on but the morning. He says: You obeyed a lawful order. That was
@@ -5356,9 +5373,10 @@ fight itself. A watcher whom the six could never have noticed is a cheat, and th
   what the old man hears.
 - **The landlord.** He does not speak, and Mr. Pell does. *Every court in the world will have read about the third
   by the end of the week, and the order book knows it already. And the city has six new heroes, whom the mayor
-  will lend to anybody with a tidy grievance.* He knows what the grey is, so he knows why they stood up where they
-  did. He has told nobody. **The six:** Only at second hand. A gentleman from the steelworks, if they ask Mr.
-  Ibuki. Three crates, exactly where three things stood.
+  will lend to anybody with a tidy grievance.* He knows what the grey is, and where it went into the water, so he
+  can see that three things stood up exactly where it lay. Why, he does not know. He has told nobody. **The six:**
+  Only at second hand. A gentleman from the steelworks, if they ask Mr. Ibuki. Three crates, exactly where three
+  things stood.
 
 *The sky, and far away.*
 
@@ -5561,12 +5579,13 @@ volunteer, and each rider rides their own. Those who do not ride help or hinder 
 boot moved, a crumb dropped in the right place, a rival's flask swapped. The riders use whatever skills they can
 describe: Athletics to stay on, Nature to talk a beetle round a corner, Thievery to cut a rival's girth,
 Intimidation at a kabutomushi's horn. A good description of an edge, a trick or a beetle's quirk earns a bonus, as
-her race note has it (`Kept for later`: Beetle racing on the island). The course and its numbers are built by the
-Rules Agent from GM Core's chases, never from SF2E's vehicle rules, and they are simple and fun.
+the race note in `Kept for later` has it (Beetle racing on the island). The course and its numbers are in
+`scenes/beetle-races.md`, built from GM Core's chases, never from SF2E's vehicle rules, and they are simple and
+fun.
 
-**The stake.** A week's pay to enter (Rule · The allowance), into a pot that goes to the winning rider. Tomo's
-side book takes bets from anybody. A regular's better opinion goes to whoever races well, win or lose, and a
-rematch is offered to anybody who wants one.
+**The stake.** A week's allowance to enter (Rule · The allowance), into a pot that goes to the winning rider.
+Tomo's side book takes bets from anybody. A regular's better opinion goes to whoever races well, win or lose, and
+a rematch is offered to anybody who wants one.
 
 (Where it goes next. This is the first of three races, each bigger than the last. The second is in Book Two, while
 the city has a sky full of eyes, with more traps, a longer course, a rival section's team, and an inspection. The
@@ -6177,7 +6196,7 @@ the city goes without fish. Leave them, and they lean harder on a bar the six ma
 a mayor who will lend them; or, if they obeyed, six recruits whom the mayor would like the city to forgive, and a
 raid is a good way to start.)
 
-(Mr. Ibuki, for you. He cannot lie: when he says anything untrue, foxfire flickers at the tips of his ears, and
+(Mr. Ibuki, for you. His lies show: when he says anything untrue, foxfire flickers at the tips of his ears, and
 all of City Hall knows it, so the six may know it too. He believes every word of his folder. Asked where the tip
 came from, he says, with pride: a gentleman from the steelworks, a very public-spirited firm; Mr. Pell, the
 company secretary, over lunch. It is all true. Asked who wrote the second line, he says that it is His Worship's
@@ -6186,11 +6205,12 @@ mayor wrote it. Asked anything he would rather not answer, he answers a differen
 nothing. His ears only flicker if somebody pushes him into saying something untrue, and he is very good at not
 being pushed.)
 
-(Mr. Pell, for you. He is not in this scene, and that is his whole art. His never is to leave a trail that ends at
-his own gate, and the only trail here ends at a lunch table and a public-spirited firm. He is Baldwin's face in
-Book One: soft-voiced, grey-gloved, always with a gift, and he knows exactly why three things stood up where they
-did, because he knows what the grey is. A raid on this yard gives his employer the tugs within the week, and with
-them the mayor's lifeboat, though Pell does not know about the lifeboat, and would be delighted to.)
+(Mr. Pell, for you. He is not in this scene, and that is his whole art. His rule is never to leave a trail that
+ends at his own gate, and the only trail here ends at a lunch table and a public-spirited firm. He is Baldwin's
+face in Book One: soft-voiced, grey-gloved, always with a gift, and because he knows what the grey is, he knows
+that three things stood up exactly where it went into the water, though not why. A raid on this yard gives his
+employer the tugs within the week, and with them the mayor's lifeboat, though Pell does not know about the
+lifeboat, and would be delighted to.)
 
 (The second hand is the mayor's (D130). The Salt Dogs' tugs are his secret lifeboat, and he cannot stop this raid
 without saying why. The part called The mayor's lifeboat, in How Book One is built, has it. Turn one of Dry Jiro's
@@ -6316,10 +6336,11 @@ whatever is lying on it, and the order comes in green ink: six machines, the gra
 and no heroics.
 
 This is the water where three things stood up. Three crates lie in the mud: the split one that was in the rocks by
-the sea wall, which a week of tides has carried out here, and two more beside it. Round them is a slick that the
-gulls still will not land on. And standing in the grey shallows, as still as herons, are a dozen small things on
-stalks, each about the size of a dog, each with one wet eye. They turn to look at whatever moves. They do nothing
-else.
+the sea wall, which a week of tides has carried out here, and two more beside it. (If the six sent the split one
+to the stores at Slack Water, there are two, and a stave of the third lies between them, broken off on the rocks.)
+Round them is a slick that the gulls still will not land on. And standing in the grey shallows, as still as
+herons, are a dozen small things on stalks, each about the size of a dog, each with one wet eye. They turn to look
+at whatever moves. They do nothing else.
 
 Wren reads the book on the net. Plot has no fish that small, so they are Sprats. They are hostiles, and the
 standing order for a hostile is to engage on sight. She reads that out as well. Then she says, in her footnote
@@ -6591,10 +6612,10 @@ frightened people, or to a night watchman who has not been asked anything in a y
 
 ### Scene 3 · The one who said no
 
-There is a notice on the board outside the adjutant's office, and it has been there for a month: REFUSED SERVICE,
-and a name. Nozomi was the leader of Section Four, the best pilot of her year, and the one chosen to be the first
-of her year in a fighting machine this spring. She went to a magic show. The next morning she handed in her
-brassard, and walked out over the causeway.
+There is a notice on the board outside the adjutant's office, and it has been there for a month: LEFT SERVICE
+WITHOUT LEAVE, and a name. Nozomi was the leader of Section Four, the best pilot of her year, and the one chosen
+to be the first of her year in a fighting machine this spring. She went to a magic show. The next morning she
+handed in her brassard, and walked out over the causeway.
 
 Three people will talk about her. Taka will, if he is asked: she was the best of them, and nobody in his section
 has said her name aloud since. Reika Asano will not, and then does: she wants a letter carried, and will not say
@@ -7098,13 +7119,13 @@ have been investigating answer back.
 Six of the Duty Lance, whom the papers call the Young One. One of the six may have been writing to a kind old man
 with a telephone. And the thing in the sky has opened a file on each of them, from everything they type.)
 
-(Who the Young One is. Your ruling: he is not Taka, and he is not evil. He is a very good pilot who has seen what
-Cicada shows. He went to one of Aoi's evenings, before she died, and looked up. Since then he has believed that
-the Directorate is going to shoot at something innocent, and so far he has been right every time. That makes him
-somebody who can work against your six from the inside, for reasons they may come to share. His name is Sora, and
-almost nobody uses it. What matters at the table is the trail: one small thing in each chapter that a sharp player
-can notice. There have been four already: on the range, on the apron, a question asked in the Lance's ready room,
-and an open hatch at the fish market. This chapter's is in the machine shop. The rest are marked as they come.)
+(Who the Young One is. He is not Taka, and he is not evil. He is a very good pilot who has seen what Cicada shows.
+He went to one of Aoi's evenings, before she died, and looked up. Since then he has believed that the Directorate
+is going to shoot at something innocent, and so far he has been right every time. That makes him somebody who can
+work against your six from the inside, for reasons they may come to share. His name is Sora, and almost nobody
+uses it. What matters at the table is the trail: one small thing in each chapter that a sharp player can notice.
+There have been four already: on the range, on the apron, a question asked in the Lance's ready room, and an open
+hatch at the fish market. This chapter's is in the machine shop. The rest are marked as they come.)
 
 **How to deal it.** The week has two fixed points. Sports Day is on the Saturday, in front of the people who pay
 for the island. The Plot Room's call comes after it, and ends the chapter. The refit opens the week, because it
@@ -7431,9 +7452,10 @@ That makes Suzume the one gang boss in the city who cannot simply be bought out.
 
 (Who is in the band. At the back of it, most nights, a tall player in a hat and dark glasses: the elf from the end
 of the platform, who escapes his duties at night to play his instrument in the city, and has played it here for
-years (D135). His instrument is not named: name it at the table. Suzume knows exactly who he is, and has never
-sold it: it is the one thing the Pigeons do not sell. A recruit who has met him, on Wednesday or across the drill
-hall, can know him by his hands. He does not stop playing. On the island he never says that he was there.)
+years (D135). His instrument is the flute, which a table that sat through the Mind's Eye has already heard. Suzume
+knows exactly who he is, and has never sold it: it is the one thing the Pigeons do not sell. A recruit who has met
+him, on Wednesday or across the drill hall, can know him by his hands. He does not stop playing. On the island he
+never says that he was there.)
 
 **The fight.** If it comes to one, it happens during the second set, and the band does not stop: her rule is that
 the music stops for nobody. So the room has a beat, and the beat changes. On a slow number everybody can see
@@ -7776,8 +7798,8 @@ saucers along the waterfront have been full every morning, and nobody on the isl
 the little ones have stopped coming.
 
 Among the flood barriers and the tide marks they find a young mitflit caught in an old eel trap in the sea wall,
-having gone in after a brass hinge. It is furious, foul-mouthed, terrified, and refusing the help it obviously
-needs. This is Pip.
+having gone in after a brass hinge. This is Pip: furious, foul-mouthed, terrified, and refusing help that is
+obviously needed.
 
 If somebody left a gift on a ledge in a storm drain on the first night, Pip looks at them through the bars and
 says: you are the ones who left the... and names it, whatever it was. Pip's family keeps that panel running.
@@ -9183,10 +9205,10 @@ are the twenty towers. One window on the hillside is open, and lit.
 Everyone in Kurose with a weapon is within a hundred yards. The police have a cordon at each end, under Inspector
 Sumida, who wants nobody hurt on this street again. A file of temple guards is coming down the hill steps, to see
 with their own eyes a thing their gods cannot. The garrison is at the tram depot, never asked. Three companies of
-stewards are in the side streets, each of them thirty people who have waited their whole lives for exactly this.
-And the Duty Lance is on the island with its engines warm, waiting to be told whether tonight, for the first time
-in its history, it walks into the city. If it does, it walks one machine short. Lance Six has reported a fault,
-and afterwards no fitter can find it.
+stewards are in the side streets, about a hundred people who have waited their whole lives for exactly this. And
+the Duty Lance is on the island with its engines warm, waiting to be told whether tonight, for the first time in
+its history, it walks into the city. If it does, it walks one machine short. Lance Six has reported a fault, and
+afterwards no fitter can find it.
 
 The lamp oil is Manako's chemical. As the lanterns catch, four things rise among the kneeling people.
 
@@ -9237,8 +9259,9 @@ with that group, if they are indifferent, and if they are unfriendly or worse.
   shown the truth on the third day, and armed if he was not.)
 - **The freelances,** in three side streets, as stewards: the Second Dawn, the Red Sashes and the Ninth Hour.
   *Friendly:* the knight does what is written below, and Auntie Chalk has already told all three companies whose
-  night this is. *Indifferent:* one player has to hold ninety people with a voice. *Unfriendly:* the first shot of
-  the night is Lucky Drago's. (If the six know who paid the stewards, they know whose night this was meant to be.)
+  night this is. *Indifferent:* one player has to hold a hundred people with a voice. *Unfriendly:* the first shot
+  of the night is Lucky Drago's. (If the six know who paid the stewards, they know whose night this was meant to
+  be.)
 - **The hill,** a file of temple guards coming down the steps behind Dame Sabine, with Sister Marit beside her. If
   Marit carried curiosity up from the hearing, they have brought a scribe, and stand back to watch. If she carried
   fear, they have come in armour to do what their gods cannot, and Dame Sabine is looking for a fight that she can
@@ -9421,12 +9444,12 @@ has nothing to complain of, and says so, and is not pleased. The Deputy Director
 and it depends on the street all the same.)
 
 **If Bell Street held.** He reads their report, and changes the Directorate's line in front of them. He strikes
-the word *counterfeit* from the form, and writes in whatever word they gave him on the third day. If they filed
-the guns in Chapter Two, he takes that page out of his drawer, and puts it on the desk between them. If one of
-them swore to the old word in the Harbour Court, he reads that back to them too, without comment. Then he moves
-them out from under Vetch, onto the Plot Room's own roster. The city wakes to a story it has not heard before:
-something stood in Bell Street, every armed party in Kurose was there, and nobody fired. The knight is the name
-the papers print. Section Nine is the name the Slope says.
+the word *counterfeit* from the form, and writes in whatever word they gave him on the third day, or, if they gave
+him none, the police's word, *occurrence*. If they filed the guns in Chapter Two, he takes that page out of his
+drawer, and puts it on the desk between them. If one of them swore to the old word in the Harbour Court, he reads
+that back to them too, without comment. Then he moves them out from under Vetch, onto the Plot Room's own roster.
+The city wakes to a story it has not heard before: something stood in Bell Street, every armed party in Kurose was
+there, and nobody fired. The knight is the name the papers print. Section Nine is the name the Slope says.
 
 **If it did not hold.** He reads their report, and it is a list of the hurt. There is an inquiry, and the
 Directorate's line hardens: hostiles in a crowd, engaged, with loss of life among persons unlawfully assembled.
@@ -9552,8 +9575,8 @@ players have said.)
 (What they saw, which comes back later. In the void the taken cannot move, but they can see (D171). What the two
 saw comes back slowly, with their memories, and only a little of it tonight. If either of them asks what else was
 in there, offer one thing. A long way off in the dark there were lights, in rows, like a town seen from the sea at
-night. Nobody will know what that was for four Books. The rest of what they saw is your note of 23 November (`Kept
-for later`: What the taken see in the void).)
+night. Nobody will know what that was for four Books. The rest of what they saw waits in `Kept for later`: What
+the taken see in the void.)
 
 (What the warmth is. Sarenrae's arm went into the rift at dusk on the eighteenth, while the two were inside. They
 are the only people who have ever felt it from that side, and they do not know what it was. Rand would give a
@@ -10487,7 +10510,7 @@ window, the first player to choose that haunt gets it.
 | A grandmother | Home | From What irregular means to Visiting Day | Visiting Day; the Gathering, in Book Two |
 | Live | The Spoil Heap | From the night the walk is signed to Bell Street | The rounds |
 
-(About three in ten should turn, and the magic show does.)
+(About three nights in ten should turn, and a night at the magic show is one of them.)
 
 ### What the city is saying
 
@@ -10696,7 +10719,7 @@ and the secrets keep the times their records give them.)
   Book Two, to the shop the six fixed, or did not (`Kept for later`: Kamo-ya, the quacking shop).
 - **The machines at the mark to level 6.** Who took a machine from under the tarpaulin, and changed into it at the
   mark, and who kept their own. The first walk is Book Two's first scene. The machine left over goes to the Young
-  One.
+  One, if one of the six kept their own or was made; if all six took one, he waits for a seventh.
 - **The fitter's watch.** If one of the six is a mitflit, she saw their machine wake at the tarp, and has watched
   them more closely since. Write down what she has done for them.
 - **The made recruit's seat.** Their own machine, for the whole Book, and no machine under the tarpaulin answered
@@ -10774,8 +10797,8 @@ hundred a day unless the Quartermaster rules a rise. Every machine's refit at ea
 (`FRAME-SCALE.md`, step 7). And each level's finds, across the level, unpriced, by the three roads (`GM-CORE.md`,
 direction 13, as ruled).
 
-**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
-still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
+is story yet.)
 
 - **One evening imagined in full.** For each later level, one evening written out as a sample, and the rest as a
   list. Without it the later Books prove the story, and not the play.
@@ -11341,8 +11364,8 @@ gone mad. Then it finds the six, who are officers now.
 **What each level brings.** As Book Two's: promotion's core step first, the allowance, the refit, and the level's
 finds, unpriced. The figures above level 6 wait for the Rules Agent and the Quartermaster (card bi-a67.71).
 
-**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
-still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
+is story yet.)
 
 - **Too many answers at once.** Chapters 11 to 13 give the table the Returned, the arm, what the Watcher is,
   Baldwin's name, the accusation, the empty cradle, command and the first night: nine answers in three levels.
@@ -11406,8 +11429,9 @@ they could tell him.)
 
 (The paper that proves the broom (D130) is Mr. Ibuki's book of promises: every tip in it, with its date and the
 lunch it came from. If the two at City Hall made it up after Founding Day, he brings it to the six himself. If
-not, they must ask him for it, and he cannot lie about having it, unless his curse has already been lifted, which
-only he knows. Either way, the mayor chooses here between the city's paymaster and the truth.)
+not, they must ask him for it, and he cannot lie about having it without his ears showing it, unless his curse has
+already been lifted, which only he knows. Either way, the mayor chooses here between the city's paymaster and the
+truth.)
 
 (What the six learn at the audit, and no more. Whose broom they were, from Ibuki's book and the broom's own count:
 every tip from the steelworks, every broken gang under one agent's plate. Where the grey goes: a share to the cold
@@ -11719,8 +11743,8 @@ with Aoi's face.)
 level's finds, unpriced. The figures above level 6 wait for the Rules Agent and the Quartermaster (card
 bi-a67.71).
 
-**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
-still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
+is story yet.)
 
 - **The keeper of the stone** has one scene. It leaves no trace in Kurose before then, and has no plan of its own.
 - **Rand's mark** beside the fitter's signature. Rand suspects her from Chapter 4, and nothing comes of it.
@@ -12037,13 +12061,13 @@ draw its edges together, gently. This is a wound with a whole charge of the ship
 of eyes holding it open. It will take a ship.)
 
 (What is fixed, and what is theirs. Fixed: the rift opens. Nothing on Golarion could have stopped that gun once it
-was loaded, and that is the answer to this Book's question. Theirs: Baldwin. You have said that you cannot predict
-his end, and this plan does not try to. He may die in his machine. He may be pulled out of it, and stood in front
-of a court, for a gnoll killed near Otari, on the word of the nun who got away, if your players will open the
-strongbox that holds her statement and the four's guilt together. He may be taken by his own rift, and wait in the
-dark with two gods until the end of the campaign. He may be handed to the people he kept at benches. Whatever your
-table chooses, let it cost them something to choose it. He is the oldest enemy your old players have, and four of
-them have waited years for this.)
+was loaded, and that is the answer to this Book's question. Theirs: Baldwin. His end cannot be predicted, and this
+plan does not try to. He may die in his machine. He may be pulled out of it, and stood in front of a court, for a
+gnoll killed near Otari, on the word of the nun who got away, if your players will open the strongbox that holds
+her statement and the four's guilt together. He may be taken by his own rift, and wait in the dark with two gods
+until the end of the campaign. He may be handed to the people he kept at benches. Whatever your table chooses, let
+it cost them something to choose it. He is the oldest enemy your old players have, and four of them have waited
+years for this.)
 
 (The four stages, and which threads close them, are one way to make a single fight the end of many things, as was
 asked for. Any of them can change.)
@@ -12175,8 +12199,8 @@ her years on the island digging towards leave without her, with a mitflit at the
 misread. She feared that the fitter would do whatever the Directorate asked of her, because mitflits are used to
 obeying powerful things. Now she knows that the fitter has obeyed nobody but herself.
 
-(Your ruling: the fitter may take others with her, and never Anabala. From here on she is the mitflit your six
-still have. She can explain Evangeline to them now: she has worked beside her for twenty-five years, and has just
+(The fitter may take others with her, and never Anabala (D88). From here on she is the mitflit your six still
+have. She can explain Evangeline to them now: she has worked beside her for twenty-five years, and has just
 learned what she got wrong about her. And she keeps mitflit matters open to them for the rest of the campaign,
 whether she sails with the tug or holds her people together at home. That choice is your table's, and whichever it
 is, she goes with the six to Absalom for the Starstone (D136).)
@@ -12221,8 +12245,8 @@ silent but one. Then it finds the six, a very long way off, eating supper off a 
 **What each level brings.** As the earlier Books': the figures above level 6 wait for the Rules Agent and the
 Quartermaster (card bi-a67.71).
 
-**Still to build, before your table is here.** (What the red team of 16 November found thin in this Book and is
-still open. It is a work list, and none of it is story yet.)
+**Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
+is story yet.)
 
 - **Thin on purpose, and now too thin.** About a thousand words for four levels, and Chapters 18 and 19 are nearly
   empty, while Azlant inside the rift and the Test both reach into this Book.

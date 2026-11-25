@@ -109,7 +109,7 @@
    "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P1.5": {
   "refs": {
@@ -245,7 +245,7 @@
    "second-ship": "1f9e1ea76255"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P1.10": {
   "refs": {
@@ -259,7 +259,7 @@
    "kurose": "deb70d82ff29"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P1.11": {
   "refs": {
@@ -322,7 +322,7 @@
    "dreamer": "737a7a4c7065"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P1.12": {
   "refs": {
@@ -467,7 +467,7 @@
    "lid": "0cfacb0dcf95"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P1.13/the-machines-nobody-could-wake": {
   "refs": {
@@ -525,7 +525,7 @@
    "calm-statute": "139a4e6aa06f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P1.14/what-he-is-afraid-of": {
   "refs": {
@@ -602,10 +602,11 @@
  },
  "B1.C1": {
   "refs": {
-   "B1.C1": "64751c1420bd"
+   "B1.C1": "64751c1420bd",
+   "the-six": "0e4cdaa988f2"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E1": {
   "refs": {
@@ -619,7 +620,7 @@
    "dreamer": "737a7a4c7065"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E1.S1": {
   "refs": {
@@ -745,7 +746,7 @@
    "calm-statute": "139a4e6aa06f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E1.S5": {
   "refs": {
@@ -779,7 +780,7 @@
    "mitflits": "32b8166c4e19"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E1.S7": {
   "refs": {
@@ -827,7 +828,7 @@
    "dawnflower": "56e8809aaf9f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E1.S9": {
   "refs": {
@@ -902,7 +903,7 @@
    "banker": "5c27167deb5a"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2": {
   "refs": {
@@ -924,7 +925,7 @@
    "bell-office": "362f799b9d92"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2.S2": {
   "refs": {
@@ -996,7 +997,7 @@
    "second-helping": "2636cb24424d"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2.S5": {
   "refs": {
@@ -1033,7 +1034,7 @@
    "section-four": "f72b9ac97fd2"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2.S7": {
   "refs": {
@@ -1064,7 +1065,7 @@
    "lid": "0cfacb0dcf95"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2.S8": {
   "refs": {
@@ -1087,7 +1088,7 @@
    "bell-office": "362f799b9d92"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2.S9": {
   "refs": {
@@ -1110,7 +1111,7 @@
    "dawnflower": "56e8809aaf9f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E2.S10": {
   "refs": {
@@ -1326,7 +1327,7 @@
    "count-book": "91179b4a5ac9"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C3/the-refit": {
   "refs": {
@@ -1367,7 +1368,7 @@
    "blue-pigeon": "00f9032f2da2"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C3/kiris-card-and-her-show": {
   "refs": {
@@ -1466,7 +1467,7 @@
    "kurose": "deb70d82ff29"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C3/sports-day": {
   "refs": {
@@ -1795,7 +1796,7 @@
    "dawnflower": "56e8809aaf9f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C4/out-from-under": {
   "refs": {
@@ -1818,7 +1819,7 @@
    "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "F1": {
   "refs": {
@@ -1840,7 +1841,7 @@
    "flower": "8eb30e4d3ad2"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B2": {
   "refs": {
@@ -1880,7 +1881,7 @@
    "night-tram": "475a5b2b27a1"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B2.C5": {
   "refs": {
@@ -2204,7 +2205,7 @@
    "gifts": "e91d7b42132f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "F4": {
   "refs": {
@@ -2249,7 +2250,7 @@
    "sap": "50e28c15bb62"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B3.C9/the-raid": {
   "refs": {
@@ -2530,7 +2531,7 @@
    "sap": "50e28c15bb62"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B4.C13": {
   "refs": {
@@ -2786,7 +2787,7 @@
    "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B5": {
   "refs": {
@@ -2808,7 +2809,7 @@
    "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B5.C16": {
   "refs": {
@@ -2936,7 +2937,7 @@
    "anabala": "22a97940688c"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B2.C7/the-challenge": {
   "refs": {
@@ -2970,7 +2971,7 @@
    "benefactor": "37ad90cfe035"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B5.C20/the-test": {
   "refs": {
@@ -3046,7 +3047,7 @@
    "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/the-engine": {
   "refs": {
@@ -3092,7 +3093,7 @@
    "calm-statute": "139a4e6aa06f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/machines-and-when-they-may-walk": {
   "refs": {
@@ -3113,19 +3114,20 @@
    "harbour-mile": "450d859727ea"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/what-the-thing-in-the-sky-learns": {
   "refs": {
    "B1/what-the-thing-in-the-sky-learns": "8a5dd14282b0",
    "evangeline": "22830a1e056c",
+   "watcher": "d462577a8f6a",
    "wren": "0f12aa3d9436",
    "the-six": "0e4cdaa988f2",
    "unrung": "6532d462c93e",
    "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/the-landlords-broom": {
   "refs": {
@@ -3257,7 +3259,7 @@
    "second-helping": "2636cb24424d"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/how-a-scene-is-written-here": {
   "refs": {
@@ -3563,7 +3565,7 @@
    "count-book": "91179b4a5ac9"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C1.E1/cold-open-first-light": {
   "refs": {
@@ -3635,7 +3637,7 @@
    "empress": "b848239525be"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C2.E3": {
   "refs": {
@@ -3814,7 +3816,7 @@
    "second-helping": "2636cb24424d"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C2.E3.S8": {
   "refs": {
@@ -3841,7 +3843,7 @@
    "sap": "50e28c15bb62"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C2.E4": {
   "refs": {
@@ -3920,7 +3922,7 @@
    "night-tram": "475a5b2b27a1"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C2.E4.S4": {
   "refs": {
@@ -4065,7 +4067,7 @@
    "starstone": "a23bbf836e16"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/home-and-the-tea-house": {
   "refs": {
@@ -4101,7 +4103,7 @@
    "calm-statute": "139a4e6aa06f"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/the-gallery": {
   "refs": {
@@ -4139,14 +4141,14 @@
    "gen-two": "94b1a75472b6"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P0/before-you-read": {
   "refs": {
    "the-six": "0e4cdaa988f2"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/liberty-and-the-haunts": {
   "refs": {
@@ -4157,7 +4159,7 @@
    "bell-street": "470a3d06ab14"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/who-is-from-here-and-who-is-hiding": {
   "refs": {
@@ -4169,7 +4171,7 @@
    "tortoise-bath": "d39cf89e3f68"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/faces-in-the-crowd": {
   "refs": {
@@ -4227,7 +4229,7 @@
    "knot": "24d306debbfa"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1.C2/liberty-in-the-fortnight-kamo-ya": {
   "refs": {
@@ -4262,7 +4264,7 @@
    "rock": "c715517c895e"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "P3/kept-for-later-your-words-waiting-for-their-scenes": {
   "refs": {
@@ -4515,7 +4517,7 @@
    "count-book": "91179b4a5ac9"
   },
   "on": "2026-11-25",
-  "how": "re-read"
+  "how": "the second sweep's lows (tools/edition/sweep2-lows.mjs): the changed passage read back in its section, against the ledger and the scenes it points at"
  },
  "B1/what-the-city-is-saying": {
   "refs": {

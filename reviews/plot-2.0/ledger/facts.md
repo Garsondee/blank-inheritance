@@ -68,7 +68,7 @@ Each counted from the spine. Book One's spans count from 4921, Book Four's from 
 | --- | --- | --- | --- |
 | The first ship | About sixty thousand aboard when it arrives; about forty thousand come out in the year 1 | spine (E-ship-sent); Part One | |
 | The Company | About twelve thousand set out in the year 4; about nine thousand arrive in the year 62 | spine | |
-| The dig | Two hundred and forty-seven years. In the year 309 about three thousand lie down; about six hundred are left outside. The rest, about five and a half thousand, died over those two and a half centuries: in the coast's attacks, "on and off, for generations", and of the work, on medicine that could not be renewed | spine; ◇ for the rest, from Part One's own causes | L364 to L436: unaccounted |
+| The dig | Two hundred and forty-seven years. In the year 309 about three thousand lie down; about six hundred are left outside. The rest, about five thousand four hundred, died over those two and a half centuries: in the coast's attacks, "on and off, for generations", and of the work, on medicine that could not be renewed | spine; ◇ for the rest, from Part One's own causes | L364 to L436: unaccounted |
 | The rescue ship's crew | Ninety-six | spine; Part One | |
 | The first rift | Seventeen days; about three thousand nine hundred taken | spine (E-rift-crosses) | |
 | The hall of names | About three thousand nine hundred names. Their reading takes seventeen days, one for each day the rift ran: a rite, not a measure of the count | plot (Book Two: "Seventeen days of reading because the rift ran for seventeen") | L716, "so many that it takes days", and L7121, "more than anybody could read in a lifetime": overstated |
@@ -158,7 +158,7 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    false alarm of the Event, for the four-tone siren done with a paper cone at a demonstration (L3670, L5303).
 5. **The technician who shared a bench** (L8366). He shared Manako's bench. The shy boy washing glass at the sink was
    Nobu.
-6. **The dig's dead** (section 4). Of about nine thousand who reached the Rock, about five and a half thousand died in
+6. **The dig's dead** (section 4). Of about nine thousand who reached the Rock, about five thousand four hundred died in
    two and a half centuries of the coast's war and the work, on medicine that could not be renewed: more than half its
    walkers. It is weighty, so she is told. It holds with Book Five's "scattered over a world" and with the door-keepers:
    the world's other mitflits come from the roughly twenty-eight thousand who never walked (checked by the Boss).
@@ -361,6 +361,17 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    arrested in the drain, a younger Salt Dog collects at the Lantern. If a machine stood on the waterfront, Arima
    watched it from the garrison's steps, and the standing leave is born of a plain answer, or comes a week late to
    the letter.
+34. **The second sweep's lows** (reviews/depth-sweep-2.md). ◇ all, and none changes a secret. The dig's dead are
+   about five thousand four hundred, so the count closes. Hyuck has lost count of his bodies. A hidden recruit born
+   in Kurose to a hidden family has a family who know what they are. A recruit who wanted this is asked by Nozomi
+   what they wanted it for. The harbour mile is the island's old name for the quays, the yards and the first street
+   back; its standing leave comes within a week of the third day. A great deed may move a standing further, and its
+   scene says where. A liberty runs about half an hour. Vetch is hardly ever right on the merits, and, won to
+   friendly, warns of an inspection. Mr. Pell sees that three things stood up where the grey lay, and does not know
+   why. If none of the six chose the Lantern, it is the bar by the wire. If the split crate went to the stores, the
+   Point has two crates and a stave. The notice on the board reads LEFT SERVICE WITHOUT LEAVE. A table that gave
+   Takamine no word gets the police's, *occurrence*. Bell Street's stewards are about a hundred. The elf's instrument
+   is the flute.
 
 ## 9. Only she can settle
 
