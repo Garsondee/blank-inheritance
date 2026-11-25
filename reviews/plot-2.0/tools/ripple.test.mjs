@@ -220,6 +220,15 @@ test('the real cards: every one says who or what it is in a line, and points at 
   }
 });
 
+test('the real voices keep what DEPTH.md cannot hold: each knows and does next, and none carries its words (D183, change 1)', () => {
+  const voices = loadLedger(ROOT).byFile.voices.filter((v) => v.id.startsWith('V-'));
+  assert.ok(voices.length > 40);
+  for (const v of voices) {
+    assert.ok(v.fields.knows && v.fields.next, `${v.id} keeps what it knows and what it does next`);
+    assert.equal(v.fields.says, undefined, `${v.id}: what it says is in DEPTH.md, in The world answers or its scene`);
+  }
+});
+
 const run = (...args) => spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });
 
 test('the stamp command is retired, and says what to use instead', () => {

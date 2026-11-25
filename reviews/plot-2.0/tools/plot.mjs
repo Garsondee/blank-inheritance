@@ -293,7 +293,7 @@ function cmdBrief(root) {
   console.log('\n# Secrets');
   L.byFile.secrets.filter((s) => mentions(flat(s))).forEach((s) => console.log(`\n## ${s.id} · ${s.title}\ntruth: ${s.fields.truth}\nholders: ${s.fields.holders}\nplayers learn: ${whereIs(s.fields.table, secMap)} · the six learn: ${whereIs(s.fields.six, secMap)}`));
   console.log('\n# Voices: what each of these wants, would never do, and does next; and what the six can see, change and sway');
-  (L.byFile.voices || []).filter((v) => v.id.startsWith('V-') && mentions(flat(v))).forEach((v) => show(v, ['speaks', 'wants', 'fears', 'never', 'knows', 'says', 'next', 'see', 'change', 'sway', 'at', 'as-of']));
+  (L.byFile.voices || []).filter((v) => v.id.startsWith('V-') && mentions(flat(v))).forEach((v) => show(v, ['speaks', 'wants', 'fears', 'never', 'knows', 'next', 'see', 'change', 'sway', 'at', 'as-of']));
   console.log('\n# Events, in order');
   L.byFile.spine.filter((e) => mentions(flat(e))).forEach((e) => console.log(`- ${e.id} · ${(e.fields.when.split(' | ')[1] || '').trim()} · ${e.fields.what}`));
   console.log('\n# Sections of DEPTH.md that name them (read these before writing)');

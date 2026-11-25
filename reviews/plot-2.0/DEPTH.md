@@ -5360,18 +5360,19 @@ fight itself. A watcher whom the six could never have noticed is a cheat, and th
   refusal carried down the hill changes her form for good.
 - **The Day Board.** *Triple rate, three clients, one job,* says the goblin who runs it, *and every sword in my
   hall has now seen what it came for.* The knight tells anybody who asks what the six did for her, in the drain
-  and on the waterfront, or did to her. If any freelance was hurt in the drain, the hall says that the uniforms
-  left them there. Lucky Drago watched one come apart, and has decided that a thing which comes apart can be
-  killed. *If they obeyed,* the freelances fought the waterfront's thing alone, and the hall has its own dead to
-  count: Drago says that the island watched, and half the hall believes him. **The six:** It is all on the board.
-  One shout stops a company, if the Board is theirs.
+  and on the waterfront, or did to her. If they were on the waterfront, and she is their friend, she says: *they
+  told me to hold my company back, and nobody in it died.* If any freelance was hurt in the drain, the hall says
+  that the uniforms left them there. Lucky Drago watched one come apart, and has decided that a thing which comes
+  apart can be killed. *If they obeyed,* the freelances fought the waterfront's thing alone, and the hall has its
+  own dead to count: Drago says that the island watched, and half the hall believes him. **The six:** It is all
+  on the board. One shout stops a company, if the Board is theirs.
 
 *The hill.*
 
 - **Sister Marit.** *Nineteen temples can sign that their bells were silent on the third. Ours cannot. It rang. It
-  is recorded, and not counted.* She takes what the six told her into a conclave of all twenty temples. **The
-  six:** She hands the form back in front of them. What they told her is what the conclave hears, and Brother
-  Calder brings the answer down.
+  is recorded, and not counted, and I will write that on the form myself if I must.* She takes what the six told
+  her into a conclave of all twenty temples. **The six:** She hands the form back in front of them. What they told
+  her is what the conclave hears, and Brother Calder brings the answer down.
 - **Dame Sabine Ardier.** *I called on my goddess in front of a waterfront, and nothing was there. A thing that
   she cannot see was made to hide from her.* She doubles the guard. **The six:** She is at Iomedae's door. What
   they say to her moves the hill.
@@ -5749,7 +5750,8 @@ looked at what those things might do to a hull.)
 (Two things here can be changed. Whoever waits up in Hangar Two that night finds a gnoll sitting in one of their
 machines with his eyes shut, a fortnight before anybody else meets him, and is the first he teaches. And Taka
 knows who asked for the duty: Section Four's own officer, before the things had finished draining. Ask him, and he
-says so, unhappily.)
+says so, unhappily. And he tells them, unasked, what the mess makes of them: half of it wants them shot and the
+other half wants to shake their hands, and it is the same half before and after supper.)
 
 (Ways it can go, and what to do.
 - **They speak to the reporters** against the order. The city has a face and a sentence for them, the Slope likes
@@ -6917,9 +6919,11 @@ answer she cannot mark at all. That afternoon her fifth request for a proper dri
 recruits' answers pinned to it.
 
 (It is the Book's subject in a classroom. A careful institution asks six people to repeat a rule that they have
-watched fail, and the person asking knows that it failed. Dreng is not their enemy. She has to mark by the book
-until the book is changed, and she has been trying to change it since last spring. If the Board falls after the
-fish market, there is a fourth answer, and she writes it down word for word: on a nought, stand still.)
+watched fail, and the person asking knows that it failed. Dreng is not their enemy. She taught them that rule to
+their faces, on the second day. She has to mark by the book until the book is changed, and she has been trying to
+change it since last spring. Mister Ota is no surer: his class asked him whether this is the prophecy, and he told
+them that the gods would have rung, and he is no longer sure what he told them. If the Board falls after the fish
+market, there is a fourth answer, and she writes it down word for word: on a nought, stand still.)
 
 (What Vetch makes of it. A section that fails the Board is a black mark against its officer. If the six told the
 truth, he has them on defaulters' parade by nightfall, and that is how they come to stand a night's pump watch
@@ -7131,7 +7135,8 @@ gives its last line: *What are we paying for?* And within the week the carbon of
 section's file, with one line underlined in pencil. The Deputy Director does not use pencil.
 
 (Two people far above the six have just answered them, and neither can be argued with yet. Both can be seen. The
-pencil is the elf's. They meet him in Chapter Three, and by then he has read every word.)
+pencil is the elf's. The people who pay have asked him what it was that their money did not see coming, and he
+reads six files before he answers. They meet him in Chapter Three, and by then he has read every word.)
 
 (Ways it can go, and what to do.
 - **They write the guns, and the fourth line, and the tug.** All three are in his drawer. He sends for them once, for

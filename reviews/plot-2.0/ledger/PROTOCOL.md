@@ -274,7 +274,7 @@ last pass is older than an episode it covers: when `DEPTH.md` has changed there 
    the last one. New scenes come out of the answers. Old scenes gain a reason.
 6. **Begin with the players, once there are any.** What they did differently, and what they grew fond of, goes at
    the top of the list, and the pass builds on it.
-7. **Ledger first.** Each voice that moved gets a new `says`, `next`, `see`, `change`, `sway`, `at` and `as-of`. The pass gets an **R** record:
+7. **Ledger first.** Each voice that moved gets a new `knows`, `next`, `see`, `change`, `sway`, `at` and `as-of`; what it says, in its own words, goes into `DEPTH.md`, in The world answers or its scene (D183). The pass gets an **R** record:
    `when`, `covers`, `assumes`, `found`, `objections`, `wrote`. Then the story is changed, by section 10a.
 
 **Limits.** The six have no voice: they are their players' (D75). An answer is mine (◇) until she rules on it, and
