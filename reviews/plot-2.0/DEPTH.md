@@ -141,22 +141,24 @@ The gods were not of one mind. Some were afraid: of a world with a door in it, o
 strangers stronger than themselves. Some were curious. Some argued for patience, and could not carry the rest.
 They debated, and while they debated the offer went unanswered. The ship waited, politely, in the sky.
 
-(Why the gods are divided, and not agreed. This is the first instance of the thing your whole campaign is about:
-frightened, angry people making a bad and violent choice about something that was no threat to them. It only works
-if most of them were not villains. A heaven that agreed on a crime would be a conspiracy. A heaven still arguing
-when one of its number acted alone is a tragedy, and it leaves good gods with something to regret.)
+(Why the gods are divided. This is the first time the thing your whole campaign is about happens: frightened,
+angry people making a bad and violent choice about something that was no threat to them. It works only if most of
+them were not villains. A heaven that agreed on a crime would be a conspiracy. A heaven still arguing when one of
+its number acted alone is a tragedy, and it leaves good gods with something to regret.)
 
 One of them was Amaznen, the god of invention, of magic and of secret knowledge. His own nature forbade him three
 things: to share knowledge too freely, to throw away what could be put to use, and to take credit for another's
 invention. The offer was everything he was not: knowledge given to all, by strangers, with his name nowhere on it.
 To want it at all was anathema to him. On the ninth night he chose to steal technology that he did not yet know
-was far beyond his powers. He told no other god. He went to the ship to take what had been offered, meaning to
-give it to the world himself, as his own. What he laid his hands on was the ship's Memory: the great store in
-which everything the makers know is kept, and by which it is taught.
+was far beyond his powers. He told no other god. He went to the ship meaning to take what had been offered, keep
+it, and give it out to the world himself, a little at a time, as his own. Nothing would be shared too freely, and
+nothing of use thrown away. Only the last of his three rules would bend, because the invention would be the
+makers' and the credit his. What he laid his hands on was the ship's Memory: the great store in which everything
+the makers know is kept, and by which it is taught.
 
-(It was anathema, and it was a god, and not a follower, who was tempted to bend his own rules (N051, N052). As for
-what it costs a god: a follower who breaks an anathema loses the favour of their god. A god has nobody above him
-whose favour he could lose, so what he loses is part of what he is made of. That is why he told no other god.)
+(What it costs a god to bend his own anathema (N051). A follower who breaks one loses the favour of their god. A
+god has nobody above him whose favour he could lose, so what he loses is part of what he is made of. That is why
+he told no other god.)
 
 The ship caught him with the Memory out of its housing, and defended itself. Its weapons do not kill. They never
 have. They move a thing into a separate place, where it is held, quite safe, until the ship's own people choose to
@@ -193,36 +195,36 @@ sea your old players sailed on is the wound it made, and the wreck went to the b
 thousand people aboard, with other things to do than see to two prisoners. After it struck, nothing aboard worked
 that could have let them out.
 
+(What the shot did to Azlant. It did not destroy its heart. It took it whole: the rock it stood on, its city, and
+everyone in it, at the instant the shot arrived. For them it is still that night. Nobody on Golarion knows: not
+the gods, not the alghollthu, and not the ship's crew, who were falling. Very late in the campaign your six walk
+into a rift, and find a city standing in the dark.)
+
 (What the two in the side room do not know. Amaznen was caught stealing, and Acavna never learned it. Nor did she
 learn where her ward sent that shot. When the door opens at the end of the campaign, one of them has a theft to
 answer for. The other has to be told what she avenged, and what her ward did to her own people.)
 
-(It was Acavna's own ward that turned the shot. What the shot did: it did not destroy the heart of Azlant. It took
-it whole: the rock it stood on, its city, and everyone in it, at the instant the shot arrived. For them it is
-still that night. Nobody on Golarion knows: not the gods, not the alghollthu, and not the ship's crew, who were
-falling. Very late in the campaign your six walk into a rift, and find a city standing in the dark.)
-
 About forty thousand of the sixty thousand lived, though it would be five thousand years before any of them opened
 their eyes. The sky was dark for a thousand years.
 
-Two gods have been in that side room ever since.
+Two gods have been in that side room ever since, with the heart of Azlant.
 
-Nobody on the ground at the time fully understood what they had seen. The first to make use of it were the
-alghollthu, the old masters of the deep, who had spent ages shaping the peoples of the world to serve them. They
-were the only creatures on Golarion who understood at once what the newcomers were: their betters. Here were
-people who could change the course of history, who would make anything for anyone who asked, and who might lead
-the whole world to a peace with no room in it for masters. They said that they had called the star down
-themselves, to punish their servants in Azlant. It made them sound powerful, and it kept people afraid. And the
-wreck had come down in their own element. It lay on the floor of the new sea, and for five thousand years the old
-masters of the deep circled a hull they coveted and could not open. They had a very long time to decide what they
-would say about its people, if its people ever came out.
+Nobody on the ground at the time understood what they had seen. The first to make use of it were the alghollthu,
+the old masters of the deep, who had spent ages shaping the peoples of the world to serve them. They were the only
+creatures on Golarion who understood at once what the newcomers were: their betters. Here were people who could
+change the course of history, who would make anything for anyone who asked, and who might lead the whole world to
+a peace with no room in it for masters. They said that they had called the star down themselves, to punish their
+servants in Azlant. It made them sound powerful, and it kept people afraid.
 
-(This follows from where the ship now lies, and it explains two things you already have. It is why the alghollthu
-covet what mitflits make, and cannot bear mitflits: they spent five thousand years outside a door that would not
-open for them. And it is why they had a story ready on the day those people finally walked out.)
+And the wreck had come down in their own element. It lay on the floor of the new sea, and for five thousand years
+the old masters of the deep circled a hull they coveted and could not open. They had a very long time to decide
+what they would say about its people, if its people ever came out. It is why they covet what mitflits make, and
+cannot bear mitflits: they spent five thousand years outside a door that would not open for them. And it is why
+they had a story ready on the day those people finally walked out.
 
 They were not alone. The gods of war, of vengeance and of horror felt the same threat, each in its own way. They
-have worked quietly against mitflits ever since: against what mitflits were, and might be again.
+have worked against mitflits ever since, through their churches and their agents: against what mitflits were, and
+might be again.
 
 The rest of the gods were left with a great many questions, and no answers. Each told its own followers its own
 version of that night, and kept what it had really seen for its highest priests. None of them told a plain lie.
@@ -231,8 +233,8 @@ the world.
 
 (Who holds the truth about that night. Nobody on Golarion holds the whole of it, fairly told. Every god has a part
 of it and a reason to shade it. The alghollthu have an account of their own, written to serve them. The only
-people who saw all of it, and have no reason to lie, are the ship's own people. Three thousand of those are still
-alive, and section 4 says where.)
+people who saw all of it, and have no reason to shade it, are the ship's own people. Three thousand of those are
+still alive, and section 4 says where.)
 
 That silence is the oldest thing in your campaign, and almost everything in it is a smaller copy.
 
@@ -248,16 +250,16 @@ could do nothing but watch what was round the ship, and report it to a mind that
 
 (What that watching was like, because it matters later. The eyes recorded everything within reach, to a precision
 that nothing on this world could store, let alone use. For five thousand years that was the floor of a sea. Then
-the ship came up into the air, and it was one flower on the side of the hull, growing, opening and wilting. Every
-drop of rain that struck it, and how it moved under each. Every insect that visited, in complete detail. In Book
+the ship came up into the air, and it was one flower on the side of the hull, growing, opening and wilting: every
+drop of rain that struck it, and how it moved under each; every insect that visited, in complete detail. In Book
 Two a piece of that record reaches your players, long before they know what the Watcher is. It tells them only one
 thing: that something on Golarion can read the world this finely.)
 
 And it called for help. The call was automatic. It reached the makers' home within the year, and home sent a
 rescue ship at once.
 
-It would take a thousand years to arrive. (There was no beacon here to step to, so it had to come the long way, as
-the first ship had.)
+It would take a thousand years to arrive. There was no beacon here to step to, so it had to come the long way, as
+the first ship had.
 
 Nobody aboard was awake to count them. The strike and the fall had done to the ship's people what a hard winter
 does to some animals. About twenty thousand were dead. The rest were not. They were shut down where they lay,
@@ -269,10 +271,9 @@ piece. It could not lift itself. Nothing outside wished it well. The call had go
 she did the only sensible thing, and it is the first sensible thing that anybody does in this history. She waited
 for something to change.
 
-(Everybody aboard slept, Mother chose to wait, and she woke them when the island rose. It takes a thousand years
-of siege out of the story, and puts something better in its place: a people who fall asleep in the sky above an
-empire, and wake five thousand years later on an island that was not there, to find that the world already has a
-word for them.)
+(Why she waited, and woke nobody. A people woken on the floor of a hostile sea, with no way up, would have had
+nothing to do but suffer. Asleep, they lose nothing. So they fall asleep in the sky above an empire, and wake five
+thousand years later on an island that was not there, to find that the world already has a word for them.)
 
 She waited for more than five thousand years.
 
@@ -285,14 +286,15 @@ people home, not to settle. It had crossed the dark the long way. A cry for help
 faint to step to from another star. From close by it is enough to steer one short step, and the rescue ship used
 the wreck's own call to arrive in the sky directly above the sea where it lay.
 
-The gods had had a thousand years to think about this, and they were still not one. A faction of them had made up
-its mind: the gods of war, of vengeance and of horror, who wanted a threat removed. They believed two of their
-number had been killed, and that this was the second attack. And they had learned one thing from the first night:
-whatever strikes a ship is taken. So they did not strike it. They could not move the ship, so they moved the place
-it was stepping into. When it arrived it was not in sky. It was in solid rock, miles down, as far from the wreck
-as the world allows: under a bay in the far east, where one day there would be a fishing village called Kurose.
+The gods had had a thousand years to think about this, and they were still not of one mind. A faction of them had
+made it up: the gods of war, of vengeance and of horror, who wanted a threat removed. They believed that two of
+their number had been killed, and that this was the second attack. And they had learned one thing from the first
+night: whatever strikes a ship is taken. So they did not strike it. They could not move the ship, so they moved
+the place it was stepping into. When it arrived it was not in sky. It was in solid rock, miles down, as far from
+the wreck as the world allows: under a bay in the far east, where one day there would be a fishing village called
+Kurose.
 
-The gentler gods knew what was being done. They kept quiet, because to speak would have meant a war among the
+The gentler gods knew what was being done. They kept silent, because to speak would have meant a war among the
 gods. If the gods had stood aside, or helped, the rescuers would have lifted the wreck, woken its people and taken
 them home, a thousand years after they fell, and none of this story would have happened.
 
