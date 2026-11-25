@@ -273,6 +273,15 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    first: going on foot needs no plate; Sumida's constables, unarmed if he was shown the truth; the plan carries the
    stewards, Shimazu, Mr. Nezu, Hirata's notebook, the tea house, Section Four, Nozomi's promise and Kamo's forty
    days, which run out the week after the anniversary.
+22. **Bell Street's small fills** (part 24). ◇ all, and none changes a secret. If Nozomi promised, the tram in the
+   loop is hers and its doors are hers to keep shut; if she is held, a stranger opens them. Yuu on a roof, if freed;
+   the little ones in the drains, if asked in. Sumida's constables armed or not by what he was shown. The street's
+   fight is extreme, its way out to stop striking, its net Hori, the Soldier's squad and Wren; the warehouse is
+   severe, its way out the rigs' hourly hire, its net hired men who stop for a fallen pilot. The rigs at the
+   warehouse are the scrapyard's lost diggers if it was raided; Shimazu refused the hire if it was spared. If the six
+   stayed on the island or went on foot, there is no hearing. The knight's sword-knot; the Slope's ward purse;
+   Kagami's card; Vetch's last roster. At level 6: a memento from the Slope, or from a family whose child they
+   brought out.
 
 ## 9. Only she can settle
 
