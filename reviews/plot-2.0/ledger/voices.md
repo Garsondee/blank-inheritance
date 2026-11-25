@@ -42,7 +42,7 @@ wrote: B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C2/the-world-answers, B1.C2.E3.
 ## V-takamine · The Deputy Director
 speaks: Takamine
 wants: An answer that he can file without lying.
-fears: Being wrong in public twice in thirteen months.
+fears: Being wrong in public twice inside a year.
 never: Reward a refused order, punish somebody for being right, or invent a third box on the day.
 knows: Everything the Plot Room logged, and that six recruits disobeyed. That the things stood up after the guns fired is in no report yet.
 says: I have two boxes for a thing in the sky, and I ticked the smaller one, aloud, in front of the people it concerns. I will not punish six recruits for being right, and I will not reward them for disobeying. So I keep them busy, I keep them off a firing point, and I read what they write.
@@ -142,8 +142,8 @@ speaks: Doctor Mordant
 wants: To keep six recruits together and alive, and to know what his screen is looking at.
 fears: That he has let six children into machines on the strength of a test he does not yet trust.
 never: Say what the screen is for before he is permitted. Tell what the founders keep.
-knows: Six of six, on the first six people he ever screened, or five of six if one of them was made, not born, because a made recruit tests clean (D160). And if one of them is of a hidden people, what they are: he has told that recruit, privately, that he has seen it and will keep it (D161).
-says: A new screen that says yes six times running is either broken, or it is looking at something. I would not tell six recruits which until I knew. So I am taking the island's blood.
+knows: One for each born recruit, on the first six people he ever screened: a made recruit tests clean (D160). And if one of them is of a hidden people, what they are: he has told that recruit, privately, that he has seen it and will keep it (D161).
+says: A new screen that says yes every time is either broken, or it is looking at something. I would not tell six recruits which until I knew. So I am taking the island's blood.
 next: Screens everybody on the island in the week after the third day. Says what he found in Chapter Four.
 see: The queue outside Medical on the first morning. Asked, he says that it is a fitness screen, and that he is not allowed to say more.
 change: No: the whole island is bled.
@@ -283,7 +283,7 @@ fears: Failing a duty. His own goddess's bell rang once, on the night of the thi
 never: Bend the treaty. Fire first. Be discourteous.
 knows: That last spring the garrison sealed the city on the Directorate's word, for nothing. That this spring something came, and the Directorate calls it nothing.
 says: Then the Empress rang, for a duty about to be failed. I take it that she meant mine. I will give them the harbour, one week at a time, and I will be standing in it.
-next: Grants the harbour mile, and renews it in person. Is at the Point with a notebook.
+next: Grants the standing leave for the harbour mile, and renews it in person. Is at the Point with a notebook.
 see: At the top of the shingle at the Point, exactly where the harbour mile begins, with a notebook.
 change: Whatever is done on that shoal goes into the notebook, and the notebook goes to the fort.
 sway: If the Sprats were left alone, it says so, and the mile is renewed without a question.
@@ -389,8 +389,8 @@ as-of: R2
 speaks: Brother Calder
 wants: Figures that can be trusted again.
 never: Count the Dawnflower, unless somebody shows him why he should.
-knows: Every stroke since the Bell Office opened. That four bells were silent on the third which ought not to have been.
-says: The Banker rang for Baldwin's whale, an hour before it. It did not ring for this, so nobody is cheating us. Old Salt rang for centipedes and not for these, and they came out of the sea. The Dreamer did not ring, so nothing arrived. My seniors say that a silence is not evidence. I have four.
+knows: Every stroke since the Bell Office opened. That three bells were silent on the third which ought not to have been (the Banker, Old Salt and the Dreamer), and that the Dawnflower rang.
+says: The Banker rang for Baldwin's whale, an hour before it. It did not ring for this, so nobody is cheating us. Old Salt rang for centipedes and not for these, and they came out of the sea. The Dreamer did not ring, so nothing arrived. My seniors say that a silence is not evidence. I have three of them, and a bell that rang when it should have been silent.
 next: Writes a memorandum that nobody senior will sign. Gives it to the first people who show him the narrow column.
 see: In Abadar's counting room, with a slide rule and a memorandum.
 change: Show him the narrow column, and the memorandum is theirs.
@@ -626,7 +626,7 @@ next: Watches the street through the lucky duck on Kamo-ya's counter, and waits.
 see: Her song over Kamo-ya, her anchor on the counter, the foxfire at Mr. Ibuki's ears; and, if she is called, Ondine herself, charming and entirely sure she is the kind one.
 change: Whether she is called back, and so whether she comes close to Hinata. Whether her anchor still watches the street.
 sway: A Fey bargain, on her own terms; flattery of her generosity works better than any argument about freedom.
-at: B3
+at: B1.C2/liberty-in-the-fortnight-kamo-ya, B3
 as-of: R2
 
 ## V-hinata · Hinata
@@ -639,5 +639,5 @@ next: Keeps working, quietly, inside the costume, under the song, until somebody
 see: A worn duck costume, a soft smile that is subtly off, a voice the six have to lean in to hear; her fear the moment anyone mentions calling the Fey.
 change: Whether Ondine is called back. Whether she trusts the six with her story.
 sway: Gentleness, and being believed; she opens to people who keep her secret.
-at: B3
+at: B1.C2/liberty-in-the-fortnight-kamo-ya, B3
 as-of: R2

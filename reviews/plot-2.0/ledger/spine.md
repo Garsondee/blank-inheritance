@@ -485,7 +485,7 @@ line: Sarenrae stands in its way and loses an arm. She says she can still feel h
 ## E-last-portal · The last portal, and the thing on the deck
 when: 4721-06-20T05:00 | 20 Sarenith, before dawn 4721
 what: The four step out of the last portal onto the cargo deck. Something sixteen days old is there
-leaves: Your old GM notes kept a boss beyond that portal, "the ancient alien god", which the table never reached. It can be the newborn swarm. When they beat it, it comes apart into a dark slick and runs east. The four never knew what it was
+leaves: The newborn swarm, waiting beyond the last portal: the boss that the old table never reached. The four fight it, or run past it; beaten, it comes apart into a dark slick and runs east. The four never knew what it was
 mark: ● the boss · ◇ what it was
 told: P1.8, F8
 
@@ -509,7 +509,7 @@ line: The council and the goddess decide to tell nobody that the taken are alive
 
 ## E-eleven-days · Eleven days of bells, and the walls of names
 when: 4721-06-21..4721-07-02 | 21 Sarenith to 2 Erastus 4721
-what: For eleven days every temple in Absalom rings at the same hour. Monuments are raised with the names of the lost: one in Absalom, near Sarenrae's temple, and later one on the island at Kurose. Each year, in the days of the anniversary, an honour guard speaks every name aloud. It takes days
+what: For eleven days every temple in Absalom rings at the same hour. Monuments are raised with the names of the lost: one in Absalom, near Sarenrae's temple, and later one on the island at Kurose. Each year, in the days of the anniversary, an honour guard speaks every name aloud. The reading takes seventeen days, one for each day the rift ran
 leaves: The roll of the lost. Two names have been cut out of the stone
 mark: ◆ the monuments and the honour guard · ◇ the bells, the two names
 told: P1.8
@@ -616,7 +616,7 @@ line: The Directorate is founded, to be at the next rift and to make the answer 
 ## E-two-kept · The two who came back are kept
 when: 4726 | 4726, after
 what: The two who came out of the rift cannot be let go, because they are the living proof of what was sealed, and cannot be punished, because they did nothing but hold a line until it took them. The Council has its physicians put the ship's own medicine into their blood, from the jars brought out of the opened ship, with whatever magic will hold it there. They stop growing old
-leaves: Two human mages who are with the four in every flashback. The machines in their blood must be fed, and the feed is in the Council's keeping
+leaves: Two who are with the four in every flashback, of their players' own classes and pasts (D163). The machines in their blood must be fed, and the feed is in the Council's keeping
 mark: ◆ D81: kept ageless, by magic and the mitflit serum · ◇ the year; that it is also a hold on them
 told: P1.9, F3
 
@@ -1100,6 +1100,6 @@ told: P1.13/the-machines-nobody-could-wake, P1.15
 ## E-nozomi · Nozomi walks out, and the intake is brought forward
 when: 4921-03~ | Spring 4921, a week or two before the letters go out
 what: Nozomi, the best pilot of last year's intake and the leader of Section Four, goes to one of Kiri's shows, and at the end of it is given a lens. The next morning she hands in her brassard and walks out over the causeway. Cicada and the police clash on the harbour road, and Sap is spilled there. The island moves everybody up a rung: Section Four onto harbour patrol a year early, and the drains to the next intake, which is brought forward two weeks
-leaves: The letters, stamped BROUGHT FORWARD; the REFUSED SERVICE notice outside the adjutant's office
+leaves: The letters, stamped BROUGHT FORWARD; the LEFT SERVICE WITHOUT LEAVE notice outside the adjutant's office
 mark: ● Nozomi · ◆ N053: she walked out of a service she was already in · ◇ the date; the island moving everybody up a rung
 told: P1.15, E0, B1.C2.E4.S3

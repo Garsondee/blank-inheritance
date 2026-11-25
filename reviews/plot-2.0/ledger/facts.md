@@ -60,7 +60,7 @@ Each counted from the spine. Book One's spans count from 4921, Book Four's from 
 | Section Four | Second-years: a year ahead of the six, and a little over a year on the island | plot (the Canteen) | L6233, Kage's "two years": wrong |
 | The booking office's calendar | Read in Chapter 4, about four weeks after the first morning | plot | L3597, "Months later": "weeks later" |
 | The gods in the dark | Since the first night, −5293, when Azlant's city stood | spine; Part One | L9071, "since before the first city was built": wrong |
-| Hyuck's bodies | His sixth or seventh, each won in his people's wrestling match of wills | his card; S-hyuck | L1427: kept as his card has it |
+| Hyuck's bodies | He has lost count: his sixth, he says, or his seventh, each won in his people's wrestling match of wills | his card; S-hyuck | L1427: once a plain count; now his own guess (8.34), in DEPTH.md, his card and S-hyuck |
 
 ## 4. Counts
 
@@ -82,7 +82,7 @@ Each counted from the spine. Book One's spans count from 4921, Book Four's from 
 | Brother Calder's silences on the third day | Three bells silent that ought not to have been (the Banker, Old Salt, the Dreamer), and the Dawnflower, which rang | plot (the bell-post) | L4503 and L4729, "four bells were silent" |
 | The crates | Three, tipped off the island's point on the morning of the first day, as the ferry sees. One was grey, and held Sap | plot (the Road In, live) | L3882, "the day before they arrived", and L4068, "three days ago": both wrong; L5021, "the grey crates": one |
 | The freelances | Hundreds, and more on every ferry | Part One 15 | L3544, "a thousand armed strangers" |
-| The stewards in Bell Street | Three companies, thirty each: ninety | plot (Bell Street, the newest and fullest) | L6406 and L6664, "thirty": they mean one company, or all ninety |
+| The stewards in Bell Street | Three companies, about a hundred between them (the Second Dawn forty, the Ninth Hour thirty) | plot (Bell Street, the newest and fullest) | "Thirty" a company and "ninety", and "thirty" for all of them at the booking office, Getting there first and the plan on the bench: all now about a hundred (8.34, and the third sweep) |
 | The Ninth Hour | Brother Nine's thirty | plot (Faces in the crowd) | L5194, "forty more swords": the hall's other swords, not the Ninth Hour; say so |
 | Cicada's circle | About forty, who meet at the tea house's Thursday "private party" and fill Kiri's back room in Chapter 3: one circle | plot; ◇ that they are one | L4926 against L2318 |
 | The Young One's signs by Chapter Four | Four: on the range, on the Apron, one quiet question in the Lance's ready room, an open hatch at the fish market | plot (Chapter 3, which lists them) | L4177, "the first of three" |
@@ -190,7 +190,7 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Directorate "which has machines"; a Fey called by three knocks and a bowl of milk at midnight; the lucky duck sings
    wherever it is taken, and Ondine watches what it watches; Gon's coupons; a gnome hears the Bleaching in the song. At
    the race: two unnamed technicians from the labs keep the book; Tomo and Taka a side book; Nobu's tiny saddles; Wren
-   calls it; a week's pay to enter; a mitflit needs half a capful.
+   calls it; a week's allowance to enter (8.34); a mitflit needs half a capful.
 13. **Episode Three's small fills, Scenes 1 to 4** (part 15). ◇ all, and none changes a secret. The Empress's temple
    signs the bell-post's statement without a pause, because her stroke fell on the fourth day's count. If they
    obeyed, the papers' photograph is the waterfront after, with no name for the pilots; on the hill Dame Sabine asks
@@ -229,7 +229,7 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    mitflit's name wrong, and gives a dented flight helmet, a bottle that mends and a tin of paint. The benefactors
    have paid since the island was poured; the third day was not three weeks before; the delegation meets the six in
    the officers' mess; Mr. Croglang's hamper holds one thing that one recruit needed; the exact questioner gives a
-   card. The elf plays his instrument in the Blue Pigeon's band at night (D135), the instrument left to be named at the table, and
+   card. The elf plays his flute in the Blue Pigeon's band at night (D135; named in 8.34), and
    Suzume knows and never sells it. The third answer takes the crates as well, and one holds a lens; a raid's
    strongbox brings the city's reward; Suzume's card; the Pigeons keep a cloakroom for hidden people; a mitflit
    recruit walks into the back room unseen.
@@ -269,7 +269,8 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    still. A made recruit's result was clean, and the doctor tells them first. Visiting Day: Mr. Kudo alone if Shinobu
    is held; Hanae's plate for Nozomi, carried in by Lance Six; Nozomi free on the causeway for an hour. The tarp, by
    the Boss's ruling on D160 and D182: the machines wake for those who carry the marker; nothing says why; the fitter
-   marks a mitflit recruit's waking and says nothing; the machine left over goes to the Young One. Getting there
+   marks a mitflit recruit's waking and says nothing; the machine left over goes to the Young One, if one of
+   the six kept their own or was made (8.34). Getting there
    first: going on foot needs no plate; Sumida's constables, unarmed if he was shown the truth; the plan carries the
    stewards, Shimazu, Mr. Nezu, Hirata's notebook, the tea house, Section Four, Nozomi's promise and Kamo's forty
    days, which run out the week after the anniversary.

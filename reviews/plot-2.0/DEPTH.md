@@ -1912,7 +1912,7 @@ evening.
 (Two powers are not in the table, because kindness does not win them. The mayor's office and Croglang Works are
 friendly from the first day, whatever the six do, and that is the danger.)
 
-(Why this is not a points system. Published adventures count their conversations like fights, so that what a
+(Why this is not a points system. Many published adventures count their conversations like fights, so that what a
 player actually says does not matter. Nothing here is counted. A good speech passes without a roll, as it does in
 every scene of this Book, and a standing moves when a group has a reason to remember the six. A deed that pleases
 one group and angers another moves both, each by one step, and both are written down.)
@@ -4651,8 +4651,8 @@ sea, at floats. A test siren sounds. The gulls lift off the water all together.
 The last float does not sink.
 
 (The gnoll is Hyuck, a founder, test-piloting the worst prototype on the island. Nobody names him. It is not the
-body your old players knew: it is his sixth or seventh. Four of them will know that laugh all the same, and may
-notice that there seems to be more than one of it.)
+body your old players knew: it is his sixth, he says, or his seventh. Four of them will know that laugh all the
+same, and may notice that there seems to be more than one of it.)
 
 (Ways it can go, and what to do.
 - **None of the six took a Frame.** Kage makes it the vehicles against the clock instead, and sets the time hard,
@@ -8653,8 +8653,8 @@ prouder of it than of anything he has done.
 long before they go to space, so that space becomes a way to change the lives of people they know. Every port of
 call in Book Five starts as a neighbour's problem on this page.)
 
-(And the stewards are the first half of a trap. Thirty armed amateurs will be in the side streets of Bell Street
-next week, and Mr. Croglang has paid for them.)
+(And the stewards are the first half of a trap. About a hundred armed amateurs will be in the side streets of Bell
+Street next week, and Mr. Croglang has paid for them.)
 
 **The square.** The fish market's forecourt, with bunting, a brass band and a ribbon. Mayor Okabe has a pair of
 gilt scissors, and a voice that needs no loudhailer. The hired crowd is three hundred strong, and cheers on a
@@ -9097,9 +9097,9 @@ two tram stops away, where another section will be sent; and a chemical warehous
 emptied while every eye is elsewhere.
 
 (How the six are set up, so that this night pays off for Evangeline and Baldwin, and against Cicada, the
-Directorate and the city. Two hidden hands have arranged Bell Street. His money has put thirty brave amateurs in
-the side streets. Her signature has put six frightened recruits in the middle of it, in machines, with live
-ammunition, against orders. Neither of them needs to do anything more. In this city that is enough to make a
+Directorate and the city. Two hidden hands have arranged Bell Street. His money has put about a hundred brave
+amateurs in the side streets. Her signature has put six frightened recruits in the middle of it, in machines, with
+live ammunition, against orders. Neither of them needs to do anything more. In this city that is enough to make a
 massacre, and they both know it.)
 
 (What a massacre is worth to him. Cicada is bloodied at its own memorial, and loses the last of its patience. The
@@ -9138,7 +9138,7 @@ already written.
 A table that stays together chooses which two to lose.)
 
 (What carries into the plan. It is laid on the fitter's bench with everything the six have made this Book.
-- **The stewards.** If anybody asked who pays for them, the six know that Croglang Works has thirty armed amateurs
+- **The stewards.** If anybody asked who pays for them, the six know that Croglang Works has about a hundred armed amateurs
   in the side streets. Nobody else on the plan does.
 - **Shimazu,** if she is in their debt: her rebuilt parts are on the six's machines, and she has told them the
   night a cart delivers. It is not this night.
@@ -11613,8 +11613,8 @@ Book One, he has had a year to live with it, and today he says the rest.)
 
 ### A name
 
-One of the Returned, a mage of 4721, stops in front of a photograph of the benefactors' delegation, and says a
-name that has been dead for ninety-two years.
+One of the Returned, who was taken in 4721 and knew the face then, stops in front of a photograph of the
+benefactors' delegation, and says a name that has been dead for ninety-two years.
 
 (Now the six know what four of your players have known since Founding Day: Mr. Croglang is William Charles
 Baldwin. The world does not, until the ransom.)
@@ -12051,7 +12051,7 @@ gathers round the gun, and finishes it for him.
 
 The rift opens over Kurose.
 
-All twenty bells stop. One goes on.
+All twenty bells ring. Nineteen stop. One goes on.
 
 (The Dawnflower, alone, as on the morning after Aoi died. There is still somebody who can be saved. By now your
 players know to listen to it.)

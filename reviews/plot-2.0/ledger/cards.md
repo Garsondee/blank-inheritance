@@ -13,12 +13,12 @@ A card says only what `DEPTH.md` says. Nothing here was taken from the old plot.
 ## hyuck · Hyuck
 kind: person
 names: Hyuck | the Test Pilot | the Harbour Gnoll
-is: A founder: a gnoll, who talks to his ancestors. He is in his sixth or seventh body, each won in his people's wrestling match of wills, and he carries the spirits of the young gnolls who lost to him and stayed. On the island he is only the Test Pilot: the worst one it has, in the worst machine it has. In Book One he teaches the six what is in no manual. He is also the hero of the harbour statue, which the city calls the Harbour Gnoll and takes for an unknown pilot of Whale Night: it shows a body he no longer wears. He has carried the bead in his coat for two hundred years.
+is: A founder: a gnoll, who talks to his ancestors. He has lost count of his bodies (this is his sixth, he says, or his seventh), each won in his people's wrestling match of wills, and he carries the spirits of the young gnolls who lost to him and stayed. On the island he is only the Test Pilot: the worst one it has, in the worst machine it has. In Book One he teaches the six what is in no manual. He is also the hero of the harbour statue, which the city calls the Harbour Gnoll and takes for an unknown pilot of Whale Night: it shows a body he no longer wears. He has carried the bead in his coat for two hundred years.
 
 ## rupiah · Rupiah
 kind: person
 names: Rupiah
-is: A founder: an elf oracle, the son of elvish nobility, who asked the gods where it would happen again. The elf at the far end of the platform, who watches and does not speak. He is the administrator, and the stern boss, and at night, incognito, he plays his instrument in the city: in Book One he takes charge of the benefactors' visit, and asks the six for an account of the third day that is worth paying for.
+is: A founder: an elf oracle, the son of elvish nobility, who asked the gods where it would happen again. The elf at the far end of the platform, who watches and does not speak. He is the administrator, and the stern boss, and at night, incognito, he plays his flute in the city: in Book One he takes charge of the benefactors' visit, and asks the six for an account of the third day that is worth paying for.
 
 ## shucks · Shucks
 kind: person
@@ -45,7 +45,7 @@ is: A demon that feeds on knowledge, carried by Anabala since about 4165, in an 
 ## the-two · The two who came back
 kind: person
 names: the two who came back | the two who came out
-is: Two of the people the council threw across the island to hold the rift in 4721: mages who held a splinter shut, or those who stayed to protect them, or adventurers who would not leave, as their players choose (any class, D163). Taken by the rift and brought out at the Proof, they come out with a sort of amnesia, and their memories come back slowly. They are your two new players' flashback characters, and theirs entirely: nothing rests on who they are until you have asked those players for a class and some basic details, and their sheets are made for them and handed over complete (D164). The Council has kept them ageless since 4726, on the ship's own medicine and by magic, so they are with the four in every flashback. They are alive in 4921. What they have been doing is asked of their players.
+is: Two of the people the council threw across the island to hold the rift in 4721: mages who held a splinter shut, or those who stayed to protect them, or adventurers who would not leave, as their players choose (any class, D163). Taken by the rift and brought out at the Proof, they come out with a sort of amnesia, and their memories come back slowly. They are the two new players' flashback characters, and theirs entirely: nothing rests on who they are until you have asked those players for a class and some basic details, and their sheets are made for them and handed over complete (D164). The Council has kept them ageless since 4726, on the ship's own medicine and by magic, so they are with the four in every flashback. They are alive in 4921. What they have been doing is asked of their players.
 
 # The enemies, and the lost
 
@@ -127,7 +127,7 @@ is: The comms officer: the voice in the six's ear, who gives them the facts and 
 ## vetch · Section Officer Vetch
 kind: person
 names: Vetch
-is: The six's section officer: petty, frightened of his superiors, and never once right on the merits. On paper he stays their officer until Bell Street. He knows every form on the island, and in Book Four that is what gets a city out by one road.
+is: The six's section officer: petty, frightened of his superiors, and hardly ever right on the merits. On paper he stays their officer until Bell Street. He knows every form on the island, and in Book Four that is what gets a city out by one road.
 
 ## brack · Hulda Brack
 kind: person
@@ -179,7 +179,7 @@ is: A tengu of Section Four, its best shot and its sharpest tongue. He says out 
 ## oto · Big Oto
 kind: person
 names: Big Oto
-is: A tanuki of Section Four: enormous, cheerful and always hungry. He cannot hold a grudge, so he is the first of his section to like the six.
+is: A tanuki of Section Four: enormous, cheerful and always hungry. He has never held a grudge for long, so he is the first of his section to like the six.
 
 ## hanae · Hanae
 kind: person
@@ -264,7 +264,7 @@ is: A dwarf of the honour guard in the hall of names, who polishes the brass rai
 ## silver-heron · Silver Heron
 kind: person
 names: Silver Heron | Lance Two
-is: Lance Two of the Duty Lance: an elf of a hundred and ninety, the oldest pilot on the island, decorated twice for punctuality and never for anything else.
+is: Lance Two of the Duty Lance: an elf of a hundred and ninety, the oldest pilot in the Duty Lance, decorated twice for punctuality and never for anything else.
 
 ## iron-plum · Iron Plum
 kind: person
@@ -279,7 +279,7 @@ is: Lance Five: a tengu who poses for every camera. Kage Ibuse would give an eye
 ## thimble · Thimble
 kind: person
 names: Thimble | Lance Seven
-is: Lance Seven: a halfling, the smallest pilot in the biggest machine, who sits on two cushions and never speaks in public.
+is: Lance Seven: a halfling, the smallest pilot in the biggest machine, who sits on two cushions and hardly ever speaks in public.
 
 ## mitsu · Thunderclap Mitsu
 kind: person
@@ -306,7 +306,7 @@ is: A stage magician, and one of Manako's four lieutenants. She was in Bell Stre
 ## soldier · The Soldier
 kind: person
 names: the Soldier | Kuze
-is: One of Manako's four lieutenants, once a Directorate instructor called Kuze, who taught half the island its first falls: the worthy opponent. He was in Bell Street last spring, and did nothing. His squad's count of the dead is nought. He breaks off any fight to save a life, and that is the only way he is ever beaten.
+is: One of Manako's four lieutenants, once a Directorate instructor called Kuze, who taught half the island its first falls: the worthy opponent. He was in Bell Street last spring, and did nothing. His squad's count of the dead is nought. He breaks off any fight to save a life, and that is the surest way to beat him.
 
 ## fixer · The Bookkeeper
 kind: person
@@ -398,7 +398,7 @@ is: The patient clerk of the Bell Office. A friend at her hatch is worth more th
 ## kudo · Mr. Kudo
 kind: person
 names: Mr. Kudo | Kudo
-is: A tengu booking clerk at the ferry terminal, and the father on the radio, whose daughter Shinobu is held without charge.
+is: A tengu booking clerk at the ferry terminal, and the father on the radio, whose daughter Shinobu was held three weeks without a hearing, and then charged under the Calm Statute.
 
 ## shinobu · Shinobu
 kind: person
@@ -433,7 +433,7 @@ is: The lieutenant of Minkai's harbour garrison: stiff, correct and twenty-six. 
 ## ibuki · Mr. Ibuki
 kind: person
 names: Mr. Ibuki | Ibuki
-is: The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests. He does not know where his tips come from. Why he cannot lie is a Fey's curse he turned to his advantage (S-ibuki-curse, C83).
+is: The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests. He knows that his tips come from Mr. Pell, of the steelworks, and nothing of why. Why his lies show is a Fey's curse he turned to his advantage (S-ibuki-curse, C83).
 
 ## pell · Mr. Pell
 kind: person
@@ -808,7 +808,7 @@ is: The greatest empire of its age. The history books say a star drowned it. Its
 ## minkai · Minkai
 kind: place
 names: Minkai
-is: The country Kurose belongs to. It gave the Directorate the Rock, on condition that on the day the city is sealed.
+is: The country Kurose belongs to. It gave the Directorate the Rock on one condition: on the day the end comes, the city is sealed.
 not: Menkai
 
 ## otari · Otari

@@ -12,7 +12,7 @@ kept apart on purpose:
 `roads` are the scenes that plant or carry it, as ids from `ledger/plan.md`. `rests` names the events it stands
 on, from `ledger/spine.md`. `old-campaign` means four of your players already know it from their own table.
 
-Marks: ● canon, your Core, or your old campaign · ◆ yours, with the decision · ◇ mine, to strike.
+Marks: ● from before Plot 2.0 (the old canon, your Core, or your old campaign), kept as this record's history and never a reason to open those files (D76) · ◆ yours, with the decision · ◇ mine, to strike.
 
 # The oldest secrets
 
@@ -196,7 +196,7 @@ rests: E-otari, E-charter, E-picture, E-commander, E-statue
 mark: ● the four · ◆ D138: the four courtesies, the draped chairs, and the Harbour Gnoll
 
 ## S-hyuck · How a gnoll lives two hundred years
-truth: Hyuck's people let a younger gnoll challenge a worthy elder to a wrestling match of wills. The winner has the younger body. A younger loser's spirit stays with the victor or fades. An elder who loses must follow the winner as an adviser. Hyuck has never lost. He is in his sixth or seventh body, and carries the spirits of those who lost to him and stayed.
+truth: Hyuck's people let a younger gnoll challenge a worthy elder to a wrestling match of wills. The winner has the younger body. A younger loser's spirit stays with the victor or fades. An elder who loses must follow the winner as an adviser. Hyuck has never lost. He has lost count of his bodies (his sixth, he says, or his seventh), and carries the spirits of those who lost to him and stayed.
 cover: A loud test pilot whom nobody can quite account for.
 holders: the founders.
 table: B2.C7/the-challenge
@@ -297,7 +297,7 @@ mark: ◆ D17, D18, D32, D71, D86, D88, D103, D104 · ◇ thirty-six years; the 
 ## S-broom · Whose broom the six are
 truth: Every polite request from the city in Book One comes from the mayor's liaison office, on a tip from Mr. Pell of Croglang Works. Each raid breaks a gang that sold Cicada a service, and the gang's trade is then bought up under new management. By Bell Street the man who owns the steelworks may own the tugs, the night rooms, the permits and the arms as well, and the six did it for him.
 cover: A grateful city asks its new heroes for help with its gangs.
-holders: Baldwin · Mr. Pell. The mayor does not look closely at his tips, and Mr. Ibuki knows nothing.
+holders: Baldwin · Mr. Pell. The mayor does not look closely at his tips, and Mr. Ibuki knows only that the tips come from Mr. Pell, and nothing of why.
 table: B2.C7/founding-day
 six: B3.C9/the-audit
 world: never
@@ -307,7 +307,7 @@ mark: ◆ D09, N026 · ◇ the broom, Mr. Pell, and new management
 strike: The raids are what they seem, and the gangs stay as they are.
 
 ## S-lifeboat · The mayor's lifeboat
-truth: Mayor Okabe is building, in secret, a way to empty Kurose on the day the end comes, against the Bargain, which seals the city, and the Calm Statute, under which telling the city to get ready would be raising a panic. Its boats are the Salt Dogs' tugs: City Hall quietly pays Dry Jiro to honour every brass tally, and buys tallies for families who cannot afford one, and in return looks away from the gang's smuggling. Every household from elsewhere in Mrs. Sen's book has a place in it. The half he could file, the trams and the roads, is the plan on Vetch's desk in Book Four. He has told nobody, least of all Mr. Ibuki, who cannot lie.
+truth: Mayor Okabe is building, in secret, a way to empty Kurose on the day the end comes, against the Bargain, which seals the city, and the Calm Statute, under which telling the city to get ready would be raising a panic. Its boats are the Salt Dogs' tugs: City Hall quietly pays Dry Jiro to honour every brass tally, and buys tallies for families who cannot afford one, and in return looks away from the gang's smuggling. Every household from elsewhere in Mrs. Sen's book has a place in it. The half he could file, the trams and the roads, is the plan on Vetch's desk in Book Four. He has told nobody, least of all Mr. Ibuki, whose lies show.
 cover: A showman mayor, who says that Kurose is open for business.
 holders: the mayor · Dry Jiro, who knows that City Hall pays for his tallies, and not what else is in the plan.
 table: B1.C2.E3.S7
@@ -364,7 +364,7 @@ table: B1.C4/bell-street
 six: B1.C4/bell-street
 world: never
 roads: B1.C1.E1.S5, B1.C1.E1.S8, B1.C1.E2.S7, B1.C2.E3.S2, B1.C3/kiris-card-and-her-show, B1.C4/the-discredited-papers, B1.C4/bell-street, B1.C2.E4.S6
-pays: At Bell Street somebody finally does what it asks, and it stops. At the Second Impact twenty bells stop, and it goes on.
+pays: At Bell Street somebody finally does what it asks, and it stops. At the Second Impact all twenty ring, nineteen stop, and it goes on.
 rests: E-hill, E-six-changes, E-envoy-dawnflower, E-envoy-dawn-bell
 mark: ◆ D13, D69, D72 · ◇ its history since Whale Night; the blind day
 
@@ -443,7 +443,7 @@ rests: E-congress, E-shigure-an, E-column
 mark: ● he founded Cicada · ◆ D127: he lies if he needs to, and is right about what he has seen · ◇ the three stages; when he lies, for whom, and his one tell
 
 ## S-young-one · Cicada's source on the island
-truth: The youngest pilot of the Duty Lance, and its best, is Cicada's source inside the island: Lance Six, whom the papers call the Young One. He saw the sky at one of Aoi's evenings. Masked, he is one of Manako's lieutenants, and in Book III he kills a man. He is not evil, and he is not Taka. He carries the marker, so he can in time pilot a Gen Two.
+truth: The youngest pilot of the Duty Lance, and its best, is Cicada's source inside the island: Lance Six, whom the papers call the Young One. He saw the sky at one of Aoi's evenings. Masked, he fights for Manako, and in Book III he kills a man. He is not evil, and he is not Taka. He carries the marker, so he can in time pilot a Gen Two.
 cover: The Duty Lance's star: the best young pilot on the island.
 holders: Manako's other lieutenants · Nozomi, whom he took to the show, and who keeps it for him (D162).
 table: B3.C12/the-list
@@ -479,7 +479,7 @@ mark: ◇ that the Anchor keeps it, and that Hori is first on it
 # The Directorate
 
 ## S-marker · What "irregular" means
-truth: The marker in the six's blood is a trace of mitflit descent, thinned over generations. It is why the Gen Two machines answer them. It is common: many people in Kurose carry it, and many across Golarion. Six in one section, or five if one of them was made, is luck, and nothing more. A recruit who was made, not born (an android, an automaton, a poppet), has no mother's line and no marker, and tests clean (D160).
+truth: The marker in the six's blood is a trace of mitflit descent, thinned over generations. It is why the Gen Two machines answer them. It is common: many people in Kurose carry it, and many across Golarion. Every born recruit of the six carrying it, all in one section, is luck, and nothing more. A recruit who was made, not born (an android, an automaton, a poppet), has no mother's line and no marker, and tests clean (D160).
 cover: "Irregular. Nothing to worry about."
 holders: Doctor Mordant · Rand · Anabala · Evangeline, who read the sheet.
 table: B2.C6/the-gathering
@@ -553,9 +553,9 @@ pays: A table that knows who Manako is, and says nothing, is on a clock it canno
 mark: ● a briefing quotes a private message · ◇ the clause
 
 
-## S-ibuki-curse · Why Mr. Ibuki cannot lie
+## S-ibuki-curse · Why Mr. Ibuki's lies show
 truth: The foxfire at his ears when he says anything untrue is a curse. Six years ago (4915) Ondine Ninebells, a Fey of great power, came to Kurose hunting servants who had run from her household in the First World: a gnome family. Ibuki, then a junior clerk at City Hall's register of residents, looked her in the eye, lied beautifully, and sent her the wrong way. When she found out she cursed him, so that no lie of his would ever pass unseen again, meaning to break him and make him unemployable in politics (C87). He has never told anyone why. So the most honest man in City Hall is honest because he once told the bravest lie in the city. He was clever enough to make it his fortune: the one honest man in City Hall, the keeper of the mayor's book of promises.
-cover: All of City Hall knows that he cannot lie. Nobody asks why.
+cover: All of City Hall knows that his lies show. Nobody asks why.
 holders: Mr. Ibuki · Ondine Ninebells, the Fey who cursed him (C86, C87) · the gnome family he saved, who never learned his name.
 table: never
 six: never
@@ -566,7 +566,7 @@ mark: ◆ C83 · ◇ the quarrel's details, and who the Fey is
 
 ## S-ibuki-free · Mr. Ibuki can lie, once the curse is lifted
 truth: If the six help Mr. Ibuki undo his curse, he can lie to everyone without being detected, and he tells nobody that this has changed. City Hall, the mayor and the six go on trusting the foxfire that is no longer there.
-cover: He is still the man who cannot lie.
+cover: He is still the man whose lies show.
 holders: Mr. Ibuki, once it happens.
 table: never
 six: never
@@ -582,6 +582,6 @@ holders: Hinata · her family · Ondine, in part: she is watching, and has not f
 table: never
 six: never
 world: never
-roads: B1
-pays: In the errand, "call the Fey back" stops being a joke: Hinata begs the six not to. Later, lifting Mr. Ibuki's curse means facing Ondine for both of them, the clerk who lied and the girl he lied for, who have never met.
+roads: B1.C2/liberty-in-the-fortnight-kamo-ya, B3
+pays: At Kamo-ya, "call the Fey back" stops being a joke: Hinata begs the six not to. Later, lifting Mr. Ibuki's curse means facing Ondine for both of them, the clerk who lied and the girl he lied for, who have never met.
 mark: ◆ C87, C88 · ◇ the year, her age, the register, the costume as a hiding place
