@@ -40,6 +40,7 @@ export function teamWordsOnPages(repo) {
   return out;
 }
 import { findHonesty, mask } from './honesty.mjs';
+import { refreshProfiles, withoutBuilt } from './profiles.mjs';
 
 /**
  * Where DEPTH.md still names the old form, in any words: "Cannot happen" as a card's field, or a sentence about it
@@ -245,7 +246,15 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
       err('year', `${f}:${lineOf(text, y.index)} prints the year ${y.year}, which is nowhere in the ledger`);
     }
   }
-  const depthYears = new Set(yearsIn(depthText).map((y) => y.year));
+  // the profiles' built blocks print the spine's years, which is not the story telling them (D188)
+  const depthYears = new Set(yearsIn(withoutBuilt(depthText)).map((y) => y.year));
+
+  // ------------------------------------------------------------ the profiles (D188): built from the ledger, never stale
+  if (depthText) {
+    const pr = refreshProfiles(depthText, L);
+    for (const p of pr.problems) err('profile', p);
+    for (const id of pr.stale) err('profile-stale', `the profile of ${id} no longer matches the ledger: its dates, its secrets or where it is told have changed. Write it fresh: node tools/plot.mjs profiles`);
+  }
   const notInStory = new Map();
   for (const e of spine) {
     if (!e.when) continue;

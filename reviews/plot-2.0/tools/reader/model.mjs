@@ -85,6 +85,7 @@ export function splitTitle(title) {
 const ITEM = /^(\s*)(?:[-*]|\d+\.) /;
 const TABLE = /^\s*\|/;
 const RULE = /^\s*---+\s*$/;
+const COMMENT_LINE = /^\s*<!--.*-->\s*$/;
 const cells = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
 
 /** The raw blocks of one section's text: paragraphs, lists (one level of nesting), tables and rules. */
@@ -95,6 +96,8 @@ export function parseBlocks(text, firstLine = 1) {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i += 1; continue; }
+    // a line that is only an HTML comment (a profile's markers, D188) shows nothing
+    if (COMMENT_LINE.test(line)) { i += 1; continue; }
     const at = firstLine + i;
     if (RULE.test(line)) { out.push({ t: 'hr', line: at }); i += 1; continue; }
     if (TABLE.test(line)) {
@@ -127,7 +130,7 @@ export function parseBlocks(text, firstLine = 1) {
           i += 1;
           continue;
         }
-        if (items.length && !TABLE.test(l) && !RULE.test(l)) { items[items.length - 1].md += ` ${l.trim()}`; i += 1; continue; }
+        if (items.length && !TABLE.test(l) && !RULE.test(l) && !COMMENT_LINE.test(l)) { items[items.length - 1].md += ` ${l.trim()}`; i += 1; continue; }
         break;
       }
       out.push({ t: 'list', ordered, items, line: at });
@@ -135,7 +138,7 @@ export function parseBlocks(text, firstLine = 1) {
     }
     const buf = [line.trim()];
     i += 1;
-    while (i < lines.length && lines[i].trim() && !ITEM.test(lines[i]) && !TABLE.test(lines[i]) && !RULE.test(lines[i])) {
+    while (i < lines.length && lines[i].trim() && !ITEM.test(lines[i]) && !TABLE.test(lines[i]) && !RULE.test(lines[i]) && !COMMENT_LINE.test(lines[i])) {
       buf.push(lines[i].trim());
       i += 1;
     }

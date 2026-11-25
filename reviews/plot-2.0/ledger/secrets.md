@@ -195,7 +195,7 @@ pays: It is four courtesies agreed in 4726, kept by a city's politeness, and on 
 rests: E-otari, E-charter, E-picture, E-commander, E-statue
 mark: ● the four · ◆ D138: the four courtesies, the draped chairs, and the Harbour Gnoll
 
-## S-hyuck · How a gnoll lives two hundred years
+## S-hyuck · How Hyuck, a gnoll, lives two hundred years
 truth: Hyuck's people let a younger gnoll challenge a worthy elder to a wrestling match of wills. The winner has the younger body. A younger loser's spirit stays with the victor or fades. An elder who loses must follow the winner as an adviser. Hyuck has never lost. He has lost count of his bodies (his sixth, he says, or his seventh), and carries the spirits of those who lost to him and stayed.
 cover: A loud test pilot whom nobody can quite account for.
 holders: the founders.
@@ -433,7 +433,7 @@ mark: ● the stray
 ## S-manako · Manako founded Cicada
 truth: The kind old man at the corner table founded Cicada, and nobody ever points at him. What he says about the sky is true. To keep his people safe, he lies if he needs to.
 cover: A harmless tea-house owner with a discredited past.
-holders: his four lieutenants · his circle · the doctor, from Chapter Four, who tells nobody. The Directorate has never linked him to the cult.
+holders: his four lieutenants (Kiri, the Soldier, the Anchor and Mr. Nezu) · his circle · the doctor, from Chapter Four, who tells nobody. The Directorate has never linked him to the cult.
 table: B2.C7/the-corner-table
 six: B2.C7/the-corner-table
 world: B3.C12/the-list
@@ -442,10 +442,10 @@ pays: Three stages: suspect, know, name. He is found out by a question that he a
 rests: E-congress, E-shigure-an, E-column
 mark: ● he founded Cicada · ◆ D127: he lies if he needs to, and is right about what he has seen · ◇ the three stages; when he lies, for whom, and his one tell
 
-## S-young-one · Cicada's source on the island
+## S-young-one · The Young One is Cicada's source on the island
 truth: The youngest pilot of the Duty Lance, and its best, is Cicada's source inside the island: Lance Six, whom the papers call the Young One. He saw the sky at one of Aoi's evenings. Masked, he fights for Manako, and in Book III he kills a man. He is not evil, and he is not Taka. He carries the marker, so he can in time pilot a Gen Two.
 cover: The Duty Lance's star: the best young pilot on the island.
-holders: Manako's other lieutenants · Nozomi, whom he took to the show, and who keeps it for him (D162).
+holders: Manako's other lieutenants (Kiri, the Soldier, the Anchor and Mr. Nezu) · Nozomi, whom he took to the show, and who keeps it for him (D162).
 table: B3.C12/the-list
 six: B3.C12/the-list
 world: B3.C12/the-list

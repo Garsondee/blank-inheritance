@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { lf, list, alternatives, depthSections, walk } from './lib.mjs';
+import { withoutBuilt, isComment } from './built.mjs';
 
 // ---------------------------------------------------------------- passages
 
@@ -28,9 +29,11 @@ const squash = (s) => s.replace(/\s+/g, ' ').trim();
 /**
  * DEPTH.md cut into passages: each paragraph, list item, table row, quotation and heading, with the id of the section
  * it stands in (null before the first heading). Whitespace is squashed, so rewrapping a passage does not change it.
+ * The tools' own lines are not passages (D188): a built block is the ledger's words, written fresh from it, so no copy
+ * needs reading because one changed, and a line that is only a comment (a profile's marker) is shown by nobody.
  */
 export function passages(text) {
-  const lines = lf(text).split('\n');
+  const lines = withoutBuilt(lf(text)).split('\n');
   const secs = depthSections(text);
   const out = [];
   let cur = null;
@@ -42,7 +45,7 @@ export function passages(text) {
   lines.forEach((l, i) => {
     while (k + 1 < secs.length && secs[k + 1].start <= i) k += 1;
     const section = k >= 0 ? secs[k].id : null;
-    if (!l.trim()) { flush(); return; }
+    if (!l.trim() || isComment(l)) { flush(); return; }
     const quote = QUOTE.test(l);
     const starts = HEADING.test(l) || ITEM.test(l) || ROW.test(l) || (cur && quote !== cur.quote);
     if (!cur || starts || section !== cur.section) { flush(); cur = { lines: [], section, line: i + 1, quote }; }

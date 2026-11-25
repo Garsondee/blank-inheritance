@@ -1376,5 +1376,5 @@ when: 25 Nov 2026
 where: her message to the Boss Agent, after the organisation research was applied
 summary: The .ignore file, done too. And a profile in DEPTH.md for every plot-critical person, with their timeline and history at the start: at least Baldwin, Evangeline and the four founders, and probably many more, anyone plot-critical or holding important private information to be revealed only at the right time.
 words: 2026-11-25 · "Do the .ignore file too"; "Should we include profiles in DEPTH.md for all the most plot important characters with their timeline / history at the start of that profile?"; "any that are plot critical or who are holding important private information that needs to be revealed only at the correct time"
-status: open
-did: The .ignore file (a68ed787). The profiles to the Plot Agent as D188: each opens with the person's dated events and the secrets they hold with when each is revealed, both built from the ledger so they cannot drift, then who they are, said once. Closed when the profiles are in DEPTH.md.
+status: done
+did: The .ignore file (a68ed787). D188: twenty-four profiles in DEPTH.md's The people, at the end of Part One, and one of the four founders together. Each opens with the person's dated events and the secrets they hold or are, written from the ledger by plot.mjs profiles, then who they are and what they want, moved from The people of Book One and the gallery, which point to them, then where the story tells them. Ondine and Hinata gained cards, and the four founders a card together.

@@ -16,25 +16,25 @@ what `DEPTH.md` says. Nothing here was taken from the old plot.
 kind: person
 names: Hyuck | Hyuck Bonebox | the Test Pilot | the Harbour Gnoll
 is: A founder: a gnoll, who talks to his ancestors. On the island he is the Test Pilot.
-told: P1.7, P1.13/the-test-pilot, B1.C3/the-test-pilots-school
+told: P1.7, P1.12/what-the-night-left-behind, P1.13/the-test-pilot, B1.C3/the-test-pilots-school, P1/hyuck-the-test-pilot
 
 ## rupiah · Rupiah
 kind: person
 names: Rupiah | the Star Singer
 is: A founder: a whisper elf and an oracle. On the island he is the administrator, the elf at the end of the platform.
-told: P1.7, B1/the-people-of-book-one, B1.C3/the-people-who-pay
+told: P1.7, P1.9, B1/the-people-of-book-one, B1.C3/the-people-who-pay, P1/rupiah-the-administrator
 
 ## shucks · Shucks
 kind: person
 names: Shucks | Shucks Mord | Doctor Mordant | Mordant
 is: A founder: a skeleton with a doctor's hands. On the island he is Doctor Mordant, head of Medical.
-told: P1.7, B1/the-gallery, B1.C1.E1.S3
+told: P1.7, P1.13/the-machines-nobody-could-wake, B1/the-gallery, B1.C1.E1.S3, P1/shucks-doctor-mordant
 
 ## rand · Rand
 kind: person
 names: Rand
 is: Shucks's right hand, with a life of its own, hidden in the city with the island's honest archive.
-told: B1/the-people-of-book-one, B3.C11/the-arm
+told: B1/the-people-of-book-one, B3.C11/the-arm, P1/rand
 
 ## anabala · Anabala
 kind: person
@@ -42,7 +42,7 @@ names: Anabala | Anabala Macthata
 born: 4130~
 ages: 591@4721, 791@4921
 is: A founder: a mitflit, the Council's engineer, who designed the Frames.
-told: P1.7, P1.13/the-machines-nobody-could-wake, B2.C6/the-gathering
+told: P1.5, P1.7, P1.9, P1.11/the-machines, P1.13/the-machines-nobody-could-wake, B2.C6/the-gathering, P1/anabala
 
 ## abraxas · Abraxas
 kind: person
@@ -64,13 +64,13 @@ names: William Charles Baldwin | Baldwin | Mr. Croglang | W. Croglang | the Coun
 born: 4676
 ages: 20@4696, 45@4721, 65@4741, 121@4797, 132@4808, 153@4829, 245@4921
 is: Lord of a mining house on Kortos, and armourer to a frightened world. In Kurose he is Mr. Croglang, of Croglang Works.
-told: P1.6, P1.13/the-exile, B4.C14/the-ransom
+told: P1.6, P1.7, P1.12, P1.13/the-exile, P1.13/the-chemist, P1.13/the-fitter, P1.14, B4.C14/the-ransom, P1/william-charles-baldwin
 
 ## keeper · The keeper of the stone
 kind: person
 names: the keeper of the stone | the keeper | the pearl merchant
 is: A living alghollthu, which can wear a human face: the keeper of the stone.
-told: P1.6, B4.C13/the-stone
+told: P1.6, P1.13/the-exile, B4.C13/the-stone, P1/the-keeper-of-the-stone
 
 ## evangeline · Evangeline Bright
 kind: person
@@ -78,7 +78,7 @@ names: Evangeline Bright | Evangeline | the Certifying Fitter | the fitter
 born: 4750~
 ages: 21@4771, 113@4863, 135@4885, 156@4906, 171@4921
 is: A mitflit of the door-keepers' line: the Directorate's Certifying Fitter.
-told: P1.13/the-fitter, B1/the-gallery, B1.C2.E3.S4
+told: P1.4, P1.13/the-fitter, P1.13/the-machines-nobody-could-wake, B1/the-gallery, B1.C2.E3.S4, P1/evangeline-bright
 
 ## manako · Manako
 kind: person
@@ -86,7 +86,7 @@ names: Manako
 born: 4859
 ages: 20@4879, 23@4882, 58@4917, 62@4921
 is: An old chemist, who keeps the corner table at Shigure-an, and founded Cicada.
-told: P1.13/the-chemist, B1/the-people-of-book-one, B1.C1.E1.S8
+told: P1.13/the-chemist, P1.14, B1/the-people-of-book-one, B1.C1.E1.S8, P1/manako
 
 ## aoi · Aoi
 kind: person
@@ -138,7 +138,7 @@ told: P1.1
 kind: person
 names: Takamine | the Deputy Director
 is: The Deputy Director: a fair and careful man.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4, P1/deputy-director-takamine
 
 ## wren · Wren
 kind: person
@@ -164,7 +164,7 @@ names: Nobu
 born: 4862
 ages: 17@4879, 59@4921
 is: The quartermaster.
-told: B1/the-people-of-book-one, B1.C1.E1.S6, B1.C2.E3.S4
+told: P1.13/the-chemist, B1/the-people-of-book-one, B1.C1.E1.S6, B1.C2.E3.S4, P1/nobu
 
 ## taka · Taka
 kind: person
@@ -358,31 +358,31 @@ told: B1/the-people-of-book-one, B1.C1.E1.S10
 kind: person
 names: Kiri | Miss Kiri
 is: A stage magician: one of Manako's four lieutenants.
-told: B1/the-people-of-book-one, B1.C3/kiris-card-and-her-show
+told: B1/the-people-of-book-one, B1.C3/kiris-card-and-her-show, P1/kiri
 
 ## soldier · The Soldier
 kind: person
 names: the Soldier | Kuze
 is: One of Manako's four lieutenants: once a Directorate instructor.
-told: B1/the-people-of-book-one, B1.C3/the-ambush
+told: B1/the-people-of-book-one, B1.C3/the-ambush, P1/the-soldier
 
 ## fixer · The Bookkeeper
 kind: person
 names: Manako's bookkeeper | the bookkeeper | Mr. Nezu | Nezu
 is: A ratfolk, once a bank clerk: one of Manako's four lieutenants, who keeps Cicada's money.
-told: B1/the-people-of-book-one, B1.C3/the-counting-house
+told: B1/the-people-of-book-one, B1.C3/the-counting-house, P1/mr-nezu-the-bookkeeper
 
 ## young-one · The Young One
 kind: person
 names: the Young One | Lance Six | Sora
 is: The youngest pilot of the Duty Lance: Lance Six.
-told: B1/the-people-of-book-one, B1.C2.E3.S3
+told: B1/the-people-of-book-one, B1.C2.E3.S3, P1/the-young-one
 
 ## anchor · The Anchor
 kind: person
 names: the Anchor | Genta
 is: A hungerseed docker: one of Manako's four lieutenants, who runs the street crews.
-told: B1/the-people-of-book-one, B1.C2.E4.S5
+told: B1/the-people-of-book-one, B1.C2.E4.S5, P1/the-anchor
 
 # The city's people
 
@@ -450,7 +450,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S2, B1.C1.E1.S8
 kind: person
 names: Hori | Constable Hori
 is: The constable who fired in Bell Street, and now a night watchman.
-told: P1.14, B1/the-people-of-book-one, B1.C4/bell-street
+told: P1.14, B1/the-people-of-book-one, B1.C4/bell-street, P1/hori
 
 ## sumida · Inspector Sumida
 kind: person
@@ -486,7 +486,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S4
 kind: person
 names: Nozomi
 is: The pilot who walked out of Section Four, and the conductor of the night tram.
-told: E0, B1/the-people-of-book-one, B1/the-night-tram
+told: E0, B1/the-people-of-book-one, B1/the-night-tram, P1/nozomi
 
 ## hirata · Doctor Hirata
 kind: person
@@ -498,7 +498,7 @@ told: B1/the-people-of-book-one, B1.C3/the-interview
 kind: person
 names: the mayor | Mayor Okabe | Okabe
 is: A tanuki, once a fish auctioneer: the mayor of Kurose.
-told: B1/the-people-of-book-one, B1/the-mayors-lifeboat
+told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mayor-okabe
 
 ## the-six · The six
 kind: group
@@ -516,13 +516,25 @@ told: B1/the-people-of-book-one, B1/machines-and-when-they-may-walk
 kind: person
 names: Mr. Ibuki | Ibuki
 is: A kitsune: the mayor's secretary, who runs the Liaison Office.
-told: B1/the-people-of-book-one, B1/the-mayors-lifeboat
+told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mr-ibuki
+
+## ondine · Ondine Ninebells
+kind: person
+names: Ondine Ninebells | Ondine
+is: A Fey of great power from the First World: the illusionist at Kamo-ya, who cursed Mr. Ibuki.
+told: B1.C2/liberty-in-the-fortnight-kamo-ya, P1/ondine-ninebells
+
+## hinata · Hinata
+kind: person
+names: Hinata
+is: The gnome at Kamo-ya: the youngest of the family that ran from Ondine's household.
+told: B1.C2/liberty-in-the-fortnight-kamo-ya, P1/hinata
 
 ## pell · Mr. Pell
 kind: person
 names: Mr. Pell | Pell
 is: Company secretary of Croglang Works: Baldwin's face in Book One.
-told: B1/the-people-of-book-one, B1/the-landlords-broom
+told: B1/the-people-of-book-one, B1/the-landlords-broom, P1/mr-pell
 
 ## banba · Sergeant Banba
 kind: person
@@ -558,7 +570,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S1
 kind: person
 names: Dry Jiro
 is: A catfolk: the boss of the Salt Dogs.
-told: B1/the-people-of-book-one, B1.C2.E3.S7
+told: B1/the-people-of-book-one, B1.C2.E3.S7, P1/dry-jiro
 
 ## sanza · Whistle Sanza
 kind: person
@@ -735,6 +747,12 @@ is: A man who mends radios, of a people nobody is sure of.
 told: B1.C4/the-reopening-rally
 
 # Groups
+
+## founders · The four founders
+kind: group
+names: the four founders | the founders
+is: Hyuck, Rupiah, Shucks and Anabala: the four adventurers of the old campaign, whose charter made the Directorate in 4726.
+told: P1.7, P1.8, P1.9, P1.11, P1.12, P1/the-four-founders
 
 ## directorate · The Directorate
 kind: group

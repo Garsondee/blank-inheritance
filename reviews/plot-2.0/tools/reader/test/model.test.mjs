@@ -31,6 +31,17 @@ test('blocks: paragraphs join their lines, lists keep their continuations, table
   assert.deepEqual(b[2].rows[0].cells, ['1', '2']);
 });
 
+test('a line that is only a comment shows nothing, and ends the paragraph or list before it (D188\'s profiles)', () => {
+  const b = parseBlocks('<!-- profile anna · she -->\n\n<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->\n**Her life, in dates.** From the spine.\n\n- **4900** · Anna is born.\n  She cries.\n<!-- /built -->\n\nA paragraph\n<!-- a note -->\nand another.\n');
+  assert.deepEqual(b.map((x) => x.t), ['p', 'list', 'p', 'p']);
+  assert.equal(b[0].md, '**Her life, in dates.** From the spine.');
+  assert.equal(b[1].items.length, 1);
+  assert.equal(b[1].items[0].md, '**4900** · Anna is born. She cries.');
+  assert.equal(b[2].md, 'A paragraph');
+  assert.equal(b[3].md, 'and another.');
+  assert.ok(!b.some((x) => /<!--/.test(x.md || '') || (x.items || []).some((it) => /<!--/.test(it.md))), 'no comment reaches the page');
+});
+
 test('a paragraph in brackets is an aside for the GM, labelled by its first phrase and by whose it is', () => {
   assert.deepEqual(asideOf('(Mine. A beacon.)'), { label: 'Mine', body: 'A beacon.', kind: 'mine' });
   assert.equal(asideOf('(Yours: the gods were divided.)').kind, 'yours');

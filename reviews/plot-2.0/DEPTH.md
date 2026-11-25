@@ -19,7 +19,9 @@ pages are about twenty-five thousand, and are kept light on purpose.
 **How it is laid out.**
 
 - **Part One is the history,** in order, with years on every heading. Every date in it is kept in
-  `ledger/spine.md`, where a script checks it against this text.
+  `ledger/spine.md`, where a script checks it against this text. It ends with the people: a profile for each
+  person who carries the story, opening with their life in dates and the secrets they keep, which the tools write
+  from the ledger.
 - **Part Two is the story,** by Book, chapter and scene, each with its own heading, so you can always see where
   you are. Where the six gain a level there is a line in bold that says so.
 - **Part Three is afterwards:** what the story is about, and, at the very end, Kept for later, your own words for
@@ -1655,6 +1657,1236 @@ pilot of last year's intake went to a magic show, and walked out.
 
 Six young people have just been sent a letter.
 
+## The people
+
+The people who carry the story, one profile each. A profile opens with the person's life in dates and the secrets
+they hold, or are, with when each comes out. The tools write both from the ledger (`plot.mjs profiles`), so that
+they are always as it stands, and the check fails when they are not. Then who they are and what they want, said
+here and nowhere else. Each ends with where the story tells them: their history in this part, and their deeds in
+the Books. A profile points there, and does not tell it again (D188).
+
+They come in this order: Baldwin, the fitter, and the four founders, together and then each alone; Cicada, and the
+people round it; the island; the city; Kamo-ya; and the keeper of the stone, in the deep.
+
+### William Charles Baldwin
+
+<!-- profile baldwin · he · also: the Baldwins, the house of Baldwin -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- **c. 3850** · A rough hill people build a hold on Kortos called Croglang, with a mine and a crude ironworks.
+  They enslave the mitflits of those hills to dig and build for them.
+- **4071** · Human settlers take Croglang and found the village of Volkheed beneath it. The Baldwin family come
+  with them, and in time put their own name on the hold: Baldwin Manor.
+- **4147** · The mitflits of the old mines are settled as a clan under the new lords' protection.
+- **4612** · A living alghollthu shows a prepared stone to the house of Baldwin, and makes the house its puppet.
+- **4612 onwards** · The house of Baldwin does the creature's bidding for generations, in return for dark favours,
+  and believes itself the master. The creature covets what mitflits make, and cannot bear to keep mitflits. So the
+  Baldwins keep them for it.
+- **4640, 4668** · The son of the head of the house of Baldwin, and his son's son, are each brought to the stone
+  when they come of age.
+- **4676** · William Charles Baldwin is born.
+- **4696** · William Charles Baldwin reads the stone, believes that weapons from the stars killed two gods, and
+  begins to collect mitflits as weaponsmiths.
+- **4697 to 4720** · Baldwin tightens the family's hold on the clan, and sends hunters for more, with a standing
+  order: alive, and with their tools. The mitflits they bring in are told that they have been rescued, and are
+  fed, housed and given a bench. Nobody asks them.
+- **22 Abadius 4710** · The house of Baldwin buys two hundred pounds of cold iron for its foundry, and asks for it
+  early, in the years the workshops fill with the weaponsmiths he is collecting. It goes into nails in every
+  outside door of the manor and its works, and into the bars on every window. The clan is told that it keeps
+  intrusive, dangerous fey out of its home. It keeps the clan in, because they will not pass it, and would rather
+  invent, or make a weapon, than tamper with what stands between them and their freedom.
+- **Pharast 4721** · The old campaign: four adventurers meet at Otari and take the mitflits' side against Baldwin.
+- **Gozran 4721** · Out hunting near Otari, Baldwin kills a gnoll for sport, because he counts a gnoll's life as
+  worth nothing, and a party of Abadar's nuns sees it by accident. He has them taken, so that his mage, Regina
+  Key, can wipe their memories, and goes on with his life. One, Esther Williams, escapes before the wiping: the
+  only reliable witness to what he did. She chooses to stay with the mitflits of the keep. The camp is taken. The
+  four give the mitflits a home in Gauntlight and make peace between them and Otari.
+- **Desnus 4721** · The mitflits' council meets for the first time, and votes by ayes and nays, in bedlam. Hyuck
+  steals Baldwin's own horse, and has a doubtful leather worker in Otari make its hide into a coat. He wears it
+  every time they meet.
+- **1 Sarenith 4721** · **Baldwin Manor.** A mitflit child, out of plain curiosity, builds an Inicrium battery
+  that tears the Shadow open. Members of Baldwin's family die in the siege, by their own poor choices. He blames
+  the four.
+- **23 to 25 Sarenith 4721** · The four go home to Gauntlight and break Baldwin's siege, with half of Otari up the
+  hill beside his soldiers. The workshops behind his lines need no cages: good benches, full bowls, and mitflits
+  who have been told that they were rescued. The four offer them a choice. Some go with the four. Some stay at
+  their benches.
+- **Arodus to Neth 4721** · Baldwin accuses the four and loses. A court rules that mitflits are people.
+- **Arodus to Neth 4721, after** · The record is sealed: the world gets four heroes, and the powers keep the truth
+  as a lever.
+- **4722 to 4725** · The scramble for the opened ship. Baldwin's salvage crews carry off jars of the ship's
+  medicine, casks of Sap, and a piece of its power plant.
+- **4741** · Baldwin, aged sixty-five, has his mitflits put the ship's medicine into his blood. He believes that
+  no human has ever had it done. He is the third.
+- **4743 to 4762** · The first five Gifts arrive: terrible weapons from the worst rulers of Golarion. Two of the
+  five have Baldwin's work under the donor's crest.
+- **4776 to 4793** · The island is poured. Four more Gifts arrive. One has Baldwin's work in it.
+- **9 Rova 4797** · Whale Night: Baldwin fakes the Event to sell guns and to steal forty-one sleepers. Two hundred
+  and twelve die, most of them in the panic.
+- **4798** · The city makes six changes. The Calm Statute, which makes a false alarm the gravest crime in Kurose.
+  A four-tone siren that only the Directorate may sound. A Certifying Office, because false proof-stamps made
+  nineteen guns burst. The first combat Frames, formed into **the Duty Lance,** the first response to a Second
+  Impact. A second drawer in the Directorate's files, marked *counterfeit*. And the Bell Office rules that the
+  Dawnflower is **recorded, not counted**.
+- **4808** · The four catch Baldwin red-handed. The Council can only banish him.
+- **4808** · The Council keeps Baldwin's guns, and the four obey.
+- **4808 to c. 4860** · Baldwin lives in Cheliax, a member of the Council that banished him. He makes weapons in
+  secret for dictators, tyrants and anarchists.
+- **c. 4812** · Baldwin wakes the forty-one, crudely, without their memories, into a warm room and a good bench,
+  and tells them that they were rescued from a cold vault. They are High mitflits, and can do what no living
+  mitflit can.
+- **4829** · A notice from Egorian reports Baldwin dead in exile, aged a hundred and fifty-three. The four believe
+  it, because men die.
+- **c. 4860** · Baldwin, believed dead, comes to Kurose as Mr. Croglang.
+- **4863** · Baldwin finds a hill mitflit of a hundred and thirteen who mends farmers' pumps and is cleverer than
+  anyone he employs. He pays for her schooling, through other hands. He teaches her that the gods are frauds, that
+  her people's misery is their doing, and that the answer to a wrong is to get even.
+- **c. 4884** · A courteous buyer places a standing order with the disgraced chemist for one unusual reagent. It
+  has been filled every season since.
+- **from 4903** · Under the east shed of his steelworks Baldwin has been building a walking machine of his own
+  since he came east: the last weapon he will ever need, to stand over the city on the day. When the six that
+  answered nobody are put under their tarpaulin, the fitter copies their drawings and brings them to him. The old
+  hands rebuild his machine on those lines, out of the makers' own living technology, and a pipe feeds it Sap.
+- **Summer 4920** · Two trials. Manako's circle is charged under the Calm Statute with raising a monster. Hori is
+  charged with lethal force. Investigators find no magic of any kind. Both are acquitted. Hori resigns out of
+  honour. Manako sits through Hori's trial, and cannot hate him.
+- **Rova 4920** · Baldwin's money gives Manako's circle a great still. Its column feeds the Watcher day and night.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **The makers' weapons hold, and do not kill** (S-weapons-hold). *The table and the six learn it:* Book IV,
+  Chapter 14: The Waking. *The world:* Book V, Chapter 20.
+- **Three thousand sleepers under the Rock** (S-sleepers). *The table learns it:* Book II, Chapter 8: The grey
+  building. *The six:* Book III, Chapter 12: The empty cradle. *The world:* Book IV, Chapter 14: The Waking.
+- **The keeper of the stone** (S-keeper). Told whole in the profile of the keeper of the stone. *The table and the
+  six learn it:* Book IV, Chapter 13: The stone. *The world:* never.
+- **The four caused the first rift** (S-four-caused). *The table learns it:* four of your players already know it,
+  from the old campaign. *The six:* Flashback 7: The Ban. *The world:* never.
+- **The nun who got away** (S-witness). *The table learns it:* four of your players already know it, from the old
+  campaign. *The six:* Flashback 3: The Charter. *The world:* never.
+- **Mr. Croglang is Baldwin** (S-croglang). William Charles Baldwin is alive, two hundred and forty-five years
+  old, and known in Kurose as Mr. Croglang, whose works supply the island's steel. *The table learns it:* Book II,
+  Chapter 7: Founding Day. *The six:* Book III, Chapter 11: A name. *The world:* Book IV, Chapter 14: The ransom.
+- **Whose work three of the Nine Gifts are** (S-gifts). *The table and the six learn it:* Flashback 5: Whale
+  Night. *The world:* never.
+- **Where the Sap goes** (S-sap). *The table and the six learn it:* Book III, Chapter 9: The audit. *The world:*
+  never.
+- **What is under Croglang Works** (S-benefactor). *The table, the six and the world learn it:* Book IV, Chapter
+  14: The ransom.
+- **Evangeline is Baldwin's spy, and will take the ship** (S-evangeline). Told whole in the profile of Evangeline
+  Bright. *The table, the six and the world learn it:* Book IV, Chapter 15: The rug.
+- **Whose broom the six are** (S-broom). *The table learns it:* Book II, Chapter 7: Founding Day. *The six:* Book
+  III, Chapter 9: The audit. *The world:* never.
+- **Why nobody could wake the Gen Two machines** (S-gen-two). *The table and the six learn it:* Book II, Chapter
+  6: The Gathering. *The world:* never.
+- **What mitflits can make** (S-gift). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* Book V, Chapter 20: Bell Street again.
+
+<!-- /built -->
+
+**Who he is.** Lord of a mining house on Kortos, and armourer to a frightened world. In Kurose he is Mr. Croglang,
+of Croglang Works, whose works supply the island's steel, and in Book One his face is Mr. Pell's.
+
+**What he wants.** A place among the gods. Until then: the still, a frightened city, and everything that the gangs
+own.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 6. A lord with his hand on a stone · 3850 to 4720 (Part One)
+- 7. The old campaign · spring and summer 4721 (Part One)
+- 12. Whale Night, and the Ban · 4797 to 4808 (Part One)
+- The exile, in section 13 (Part One)
+- The fitter, in section 13 (Part One)
+- The chemist, in section 13 (Part One)
+- 14. Aoi, and the night of nineteen · 4917 to 4920 (Part One)
+- Book IV, Chapter 14: The ransom
+
+<!-- /built -->
+
+### Evangeline Bright
+
+<!-- profile evangeline · she -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Her life, in dates.** From the spine, as it stands.
+
+- **from the year 309** · Six hundred High mitflits are left outside to keep the door and the pumps. Their small
+  descendants still mend Kurose's drains.
+- **c. 4750** · Evangeline is born in the hills behind a bay in Minkai.
+- **4798** · The city makes six changes. The Calm Statute, which makes a false alarm the gravest crime in Kurose.
+  A four-tone siren that only the Directorate may sound. A Certifying Office, because false proof-stamps made
+  nineteen guns burst. The first combat Frames, formed into **the Duty Lance,** the first response to a Second
+  Impact. A second drawer in the Directorate's files, marked *counterfeit*. And the Bell Office rules that the
+  Dawnflower is **recorded, not counted**.
+- **4863** · Baldwin finds a hill mitflit of a hundred and thirteen who mends farmers' pumps and is cleverer than
+  anyone he employs. He pays for her schooling, through other hands. He teaches her that the gods are frauds, that
+  her people's misery is their doing, and that the answer to a wrong is to get even.
+- **4871 to 4885** · Evangeline is apprenticed to the instrument makers on the Slope, then hired by the
+  Directorate's Works: the first mitflit on its payroll.
+- **4896 to 4903** · Anabala builds six machines of the makers' living technology. They answer her, and no pilot
+  the Directorate gives them to.
+- **from 4903** · Under the east shed of his steelworks Baldwin has been building a walking machine of his own
+  since he came east: the last weapon he will ever need, to stand over the city on the day. When the six that
+  answered nobody are put under their tarpaulin, the fitter copies their drawings and brings them to him. The old
+  hands rebuild his machine on those lines, out of the makers' own living technology, and a pipe feeds it Sap.
+- **4906** · Evangeline becomes Certifying Fitter.
+- **c. 4919** · The Directorate's dig reaches the hull. It is whole, and it is shut: nothing on Golarion marks it,
+  and a ship that is powered down cannot hear a mitflit's hand. A spark of its own fuel would wake it. The only
+  fuel is in the cradle halfway up the Shaft, under the founders' warning.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What she keeps to herself, and when it comes out.** The secrets she holds, or is.
+
+- **Three thousand sleepers under the Rock** (S-sleepers). *The table learns it:* Book II, Chapter 8: The grey
+  building. *The six:* Book III, Chapter 12: The empty cradle. *The world:* Book IV, Chapter 14: The Waking.
+- **Why small blue people mend the drains** (S-door-keepers). *The table and the six learn it:* Book I, Chapter 3:
+  The wall trap. *The world:* never.
+- **Mr. Croglang is Baldwin** (S-croglang). Told whole in the profile of William Charles Baldwin. *The table
+  learns it:* Book II, Chapter 7: Founding Day. *The six:* Book III, Chapter 11: A name. *The world:* Book IV,
+  Chapter 14: The ransom.
+- **Where the Sap goes** (S-sap). *The table and the six learn it:* Book III, Chapter 9: The audit. *The world:*
+  never.
+- **What is under Croglang Works** (S-benefactor). *The table, the six and the world learn it:* Book IV, Chapter
+  14: The ransom.
+- **Evangeline is Baldwin's spy, and will take the ship** (S-evangeline). The Certifying Fitter has been Baldwin's
+  eyes on the island for thirty-six years, by her own choice, and thinks of herself as his heir. She signs the six
+  out for Bell Street with live rounds. She takes the fuel, opens the buried ship alone and finds the rescue crew.
+  In Book IV she wakes them herself, tells them that stopping the rifts comes before the rescue, and leaves with
+  the ship. She also helped to build Baldwin's machine, and saw what the Watcher would do with its gun. She
+  manages her own people as a resource: her register tells his charitable Home whom to send for, and the best of
+  them go on to his workshops. They think they have been helped. The ends she has in view are the ship, and home.
+  *The table, the six and the world learn it:* Book IV, Chapter 15: The rug.
+- **What the Unrung are** (S-unrung). *The table learns it:* Book I, Episode Four: The Plot Room's call · the fish
+  market. *The six and the world:* Book I, Chapter 4: Bell Street.
+- **What "irregular" means** (S-marker). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* never.
+- **Why nobody could wake the Gen Two machines** (S-gen-two). *The table and the six learn it:* Book II, Chapter
+  6: The Gathering. *The world:* never.
+- **What mitflits can make** (S-gift). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* Book V, Chapter 20: Bell Street again.
+- **The four's secret work: a door for the taken** (S-research). *The table and the six learn it:* Book III,
+  Chapter 11: The Glass Shoal. *The world:* Book IV, Chapter 14: The ransom.
+
+<!-- /built -->
+
+**Who she is.** The Directorate's Certifying Fitter: a mitflit of the door-keepers' line. She says the harsh truth
+about how the city treats mitflits, and keeps what she does to herself.
+
+**What she wants.** To be asked. And the ship.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 4. The island, the long walk and the long dig · the year 1 to the year 309 (Part One)
+- The fitter, in section 13 (Part One)
+- The machines nobody could wake, in section 13 (Part One)
+- Book I: The gallery
+- Book I, Episode Three: The stores audit
+
+<!-- /built -->
+
+### The four founders
+
+<!-- profile founders · they · also: the four -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Their life, in dates.** From the spine, as it stands.
+
+- **Pharast 4721** · The old campaign: four adventurers meet at Otari and take the mitflits' side against Baldwin.
+- **Gozran 4721** · Out hunting near Otari, Baldwin kills a gnoll for sport, because he counts a gnoll's life as
+  worth nothing, and a party of Abadar's nuns sees it by accident. He has them taken, so that his mage, Regina
+  Key, can wipe their memories, and goes on with his life. One, Esther Williams, escapes before the wiping: the
+  only reliable witness to what he did. She chooses to stay with the mitflits of the keep. The camp is taken. The
+  four give the mitflits a home in Gauntlight and make peace between them and Otari.
+- **1 Sarenith 4721** · **Baldwin Manor.** A mitflit child, out of plain curiosity, builds an Inicrium battery
+  that tears the Shadow open. Members of Baldwin's family die in the siege, by their own poor choices. He blames
+  the four.
+- **3 Sarenith 4721** · The villagers ask the four for one thing: fetch a vial of the ship's fuel from the cargo
+  deck, so that they can wake what still works in the ship. They do not understand the risk, and cannot get past
+  the creatures between their homes and the fuel.
+- **4 Sarenith 4721** · First Impact: the four fumble a vial of the ship's fuel, and a rift opens. It is their
+  doing, and they know it.
+- **4 Sarenith 4721** · A mitflit councillor sends a plea from Gauntlight, which is under siege. The four go
+  through, and are flung across the planes to Nirvana. For them, three days pass: Sarenrae receives them, whole,
+  and gives them a relic to be sacrificed in a burst of magic great enough to stop the rift; then they fight their
+  way back.
+- **20 Sarenith, before dawn 4721** · The four step out of the last portal onto the cargo deck. Something sixteen
+  days old is there.
+- **20 Sarenith, noon 4721** · The Proof: the four spend one petal on a splinter of the rift, and two strangers
+  fall out alive.
+- **20 Sarenith, night 4721** · The council and the goddess decide to tell nobody that the taken are alive.
+- **21 Sarenith, first light 4721** · The four break the flower and crush the rift, knowing who is inside. A bead
+  the size of a plum stone is left.
+- **23 to 25 Sarenith 4721** · The four go home to Gauntlight and break Baldwin's siege, with half of Otari up the
+  hill beside his soldiers. The workshops behind his lines need no cages: good benches, full bowls, and mitflits
+  who have been told that they were rescued. The four offer them a choice. Some go with the four. Some stay at
+  their benches.
+- **Arodus to Neth 4721** · Baldwin accuses the four and loses. A court rules that mitflits are people.
+- **Arodus to Neth 4721, after** · The record is sealed: the world gets four heroes, and the powers keep the truth
+  as a lever.
+- **4726** · The Directorate is founded, to be at the next rift and to make the answer faster.
+- **4726, after** · The two who came out of the rift cannot be let go, because they are the living proof of what
+  was sealed, and cannot be punished, because they did nothing but hold a line until it took them. The Council has
+  its physicians put the ship's own medicine into their blood, from the jars brought out of the opened ship, with
+  whatever magic will hold it there. They stop growing old.
+- **4726** · The Council's picture of the four is painted: four humans, by four courtesies.
+- **4743 to 4762** · The first five Gifts arrive: terrible weapons from the worst rulers of Golarion. Two of the
+  five have Baldwin's work under the donor's crest.
+- **Erastus 4771** · The four open a sealed door on the Rock, go down the old Shaft, and find three thousand
+  sleepers.
+- **4772** · The Directorate goes on digging where the diggers stopped. The upper half of the Shaft is the makers'
+  work, and impossibly neat. The lower half is the Directorate's, and crude beside it. The dig has a purpose the
+  four have never stated: to reach the only people who could open the door they shut. Anabala's first production
+  machines are built for that hole: **Gen One Frames.** Huge, hulking, in many shapes, pilotable by anyone, clumsy
+  and horrible to sit in.
+- **4798** · The Council orders the four to find out who made Whale Night.
+- **4798 to 4808** · The case. The four tie the false Impact, the stolen sleepers and the stamp under the crests
+  to one man.
+- **4808** · The four catch Baldwin red-handed. The Council can only banish him.
+- **4808** · The Council keeps Baldwin's guns, and the four obey.
+- **4808** · The Council puts a Commander of its own over the island, and the four stop sitting.
+- **4829** · A notice from Egorian reports Baldwin dead in exile, aged a hundred and fifty-three. The four believe
+  it, because men die.
+- **Rova 4879** · The Directorate tests its own weapon, the Lid, at sea. Three technicians are taken.
+- **c. 4919** · The Directorate's dig reaches the hull. It is whole, and it is shut: nothing on Golarion marks it,
+  and a ship that is powered down cannot hear a mitflit's hand. A spark of its own fuel would wake it. The only
+  fuel is in the cradle halfway up the Shaft, under the founders' warning.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What they keep to themselves, and when it comes out.** The secrets they hold, or are.
+
+- **The ship under the Rock, and who buried it** (S-second-ship). *The table and the six learn it:* Book II,
+  Chapter 8: Down. *The world:* Book IV, Chapter 13: A city that knows.
+- **Who dug the Shaft** (S-shaft). *The table and the six learn it:* Book II, Chapter 8: Down. *The world:* never.
+- **Three thousand sleepers under the Rock** (S-sleepers). *The table learns it:* Book II, Chapter 8: The grey
+  building. *The six:* Book III, Chapter 12: The empty cradle. *The world:* Book IV, Chapter 14: The Waking.
+- **The four caused the first rift** (S-four-caused). *The table learns it:* four of your players already know it,
+  from the old campaign. *The six:* Flashback 7: The Ban. *The world:* never.
+- **The nun who got away** (S-witness). *The table learns it:* four of your players already know it, from the old
+  campaign. *The six:* Flashback 3: The Charter. *The world:* never.
+- **The taken are alive** (S-taken-live). *The table learns it:* Flashback 1: The Proof. *The six and the world:*
+  Book III, Chapter 11: The Glass Shoal.
+- **Sarenrae's arm** (S-arm). *The table and the six learn it:* Book II, Chapter 5: A hand on a kite. *The world:*
+  Book III, Chapter 11: The arm.
+- **Who the four founders are** (S-founders). The founders are a gnoll, an elf, a skeleton and a mitflit: Hyuck,
+  Rupiah, Shucks and Anabala. Doctor Mordant is Shucks. Rand is his right hand. The gnoll test pilot is Hyuck, in
+  a body the statue does not show. *The table learns it:* Book I, Episode One: Intake Medicals. *The six:* Book
+  III, Chapter 12: The list. *The world:* never.
+- **How Hyuck, a gnoll, lives two hundred years** (S-hyuck). Told whole in the profile of Hyuck, the Test Pilot.
+  *The table and the six learn it:* Book II, Chapter 7: The challenge. *The world:* never.
+- **What the gnoll picked up** (S-bead). *The table learns it:* Book I, Episode One: Cold open · First light. *The
+  six:* Flashback 8: The Last Portal. *The world:* never.
+- **What Whale Night was, and what the Ban cost** (S-whale-night). *The table and the six learn it:* Flashback 7:
+  The Ban. *The world:* never.
+- **Whose work three of the Nine Gifts are** (S-gifts). *The table and the six learn it:* Flashback 5: Whale
+  Night. *The world:* never.
+- **The Lid, and the Glass Shoal** (S-lid). *The table learns it:* Book II, Chapter 8: Down. *The six:* Book III,
+  Chapter 10: The nine doors. *The world:* never.
+- **The four's secret work: a door for the taken** (S-research). *The table and the six learn it:* Book III,
+  Chapter 11: The Glass Shoal. *The world:* Book IV, Chapter 14: The ransom.
+
+<!-- /built -->
+
+**Who they are.** Hyuck, Rupiah, Shucks and Anabala: a gnoll, an elf, a skeleton and a mitflit, the four
+adventurers of the old campaign, two hundred years on. In 4726 they signed the charter that made the Directorate.
+The world knows them by an approved picture of four tall, handsome humans. Each has a profile of their own below,
+with what is theirs alone.
+
+**What they want.** To bring home everyone the first rift took. They have worked at it in secret for two hundred
+years.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 7. The old campaign · spring and summer 4721 (Part One)
+- 8. First Impact · 4 to 21 Sarenith, 4721 (Part One)
+- 9. What the world did next · 4721 to 4726 (Part One)
+- 11. Kurose · 4771 to 4797 (Part One)
+- 12. Whale Night, and the Ban · 4797 to 4808 (Part One)
+
+<!-- /built -->
+
+### Hyuck, the Test Pilot
+
+<!-- profile hyuck · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- **Pharast 4721** · The old campaign: four adventurers meet at Otari and take the mitflits' side against Baldwin.
+- **Desnus 4721** · The mitflits' council meets for the first time, and votes by ayes and nays, in bedlam. Hyuck
+  steals Baldwin's own horse, and has a doubtful leather worker in Otari make its hide into a coat. He wears it
+  every time they meet.
+- **4798** · The town raises a statue by subscription to the pilot it saw hold the quay on Whale Night: a gnoll in
+  a long coat, in bronze, looking out to sea. The Directorate gives no name, because the pilot asks it not to. The
+  city calls him the Harbour Gnoll, and connects no gnoll with four humans in a picture.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **How Hyuck, a gnoll, lives two hundred years** (S-hyuck). Hyuck's people let a younger gnoll challenge a worthy
+  elder to a wrestling match of wills. The winner has the younger body. A younger loser's spirit stays with the
+  victor or fades. An elder who loses must follow the winner as an adviser. Hyuck has never lost. He has lost
+  count of his bodies (his sixth, he says, or his seventh), and carries the spirits of those who lost to him and
+  stayed. *The table and the six learn it:* Book II, Chapter 7: The challenge. *The world:* never.
+
+<!-- /built -->
+
+**Who he is.** A founder, though nobody says so: a gnoll, who talks to his ancestors. On the island he is the Test
+Pilot, in the worst machine on the island. What the four share, their life and their secrets, is in the profile of
+the four founders, above.
+
+**What he wants.** Pilots who are harder to kill.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 7. The old campaign · spring and summer 4721 (Part One)
+- What the night left behind, in section 12 (Part One)
+- The test pilot, in section 13 (Part One)
+- Book I, Chapter 3: The test pilot's school
+
+<!-- /built -->
+
+### Rupiah, the administrator
+
+<!-- profile rupiah · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- **Pharast 4721** · The old campaign: four adventurers meet at Otari and take the mitflits' side against Baldwin.
+- **4725** · Rupiah asks the gods where it will happen again. They name a fishing village called Kurose, and do
+  not say why.
+- **4726** · The Council's picture of the four is painted: four humans, by four courtesies.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- No secret in the ledger names him, as a holder or in its title.
+
+<!-- /built -->
+
+**Who he is.** A founder: a whisper elf and an oracle. On the island he is the administrator, the elf at the end
+of the platform, and the stern one. At night, incognito, he plays his instrument in the city. What the four share,
+their life and their secrets, is in the profile of the four founders, above.
+
+**What he wants.** The island still paid for next year.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 7. The old campaign · spring and summer 4721 (Part One)
+- 9. What the world did next · 4721 to 4726 (Part One)
+- Book I: The people of Book One
+- Book I, Chapter 3: The people who pay
+
+<!-- /built -->
+
+### Shucks, Doctor Mordant
+
+<!-- profile shucks · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- **Pharast 4721** · The old campaign: four adventurers meet at Otari and take the mitflits' side against Baldwin.
+- **The winter before the letters go out** · After eighteen years of wondering why six machines answered their
+  builder and nobody else, Doctor Mordant finds a marker in the builder's own blood, and makes a screen for it.
+  The first intake he tries it on is this spring's.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **What "irregular" means** (S-marker). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* never.
+
+<!-- /built -->
+
+**Who he is.** A founder, Shucks Mord: a skeleton with a doctor's hands. On the island he is Doctor Mordant, head
+of Medical, under the name the island knows, and nobody on the island says so. He is a very honest man: what he
+may not say, he says he may not, and what the founders keep, he leaves unsaid. What the four share, their life and
+their secrets, is in the profile of the four founders, above.
+
+**What he wants.** To keep six carriers together, and alive.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 7. The old campaign · spring and summer 4721 (Part One)
+- The machines nobody could wake, in section 13 (Part One)
+- Book I: The gallery
+- Book I, Episode One: Intake Medicals
+
+<!-- /built -->
+
+### Anabala
+
+<!-- profile anabala · she -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Her life, in dates.** From the spine, as it stands.
+
+- **c. 4130** · Anabala is born, in the village by the ship.
+- **c. 4165** · Anabala becomes the host of Abraxas, a demon who feeds on knowledge. For about seventy years the
+  demon is in control, and Abraxas keeps Anabala young.
+- **c. 4235** · Anabala turns the tables on the demon: she works out how to make her people's life-elongation
+  serum, which takes away the demon's power over her. From then on she is young by her own hand. They have had an
+  uneasy alliance ever since, and the demon is more desperate.
+- **Pharast 4721** · The old campaign: four adventurers meet at Otari and take the mitflits' side against Baldwin.
+- **4722** · Anabala proposes the makers' own rule: share it with everyone. It is refused, for reasons that sound
+  wise.
+- **4726** · The Council's picture of the four is painted: four humans, by four courtesies.
+- **4727** · Anabala becomes the Council's engineer. Her task is to turn the makers' technology into machines that
+  will be useful on the day. Her price is access to the ship, to get her people home.
+- **4734** · Anabala's first walking machine works the wreck on Kortos.
+- **4772** · The Directorate goes on digging where the diggers stopped. The upper half of the Shaft is the makers'
+  work, and impossibly neat. The lower half is the Directorate's, and crude beside it. The dig has a purpose the
+  four have never stated: to reach the only people who could open the door they shut. Anabala's first production
+  machines are built for that hole: **Gen One Frames.** Huge, hulking, in many shapes, pilotable by anyone, clumsy
+  and horrible to sit in.
+- **4896 to 4903** · Anabala builds six machines of the makers' living technology. They answer her, and no pilot
+  the Directorate gives them to.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What she keeps to herself, and when it comes out.** The secrets she holds, or is.
+
+- **The ship under the Rock, and who buried it** (S-second-ship). *The table and the six learn it:* Book II,
+  Chapter 8: Down. *The world:* Book IV, Chapter 13: A city that knows.
+- **What "irregular" means** (S-marker). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* never.
+- **Why nobody could wake the Gen Two machines** (S-gen-two). *The table and the six learn it:* Book II, Chapter
+  6: The Gathering. *The world:* never.
+- **What mitflits can make** (S-gift). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* Book V, Chapter 20: Bell Street again.
+
+<!-- /built -->
+
+**Who she is.** A founder: a mitflit, the Council's engineer, who designed the Frames. What the four share, their
+life and their secrets, is in the profile of the four founders, above.
+
+**What she wants.** To give her people the chance to go home.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 5. The long silence · the year 309 to 4235 (Part One)
+- 7. The old campaign · spring and summer 4721 (Part One)
+- 9. What the world did next · 4721 to 4726 (Part One)
+- The machines, in section 11 (Part One)
+- The machines nobody could wake, in section 13 (Part One)
+- Book II, Chapter 6: The Gathering
+
+<!-- /built -->
+
+### Manako
+
+<!-- profile manako · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- **4801** · A jar from the Kortos site is catalogued as Inert 12 and shelved.
+- **4859** · Manako is born on the Slope.
+- **4879, spring** · Manako is conscripted as a junior chemist, aged twenty. In his first weeks he is sent for a
+  compound levelling bubble, comes back empty-handed, and is laughed at.
+- **Neth 4879** · A careful young chemist, Manako, feeds the Watcher by accident, sees an eye, and strikes at it
+  with fire.
+- **4880** · Manako has taken the jar. A fragment of the thing stays near him, like a dog near a man who once fed
+  it. With its help he learns to make Sap.
+- **4881** · Manako treats a lens, and sees the whole sky full of eyes. He asks leave to show his old colleagues.
+  The chemistry is perfect, and the thing has gone elsewhere that evening. Nothing happens. He writes his method
+  for telling where it is attending.
+- **4882** · Manako shows six hundred scientists what is in the sky, and is ruined for it.
+- **c. 4884** · A courteous buyer places a standing order with the disgraced chemist for one unusual reagent. It
+  has been filled every season since.
+- **c. 4891** · Manako takes the rooms above his sister's shop on the Slope. The shop becomes Shigure-an. The
+  circle meets on Thursdays.
+- **4917** · Manako, fifty-eight, meets Aoi. She believes him before he has shown her anything. They marry within
+  the year.
+- **14 Gozran 4920** · The Envoy: on a day of no bells the Watcher tries to say hello in Bell Street. A constable
+  fires, and Manako's wife Aoi is killed.
+- **Summer 4920** · Two trials. Manako's circle is charged under the Calm Statute with raising a monster. Hori is
+  charged with lethal force. Investigators find no magic of any kind. Both are acquitted. Hori resigns out of
+  honour. Manako sits through Hori's trial, and cannot hate him.
+- **Rova 4920** · Baldwin's money gives Manako's circle a great still. Its column feeds the Watcher day and night.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **What is in the sky** (S-watcher). *The table and the six learn it:* Book III, Chapter 11: Four directions.
+  *The world:* Book III, Chapter 10: Lenses.
+- **What the Unrung are** (S-unrung). *The table learns it:* Book I, Episode Four: The Plot Room's call · the fish
+  market. *The six and the world:* Book I, Chapter 4: Bell Street.
+- **What the bells cannot see, and what the Dawnflower rings for** (S-bells-blind). *The table and the six learn
+  it:* Book I, Chapter 4: Bell Street. *The world:* never.
+- **What happened in Bell Street last spring** (S-envoy). *The table learns it:* Book I, Episode Four: Bell Street
+  by daylight. *The six:* Book III, Chapter 11: Four directions. *The world:* Book I, Chapter 4: Bell Street.
+- **Manako founded Cicada** (S-manako). The kind old man at the corner table founded Cicada, and nobody ever
+  points at him. What he says about the sky is true. To keep his people safe, he lies if he needs to. *The table
+  and the six learn it:* Book II, Chapter 7: The corner table. *The world:* Book III, Chapter 12: The list.
+- **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
+  *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+- **What the quartermaster saw** (S-nobu). *The table and the six learn it:* Book III, Chapter 9: The audit. *The
+  world:* never.
+
+<!-- /built -->
+
+**Who he is.** A kind old chemist, who keeps the corner table at Shigure-an, his tea house, and founded Cicada.
+
+**What he wants.** To be asked a real question, and the city to see what is in its sky before the Directorate
+decides what to do about it.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- The chemist, in section 13 (Part One)
+- 14. Aoi, and the night of nineteen · 4917 to 4920 (Part One)
+- Book I: The people of Book One
+- Book I, Episode One: The Errand
+
+<!-- /built -->
+
+### Kiri
+
+<!-- profile kiri · she -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Her life, in dates.** From the spine, as it stands.
+
+- **Spring 4921, a week or two before the letters go out** · Nozomi, the best pilot of last year's intake and the
+  leader of Section Four, goes to one of Kiri's shows, and at the end of it is given a lens. The next morning she
+  hands in her brassard and walks out over the causeway. Cicada and the police clash on the harbour road, and Sap
+  is spilled there. The island moves everybody up a rung: Section Four onto harbour patrol a year early, and the
+  drains to the next intake, which is brought forward two weeks.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What she keeps to herself, and when it comes out.** The secrets she holds, or is.
+
+- **What happened in Bell Street last spring** (S-envoy). *The table learns it:* Book I, Episode Four: Bell Street
+  by daylight. *The six:* Book III, Chapter 11: Four directions. *The world:* Book I, Chapter 4: Bell Street.
+- **Manako founded Cicada** (S-manako). Told whole in the profile of Manako. *The table and the six learn it:*
+  Book II, Chapter 7: The corner table. *The world:* Book III, Chapter 12: The list.
+- **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
+  *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+
+<!-- /built -->
+
+**Who she is.** A stage magician, and one of Manako's four lieutenants: Cicada's shows.
+
+**What she wants.** The whole city to look up, tonight.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I, Chapter 3: Kiri's card, and her show
+
+<!-- /built -->
+
+### The Soldier
+
+<!-- profile soldier · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **What happened in Bell Street last spring** (S-envoy). *The table learns it:* Book I, Episode Four: Bell Street
+  by daylight. *The six:* Book III, Chapter 11: Four directions. *The world:* Book I, Chapter 4: Bell Street.
+- **Manako founded Cicada** (S-manako). Told whole in the profile of Manako. *The table and the six learn it:*
+  Book II, Chapter 7: The corner table. *The world:* Book III, Chapter 12: The list.
+- **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
+  *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+
+<!-- /built -->
+
+**Who he is.** One of Manako's four lieutenants, and Cicada's armed wing: once a Directorate instructor called
+Kuze.
+
+**What he wants.** Nobody dead, ever again.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I, Chapter 3: The ambush
+
+<!-- /built -->
+
+### The Anchor
+
+<!-- profile anchor · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **Manako founded Cicada** (S-manako). Told whole in the profile of Manako. *The table and the six learn it:*
+  Book II, Chapter 7: The corner table. *The world:* Book III, Chapter 12: The list.
+- **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
+  *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+- **The list** (S-list). *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+
+<!-- /built -->
+
+**Who he is.** Genta, a hungerseed docker with a hook: one of Manako's four lieutenants, who runs Cicada's street
+crews.
+
+**What he wants.** Every name on a list to answer.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I, Episode Four: The painter
+
+<!-- /built -->
+
+### Mr. Nezu, the Bookkeeper
+
+<!-- profile fixer · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **Manako founded Cicada** (S-manako). Told whole in the profile of Manako. *The table and the six learn it:*
+  Book II, Chapter 7: The corner table. *The world:* Book III, Chapter 12: The list.
+- **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
+  *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+
+<!-- /built -->
+
+**Who he is.** A ratfolk who was a bank clerk: one of Manako's four lieutenants, who keeps Cicada's money.
+
+**What he wants.** The circle solvent, and not to look at who pays.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I, Chapter 3: The Counting House
+
+<!-- /built -->
+
+### The Young One
+
+<!-- profile young-one · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **The Young One is Cicada's source on the island** (S-young-one). The youngest pilot of the Duty Lance, and its
+  best, is Cicada's source inside the island: Lance Six, whom the papers call the Young One. He saw the sky at one
+  of Aoi's evenings. Masked, he fights for Manako, and in Book III he kills a man. He is not evil, and he is not
+  Taka. He carries the marker, so he can in time pilot a Gen Two. *The table, the six and the world learn it:*
+  Book III, Chapter 12: The list.
+
+<!-- /built -->
+
+**Who he is.** The youngest pilot of the Duty Lance, Lance Six, whom the papers call the Young One. His name is
+Sora.
+
+**What he wants.** Nobody on the island to shoot at something innocent.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I, Episode Three: The Lance wants a word
+
+<!-- /built -->
+
+### Nozomi
+
+<!-- profile nozomi · she -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Her life, in dates.** From the spine, as it stands.
+
+- **Spring 4921, a week or two before the letters go out** · Nozomi, the best pilot of last year's intake and the
+  leader of Section Four, goes to one of Kiri's shows, and at the end of it is given a lens. The next morning she
+  hands in her brassard and walks out over the causeway. Cicada and the police clash on the harbour road, and Sap
+  is spilled there. The island moves everybody up a rung: Section Four onto harbour patrol a year early, and the
+  drains to the next intake, which is brought forward two weeks.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What she keeps to herself, and when it comes out.** The secrets she holds, or is.
+
+- **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
+  *The table, the six and the world learn it:* Book III, Chapter 12: The list.
+
+<!-- /built -->
+
+**Who she is.** The pilot who said no: she walked out of Section Four, and conducts the night tram.
+
+**What she wants.** Not to be made into a slogan.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Episode 0
+- Book I: The people of Book One
+- Book I: The night tram
+
+<!-- /built -->
+
+### Deputy Director Takamine
+
+<!-- profile takamine · he · also: the senior staff, the senior Directorate -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **Who the four founders are** (S-founders). Told whole in the profile of the four founders. *The table learns
+  it:* Book I, Episode One: Intake Medicals. *The six:* Book III, Chapter 12: The list. *The world:* never.
+- **The Lid, and the Glass Shoal** (S-lid). *The table learns it:* Book II, Chapter 8: Down. *The six:* Book III,
+  Chapter 10: The nine doors. *The world:* never.
+
+<!-- /built -->
+
+**Who he is.** The Deputy Director: a fair and careful man, standing in for four absent founders, in charge of an
+institution that is afraid of being wrong again. He answers the question he is asked as plainly as he can, and
+leaves unsaid what the island does not talk about.
+
+**What he wants.** An answer he can file without lying.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I: The gallery
+- Book I, Episode One: Assembly
+
+<!-- /built -->
+
+### Rand
+
+<!-- profile rand · it -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Its life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names it yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What it keeps to itself, and when it comes out.** The secrets it holds, or is.
+
+- **The taken are alive** (S-taken-live). *The table learns it:* Flashback 1: The Proof. *The six and the world:*
+  Book III, Chapter 11: The Glass Shoal.
+- **Sarenrae's arm** (S-arm). *The table and the six learn it:* Book II, Chapter 5: A hand on a kite. *The world:*
+  Book III, Chapter 11: The arm.
+- **Whose work three of the Nine Gifts are** (S-gifts). *The table and the six learn it:* Flashback 5: Whale
+  Night. *The world:* never.
+- **What "irregular" means** (S-marker). *The table and the six learn it:* Book II, Chapter 6: The Gathering. *The
+  world:* never.
+- **The four's secret work: a door for the taken** (S-research). *The table and the six learn it:* Book III,
+  Chapter 11: The Glass Shoal. *The world:* Book IV, Chapter 14: The ransom.
+
+<!-- /built -->
+
+**What it is.** Shucks's right hand, and Doctor Mordant's, with a life of its own. Gone rogue, it lives hidden in
+the city, under the roof of Sarenrae's temple, with the island's honest archive, and he does not know where.
+
+**What it wants.** A goddess's arm, out of a rift, and pilots to fetch it.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book III, Chapter 11: The arm
+
+<!-- /built -->
+
+### Nobu
+
+<!-- profile nobu · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **What the quartermaster saw** (S-nobu). *The table and the six learn it:* Book III, Chapter 9: The audit. *The
+  world:* never.
+
+<!-- /built -->
+
+**Who he is.** The island's quartermaster, who is generous.
+
+**What he wants.** To go on paying for something he saw at seventeen.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- The chemist, in section 13 (Part One)
+- Book I: The people of Book One
+- Book I, Episode One: Kit Issue
+- Book I, Episode Three: The stores audit
+
+<!-- /built -->
+
+### Mayor Okabe
+
+<!-- profile mayor · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **Whose broom the six are** (S-broom). *The table learns it:* Book II, Chapter 7: Founding Day. *The six:* Book
+  III, Chapter 9: The audit. *The world:* never.
+- **The mayor's lifeboat** (S-lifeboat). Mayor Okabe is building, in secret, a way to empty Kurose on the day the
+  end comes, against the Bargain, which seals the city, and the Calm Statute, under which telling the city to get
+  ready would be raising a panic. Its boats are the Salt Dogs' tugs: City Hall quietly pays Dry Jiro to honour
+  every brass tally, and buys tallies for families who cannot afford one, and in return looks away from the gang's
+  smuggling. Every household from elsewhere in Mrs. Sen's book has a place in it. The half he could file, the
+  trams and the roads, is the plan on Vetch's desk in Book Four. He has told nobody, least of all Mr. Ibuki, whose
+  lies show. *The table and the six learn it:* Book I, Episode Three: The tug yard, and the captain. *The world:*
+  Book IV, Chapter 15: The city empties.
+
+<!-- /built -->
+
+**Who he is.** A tanuki, once a fish auctioneer: the mayor of Kurose. He and his secretary, Mr. Ibuki, are a
+tanuki and a kitsune, the two great tricksters of the old stories, and both of them are being played.
+
+**What he wants.** Kurose open for business.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The mayor's lifeboat
+- Book I: The people of Book One
+
+<!-- /built -->
+
+### Mr. Ibuki
+
+<!-- profile ibuki · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **Whose broom the six are** (S-broom). *The table learns it:* Book II, Chapter 7: Founding Day. *The six:* Book
+  III, Chapter 9: The audit. *The world:* never.
+- **Why Mr. Ibuki's lies show** (S-ibuki-curse). The foxfire at his ears when he says anything untrue is a curse.
+  Six years ago (4915) Ondine Ninebells, a Fey of great power, came to Kurose hunting servants who had run from
+  her household in the First World: a gnome family. Ibuki, then a junior clerk at City Hall's register of
+  residents, looked her in the eye, lied beautifully, and sent her the wrong way. When she found out she cursed
+  him, so that no lie of his would ever pass unseen again, meaning to break him and make him unemployable in
+  politics (C87). He has never told anyone why. So the most honest man in City Hall is honest because he once told
+  the bravest lie in the city. He was clever enough to make it his fortune: the one honest man in City Hall, the
+  keeper of the mayor's book of promises. *The table, the six and the world learn it:* never.
+- **Mr. Ibuki can lie, once the curse is lifted** (S-ibuki-free). If the six help Mr. Ibuki undo his curse, he can
+  lie to everyone without being detected, and he tells nobody that this has changed. City Hall, the mayor and the
+  six go on trusting the foxfire that is no longer there. *The table, the six and the world learn it:* never.
+
+<!-- /built -->
+
+**Who he is.** A kitsune: the mayor's secretary, who runs the Liaison Office. With the mayor he is city hall, the
+other of its two tricksters, and is being played as the mayor is.
+
+**What he wants.** Kurose open for business, as the mayor does.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The mayor's lifeboat
+- Book I: The people of Book One
+
+<!-- /built -->
+
+### Mr. Pell
+
+<!-- profile pell · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **Whose broom the six are** (S-broom). *The table learns it:* Book II, Chapter 7: Founding Day. *The six:* Book
+  III, Chapter 9: The audit. *The world:* never.
+
+<!-- /built -->
+
+**Who he is.** Company secretary of Croglang Works, in grey gloves: Baldwin's face in Book One.
+
+**What he wants.** Whatever his employer wants, delivered with a gift.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The landlord's broom
+- Book I: The people of Book One
+
+<!-- /built -->
+
+### Dry Jiro
+
+<!-- profile jiro · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names him yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **The mayor's lifeboat** (S-lifeboat). Told whole in the profile of Mayor Okabe. *The table and the six learn
+  it:* Book I, Episode Three: The tug yard, and the captain. *The world:* Book IV, Chapter 15: The city empties.
+- **Whose tug tipped the crates** (S-crates). *The table and the six learn it:* Book I, Episode Three: The Point.
+  *The world:* never.
+
+<!-- /built -->
+
+**Who he is.** A catfolk who cannot swim, and the boss of the Salt Dogs: tugs, crates, and tickets for the last
+boat.
+
+**What he wants.** The harbour left as it is, his tallies honoured on the day, and his name on nobody's list.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I: The people of Book One
+- Book I, Episode Three: The tug yard, and the captain
+
+<!-- /built -->
+
+### Hori
+
+<!-- profile hori · he -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**His life, in dates.** From the spine, as it stands.
+
+- **14 Gozran 4920, 19:42** · Constable Hori, three weeks in the city, has come to see what the crowd is. Where he
+  comes from, a bell means alarm. He hears one start, sees the thing, and fires. His first shot kills Aoi. He
+  fires again, and the thing comes apart into nothing.
+- **Summer 4920** · Two trials. Manako's circle is charged under the Calm Statute with raising a monster. Hori is
+  charged with lethal force. Investigators find no magic of any kind. Both are acquitted. Hori resigns out of
+  honour. Manako sits through Hori's trial, and cannot hate him.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What he keeps to himself, and when it comes out.** The secrets he holds, or is.
+
+- **What happened in Bell Street last spring** (S-envoy). *The table learns it:* Book I, Episode Four: Bell Street
+  by daylight. *The six:* Book III, Chapter 11: Four directions. *The world:* Book I, Chapter 4: Bell Street.
+
+<!-- /built -->
+
+**Who he is.** The constable who fired in Bell Street, and now a night watchman.
+
+**What he wants.** Somebody to ask him.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 14. Aoi, and the night of nineteen · 4917 to 4920 (Part One)
+- Book I: The people of Book One
+- Book I, Chapter 4: Bell Street
+
+<!-- /built -->
+
+### Ondine Ninebells
+
+<!-- profile ondine · she -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Her life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names her yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What she keeps to herself, and when it comes out.** The secrets she holds, or is.
+
+- **Why Mr. Ibuki's lies show** (S-ibuki-curse). Told whole in the profile of Mr. Ibuki. *The table, the six and
+  the world learn it:* never.
+- **Who Hinata is, and why the shop sings** (S-hinata). Told whole in the profile of Hinata. *The table, the six
+  and the world learn it:* never.
+
+<!-- /built -->
+
+**Who she is.** A Fey of great power, from her part of the First World: the illusionist at Kamo-ya, and the Fey
+who cursed Mr. Ibuki.
+
+**What she wants.** Her gnomes back, and to be thanked for what she gave them.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I, Chapter 2: Liberty in the fortnight: Kamo-ya
+
+<!-- /built -->
+
+### Hinata
+
+<!-- profile hinata · she -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Her life, in dates.** From the spine, as it stands.
+
+- Nothing in the spine names her yet.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What she keeps to herself, and when it comes out.** The secrets she holds, or is.
+
+- **Who Hinata is, and why the shop sings** (S-hinata). Hinata, the gnome at Kamo-ya, is the youngest of the
+  family that ran from Ondine Ninebells's household in the First World. She was fourteen when a young clerk lied
+  for them; she never knew his name. Time barely passes in Ondine's part of the First World: the family served her
+  there for centuries, ran, and came out unaged, to find everyone they had known long dead (C88). They are out of
+  their time as well as on the run. Ondine took Mr. Kamo's petty commission because she was still looking: the
+  quacking song is her cover, and its anchor, the lucky duck on the counter, is her way of watching the street.
+  She has not recognised Hinata, who has spent every day since inside a duck costume, under a noise nobody can
+  think through. *The table, the six and the world learn it:* never.
+
+<!-- /built -->
+
+**Who she is.** The gnome at Kamo-ya, in the duck costume: the youngest of the family that ran from Ondine
+Ninebells's household in the First World.
+
+**What she wants.** To stay hidden, and for the song to stop without anyone calling the Fey back.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- Book I, Chapter 2: Liberty in the fortnight: Kamo-ya
+
+<!-- /built -->
+
+### The keeper of the stone
+
+<!-- profile keeper · it -->
+
+<!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Its life, in dates.** From the spine, as it stands.
+
+- **4612** · A living alghollthu shows a prepared stone to the house of Baldwin, and makes the house its puppet.
+- **4612 onwards** · The house of Baldwin does the creature's bidding for generations, in return for dark favours,
+  and believes itself the master. The creature covets what mitflits make, and cannot bear to keep mitflits. So the
+  Baldwins keep them for it.
+
+<!-- /built -->
+
+<!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**What it keeps to itself, and when it comes out.** The secrets it holds, or is.
+
+- **The keeper of the stone** (S-keeper). The stone the Baldwins read is kept by a living alghollthu, which
+  prepared it for them: a partial truth, and a promise of power. The house has been its puppet for generations. It
+  followed Baldwin east, and is in the water off Kurose. *The table and the six learn it:* Book IV, Chapter 13:
+  The stone. *The world:* never.
+- **Mr. Croglang is Baldwin** (S-croglang). Told whole in the profile of William Charles Baldwin. *The table
+  learns it:* Book II, Chapter 7: Founding Day. *The six:* Book III, Chapter 11: A name. *The world:* Book IV,
+  Chapter 14: The ransom.
+
+<!-- /built -->
+
+**What it is.** A living alghollthu, which can wear a human face: the keeper of the stone that the Baldwins read,
+still in the water off Kurose.
+
+**What it wants.** That mitflits stay small. Part One, section 6, says why, and what the Baldwins are to it.
+
+<!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Where the story tells it.**
+
+- 6. A lord with his hand on a stone · 3850 to 4720 (Part One)
+- The exile, in section 13 (Part One)
+- Book IV, Chapter 13: The stone
+
+<!-- /built -->
+
+
 ---
 
 # Part Two · The story
@@ -2261,31 +3493,31 @@ it, Faces in the crowd, names the people in the scenes who had no names.
 
 | Who | What they are | What they want |
 | --- | --- | --- |
-| Takamine, the Deputy Director | A fair and careful man, in charge of an institution that is afraid of being wrong again | An answer he can file without lying |
+| Takamine, the Deputy Director | The Deputy Director · profile: The people | In the profile |
 | Commander Sorn | A dwarf of Absalom: the Council's Commander of the fortress and its weapons since 4911, on notice since the night of nineteen. The island knows her mostly by her signature | The island kept open, and not to be the Commander who closed it |
-| Rupiah | A founder: the elf at the end of the platform. The administrator, and the stern one. At night, incognito, he plays his instrument in the city | The island still paid for next year |
-| Doctor Mordant | A founder, the head of Medical | To keep six carriers together, and alive |
-| Rand | His right hand, gone rogue: it lives hidden somewhere in the city, and he does not know where | A goddess's arm, out of a rift, and pilots to fetch it |
-| The Test Pilot | A founder, though nobody says so: a gnoll in the worst machine on the island | Pilots who are harder to kill |
+| Rupiah | The administrator, the elf at the end of the platform · profile: The people | In the profile |
+| Doctor Mordant | The head of Medical · profile: The people, as Shucks | In the profile |
+| Rand | Doctor Mordant's right hand, gone rogue · profile: The people | In the profile |
+| The Test Pilot | A gnoll in the worst machine on the island · profile: The people, as Hyuck | In the profile |
 | Section Officer Vetch | Petty, frightened, and hardly ever right on the merits | Two more years, his pension, and the promotion he has waited for |
 | Section Officer Kanbara | What Vetch might have been: a young strix, exact to the minute. She has Section Four | The same promotion Vetch wants |
 | Wren | The voice in their ear | For them to choose well, and to choose for themselves |
 | Major Hesk | The duty officer the net calls Plot. He declared the Event for nothing last spring | Never to be the man who got it wrong twice |
 | Hulda Brack, and Chief Marrow | The machine shop, and its loudest crew chief: a minotaur, and a dwarf | Machines that come home |
 | The crew chiefs: Gribble, Little Dragon, Tomo, Moss and Sachi | Each pilot's own: a goblin, a kobold, a ratfolk, a leshy, and a woman in a headscarf | Their machine home, with their pilot in it |
-| Nobu | The quartermaster, who is generous | To go on paying for something he saw at seventeen |
-| Evangeline Bright | The Certifying Fitter | To be asked. And something else |
+| Nobu | The quartermaster · profile: The people | In the profile |
+| Evangeline Bright | The Certifying Fitter · profile: The people | In the profile |
 | Mister Ota · Instructor Dreng · Advocate Kagami | Their teachers: the city, civil defence, civics. A gnome, a hobgoblin and a nagaji | Pupils who notice |
 | Taka | Their friend, a year ahead | Nothing. He likes them |
 | Section Four: Reika Asano, Kage Ibuse, Big Oto, Hanae | The best section on the island, and Taka's own: Reika of the first families, Kage a tengu, Oto a tanuki, Hanae a wayang | To be what they were before their leader walked away |
 | Section Eight: Thunderclap Mitsu, Ren, Lark Ibuse | Their own year: the rival, the friend and the fan. Orc-blooded, elf-blooded, and a tengu | To beat Section Nine; to be left alone with Mitsu; an autograph |
-| The Duty Lance: Captain Oshiro, Bonfire Kessel, the Young One, and Silver Heron, Iron Plum, Gale and Thimble | The film stars | A fight worth twenty years of waiting. One of them wants something else |
+| The Duty Lance: Captain Oshiro, Bonfire Kessel, the Young One, and Silver Heron, Iron Plum, Gale and Thimble | The film stars | A fight worth twenty years of waiting. One of them wants something else: the Young One's profile, in The people |
 
 **The city**
 
 | Who | What they are | What they want |
 | --- | --- | --- |
-| Manako | A kind old chemist with a tea house | To be asked a real question |
+| Manako | A chemist with a tea house · profile: The people | In the profile |
 | Miss Tanuma | The Bell Office's patient clerk | Somebody to tell her what the two was for |
 | Dame Ottoline Marsh | A knight with a tram stop, and the seasick knight on the morning ferry | To have crossed the world for something |
 | Auntie Chalk | The goblin who runs the Day Board | Wages paid, and nobody dead on her floor |
@@ -2294,11 +3526,11 @@ it, Faces in the crowd, names the people in the scenes who had no names.
 | Inspector Sumida, and Sergeant Banba | The police: the careful one, and the one who follows paper, a lizardfolk | Nobody hurt in Bell Street again. And where a delivery slip came from |
 | Sister Marit · Dame Sabine Ardier · Brother Calder | The hill: its question, its sword, and its slide rule. A sunflower leshy, a centaur and a tripkee | To know what their gods did not see |
 | Lieutenant Arima | The garrison, and the Bargain | The letter of the treaty, kept |
-| Mayor Okabe, and Mr. Ibuki | City hall: a tanuki and a kitsune, the two great tricksters of the old stories, and both of them are being played | Kurose open for business |
+| Mayor Okabe, and Mr. Ibuki | City hall: a tanuki and a kitsune · profiles: The people | In the profiles |
 | Mr. Kudo, and Shinobu | A father on the radio, and a daughter in a cell. Tengu, both, and she can copy any sound | A hearing |
 | Captain Momo · O-Riku | The tug *Second Helping*, and the Paper Lantern. A skittermander under a glamour, and an azarketi | To be left in peace, with their own faces on |
-| Nozomi | The pilot who said no | Not to be made into a slogan |
-| Hori | A night watchman, who was a constable | Somebody to ask him |
+| Nozomi | The pilot who said no · profile: The people | In the profile |
+| Hori | A night watchman · profile: The people | In the profile |
 | Pip | A furious young mitflit | To be asked in |
 | Granny Kame | She runs the Tortoise Bath: a yaoguai, who was a tortoise for her first hundred years | That nobody looks, in the second water |
 
@@ -2306,16 +3538,16 @@ it, Faces in the crowd, names the people in the scenes who had no names.
 
 | Who | What they are | What they want |
 | --- | --- | --- |
-| Kiri | Stage magician. Cicada's shows | The whole city to look up, tonight |
-| The Soldier | Once an instructor called Kuze. Cicada's armed wing | Nobody dead, ever again |
-| The Anchor | Genta, a hungerseed docker with a hook. Cicada's street crews | Every name on a list to answer |
-| Mr. Nezu, the Bookkeeper | A ratfolk who was a bank clerk. Cicada's money | The circle solvent, and not to look at who pays |
+| Kiri | Stage magician · profile: The people | In the profile |
+| The Soldier | Cicada's armed wing · profile: The people | In the profile |
+| The Anchor | Cicada's street crews · profile: The people | In the profile |
+| Mr. Nezu, the Bookkeeper | Cicada's money · profile: The people | In the profile |
 | Doctor Hirata | A retired physician, on her knees at a shrine corner | For somebody in a uniform to read the strip |
-| Dry Jiro, and Whistle Sanza | The Salt Dogs: tugs, crates, and tickets for the last boat. A catfolk who cannot swim, and an orc who whistles through his tusks | The harbour left as it is |
+| Dry Jiro, and Whistle Sanza | The Salt Dogs: tugs, crates, and tickets for the last boat. Dry Jiro's profile is in The people; Whistle Sanza is an orc who whistles through his tusks | The harbour left as it is |
 | Madam Suzume | A tengu torch singer. The Blue Pigeon, and the Pigeons | Her club, and her old stage partner safe |
 | Abacus | A kobold bookmaker. The Tally Men | A hill that behaves, so the book balances |
 | Big Sister Shimazu | The Magnet: a sarangay, horned like a water buffalo. The Scrap Sisters, and their loader rigs | To be owed an apology by the island that sacked her |
-| Mr. Pell | Company secretary of Croglang Works. Grey gloves | Whatever his employer wants, delivered with a gift |
+| Mr. Pell | Company secretary of Croglang Works · profile: The people | In the profile |
 
 (Why so many. Your players choose who matters by who they go back to. The ones they love to fight get away, and
 come back. The ones they like are still there at Bell Street. Nobody on this list is spent in one scene.)
@@ -2753,10 +3985,9 @@ met by name (Scene 8). Starts indifferent.
 - **Statblock.** data/npcs/seasick-knight.json in the repository: NPC Core's Infantry Soldier, level 2, reworded
   for Kurose (provisional). The file still has the ferry's name.
 
-**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat, a very honest man: what he
-may not say, he says he may not, and what the founders keep, he leaves unsaid. Starts indifferent to the six, and
-friendly to a hidden recruit once he has told them (D161). He is the founder Shucks Mord, under the name the
-island knows, and nobody on the island says so.
+**Person · Doctor Mordant.** The island's head of Medical, a skeleton in a white coat. Starts indifferent to the
+six, and friendly to a hidden recruit once he has told them (D161). Who he is: his profile, as the founder Shucks,
+in The people.
 
 - **Wins.** Honesty; and accepting the rule he keeps without pushing him to break it.
 - **Loses.** Trying to trick or press him into breaking it; going through his papers.
@@ -2794,9 +4025,7 @@ is answered for with a scrubbing brush, by the recruit's own section officer.
 offence of the scrubbing-brush kind, with the day. An entry is answered with a scrubbing brush and nothing more.
 The book is read again at the Hearing, whose pass decides what its entries weigh there.
 
-**Person · Deputy Director Takamine.** A fair and careful man, standing in for four absent founders, who answers
-the question he is asked as plainly as he can, and leaves unsaid what the island does not talk about. Starts
-indifferent to the six.
+**Person · Deputy Director Takamine.** Starts indifferent to the six. Who he is: his profile, in The people.
 
 - **Card.** `takamine`
 - **Wins.** A straight question, asked respectfully; a recruit who does their duty without being told twice.
@@ -2882,9 +4111,8 @@ he says one word: met later, at Hangar Two.
 - **Statblock.** Met later: at Hangar Two.
 
 **Person · Evangeline Bright.** The Certifying Fitter, on her crate by the stores door, measuring the recruits.
-The crate is cold iron, and she touches it only with the tongs she keeps on its lid (Rule · Cold iron). She says
-the harsh truth about how the city treats mitflits, and keeps what she does to herself. At Assembly she does not
-speak. Starts indifferent.
+The crate is cold iron, and she touches it only with the tongs she keeps on its lid (Rule · Cold iron). At
+Assembly she does not speak. Starts indifferent. Who she is: her profile, in The people.
 
 - **Wins.** Kit kept as it should be (boots, belts, buckles); a machine brought back; a plate checked without
   being told.

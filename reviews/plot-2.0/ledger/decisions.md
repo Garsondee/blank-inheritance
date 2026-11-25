@@ -1478,3 +1478,10 @@ topic: method
 from: C123
 in: pending
 status: fixed
+
+## D188 · Profiles in DEPTH.md for the people who carry the story, each opening with their life in dates
+says: Every plot-critical person, and everyone who holds a secret, or is one, that comes out after the six first meet them, has a profile in DEPTH.md, at the end of Part One: The people. Each opens with their dated events and the secrets they hold or are, with when the table, the six and the world learn each, written from the ledger by plot.mjs profiles so that they cannot drift, and the check fails when they are stale. Then who they are and what they want, said once, moved there from The people of Book One and the gallery, which point to it. Then where the story tells them. Twenty-four people at first: Baldwin, Evangeline and the four founders, and eighteen more by that test; and the four founders together, before their own, since their life and their secrets are mostly one.
+topic: method
+from: C125
+in: P1/the-people, B1/the-people-of-book-one, B1/the-gallery, P0/before-you-read
+status: fixed

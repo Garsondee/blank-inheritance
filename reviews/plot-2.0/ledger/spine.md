@@ -59,7 +59,7 @@ line: The ship fires one warning shot. Acavna's ward turns it aside, and it fall
 
 ## E-acavna-strikes · Acavna strikes
 when: -5293 | The same night
-what: She strikes. It reads as defence. It is suspicion and fear, and one more step up. The ship puts her away too. Its crew still control the weapon at that moment. But she has wounded the ship past saving
+what: Acavna strikes. It reads as defence. It is suspicion and fear, and one more step up. The ship puts her away too. Its crew still control the weapon at that moment. But she has wounded the ship past saving
 leaves: Two gods are held, and the ship is falling
 mark: ◆
 told: P1.1
@@ -140,7 +140,7 @@ told: P1.3
 
 ## E-second-call · The buried ship begins to call
 when: -4294 | −4294, after
-what: It begins to call for its sister, and has never stopped
+what: The buried ship begins to call for its sister, and has never stopped
 leaves: Everything that later comes to Kurose comes to that call
 mark: ●
 told: P1.3
@@ -242,7 +242,7 @@ told: P1.4
 
 ## E-camp-on-rock · The camp on the black island
 when: 62 | the year 62
-what: They go straight to the black island, which that coast has feared for four thousand years, and camp on it. The ship lies under it, twice as deep as any dwarf has dug. Under a great sealed door they start cutting straight down. The coast knows the camp. It never learns what is being dug inside it
+what: The nine thousand go straight to the black island, which that coast has feared for four thousand years, and camp on it. The ship lies under it, twice as deep as any dwarf has dug. Under a great sealed door they start cutting straight down. The coast knows the camp. It never learns what is being dug inside it
 leaves: The Shaft. Nobody outside knows it exists until 4771
 mark: ◆
 told: P1.4
@@ -272,12 +272,12 @@ told: P1.4
 
 ## E-door-keepers · The door-keepers are left outside
 when: 309.. | from the year 309
-what: About six hundred are left outside, to keep the door and the pumps and to wake the others when help comes. No help comes. Without upkeep, their children grow small
+what: About six hundred High mitflits are left outside, to keep the door and the pumps and to wake the others when help comes. No help comes. Without upkeep, their children grow small
 leaves: Two hundred generations on, they are the mitflits of the hills round Kurose. They cannot leave a pump broken, and no longer know why. **Evangeline's people**
 mark: ◇
 told: P1.4
 key: yes
-line: Six hundred are left outside to keep the door and the pumps. Their small descendants still mend Kurose's drains.
+line: Six hundred High mitflits are left outside to keep the door and the pumps. Their small descendants still mend Kurose's drains.
 
 # 3 · The long silence
 
@@ -352,16 +352,16 @@ told: P1.6
 key: yes
 line: A living alghollthu shows a prepared stone to the house of Baldwin, and makes the house its puppet.
 
-## E-house-puppet · The house does the keeper's bidding
+## E-house-puppet · The house of Baldwin does the keeper's bidding
 when: 4612.. | 4612 onwards
-what: The house does the creature's bidding for generations, in return for dark favours, and believes itself the master. The creature covets what mitflits make, and cannot bear to keep mitflits. So the Baldwins keep them for it
+what: The house of Baldwin does the creature's bidding for generations, in return for dark favours, and believes itself the master. The creature covets what mitflits make, and cannot bear to keep mitflits. So the Baldwins keep them for it
 leaves: **The Baldwins are puppets too**
 mark: ◆
 told: P1.6
 
 ## E-heirs-read · Two more heirs read the stone
 when: 4640..4668 | 4640, 4668
-what: His son and his son's son are each brought to the stone when they come of age
+what: The son of the head of the house of Baldwin, and his son's son, are each brought to the stone when they come of age
 leaves: The family learns how to take a memory out of a mind
 mark: ◇
 told: P1.6
@@ -374,16 +374,16 @@ told: P1.6
 
 ## E-baldwin-reads · Baldwin reads the stone
 when: 4696 | 4696
-what: He lays his hand on the stone, aged twenty. He concludes that weapons exist that kill gods, and that a man who held them would stand where gods stand. Then he works out the rest for himself: the small blue clan in his family's mine are that ship's people
+what: Baldwin lays his hand on the stone, aged twenty. He concludes that weapons exist that kill gods, and that a man who held them would stand where gods stand. Then he works out the rest for himself: the small blue clan in his family's mine are that ship's people
 leaves: His obsession with mitflits
 mark: ◆
 told: P1.6
 key: yes
 line: William Charles Baldwin reads the stone, believes that weapons from the stars killed two gods, and begins to collect mitflits as weaponsmiths.
 
-## E-collecting · He collects weaponsmiths
+## E-collecting · Baldwin collects weaponsmiths
 when: 4697..4720 | 4697 to 4720
-what: He tightens the family's hold on the clan, and sends hunters for more, with a standing order: alive, and with their tools. The mitflits they bring in are told that they have been rescued, and are fed, housed and given a bench. Nobody asks them
+what: Baldwin tightens the family's hold on the clan, and sends hunters for more, with a standing order: alive, and with their tools. The mitflits they bring in are told that they have been rescued, and are fed, housed and given a bench. Nobody asks them
 leaves: Your old party took him for a man who hunted small people for sport. He hunted gnolls for sport. The mitflits he was collecting, as weaponsmiths
 mark: ◆ · ◆ D102, D108
 told: P1.6
@@ -482,7 +482,7 @@ told: P1.8
 
 ## E-sarenrae-arm · Sarenrae loses an arm
 when: 4721-06-18 | 18 Sarenith, dusk 4721
-what: It reaches the holy ground of a temple of Sarenrae. The other gods allow her to stand in the world. She takes hold of it as she would take hold of a spell. It is not magic. It takes her arm. She holds on with the other. Afterwards she says she can still feel her fingers. Her followers believe her. Others wonder whether a god can have a phantom limb
+what: The rift reaches the holy ground of a temple of Sarenrae. The other gods allow her to stand in the world. She takes hold of it as she would take hold of a spell. It is not magic. It takes her arm. She holds on with the other. Afterwards she says she can still feel her fingers. Her followers believe her. Others wonder whether a god can have a phantom limb
 leaves: Every image of her since has one arm. Until now not even she knew that what goes into a rift is not destroyed
 mark: ◆
 told: P1.8
@@ -649,9 +649,9 @@ leaves: The cause of the Second Impact
 mark: ● · ◇ the year
 told: P1.11
 
-## E-first-machine · Her first walking machine
+## E-first-machine · Anabala's first walking machine
 when: 4734 | 4734
-what: Her first walking machine works the wreck on Kortos
+what: Anabala's first walking machine works the wreck on Kortos
 leaves: The line that becomes Gen One
 mark: ◇
 told: P1.11/the-machines
@@ -665,7 +665,7 @@ told: P1.13/the-exile
 
 ## E-five-gifts · The first five Gifts
 when: 4743..4762 | 4743 to 4762
-what: The first five Gifts arrive: terrible weapons from the worst rulers of Golarion. Two of the five have his work under the donor's crest
+what: The first five Gifts arrive: terrible weapons from the worst rulers of Golarion. Two of the five have Baldwin's work under the donor's crest
 leaves: The four are armed by their enemy without knowing it
 mark: ◆ · ◇ which, when
 told: P1.11/the-gifts
@@ -799,21 +799,21 @@ told: P1.13/the-chemist
 
 ## E-ban · The Ban
 when: 4808 | 4808
-what: They catch him in the act, with a second engine half built. **The Council can reach only one sentence: banishment.** He cannot be tried in open court without the sealed record and the crests coming out. His house is dissolved, his name is struck from every contract, and twenty churches shut their doors on him in one day
+what: The four catch Baldwin in the act, with a second engine half built. **The Council can reach only one sentence: banishment.** He cannot be tried in open court without the sealed record and the crests coming out. His house is dissolved, his name is struck from every contract, and twenty churches shut their doors on him in one day
 leaves: He goes on, in secret, from somewhere else
 mark: ◆ red-handed; banishment only · ◇ why
 told: P1.12/the-ban, F7
 key: yes
-line: The four catch him red-handed. The Council can only banish him.
+line: The four catch Baldwin red-handed. The Council can only banish him.
 
-## E-guns-kept · The Council keeps his guns
+## E-guns-kept · The Council keeps Baldwin's guns
 when: 4808 | 4808
-what: **The Council votes to keep his guns.** As far as it knows, two gods were killed by this force and a generation of magic was swallowed. If the Second Impact is as bad as the first, it would rather have the guns
+what: **The Council votes to keep Baldwin's guns.** As far as it knows, two gods were killed by this force and a generation of magic was swallowed. If the Second Impact is as bad as the first, it would rather have the guns
 leaves: The four obey. The crests stay on
 mark: ◆
 told: P1.12/the-ban, F7
 key: yes
-line: The Council keeps his guns, and the four obey.
+line: The Council keeps Baldwin's guns, and the four obey.
 
 ## E-commander · The Council puts a Commander over the island
 when: 4808 | 4808
@@ -831,9 +831,9 @@ told: P1.13/the-exile
 
 # 7 · The long quiet
 
-## E-old-hands · He wakes the forty-one
+## E-old-hands · Baldwin wakes the forty-one
 when: 4812~ | c. 4812
-what: He wakes the forty-one, crudely, without their memories, into a warm room and a good bench, and tells them that they were rescued from a cold vault. They are High mitflits, and can do what no living mitflit can
+what: Baldwin wakes the forty-one, crudely, without their memories, into a warm room and a good bench, and tells them that they were rescued from a cold vault. They are High mitflits, and can do what no living mitflit can
 leaves: The "old hands", and the impossible weapons
 mark: ◇
 told: P1.13/the-exile
@@ -844,9 +844,9 @@ what: Kurose grows from a town of twenty thousand to a great city. The Dividend 
 mark: ● · ◇
 told: P1.13
 
-## E-reported-dead · He is reported dead
+## E-reported-dead · Baldwin is reported dead
 when: 4829 | 4829
-what: A notice from Egorian reports him dead in exile, aged a hundred and fifty-three. The four believe it, because men die
+what: A notice from Egorian reports Baldwin dead in exile, aged a hundred and fifty-three. The four believe it, because men die
 leaves: They stop looking
 mark: ◇
 told: P1.13/the-exile
@@ -866,9 +866,9 @@ told: P1.13/the-exile
 key: yes
 line: Baldwin, believed dead, comes to Kurose as Mr. Croglang.
 
-## E-evangeline-found · He finds Evangeline
+## E-evangeline-found · Baldwin finds Evangeline
 when: 4863 | 4863
-what: He finds a hill mitflit of a hundred and thirteen who mends farmers' pumps and is cleverer than anyone he employs. He pays for her schooling, through other hands. He teaches her that the gods are frauds, that her people's misery is their doing, and that the answer to a wrong is to get even
+what: Baldwin finds a hill mitflit of a hundred and thirteen who mends farmers' pumps and is cleverer than anyone he employs. He pays for her schooling, through other hands. He teaches her that the gods are frauds, that her people's misery is their doing, and that the answer to a wrong is to get even
 leaves: Evangeline Bright
 mark: ◆ · ◇ the year
 told: P1.13/the-fitter
@@ -882,7 +882,7 @@ told: P1.13/the-exile
 
 ## E-evangeline-hired · Evangeline is apprenticed, then hired
 when: 4871..4885 | 4871 to 4885
-what: She is apprenticed to the instrument makers on the Slope, then hired by the Directorate's Works: the first mitflit on its payroll
+what: Evangeline is apprenticed to the instrument makers on the Slope, then hired by the Directorate's Works: the first mitflit on its payroll
 leaves: His eyes on the island, for thirty-six years
 mark: ◇
 told: P1.13/the-fitter
@@ -905,30 +905,30 @@ line: The Directorate tests its own weapon, the Lid, at sea. Three technicians a
 
 ## E-inert-12-opened · Manako opens Inert 12
 when: 4879-11 | Neth 4879
-what: He is handed a shelved jar that nobody senior wants. He works carefully. A drop of what is in it touches something that has hung over that jar for years: a thread of the Watcher, with an eye on its tip. The machines in it multiply until there are enough to see. A thing with an eye is suddenly in a clean laboratory, looking at him. He believes he is being attacked, and he burns it. His assistant sees part of it and is not sure it was real
+what: Manako is handed a shelved jar that nobody senior wants. He works carefully. A drop of what is in it touches something that has hung over that jar for years: a thread of the Watcher, with an eye on its tip. The machines in it multiply until there are enough to see. A thing with an eye is suddenly in a clean laboratory, looking at him. He believes he is being attacked, and he burns it. His assistant sees part of it and is not sure it was real
 leaves: The Directorate puts it down to overwork and lets him go, kindly
 mark: ● · ◆ he was careful; he lashed out with fire
 told: P1.13/the-chemist
 key: yes
 line: A careful young chemist, Manako, feeds the Watcher by accident, sees an eye, and strikes at it with fire.
 
-## E-jar-taken · He takes the jar home
+## E-jar-taken · Manako takes the jar home
 when: 4880 | 4880
-what: He has taken the jar. A fragment of the thing stays near him, like a dog near a man who once fed it. With its help he learns to make Sap
+what: Manako has taken the jar. A fragment of the thing stays near him, like a dog near a man who once fed it. With its help he learns to make Sap
 leaves: The only man alive who can
 mark: ●
 told: P1.13/the-chemist
 
 ## E-lens · The lens, and the empty room
 when: 4881 | 4881
-what: He treats a lens, and sees the whole sky full of eyes. He asks leave to show his old colleagues. The chemistry is perfect, and the thing has gone elsewhere that evening. Nothing happens. He writes his method for telling where it is attending
+what: Manako treats a lens, and sees the whole sky full of eyes. He asks leave to show his old colleagues. The chemistry is perfect, and the thing has gone elsewhere that evening. Nothing happens. He writes his method for telling where it is attending
 leaves: The discredited papers
 mark: ●
 told: P1.13/the-chemist
 
 ## E-congress · The congress
 when: 4882 | 4882
-what: He asks to present at a scientific congress and is refused. He goes as a delegate, checks that it is there, and opens a canister without warning. Six hundred scientists see it. They decide it was mass hysteria. He is expelled from everything, and spends some weeks in a hospital ward: his "breakdown"
+what: Manako asks to present at a scientific congress and is refused. He goes as a delegate, checks that it is there, and opens a canister without warning. Six hundred scientists see it. They decide it was mass hysteria. He is expelled from everything, and spends some weeks in a hospital ward: his "breakdown"
 leaves: A small circle who could not unsee it
 mark: ● · ◇ the ward
 told: P1.13/the-chemist
@@ -944,7 +944,7 @@ told: P1.13/the-chemist
 
 ## E-shigure-an · Shigure-an, and the Thursday circle
 when: 4891~ | c. 4891
-what: He takes the rooms above his sister's shop on the Slope. The shop becomes Shigure-an. The circle meets on Thursdays
+what: Manako takes the rooms above his sister's shop on the Slope. The shop becomes Shigure-an. The circle meets on Thursdays
 leaves: Thirty quiet years
 mark: ● · ◇
 told: P1.13/the-chemist
@@ -997,7 +997,7 @@ told: P1.14
 
 ## E-ask-first · Aoi's evenings: ask first
 when: 4918 | 4918
-what: She sees it, and becomes the circle's organiser. She gives it one rule, ask first, and a form the city already knows: the back-street illusion show. Showy magic is thought vulgar in Minkai, and such shows are a guilty pleasure. At hers the last illusion is not one
+what: Aoi sees it, and becomes the circle's organiser. She gives it one rule, ask first, and a form the city already knows: the back-street illusion show. Showy magic is thought vulgar in Minkai, and such shows are a guilty pleasure. At hers the last illusion is not one
 leaves: The circle grows to about a hundred
 mark: ● · ◆ the magic shows
 told: P1.14

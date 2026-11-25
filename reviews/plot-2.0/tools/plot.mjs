@@ -15,6 +15,7 @@
 //   node tools/plot.mjs warnings                      which kinds of warning have fallen across commits, and which never have
 //   node tools/plot.mjs plant [--seed n] [--to dir]   a scratch copy with 3 to 5 known faults, and a key; --score <dir> <findings>
 //   node tools/plot.mjs watch [--seed n] [--to dir]   ten facts and their copies, planted faults among them, for a cheap model
+//   node tools/plot.mjs profiles                      writes each profile's built blocks in DEPTH.md fresh from the ledger (D188)
 //   node tools/plot.mjs selftest                      proves that the checks catch what they should
 //   node tools/plot.mjs places [show|look|set|valid]  where each place stands on the map, checked one by one (C35)
 //   node tools/plot.mjs card <section>                a scene's mechanics card: its numbers for six, and what is missing (D145)
@@ -35,6 +36,7 @@ import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
 import { harvestMarks, answerMark, describeMarks, readingSummary } from './reader/ledger.mjs';
 import { cmdPlaces } from './places.mjs';
 import { recordCounts, describeCounts, plant, score, watchPacket, recordWatch, watchLines, WATCH } from './watch.mjs';
+import { refreshProfiles, OPEN, CLOSE } from './profiles.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : null; };
@@ -373,6 +375,9 @@ function cmdSelftest() {
   expect('a voice worked out by a pass that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('as-of: R1', 'as-of: R9')), 'ref');
   expect('a move that the six can see nothing of', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('see: S.', 'see: No. It happens far away.')), 'shut');
   expect('a window in a scene that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('at: E0', 'at: B9.C99')), 'ref');
+  const profile = (marker, life = '') => `\n\n${marker}\n\n${OPEN('life')}\n${life}${CLOSE}\n\n${OPEN('kept')}\n${CLOSE}\n\n${OPEN('told')}\n${CLOSE}`;
+  expect('a profile whose built blocks no longer match the ledger (D188)', () => put('DEPTH.md', depth(profile('<!-- profile anna · she -->', '- **4900** · Something the spine never said.\n\n'))), 'profile-stale');
+  expect('a profile of somebody the cards do not have (D188)', () => put('DEPTH.md', depth(profile('<!-- profile nobody · he -->'))), 'profile');
   expect('a place on a building the map does not have', () => put('ledger/places.md', '# Places\n\n## at-x · X\nmeant: A place.\nstands: building 0000000000000000\nstatus: to check\n'), 'place-stands');
   expect('a place called valid with nothing said of what was checked', () => put('ledger/places.md', '# Places\n\n## at-x · X\nmeant: A place.\nstands: off the map\nstatus: valid\n'), 'place-checked');
   const card = (piece) => `\n\n**The mechanics.** A talk · level 1 · six players\n\n${piece}`;
@@ -463,11 +468,24 @@ function cmdWatch(root) {
   console.log(`Then: node tools/plot.mjs watch --score ${dest} <findings file>, read the other findings, and node tools/plot.mjs watch --record ${dest} --drifts <n>.`);
 }
 
+// ---------------------------------------------------------------- the profiles (D188; tools/profiles.mjs)
+
+/** Write every profile's built blocks fresh from the ledger: its dates, its secrets, and where the story tells it. */
+function cmdProfiles(root) {
+  const before = read(root, 'DEPTH.md');
+  const r = refreshProfiles(before, loadLedger(root));
+  for (const p of r.problems) console.log(`  ${p}`);
+  if (r.text === before) { console.log(`${r.profiles.length} profiles in DEPTH.md, and every built block matches the ledger. Nothing to write.`); return; }
+  write(root, 'DEPTH.md', r.text);
+  console.log(`${r.profiles.length} profiles in DEPTH.md; written fresh from the ledger: ${r.stale.join(', ')}.`);
+}
+
 const cmd = args[0];
 if (cmd === 'check') { const r = runChecks(ROOT); printResult(r); recordRun(ROOT, r); if (r.errors.length) process.exit(1); }
 else if (cmd === 'warnings') console.log(describeCounts(ROOT));
 else if (cmd === 'plant') cmdPlant(ROOT);
 else if (cmd === 'watch') cmdWatch(ROOT);
+else if (cmd === 'profiles') cmdProfiles(ROOT);
 else if (cmd === 'build') { const r = cmdBuild(ROOT); printResult(r); if (r.errors.length) process.exit(1); }
 else if (cmd === 'lock') cmdLock(ROOT);
 else if (cmd === 'validate') cmdValidate(ROOT);
@@ -483,5 +501,5 @@ else if (cmd === 'selftest') cmdSelftest();
 else if (cmd === 'places') cmdPlaces(ROOT, args.slice(1), { cards: loadLedger(ROOT).byFile.cards });
 else if (cmd === 'card') cmdCard(ROOT);
 else if (cmd === 'level') cmdLevel(ROOT);
-else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 22).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+else console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 23).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 void LEDGER; void list; void recordHash;

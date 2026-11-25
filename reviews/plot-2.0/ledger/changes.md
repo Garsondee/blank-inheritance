@@ -131,3 +131,5 @@
 - 2026-11-25 · C121: the seasick knight on the ferry and Dame Ottoline Marsh are one person (D186) · added D186 · changed none · removed none
 
 - 2026-11-25 · C123: apply the organisation research where sensible, and keep a standing watch (D187) · added D187 · changed none · removed none
+
+- 2026-11-25 · C125: profiles in DEPTH.md for the people who carry the story, each opening with their life in dates (D188) · added D188 · changed none · removed none
