@@ -61,6 +61,15 @@ players' page's machine rule went past the Plot Agent only: bi-a67.37). A story 
 fight or a reward goes back to the Rules Agent. A rules change that alters what a person does, or what the players
 learn, goes past the Plot Agent.
 
+**A person's whole story first** (25 November). Before anyone builds a statblock for a person, rules on their
+numbers, writes their lines or describes them to Ingram, they read that person's whole brief: `node tools/plot.mjs
+brief <id>`, with the card, the voice (what they want, fear and would never do), the secrets, the decisions, and every
+section it lists to read before writing. A sheet or a number never contradicts that record, and one scene's gallery
+entry is never enough. Ingram, on an Evangeline built from her Assembly entry alone: "This proves that you haven't
+read the characters actual story at all. This is a big red flag I'm afraid." Her voice says her face tells nobody
+anything, a high Deception DC, and her secret makes her Baldwin's eyes on the island, a high Perception; the sheet had
+neither. A hand-over that asks for a person names their brief, and the Boss reads it before reporting them.
+
 ## The line, for one scene
 
 0. **Opened** (Boss). The scene's working file is made by `node tools/line.mjs open <section id> "<Scene N · Title>"`,
@@ -76,7 +85,7 @@ learn, goes past the Plot Agent.
    passes.
 4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
    (Midjourney, then Stagecraft and Scene). A stage picture never paints a person who will stand on the stage as a card
-   (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC). Its top-down
+   (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC), each built from the person's whole brief, never from one scene's entry. Its top-down
    map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), worked out with the Audio
    Technician for every scene with ambience or music ("scenes with background ambience and music will need to work
    with the audio technician too", 24 November), which also makes or finds any sound the library lacks. For now a
