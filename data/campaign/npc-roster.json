@@ -23,6 +23,7 @@
         },
         "traits": {
           "add": [
+            "athamaru",
             "amphibious"
           ],
           "remove": [
@@ -55,7 +56,7 @@
       "appearsIn": [
         "B1.C1.E1.S2"
       ],
-      "note": "The Road In (the Rules Agent's level). Reskinned from NPC Core's Dockhand (L0): Heft Crate and a deckhand's Lore; the drinking (Swig, whiskey, bottles) dropped. Athamaru (PF2E, Howl of the Wild): Speed 20, swim 25, low-light vision, amphibious; Common and Thalassic."
+      "note": "The Road In (the Rules Agent's level). Reskinned from NPC Core's Dockhand (L0): Heft Crate and a deckhand's Lore; the drinking (Swig, whiskey, bottles) dropped. Athamaru (PF2E, Howl of the Wild): Speed 20, swim 25, low-light vision, amphibious; Common and Thalassic. 25 November (the NPC Agent's sweep after the Evangeline failing): the athamaru trait added, which his card names and his sheet lacked."
     },
     {
       "npcId": "banba",
@@ -93,12 +94,15 @@
         ],
         "languages": [
           "common"
-        ]
+        ],
+        "skills": {
+          "society": 10
+        }
       },
       "appearsIn": [
         "B1.C1.E1.S2"
       ],
-      "note": "The Road In (◇ level 2, a police sergeant; the Rules Agent's pass). Reskinned from NPC Core's Watch Officer (level 3), made weak, reworded for Kurose's police (Ingram, 2026-11-23: Paizo's NPC galleries first). Lizardfolk, so human is swapped for lizardfolk; he also speaks Iruxi, which sf2e has no language for."
+      "note": "The Road In (◇ level 2, a police sergeant; the Rules Agent's pass). Reskinned from NPC Core's Watch Officer (level 3), made weak, reworded for Kurose's police (Ingram, 2026-11-23: Paizo's NPC galleries first). Lizardfolk, so human is swapped for lizardfolk; he also speaks Iruxi, which sf2e has no language for. 25 November (the NPC Agent's sweep): Society +8 on the sheet (10 before the weak adjustment), GM Core's high band at level 2, for the one who follows paper (his card: a delivery slip followed to the island's stores, a correct ledger he does not believe); Society is the skill for documents and forgeries."
     },
     {
       "npcId": "bragga",
@@ -615,8 +619,8 @@
         ],
         "skills": {
           "nature": null,
-          "thievery": 23,
-          "deception": 23
+          "thievery": 27,
+          "deception": 27
         },
         "notes": {
           "publicNotes": "<p>The island's head of Medical: a skeleton in a white coat, who keeps late hours and works one-handed. He tells a patient the truth about their blood, or says plainly that he may not.</p>"
@@ -643,17 +647,18 @@
       "appearsIn": [
         "B1.C1.E1.S3"
       ],
-      "note": "The Boss, 2026-11-24 (B1.C1.E1.S3 stage 4): level 15 for talk only (the Plot Agent's H9), built for how he is met (Ingram: \"the current use case is more important than the overall importance to the plot\"). Reskinned from NPC Core's Peerless Healer (L15): a 17th-level challenge in any contest of medicine, Medicine +33, divine healing; the staff, the breastplate and the status bonus against poison dropped (he is immune), the fist kept. A skeleton (Monster Core's skeletons): undead traits and immunities, darkvision, Necril, Void Healing. Nature gives way to a rogue's past (Thievery and Deception +23, GM Core's low band at 15, since it is long behind him: a GUESS from his card), with Kurose Lore and Island Records Lore high. His held-back name stays off the sheet."
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S3 stage 4): level 15 for talk only (the Plot Agent's H9), built for how he is met (Ingram: \"the current use case is more important than the overall importance to the plot\"). Reskinned from NPC Core's Peerless Healer (L15): a 17th-level challenge in any contest of medicine, Medicine +33, divine healing; the staff, the breastplate and the status bonus against poison dropped (he is immune), the fist kept. A skeleton (Monster Core's skeletons): undead traits and immunities, darkvision, Necril, Void Healing. Nature gives way to a rogue's past: by the Rules Agent's ruling of 25 November, Deception +27 (DC 37, moderate at 15: very honest, he keeps his secrets by silence and seldom needs it) replacing the low band (+23) of an old guess that it was long behind him, with Kurose Lore and Island Records Lore high. Thievery +27 (moderate at 15), by the Rules Agent's settled ruling and the Plot Agent's reading: he has one hand, since his right is Rand, gone rogue in the city (D125), and he works left-handed. His held-back name stays off the sheet."
     },
     {
       "npcId": "evangeline",
-      "level": 6,
+      "level": 12,
       "reskin": {
         "from": "Compendium.pf2e.pathfinder-npc-core.Actor.jx5KZC2tbgJIJnOq",
         "drop": [
           "Crossbow",
           "Bolts",
-          "Create Gadget"
+          "Create Gadget",
+          "Engineering Lore"
         ],
         "rename": {
           "Gadget Specialist": "Certifying Fitter",
@@ -661,26 +666,20 @@
           "Leather Armor": "Leather Apron"
         },
         "replace": {
-          "Crafting gadgets": "Crafting machines",
-          "crafting gadgets": "machines, their plates or their kit",
+          "9th-level": "15th-level",
           "gadgeteers": "fitters",
           "gadgeteer": "fitter",
-          "Gadgeteers": "Fitters"
+          "Gadgeteers": "Fitters",
+          "gadgets": "machines"
         },
         "size": "small",
         "traits": {
           "remove": [
-            "human",
-            "humanoid"
-          ],
-          "add": [
-            "fey",
-            "gremlin"
+            "human"
           ]
         },
         "languages": [
-          "common",
-          "fey"
+          "common"
         ],
         "senses": [
           {
@@ -689,22 +688,34 @@
         ],
         "notes": {
           "publicNotes": "<p>The Directorate's Certifying Fitter: a mitflit on a crate by the stores door, whose plate is on every machine on the island. She measures a recruit the way a tailor does, and says what she sees with very little filter.</p>",
-          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). The NPC Agent's note; the rest of the GM notes wait on Ingram.</p>"
+          "privateNotes": "<p>Starts indifferent (DEPTH.md, B1.C1.E1.S4's gallery). Her face gives nothing away (Deception DC 38), and when covering what she does needs a lie, she tells one without a flicker. She reads people above all (Perception DC 35).</p>"
         },
         "add": {
           "lore": [
             {
-              "name": "Certification Lore",
-              "band": "high"
+              "name": "Engineering Lore",
+              "modifier": 30
             }
           ]
         },
-        "perception": 11
+        "rebase": 12,
+        "perception": 25,
+        "skills": {
+          "deception": 28,
+          "crafting": 28,
+          "society": 25,
+          "thievery": 22,
+          "diplomacy": 22
+        },
+        "saves": {
+          "will": 25
+        },
+        "languageDetails": "Minkaian"
       },
       "appearsIn": [
         "B1.C1.E1.S4"
       ],
-      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): built for how she is met, a look and no words. NPC Core's Gadgeteer (L6): Crafting +16, Engineering Lore +18, a 9th-level challenge where machines, plates or kit are concerned; the crossbow and Create Gadget's bombs dropped, the wrench kept as a tool. A mitflit (Monster Core's): Small, fey and gremlin, darkvision, Common and Fey (sf2e has no Sakvroth). Perception +11, GM Core's low band at level 6, by the Rules Agent's ruling of 25 November (B1.C1.E1.S4.md, The fitter's numbers): she reads kit perfectly and people less well. Against a level 1 recruit's Deception DC 17 she sees on a 6 or better; her optional look across the drill hall takes a -2. WITHDRAWN 25 November: to be rebuilt from her whole story (the Plot Agent's brief and the Rules Agent's ruling); do not use."
+      "note": "The Rules Agent's final ruling of 25 November (B1.C1.E1.S4.md, \"The numbers, one round\"), from her whole story and the Plot Agent's \"who she is\", replacing the withdrawn level 6 sheet that read her from one scene. Level 12, for talk, all Book One: NPC Core's Gadgeteer (L6) rebased band by band to 12 (AC 32, 215 HP, Fortitude +19, Reflex +25, the Fist and the Wrench +26 at 3d6+10, the fitter's challenge at 15th), then the ruled numbers: Deception +28 (extreme; she lies when covering what she does needs it), Perception +25 (high; kit perfectly, people above all), Crafting +28 and Engineering Lore +30 (extreme), Society +25, Will +25 (high), Thievery +22 (moderate: access with keys, not sleight of hand), Diplomacy +22 (moderate). A mitflit, as this story has them: the makers' own people, not fey, and \"gremlin\" is the island's insult (the Plot Agent, 25 November, from DEPTH.md's Part One and Chief Marrow's word), so Small and humanoid with no fey or gremlin trait (and so no cold iron); darkvision; Common, and Minkaian, the tongue of the coast she was born on (the hills behind the bay, in Minkai), written in the languages' free text since sf2e has no Minkaian. The crossbow and Create Gadget's bombs dropped, the wrench kept as a tool. Nothing on the public parts says spy."
     },
     {
       "npcId": "takamine",
@@ -748,7 +759,8 @@
         },
         "skills": {
           "occultism": null,
-          "performance": null
+          "performance": null,
+          "deception": 13
         },
         "notes": {
           "publicNotes": "<p>The Deputy Director, standing in for four absent founders: a fair and careful man, and the one who signs. He answers the question he is asked, honestly and with care, and keeps back what the Directorate will not say.</p>",
@@ -766,7 +778,7 @@
       "appearsIn": [
         "B1.C1.E1.S4"
       ],
-      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who stands in for absent founders: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; Deception +14 kept (high at level 5, DC 24, agreed with the Rules Agent 25 November): very honest and careful, but he keeps the founders' secrets for an institution that is very good at not talking, and like everybody he has things he will not speak about, so a read of him is against a real Deception DC (Ingram, 25 November: every person can lie); no Occultism or Performance; Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
+      "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): talk only. NPC Core's Advisor (L5), the counsellor of a court, for a careful man who stands in for absent founders: Perception +14 and Will +14 (high), Diplomacy +14, Society +12, Legal Lore made Directorate Lore; every spell, the harp and the weapons dropped (fist kept); Placate's +2 now among the Council's envoys and the founders' families; Deception +13 (DC 23), GM Core's high band at level 5, by the Rules Agent's ruling of 25 November (it corrected its own +14; the Advisor has +14), with the Plot Agent's agreement: very honest and careful, but he keeps the founders' secrets for an institution that is very good at not talking, and like everybody he has things he will not speak about, so a read of him is against a real Deception DC (Ingram, 25 November: every person can lie); no Occultism or Performance; Kurose Lore moderate. Level 5 is a GUESS for a deputy who is never rolled against in Book One."
     },
     {
       "npcId": "wren",

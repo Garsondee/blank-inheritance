@@ -140,6 +140,15 @@ on the allowlist in `tools/npc-agent/honesty.mjs`. That file reads our words on 
 `skills.deception` to `null`, and `npm run check:npc-agent` prints what it finds as warnings, before it opens Foundry: a phrase
 is caught, but only the person's story says whether it is wrong (Ingram approved the warning on 25 November).
 
+**Mitflits** (the Rules Agent's ruling, 25 November, from the Plot Agent's reading of Evangeline's sheet). In this story mitflits
+are the makers' own people, and "gremlin" is a slur that people in the story use. So a mitflit's sheet is Small and humanoid,
+with darkvision. It carries no fey, gremlin or tech trait, and no weakness or resistance: sf2e's fey and gremlins have cold iron
+weakness 1 to 3, and some have fire weakness or cold or electricity resistance. Never start one from sf2e's own gremlins (botnib,
+gubbin, clangit, gnackle, grabzit, jixjem); start from an NPC Core gallery entry and make it Small, as Evangeline Bright is (the
+Gadgeteer, rebased to 12). No public text on a mitflit's sheet says gremlin or goblin. A tongue sf2e has no language for goes in
+the languages' free text (`languageDetails`): Evangeline's Minkaian. Only two feats in sf2e's packs key on the fey trait, so
+nothing needs replacing. This is how to build one; it is not a check (D78 as changed: a check only with Ingram's yes).
+
 ## How it becomes a Foundry Actor
 
 Pure generators in `module/blank-inheritance/scripts/core/generators/` (no Foundry globals) turn a file into Actor data:

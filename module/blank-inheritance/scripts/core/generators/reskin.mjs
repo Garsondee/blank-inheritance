@@ -30,6 +30,18 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Replace whole words, keeping a leading capital ("Goblin" -> "Dock rat" when the rule is goblin -> dock rat). */
+/**
+ * A skill set to a new modifier, with its special cases moved by the same amount (2026-11-25): the Gadgeteer's "+20 when Crafting
+ * gadgets" is +4 over its Crafting +16, and stays +4 over it at any level. Left behind, Evangeline's sheet read "Crafting +28 (+20
+ * when Crafting machines)", a special case lower than the skill.
+ */
+export function withSkillBase(skill, base) {
+  const delta = Number.isInteger(skill?.base) ? base - skill.base : 0;
+  const out = { ...(skill ?? {}), base };
+  if (Array.isArray(skill?.special)) out.special = skill.special.map((sp) => (Number.isInteger(sp?.base) ? { ...sp, base: sp.base + delta } : { ...sp }));
+  return out;
+}
+
 export function replaceWords(text, replacements = {}) {
   let out = String(text ?? "");
   for (const [from, to] of Object.entries(replacements)) {
@@ -81,6 +93,31 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
   const system = clone(base.system);
   const replace = reskin.replace ?? {};
   const SIZES = { tiny: "tiny", small: "sm", medium: "med", large: "lg", huge: "huge", gargantuan: "grg" };
+  const sourceItems = clone(base.items);
+
+  // `rebased` (2026-11-25): the creature moved to another level with every statistic kept in its band, as plain numbers that the
+  // NPC Agent worked out from GM Core's tables (tools/npc-agent/agent.mjs#rebasedNumbers, from the recipe's `rebase`). Applied
+  // first, so that an adjustment, and every number the recipe sets after this, stand on the new level.
+  if (reskin.rebased) {
+    if (base.type !== "npc") throw new Error("only a creature can be rebased to another level");
+    const r = reskin.rebased;
+    system.details ??= {};
+    system.details.level = { ...(system.details.level ?? {}), value: r.level };
+    if (Number.isInteger(r.ac)) system.attributes.ac = { ...(system.attributes.ac ?? {}), value: r.ac };
+    if (Number.isInteger(r.hp)) system.attributes.hp = { ...(system.attributes.hp ?? {}), value: r.hp, max: r.hp };
+    if (Number.isInteger(r.perception)) system.perception = { ...(system.perception ?? {}), mod: r.perception };
+    for (const [k, v] of Object.entries(r.saves ?? {})) if (Number.isInteger(v) && system.saves?.[k]) system.saves[k] = { ...system.saves[k], value: v };
+    for (const [k, v] of Object.entries(r.skills ?? {})) if (Number.isInteger(v) && system.skills?.[k]) system.skills[k] = withSkillBase(system.skills[k], v);
+    for (const item of sourceItems) {
+      if (item.type === "lore" && Number.isInteger(r.lore?.[item.name])) item.system.mod = { ...(item.system.mod ?? {}), value: r.lore[item.name] };
+      const strike = item.type === "melee" ? r.strikes?.[item._id ?? item.name] : null;
+      if (strike && Number.isInteger(strike.bonus)) item.system.bonus = { ...(item.system.bonus ?? {}), value: strike.bonus };
+      if (strike?.damage) {
+        const [first] = Object.keys(item.system.damageRolls ?? {});
+        if (first) item.system.damageRolls[first] = { ...item.system.damageRolls[first], damage: strike.damage };
+      }
+    }
+  }
 
   if (reskin.adjustment !== undefined) {
     if (base.type !== "npc") throw new Error("only a creature takes an elite or weak adjustment");
@@ -97,6 +134,13 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
   if (reskin.languages) {
     system.details ??= {};
     system.details.languages = { ...(system.details.languages ?? {}), value: [...reskin.languages] };
+  }
+  // `languageDetails` (2026-11-25): a tongue sf2e has no language for (Minkaian, Iruxi), written in the languages' own free-text
+  // field, which the sheet shows beside the list, rather than a key sf2e does not know
+  if (reskin.languageDetails !== undefined) {
+    if (typeof reskin.languageDetails !== "string") throw new Error(`languageDetails is text, not ${JSON.stringify(reskin.languageDetails)}`);
+    system.details ??= {};
+    system.details.languages = { ...(system.details.languages ?? {}), details: reskin.languageDetails };
   }
   if (reskin.speeds) {
     const { land, ...others } = reskin.speeds;
@@ -135,6 +179,15 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     if (!Number.isInteger(reskin.perception)) throw new Error(`perception is a whole number, not ${JSON.stringify(reskin.perception)}`);
     system.perception = { ...(system.perception ?? {}), mod: reskin.perception };
   }
+  // `saves` (2026-11-25): a save set to fit who this person is, where a ruling gives one (Evangeline's Will, "nothing that shows")
+  if (reskin.saves) {
+    for (const [k, v] of Object.entries(reskin.saves)) {
+      if (!["fortitude", "reflex", "will"].includes(k)) throw new Error(`saves are fortitude, reflex and will, not "${k}"`);
+      if (!Number.isInteger(v)) throw new Error(`saves.${k} is a whole number, not ${JSON.stringify(v)}`);
+      system.saves ??= {};
+      system.saves[k] = { ...(system.saves[k] ?? {}), value: v };
+    }
+  }
   if (reskin.traits) {
     const drop = new Set(reskin.traits.remove ?? []);
     system.traits.value = [...new Set([...(system.traits.value ?? []).filter((t) => !drop.has(t)), ...(reskin.traits.add ?? [])])];
@@ -146,7 +199,7 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
     system.skills ??= {};
     for (const [skill, mod] of Object.entries(reskin.skills)) {
       if (mod === null) delete system.skills[skill];
-      else if (Number.isInteger(mod)) system.skills[skill] = { ...(system.skills[skill] ?? {}), base: mod };
+      else if (Number.isInteger(mod)) system.skills[skill] = withSkillBase(system.skills[skill] ?? {}, mod);
       else throw new Error(`skills.${skill} is a whole number or null, not ${JSON.stringify(mod)}`);
     }
   }
@@ -170,7 +223,7 @@ export function applyReskin(base, reskin, { hasSf2eFile = null, relink = null } 
   const missing = [...dropItems, ...Object.keys(reskin.rename ?? {})].filter((n) => !base.items.some((i) => i.name === n));
   if (missing.length) throw new Error(`the base has no item called ${missing.map((m) => `"${m}"`).join(", ")} (its items: ${base.items.map((i) => i.name).join(", ")})`);
 
-  const items = base.items.filter((i) => !dropItems.has(i.name)).map((item) => {
+  const items = sourceItems.filter((i) => !dropItems.has(i.name)).map((item) => {
     const copy = clone(item);
     delete copy._stats;
     delete copy.folder;

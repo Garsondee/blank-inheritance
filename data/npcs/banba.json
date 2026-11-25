@@ -1112,7 +1112,10 @@
       ],
       "languages": [
         "common"
-      ]
+      ],
+      "skills": {
+        "society": 10
+      }
     }
   }
 }

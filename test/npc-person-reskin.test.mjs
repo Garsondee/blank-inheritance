@@ -116,3 +116,53 @@ test("a skill's special case takes the reskin's words, since the sheet shows it 
   assert.deepEqual(out.system.skills.crafting.special[0].predicate, ["crafting-gadgets"], "the rule's own predicate is left as sf2e reads it");
   assert.equal(out.system.skills.crafting.special[0].base, 20);
 });
+
+test("rebase: a Paizo NPC moved to another level keeps each statistic in its own band (the Gadgeteer at 12, for Evangeline, 2026-11-25)", async () => {
+  const { rebasedNumbers } = await import("../tools/npc-agent/agent.mjs");
+  const tables = JSON.parse(readFileSync(path.join(root, "tools/reference-extract/output/creature-building-math.json"), "utf8"));
+  // NPC Core's Gadgeteer, level 6, as the library reads it: AC, HP, Perception and Will moderate, Fortitude low, Reflex high,
+  // its Strike high to hit and low in damage
+  const base = {
+    type: "npc",
+    system: { details: { level: { value: 6 } }, attributes: { ac: { value: 23 }, hp: { value: 95, max: 95 } }, perception: { mod: 14 },
+      saves: { fortitude: { value: 11 }, reflex: { value: 16 }, will: { value: 14 } }, skills: { crafting: { base: 16, special: [{ base: 20, label: "when Crafting gadgets", predicate: ["crafting-gadgets"] }] } }, traits: { value: [] } },
+    items: [
+      { _id: "lore1", type: "lore", name: "Engineering Lore", system: { mod: { value: 18 } } },
+      { _id: "fist1", type: "melee", name: "Fist", system: { bonus: { value: 16 }, damageRolls: { a: { damage: "1d4+7", damageType: "bludgeoning" } } } }
+    ]
+  };
+  const r = rebasedNumbers(base, 12, tables);
+  assert.equal(r.level, 12);
+  assert.equal(r.from, 6);
+  assert.equal(r.ac, 32, "moderate AC at 12");
+  assert.equal(r.hp, 215, "moderate HP at 12, the middle of 211 to 219");
+  assert.equal(r.perception, 22, "moderate Perception at 12");
+  assert.deepEqual(r.saves, { fortitude: 19, reflex: 25, will: 22 });
+  assert.equal(r.skills.crafting, 25, "Crafting +16 is high at 6, so +25 at 12");
+  assert.equal(r.lore["Engineering Lore"], 28, "+18 is extreme at 6, so +28 at 12");
+  assert.deepEqual(r.strikes.fist1, { bonus: 26, damage: "3d6+10" });
+
+  // the module applies the plain numbers, then the recipe's own (a ruled Will, a ruled skill) on top
+  const out = applyReskin(base, { name: "The Fitter", rebased: r, saves: { will: 25 }, skills: { deception: 28, crafting: 28 } });
+  assert.equal(out.system.details.level.value, 12);
+  assert.equal(out.system.attributes.ac.value, 32);
+  assert.deepEqual([out.system.attributes.hp.value, out.system.attributes.hp.max], [215, 215], "starts whole");
+  assert.equal(out.system.perception.mod, 22);
+  assert.deepEqual([out.system.saves.fortitude.value, out.system.saves.reflex.value, out.system.saves.will.value], [19, 25, 25], "the ruled Will wins");
+  assert.equal(out.system.skills.crafting.base, 28, "the ruled Crafting wins");
+  assert.equal(out.system.skills.crafting.special[0].base, 32, "its special case stays +4 over it, as the Gadgeteer has it");
+  assert.equal(out.system.skills.deception.base, 28);
+  assert.equal(out.items.find((i) => i.name === "Engineering Lore").system.mod.value, 28);
+  const fist = out.items.find((i) => i.name === "Fist");
+  assert.equal(fist.system.bonus.value, 26);
+  assert.equal(fist.system.damageRolls.a.damage, "3d6+10");
+  assert.equal(base.items[1].system.bonus.value, 16, "the Paizo base is never changed");
+  assert.throws(() => applyReskin(base, { name: "X", saves: { luck: 3 } }), /fortitude, reflex and will/);
+});
+
+test("a tongue sf2e has no language for goes in the languages' own free text, not as an unknown key (Evangeline's Minkaian, 2026-11-25)", () => {
+  const base = { type: "npc", system: { details: { level: { value: 6 }, languages: { value: ["common"], details: "" } }, traits: { value: [] } }, items: [] };
+  const out = applyReskin(base, { name: "The Fitter", languages: ["common"], languageDetails: "Minkaian" });
+  assert.deepEqual(out.system.details.languages, { value: ["common"], details: "Minkaian" });
+  assert.throws(() => applyReskin(base, { name: "X", languageDetails: ["Minkaian"] }), /languageDetails is text/);
+});

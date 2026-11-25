@@ -70,13 +70,57 @@ function lore(entries, level, tables) {
 }
 
 /**
+ * `rebase` (2026-11-25): a Paizo NPC moved to another level with every statistic kept in its own band. Evangeline Bright is NPC
+ * Core's Gadgeteer (level 6) at level 12, because her whole story puts her far above the six (the Rules Agent's ruling, 25
+ * November: "the rest as NPC Core's Gadgeteer has it, scaled to level 12"). Each number's band is read at the base's level with
+ * the library's own bandOf, and that band's value at the new level is read off GM Core's tables (Building Creatures, GM Core pp.
+ * 118-124). Worked out here, in Node, where the tables are; the module only applies the plain numbers (core reskin.mjs, `rebased`).
+ * Attribute modifiers are left alone: an NPC's checks and saves are stored, not derived from them.
+ */
+export function rebasedNumbers(base, toLevel, tables) {
+  const s = base.system ?? {};
+  const from = Number(s.details?.level?.value ?? 0);
+  if (!Number.isInteger(toLevel)) throw new Error(`rebase is a level (a whole number), not ${JSON.stringify(toLevel)}`);
+  const at = (table, value) => {
+    const band = compendium.bandOf(tables, table, from, value);
+    return band ? statAt(tables, table, toLevel, band) : null;
+  };
+  const out = { level: toLevel, from };
+  if (Number.isFinite(s.attributes?.ac?.value)) out.ac = at("armorClass", s.attributes.ac.value);
+  if (Number.isFinite(s.attributes?.hp?.max)) out.hp = at("hitPoints", s.attributes.hp.max);
+  if (Number.isFinite(s.perception?.mod)) out.perception = at("perception", s.perception.mod);
+  out.saves = {};
+  for (const k of ["fortitude", "reflex", "will"]) if (Number.isFinite(s.saves?.[k]?.value)) out.saves[k] = at("savingThrows", s.saves[k].value);
+  out.skills = {};
+  for (const [k, v] of Object.entries(s.skills ?? {})) if (Number.isFinite(v?.base)) out.skills[k] = at("skills", v.base);
+  out.lore = {};
+  out.strikes = {};
+  for (const item of base.items ?? []) {
+    if (item.type === "lore" && Number.isFinite(item.system?.mod?.value)) out.lore[item.name] = at("skills", item.system.mod.value);
+    if (item.type === "melee" && Number.isFinite(item.system?.bonus?.value)) {
+      const strike = { bonus: at("strikeAttackBonus", item.system.bonus.value) };
+      const first = Object.values(item.system.damageRolls ?? {})[0];
+      if (first?.damage) {
+        const band = compendium.bandOf(tables, "strikeDamage", from, compendium.averageDamage(first.damage));
+        const dice = band ? tables.strikeDamage?.byLevel?.[String(toLevel)]?.[band]?.dice : null;
+        if (dice) strike.damage = dice;
+      }
+      out.strikes[item._id ?? item.name] = strike;
+    }
+  }
+  return out;
+}
+
+/**
  * A reskin recipe as the file keeps it: an added Lore given as a band (`{ name, band: "high" }`) becomes its modifier at the reskin's
  * own level, from GM Core's skill table, as a made creature's does; without this the sheet showed it at +0 (found on Manako,
- * 2026-11-23). Everything else is the recipe as written.
+ * 2026-11-23). A `rebase` becomes `rebased`, its plain numbers (above). Everything else is the recipe as written.
  */
-function resolvedReskinRecipe(recipe, level, tables) {
-  if (!recipe.add?.lore?.length) return recipe;
-  return { ...recipe, add: { ...recipe.add, lore: lore(recipe.add.lore, level, tables) } };
+function resolvedReskinRecipe(recipe, level, tables, base) {
+  let out = recipe;
+  if (recipe.rebase !== undefined) out = { ...out, rebased: rebasedNumbers(base, recipe.rebase, tables) };
+  if (recipe.add?.lore?.length) out = { ...out, add: { ...out.add, lore: lore(recipe.add.lore, level, tables) } };
+  return out;
 }
 
 /** A recipe -> the entity file it makes (the recipe kept inside it). Pure apart from reading the tables. */
@@ -111,14 +155,16 @@ export function make(recipe, deps = load()) {
     const entry = compendium.lookup(index, recipe.from);
     const base = clean(compendium.fullActor(entry, index));
     const type = base.type === "hazard" ? "hazard" : "creature";
+    if (recipe.rebase !== undefined && type !== "creature") throw new Error(`reskin "${recipe.id}": only a creature can be rebased to another level`);
+    const baseLevel = recipe.rebase ?? entry.level;
     return {
       ...head(type),
-      level: adjustedLevel(entry.level, recipe.adjustment ?? null),
+      level: adjustedLevel(baseLevel, recipe.adjustment ?? null),
       source: { uuid: entry.uuid, name: entry.name, package: entry.source, pack: entry.pack, packLabel: entry.packLabel, license: base.system?.details?.publication?.license ?? null, title: base.system?.details?.publication?.title ?? null },
       ...(recipe.token ? { token: recipe.token } : {}),
       ...(recipe.alliance !== undefined ? { alliance: recipe.alliance } : {}),
       base,
-      recipe: resolvedReskinRecipe(recipe, adjustedLevel(entry.level, recipe.adjustment ?? null), deps.tables)
+      recipe: resolvedReskinRecipe(recipe, adjustedLevel(baseLevel, recipe.adjustment ?? null), deps.tables, base)
     };
   }
   throw new Error(`a recipe's kind is "creature", "hazard" or "reskin", not "${recipe.kind}" (people go through data/campaign/npc-roster.json)`);

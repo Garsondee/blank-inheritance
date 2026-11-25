@@ -551,6 +551,7 @@
       },
       "traits": {
         "add": [
+          "athamaru",
           "amphibious"
         ],
         "remove": [
