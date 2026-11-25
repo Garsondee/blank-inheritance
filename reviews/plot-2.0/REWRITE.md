@@ -180,8 +180,15 @@ changed):
   findings are fixed: the mediums (461e8271) and the lows (fcfa3fbc). The live pages follow them, and every seal is
   closed again (b6145db7). **Step 1 is done** (25 November), except the three questions in the sweep's section 7,
   which wait for her below; their passages are left as they were.
-- **Now, step 2.** The QA Agent sweeps the documents around DEPTH.md with the same checklist, into
-  `reviews/depth-sweep-3-documents.md`, and each finding goes to its owner to fix. Then step 3.
+- **Step 2 is done** (25 November). The QA Agent swept the documents around DEPTH.md with the same checklist
+  (`reviews/depth-sweep-3-documents.md`, d344ba78): 0 high, 7 medium and 53 low, each with an owner. Every finding
+  was fixed by its owner (the ledger, the voices for both roads as R3, the scene files, the studies, the sheets and
+  the live pages), and the QA Agent's closing re-check saw each one fixed (be1d3ed6). The small rounds that followed
+  are in: the re-check's three lows, the Quartermaster's three holes, and the team's name taken out of the GM's text
+  (532299a2). The live pages were seen served after each.
+- **Now, step 3:** the proposed changes to memory and the protocols, below, for her approval before any is made.
+  One more goes on its list: whether a ledger record brought into line with DEPTH.md should stamp the sections
+  that use it (about 115 stale-stamp warnings are left unstamped until she decides).
 - **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
   asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
 - **Held until a slot is free:**
