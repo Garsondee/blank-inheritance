@@ -175,13 +175,22 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    back of their own docket, and they sign it. She knows the hand from the season's invoices for the preparation that
    keeps her patron alive, which she has seen every season ◇ (Episode One, the Errand and the Train Back). If they copy
    it out in their own hand, she sees only a chemist's answer.
-11. **First Contact's small fills** (part 13). ◇ all, and none changes a secret. The things stop for a breath to look
-   at whoever signals to them, and do not answer. A hit on the eye undoes a body fastest. A mitflit on foot is passed
-   as the fitter is, stillness or not (her "an eye knows its makers"); in a machine, the eye looks at the machine. A
-   jar of the slick is empty by evening, with its lid on. If the six obey and withdraw, all three roads are reached,
-   the Lance ends it forty minutes late, the Apron is silent, and Takamine rules: "You obeyed a lawful order. That was
-   right. People were hurt, and I am sorry." Vetch's book is read first at the Hearing, each entry answered with a
-   scrubbing brush; a walk-out at Assembly or a refused docket is ruled on there as the serious kind.
+11. **First Contact's small fills** (part 13). ◇ all, and none changes a secret. The things stop for a breath to look at
+   whoever signals to them, and do not answer. A hit on the eye undoes a body fastest. A mitflit on foot is passed as
+   the fitter is, stillness or not (the fitter's first reason, in First Contact: "An eye knows its makers"); in a
+   machine, the eye looks at the machine. A jar of the slick is empty by evening, with its lid on. If the six obey and
+   withdraw, all three roads are reached, the Lance ends it forty minutes late, the Apron is silent, and Takamine rules:
+   "You obeyed a lawful order. That was right. People were hurt, and I am sorry." Vetch's book is read first at the
+   Hearing, each entry answered with a scrubbing brush; a walk-out at Assembly or a refused docket is ruled on there as
+   the serious kind.
+12. **The fortnight's small fills** (part 14). ◇ all, and none changes a secret. If they obeyed: Brack refits every
+   machine on the island that week, theirs first, so Episode Three is on foot either way; Vetch is nearly pleased with
+   them; the papers have no name for them; Drago says the island watched, and the hall has its own dead. The Navvies
+   are the papers' name for six odd old works machines. At Kamo-ya: the petition at the Day Board, addressed to the
+   Directorate "which has machines"; a Fey called by three knocks and a bowl of milk at midnight; the lucky duck sings
+   wherever it is taken, and Ondine watches what it watches; Gon's coupons; a gnome hears the Bleaching in the song. At
+   the race: two unnamed technicians from the labs keep the book; Tomo and Taka a side book; Nobu's tiny saddles; Wren
+   calls it; a week's pay to enter; a mitflit needs half a capful.
 
 ## 9. Only she can settle
 

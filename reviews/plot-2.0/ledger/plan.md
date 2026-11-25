@@ -180,6 +180,14 @@ kind: chapter
 kind: note
 key: yes
 beat: What every power in the city saw of the first three days, what each makes of it, and what each does next, in its own voice. Both episodes of the fortnight are built from the answers.
+## B1.C2/liberty-in-the-fortnight-kamo-ya · Liberty in the fortnight: Kamo-ya
+kind: scene
+beat: A duck shop's song that will not stop, two employees at the end of their tether, and a letter that says the rich have started to leave. Under the costume, a girl in hiding from the Fey who sang it (C84 to C88).
+
+## B1.C2/liberty-in-the-fortnight-the-beetle-race · Liberty in the fortnight: the beetle race
+kind: scene
+beat: The first of three illicit beetle races on a barrack floor, run by the labs, with a shrinking draught, very small saddles and foul play from all sides (C89, C90).
+
 
 ## B1.C2.E3 · Episode Three · Persons Unknown
 kind: episode

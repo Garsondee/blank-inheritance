@@ -1131,7 +1131,8 @@
   "refs": {
    "B1.C2": "777b1f19d879",
    "vetch": "dd94a2f79c1a",
-   "the-six": "76202d237c4d",
+   "nobu": "bd7009854fdd",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
    "freelances": "6a40245aa8c6",
@@ -1141,8 +1142,8 @@
    "harbour-mile": "450d859727ea",
    "calm-statute": "139a4e6aa06f"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2/the-bell-post": {
   "refs": {
@@ -3263,23 +3264,24 @@
   "refs": {
    "B1.C2/the-world-answers": "d6ece1929b52",
    "S-crates": "ddb149b32a53",
-   "hyuck": "25398c6087d3",
-   "shucks": "59f3c4f22fea",
-   "evangeline": "494735d9d6dd",
+   "hyuck": "9a2d5c7d6847",
+   "shucks": "9918f7effcb5",
+   "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
    "vetch": "dd94a2f79c1a",
-   "brack": "2867452c008d",
+   "brack": "3e5c75476b55",
    "nobu": "bd7009854fdd",
    "taka": "7cc0c6a0023d",
    "reika": "65ef1233003b",
+   "kage": "31b5d7c200dc",
    "hesk": "488a20041892",
    "oshiro": "c74640e1f9e4",
    "kiri": "2c4fd74612bd",
    "soldier": "20b60d0240ea",
    "fixer": "7a683d8d095a",
-   "young-one": "b522cafda3a1",
+   "young-one": "88a25d3051a4",
    "anchor": "ec36422736f6",
    "momo": "1b86f7aedaa3",
    "sumida": "193ef1f1a103",
@@ -3287,9 +3289,9 @@
    "tanuma": "da8742b3bef7",
    "kudo": "9715b4952a86",
    "mayor": "26bcbf8f55ff",
-   "the-six": "76202d237c4d",
+   "the-six": "0e4cdaa988f2",
    "arima": "42b743a2fbd4",
-   "ibuki": "9d919c113ffa",
+   "ibuki": "9c16aee6fca1",
    "pell": "e9da0752b934",
    "banba": "b4d5582855e6",
    "sabine": "12c9f8e35d82",
@@ -3301,8 +3303,9 @@
    "cicada": "65c03f029e40",
    "duty-lance": "edc7d8e11d74",
    "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
    "unrung": "6532d462c93e",
-   "section-four": "3c19a2a54c15",
+   "section-four": "f72b9ac97fd2",
    "salt-dogs": "6f40a8bd7b65",
    "kurose": "deb70d82ff29",
    "bell-street": "470a3d06ab14",
@@ -3313,8 +3316,8 @@
    "dreamer": "737a7a4c7065",
    "empress": "b848239525be"
   },
-  "on": "2026-11-22",
-  "how": "C49: every passage on the crates, the tug, the Salt Dogs and the grey (Dry Jiro, O-Riku, Captain Momo, Banba, the landlord's man) read on 22 Nov against the new S-crates; they agree."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E3": {
   "refs": {
@@ -3829,6 +3832,61 @@
    "hall-of-names": "0de6b3ffcd2d",
    "harbour-kinema": "34cdfc3cb8cc",
    "knot": "24d306debbfa"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1.C2/liberty-in-the-fortnight-kamo-ya": {
+  "refs": {
+   "B1.C2/liberty-in-the-fortnight-kamo-ya": "3dd5bce3009d",
+   "anchor": "ec36422736f6",
+   "sumida": "193ef1f1a103",
+   "mayor": "26bcbf8f55ff",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
+   "pell": "e9da0752b934",
+   "chalk": "5f135470a3d8",
+   "directorate": "d7751d33258b",
+   "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
+   "kurose": "deb70d82ff29",
+   "croglang-hold": "ac7e4d6b54d0"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1.C2/liberty-in-the-fortnight-the-beetle-race": {
+  "refs": {
+   "B1.C2/liberty-in-the-fortnight-the-beetle-race": "af79679c5c8c",
+   "wren": "0f12aa3d9436",
+   "vetch": "dd94a2f79c1a",
+   "nobu": "bd7009854fdd",
+   "taka": "7cc0c6a0023d",
+   "tomo": "2ec2987fd923",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
+   "rock": "c715517c895e"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "P3/kept-for-later-your-words-waiting-for-their-scenes": {
+  "refs": {
+   "hyuck": "9a2d5c7d6847",
+   "rupiah": "3129f5721102",
+   "shucks": "9918f7effcb5",
+   "rand": "9685b00ccb26",
+   "anabala": "22a97940688c",
+   "baldwin": "0fca87556af7",
+   "evangeline": "22830a1e056c",
+   "mayor": "26bcbf8f55ff",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
+   "council": "3f6d66ba991e",
+   "kurose": "deb70d82ff29",
+   "glass-shoal": "af89e697717f",
+   "azlant": "b495be6da341"
   },
   "on": "2026-11-25",
   "how": "re-read"
