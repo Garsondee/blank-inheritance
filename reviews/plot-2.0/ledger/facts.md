@@ -263,6 +263,16 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    and crystal set; Manako's signed offprint; Yuu's brush; Hirata's notebook; the city's bounty on rigs; Shimazu's
    rebuilt parts; the households' thanks; the mayor's gilt scissors. A mitflit recruit reads the old hands' script as
    a promise, without its makers' names, and is not in Mrs. Sen's book.
+21. **Chapter 4's last small fills** (part 23). ◇ all, and none changes a secret. The Anchor's list is of the people
+   who wronged the old man; he lets a copy of the calendar be made; the booking office lands broken or third, by the
+   broom. Taka was tested and is not on the list. Lance Six believes the things never go for anybody who stands
+   still. A made recruit's result was clean, and the doctor tells them first. Visiting Day: Mr. Kudo alone if Shinobu
+   is held; Hanae's plate for Nozomi, carried in by Lance Six; Nozomi free on the causeway for an hour. The tarp, by
+   the Boss's ruling on D160 and D182: the machines wake for those who carry the marker; nothing says why; the fitter
+   marks a mitflit recruit's waking and says nothing; the machine left over goes to the Young One. Getting there
+   first: going on foot needs no plate; Sumida's constables, unarmed if he was shown the truth; the plan carries the
+   stewards, Shimazu, Mr. Nezu, Hirata's notebook, the tea house, Section Four, Nozomi's promise and Kamo's forty
+   days, which run out the week after the anniversary.
 
 ## 9. Only she can settle
 

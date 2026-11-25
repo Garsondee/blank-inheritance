@@ -1655,72 +1655,90 @@
  "B1.C4/the-booking-office": {
   "refs": {
    "B1.C4/the-booking-office": "5acf5509bca0",
-   "S-broom": "55ea0fa8a18d",
+   "S-broom": "328cb1bec425",
    "S-envoy": "7b0eb7261c8d",
-   "S-manako": "2a9af8252392",
+   "S-manako": "36be3f6b3bb5",
    "S-list": "3424e6523afc",
-   "shucks": "59f3c4f22fea",
-   "anchor": "859dfef2165a",
-   "the-six": "76202d237c4d",
+   "shucks": "9918f7effcb5",
+   "anchor": "ec36422736f6",
+   "the-six": "0e4cdaa988f2",
    "cicada": "65c03f029e40",
+   "mitflits": "32b8166c4e19",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C4/what-irregular-means": {
   "refs": {
    "B1.C4/what-irregular-means": "6cf3c69a773a",
-   "S-marker": "9dc4d291436c",
-   "S-gen-two": "ee139906a36d",
-   "shucks": "59f3c4f22fea",
-   "the-six": "76202d237c4d",
+   "S-marker": "983eecee7347",
+   "S-gen-two": "7f8dfdfdbe16",
+   "shucks": "9918f7effcb5",
+   "mother": "1732ed2d08a3",
+   "the-six": "0e4cdaa988f2",
    "mitflits": "32b8166c4e19",
    "kurose": "deb70d82ff29"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C4/the-tarp": {
   "refs": {
-   "B1.C4/the-tarp": "c1a15f15d601",
-   "S-evangeline": "782d5cf026da",
-   "S-marker": "9dc4d291436c",
-   "S-gen-two": "ee139906a36d",
+   "B1.C4/the-tarp": "a29437ea94b3",
+   "S-evangeline": "742d3d5f1218",
+   "S-marker": "983eecee7347",
+   "S-gen-two": "7f8dfdfdbe16",
    "S-gift": "ffbbfa7aa49a",
    "anabala": "22a97940688c",
-   "evangeline": "494735d9d6dd",
-   "young-one": "b522cafda3a1",
-   "the-six": "76202d237c4d",
+   "evangeline": "22830a1e056c",
+   "brack": "3e5c75476b55",
+   "young-one": "88a25d3051a4",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "mitflits": "32b8166c4e19"
   },
-  "on": "2026-11-17",
-  "how": "ninth edition: changed paragraphs read back from the file; unchanged paragraphs naming Anabala, the nun, the ore, Té Uruk, Gauntlight or the official history re-read against C18 (D109 to D111)"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C4/getting-there-first": {
   "refs": {
    "B1.C4/getting-there-first": "e7881ee6e842",
-   "S-evangeline": "782d5cf026da",
-   "S-manako": "2a9af8252392",
+   "S-evangeline": "742d3d5f1218",
+   "S-manako": "36be3f6b3bb5",
    "baldwin": "0fca87556af7",
-   "evangeline": "494735d9d6dd",
-   "manako": "52029b39c23a",
+   "evangeline": "22830a1e056c",
+   "manako": "0ba5c83e5414",
+   "takamine": "66d333ef9697",
    "wren": "0f12aa3d9436",
    "vetch": "dd94a2f79c1a",
-   "commander": "e106f4226f0a",
+   "commander": "5377cfc9cb81",
+   "reika": "65ef1233003b",
+   "kiri": "2c4fd74612bd",
+   "fixer": "7a683d8d095a",
+   "young-one": "88a25d3051a4",
+   "hori": "3b0a276d0e51",
    "sumida": "193ef1f1a103",
    "tanuma": "da8742b3bef7",
-   "the-six": "76202d237c4d",
+   "nozomi": "65642352f814",
+   "hirata": "4d9ed92be9c0",
+   "the-six": "0e4cdaa988f2",
    "arima": "42b743a2fbd4",
    "pell": "e9da0752b934",
+   "sabine": "12c9f8e35d82",
+   "shimazu": "cf820112cdd5",
    "directorate": "d7751d33258b",
    "cicada": "65c03f029e40",
-   "section-four": "3c19a2a54c15",
-   "bell-street": "470a3d06ab14"
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
+   "croglang-works": "f5e624a2c676",
+   "croglang-hold": "ac7e4d6b54d0",
+   "counting-house": "7fa3f5479756"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C4/bell-street": {
   "refs": {
@@ -3307,13 +3325,19 @@
    "vetch": "dd94a2f79c1a",
    "taka": "7cc0c6a0023d",
    "reika": "65ef1233003b",
+   "hanae": "da79d82494c7",
+   "marrow": "da980970b0a8",
+   "young-one": "88a25d3051a4",
    "momo": "1b86f7aedaa3",
    "kudo": "9715b4952a86",
    "shinobu": "3ae2dea1bbf1",
-   "the-six": "76202d237c4d"
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
+   "night-tram": "475a5b2b27a1"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/the-record-of-book-one": {
   "refs": {
@@ -3808,16 +3832,21 @@
  "B1.C4/the-second-queue": {
   "refs": {
    "B1.C4/the-second-queue": "f9be93e6bf29",
-   "S-young-one": "92f83b24b486",
-   "S-marker": "9dc4d291436c",
+   "S-young-one": "a4fd5c5abb3e",
+   "S-marker": "983eecee7347",
    "taka": "7cc0c6a0023d",
    "reika": "65ef1233003b",
-   "young-one": "b522cafda3a1",
-   "the-six": "76202d237c4d",
+   "fumi": "ec1113d8d305",
+   "seki": "4218e4081f3f",
+   "mitsu": "999b689a949a",
+   "ren": "1a0fb8bba7b3",
+   "young-one": "88a25d3051a4",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
    "slope": "80f1bea5b11e"
   },
-  "on": "2026-11-17",
-  "how": "Seventh edition, 17 November 2026 (D101). All 40 new or changed paragraphs, about 7,100 words, were read back from the file against the ledger and against the scenes they point at; one count was wrong and was fixed. The sections that are stale only because the Young One's secret gained a road were checked for anything that says he could not be seen, and nothing does."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "P0/the-whole-plot-on-one-page": {
   "refs": {
