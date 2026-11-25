@@ -197,7 +197,10 @@ ok, thin, over, or to be read. The numbers come from GM Core for six and Kingmak
 ten evenings is scaled by its evenings (The shape). The six's gear is counted by its three roads, as ruled
 (`GM-CORE.md`, direction 13): promotion, the allowance, and the Items placed. It warns and never fails (D78 as
 changed): a count finds what is thin, and only reading finds what does not follow. The families of skill it counts
-are body, talk, knowledge, tools and machines, stealth and hands, care and the wild, and Perception.
+are body, talk, knowledge, tools and machines, stealth and hands, care and the wild, and Perception. A scene in
+machines counts as a fight when it names a foe with its level. If it names none, and its name, its first line or the
+card's kind says race, relay, chase, contest or sports, it counts as a contest and as a rest before a peak (bi-a67.70).
+Otherwise it stays a fight, so that none is hidden.
 
 ## How it is built, and when
 

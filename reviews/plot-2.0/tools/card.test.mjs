@@ -422,3 +422,44 @@ test('the real DEPTH.md is counted level by level, from level 1', () => {
   for (const l of levels) assert.equal(l.measures.length, 11);
   assert.equal(levels[0].measures.find((x) => x.key === 'deed').status, 'ok');
 });
+
+// ---------------------------------------------------------------- a race in machines is not a fight (bi-a67.70)
+
+import { isFight } from './card.mjs';
+
+const machines = (kind, piece) => `**The mechanics.** ${kind} · level 1 · six players
+
+${piece}
+  - **Seats.** Each tool's role action.
+  - **Wins.** Over the line first.
+  - **Net.** The marshals.
+`;
+
+test('a race in machines is a contest, and the rest before a peak; a machine fight with foes is a fight, with its threat (bi-a67.70)', () => {
+  const relay = card(machines('A race in machines, on Sports Day', '- **Machines · The relay.** The six machines, three laps of the harbour.'));
+  assert.equal(relay.pieces[0].machineKind, 'contest');
+  assert.equal(isFight(relay.pieces[0]), false);
+  const named = card(machines('A day out', '- **Machines · The harbour race.** The six machines against Section Eight\'s.'));
+  assert.equal(named.pieces[0].machineKind, 'contest', 'the word in its own name is enough');
+  const rigs = card(machines('A fight in machines', '- **Machines · The canal.** Two hired rigs, level 3; the six machines.'));
+  assert.equal(rigs.pieces[0].machineKind, 'fight');
+  assert.equal(rigs.pieces[0].threat.xp, 160, 'two creatures of level +2 for six');
+  const plain = card(machines('A night in machines', '- **Machines · The patrol.** The six machines, out past the breakwater.'));
+  assert.equal(plain.pieces[0].machineKind, 'fight', 'with nothing to say otherwise, it stays a fight, so none is hidden');
+  assert.equal(isFight(card(STORM).pieces.find((p) => p.kind === 'Fight')), true);
+
+  // Sports Day's shape: a peak, the relay, then another peak. The relay is the rest between them.
+  const peak = (id) => ({ id, title: id, text: STORM.replace('- **Pays.** The six reach level 2.', '').replace('**The six reach level 2.**', '') });
+  const secs = [
+    peak('B1.C3.E5.S1'),
+    { id: 'B1.C3.E5.S2', title: 'Sports Day', text: machines('A race in machines, on Sports Day', '- **Machines · The relay.** The six machines, three laps of the harbour.') },
+    peak('B1.C3.E5.S3'),
+  ];
+  const [one] = countLevels(secs, { shape: { evenings: { 1: 10 }, marks: {} } });
+  const at = (key) => one.measures.find((x) => x.key === key);
+  assert.equal(at('rest').status, 'ok', 'the relay is a scene with no fight');
+  assert.equal(at('fights').count, 2, 'the relay is not counted as a fight');
+  assert.ok(at('contest').detail.some((d) => /The relay/.test(d)), 'it is counted as a contest');
+  const noRelay = countLevels([secs[0], secs[2]], { shape: { evenings: { 1: 10 }, marks: {} } })[0];
+  assert.equal(noRelay.measures.find((x) => x.key === 'rest').status, 'thin', 'with no scene between, the second peak has no rest');
+});

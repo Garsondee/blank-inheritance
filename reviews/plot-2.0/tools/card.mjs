@@ -279,6 +279,12 @@ export const personNames = (name) => tidy(name).split(/,\s+/)[0].split(/\s+and\s
 
 const has = (piece, lead) => piece.lines.some((l) => l.lead.toLowerCase() === lead.toLowerCase());
 
+/** The words that make a scene in machines a contest and not a fight, when it names no foe (bi-a67.70). */
+const MACHINE_CONTEST = /\b(races?|relays?|chases?|contests?|sports?|competitions?)\b/i;
+
+/** Whether a piece is a fight: every Fight, and a Machines piece read as one. */
+export const isFight = (p) => p.kind === 'Fight' || (p.kind === 'Machines' && p.machineKind !== 'contest');
+
 function readPiece(node, card) {
   const m = LEAD.exec(node.text);
   if (!m) {
@@ -340,6 +346,21 @@ function readPiece(node, card) {
   }
 
   if (piece.kind === 'Person') piece.names = personNames(name);
+
+  if (piece.kind === 'Machines') {
+    // A scene in machines may be a fight or a race (bi-a67.70: Sports Day's relay is the rest before a peak). It is
+    // read from what the card already says: a creature named with its level makes it a fight, as a Fight piece's
+    // foes are written; failing that, a race, relay, chase or contest in its name, its first line or the card's
+    // kind makes it a contest; anything else stays a fight, so that no fight is ever hidden.
+    const { foes } = readFoes(piece.first);
+    const creatures = foes.filter((f) => !f.hazard);
+    piece.machineKind = creatures.length ? 'fight'
+      : MACHINE_CONTEST.test(`${name} ${piece.first} ${card.kind}`) ? 'contest' : 'fight';
+    if (piece.machineKind === 'fight' && creatures.length) {
+      piece.foes = foes;
+      if (card.level != null) piece.threat = threatOf(foes, card.level, card.players);
+    }
+  }
 
   if (piece.kind === 'Item') {
     piece.item = itemValue(piece.first);
@@ -740,16 +761,16 @@ export function countLevels(sections, { shape = { evenings: {}, marks: {} }, pla
       deed && mark ? 'ok' : 'thin');
 
     // 2. Fights: on foot and in machines, their threats, and the great fight.
-    const fights = of('Fight', 'Machines');
+    const fights = pieces.filter(isFight);
     const fd = fights.map((p) => `${p.label} (${p.scene})${p.threat ? `: ${p.threat.xp} XP, ${p.threat.name}` : p.kind === 'Machines' ? ': in machines' : ': no threat worked out'}`);
-    const inMachines = of('Machines').length;
+    const inMachines = fights.filter((p) => p.kind === 'Machines').length;
     fd.push(`${of('Fight').length} on foot, ${inMachines} in machines`);
     if (level >= 2 && !inMachines) fd.push('none in machines: from level 2 a level should have one');
     if (fights.length && !fights.some((p) => p.threat?.name === 'extreme')) fd.push('no extreme fight: the chapter\'s great fight is extreme, with its way out written');
     add('fights', 'Five or six fights', fights.length, want('fights'), fd);
 
     // 3. A contest that is not a fight.
-    const contests = of(...SUBSYSTEMS);
+    const contests = pieces.filter((p) => SUBSYSTEMS.includes(p.kind) || (p.kind === 'Machines' && !isFight(p)));
     add('contest', 'One contest that is not a fight', contests.length, want('contest'), contests.map((p) => `${p.label} (${p.scene})`));
 
     // 4. Small wants, each with a giver, an end and a reward.
@@ -794,7 +815,7 @@ export function countLevels(sections, { shape = { evenings: {}, marks: {} }, pla
     let peaks = 0;
     for (const s of here) {
       if (!s.card) continue;
-      const fs = s.card.pieces.filter((p) => p.kind === 'Fight' || p.kind === 'Machines');
+      const fs = s.card.pieces.filter(isFight);
       if (!fs.length) { restSince = true; continue; }
       if (fs.some((p) => PEAKS.includes(p.threat?.name) || p.threat?.over)) {
         peaks += 1;
