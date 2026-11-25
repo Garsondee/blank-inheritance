@@ -374,7 +374,7 @@ number: *2 of 2nd* means two items of 2nd level.
 
 ### What Book One already does as GM Core asks
 
-- **Liberty is short** (about a quarter of an hour for all six), **puts players together** when they choose the same
+- **Liberty is short** (about half an hour for all six, or less when some of them go together), **puts players together** when they choose the same
   haunt, **brings people back** (the regulars) and **drops in events** (the turns).
 - **Each level is marked by something the world does,** right after a big scene: GM Core's story-based levelling.
 - **The six share one level,** as GM Core's group parity asks.

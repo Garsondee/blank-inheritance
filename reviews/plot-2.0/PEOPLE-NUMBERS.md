@@ -23,7 +23,7 @@ first, and Book Two's enemies who got away.
 - He is the company secretary of Croglang Works, and Baldwin's one face between Baldwin and the city: soft-voiced,
   grey-gloved, always with a gift.
 - He tips the mayor's office over lunch, buys what the raids break, and lights the Counting House fire.
-- His never is to leave a trail that ends at his own gate.
+- His rule is never to leave a trail that ends at his own gate.
 - He is almost never in the room. He is glimpsed at the fish market, seen buying a newspaper on the waterfront, and
   watching from a motor car with the hood up.
 - He comes back in Book Two, one of the enemies who got away, with a new trick.
