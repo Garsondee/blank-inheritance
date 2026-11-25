@@ -1672,6 +1672,11 @@ people round it; the island; the city; Kamo-ya; and the keeper of the stone, in 
 
 <!-- profile baldwin · he · also: the Baldwins, the house of Baldwin -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Baldwin, Mr. Croglang, W. Croglang, the Counterfeiter and the landlord.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -1813,6 +1818,11 @@ own.
 
 <!-- profile evangeline · she -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Evangeline, the Certifying Fitter and the fitter.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Her life, in dates.** From the spine, as it stands.
 
@@ -1896,6 +1906,11 @@ about how the city treats mitflits, and keeps what she does to herself.
 ### The four founders
 
 <!-- profile founders · they · also: the four -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** The founders.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Their life, in dates.** From the spine, as it stands.
@@ -2020,6 +2035,11 @@ years.
 
 <!-- profile hyuck · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Hyuck, Hyuck Bonebox, the Test Pilot and the Harbour Gnoll.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2064,6 +2084,11 @@ the four founders, above.
 
 <!-- profile rupiah · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Rupiah, the Star Singer, the administrator and the elf at the end of the platform.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2100,6 +2125,11 @@ their life and their secrets, is in the profile of the four founders, above.
 ### Shucks, Doctor Mordant
 
 <!-- profile shucks · he -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Shucks, Shucks Mord, Doctor Mordant and Mordant.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
@@ -2139,6 +2169,11 @@ their secrets, is in the profile of the four founders, above.
 ### Anabala
 
 <!-- profile anabala · she -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Anabala Macthata and the engineer.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Her life, in dates.** From the spine, as it stands.
@@ -2201,6 +2236,11 @@ life and their secrets, is in the profile of the four founders, above.
 
 <!-- profile manako · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** The chemist.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2247,8 +2287,8 @@ life and their secrets, is in the profile of the four founders, above.
   and the six learn it:* Book II, Chapter 7: The corner table. *The world:* Book III, Chapter 12: The list.
 - **The Young One is Cicada's source on the island** (S-young-one). Told whole in the profile of the Young One.
   *The table, the six and the world learn it:* Book III, Chapter 12: The list.
-- **What the quartermaster saw** (S-nobu). *The table and the six learn it:* Book III, Chapter 9: The audit. *The
-  world:* never.
+- **What the quartermaster saw** (S-nobu). Told whole in the profile of Nobu. *The table and the six learn it:*
+  Book III, Chapter 9: The audit. *The world:* never.
 
 <!-- /built -->
 
@@ -2270,6 +2310,11 @@ decides what to do about it.
 ### Kiri
 
 <!-- profile kiri · she -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Miss Kiri and the Magician.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Her life, in dates.** From the spine, as it stands.
@@ -2310,6 +2355,11 @@ decides what to do about it.
 
 <!-- profile soldier · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Kuze.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2346,6 +2396,11 @@ Kuze.
 
 <!-- profile anchor · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Genta.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2381,6 +2436,11 @@ crews.
 
 <!-- profile fixer · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Manako's bookkeeper, the bookkeeper, Mr. Nezu and Nezu.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2413,6 +2473,11 @@ crews.
 ### The Young One
 
 <!-- profile young-one · he -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Lance Six and Sora.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
@@ -2448,6 +2513,11 @@ Sora.
 ### Nozomi
 
 <!-- profile nozomi · she -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** The pilot who said no.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Her life, in dates.** From the spine, as it stands.
@@ -2485,6 +2555,11 @@ Sora.
 
 <!-- profile takamine · he · also: the senior staff, the senior Directorate -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Takamine and the Deputy Director.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2520,6 +2595,11 @@ leaves unsaid what the island does not talk about.
 ### Rand
 
 <!-- profile rand · it -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** No other name in the ledger.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Its life, in dates.** From the spine, as it stands.
@@ -2561,6 +2641,11 @@ the city, under the roof of Sarenrae's temple, with the island's honest archive,
 
 <!-- profile nobu · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** The quartermaster.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2571,8 +2656,11 @@ the city, under the roof of Sarenrae's temple, with the island's honest archive,
 <!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **What he keeps to himself, and when it comes out.** The secrets he holds, or is.
 
-- **What the quartermaster saw** (S-nobu). *The table and the six learn it:* Book III, Chapter 9: The audit. *The
-  world:* never.
+- **What the quartermaster saw** (S-nobu). Nobu was the lab boy at the sink in 4879. He never knew what he saw,
+  and his not knowing helped to cost Manako his career. He has been making up for it ever since: by being kind to
+  recruits, and by quietly paying for the still. Once a month he signs a slip that lets its sealed crates cross
+  the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. Nothing in them ever came
+  from the stores. *The table and the six learn it:* Book III, Chapter 9: The audit. *The world:* never.
 
 <!-- /built -->
 
@@ -2593,6 +2681,11 @@ the city, under the roof of Sarenrae's temple, with the island's honest archive,
 ### Mayor Okabe
 
 <!-- profile mayor · he -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** The mayor and Okabe.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
@@ -2633,6 +2726,11 @@ tanuki and a kitsune, the two great tricksters of the old stories, and both of t
 ### Mr. Ibuki
 
 <!-- profile ibuki · he -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Ibuki.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
@@ -2677,6 +2775,11 @@ other of its two tricksters, and is being played as the mayor is.
 
 <!-- profile pell · he -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Pell and the company secretary.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
@@ -2707,6 +2810,11 @@ other of its two tricksters, and is being played as the mayor is.
 ### Dry Jiro
 
 <!-- profile jiro · he -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** No other name in the ledger.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
@@ -2741,6 +2849,11 @@ boat.
 ### Hori
 
 <!-- profile hori · he -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Constable Hori and the night watchman.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
@@ -2779,6 +2892,11 @@ boat.
 
 <!-- profile ondine · she -->
 
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** Ondine and the illusionist.
+
+<!-- /built -->
+
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Her life, in dates.** From the spine, as it stands.
 
@@ -2811,6 +2929,11 @@ who cursed Mr. Ibuki.
 ### Hinata
 
 <!-- profile hinata · she -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** No other name in the ledger.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Her life, in dates.** From the spine, as it stands.
@@ -2848,6 +2971,11 @@ Ninebells's household in the First World.
 ### The keeper of the stone
 
 <!-- profile keeper · it -->
+
+<!-- built: names (plot.mjs profiles writes this from the ledger; do not edit it) -->
+**Also known as.** The keeper and the pearl merchant.
+
+<!-- /built -->
 
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Its life, in dates.** From the spine, as it stands.

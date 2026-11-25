@@ -14,7 +14,7 @@ import { passages } from './ripple.mjs';
 import { nameTest } from './ripple.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const empty = (marker) => [marker, '', OPEN('life'), CLOSE, '', OPEN('kept'), CLOSE, '', '**Who she is.** Written here.', '', OPEN('told'), CLOSE].join('\n');
+const empty = (marker) => [marker, '', OPEN('names'), CLOSE, '', OPEN('life'), CLOSE, '', OPEN('kept'), CLOSE, '', '**Who she is.** Written here.', '', OPEN('told'), CLOSE].join('\n');
 
 // A small folder: a Part One with a numbered section and The people, a story, and a ledger that names its people.
 function folder() {
@@ -116,11 +116,12 @@ test('what cannot be built is a problem, by line: a card the ledger does not hav
   const f = folder();
   f.put('DEPTH.md', f.depth(`### Anna\n\n${empty('<!-- profile anna · she -->')}\n\n### Nobody\n\n${empty('<!-- profile nobody · he -->')}\n\n### Bob\n\n<!-- profile bob · he -->\n\n${OPEN('life')}\n${CLOSE}\n\n### Anna again\n\n${empty('<!-- profile anna · she -->')}`));
   const { problems } = refreshProfiles(f.text(), f.L());
-  assert.equal(problems.length, 4);
+  assert.equal(problems.length, 5);
   assert.match(problems[0], /the profile names the card `nobody`, which ledger\/cards\.md does not have/);
-  assert.match(problems[1], /the profile of bob has no built kept block/);
-  assert.match(problems[2], /the profile of bob has no built told block/);
-  assert.match(problems[3], /a second profile of anna; the first is at line \d+/);
+  assert.match(problems[1], /the profile of bob has no built names block/);
+  assert.match(problems[2], /the profile of bob has no built kept block/);
+  assert.match(problems[3], /the profile of bob has no built told block/);
+  assert.match(problems[4], /a second profile of anna; the first is at line \d+/);
 });
 
 test('the marker names the card and the word for them; secretOwners goes by a title\'s first name', () => {
@@ -161,4 +162,15 @@ test('the real DEPTH.md: every profile is as the ledger stands, and every block 
   assert.deepEqual(r.stale, [], 'write them fresh: node tools/plot.mjs profiles');
   assert.ok(r.profiles.length >= 25, `${r.profiles.length} profiles`);
   for (const id of ['baldwin', 'evangeline', 'founders', 'hyuck', 'rupiah', 'shucks', 'anabala']) assert.ok(r.profiles.some((p) => p.id === id), `the six she named: ${id}`);
+});
+
+test('Also known as (C128): every other name and description the card gives, so that a search for any lands on the profile', () => {
+  const f = folder();
+  f.put('ledger/cards.md', read(f.dir, 'ledger/cards.md').replace('names: Bob', 'names: Bob | Robert | the ferryman'));
+  const r = refreshProfiles(f.text(), f.L());
+  assert.equal(block(r.text, 'Bob', 'names'), '**Also known as.** Robert and the ferryman.\n', 'not the name the heading gives');
+  assert.equal(block(r.text, 'Anna', 'names'), '**Also known as.** No other name in the ledger.\n');
+  f.put('ledger/cards.md', read(f.dir, 'ledger/cards.md').replace('names: Anna', 'names: Anna | the heir'));
+  const s = refreshProfiles(f.text(), f.L());
+  assert.equal(block(s.text, 'Anna', 'names'), '**Also known as.** The heir.\n', 'a list that opens with "the" opens with a capital');
 });

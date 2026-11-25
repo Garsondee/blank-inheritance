@@ -20,7 +20,7 @@ told: P1.7, P1.12/what-the-night-left-behind, P1.13/the-test-pilot, B1.C3/the-te
 
 ## rupiah · Rupiah
 kind: person
-names: Rupiah | the Star Singer
+names: Rupiah | the Star Singer | the administrator | the elf at the end of the platform
 is: A founder: a whisper elf and an oracle. On the island he is the administrator, the elf at the end of the platform.
 told: P1.7, P1.9, B1/the-people-of-book-one, B1.C3/the-people-who-pay, P1/rupiah-the-administrator
 
@@ -38,7 +38,7 @@ told: B1/the-people-of-book-one, B3.C11/the-arm, P1/rand
 
 ## anabala · Anabala
 kind: person
-names: Anabala | Anabala Macthata
+names: Anabala | Anabala Macthata | the engineer
 born: 4130~
 ages: 591@4721, 791@4921
 is: A founder: a mitflit, the Council's engineer, who designed the Frames.
@@ -60,7 +60,7 @@ told: P1.8, P1.9, F1
 
 ## baldwin · William Charles Baldwin
 kind: person
-names: William Charles Baldwin | Baldwin | Mr. Croglang | W. Croglang | the Counterfeiter
+names: William Charles Baldwin | Baldwin | Mr. Croglang | W. Croglang | the Counterfeiter | the landlord
 born: 4676
 ages: 20@4696, 45@4721, 65@4741, 121@4797, 132@4808, 153@4829, 245@4921
 is: Lord of a mining house on Kortos, and armourer to a frightened world. In Kurose he is Mr. Croglang, of Croglang Works.
@@ -82,7 +82,7 @@ told: P1.4, P1.13/the-fitter, P1.13/the-machines-nobody-could-wake, B1/the-galle
 
 ## manako · Manako
 kind: person
-names: Manako
+names: Manako | the chemist
 born: 4859
 ages: 20@4879, 23@4882, 58@4917, 62@4921
 is: An old chemist, who keeps the corner table at Shigure-an, and founded Cicada.
@@ -160,7 +160,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E2.S5
 
 ## nobu · Nobu
 kind: person
-names: Nobu
+names: Nobu | the quartermaster
 born: 4862
 ages: 17@4879, 59@4921
 is: The quartermaster.
@@ -356,7 +356,7 @@ told: B1/the-people-of-book-one, B1.C1.E1.S10
 
 ## kiri · Kiri
 kind: person
-names: Kiri | Miss Kiri
+names: Kiri | Miss Kiri | the Magician
 is: A stage magician: one of Manako's four lieutenants.
 told: B1/the-people-of-book-one, B1.C3/kiris-card-and-her-show, P1/kiri
 
@@ -442,13 +442,13 @@ told: B1/the-people-of-book-one, B1.C2.E3.S7
 
 ## marsh · Dame Ottoline Marsh
 kind: person
-names: Dame Ottoline Marsh | Ottoline Marsh | Three-a-Day | the seasick knight
+names: Dame Ottoline Marsh | Ottoline Marsh | Three-a-Day | the seasick knight | the knight
 is: A knight of the freelances, of the Second Dawn; the seasick knight on the first morning's ferry, coming home (D186).
 told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S2, B1.C1.E1.S8
 
 ## hori · Hori
 kind: person
-names: Hori | Constable Hori
+names: Hori | Constable Hori | the night watchman
 is: The constable who fired in Bell Street, and now a night watchman.
 told: P1.14, B1/the-people-of-book-one, B1.C4/bell-street, P1/hori
 
@@ -484,7 +484,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S4
 
 ## nozomi · Nozomi
 kind: person
-names: Nozomi
+names: Nozomi | the pilot who said no
 is: The pilot who walked out of Section Four, and the conductor of the night tram.
 told: E0, B1/the-people-of-book-one, B1/the-night-tram, P1/nozomi
 
@@ -520,7 +520,7 @@ told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mr-ibuki
 
 ## ondine · Ondine Ninebells
 kind: person
-names: Ondine Ninebells | Ondine
+names: Ondine Ninebells | Ondine | the illusionist
 is: A Fey of great power from the First World: the illusionist at Kamo-ya, who cursed Mr. Ibuki.
 told: B1.C2/liberty-in-the-fortnight-kamo-ya, P1/ondine-ninebells
 
@@ -532,7 +532,7 @@ told: B1.C2/liberty-in-the-fortnight-kamo-ya, P1/hinata
 
 ## pell · Mr. Pell
 kind: person
-names: Mr. Pell | Pell
+names: Mr. Pell | Pell | the company secretary
 is: Company secretary of Croglang Works: Baldwin's face in Book One.
 told: B1/the-people-of-book-one, B1/the-landlords-broom, P1/mr-pell
 

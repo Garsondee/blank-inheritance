@@ -3,10 +3,10 @@
 // words, never the story's: the years DEPTH.md prints and the passages the arrow compares are read without it. A line
 // that is only an HTML comment (a profile's marker) is shown by nobody. No imports, so that any tool can use it.
 
-export const KINDS = ['life', 'kept', 'told'];
+export const KINDS = ['names', 'life', 'kept', 'told'];
 export const OPEN = (kind) => `<!-- built: ${kind} (plot.mjs profiles writes this from the ledger; do not edit it) -->`;
 export const CLOSE = '<!-- /built -->';
-export const OPENS = /^<!-- built: (life|kept|told)\b.*-->$/;
+export const OPENS = /^<!-- built: (names|life|kept|told)\b.*-->$/;
 const COMMENT = /^\s*<!--.*-->\s*$/;
 
 /** The text with every built block blanked, line for line, so that what is built is not read as the story's own words. */

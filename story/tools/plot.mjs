@@ -375,7 +375,7 @@ function cmdSelftest() {
   expect('a voice worked out by a pass that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('as-of: R1', 'as-of: R9')), 'ref');
   expect('a move that the six can see nothing of', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('see: S.', 'see: No. It happens far away.')), 'shut');
   expect('a window in a scene that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('at: E0', 'at: B9.C99')), 'ref');
-  const profile = (marker, life = '') => `\n\n${marker}\n\n${OPEN('life')}\n${life}${CLOSE}\n\n${OPEN('kept')}\n${CLOSE}\n\n${OPEN('told')}\n${CLOSE}`;
+  const profile = (marker, life = '') => `\n\n${marker}\n\n${OPEN('names')}\n${CLOSE}\n\n${OPEN('life')}\n${life}${CLOSE}\n\n${OPEN('kept')}\n${CLOSE}\n\n${OPEN('told')}\n${CLOSE}`;
   expect('a profile whose built blocks no longer match the ledger (D188)', () => put('DEPTH.md', depth(profile('<!-- profile anna · she -->', '- **4900** · Something the spine never said.\n\n'))), 'profile-stale');
   expect('a profile of somebody the cards do not have (D188)', () => put('DEPTH.md', depth(profile('<!-- profile nobody · he -->'))), 'profile');
   expect('a place on a building the map does not have', () => put('ledger/places.md', '# Places\n\n## at-x · X\nmeant: A place.\nstands: building 0000000000000000\nstatus: to check\n'), 'place-stands');

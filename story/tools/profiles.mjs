@@ -14,7 +14,7 @@
 // check fails when a block is stale. The written part, who they are and what they want, follows the blocks and is the
 // one place it is said. Pure: the functions take text and the ledger.
 import { nameTest } from './ripple.mjs';
-import { depthSections } from './lib.mjs';
+import { depthSections, alternatives } from './lib.mjs';
 import { whereIs } from './overview.mjs';
 import { wrap } from './edition/edlib.mjs';
 import { KINDS, OPEN, CLOSE, OPENS, withoutBuilt, isComment } from './built.mjs';
@@ -91,7 +91,12 @@ export function profileBlocks({ card, pronoun, also = [], L, sections, selfId, o
   // told whole here when this profile is its owner; without the owners (one profile alone), when its title names them
   const whole = (s) => (owners ? owners.get(s.id)?.id === card.id : names(s.title));
   const elsewhere = (s) => (owners && owners.has(s.id) && !whole(s) ? ` Told whole in the profile of ${owners.get(s.id).title.replace(/^The /, 'the ')}.` : '');
+  // every other name and description the card gives them, so that a search for any of them lands here (C128)
+  const self = (secMap.get(selfId)?.title || card.title).toLowerCase();
+  const aka = [...new Set(alternatives(card.fields.names))].filter((n) => n.toLowerCase() !== self);
+  const andList = (xs) => { const s = xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0]; return s[0].toUpperCase() + s.slice(1); };
   return {
+    names: wrap(`**Also known as.** ${aka.length ? `${andList(aka)}.` : 'No other name in the ledger.'}`).split(/\n/),
     life: [`**${w.poss} life, in dates.** From the spine, as it stands.`, '',
       ...(life.length ? life.flatMap((e) => item(`**${when(e)}** · ${stop(e.fields.line || e.fields.what)}`)) : [`- Nothing in the spine names ${w.obj} yet.`])],
     kept: [`**What ${pronoun} ${w.keeps} to ${w.self}, and when it comes out.** The secrets ${pronoun} ${pronoun === 'they' ? 'hold' : 'holds'}, or ${w.is}.`, '',
