@@ -350,11 +350,13 @@ export function runChecks(root = ROOT) {
     (ATTRIBUTION_IS_ERROR ? err : warn)('attribution', `${a.id} ("${a.title}"), from line ${a.line}: ${a.count} mark${a.count > 1 ? 's' : ''} of who wrote what (${kinds}). Fold the reason into the prose (N054)`);
   }
 
-  // ------------------------------------------------------------ people are people: no "never lies" as a trait (C103)
+  // ------------------------------------------------------------ "never lies" as a trait (C103): a warning to read, never a rule
+  // Ingram approved turning it from an error into a warning on 25 November: a check can catch a phrase, never tell an honest
+  // person from a robot, so a hit is read against the person's story, and the plot says plainly what is meant (rule 17).
   for (const f of ['DEPTH.md', 'ledger/voices.md', 'ledger/cards.md']) {
     if (!exists(root, f)) continue;
     for (const h of findHonesty(read(root, f))) {
-      err('honesty', `${f}:${h.line}: "${h.text}". Say what the person tells truly, to whom, what they keep back, and why (C103, HOUSE-STYLE rule 17)`);
+      warn('honesty', `${f}:${h.line}: "${h.text}". Read it against the person's story, and say plainly what is meant (HOUSE-STYLE rule 17)`);
     }
   }
 

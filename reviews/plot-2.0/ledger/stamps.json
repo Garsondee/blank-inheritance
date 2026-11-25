@@ -62,7 +62,7 @@
    "E-home-gives-up": "6013fd653844",
    "E-landing-hears": "ab07709b9ed5",
    "rupiah": "3129f5721102",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "mother": "1732ed2d08a3",
    "mitflits": "32b8166c4e19",
    "kurose": "deb70d82ff29",
@@ -71,7 +71,7 @@
    "first-ship": "30b9c277934d",
    "second-ship": "1f9e1ea76255"
   },
-  "on": "2026-11-22",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "P1.4": {
@@ -168,7 +168,7 @@
    "E-vial-asked": "191844364be2",
    "hyuck": "9a2d5c7d6847",
    "rupiah": "3129f5721102",
-   "shucks": "59f3c4f22fea",
+   "shucks": "9918f7effcb5",
    "anabala": "22a97940688c",
    "baldwin": "0fca87556af7",
    "the-nun": "4809806fe1fd",
@@ -180,7 +180,7 @@
    "croglang-hold": "ac7e4d6b54d0",
    "otari": "0bad864fcc19"
   },
-  "on": "2026-11-24",
+  "on": "2026-11-25",
   "how": "re-read"
  },
  "P1.8": {
@@ -759,15 +759,15 @@
    "S-whale-night": "887ed24939c5",
    "S-gifts": "c35a7ffaee3c",
    "baldwin": "0fca87556af7",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "takamine": "66d333ef9697",
    "brack": "2867452c008d",
    "croglang-works": "f5e624a2c676",
    "croglang-hold": "ac7e4d6b54d0",
    "kortos": "5328669d4e04"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E1.S8": {
   "refs": {
@@ -912,14 +912,14 @@
    "S-crates": "ddb149b32a53",
    "S-unrung": "af39390e8a3a",
    "rand": "9685b00ccb26",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "vetch": "dd94a2f79c1a",
    "cicada": "65c03f029e40",
    "rock": "c715517c895e",
    "sap": "50e28c15bb62"
   },
-  "on": "2026-11-22",
-  "how": "C49: read in full on 22 Nov against the new S-crates; the split crate is one of the three off the point, and it held Sap, as the secret says."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S4": {
   "refs": {
@@ -948,7 +948,7 @@
  "B1.C1.E2.S5": {
   "refs": {
    "B1.C1.E2.S5": "7b9b9adcb8c8",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "brack": "2867452c008d",
    "marrow": "da980970b0a8",
    "gribble": "1f5c1e26aacd",
@@ -958,8 +958,8 @@
    "sachi": "8127d4cb81b2",
    "mitflits": "32b8166c4e19"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C1.E2.S6": {
   "refs": {
@@ -2372,15 +2372,15 @@
    "S-weapons-hold": "42954f2ab93d",
    "S-sleepers": "8c9a925e3a86",
    "S-starstone": "706d53698252",
-   "evangeline": "494735d9d6dd",
+   "evangeline": "22830a1e056c",
    "manako": "0ba5c83e5414",
    "mitflits": "32b8166c4e19",
    "sap": "50e28c15bb62",
    "first-ship": "30b9c277934d",
    "starstone": "a23bbf836e16"
   },
-  "on": "2026-11-22",
-  "how": "N050/D127, 22 Nov 2026, with her go-ahead: read in full this session against the changed manako card; nothing in it rests on his never lying; text unchanged since that read, and manako the only ref changed"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B4.C14/the-ransom": {
   "refs": {

@@ -1,5 +1,5 @@
-// Everybody can lie (Ingram, 2026-11-25; design/npc-agent.md, "Everybody can lie"): a person's sheet has a Deception fitted to
-// their life, and none of our words on it says they never lie. Mr. Ibuki is the one exception, a Fey's curse by her design (C83).
+// Everybody can lie (Ingram, 2026-11-25; design/npc-agent.md): a "never lies" in our words on a person, or a dropped Deception,
+// is shown as a warning by check:npc-agent and read against their story. Mr. Ibuki's Fey curse is literal, by her design (C83).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
@@ -45,7 +45,10 @@ test("Mr. Ibuki may be written as unable to lie: his curse is literal, by Ingram
   assert.deepEqual(personHonesty("ibuki", { designNotes: "He cannot lie: a Fey's curse." }, { reskin: { skills: { deception: null } } }), []);
 });
 
-test("REAL DATA: no person in data/npcs or the roster is written as never lying, or has their Deception dropped", () => {
+// The real data is no longer held to the phrase list: on 25 November Ingram approved making it a warning in check:npc-agent,
+// since a phrase is caught but only the person's story says whether it is wrong. This only proves the scan still runs on it.
+test("REAL DATA: the scan reads every person in data/npcs and the roster without failing", () => {
   const found = treeHonesty(root);
-  assert.deepEqual(found, [], found.map((f) => `${f.where}: ${f.text}`).join("\n"));
+  assert.ok(Array.isArray(found));
+  for (const f of found) assert.ok(f.id && f.where && f.text, JSON.stringify(f));
 });

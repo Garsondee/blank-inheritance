@@ -46,10 +46,11 @@ const actorData = await Promise.all(entities.map((e) => actorFor(e, ART[e.id] ??
 const results = [];
 const check = (name, pass, detail = "") => { results.push(!!pass); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  ${detail}` : ""}`); };
 
-// before Foundry: every person can lie (Ingram, 2026-11-25; tools/npc-agent/honesty.mjs), read from the files, so it needs no server
+// before Foundry, read from the files: a warning, never a failure (Ingram approved it on 25 November). A phrase can be caught,
+// but only the person's story says whether it is wrong, so each hit is read against their brief (tools/npc-agent/honesty.mjs)
 const dishonest = treeHonesty(repo);
-check("every person has a Deception fitted to their life, and no sheet of ours says they never lie (Mr. Ibuki excepted, C83)",
-  dishonest.length === 0, dishonest.slice(0, 3).map((f) => `${f.where}: ${f.text}`).join(" | "));
+for (const f of dishonest.slice(0, 10)) console.log(`WARN  ${f.where}: ${f.text} (read it against their story)`);
+if (dishonest.length > 10) console.log(`WARN  ...and ${dishonest.length - 10} more`);
 
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",

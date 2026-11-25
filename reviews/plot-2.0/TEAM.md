@@ -61,30 +61,53 @@ players' page's machine rule went past the Plot Agent only: bi-a67.37). A story 
 fight or a reward goes back to the Rules Agent. A rules change that alters what a person does, or what the players
 learn, goes past the Plot Agent.
 
-**A person's whole story first** (25 November). Before anyone builds a statblock for a person, rules on their
-numbers, writes their lines or describes them to Ingram, they read that person's whole brief: `node tools/plot.mjs
-brief <id>`, with the card, the voice (what they want, fear and would never do), the secrets, the decisions, and every
-section it lists to read before writing. A sheet or a number never contradicts that record, and one scene's gallery
-entry is never enough. Ingram, on an Evangeline built from her Assembly entry alone: "This proves that you haven't
-read the characters actual story at all. This is a big red flag I'm afraid." Her voice says her face tells nobody
-anything, a high Deception DC, and her secret makes her Baldwin's eyes on the island, a high Perception; the sheet had
-neither. A hand-over that asks for a person names their brief, and the Boss reads it before reporting them.
+**Research first** (25 November). A person is researched before anything is made of them. Before anyone builds a
+statblock for a person, rules on their numbers, writes their lines or describes them to Ingram, they read that
+person's story. First `node tools/plot.mjs brief <id>` (the card, the voice, the secrets, the decisions). Then the
+sections of `DEPTH.md` it lists, their history above all. The working file says what was read. One scene's gallery
+entry is one face of a person, never the person. Ingram: "If you had read Evangelines actual history before doing the
+stat block you'd know she was a spy. That's clearly an obvious failure of research and a big one." Her statblock was
+asked for to fill the card's "still missing" box, "for how she's actually met here, from Paizo's galleries first". So
+the NPC Agent built a prop for one scene, the Rules Agent ruled from that scene, and the Boss described her to Ingram
+without reading her history: 66 lines, one command away.
 
-**People are people** (25 November). Every person in the plot has inner motives, things they won't speak about and
-things they cover up, and can lie. Their Deception fits their life. Nobody is written as somebody who "never lies"
-or "does not lie": the plot says what they tell truly, to whom, what they keep back, and why. This was the fourth time
-in four days that "never lies" had been read literally (Manako, Doctor Mordant, Takamine, then Evangeline's sheet and
-the brief meant to rebuild it). Ingram: "Can we not just assume that characters have internal motivations, things
-they don't want to speak about or things that they are covering up? If I ever said she didn't lie it was
-specifically in that she tells the players the truth which is that the few Mitflits in the city are treated like
-vermin." The one literal case is Mr. Ibuki's Fey curse, her own idea (C83). The plot check and the NPC Agent's check
-fail on the phrase anywhere else. The same goes for any line that turns a person into their job in the scene ("the
-honest instruments in the room", "no agenda", "keeps back no fact"). In every scene, each person who speaks wants
-something from it, leaves something out for a reason of their own, and has a tell that a sharp table can catch.
+**People are written from their own story** (25 November). There is no template for a person. Each is written as
+their story makes them, with depth that matches their importance. Most people are ordinary, many are honest, some hide
+things, and a face in the crowd stays a face. Nobody is denied an inner life: anybody can lie, keep quiet, or want
+something the plot doesn't. Ingram: "Can we not just assume that characters have internal motivations, things they
+don't want to speak about or things that they are covering up?" But nobody is handed a secret, a tell or a want to
+fill a box. "Every speaker wants something, hides something and has a tell" was the same mistake in reverse, and she
+said so: "you turn one error into a ripple that implements the opposite error across the scene". "Never lies" is not
+written as a trait. What a person is honest about is said plainly: Evangeline tells the players the truth that the few
+mitflits in the city are treated like vermin. Mr. Ibuki's Fey curse, her own idea (C83), is the one literal case.
+
+**Build for the use, from the whole story** (25 November, squared with her rule of 23 November). Her rule stands. An
+NPC starts in Paizo's NPC gallery, reworded for Kurose, "and only create something from scratch if nothing is there
+that would be suitable". Its shape follows how the person is actually met: "the current use case is more important
+than the overall importance to the plot". But its level and its numbers come from who the person is, in their whole
+story, and "the more important a character is the more effort should go into it": "Manako needs a rich statblock and
+very high level, but a social orientated one" (23 November). Evangeline's sheet was right to be for talk, and wrong
+in everything her story decides. It was a stock level 6 with no Deception, for one of the most dangerous people in the
+Book. A major person gets a short "who they are" from the Plot Agent before any statblock is made.
 
 **The Plot Agent signs off every person.** No statblock, ruling or description of a person reaches Ingram until the
-Plot Agent, who owns their story, has read it against their whole brief and said so in the working file. At stage 6
-QA reads each person in the scene against their brief as well.
+Plot Agent, who owns their story, has read it against their whole story and said so in the working file. At stage 6
+QA reads each person in the scene against their story as well. The Boss reads a person's history before reporting
+them, and checks the substance, not only the tests. A check proves form, never that a person is right: Evangeline's
+first sheet passed every check there was.
+
+**A correction fixes the mistake where it is** (25 November, D78 as changed). A note of hers about one thing is
+understood and applied wherever the same mistake actually is. Every place it occurs is found and fixed, and she is
+told where. It is never turned into a blanket rule, a required field or a check without asking her. Her ideas are
+still developed further than she suggested.
+
+**A failing of production goes back to the first scene** (25 November). When a major failing is found in how scenes
+are made, the work stops and the process is fixed. Then every scene already made, from the first, is scanned for the
+same blunder and corrected, before any new scene goes down the line. Ingram: "Understand that each time we find a
+major failing of production we'll be forced to shut everything down and start again or at the very minimal we'll
+need to scan all previous scenes for the same blunders and correct them." She reads Book One only once it is written
+in depth: "I can't judge the book for it's quality without it having a lot of written material and depth. So
+therefore we need to get the scene generation process perfect".
 
 ## The line, for one scene
 
@@ -101,7 +124,7 @@ QA reads each person in the scene against their brief as well.
    passes.
 4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
    (Midjourney, then Stagecraft and Scene). A stage picture never paints a person who will stand on the stage as a card
-   (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC), each built from the person's whole brief, never from one scene's entry. Its top-down
+   (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC), each built from the person's whole story, never from one scene's entry (Build for the use, from the whole story). Its top-down
    map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), worked out with the Audio
    Technician for every scene with ambience or music ("scenes with background ambience and music will need to work
    with the audio technician too", 24 November), which also makes or finds any sound the library lacks. For now a
@@ -117,8 +140,8 @@ QA reads each person in the scene against their brief as well.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. A fight is
    played on the grid, won and lost, the loss ending in its way out that is not death. The cards move and the sound
    plays. Its page is read against `DEPTH.md` and its card, and read again for holes and weak writing, with fresh
-   eyes. Each person in it is read against their whole brief (`plot.mjs brief <id>`): somebody with a want, a thing
-   left unsaid and a tell, never a function. Every finding goes to its owner, who fixes it, and QA checks it again.
+   eyes. Each person in it is read against their whole story (`plot.mjs brief <id>` and the sections it lists):
+   written as that story makes them, never as a function, and never handed a secret to fill a box. Every finding goes to its owner, who fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
    login so that the scene is seen there: its page, its stage, its people, its sound and its handouts. The in-depth
    description is written in the working file, the scene is stamped (D153), its table shows every stage done (the

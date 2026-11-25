@@ -112,21 +112,33 @@ Assembly entry as "a mitflit, very perceptive, with no Deception skill, since sh
 flag", proof of not having read "the characters actual story at all": her own record makes her Baldwin's eyes on the island for
 thirty-six years, with a face that tells nobody anything.
 
-**Everybody can lie.** Ingram, 25 November: "Can we not just assume that characters have internal motivations, things they don't
-want to speak about or things that they are covering up?" Her "she never lies" was only ever about what a person tells the
-players (Evangeline tells them the truth: that the few mitflits in the city are treated like vermin), never a missing skill. So:
+**Build for the use, from the whole story.** Ingram: "If you had read Evangelines actual history before doing the stat block
+you'd know she was a spy. That's clearly an obvious failure of research and a big one." Her own rule of 23 November stands: "If
+it's an NPC start in the NPC gallery and only create something from scratch if nothing is there that would be suitable", and
+"the current use case is more important than the overall importance to the plot". But "the more important a character is the
+more effort should go into it": "Manako needs a rich statblock and very high level, but a social orientated one". So:
 
-- every person has inner motives, things they will not talk about, and things they cover up;
+- the shape follows how the person is actually met (talk, a look, a fight), from the gallery first;
+- the level and the numbers follow who they are in their whole story, never one scene's picture of them. Evangeline was built
+  as talk, which was right, but as a stock level 6 with no Deception, which her story contradicts;
+- a major person waits for the Plot Agent's short "who they are"; the working file says what was read (the brief and the
+  sections it lists), and the Plot Agent reads the finished sheet against the person's story before it goes to Ingram
+  (`reviews/plot-2.0/TEAM.md`).
+
+**Everybody can lie, and nobody is a template.** Ingram, 25 November: "Can we not just assume that characters have internal
+motivations, things they don't want to speak about or things that they are covering up?" That is a default, not a quota: nobody
+is denied an inner life, and nobody is handed a secret to fill a box (she called "every speaker wants something, hides something
+and has a tell" the opposite error). Her "she never lies" was only ever about what a person tells the players (Evangeline tells
+them the truth: that the few mitflits in the city are treated like vermin), never a missing skill. So:
+
 - every person has a Deception fitted to their life, from their Paizo base or set to a GM Core band: high for a keeper of
-  secrets (Takamine keeps the Advisor's +14, high at level 5, DC 24), never dropped because someone is honest;
-- no text of ours on a person (their file, their roster row, its notes and rewordings) says they never lie, do not lie or have no
-  Deception, or gives them the Lie action as a trait of character. Say instead what they are: very honest, careful, and what
-  they keep back.
+  secrets (Takamine's Advisor Deception), ordinary for an ordinary person, never dropped because someone is honest;
+- no text of ours on a person says they never lie as a trait of character; say what they are, plainly.
 
 The one exception is Mr. Ibuki, who cannot lie because of a Fey's curse, literally and by her design (C83, S-ibuki-curse). He is
 on the allowlist in `tools/npc-agent/honesty.mjs`. That file reads our words on every person, and a roster row that sets
-`skills.deception` to `null`. `test/npc-honesty.test.mjs` holds it on the real data in `npm test`, and `npm run check:npc-agent`
-runs it first, before it opens Foundry.
+`skills.deception` to `null`, and `npm run check:npc-agent` prints what it finds as warnings, before it opens Foundry: a phrase
+is caught, but only the person's story says whether it is wrong (Ingram approved the warning on 25 November).
 
 ## How it becomes a Foundry Actor
 
