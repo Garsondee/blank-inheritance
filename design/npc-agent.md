@@ -147,7 +147,11 @@ weakness 1 to 3, and some have fire weakness or cold or electricity resistance. 
 gubbin, clangit, gnackle, grabzit, jixjem); start from an NPC Core gallery entry and make it Small, as Evangeline Bright is (the
 Gadgeteer, rebased to 12). No public text on a mitflit's sheet says gremlin or goblin. A tongue sf2e has no language for goes in
 the languages' free text (`languageDetails`): Evangeline's Minkaian. Only two feats in sf2e's packs key on the fey trait, so
-nothing needs replacing. This is how to build one; it is not a check (D78 as changed: a check only with Ingram's yes).
+nothing needs replacing. A test now holds three of these, by her yes of 25 November ("Yes, add it"): no mitflit's sheet carries
+the fey trait, the gremlin trait or a cold-iron weakness (`test/npc-mitflit.test.mjs`, which reads the Actor the sync makes). A
+mitflit is marked by `ancestry: "Mitflit"` in its data/npcs file, as Evangeline's is; the test fails if she is not marked. The
+ancestry catalogue is left without a Mitflit on purpose, because the Induction terminal offers its entries to players. The rest
+of this paragraph is how to build one, not a check: a check needs her yes (D78 as changed).
 
 ## How it becomes a Foundry Actor
 

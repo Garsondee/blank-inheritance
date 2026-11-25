@@ -8,7 +8,7 @@
   "name": "Evangeline Bright",
   "role": "The Directorate's Certifying Fitter",
   "pole": null,
-  "ancestry": null,
+  "ancestry": "Mitflit",
   "affiliation": null,
   "canon": null,
   "designNotes": "Plot 2.0: DEPTH.md's Scene 4 gallery entry (Person · Evangeline Bright) and her card in reviews/plot-2.0/ledger/cards.md. Met at Assembly (B1.C1.E1.S4), where she does not speak: her one number there is her Perception, for the fitter's look at a hidden recruit. Nothing on this sheet says what she is besides the fitter. Her GM-only picture (person-evangeline-agent) is never her token. Statblock from the roster (npm run npcs).",
