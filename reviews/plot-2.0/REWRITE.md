@@ -66,6 +66,20 @@ written to assume the players only take one route." For every scene the rewrite 
 
 After the rewrite, a separate pass over Book One asks only this question, by a reader who wrote none of it.
 
+**The studies, used as the work is done.** Ingram, 25 November: the GM Core and Kingmaker studies are "potentially
+wasted effort if none of our bots are regularly looking things up in there. If they had would they not have read
+about how scenes need things for players to claim as loot? The same with credits." So:
+
+- **Every scene:** its questions in `PAIZO-CONTENT-COMPLETE.md` (the core twelve, its kind's, and the writing's),
+  and `GM-CORE.md` and `KINGMAKER.md` wherever they speak to it. Each part's report names what it applied.
+- **Every level, once its scenes are written:** the "Across a level" count (fights, a contest, small wants, new
+  people, keyed places, checks, rest, the six's gear, the skill families), against `KINGMAKER.md` and `GM-CORE.md`,
+  read and not only counted (bi-a67.68). What is thin is mended in the next part.
+- **Things to find and take:** each scene says what can be found, given or taken, and why. In her words: "a normal
+  SF2E experience, give them loot, give them fun things, give them unique items we create, give them flavour or RP
+  items as long as these are things which could possibly be useful in some future scene if used creatively". The
+  Quartermaster prices them against the budget.
+
 **Her side quests are written in, not left as stubs.** Ingram, 25 November: "have we added the scenes around Beetle
 Racing and the Duck Themed store to the DEPTH.md yet or not? Ideally we should add those in too instead of just
 leaving them as stub ideas." Both have a plan with her decisions in it, and each becomes story where the rewrite
