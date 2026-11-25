@@ -1386,3 +1386,11 @@ summary: A sweep of every folder and loose file, documents, tools and everything
 words: 2026-11-25 · "Would it make sense to do a sweep of directories and loose files?"; "notice how the whole of the project is now based on concepts which live inside of folder which indicates it's part of a review. That sounds less authoritative than if we have the same documents somewhere more organized."; "I'm talking documents, I'm talking about tools and everything else."; she pressed "Reorganise in place"
 status: open
 did: D189. Card bi-a67.83. Closed when the inventory is done, the plot has its new home and the old is in the attic.
+
+## C127 · The Book made from DEPTH.md, and the reader showing every part of a scene
+when: 25 Nov 2026
+where: her message to the Boss Agent, and her answer to its recommendation
+summary: Write DEPTH.md so the Foundry GM Book can be made from it directly and be playable at once, making it the one document to keep current and removing a source of drift. And let the reader she marks the plot in preview each scene's sound effects, handouts and art, so that one place shows her every part of a scene. After the reorganisation.
+words: 2026-11-25 · "Would it make life easier (and keep everything in a single place) if the content of DEPTH.md was written in a syntax that allowed for direct 1:1 copying into the Foundry VTT module in a way that makes it immediately playable?"; "could we therefore (if we made it the source of scene content) do things like I could preview sounds effects, handouts and things like that automatically"; she pressed "After the reorganisation"
+status: open
+did: The Boss's design: each scene in DEPTH.md carries a structured block for what the table needs (read-aloud, levers, landings, cast, kept back), extending the mechanics card, and the Book build makes the pages from it; the reader shows art, sounds and handouts by joining scene ids to the registries already kept, not by links written into DEPTH.md. A prototype on Intake Medicals first. Card bi-a67.84, after bi-a67.83.
