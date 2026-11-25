@@ -4,14 +4,14 @@
 
 ## The check
 
-**Passing** (form only: dates, names, references, locks and seals agree; it does not read the story): 0 errors, 51 warnings.
+**Passing** (form only: dates, names, references, locks and seals agree; it does not read the story): 0 errors, 52 warnings.
 
 ## What there is
 
-- `DEPTH.md`: 179,036 words, 216 sections.
-- The ledger: 143 dated events, 46 secrets, 186 cards, 180 sections of story, 44 voices.
-- Your decisions: 183 locked. Open questions: 0.
-- Your notes: 170 logged, 24 open.
+- `DEPTH.md`: 181,091 words, 216 sections.
+- The ledger: 144 dated events, 46 secrets, 185 cards, 180 sections of story, 44 voices.
+- Your decisions: 187 locked. Open questions: 0.
+- Your notes: 177 logged, 26 open.
 
 ## Your reading
 
@@ -22,17 +22,23 @@
 
 ## What you have validated
 
-- E0 (C110, 2026-11-25)
-- B1.C1.E1/cold-open-first-light (C110, 2026-11-25)
-- B1.C1.E1.S1 (C110, 2026-11-25)
-- B1.C1.E1.S2 (C110, 2026-11-25)
-- B1.C1.E1.S3 (C110, 2026-11-25)
+- E0 (C115, 2026-11-25)
+- B1.C1.E1/cold-open-first-light (C115, 2026-11-25)
+- B1.C1.E1.S1 (C115, 2026-11-25)
+- B1.C1.E1.S2 (C115, 2026-11-25)
+- B1.C1.E1.S3 (C115, 2026-11-25)
 
 ## Copies to look at
 
-The people and things named where `DEPTH.md` has changed since its last commit, and the copies that name them (D183; `node tools/plot.mjs ripple` lists every file).
+The people and things named where `DEPTH.md` has changed since the marker, and the copies that name them, not yet edited since (D183, D187; `node tools/plot.mjs ripple` lists every file).
 
-None: `DEPTH.md` has no change since its last commit that names anybody.
+None: `DEPTH.md` has no change since the marker that names anybody, or every copy has been looked at.
+
+## The watch
+
+After each episode, ten facts and every copy of them are checked on a cheap model, with planted faults among them, so that the count of drifts can be seen to fall (D187).
+
+No watch has run yet. After each episode: `node tools/plot.mjs watch`, a cheap model checks the packet, then `--score` and `--record`.
 
 ## In the ledger, and not in the story
 
@@ -92,6 +98,7 @@ Decisions of hers that `DEPTH.md` does not carry yet.
 - D180 ("Frame scale reskins SF2E's real numbers: two metres a foot, half a minute a round") is decided, and not yet carried out in DEPTH.md
 - D182 ("A player may play a mitflit, offered at the Induction like any people") is decided, and not yet carried out in DEPTH.md
 - D183 ("Step 3: one home for each fact, the stamps retired and the seals kept, and less to read") is decided, and not yet carried out in DEPTH.md
+- D187 ("The organisation research is applied where sensible, and a standing watch keeps the house in order") is decided, and not yet carried out in DEPTH.md
 
 ## Brought in from older material
 

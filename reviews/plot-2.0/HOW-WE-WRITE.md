@@ -103,7 +103,7 @@ rule is written in full.
 - **A gallery entry's Knows** says what the person tells freely and what they tell when pressed, and, where they
   have something, what they keep: **Keeps to himself**, or **Keeps to herself**.
 - **A card** in `ledger/cards.md` says who or what each is in a line, and `told:` names where `DEPTH.md` tells it.
-  Any field may say "not decided yet", and a field is required only where the table needs it (D187).
+  Any field may say *not decided yet*, and a field is required only where the table needs it (D187).
 - The check refuses the old forms (`renamed`): **Cannot happen**, `never:`, and a Knows that says Never. Each
   asked for an absolute about a person, and got one.
 
@@ -141,7 +141,7 @@ rule is written in full.
 When she took step 3 whole, she said: "You should also bear in mind that a continuous fixing of the process is
 likely to be something we'll have to keep returning to." (C115) And before that: "I will keep changing my mind,
 but the current 2.0 approach is working very nicely and increasing my confidence." (C32) So this page will change
-too. A rule that stops working is a block like any other: tell the Boss at once, with the case (TEAM.md, Between
+too, and a standing watch looks for the old problems after every episode (TEAM.md, Keeping the house in order; D187). A rule that stops working is a block like any other: tell the Boss at once, with the case (TEAM.md, Between
 agents).
 
 ## Her house style, at its heart

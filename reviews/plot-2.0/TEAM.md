@@ -216,8 +216,10 @@ the last scene of a level, the level is counted against the checklist's Across a
 - **A change to DEPTH.md reaches its copies** (D183). The check's ripple warning lists the copies that name the
   people and things in what changed. Whoever changed DEPTH.md mends the copies in their own files, and sends the
   Boss the rest of the list (`node tools/plot.mjs ripple`). The Boss sends each copy to its owner, Book pages to the
-  Book Agent and NPC sheets to the NPC Agent, with the effort for the job. The list works by names, so a fact copied
-  without one is missed: reading still decides.
+  Book Agent and NPC sheets to the NPC Agent, with the effort for the job. Since D187 the list runs from the arrow's
+  marker, the commit at which the copies were last read, so it stays until they have been; then the Boss moves the
+  marker (`node tools/plot.mjs ripple --mark`). The list works by names, so a fact copied without one is missed:
+  reading still decides.
 
 ## The playtest rig
 
@@ -253,6 +255,23 @@ November).
   and move on". The Book Agent and the Plot Agent decide it between them, with the Rules Agent wherever the line
   states a rule or a number; the Plot Agent mirrors it into `DEPTH.md`, and the Boss re-validates any sealed section
   whose words change (`validate <section> --note C..`, as in C94).
+
+## Keeping the house in order (D187)
+
+Ingram, 25 November: "we need a process that keeps an eye on this sort of problem creeping in again in future"
+(C123). The research behind it is `research/ORGANISATION.md`.
+
+- **After each episode goes live, the watch** (the QA Agent). `node tools/plot.mjs watch` makes a packet of ten
+  facts with every copy of them, three planted faults among them. A cheap model (a Haiku subagent) reads it and lists
+  what disagrees; `watch --score` and `watch --record` put the count of real drifts on `ledger/STATE.md`, so that it
+  can be seen to fall. Each real drift goes to its owner through the Boss.
+- **Before each sweep, planted faults** (the QA Agent). `plot.mjs plant` puts three to five known faults in a scratch
+  copy, never in the real files; the sweep reads that copy too, and `plant --score` says how many it caught.
+- **At each review of the process** (the Boss, with the QA Agent). `plot.mjs warnings` names any kind of warning that
+  never leads to a fix, to be mended or dropped. A rule nobody used since the last review goes to its document's
+  appendix, word for word. The pages everyone reads keep to their budget (`HOW-WE-WRITE.md` under 2,500 words): a
+  new rule comes in only by merging or retiring another.
+- **Any cause that grows** goes to her through the Boss, told from the ground up, before it becomes a sweep's worth.
 
 ## Done (D153)
 
