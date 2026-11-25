@@ -32,7 +32,7 @@ rule is written in full.
 - **Old material stays shut** (D76). The old plot in `canon/` (except the GM Book's own folder, `canon/book/`),
   the story files in `data/`, `design/` and `ideas/`, `quarantine/`, and `archive/` are not opened by default. Her
   words: "you can refer to old things but treat them highly skeptically, like potential pathogens to the story"
-  (C8). If there is a real reason to look, say what you opened and why. Never copy old wording, and never let an
+  (C8). Default searches skip it (`.ignore`, D187); if there is a real reason to look, `rg --no-ignore` reaches it, and you say what you opened and why. Never copy old wording, and never let an
   old document correct `DEPTH.md`. Her own words are not old material, nor are the technical documents about the
   modules and tools, and her old table's records are a source, not a law (D111). PROTOCOL section 2.
 - **Read the whole person first** (TEAM.md, Research first). Before you write a person's lines, give them a

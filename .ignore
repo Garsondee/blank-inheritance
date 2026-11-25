@@ -1,0 +1,11 @@
+# Old material (D76): default searches skip it. ripgrep, under Claude Code's Grep tool and the shell's rg, honours
+# this file; `rg --no-ignore` still searches everything, as the name search must. git does not read this file.
+# The GM Book (canon/book/) and her own words (canon/sources/) stay searchable.
+/canon/*
+!/canon/book/
+!/canon/sources/
+/quarantine/
+/ideas/
+/reviews/plot-2.0/archive/
+# Not this campaign's material
+/old server data/
