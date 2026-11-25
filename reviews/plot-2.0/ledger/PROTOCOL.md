@@ -113,11 +113,12 @@ A rant is her saying how she feels when she reads something. A correction is app
   (`PAIZO-CONTENT-COMPLETE.md`, Across a level). The first draft, three or four evenings and three fights or more,
   was the red team's, at Paizo's pace; the red team itself is in `archive/retired-2026-11-21/`.
 - **Book One is written to be run, and the later Books are kept light** (D95). Every scene in Book One ends with a
-  card: Levers, Landings, and what Cannot happen. Every landing is in the record at the end of the Book, with
-  where it is read again. A good speech passes without a roll. An influence encounter is welcome, and its successes
-  are awarded for good roleplay, never rolled for (C39). The later
-  Books hold the shape, the good ideas, and where Book One's choices pay off. Their scenes are written in depth
-  when the table is near them. No budget is placed on length.
+  card: Levers, Landings, and, where the scene has one, what is Kept back: a secret it must not let out, or a road
+  the story truly closes, with its reason (D183). Every landing is in the record at the end of the Book, with
+  where it is read again. A good speech passes without a roll. An influence encounter is welcome, and its
+  successes are awarded for good roleplay, never rolled for (C39). The later Books hold the shape, the good ideas,
+  and where Book One's choices pay off. Their scenes are written in depth when the table is near them. No budget
+  is placed on length.
 - **The six are not chosen** (D96). Nothing explains why these six: it is luck, and a great many people carry what
   they carry. A cause for it is never invented, however neat.
 - **A Book has a size** (D98). Four to five years is about forty evenings a Book, as a ceiling. Book One is there

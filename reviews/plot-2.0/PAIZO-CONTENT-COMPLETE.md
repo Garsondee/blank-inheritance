@@ -47,13 +47,13 @@ places that come back changed; and every planted thing paid by the end. And two 
 its numbers are for four players, where ours are for six; and it writes critical results only where they change
 something, where we ask for all four, or a word on which change nothing (D143).
 
-**What Book One already does better, and keeps.** Levers, landings and a guard (Cannot happen) on every scene's card,
-and every landing read again by name, often chapters later. A good speech passes without a roll; people are won by
-deeds; a standing with eight groups, each with a face and a hard voice. The world answers after every episode, and
-every answer says what the six can see, change or sway. Three answers to a job, and signs of being steered that the
-players can catch. The rule that whoever watches the six can be noticed by them. And rulings that read back the six's
-own words. The checklist keeps all of these: a scene of ours is complete when it has Paizo's parts and keeps Book
-One's.
+**What Book One already does better, and keeps.** Levers and landings on every scene's card, and a guard (Kept
+back) wherever a scene has a secret or a closed road, and every landing read again by name, often chapters later.
+A good speech passes without a roll; people are won by deeds; a standing with eight groups, each with a face and a
+hard voice. The world answers after every episode, and every answer says what the six can see, change or sway.
+Three answers to a job, and signs of being steered that the players can catch. The rule that whoever watches the
+six can be noticed by them. And rulings that read back the six's own words. The checklist keeps all of these: a
+scene of ours is complete when it has Paizo's parts and keeps Book One's.
 
 ## How it is used
 

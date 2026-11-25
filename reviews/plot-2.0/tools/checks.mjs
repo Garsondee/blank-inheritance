@@ -81,7 +81,8 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
       if (file === 'decisions') req = r.id.startsWith('D') ? ['says', 'from', 'in', 'status'] : ['asks', 'recommend', 'status'];
       if (file === 'plan' && r.id === 'story') req = ['premise', 'idea', 'theme'];
       // a voice is a force arguing its own case; a pass (R1, R2...) is one working-out of how they all react
-      if (file === 'voices') req = r.id.startsWith('V-') ? ['speaks', 'wants', 'never', 'knows', 'next', 'as-of', 'see', 'change', 'sway', 'at'] : ['when', 'covers', 'found'];
+      // would-rather-not, a habit and not a law, is optional (D183, change 4)
+      if (file === 'voices') req = r.id.startsWith('V-') ? ['speaks', 'wants', 'knows', 'next', 'as-of', 'see', 'change', 'sway', 'at'] : ['when', 'covers', 'found'];
       for (const f of req) if (!r.fields[f]) err('required', `${r.id} has no "${f}" (${r.file}:${r.line})`);
       if (file === 'notes' && !r.quote.length && !r.fields.summary) err('required', `${r.id} has neither her words nor a summary`);
       for (const m of (r.fields.mark || '').matchAll(/\b(?:D\d{2,}|N\d{3}|C\d+)\b/g)) {
@@ -366,6 +367,25 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
     for (const h of findHonesty(read(root, f))) {
       warn('honesty', `${f}:${h.line}: "${h.text}". Read it against the person's story, and say plainly what is meant (HOUSE-STYLE rule 17)`);
     }
+  }
+
+  // ------------------------------------------------------------ the forms renamed by D183 (change 4)
+  // Three forms asked for an absolute about a person, and got one. "Cannot happen" is now an optional Kept back; a
+  // voice's never: is now an optional would-rather-not:, a habit and not a law; the gallery's Never is Keeps to
+  // himself, or herself. The old names are refused where they come back, so that a writer working from an old note
+  // writes the new form instead.
+  if (exists(root, 'DEPTH.md')) {
+    const dl = read(root, 'DEPTH.md').replace(/\r\n/g, '\n').split('\n');
+    dl.forEach((l, i) => {
+      if (/\*\*Cannot happen\.\*\*/.test(l)) err('renamed', `DEPTH.md:${i + 1}: "Cannot happen" is now Kept back, and optional: a secret this scene must not let out, or a road the story truly closes, with its reason (D183)`);
+      if (!/^\s*- \*\*Knows\.\*\*/.test(l)) return;
+      let item = l;
+      for (let j = i + 1; j < dl.length && dl[j].trim() && !/^\s*- /.test(dl[j]); j += 1) item += ` ${dl[j].trim()}`;
+      if (/\bNever\b[,:]/.test(item)) err('renamed', `DEPTH.md:${i + 1}: a Knows that says Never is now Keeps to himself, or herself, as the person is (D183)`);
+    });
+  }
+  for (const v of (L.byFile.voices || []).filter((r) => r.id.startsWith('V-') && r.fields.never)) {
+    err('renamed', `${v.id}: never: is now would-rather-not:, a habit and not a law, and optional (D183) (${v.file}:${v.line})`);
   }
 
   // ------------------------------------------------------------ files that are named must exist

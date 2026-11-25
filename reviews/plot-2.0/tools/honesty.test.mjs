@@ -13,6 +13,9 @@ test('a trait of not lying is found, in every form', () => {
   assert.deepEqual(found('She has no Deception, and never uses the Lie action.'), ['the Lie action', 'no Deception']);
   assert.deepEqual(found('never: Lie: what he may not say, he says he may not.'), ['never: Lie:']);
   assert.deepEqual(found('never: Speak. Sign anything false.'), ['Sign anything false']);
+  // the field's new name (D183) is read the same way: a habit cannot carry the trait either
+  assert.deepEqual(found('would-rather-not: Lie: what he may not say, he says he may not.'), ['would-rather-not: Lie:']);
+  assert.deepEqual(found('would-rather-not: Go over his head. Lie on a form.'), []);
 });
 
 test("Mr. Ibuki's curse, quotations and blockquotes are allowed", () => {

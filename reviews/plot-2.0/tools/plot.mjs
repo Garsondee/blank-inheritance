@@ -292,8 +292,8 @@ function cmdBrief(root) {
   L.byFile.decisions.filter((d) => mentions(flat(d))).forEach((d) => show(d, ['says', 'asks', 'options', 'recommend', 'status']));
   console.log('\n# Secrets');
   L.byFile.secrets.filter((s) => mentions(flat(s))).forEach((s) => console.log(`\n## ${s.id} · ${s.title}\ntruth: ${s.fields.truth}\nholders: ${s.fields.holders}\nplayers learn: ${whereIs(s.fields.table, secMap)} · the six learn: ${whereIs(s.fields.six, secMap)}`));
-  console.log('\n# Voices: what each of these wants, would never do, and does next; and what the six can see, change and sway');
-  (L.byFile.voices || []).filter((v) => v.id.startsWith('V-') && mentions(flat(v))).forEach((v) => show(v, ['speaks', 'wants', 'fears', 'never', 'knows', 'next', 'see', 'change', 'sway', 'at', 'as-of']));
+  console.log('\n# Voices: what each of these wants, would rather not do, and does next; and what the six can see, change and sway');
+  (L.byFile.voices || []).filter((v) => v.id.startsWith('V-') && mentions(flat(v))).forEach((v) => show(v, ['speaks', 'wants', 'fears', 'would-rather-not', 'knows', 'next', 'see', 'change', 'sway', 'at', 'as-of']));
   console.log('\n# Events, in order');
   L.byFile.spine.filter((e) => mentions(flat(e))).forEach((e) => console.log(`- ${e.id} · ${(e.fields.when.split(' | ')[1] || '').trim()} · ${e.fields.what}`));
   console.log('\n# Sections of DEPTH.md that name them (read these before writing)');
@@ -318,7 +318,7 @@ function cmdSelftest() {
     put('ledger/cards.md', '# C\n\n## old-salt · Old Salt\nkind: thing\nnames: Old Salt\nis: A bell.\nnot: the Tide\n\n## anna · Anna\nkind: person\nnames: Anna\nborn: 4900\nages: 21@4921\nis: A person.\n');
     put('ledger/plan.md', '# P\n\n## story · Test\npremise: A.\nidea: B.\ntheme: C.\n\n## E0 · Episode 0 · Induction\nkind: episode\n\n## B1 · Book One · Test\nkind: book\nquestion: Q?\nanswer: A.\nlevels: 1 to 2\nsummary: S.\n\n## B1.C1 · Chapter 1\nkind: chapter\nlevel-after: 2\n');
     put('ledger/corrections.md', '# X\n\n## X-a · A correction\nbad: taken minutes\nwhy: C1\n');
-    put('ledger/voices.md', '# V\n\n## R1 · After a test\nwhen: today\ncovers: E0\nfound: Things.\n\n## V-a · A force\nspeaks: Anna\nwants: W.\nnever: N.\nknows: K.\nnext: X.\nsee: S.\nchange: C.\nsway: Y.\nat: E0\nas-of: R1\n');
+    put('ledger/voices.md', '# V\n\n## R1 · After a test\nwhen: today\ncovers: E0\nfound: Things.\n\n## V-a · A force\nspeaks: Anna\nwants: W.\nwould-rather-not: N.\nknows: K.\nnext: X.\nsee: S.\nchange: C.\nsway: Y.\nat: E0\nas-of: R1\n');
     const L = loadLedger(dir);
     put('ledger/lock.json', JSON.stringify({ decisions: { D01: decisionHash(L.all.get('D01')) }, validated: {} }));
   };
@@ -343,7 +343,8 @@ function cmdSelftest() {
   expect('a note of hers left unnumbered in the house style', () => put('HOUSE-STYLE.md', '# House style\n\n**IB: Not quite.**\n'), 'note-unlogged');
   expect('a secret that points at a scene that does not exist', () => put('ledger/secrets.md', read(dir, 'ledger/secrets.md').replace('roads: E0', 'roads: B9.C99')), 'ref');
   expect('events out of order', () => put('ledger/spine.md', read(dir, 'ledger/spine.md').replace('when: 4921 | 4921', 'when: 4000 | 4000')), 'order');
-  expect('a voice with nothing that it would never do', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('never: N.\n', '')), 'required');
+  expect('a voice with the old never: field, now would-rather-not: (D183)', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('would-rather-not: N.\n', 'never: N.\n')), 'renamed');
+  expect('a scene card with the old Cannot happen, now Kept back (D183)', () => put('DEPTH.md', depth('\n\n- **Cannot happen.** Nothing is ever said.')), 'renamed');
   expect('a voice worked out by a pass that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('as-of: R1', 'as-of: R9')), 'ref');
   expect('a move that the six can see nothing of', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('see: S.', 'see: No. It happens far away.')), 'shut');
   expect('a window in a scene that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('at: E0', 'at: B9.C99')), 'ref');

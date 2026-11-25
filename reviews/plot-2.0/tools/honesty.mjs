@@ -6,7 +6,7 @@
 //
 // Caught: never lies (lie, lied), does not lie (do, did, doesn't), tells no lies, cannot lie (can't), says or signs
 // anything false (but not "anything false about" one thing, which is scoped: Manako's), nothing he or she says is false or a lie, the Lie action, no Deception, and a voice's bare
-// "never: Lie." Allowed: Mr. Ibuki's curse (C83), which is literal, wherever its paragraph or record names him or the
+// "never: Lie." (or its new name, "would-rather-not: Lie.", D183). Allowed: Mr. Ibuki's curse (C83), which is literal, wherever its paragraph or record names him or the
 // foxfire; anything inside double quotation marks or a blockquote (her own words, and the people's).
 
 export const RULES = [
@@ -19,7 +19,7 @@ export const RULES = [
   /\bnothing\s+(?:he|she|they)\s+says\s+(?:in\s+this\s+Book\s+)?is\s+(?:false|a\s+lie)\b/gi,
   /\bthe\s+Lie\s+action\b/gi,
   /\bno\s+Deception\b/gi,
-  /^never:\s*Lie[.:]/gm,
+  /^(?:never|would-rather-not):\s*Lie[.:]/gm,
 ];
 
 const ALLOWED = /\bIbuki\b|foxfire/i;

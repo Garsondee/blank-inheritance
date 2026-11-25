@@ -1793,9 +1793,8 @@ week is spent choosing, and not writing.)
   with their tell, or made), their background, their road in, who is home, their hope and fear, why they report,
   whom they already know, and any tie between two of them. And for you alone, afterwards: the six classes read
   against each other (support that stacks, jobs that two players both do, what a telepath does to an intrigue).
-- **Cannot happen.** Nothing on the page or in the terminal says anything of the marker, the screen or the
-  machines. No roll by another player reveals a hidden recruit. Nobody official says why the date was brought
-  forward, and the rumour says only that a pilot walked out, never who.
+- **Kept back.** The marker, the screen and the machines: nothing on the page or in the terminal says anything of
+  them, since each is met in its own scene and the marker is told only in Book Two (S-marker).
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -2768,7 +2767,7 @@ island knows, and nobody on the island says so.
   (head of Medical, plain-spoken, does everything left-handed). Nothing deeper is learned this way: his level for
   talk (15) guards the rest.
 - **Knows.** Freely: what his screen does in general, and the cuff's answer. Pressed: that he is not allowed to
-  say what irregular means. Never: what it means, or whose initial the S. is.
+  say what irregular means. Keeps to himself: what it means, or whose initial the S. is.
 - **Level.** 15, for talk, and none for a fight in Book One: he is what the six will be when they "are now the
   equals of the founders". The table never sees it. What it tells them comes through play: nothing they try on him
   works, he sees what they hide with no roll, and no check of theirs finds out who he is.
@@ -2807,8 +2806,8 @@ indifferent to the six.
   answers by the book. Unfriendly or worse: their questions go to Vetch.
 - **Known by.** Society, easy (13): what the island knows of him (the Deputy Director, a fair and careful man, the
   one who signs).
-- **Knows.** Freely: the official history, the rules and the day. Pressed: *operational requirements*. Never: what
-  he does not know himself, the Council's sealed record of 4721.
+- **Knows.** Freely: the official history, the rules and the day. Pressed: *operational requirements*. The
+  Council's sealed record of 4721 he does not know himself.
 - **Statblock.** data/npcs/takamine.json in the repository: NPC Core's Advisor, level 5, reworded for Kurose, talk
   only (provisional).
 
@@ -2820,8 +2819,8 @@ them. Starts indifferent.
 - **Each step.** Friendly: she says a thing twice for them, unasked (the radio check's critical success, once).
   Indifferent: she gives the facts, once. Unfriendly or worse: she gives the facts, once, and no more.
 - **Known by.** Society, easy (13): the voice on the net, who calls herself Wren.
-- **Knows.** Freely: the count, the siren's four tones, and who may declare the Event. Never: an opinion on what
-  they should do.
+- **Knows.** Freely: the count, the siren's four tones, and who may declare the Event. Keeps to herself: an
+  opinion on what they should do.
 - **Statblock.** data/npcs/wren.json in the repository: NPC Core's Messenger, level 2, reworded for Kurose, talk
   only (provisional).
 
@@ -2847,8 +2846,8 @@ that come home. Starts indifferent.
 - **Each step.** Friendly: the first look at a machine, and a straight answer about it. Indifferent: the queue,
   and Section Nine is last in every queue. Unfriendly: the back of the queue, and the long way round.
 - **Known by.** Crafting or Society, easy (13): the fitter's shop, Whale Night's nineteen burst guns, the plate.
-- **Knows.** Freely: certificates, plates and the shop. Never, before the third morning: which machines will be
-  theirs, and what each one is like. She keeps that for Hangar Two.
+- **Knows.** Freely: certificates, plates and the shop. Keeps to herself, until Hangar Two on the third morning:
+  which machines will be theirs, and what each one is like.
 - **Statblock.** data/npcs/brack.json in the repository: NPC Core's Guildmaster, level 8, reworded for Kurose,
   talk only (provisional).
 
@@ -2899,15 +2898,16 @@ speak. Starts indifferent.
 ### How a scene is written here
 
 A scene in this Book is told the way the rest of the story is told: what your players meet, and then, in brackets,
-what is really going on. After that comes a card, under the words **To run it**, with three lines.
+what is really going on. After that comes a card, under the words **To run it**, with two lines, and a third
+where the scene needs one.
 
 - **Levers** are what your players can pull: the things in the scene that move if somebody pushes them. They are a
   list to glance at, and never a list to read out.
 - **Landings** are the ways the scene can end. Each has a name. When the scene is over, tick the one that
   happened. The scene says where each landing is read again, and the record at the end of this Book lists them
   all.
-- **Cannot happen** is the guard. It names what the scene must not be allowed to break, however it goes, so that
-  nothing played tonight can spoil an evening that is weeks away.
+- **Kept back**, where a scene has it, is the guard. It names a secret the scene must not let out, or a road the
+  story truly closes, each with its reason, so that nothing played tonight can spoil an evening that is weeks away.
 
 Each card ends with a rough time. A scene is finished, in this Book, when you could run it from its card alone.
 And one rule runs under every card: somebody who watches the six can be noticed by them. They may not be able to
@@ -3012,8 +3012,9 @@ The opening titles come between this and Scene 1, kept, and made new (D165).
 - **Levers.** None for the table. For one player: how a gnoll picks up the end of the world.
 - **Landings.** *What he added.* Write it down. It is true from now on, and it is read again in Flashback 8, and
   wherever the bead is next seen.
-- **Cannot happen.** Nobody is named. Nobody says what the bead is, or where this is. The two who stand apart are
-  not explained.
+- **Kept back.** Names, the bead and the place: nobody is named, nobody says what the bead is or where this is,
+  and the two who stand apart are not explained. The cold open is a mystery to all six of your players (D99), and
+  the bead waits for Flashback 8 (S-bead).
 
 **The mechanics.** An arrival, told by the GM · level 8 · PF2E · six players
 
@@ -3189,9 +3190,9 @@ each a stage with a picture of its own and its people as cards (D166), and then 
   opposite of what everybody was raised to do. An answer of *nobody told me* is a landing too: that recruit is the
   table's newcomer to the bells. Write down where each recruit spent the night, because Scene 2 begins from it,
   and any glimpse a recruit was in.
-- **Cannot happen.** Nobody in a glimpse is named, except the mayor, whom his market names for him. Nothing that
-  the scene keeps back is given away. If a player asks how the rift began, or what the nineteen were for, they get
-  what any child in Kurose would say: nobody knows.
+- **Kept back.** Names: nobody in a glimpse is named, except the mayor, whom his market names for him, because a
+  face is a stranger until it is met (Rule · What the table saw). How the rift began, and what the nineteen were
+  for: a player who asks gets what any child in Kurose would say, nobody knows.
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -3299,7 +3300,6 @@ the breakwater; the bell as the slip is read; the four stepping off; Bragga's s�
   in Kurose.* That player is the table's ear for the bells, all Book long. If no recruit lives there, it is
   whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a Temple-Hill Child, and
   failing those whoever chooses to learn.
-- **Cannot happen.** Nobody learns what a bell was for. Nobody learns what the grey paste is.
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -3429,9 +3429,9 @@ counts, must be kept together at any cost. Where it lives is for the six to find
   the six compare their words, one heard a different word; nobody can say why, and it is a road to what irregular
   means. *Who was told privately.* A hidden recruit has the doctor for a friend, and he keeps their secret always.
   *Who refused.* The doctor writes *deferred*, and asks once more at the second queue.
-- **Cannot happen.** He cannot be made to say what irregular means: he says that he is not allowed to say. Nobody
-  hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is
-  hiding. Nobody is made to give blood.
+- **Kept back.** Each recruit's word, and who is hiding: nobody hears another recruit's word unless that recruit
+  tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their
+  player chooses (D161).
 
 **The mechanics.** A talk · level 1 · six players
 
@@ -3636,9 +3636,10 @@ he can, and no further.
   *Mitsu,* paid or collecting: the six's first rival, met again at the Canteen. *Wren's ear* and *Brack's eye,*
   from the radio check and the catch. *The question that was asked,* and its answer. *The three plates* and *the
   gap,* if anybody saw them.
-- **Cannot happen.** The fitter gives nothing away. The elf does not speak. Nobody explains the nine crests.
-  Nobody on the platform names the four, says what the rift left behind really was, or teaches what First Period
-  teaches.
+- **Kept back.** What the nine crests are: nobody on the platform explains them, and a check reads only who gave
+  which, because the Nine Gifts wait for Flashback 5 (S-gifts). The four, and what the rift left behind: nobody on
+  the platform names the founders or says what the rift really left (S-founders, S-bead), and nobody teaches what
+  First Period teaches, which is the next scene's.
 
 **The mechanics.** An arrival, and the island's welcome, broken five times · level 1 · six players
 
@@ -3773,7 +3774,8 @@ not counted, in a room that is groaning at it.
 - **Levers.** Name the founders. Play the count. Ask about Whale Night. Ask why the Dawnflower is not counted.
 - **Landings.** *Who groaned.* If the whole table groaned at the Dawnflower, the end of this Book is ready. *Who
   asked why.* Ota gives that player the year the rule was made, and nothing more. They are the first to wonder.
-- **Cannot happen.** Ota does not know what the founders really are, and cannot be led to guess.
+- **Kept back.** What the founders really are: Ota does not know it, so nothing he says leads there; the six learn
+  it in Book Three (S-founders).
 
 ### Scene 6 · Kit Issue
 
@@ -3787,9 +3789,9 @@ a signature and one useful thing about their own kit that the catalogue does not
 they come back and answer straight. She knows all their names before anyone has said them: "I read the list.
 Somebody ought to."
 
-Their section officer inspects them and finds fault. He is Vetch: petty, frightened of his superiors, and hardly
-ever right on the merits. When he faults the buckle of a player who answered her honestly, she says, without
-looking up from her bench, that it is to pattern, and she signed it.
+Their section officer inspects them and finds fault, though he is not cruel about it. He is Vetch: petty,
+frightened of his superiors, and hardly ever right on the merits. When he faults the buckle of a player who
+answered her honestly, she says, without looking up from her bench, that it is to pattern, and she signed it.
 
 Then he hands them a docket, and sends them into the city for a compound levelling bubble, quantity one. It is the
 bubble in a spirit level. Every new section is sent for it.
@@ -3848,8 +3850,8 @@ recruit who knows their kit can show it at her bench.
   Chapter Three her second answer to a refit depends on it. *What Nobu found them:* write it down. It was on no
   slip, and before the Book is out a police sergeant will be asking how things leave these stores without one.
   *Any name in Vetch's book,* and *a refused docket,* if there was one: both are read at the Hearing.
-- **Cannot happen.** The fitter shows nothing more than a fitter's interest in any of them. Vetch faults whatever
-  he can find, and is never cruel.
+- **Kept back.** Why the fitter looks twice at them: at Kit Issue she keeps it to a fitter's interest, as she has
+  kept her watch on the island for thirty-six years (S-evangeline).
 
 ### Scene 7 · Second Period
 
@@ -3907,7 +3909,7 @@ teacher who notices.
 - **Levers.** Choose a room. In each there is one thing to try with their hands.
 - **Landings.** *Who took which room.* Each pays off tonight. Natural history knows what a centipede runs from.
   The machine shop can read an old control panel. The range knows what a shot does in a brick pipe.
-- **Cannot happen.** Nobody learns here who Croglang is.
+- **Kept back.** Who Croglang is: not here; the table learns it on Founding Day, in Book Two (S-croglang).
 
 ### Scene 8 · The Errand
 
@@ -4070,9 +4072,9 @@ her.
   Bell Street, and it is the Day Board's first standing. *The tea house:* **who has his number**, and **who asked
   about the shrine** and was given a name. *The clock:* **back by seven**, or **late**. Late, Vetch has them on a
   charge before their boots are unlaced.
-- **Cannot happen.** Nobody tells them whose flowers those are. Manako drops no hint. He has no need to lie to six
-  recruits on an errand, and he does not: anything that he will not answer over a first cup of tea, he smiles at,
-  and leaves alone. The knight cannot be killed or crippled here: she is the freelances' face for the whole Book.
+- **Kept back.** Whose flowers those are: nobody tells them, and a sharp table joins the Thursdays up later
+  (S-manako). The knight's life: she cannot be killed or crippled here, because she is the freelances' face for
+  the whole Book.
 
 ### Scene 9 · The Train Back
 
@@ -4115,7 +4117,6 @@ flat on the causeway, and is itself again on the far shore.
   breakfast. **Filed aloud:** a whole queue hears a first-day section turn an officer's hazing into a real
   requisition, and by supper it is the mess's favourite story. **Nothing handed in:** the bubble is a joke on
   them, as it is on everybody.
-- **Cannot happen.** The fitter does not react.
 
 ### Scene 10 · Canteen
 
@@ -4209,8 +4210,8 @@ point, if you give one, is for whoever says Shinobu's name aloud in that hall.
   **kept**, or **broken**. If one of the six says the girl's name aloud in that hall, somebody at the staff table
   makes a note, and somebody in the kitchen tells Mr. Kudo that a recruit asked. *Section Four:* the first word
   between the two sections, and who said it. *The Lance's table,* if they went.
-- **Cannot happen.** Taka does not boast, or clam up on them: he likes them, and tells them what he knows. Nobody
-  tells them more about the Young One than the papers print.
+- **Kept back.** Who the Young One is: nobody tells them more than the papers print; that waits for Book Three
+  (S-young-one).
 
 ### Scene 11 · Flood Tunnel Clearance
 
@@ -4329,8 +4330,9 @@ is for bringing every freelance up the ladder.
   the Salt Dogs think they own a piece of the six. *The freelances:* **brought out**, or **hurt**. If the six get
   every one of them up the ladder, the Day Board is friendly from tonight, whatever happened at the tram stop.
   *The bells:* **who said the Banker**, and **who said Old Salt**. *The drain:* **cleared**, or **left**.
-- **Cannot happen.** Nobody sees one of the little ones. Nobody learns what the grey paste in one of those crates
-  is: it goes to the police with the rest, under its stores slip. The knight leaves alive, even if she is carried.
+- **Kept back.** The little ones: nobody sees one; they are met in Chapter Three, at the wall trap
+  (S-door-keepers). The knight's life: she leaves alive, even if she is carried, because she is the freelances'
+  face for the whole Book.
 
 **The six reach level 2.**
 
@@ -4397,7 +4399,6 @@ assessment aloud, without laughing, has done something the whole section will re
 
 - **Levers.** Read the roster. Ask what an initiative assessment is. Ask who congratulated him.
 - **Landings.** None of its own. It reads two from yesterday: the paper they handed in, and the knight.
-- **Cannot happen.** Vetch does not admit that the docket was a hazing.
 
 ### Scene 2 · The Lesson
 
@@ -4463,7 +4464,6 @@ notes in the corridor is a scene of its own, and the player who fits the pieces 
 - **Landings.** *Who took which lesson.* Each player holds one piece, and the pieces fit only in the corridor.
   Whoever took civil defence knows the rule that breaks tomorrow, and meets it again at the Board. Whoever took
   civics knows how a hearing runs, and can stand up at one in Chapter Two. *Who has Kagami's card.*
-- **Cannot happen.** No teacher joins the pieces up for them.
 
 ### Scene 3 · Slack Water
 
@@ -4517,7 +4517,8 @@ section working as one, on a cold wall, has led it for the first time.
 - **Landings.** **Reported**, or **not**. Reported, the sheet comes back with *Known. R.*, and Rand has noticed
   that these six look at things. **Asked her**, or did not. Whoever asked passes Vetch's inspection, and owes her
   nothing, which she makes quite clear. *Who kept the stave.*
-- **Cannot happen.** Nobody learns what was in the crate. Paint does not take on the Rock.
+- **Kept back.** What was in the crate: nobody learns it here; it is empty but for its grey stain, and the table
+  learns what the crates did in Episode Three (S-crates).
 
 ### Scene 4 · The Night Off
 
@@ -4610,8 +4611,9 @@ of the six may spend the early evening in their own haunt, and that is where the
   O-Riku's curtain is open to them for good, and Dry Jiro hears that the number nine cost him a week's take.
   Looked away, nothing happens tonight, and the price goes up again next week. *The captain:* how each of them
   took her. *Who looked the machines over* tonight.
-- **Cannot happen.** Nobody is knifed. No glamour is torn off in the brawl: these people have to be able to go on
-  living here. The collector always gets out of the door.
+- **Kept back.** Knives, glamours and the collector: nobody is knifed, and no glamour is torn off in the brawl,
+  because these people have to be able to go on living here; and the collector gets out of the door, because a
+  collector would rather have the money than the fight.
 
 ### Scene 5 · Hangar Two
 
@@ -4689,7 +4691,6 @@ machine's fault before Brack has said it, has shown the whole shop what they are
 - **Landings.** *Which machine each pilot took,* and its fault. *Which machine she held back,* and whose it is.
   *Each pilot's crew chief:* deal them from Faces in the crowd: Gribble, Little Dragon, Tomo, Moss and Sachi, with
   Chief Marrow for whoever was made to wait. They run beside these machines all Book.
-- **Cannot happen.** Nobody learns what the Frames dug. No machine on the row is weaker than another.
 
 ### Scene 6 · The Range
 
@@ -4749,8 +4750,9 @@ pilot at the butts.
   collects: by noon no one is thinking about spoil chutes. It is the first thing either section says to the other
   after the third day. *Who noticed the pilot who was watching the gulls.* It is read again on the beach, within
   the hour.
-- **Cannot happen.** Nobody names the gnoll. No machine fails on the range: the one that would have failed was
-  held back in the hangar.
+- **Kept back.** Who the gnoll is: nobody names him; he is Hyuck, and the table learns it in Book Two, at the
+  challenge (S-hyuck). The range: no machine fails on it, because the one that would have failed was held back in
+  the hangar.
 
 ### Scene 7 · First Contact
 
@@ -4939,9 +4941,9 @@ out of it feeling like heroes. The scolding comes afterwards.
   rules on each by name. *Who struck first.* Write it down, and never say why. *The watchers:* who saw the pilot
   go, and whether Lance Six was **hailed**. Hailed, he has taken an order from recruits in front of the island,
   and his Captain knows it before she sends for them.
-- **Cannot happen.** The scene does not push them to fight, and does not stop them. Nothing they beat dies. The
-  fitter is not hurt. Nobody on the net says what the things are. The Lance does not fire. Neither watcher can be
-  stopped from watching.
+- **Kept back.** The fitter is not hurt: the things pass her by, as they pass a mitflit, and her story runs to
+  Book Four (S-evangeline). What the things are: nobody on the net says, past *hostile*, and what made them is
+  Book Three's (S-sap).
 
 ### Scene 8 · The Apron
 
@@ -5050,9 +5052,6 @@ point, if you give one, is for the sentence that lowers the rifle.
   they told her, in a few words. She says it to everybody on the ferry home, as something a hero said. *The boy:*
   what they told Noboru: **sign up**, or **don't**. Either way he remembers it word for word, and it is paid on
   Visiting Day. *The cheering:* **heroes**, or **silence**, by what happened on the roads.
-- **Cannot happen.** The machines are not left on the apron as evidence. Vetch does not thank them; the city does,
-  if there is anything to thank them for. Nobody hushes the girl, and nobody but the six can tell her she is
-  wrong.
 
 ### Scene 9 · The Hearing
 
@@ -5148,8 +5147,6 @@ recruit who gives him the word he uses.
   *The hill:* **curiosity** (we do not know what they were, and they did not seem to hate us) or **fear** (they
   were monsters). Each is that group's first standing. *The word:* whether they gave the Deputy Director one. *The
   ruling:* on each recruit, **went** or **obeyed**, and every entry in Vetch's book, answered.
-- **Cannot happen.** He does not reward the refusal, and he does not punish it. Nobody in that building says the
-  name Cicada to the six. It is only chalk on a board.
 
 ### Scene 10 · The Names Are Still Up
 
@@ -5186,7 +5183,6 @@ whoever was going to come in, and nobody did.
 - **Levers.** None. Let them talk.
 - **Landings.** *Whose duty.* Ask each player, once, whose duty they think the bell meant. Write the answers down,
   and never say.
-- **Cannot happen.** Nobody finds out.
 
 **The six reach level 3.**
 
@@ -5620,8 +5616,8 @@ showman with the illusion, a scholar of the Fey, and anybody with the patience t
   **trusted them** with her family's story, or **did not**. Each is read again: the forty days at the opening of
   Book Two, and Mr. Ibuki's curse, when the six help him face the Fey who laid it (`Kept for later`; Book Three's
   seed).
-- **Cannot happen.** Ondine does not find Hinata in Book One. Nobody learns here that Ondine cursed Mr. Ibuki, or
-  why; Hinata does not know his name. The letter names nobody.
+- **Kept back.** That Ondine cursed Mr. Ibuki, and why: nobody learns it here; it is for you alone
+  (S-ibuki-curse).
 
 ### Liberty in the fortnight: the beetle race
 
@@ -5702,7 +5698,8 @@ the room.
 - **Landings.** *Who rode,* and on which beetle. *Who won,* and the pot. *The rematch:* **offered**, or
   **refused**. It is read in Book Two, at the second race. *A regular's better opinion:* the labs' technicians,
   Tomo, and Wren.
-- **Cannot happen.** Nobody upstairs shuts it down tonight. Nobody is truly hurt.
+- **Kept back.** The race: nobody upstairs shuts it down tonight, even if it is reported, because half of upstairs
+  goes; there are races to come in Book Two.
 
 ## Episode Three · Persons Unknown
 
@@ -5805,7 +5802,6 @@ shop. The recruit who waits up in the hangar shows the gnoll what they are made 
   the Slope likes them a step better, and the Deputy Director has them in for five minutes that nobody enjoys.
   *The queue:* who asked, and what they were told: that it is a fitness screen, and that he is not allowed to say
   more. *The roster:* which addition they complained about. *The hangar:* who **waited up**.
-- **Cannot happen.** Nobody learns what the screen is for. No machine of theirs goes out this week.
 
 ### Scene 2 · The bell-post
 
@@ -5939,8 +5935,8 @@ knight who has stopped being answered.
   and before the fortnight is out he sends them a table as well: the Dawnflower has rung at every one of these.
   *Dame Sabine:* what they said to a knight who has stopped being answered. It moves the hill, one way or the
   other.
-- **Cannot happen.** Nobody on the hill, and nobody at the Bell Office, can say what the nineteen rang for. Miss
-  Tanuma does not let a strip leave the building.
+- **Kept back.** What the nineteen rang for: nobody on the hill or at the Bell Office can say, and the six never
+  learn it (S-nineteen).
 
 ### Scene 3 · The Lance wants a word
 
@@ -6010,8 +6006,9 @@ what it did when it was struck, is treated as a pilot by the best pilots on the 
   truly**, or **turned aside**. Answered truly, the thing has been said aloud on the island for the first time:
   nothing, it was not there, it stood up afterwards. *Kessel:* whether anybody let him buy the round. *The gulls:*
   **asked about**, and told.
-- **Cannot happen.** The Lance does not take the calls back. Nobody in that room makes an enemy of the six today.
-  The Young One gives no sign of what the answer means to him.
+- **Kept back.** The calls: the Lance does not take them back; it watches each one, with orders not to engage.
+  What the answer means to the Young One: he keeps it out of his face, because he is Cicada's source on the
+  island, and that waits for Book Three (S-young-one).
 
 ### Scene 4 · The stores audit
 
@@ -6020,11 +6017,11 @@ island's answer is an audit: every shelf in the stores, counted against the book
 the section that found the crates to do the lifting.
 
 A day counting a shed of spares for the old machines beside the fitter. Every crate is stencilled SHAFT and a
-number. She counts faster than the six together, and talks only about the work. One crate she counts from a step
-back, with a pair of tongs, and has one of the six tip it out for her: the crate she sits on by the stores door.
-It holds cold-forged pins for the first diggers' winches, which is to say cold iron, kept because nothing in the
-stores is ever thrown away, and she does not touch a pin of it with her hand. Then a part is short, and she takes
-one of them into town for it.
+number. She counts faster than the six together, and talks only about the work. She is not one for thanks, and she
+keeps her temper. One crate she counts from a step back, with a pair of tongs, and has one of the six tip it out
+for her: the crate she sits on by the stores door. It holds cold-forged pins for the first diggers' winches, which
+is to say cold iron, kept because nothing in the stores is ever thrown away, and she does not touch a pin of it
+with her hand. Then a part is short, and she takes one of them into town for it.
 
 (Your players will think they know why. Every bestiary on Golarion says that a mitflit cannot bear cold iron, and
 so do the ones your players own. Let them think it. If one of them asks, she answers plainly, as she answers
@@ -6110,8 +6107,8 @@ the grey face. And the moment at the chandler's, which is the most important sma
   memory that her patron has no key to, and she says so, in her own way, on the night she takes the ship. *The
   forty-one:* **asked about**, or missed. *Nobu:* who noticed, and what he said: that he has not been sleeping.
   *The promise:* **asked for**, or not. *The tongs:* **asked about**, or not.
-- **Cannot happen.** She does not thank anybody. She does not lose her temper. She certifies only what is true.
-  The audit finds nothing against the quartermaster.
+- **Kept back.** The quartermaster: on paper the audit finds nothing against him, because every item is where the
+  books say or on a signed slip; what she has seen she lets lie, and his story is Book Three's audit (S-nobu).
 
 ### Scene 5 · The sack
 
@@ -6185,8 +6182,8 @@ and says so, and is right.
   the sack. One letter.
 - **Landings.** *The letter from the tea house:* **carried up**, **answered in person**, **put back**, **burned**,
   or **never noticed**. *What else they kept out,* each of which opens a scene. *The scarf:* who is wearing it.
-- **Cannot happen.** The Deputy Director does not send for the old man. Nothing in the letter mentions a circle, a
-  lens or a cause. Vetch does not read it.
+- **Kept back.** The old man's letter: nothing in it mentions a circle, a lens or a cause, because who he is waits
+  for Book Two (S-manako).
 
 ### Scene 6 · The tea house again
 
@@ -6220,11 +6217,12 @@ today: he would need leave, and they cannot give it. But before they go he asks 
 ready room, because that pilot has told him what he saw. What was it doing, before the guns? He knows. He wants to
 hear whether they will say it to him.)
 
-(How he answers (D127). He would rather say a true thing that names nobody than tell a lie. Asked how he knows
-what the thing was doing, he says that somebody who was watching the birds told him. It is true, and it is all
-that he will say, and a table that remembers a pilot at the butts, looking at the gulls, has a crumb. When the
-truth would put one of his people in a cell, he lies. Before he does, he glances at her photograph on the shelf,
-as if to ask her pardon. It is a person's own habit, and the table can learn it.)
+(How he answers (D127). He would rather say a true thing that names nobody than tell a lie, and it is not his way
+to ask anybody to keep a secret for him. Asked how he knows what the thing was doing, he says that somebody who
+was watching the birds told him. It is true, and it is all that he will say, and a table that remembers a pilot at
+the butts, looking at the gulls, has a crumb. When the truth would put one of his people in a cell, he lies.
+Before he does, he glances at her photograph on the shelf, as if to ask her pardon. It is a person's own habit,
+and the table can learn it.)
 
 (If somebody asks him the other question now. The plan has him found out in three stages, across two Books. Your
 table is sharp, and by this point it may already have fresh flowers every Thursday, a shop closed every Thursday
@@ -6267,8 +6265,8 @@ check could, and he remembers which of them it was.
   learned that it was read. *The other question:* **asked**, and answered **yes** or **no** as they answered his;
   whom they then told, and whether anybody saw him glance at the shelf. *Typed, or said:* anything typed to him is
   on a clock that your table cannot see.
-- **Cannot happen.** Nothing he tells them about the sky or the third day is false. He does not ask them to keep a
-  secret. He gives no sign of what he is unless he is asked.
+- **Kept back.** What he is: he gives no sign of it unless he is asked; he is found out by a question that he
+  answers truthfully (S-manako).
 
 ### Scene 7 · The tug yard, and the captain
 
@@ -6412,9 +6410,11 @@ counter that keeps the *Second Helping* free.
   his line**, or not. Asked well, he says that he needs those tugs for something, and asks them to leave the yard
   standing. *His tug:* **known again** and pressed, or not. Pressed, he admits that she is his. The Point has the
   rest.
-- **Cannot happen.** Dry Jiro is not killed, and is not in prison for long: he is back on his hulk before the Book
-  is out, with or without tugs. Nobody learns who was calling the captain. Nothing in the folder says what the
-  tugs are for, and the mayor tells nobody about his plan who has not earned it. Mr. Ibuki says nothing untrue.
+- **Kept back.** Dry Jiro is not killed, and is not in prison for long: he is back on his hulk before the Book is
+  out, with or without tugs, because he is met again. Who was calling the captain: nobody learns it; it is Book
+  Two's (S-call). The mayor's lifeboat: nothing in the folder says what the tugs are for, and the mayor tells only
+  those who have earned it (S-lifeboat). Mr. Ibuki says nothing untrue here: his curse would show it
+  (S-ibuki-curse).
 
 ### Scene 8 · The Point
 
@@ -6511,8 +6511,9 @@ order says engage.
   crates:* **lifted**, or **let go** to the men in the boats. *The notebook:* what it says. If the Sprats were
   left alone, it says so, and the mile is renewed without a question. *Whose tug:* **learned**, or not. Learned,
   it is **reported**, **kept**, or **used**.
-- **Cannot happen.** Nobody catches a Sprat, or keeps a piece of one. Nobody learns what Sap is: only that animals
-  will not go near where it has been.
+- **Kept back.** A Sprat: nobody catches one, or keeps a piece of one, because the table learns what they are at
+  the fish market (S-unrung). What Sap is: nobody learns it, only that animals will not go near where it has been;
+  it is Book Three's (S-sap).
 
 The week ends with six machines back in Hangar Two, mud to the hatches, and a lieutenant's report on its way to
 the fort.
@@ -6581,9 +6582,10 @@ business.
 
 Three companies matter. **The Second Dawn** is the knight's: forty idealists under a patient dwarf, Captain
 Brannoch, who takes any job that keeps them fed. **The Red Sashes** are Lucky Drago's: professionals, who came for
-a paid war, and are betting on the bells in the meantime. **The Ninth Hour** are zealots of no particular god, led
-by an automaton who calls himself Brother Nine, thirty of them. They have arrested a harbour seal on suspicion,
-and are holding it in a horse trough until somebody in authority will come and look.
+a paid war, and are betting on the bells in the meantime. The six can talk Drago out of this fight, and not out of
+wanting a war. **The Ninth Hour** are zealots of no particular god, led by an automaton who calls himself Brother
+Nine, thirty of them. They have arrested a harbour seal on suspicion, and are holding it in a horse trough until
+somebody in authority will come and look.
 
 (The seal is there because this city's comedy should be played with a straight face. The Ninth Hour will hand it
 over only to the Directorate, in person, against a receipt. If the six go, and are solemn about it, Brother Nine's
@@ -6627,8 +6629,8 @@ a seal in a horse trough. A hero point, if you give one, is for the sentence tha
 - **Landings.** *The quarrel:* **ended it**, or **walked past**. Ended, the six are known on the Board, and the
   Day Board is friendly, or helpful if it was friendly already. *The bounty:* **traced** to the booking office, or
   not. *The seal:* **received**, against a receipt.
-- **Cannot happen.** Lucky Drago is not talked out of wanting a war. He is only talked out of this one. Nobody
-  learns who is behind the booking office.
+- **Kept back.** Who is behind the booking office: nobody learns it here; it is Chapter Four's, at the booking
+  office.
 
 ### Scene 2 · Bell Street by daylight
 
@@ -6695,7 +6697,8 @@ frightened people, or to a night watchman who has not been asked anything in a y
 - **Landings.** *The sum:* **done**, or not: a bell at forty-one, a shot at forty-two, nineteen bells at
   forty-three. *Hori:* **asked**, and **told which bell**, or left alone. *Banba:* what he was shown in exchange.
   *The queue:* what they told it.
-- **Cannot happen.** Nothing in the file says what the nineteen rang for, and nobody they ask can tell them.
+- **Kept back.** What the nineteen rang for: nothing in the file says, and nobody they ask can tell them; the sum
+  is the table's to do (S-nineteen).
 
 ### Scene 3 · The one who said no
 
@@ -6777,9 +6780,8 @@ in the episode.
   notices that they knew and said nothing. **The letter carried:** Reika owes them, and hates that she does.
   **Told Wren, or the Deputy Director, quietly:** he cannot undo a refusal, and he can take a statement. *A pilot
   looked at the sky and would not shoot* goes into his own drawer, where he keeps what he cannot file.
-- **Cannot happen.** She does not name who took her. She does not give them a lens: she gave it back. She does not
-  come back to the island of her own will in this Book. Nobody makes a slogan of her without her leave, though
-  Kiri would like to.
+- **Kept back.** A lens: she has none to give them, because she gave it back. Nozomi as a slogan: nobody makes one
+  of her without her leave, which is hers to give, though Kiri would like to.
 
 ### Scene 4 · A hearing for Shinobu
 
@@ -6849,7 +6851,8 @@ anything at all. A hero point, if you give one, is for the sentence that sends S
   up on walls beside the violet marks. **Never went:** the same, and the father's voice is on the radio again in
   Chapter Three. And apart from all of those, **sworn** or **not sworn:** whether one of the six said the word
   *counterfeit* on oath. Doctor Hirata quotes it back at them. So, later, does the Deputy Director.
-- **Cannot happen.** The statute is not struck down. The magistrate does not rule on what came out of the sea.
+- **Kept back.** The Calm Statute is not struck down: a hearing cannot do that. What came out of the sea: the
+  magistrate does not rule on it, because nobody can yet say what it was (S-unrung).
 
 ### Scene 5 · The painter
 
@@ -6918,8 +6921,7 @@ And a fair answer to a fair question from a very large man.
   remember who it was, and at the booking office in Chapter Four he offers them the door first. **Turned:** the
   boy goes home, and tells them where the paint goes next. *The stand-off:* **talked**, or **fought**: on wet
   tiles, with a drop on one side, against men who know how to fall off a ship.
-- **Cannot happen.** The Anchor is not taken tonight. He leaves on the last tram down, standing on the back step
-  with his hook over the rail.
+- **Kept back.** The Anchor is not taken tonight: his list is Book Three's (S-list).
 
 ### Scene 6 · The Board
 
@@ -6979,7 +6981,6 @@ who can mark them.
   both, Dreng is their friend from that afternoon, and in Chapter Three the island gets the drill she has asked
   for five times: a hundred people practising how to stand still. If most gave the book, nothing changes, and she
   is a little more tired. *The fitter's question:* who had a better answer this time.
-- **Cannot happen.** Nobody is sent down. The book is not changed this week.
 
 ### Scene 7 · The Plot Room's call · the fish market
 
@@ -7134,8 +7135,8 @@ the voice that holds two hundred people still.
 - **Landings.** *The market:* **held**, or **ran**, with the number. *How:* **by blows**, or **by stillness**.
   *Section Four:* **told, and believed**, or left to the book. *The Faithful:* **spoken for**, or **taken**. *The
   Day Board:* whether one shout was enough.
-- **Cannot happen.** The six cannot save the first porter: he ran before anybody knew. Nobody learns why stillness
-  works. No Frame gets through those doors.
+- **Kept back.** The first porter: the six cannot save him, because he ran before anybody knew. Why stillness
+  works: nobody learns it here; the Watcher is Book Three's (S-watcher).
 
 ### Scene 8 · The report
 
@@ -7182,7 +7183,6 @@ done more than a check could.
 - **Levers.** Three ways to write it, a fourth line, and whose tug it was.
 - **Landings.** **The official line**, **what they saw**, or **the guns**. And **the fourth line**, or not, and
   **the tug**, named or not. All of it is read again the morning after Bell Street.
-- **Cannot happen.** He does not burn anything, and he does not file the guns.
 
 **The six reach level 4.**
 
@@ -7362,8 +7362,8 @@ hero point, if you give one, is for whoever makes her laugh, which nobody on the
   **refused**. Signed at night, she has broken a regulation for that player, and both of them know it. *A change:*
   which machine, and from which. *The fall:* who learned it from the Lance's youngest pilot. *The question:* who
   asked him how he knew.
-- **Cannot happen.** Nothing walks unsigned. She does not sign for rank, for charm, or for the Deputy Director. No
-  machine is changed in the middle of a level, unless one is wrecked beyond the shop's mending.
+- **Kept back.** A different machine in the middle of a level: not unless one is wrecked beyond the shop's
+  mending.
 
 ### The test pilot's school
 
@@ -7442,8 +7442,7 @@ one of his tricks on him.
   Four:* **brought**, or **left out**. Brought, Big Oto is their friend, Reika learns a fall that she will never
   admit to using, and the island's standing rises a step. *Vetch:* **defied**, which goes on the sheet with the
   rest, in his book.
-- **Cannot happen.** Nobody learns his name. Nobody is badly hurt: he is reckless with machines and with paint,
-  and never with pilots.
+- **Kept back.** Nobody is badly hurt: he is reckless with machines and with paint, and careful with pilots.
 
 ### The people who pay
 
@@ -7516,8 +7515,6 @@ if you give one, is for whoever tells the elf the truth to his face, about what 
   them a favour, which he will honour to the letter. **The true account:** the delegation is alarmed, and the
   budget is cut again before Book Two. He tells them, without heat, exactly what it cost. He also never doubts
   their word again. **Let him speak:** nothing changes, and he notes that they chose not to choose.
-- **Cannot happen.** He does not order them to lie, and he does not tell them who he is. Mr. Croglang is not in
-  the delegation: his firm sends its regrets, and a very good hamper for the visitors.
 
 ### The Blue Pigeon
 
@@ -7604,9 +7601,10 @@ if you give one, is for whoever dances through the fast number and takes the bac
   Kiri, and the drawer of permits. *Suzume:* **an enemy**, or **in their debt**. In their debt, it is she who puts
   Kiri's card into their hands, and vouches for them at the door. *The band:* **the elf known**, or not, and
   **kept**, or **told**.
-- **Cannot happen.** The audience are not criminals, and none of them is hurt by the six without the whole Slope
+- **Kept back.** The audience are not criminals, and none of them is hurt by the six without the whole Slope
   hearing of it. The band is not hurt. Suzume is not held for long: half the city's magistrates owe her their
-  Saturday nights. Kiri is not there. Nobody unmasks the elf but the six's own eyes, and he never admits it.
+  Saturday nights. Kiri is not there tonight: she is met at her own show. The elf in the crowd: only the six's own
+  eyes can unmask him, and he does not admit it, because who he is waits for Book Three (S-founders).
 
 ### Kiri's card, and her show
 
@@ -7699,8 +7697,8 @@ one, is for whoever makes Kiri stop and think in front of her own room.
   heard it, and Kiri respects them for it. **Reported:** forty kind people are arrested under the statute within
   the week, on the six's word. The Slope's standing falls two steps, and Kiri never forgives it. **Kept to
   themselves:** nothing changes yet, and anything they typed about it is on the clock that your table cannot see.
-- **Cannot happen.** There is no monster, no lens and no crime in that room. Kiri tells them plainly what Cicada
-  believes, because she wants them to look up, and a lie would spoil it. Nobody says the old man's name.
+- **Kept back.** No crime: nothing in that room breaks a law. The old man's name: nobody says it, because who he
+  is waits for Book Two (S-manako).
 
 ### The Counting House
 
@@ -7808,9 +7806,10 @@ for whoever carries a kobold and his book down a stair that is already alight.
   Three when he could ruin them. *The trade:* **broken**, **spared**, or **third**. *The press:* **seen**, and the
   initial on its slip read, or not. *The man in grey gloves:* **noticed**, if anybody asks the newspaper seller,
   and **waited for**, with his parcel, if they go back to the stall.
-- **Cannot happen.** Nobody dies in the fire. The six cannot save all three. Nothing in the building carries the
-  name of Croglang. Nothing ties Mr. Pell to the fire but a seller's word and a pair of gloves, and no roll learns
-  more than his intentions. Nobody in Book One talks with him face to face unless they force it.
+- **Kept back.** Nobody dies in the fire, Abacus included, whatever the six choose to save. Croglang's name:
+  nothing in the building carries it, because who pays for the Slope is Book Two's (S-broom). Mr. Pell: nothing
+  ties him to the fire but a seller's word and a pair of gloves, and no roll learns more than his intentions
+  (S-broom).
 
 ### The interview
 
@@ -7877,8 +7876,7 @@ point, if you give one, is for whoever answers her question in front of the insp
 - **Landings.** *Her question:* **answered**, or **left**. Answered, the six say that they have seen the strip,
   Sumida writes it down, and from then on the police know that the hill rang late. *Hirata:* **released** on the
   six's word, or held. Released, the Slope's standing rises, and so does the inspector's opinion of their nerve.
-- **Cannot happen.** She does not name anybody. She is not frightened into it, and Sumida does not let anybody
-  try.
+- **Kept back.** Fear: she is not frightened into answering, and Sumida does not let anybody try.
 
 ### The wall trap
 
@@ -7970,7 +7968,7 @@ give one, is for whoever makes Pip laugh, which Pip will deny.
   come back. **Reported:** the Harbour Office sends a man with a sack, and everything mended is gone for a month.
   *The little ones:* **asked in**, and back by the morning, or still below. *The spanner:* whether one of the six
   stopped Chief Marrow's arm.
-- **Cannot happen.** Pip is not caught, caged or tamed. Pip does not say what the tiny script says.
+- **Kept back.** Pip is not caught, caged or tamed: Pip is met again at the scrapyard (S-door-keepers).
 
 ### The ambush
 
@@ -8045,7 +8043,8 @@ for whoever comes up swinging and makes him look at them.
   the drill hall, or not. *The word:* **noticed**. A table that noticed it can end any later fight with him by
   putting a life in his way, and will have to decide whether that is beneath them. *Who went down to the fall they
   were taught.*
-- **Cannot happen.** He does not kill, maim or rob. He is not caught tonight. He does not say who sent him.
+- **Kept back.** He is not caught tonight, and does not say who sent him: who he is waits for Book Three
+  (S-young-one).
 
 ### Pump watch
 
@@ -8114,8 +8113,8 @@ if you give one, is for whoever says something true about why they are here that
   reads out at muster. *The tools:* **left**, or **taken**. *The door:* **touched**, or left. Nothing happens
   either way. Write down which of them put a hand on it. *The talk:* ask each player what their character says, at
   three in the morning, about why they are here.
-- **Cannot happen.** The door does not open. Nobody goes deeper than this level. Nobody learns who made the
-  gallery.
+- **Kept back.** The door does not open, and nobody goes deeper than this level, and nobody learns who made the
+  gallery: what is below is Book Two's (S-shaft).
 
 ### Sports Day
 
@@ -8201,7 +8200,7 @@ you give one, is for whoever catches a falling digger above a crowd.
   for, Reika Asano says thank you, once, as if it hurt. *The fall:* **caught**, and by whom. Caught, Thunderclap
   Mitsu owes them, and says so at the top of her voice. *The star:* who noticed that he lost on purpose, and
   whether they said so to his face.
-- **Cannot happen.** Nobody is killed. The fitter does not change her ruling. It rains.
+- **Kept back.** Nobody is killed: whatever goes wrong on a leg ends in a wreck, not a death.
 
 ### The Plot Room's call · the Works Yard
 
@@ -8337,8 +8336,9 @@ point, if you give one, is for whoever reads what the things are after, and uses
   take her posting. *The shed:* **held**, or **breached**, and what was seen. *The hamper:* **eaten**, **sent
   back**, or **given to the crews**. *The portraits and the photograph:* whether anybody looked. *The grey:* where
   it went.
-- **Cannot happen.** Nobody learns what is under the tarpaulin: it is a shape, for one breath. Mr. Croglang is not
-  there. Nobody in Section Four is killed.
+- **Kept back.** What is under the tarpaulin: a shape, for one breath, and no more; it is Book Four's
+  (S-benefactor). Mr. Croglang is not there: who he is waits for Book Two (S-croglang). Nobody in Section Four is
+  killed.
 
 The chapter ends with Wren laying the contact logs side by side, and asking the six what the things changed
 between one fight and the next. The first line of the first log is the one they chose at the Point.
@@ -8496,8 +8496,6 @@ says something to Reika that she cannot answer.
 - **Landings.** *Section Four:* **allies**, or **rivals**. Allies, they hold the small square for the six on the
   night of Bell Street. Rivals, they are sent there anyway, and do it by the book. *The Lance:* what each of the
   three made of them. *The case:* who noticed, and who asked. *His answer:* **asked which tea house**, or not.
-- **Cannot happen.** The Young One will not discuss the case: it is for his eyes. Captain Oshiro does not resent
-  them aloud.
 
 ### The discredited papers
 
@@ -8562,8 +8560,7 @@ you give one, is for whoever asks the old man the question that makes him stop a
   the animals, the glass and the radio. *The author:* **known**, by two roads, or by asking. *The afternoon:*
   whether anybody went to the tea house and asked him about his own paper. He remembers it for the rest of his
   life.
-- **Cannot happen.** Nothing in the archive says that he leads anything. He does not hide the paper, and he does
-  not boast of it.
+- **Kept back.** That he leads anything: nothing in the archive says it (S-manako).
 
 ### The cells
 
@@ -8640,8 +8637,8 @@ is for whoever gets a word out of somebody who has every reason to give them not
 - **Landings.** For each: **released on their word**, or left. *What was learned:* the runner and the cash, the
   walls, the hours, the brass plate. *Nozomi:* **held** for her court martial, and the visitors' book **read**, or
   not; or, if she was never taken, the notice **served**, **left**, or **taken down**.
-- **Cannot happen.** Nobody in a cell knows who founded Cicada, or who owns the steelworks. Nozomi does not say
-  who took her to the show.
+- **Kept back.** Who founded Cicada, and who owns the steelworks: nobody in a cell knows (S-manako, S-croglang).
+  Who took Nozomi to the show: she does not say (S-young-one).
 
 ### The scrapyard
 
@@ -8736,8 +8733,9 @@ is for whoever gets out from under the magnet crane on their own.
 - **Landings.** *The yard:* **broken**, or **third**. *The weapons:* **one kept**, and whether Pip was shown it.
   *The fitter:* **checked**, or trusted. Checked, she rates them higher. *Shimazu:* **an enemy**, or **in their
   debt**, with a night and a place where a delivery is made.
-- **Cannot happen.** No Scrap Sister is killed. Pip does not say what the script says. The two weapons do not come
-  back.
+- **Kept back.** No Scrap Sister is killed: they want nobody dead either, and their yard is the island's own
+  doing. What the script says: Pip does not say it, and the old hands who made the weapons are Book Two's
+  (S-sleepers).
 
 ### The reopening rally
 
@@ -8835,8 +8833,9 @@ you give one, is for whoever makes the mayor laugh and Kiri bow at once.
   falls, and the mayor's office is delighted. Shared, Kiri makes the ribbon vanish, and the mayor laughs, because
   he is a showman too. *The book:* **opened**, and which households they called on. *The stewards:* whether
   anybody asked who is paying for them.
-- **Cannot happen.** No glamour is shown to the crowd. The mayor is not made an enemy: he cannot afford one, and
-  nor can they.
+- **Kept back.** Glamours: none is shown to the crowd, and the one that slips does it for a second, for whoever is
+  looking, because the twelve households have to be able to go on living here. The mayor is not made an enemy: he
+  cannot afford one, and nor can they.
 
 ### The booking office
 
@@ -8908,7 +8907,8 @@ give one, is for whoever takes the chain out of his hand.
   **read**, or **lost**. Read, they have the date, and two letters. *The list:* **found**, or not. Found, the
   doctor's name is on a paper that nobody can explain, and whoever shows it to him watches him fold it very small.
   *The Anchor:* **fought**, or **parted from**. Either way, he is in Bell Street on the night.
-- **Cannot happen.** He is not taken. Nothing in the office names the old man.
+- **Kept back.** The man with the hook is not taken: he is the Anchor, and his list is Book Three's (S-list). The
+  old man: nothing in the office names him (S-manako).
 
 ### The second queue
 
@@ -8971,8 +8971,9 @@ laugh.
   dignity. Ask Lance Six why he is not worried.
 - **Landings.** *Reika:* **told**, or **left**. Told, it weighs with her in the small square, whatever she said in
   the ready room. *The queue:* whether the mess's story was put right, and by whom. *Taka:* who noticed.
-- **Cannot happen.** Nobody learns what the screen is for. The doctor does not come out. Nobody in the queue is
-  sent home.
+- **Kept back.** What the screen is for: nobody learns it, and the doctor does not come out to explain, because
+  that is his talk, in What irregular means (S-marker). Nobody in the queue is sent home: the marker is common
+  (S-marker).
 
 ### What irregular means
 
@@ -9029,7 +9030,8 @@ question he writes down and underlines.
 - **Landings.** *What he told them:* a marker, a kind of Frame, and that they are far from the only ones. *What
   they asked that he could not answer,* in their own words. He writes each question down, and in Book Two he
   answers every one of them, in order.
-- **Cannot happen.** He does not say what the marker is a trace of: he says that he may not.
+- **Kept back.** What the marker is a trace of: he says that he may not; it is told in Book Two, at the Gathering
+  (S-marker).
 
 ### Visiting Day
 
@@ -9094,8 +9096,8 @@ the player who makes the table go still with something a grandmother says.
 - **Levers.** Who comes. What is said, and what is not. A question about a grandmother. What to say to Noboru now.
 - **Landings.** *The visitors,* by name. *The question:* **asked at home**, and what came back. *Taka:* whether
   anybody noticed that nobody came for him, and asked him to their own table.
-- **Cannot happen.** Nobody's family is harmed, threatened or taken in this Book. Nobody is told what the marker
-  means.
+- **Kept back.** Families: nobody's is harmed, threatened or taken in this Book, because home is always open (Home
+  and the tea house). What the marker means: nobody is told; it is Book Two's (S-marker).
 
 ### The tarp
 
@@ -9181,8 +9183,7 @@ says the first thing to their machine and makes the others go still.
 - **Landings.** For each player: **the new machine**, or **their own**. *The fitter at the door:* who asked her
   why she would not come in, and what she said. *The machine that turned:* who saw it, and whether they asked her.
   It is read again at the Gathering, and on the night she takes the ship.
-- **Cannot happen.** Nobody walks one tonight: that is the first scene of Book Two. The fitter does not cross the
-  threshold. Nobody says what the marker is, or why the machines answered nobody until now.
+- **Kept back.** Nobody walks one tonight: that is the first scene of Book Two.
 
 ### Getting there first
 
@@ -9292,7 +9293,9 @@ you give one, is for the plan that the table cheers.
 - **Levers.** Two roads to a date. Three places. Vetch's refusal. A plan, laid on the fitter's bench.
 - **Landings.** *Who goes where.* *Vetch:* **defied**, or **obeyed**. *The message:* whoever was told to stay
   away, and whether they told the others. *The rounds:* whether anybody checked the load before walking.
-- **Cannot happen.** The date does not move. The fitter does not explain. Nobody stops the lanterns being lit.
+- **Kept back.** The date does not move: it is the night of Bell Street. Why the fitter signs them out: she does
+  not explain, because she is Baldwin's eyes, which is Book Four's (S-evangeline). Nobody stops the lanterns being
+  lit: the night comes.
 
 ---
 
@@ -9533,9 +9536,8 @@ does. A hero point, if you give one, is for whoever says the true thing out loud
   she did. *The rounds:* counted back in, or not. *The warehouse:* **saved**, or **emptied**. *The small square:*
   **still**, or **wrecked**. *The broom's last word:* at the warehouse, nobody going is **broken**, and a won
   fight is **third**.
-- **Cannot happen.** The four things do not attack until they are struck. Nobody at your table is told whose
-  window that is. Kiri gets away. And nothing forces the first blow: if it is struck, somebody in the street chose
-  to strike it. Nobody walks one of the machines from under the tarpaulin tonight.
+- **Kept back.** The first blow: nothing forces it; if it is struck, somebody in the street chose to strike it.
+  Nobody walks one of the machines from under the tarpaulin tonight, because the first walk is Book Two's.
 
 ### Out From Under
 
@@ -9602,8 +9604,7 @@ one, is for whoever gives him the word he writes on the form.
   the window.
 - **Landings.** *The line:* **changed**, or **hardened**, and the word on the form. *Vetch:* posted to the plan's
   desk, and what the six said to him. *The roster:* the Plot Room's, either way.
-- **Cannot happen.** The six are not broken, or sent home. Vetch is not shamed for being right. Nobody walks a
-  machine from under the tarpaulin before Book Two.
+- **Kept back.** Vetch is not shamed for being right: he was right.
 
 **The six reach level 6.**
 
@@ -9755,8 +9756,8 @@ one, is for the first thing either of the two says outside.
   for spending it. *The surveyors:* **left alone**, **questioned**, or **relieved of their notebooks**. If your
   old players take those notebooks, the six find them in Rand's archive in Book Three, annotated in the
   handwriting of people they have played.
-- **Cannot happen.** The splinter closes. Two come out. A petal is spent. Nobody else is pulled from it. Nobody is
-  told tonight what the warmth was, what the lights were, or who the two were.
+- **Kept back.** What the warmth was, what the lights were, and who the two were: nobody is told tonight
+  (S-taken-live).
 
 ## The haunts of Kurose
 
@@ -9868,8 +9869,9 @@ Moss's sprig. *A pack of old plate certificates,* for whoever wins a whole eveni
 - **Landings.** *Chief Marrow,* and why. *The trap:* what was left in it, and whether anybody took the horseshoe
   out. *The end of the bench:* who heard, and **the promise**, asked or not. *Live:* who heard, and whether
   anybody **checked the load**.
-- **Cannot happen.** Nothing is ever caught in the trap, and nobody sees one of the little ones here. Nobu says
-  nothing about what was in the crates: he never opened one.
+- **Kept back.** The little ones: nothing is caught in the trap, because they will not go near cold iron, and
+  nobody sees one here (S-door-keepers). What was in the crates: Nobu says nothing of it, because he never opened
+  one (S-nobu).
 
 ### The night ward
 
@@ -9933,8 +9935,8 @@ the bed beside theirs. *His answer,* to one question, which he writes down.
 
 - **Levers.** Sleep. Talk to the next bed. Ask the doctor one question. Watch the desk.
 - **Landings.** *The hurt:* who sat with whom. *Doctor Mordant,* and why. *The hand at the desk:* who saw it.
-- **Cannot happen.** The doctor does not say what irregular means before he is permitted to. The hand writes
-  nothing for them, and cannot be followed.
+- **Kept back.** What irregular means: the doctor does not say it before he is permitted to (S-marker). The hand
+  writes nothing for them, and cannot be followed: Rand is Book Two's (S-arm).
 
 ### The hall of names
 
@@ -9994,7 +9996,6 @@ sergeant's thanks,* if they stood a relay: a place in the summer reading, in Boo
 
 - **Levers.** Read for her. Look for a name. Stand a relay. Look along the columns.
 - **Landings.** *The widow, and the sergeant,* and why. *Two smooth places:* who found them.
-- **Cannot happen.** Nobody can say whose names were cut out, or why.
 
 ### The Paper Lantern
 
@@ -10068,8 +10069,7 @@ a cutting from Sprout's garden.
 - **Levers.** Whom to sit with. A collector, alone. A glamour, slipping. A wireless on an empty band.
 - **Landings.** *O-Riku, and the captain,* and why. *Berth money:* **paid**, **talked down**, or **stood up to**.
   *Louder tonight:* who heard it.
-- **Cannot happen.** No glamour comes off in front of anybody who has not come past the curtain. The collector
-  always gets out of the door. Nobody learns what is calling.
+- **Kept back.** The collector gets out of the door: a collector would rather have the money than the fight.
 
 ### The Day Board after hours
 
@@ -10085,9 +10085,9 @@ bored, and every one of them sure of what the end will look like.)
 she has a word with every company before the six need one. *Dame Ottoline Marsh,* at the Second Dawn's table,
 polishing a sword that is too long for the room. A bout with her here is the second chance that the tram stop did
 not give: win it fairly or lose it well, and the knight is a friend, whatever happened on the first day. *Captain
-Brannoch,* her patient dwarf. *Lucky Drago,* of the Red Sashes, who buys the first round for anybody in a uniform,
-to hear what they will say. *Brother Nine,* of the Ninth Hour, who wants a receipt for every round he is bought,
-and keeps them all.
+Brannoch,* her patient dwarf. *Lucky Drago,* of the Red Sashes, who still wants his war, and buys the first round
+for anybody in a uniform, to hear what they will say. *Brother Nine,* of the Ninth Hour, who wants a receipt for
+every round he is bought, and keeps them all.
 
 **The boon.** *Sparred.* The next time initiative is rolled, roll it twice and keep the better.
 
@@ -10144,14 +10144,15 @@ fairly.
 - **Levers.** A bout. A tip, for a favour. A story. A jar of mud, and the man who pays for it.
 - **Landings.** *Auntie Chalk, and the knight,* and why. *The bout:* won, lost well, or lost badly. *The clerk:*
   who **watched him pay**, and what they did about it.
-- **Cannot happen.** Nobody is cut deeper than the first touch. Lucky Drago is not talked out of wanting a war.
-  Nobody learns who is behind the booking office.
+- **Kept back.** Who is behind the booking office: nobody learns it here; it is Chapter Four's, at the booking
+  office.
 
 ### The count book
 
 Upstairs at the Counting House, on the old waterfront, behind the door with three brass plates, the Tally Men run
 the city's favourite game: a wager, every evening, on what tomorrow's count of the bells will be. Half the Slope
-plays. Abacus keeps the book from a high stool, in a waistcoat, and has never once lost count of anything.
+plays. Abacus keeps the book from a high stool, in a waistcoat, and has never once lost count of anything. He
+deals fairly with every customer.
 
 (What it says. Kurose bets on its own end, and reads the bells the way other cities read the weather. Abacus hates
 a nought, because a nought pays nobody.)
@@ -10215,8 +10216,8 @@ fire.
 - **Levers.** A number, and a stake. A clerk who always bets on nothing. An argument about a bell. A side bet.
 - **Landings.** *Abacus,* and why. *Winnings,* or debts. *The clerk:* **noticed**, or not. *The night it burns:*
   who was inside, and what they carried out. *The long shot:* who has money on it.
-- **Cannot happen.** Abacus never cheats a customer. The clerk gives no name. Nothing at the wager carries the
-  name of Croglang.
+- **Kept back.** The clerk gives the six no name, because he is washing Cicada's money through the game.
+  Croglang's name: nothing at the wager carries it (S-broom).
 
 ### The Tortoise Bath
 
@@ -10294,8 +10295,7 @@ in the deep pool.
   still.
 - **Landings.** *Granny Kame, the sergeant and the advocate,* and why. *The second water:* who stayed. *The man in
   the cold pool:* who bathed with him, and what he said.
-- **Cannot happen.** Nobody fights in the bath. The Soldier is not taken there, and says nothing about whom he
-  answers to.
+- **Kept back.** The Soldier is not taken there, and says nothing about whom he answers to (S-manako).
 
 ### A back-street show
 
@@ -10389,8 +10389,8 @@ stayed to look. *Ota's friendship,* if his secret was kept, which is worth more 
   they told. *The room:* whether they were **recognised**, and what they answered. Reported, it goes as at Kiri's
   card: forty people are taken under the statute within the week, the Slope's standing falls two steps, and Kiri
   never forgives it.
-- **Cannot happen.** Nobody leaves with a lens. Nobody explains what is in the sky. Nobody says the old man's
-  name. Kiri is not taken.
+- **Kept back.** What is in the sky: nobody explains it; the lens shows it, and the Watcher is Book Three's
+  (S-watcher). The old man's name: nobody says it (S-manako). Kiri is not taken: she is met again at Bell Street.
 
 ### The night tram
 
@@ -10472,8 +10472,8 @@ nothing. *A box of noodles,* from the young man in the good coat, if he has brou
 - **Levers.** Talk to a passenger. Watch the conductor. Get off early. Jump off.
 - **Landings.** *Calder and Hanae,* and why. *The conductor:* who learned her name, and who **waited at the
   terminus**. *The boy with the brush:* who **saw him**, and who went after him.
-- **Cannot happen.** Nozomi does not say who took her to the show. The Young One gives no reason but the true one.
-  The Anchor is not taken.
+- **Kept back.** Who took Nozomi to the show: she does not say (S-young-one). The Anchor is not taken: his list is
+  Book Three's (S-list).
 
 ### The Harbour Kinema
 
@@ -10541,7 +10541,6 @@ the projectionist, if they ask. *A seat in the front row for good,* if the organ
 - **Levers.** The feature, the newsreel, the interval. Kessel's pen. A coin for the projectionist.
 - **Landings.** *Kessel,* and why. *The interval:* who laughed. *The frame:* who **watched it run back**, and whom
   they told.
-- **Cannot happen.** Nobody can tell from the film who was running, or who was in the machine.
 
 ### Home, and the tea house
 
@@ -10595,8 +10594,9 @@ later.
 
 - **Levers.** A question at the family table. A letter. A cup of tea, and a real question.
 - **Landings.** *What came back from home:* the question, and the answer. *The tea house:* what they told him.
-- **Cannot happen.** Nobody's family is harmed, threatened or taken in this Book. Nobody is told what the marker
-  means. The old man does not say that he leads anything.
+- **Kept back.** Families: nobody's is harmed, threatened or taken in this Book, because home is always open. What
+  the marker means: nobody is told; it is Book Two's (S-marker). That the old man leads anything: he does not say
+  it (S-manako).
 
 ### The turns, in order
 

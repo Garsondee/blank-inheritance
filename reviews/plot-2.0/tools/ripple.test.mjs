@@ -172,7 +172,7 @@ function folder() {
   put('ledger/plan.md', '# P\n\n## story · Test\npremise: A.\nidea: B.\ntheme: C.\n\n## E0 · Episode 0 · Induction\nkind: episode\n\n## B1 · Book One · Test\nkind: book\n\n## B1.C1 · Chapter 1\nkind: chapter\nlevel-after: 2\n');
   put('ledger/corrections.md', '# X\n');
   put('ledger/golarion.md', '# G\n');
-  put('ledger/voices.md', '# V\n\n## R1 · After a test\nwhen: today\ncovers: E0\nfound: Things.\n\n## V-a · A force\nspeaks: Anna\nwants: W.\nnever: N.\nknows: K.\nnext: X.\nsee: S.\nchange: C.\nsway: Y.\nat: E0\nas-of: R1\n');
+  put('ledger/voices.md', '# V\n\n## R1 · After a test\nwhen: today\ncovers: E0\nfound: Things.\n\n## V-a · A force\nspeaks: Anna\nwants: W.\nwould-rather-not: N.\nknows: K.\nnext: X.\nsee: S.\nchange: C.\nsway: Y.\nat: E0\nas-of: R1\n');
   put('ledger/lock.json', JSON.stringify({ decisions: {}, validated: {} }));
   put('ledger/stamps.json', JSON.stringify({ E0: { refs: { 'E-a': 'not-the-hash' }, on: 'today', how: 're-read' } }));
   return { dir, depth };
@@ -227,6 +227,17 @@ test('the real voices keep what DEPTH.md cannot hold: each knows and does next, 
     assert.ok(v.fields.knows && v.fields.next, `${v.id} keeps what it knows and what it does next`);
     assert.equal(v.fields.says, undefined, `${v.id}: what it says is in DEPTH.md, in The world answers or its scene`);
   }
+});
+
+test('the forms ask for what they are for: no Cannot happen, no never:, no Knows that says Never (D183, change 4)', () => {
+  const depth = fs.readFileSync(path.join(ROOT, 'DEPTH.md'), 'utf8');
+  assert.equal((depth.match(/\*\*Cannot happen\.\*\*/g) || []).length, 0, 'a card keeps back what it must, as Kept back');
+  assert.ok((depth.match(/\*\*Kept back\.\*\*/g) || []).length > 40, 'the cards that guard a secret or a closed road say so, as Kept back');
+  const voices = loadLedger(ROOT).byFile.voices.filter((v) => v.id.startsWith('V-'));
+  for (const v of voices) assert.equal(v.fields.never, undefined, `${v.id}: a habit is would-rather-not:`);
+  assert.ok(voices.filter((v) => v.fields['would-rather-not']).length > 30);
+  const { errors } = runChecks(ROOT);
+  assert.deepEqual(errors.filter((e) => e.code === 'renamed').map((e) => e.msg), []);
 });
 
 test('each in-depth description kept in a working file points to its scene in DEPTH.md (D183, change 1, step D)', () => {

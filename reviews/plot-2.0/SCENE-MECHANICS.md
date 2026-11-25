@@ -13,12 +13,12 @@ be run, in a form that the reader can show you: "so that I can see the full vers
 the DEPTH.md is going to be our master plan for how the adventure will work" (C58).
 
 Today a scene in `DEPTH.md` has its story, its brackets for the GM, and one card, To run it, with its levers, its
-landings, what cannot happen, and a time. What it does not have is what Paizo prints, and what the studies keep
-finding missing: each check with its skills, its DC and its four results; each person's attitude, what moves it, and
-what each step gives; each fight with its foes, its ground and its threat for six; each chase or other subsystem
-with its numbers; the clues, and the roads to them; the handouts; and what the scene pays. This document sets out
-how to write all of that into `DEPTH.md`, in a small syntax of our own, so that the reader can draw it as cards, and
-the check can test it against GM Core's numbers and against the checklist (D134).
+landings, what it keeps back (where it has something to), and a time. What it does not have is what Paizo prints,
+and what the studies keep finding missing: each check with its skills, its DC and its four results; each person's
+attitude, what moves it, and what each step gives; each fight with its foes, its ground and its threat for six;
+each chase or other subsystem with its numbers; the clues, and the roads to them; the handouts; and what the scene
+pays. This document sets out how to write all of that into `DEPTH.md`, in a small syntax of our own, so that the
+reader can draw it as cards, and the check can test it against GM Core's numbers and against the checklist (D134).
 
 ## Eight rules
 
@@ -84,15 +84,16 @@ few lines under it, each with a lead-in of its own.
 Loses (what moves their attitude: deeds and words always, since a good speech passes without a roll everywhere in
 Book One, and a check as well, with its skill and DC, where a person has one, for a player who would rather roll;
 D143); How often; Each step (what friendly and helpful give, and what unfriendly and hostile cost); Known by (the
-skills that learn about them); Knows (what they say freely, what they say when pressed, and what they never say);
-Wants (one small want, written as a Want); their Tell; and, where it matters, a level for a fight and a level for
-talk, as GM Core gives a boss both. **Group** is a standing, as Book One's Standing table already holds it. **Foe** is
-a creature, with its level; a boss has a face, a look and a move nobody else has. **Hazard** is a hazard, simple or
-complex, with its level, how it is noticed and how it is disabled. **Machine** is one of the six's machines: its own
-sheet in the adventure's own system for Frames and vehicles (D151, `FRAME-SCALE.md`), never SF2E's vehicle rules.
-**Rule** is a rule used in many scenes. **Handout** carries its words. **Item** is an item that comes more than once,
-with its price (`Level 1, 30 credits, a consumable`) and a **Statblock** line: SF2E's compendium, by its name, in
-Kurose's words, or *Wanted* (the Quartermaster's plan, `QUARTERMASTER.md`, 3.5).
+skills that learn about them); Knows (what they say freely, what they say when pressed, and, where there is
+something, what they keep to themselves, written Keeps to himself or Keeps to herself: D183); Wants (one small
+want, written as a Want); their Tell; and, where it matters, a level for a fight and a level for talk, as GM Core
+gives a boss both. **Group** is a standing, as Book One's Standing table already holds it. **Foe** is a creature,
+with its level; a boss has a face, a look and a move nobody else has. **Hazard** is a hazard, simple or complex,
+with its level, how it is noticed and how it is disabled. **Machine** is one of the six's machines: its own sheet
+in the adventure's own system for Frames and vehicles (D151, `FRAME-SCALE.md`), never SF2E's vehicle rules.
+**Rule** is a rule used in many scenes. **Handout** carries its words. **Item** is an item that comes more than
+once, with its price (`Level 1, 30 credits, a consumable`) and a **Statblock** line: SF2E's compendium, by its
+name, in Kurose's words, or *Wanted* (the Quartermaster's plan, `QUARTERMASTER.md`, 3.5).
 
 A **Person**, a **Foe** and a **Hazard** each have a **Statblock** line (D145): where the statblock is (SF2E's
 compendium, by its name, or the NPC Agent's), or *Wanted* while the NPC Agent makes it. Its numbers are never

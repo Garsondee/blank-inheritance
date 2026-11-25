@@ -300,7 +300,7 @@ you and your table, which have not changed. Strike any that no longer hold.
   what moves them and what each step of their regard gives, and you award the steps for what is said.
 - **What follows for me.** A scene is done when you could run it cold. Material comes in decks that can be dealt
   for weeks, more than in scripts that are used once. And nothing in a scene may break a later one. So every scene
-  in Book One ends with a card: what can be pulled, how it can end, and what cannot happen.
+  in Book One ends with a card: what can be pulled, how it can end, and what it keeps back.
 - **How long it all is.** "we wouldn't want the entire adventure to be much longer than around 4-5 years. We miss
   just about 5 weeks per year." And: "Fights take a longer time with a big group of 6" (C13).
 - **Fewer fights, and harder ones.** SF2E is a game of fights, and the adventure plays to that: "it REALLY would be
