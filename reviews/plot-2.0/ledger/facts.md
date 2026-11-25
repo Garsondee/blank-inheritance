@@ -221,6 +221,18 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    moves on purpose to draw it. Nothing on wheels bigger than a motorcycle gets into the hall. The mayor gives them the
    auctioneer's bell; the guild a porter's ice hook. Nozomi, if turned in, hears the siren from the cells. The guild's
    box at level 4 holds a memento for each, the Quartermaster's to make.
+17. **Chapter 3's first small fills** (part 19). ◇ all, and none changes a secret. The trail's fifth sign: the Young
+   One knows the six's names and streets, from Cicada, and blames the cigarette cards. If they obeyed, this week is
+   the island-wide refit Brack promised, and Section Four's diggers are in the next bay. Gifts in the shop: a load of
+   munitions, a crew chief's gift, the fitter's tool roll for whoever she signs at night, a Lance pilot's signed
+   gloves. The Test Pilot's falls for vehicles and the helicopter; he knows a hidden recruit by smell, never gets a
+   mitflit's name wrong, and gives a dented flight helmet, a bottle that mends and a tin of paint. The benefactors
+   have paid since the island was poured; the third day was not three weeks before; the delegation meets the six in
+   the officers' mess; Mr. Croglang's hamper holds one thing that one recruit needed; the exact questioner gives a
+   card. The elf plays his instrument in the Blue Pigeon's band at night (D135), the instrument left to be named at the table, and
+   Suzume knows and never sells it. The third answer takes the crates as well, and one holds a lens; a raid's
+   strongbox brings the city's reward; Suzume's card; the Pigeons keep a cloakroom for hidden people; a mitflit
+   recruit walks into the back room unseen.
 
 ## 9. Only she can settle
 
