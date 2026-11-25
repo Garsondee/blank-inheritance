@@ -520,7 +520,8 @@
           }
         ],
         "notes": {
-          "publicNotes": "<p>The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests and smiles while you read them.</p>"
+          "publicNotes": "<p>The tidy young kitsune from the Mayor's Liaison Office, who brings the city's polite requests and smiles while you read them.</p>",
+          "privateNotes": "<p>He cannot lie: when he says anything untrue, foxfire flickers at the tips of his ears, and all of City Hall knows it. Show it at the table whenever he does. He has learned what a man whose lies show must learn: to choose his words, to say nothing when nothing is safer, and to answer a question he dislikes with a better one. From him a refusal to answer reads as a yes.</p><p>Asked straight out where his tips come from, he tells the truth, because he has never thought it a secret: a gentleman from the steelworks, a very public-spirited firm.</p><p>(Why his ears are as they are: a curse, six years old, and he has never told anybody why. The ledger has it, S-ibuki-curse; it is not for the table.)</p>"
         }
       },
       "appearsIn": [

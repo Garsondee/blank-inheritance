@@ -146,7 +146,11 @@ with darkvision. It carries no fey, gremlin or tech trait, and no weakness or re
 weakness 1 to 3, and some have fire weakness or cold or electricity resistance. Never start one from sf2e's own gremlins (botnib,
 gubbin, clangit, gnackle, grabzit, jixjem); start from an NPC Core gallery entry and make it Small, as Evangeline Bright is (the
 Gadgeteer, rebased to 12). No public text on a mitflit's sheet says gremlin or goblin. A tongue sf2e has no language for goes in
-the languages' free text (`languageDetails`): Evangeline's Minkaian. Only two feats in sf2e's packs key on the fey trait, so
+the languages' free text (`languageDetails`): Evangeline's Minkaian. sf2e 1.4.1's lang/en.json does have a "Minkaian" label (and
+an "Iruxi"), but only because it carries pf2e's lists: its own language list (`Zr` in sf2e.mjs, which is
+`CONFIG.PF2E.languages`) is built from the sf2e sets alone, and the NPC sheet drops any key not on it. A `minkaian` in
+`languages` was tried on 25 November and the sheet showed only Common. So look a tongue up in that list, not the labels,
+and look at the sheet. Only two feats in sf2e's packs key on the fey trait, so
 nothing needs replacing. A test now holds three of these, by her yes of 25 November ("Yes, add it"): no mitflit's sheet carries
 the fey trait, the gremlin trait or a cold-iron weakness (`test/npc-mitflit.test.mjs`, which reads the Actor the sync makes). A
 mitflit is marked by `ancestry: "Mitflit"` in its data/npcs file, as Evangeline's is; the test fails if she is not marked. The
