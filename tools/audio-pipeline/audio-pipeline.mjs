@@ -29,7 +29,8 @@ import { fileURLToPath } from "node:url";
 
 import { AUDIO_ROOT, effectiveAsset } from "../../module/blank-inheritance/scripts/core/audio-library.mjs";
 import { proposeClassification } from "./core/classify.mjs";
-import { planEncode, secondPassCorrection } from "./core/encode-plan.mjs";
+import { peakCorrection, planEncode, secondPassCorrection } from "./core/encode-plan.mjs";
+import { PARSER_VERSION, isStale } from "./core/stale.mjs";
 import { assignIds, libraryDocument, libraryEntry, needsEncode, summariseRun } from "./core/library-build.mjs";
 import { verifyEntry, summariseVerification } from "./core/verify.mjs";
 import { heldReason, isMade, madeProblems, pipelineAsset, runPaths } from "./core/made.mjs";
@@ -98,19 +99,14 @@ async function analyse({ only, jobs, paths: P, write = true }, tools) {
   const entries = await mapLimit(sources, jobs, async (src) => {
     const id = ids.get(src.relPath);
     let cached = analysisCache.get(src.sha256);
-    // A cached measurement from before a field existed is stale, not a hit:
-    // decodedDurationSec was added after the first full run, and without it
-    // verification would compare against a header some files get wrong.
-    if (cached && cached.analysis?.decodedDurationSec === undefined) cached = null;
-    // Nor is one that decoded much less than the header says: until 2026-11-24 the parser stopped counting at a
-    // window of exact digital silence (core/ffmpeg-parse.mjs), so such a reading is measured again. A source that
-    // really is truncated just measures the same again, which is cheap for the one or two there are.
-    if (cached && Number(cached.analysis?.decodedDurationSec) < Number(cached.probe?.durationSec) - 1) cached = null;
+    // A cached measurement that is out of date is measured again (core/stale.mjs): one from before
+    // decodedDurationSec existed, or one by the old parser whose length is off from the header.
+    if (isStale(cached)) cached = null;
     const wanted = selected.includes(src);
     if (!cached && wanted) {
       const probe = await probeFile(tools, src.full);
       const analysis = await analyseFile(tools, src.full, probe.durationSec);
-      cached = { probe, analysis, ffmpeg: tools.version, analysedAt: new Date().toISOString() };
+      cached = { probe, analysis, ffmpeg: tools.version, parser: PARSER_VERSION, analysedAt: new Date().toISOString() };
       analysisCache.set(src.sha256, cached);
       done += 1;
       if (done % 10 === 0) {
@@ -188,10 +184,7 @@ async function processLibrary({ only, jobs, paths: P, dryRun }, tools) {
     const asset = pipelineAsset(effectiveAsset(entry, review.decisions?.[entry.id]), review.decisions?.[entry.id]);
     const src = sourceById.get(entry.id);
     try {
-      let plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis });
-      if (entry.encode?.baseHash === plan.baseHash && entry.encode?.gainCorrectionDb) {
-        plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis, gainCorrectionDb: entry.encode.gainCorrectionDb });
-      }
+      let plan = planFor(asset, entry);
       const outputPath = path.join(P.library, ...plan.outputRel.split("/"));
       const outputSha256 = existsSync(outputPath) ? await cachedOutputSha(encodeCache, outputPath) : null;
       const verdict = needsEncode({ plan, previousEncode: entry.encode, outputSha256 });
@@ -203,8 +196,9 @@ async function processLibrary({ only, jobs, paths: P, dryRun }, tools) {
       await encodeFile(tools, plan, src.full, outputPath);
       let output = await measureOutput(tools, outputPath);
       const correction = secondPassCorrection(plan, output);
-      if (correction !== 0) {
-        plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis, gainCorrectionDb: correction });
+      const peakFix = peakCorrection(output, { previous: plan.peakCorrectionDb });
+      if (correction !== 0 || peakFix !== (plan.peakCorrectionDb ?? 0)) {
+        plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis, gainCorrectionDb: correction || plan.gainCorrectionDb, peakCorrectionDb: peakFix });
         await encodeFile(tools, plan, src.full, outputPath);
         output = await measureOutput(tools, outputPath);
       }
@@ -221,6 +215,7 @@ async function processLibrary({ only, jobs, paths: P, dryRun }, tools) {
         bitrateK: plan.bitrateK,
         gainDb: plan.gainDb,
         gainCorrectionDb: plan.gainCorrectionDb,
+        ...(plan.peakCorrectionDb ? { peakCorrectionDb: plan.peakCorrectionDb } : {}),
         limitDb: plan.limitDb,
         targetLufs: plan.targetLufs,
         basis: plan.basis,
@@ -273,10 +268,7 @@ async function dryRunProcess({ only, jobs, paths: P }, tools) {
     const decision = review.decisions?.[entry.id];
     const asset = pipelineAsset(effectiveAsset(entry, decision), decision);
     if (asset.status === "rejected") continue;
-    let plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis });
-    if (entry.encode?.baseHash === plan.baseHash && entry.encode?.gainCorrectionDb) {
-      plan = planEncode({ asset, probe: entry.source, analysis: entry.analysis, gainCorrectionDb: entry.encode.gainCorrectionDb });
-    }
+    const plan = planFor(asset, entry);
     const outputPath = path.join(P.library, ...plan.outputRel.split("/"));
     const outputSha256 = existsSync(outputPath) ? await sha256File(outputPath) : null;
     const verdict = needsEncode({ plan, previousEncode: entry.encode, outputSha256 });
@@ -284,6 +276,24 @@ async function dryRunProcess({ only, jobs, paths: P }, tools) {
   }
   log(describeDiff(diffLibraries(before, doc), encodes));
   return doc;
+}
+
+/**
+ * The plan for an entry, carrying the corrections its last encode measured when that encode was made from the same
+ * base plan. If that encode's recorded output went over the peak ceiling and its plan is still the one planned, the
+ * plan takes the peak correction now, so the file is built again under the ceiling (bi-c4h, 25 November 2026).
+ */
+function planFor(asset, entry) {
+  const base = { asset, probe: entry.source, analysis: entry.analysis };
+  let plan = planEncode(base);
+  if (entry.encode?.baseHash !== plan.baseHash) return plan;
+  const carried = { gainCorrectionDb: entry.encode.gainCorrectionDb || 0, peakCorrectionDb: entry.encode.peakCorrectionDb || 0 };
+  if (carried.gainCorrectionDb || carried.peakCorrectionDb) plan = planEncode({ ...base, ...carried });
+  if (entry.encode.planHash === plan.hash) {
+    const peakFix = peakCorrection(entry.output, { previous: carried.peakCorrectionDb });
+    if (peakFix !== carried.peakCorrectionDb) plan = planEncode({ ...base, ...carried, peakCorrectionDb: peakFix });
+  }
+  return plan;
 }
 
 async function cachedOutputSha(cache, outputPath) {

@@ -18,7 +18,7 @@
  *            the true peak over the ceiling.
  */
 
-import { AUDIO_KINDS, planGain } from "../../../module/blank-inheritance/scripts/core/audio-library.mjs";
+import { AUDIO_KINDS, ENCODE_CEILING_DBTP, TRUE_PEAK_CEILING_DBTP, planGain } from "../../../module/blank-inheritance/scripts/core/audio-library.mjs";
 import { createHash } from "node:crypto";
 
 /**
@@ -96,8 +96,9 @@ export function loopCrossfadeFor(kind, loop, durationSec, { asIs = false } = {})
  * @param {object} p.probe     parseProbe() of the SOURCE
  * @param {object} p.analysis  loudness + silence analysis of the SOURCE
  * @param {number} [p.gainCorrectionDb] second-pass correction measured on a first encode
+ * @param {number} [p.peakCorrectionDb] how far (negative) a first encode's peaks went over the ceiling
  */
-export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0 }) {
+export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0, peakCorrectionDb = 0 }) {
   const kind = asset?.kind;
   const profile = ENCODE_PROFILES[kind];
   if (!profile) throw new Error(`Cannot plan an encode for kind "${kind}" (asset ${asset?.id})`);
@@ -105,6 +106,7 @@ export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0 }) {
   const channels = Math.max(1, Math.min(profile.maxChannels, Number(probe?.channels) || profile.maxChannels));
   const gain = planGain({ kind, analysis, durationSec });
   const correction = Number(gainCorrectionDb) || 0;
+  const peakFix = Math.min(0, Number(peakCorrectionDb) || 0);
   const trim = trimFor(kind, analysis, durationSec);
   const loopAsIs = asset.loop === true && asset.loopAsIs === true;
   const loop = loopCrossfadeFor(kind, asset.loop === true, trim ? trim.endSec - trim.startSec : durationSec, { asIs: loopAsIs });
@@ -118,12 +120,12 @@ export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0 }) {
     sampleRate: 48000,
     channels,
     bitrateK: bitrateFor(kind, probe),
-    gainDb: Math.round((gain.gainDb + correction) * 10) / 10,
-    limitDb: gain.limitDb,
+    gainDb: Math.round((gain.gainDb + correction + peakFix) * 10) / 10,
+    limitDb: gain.limitDb === null || gain.limitDb === undefined ? gain.limitDb : Math.round((gain.limitDb + peakFix) * 10) / 10,
     targetLufs: gain.targetLufs,
     measuredLufs: gain.measuredLufs,
     basis: gain.basis,
-    shortfallDb: gain.shortfallDb,
+    shortfallDb: peakFix ? Math.round(((gain.shortfallDb || 0) - peakFix) * 10) / 10 : gain.shortfallDb,
     silent: gain.silent,
     trim,
     loop,
@@ -132,11 +134,15 @@ export function planEncode({ asset, probe, analysis, gainCorrectionDb = 0 }) {
   // Only when set, so that every plan built before this field existed keeps
   // its hash and the library is not rebuilt for nothing.
   if (loopAsIs) plan.loopAsIs = true;
+  // Likewise only when set: the peak correction lowers the gain and any limiter's ceiling together, and the
+  // loudness it gives up is a planned shortfall, so nothing later tries to win it back.
+  if (peakFix) plan.peakCorrectionDb = Math.round(peakFix * 10) / 10;
   // Two fingerprints. `baseHash` ignores any second-pass correction, so a
   // later run can tell "the same plan as last time" apart from "a new plan"
   // and reuse the correction it already measured instead of re-deriving it
   // (which would re-encode every corrected file on every run, forever).
-  plan.baseHash = planHash({ ...plan, gainDb: Math.round(gain.gainDb * 10) / 10, gainCorrectionDb: 0 });
+  const { peakCorrectionDb: _peak, ...unfixed } = plan;
+  plan.baseHash = planHash({ ...unfixed, gainDb: Math.round(gain.gainDb * 10) / 10, limitDb: gain.limitDb, gainCorrectionDb: 0 });
   plan.hash = planHash(plan);
   return plan;
 }
@@ -236,6 +242,21 @@ export function analysisArgsFor(inputPath) {
     "null",
     "-"
   ];
+}
+
+/**
+ * Whether an encode's true peak went over the library's ceiling (TRUE_PEAK_CEILING_DBTP, -1 dBTP, which verify
+ * holds), and if so the (negative) correction that brings it under the encode ceiling (ENCODE_CEILING_DBTP, -2),
+ * with `margin` dB to spare. Files between the two are left alone, so this never rebuilds the library for nothing. The planner judges peaks on the source, so it
+ * cannot see what is added after: a surround source folded down to stereo (dark-lair-80, six channels, came out
+ * 4 dB hotter), a loop's crossfade, or Opus's own overshoot on clipped material (a CB radio voice, 3 dB). Peaks
+ * scale with gain, so the measured overshoot is the correction. `previous` is any peak correction already in the
+ * plan that made this output; the result replaces it.
+ */
+export function peakCorrection(output, { previous = 0, overDbtp = TRUE_PEAK_CEILING_DBTP, ceilingDbtp = ENCODE_CEILING_DBTP, margin = 0.3 } = {}) {
+  const peak = Number(output?.truePeakDbtp);
+  if (!Number.isFinite(peak) || peak <= overDbtp) return Math.min(0, Number(previous) || 0);
+  return Math.round(((Number(previous) || 0) - (peak - ceilingDbtp) - margin) * 10) / 10;
 }
 
 /**
