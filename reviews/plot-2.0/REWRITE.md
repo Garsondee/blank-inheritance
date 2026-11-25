@@ -161,14 +161,17 @@ changed):
 
 - **The Plot Agent writes,** at high effort, one part at a time. The Boss checks each part and commits it.
 - **First, the small edition that the Rules Agent's treasure ruling needs** (`GM-CORE.md`, "13, as ruled (25
-  November)"). It is held for the same reset.
+  November)"). Done on 25 November, after the reset. The gallery now has Rule · Promotion as ruled, Rule · The
+  allowance and Rule · Found and taken, and the storm drain gained the ward association's purse, so that level 1's
+  finds can reach their share.
   - Rule · Promotion's figures become 350, 600, 800, 1,600 and 1,900, and its line "Promotion takes the place of
     treasure found in play" goes.
   - A Rule · The allowance goes beside it: 25 credits a day, 60 from level 4, and 100 from level 5. It is kit money,
     never a wage, because 25 a day is seventeen times comfortable living.
   - Level 1's finds come to about 50 credits each, and they are in the drain.
-- **Next, part 13: Episode Two's Scenes 7 to 10, First Contact to the Names.** Part 12 is in (26c59337). Part 13 is held
-  for the five-hour reset at 06:00 UTC on 25 November, because the window stood at 96%. Its brief, from the Boss:
+- **Next, part 13: Episode Two's Scenes 7 to 10, First Contact to the Names.** Part 12 is in (26c59337). Part 13 was held
+  for the five-hour reset at 06:00 UTC on 25 November, and went to the Plot Agent once the small edition was in. Its
+  brief, from the Boss:
   - **The late bell** follows `ledger/facts.md` section 2. It rings after midnight, on the fourth day's count, so the
     third day closes at nought. The Names is set past midnight: the radio closes the day at nought, and then the Empress
     rings. The episode's opening line says "after midnight" in plain words. Why: in Episode Three's bell-post,
