@@ -50,81 +50,88 @@
         "line": 15
       },
       {
+        "id": "opened-a-crate",
+        "log": true,
+        "means": "Opened a crate. A recruit broke the island's seal on a crate on the lorry, and saw a grey paste nobody can name: the sergeant wrote their name on his counterfoil beside the slip, and asks them about it when he crosses to the island.",
+        "short": "Opened a crate",
+        "line": 16
+      },
+      {
         "id": "took-the-lorry",
         "log": true,
         "means": "Took the lorry. Heard the Banker as the sergeant read the slip, and saw the island's seal: whoever heard the Banker can solve it tonight, in the storm drain.",
         "short": "Took the lorry",
-        "line": 16
+        "line": 17
       },
       {
         "id": "took-the-tram",
         "log": true,
         "means": "Took the tram. Saw the empty stop for the temples, and the four who had not slept.",
         "short": "Took the tram",
-        "line": 17
+        "line": 18
       },
       {
         "id": "took-the-train",
         "log": true,
         "means": "Took the train. Heard the old soldier's Bell Street.",
         "short": "Took the train",
-        "line": 18
+        "line": 19
       },
       {
         "id": "came-from-home",
         "log": true,
         "means": "Came from home. Whose home is in Kurose: the table's ear for the bells.",
         "short": "Came from home",
-        "line": 19
+        "line": 20
       },
       {
         "id": "ear-for-the-bells",
         "log": true,
         "means": "The ear for the bells. Who the table's ear for the bells is, all Book long.",
         "short": "The ear for the bells",
-        "line": 20
+        "line": 21
       },
       {
         "id": "read-the-note",
         "log": true,
         "means": "Read the note. A recruit read the note on the doctor's desk at Intake Medicals: they know that somebody wants the six kept together.",
         "short": "Read the note",
-        "line": 21
+        "line": 22
       },
       {
         "id": "asked-about-the-hand",
         "log": true,
         "means": "Asked about the hand. A recruit asked the doctor about his empty cuff: his hand hears of it, and that player sees the green ink first.",
         "short": "Asked about the hand",
-        "line": 22
+        "line": 23
       },
       {
         "id": "compared-words",
         "log": true,
         "means": "Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.",
         "short": "Compared words",
-        "line": 23
+        "line": 24
       },
       {
         "id": "kept-their-secret",
         "log": true,
         "means": "The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.",
         "short": "The doctor keeps their secret",
-        "line": 24
+        "line": 25
       },
       {
         "id": "took-the-note",
         "log": true,
         "means": "Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.",
         "short": "Took the note",
-        "line": 25
+        "line": 26
       },
       {
         "id": "refused-the-needle",
         "log": true,
         "means": "Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.",
         "short": "Refused the needle",
-        "line": 26
+        "line": 27
       }
     ],
     "notThreads": [],
@@ -1414,10 +1421,10 @@
           "line": 50
         }
       ],
-      "notes": "Cannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.",
+      "notes": "Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.",
       "file": "canon/book/b1c1e1/10-ferry.md",
-      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
-      "sourceHash": "67783285f5d0bf4c"
+      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight bound for the hiring hall, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did. Where she is going: wherever the deckhand points her, the hiring hall.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
+      "sourceHash": "cb2c9028899edde5"
     },
     {
       "id": "b1c1e1s2-lorry",
@@ -1481,20 +1488,39 @@
           "text": null,
           "gets": "The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.",
           "ask": "What do you ask the driver?"
+        },
+        {
+          "id": "open-a-crate",
+          "kind": "do",
+          "title": "A recruit opens a crate",
+          "line": 33,
+          "text": "The seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.",
+          "gets": "Only if a recruit insists, or comes back to the lorry at the causeway gate: chemicals in island stores packing, and in one of them a grey paste that nobody can name.",
+          "outcomes": {
+            "mark": {
+              "text": "A recruit opened a crate.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "opened-a-crate"
+                }
+              ]
+            }
+          }
         }
       ],
       "people": [
         {
           "id": "banba",
           "name": "Sergeant Banba",
-          "line": 34,
+          "line": 39,
           "here": "At the checkpoint, reading the slip; he keeps the counterfoil.",
           "portrait": "portrait-02608786"
         },
         {
           "id": "lorry-driver",
           "name": "The lorry's driver",
-          "line": 38,
+          "line": 43,
           "here": "At the wheel, waiting to be waved through.",
           "portrait": "portrait-3ef63ca3"
         }
@@ -1506,7 +1532,7 @@
       "ifThey": [
         {
           "when": "try to open a crate",
-          "then": "The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on."
+          "then": "The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit who insists, or comes back to the lorry at the causeway gate, may open one (the card A recruit opens a crate)."
         },
         {
           "when": "ask what the bell rang for",
@@ -1517,7 +1543,7 @@
         {
           "id": "remembered",
           "title": "He knows their name",
-          "line": 54,
+          "line": 59,
           "looksLike": "A recruit told the sergeant plainly what they saw.",
           "becomes": "He remembers them by name, as the police do.",
           "effects": [
@@ -1533,7 +1559,7 @@
         {
           "id": "through",
           "title": "Waved through",
-          "line": 59,
+          "line": 64,
           "looksLike": "Nobody told him anything.",
           "becomes": null,
           "effects": [],
@@ -1548,13 +1574,13 @@
           "id": "banker-bell",
           "lever": null,
           "label": "A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.",
-          "line": 47
+          "line": 52
         }
       ],
-      "notes": "Cannot happen: nobody learns what a bell was for; nobody opens a crate. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
+      "notes": "Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
       "file": "canon/book/b1c1e1/11-lorry.md",
-      "source": "---\nid: b1c1e1s2-lorry\ntitle: The Road In · The lorry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-lorry\nwhere: The checkpoint on the hill road, north of the city station.\ncast: banba, lorry-driver\n---\n\nThe point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.\n\n## Open\n> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.\n>\n> At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.\n>\n> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the sergeant {#ask-banba}\nask: What do you ask the police sergeant?\ngets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.\n\n### Talk · Ask the driver {#ask-the-driver}\nask: What do you ask the driver?\ngets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.\n\n## People\n### Sergeant Banba {#banba}\nhere: At the checkpoint, reading the slip; he keeps the counterfoil.\nportrait: portrait-02608786\n\n### The lorry's driver {#lorry-driver}\nhere: At the wheel, waiting to be waved through.\nportrait: portrait-3ef63ca3\n\n## Secrets\n- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has been paying for a secret for forty-two years. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.\n- Whoever heard the Banker can solve it tonight, in the storm drain.\n\n## Stage\n- banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.\n\n## If they\n- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on.\n- ask what the bell rang for: Nobody knows: it is the Banker, for fraud.\n\n## Landings\n### He knows their name {#remembered}\nlooks like: A recruit told the sergeant plainly what they saw.\nbecomes: He remembers them by name, as the police do. [banba +1]\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n### Waved through {#through}\nlooks like: Nobody told him anything.\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody opens a crate. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
-      "sourceHash": "3cac12de1efc621e"
+      "source": "---\nid: b1c1e1s2-lorry\ntitle: The Road In · The lorry\nshape: arrival, talk\nminutes: 4\nbackdrop: b1c1e1s2-lorry\nwhere: The checkpoint on the hill road, north of the city station.\ncast: banba, lorry-driver\n---\n\nThe point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.\n\n## Open\n> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.\n>\n> At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.\n>\n> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the sergeant {#ask-banba}\nask: What do you ask the police sergeant?\ngets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.\n\n### Talk · Ask the driver {#ask-the-driver}\nask: What do you ask the driver?\ngets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.\n\n### Do · A recruit opens a crate {#open-a-crate}\ngets: Only if a recruit insists, or comes back to the lorry at the causeway gate: chemicals in island stores packing, and in one of them a grey paste that nobody can name.\nThe seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.\nmark: A recruit opened a crate. [+opened-a-crate]\n\n## People\n### Sergeant Banba {#banba}\nhere: At the checkpoint, reading the slip; he keeps the counterfoil.\nportrait: portrait-02608786\n\n### The lorry's driver {#lorry-driver}\nhere: At the wheel, waiting to be waved through.\nportrait: portrait-3ef63ca3\n\n## Secrets\n- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has been paying for a secret for forty-two years. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.\n- Whoever heard the Banker can solve it tonight, in the storm drain.\n\n## Stage\n- banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.\n\n## If they\n- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit who insists, or comes back to the lorry at the causeway gate, may open one (the card A recruit opens a crate).\n- ask what the bell rang for: Nobody knows: it is the Banker, for fraud.\n\n## Landings\n### He knows their name {#remembered}\nlooks like: A recruit told the sergeant plainly what they saw.\nbecomes: He remembers them by name, as the police do. [banba +1]\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n### Waved through {#through}\nlooks like: Nobody told him anything.\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n## Notes\nCannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
+      "sourceHash": "70db9cd53e62b445"
     },
     {
       "id": "b1c1e1s2-tram",

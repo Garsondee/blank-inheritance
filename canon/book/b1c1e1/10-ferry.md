@@ -70,4 +70,4 @@ looks like: Nobody asked him anything, or somebody laughed at the bells.
 told: The ferry comes in to the terminal, and the road goes on to the causeway gate.
 
 ## Notes
-Cannot happen: nobody learns what a bell was for; nobody opens a crate. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.
+Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.

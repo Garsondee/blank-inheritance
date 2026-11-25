@@ -13,6 +13,7 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - newcomer-to-the-bells (log): A newcomer to the bells. A recruit was never told what to do when the bells ring three; Bell Street reads it.
 - took-the-ferry (log): Took the ferry. Heard the Dreamer, and saw the tug tip three crates off the island's point: it matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point.
 - reported-the-tug (log): Reported the tug. A recruit on the ferry reported the tug that tipped three crates off the point: it is in the gate book in their name, as a tug dumping rubbish, on the third day.
+- opened-a-crate (log): Opened a crate. A recruit broke the island's seal on a crate on the lorry, and saw a grey paste nobody can name: the sergeant wrote their name on his counterfoil beside the slip, and asks them about it when he crosses to the island.
 - took-the-lorry (log): Took the lorry. Heard the Banker as the sergeant read the slip, and saw the island's seal: whoever heard the Banker can solve it tonight, in the storm drain.
 - took-the-tram (log): Took the tram. Saw the empty stop for the temples, and the four who had not slept.
 - took-the-train (log): Took the train. Heard the old soldier's Bell Street.

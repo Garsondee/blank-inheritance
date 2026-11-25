@@ -30,6 +30,11 @@ Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to me
 ask: What do you ask the driver?
 gets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.
 
+### Do · A recruit opens a crate {#open-a-crate}
+gets: Only if a recruit insists, or comes back to the lorry at the causeway gate: chemicals in island stores packing, and in one of them a grey paste that nobody can name.
+The seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.
+mark: A recruit opened a crate. [+opened-a-crate]
+
 ## People
 ### Sergeant Banba {#banba}
 here: At the checkpoint, reading the slip; he keeps the counterfoil.
@@ -47,7 +52,7 @@ portrait: portrait-3ef63ca3
 - banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.
 
 ## If they
-- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on.
+- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit who insists, or comes back to the lorry at the causeway gate, may open one (the card A recruit opens a crate).
 - ask what the bell rang for: Nobody knows: it is the Banker, for fraud.
 
 ## Landings
@@ -61,4 +66,4 @@ looks like: Nobody told him anything.
 told: The lorry rolls on down to the city, and the road goes on to the causeway gate.
 
 ## Notes
-Cannot happen: nobody learns what a bell was for; nobody opens a crate. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.
+Cannot happen: nobody learns what a bell was for; nobody learns what the grey paste is. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.

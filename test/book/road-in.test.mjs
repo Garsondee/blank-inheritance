@@ -76,10 +76,16 @@ test("the people: called by what the table calls them, the knight a she, every c
   assert.equal(page("b1c1e1s2-tram").cast?.length ?? 0, 0, "the four who have not slept are felt, not cards");
 });
 
-test("nothing is rolled; nobody opens a crate; the why stays the GM's", () => {
+test("nothing is rolled; a crate opened is a matter for the Harbour Court, and nobody learns what the grey paste is; the why stays the GM's", () => {
   for (const id of IDS) for (const lever of page(id).levers ?? []) assert.equal(lever.check, undefined, `${id}/${lever.id} rolls nothing`);
   const lorry = page("b1c1e1s2-lorry");
   assert.ok(lorry.ifThey.some((i) => /Harbour Court/.test(i.then)), "a crate's seal is a matter for the Harbour Court");
+  const open = lorry.levers.find((l) => l.id === "open-a-crate");
+  assert.match(JSON.stringify(open), /a grey paste that nobody can name/, "a recruit who insists may open one (second sweep, fix 3)");
+  assert.match(JSON.stringify(open), /writes the recruit's name on his counterfoil beside the slip/);
+  assert.deepEqual(open.outcomes.mark.effects.map((e) => e.flag), ["opened-a-crate"]);
+  assert.match(JSON.stringify(lorry), /nobody learns what the grey paste is/);
+  assert.doesNotMatch(JSON.stringify(lorry), /nobody opens a crate/);
   assert.ok(lorry.secrets.some((s) => /quartermaster/.test(s)), "the quartermaster's slip is a secret");
   assert.ok(page("b1c1e1s2-ferry").secrets.some((s) => /Sap/.test(s)), "the Sap is a secret");
 });
