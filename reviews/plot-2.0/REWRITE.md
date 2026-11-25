@@ -192,11 +192,14 @@ likely to be something we'll have to keep returning to".
   the live pages), and the QA Agent's closing re-check saw each one fixed (be1d3ed6). The small rounds that followed
   are in: the re-check's three lows, the Quartermaster's three holes, and the team's name taken out of the GM's text
   (532299a2). The live pages were seen served after each.
-- **Now, step 3, approved** (D183). In this order: the Plot Agent makes the three tool fixes, retires the stamps
-  (the 115 stale-stamp warnings go with them) and adds the check that tells the copies when DEPTH.md changes; then
-  it carries the mitflits' cold iron (C116) into DEPTH.md, the first real change the new check will see; then fewer
-  copies, then the forms. Last, the Boss writes the short "How we write" page, shown to her before anyone uses it,
-  and consolidates memory, with the Plot and Book Agents for their own documents.
+- **Step 3 is done** (25 November, D183). The three tool fixes, the stamps retired and the arrow added (2e5eee67);
+  the mitflits' cold iron (C116, 25da5a4d) and the Baldwins' (C118, 9e505ef4); fewer copies, in four steps
+  (2ec8b213, 96c1f14f, e2e09713, f938bfa9), with the two knights made one on the way (C121, 0d55365a); the forms
+  (7091cc17), live on every page and all five scenes re-sealed (d1b1a6b4); and less to read: `HOW-WE-WRITE.md`,
+  approved by her (C122, 0a36f091), first in every reading list, memory's summaries made pointers (ae9c502b), and
+  the seven unused house-style rules in an appendix (d6e24e99). The plot check went from 164 warnings to 51. She
+  expects to come back to it, and asked for a research pass on how others keep large document piles in order
+  (bi-a67.79, the QA Agent).
 - **The Book Agent** first brings Scene 3's live page into line with C103 (bi-a67.61). Then it builds the tickboxes she
   asked for (part 1 of `design/book-follows-the-table.md`). Then it updates the live pages as the rewrite reaches them.
 - **Held until a slot is free:**
