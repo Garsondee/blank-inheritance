@@ -3632,58 +3632,64 @@
    "aoi": "81c35f2cb189",
    "anchor": "ec36422736f6",
    "sumida": "193ef1f1a103",
-   "the-six": "76202d237c4d",
+   "shinobu": "3ae2dea1bbf1",
+   "the-six": "0e4cdaa988f2",
    "yuu": "d5e0699cc334",
    "cicada": "65c03f029e40",
+   "mitflits": "32b8166c4e19",
    "slope": "80f1bea5b11e",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-22",
-  "how": "C40: read in full on 22 Nov against the new and changed person cards (names and ancestries); it agrees with them. With her go-ahead."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S6": {
   "refs": {
    "B1.C2.E4.S6": "a0d41255feee",
-   "S-evangeline": "782d5cf026da",
-   "S-bells-blind": "1108abf78456",
-   "evangeline": "494735d9d6dd",
+   "S-evangeline": "742d3d5f1218",
+   "S-bells-blind": "4924ac1b30a2",
+   "evangeline": "22830a1e056c",
    "vetch": "dd94a2f79c1a",
-   "ota": "a256386907c2",
+   "ota": "55043055f568",
    "dreng": "886b6477c171",
-   "the-six": "76202d237c4d",
+   "mitsu": "999b689a949a",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
    "rock": "c715517c895e"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S7": {
   "refs": {
    "B1.C2.E4.S7": "a2f8b731b90a",
    "S-unrung": "af39390e8a3a",
-   "S-young-one": "92f83b24b486",
-   "evangeline": "494735d9d6dd",
+   "S-young-one": "a4fd5c5abb3e",
+   "evangeline": "22830a1e056c",
    "watcher": "d462577a8f6a",
    "reika": "65ef1233003b",
    "soldier": "20b60d0240ea",
    "sumida": "193ef1f1a103",
+   "nozomi": "65642352f814",
    "hirata": "4d9ed92be9c0",
-   "mayor": "bfe5c59fec96",
-   "the-six": "76202d237c4d",
-   "ibuki": "12ad1922aebd",
-   "banba": "ce08934d77c2",
+   "mayor": "26bcbf8f55ff",
+   "the-six": "0e4cdaa988f2",
+   "ibuki": "9c16aee6fca1",
+   "banba": "b4d5582855e6",
    "cicada": "65c03f029e40",
    "duty-lance": "edc7d8e11d74",
    "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
    "unrung": "6532d462c93e",
-   "section-four": "3c19a2a54c15",
+   "section-four": "f72b9ac97fd2",
    "kurose": "deb70d82ff29",
    "slope": "80f1bea5b11e",
    "bell-street": "470a3d06ab14",
    "dawnflower": "56e8809aaf9f",
    "sap": "50e28c15bb62"
   },
-  "on": "2026-11-17",
-  "how": "eighth edition: changed paragraphs read back from the file; unchanged paragraphs naming the fitter, Baldwin, Anabala, the Gifts or the nun re-read against C15-C17"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C2.E4.S8": {
   "refs": {
@@ -3691,12 +3697,14 @@
    "S-crates": "ddb149b32a53",
    "S-unrung": "af39390e8a3a",
    "takamine": "66d333ef9697",
-   "the-six": "76202d237c4d",
+   "nobu": "bd7009854fdd",
+   "momo": "1b86f7aedaa3",
+   "the-six": "0e4cdaa988f2",
    "directorate": "d7751d33258b",
    "bell-street": "470a3d06ab14"
   },
-  "on": "2026-11-22",
-  "how": "C49: written on 22 Nov from D132 (the tug may be named in the report), and read back in full against S-crates."
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1.C4/the-second-queue": {
   "refs": {

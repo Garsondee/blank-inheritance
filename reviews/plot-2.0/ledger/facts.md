@@ -213,6 +213,14 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    she gave the lens back; her night tram pass. Shinobu was held three weeks without a hearing, then charged. A
    mitflit may not attest in the Harbour Court, having no standing there. Dreng sounds the first tone in court if
    asked. Mr. Kudo's book of ferry tickets; Shinobu's paper cone.
+16. **Episode Four's small fills, Scenes 5 to 8** (part 18). ◇ all, and none changes a secret. Yuu knows of Shinobu's
+   freeing, and asks if it was them. The Anchor gives his name, Genta, if asked, and his word that the boy will not be
+   hurt. Dreng writes *declined* for a recruit who will not answer; the fitter writes *better* on a kit card; Dreng's
+   unread drill, dog-eared. A night's rest before the fish market, and the night ward for the hurt. Stillness saves only
+   the still: the thing passes over them and takes whoever moves behind, so a hall must be held still while somebody
+   moves on purpose to draw it. Nothing on wheels bigger than a motorcycle gets into the hall. The mayor gives them the
+   auctioneer's bell; the guild a porter's ice hook. Nozomi, if turned in, hears the siren from the cells. The guild's
+   box at level 4 holds a memento for each, the Quartermaster's to make.
 
 ## 9. Only she can settle
 
