@@ -141,6 +141,28 @@ itself, unchanged. Kept as she downloaded it, with a 48 kHz WAV decoded from it 
 which is our own work built from it. The song comes into the audio library as the made sound `kamo-ya-quack-song`
 (`audio/in-tray/made/`, recorded in `data/audio/review.json`), held until Ingram confirms it by ear.
 
+### Bells from Freesound, found by Ingram (25 November 2026)
+
+Ten bell recordings Ingram chose and downloaded herself from Freesound on 2026-11-25, after the Audio Technician
+asked for bells. Each licence was read on its own Freesound page that day. The originals are kept as downloaded in
+`third-party/audio/freesound-bells/` (gitignored), with copies named by id in `audio/in-tray/found/`; they reach
+the library through the pipeline (`data/audio/review.json`). Attribution licences require this credit; Sampling+
+allows use and transformation with credit (never in advertising); the one NonCommercial sound (`elevator-bell`)
+is for the private table only and never goes into anything sold.
+
+- `cash-register-bell`: "Cash Register" by kiddpark, https://freesound.org/s/201159/, CC BY 4.0. In the campaign it
+  is the bell of the church of Abadar (Ingram, 25 November 2026).
+- `church-bells-peal`: "Church Bells, Borgweg, Hamburg, Germany 25th December Christmas" by vonfleisch,
+  https://freesound.org/s/212037/, CC BY 3.0.
+- `gamelan-gong-kantilan`: "GMB Kantilan 9.WAV" by anamorphosis, https://freesound.org/s/24629/, Sampling+.
+- `elevator-bell`: "elevator_bell.wav" by Syna-Max, https://freesound.org/s/60344/, CC BY-NC 4.0.
+- `temple-bell-daitokuji`: "Bell at Daitokuji temple,kyoto.wav" by nahmandub, https://freesound.org/s/131348/, CC0.
+- `wind-chime-tolling`: "Wind Chime, Tolling, A.wav" by InspectorJ, https://freesound.org/s/411729/, CC BY 4.0.
+- `struck-bowl`: "bowl_struck.wav" by suburban grilla, https://freesound.org/s/2166/, Sampling+.
+- `old-church-bell`: "Old Church Bell.wav" by dsp9000, https://freesound.org/s/76405/, CC0.
+- `shop-door-bell`: "shop_door_bell.wav" by 3bagbrew, https://freesound.org/s/57743/, CC0.
+- `school-bell`: "School bell.wav" by deleted_user_7020630, https://freesound.org/s/378394/, CC0.
+
 ### "Domestic duck sound 01.wav" — Ganesh Mohan T (CC BY-SA 4.0): kept, not used
 
 A field recording of a domestic duck in Kerala, the recorder's own work, from Wikimedia Commons:

@@ -140,6 +140,76 @@
         "note": "Made from nothing: a glass sample tube (its first mode near 2230 Hz) set down into a wooden rack, knocking its neighbour in two or three small bounces, at the doctor's desk. Seeded, the same bytes every run (tools/audio-sketches/intake-hall.mjs, tested in test/audio-sketches/intake-hall.test.mjs)."
       },
       "note": "Intake Medicals (B1.C1.E1.S3), the intake hall: half school, half passport office, quiet and official (the Stagecraft and Scene Agent's brief, 24 November 2026; its soundscape data/audio/soundscapes/b1c1e1s3-intake-medicals.json). Scatter at the doctor's desk, one of four. Held until Ingram confirms it by ear."
+    },
+    "cash-register-bell": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Cash Register Bell",
+      "loop": false,
+      "note": "The bell of the church of Abadar (Ingram, 25 November 2026: \"the cash register sound is the sound of the bell of the church of Abadar\"). Its id names no god or place. Found by Ingram on Freesound (sound 201159, \"Cash Register\" by kiddpark, Attribution 4.0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "church-bells-peal": {
+      "status": "proposed",
+      "kind": "ambience",
+      "title": "Church Bells Peal",
+      "loop": false,
+      "note": "A real peal of several church bells, about six minutes, recorded outdoors: one recording, not a loop. Found by Ingram on Freesound (sound 212037, \"Church Bells, Borgweg, Hamburg, Germany 25th December Christmas\" by vonfleisch, Attribution 3.0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "gamelan-gong-kantilan": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Kantilan Bell Tone",
+      "loop": false,
+      "note": "A single struck gamelan bar (kantilan), bright and bell-like. Found by Ingram on Freesound (sound 24629, \"GMB Kantilan 9.WAV\" by anamorphosis, Sampling+), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "elevator-bell": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Elevator Bell",
+      "loop": false,
+      "note": "A lift's arrival chime. NonCommercial: fine at the private table, never in anything sold. Found by Ingram on Freesound (sound 60344, \"elevator_bell.wav\" by Syna-Max, Attribution NonCommercial 4.0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "temple-bell-daitokuji": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Temple Bell",
+      "loop": false,
+      "note": "A temple bell at Daitokuji, Kyoto, struck once and ringing out. Found by Ingram on Freesound (sound 131348, \"Bell at Daitokuji temple,kyoto.wav\" by nahmandub, Creative Commons 0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "wind-chime-tolling": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Wind Chime Tolling",
+      "loop": false,
+      "note": "A wind chime tolling slowly, 25 s. Found by Ingram on Freesound (sound 411729, \"Wind Chime, Tolling, A.wav\" by InspectorJ, Attribution 4.0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "struck-bowl": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Struck Bowl",
+      "loop": false,
+      "note": "A metal bowl struck and ringing for 21 s, like a singing bowl. Found by Ingram on Freesound (sound 2166, \"bowl_struck.wav\" by suburban grilla, Sampling+), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "old-church-bell": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Old Church Bell",
+      "loop": false,
+      "note": "One old church bell; an 11 kHz recording, so dull on top. Found by Ingram on Freesound (sound 76405, \"Old Church Bell.wav\" by dsp9000, Creative Commons 0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "shop-door-bell": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "Shop Door Bell",
+      "loop": false,
+      "note": "A bell over a shop door as it opens. Found by Ingram on Freesound (sound 57743, \"shop_door_bell.wav\" by 3bagbrew, Creative Commons 0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
+    },
+    "school-bell": {
+      "status": "proposed",
+      "kind": "sfx",
+      "title": "School Bell",
+      "loop": false,
+      "note": "An electric school bell ringing; may suit the intake hall, half school. Found by Ingram on Freesound (sound 378394, \"School bell.wav\" by deleted_user_7020630, Creative Commons 0), 25 November 2026; the original is kept in third-party/audio/freesound-bells/ and credited in CREDITS.md."
     }
   }
 }
