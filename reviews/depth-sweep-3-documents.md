@@ -149,12 +149,62 @@ The table was built before the rewrite, and its rows were not changed when secti
 - **L272 (8.21), "the machine left over goes to the Young One".** It has no condition; DEPTH.md's tarp gives it to him only if one of the six keeps their own machine, or one was made (the second sweep's L10682). *H3, low.*
 - **L91, "The evenings of Book One: Thirty-nine at most".** This is the second sweep's question 3, which waits on her. Left alone, and listed here only so that the row is not read as settled.
 
-### The Book pages, the scene files, the studies and the sheets
+### The live Book pages (Book Agent)
 
-*Not yet read: stretches 2 to 5.* One seed finding from the Boss, checked by the scan:
+Read against their scenes in today's DEPTH.md: Episode 0 and its two handouts, the cold open, the Mind's Eye's six
+glimpses and the six, the Road In's five roads, Intake Medicals, the two episode pages and cast.md.
 
-- **canon/book/e0/01-the-induction.md L54: "The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's."**
-  Still there. A card number and an agent, on a page she reads at the table. *D7, low. Book Agent.*
+The pages carry the rewrite faithfully, and both fix rounds reached them:
+- a recruit who insists may open a crate on the lorry;
+- the doctor is "very honest", where he once "never lies";
+- the note's five versions follow the made recruit and the refusal through;
+- each road says what follows when nobody takes it.
+
+The read-aloud matches DEPTH.md word for word wherever both have it, and so do the letter and the players' page. The
+choices pass finds the pages as well covered as their scenes: every lever has its landing, and a table that nobody
+plans for (a player away, nobody on the ferry, a recruit by another road) has a line.
+
+#### Episode 0 (canon/book/e0/)
+
+- **01-the-induction.md L54: "The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's."** The Boss's
+  seed: a card number and an agent named on a page she reads at the table. The other sentences of that lever are the
+  GM's; this one is the team's, and belongs in the card. *D7, low.*
+- The page and DEPTH.md otherwise agree throughout. The players' page still promises "twenty to forty of those
+  evenings", the second sweep's question 3, which waits on her; left alone.
+
+#### Episode One (canon/book/b1c1e1/)
+
+- **01-cold-open-first-light.md L41 and L53, and cast.md L8 and L21: "Hyuck Bonebox", "Anabala Macthata".** Neither
+  surname is in DEPTH.md or the cards. The card's rule is that "a name belongs to one card", and that "a card says
+  only what DEPTH.md says". cast.md also gives the founders details that DEPTH.md does not carry:
+  - Rupiah "a whisper elf, the Star Singer" (L15);
+  - Shucks "a skeleton who climbed out of his own tomb" (L19);
+  - Anabala "a mitflit with fire in her blood" (L24).
+  They come from FOUNDERS.md, which works from the old table's records. If they are hers, from her players' own
+  sheets, the cards should carry the surnames; if not, the pages should drop them. *A1, low. Book Agent, with the Plot
+  Agent for the cards.*
+- **cast.md L65, Mr. Pell: "later the six's landlord".** Mr. Pell speaks for "the landlord", the man who does not show
+  his face (V-landlord), and Cicada's bookkeeper "knows there is a landlord, and not who". He is nobody's landlord
+  himself, and never the six's: the six are the landlord's broom. "Later the face of the landlord's business" says
+  it. *A6, low.*
+- **cast.md L136, the seasick knight: "A freelance off the ferry, she, bound for the hiring hall".** A pronoun left
+  standing in the sentence. *D5, low.*
+- **02-dawn.md L50: "what any child in Kurose would say: how many of the twenty bells rang in the night".** The count
+  leaves the Dawnflower out (facts.md section 4: "the Dawnflower is recorded, and not counted"), so it is how many of
+  the nineteen. A child would say "how many bells rang"; the page's gloss is the GM's and should be exact. *A1, low.*
+- **12-tram.md L16: "You may ask one question of whoever is beside you."** The tram's stage has nobody on it, and its
+  Notes say so: "nobody is on the tram stage". No lever answers a question. Either the four who step off can be asked
+  ("they have been up all night at the temples, and do not say why"), or the line goes from this page. *H2, low.*
+- **15-intake-medicals.md L11 against L89 to L96: "Nothing is rolled: the levers are questions".** The page's own
+  Look, What the island knows of him, is a check rolled in the open (Medicine or Society DC 13), as DEPTH.md's gallery
+  has it (L2717). "Nothing is rolled to make him talk" keeps both. *D5, low.*
+
+Checked and cleared: Saba "met again on the ferry at First Contact" (cast.md L111), which DEPTH.md has (L4756, L4786,
+L4907); Lark as "she" (cast.md L164), which DEPTH.md does not contradict.
+
+### The scene files, the studies and the sheets
+
+*Not yet read: stretches 3 to 5.*
 
 ---
 
@@ -181,17 +231,19 @@ are left alone.
 
 ## 7. Progress, and the totals so far
 
-**Stretch 1, the ledger: read whole** (cards.md, voices.md, secrets.md, spine.md, facts.md).
+**Read:**
+- **Stretch 1, the ledger,** whole: cards.md, voices.md, secrets.md, spine.md and facts.md.
+- **Stretch 2, the live Book pages,** whole: Episode 0 and its handouts, Episode One's fifteen pages, and cast.md.
 
 **Totals so far:**
 - **High: 0.**
-- **Medium: 6.**
+- **Medium: 6, all in the ledger.**
   - Vetch's "never once right on the merits" (cards.md).
   - Mr. Ibuki "cannot lie" (cards.md, with secrets.md).
   - The voices, written for one road (voices.md).
   - Brother Calder's "four" (voices.md).
   - "Two human mages" (spine.md).
   - The stewards' row (facts.md).
-- **Low: 24**, the seed finding on the Induction's page among them.
+- **Low: 30:** 23 in the ledger and 7 on the Book pages, the seed finding among them.
 
-**Next:** stretch 2, the live Book pages against their scenes.
+**Next:** stretch 3, the scene working files.
