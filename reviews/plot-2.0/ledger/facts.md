@@ -296,6 +296,15 @@ Each is a gap the plot left, filled from its own facts. None changes a secret or
    Harbour Office. The Day Board's hall by the drain, the third day, the quarrel and the fish market; Drago names the
    steelworks proudly. The count book's busiest weeks since the nought; after the fire, a back room two doors down,
    or a new counting house.
+25. **The haunts' last small fills** (part 27). ◇ all, and none changes a secret. The Tortoise Bath follows Banba's
+   slip, the fish market's dozen and Shinobu's hearing; Granny Kame serves a mitflit first. The back-street shows
+   carry NO BELL RANG outside, and the Anchor's nod by the painter. The night tram follows Nozomi: a new conductor if
+   she is in the cells; Hanae at the terminus; Reika's one ride if the letter was carried; her nod to whoever she
+   promised; the provost's notice, unserved, after Bell Street; a night tram pass for whoever kept her secret. The
+   Kinema's newsreel is the waterfront hit if they obeyed; the fish market, Sports Day, no film of Bell Street if it
+   held; the organist stops laughing at the Dawnflower in Chapter Four. The tea house: pilots from the island drink
+   at every tea house on the Slope, which is true. The city's rumours carry an obeyed variant, and the late bell
+   after midnight.
 
 ## 9. Only she can settle
 

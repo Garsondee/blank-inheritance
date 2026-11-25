@@ -3886,14 +3886,19 @@
  "B1/home-and-the-tea-house": {
   "refs": {
    "B1/home-and-the-tea-house": "9e3d959435cc",
-   "S-marker": "74d9da108511",
+   "S-marker": "983eecee7347",
    "manako": "0ba5c83e5414",
    "mother": "1732ed2d08a3",
+   "young-one": "88a25d3051a4",
+   "the-six": "0e4cdaa988f2",
+   "mitflits": "32b8166c4e19",
    "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
    "shigure-an": "14a6bb92bb03"
   },
-  "on": "2026-11-22",
-  "how": "N050/D127, 22 Nov 2026: read in full before the change; every changed paragraph read back from the file after it, against the manako card, V-manako, S-manako and D127"
+  "on": "2026-11-25",
+  "how": "re-read"
  },
  "B1/the-mayors-lifeboat": {
   "refs": {
@@ -4222,6 +4227,134 @@
    "croglang-hold": "ac7e4d6b54d0",
    "counting-house": "7fa3f5479756",
    "dawnflower": "56e8809aaf9f"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-tortoise-bath": {
+  "refs": {
+   "B1/the-tortoise-bath": "ba3b810d5185",
+   "kagami": "f2ea2bd21a3c",
+   "soldier": "20b60d0240ea",
+   "sumida": "193ef1f1a103",
+   "shinobu": "3ae2dea1bbf1",
+   "the-six": "0e4cdaa988f2",
+   "banba": "b4d5582855e6",
+   "granny-kame": "41789df63e3a",
+   "freelances": "6a40245aa8c6",
+   "mitflits": "32b8166c4e19",
+   "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
+   "calm-statute": "139a4e6aa06f"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/a-back-street-show": {
+  "refs": {
+   "B1/a-back-street-show": "2e90a86a54f2",
+   "S-watcher": "8dcbcc07c807",
+   "manako": "0ba5c83e5414",
+   "aoi": "81c35f2cb189",
+   "watcher": "d462577a8f6a",
+   "ota": "55043055f568",
+   "kiri": "2c4fd74612bd",
+   "anchor": "ec36422736f6",
+   "the-six": "0e4cdaa988f2",
+   "yuu": "d5e0699cc334",
+   "pomme": "be8097fb25a6",
+   "mitflits": "32b8166c4e19",
+   "kurose": "deb70d82ff29",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
+   "minkai": "df39ad054172",
+   "dawnflower": "56e8809aaf9f"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-night-tram": {
+  "refs": {
+   "B1/the-night-tram": "1c68401b9227",
+   "S-young-one": "a4fd5c5abb3e",
+   "reika": "65ef1233003b",
+   "hanae": "da79d82494c7",
+   "young-one": "88a25d3051a4",
+   "anchor": "ec36422736f6",
+   "nozomi": "65642352f814",
+   "the-six": "0e4cdaa988f2",
+   "calder": "4ebc714134ff",
+   "duty-lance": "edc7d8e11d74",
+   "mitflits": "32b8166c4e19",
+   "section-four": "f72b9ac97fd2",
+   "bell-street": "470a3d06ab14",
+   "night-tram": "475a5b2b27a1",
+   "dawnflower": "56e8809aaf9f"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-harbour-kinema": {
+  "refs": {
+   "B1/the-harbour-kinema": "39b8d06de15a",
+   "S-young-one": "a4fd5c5abb3e",
+   "taka": "7cc0c6a0023d",
+   "kessel": "1d68939d9725",
+   "ren": "1a0fb8bba7b3",
+   "young-one": "88a25d3051a4",
+   "the-six": "0e4cdaa988f2",
+   "mrs-sen": "44ee7c29f627",
+   "teo": "c31d8fe88dae",
+   "duty-lance": "edc7d8e11d74",
+   "bell-street": "470a3d06ab14",
+   "harbour-kinema": "34cdfc3cb8cc",
+   "dawnflower": "56e8809aaf9f"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/the-turns-in-order": {
+  "refs": {
+   "B1/the-turns-in-order": "a2822e4e05cf",
+   "kiri": "2c4fd74612bd",
+   "mrs-sen": "44ee7c29f627",
+   "freelances": "6a40245aa8c6",
+   "bell-street": "470a3d06ab14",
+   "paper-lantern": "7eb6df0e2cd8",
+   "counting-house": "7fa3f5479756",
+   "spoil-heap": "eb46bf4acc3e",
+   "hall-of-names": "0de6b3ffcd2d",
+   "tortoise-bath": "d39cf89e3f68",
+   "night-tram": "475a5b2b27a1",
+   "harbour-kinema": "34cdfc3cb8cc",
+   "count-book": "91179b4a5ac9"
+  },
+  "on": "2026-11-25",
+  "how": "re-read"
+ },
+ "B1/what-the-city-is-saying": {
+  "refs": {
+   "B1/what-the-city-is-saying": "80bd25f89670",
+   "ota": "55043055f568",
+   "dreng": "886b6477c171",
+   "young-one": "88a25d3051a4",
+   "marsh": "d36c978a9e6b",
+   "mayor": "26bcbf8f55ff",
+   "the-six": "0e4cdaa988f2",
+   "arima": "42b743a2fbd4",
+   "drago": "a22c94c2c2a2",
+   "directorate": "d7751d33258b",
+   "duty-lance": "edc7d8e11d74",
+   "freelances": "6a40245aa8c6",
+   "section-four": "f72b9ac97fd2",
+   "salt-dogs": "6f40a8bd7b65",
+   "slope": "80f1bea5b11e",
+   "bell-street": "470a3d06ab14",
+   "bell-office": "362f799b9d92",
+   "absalom": "9fcbe773d4a3",
+   "blue-pigeon": "00f9032f2da2",
+   "harbour-mile": "450d859727ea"
   },
   "on": "2026-11-25",
   "how": "re-read"
