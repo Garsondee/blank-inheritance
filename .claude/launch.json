@@ -11,16 +11,6 @@
       "port": 4175
     },
     {
-      "name": "agreement-preview",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "tools/induction-terminal/serve.py",
-        "4191"
-      ],
-      "port": 4191,
-      "url": "http://localhost:4191"
-    },
-    {
       "name": "stagecraft-bench",
       "runtimeExecutable": "py",
       "runtimeArgs": [
@@ -29,18 +19,6 @@
       ],
       "port": 4192,
       "url": "http://localhost:4192"
-    },
-    {
-      "name": "foundry",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "foundryvtt/Foundry Virtual Tabletop/resources/app/main.js",
-        "--dataPath=C:/Users/HiveDisco/AppData/Local/FoundryVTT",
-        "--port=30000",
-        "--noupnp",
-        "--headless"
-      ],
-      "port": 30000
     },
     {
       "name": "foundry-local",
@@ -104,17 +82,6 @@
         "4195"
       ],
       "port": 4195
-    },
-    {
-      "name": "foundry-blank-inheritance",
-      "runtimeExecutable": "foundryvtt/Foundry Virtual Tabletop/Foundry Virtual Tabletop.exe",
-      "runtimeArgs": [
-        "--dataPath=C:/Users/HiveDisco/AppData/Local/FoundryVTT",
-        "--port=30000",
-        "--noupnp",
-        "--world=blank-inheritance-kuuhaku-souzoku"
-      ],
-      "port": 30000
     },
     {
       "name": "plot-reader",
