@@ -1,4 +1,4 @@
-// Ingram's rants as data (canon/sources/S002.md, canon/README.md "What lives here"): every message she types in a story
+// Ingram's rants as data (story/sources/S002.md since C134; canon/README.md "What lives here"): every message she types in a story
 // conversation, word for word, newest last. Each entry is a `## date · what she was answering` heading, an `answering:`
 // line, then her words as quoted paragraphs. Reading them as entries, not one long file, lets a question about Kiri find
 // the three times she talked about Kiri without anyone having to remember which day.
@@ -27,7 +27,7 @@ export function parseRants(text, source = "S002") {
 
 /** Every rant on record in this repo (S002 only; the cross-project file in ~/.claude/rants holds the same words). */
 export function loadRants(root) {
-  const file = path.join(root, "canon/sources/S002.md");
+  const file = path.join(root, "story/sources/S002.md");
   if (!fs.existsSync(file)) return [];
   return parseRants(fs.readFileSync(file, "utf8"), "S002");
 }

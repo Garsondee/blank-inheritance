@@ -20,7 +20,7 @@ test("the Together view explains how an edit travels, in five steps, and where t
 });
 
 test("everything the explainer points at exists: the sources folder, the Decisions view, Claude's move, the checks", () => {
-  assert.ok(fs.existsSync(path.join(ROOT, "canon/sources")) && fs.readdirSync(path.join(ROOT, "canon/sources")).some((f) => f.endsWith(".md")), "chat is filed under canon/sources");
+  assert.ok(fs.existsSync(path.join(ROOT, "story/sources")) && fs.readdirSync(path.join(ROOT, "story/sources")).some((f) => f.endsWith(".md")), "chat is filed under canon/sources");
   assert.ok(html.includes('id="view-decisions"'), "a decision you owe goes under Decisions");
   assert.ok(web.includes('<h3 class="bv-h">Claude’s move</h3>'), "a note is answered under Claude’s move");
   assert.ok(web.includes("Your move") && web.includes("Every change, newest first"), "the explainer sits above the moves and the ledger it describes");

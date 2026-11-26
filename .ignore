@@ -1,8 +1,7 @@
 # Old material (D76): default searches skip it. ripgrep, under Claude Code's Grep tool and the shell's rg, honours
 # this file; `rg --no-ignore` still searches everything, as the name search must. git does not read this file.
-# Her own words (canon/sources/) stay searchable until they move beside the plot (C134). The GM Book is gm-book/.
+# Her own words (story/sources/) and the GM Book (gm-book/) live outside canon/, and stay searchable.
 /canon/*
-!/canon/sources/
 /quarantine/
 /story/archive/
 # The attic (D189): what left the house, under its old path; its index, attic/README.md, stays searchable.

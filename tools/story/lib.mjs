@@ -185,9 +185,12 @@ const listFiles = (dir, ext) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter
 export function loadModel(root = ROOT) {
   const c = (p) => path.join(root, "canon", p);
   const model = { root, decisions: [], sources: [], reports: [], world: [], plan: [], scenes: [], challenges: [], objectives: [], encounters: [], subsystems: [], built: {}, problems: [] };
-  // Source records: material Ingram gave as a whole document (S001...), kept beside the decisions.
-  for (const f of listFiles(c("sources"), ".md")) {
-    const head = lf(fs.readFileSync(c("sources/" + f), "utf8")).split("\n")[0].match(/^# (S\d{3}) · ([^·]+?) · (.+)$/);
+  // Source records: material Ingram gave as a whole document (S001...). Since 26 November 2026 they live beside the
+  // plot, in story/sources/ (C134, D189), not in canon/; that folder holds the plot's other sources too, so only the
+  // S-numbered records are read.
+  const src = (p) => path.join(root, "story", "sources", p);
+  for (const f of listFiles(src(""), ".md").filter((n) => /^S[0-9]{3}[.]md$/.test(n))) {
+    const head = lf(fs.readFileSync(src(f), "utf8")).split("\n")[0].match(/^# (S\d{3}) · ([^·]+?) · (.+)$/);
     if (!head) { model.problems.push({ level: "error", where: "sources/" + f, message: 'the first line must be "# Snnn · date · title"' }); continue; }
     model.sources.push({ id: head[1], file: f, title: head[3].trim() });
   }

@@ -42,7 +42,7 @@ rule is written in full.
   Evangeline's actual history before doing the stat block you'd know she was a spy" (C105). Write from the brief
   and from `DEPTH.md`, never from memory (PROTOCOL section 5).
 - **Search her words before you propose or ask anything** (PROTOCOL section 9): her notes in `ledger/notes.md`,
-  the rants archive, and her story talk in `canon/sources/S002.md`. "I did already explain this once." (C9)
+  the rants archive, and her story talk in `story/sources/S002.md`. "I did already explain this once." (C9)
 - **Look it up, never recall it** (C114). Rules come from `reference/srd/` and the sf2e source, and the Paizo Rules
   and Mechanics Agent decides them; scale, treasure and pacing come from `GM-CORE.md` and `KINGMAKER.md`; and every
   scene is run against `PAIZO-CONTENT-COMPLETE.md`. Her words: the studies are "potentially wasted effort if none

@@ -14,7 +14,7 @@ layered together (if a rubberband copy exists) or handed off at the next musical
 
 ---
 
-## 1. Her words (canon/sources/S002.md, 2026-10-24)
+## 1. Her words (story/sources/S002.md, 2026-10-24)
 
 > *Two major notes, big features we need to discuss in depth: One, it's a stage system so we need to give me
 > control of lighting as if I were at a theatre lighting rig. [...] Second, we need to think about music and
@@ -39,7 +39,7 @@ layered together (if a rubberband copy exists) or handed off at the next musical
 
 Two things in that brief are hers to decide, not mine: who and what the quoted paragraphs' own examples name (the
 exact groups and people, which set fits which) is **story-adjacent and belongs with the rest of her words, in
-canon/sources/S002.md, this same entry** — a hint for later casting, not a reservation; nothing in
+story/sources/S002.md, this same entry** — a hint for later casting, not a reservation; nothing in
 `data/campaign/asset-registry.json` is reserved on it, the same discipline the Music Lab's own case studies
 follow (their casting is an example she reassigns in the Lab, never built content). And *"Eventually we may even
 start generating music procedurally"* is recorded here as an aspiration, not a plan — nothing below works

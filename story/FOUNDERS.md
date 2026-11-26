@@ -23,7 +23,7 @@ from your old table's own records, `sources/the-trouble-with-mitflits.md`: your 
 evening, and a thread your table never finished (Hyuck's father). Those are marked *from the old table's records*.
 In the present every founder is yours to play: your old players play them only in the flashbacks, and each has a
 character of their own among the six (D137). I also read your story talk of October, in
-`canon/sources/S002.md`, for what you said the founders are for.
+`story/sources/S002.md`, for what you said the founders are for.
 
 **The shortest version.** The four have not sat at one table since the Ban. Each of them took a different road
 after it, and each carries something that the six can help to carry. The Charter of 4726 gives the four one power

@@ -4,7 +4,7 @@
 //   node tools/quotes.mjs RED-TEAM.md
 //
 // A review of the story may not misquote it, and may not put words in her mouth. The sources are the story
-// itself, the ledger, and her own words: her notes, the rants archive, and her story talk (canon/sources/S002.md).
+// itself, the ledger, and her own words: her notes, the rants archive, and her story talk (story/sources/S002.md).
 // Her words outside this folder are only ever read. Nothing is written anywhere.
 //
 // Spelling is not meaning (D94). She has said that her spelling may be corrected when she is quoted: "the meaning
@@ -21,7 +21,7 @@ import { ROOT, exists, read } from './lib.mjs';
 
 const outside = {
   'her rants archive': path.join(os.homedir(), '.claude', 'rants', 'Blank Inheritance.md'),
-  'her story talk (canon/sources/S002.md)': path.resolve(ROOT, '..', 'canon', 'sources', 'S002.md'),
+  'her story talk (story/sources/S002.md)': path.join(ROOT, 'sources', 'S002.md'),
 };
 // A review quotes the edition it read. Earlier editions of DEPTH.md are kept in archive/editions/ for exactly
 // this, and for nothing else: they are searched for quotations, and never read for facts.

@@ -186,7 +186,7 @@ She had to explain how Hyuck is alive twice, and was asked to choose between two
 reconciled myself. These rules are so that neither happens again.
 
 1. **Search her own words first.** In this order: `ledger/notes.md`; her rants archive
-   (`~/.claude/rants/Blank Inheritance.md`); her story talk, which is the file S002 in `canon/sources/`. That
+   (`~/.claude/rants/Blank Inheritance.md`); her story talk, which is the file S002 in `story/sources/`. That
    last file is the one place in the old plot that is hers word for word. Reading it is not reading the old plot. But
    it was said about the old plot, so it is quoted with where it came from and used as a wish of hers or a
    yardstick, never as a fact about Plot 2.0 until she says it still holds. Say in the report that it was read.

@@ -323,7 +323,7 @@ chalk 'tools' too."* Built the same day (`chalk.md` §11, `module.md` §22).
 tons of moods, we basically give me a way to control the lighting of every scene. [...] The goal of the lighting
 desk should be that it gives me two modes, one designed to be small and sit as a tiny button on the screen most
 of the time but with a big context menu to summon things by name and a larger UI mode where I can select
-lighting with full control. We can eventually add special effects to this panel too."* (`canon/sources/S002.md`,
+lighting with full control. We can eventually add special effects to this panel too."* (`story/sources/S002.md`,
 the same entry dynamic music's own brief came from — `design/dynamic-music.md` §1.) Built the same day
 (`lighting.md`): the small key and its type-to-summon panel. The larger full-control mode and the effects panel
 are named below as what she asked for and this build does not yet give her.

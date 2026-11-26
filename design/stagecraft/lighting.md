@@ -7,7 +7,7 @@ runs. [← back to the hub](README.md)
 
 ---
 
-## Her words (canon/sources/S002.md, 2026-10-24)
+## Her words (story/sources/S002.md, 2026-10-24)
 
 > *Two major notes, big features we need to discuss in depth: One, it's a stage system so we need to give me
 > control of lighting as if I were at a theatre lighting rig. We create tons of moods, we basically give me a way
