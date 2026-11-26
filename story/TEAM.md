@@ -35,6 +35,7 @@ do one job two ways.
 | **Audio Technician** (new) | Every sound itself: found (its licence checked, credited in `CREDITS.md`) or made (synthesis, sampling, editing), and processed through the audio pipeline into the library; the audio tools (`tools/audio-pipeline/`, `tools/audio-sketches/`). The Stagecraft and Scene Agent still chooses each scene's soundscape and cues, working with the Audio Technician Agent on every scene with ambience or music (24 November), and asks it for any sound the library lacks |
 | **Quartermaster** (new) | Everything the six can own and get (`QUARTERMASTER.md`): the budget for six by level and the ledger that keeps them on it; the stipend; promotion; what each scene holds to find and take, listed for the Rules Agent's mechanics pass; the stores' items, from sf2e's compendium in Kurose's words; the shops' stock; the players' requests for gear made for them (D149); and the Foundry pieces for giving items and paying credits. It proposes the story of it, and the Plot Agent writes it |
 | **Video Director** (new) | The opening titles, made new (bi-aw6, D165): the cut, the type, the motion and the render, to "Heroes". Its pictures come from the Midjourney Agent, its sound from the Audio Technician Agent, and any hint at a secret goes past the Plot Agent first. It is not on the line: "a special agent who isn't needed most of the time" (24 November) |
+| **CSS / Style** (new) | The interface's look (C132, bi-lfb.16): Foundry's own interface, the pause overlay and sf2e's sheets, restyled from the module's own stylesheet in military olive and tan and panelled like the lower UI; the sheets' new band, by a render hook, never a fork of sf2e's templates; where the lower UI sits, clear of the chat popups. Directorate wording goes past the Plot Agent, kanji only when verified (26 November) |
 
 Each agent owns its files. An agent who needs something in another's files asks the owner.
 
@@ -338,5 +339,8 @@ agents do not commit.
   written: "We ALSO need to have someone (an agent) be in charge of making sure that scenes can contain items which the
   players can take... We've almost certainly overlooked this", and asked for a stipend. Its first task, an audit and a
   plan, is `QUARTERMASTER.md`.
+- **CSS / Style Agent**, above, started by the Boss on 26 November, when Ingram chose "New session" for her restyle of
+  Foundry and the SF2E sheets (C132). Its first task, a plan and a look previewed in the local Foundry only, she saw and
+  took on with it directly.
 - Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry
   (bi-a67.36): Episode Two's Scenes 4 to 8 wait on them. Its start is Ingram's word.
