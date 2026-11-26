@@ -1450,3 +1450,11 @@ summary: Launch Control, her control-panel mod of October, switched off and read
 words: 2026-11-26 · she pressed "Retire to the attic (Recommended)"; "All of them."; she pressed "Move it and update the line (Recommended)"
 status: open
 did: Launch Control and the four features go to the QA Agent's next batch. The Boss moves canon/sources and updates its readers and her global CLAUDE.md's line. Card bi-a67.83.
+
+## C135 · The old plot is deleted for good; its cards close; the old ideas go; the old marketplace and build outputs go
+when: 26 Nov 2026
+where: her answers to the Boss Agent's four questions after the QA Agent's board review (D189)
+summary: The board's cards about the old plot's Episodes One and Two close as retired. The old plot itself, in the attic since the reorganisation, is deleted for good, as her D108 once asked; git history keeps it. Neither the cast arcs (bi-ies) nor Session X (bi-lfb.10) is wanted for 2.0. Launch Control's old plugin marketplace leaves Claude Code's settings, and the retired tools' rebuildable build outputs are deleted.
+words: 2026-11-26 · she pressed "Close them (Recommended)"; she pressed "Delete it for good"; "Neither."; she ticked "Old marketplace entries" and "Old build outputs"
+status: open
+did: 28 cards closed (bi-bm3 and its open children, bi-dah.9, bi-dah.10.1 to .7 and .10.10, bi-ies, bi-lfb.10). The marketplace entries removed from .claude/settings.local.json and ~/.claude/plugins/known_marketplaces.json. The music lab's renders and the timeline's and Casebook's outputs deleted (about 40 MB); the music lab's source audio and the timeline's saves log kept, since they are not rebuildable. The server's 26 leftovers pruned. The old plot's deletion goes to the QA Agent, with a manifest so the deploy's guard still refuses a resurrected copy; bi-mc4 closes with it.
