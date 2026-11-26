@@ -295,14 +295,13 @@ on the live scene, unless it would show players something wrong, and only the Bo
 
 - Every change reaches the server by itself within about a minute (the auto-sync). The Boss pauses it while a change
   must not go out half-built (`npm run autosync -- pause`), and resumes it after.
-- The Boss looks at the live world with its own GM login (D155): Ingram's user "The Watcher", a full GM with no
-  password, reached through a tunnel over the deploy's own SSH key, because nginx's password stands in front of the
-  site (`preview_start` "live-foundry", then join as The Watcher; stop it after). By her word it may be in the world
-  while she is, and may watch a whole session (D190). But while two GMs are connected, Foundry gives the module's
-  GM-only work (the world sync, the players' picks, check results, the fight clocks) to one of them, the higher role
-  and then the lower id, and today that is the Watcher, so the work runs in its browser instead of hers. Until card
-  bi-lfb.15 keeps that work in her browser, it still goes in only when she is not in the world.
-  `npm run deploy:probe` says first who is connected.
+- The Boss looks at the live world with its own GM login (D155): Ingram's user "The Watcher", an Assistant GM with no
+  password (C131), reached through a tunnel over the deploy's own SSH key, because nginx's password stands in front of
+  the site (`preview_start` "live-foundry", then join as The Watcher; stop it after). By her word it may be in the
+  world while she is, and may watch a whole session (D190). Foundry gives the module's GM-only work (the world sync,
+  the players' picks, check results, the fight clocks) to one connected GM, the higher role first, so while she is in
+  the world it stays in her browser, and what reaches every screen sounds once (bi-lfb.15). Alone, the Watcher does
+  that work itself. `npm run deploy:probe` says first who is connected.
 - Both modules, Blank Inheritance and Stagecraft, are the Boss's to keep healthy. Their tests pass before any scene
   reaches stage 7 (`npm test`, and `npm run test:stagecraft`), and a failing test stops the line until it is fixed.
 
