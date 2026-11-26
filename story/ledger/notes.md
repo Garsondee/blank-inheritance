@@ -1538,3 +1538,11 @@ summary: No picture is made for the rooms. The scene keeps its own picture, such
 words: 2026-11-26 · her two answers on the rooms design
 status: open
 did: Back to the Stagecraft and Scene Agent, at max, for a careful redesign on her model, with the rooms' form in DEPTH.md, the GM Book page and the stage drawn up as one, for the Plot Agent and the Rules Agent to agree through the Boss (bi-yeu.21).
+
+## C146 · Rooms mode runs in rounds, unfolds floor by floor, and is tied to SF2E's exploration activities; research and testing first
+when: 26 Nov 2026
+where: her four answers on the Stagecraft and Scene Agent's rooms redesign (bi-yeu.21)
+summary: In rooms mode the cards are hidden, by a key or button on the GM panel, because the players now click the plan's polygons to move their tokens and the cards would distract. All floors are shown side by side and labelled, but a floor is revealed only once the players take the stairs to it, and the unfolding of the building is to be designed for discovery and exploration. Each round every player picks, at the same time, the room they will spend it in, by clicking it, and she then asks what each is doing there. Some things, such as exploration activities, trigger by themselves and may reveal information; otherwise she reads in the Book what each room reveals, why, when and how. If it is done well it links straight into SF2E's exploration activities, so that the Book and the scene's running can trigger on what the players do as they explore. The people in a found room show as tokens, and she can hide any. Both the link to SF2E and the rounds need proper research and testing.
+words: 2026-11-26 · her four answers on the rooms redesign
+status: open
+did: Back to the Stagecraft and Scene Agent at max: research into SF2E's exploration activities, in the rules and in the sf2e system's own code, then the design revised on her answers, before any prototype.
