@@ -14,17 +14,23 @@ export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const readJsonIf = (file) => (fs.existsSync(file) ? readJson(file) : null);
 
-/** The canon place files' ids (canon/world/*.md whose head says `kind: place`). */
-export function canonPlaceIds(repo = REPO) {
-  const dir = path.join(repo, "canon", "world");
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
-  for (const name of fs.readdirSync(dir)) {
-    if (!name.endsWith(".md")) continue;
-    const head = fs.readFileSync(path.join(dir, name), "utf8").slice(0, 400);
-    if (/^kind:\s*place\s*$/m.test(head)) out.push(name.replace(/\.md$/, ""));
+/**
+ * The live map's places that the story's own record names (story/ledger/places.md): a record's `map:` line is the place the live map
+ * has there, by its data/locations id. Location id -> the record's id. 2.0's places are that record and data/locations; until the
+ * canon cut (D189) the Atlas read canon/world's place files here instead.
+ */
+export function storyPlaceIds(repo = REPO) {
+  const file = path.join(repo, "story", "ledger", "places.md");
+  const out = {};
+  if (!fs.existsSync(file)) return out;
+  let record = null;
+  for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+    const head = /^## ([a-z0-9][a-z0-9-]*) · /.exec(line);
+    if (head) { record = head[1]; continue; }
+    const map = /^map:\s*([a-z0-9][a-z0-9-]*)\s+\(/.exec(line);
+    if (map && record) out[map[1]] = record;
   }
-  return out.sort();
+  return out;
 }
 
 /** The GM Book as groups of pages, in the Book's own order (data/book/index.json). */
@@ -75,7 +81,7 @@ export function loadAtlasInputs({ repo = REPO, picture = true } = {}) {
     locations,
     sceneSet: readJson(path.join(data, "campaign", "scene-set.json")),
     book: loadBook(repo),
-    canonPlaces: canonPlaceIds(repo),
+    storyPlaces: storyPlaceIds(repo),
     picture: picture ? checkPicture(manifest, repo) : null
   };
 }

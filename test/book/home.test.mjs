@@ -1,9 +1,9 @@
 // The GM Book's own home (design/gm-book.md §20; D189, the canon cut, 2026-11-26): its pages moved from canon/book/, the
 // old plot's store, to gm-book/ at the top of the repo, and its seal moved from the Sign-Off to tools/book/seal.mjs.
 //
-// canon/book must not come back: the old story build (tools/story/copies.mjs, run by the auto-sync's canon step) writes
-// the old plot's facts into canon/book/cast.md's knows: and next: lines wherever an old fact names a cast id, and two
-// did (canon/world/manako.md). Out of canon/, the Book is out of its reach.
+// canon/book must not come back: the old story build (tools/story/copies.mjs, which the auto-sync ran until the canon cut's
+// step 2) wrote the old plot's facts into canon/book/cast.md's knows: and next: lines wherever an old fact named a cast id,
+// and two did (canon/world/manako.md). Out of canon/, the Book is out of its reach, whoever runs that build.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";

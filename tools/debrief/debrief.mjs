@@ -6,17 +6,17 @@
 //       home, wrote the evening's digest, drafted a report canon/reports/Rnnn.md and filed the pages made at the table into
 //       canon/book/improvised/; run now, it would recreate both in the old store. 2.0 has no debrief of its own yet.
 //   node tools/debrief/debrief.mjs evidence [--date YYYY-MM-DD]   reprint an evening's digest
-//   node tools/debrief/debrief.mjs status                          every report, what is still open, evenings with none
+//   node tools/debrief/debrief.mjs status                          the evenings the harvest holds (the session reports were
+//       canon's, canon/reports, D119, and left with it in the canon cut)
 //   --harvest <dir>  read another storage/ copy instead of harvest/ (a drill on the playtest rig's), with --no-pull
 //
-// It writes nothing but the digest and a new draft: the report's words are written in the debrief, with her.
+// It writes nothing, and reads nothing of canon/ or tools/story/ (D189).
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 
 import { digest, evenings, gatherEvening } from "./core.mjs";
-import { loadReports } from "../story/reports.mjs";
 import { readImprovRecords } from "../book/improvised.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -48,8 +48,6 @@ function main() {
   });
   const cmd = positionals[0] || "status";
   if (values.harvest) HARVEST = path.resolve(values.harvest);
-  const { reports, problems } = loadReports(ROOT);
-  for (const p of problems) console.error(`${p.level}: ${p.where}: ${p.message}`);
 
   if (cmd === "start") {
     console.error(
@@ -66,13 +64,9 @@ function main() {
     return;
   }
   if (cmd === "status") {
-    if (!reports.length) console.log("No session reports yet.");
-    for (const r of reports) {
-      const todo = r.todo.filter((t) => !t.done).length;
-      console.log(`${r.id} · ${r.played} · ${r.title} · ${r.state}${r.open.length ? ` · ${r.open.length} question(s) open` : ""}${todo ? ` · ${todo} to prepare` : ""} · ${r.finished.length} Finished`);
-    }
-    const left = evenings({ sessionDates: sessionDates(), bookDates: bookDates(), reports }).filter((d) => d >= DEBRIEF_FROM);
-    if (left.length) console.log(`Evenings with no report: ${left.join(", ")}  (no debrief writes one since the canon cut, D189)`);
+    console.log("The session reports were canon's (canon/reports, D119), and left with it in the canon cut (D189): there are none to list.");
+    const held = evenings({ sessionDates: sessionDates(), bookDates: bookDates(), reports: [] }).filter((d) => d >= DEBRIEF_FROM);
+    console.log(held.length ? `Evenings in the harvest: ${held.join(", ")}  (each one's digest: node tools/debrief/debrief.mjs evidence --date <date>)` : "No evenings in the harvest.");
     return;
   }
   console.error(`unknown command "${cmd}": start | evidence | status`);

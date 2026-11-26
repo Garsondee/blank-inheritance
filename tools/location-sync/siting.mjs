@@ -7,17 +7,12 @@
  *
  * Where each target lives:
  *   scene                     data/campaign/scene-set.json
- *   destination | position    the scene brief. A brief that has a canon copy
- *                             (canon/scenes/<id>.json) is changed THERE, and its
- *                             data/scene-briefs copy is rewritten identically,
- *                             because `story check` fails if the two differ
- *                             and the canon copy is the one that is edited
- *                             (canon/README.md). A brief with no canon copy is
- *                             edited in data/scene-briefs only.
+ *   destination | position    the scene brief, in data/scene-briefs.
  *
- * A change to a canon scene changes that scene's approval hash: if Ingram has
- * approved it, it needs her read again. The result says which scenes changed
- * so the pull can say so out loud.
+ * Until 26 November 2026 a brief that had a canon copy (canon/scenes/<id>.json)
+ * was changed there, and its data copy rewritten to match, and the result named
+ * the canon scenes it changed (canonChanged). The canon cut (D189) ended that:
+ * canon/ is the old plot's store, and a siting is written in data/ alone.
  */
 
 import path from "node:path";
@@ -44,22 +39,16 @@ function loadFor(target, dataRoot) {
     files.push({ path: abs, eol: found.eol, role: "scene-set" });
     return { docs, files };
   }
-  const canonPath = path.join(repoRootOf(dataRoot), "canon", "scenes", briefFile(target.briefRef));
   const dataPath = path.join(dataRoot, "scene-briefs", briefFile(target.briefRef));
-  const canon = readJsonFile(canonPath);
   const live = readJsonFile(dataPath);
-  const source = canon ?? live;
-  if (!source) return { error: `no scene brief ${target.briefRef} in canon/scenes/ or data/scene-briefs/` };
-  docs.briefs[target.briefRef] = source.doc;
-  // The canon copy, when there is one, is the document; the data copy is rewritten to match it.
-  if (canon) files.push({ path: canonPath, eol: canon.eol, role: "canon" });
-  if (live) files.push({ path: dataPath, eol: live.eol, role: "data" });
-  else if (canon) files.push({ path: dataPath, eol: canon.eol, role: "data" });
+  if (!live) return { error: `no scene brief ${target.briefRef} in data/scene-briefs/` };
+  docs.briefs[target.briefRef] = live.doc;
+  files.push({ path: dataPath, eol: live.eol, role: "data" });
   return { docs, files };
 }
 
 /**
- * `{ state: "merged", locationId, files, canonChanged } | { state: "clash", ... } | { state: "error", error }`.
+ * `{ state: "merged", locationId, files } | { state: "clash", ... } | { state: "error", error }`.
  * `ledger` resolves a record that points at a location drawn in the same
  * session (`viaRecord`) to the id the pull minted for it.
  */
@@ -84,7 +73,7 @@ export function applySiteRecord(record, { dataRoot, existingIds, ledger = { entr
   const current = readSlot(docs, target);
   if (!current.exists) return { state: "error", error: `no such slot ${targetKey(target)} in the repo any more` };
   const offMap = record.offMap ?? null;
-  if (current.value === locationId && (current.offMap ?? null) === offMap) return { state: "merged", locationId, files: [], canonChanged: [], noChange: true };
+  if (current.value === locationId && (current.offMap ?? null) === offMap) return { state: "merged", locationId, files: [], noChange: true };
   // Somebody (Claude, in the repo) moved it since the editor looked. The editor's choice is not applied over that.
   // What the editor saw may itself have been a location drawn in the same session, known only by the record that drew it.
   const saw = record.beforeVia ? (ledger.entries?.[record.beforeVia]?.locationId ?? null) : (record.before ?? null);
@@ -102,8 +91,7 @@ export function applySiteRecord(record, { dataRoot, existingIds, ledger = { entr
     state: "merged",
     locationId,
     before: done.before,
-    files: files.map((f) => path.relative(repoRootOf(dataRoot), f.path).replace(/\\/g, "/")),
-    canonChanged: files.filter((f) => f.role === "canon").map((f) => path.basename(f.path, ".json"))
+    files: files.map((f) => path.relative(repoRootOf(dataRoot), f.path).replace(/\\/g, "/"))
   };
 }
 
@@ -111,7 +99,7 @@ export function applySiteRecord(record, { dataRoot, existingIds, ledger = { entr
  * Put one slot at a location NOW, from this side, without a pulled record (the hand-off to Claude, tools/location-sync/from-handoff.mjs:
  * the GM said in the chat which scene a place is for). The same documents and the same rewrite as applySiteRecord, minus the clash check
  * -- there is no editor view to disagree with. `dryRun` reads and plans but writes nothing.
- * Returns `{ state: "merged", locationId, before, files, canonChanged } | { state: "error", error }`.
+ * Returns `{ state: "merged", locationId, before, files } | { state: "error", error }`.
  */
 export function placeAt(target, locationId, { dataRoot, note = null, date = null, dryRun = false } = {}) {
   const loaded = loadFor(target, dataRoot);
@@ -128,7 +116,6 @@ export function placeAt(target, locationId, { dataRoot, note = null, date = null
     state: "merged",
     locationId,
     before: done.before,
-    files: files.map((f) => path.relative(repoRootOf(dataRoot), f.path).split(path.sep).join("/")),
-    canonChanged: files.filter((f) => f.role === "canon").map((f) => path.basename(f.path, ".json"))
+    files: files.map((f) => path.relative(repoRootOf(dataRoot), f.path).split(path.sep).join("/"))
   };
 }

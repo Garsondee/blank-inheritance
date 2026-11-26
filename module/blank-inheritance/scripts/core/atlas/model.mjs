@@ -119,7 +119,8 @@ export function legsFromScenes(scenes, groupOrder = []) {
 /**
  * The whole model. `inputs` (every field may be missing; the Atlas says what it could not see rather than failing):
  *   manifest, buildingsIndex, buildingUses, graph, edits, landGrid, locations (array of docs), sceneSet, book ({ groups: [{ id, title, kind, scenes }] }),
- *   canonPlaces (array of ids), seaRoads (data/map/sea-roads.json), picture ({ problems: [] } from the loader, which can read the artwork)
+ *   storyPlaces ({ location id: the id of the story's record of it }, story/ledger/places.md; canon's place files until D189), seaRoads
+ *   (data/map/sea-roads.json), picture ({ problems: [] } from the loader, which can read the artwork)
  */
 export function buildAtlas(inputs = {}) {
   const manifest = inputs.manifest ?? {};
@@ -168,7 +169,7 @@ export function buildAtlas(inputs = {}) {
     router: createRouter(graph),
     land,
     places,
-    canonPlaces: new Set(inputs.canonPlaces ?? []),
+    storyPlaces: new Map(Object.entries(inputs.storyPlaces ?? {})),
     scenes,
     scenesByKey: new Map(scenes.map((s) => [s.key, s])),
     legs,

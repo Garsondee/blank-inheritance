@@ -70,9 +70,6 @@ async function main() {
         if (record.op === "site") {
           const where = result.noChange ? "already there" : result.files.join(", ");
           console.log(`  ~ ${record.id} -> ${targetKey(record.target)} placed at ${result.locationId ?? "nowhere"} (${where})`);
-          for (const scene of result.canonChanged ?? []) {
-            console.log(`    note: canon scene ${scene} changed. If Ingram has approved it, \`node tools/story/story.mjs check\` will say it needs her read again.`);
-          }
         } else if (record.op === "create") {
           console.log(`  + ${record.id} -> data/locations/${result.locationId}.json (new ${record.tier})`);
         } else {

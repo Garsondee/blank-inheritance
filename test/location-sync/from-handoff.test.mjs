@@ -31,7 +31,7 @@ function realHandoff(fields = null, nth = 0) {
 }
 
 function scratch() {
-  // <scratch>/data is the data root, so <scratch> stands in for the repo (canon/ beside data/) and nothing outside it is ever touched
+  // <scratch>/data is the data root, so <scratch> stands in for the repo (gm-book/ and story/ beside data/) and nothing outside it is ever touched
   const root = path.join(mkdtempSync(path.join(os.tmpdir(), "bi-handoff-")), "data");
   mkdirSync(path.join(root, "locations"), { recursive: true });
   mkdirSync(path.join(root, "campaign"), { recursive: true });
@@ -190,19 +190,22 @@ test("a retired place leaves every region's contents list, and an empty list sta
   } finally { rmSync(path.resolve(root, ".."), { recursive: true, force: true }); }
 });
 
-test("what still names a place is found in data/ and canon/, not in a decision record or the retired drafts", () => {
+test("what still names a place is found in data/, the Book's pages and the story's places record; not in canon/ (D189), a decision record or the retired drafts", () => {
   const root = scratch();
   const repo = path.resolve(root, "..");
   try {
     mkdirSync(path.join(repo, "canon", "scenes"), { recursive: true });
-    mkdirSync(path.join(repo, "canon", "decisions"), { recursive: true });
+    mkdirSync(path.join(repo, "story", "ledger"), { recursive: true });
+    mkdirSync(path.join(repo, "gm-book", "e0"), { recursive: true });
     mkdirSync(path.join(root, "map", "gazetteer-drafts"), { recursive: true });
     writeFileSync(path.join(root, "locations", "old-shed.json"), "{}");
     writeFileSync(path.join(repo, "canon", "scenes", "s.json"), '{"locationRef": "old-shed"}');
-    writeFileSync(path.join(repo, "canon", "decisions", "D1.md"), "old-shed was a shed");
+    writeFileSync(path.join(repo, "story", "ledger", "places.md"), "## at-shed · The shed\nmap: old-shed (The old shed), the live map's place there\n");
+    writeFileSync(path.join(repo, "story", "ledger", "decisions.md"), "old-shed was a shed");
+    writeFileSync(path.join(repo, "gm-book", "e0", "01-the-shed.md"), "---\nid: e0-the-shed\n---\nAt old-shed.\n");
     writeFileSync(path.join(root, "map", "gazetteer-drafts", "d.json"), '{"id": "old-shed"}');
     writeFileSync(path.join(root, "campaign", "near.json"), '{"locationRef": "old-shed-2"}');
-    assert.deepEqual(referencesTo("old-shed", { dataRoot: root }), [path.relative(repo, path.join(repo, "canon", "scenes", "s.json")).split(path.sep).join("/")], "the longer id old-shed-2 is a different place");
+    assert.deepEqual(referencesTo("old-shed", { dataRoot: root }), ["gm-book/e0/01-the-shed.md", "story/ledger/places.md"], "the old plot's canon/ and a decision record do not hold a place; the longer id old-shed-2 is a different place");
   } finally { rmSync(repo, { recursive: true, force: true }); }
 });
 

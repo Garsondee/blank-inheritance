@@ -9,12 +9,12 @@ import assert from "node:assert/strict";
 import { dedupe, foldText, mapKind, normalizeFinding, numberFindings, scorecard, scorecardMarkdown, verifyQuote } from "../../tools/episode-confidence/core/findings.mjs";
 
 const files = {
-  "canon/scenes/episode-c1e1--the-road-in.json": JSON.stringify({ beats: [{ readAloud: "The coach stops at the gate. A sergeant with a clipboard waves you down \u{2014} \u{201C}Names?\u{201D}" }] }),
+  "gm-book/b1c1e1/09-roads.md": JSON.stringify({ beats: [{ readAloud: "The coach stops at the gate. A sergeant with a clipboard waves you down \u{2014} \u{201C}Names?\u{201D}" }] }),
   "data/challenges/c1e1-the-road-in.json": JSON.stringify({ dc: 15 })
 };
 const read = (p) => files[p] ?? null;
 
-const desk = (over = {}) => normalizeFinding({ scene: "episode-c1e1--the-road-in", kind: "content", severity: "S2", summary: "The sergeant has no line after Names", quote: "A sergeant with a clipboard waves you down", file: "canon/scenes/episode-c1e1--the-road-in.json", proposal: { type: "fix", text: "Give him a second line." }, ...over }, { channel: "desk", source: "scene-reader-1", model: "opus" }).finding;
+const desk = (over = {}) => normalizeFinding({ scene: "episode-c1e1--the-road-in", kind: "content", severity: "S2", summary: "The sergeant has no line after Names", quote: "A sergeant with a clipboard waves you down", file: "gm-book/b1c1e1/09-roads.md", proposal: { type: "fix", text: "Give him a second line." }, ...over }, { channel: "desk", source: "scene-reader-1", model: "opus" }).finding;
 
 test("a finding is normalised to one shape, and a bad one says every reason", () => {
   const ok = normalizeFinding({ kind: "material-gap", severity: "S1", summary: " x " }, { channel: "table" });
@@ -38,14 +38,14 @@ test("a quote the file does not contain is not verified, and says why", () => {
   const invented = verifyQuote(desk({ quote: "A corporal with a rifle bars the way" }), read);
   assert.equal(invented.verified, false);
   assert.match(invented.verifyNote, /not in the cited file/);
-  const nowhere = verifyQuote(desk({ file: "canon/scenes/no-such.json" }), read);
+  const nowhere = verifyQuote(desk({ file: "gm-book/b1c1e1/99-no-such.md" }), read);
   assert.equal(nowhere.verified, false);
   assert.match(nowhere.verifyNote, /does not exist/);
 });
 
-test("a canon scene's data/ twin counts as the same file", () => {
-  const twin = verifyQuote(desk({ file: "data/scene-briefs/episode-c1e1--the-road-in.json" }), read);
-  assert.equal(twin.verified, true);
+test("a quote is found only in the file the finding cites: no file has a canon twin since the canon cut (D189)", () => {
+  const elsewhere = verifyQuote(desk({ file: "data/scene-briefs/episode-c1e1--the-road-in.json" }), read);
+  assert.equal(elsewhere.verified, false, "the words are in gm-book/b1c1e1/09-roads.md, and the finding cites another file");
 });
 
 test("a desk finding with no quote is unverifiable; a gate, walk or table finding needs none", () => {

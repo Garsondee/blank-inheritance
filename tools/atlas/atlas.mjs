@@ -132,7 +132,7 @@ async function main(argv) {
     if (r.scene) console.log(`  ${describeScene(atlas, r.scene)}\n  backdrop ${r.scene.backdrop} · scene list entry ${r.scene.setId ?? "none"} · ${r.scene.when ?? ""}`);
     if (r.place) {
       const users = atlas.usedBy.get(r.place.id) ?? [];
-      console.log(`  ${r.place.tier} · ${r.place.kind ?? ""} · ${Math.round(r.place.areaM2)} m² · grid ${r.place.ref ?? "?"} · in ${r.place.withinRegionRef ?? "?"} · ${r.place.status ?? ""}${atlas.canonPlaces.has(r.place.id) ? " · has a canon place file" : ""}`);
+      console.log(`  ${r.place.tier} · ${r.place.kind ?? ""} · ${Math.round(r.place.areaM2)} m² · grid ${r.place.ref ?? "?"} · in ${r.place.withinRegionRef ?? "?"} · ${r.place.status ?? ""}${atlas.storyPlaces.has(r.place.id) ? ` · in the story's places (${atlas.storyPlaces.get(r.place.id)})` : ""}`);
       console.log(`  scenes here: ${users.length ? users.map((u) => u.title).join(", ") : "none"}`);
     }
     if (r.kind === "way") console.log(`  ${r.cut ? "cut from the network by an edit" : "ridden by tokens"}`);

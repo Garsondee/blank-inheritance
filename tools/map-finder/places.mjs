@@ -9,7 +9,7 @@
  *   npm run places -- route <from> <to>                 each a place id, a building id or x,y
  *   npm run places -- adopt <building> --id <id> --name <name> [--kind --tags a,b --summary --player-facing --gm-only
  *                          --fields <json>] [--scene <scene-set id>] [--in <region>] [--from a,b] [--force] [--dry-run]
- *                          [--no-canon]    no canon place file: for a place only Plot 2.0 uses yet (its protocol keeps it out of canon/)
+ *                          [--no-canon]    accepted, and changes nothing: no adopt writes in canon/ since the canon cut (D189)
  *   npm run places -- adopt <building> --id <place> --resite [--note <why>] [--dry-run]
  *                          move a drafted place onto this building, keeping its id, its words and every link to it
  *   npm run places -- uses [--near ... --within ...]     what the data says buildings are used for, around a point
@@ -116,22 +116,14 @@ function placesInBox(world, box) {
 
 const imagePath = (value, name) => (typeof value === "string" && value ? path.resolve(value) : path.join(OUT, name));
 
-/** The canon place file a scene needs to be set at a place (canon/README.md: `kind: place`, the same id). */
-export function placeFileText(name, { names = [] } = {}) {
-  const more = names.filter((n) => n && n !== name);
-  return `# ${name}\nkind: place\n${more.length ? `names: ${more.join(", ")}\n` : ""}\n## Pencil\n`;
-}
-
 /**
- * Whether adopting a building writes its canon place file, and the line to print. A canon scene needs one (`story check` refuses a scene set
- * in a place canon has not got), so it is written by default. `--no-canon` leaves canon alone, for a place only a story outside canon uses yet:
- * Plot 2.0's protocol keeps its story out of canon/ until Ingram says the old plot is replaced (story/ledger/PROTOCOL.md section 8).
+ * Where an adopted place's story goes, for the line adopt prints. Until the canon cut (D189) adopt also wrote a canon place file,
+ * canon/world/<id>.md, unless told --no-canon; canon/ is the old plot's store, and 2.0's places are story/ledger/places.md (the
+ * story's record of each place, written with `node tools/plot.mjs places` in story/) and data/locations/ (the shape, written
+ * above). So adopt never writes in canon/, and --no-canon, still accepted, changes nothing.
  */
-export function canonPlaceStep(locationId, { noCanon = false, exists = false, written = true } = {}) {
-  const file = `canon/world/${locationId}.md`;
-  if (exists) return { write: false, line: `${file} already exists: left as it is.` };
-  if (noCanon) return { write: false, line: `No canon place file (--no-canon): write ${file} when a canon scene is set here.` };
-  return { write: written, line: `${written ? "Wrote" : "Would write"} ${file} (kind: place). File what the story says about it with /lore.` };
+export function storyHomeLine(locationId) {
+  return `Its story goes in story/ledger/places.md (its record names this place by "map: ${locationId}"); no canon place file is written (D189).`;
 }
 
 /** A Location Editor hand-off holding one real building, so adopting it goes through the editor's own path. */
@@ -281,10 +273,7 @@ async function main() {
     for (const w of result.warnings ?? []) console.log(`  ! ${w}`);
     if (result.region) console.log(`${result.written ? "Listed" : "Would list"} it in the region ${result.region}.`);
     if (result.placed) console.log(`${result.written ? "Placed" : "Would place"} ${result.placed.files.join(", ")} at it.`);
-    const canonFile = path.join(REPO, "canon/world", `${result.locationId}.md`);
-    const step = canonPlaceStep(result.locationId, { noCanon: values["no-canon"] === true, exists: fs.existsSync(canonFile), written: result.written });
-    if (step.write) fs.writeFileSync(canonFile, placeFileText(result.doc.name, { names: values.names ? values.names.split(",").map((n) => n.trim()) : [] }));
-    console.log(step.line);
+    console.log(storyHomeLine(result.locationId));
     routesFrom(result.doc.name);
     return;
   }

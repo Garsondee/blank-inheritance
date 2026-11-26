@@ -1,10 +1,11 @@
 // The Map Finder (design/map-finder.md; D120): ranking real buildings for a place, telling which are already the
 // story's, the streets, and the tool's routing, hand-off and place file over the real map data.
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 import { FAMILIES, claimedBy, describeCandidate, findPlaces, prepareFinder, readWants, regionAt, streetIndex, useMatches } from "../module/blank-inheritance/scripts/core/place-finder.mjs";
-import { canonPlaceStep, handoffForBuilding, loadWorld, placeFileText, resolveEnd, route } from "../tools/map-finder/places.mjs";
+import { handoffForBuilding, loadWorld, resolveEnd, route, storyHomeLine } from "../tools/map-finder/places.mjs";
 import { parseHandoff } from "../module/blank-inheritance/scripts/core/location-handoff.mjs";
 
 const sq = (x, y, s) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s]];
@@ -65,24 +66,19 @@ test("region, claim and a line a GM reads", () => {
   assert.equal(describeCandidate(c, { family: "drink", fromName: "the Paper Lantern" }), "A pub, 7 m from the Paper Lantern (100 m²)");
 });
 
-test("the tool: a building becomes a hand-off the Location Editor's path reads, and a place file canon accepts", () => {
+test("the tool: a building becomes a hand-off the Location Editor's path reads", () => {
   const h = parseHandoff(JSON.stringify(handoffForBuilding(finder.byId.get("a1".padEnd(16, "0")))));
   assert.ok(h.ok, h.error);
   assert.equal(h.handoff.items[0].adoptedFrom.buildingId, "a1".padEnd(16, "0"));
   assert.equal(h.handoff.items[0].geometry.rings[0].length, 4);
-  assert.equal(placeFileText("The Lantern"), "# The Lantern\nkind: place\n\n## Pencil\n");
-  assert.match(placeFileText("The Lantern", { names: ["the lantern bar"] }), /^names: the lantern bar$/m);
 });
 
-test("adopt writes a canon place file unless one exists or --no-canon keeps a Plot 2.0 place out of canon", () => {
-  assert.deepEqual(canonPlaceStep("the-day-board").write, true);
-  assert.match(canonPlaceStep("the-day-board").line, /^Wrote canon\/world\/the-day-board\.md \(kind: place\)/);
-  assert.deepEqual(canonPlaceStep("the-day-board", { written: false }), { write: false, line: "Would write canon/world/the-day-board.md (kind: place). File what the story says about it with /lore." });
-  const kept = canonPlaceStep("the-day-board", { noCanon: true });
-  assert.equal(kept.write, false, "--no-canon never writes in canon/");
-  assert.match(kept.line, /^No canon place file \(--no-canon\)/);
-  assert.equal(canonPlaceStep("the-paper-lantern", { exists: true }).write, false, "a file that exists is left as it is");
-  assert.equal(canonPlaceStep("the-paper-lantern", { exists: true, noCanon: true }).line, "canon/world/the-paper-lantern.md already exists: left as it is.");
+test("adopt writes nothing in canon/, whatever it is told: a place's story goes in story/ledger/places.md (D189)", () => {
+  assert.equal(storyHomeLine("the-day-board"), 'Its story goes in story/ledger/places.md (its record names this place by "map: the-day-board"); no canon place file is written (D189).');
+  const src = readFileSync(new URL("../tools/map-finder/places.mjs", import.meta.url), "utf8");
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /canon\/world|"canon"/, "no path into canon/ is left in the tool's code");
+  assert.match(code, /"no-canon": \{ type: "boolean" \}/, "--no-canon is still accepted, so an old command line does not fail");
 });
 
 // Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/, and data/locations holds the map's regions

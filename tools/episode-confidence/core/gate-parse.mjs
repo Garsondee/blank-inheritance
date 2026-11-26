@@ -8,45 +8,8 @@
 
 const gate = (source, severity, summary, extra = {}) => ({ channel: "gate", source, kind: extra.kind ?? "bug", severity, summary, scene: extra.scene ?? null, beat: null, quote: null, file: extra.file ?? null, expected: "", actual: extra.actual ?? "", proposal: extra.proposal ?? null });
 
-/**
- * `node tools/story/story.mjs check`: lines `error  scenes/<file>.json: ...` and `note   ...`. Errors in this episode's scenes (or
- * anywhere, since a story error anywhere can break the build) are S1; notes are counted, never filed (there are a hundred, mostly
- * about places not yet in canon, and they are the story tool's own to-do list).
- */
-export function parseStoryCheck(stdout, exit, { briefIds = [] } = {}) {
-  const lines = String(stdout).split(/\r?\n/);
-  const errors = lines.filter((l) => /^error\b/.test(l.trim()));
-  const notes = lines.filter((l) => /^note\b/.test(l.trim()));
-  const sceneOf = (l) => briefIds.find((id) => l.includes(`${id}.json`)) ?? null;
-  const findings = errors.map((l) => gate("story check", "S1", l.trim().replace(/^error\s+/, ""), { scene: sceneOf(l), kind: "continuity" }));
-  if (exit !== 0 && !errors.length) findings.push(gate("story check", "S1", `story check exited ${exit} without naming an error`, { actual: lines.slice(-5).join(" ") }));
-  const ours = notes.filter((l) => sceneOf(l));
-  return { findings, summary: `${errors.length} error(s), ${notes.length} note(s), ${ours.length} of them on this episode's scenes` };
-}
-
-/**
- * `node tools/scene-audit/audit.mjs --episode <id>`: "=== N findings across M scenes ===", with each scene's findings under a
- * `<title> — N findings` head as `  [category] message`. A scene rebuilt in canon/ is skipped by the audit ("checked by its re-read"),
- * which is every Episode One scene today: then the audit has nothing to say and the summary says why.
- */
-export function parseSceneAudit(stdout, exit, { titleToBrief = {} } = {}) {
-  const text = String(stdout);
-  const m = text.match(/=== (\d+) findings? across (\d+) scenes? ===/);
-  const n = m ? Number(m[1]) : null;
-  const inCanon = (text.match(/ — in canon\/: checked by its re-read/g) ?? []).length;
-  const findings = [];
-  if (n === null) findings.push(gate("scene audit", "S2", `the scene audit's output had no total line (exit ${exit})`));
-  else if (n > 0) {
-    let scene = null;
-    for (const line of text.split(/\r?\n/)) {
-      const head = line.match(/^(.+) — \d+ findings?$/);
-      if (head) scene = titleToBrief[head[1].trim()] ?? head[1].trim();
-      const item = line.match(/^\s+\[([a-z-]+)\] (.*)$/);
-      if (item) findings.push(gate("scene audit", "S3", `[${item[1]}] ${item[2].trim()}`, { scene, kind: "craft" }));
-    }
-  }
-  return { findings, summary: n === null ? "no total" : `${n} finding(s) across ${m[2]} scenes${inCanon ? `; ${inCanon} scene(s) are in canon/ and answer to their re-read instead` : ""}` };
-}
+// The story check's and the scene audit's parsers left with those steps (D189, the canon cut, 26 November 2026): the story
+// check ran tools/story, and the scene audit read the old plot's briefs. The sign-off board's parser left too, below.
 
 /**
  * `node tools/location-sync/journeys.mjs --episode <id>`: a verdict, then `## Errors (n)` / `## Warnings (n)` sections of
@@ -92,28 +55,7 @@ export function parseNpcCheck(stdout, exit) {
   return { findings: [gate("npc check", "S2", "Some NPC statblocks differ from what the roster generates (npm run npcs to rewrite them)", { kind: "rules", actual: text.slice(0, 600) })], summary: `exit ${exit}` };
 }
 
-/**
- * `node tools/scene-signoff/console.mjs --json`: the board. Every REQUIRED check failing on one of this episode's scenes becomes an S2
- * gate finding (the Sign-Off's own machine-checkable half); recommended ones are counted only.
- */
-export function parseSignoffBoard(json, { episodeId }) {
-  const board = typeof json === "string" ? JSON.parse(json) : json;
-  const rows = (board.rows ?? []).filter((r) => r.episodeId === episodeId);
-  const findings = [];
-  let recommended = 0;
-  for (const r of rows) {
-    for (const b of r.checks?.blockers ?? []) {
-      if (b.state !== "fail") continue;
-      if (b.severity !== "required") {
-        recommended++;
-        continue;
-      }
-      findings.push(gate("sign-off board", "S2", `Sign-Off ${b.id} fails: ${b.question}${b.detail ? ` (${b.detail})` : ""}`, { scene: r.briefRef, kind: "content", actual: b.why ?? "" }));
-    }
-    if (!r.sited && !r.locationWaived) findings.push(gate("sign-off board", "S2", `"${r.title}" has no location on the map`, { scene: r.briefRef, kind: "content" }));
-  }
-  return { findings, summary: `${rows.length} scenes on the board, ${rows.filter((r) => r.live).length} live; ${findings.length} required failure(s), ${recommended} recommended`, checklistVersion: board.checklistVersion ?? null };
-}
+// The sign-off board's parser left with its step (D189): the Sign-Off's console loads tools/story/lib.mjs through its corpus.
 
 /** `npm test` (node --test underneath): the `ℹ fail N` line, and the names after "failing tests:". */
 export function parseTestRun(stdout, exit) {

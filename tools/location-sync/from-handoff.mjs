@@ -23,7 +23,8 @@
  *   --dry-run         build everything, write nothing
  *
  * Registering a new location is one command: the file, the contents list of the region it lies in, the scene placed at it, and (with --retire) the old
- * place taken away. What is left is the work only a person can do: the words (--fields) and, if a decision was stated, writing it down in canon/decisions/.
+ * place taken away. What is left is the work only a person can do: the words (--fields), the place's record in story/ledger/places.md, and, if a
+ * decision was stated, writing it down in the plot's ledger (story/ledger/decisions.md).
  */
 
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
@@ -87,14 +88,20 @@ function* walkFiles(dir) {
   }
 }
 
-/** Every file under data/ and canon/ that names a location id (other than its own file), as repo-relative paths. */
+/**
+ * Every file that still names a location id (other than its own file), as repo-relative paths: under data/, the GM Book's pages
+ * (gm-book/), and the story's record of its places (story/ledger/places.md, whose `map:` line names the place the live map has
+ * there). Until the canon cut (D189) the scan read canon/ instead of the last two; canon/ is the old plot's store, and the old
+ * plot's mentions no longer hold a live place in place.
+ */
 export function referencesTo(id, { dataRoot = DEFAULT_PATHS.dataRoot } = {}) {
   const repo = path.resolve(dataRoot, "..");
   const own = path.join(dataRoot, "locations", `${id}.json`);
   const named = new RegExp(`(^|[^a-z0-9-])${id.replace(/-/g, "[-]")}([^a-z0-9-]|$)`);
   const found = [];
-  for (const root of [dataRoot, path.join(repo, "canon")]) {
-    for (const file of walkFiles(root)) {
+  const places = path.join(repo, "story", "ledger", "places.md");
+  for (const root of [dataRoot, path.join(repo, "gm-book"), ...(existsSync(places) ? [places] : [])]) {
+    for (const file of root === places ? [places] : walkFiles(root)) {
       if (file === own) continue;
       // a region's own contents list is kept in step by unlinkFromRegions, so it is not a reason to keep a place
       const text = readFileSync(file, "utf8").replace(/"containsRefs": \[[^\]]*\]/g, '"containsRefs": []');
@@ -207,7 +214,7 @@ export function fromHandoff({ text, itemIndex = 0, id, overrides = {}, target = 
 
 /**
  * Move a drafted place onto a different real building, keeping its id and everything written about it: only the outline and what follows
- * from it (centre, cells, area, region) change, so every scene, travel point, journey and canon file that names the place still points at it.
+ * from it (centre, cells, area, region) change, so every scene, travel point, journey, Book page and story record that names the place still points at it.
  * Found on the Atlas's first test drive (2026-11-21, design/atlas.md section 8): the Paper Lantern stood a kilometre up the Slope while its own
  * page and Plot 2.0 both put it by the harbour, and the only way to move it was a new id. The bridge never reshapes a site (a promoted site is
  * locked), so the new outline is built as a fresh document and only its geometry is taken; a promoted place is refused here for the same reason.
@@ -329,7 +336,6 @@ async function main() {
   if (result.retired) console.log(`${result.written ? "Retired" : "Would retire"} ${result.retired.id}${result.retired.regions.length ? ` (also dropped from ${result.retired.regions.join(", ")})` : ""}.`);
   if (result.placed) {
     console.log(`${result.written ? "Placed" : "Would place"} ${result.placed.files.join(", ")} at ${result.locationId} (was ${result.placed.before ?? "unplaced"}).`);
-    if (result.placed.canonChanged.length) console.log(`  ! changed canon scene(s) ${result.placed.canonChanged.join(", ")}: their approval hash changes, so Ingram needs to read them again.`);
   }
 }
 

@@ -120,15 +120,8 @@ test("a write outside canon that names a canon person, place or thing is reminde
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test("the pre-edit hook is wired in .claude/settings.json; the old plot's session-start line is retired", () => {
-  const settings = JSON.parse(fs.readFileSync(path.join(ROOT, ".claude/settings.json"), "utf8"));
-  const commands = (event) => settings.hooks[event].flatMap((h) => h.hooks.map((x) => x.command));
-  // Retired for Blank Inheritance 2.0 by the Boss Agent (23 November 2026, card bi-a67.2): it reported canon's story
-  // health to every agent at the start of every session, and canon is the old plot (D154).
-  assert.ok(!commands("SessionStart").includes("node tools/story/session-start.mjs"));
-  assert.ok(commands("PreToolUse").includes("node tools/story/pre-edit.mjs"));
-  assert.ok(settings.hooks.PreToolUse.some((h) => /Edit\|Write\|MultiEdit/.test(h.matcher) && h.hooks.some((x) => x.command === "node tools/story/pre-edit.mjs")));
-});
+// Its wiring is held by test/house/pre-edit.test.mjs since 26 November 2026 (D189): the guard has a live home, tools/house/,
+// and .claude/settings.json is pointed there, so this hook, which leaves with tools/story/, is no longer what the config runs.
 
 test("Claude's merge records hold the originals and the rewritten lines, so only the merge tool and the page's Undo change them", () => {
   const root = scratch();

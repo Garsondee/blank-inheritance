@@ -86,10 +86,9 @@ export function verifyQuote(finding, read) {
     finding.verifyNote = finding.channel === "desk" ? "no quote, or no file to find it in" : null;
     return finding;
   }
+  // The file the finding cites, and only that: until the canon cut (D189) a canon scene's data/ twin counted as the same file,
+  // because `story build` copied canon/scenes into data/scene-briefs; neither exists any more.
   const candidates = [finding.file];
-  // A canon scene is copied into data/ by `story build`; a reviewer may cite either twin.
-  if (finding.file.startsWith("canon/scenes/")) candidates.push(finding.file.replace("canon/scenes/", "data/scene-briefs/"));
-  if (finding.file.startsWith("data/scene-briefs/")) candidates.push(finding.file.replace("data/scene-briefs/", "canon/scenes/"));
   const needle = foldText(finding.quote);
   for (const file of candidates) {
     const text = read(file);

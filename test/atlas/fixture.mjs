@@ -65,7 +65,7 @@ export function worldInputs(overrides = {}) {
         { id: "haunts", title: "Haunts", kind: "haunts", scenes: [{ id: "h-one", title: "The Haunt", order: 1, backdrop: "bd-haunt", place: "hall" }] }
       ]
     },
-    canonPlaces: ["school"],
+    storyPlaces: { school: "at-school" },
     seaRoads: null,
     picture: { problems: [] }
   };

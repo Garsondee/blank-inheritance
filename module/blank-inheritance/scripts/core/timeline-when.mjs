@@ -28,7 +28,11 @@ export const PARTS = Object.freeze({ early: 0.2, middle: 0.5, late: 0.8 });
 export const ROMAN = Object.freeze(["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]);
 /** Golarion's months, in order (Absalom Reckoning): "Pharast 4721 AR" is the third month of 4721. */
 export const MONTHS = Object.freeze(["Abadius", "Calistril", "Pharast", "Gozran", "Desnus", "Sarenith", "Erastus", "Arodus", "Rova", "Lamashan", "Neth", "Kuthona"]);
-/** The five Books' chapters (canon/plan/books.md); used when a caller passes none. */
+/**
+ * The five Books' chapters, used when a caller passes none: a frozen copy of the old plan's split (canon/plan/books.md), which
+ * left with canon/ in the canon cut (D189, 26 November 2026); nothing reads that file any more. Only the old timeline tools use
+ * this module (tools/timeline, tools/story): the running Foundry module loads none of its timeline core (test/canon-cut.test.mjs).
+ */
 export const DEFAULT_BOOKS = Object.freeze([
   { book: 1, from: 1, to: 4 },
   { book: 2, from: 5, to: 8 },
@@ -155,7 +159,7 @@ export function resolveWhen(p, { resolveAnchor = () => null, books = DEFAULT_BOO
     }
     case "book": {
       const b = books.find((x) => x.book === p.book);
-      if (!b) throw new Error(`book ${ROMAN[p.book - 1]} has no chapters in canon/plan/books.md`);
+      if (!b) throw new Error(`book ${ROMAN[p.book - 1]} has no chapters in the Books' split (DEFAULT_BOOKS, or the caller's)`);
       return { scale: "chapters", at: (b.from + b.to + 1) / 2, from: b.from, to: b.to + 1 };
     }
     case "year": {

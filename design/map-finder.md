@@ -57,8 +57,8 @@ shops in a real city, and the story's places are its own. Only the use is kept.
 | `find [--near <place\|building\|x,y>] [--within 600] [--use pub,restaurant] [--kind commercial,retail] [--area 60-400] [--in <region>] [--free] [--limit 8] [--image <png>]` | ranked candidates, and a contact sheet if `--image` |
 | `show <building> [--image <png>]` | one building: kind, use, storeys, area, region, the places around it, the nearest street, whether a place already sits on it |
 | `route <from> <to>` | the journey, with the game's router and the Journeys checks; each end a place id, a building id or `x,y` |
-| `adopt <building> --id <id> --name <name> [--kind --tags --summary --player-facing --gm-only --fields <json>] [--scene <slot>] [--from a,b] [--dry-run]` | the location, the region list, the canon place file, the siting, the arrival tests |
-| `adopt ... --no-canon` | the same, without the canon place file: for a place only Plot 2.0 uses yet, whose protocol keeps it out of `canon/` (its section 8). Tag it `plot-2.0`; write the canon file when a canon scene is set there |
+| `adopt <building> --id <id> --name <name> [--kind --tags --summary --player-facing --gm-only --fields <json>] [--scene <slot>] [--from a,b] [--dry-run]` | the location, the region list, the siting, the arrival tests; the place's story goes in `story/ledger/places.md` |
+| `adopt ... --no-canon` | the same: still accepted, and changes nothing. Until the canon cut (D189) adopt also wrote a canon place file, `canon/world/<id>.md`, unless told this; it never does now |
 | `adopt <building> --id <place> --resite [--note <why>] [--dry-run]` | moves a `drafted` place onto this building, keeping its id, its words and every link to it (scenes, travel points, canon); a promoted place or a region is refused. Before moving one, read its `authoring.note`: a place Ingram picked herself stays hers (the Paper Lantern, 2026-11-21) |
 | `uses [--near ... --within ...]` | what uses exist around a point, to know what to ask for |
 

@@ -8,6 +8,11 @@
  *
  * Writes <out>/gate.json ({ episode, ranAt, tools: [{ name, command, exit, ms, summary }], findings }) and prints one line per tool.
  * Always exits 0 when the checks ran: the gate never stops a run, it informs it.
+ *
+ * Since 26 November 2026 (D189, the canon cut) it runs no canon-era tool: its story check (tools/story/story.mjs), its scene
+ * audit (tools/scene-audit, which read the old plot's briefs and canon/scenes) and its sign-off board (the Sign-Off's
+ * console, whose corpus loads the old story model) are gone. It still reads its episode from data/episodes/, the old plot's
+ * episode files, which no longer exist: for 2.0 it needs its episode and scenes from gm-book/ (the QA Agent's to rebuild).
  */
 
 import { spawnSync } from "node:child_process";
@@ -15,7 +20,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { parseJourneys, parseNpcCheck, parseSceneAudit, parseSignoffBoard, parseStoryCheck, parseTestRun } from "./core/gate-parse.mjs";
+import { parseJourneys, parseNpcCheck, parseTestRun } from "./core/gate-parse.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -31,16 +36,18 @@ function runNode(args, { timeout = 600000 } = {}) {
   return { exit: r.status ?? 1, stdout: `${r.stdout ?? ""}${r.stderr ?? ""}`, ms: Date.now() - started };
 }
 
-export function runGate({ episodeId = "episode-c1e1-mothers-maiden-name", tests = true } = {}) {
-  const { briefIds, titleToBrief } = episodeFacts(episodeId);
-  const steps = [
-    { name: "story check", args: ["tools/story/story.mjs", "check"], parse: (o, e) => parseStoryCheck(o, e, { briefIds }) },
-    { name: "scene audit", args: ["tools/scene-audit/audit.mjs", "--episode", episodeId], parse: (o, e) => parseSceneAudit(o, e, { titleToBrief }) },
+/** The machine checks the gate runs, in order, each with how its output is read. Pure: nothing runs until runGate. */
+export function gateSteps({ episodeId, titleToBrief = {}, tests = true }) {
+  return [
     { name: "journeys", args: ["tools/location-sync/journeys.mjs", "--episode", episodeId], parse: (o, e) => parseJourneys(o, e, { titleToBrief }) },
     { name: "npc check", args: ["tools/npc-generator/apply.mjs", "--check", "--quiet"], parse: parseNpcCheck },
-    { name: "sign-off board", args: ["tools/scene-signoff/console.mjs", "--json"], parse: (o) => parseSignoffBoard(o.slice(o.indexOf("{")), { episodeId }) },
     ...(tests ? [{ name: "npm test", args: ["test/support/run-tests.mjs"], parse: parseTestRun }] : [])
   ];
+}
+
+export function runGate({ episodeId = "episode-c1e1-mothers-maiden-name", tests = true } = {}) {
+  const { titleToBrief } = episodeFacts(episodeId);
+  const steps = gateSteps({ episodeId, titleToBrief, tests });
   const tools = [];
   const findings = [];
   for (const step of steps) {

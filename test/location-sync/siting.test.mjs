@@ -97,7 +97,6 @@ test("placing an option or a travel point changes the scene brief", () => {
   try {
     const a = applyRecord(record({ target: destinationTarget("brief-night", "bath"), before: "bath" }), { dataRoot: s.data, existingIds: s.ids() });
     assert.deepEqual(a.files, ["data/scene-briefs/brief-night.json"]);
-    assert.deepEqual(a.canonChanged, []);
     assert.equal(read(path.join(s.data, "scene-briefs", "brief-night.json")).outro.departure.destinations[0].placeRef, "hall");
     applyRecord(record({ id: "2026-10-01T120000001Z-abc124", target: destinationTarget("brief-night", THEN), before: "gate" }), { dataRoot: s.data, existingIds: s.ids() });
     assert.equal(read(path.join(s.data, "scene-briefs", "brief-night.json")).outro.departure.then.placeRef, "hall");
@@ -106,15 +105,16 @@ test("placing an option or a travel point changes the scene brief", () => {
   } finally { rmSync(s.root, { recursive: true, force: true }); }
 });
 
-test("a brief that has a canon copy is changed THERE, and its data copy is rewritten to match; the pull says which scene changed", () => {
+test("a brief is sited in data/ alone, even where an old canon copy of it lies about: canon/ is never written (D189)", () => {
   const s = scratch({ canonBriefs: ["brief-night"] });
   try {
+    const oldCanon = readFileSync(path.join(s.root, "canon", "scenes", "brief-night.json"), "utf8");
     const result = applyRecord(record({ target: destinationTarget("brief-night", "bath"), before: "bath" }), { dataRoot: s.data, existingIds: s.ids() });
-    assert.deepEqual(result.canonChanged, ["brief-night"]);
-    const canon = readFileSync(path.join(s.root, "canon", "scenes", "brief-night.json"), "utf8");
+    assert.deepEqual(result.files, ["data/scene-briefs/brief-night.json"], "the data copy, and nothing else");
+    assert.equal(result.canonChanged, undefined, "no canon scene to report");
+    assert.equal(readFileSync(path.join(s.root, "canon", "scenes", "brief-night.json"), "utf8"), oldCanon, "the old canon copy is left exactly as it was");
     const live = readFileSync(path.join(s.data, "scene-briefs", "brief-night.json"), "utf8");
-    assert.equal(canon, live, "story check fails if the two differ");
-    assert.equal(JSON.parse(canon).outro.departure.destinations[0].placeRef, "hall");
+    assert.equal(JSON.parse(live).outro.departure.destinations[0].placeRef, "hall");
     const other = readFileSync(path.join(s.data, "scene-briefs", "brief-road.json"), "utf8");
     assert.equal(other, json(brief("brief-road")), "a brief with no canon copy and no record is untouched");
   } finally { rmSync(s.root, { recursive: true, force: true }); }
