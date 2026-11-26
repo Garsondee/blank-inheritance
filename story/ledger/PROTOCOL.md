@@ -365,12 +365,14 @@ confirmed, and the steps below are stages 1 to 3 and 7 of the line in `TEAM.md`,
    `node tools/plot.mjs card <section>` shows one scene: its place, its picture, its numbers for six, and what is
    still missing. The reader draws the card with the same functions; that part is the Plot Agent's
    (`SCENE-MECHANICS.md`, How it is built).
-2. **What no scene carries** (written 22 November). `RECOMMENDATIONS.md` holds what belongs to the whole Book and to
-   no single scene: the gallery as a whole, the handouts, each level's counts, the page before the Induction, the
-   pace, the machines and the cast. It is built from the registers of `references/KINGMAKER.md` and `references/GM-CORE.md` and the
-   checklist's Across a level, each finding filed under its pass (D133), so that the first scene does not decide for
-   the whole Book. She decided its four questions the same day (D148 to D151), and the machines became a study of
-   their own, `FRAME-SCALE.md`.
+2. **What no scene carries** (written 22 November). RECOMMENDATIONS.md, now in the attic
+   (`../attic/story/RECOMMENDATIONS.md`, C137), held what belongs to the whole Book and to no single scene: the
+   gallery as a whole, the handouts, each level's counts, the page before the Induction, the pace, the machines
+   and the cast. It was built from the registers of `references/KINGMAKER.md` and `references/GM-CORE.md` and the
+   checklist's Across a level, each finding filed under its pass (D133), so that the first scene does not decide
+   for the whole Book. She decided its four questions the same day (D148 to D151), and the machines became a study
+   of their own, `FRAME-SCALE.md`. What no scene carries now goes into How Book One is built, in `DEPTH.md`
+   (C137).
 
 **Then one scene at a time,** in play order, over as many turns as it needs: usually three, the two passes and then
 the edition.

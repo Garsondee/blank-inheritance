@@ -1201,28 +1201,28 @@ status: fixed
 says: She does not kill a player character unless it is the player's choice. A fight can end without a death in more than one way, and those ways are planned before it is run (capture, rescue, surrender, retreat, a third party stepping in, the net named on the card), so that she can adapt at the table with the options ready. Each severe or extreme fight's mechanics card names its net and its other endings.
 topic: method
 from: C66
-in: E0, B1/the-gallery, doc:RECOMMENDATIONS.md
+in: E0, B1/the-gallery, doc:../attic/story/RECOMMENDATIONS.md
 status: fixed
 
 ## D149 · Gear is promotion: credits at each level, and the quartermaster designs what nobody stocks
 says: At each level the six may spend a set number of credits on new equipment, and it is called promotion. Each player can also be in direct contact with their quartermaster, to ask for unusual equipment designed and built for them. That is a task for Claude: a new piece of equipment that is balanced and fair, or an existing one reskinned or modified to suit. How many credits each level is still to be proposed, from GM Core's numbers for six.
 topic: method
 from: C66
-in: E0, B1/the-gallery, doc:RECOMMENDATIONS.md
+in: E0, B1/the-gallery, doc:../attic/story/RECOMMENDATIONS.md
 status: fixed
 
 ## D150 · Unique Lore and backgrounds, chosen at the Induction
 says: The players get options unique to this adventure: Lore skills and backgrounds with fun payoffs in the plot. Choosing them is part of the Induction: each player picks a background in the system, the Induction explains what each background means, and the ones unique to this adventure are highlighted.
 topic: method
 from: C66
-in: E0, B1/the-gallery, doc:RECOMMENDATIONS.md
+in: E0, B1/the-gallery, doc:../attic/story/RECOMMENDATIONS.md
 status: fixed
 
 ## D151 · The machines are a hybrid system of our own, for SF2E and for Foundry
 says: Frame-scale combat is the adventure's own system, built to work in SF2E and in Foundry (its interface and its data), and not SF2E's vehicle rules, which suit car chases rather than fights at the scale of a city: nobody works out acceleration or bounces into walls. Its goal is SF2E battles on the city map, with the Frames giving the player characters abilities that let them act at that scale. The six fall into two groups. Vehicles are quick and less powerful: they get their pilots where they can help a fight quickly, scout, and far outpace both the threats and their allies' Frames; they offer a good selection of special abilities that modify and help the player characters, and a player may change vehicle. Frames are bigger, heavier and tougher, and stand toe to toe with the city's greatest threats. One way it could work: the Frame-scale foes are very hard to hurt without a Frame's bigger weapons (high resistance to physical damage, or toughness), while vehicles still carry weapons. The first Frames on offer are clunky utility frames, not combat models, and the vehicles span a wide range; as the six level, they improve both their own equipment and their machines. This settles the model in place of the ruling of 20 September, and keeps its heart: the machine works through its pilot, and SF2E's vehicle system is not used. Claude researches, plans and tests it in raw numbers next.
 topic: method
 from: C66
-in: pending, doc:RECOMMENDATIONS.md, doc:FRAME-SCALE.md
+in: pending, doc:../attic/story/RECOMMENDATIONS.md, doc:FRAME-SCALE.md
 status: fixed
 
 # Decided on 22 November, with the Boss Agent (C67)

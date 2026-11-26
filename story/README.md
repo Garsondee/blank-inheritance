@@ -81,7 +81,7 @@ with any of them as that person would.
 - `PAIZO-CONTENT-COMPLETE.md` is the checklist run against every scene (D134): twelve core questions, a short list
   for each of eleven kinds of scene, three questions for Foundry (D145), and what the studies found as a whole. It
   changes nothing in `DEPTH.md`; what it finds goes into the recommendations.
-- `RECOMMENDATIONS.md` holds what belongs to the whole of Book One and to no single scene (written 22 November): the
+- `../attic/story/RECOMMENDATIONS.md` (in the attic since C137) holds what belongs to the whole of Book One and to no single scene (written 22 November): the
   gallery, the handouts, each level's counts, the page before the Induction, the pace, the machines and the cast,
   with your four decisions in it (D148 to D151). It changes nothing in `DEPTH.md` by itself.
 - `FRAME-SCALE.md` is the study of the machines (C66, D151): a hybrid system of our own for Frame-scale combat, for

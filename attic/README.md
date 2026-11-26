@@ -150,6 +150,12 @@ With the auto-sync paused.
 |---|---|---|
 | `data/campaign/told-facts.json`, `data/schema/told-facts.schema.json` | The words of every fact a canon scene said out loud, built by `tools/story` for the Scene Runner's "the table knows" drawer (canon D059, 4 Oct), and its schema | Nothing live read it since the Scene Runner went (25 Oct, bi-jrj); its builder and its last readers went to the attic in batch 5a, and since D154 it held no facts. Card bi-ejw |
 
+## story/'s tidy, 26 November 2026, at her word (C137)
+
+| Old path | What it was | Why it left |
+| --- | --- | --- |
+| `story/RECOMMENDATIONS.md` (first `reviews/plot-2.0/RECOMMENDATIONS.md`) | The Paizo pass's last document (22 November): what belongs to the whole of Book One and to no single scene, with her four decisions folded in (D148 to D151) | Done: D148 to D150 are carried into E0 and the gallery, and D151 is FRAME-SCALE.md's. What no scene carries now goes into DEPTH.md's How Book One is built (C137) |
+
 ## Deleted for good, 26 November 2026, at her word (bi-mc4)
 
 Ingram, asked about card bi-mc4 (D108: mine the quarantine, then delete it) after the board review: "Delete it for good",

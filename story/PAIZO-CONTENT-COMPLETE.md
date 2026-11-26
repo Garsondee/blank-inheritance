@@ -11,10 +11,11 @@ written), D144 (a scene at a time) and C71 (the writing, and the hunt for holes)
 You asked for "a checklist which we can run against every scene to decide if it is 'Paizo Content Complete' which
 means does this scene contain a good amount of ways to interact with it that involve SF2E mechanics", with the
 questions thought through further than your examples: you wanted me to "think much clearer and for longer" about
-them (C54). This is that checklist. It is run against each scene of `DEPTH.md`, one scene at a time (D144, PROTOCOL
-section 15): what it finds becomes that scene's review, and reaches `DEPTH.md` only through a new edition; what no
-single scene can carry goes into `RECOMMENDATIONS.md`. Once the reader and the check have learned
-the mechanics card (`SCENE-MECHANICS.md`), the questions marked *the check* are answered by `tools/plot.mjs` on every
+them (C54). This is that checklist. It is run against each scene of `DEPTH.md`, one scene at a time (D144,
+PROTOCOL section 15): what it finds becomes that scene's review, and reaches `DEPTH.md` only through a new
+edition; what no single scene can carry goes into How Book One is built, in `DEPTH.md` (the first such list, of 22
+November, is in the attic: `../attic/story/RECOMMENDATIONS.md`). Once the reader and the check have learned the
+mechanics card (`SCENE-MECHANICS.md`), the questions marked *the check* are answered by `tools/plot.mjs` on every
 run, and the reader shows each scene what it still lacks.
 
 It replaces the draft at the end of `references/SF2E-ADVENTURE-COMPARISON.md`, which had grown to 125 questions. Those stay
@@ -532,8 +533,8 @@ Still to build, each before the first scene that needs it:
   the thresholds for six, and what each gives); and the rest's first question, the trouble's four results.
 - Across a level: the fights, new people, wants, keyed places and written checks of each level, counted.
 
-Everything else is answered by reading, in the narrative pass or the mechanics pass as each question is marked, and
-written into `RECOMMENDATIONS.md`.
+Everything else is answered by reading, in the narrative pass or the mechanics pass as each question is marked,
+and written into How Book One is built, in `DEPTH.md`.
 
 ---
 
