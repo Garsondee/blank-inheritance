@@ -48,7 +48,7 @@ test("blank-inheritance.mjs mounts the demo runner, creates its macro, and expos
 });
 
 // The tests of the two OLD demos (Episode One's integration walk and The Road In's map walk) are retired with the old plot
-// (D154, card bi-a67, 2026-11-23); the whole original is quarantine/tests/tier3-demo-contract.test.mjs.
+// (D154, card bi-a67, 2026-11-23); the whole original is attic/quarantine/tests/tier3-demo-contract.test.mjs.
 
 test("no registered demo walks the retired old plot; the menu is empty until 2.0 has scenes to walk", () => {
   assert.match(demoRunner, /export const DEMOS = Object\.freeze\(\[\]\);/);

@@ -220,7 +220,7 @@ test("itemGeometryChanged: opened-and-read is unchanged, reshaped is changed, a 
 test("every real location in data/locations/ can be drawn, and each one is found when you point at it", () => {
   const dir = path.join(repoRoot, "data", "locations");
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
-  // Since 2026-11-23 (D154) the old plot's 199 places are in quarantine/old-plot/; what is left is the map's 42
+  // Since 2026-11-23 (D154) the old plot's 199 places are in attic/quarantine/old-plot/; what is left is the map's 42
   // regions and the places Plot 2.0 has adopted, so the corpus is at least the regions.
   assert.ok(files.length >= 42, "the corpus is the map's regions and the places the story uses");
   const shapes = [];

@@ -51,7 +51,7 @@ test("the test run: failures named, a green run silent", () => {
 });
 
 // "the real gate runs on Episode One" is retired with the old plot (D154, 2026-11-23); the original is
-// quarantine/tests/episode-confidence/gate.test.mjs. The gate's other tests run on fixtures.
+// attic/quarantine/tests/episode-confidence/gate.test.mjs. The gate's other tests run on fixtures.
 
 test("the gate runs no canon-era tool: no story check, scene audit or sign-off board (D189)", () => {
   const steps = gateSteps({ episodeId: "an-episode", tests: true });

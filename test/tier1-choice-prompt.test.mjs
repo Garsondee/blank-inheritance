@@ -185,4 +185,4 @@ test("the recorded line names every option the table took, with head-counts only
 // The free choice of room is second period since 2026-10-04 (D058): first period is a lesson the whole section sits.
 
 // 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier1-choice-prompt.test.mjs.
+// original is attic/quarantine/tests/tier1-choice-prompt.test.mjs.

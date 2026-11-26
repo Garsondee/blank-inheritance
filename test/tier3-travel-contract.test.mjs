@@ -98,4 +98,4 @@ test("scene-build stamps every real scene with the same locationRef flag travel.
 });
 
 // The tests of the two OLD demos (Episode One's integration walk and The Road In's map walk) are retired with the old plot
-// (D154, card bi-a67, 2026-11-23); the whole original is quarantine/tests/tier3-travel-contract.test.mjs.
+// (D154, card bi-a67, 2026-11-23); the whole original is attic/quarantine/tests/tier3-travel-contract.test.mjs.

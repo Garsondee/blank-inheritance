@@ -259,4 +259,4 @@ test("the panel's size follows the screen, and never asks for more than the scre
 });
 
 // 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier1-admin.test.mjs.
+// original is attic/quarantine/tests/tier1-admin.test.mjs.

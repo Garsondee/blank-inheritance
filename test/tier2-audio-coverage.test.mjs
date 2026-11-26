@@ -40,7 +40,7 @@ test("the campaign overture opens the landing, as Ingram picked it -- From Up He
   // Here, a "Scene 0" GM speech over one high-altitude picture of the city, on 2026-09-24; Ingram picked "Ashita e no Kibou" for
   // it on 2026-09-27. When the old plot left the build (D154), 2.0 opens on the landing scene "Blank Inheritance" (scene-set id
   // lobby), which shows the same painting (D159), so its soundscape was re-keyed there with the music exactly as she picked it.
-  // The original test, on the old scene ids, is quarantine/tests/tier2-audio-coverage.test.mjs.
+  // The original test, on the old scene ids, is attic/quarantine/tests/tier2-audio-coverage.test.mjs.
   const OVERTURE = "05-masamichi-amano-ashita-e-no-kibou";
   const landing = readJson("data/campaign/scene-set.json").scenes.find((s) => s.kind === "landing");
   assert.equal(landing?.id, "lobby", "the landing scene is the scene set's lobby");
@@ -85,4 +85,4 @@ test("soundscapeIdFor: a brief wins; a scene with no brief binds by its own id; 
 });
 
 // 3 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier2-audio-coverage.test.mjs.
+// original is attic/quarantine/tests/tier2-audio-coverage.test.mjs.

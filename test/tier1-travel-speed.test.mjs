@@ -43,7 +43,7 @@ test("a pure walk segment (no network at all) takes longer for a longer distance
 
 test("the exact regression this system was built to fix: a ~6km cross-map walk takes meaningfully longer than a ~300m one, not the same fixed few seconds", () => {
   // Real distances from this campaign's own demo party origins
-  // (core/demo-party.mjs): north-shore-town to candidate-gate is roughly
+  // (attic/module/blank-inheritance/scripts/core/demo-party.mjs): north-shore-town to candidate-gate is roughly
   // 6034m; old-landing to candidate-gate is roughly 1858m. Both walked
   // (no network), the worst case for exposing a fixed-duration bug since a
   // pure walk has no mode variation to hide behind.

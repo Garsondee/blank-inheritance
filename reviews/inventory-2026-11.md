@@ -1050,3 +1050,8 @@ with them: the Codex it also describes keeps its account in `core/codex.mjs`, an
 (`test/fixtures/codex/synthetic.mjs`). The module's 12 timeline files (`core/timeline-*.mjs`) and `story-links.mjs` and
 `table-knows.mjs` are not loaded by Foundry (traced from `module.json`); they stay in the module, with their own tests,
 until the Boss decides on them.
+
+**Batch 5b** (26 November) moved `quarantine/` into the attic (`attic/quarantine/`, 660 files), with the deploy's guard
+and the old-plot check aimed at it, and took the module's dead code with it, by the Boss's word: the 12 timeline files,
+`story-links.mjs`, `table-knows.mjs` and `demo-party.mjs`, with their seven tests. The load graph from `module.json` is
+the same 290 files before and after. `core/scene-brief.mjs` stays: it loads, through `foundry/stagecraft-bridge.mjs`.

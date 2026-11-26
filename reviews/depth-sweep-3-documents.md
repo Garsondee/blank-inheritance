@@ -18,7 +18,7 @@ ledger is weighed a step higher than the same slip in a study, because the ledge
 acef51b8's DEPTH.md, 12,567 lines. Each finding also quotes the text.
 
 **Sources used:** DEPTH.md, `reviews/plot-2.0/ledger/`, the two sweeps, and the documents in scope. No old material
-was opened (D76): not attic/canon/ beyond attic/canon/book/, not the story files in data/, not design/ or ideas/, quarantine/ or
+was opened (D76): not attic/canon/ beyond attic/canon/book/, not the story files in data/, not design/ or ideas/, attic/quarantine/ or
 reviews/plot-2.0/archive/.
 
 **Section 7 of the second sweep waits on Ingram** (a recruit of a Starfinder people and the marker; a mitflit

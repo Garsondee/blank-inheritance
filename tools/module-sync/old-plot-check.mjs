@@ -5,7 +5,7 @@
  *   node tools/playtest/pt.mjs build --no-art --no-video --no-audio && node tools/book/push-rig.mjs
  *   node tools/module-sync/old-plot-check.mjs [--port 30100]
  *
- * The old ids are read from quarantine/old-plot/ (every JSON file's `id`, its file name, and the ids in the old scene-set and
+ * The old ids are read from attic/quarantine/old-plot/ (every JSON file's `id`, its file name, and the ids in the old scene-set and
  * stages). As the GM it checks: no live synced document (Actor, JournalEntry, Scene) comes from an old id; the "Old plot
  * (retired)" folders hold the old documents, unflagged but for the retired record, hidden from players, scenes off the
  * navigation; a second sync changes none of them; the GM Book has no episode and shows none; the landing scene is the 2.0 lobby
@@ -35,8 +35,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // the build was deployed shortly before this run; anything made before the last hour is not this sync's
 const STARTED = Date.now() - 60 * 60 * 1000;
 
-// --- the old ids, from quarantine --------------------------------------------------------------------------------------------
-const OLD = path.join(repo, "quarantine", "old-plot");
+// --- the old ids, from the attic's quarantine----------------------------------------------------------------------------------------
+const OLD = path.join(repo, "attic", "quarantine", "old-plot");
 const oldIds = new Set();
 const walkIds = (v) => {
   if (Array.isArray(v)) return v.forEach(walkIds);
@@ -71,7 +71,7 @@ for (const f of [path.join(repo, "data", "campaign", "scene-set.json"), path.joi
   try { const before = oldIds.size; const keep = new Set(oldIds); oldIds.clear(); walkIds(JSON.parse(fs.readFileSync(f, "utf8"))); for (const id of oldIds) liveIds.add(id); oldIds.clear(); keep.forEach((id) => oldIds.add(id)); void before; } catch { /* absent */ }
 }
 for (const id of liveIds) oldIds.delete(id);
-console.log(`old ids from quarantine: ${oldIds.size} (live ids kept out: ${liveIds.size})`);
+console.log(`old ids from the attic's quarantine: ${oldIds.size} (live ids kept out: ${liveIds.size})`);
 
 // --- the rig ----------------------------------------------------------------------------------------------------------------
 const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new", protocolTimeout: 900000, args: ["--window-size=1600,1000", "--enable-unsafe-swiftshader"], defaultViewport: { width: 1600, height: 1000 } });

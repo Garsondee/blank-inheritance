@@ -96,7 +96,7 @@ test("a GM's multi-leg reveal (several travellers, several destinations) puts ev
 });
 
 test("the GM view for a real six-candidate convergence (the actual production demo, not a synthetic 3-point stand-in) keeps EVERY scattered origin in frame across the whole reveal half, t=0 to t=0.5 — not just at the exact midpoint sample", () => {
-  // Real core/demo-party.mjs DEMO_PARTY_ORIGINS px values, converted to the
+  // Real demo-party.mjs (now in attic/module/blank-inheritance/scripts/core/) DEMO_PARTY_ORIGINS px values, converted to the
   // same scene-space toScenePoint already produces (identity here — the
   // pure math doesn't care about the +3100 padding offset, only relative
   // spread) — all six converging on the real candidate-gate destination.
@@ -140,7 +140,7 @@ test("the camera curve is genuinely smooth, not jerky: consecutive samples 33ms 
   // the viewport -- a real jump the eye reads as a cut, not a pan. This
   // samples the curve at the exact real tick interval
   // (foundry/travel-camera.mjs's own TICK_MS=33) across a realistic
-  // 85000ms journey (core/demo-party.mjs's own longest real candidate leg)
+  // 85000ms journey (the longest real candidate leg of demo-party.mjs, now in the attic)
   // and asserts every step is small — the actual, falsifiable definition of
   // "smooth" rather than a claim about it.
   const starts = [

@@ -456,11 +456,11 @@ part.
 ## 17. The old plot's pages are retired (2026-11-23, D154)
 
 The old plot's 33 pages (Episodes One and Two, the haunts), their episode files and `cast.md` moved with `git mv` to
-`quarantine/old-plot/canon/book/`, and their compiled files to `quarantine/old-plot/data/book/`. `attic/canon/book/` now holds
+`attic/quarantine/old-plot/canon/book/`, and their compiled files to `attic/quarantine/old-plot/data/book/`. `attic/canon/book/` now holds
 only its index (no episodes yet) and `reviews/`, for 2.0's pages; the Book builds empty, and the module reads an empty
 index as no episode. Gone with them: `tools/book/playthrough.mjs` and `import-haunts.mjs`, the playthrough test, the
 rig's walk-plan and oracle-coverage tests, and the tests that held old content (Episode One's cues and objective acts,
-its held-back secrets, its fight, the haunts' import), each original file kept in `quarantine/tests/`. The mechanism
+its held-back secrets, its fight, the haunts' import), each original file kept in `attic/quarantine/tests/`. The mechanism
 tests run on fixtures (`test/fixtures/book/`). `tools/book/shoot.mjs` still loads, but its plan was the old pages, and its
 played states came from the retired playthrough; 2.0 pages get a plan of their own.
 
@@ -471,7 +471,7 @@ of `attic/canon/book/` (`core/book/edits.mjs`, `seals.mjs`; `test/book/page-ids.
 **Objectives, the same day.** The old objectives (`attic/canon/objectives/` and `data/objectives/`) are retired too. The objective
 chips' mechanism tests (`test/tier4-objectives.test.mjs`, `test/tier1-objectives-pull.test.mjs`) run on sample
 objectives in `test/fixtures/objectives/`; `test/tier2-objectives-canon.test.mjs`, which held the old canon store's
-objectives to D057's rules, is in `quarantine/tests/`. 2.0's objectives need a home the chips can read, and those rules
+objectives to D057's rules, is in `attic/quarantine/tests/`. 2.0's objectives need a home the chips can read, and those rules
 (the giver's own words, every part marked required or optional, at most four group objectives an episode) come back as
 the Book's own checks, with the first page that gives one.
 

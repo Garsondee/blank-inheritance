@@ -43,4 +43,4 @@ test("the GM Book never renders a scene brief's own top-level `notes` field — 
 // recall-the-drains beat is gone; the natural history lesson does that job now.
 
 // 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier2-live-content-hygiene.test.mjs.
+// original is attic/quarantine/tests/tier2-live-content-hygiene.test.mjs.

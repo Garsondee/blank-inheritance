@@ -14,7 +14,7 @@ under its old path: `design/node-registry.md` is now `attic/design/node-registry
 - **Two decision series share the letter D.** Decisions of the canon era are `canon/decisions/D001` to `D124`. 2.0's
   decisions are `story/ledger/decisions.md`, D01 onward. Canon D074 is not 2.0's D74, so cite an old one as
   "canon D074".
-- **The quarantine** (`quarantine/`, D154) holds the old plot itself. It joins the attic in a later batch.
+- **The quarantine** (`attic/quarantine/`, D154) holds the old plot itself. It joined the attic in batch 5b, below, on 26 November 2026.
 
 ## Batch 1: nothing read them (25 November 2026)
 
@@ -28,7 +28,7 @@ under its old path: `design/node-registry.md` is now `attic/design/node-registry
 | `design/scene-audit-question-bank.md` | The raw questions behind the canon-era scene audit (18 Sep) | Canon era; the scene audit itself goes in batch 2 |
 | `design/downtime-activities.md` | A September proposal for the old plot's rest and downtime systems | Old plot (D76); links in the Craft Library now point here |
 | `design/node-registry.md` | The Node Registry, frozen on 7 Oct and superseded by canon (canon D079) | Canon era (D76) |
-| `reviews/episode-c1e1--the-road-in.json` | A Sign-Off report on the old Episode One (14 Oct) | The Sign-Off was retired (quarantine/README.md) |
+| `reviews/episode-c1e1--the-road-in.json` | A Sign-Off report on the old Episode One (14 Oct) | The Sign-Off was retired (attic/quarantine/README.md) |
 | `reviews/episode-one-prose-pass-2026-10-25.md` | A prose pass on the old Episode One | Old plot (D76) |
 | `reviews/github-triage-2026-10.md` | A triage of the GitHub issues (Oct) | GitHub issues are retired; the board is Beads |
 | `reviews/gm-book-cold-review.md` | A cold review of the old Episodes One and Two in the GM Book (25 Oct) | Old plot (D76, D154) |
@@ -80,7 +80,7 @@ the next deploy retires any world document made from them into "Old plot (retire
 | `data/antagonists/` | `the-watcher.json` and `claimants/claimant-guidelines.json`, the old plot's antagonist files (14 Oct) | Old plot (D76: the story files in data/); no module code, tool or Book page read them |
 | `data/factions/` | `directorate.json`, the old plot's Directorate (26 Sep) | Old plot (D76); only comments named it |
 | `data/hangar/` | `legacy-units.json`, the old plot's hangar (16 Sep), empty of units | Old plot (D76); 2.0's machines are `story/FRAME-SCALE.md` (D151) |
-| `data/characters/` | Two READMEs, `frames/` and `kids/`, left where the old characters were | The six TEST ONLY kids went to `quarantine/old-plot/data/characters/kids/` on 23 Nov (D154 step 2); the READMEs said so |
+| `data/characters/` | Two READMEs, `frames/` and `kids/`, left where the old characters were | The six TEST ONLY kids went to `quarantine/old-plot/data/characters/kids/` (now under `attic/`) on 23 Nov (D154 step 2); the READMEs said so |
 | `data/campaign/gm-notes.json` | GM notes of the old world (26 Sep) | No code, tool or test named it |
 | `data/campaign/art-status.md` | An art status note of the old cast (4 Oct), with the casting contact sheet's commands | Nothing read it; the casting tool went to the attic in batch 3 |
 | `data/generated/npc-asset-gaps.json` | The NPC art-gap report, built by `tools/npc-gaps` | Its tool went to the attic in batch 3 |
@@ -121,5 +121,23 @@ entry points and fails if one reaches the attic), with the auto-sync paused.
 | `canon/` | The old plot's store (30 Sep to 25 Nov, 349 files): its people and places (`world/`), the canon-era decisions D001 to D124 (`decisions/`), ideas, plan, questions, threads, the old Core, the filing rules, the loose-file judge and the re-read | Old plot (D76). The GM Book's pages left for `gm-book/` and her story talk for `story/sources/` first (steps 1 and 2) |
 | `tools/story/` (35 files), `test/story/` (19), `test/canon.test.mjs`, `test/tier1-table-knows.test.mjs`, `test/tier1-timeline-brief.test.mjs`, `test/tier1-timeline-play.test.mjs` | The linked story store (canon D098): the canon model, its build into data, its checks, the old edit hook, the briefs and the reports, and the tests that read it | Canon era (D76); nothing live runs it since step 3. `tools/story/pre-edit.mjs` is now a forwarding stub to `tools/house/pre-edit.mjs`, for sessions still holding the old hook config |
 | `tools/timeline/` (18), `test/timeline/` (9), `design/plot-timeline.md` | The plot timeline: her page for editing canon on one timeline, its server, and its design | Canon era; `npm run timeline` went with it. Its gitignored copy and state stay at `tools/timeline/` until someone deletes them |
-| `tools/scene-audit/`, `tools/scene-signoff/` (9), `reviews/README.md`, `test/tier1-signoff.test.mjs`, `test/tier2-signoff-board.test.mjs` | The canon-era scene audit, the Sign-Off and its board, and their tests | Retired with `/signoff` (quarantine/README.md); the seal it held moved to `tools/book/seal.mjs` (step 1), and the writer audit dropped its Sign-Off case |
+| `tools/scene-audit/`, `tools/scene-signoff/` (9), `reviews/README.md`, `test/tier1-signoff.test.mjs`, `test/tier2-signoff-board.test.mjs` | The canon-era scene audit, the Sign-Off and its board, and their tests | Retired with `/signoff` (attic/quarantine/README.md); the seal it held moved to `tools/book/seal.mjs` (step 1), and the writer audit dropped its Sign-Off case |
 | `design/linked-story.md`, `design/narrative-agent.md` | The linked story store's design, and the retired Narrative Agent's | The store went above; the live Codex keeps its own account in `module/blank-inheritance/scripts/core/codex.mjs` |
+
+## Batch 5b: the quarantine, and the module's dead code (26 November 2026)
+
+With the auto-sync paused. The module's load graph, traced from `module.json`'s esmodules through every static and dynamic
+import, is the same 290 files before and after: none of the code below was ever loaded by Foundry.
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `quarantine/` (660 files) | The old plot itself (D154, 22 to 25 Nov): `old-plot/` (its canon, data, design, module content, reviews and tools), the retired commands, output styles and tests, the long CLAUDE.md of 22 Nov, and its README | It joins the attic (D189). The deploy still refuses a byte copy of any file in `attic/quarantine/`, wherever it reappears (`tools/module-sync/deploy.mjs`, `quarantineIndex`); `tools/module-sync/old-plot-check.mjs` reads its old ids from there; the house hook still refuses a `quarantine/` that reappears at the top |
+| `module/blank-inheritance/scripts/core/timeline-axis.mjs`, `-brief`, `-edits`, `-eras`, `-health`, `-history`, `-lanes`, `-model`, `-play`, `-together`, `-views`, `-when` (12) | The plot timeline's shared model, kept in the module for a Foundry timeline that was never wired in | Foundry never loaded them; their only users were the timeline tool and its tests (batch 5a) |
+| `module/blank-inheritance/scripts/core/story-links.mjs`, `core/table-knows.mjs` | The linked story store's link resolver, and the list of facts the table has heard (canon D098) | Never loaded; their only users went to the attic in batch 5a |
+| `module/blank-inheritance/scripts/core/demo-party.mjs` | The September demo party's origins and plan moves, for the Scene Runner's travel demo | Never loaded; only its own test imported it. Two travel tests still cite its numbers in comments |
+| `test/tier1-timeline-axis.test.mjs`, `-edits`, `-model`, `-views`, `-when`, `test/tier1-story-links.test.mjs`, `test/tier1-demo-party.test.mjs` | Their tests | They tested only the code above |
+
+Kept: `core/scene-brief.mjs` (it loads, through `foundry/stagecraft-bridge.mjs`), and `core/watcher-file.mjs` (never
+loaded, but kept with `data/watcher/` until its owner is known). Seven other unloaded scripts stay because live tools use
+them: the Atlas's `checks` and `query`, `book/validate`, `director`, `harvest-inference`, `marker-layout` and
+`npc-generator/hazard`.

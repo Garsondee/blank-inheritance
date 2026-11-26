@@ -82,4 +82,4 @@ test("a malformed fact is dropped rather than stored half-built", () => {
 });
 
 // The tests that read the old plot's people (the Section Officer's card, every authored card) are retired with them (D154, card bi-a67, 2026-11-23): the whole
-// original is quarantine/tests/tier1-authored-profile.test.mjs.
+// original is attic/quarantine/tests/tier1-authored-profile.test.mjs.

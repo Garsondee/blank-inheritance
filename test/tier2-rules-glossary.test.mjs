@@ -41,4 +41,4 @@ test("every condition and action opens a real document in sf2e's own packs, and 
 });
 
 // 2 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier2-rules-glossary.test.mjs.
+// original is attic/quarantine/tests/tier2-rules-glossary.test.mjs.

@@ -468,4 +468,4 @@ test("emptyRunState carries a results bag for each character's own result, apart
 });
 
 // 13 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier1-scene-brief.test.mjs.
+// original is attic/quarantine/tests/tier1-scene-brief.test.mjs.

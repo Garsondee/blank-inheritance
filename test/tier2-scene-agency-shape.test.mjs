@@ -90,4 +90,4 @@ test("a haunt's event deck counts as the players' part, and only the events that
 });
 
 // 3 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier2-scene-agency-shape.test.mjs.
+// original is attic/quarantine/tests/tier2-scene-agency-shape.test.mjs.

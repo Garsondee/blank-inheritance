@@ -173,7 +173,7 @@ test("routerFor builds one router per graph object and hands the same one back",
 const graphPath = path.join(repo, "data", "map", "travel-graph.json");
 const haveGraph = existsSync(graphPath);
 
-// Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/. These are centres, in map px, of real
+// Since 2026-11-23 (D154) the old plot's places are in attic/quarantine/old-plot/. These are centres, in map px, of real
 // buildings that Plot 2.0's places stand on (story/ledger/places.md), spread over the island and the city.
 function realPlaces() {
   return Object.entries({

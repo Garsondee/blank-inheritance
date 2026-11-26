@@ -7,7 +7,8 @@
  *
  *   - the attic (D189) is read-only, all but its index, attic/README.md: what left the house is kept as it was, under its old
  *     path, so that it can be found again;
- *   - quarantine/ (D154) is read-only, until it joins the attic;
+ *   - quarantine/ (D154) joined the attic on 26 November 2026, so the attic's rule covers it; a quarantine/ that reappears at
+ *     the top (an outside tool once moved old files back) is refused all the same;
  *   - a write where story tends to creep in (a design document, CLAUDE.md or AGENTS.md, a memory file) that names one of the
  *     story's people, places, groups or things (their cards, story/ledger/cards.md) gets a reminder: the plot's one home is
  *     story/DEPTH.md, which the Plot Agent alone writes, with its ledger beside it (D124, D183). A reminder, never a refusal.

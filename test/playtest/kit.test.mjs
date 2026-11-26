@@ -204,7 +204,7 @@ test("each seeded defect still finds its anchor exactly once in the real module,
   assert.throws(() => plant({ id: "x", file: "f", find: "nope", replace: "y" }, "text"), /exactly once in f \(it appears 0/);
   assert.throws(() => plant({ id: "x", file: "f", find: "a", replace: "y" }, "a a"), /exactly once in f \(it appears 2/);
   // the planted leak's line was one of the old Intake Medicals' Secret lines; that scene is retired (D154), so the check that the
-  // leak scan's canaries contain it waits for the first 2.0 page with a Secret (the original is quarantine/tests/playtest/kit.test.mjs)
+  // leak scan's canaries contain it waits for the first 2.0 page with a Secret (the original is attic/quarantine/tests/playtest/kit.test.mjs)
 });
 
 test("the cleanup helper reports only what changed since the baseline, ignoring the rig's own files", () => {

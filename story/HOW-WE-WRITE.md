@@ -30,7 +30,7 @@ rule is written in full.
 ## Before you write
 
 - **Old material stays shut** (D76). The old plot in `canon/` (except the GM Book's own folder, `canon/book/`),
-  the story files in `data/`, `design/` and `ideas/`, `quarantine/`, and `archive/` are not opened by default. Her
+  the story files in `data/`, `design/` and `ideas/`, `attic/quarantine/`, and `archive/` are not opened by default. Her
   words: "you can refer to old things but treat them highly skeptically, like potential pathogens to the story"
   (C8). Default searches skip it (`.ignore`, D187); if there is a real reason to look, `rg --no-ignore` reaches it, and you say what you opened and why. Never copy old wording, and never let an
   old document correct `DEPTH.md`. Her own words are not old material, nor are the technical documents about the

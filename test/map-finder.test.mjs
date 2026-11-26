@@ -81,7 +81,7 @@ test("adopt writes nothing in canon/, whatever it is told: a place's story goes 
   assert.match(code, /"no-canon": \{ type: "boolean" \}/, "--no-canon is still accepted, so an old command line does not fail");
 });
 
-// Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/, and data/locations holds the map's regions
+// Since 2026-11-23 (D154) the old plot's places are in attic/quarantine/old-plot/, and data/locations holds the map's regions
 // and the places Plot 2.0 adopted; the Tortoise Bath is one of those, so it stands in for the Paper Lantern here.
 test("REAL DATA: the finder finds near a real place, knows the Tortoise Bath's building, and routes a way there", () => {
   const world = loadWorld();

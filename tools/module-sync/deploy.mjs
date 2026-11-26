@@ -260,16 +260,18 @@ export async function gitInfo(repoRoot) {
  * @returns {Promise<object>} what happened, channel by channel
  */
 /**
- * Old material is a possible pathogen (D76): a file in quarantine/ never goes up again, whatever path it reappears at.
+ * Old material is a possible pathogen (D76): a file of the quarantine, attic/quarantine/ since it joined the attic on 26 November
+ * 2026 (D189), never goes up again, whatever path it reappears at. Only the quarantine, as before: the rest of the attic holds
+ * copies of live files too (a stage portrait the harvest once pulled home is byte for byte one the module ships).
  * Found 2026-11-24: an outside tool moved four quarantined old-plot files back to their old paths, one of them as
  * "npc-roster (1).json", and a deploy shipped the three in data/ within seconds. Files smaller than
  * QUARANTINE_MIN_BYTES are left out: two copies of "{}" prove nothing.
  */
 export const QUARANTINE_MIN_BYTES = 64;
 
-/** Every quarantined file's content hash -> its path under quarantine/ (the first, when two share content). */
+/** Every quarantined file's content hash -> its path under attic/quarantine/ (the first, when two share content). */
 export async function quarantineIndex(repoRoot) {
-  const dir = path.join(repoRoot, "quarantine");
+  const dir = path.join(repoRoot, "attic", "quarantine");
   if (!existsSync(dir)) return new Map();
   const sources = new Map([...(await listSources(dir))].filter(([, absolute]) => statSync(absolute).size >= QUARANTINE_MIN_BYTES));
   const index = new Map();
@@ -400,11 +402,11 @@ export async function runDeploy(
   const localMaps = new Map();
   for (const channel of channels) localMaps.set(channel.name, await hashSources(channel.sources));
 
-  // 0. The quarantine: nothing old goes up again (D76), checked before any channel sends.
+  // 0. The quarantine (attic/quarantine/): nothing old goes up again (D76, D189), checked before any channel sends.
   const copies = quarantinedCopies(localMaps, await (deps.quarantineIndex ?? quarantineIndex)(config.repoRoot));
   if (copies.length) {
-    const where = copies.map((c) => `${c.channel} ${c.path} (= quarantine/${c.quarantined})`).join("; ");
-    const error = `${copies.length} file(s) about to go up are copies of quarantined old material: ${where}. Put them back in quarantine/ (or change them, if they are meant to be new), then deploy again.`;
+    const where = copies.map((c) => `${c.channel} ${c.path} (= attic/quarantine/${c.quarantined})`).join("; ");
+    const error = `${copies.length} file(s) about to go up are copies of quarantined old material: ${where}. Take them out of the build (or change them, if they are meant to be new), then deploy again.`;
     log(`REFUSED: ${error}`);
     result.errors.push(error);
     process.exitCode = 1;

@@ -39,4 +39,4 @@ test("bi-frame__art-fallback is a real, styled class, not a bare unstyled icon",
 });
 
 // 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier3-stage-frame-contract.test.mjs.
+// original is attic/quarantine/tests/tier3-stage-frame-contract.test.mjs.

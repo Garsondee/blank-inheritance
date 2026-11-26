@@ -108,7 +108,7 @@ test("a manifest that names a missing location, a missing group or two landing s
 });
 
 // The old plot's scenes (Episodes One and Two, the haunts) were retired on 2026-11-23 (D154): the tests that named them
-// are kept, as they were, in quarantine/tests/tier1-scene-set.test.mjs. The order and landing mechanics are tested here on
+// are kept, as they were, in attic/quarantine/tests/tier1-scene-set.test.mjs. The order and landing mechanics are tested here on
 // a small manifest of their own, so they hold whatever the story's scenes are.
 const ORDERED = {
   groups: [{ id: "one", name: "One" }, { id: "hub", name: "Hub" }],

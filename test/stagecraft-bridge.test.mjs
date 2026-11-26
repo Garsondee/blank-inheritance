@@ -111,7 +111,7 @@ test("every description is one Stagecraft understands without a complaint", () =
 });
 
 // The old plot's centipede fight (e1-flood-tunnel, "The nest wakes") was retired on 2026-11-23 (D154); its test is kept as
-// it was in quarantine/tests/stagecraft-bridge.test.mjs. The trigger mechanism is tested on a stage of its own here, and
+// it was in attic/quarantine/tests/stagecraft-bridge.test.mjs. The trigger mechanism is tested on a stage of its own here, and
 // every trigger a shipped stage carries is held to the same rules.
 test("a trigger summons the cards it names, each with a place to stand; an unknown trigger or no stage summons nobody", () => {
   const fixture = {
@@ -135,7 +135,7 @@ test("a trigger summons the cards it names, each with a place to stand; an unkno
 });
 
 // Was the centipede fight's own check ("nest-wakes" in the flood tunnel's brief), retired with the old plot on 2026-11-23
-// (D154; the original is in quarantine/tests/stagecraft-bridge.test.mjs). The rule holds for every stage: a trigger a stage
+// (D154; the original is in attic/quarantine/tests/stagecraft-bridge.test.mjs). The rule holds for every stage: a trigger a stage
 // answers is one its scene's brief really fires, so the two cannot drift apart.
 test("every trigger a stage answers is one its scene's brief really fires, so the two cannot drift apart", () => {
   for (const [id, entry] of Object.entries(stages.stages)) {

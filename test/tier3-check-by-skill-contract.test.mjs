@@ -46,7 +46,7 @@ test("the Results' tabs and notes are real, styled CSS", () => {
 // alongside the data whenever a new one is authored, so the sweep this was
 // built for (#183) stays covered by a test instead of by memory.
 // Empty since 2026-11-23: its four entries were the old plot's Errand and Road In checks, retired with it (D154; the original
-// file is quarantine/tests/tier3-check-by-skill-contract.test.mjs). Add 2.0's checks here as they are given a bySkill table.
+// file is attic/quarantine/tests/tier3-check-by-skill-contract.test.mjs). Add 2.0's checks here as they are given a bySkill table.
 const CHECKS_WITH_BY_SKILL = [];
 
 for (const { file, checkId } of CHECKS_WITH_BY_SKILL) {

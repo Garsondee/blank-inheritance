@@ -91,7 +91,7 @@ test("the exported land grid is a valid grid of the painted map, mostly land and
   assert.ok(SYNCED_MAP_FILES.includes("land-grid.json"), "it ships with the campaign data, or the journey checks have no coastline on the server");
 });
 
-// Since 2026-11-23 (D154) the old plot's places are in quarantine/old-plot/. These are the centres, in map px, of real
+// Since 2026-11-23 (D154) the old plot's places are in attic/quarantine/old-plot/. These are the centres, in map px, of real
 // buildings that Plot 2.0's places stand on (story/ledger/places.md); the regions, like the inner harbour, stay.
 const REAL_BUILDINGS = {
   "the causeway gate": [6400, 6298], "the long hall": [6806, 5774], "Hangar Two": [7279, 5789], "the Plot Room": [6952, 6164],

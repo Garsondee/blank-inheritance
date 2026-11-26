@@ -136,4 +136,4 @@ test("mistakes are refused, not guessed at", () => {
 /* ---------------------------------------------------------------- the numbers the scenes already told the GM */
 
 // The tests that read the old plot's people (the DCs the old scenes gave, the old roster's foes and founder) are retired with them (D154, card bi-a67, 2026-11-23): the whole
-// original is quarantine/tests/tier1-npc-generator.test.mjs.
+// original is attic/quarantine/tests/tier1-npc-generator.test.mjs.

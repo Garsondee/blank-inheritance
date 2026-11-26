@@ -29,4 +29,4 @@ test("ChoiceInvented has real, non-empty localized text", () => {
 });
 
 // 1 test(s) that read the old plot's content are retired with it (D154, card bi-a67, 2026-11-23); the whole
-// original is quarantine/tests/tier3-inline-trigger-dispatch-contract.test.mjs.
+// original is attic/quarantine/tests/tier3-inline-trigger-dispatch-contract.test.mjs.

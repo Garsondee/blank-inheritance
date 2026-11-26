@@ -1111,7 +1111,7 @@ New questions will be asked one step at a time, as each step reaches them.
 ## 11. Files
 
 - **This plan:** `design/opening-titles.md`. **The prompts:** `design/opening-titles-prompts.md`.
-- **Decisions:** `quarantine/ideas/story/bible/LEDGER.md` #37. **Tracking:** GitHub #204.
+- **Decisions:** `attic/quarantine/ideas/story/bible/LEDGER.md` #37. **Tracking:** GitHub #204.
 - **The source analysis:** `artwork/title-sequences/reference/source-op/` (gitignored).
 - **Style references and drops:** `artwork/title-sequences/opening/` (gitignored).
 - **Fonts:** `third-party/fonts/` (gitignored), logged in `CREDITS.md`.

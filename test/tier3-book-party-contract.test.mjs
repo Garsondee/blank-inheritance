@@ -82,7 +82,7 @@ test("Let them choose builds a choice on The City from Book pages, and a page wi
   // of data/campaign/ is never shipped.
   assert.match(book, /fetchModuleJson\("data\/campaign\/campaign\/scene-set\.json"\)/);
   // (The old opening's own entry in scene-set.json was checked here until the old plot was retired, D154; the original
-  // is kept in quarantine/tests/.)
+  // is kept in attic/quarantine/tests/.)
   assert.match(book, /return reason \? offMapLabel\(reason\) : null;/);
 });
 
