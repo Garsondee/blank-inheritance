@@ -54,43 +54,39 @@ with any of them as that person would.
 
 ## Twelve files beside it
 
-- `HOW-WE-WRITE.md` is the one page every writer reads before starting a job on the story (C122): the rules
-  that held, today's ways of working, and where to look in the long documents below.
-- `TEAM.md` is how the agents work together (D152 to D155, 22 November): who owns what, the line every scene goes
-  down from the plan to the live server, when a scene is done, and how the old plot leaves the live server.
-- `HOUSE-STYLE.md` is my reading of what you respond to, built from your own notes. Its heart is on
-  `HOW-WE-WRITE.md`, and the whole is read when a task needs it. Correct it whenever it is wrong.
-- `ART.md` is the pictures: the look, how each is made, and the chosen ones, each tied to its section of
-  `DEPTH.md`.
-- `references/KINGMAKER.md` is a study of Paizo's Kingmaker, from level 1 to 20: what twenty levels hold, a yardstick to
-  measure any Book of ours by, and Book One measured against it (C37); then, in Part Two, Book One beside
-  Kingmaker's first five levels, and how Paizo puts a level together (C43). It is a review, so it changes nothing
-  in `DEPTH.md` until you decide.
-- `references/GM-CORE.md` is a study of the Starfinder GM Core, done in nine steps and now complete: how Paizo means a GM to
-  work, and what that means for our story (C45). Its short version is at the top, and step 9 lists every issue it
-  found in one register, each marked for the narrative or the mechanics pass (D133). It is a review too, and
-  changes nothing.
-- `references/SF2E-ADVENTURE-COMPARISON.md` is a study of Murder in Metal City, Paizo's boxed adventure for Starfinder's second
-  edition, done in steps: how Paizo lays out and fleshes out a scene that roleplayers can investigate (C54). Its
-  first five scenes were read one at a time (C55), and the rest is read by lesson (C58). It leads to two documents
-  of their own, a checklist for whether each scene is "Paizo Content Complete" (D134) and recommendations on
-  `DEPTH.md`. It is a review, and changes nothing.
-- `SCENE-MECHANICS.md` is the plan (D139, from C58, taken as recommended in D143): how each scene's mechanics are to
-  be written into `DEPTH.md`, in a syntax of our own, so that the reader can show you the full version of every
-  scene. It was built on 22 November (C62): the check reads it with `tools/card.mjs`, and the reader draws it.
-- `PAIZO-CONTENT-COMPLETE.md` is the checklist run against every scene (D134): twelve core questions, a short list
-  for each of eleven kinds of scene, three questions for Foundry (D145), and what the studies found as a whole. It
-  changes nothing in `DEPTH.md`; what it finds goes into the recommendations.
-- `../attic/story/RECOMMENDATIONS.md` (in the attic since C137) holds what belongs to the whole of Book One and to no single scene (written 22 November): the
-  gallery, the handouts, each level's counts, the page before the Induction, the pace, the machines and the cast,
-  with your four decisions in it (D148 to D151). It changes nothing in `DEPTH.md` by itself.
-- `FRAME-SCALE.md` is the study of the machines (C66, D151): a hybrid system of our own for Frame-scale combat, for
-  SF2E and for Foundry, worked one step at a time and tested in raw numbers. Step 1, what we start from, is done.
-- `FOUNDERS.md` is a proposal for the four founders (C56, C57): how history treated them, what two hundred years
-  did, what each carries that the six can help with, and the best ending, in which all four hand the six the
-  Directorate. It also weighs an outside reader's two lists. The fixes for the first, and your two marks on The
-  offer, are in `DEPTH.md` already (D138); the founders and the second list wait for your yes. Once they are in,
-  this file is archived.
+- `HOW-WE-WRITE.md` is the one page every writer reads before starting a job on the story (C122): the rules that
+held, today's ways of working, and where to look in the long documents below. - `TEAM.md` is how the agents work
+together (D152 to D155, 22 November): who owns what, the line every scene goes down from the plan to the live
+server, when a scene is done, and how the old plot leaves the live server. - `HOUSE-STYLE.md` is my reading of
+what you respond to, built from your own notes. Its heart is on `HOW-WE-WRITE.md`, and the whole is read when a
+task needs it. Correct it whenever it is wrong. - `ART.md` is the pictures: the look, how each is made, and the
+chosen ones, each tied to its section of `DEPTH.md`. - `references/KINGMAKER.md` is a study of Paizo's Kingmaker,
+from level 1 to 20: what twenty levels hold, a yardstick to measure any Book of ours by, and Book One measured
+against it (C37); then, in Part Two, Book One beside Kingmaker's first five levels, and how Paizo puts a level
+together (C43). It is a review, so it changes nothing in `DEPTH.md` until you decide. - `references/GM-CORE.md` is
+a study of the Starfinder GM Core, done in nine steps and now complete: how Paizo means a GM to work, and what
+that means for our story (C45). Its short version is at the top, and step 9 lists every issue it found in one
+register, each marked for the narrative or the mechanics pass (D133). It is a review too, and changes nothing. -
+`references/SF2E-ADVENTURE-COMPARISON.md` is a study of Murder in Metal City, Paizo's boxed adventure for
+Starfinder's second edition, done in steps: how Paizo lays out and fleshes out a scene that roleplayers can
+investigate (C54). Its first five scenes were read one at a time (C55), and the rest is read by lesson (C58). It
+leads to two documents of their own, a checklist for whether each scene is "Paizo Content Complete" (D134) and
+recommendations on `DEPTH.md`. It is a review, and changes nothing. - `SCENE-MECHANICS.md` is the plan (D139, from
+C58, taken as recommended in D143): how each scene's mechanics are to be written into `DEPTH.md`, in a syntax of
+our own, so that the reader can show you the full version of every scene. It was built on 22 November (C62): the
+check reads it with `tools/card.mjs`, and the reader draws it. - `PAIZO-CONTENT-COMPLETE.md` is the checklist run
+against every scene (D134): twelve core questions, a short list for each of eleven kinds of scene, three questions
+for Foundry (D145), and what the studies found as a whole. It changes nothing in `DEPTH.md`; what it finds goes
+into the recommendations. - `../attic/story/RECOMMENDATIONS.md` (in the attic since C137) holds what belongs to
+the whole of Book One and to no single scene (written 22 November): the gallery, the handouts, each level's
+counts, the page before the Induction, the pace, the machines and the cast, with your four decisions in it (D148
+to D151). It changes nothing in `DEPTH.md` by itself. - `FRAME-SCALE.md` is the study of the machines (C66, D151):
+a hybrid system of our own for Frame-scale combat, for SF2E and for Foundry, worked one step at a time and tested
+in raw numbers. Step 1, what we start from, is done. - `../attic/story/FOUNDERS.md` (in the attic since C137) is a
+proposal for the four founders (C56, C57): how history treated them, what two hundred years did, what each carries
+that the six can help with, and the best ending, in which all four hand the six the Directorate. It also weighs an
+outside reader's two lists. The fixes for the first, and your two marks on The offer, are in `DEPTH.md` already
+(D138); the founders and the second list wait for your yes. Once they are in, this file is archived.
 
 ## The rest is machinery
 

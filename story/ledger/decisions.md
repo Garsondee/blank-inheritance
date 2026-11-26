@@ -1344,7 +1344,7 @@ status: fixed
 says: The founders knew that the people the first rift took were alive, and that people can be saved. So Rupiah, Anabala, Shucks and even Hyuck have spent the two hundred years since doing dangerous research on rifts in secret, creating new ones, to bring the taken home. It is a wonderfully inverted world: the people most charged with preventing a second rift have been secretly researching how to open more, only to rescue the people trapped by the first. And it is the four founders who enable Baldwin to cause the real Second Impact: they did the research that he never could.
 topic: the-four
 from: C77
-in: pending, P1.8, P1.9, P1.11, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ransom, F8, doc:../attic/story/RIFTS.md, doc:FOUNDERS.md
+in: P1.8, P1.9, P1.11, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ransom, F8, doc:../attic/story/RIFTS.md, doc:../attic/story/FOUNDERS.md
 status: fixed
 
 ## D169 · At the range, a mad pilot can cost the six their first Hit Points

@@ -2039,7 +2039,9 @@ about how the city treats mitflits, and keeps what she does to herself.
 **Who they are.** Hyuck, Rupiah, Shucks and Anabala: a gnoll, an elf, a skeleton and a mitflit, the four
 adventurers of the old campaign, two hundred years on. In 4726 they signed the charter that made the Directorate.
 The world knows them by an approved picture of four tall, handsome humans. Each has a profile of their own below,
-with what is theirs alone.
+with what is theirs alone. They are there to be eclipsed by the six in the end, and they turn up in the last fight
+with strong effect. Turned into allies, all four could unlock the best ending, in which they put the six in charge
+of the Directorate (C56).
 
 **What they want.** To bring home everyone the first rift took. They have worked at it in secret for two hundred
 years.
@@ -2089,7 +2091,8 @@ years.
 <!-- /built -->
 
 **Who he is.** A founder, though nobody says so: a gnoll, who talks to his ancestors. On the island he is the Test
-Pilot, in the worst machine on the island. What the four share, their life and their secrets, is in the profile of
+Pilot, in the worst machine on the island. He has changed bodies so often, by his people's custom, that he has a
+crowd on his back and in his ears (C56). What the four share, their life and their secrets, is in the profile of
 the four founders, above.
 
 **What he wants.** Pilots who are harder to kill.
@@ -2130,9 +2133,10 @@ the four founders, above.
 
 <!-- /built -->
 
-**Who he is.** A founder: a whisper elf and an oracle. On the island he is the administrator, the elf at the end
-of the platform, and the stern one. At night, incognito, he plays his instrument in the city. What the four share,
-their life and their secrets, is in the profile of the four founders, above.
+**Who he is.** A founder: a whisper elf and an oracle, of noble birth, who went adventuring in Otari to avoid
+being dragged back into an official role, and in the end fell into one (C56, D135). On the island he is the
+administrator, the elf at the end of the platform, and the stern one. At night, incognito, he plays his instrument
+in the city. What the four share, their life and their secrets, is in the profile of the four founders, above.
 
 **What he wants.** The island still paid for next year.
 
@@ -2239,8 +2243,10 @@ their secrets, is in the profile of the four founders, above.
 
 <!-- /built -->
 
-**Who she is.** A founder: a mitflit, the Council's engineer, who designed the Frames. What the four share, their
-life and their secrets, is in the profile of the four founders, above.
+**Who she is.** A founder: a mitflit, the Council's engineer, who designed the Frames. She has a lot on her
+shoulders: her scattered people, the secret of what they can make, which she keeps for them (D107), and a demon
+(Part One, section 5; C56). What the four share, their life and their secrets, is in the profile of the four
+founders, above.
 
 **What she wants.** To give her people the chance to go home.
 

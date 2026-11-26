@@ -378,41 +378,38 @@ confirmed, and the steps below are stages 1 to 3 and 7 of the line in `TEAM.md`,
 the edition.
 
 1. **Gather.** Name the scene, its kind and its level. Brief on everything it names (`plot.mjs brief`); read the
-   scene and every section it leans on; read its records in the ledger (plan, secrets, voices, cards, places,
-   spine) and her notes and marks on it; look at its pictures in `ART.md`; run `plot.mjs card` on it, for what it
-   already has in Foundry; take the fingerprint of the edition. A proposal still waiting for her answer that would
-   change the scene (today, the additions to Book One in `FOUNDERS.md`) is put to her with the scene's description,
-   so that she decides both at once, and the scene is not stamped while it waits. The scene's working file is
-   `scenes/<section id>.md`, and it is kept: it is the record of why the scene is ready.
-2. **The narrative pass** (D133). The checklist's narrative questions, core and kind. Each force in the scene is
-   read against its voice (would they do this?); each secret it plants or lets out is read against
-   `ledger/secrets.md`, so that nothing comes out early; its place is read against `ledger/places.md`, and a new
-   place, or one that must move, is sent to the Map Agent (section 14), never sited here; what the six can see,
-   change and sway is written. Findings are numbered and weighed, each with a direction of mine (◇). What is small
-   I decide (section 9, rule 3); what is hers is asked, with its brief.
-3. **The mechanics pass** (D133). The checklist's mechanics questions, and the scene's mechanics card, in the syntax
-   of `SCENE-MECHANICS.md`, with the gallery entries it needs: checks with their skills, DCs from GM Core's table for
-   the level, and their four results; each person's attitude, what moves it, and what each step gives; fights with
-   their foes by level, the threat for six worked out by the check, the ground, the net; chases and other subsystems
-   with numbers for six; clues with their roads counted; handouts; what it pays; and a time. Creatures and rules are
-   looked up, never remembered. Every person, creature and hazard it names has a gallery entry with its Statblock
-   line (D145).
-4. **The new edition** (section 10a). The old edition copied into `archive/editions/`; the ledger first; the scene
-   and its card changed by script; every new or changed paragraph read back from the file; the check passing;
-   every quotation found.
-5. **The in-depth description.** A report written to be read on its own: what the scene is now, from the ground up
-   (who is there, what they want, what they do, and what it puts in front of the players); what changed in each
-   pass, and why; the checklist's verdict, question by question; the numbers for six; what it has in Foundry, and
-   what is still asked of whom; what is still hers to decide, each with its brief; and where to look in the
-   reader. It is kept in the scene's file too, thinned (D183): there it points to the scene in `DEPTH.md` for what
-   the scene is, and keeps only what `DEPTH.md` does not hold.
-6. **The stamp** (D153). When the scene is on the live server and the Boss has seen it there (`TEAM.md`, stage 7),
-   the Boss runs `validate <section> --note C67`, and the stamp is written into the scene's file. Her stamp is no
-   longer needed: "I don't want anything to get in the way of you being able to call a scene done" (C67). `validate`
-   refuses a scene that is not complete: one with anything still to finish, or still open in Foundry (D145). From
-   then on the scene's words change only with a note: hers, or a finding from her reading of the scene, which she
-   still does for every scene before it is run at the table; nothing in it changes silently. The reader shows the
-   stamp as a seal, Ready to play (the Plot Agent, 22 November).
+scene and every section it leans on; read its records in the ledger (plan, secrets, voices, cards, places, spine)
+and her notes and marks on it; look at its pictures in `ART.md`; run `plot.mjs card` on it, for what it already
+has in Foundry; take the fingerprint of the edition. A proposal still waiting for her answer that would change the
+scene (the founders' additions to Book One, still waiting for her, in `../attic/story/FOUNDERS.md`) is put to her
+with the scene's description, so that she decides both at once, and the scene is not stamped while it waits. The
+scene's working file is `scenes/<section id>.md`, and it is kept: it is the record of why the scene is ready. 2.
+**The narrative pass** (D133). The checklist's narrative questions, core and kind. Each force in the scene is read
+against its voice (would they do this?); each secret it plants or lets out is read against `ledger/secrets.md`, so
+that nothing comes out early; its place is read against `ledger/places.md`, and a new place, or one that must
+move, is sent to the Map Agent (section 14), never sited here; what the six can see, change and sway is written.
+Findings are numbered and weighed, each with a direction of mine (◇). What is small I decide (section 9, rule 3);
+what is hers is asked, with its brief. 3. **The mechanics pass** (D133). The checklist's mechanics questions, and
+the scene's mechanics card, in the syntax of `SCENE-MECHANICS.md`, with the gallery entries it needs: checks with
+their skills, DCs from GM Core's table for the level, and their four results; each person's attitude, what moves
+it, and what each step gives; fights with their foes by level, the threat for six worked out by the check, the
+ground, the net; chases and other subsystems with numbers for six; clues with their roads counted; handouts; what
+it pays; and a time. Creatures and rules are looked up, never remembered. Every person, creature and hazard it
+names has a gallery entry with its Statblock line (D145). 4. **The new edition** (section 10a). The old edition
+copied into `archive/editions/`; the ledger first; the scene and its card changed by script; every new or changed
+paragraph read back from the file; the check passing; every quotation found. 5. **The in-depth description.** A
+report written to be read on its own: what the scene is now, from the ground up (who is there, what they want,
+what they do, and what it puts in front of the players); what changed in each pass, and why; the checklist's
+verdict, question by question; the numbers for six; what it has in Foundry, and what is still asked of whom; what
+is still hers to decide, each with its brief; and where to look in the reader. It is kept in the scene's file too,
+thinned (D183): there it points to the scene in `DEPTH.md` for what the scene is, and keeps only what `DEPTH.md`
+does not hold. 6. **The stamp** (D153). When the scene is on the live server and the Boss has seen it there
+(`TEAM.md`, stage 7), the Boss runs `validate <section> --note C67`, and the stamp is written into the scene's
+file. Her stamp is no longer needed: "I don't want anything to get in the way of you being able to call a scene
+done" (C67). `validate` refuses a scene that is not complete: one with anything still to finish, or still open in
+Foundry (D145). From then on the scene's words change only with a note: hers, or a finding from her reading of the
+scene, which she still does for every scene before it is run at the table; nothing in it changes silently. The
+reader shows the stamp as a seal, Ready to play (the Plot Agent, 22 November).
 
 **What a scene needs in Foundry** (D145, from C62). A scene is complete only with its place on the map, its
 background image, and a statblock for everybody and everything in it. Each is made by the agent whose job it is, and
