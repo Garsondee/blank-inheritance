@@ -219,13 +219,13 @@ wins wherever the two differ.*
   that person. **Location files are untouched this wave:** the Location Editor owns `data/locations/*.json`
   (`design/location-editor.md`), and what a place's sheet should show is a separate call.
 - **The Casebook is generated from canon, 2026-10-07 (D080).** Every section after Part Zero is derived by
-  `tools/casebook/derive.mjs` and drawn by `render.mjs` (with `style.mjs`): the world by entity, the plan by Book and
+  `attic/tools/casebook/derive.mjs` and drawn by `render.mjs` (with `style.mjs`): the world by entity, the plan by Book and
   chapter, the threads, the questions and their roads, her calls (her words, newest first), what is still hers, and the
   ideas. `build.mjs` exports `buildCasebook()`, and `--repo` writes the Markdown copy to `data/generated/casebook.md`.
   Part Zero (every Episode One scene) is unchanged (`detail.mjs`). The rule that shapes it: **every fact has exactly one
   record on the page** (an open one under "Still hers", else in its chapter if the table is told it there, else at its
   entity) and is only pointed at by id anywhere else; the build reports any fact it would place twice or not at all, and
-  `test/casebook-generated.test.mjs` counts the records on the finished page (942 facts, each once, after the first
+  `attic/test/casebook-generated.test.mjs` counts the records on the finished page (942 facts, each once, after the first
   merges). The hand-written outline moved to `quarantine/casebook/content/` and nothing reads it except the coverage
   proof (`casebook-coverage.mjs`: 729 of 729 items still have a home in canon or a written reason). **The claude.ai copy
   of the Casebook is not republished yet:** it lags canon until she asks.
@@ -555,7 +555,7 @@ candidate. Past the event horizon, everything is faint pencil.
 past events, Episode One scenes (linked to the Casebook's per-scene pages), chapter beats, clocks that fill, and reveal
 marks. Selecting an item draws a line from the event to where the table learns it.
 
-**Look.** Clean, in the Casebook's palette (its tokens move from `tools/casebook/head.html` into a shared
+**Look.** Clean, in the Casebook's palette (its tokens move from `attic/tools/casebook/head.html` into a shared
 `tokens.css`).
 - Ink is solid, accepted ink carries a tick, pencil is outlined, open is dashed with a "?", provisional is hatched,
   and cut is struck and hidden.
@@ -819,7 +819,7 @@ Chapter 1 is skipped: it's built.
 
 **Changed**
 - `tools/story/lib.mjs` and `story.mjs`.
-- `tools/casebook/build.mjs`: Parts One to Four are generated from canon.
+- `attic/tools/casebook/build.mjs`: Parts One to Four are generated from canon.
 - `tools/scene-edits/pre-edit.mjs`, `.claude/settings.json`, `canon/README.md`, `test/canon.test.mjs`, `package.json`.
 
 **Reused**

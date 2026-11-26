@@ -58,3 +58,14 @@ under its old path: `design/node-registry.md` is now `attic/design/node-registry
 | `reviews/ui-ux-review-2026-10-25.md` | The review of the Scene Runner era's interface that led to the GM Book (25 Oct) | Its subject was replaced; the Book keeps its three rules in code |
 | `ideas/` | The idea bank: 48 entries (23 Aug to 31 Oct), its README and its schema | Old (D76); design documents and comments that cited entries as provenance now point here |
 | `tools/art-review/` | Applied catchphrase edits to the old scenes (`canon/scenes`) and built their art review page (30 Sep) | Its target went to quarantine (D154); nothing ran or tested it |
+
+## Batch 3: old tools, with their own tests (26 November 2026)
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `tools/casting/`, `test/casting/` | A contact sheet of candidate portraits for casting (26 Sep) | Nothing ran it, and its Python test had no npm script, so it never ran |
+| `tools/plot2/`, `test/plot2-pack.test.mjs` | The Plot 2.0 briefing pack of 13 Nov, copied from canon before the plot had DEPTH.md | DEPTH.md is the plot's one source (D124) |
+| `tools/npc-gaps/`, `test/npc-gaps.test.mjs` | An NPC art-gap tracker of the Scene Runner era, diffing the old roster against the asset registry | The old roster went to quarantine (D154); its report, `data/generated/npc-asset-gaps.json`, follows with the shipped data |
+| `tools/casebook/`, `test/casebook-generated.test.mjs`, `test/casebook-part-zero.test.mjs` | The Casebook, generated from canon (canon D080): the whole old plot as one page, and Part Zero's scenes in full | Canon era (D76); its last build, `data/generated/casebook.md`, follows with the shipped data. Its gitignored build output stays at `tools/casebook/out/` until someone deletes it |
+| `tools/qc-bot/`, `test/qc-bot/`, `reviews/qc/`, `design/qc-bot.md` | The QC bot (14 Oct): a scheduled cloud agent proposing improvements to the old Episode One's scenes, its tools, briefing (`PROTOCOL.md`) and creator prompt (`CREATOR-PROMPT.md`), its reports and her decisions, its design | Old plot (D76; its memory note is filed under Old plot only); the npm scripts `qc` and `test:qc` went with it. Its cloud routine reads the pushed branch and is checked by the Boss; two `origin/qc/2026-10-14-*` branches remain on the remote. Its gitignored page stays at `reviews/qc/inbox.html` until someone deletes it |
+| `.claude/commands/qc-merge.md` | The `/qc-merge` slash command: bring the QC bot's reports home, take her decisions, merge what she accepted | It ran `tools/qc-bot/qc.mjs`, now in the attic; moved by the Boss, since `.claude/` is the Boss's (D189) |

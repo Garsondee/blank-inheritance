@@ -53,8 +53,6 @@
     "npc-library": "node tools/npc-agent/compendium.mjs",
     "npc-agent:check": "node tools/npc-agent/agent.mjs rebuild --check && node tools/reference-extract/hazard-building.mjs --check",
     "check:npc-agent": "node tools/npc-agent/foundry-check.mjs",
-    "qc": "node tools/qc-bot/qc.mjs",
-    "test:qc": "node test/support/run-tests.mjs test/qc-bot",
     "objectives": "node tools/objectives/pull.mjs",
     "stages": "node tools/stage-places/pull.mjs",
     "locations": "node tools/location-sync/sync.mjs",
