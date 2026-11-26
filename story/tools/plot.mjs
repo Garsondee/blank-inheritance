@@ -35,6 +35,7 @@ import { buildOverview, whereIs } from './overview.mjs';
 import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
 import { harvestMarks, answerMark, describeMarks, readingSummary } from './reader/ledger.mjs';
 import { cmdPlaces } from './places.mjs';
+import { sitingChecks } from './places-check.mjs';
 import { recordCounts, describeCounts, plant, score, watchPacket, recordWatch, watchLines, WATCH } from './watch.mjs';
 import { refreshProfiles, OPEN, CLOSE } from './profiles.mjs';
 
@@ -96,8 +97,17 @@ function buildState(root, r) {
   return lines.join('\n');
 }
 
-function cmdBuild(root) {
+/** The check, with each 2.0 scene's siting judged against ledger/places.md (places-check.mjs; the Map Agent, 2026-11-26). */
+function check(root) {
   const r = runChecks(root);
+  const s = sitingChecks(root);
+  r.errors.push(...s.errors);
+  r.warnings.push(...s.warnings);
+  return r;
+}
+
+function cmdBuild(root) {
+  const r = check(root);
   write(root, 'ledger/STATE.md', buildState(root, r));
   console.log('written  ledger/STATE.md');
   return r;
@@ -481,7 +491,7 @@ function cmdProfiles(root) {
 }
 
 const cmd = args[0];
-if (cmd === 'check') { const r = runChecks(ROOT); printResult(r); recordRun(ROOT, r); if (r.errors.length) process.exit(1); }
+if (cmd === 'check') { const r = check(ROOT); printResult(r); recordRun(ROOT, r); if (r.errors.length) process.exit(1); }
 else if (cmd === 'warnings') console.log(describeCounts(ROOT));
 else if (cmd === 'plant') cmdPlant(ROOT);
 else if (cmd === 'watch') cmdWatch(ROOT);
