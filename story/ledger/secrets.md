@@ -363,7 +363,7 @@ holders: nobody. Manako noticed the noughts forty years ago, and never knew why.
 table: B1.C4/bell-street
 six: B1.C4/bell-street
 world: never
-roads: B1.C1.E1.S5, B1.C1.E1.S8, B1.C1.E2.S7, B1.C2.E3.S2, B1.C3/kiris-card-and-her-show, B1.C4/the-discredited-papers, B1.C4/bell-street, B1.C2.E4.S6
+roads: B1.C1.E1.S5, B1.C1.E1.S8, B1.C1.E2.S7, B1.C2.E3.S2, B1.C2.E4.S2, B1/the-night-tram, B1.C3/kiris-card-and-her-show, B1.C4/the-discredited-papers, B1.C4/bell-street, B1.C2.E4.S6
 pays: At Bell Street somebody finally does what it asks, and it stops. At the Second Impact all twenty ring, nineteen stop, and it goes on.
 rests: E-hill, E-six-changes, E-envoy-dawnflower, E-envoy-dawn-bell
 mark: ◆ D13, D69, D72 · ◇ its history since Whale Night; the blind day
@@ -381,16 +381,16 @@ rests: E-nineteen, E-envoy-shot, E-envoy-event-declared
 mark: ◆ D56 · ◇ nineteen; the minute; the reason
 
 ## S-envoy · What happened in Bell Street last spring
-truth: The thing that stood in Bell Street was the Watcher's first attempt to come as a guest, at one of Aoi's open evenings. Constable Hori, three weeks in the city, heard one bell and fired. His first shot killed Aoi. No magic of any kind was found.
+truth: The thing that stood in Bell Street, the first Child of the Watcher, was the Watcher's first attempt to come as a guest, at one of Aoi's open evenings. Constable Hori, three weeks in the city, had been told by the officers he served with that the bells ring for danger, and that people near Bell Street listen for one. He heard one bell, the Dawnflower, asking for calm, and fired. His first shot killed Aoi. No magic of any kind was found.
 cover: A séance: a cult raised a monster, and the Directorate shot a woman.
 holders: Manako · Kiri and the Soldier, who were there · Hori · the police file.
 table: B1.C2.E4.S2
 six: B3.C11/four-directions
 world: B1.C4/bell-street
-roads: B1.C1.E1.S2, B1.C1.E1.S8, B1.C2.E3.S2, B1.C2.E4.S2, B1.C4/the-booking-office, B1.C4/bell-street, B3.C11/four-directions
+roads: B1.C1.E1.S2, B1.C1.E1.S8, B1.C2.E3.S2, B1.C2.E4.S2, B1/the-night-tram, B1.C4/the-booking-office, B1.C4/bell-street, B3.C11/four-directions
 pays: Bell Street is played on its anniversary, in front of the man it was done to.
 rests: E-envoy, E-envoy-doll, E-envoy-shot, E-two-trials
-mark: ● the Envoy · ◆ D56 · ◇ that Hori heard the Dawnflower
+mark: ● the Envoy · ◆ D56, C141 (that Hori heard the Dawnflower)
 
 ## S-call · Something under the city is calling
 truth: The buried ship has called for its sister for nine thousand years, loudly enough to be heard from other worlds. It is why the Watcher came, why people from other worlds live in Kurose, and why not all of them mean well.

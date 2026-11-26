@@ -1015,7 +1015,7 @@ what: **The Envoy.** The next table has it by the minute
 mark: ● · ◆
 told: P1.14
 key: yes
-line: The Envoy: on a day of no bells the Watcher tries to say hello in Bell Street. A constable fires, and Manako's wife Aoi is killed.
+line: The Envoy, the first Child of the Watcher: on a day of no bells the Watcher tries to say hello in Bell Street. A constable fires, and Manako's wife Aoi is killed.
 
 ## E-envoy-nought · The count is nought
 when: 4920-04-14T00:00 | 14 Gozran 4920, All day
@@ -1031,13 +1031,13 @@ told: P1.14
 
 ## E-envoy-doll · The broken doll
 when: 4920-04-14T19:41 | 14 Gozran 4920, 19:41
-what: Something shaped like a broken doll lurches out between the trestles. The Watcher has watched people gather kindly to look at it for two years, and has built itself a body to come as a guest
+what: Something shaped like a broken doll, the first Child of the Watcher, lurches out between the trestles. The Watcher has watched people gather kindly to look at it for two years, and has built itself a body to come as a guest
 record: Sixty witnesses
 told: P1.14
 
 ## E-envoy-shot · Hori fires, and Aoi is killed
 when: 4920-04-14T19:42 | 14 Gozran 4920, 19:42
-what: Constable Hori, three weeks in the city, has come to see what the crowd is. Where he comes from, a bell means alarm. He hears one start, sees the thing, and fires. His first shot kills Aoi. He fires again, and the thing comes apart into nothing
+what: Constable Hori, three weeks in the city, has come to see what the crowd is. The officers he serves with have told him that the bells ring for danger, and that near Bell Street people keep an ear out for one. He hears one start, sees the thing, and fires. His first shot kills Aoi. He fires again, and the thing comes apart into nothing
 record: The police file
 told: P1.14
 

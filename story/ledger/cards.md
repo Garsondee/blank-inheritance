@@ -450,7 +450,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S2, B1.C1.E1.S8
 kind: person
 names: Hori | Constable Hori | the night watchman
 is: The constable who fired in Bell Street, and now a night watchman.
-told: P1.14, B1/the-people-of-book-one, B1.C4/bell-street, P1/hori
+told: P1.14, B1/the-people-of-book-one, B1.C2.E4.S2, B1.C4/bell-street, P1/hori
 
 ## sumida · Inspector Sumida
 kind: person
@@ -828,7 +828,7 @@ told: P1.4, B1.C3/the-wall-trap
 
 ## unrung · The Unrung
 kind: thing
-names: the Unrung | hostiles
+names: the Unrung | hostiles | the Children of the Watcher
 is: The city's word for the things the Watcher makes.
 told: B1/what-the-thing-in-the-sky-learns, B1.C2
 

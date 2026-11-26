@@ -28,6 +28,13 @@ pages are about twenty-five thousand, and are kept light on purpose.
   scenes that are not written yet.
 - **Brackets are for you alone.** Wherever something is a mystery to the players, it is told as they will meet it,
   and then the brackets say what it really is and why it is there.
+- **It is your book, and it tells you every secret.** Part One tells the whole history, the parts your players
+  will never learn as well as the rest. Each secret says when it comes out: *the table learns it* is when your
+  players do, *the six* when their characters do, and *the world* when Kurose does. A secret marked *never* is
+  never told, and can still be played: its `pays:` line in `ledger/secrets.md` says how. A secret learned over
+  several scenes is dated by the first.
+- **(On purpose.** A bracket that opens with these words marks a choice that may look like a weakness to a reader,
+  and says why it was made.
 - **The six belong to their players.** Where the story reaches them, it describes what is in front of them and
   what tends to follow from each choice. It does not say what they do.
 - **Book One is written to be run.** It has a part on how it is built, a card at the end of every scene, and a
@@ -36,8 +43,8 @@ pages are about twenty-five thousand, and are kept light on purpose.
   table is near them.
 
 **How to mark it up.** Read it in the reader, and mark any passage green, yellow or red, with a note if you like;
-or write a note anywhere, beginning with **IB:**. A scene that is live and checked is stamped ready to play, and
-from then on its words change only with a note from you, or a finding from your own reading of it.
+or write a note anywhere, beginning with **IB:**. A scene that has been seen working on the live server is sealed.
+Its words can still change to make the story better, but only with a note, and it is sealed again afterwards.
 
 ## The whole plot on one page
 
@@ -78,7 +85,7 @@ behind a door. The campaign ends by opening it.
 **Where it stands.** Book One is written to be run: scenes in order, a card on each, and a record of every choice.
 It is at most about forty evenings, a year or so of play. Every day ends with liberty: each of the six goes where
 they like, to one of ten haunts, and about three nights in ten turn out to be the plot. Each scene goes down a
-line of its own, from this page to the live server, and is stamped ready to play once it is live and checked
+line of its own, from this page to the live server, and is sealed once it has been seen working on the live server
 (D153). Which scenes are there today is kept on the state board, `ledger/STATE.md`. Books Two to Five are an
 outline with the good ideas in it, and each is written in depth when your table is a few weeks away from it, never
 sooner. Your old campaign is kept as a source in `sources/`, for the flashbacks. The pictures are being redone in
@@ -1110,7 +1117,11 @@ panic was the weapon. Had the town held still, a hundred and sixty people would 
 vault would never have been opened. The four worked that out eleven years later. By then the discount was habit,
 and to reverse it would have meant telling the city that it killed three times as many of its own as the whale
 did. So the one bell that calls for calm has been laughed at for a hundred and twenty-four years, for being right.
-Remember that when a bell rings in a tea house in Episode One, and everybody but one old man ignores it.)
+And because the Bell Office records it, though it does not count it, the narrow column at the edge of every strip
+since 4790 is the city's one honest witness to its own worst nights: set beside any other record, it says where
+the harm really came from. Book One puts it in front of your players at the bell-post and in Bell Street by
+daylight, and Brother Calder keeps its table. Remember that when a bell rings in a tea house in Episode One, and
+everybody but one old man ignores it.)
 
 ### What the night left behind
 
@@ -1555,19 +1566,20 @@ spring, and everybody was easy.
 The thing in the sky had been watching these evenings for two years: people gathering, kindly, to look at it. That
 night, for the first time in its existence, it tried to come as a guest. It made itself a body, out of the Sap in
 the basins. It had never made one before, and it built what it had seen people look at fondly. What lurched out
-between the trestles was something like a broken doll.
+between the trestles was something like a broken doll: the first Child of the Watcher.
 
 A minute before, one bell had begun to ring on the hill. Nobody in the street looked up, because it was only the
 Dawnflower.
 
 A constable called Hori had come down the street to see what the crowd was. He was a decent man, three weeks in
-the city, posted in from a country district. He had been told one thing about Kurose's bells: when they ring,
-something is coming. He heard a bell begin. He saw the thing. He fired. His first shot killed Aoi. He fired again,
-and the thing came apart into nothing.
+the city, posted in from a country district. The officers he served with had told him what everybody near the hill
+knows, and it is true as far as it goes: the bells ring for danger, and in Bell Street, under the hill, people
+keep an ear out for one. So he came down the street listening. He heard a bell begin. He saw the thing. He fired.
+His first shot killed Aoi. He fired again, and the thing came apart into nothing.
 
-(What Hori heard: one bell. It was the only bell on the hill that was telling him not to shoot, and because he was
-new and did not know which bell it was, it helped him pull the trigger. Anyone born in Kurose would have known the
-sound.)
+(What Hori heard: one bell. It was the only bell on the hill that was telling him not to shoot, and because he
+knew what his station had told him, and not which bell it was, it helped him pull the trigger. A little knowledge
+put him on edge at the worst possible moment. Anyone born in Kurose would have known the sound.)
 
 Then the hill went off like a struck hive. Nineteen bells: every counted bell there is, for a little under four
 minutes. Then silence.
@@ -1584,12 +1596,18 @@ in a police cell listened to all of it.
 Street, and they did not ring for it. They can see people. At eighteen minutes to eight a man's wife died in his
 arms, and for a moment every god on that hill saw what that man would now do, and where it ends. Then it went dark
 again, because the road from there runs through something they cannot see. So nineteen gods cried out in terror at
-a widower. And one, a minute before and for an hour afterwards, said: this man can still be saved.)
+a widower. And one, a minute before and for an hour afterwards, said: this man can still be saved. The one a
+minute before is the bell Hori heard, and it is not a paradox. The gods see what people are about to do, and she
+saw it a minute before the rest: a frightened constable about to fire at something that had done no harm, and the
+widower it would make. So she rang, as she always does, asking for calm, and to a man who knew only that the bells
+ring for danger, her asking sounded like the warning he had been told to listen for.)
 
 (Why nobody has seen it. Everybody in Kurose connects the nineteen bells with that night, and everybody has the
 connection wrong. The Directorate took the scene and filed it within hours: a cult raised a monster, and the hill
 rang for the monster. Nobody ever laid the Bell Office's paper strip beside the police file. Anyone who did would
-see that every bell rang after the thing was already gone. That is left for your players to find.)
+see that while the thing stood in the street one bell was ringing, and only one, and that the nineteen rang after
+it was already gone. That is left for your players to find. Chapter Two puts the strip and the file within their
+reach, and Sister Marit and Brother Calder can tell them what the one bell rings for.)
 
 Three things came of that night, besides a death.
 
@@ -2294,8 +2312,8 @@ founders, above.
   circle meets on Thursdays.
 - **4917** · Manako, fifty-eight, meets Aoi. She believes him before he has shown her anything. They marry within
   the year.
-- **14 Gozran 4920** · The Envoy: on a day of no bells the Watcher tries to say hello in Bell Street. A constable
-  fires, and Manako's wife Aoi is killed.
+- **14 Gozran 4920** · The Envoy, the first Child of the Watcher: on a day of no bells the Watcher tries to say
+  hello in Bell Street. A constable fires, and Manako's wife Aoi is killed.
 - **Summer 4920** · Two trials. Manako's circle is charged under the Calm Statute with raising a monster. Hori is
   charged with lethal force. Investigators find no magic of any kind. Both are acquitted. Hori resigns out of
   honour. Manako sits through Hori's trial, and cannot hate him.
@@ -2893,9 +2911,10 @@ boat.
 <!-- built: life (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **His life, in dates.** From the spine, as it stands.
 
-- **14 Gozran 4920, 19:42** · Constable Hori, three weeks in the city, has come to see what the crowd is. Where he
-  comes from, a bell means alarm. He hears one start, sees the thing, and fires. His first shot kills Aoi. He
-  fires again, and the thing comes apart into nothing.
+- **14 Gozran 4920, 19:42** · Constable Hori, three weeks in the city, has come to see what the crowd is. The
+  officers he serves with have told him that the bells ring for danger, and that near Bell Street people keep an
+  ear out for one. He hears one start, sees the thing, and fires. His first shot kills Aoi. He fires again, and
+  the thing comes apart into nothing.
 - **Summer 4920** · Two trials. Manako's circle is charged under the Calm Statute with raising a monster. Hori is
   charged with lethal force. Investigators find no magic of any kind. Both are acquitted. Hori resigns out of
   honour. Manako sits through Hori's trial, and cannot hate him.
@@ -2919,6 +2938,7 @@ boat.
 
 - 14. Aoi, and the night of nineteen · 4917 to 4920 (Part One)
 - Book I: The people of Book One
+- Book I, Episode Four: Bell Street by daylight
 - Book I, Chapter 4: Bell Street
 
 <!-- /built -->
@@ -4376,6 +4396,10 @@ the rift in his pocket. The two who stand apart are your two new players' own ch
 them most of a year before they know it. And it is the campaign's last picture as well as its first: that bead is
 the door that everybody comes home through.)
 
+(On purpose. Five of your players watch while one old player acts. It is five minutes, told by you as a mystery,
+and it asks nothing of anybody but Steve, who has his five lines in advance; everybody plays a recruit by the end
+of Scene 1 (D167, D99).)
+
 (What it is, for you. It is what was left when the flower was broken: the first rift, crushed and not destroyed,
 as Part One, section 8, tells. Everybody it took is behind it. History says that the rift was either destroyed or
 changed into something else, and that nobody who was there ever confirmed which. The gnoll has carried it for two
@@ -4563,6 +4587,10 @@ is somebody the six will meet, so they will know the face before they know the n
 deliberate: the founders' names, how the rift began, whose fault the seven were, what the bells cannot hear, and
 what nineteen bells rang for last spring. That last is the first real mystery of the campaign, and it is given to
 them as an old embarrassment that everybody would rather forget.)
+
+(On purpose. Twenty minutes of watching, with much told and little for the players to do, is chosen. This version
+of Golarion and this city are new to everybody at the table, and a long opening is how they are brought in: every
+surprise after it needs what it shows (C141).)
 
 (Ways it can go, and what to do.
 - **A player says their recruit was in a glimpse:** in the market crowd, on the ferry, at the Day Board. Let them,
@@ -4803,6 +4831,11 @@ archive with it when it went. It still crosses to the island at night on its kit
 Tonight it will read the note on that desk, and decide that the carriers in one section, however many the note
 counts, must be kept together at any cost. Where it lives is for the six to find: A hand on a kite, in Book Two.)
 
+(On purpose. The doctor will not say what irregular means, and nothing the six try moves him. The scene's clue
+does not rest on him. It has three roads: the note on his desk, the six comparing their words, and his refusal
+itself, which answers everything he may not say. What irregular means is answered later in Book One, in Chapter
+Four (What irregular means).)
+
 (Ways it can go, and what to do.
 - **A recruit pockets the note.** The doctor notices, as he notices everything, and asks for it back: it is his,
   and he cannot talk about it. If they keep it anyway, he writes it again when they have gone, and that is the one
@@ -4936,6 +4969,10 @@ first thread into the base. The sixth is Evangeline Bright, and this is the firs
 forward, and the joining fortnight went with it. Every speaker assumes nothing. First Period, the next scene, has
 the count, the founders' picture and Whale Night, so nobody here teaches them: each speaker points at Mister Ota
 instead.)
+
+(On purpose. Thirty minutes of speeches, on the same first evening as the Mind's Eye's twenty, is chosen and kept.
+The island has one morning to say what it usually teaches in a fortnight, and the five breaks give the players
+something to do wherever a speech would sag (C141).)
 
 (The speakers, each from their own story. Takamine is a very honest man, and his history of 4721 is still not the
 truth. He is one of the senior staff who know who the four are, but not the Council's sealed record of 4721, so
@@ -5190,6 +5227,10 @@ answered her honestly, she says, without looking up from her bench, that it is t
 Then he hands them a docket, and sends them into the city for a compound levelling bubble, quantity one. It is the
 bubble in a spirit level. Every new section is sent for it.
 
+(On purpose. The docket is a joke, and a recruit may see through it: every new section is sent for a compound
+levelling bubble, a recruit who refuses it is answered below, and either way it is what sends the six into the
+city for the Errand.)
+
 (Why she is met this early. She is the most important mitflit in the story, and by the end of the day at least one
 player will like her. Her test is not a trick. She respects competence and plain speaking more than rank, and that
 respect is the truest thing about her. It is also, far down the road, the thing that can save her.)
@@ -5205,7 +5246,7 @@ question again.)
 
 (Nobu was the boy washing glassware in 4879. He never knew what he saw, and his not knowing helped to cost a young
 chemist his career. He has been making up for it ever since, by being kind to recruits, and, without a word to
-anybody, by paying for a still.)
+anybody, by paying a still's way on the island.)
 
 (Ways it can go, and what to do.
 - **A recruit bluffs her twice.** She says nothing the second time either, and the kit stays on her bench until
@@ -7233,6 +7274,13 @@ lets them look. Three finds are in there, and the third is the one that matters.
 
 The ninth of Rova, 4797: seven, the Banker first, the Dawnflower last.
 
+(What the first find holds, for you. Read by its times, the strip of Whale Night is the whole night. The Banker
+rang an hour before anything appeared, for a fraud: the beast was Baldwin's, as the city learned eleven years
+later. The Dawnflower began as the town started for the road, and rang until dawn, longer than any bell on the
+strip. It was not ringing for the thing in the bay. It was asking a running town to stand still, and the panic was
+the weapon (S-whale-night). Nobody in the back room reads it that way, and nobody tells them. A table that wonders
+about it has a road to Flashback 7, and at Flashback 5 knows which bell it is listening to.)
+
 The third day of this term: count nought. And in a narrow column at the edge of the strip, which is ruled off from
 the rest: the Dawnflower, eleven minutes. On the next day's strip, just after midnight, one stroke: the Empress.
 
@@ -7326,9 +7374,10 @@ knight who has stopped being answered.
 - **Landings.** *The form:* **nineteen and a refusal**, or **twenty**, one of them pressed for. *The strips:*
   **all three finds**, **some**, or **none**. With all three the six hold the first fact that the Directorate does
   not: the hill has failed before. *Calder:* **shown the column**, or not. Shown, he gives them his memorandum,
-  and before the fortnight is out he sends them a table as well: the Dawnflower has rung at every one of these.
-  *Dame Sabine:* what they said to a knight who has stopped being answered. It moves the hill, one way or the
-  other.
+  and before the fortnight is out he sends them a table as well: the narrow column set beside the city's worst
+  nights since the strips began. The Dawnflower has rung at every one of them, longest on Whale Night, and on each
+  it began before the worst of the harm was done. *Dame Sabine:* what they said to a knight who has stopped being
+  answered. It moves the hill, one way or the other.
 - **Kept back.** What the nineteen rang for: nobody on the hill or at the Bell Office can say, and the six never
   learn it (S-nineteen).
 
@@ -8037,6 +8086,14 @@ One bell at forty-one. A woman dead at forty-two. Nineteen bells at forty-three,
 So the hill did not ring for the monster. Do not help them with what it did ring for. Everybody in the city who
 has ever thought about it at all assumes it rang late.)
 
+(What the one bell means, and how they can learn it. When the first Child of the Watcher stood in Bell Street, one
+bell was ringing, and only one: the Dawnflower. What it rings for is no secret on the hill. Sister Marit will tell
+anyone who asks that Sarenrae's bell asks for calm, when someone can still be saved; and Brother Calder's table,
+if they have it, shows it ringing on each of the city's worst nights, before the worst of the harm. A table that
+sets those beside the sum holds what nobody in Kurose has said aloud: the hill gave no warning of the thing at
+all, and the one bell that rang was asking the street not to strike. Let them say it. Why the hill could not see
+it waits for Bell Street (S-bells-blind).)
+
 **The queue.** Ten yards from that tram pole, a hundred people are shouting at an insurer's grille. Every policy
 in the harbour pays out on a red count, and the count on the third was nought. No count, no claim. A lighterman
 with nothing left of his boat but the tiller wants to know what, in that case, he has been paying for. Then
@@ -8054,7 +8111,8 @@ the stave of the split crate with the Salt Dogs' chalk on it.
 
 **Hori.** He is not hard to find. He is the night watchman at the tram depot, he bows to uniforms, and nobody has
 asked him anything in a year. If the six ask him now, he gives them half of it. He had been three weeks in the
-city. He had been told that when the bells ring, something is coming. And he heard a bell begin.
+city. The officers at his station had told him, in his first week, that the bells ring for danger, and that in
+Bell Street people keep an ear out for one. So he went down the street listening, and he heard a bell begin.
 
 (A table that has also read the strip knows which bell he heard. If they tell him, it does to him what you would
 expect: the one bell on that hill that was asking him not to shoot is the one that made him fire. He says very
@@ -8087,10 +8145,10 @@ frightened people, or to a night watchman who has not been asked anything in a y
 **To run it.** About forty minutes, in two or three places.
 
 - **Levers.** The public record. The police file, by Sumida or by Banba. The tram pole, on a Thursday. The night
-  watchman.
+  watchman. Sister Marit, or Calder's table, for what the one bell rings for.
 - **Landings.** *The sum:* **done**, or not: a bell at forty-one, a shot at forty-two, nineteen bells at
-  forty-three. *Hori:* **asked**, and **told which bell**, or left alone. *Banba:* what he was shown in exchange.
-  *The queue:* what they told it.
+  forty-three. *The one bell:* **read**, by Sister Marit or Calder's table, or not. *Hori:* **asked**, and **told
+  which bell**, or left alone. *Banba:* what he was shown in exchange. *The queue:* what they told it.
 - **Kept back.** What the nineteen rang for: nothing in the file says, and nobody they ask can tell them; the sum
   is the table's to do (S-nineteen).
 
@@ -10734,8 +10792,9 @@ answer, and a table that has Hirata's notebook has half of it already.)
 
 (Why the Dawnflower. It is ringing for the same reason it has rung at every one of these: frightened people are
 about to strike something that has done no harm. Your players have met it five times before tonight: laughed at in
-a classroom, laughed at over tea, ignored on the net, also heard at a fish market, and found in a ledger. Tonight
-is the first time it could occur to them to do what it says.)
+a classroom, laughed at over tea, ignored on the net, also heard at a fish market, and found in a ledger; and a
+table that did the sum in Episode Four knows it as the one bell that rang when the first Child of the Watcher
+stood in this street. Tonight is the first time it could occur to them to do what it says.)
 
 (A crumb, for later. One pilot of the Duty Lance would not walk into this street tonight, and found a way not to.)
 
