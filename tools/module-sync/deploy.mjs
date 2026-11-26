@@ -263,19 +263,40 @@ export async function gitInfo(repoRoot) {
  * Old material is a possible pathogen (D76): a file of the quarantine, attic/quarantine/ since it joined the attic on 26 November
  * 2026 (D189), never goes up again, whatever path it reappears at. Only the quarantine, as before: the rest of the attic holds
  * copies of live files too (a stage portrait the harvest once pulled home is byte for byte one the module ships).
+ * The old plot itself (attic/canon/ and attic/quarantine/old-plot/) was deleted for good the same day, at Ingram's word (bi-mc4):
+ * its files are gone from the tree, so the guard reads their hashes from the manifest written just before (DELETED_MANIFEST).
  * Found 2026-11-24: an outside tool moved four quarantined old-plot files back to their old paths, one of them as
  * "npc-roster (1).json", and a deploy shipped the three in data/ within seconds. Files smaller than
  * QUARANTINE_MIN_BYTES are left out: two copies of "{}" prove nothing.
  */
 export const QUARANTINE_MIN_BYTES = 64;
 
-/** Every quarantined file's content hash -> its path under attic/quarantine/ (the first, when two share content). */
+/** The manifest of the old plot deleted for good on 26 November 2026 (bi-mc4), relative to the repository. */
+export const DELETED_MANIFEST = "tools/module-sync/deleted-old-plot.json";
+
+/** That manifest ({ deleted, before, files: [{ path, sha256, sha256Blob?, bytes }], ids }), or null when there is none. */
+export function readDeletedManifest(repoRoot) {
+  const file = path.join(repoRoot, DELETED_MANIFEST);
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+}
+
+/**
+ * Every old file's content hash -> what to call it in a refusal (the first, when two share content): each file still in
+ * attic/quarantine/, by its path there, and each file of the deleted old plot, by its old path. A deleted file is known by its
+ * hash on disk and, when it differs, by its git blob's (a CRLF file on disk is LF in git, and a copy can come back either way).
+ */
 export async function quarantineIndex(repoRoot) {
-  const dir = path.join(repoRoot, "attic", "quarantine");
-  if (!existsSync(dir)) return new Map();
-  const sources = new Map([...(await listSources(dir))].filter(([, absolute]) => statSync(absolute).size >= QUARANTINE_MIN_BYTES));
   const index = new Map();
-  for (const [relative, hash] of await hashSources(sources)) if (!index.has(hash)) index.set(hash, relative);
+  const dir = path.join(repoRoot, "attic", "quarantine");
+  if (existsSync(dir)) {
+    const sources = new Map([...(await listSources(dir))].filter(([, absolute]) => statSync(absolute).size >= QUARANTINE_MIN_BYTES));
+    for (const [relative, hash] of await hashSources(sources)) if (!index.has(hash)) index.set(hash, `attic/quarantine/${relative}`);
+  }
+  const manifest = readDeletedManifest(repoRoot);
+  for (const file of manifest?.files ?? []) {
+    if (file.bytes < QUARANTINE_MIN_BYTES) continue;
+    for (const hash of [file.sha256, file.sha256Blob]) if (hash && !index.has(hash)) index.set(hash, `${file.path}, deleted for good on ${manifest.deleted}`);
+  }
   return index;
 }
 
@@ -402,11 +423,12 @@ export async function runDeploy(
   const localMaps = new Map();
   for (const channel of channels) localMaps.set(channel.name, await hashSources(channel.sources));
 
-  // 0. The quarantine (attic/quarantine/): nothing old goes up again (D76, D189), checked before any channel sends.
+  // 0. The quarantine (attic/quarantine/) and the deleted old plot (DELETED_MANIFEST): nothing old goes up again (D76, D189,
+  // bi-mc4), checked before any channel sends.
   const copies = quarantinedCopies(localMaps, await (deps.quarantineIndex ?? quarantineIndex)(config.repoRoot));
   if (copies.length) {
-    const where = copies.map((c) => `${c.channel} ${c.path} (= attic/quarantine/${c.quarantined})`).join("; ");
-    const error = `${copies.length} file(s) about to go up are copies of quarantined old material: ${where}. Take them out of the build (or change them, if they are meant to be new), then deploy again.`;
+    const where = copies.map((c) => `${c.channel} ${c.path} (= ${c.quarantined})`).join("; ");
+    const error = `${copies.length} file(s) about to go up are copies of quarantined or deleted old material: ${where}. Take them out of the build (or change them, if they are meant to be new), then deploy again.`;
     log(`REFUSED: ${error}`);
     result.errors.push(error);
     process.exitCode = 1;

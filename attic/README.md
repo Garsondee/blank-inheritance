@@ -149,3 +149,29 @@ With the auto-sync paused.
 | Old path | What it was | Why it left |
 |---|---|---|
 | `data/campaign/told-facts.json`, `data/schema/told-facts.schema.json` | The words of every fact a canon scene said out loud, built by `tools/story` for the Scene Runner's "the table knows" drawer (canon D059, 4 Oct), and its schema | Nothing live read it since the Scene Runner went (25 Oct, bi-jrj); its builder and its last readers went to the attic in batch 5a, and since D154 it held no facts. Card bi-ejw |
+
+## Deleted for good, 26 November 2026, at her word (bi-mc4)
+
+Ingram, asked about card bi-mc4 (D108: mine the quarantine, then delete it) after the board review: "Delete it for good",
+for the old plot. Git history keeps it. With the auto-sync paused.
+
+**What went (922 files, `git rm`):**
+
+| Path | What it was |
+|---|---|
+| `attic/canon/` (349) | The old plot's store, whole: its people and places (`world/`), the canon-era decisions D001 to D124 (`decisions/`), ideas, plan, questions, threads, the old Core and its ages, the loose-file judge, the re-read and its README |
+| `attic/quarantine/old-plot/` (573) | The old plot as the build had it until 23 Nov (D154): its data (415: people, places, scene briefs, challenges, audio, the old Book's data and more), its GM Book pages, scenes, challenges, encounters, objectives and subsystems (131), the old versions of five scripts that walked it (the haunts import, the playthrough, three Stagecraft checks), the demo runner and the rig's defect list as they were, the old stages, and the old scenes' geometry and shots |
+
+**What stays in `attic/quarantine/` (87 files)**, because it is not plot: `CLAUDE-2026-11-22.md` (the long CLAUDE.md, which
+CLAUDE.md sends readers to for how tools worked), its `README.md` (which still describes `old-plot/` as it was), the retired
+commands (`claude-commands/`) and output style, and the old tests (`tests/`). The rest of the attic stays as it was.
+
+**The deploy's guard still refuses the deleted files.** `tools/module-sync/deleted-old-plot.json`, written just before the
+deletion, holds each file's path, its sha256 on disk, the sha256 of its git blob where the two differ (a CRLF file on disk is LF
+in git), its size, and the old ids. `deploy.mjs#quarantineIndex` reads it beside what stays in `attic/quarantine/`, so a byte
+copy that an outside tool brings back is refused, by its old path; `tools/module-sync/old-plot-check.mjs` reads the old ids from
+it. `test/module-sync/deploy.test.mjs` proves both, with a file brought back from git history.
+
+**To recover any of it:** the commit before the deletion is `0a51a1e2` (the manifest's `before`). One file:
+`git show 0a51a1e2:attic/canon/world/<file>`; a folder back into the tree: `git checkout 0a51a1e2 -- attic/canon/plan`. It is
+old material (D76): read it for a fact, never copy its wording, and never put it back in the build (the guard would refuse it).

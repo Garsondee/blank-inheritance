@@ -1059,3 +1059,7 @@ the same 290 files before and after. `core/scene-brief.mjs` stays: it loads, thr
 **Batch 5c** (26 November) moved `data/campaign/told-facts.json` and its schema into the attic: every reader the
 inventory found (`tools/story/lib.mjs`, `tools/timeline/serve.mjs`, two tests) had gone in batches 3 and 5a, and no
 module code reads it, by name or by a path built at run time.
+
+**Deleted for good** (26 November, at her word, bi-mc4): `attic/canon/` and `attic/quarantine/old-plot/`, 922 files, with
+`git rm`; the commit before is `0a51a1e2`. The deploy's guard and the old-plot check read their hashes and ids from
+`tools/module-sync/deleted-old-plot.json`. What is not plot stays in `attic/quarantine/` (87 files).

@@ -12,9 +12,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { runDeploy, videoSources } from "../../tools/module-sync/deploy.mjs";
 import { captureConsole } from "../support/capture-console.mjs";
@@ -604,6 +605,84 @@ test("deploy: tiny quarantined files stop nothing, since two copies of '{}' prov
   } finally {
     await repo.cleanup();
   }
+});
+
+// The old plot was deleted for good on 26 November 2026 (bi-mc4): its files are gone from the tree, and the guard knows them by
+// the manifest written just before (tools/module-sync/deleted-old-plot.json). A CRLF file on disk is LF in git, so a copy can come
+// back either way: the manifest holds both hashes.
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const manifestOf = (files) => JSON.stringify({ deleted: "2026-11-26", card: "bi-mc4", before: "abcd1234", files, ids: ["npc-roster"] });
+
+test("deploy: a file of the deleted old plot is REFUSED by its manifest hash, as it was on disk (CRLF) or as git holds it (LF)", async () => {
+  const crlf = '{\r\n  "id": "npc-roster",\r\n  "note": "the old plot\'s roster, deleted for good: it must never go up again"\r\n}\r\n';
+  const lf = crlf.replace(/\r\n/g, "\n");
+  const manifest = manifestOf([{ path: "attic/quarantine/old-plot/data/campaign/npc-roster.json", sha256: sha(Buffer.from(crlf)), sha256Blob: sha(Buffer.from(lf)), bytes: Buffer.byteLength(crlf) }]);
+  for (const [how, content] of [["as on disk", crlf], ["as in git", lf]]) {
+    const repo = await repoTree({ "tools/module-sync/deleted-old-plot.json": manifest, "data/campaign/npc-roster (1).json": content });
+    const server = fakeServer();
+    try {
+      const { result, exitCode } = await deploy(config(repo.root), server);
+      assert.equal(result.ok, false, how);
+      assert.equal(exitCode, 1, how);
+      assert.equal(server.calls.uploadFiles.length, 0, `nothing sent (${how})`);
+      assert.ok(result.errors[0].includes("data campaign/npc-roster (1).json (= attic/quarantine/old-plot/data/campaign/npc-roster.json, deleted for good on 2026-11-26)"), result.errors[0]);
+    } finally {
+      await repo.cleanup();
+    }
+  }
+});
+
+test("deploy: tiny files of the deleted old plot stop nothing either", async () => {
+  const repo = await repoTree({ "tools/module-sync/deleted-old-plot.json": manifestOf([{ path: "attic/canon/x.json", sha256: sha(Buffer.from("{}")), bytes: 2 }]) });
+  const server = fakeServer();
+  try {
+    const { result } = await deploy(config(repo.root), server);
+    assert.equal(result.ok, true, "the harness's own '{}' files still go up");
+  } finally {
+    await repo.cleanup();
+  }
+});
+
+test("REAL MANIFEST: an old-plot file brought back from git history is REFUSED wherever it lands", async (t) => {
+  const { execFileSync } = await import("node:child_process");
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, "tools/module-sync/deleted-old-plot.json"), "utf8"));
+  assert.equal(manifest.card, "bi-mc4");
+  const entry = manifest.files.find((f) => f.path === "attic/quarantine/old-plot/data/campaign/npc-roster.json");
+  assert.ok(entry, "the old roster is in the manifest");
+  let bytes;
+  try {
+    bytes = execFileSync("git", ["-C", ROOT, "cat-file", "blob", `${manifest.before}:${entry.path}`], { maxBuffer: 1 << 28 });
+  } catch {
+    t.skip(`git history does not have ${manifest.before} here (a shallow clone?)`);
+    return;
+  }
+  assert.equal(sha(bytes), entry.sha256Blob ?? entry.sha256, "git's copy is the one the manifest names");
+  const repo = await repoTree({ "tools/module-sync/deleted-old-plot.json": JSON.stringify(manifest), "module/blank-inheritance/data/npc-roster.json": bytes });
+  const server = fakeServer();
+  try {
+    const { result } = await deploy(config(repo.root), server);
+    assert.equal(result.ok, false);
+    assert.equal(server.calls.uploadFiles.length, 0, "nothing sent");
+    assert.ok(result.errors[0].includes("module data/npc-roster.json (= attic/quarantine/old-plot/data/campaign/npc-roster.json, deleted for good on 2026-11-26)"), result.errors[0]);
+  } finally {
+    await repo.cleanup();
+  }
+});
+
+test("REAL MANIFEST: every file it names is gone from the tree, each has a sha256 and a size, and it gives the old-plot check its ids", () => {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, "tools/module-sync/deleted-old-plot.json"), "utf8"));
+  assert.ok(manifest.files.length > 900, `${manifest.files.length} files`);
+  for (const f of manifest.files) {
+    assert.match(f.path, /^attic\/(canon|quarantine\/old-plot)\//, f.path);
+    assert.match(f.sha256, /^[0-9a-f]{64}$/, f.path);
+    if (f.sha256Blob) assert.match(f.sha256Blob, /^[0-9a-f]{64}$/, f.path);
+    assert.ok(Number.isInteger(f.bytes) && f.bytes >= 0, f.path);
+    assert.equal(existsSync(path.join(ROOT, f.path)), false, `${f.path} is back in the tree`);
+  }
+  assert.ok(manifest.ids.includes("npc-roster") && manifest.ids.length > 1000, `${manifest.ids.length} ids`);
+  const check = readFileSync(path.join(ROOT, "tools/module-sync/old-plot-check.mjs"), "utf8");
+  assert.match(check, /deleted-old-plot\.json/, "old-plot-check reads its ids from the manifest");
+  assert.doesNotMatch(check, /"attic", "quarantine", "old-plot"/, "and no longer from the deleted folder");
 });
 
 // No person's art goes up under their name (H11). Found 2026-11-24 (bi-a8g): an old stager, run by hand, put two dozen

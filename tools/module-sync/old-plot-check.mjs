@@ -5,7 +5,8 @@
  *   node tools/playtest/pt.mjs build --no-art --no-video --no-audio && node tools/book/push-rig.mjs
  *   node tools/module-sync/old-plot-check.mjs [--port 30100]
  *
- * The old ids are read from attic/quarantine/old-plot/ (every JSON file's `id`, its file name, and the ids in the old scene-set and
+ * The old ids are read from the manifest of the old plot deleted for good on 26 November 2026 (tools/module-sync/deleted-old-plot.json,
+ * bi-mc4), walked, before the deletion, from attic/quarantine/old-plot/ (every JSON file's `id`, its file name, and the ids in the old scene-set and
  * stages). As the GM it checks: no live synced document (Actor, JournalEntry, Scene) comes from an old id; the "Old plot
  * (retired)" folders hold the old documents, unflagged but for the retired record, hidden from players, scenes off the
  * navigation; a second sync changes none of them; the GM Book has no episode and shows none; the landing scene is the 2.0 lobby
@@ -35,9 +36,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // the build was deployed shortly before this run; anything made before the last hour is not this sync's
 const STARTED = Date.now() - 60 * 60 * 1000;
 
-// --- the old ids, from the attic's quarantine----------------------------------------------------------------------------------------
-const OLD = path.join(repo, "attic", "quarantine", "old-plot");
-const oldIds = new Set();
+// --- the old ids, from the manifest of the deleted old plot (written before the deletion, by this check's own walk) ---------------
+const manifest = JSON.parse(fs.readFileSync(path.join(here, "deleted-old-plot.json"), "utf8"));
+const oldIds = new Set(manifest.ids);
 const walkIds = (v) => {
   if (Array.isArray(v)) return v.forEach(walkIds);
   if (v && typeof v === "object") {
@@ -45,33 +46,13 @@ const walkIds = (v) => {
     Object.values(v).forEach(walkIds);
   }
 };
-const walkDir = (dir) => {
-  if (!fs.existsSync(dir)) return;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walkDir(p);
-    else if (e.name.endsWith(".json")) {
-      oldIds.add(e.name.replace(/\.json$/, ""));
-      try {
-        const data = JSON.parse(fs.readFileSync(p, "utf8"));
-        // the whole-file ids only, except the registries whose entries are each a synced document, and the old GM Book, whose
-        // scene ids key The Story So Far's pages and whose handoutIds name the Papers (step 3)
-        if (/scene-set\.json$|stages\.json$|npc-roster\.json$/.test(e.name) || p.includes(`${path.sep}book${path.sep}`)) walkIds(data);
-        else if (typeof data?.id === "string") oldIds.add(data.id);
-      } catch { /* not JSON we can read: its file name is enough */ }
-    }
-  }
-};
-walkDir(path.join(OLD, "data"));
-walkDir(path.join(OLD, "module"));
-walkDir(path.join(OLD, "canon"));
 // what the 2.0 build still has wins: an id the live build ships is not an old id (the lobby landing, the-city hub, test beds)
 const liveIds = new Set();
 for (const f of [path.join(repo, "data", "campaign", "scene-set.json"), path.join(repo, "module", "blank-inheritance", "stagecraft", "stages.json")]) {
   try { const before = oldIds.size; const keep = new Set(oldIds); oldIds.clear(); walkIds(JSON.parse(fs.readFileSync(f, "utf8"))); for (const id of oldIds) liveIds.add(id); oldIds.clear(); keep.forEach((id) => oldIds.add(id)); void before; } catch { /* absent */ }
 }
 for (const id of liveIds) oldIds.delete(id);
-console.log(`old ids from the attic's quarantine: ${oldIds.size} (live ids kept out: ${liveIds.size})`);
+console.log(`old ids from the deleted old plot's manifest: ${oldIds.size} (live ids kept out: ${liveIds.size})`);
 
 // --- the rig ----------------------------------------------------------------------------------------------------------------
 const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new", protocolTimeout: 900000, args: ["--window-size=1600,1000", "--enable-unsafe-swiftshader"], defaultViewport: { width: 1600, height: 1000 } });
