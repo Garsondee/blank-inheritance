@@ -12,7 +12,7 @@
             "type": "command"
           },
           {
-            "command": "node tools/story/pre-edit.mjs",
+            "command": "node tools/house/pre-edit.mjs",
             "timeout": 15,
             "type": "command"
           }
