@@ -45,7 +45,7 @@
 
 **Worth avoiding:** the relationship with her commander as the explanation for her competence. The series entangles the two; her expertise stands on its own and should.
 
-**Where it might attach:** this campaign has a founding disaster, a redaction system in design, and an institution with clearance levels (`design/harvest-inference.md`, `ideas/entries/redacted-document-chain.json`, `design/strategy-layer.md`'s Clearance rungs). **An expert NPC whose answers are gated by a rung the party can see is a way to make a clearance system dramatic rather than administrative.** Whether one exists is the user's call; `design/npc-social-intel.md`'s Facts-with-reveal-triggers is the existing machinery for it.
+**Where it might attach:** this campaign has a founding disaster, a redaction system in design, and an institution with clearance levels (`design/harvest-inference.md`, `attic/ideas/entries/redacted-document-chain.json`, `design/strategy-layer.md`'s Clearance rungs). **An expert NPC whose answers are gated by a rung the party can see is a way to make a clearance system dramatic rather than administrative.** Whether one exists is the user's call; `design/npc-social-intel.md`'s Facts-with-reveal-triggers is the existing machinery for it.
 
 ---
 

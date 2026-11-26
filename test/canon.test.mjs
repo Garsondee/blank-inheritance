@@ -1,4 +1,4 @@
-// The canon tree (design/story-data-refactor.md, canon/README.md), 2026-09-27.
+// The canon tree (attic/design/story-data-refactor.md, canon/README.md), 2026-09-27.
 //
 // Two layers. First, the real tree passes every rule. Second, each rule is proven to fire on a small synthetic
 // model, so a rule that quietly stops working fails here rather than letting old or unapproved material through.

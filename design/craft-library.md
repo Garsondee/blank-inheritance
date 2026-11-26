@@ -2,7 +2,7 @@
 
 *Written 2026-09-13. This is the index to the sixteen craft reference documents in `design/`. It exists to answer one question quickly: **I am about to write something — which documents should I read first?** Use §1 as a lookup table, not as reading material. The library covers narrative theory, game and TTRPG design, and fantasy/science-fiction writing convention, gathered because this campaign's own design was already arriving at a lot of it independently and it is worth having the theory alongside the instinct.*
 
-*Nothing in this library is a decision document. No document here overrides `quarantine/ideas/story/blank-inheritance-v4.md`, the per-entity bible at `quarantine/ideas/story/bible/`, `design/campaign-arc.md`, or any entry in `data/campaign/open-questions.json`. Where a library document touches a live design question it names it and stops.*
+*Nothing in this library is a decision document. No document here overrides `quarantine/ideas/story/blank-inheritance-v4.md`, the per-entity bible at `quarantine/ideas/story/bible/`, `attic/design/campaign-arc.md`, or any entry in `data/campaign/open-questions.json`. Where a library document touches a live design question it names it and stops.*
 
 ---
 
@@ -19,7 +19,7 @@ Find the row that matches the task. Read the **primary** documents in full befor
 | **A quest, Contact, side plot or objective** | `quests-objectives-and-threads.md`, `agency-and-player-choice.md` §6 (storylets) | `mystery-and-investigation-design.md`, `pacing-and-the-responsive-campaign.md` §2 (delayed consequence) |
 | **A mystery, clue, reveal or investigation thread** | `mystery-and-investigation-design.md`, `ttrpg-campaign-and-session-craft.md` §3 (Three Clue Rule) | `narrative-theory-foundations.md` §4 (anomaly before question) |
 | **A session or chapter** | `ttrpg-campaign-and-session-craft.md`, `pacing-and-the-responsive-campaign.md` | `strategy-and-downtime-design.md` (if downtime is in it), `japanese-narrative-conventions.md` §2 (jo-ha-kyū, and that it nests) |
-| **A choice, dilemma or branch point** | `agency-and-player-choice.md`, `pacing-and-the-responsive-campaign.md` §5 (the checklist) | `mechanics-as-meaning.md`, `directorate-discipline.md` (outside this library — disobeying a direct order specifically) |
+| **A choice, dilemma or branch point** | `agency-and-player-choice.md`, `pacing-and-the-responsive-campaign.md` §5 (the checklist) | `mechanics-as-meaning.md`, `attic/design/directorate-discipline.md` (outside this library — disobeying a direct order specifically) |
 | **A rule, mechanic or subsystem** | `rpg-systems-design.md`, `mechanics-as-meaning.md` | `design-layers.md` (outside this library), `reference/srd/` for exact SF2E wording |
 | **Downtime, the strategy layer, an economy** | `strategy-and-downtime-design.md` | `rpg-systems-design.md`, `mechanics-as-meaning.md` §7 (a game is about what it pays for) |
 | **Character creation, progression, a sheet** | `character-creation-and-progression.md` | `rpg-systems-design.md`, `induction.md` (outside this library) |

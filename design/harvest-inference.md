@@ -101,13 +101,13 @@ say so rather than flattening everything to the same certainty.
 
 - **No sentiment analysis of ordinary chat.** Roleplay text is not parsed for meaning. The three
   signals above are structured (rolls) or explicit (links) on purpose — free text is what Ingram's
-  own commentary and the private journals (`ideas/entries/player-and-gm-journals-context-ingestion.json`)
+  own commentary and the private journals (`attic/ideas/entries/player-and-gm-journals-context-ingestion.json`)
   are for, not something to infer over.
 - **No auto-resolution of tier 3.** Stated twice because it is the one rule most likely to be
   "improved" into silent guessing later. Don't.
 
 ---
 
-*Related: `ideas/entries/chat-log-knowledge-base.json` (#42); `design/objectives.md`;
+*Related: `attic/ideas/entries/chat-log-knowledge-base.json` (#42); `design/objectives.md`;
 `design/ux-doctrine.md` §10.2 (the four-source corpus, and the confidence-marker principle this
 extends); `tools/module-sync/sync-harvest.mjs`.*

@@ -42,4 +42,19 @@ under its old path: `design/node-registry.md` is now `attic/design/node-registry
 | `harvest/notebook.json` | The party notebook as the old world held it | A copy nothing read |
 | `harvest/stage-art-p1b686fde87aa.webp` | One stage picture pulled from the old world | A copy nothing read |
 | `harvest/stage-places.json` | Her stage places on the old world (`npm run stages` keeps the live record in `harvest/stage-places/`) | A copy nothing read |
-| `.beads/hooks/post-checkout.backup`, `post-merge.backup`, `pre-push.backup` | Copies of the git-lfs hooks that `bd init` replaced (18 Oct) | Git never runs a `.backup` |
+| `.beads/hooks/post-checkout.backup`, `post-merge.backup`, `pre-push.backup` | Backups of three git hooks, made when `bd init` installed its own (18 Oct) | Git never runs a `.backup` |
+
+## Batch 2: old, and named only by documents or tests (26 November 2026)
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `ROADMAP.md` | September's technical roadmap (Foundry sync, the simulator, the map) | Planning lives on the board; only the old front page linked it |
+| `design/design-bible.md` | The original pitch, kept unchanged since September | Old plot (D76) |
+| `design/campaign-arc.md` | The old plot's campaign arc, with the design principles it grew ("penalties cost risk, never choice") | Old plot (D76); its story went to canon on 31 Oct (canon D100); links in the Craft Library and the research shelves now point here |
+| `design/directorate-discipline.md` | An old-plot mechanic written from canon D053 (29 Sep) | Old plot (D76) |
+| `design/story-data-refactor.md` | The canon tree's design (canon D047) | Canon era (D76); the canon tree goes in a later batch |
+| `design/episode-one-redesign.md` | The old plot's Episode One, reimagined (19 Sep) | Old plot (D76) |
+| `design/playtests/2026-10-07-c1e1-dryrun/` | The first confidence run, a dry run on the old Episode One (6 to 7 Oct, 9 files) | Old plot (D76); the scorecard keeps its row, and new runs still go to `design/playtests/` |
+| `reviews/ui-ux-review-2026-10-25.md` | The review of the Scene Runner era's interface that led to the GM Book (25 Oct) | Its subject was replaced; the Book keeps its three rules in code |
+| `ideas/` | The idea bank: 48 entries (23 Aug to 31 Oct), its README and its schema | Old (D76); design documents and comments that cited entries as provenance now point here |
+| `tools/art-review/` | Applied catchphrase edits to the old scenes (`canon/scenes`) and built their art review page (30 Sep) | Its target went to quarantine (D154); nothing ran or tested it |

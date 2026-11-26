@@ -4,7 +4,7 @@
 complete. An audit, using the Craft Library and the two research shelves to generate the actual
 questions, asked before signoff — not to demand perfection, but to make sure everything gets
 **considered**. Full raw research behind the curated list below lives in
-[scene-audit-question-bank.md](scene-audit-question-bank.md), so nothing found while building this
+[scene-audit-question-bank.md](../attic/design/scene-audit-question-bank.md), so nothing found while building this
 gets lost even where it didn't make the working checklist.*
 
 ---
@@ -520,7 +520,7 @@ what's noise, and whether the §7 mechanism is the right shape before any of it 
 
 ---
 
-*Related: [scene-audit-question-bank.md](scene-audit-question-bank.md) (the full raw research this
+*Related: [scene-audit-question-bank.md](../attic/design/scene-audit-question-bank.md) (the full raw research this
 distills); [craft-library.md](craft-library.md) (the source documents); [scene-simulation-testing.md](scene-simulation-testing.md)
 (the heavier tier this sits beneath); [approvals-desk.md](approvals-desk.md) and [data-ownership.md](data-ownership.md)
 (the sign-off and field-ownership conventions §7 borrows from); `data/campaign/open-questions.json`

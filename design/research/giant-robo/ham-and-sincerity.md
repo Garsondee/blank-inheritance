@@ -59,4 +59,4 @@
 
 **Related on this shelf:** [what-makes-it-tick.md](what-makes-it-tick.md), [epithets-and-name-calling.md](epithets-and-name-calling.md), [the-recurring-antagonist-engine.md](the-recurring-antagonist-engine.md), [characters/tetsugyu.md](characters/tetsugyu.md).
 
-**Related in this project:** `design/pacing-and-the-responsive-campaign.md`, `design/prose-craft-and-naming.md` §1, `design/dialogue-and-character-voice.md`, `design/campaign-arc.md`.
+**Related in this project:** `design/pacing-and-the-responsive-campaign.md`, `design/prose-craft-and-naming.md` §1, `design/dialogue-and-character-voice.md`, `attic/design/campaign-arc.md`.

@@ -1,4 +1,4 @@
-// Tier 1 — travel-animation (Layer 1 of ideas/entries/road-network-routing.json).
+// Tier 1 — travel-animation (Layer 1 of attic/ideas/entries/road-network-routing.json).
 //
 // The claim these tests hold up: sceneCalibration reads a REAL scene's
 // tiles and gets the scale, the origin offset, AND the tile anchor right.

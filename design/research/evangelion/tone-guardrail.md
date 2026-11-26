@@ -76,4 +76,4 @@
 
 **Related on this shelf:** every file — this one governs all of them. Start with [what-makes-it-tick.md](what-makes-it-tick.md).
 
-**Related in this project:** `design/pacing-and-the-responsive-campaign.md` (the sawtooth and the scheduled relax beat), `design/ttrpg-campaign-and-session-craft.md` (safety tools), `design/campaign-arc.md`, [design/research/giant-robo/ham-and-sincerity.md](../giant-robo/ham-and-sincerity.md).
+**Related in this project:** `design/pacing-and-the-responsive-campaign.md` (the sawtooth and the scheduled relax beat), `design/ttrpg-campaign-and-session-craft.md` (safety tools), `attic/design/campaign-arc.md`, [design/research/giant-robo/ham-and-sincerity.md](../giant-robo/ham-and-sincerity.md).

@@ -4,7 +4,7 @@
 (`design/propaganda-manga-prompts.md`), Ingram's first art has arrived, and **page 1 renders in both editions** from
 `data/manga/issue-01.json` with the first slice of the tool, `tools/manga/` (§5.6). Ingram's brief is quoted in §1.
 Everything else here is Claude's proposal and can be vetoed. Tracked as the idea `propaganda-manga`
-(`ideas/entries/propaganda-manga.json`). The detailed research lives on its own shelf, `design/research/manga/`; this
+(`attic/ideas/entries/propaganda-manga.json`). The detailed research lives on its own shelf, `design/research/manga/`; this
 document is the plan and the summary.
 
 **In short:** a short black-and-white manga that the Directorate itself publishes to recruit young people. It
@@ -679,7 +679,7 @@ issues follow the players themselves, their own deeds tidied into approved faces
 
 - **This plan:** `design/propaganda-manga.md`. **The prompts and page scripts:** `design/propaganda-manga-prompts.md`.
 - **The research shelf:** `design/research/manga/`, linted by `test/manga-research.test.mjs`.
-- **The idea:** `ideas/entries/propaganda-manga.json`.
+- **The idea:** `attic/ideas/entries/propaganda-manga.json`.
 - **The script:** `data/manga/issue-01.json` (schema `data/schema/manga-issue.schema.json`). **The tool:**
   `tools/manga/` (README there), tested by `test/manga/`.
 - **Ingram's cast sheets:** `artwork/manga/design-sheets/`. **Claude's in-tray:** `artwork/manga/in-tray/`, filed into

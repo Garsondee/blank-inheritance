@@ -65,7 +65,7 @@ The series never finished. Its reputation rests on an arc that was designed to b
 ## 6. Two more transferable production facts **[U]**
 
 - **The side story made during a gap.** The *Ginrei* specials exist because the main line stalled. A short, lighter, single-character session between arcs is a real tool for a campaign that loses momentum — with the caveat from [ham-and-sincerity.md](ham-and-sincerity.md) §3 that our tone rules put comedy in the main line rather than in a quarantine.
-- **Scope honestly.** A production intending three years took six and did not finish. **[R]** The relevant comparison for us is the eight-chapter arc already sketched in `design/campaign-arc.md`: the question worth asking of any plan is not whether it is good but whether it can be finished at the rate the table actually plays.
+- **Scope honestly.** A production intending three years took six and did not finish. **[R]** The relevant comparison for us is the eight-chapter arc already sketched in `attic/design/campaign-arc.md`: the question worth asking of any plan is not whether it is good but whether it can be finished at the rate the table actually plays.
 
 ---
 
@@ -73,4 +73,4 @@ The series never finished. Its reputation rests on an arc that was designed to b
 
 **Related on this shelf:** [what-makes-it-tick.md](what-makes-it-tick.md) §12, [characters/zangetsu.md](characters/zangetsu.md), [characters/big-fire.md](characters/big-fire.md), [characters/the-big-nine.md](characters/the-big-nine.md), [ham-and-sincerity.md](ham-and-sincerity.md).
 
-**Related in this project:** `design/campaign-arc.md`, `design/objectives.md`, `design/pacing-and-the-responsive-campaign.md`, `design/npc-social-intel.md`.
+**Related in this project:** `attic/design/campaign-arc.md`, `design/objectives.md`, `design/pacing-and-the-responsive-campaign.md`, `design/npc-social-intel.md`.

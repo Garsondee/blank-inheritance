@@ -1,7 +1,7 @@
 /* Blank Inheritance — the personal terminal, and the Director's console.
  *
  * Prototype-only, same rules as console.js. Second pass at
- * ideas/entries/phone-app-suite.json: the first pass built a small
+ * attic/ideas/entries/phone-app-suite.json: the first pass built a small
  * draggable phone with a pixel-art OS, and the user reviewed it live and
  * changed course on both counts — "very modern" (the small floating
  * window IS the generic modern-app-mockup form factor, regardless of

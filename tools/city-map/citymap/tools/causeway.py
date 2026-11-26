@@ -5,7 +5,7 @@ road, ALLOWED to cross open water via a costed bridge span
 (citymap.ops.router's new sea-aware mode) when land alone can't reach.
 
 Scope, stated plainly: this is NOT wired to "place an offshore structure
-first" the way ideas/entries/offshore-construction.json's own phase (c)
+first" the way attic/ideas/entries/offshore-construction.json's own phase (c)
 originally envisioned it (routing a driveway FROM a newly-built offshore
 building). No tool in this live-editing stack places a single freestanding
 structure yet (Phase 9's arrays place repeated footprints along a baseline,

@@ -9,7 +9,7 @@
  * two things that should be free to move.
  *
  * What IS new here is `subSeed`. The map generator's whole updatability story
- * (see ideas/entries/procedural-city-map-generator.json) rests on being able to
+ * (see attic/ideas/entries/procedural-city-map-generator.json) rests on being able to
  * regenerate any SUBTREE of the world identically — terrain, then roads, then
  * one specific block's parcels — without a global counter whose value depends
  * on generation order. `subSeed` derives a child seed from a parent seed plus a

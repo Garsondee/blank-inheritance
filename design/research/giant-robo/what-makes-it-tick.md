@@ -80,7 +80,7 @@
 
 **[R]** The question is load-bearing because it is never answered rhetorically — it is answered by what the characters do, and the ending is bittersweet rather than triumphant because the honest answer was "no, and we did it anyway".
 
-**[U]** A campaign-level question of this kind is worth having: a single sentence the whole story is asking, which the table answers by playing rather than by debating. Whether ours has one is a matter for `design/campaign-arc.md` and the user, not for this shelf.
+**[U]** A campaign-level question of this kind is worth having: a single sentence the whole story is asking, which the table answers by playing rather than by debating. Whether ours has one is a matter for `attic/design/campaign-arc.md` and the user, not for this shelf.
 
 ## 11. The real villain is poor communication
 
@@ -104,4 +104,4 @@
 
 **Related on this shelf:** [ham-and-sincerity.md](ham-and-sincerity.md), [the-recurring-antagonist-engine.md](the-recurring-antagonist-engine.md), [the-buried-atrocity.md](the-buried-atrocity.md), [series-shape-and-unmade-arcs.md](series-shape-and-unmade-arcs.md).
 
-**Related in this project:** `design/campaign-arc.md`, `design/visual-identity.md`, `design/science-fiction-and-mecha-conventions.md`, `design/pacing-and-the-responsive-campaign.md`.
+**Related in this project:** `attic/design/campaign-arc.md`, `design/visual-identity.md`, `design/science-fiction-and-mecha-conventions.md`, `design/pacing-and-the-responsive-campaign.md`.

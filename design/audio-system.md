@@ -471,7 +471,7 @@ theme — Session 0/1 has no combat-capable antagonist on stage yet (see below):
 |---|---|---|
 | "Main Title" | The campaign's own cold open | It is *called* Main Title. The Road In's soundscape plays it once, straight through, under all six arrival montages — an overture, not a mood loop. **Moved 2026-09-24** to From Up Here, the new opening GM speech ahead of The Road In (`episode-c1e1--from-up-here.json`); The Road In now plays "Mirai e no Kibou" instead, unreserved. |
 | "JINTETSU no Toujou" | Section Nine's first fight (flood-tunnel) | The party's very first combat gets a track of its own rather than a shuffle from the 27-track battle pool. Title translates roughly to "\<name\>'s Entrance" — fits six centipedes erupting out of the sludge better than anything generic. |
-| "A Crystalline Night Sky" | The cicada-stencil motif (`ideas/entries/cicada-motif.json`) | Reserved *ahead of use* — not spent in Session 0/1 (see below), so it can never be discovered sitting in the mystery pool's shuffle before the thread that owns it is ready for its own cue. |
+| "A Crystalline Night Sky" | The cicada-stencil motif (`attic/ideas/entries/cicada-motif.json`) | Reserved *ahead of use* — not spent in Session 0/1 (see below), so it can never be discovered sitting in the mystery pool's shuffle before the thread that owns it is ready for its own cue. |
 
 **The cicada mark gets sound design, not scoring.** The stencil recurs across
 `the-road-in` and `the-errand` as a small, unexplained, deep-violet mark —

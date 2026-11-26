@@ -1,6 +1,6 @@
 // Tier 1 — the demo mode's pure walk (core/demo.mjs). What a step actually
 // DOES is Foundry-touching and lives in foundry/demo-runner.mjs, verified
-// live per ideas/entries/ui-demo-walkthrough-system.json's own "never
+// live per attic/ideas/entries/ui-demo-walkthrough-system.json's own "never
 // mocked" rule; this is only the shape of "which step, can it advance".
 
 import { test } from "node:test";

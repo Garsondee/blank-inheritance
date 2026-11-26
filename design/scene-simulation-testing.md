@@ -142,7 +142,7 @@ found live this session.
 ## 6a. The first run — against predictions, not after them
 
 Run 2026-09-09, same session the predictions in §5 were committed. Full transcript is
-`docs/simulations/episode-c1e1--intake-medicals-2026-09-09.md`; excerpted findings below.
+`attic/docs/simulations/episode-c1e1--intake-medicals-2026-09-09.md`; excerpted findings below.
 
 ### Predictions vs. what happened
 

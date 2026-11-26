@@ -1,4 +1,4 @@
-// A scene rebuilt in canon/ (design/story-data-refactor.md) has two rules that used to fight: canon's own check
+// A scene rebuilt in canon/ (attic/design/story-data-refactor.md) has two rules that used to fight: canon's own check
 // requires data/scene-briefs|challenges/<id>.json to be a byte-identical copy of canon/scenes|challenges/<id>.json,
 // and a scene-edits merge (design/scene-edits.md) used to write her words straight into that same data/ file. Left
 // alone, a routine `story build` after her edit would have silently put the old canon words back over hers -- the

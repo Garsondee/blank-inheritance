@@ -116,5 +116,5 @@ test("nothing synced to the server tells the players that the Watcher reads what
     const full = path.join(repoRoot, "data", d);
     if (existsSync(full)) walk(full);
   }
-  assert.deepEqual(offenders, [], "keep the surveillance secret in ideas/ (never synced), not in data/ that reaches the server");
+  assert.deepEqual(offenders, [], "keep the surveillance secret out of data/, which reaches the server: the plot's own files in story/ are never synced");
 });

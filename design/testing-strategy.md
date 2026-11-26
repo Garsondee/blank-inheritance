@@ -103,7 +103,7 @@ Two things, over *every real file in `data/`*, not just fixtures:
 
 Catches: failure mode #3 — new campaign content that outgrows the generators. Cost is roughly twenty lines and it scales for free as `data/` grows to hundreds of files.
 
-> **Blocker cleared, 2026-08-22:** `$id`/`$ref` paths in `data/schema/` resolved under VS Code but not under `ajv` — `sf2e-common.schema.json`'s own `$id` didn't match the `"common/sf2e-common.schema.json"` path every other schema referenced it by. Fixed by changing the one `$id` to match (every referencing `$ref` was already consistent, so nothing else needed to change). Verified: all 15 real files under `data/` now validate. See `ideas/entries/schema-ref-ajv-compatibility.json` (status `done`).
+> **Blocker cleared, 2026-08-22:** `$id`/`$ref` paths in `data/schema/` resolved under VS Code but not under `ajv` — `sf2e-common.schema.json`'s own `$id` didn't match the `"common/sf2e-common.schema.json"` path every other schema referenced it by. Fixed by changing the one `$id` to match (every referencing `$ref` was already consistent, so nothing else needed to change). Verified: all 15 real files under `data/` now validate. See `attic/ideas/entries/schema-ref-ajv-compatibility.json` (status `done`).
 
 ### Tier 3 — Contract tests against the local source trees (fast, and the key insight)
 This is the tier that specifically kills failure mode #1, and it's only possible because `gamesystems/sf2e/` and `foundryvtt/` are checked out locally. **We can verify our output against the real data model without a running Foundry.**

@@ -493,7 +493,7 @@ def make_fixture_offshore(anchor_map=None, extra_payload=None):
     to dead centre (deep water). One unrelated building sits well inland,
     outside the sea entirely, and must survive untouched. No existing road
     network -- offshore construct has no causeway router yet (phase a of
-    ideas/entries/offshore-construction.json), so there is nothing for one
+    attic/ideas/entries/offshore-construction.json), so there is nothing for one
     to reach anyway.
     """
     frame = make_frame()
@@ -520,7 +520,7 @@ def make_fixture_offshore(anchor_map=None, extra_payload=None):
 
 
 class TestOffshoreConstruct(unittest.TestCase):
-    """ideas/entries/offshore-construction.json, phase (a): anchor-in-sea
+    """attic/ideas/entries/offshore-construction.json, phase (a): anchor-in-sea
     detection + reclaim-as-returnToSea's-inverse, with a flat freeboard
     elevation instead of benching to natural terrain. No causeway router
     yet -- that is phase (b)/(c), tracked separately."""

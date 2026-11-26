@@ -216,5 +216,5 @@ Manako's way, a requisition against the docket, is revealed in its place. Person
 - Tagging an objective to a thread (left out: the thread list is outside canon).
 
 *Related: `design/ux-doctrine.md` (Laws 6, 11, 13, 14, 17, 19; §7a for personal missions' visibility),
-`design/directorate-discipline.md`, `design/haunts.md`, `design/handouts.md`, `design/notebook.md`,
+`attic/design/directorate-discipline.md`, `design/haunts.md`, `design/handouts.md`, `design/notebook.md`,
 `design/quests-objectives-and-threads.md`, `canon/decisions/D057.md`.*

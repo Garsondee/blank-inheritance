@@ -5,6 +5,9 @@ deleted. Measured on the working tree at ca56547c. Classes as the Boss set them:
 deploy, the data channel, a tool, a test, the reader, the watch or a current document), **reference** (kept to be
 read), **old** (superseded or unused), and **unsure**, with the reason, where the evidence does not settle it.*
 
+*Corrected on 26 November, while batches 1 and 2 moved: nine rows that live things still use. See section 8 at the end.
+The plot's folder has since moved from `reviews/plot-2.0/` to `story/` (29cf6471), and the tables keep the old path.*
+
 ## 0. What I found
 
 **The counts.** The repository tracks 4,605 files. Of them:
@@ -1006,3 +1009,24 @@ and so does one test (`ripple.test.mjs`). It can go to the attic with step 2, or
   `map-generation`, `linked-story` and `scene-triggers-and-depth`. Also the plot's `RECOMMENDATIONS.md`,
   `data/watcher/` and `data/campaign/naming-placeholders.json`.
 - **The plot's 213 edition files:** keep them with the plot as the history of each edition, or send them to the attic.
+
+## 8. Corrections, 26 November 2026
+
+Found while moving batches 1 and 2, when each row's names were searched again line by line. Each of these rows was
+wrong, and stays where it is:
+
+| Row | Was | Is | What uses it |
+|---|---|---|---|
+| `tools/deck-keys/` | old | **live** | `design/visual-identity.md:812` tells you to run `live-check.mjs`; `test/tier3-deck-keys-contract.test.mjs` and the module's CSS cite it as the real-Foundry measure |
+| `tools/ui-grime/` | old | **live** | `design/visual-identity.md:798`; it is the measure behind `test/tier0-grime-budget.test.mjs`'s budgets (`--check` mode) |
+| `design/narrative-agent.md` | old | **old, but with the timeline in batch 5** | its section 4 (pointing) is cited by the shipped `core/timeline-views.mjs:249` and by two live timeline tests |
+| `design/strategy-layer.md` | old | **unsure** | it defines the Clearance rungs and the site classification that `test/location-sync/test_location.py:354` and the built destination cards (`design/world-map-destinations.md:98`) cite |
+| `harvest/README.md` | old | **live** | `harvest/` is still the destination of live pulls: session notes, scene edits, stage places, the Book's state |
+| `design/induction.md` | old | **unsure** | 2.0's `story/scenes/E0.md:85` quotes her reason from it; the induction terminal and two schemas cite it as their design |
+| `design/scene-audit.md` | old | **live** | the confidence run's `tools/episode-confidence/briefs/arc-reader.md:13` tells its agent to answer its section 3; `design/playtest-process.md:188` files findings under its categories |
+| `design/scene-simulation-testing.md` | old | **reference** | the playtest rig's `tools/playtest/personas/personas.json` takes its personas' behaviour from its section 3 roster |
+| `design/scene-signoff.md` | old | **reference** | it defines the authoring rung and the seal that live code uses (`core/promote.mjs`, `core/episode-start.mjs`, `tools/book/build.mjs`, `tools/scene-signoff/seal.mjs`) and that five live tests cite |
+
+Two rows that did move needed a fix first. `design/episode-one-redesign.md` and `tools/art-review/` were judged in
+`canon/loose.json`, which the old story sweep's test checks; they moved in batch 2, after the sweep learned to skip
+`attic/` (025cf91d) and their entries left the ledger.

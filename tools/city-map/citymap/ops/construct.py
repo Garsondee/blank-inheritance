@@ -48,7 +48,7 @@ ROUTING_WINDOW_MARGIN_M = 200.0
 ROUTING_WINDOW_MIN_M = 500.0
 ROUTING_CELL_M = 2.0
 
-# --- offshore construction (ideas/entries/offshore-construction.json) -----
+# --- offshore construction (attic/ideas/entries/offshore-construction.json) -----
 # Phase (a) of that plan: anchor-in-sea detection + reclaim-as-returnToSea's-
 # -inverse. No causeway yet (phase b/c) -- an offshore anchor gets new land
 # and a flat platform, but no access road, until the causeway router exists.
@@ -224,7 +224,7 @@ def apply_construct(world: World, fields, op, frame, template: Template
     anchor_source = Point(frame.fwd.transform(anchor["lon"], anchor["lat"]))
     rotation_deg = float(op.payload.get("rotation", 0.0))
 
-    # Anchor-in-sea detection (ideas/entries/offshore-construction.json,
+    # Anchor-in-sea detection (attic/ideas/entries/offshore-construction.json,
     # phase a) -- forks everything downstream: an offshore anchor needs land
     # reclaimed under it (world.sea is SOURCE CRS, so this check is too)
     # before any of the existing footprint/terrain/routing logic applies.
@@ -291,7 +291,7 @@ def apply_construct(world: World, fields, op, frame, template: Template
 
     # --- new land (offshore) or a benched platform (on land) ---------------
     # Offshore: reclaim land the same way returnToSea gives it back -- the
-    # exact inverse operation on the same SeaResult (ideas/entries/
+    # exact inverse operation on the same SeaResult (attic/ideas/entries/
     # offshore-construction.json, phase a). The reclaimed footprint is the
     # SAME polygon carved out of world.sea AND set to a flat freeboard
     # elevation, so "is this sea or land" and "is this elevated or not"
@@ -365,7 +365,7 @@ def apply_construct(world: World, fields, op, frame, template: Template
         routing_elevation = apply_terrain_edits(fields.elevation, frame, [terrain_edit])
 
     # --- route the access road, in MAP space (needs real terrain) ---------
-    # Offshore: no causeway router yet (ideas/entries/offshore-construction
+    # Offshore: no causeway router yet (attic/ideas/entries/offshore-construction
     # .json phase b/c) -- the platform gets new land but no access, and the
     # report says so plainly rather than pretending "no road network in
     # range" was the reason.
@@ -375,7 +375,7 @@ def apply_construct(world: World, fields, op, frame, template: Template
 
     if is_offshore:
         road_reason = ("offshore construct -- causeway routing not yet implemented "
-                       "(ideas/entries/offshore-construction.json, phase b/c)")
+                       "(attic/ideas/entries/offshore-construction.json, phase b/c)")
     else:
         frontage_map = _rotate_translate(template.frontage_point, rotation_deg, anchor_map)
         dir_map = _rotate_translate(

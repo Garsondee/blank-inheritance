@@ -2,7 +2,7 @@
 
 Procedural generator for the campaign's coastline and (eventually) its city.
 Stages 1-2 of the plan in
-[`ideas/entries/procedural-city-map-generator.json`](../../ideas/entries/procedural-city-map-generator.json)
+[`attic/ideas/entries/procedural-city-map-generator.json`](../../attic/ideas/entries/procedural-city-map-generator.json)
 — read that first for the full design, the research it is built on, and the
 staged plan. This README covers what exists **now** and how to run it.
 

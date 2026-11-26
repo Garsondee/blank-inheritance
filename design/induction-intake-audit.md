@@ -26,7 +26,7 @@ only where it overlaps with what the terminal already asks, so the two don't dup
 `data/campaign/induction-intake-prompts.json` + its schema, `data/schema/kid.schema.json`,
 `module/blank-inheritance/templates/induction/page7-finishing.hbs` and `page8-questions.hbs`,
 `module/blank-inheritance/scripts/core/induction-intake.mjs`,
-`ideas/entries/character-creation-intake-form.json` (the accepted idea this feature was built from),
+`attic/ideas/entries/character-creation-intake-form.json` (the accepted idea this feature was built from),
 and `design/character-creation-and-progression.md` §1–3, which already did a first pass on the eight
 questions specifically and is cited rather than repeated below.
 
@@ -156,7 +156,7 @@ just "cut some."
 
 ### The catch-all field isn't a new idea — it's the part of the original design that never got built
 
-`ideas/entries/character-creation-intake-form.json` — the accepted idea this whole feature descends
+`attic/ideas/entries/character-creation-intake-form.json` — the accepted idea this whole feature descends
 from — named this directly, before the Eight Questions were even in the picture:
 
 > *"A free-text backstory prompt invites players to write as much or as little as they want about
@@ -362,6 +362,6 @@ get filled; the other six are deliberate (6e).
 build, page by page), `design/character-creation-and-progression.md` §1–3 (the prior analysis this
 audit builds on rather than repeats), `data/campaign/induction-intake-prompts.json` (the actual
 question/suggestion content), `data/schema/kid.schema.json` (`concept`, `age`, `intake`),
-`ideas/entries/character-creation-intake-form.json` (the accepted idea the freeform-field
+`attic/ideas/entries/character-creation-intake-form.json` (the accepted idea the freeform-field
 recommendation restores), `gamesystems/sf2e/template.json` + `templates/actors/character/tabs/`
 (the real biography data model §6a is grounded in).*

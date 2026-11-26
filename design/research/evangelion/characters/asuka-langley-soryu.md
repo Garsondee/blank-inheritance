@@ -48,7 +48,7 @@
 
 **Worth avoiding:** the full trajectory. A rival who is dismantled and left dismantled is not compatible with our tone rules. Build the pride, build the specific public failure, and **build the repair**.
 
-**Where it might attach:** a peer rival is a shape our campaign has an obvious slot for — six kid PCs in a school, with `ideas/entries/school-schedule-system.json` and the day ring already modelling school time. **Who occupies it is a story-bible and casting decision for the user**, and `feedback_npc_stubs_by_default` says the first version is a stub.
+**Where it might attach:** a peer rival is a shape our campaign has an obvious slot for — six kid PCs in a school, with `attic/ideas/entries/school-schedule-system.json` and the day ring already modelling school time. **Who occupies it is a story-bible and casting decision for the user**, and `feedback_npc_stubs_by_default` says the first version is a stub.
 
 ---
 

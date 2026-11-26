@@ -180,7 +180,7 @@ async function main() {
       slug: set.slug,
       title: set.title,
       generated: new Date().toISOString(),
-      note: "A PROPOSAL, not a decision (ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
+      note: "A PROPOSAL, not a decision (attic/ideas/entries/asset-review-pipeline.json's own doctrine). Ingram's real moods, ladders and themes go in data/audio/music/sets/ once she has heard them in the Music Lab.",
       moods: { default: ladder },
       steps: MUSIC_STEPS
     });

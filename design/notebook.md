@@ -148,7 +148,7 @@ built around it, each learned from source and then proven live:
   few seconds after any change (and when the window closes), where `tools/module-sync/sync-harvest.mjs`
   already pulls the module's storage folder home. It carries each page's title, kind, author, last editor,
   plain text and HTML. It is what the harvest idea
-  ([`ideas/entries/player-and-gm-journals-context-ingestion.json`](../ideas/entries/player-and-gm-journals-context-ingestion.json))
+  ([`attic/ideas/entries/player-and-gm-journals-context-ingestion.json`](../attic/ideas/entries/player-and-gm-journals-context-ingestion.json))
   wanted for the shared half: notes are always where they need to be, and they reach the record without
   anyone copying them.
 - **The world sync leaves it alone.** It retires only documents carrying both `sourceId` and `sourceHash`;

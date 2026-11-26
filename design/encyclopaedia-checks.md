@@ -31,7 +31,7 @@ is what lets a GM offer these freely without turning every scene into a gauntlet
 `insight`-shaped instance of it: `c1e1-the-medical.json`'s `what-a-screen-tests` check (Medicine or
 Nature, "standard panels have no result called irregular") is already exactly this, just not
 labelled. So is the Recall Knowledge against a single enemy in
-`ideas/entries/automated-recall-knowledge-system.json` (#28) — narrower (combat-only, one
+`attic/ideas/entries/automated-recall-knowledge-system.json` (#28) — narrower (combat-only, one
 creature), but the same shape underneath. This document names the general pattern the narrow one
 was always an instance of.
 
@@ -78,4 +78,4 @@ exception that needs a reason, not the default.
 ---
 
 *Related: `data/challenges/c1e1-the-medical.json` (`what-a-screen-tests`, the pre-existing unlabelled
-instance); `design/objectives.md`; `design/strategy-layer.md`; `ideas/entries/automated-recall-knowledge-system.json` (#28, the narrower combat-only case this generalises).*
+instance); `design/objectives.md`; `design/strategy-layer.md`; `attic/ideas/entries/automated-recall-knowledge-system.json` (#28, the narrower combat-only case this generalises).*

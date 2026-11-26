@@ -78,7 +78,7 @@ export function pathsFor(repoRoot = DEFAULT_PATHS.repoRoot) {
 }
 
 /**
- * A scene or challenge that has been rebuilt in `canon/` (design/story-data-refactor.md) has two things
+ * A scene or challenge that has been rebuilt in `canon/` (attic/design/story-data-refactor.md) has two things
  * claiming to own `data/scene-briefs|challenges/<id>.json`: canon's own check, which requires that file to be a
  * byte-identical copy of `canon/scenes|challenges/<id>.json`, and a scene-edits merge, which used to write
  * straight into it. Left alone, the two fight: a routine `story build` after a merge would silently overwrite

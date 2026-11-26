@@ -2,7 +2,7 @@
 
 *Written 2026-09-13, as the second shelf under `design/research/` and the follow-up to [Giant Robo](../giant-robo/README.md). A sweep of **Neon Genesis Evangelion** (新世紀エヴァンゲリオン, Hideaki Anno, 26 TV episodes 1995–96, plus *The End of Evangelion*, 1997), gathered to fill the gaps the Giant Robo sweep could not — school life, an institution whose treatment of its children is the subject, enemies built as puzzles, relationships that degrade, and operational texture.*
 
-***This is not a decision document, and none of it is lore.*** *Nothing here overrides `quarantine/ideas/story/blank-inheritance-v4.md`, `quarantine/ideas/story/bible/`, `design/campaign-arc.md`, or any entry in `data/campaign/open-questions.json`. No character described here exists in our world.*
+***This is not a decision document, and none of it is lore.*** *Nothing here overrides `quarantine/ideas/story/blank-inheritance-v4.md`, `quarantine/ideas/story/bible/`, `attic/design/campaign-arc.md`, or any entry in `data/campaign/open-questions.json`. No character described here exists in our world.*
 
 > ## ⚠ The guardrail — read this before anything else
 >

@@ -468,7 +468,7 @@ The user named this case specifically, and it changes the answer. With no map:
   learned — Law 11 applied to a person rather than a document.
 
 This also aligns with the already-`accepted` requirement in
-`ideas/entries/in-scene-ui-panel-mimetic-controls.json`, in the user's own words: common actions
+`attic/ideas/entries/in-scene-ui-panel-mimetic-controls.json`, in the user's own words: common actions
 and direct access to a player's own rolls, *"so that any improvisation is possible"* without
 breaking flow to dig through sheets.
 
@@ -508,7 +508,7 @@ same board can be screen-shared without leaking.
 
 ### The log
 
-`ideas/entries/in-scene-ui-panel-mimetic-controls.json` already asks for a **timestamped log of
+`attic/ideas/entries/in-scene-ui-panel-mimetic-controls.json` already asks for a **timestamped log of
 what actually happened, authored live** — a proactive counterpart to scraping chat afterward. This
 doctrine endorses it and adds a reason: it is also the honest source for post-session recaps and
 for the campaign's own memory. Every roll and every applied consequence should land in it without
@@ -1292,7 +1292,7 @@ Context-swapped, one at a time, in the right column:
 - **Cast** — every NPC's **Character Card** (`design/npc-social-intel.md`): full-visibility Facts
   list, current Attitude, and the reveal control that marks a Fact learned. For important
   conversations, the same card opens straight into the dialogue panel already specified in
-  `ideas/entries/dialogue-management-panel.json`: player goals, the NPC's goals, hard lines they
+  `attic/ideas/entries/dialogue-management-panel.json`: player goals, the NPC's goals, hard lines they
   will not cross, what is coercible, and a list of subjects each with a DC and one-click
   degree-of-success recording. Those recorded outcomes are log entries like any other, and a
   revealed Fact is too, via the log bar's existing `npc` tag.
@@ -1321,7 +1321,7 @@ planned and a session is what happened, and the whole point of this corpus is th
 
 ### 10.9 What this resolves
 
-`ideas/entries/campaign-managing-system.json` is currently `new` and openly unsure whether it is a
+`attic/ideas/entries/campaign-managing-system.json` is currently `new` and openly unsure whether it is a
 real build item, saying it is "worth revisiting once a couple of the more concrete pieces actually
 exist, to see if an umbrella is still needed or if it naturally falls out of the director's panel
 work already designed."

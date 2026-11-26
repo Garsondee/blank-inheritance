@@ -31,7 +31,7 @@ Giant Robo by way of a 1950s Japanese naval-industrial ministry. Every surface i
 machined object: hammered steel plate, bone-bakelite label inlays, brass bezels, phosphor
 glass. Nothing is flat, nothing floats, everything is bolted to something else.
 
-This sits directly on top of `campaign-arc.md`'s locked tone — 1950s Japan, period
+This sits directly on top of `attic/design/campaign-arc.md`'s locked tone — 1950s Japan, period
 industrial machinery rather than sleek sci-fi, the sea-fort Directorate. The panel should
 read as government hardware built by people who had to justify its cost.
 
@@ -339,7 +339,7 @@ keying to the viewport hid modules that had ample room.
 ## 3b. Redaction: censorship as a story mechanic
 
 Promoted from a decorative CSS flourish to a tracked story idea by the user on
-2026-09-05 — see `ideas/entries/redacted-document-chain.json` for the narrative side and
+2026-09-05 — see `attic/ideas/entries/redacted-document-chain.json` for the narrative side and
 its open questions. This section is the implementation contract.
 
 **Redacted text is removed, not hidden.** `core/redact.mjs` strips it at generation time,
@@ -925,7 +925,7 @@ Foundry's ownership permissions or a GM-only page.
 ## 5b. The phone — a first pass at all eight confirmed apps (pass 16)
 
 **Explicitly framed by the user as play, not a spec to hit: "have some fun... go wide, things
-that are easy to produce."** `ideas/entries/phone-app-suite.json` already had a fully-confirmed
+that are easy to produce."** `attic/ideas/entries/phone-app-suite.json` already had a fully-confirmed
 list of nine pieces ("I love all of them") and `terminal-login-landing-page.json` already had a
 locked art direction, so this pass built the framework plus a genuinely interactive first page
 for all eight actual apps (the ninth, UI corruption driven by the since-cut Bleed track, is an
@@ -994,7 +994,7 @@ correct something this doc previously called "locked":
    modern-app-mockup form factor, independent of whatever renders inside it — a phone silhouette
    is how every landing page shows an app, so building one reads as "a mockup of a phone app," not
    as "a piece of 1950s hardware." Killed outright, not resized.
-2. *"I'm deciding against pixelated."* `ideas/entries/terminal-login-landing-page.json` had
+2. *"I'm deciding against pixelated."* `attic/ideas/entries/terminal-login-landing-page.json` had
    explicitly locked a chunky low-res pixel OS for the on-screen visuals. The user has full
    authority to revisit their own earlier call, and does so here — that idea entry has been
    updated in place (2026-09-06) rather than left contradicting the current build.

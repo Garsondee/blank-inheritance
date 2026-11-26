@@ -139,7 +139,7 @@ remembered:
   scene and rant that says it is one click from one page. They restate nothing: a theme's statements stay where her words put them, and depth about how
   it is felt at the table goes in the hub as pencil facts as the two of you work it out. Other recurring concepts are still only words inside facts; a
   concept is a `kind: concept` world file like any other, and the web links it as soon as it exists.
-- **Nothing is waiting to move.** The two old stores the first sweep left, `design/campaign-arc.md` and two story ideas in `ideas/entries/`, moved on 2026-10-31 (D100): the whole arc document is `quarantine/design/campaign-arc.md` and the live one keeps its design principles and ends with "Where the story went". `canon/loose.json` holds no `todo`, and the sweep test lets one back in only with a card.
+- **Nothing is waiting to move.** The two old stores the first sweep left, `attic/design/campaign-arc.md` and two story ideas in `attic/ideas/entries/`, moved on 2026-10-31 (D100): the whole arc document is `quarantine/design/campaign-arc.md` and the live one keeps its design principles and ends with "Where the story went". `canon/loose.json` holds no `todo`, and the sweep test lets one back in only with a card.
 - **The NPC files' secrets and the Book cast's `knows:` and `next:` lines are generated copies now (bi-3cp, 2026-10-31).** Each canon fact that came from
   one carries its old key in `from:`; `story build` writes the fact's words, less the framing the import gave it, back into the file the module
   still reads, and `story check` fails when a copy is behind (`tools/story/copies.mjs`). The framing is exactly invertible: all 74 copies (53 secrets,

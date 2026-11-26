@@ -1004,7 +1004,7 @@ with no saved document, a particle burst, a local darkness dip) before building 
 
 *Related: [`ux-doctrine.md`](ux-doctrine.md) §5 (theatre of the mind), §10 (the Director's console);
 [`npc-social-intel.md`](npc-social-intel.md) (the Character Card this opens);
-`ideas/entries/in-scene-character-portrait-frames.json` (the original idea, now specified);
-`ideas/entries/asset-review-pipeline.json` (the art dependency);
+`attic/ideas/entries/in-scene-character-portrait-frames.json` (the original idea, now specified);
+`attic/ideas/entries/asset-review-pipeline.json` (the art dependency);
 `design/foundry-technical-reference.md` §3 (scenes, transitions, the missing transition hook);
 `design/foundry-module-design.md` §7 and §9 stage 6 (the original cold-open/outro scope, GitHub #99).*

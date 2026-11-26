@@ -131,7 +131,7 @@ test("a critical success satisfies a gate that lists it, and a failure does not"
 });
 
 test("there are four degrees, not five", () => {
-  // ideas/entries/dialogue-management-panel.json originally listed a fifth
+  // attic/ideas/entries/dialogue-management-panel.json originally listed a fifth
   // "neutral" rung; SF2E has no such outcome. A plain Failure with no listed
   // effect is what reads as neutral in play.
   assert.equal(DEGREES.length, 4);

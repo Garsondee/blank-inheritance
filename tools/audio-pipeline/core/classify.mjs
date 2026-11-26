@@ -1,7 +1,7 @@
 /**
  * The pipeline's first opinion about what a file is for. Pure.
  *
- * This is a PROPOSAL, never a decision (ideas/entries/asset-review-pipeline.json:
+ * This is a PROPOSAL, never a decision (attic/ideas/entries/asset-review-pipeline.json:
  * "AI examines and describes each one and proposes a purpose, a human reviews/
  * confirms"). Every proposal carries its confidence and the reasons behind it,
  * so the review screen can show why the pipeline thought a file was ambience

@@ -46,7 +46,7 @@
 
 **Worth avoiding:** the replaceability played for shock. If the party discovers there are more of her, that is a *fact about the institution* and it should cost the institution something with them. It is not a twist to be sprung and left.
 
-**Where it might attach:** this campaign already runs on an intake process (`design/induction.md`) and an institution with hidden records (`ideas/entries/redacted-document-chain.json`). An NPC who is on the roster in a way nobody has looked at closely fits both. **Whether such a person exists is a story-bible decision** — and `feedback_npc_stubs_by_default` says the first version is a stub with a role and one want.
+**Where it might attach:** this campaign already runs on an intake process (`design/induction.md`) and an institution with hidden records (`attic/ideas/entries/redacted-document-chain.json`). An NPC who is on the roster in a way nobody has looked at closely fits both. **Whether such a person exists is a story-bible decision** — and `feedback_npc_stubs_by_default` says the first version is a stub with a role and one want.
 
 ---
 

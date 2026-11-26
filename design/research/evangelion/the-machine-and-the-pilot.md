@@ -46,4 +46,4 @@ Compare the Giant Robo shelf's [inherited weapon](../giant-robo/characters/giant
 
 **Related on this shelf:** [characters/evangelion-unit-01.md](characters/evangelion-unit-01.md), [characters/yui-ikari.md](characters/yui-ikari.md), [operational-texture-and-the-sortie.md](operational-texture-and-the-sortie.md), [tone-guardrail.md](tone-guardrail.md).
 
-**Related in this project:** `quarantine/ideas/story/bible/LEDGER.md` #31 (D11, no berserk), `data/campaign/open-questions.json`, `design/campaign-arc.md` (penalties cost risk, never choice), `design/mechanics-as-meaning.md`, [design/research/giant-robo/characters/giant-robo.md](../giant-robo/characters/giant-robo.md).
+**Related in this project:** `quarantine/ideas/story/bible/LEDGER.md` #31 (D11, no berserk), `data/campaign/open-questions.json`, `attic/design/campaign-arc.md` (penalties cost risk, never choice), `design/mechanics-as-meaning.md`, [design/research/giant-robo/characters/giant-robo.md](../giant-robo/characters/giant-robo.md).

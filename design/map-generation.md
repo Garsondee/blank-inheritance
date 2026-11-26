@@ -10,7 +10,7 @@ that work (erosion, transgression, amplification) are still in the repo and
 partly still useful — §9 is the honest accounting of what survives.
 
 Provenance and decision history:
-[`ideas/entries/procedural-city-map-generator.json`](../ideas/entries/procedural-city-map-generator.json).
+[`attic/ideas/entries/procedural-city-map-generator.json`](../attic/ideas/entries/procedural-city-map-generator.json).
 
 **Confidence markers are literal.** **Measured** = benchmarked on this machine.
 **Verified** = read out of a primary source. **Proposed** = a design decision not

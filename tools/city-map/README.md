@@ -111,7 +111,7 @@ progress-reporting CLI all work end-to-end against real data.
 
 **Not yet built**: offshore construction (sea forts -- reclaiming land in
 open water and routing a causeway instead of a road; see
-`ideas/entries/offshore-construction.json` for the plan), the grammar module
+`attic/ideas/entries/offshore-construction.json` for the plan), the grammar module
 (§5 -- road classes currently use fixed defaults, not the city's own measured
 statistics), and the page-furniture pass (paper texture, labels, cartouche,
 compass rose -- still only in `_spike8_reference.py`).

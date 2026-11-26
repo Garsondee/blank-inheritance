@@ -23,7 +23,7 @@ outright.
 
 The manifest fixes that with one field: every image gets a **stable id**, and everything downstream
 — scenes, actors, stylesheets — points at `assets/stage/<id>.webp`. When the real asset pipeline
-(`ideas/entries/asset-review-pipeline.json`, status `accepted`) reorganises the in-tray and every
+(`attic/ideas/entries/asset-review-pipeline.json`, status `accepted`) reorganises the in-tray and every
 source filename changes, only the manifest's `source` fields move.
 
 ## What this is not

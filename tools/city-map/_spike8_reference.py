@@ -1292,7 +1292,7 @@ d.rectangle([box_x, box_y, box_x + cw, box_y + ch], fill=CART_BG, outline=DECO_I
 # Named per Ingram's explicit permission (2026-08-23: "we create our own city
 # name, prefecture names, you have full permission to write and imagine
 # everything"), grounded in the campaign's own already-accepted setting
-# identity (ideas/entries/golarion-grounding-touches.json: this is Golarion,
+# identity (attic/ideas/entries/golarion-grounding-touches.json: this is Golarion,
 # a 1950s-divergence branch, cherry-picking real touches rather than either
 # ignoring or slavishly following canon). Minkai is the real nation this sits
 # in -- Golarion's Japan-equivalent, a confidently-known top-level fact.

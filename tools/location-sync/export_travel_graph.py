@@ -13,7 +13,7 @@ the same on-disk cache, so a re-run after an unrelated render is fast.
 
 Road and rail are merged into ONE graph deliberately: mode restriction (a
 train may only ride rail, a car only roads) is explicitly a later layer, not
-this one -- see ideas/entries/road-network-routing.json. Merging is safe
+this one -- see attic/ideas/entries/road-network-routing.json. Merging is safe
 because node/way ids are real OSM ids, globally unique, so a road node and a
 rail node can never collide.
 

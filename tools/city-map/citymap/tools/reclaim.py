@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Reclaim land from the sea -- map-editor plan Phase 10 (wish #3, reclaim
 half): "reclaim as its own tool," standalone rather than a side effect of
-placing a structure (ideas/entries/offshore-construction.json's own phase
+placing a structure (attic/ideas/entries/offshore-construction.json's own phase
 (a), built inside the OLD op-log apply_construct, is exactly that side
 effect -- this is the same operation, direct, in the new GeoPackage-store
 live-editing stack).

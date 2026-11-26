@@ -279,4 +279,4 @@ in the same sentence.
 
 *Related: `quarantine/ideas/story/blank-inheritance-v4.md` §1 (the thesis and the image), §3 (the Frames and
 the cavity), §20 (the intake quiz); `quarantine/ideas/story/blank-inheritance-ch1-v2.md` (Chapter One and
-Episode One); `design/strategy-layer.md` (Clearance and the Board); `ideas/entries/character-creation-intake-form.json`.*
+Episode One); `design/strategy-layer.md` (Clearance and the Board); `attic/ideas/entries/character-creation-intake-form.json`.*

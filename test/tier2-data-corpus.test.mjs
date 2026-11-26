@@ -6,7 +6,7 @@
 // Prerequisite this tier depends on: sf2e-common.schema.json's $id used to
 // not match how every other schema referenced it ("common/sf2e-common.schema.json"
 // vs. the bare "sf2e-common.schema.json"), which made ajv unable to resolve
-// $refs — fixed 2026-08-22 (see ideas/entries/schema-ref-ajv-compatibility.json).
+// $refs — fixed 2026-08-22 (see attic/ideas/entries/schema-ref-ajv-compatibility.json).
 
 import "./setup.mjs";
 

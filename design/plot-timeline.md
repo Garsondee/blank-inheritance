@@ -302,7 +302,7 @@ She asked for:
 3. a **consolidation** of ALL the story material, with only Episode One and the induction in ink;
 4. **strict rules** for where every kind of story material goes: elements, ideas, brainstorming, lore discussions.
 
-This finishes what `design/story-data-refactor.md` (D047) already planned, none of it built yet:
+This finishes what `attic/design/story-data-refactor.md` (D047) already planned, none of it built yet:
 - chapters 2–20 seeded from the Casebook (§4.3);
 - plants and payoffs as fields on facts (§4.3);
 - "the timeline, from the `when` fields" (§4.5);
@@ -370,7 +370,7 @@ retelling anything.
 **The rules** (how each is enforced is in brackets):
 1. **One home.** A story statement lives in exactly one place, and everywhere else cites its id. [citations resolve;
    the import's dedupe; NPC and location story text become generated]
-2. **Nowhere else.** No story fact goes in `CLAUDE.md`, memory, design documents, `ideas/entries/` (features only from
+2. **Nowhere else.** No story fact goes in `CLAUDE.md`, memory, design documents, `attic/ideas/entries/` (features only from
    now on), code comments, or chat alone. A memory may point at canon, never state a story fact. [the retired-wording
    and verbatim-fact scan covers `CLAUDE.md` and memory; the PreToolUse hook refuses new files under `quarantine/ideas/story/` and
    any write to `quarantine/`]
@@ -684,14 +684,14 @@ see exactly what went to pencil. Decision records stay as they are: they are the
 - canon itself;
 - the Casebook outline;
 - `quarantine/ideas/story/**`;
-- the story ideas in `ideas/entries/` and `lore-library.json`;
+- the story ideas in `attic/ideas/entries/` and `lore-library.json`;
 - `naming-placeholders.json` and the story half of `open-questions.json`;
 - the node index;
 - `data/watcher` and `data/antagonists`;
 - the NPC and location prose;
 - the episode files' summaries and dangling threads;
 - the Episode Two drafts;
-- the story sections of `design/campaign-arc.md` and other design documents;
+- the story sections of `attic/design/campaign-arc.md` and other design documents;
 - whatever `CLAUDE.md` and the memory files retell.
 
 Each comes in as pencil, except what Episode One and the induction already hold. Each then leaves its old place for

@@ -13,7 +13,7 @@ This does the minimum that unblocks a real theatre-of-the-mind scene:
     -> write it into the module as <id>.<ext>
 
 The id is the contract. When the real asset pipeline
-(`ideas/entries/asset-review-pipeline.json`, status `accepted`) organises the
+(`attic/ideas/entries/asset-review-pipeline.json`, status `accepted`) organises the
 in-tray and every one of these source filenames changes, only the manifest's
 `source` fields move — every scene, every actor, and every stylesheet that
 points at `assets/stage/commander.webp` keeps working.

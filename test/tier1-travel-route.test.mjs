@@ -1,4 +1,4 @@
-// Tier 1 — travel-route (Layer 0 of ideas/entries/road-network-routing.json).
+// Tier 1 — travel-route (Layer 0 of attic/ideas/entries/road-network-routing.json).
 //
 // The claim these tests hold up: a route always prefers riding the network
 // over a shortcut straight line (proven with an L-shaped road where the

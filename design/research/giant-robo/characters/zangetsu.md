@@ -50,7 +50,7 @@
 
 **Worth avoiding:** the debt. **Write the answer down at creation time.** The campaign already has a machine for this: `design/objectives.md`'s accumulating log and `design/npc-social-intel.md`'s Facts-with-reveal-triggers. A Standing Question NPC should exist as a Fact with a trigger, not as a vague intention.
 
-**Where it might attach:** the redacted-document chain idea (`ideas/entries/redacted-document-chain.json`) is the obvious home for a figure who is only ever a name in a record and a shape in a photograph — but that idea's status is the real signal, and this shelf is not changing it.
+**Where it might attach:** the redacted-document chain idea (`attic/ideas/entries/redacted-document-chain.json`) is the obvious home for a figure who is only ever a name in a record and a shape in a photograph — but that idea's status is the real signal, and this shelf is not changing it.
 
 ---
 

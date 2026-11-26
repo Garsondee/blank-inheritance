@@ -6,10 +6,10 @@ the *players* have actually learned about how to handle a given character, gathe
 usable anywhere that character turns up for the rest of the campaign.
 
 **This isn't a new idea out of nowhere.** It completes two things already on the books:
-[`ideas/entries/in-scene-character-portrait-frames.json`](../ideas/entries/in-scene-character-portrait-frames.json)
+[`attic/ideas/entries/in-scene-character-portrait-frames.json`](../attic/ideas/entries/in-scene-character-portrait-frames.json)
 (status `new`) already wanted "so that players can see who is in a theatre of the mind scene
 immediately" and NPC portraits carrying characterisation cues — it just didn't yet have a mechanic
-underneath the cues. [`ideas/entries/dialogue-management-panel.json`](../ideas/entries/dialogue-management-panel.json)
+underneath the cues. [`attic/ideas/entries/dialogue-management-panel.json`](../attic/ideas/entries/dialogue-management-panel.json)
 (status `accepted`) is the live, in-scene negotiation tool — subjects, DCs, degree-of-success
 buttons. The Character Card is the **standing reference the dialogue panel reads from**: build one
 once per NPC, and every future conversation with them — in any scene, any location — starts from

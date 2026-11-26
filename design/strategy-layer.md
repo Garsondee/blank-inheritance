@@ -131,7 +131,7 @@ rung, checked against it, answers whether they currently get to know the place e
 that check is a GM judgement call for now, not a formula, since only one site uses this so far.
 
 Five tiers reuse the real Japanese document-classification ladder `redacted-document-chain`
-(`ideas/entries/redacted-document-chain.json`) already built for text, generalised from documents
+(`attic/ideas/entries/redacted-document-chain.json`) already built for text, generalised from documents
 to places:
 
 | Tier | | Meaning for a place |
@@ -215,7 +215,7 @@ Three properties make this worth building rather than just handing out lore:
 
 1. **Earned, not given.** The pre-printed tick-box on Form 12-B is a fact about the Directorate
    that the party *took*. It reads differently from a fact they were told.
-2. **It stacks with Clearance.** `ideas/entries/redacted-document-chain.json` (accepted) already
+2. **It stacks with Clearance.** `attic/ideas/entries/redacted-document-chain.json` (accepted) already
    specifies that every Directorate document exists at several clearance levels, implemented as
    **one Foundry page per level, gated by page ownership** — which is real in Foundry and already
    verified. So a Clearance rung does not only unlock permissions; it unlocks *less-redacted
@@ -376,5 +376,5 @@ Chapter Six has had the best experience this campaign can offer.
 
 *Related: `quarantine/ideas/story/blank-inheritance-v4.md` §6 (the Mirror), §15 (escalation and the Mass
 Clock), §16–17 (threads), §20 (bifurcations), §21 (peril roster), §22 (risks);
-`design/ux-doctrine.md` §3, §7a, §10.7; `ideas/entries/redacted-document-chain.json`;
-`ideas/entries/phone-app-suite.json`; `data/campaign/config.json`.*
+`design/ux-doctrine.md` §3, §7a, §10.7; `attic/ideas/entries/redacted-document-chain.json`;
+`attic/ideas/entries/phone-app-suite.json`; `data/campaign/config.json`.*

@@ -1,5 +1,5 @@
 // The GM Book's Foundry half (foundry/book.mjs and its template) keeps the review's rules in its source
-// (reviews/ui-ux-review-2026-10-25.md, design/gm-book.md §3-§4). Foundry is needed to run the window, so these read
+// (attic/reviews/ui-ux-review-2026-10-25.md, design/gm-book.md §3-§4). Foundry is needed to run the window, so these read
 // the code, the way the repo's other tier-3 contract tests do; the behaviour itself was checked live in the rig.
 import { test } from "node:test";
 import assert from "node:assert/strict";

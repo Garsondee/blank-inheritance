@@ -179,7 +179,7 @@ start at once.
 ### 5.5 A scene under canon: the merge writes into `canon/`, not `data/`
 
 Found 2026-09-27, testing this system for real on Scene 0 -- the first scene rebuilt in the new canon
-tree (`design/story-data-refactor.md`), which requires `data/scene-briefs|challenges/<id>.json` to stay
+tree (`attic/design/story-data-refactor.md`), which requires `data/scene-briefs|challenges/<id>.json` to stay
 a byte-identical copy of `canon/scenes|challenges/<id>.json` and errors otherwise. Before this fix, a
 merge wrote her words straight into `data/`, same as any other scene. The next routine `story build`
 would have overwritten them with the old canon text -- the one thing this whole system exists to

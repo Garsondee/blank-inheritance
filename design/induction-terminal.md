@@ -52,7 +52,7 @@ is there now, and none of their material was thrown away — it was compressed:
 
 Every answer still becomes a side-plot seed or a vulnerability — this is not flavor text,
 it's campaign-shaping input for future episode generation
-(`ideas/entries/character-creation-intake-form.json`, accepted). **New since 2026-09-18: every answer
+(`attic/ideas/entries/character-creation-intake-form.json`, accepted). **New since 2026-09-18: every answer
 also lands on a real sf2e biography field**, declared per-prompt as a `bioPath` in
 `data/campaign/induction-intake-prompts.json` and applied by `core/induction-bio.mjs`. Nothing this
 form collects is allowed to go unrecorded.
@@ -236,7 +236,7 @@ spells. Not a new decision, the same one applied to the next case it obviously c
    §7 item 1 below predates that and should be read in the same light.
 5. **The eight questions' answers need to leave Foundry and reach this repo for the GM/Claude to
    actually use them** — the whole point of goal 7 (context for future episode generation). This is
-   `ideas/entries/character-creation-intake-form.json`'s own named v1 scope: session-boundary
+   `attic/ideas/entries/character-creation-intake-form.json`'s own named v1 scope: session-boundary
    latency, write now, sync and read between sessions. **Corrected 2026-09-19, this line was
    stale:** this used to say the harvest/inbound sync mechanism **does not exist yet** (GitHub issue
    #140's own audit at the time — only a docstring), but that specific item on #140 (still open
@@ -286,7 +286,7 @@ spells. Not a new decision, the same one applied to the next case it obviously c
    (a cousin of PF2e's minotaur) stay alien. The old answer — only the five classics, with Orc and Goblin
    left out — is gone; `test/tier1-induction-ancestry.test.mjs` carries the PF2e list and checks all 51.
 8. **A whole unbuilt branch, found 2026-09-10: "new recruit" vs. "the Day 1 pilot."**
-   `design/campaign-arc.md`'s already-extensive Day 1 pilot material (reduced personnel-scale HP, a
+   `attic/design/campaign-arc.md`'s already-extensive Day 1 pilot material (reduced personnel-scale HP, a
    stronger Frame, now also confirmed "exhausted from their duties") is a real, **player-chosen**
    chargen path (`bible/LEDGER.md` #10) — one of the six may opt to start the campaign as an already-
    active, veteran pilot rather than a fresh recruit. Nothing built so far (Pages 1-5, 7-9) has a fork
@@ -736,8 +736,8 @@ path itself is unchanged apart from clearing the saved form. Tests:
 *Related: `design/induction.md` (the narrative design this is the technical half of),
 `design/ux-doctrine.md` §11 (why class feats/spells are correctly out of scope),
 `design/theatre-of-the-mind-staging.md` (the real 2:3 portrait ratio this must match),
-`ideas/entries/character-creation-intake-form.json`, `ideas/entries/terminal-login-landing-page.json`,
-`ideas/entries/in-scene-character-portrait-frames.json`, `tools/character-builder/derive.mjs`,
+`attic/ideas/entries/character-creation-intake-form.json`, `attic/ideas/entries/terminal-login-landing-page.json`,
+`attic/ideas/entries/in-scene-character-portrait-frames.json`, `tools/character-builder/derive.mjs`,
 `module/blank-inheritance/scripts/foundry/scene-runner.mjs` (the architectural model),
 `module/blank-inheritance/scripts/foundry/io.mjs` (the real upload precedent), GitHub issues #96,
 #45, #140.*

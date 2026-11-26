@@ -62,7 +62,7 @@ These are mine, not hers. They are the things this idea has to be built to satis
 |---|---|
 | **Law 11: removal, not hiding** (`README.md`, What does not change) | A face-down draft card's result must not be in a player's browser until it is turned. What is sent is the back of a card. This is the same rule as a person not yet revealed |
 | **Real agency over their own role and actions** (the standing requirement in `CLAUDE.md`) | The result is a situation to play, not a ruling that takes a character out of a player's hands. The choosing of the card and the playing of its result are theirs |
-| **Penalties cost risk, never choice** (`design/campaign-arc.md`) | A bad draft card raises the stakes. It does not delete options from a character's menu |
+| **Penalties cost risk, never choice** (`attic/design/campaign-arc.md`) | A bad draft card raises the stakes. It does not delete options from a character's menu |
 | **A beat guarantees the outcome and never scripts the approach** | A card says what has changed in the scene, not how the table must answer it |
 | **SF2E first** (`design/design-layers.md`) | The real dice and rules stay. How a draft card meets them is open (§5) |
 | **Nothing reaches the table before its reveal** | The same as Law 11, and it covers the card's art and sound as well as its words |

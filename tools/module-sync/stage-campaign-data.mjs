@@ -49,7 +49,7 @@ export const SYNCED_CAMPAIGN_DIRS = [
  * this pipeline must never wholesale copy. But specific small files in there
  * ARE real module content, for two different reasons: travel-graph.json and
  * campaign-map.json are GENERATED, read by foundry/travel.mjs for the
- * map-travel ritual (ideas/entries/road-network-routing.json);
+ * map-travel ritual (attic/ideas/entries/road-network-routing.json);
  * gazetteer-requests.json is not generated at all -- it's Claude's own
  * authored Claude-to-Ingram request queue (design/location-editor.md;
  * written directly to this file, kept unchanged and under its original

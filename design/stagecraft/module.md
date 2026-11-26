@@ -192,7 +192,7 @@ test (`renderer.md` §6.5) holds it.
 
 **The real, current interface is [`API.md`](../../module/stagecraft/API.md) — read that, not this section.** It is a
 test-enforced contract (`api.schema.json`, `test/api-contract.test.mjs`), kept exactly current by construction; this
-section is the ORIGINAL SKETCH, frozen as a record of the first thinking, same as `design-bible.md` is for the
+section is the ORIGINAL SKETCH, frozen as a record of the first thinking, same as `attic/design/design-bible.md` is for the
 adventure. It is wrong about the actual shape in nearly every particular: the real interface grew as
 `blocking`/`wings`/`tokens`/`view`/`lights`/`desk`, not the `cards`/`camera`/`zones`/`capture` imagined below, because
 each addition answered a real request rather than filling in this plan. **Found 2026-10-24, while looking at the whole

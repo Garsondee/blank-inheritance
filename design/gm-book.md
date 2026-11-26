@@ -2,7 +2,7 @@
 
 **Status:** built on the branch `gm-book/reimagining` (2026-10-25), from Ingram's overnight brief: read the UI/UX review of
 the Scene Runner (the claude.ai doc *UI/UX review: Scene Runner and module interface*, kept at
-`reviews/ui-ux-review-2026-10-25.md`), then reimagine the GM's tool and rewrite Episodes One and Two together, "a UI with
+`attic/reviews/ui-ux-review-2026-10-25.md`), then reimagine the GM's tool and rewrite Episodes One and Two together, "a UI with
 breathing space, slightly larger than current sized text and clarity", and "a story with some fun choices to make along
 the way, that have fun impacts". This document is the design; the case for it, with 32 screenshots, is the report
 `reviews/gm-book-shots/report.html` (published privately as https://claude.ai/artifact/Ud7KKQYX5VFk46TKr2SitJ).

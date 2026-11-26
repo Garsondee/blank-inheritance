@@ -274,7 +274,7 @@ state when they load, so a reload no longer loses it.
   Same idea at room scale, drawn on the scene's own backdrop. Designed next, once this works.
 - **Expeditions off the city map** (the Chapter 8 dig). A departure whose destination is another map scene; it fits the
   model but waits for its map.
-- **Group voting shapes** (`ideas/entries/group-downtime-activity-voting.json`): pick an order, pick a subset. Together
+- **Group voting shapes** (`attic/ideas/entries/group-downtime-activity-voting.json`): pick an order, pick a subset. Together
   departures cover "pick one" now.
 - **The downtime board's slices and expiry on the day ring.** Phase 4 below wires them to the map; the ring's own look is
   unchanged.

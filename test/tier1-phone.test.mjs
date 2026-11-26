@@ -1,4 +1,4 @@
-// Tier 1 — the personal comm device's pure logic (ideas/entries/phone-app-suite.json).
+// Tier 1 — the personal comm device's pure logic (attic/ideas/entries/phone-app-suite.json).
 //
 // Everything DOM-shaped lives in design/ui/phone.js and isn't unit tested
 // the same way the rest of this project's UI chrome isn't — this file

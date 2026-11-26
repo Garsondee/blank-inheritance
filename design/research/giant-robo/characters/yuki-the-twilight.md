@@ -48,7 +48,7 @@
 
 **Worth stealing:** the telepath with a declared blind spot; a villain whose loyalty is a personal debt rather than an ideology; the pairing of a young misanthrope and an old patron, which gives two characters one subplot.
 
-**Worth avoiding:** running him without the blind spot. A mind-reading NPC in a campaign built on hidden facts (`design/npc-social-intel.md` Facts, `ideas/entries/redacted-document-chain.json`) would strip the investigation layer if he worked as advertised.
+**Worth avoiding:** running him without the blind spot. A mind-reading NPC in a campaign built on hidden facts (`design/npc-social-intel.md` Facts, `attic/ideas/entries/redacted-document-chain.json`) would strip the investigation layer if he worked as advertised.
 
 **Where it might attach:** nowhere mechanical; the campaign's resonance material was cut on 2026-09-20. **This shelf makes no proposal** — it only notes that if a mind-reading NPC is ever written, the blind spot is what makes them playable.
 

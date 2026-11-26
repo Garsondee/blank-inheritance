@@ -42,17 +42,9 @@
       "disposition": "tooling",
       "note": "the opening's shot list"
     },
-    "design/campaign-arc.md": {
-      "disposition": "craft",
-      "note": "design principles for the campaign, the player-moments pattern, the levelling mechanics and the chargen rules; its story was imported into canon (D071 to D077) and the whole original is quarantine/design/campaign-arc.md (D100)"
-    },
     "design/environmental-storytelling-and-place.md": {
       "disposition": "craft",
       "note": "craft: mentions the story's names as examples and holds no story fact"
-    },
-    "design/episode-one-redesign.md": {
-      "disposition": "history",
-      "note": "the 2026-09-19 redesign of Episode One; its scenes are canon scenes now"
     },
     "design/gm-facing-prose-style.md": {
       "disposition": "craft",
@@ -118,10 +110,6 @@
       "disposition": "craft",
       "note": "craft: mentions the story's names as examples and holds no story fact"
     },
-    "design/story-data-refactor.md": {
-      "disposition": "tooling",
-      "note": "the design of canon itself"
-    },
     "design/strategy-layer.md": {
       "disposition": "tooling",
       "note": "the strategy layer's design"
@@ -153,10 +141,6 @@
     "test/fixtures/story/cast.md": {
       "disposition": "tooling",
       "note": "a test fixture holding the OLD plot words, copied when the old plot left the build (D154, 2026-11-23): it tests a mechanism and never ships"
-    },
-    "tools/art-review/art-registrations.json": {
-      "disposition": "tooling",
-      "note": "which art was registered for which person or place"
     }
   }
 }
