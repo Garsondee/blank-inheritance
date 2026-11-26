@@ -1514,3 +1514,11 @@ summary: Outside reads of DEPTH.md will be done many times, so DEPTH.md explains
 words: 2026-11-26 · "You should consider adding notes to the DEPTH.md that explain where these things that might look like weaknesses were deliberate choices since we'll be doing this process multiple times."
 status: open
 did: To the Plot Agent, in one round with the Bell Street work of C141.
+
+## C143 · The Dawnflower rang in Neth 4879, when Manako struck at the eye
+when: 26 Nov 2026
+where: her answer to the Boss Agent, on the one place the Plot Agent left open while weaving the Dawnflower in as a source of truth (C141)
+summary: The night a young chemist, Manako, fed the Watcher by accident, saw an eye, and struck at it, the Dawnflower rang, asking for calm, as it does when a frightened person is about to strike. That night's paper strip at the Bell Office becomes one more true record, and a quiet road the six can follow back to Manako's past.
+words: 2026-11-26 · she pressed "Yes, it rang (Recommended)"
+status: open
+did: To the Plot Agent, as a small round after C141 and C142 (ac59fe79).
