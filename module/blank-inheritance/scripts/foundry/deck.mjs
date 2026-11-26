@@ -19,12 +19,11 @@ import {
   arcPathUnder,
   askTheTable,
   dialPoint,
-  deckFit,
   lampPositions,
   lampRow,
   loreDisplayName,
+  deckFitBesideChat,
   pageOf,
-  rightClaim,
   selectorState,
   splitChecks,
   variantShort
@@ -896,18 +895,22 @@ export function fitDeck() {
   } catch {
     chatPopups = false;
   }
-  const rightReserve = rightClaim({
-    viewportWidth,
-    sidebarLeft: sidebar && sidebar.width > 0 ? sidebar.left : null,
-    chatColumnLeft: column && column.width > 0 ? column.left : null,
-    chatPopups
-  });
-  document.body.classList.toggle("bi-deck-claims-chat", chatPopups && column?.width > 0);
   // The GM's left drawer, the Book or the Scene Runner, whichever is open
   // (foundry/drawer-edge.mjs reads whether it is actually OPEN before
   // trusting a rect, since a closed drawer's host keeps its full width).
   const leftReserve = leftDrawerEdge(document);
-  const fit = deckFit({ viewportWidth, viewportHeight, leftReserve, rightReserve, maxScale: DECK_MAX_SCALE });
+  // Beside the chat column only while that keeps the deck's size (core/deck-layout.mjs#deckFitBesideChat): free on
+  // a wide window, where the deck just moves left; on a narrow one the column is lifted above the deck instead.
+  const fit = deckFitBesideChat({
+    viewportWidth,
+    viewportHeight,
+    leftReserve,
+    sidebarLeft: sidebar && sidebar.width > 0 ? sidebar.left : null,
+    chatColumnLeft: column && column.width > 0 ? column.left : null,
+    chatPopups,
+    maxScale: DECK_MAX_SCALE
+  });
+  document.body.classList.toggle("bi-deck-claims-chat", fit.claimsChat);
   style.setProperty("--bi-deck-scale", String(fit.scale));
   style.setProperty("--bi-deck-left", `${fit.left}px`);
   style.setProperty("--bi-bar-height", `${fit.crownHeight}px`);

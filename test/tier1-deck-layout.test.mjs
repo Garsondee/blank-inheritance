@@ -14,6 +14,7 @@ import {
   askTheTable,
   deckFit,
   rightClaim,
+  deckFitBesideChat,
   dialPoint,
   lampPositions,
   lampRow,
@@ -294,4 +295,18 @@ test("at her window the deck then stops short of the chat column, about 4% small
   const after = deckFit({ viewportWidth: 2560, viewportHeight: 1271, leftReserve: 236, rightReserve, maxScale: 1.25 });
   assert.ok(after.left + after.width <= 2196 - 16, "the deck's right edge clears the chat column by the margin");
   assert.ok(after.scale < before.scale && after.scale > before.scale * 0.9, "a small loss of scale, not a collapse");
+});
+
+test("deckFitBesideChat stands clear of the chat column only while the deck keeps its size", () => {
+  // Her window: height-bound, so standing clear costs nothing; the deck just moves left.
+  const wide = deckFitBesideChat({ viewportWidth: 2560, viewportHeight: 1271, leftReserve: 61, sidebarLeft: 2512, chatColumnLeft: 2194, chatPopups: true, maxScale: 1.25 });
+  assert.equal(wide.claimsChat, true);
+  assert.equal(wide.scale, 1.2066);
+  assert.ok(wide.left + wide.width <= 2194 - 16);
+  // A laptop: standing clear would shrink the panel by about a quarter, so the column is lifted instead.
+  const narrow = deckFitBesideChat({ viewportWidth: 1366, viewportHeight: 768, sidebarLeft: 1318, chatColumnLeft: 1000, chatPopups: true, maxScale: 1.25 });
+  assert.equal(narrow.claimsChat, false);
+  assert.equal(narrow.scale, deckFit({ viewportWidth: 1366, viewportHeight: 768, rightReserve: 48, maxScale: 1.25 }).scale);
+  // No popups (the Chat tab open in the sidebar): nothing to stand clear of.
+  assert.equal(deckFitBesideChat({ viewportWidth: 2560, viewportHeight: 1271, sidebarLeft: 2200, chatColumnLeft: 1900, chatPopups: false }).claimsChat, false);
 });

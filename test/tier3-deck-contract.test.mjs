@@ -244,7 +244,8 @@ test("Foundry's roster and chat input stand on top of the deck instead of over i
 
 test("the fit reserves the sidebar, which runs the full height of the screen", () => {
   assert.match(deckAdapter, /getElementById\("sidebar"\)/);
-  assert.match(deckAdapter, /rightReserve/);
+  // Since 2026-11-26 the reserve is worked out by core/deck-layout.mjs#deckFitBesideChat from the sidebar's edge.
+  assert.match(deckAdapter, /sidebarLeft:\s*sidebar/);
 });
 
 test("the hotbar rampart's gap corrects for its two end clusters being different widths (regression: right macro flank sat left of true centre)", () => {
@@ -319,7 +320,7 @@ test("the Director's script is a pill on the deck's own shoulder, not only a flo
 
 test("the deck stands clear of the chat column while Foundry shows popups, and the column then reaches the bottom (2026-11-26)", (t) => {
   // Ingram: the deck "might need to move left so that it never overlaps with the chat toaster popups".
-  assert.match(deckAdapter, /rightClaim\(/, "fitDeck reserves the chat column through core/deck-layout.mjs#rightClaim");
+  assert.match(deckAdapter, /deckFitBesideChat\(/, "fitDeck reserves the chat column through core/deck-layout.mjs#deckFitBesideChat");
   assert.match(deckAdapter, /_shouldShowNotifications/, "it asks Foundry's own rule for when popups show");
   assert.match(deckAdapter, /bi-deck-claims-chat/, "and marks <body> so the bridge stops lifting the column");
   assert.match(deckAdapter, /Hooks\.on\("changeSidebarTab"/, "opening or leaving the Chat tab refits the deck");

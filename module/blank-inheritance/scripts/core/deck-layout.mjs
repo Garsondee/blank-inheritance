@@ -98,6 +98,34 @@ export function rightClaim({ viewportWidth, sidebarLeft = null, chatColumnLeft =
 }
 
 /**
+ * Fit the deck beside the chat column when that costs little, else as before.
+ *
+ * Standing clear of the chat column is free on a wide window, where the deck is limited by height and simply moves
+ * left (her 2560 x 1271: the same scale, 1.21). On a narrow one it would shrink the whole panel (1366 x 768: from about
+ * 0.75 to 0.58, lettering a quarter smaller). So the deck stands clear only while it keeps `keep` of the scale it would
+ * have without that claim; otherwise the column is lifted above the deck as before (bi-foundry-bridge.css), which
+ * also keeps the two apart. Returns deckFit's result plus `claimsChat`.
+ */
+export function deckFitBesideChat({
+  viewportWidth,
+  viewportHeight,
+  leftReserve = 0,
+  sidebarLeft = null,
+  chatColumnLeft = null,
+  chatPopups = false,
+  keep = 0.95,
+  ...rest
+} = {}) {
+  const without = deckFit({ viewportWidth, viewportHeight, leftReserve, rightReserve: rightClaim({ viewportWidth, sidebarLeft }), ...rest });
+  if (!chatPopups || !Number.isFinite(chatColumnLeft)) return { ...without, claimsChat: false };
+  const beside = deckFit({
+    viewportWidth, viewportHeight, leftReserve,
+    rightReserve: rightClaim({ viewportWidth, sidebarLeft, chatColumnLeft, chatPopups }), ...rest
+  });
+  return beside.scale >= without.scale * keep ? { ...beside, claimsChat: true } : { ...without, claimsChat: false };
+}
+
+/**
  * A point on a dial face, for a viewBox of `size` units: degrees measured
  * from straight up, clockwise — the same convention core/day-ring.mjs's arc
  * slices and core/vu-meter.mjs's scale already use, so a glyph placed with
