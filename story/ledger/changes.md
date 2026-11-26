@@ -139,3 +139,5 @@
 - 2026-11-25 · C129: her word of 25 November, the Watcher may be in her world while she is, and may watch a whole session · added D190 · changed none · removed none
 
 - 2026-11-26 · C137: the three Paizo studies move to story/references/, so the decisions that point at them follow (D129, D133, D134, D143, D147) · added none · changed none · removed none
+
+- 2026-11-26 · C138: a mitflit recruit counts as one of Golarion's own peoples, the one exception to her rule of 26 September (D191) · added D191 · changed none · removed none

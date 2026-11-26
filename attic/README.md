@@ -155,6 +155,7 @@ With the auto-sync paused.
 | Old path | What it was | Why it left |
 | --- | --- | --- |
 | `story/RECOMMENDATIONS.md` (first `reviews/plot-2.0/RECOMMENDATIONS.md`) | The Paizo pass's last document (22 November): what belongs to the whole of Book One and to no single scene, with her four decisions folded in (D148 to D151) | Done: D148 to D150 are carried into E0 and the gallery, and D151 is FRAME-SCALE.md's. What no scene carries now goes into DEPTH.md's How Book One is built (C137) |
+| `story/RIFTS.md` (first `reviews/plot-2.0/RIFTS.md`) | The four's secret research (23 November): why they worked to open rifts, the Lid, how the research reaches Baldwin, the augury, and her two choices (D168, D170 to D173) | Merged: what she decided is in DEPTH.md (Part One sections 8, 9, 11 and 13; the nine doors, the Glass Shoal and the ransom). Left here, undecided: the breadcrumbs it marked as not taken, the code names, and who could hold the secret over the four |
 
 ## Deleted for good, 26 November 2026, at her word (bi-mc4)
 

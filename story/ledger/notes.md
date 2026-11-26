@@ -1474,3 +1474,11 @@ summary: Keep fourteen pages where they are. GM-CORE, KINGMAKER and SF2E-ADVENTU
 words: 2026-11-26 · she pressed "Yes, as proposed"
 status: open
 did: The Plot Agent, at max, one step per commit by the Boss.
+
+## C138 · A mitflit recruit counts as one of Golarion's own peoples, the one exception to her rule of 26 September
+when: 26 Nov 2026
+where: her answer on the board (bi-se9.12), relayed by the Boss Agent
+summary: Asked whether the Induction treats a mitflit recruit as one of Golarion's own peoples, the one exception to her rule of 26 September that a people with no Pathfinder ancestry is an alien one, she said yes.
+words: 2026-11-26 · she pressed "Yes, the one exception"
+status: done
+did: D191, and DEPTH.md's line in Who a recruit can be (E0), in the edition that merged RIFTS.md (C137).

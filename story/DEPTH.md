@@ -762,6 +762,13 @@ and that nobody who was there ever confirmed which. One of the four has carried 
 (The petal they spent on two strangers is the reason the rift was closed and not destroyed. So it is the reason
 the door still exists, and the reason everyone behind it can come home, two hundred years later.)
 
+(Why they crushed it, and did not close it gently. One petal closes a small tear gently, as it had closed the
+splinter, the way a small wound closes. The rift had run for seventeen days across Kortos, and by that morning it
+was inside Absalom, where Sarenrae held it with the hand it had left her. Closing it gently would have taken days
+that the city did not have. Only the whole flower, broken at once, was fast enough, and breaking crushes. The risk
+to the world was too great. So the four chose the city in front of them over the thousands behind the light,
+knowing who those people were.)
+
 For eleven days afterwards every temple in Absalom rang at the same hour. A monument was raised near Sarenrae's
 temple, with every name cut into it. Long afterwards a second was made, inside the Directorate's island at Kurose.
 Each year, in the days of the anniversary, an honour guard speaks the names aloud. The reading takes seventeen
@@ -897,6 +904,17 @@ answer faster. The charter made the four its Directors.
 (That is where the Directorate has its name (D138), and why the man who runs it today is the Deputy Director. He
 deputises for four people who have not sat as Directors since 4808. Section 12, The Ban, says why.)
 
+(What the charter did not say (D168, D172). The four knew that the taken were alive, and that people can be
+brought back. From the Proof on they worked in secret to learn to open a rift on purpose, so that it could be
+closed gently and everyone inside it brought home. The Council was never told: the people it had charged with
+preventing a second rift were learning how to make one, and that is blackmail over the four and over the
+Directorate still. They knew they were playing with fire, so they regularly augured the future with magic of the
+highest power, so as to stop if their own work would end in the Second Impact. Every reading came back clear, and
+they never accounted for Baldwin. The augury had the blind spot this story already has: no god's sight can see
+anything that runs through the makers' work, which is why the bells never ring for the Unrung. Baldwin has lived
+on the makers' medicine since 4741, and his machine is built from their drawings, so to the augury he is not
+there. Section 11 says what the work built, and Book Three what it opened.)
+
 ## 10. The thing that got loose · 4721 to 4768
 
 Go back to the cargo deck, a few minutes after the vial broke.
@@ -975,6 +993,12 @@ engineering on Golarion looks primitive: blasted rock, timber and steel shoring,
 island assumes that the Directorate dug all of it, and the Directorate has never said otherwise. The join is there
 for anyone to see who rides the hoist down with their eyes open. It is the first hard proof that somebody was here
 before the founders.)
+
+In 4786 the Directorate finished a weapon of its own, built from study of the second vial of fuel, which had been
+found in the ship in 4731: the Lid, which fights a rift with a rift. The Council ordered it as a weapon against
+the next rift. The four led its making, and built into it the one thing the Council must never know they wanted: a
+way to open a rift and hold it open, so that it could be closed gently. The Council got a weapon, and the four got
+a key (D168). It was not fired for ninety years.
 
 ### The machines
 
@@ -1287,10 +1311,10 @@ Manako was born in 4859 on the Slope, the old hillside district under the temple
 dye-house and a medicine counter. He was the clever one.
 
 In the spring of 4879, when he was twenty, the Directorate conscripted him as a junior chemist. It needed many
-that year. The island had a weapon of its own by then, its tenth: the Lid, built from study of the second vial,
-which fights a rift with a rift. It had been finished in 4786 and never fired, and after ninety years the Council
-wanted proof that it worked. A test was being made ready. And the bank's assessor had named a batch of shelved
-samples from Kortos as safe to study.
+that year. The island had a weapon of its own by then, its tenth: the Lid, which fights a rift with a rift
+(section 11). It had been finished in 4786 and never fired, and after ninety years the Council wanted proof that
+it worked. A test was being made ready. And the bank's assessor had named a batch of shelved samples from Kortos
+as safe to study.
 
 In his first weeks he was sent into the city for a compound levelling bubble, quantity one. He came back
 empty-handed, and was laughed at. He has spent more than forty years working out what he should have done.
@@ -3048,7 +3072,9 @@ glamour in the city, and on the island, where a glamour wears thin, by plainer m
 story told often enough. Like every hidden person in Kurose they have a tell, and the player chooses it. When the
 others find out, if they ever do, is that player's choice alone (Rule · A hidden recruit's tell). A recruit may
 also be of a made people (Rule · A made recruit), or a mitflit, which the terminal offers like any other people
-(D182).
+(D182). A mitflit is the one exception to that line between the books: no Pathfinder book makes it a people a
+player can choose, yet it is one of Golarion's own peoples, whom the city knows and treats as vermin, so a mitflit
+recruit walks as themselves, and hides nothing (D191).
 
 (What follows from each. The doctor tells a hidden recruit privately, at Intake Medicals, that he has seen what
 they are and will keep it. Their family knows only that they came to Kurose because they heard a call (D161). A
@@ -14003,8 +14029,9 @@ in your own words, copied from your notes and never retyped, so that none is for
 written. Each says where it will go, and what the ledger already holds of it. When its scene is written, the entry
 says so, and stays as the record of where the idea came from.)
 
-**The founders' secret research** (23 November). For Part One, the Glass Shoal in Book Three, the ransom in Book
-Four, and Flashback 8. The ledger holds it: D168, D170, D172, D173, S-research, and `RIFTS.md`.
+**The founders' secret research** (23 November). For Part One (told since C137), the Glass Shoal in Book Three,
+the ransom in Book Four, and Flashback 8. The ledger holds it: D168, D170, D172, D173, S-research, and
+`../attic/story/RIFTS.md`.
 
 > Okay. So the Founders decided that the risk of the world was too great to close it gently? This might be a minor plot hole or something that needs better explanation but I like the overall shape of it. The Founders knew that people weren't dead, so the two new people must have enough memories that they understand that they were suspended, not dying, it makes sense then. The Founders know that people can be saved, that's got a nobility about it too because they could have been working on the solution to getting these people back for just as long. Which MEANS HOLY SHIT! Rupiah, Anabala, Shucks and even Hyuck would actually be potentially the people doing lots of research on rifts and CREATING new rifts. That could give Baldwin the weapon he needs at the end. Am I just repeating back to you the plot already written or is this a slightly improved throughline for this? I love the wonderfully inverted world in which the people who are most charged in the world with preventing a second rift have been secretly doing dangerous research into opening more rifts, only to try and rescue the people that were originally trapped in the first place. It's the Four Founders then that enable Baldwin to cause the actual Second Impact, they did the research that Baldwin NEVER COULD! It's perfect!
 

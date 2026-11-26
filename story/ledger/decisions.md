@@ -1344,7 +1344,7 @@ status: fixed
 says: The founders knew that the people the first rift took were alive, and that people can be saved. So Rupiah, Anabala, Shucks and even Hyuck have spent the two hundred years since doing dangerous research on rifts in secret, creating new ones, to bring the taken home. It is a wonderfully inverted world: the people most charged with preventing a second rift have been secretly researching how to open more, only to rescue the people trapped by the first. And it is the four founders who enable Baldwin to cause the real Second Impact: they did the research that he never could.
 topic: the-four
 from: C77
-in: pending, P1.8, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ransom, F8, doc:RIFTS.md, doc:FOUNDERS.md
+in: pending, P1.8, P1.9, P1.11, B3.C10/the-nine-doors, B3.C11/the-glass-shoal, B4.C14/the-ransom, F8, doc:../attic/story/RIFTS.md, doc:FOUNDERS.md
 status: fixed
 
 ## D169 · At the range, a mad pilot can cost the six their first Hit Points
@@ -1358,28 +1358,28 @@ status: fixed
 says: Evangeline, the Certifying Fitter, copies the four's notes on their secret rift research as she once copied every drawing of the Gen Two machines, and takes them to Baldwin's steelworks. She was Anabala's junior assistant for years, and she certifies every machine on the island, the Lid included. If the six catch her at it, the theft falls back to Rand's archive: Baldwin's people find where Rand lives, and take it, and the six's search for Rand becomes a race.
 topic: baldwin
 from: C78
-in: pending, B4.C14/the-ransom, doc:RIFTS.md
+in: B3.C10/the-nine-doors, B4.C14/the-ransom, doc:../attic/story/RIFTS.md
 status: fixed
 
 ## D171 · In the void the taken cannot move, but they can see
 says: What the two experience in the void: they cannot move, but they can see. They see Azlant. They see the two gods, frozen in time too. They see things that will be impossibly weird to explain, which only make sense later. What they saw comes back slowly, with their memories, and it is a seed for much later; so is what the taken who walk out of the Glass Shoal remember.
 topic: flashbacks
 from: C80
-in: pending, F1, B3.C11/the-glass-shoal, doc:RIFTS.md
+in: pending, F1, B3.C11/the-glass-shoal, doc:../attic/story/RIFTS.md
 status: fixed
 
 ## D172 · The founders' research is hidden from the Council, augured by Rupiah, and learned slowly
 says: The founders act outside the Council's knowledge. It is a huge, dangerous secret, and powerful blackmail over the founders and the Directorate: that they researched something so dangerous, and risked causing the Second Impact themselves. They knew they were playing with fire, so they regularly used very high-powered magic to augur the future, in case their own research would cause it, so as to stop if it would. They did not account for Baldwin stealing from them. The research has code names, hints and mysteries built around it, and the players learn slowly what is going on in Kurose: a fun reveal.
 topic: the-four
 from: C80
-in: pending, B3.C11/the-glass-shoal, B4.C14/the-ransom, doc:RIFTS.md
+in: pending, P1.9, B3.C11/the-glass-shoal, B4.C14/the-ransom, doc:../attic/story/RIFTS.md
 status: fixed
 
 ## D173 · At the ransom, blackmail first, then exposure
 says: At the ransom Baldwin uses the four's secret research in two steps: first as blackmail, in private, to the four alone; and when they refuse, as exposure, to the gods and the city. The four get a choice of their own to make, and the six a window between the two to act in. If the six have told the Council first, the blackmail has nothing to hold, and he goes straight to his gun.
 topic: baldwin
 from: C81
-in: pending, B4.C14/the-ransom, doc:RIFTS.md
+in: B4.C14/the-ransom, doc:../attic/story/RIFTS.md
 status: fixed
 
 ## D174 · DEPTH.md keeps her far-off ideas, in her own words, until their scenes are written
@@ -1499,4 +1499,11 @@ says: The Boss's GM login on the live server, the Watcher, may be in her world a
 topic: method
 from: C129
 in: doc:TEAM.md
+status: fixed
+
+## D191 · A mitflit recruit is one of Golarion's own peoples: the one exception to the rule of 26 September
+says: A people with no Pathfinder ancestry is an alien one, and a recruit of an alien people hides (her rule of 26 September). The mitflit is the one exception: no Pathfinder book makes it a people a player can choose, yet it is one of Golarion's own peoples, whom the city knows and treats as vermin. A mitflit recruit walks as themselves and hides nothing (D182), and the terminal's terrestrial tag says so.
+topic: method
+from: C138
+in: E0
 status: fixed
