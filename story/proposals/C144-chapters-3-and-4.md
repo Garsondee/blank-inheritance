@@ -4,7 +4,7 @@
 November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-one-read-2026-11-26.md`) and her four
 answers (C144, in the rants archive word for word).*
 
-**Where I am.** The plan is written, and nothing in `DEPTH.md` or the ledger has changed. Next: the Boss's review.
+**Where I am.** The plan is written, and nothing in `DEPTH.md` or the ledger has changed. On 26 November it was brought in step with C145, her model for rooms: each keyed scene now lists its rooms' contents, and no syntax for rooms is fixed. Next: the Boss's review.
 If the weekly limit stops me in the middle of a step, this line says which step and how far.
 
 ---
@@ -17,7 +17,9 @@ If the weekly limit stops me in the middle of a step, this line says which step 
 2. "Any scene where the objective is investigation needs this level of depth": room by room, and any scene "which
    asks the players to resolve a complex problem". "Lots of scenes won't need it." Chapters 3 and 4 are keyed in this
    pass. The rule goes into my narrative pass (PROTOCOL 15.2), so that the line keys Chapters 1 and 2 as it reaches
-   them. The display is the Stagecraft and Scene Agent's (bi-yeu.21).
+   them. The display is the Stagecraft and Scene Agent's (bi-yeu.21), on her model (C145): a floor plan of plain
+   polygons over the scene's own picture, rooms hidden and then discovered, and a small round token for each player.
+   How rooms are written in `DEPTH.md` is drawn up by that agent as one form, and agreed before anything is written.
 3. A few more fights, where levels 4 and 5 are light: each plot-critical, and hard by her rule.
 4. The read's two gaps: a floor under Getting there first, and a garrison moment.
 
@@ -34,7 +36,7 @@ pass stops there.
 
 | Step | What | Sections touched | Size |
 | --- | --- | --- | --- |
-| 1 | **The two gaps, and the rule.** The floor under Getting there first; the garrison's two moments; the keyed-room rule in PROTOCOL 15.2 | B1.C4 (its How to deal it), getting-there-first, the-scrapyard, the-plot-rooms-call-the-works-yard; PROTOCOL | small |
+| 1 | **The two gaps, and the rule.** The floor under Getting there first; the garrison's two moments; the keyed-room rule in PROTOCOL 15.2, once the rooms' form is agreed | B1.C4 (its How to deal it), getting-there-first, the-scrapyard, the-plot-rooms-call-the-works-yard; PROTOCOL | small |
 | 2 | **The world answers Episodes Three and Four** (reaction pass R4, PROTOCOL 12). Chapter 3's Meanwhile becomes its full answers | B1.C3's opening; `ledger/voices.md` | large |
 | 3 | **Episode Five**, cut from the deck and deepened, with its keyed place and the first new fight | B1.C3, the first half of its deck | large |
 | 4 | **Episode Six**, the same, with two keyed places | B1.C3, the second half | large |
@@ -113,59 +115,161 @@ form and a filing. They are mine to choose and hers to change.
 
 ## The scenes to key room by room
 
-Her test: the objective is investigation, or the players have a complex problem to resolve. Each keyed room is
-written so that a stage map can show it: its **name**; **what is there**, and what happened there; **who is there**,
-and what they do; **what happens**, including what changes as the scene goes on; **what is found**, and what finds
-it (the check's DC at the mechanics pass); and **how it connects**, by name. That is the checklist's Rooms question,
-in Paizo's order (`PAIZO-CONTENT-COMPLETE.md`), plus the connections that her map needs. The mechanics card's
-**Place** block (`SCENE-MECHANICS.md`) holds the same rooms, with their numbers, at the line.
+Her test: the objective is investigation, or the players have a complex problem to resolve (C144). Her model of how
+rooms are shown (C145) is this:
+- The scene keeps its own picture, darkened a little in a rooms mode.
+- A floor plan of plain polygons is drawn above where the cards stand, each room with a simple, elegant label for
+  what it is for.
+- Rooms can be hidden, and then discovered.
+- Each player moves a small round token into the room they are in.
+- A critical dialogue may need a stage of its own.
 
-| Scene | Episode | Why it is keyed | Rooms, about |
-| --- | --- | --- | --- |
-| **The Blue Pigeon** | Five | A raid with a search inside it: a list and a drawer to find, a band to read, an audience to keep safe | 6: the street door, the floor and the stage, the bar, the back room (the list and the permits), the instrument store, the alley door |
-| **The Counting House** | Six | The Book's hardest complex problem: three things, a fire's clock, not enough hands | 6: the street door with three plates, the wager room, the ledgers' floor, Abacus's office, the stairs (the clock), the cellar and its press |
-| **The Works Yard** | Six | Two hundred people to get out, three things to lead somewhere, a locked shed, a man with every right to keep it locked | 7: the gate, the casting floor, the track (Section Four), the cold room and its pipe, the east shed, the office with its portraits, the canal bridge |
-| **The cells** | Seven | Literally rooms: whom to question, in what order, with what offer | 7 or 8: two blocks, a cell for each detainee the record holds, the visitors' book, the board |
-| **The discredited papers** | Seven | Chapter 4's research: three roads, and a fourth | 4: the archive's stacks, the discredited drawer, the reading desk; and the roads out by name (the tea house, the instrument makers, the Spoil Heap) |
-| **The scrapyard** | Seven | A raid on a half-mile yard, with finds hidden in it and a gantry that moves the fight | 6: the landward gate (the edge of the mile, and Arima), the wreck field, the gantry and its magnet, Shimazu's shop and shelves, the rig sheds, the mud |
-| **The booking office** | Eight | A fight with a search inside it: a calendar, a desk, a list | 5: the front office, the calendar wall, the desk, the back stair, the window over the tram |
+So for each scene below I give, room by room, its **label** (its purpose, as the plan would show it), **what is
+there**, **who is there**, **what happens**, **what it connects to**, **what can be searched**, and whether it
+**starts** hidden or discovered. All of it is taken from the scene as it stands in `DEPTH.md`. Anything that is not
+there yet is marked *proposed*. The checks' DCs are the mechanics pass's, at the line.
 
-**Not keyed**, because their problem is talk, a race or a choice: the refit, the school, the people who pay, the
-wall trap, the interview, Playing the enemy (a fight on open ground), Kiri's show, the ambush, pump watch, Sports
-Day, the ready room, the second queue, the rally, what irregular means, Visiting Day, the tarp, the Soldier's word.
+**No syntax for `DEPTH.md` is fixed here.** The Stagecraft and Scene Agent is drawing up one form across
+`DEPTH.md`, the GM Book page and the stage (C145, bi-yeu.21), and the Boss brings its `DEPTH.md` part to me and the
+Rules Agent to agree before anything is written in. Until then the tables below are the content, not the form.
 
-**Getting there first is a map, not rooms.** Its three places (Bell Street, the small square and the warehouse)
-are a problem to resolve, so the stage map should show them as one picture of the night. Whether the warehouse is
-keyed as rooms for the fight there is a choice for Bell Street's own pass at the line.
+### The Blue Pigeon (Episode Five)
 
-**For the line, in Chapters 1 and 2** (the rule decides each as it comes): the storm drain (Flood Tunnel
-Clearance), the bell-post (twenty doors and a back room), the stores audit, the tug yard, Bell Street by daylight
-and the fish market are the strongest candidates.
+*A cellar club under a pawnbroker's on the Slope.* It is a raid with a search inside it, in front of forty tables
+and a band that does not stop. The six may split: some on the floor during the second set, one at the back room,
+one watching the cases. **Its dialogue** is Suzume, told to her face that somebody wants her licence; it may want
+the stage of its own that her model allows.
 
-### The rule, for PROTOCOL 15.2
+| Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **The pawnshop** | The counter at street level, and the stair down | The pawnbroker | In uniform, word goes down the stair before them. As customers, they are waved down. Spared, the Pigeons later lean on whoever here talked to the island | The cloakroom | Nothing | discovered |
+| **The cloakroom** | The Pigeons' cloakroom, and a second one for hidden people | The cloakroom girl, who saw the cases | The Pigeons hear everything first. A hidden recruit is offered the hidden people's cloakroom | The pawnshop; the floor | Nothing; it is a place to listen | discovered |
+| **The floor** | Forty tables, the dancers, the blue neon bird with one wing | The audience, who are not criminals; the Pigeons, moving on the off-beat | The fight, if there is one, comes in the second set: on a slow number everyone sees everything, and on a fast one the lights swing | The cloakroom; the stage; the back room | Nothing | discovered |
+| **The stage** | A stage the size of a tram, and the band | Madam Suzume, singing; the band; at the back, a tall player in a hat and dark glasses | The music stops for nobody. On the third answer Suzume sings the last number at them, as a debt | The floor; under the stage | The tall player's hands: whoever met the elf can know him by them | discovered |
+| **Under the stage** | The heavy cases: lamps, basins and trestles, Cicada's show kit | Nobody, until the Pigeons come to move them | Left, or warned, the cases go out by the back door | The stage; the back door | The cases, and a lens in the bottom of one | hidden |
+| **The back room** | The booking list (*Miss Kiri, private, no list*); the drawer of forged permits; the club's strongbox | Nobody on the stage's side of the door | A mitflit recruit walks in unnoticed, and can open the drawer without a fight | The floor; the back door | The list, the drawer, and the strongbox in a raid | hidden, *proposed* as glimpsed: a door at the side of the stage |
+| **The back door** | The way out to the alley | The Pigeons, if the cases are moving | A recruit posted here stops the cases going out, or watches them go | Under the stage; the back room; the alley | Nothing | hidden |
 
-Added to the narrative pass, after "what the six can see, change and sway is written":
+### The Counting House (Episode Six)
+
+*A narrow building on the old waterfront, three brass plates on one door, on fire.* This is the Book's hardest
+complex problem. There are three things in the building that cannot all be saved: Abacus and his book, the ledgers
+and the press. Every pair of hands on a stair is a pair not carrying something else. The fire's clock takes a
+floor's stairs or a floor's air each round. Her model fits this best of all: six tokens, three floors and a clock.
+**Its dialogue** is Abacus, who will not leave his book, and it is short and in the smoke, so no stage of its own
+is needed.
+
+| Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **The paper stall** | The corner newspaper stall | The seller, who noticed a gentleman in grey gloves that afternoon | Asked, the seller describes him. Waited for, the next afternoon, a parcel and a card | The street door | Nothing; the seller's word is the find | discovered |
+| **The street door** | The door with its three plates (a bookmaker's, a moneylender's and a public notary's); *proposed:* the notary's counter on the ground floor | Nobody, once it is alight | The way in, and the way out | The paper stall; the stair | Nothing | discovered |
+| **The stair** | The one stair through every floor | Mr. Nezu, coughing, with a deed box, who asks the nearest uniform to carry it out | The fire takes it floor by floor. Running it twice is how Abacus and the ledgers both come out | Every floor; the cellar | Nezu's box, which holds Cicada's accounts, if they search it | discovered |
+| **The ledgers' floor** | The ledgers: who has been buying permits, and what they paid with | Nobody | The six came for these. Saved, they prove that somebody above the gangs pays for all of it | The stair | The ledgers | discovered |
+| **The wager room** | The top floor, where the evening wager on tomorrow's count is played | Abacus, who will not leave without his book; at the count book, a recruit already here | If a recruit is at the wager, the fire begins with them inside | The stair | Nothing; the book is Abacus's | discovered |
+| **The cellar** | A seal press bolted to the floor, with the Directorate's crest in its casting; a slip pasted inside its cover, initialled N; the coal door to the quay | Nobody | The last to burn and the hardest to leave. Reading the slip costs the round that somebody else needed | The stair; the coal door | The slip inside the press's cover | hidden: a Tug-Yard Hand knows the coal door |
+| **The outside wall** | The drainpipes, and every floor's window | Nobody | A mitflit recruit goes up the outside unseen, which nobody else can | Every floor's window; the quay | Nothing | hidden |
+
+### The Works Yard (Episode Six)
+
+*Croglang Works, on the canal behind the harbour, inside the mile.* It is the chapter's great fight, and meant to
+be extreme. Two hundred workers have to be got out, three things to be led somewhere, Section Four's two downed
+machines to be got clear, and there is a locked shed with a man who has every right to keep it locked. The six
+will split, because there are three jobs. **No dialogue here needs its own stage.**
+
+| Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **The gatehouse** | The lobby, with three portraits (the founder, his son and the present Mr. W. Croglang, all with the same chin), and a framed photograph of the Croglang Home | The works manager on the steps, begging the Directorate to keep the things from the shed; afterwards, Pip at the gate, if a friend | He says "process chemicals", and believes it | The rolling mill; the crane track | The portraits and the photograph: whether anybody looked | discovered |
+| **The rolling mill** | A mill the length of a street, hot | Two hundred workers; the hurt | Emptied first, or last. The last out tell the papers who pulled them out | The gatehouse; the crane track | Nothing; the hurt are found by whoever looks for them | discovered |
+| **The crane track** | The track down the middle of the yard | Two of Section Four's five machines, sitting down with their pilots inside; Reika Asano | The things go for the same joint on every digger. Lead them down the track, and the mill empties behind them. The Laughing Stock drags out whoever is down | The gatehouse; the rolling mill; the slag heaps; the east shed | Afterwards, the crust of grey the things leave | discovered |
+| **The slag heaps** | Slag along the canal wharf; the canal fence | Nobody; the Laughing Stock, through the fence, as the net | A road for a machine that can climb | The crane track; the canal bridge | Nothing | discovered |
+| **The east shed** | Low, windowless, one small door | A works policeman, under orders to admit nobody, the Directorate included | The things make for it, and deal with whatever stands in between | The crane track; the cold room | The door itself: forced, it opens on frost | discovered |
+| **The cold room** | Racks of sealed drums under frost; a pipe | Nobody | Reached by one of the things, it goes through the wall as if it were paper, and the fight is twice as hard | The east shed; the pit | The drums, for a breath before the frost closes the view | hidden |
+| **The pit** | Beyond the racks: something the size of a house, under a tarpaulin | Nobody | A shape, seen for one breath, and no more (S-benefactor) | The cold room | Nothing; it is seen, not searched | hidden |
+| **The canal bridge** (*proposed*, the garrison) | The bridge behind the works, where the mile ends (the Map Agent to confirm) | Lieutenant Arima | Leading the things across it means asking his leave | The slag heaps; the city | Nothing | discovered |
+
+### The cells (Episode Seven)
+
+*Two places, so two plans.* The first is the city's cells under the Harbour Court, which hold whoever the police
+took. The second is the island's cells behind the provost's office, which hold whoever the island took. Which
+cells are full depends on the record. A cell starts hidden, and is discovered when the record says its person is
+held. The six can split, a token at each grille, ten minutes a cell. **Its dialogues** are the whole scene. Hirata's
+new thought ("the nearest that anybody in Book One comes to the truth") and Nozomi's silence may each want the
+stage of their own that her model allows.
+
+| Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Custody** (the city's) | The sergeant's desk, and the rules | The cells' sergeant | A Constable's Child knows him and his rules. A Duty Section recommends releases here, and the magistrate usually agrees | Each cell | Nothing | discovered |
+| **Sanza's cell** | A cell | Whistle Sanza, if taken in the drain or at the tug yard | He trades what he knows for a word to the magistrate: a quartermaster's runner paid the Salt Dogs, in cash, every month | Custody | His word: the runner and the cash | hidden |
+| **Yuu's cell** | A cell | Yuu, sixteen, if the painter was handed over; not eating | He knows the rule for the walls, and the next three | Custody | His brush, if released | hidden |
+| **Shinobu's cell** | A cell | Shinobu Kudo, if her hearing was adjourned, or nobody went | She asks whether the things were as big as people say | Custody | Nothing | hidden |
+| **Hirata's cell** | A cell, and the next one along | Doctor Hirata, if still held; the woman in the next cell, whom she has been seeing to | Her new thought: nothing rose without the grey, and it rose hours after her people had gone home, once the street had filled | Custody | Her notebook of the nights, if released | hidden |
+| **The doorman's cell** | A cell | A doorman of the Pigeons, if the Blue Pigeon was raided | He describes the new manager, and the agent's brass plate | Custody | His word: the plate | hidden |
+| **The teacher's cell** | A cell | A schoolteacher of the forty, if Kiri's show was reported | She asks them, calmly, what they thought they were protecting | Custody | Nothing | hidden |
+| **The provost's desk** (the island's) | The visitors' book | The provost | The book has two names in it every evening: Hanae's, and Lance Six's | Nozomi's cell | The visitors' book | discovered |
+| **Nozomi's cell** | A cell | Nozomi, if she was turned in, waiting for her court martial | She will not talk to them about anything | The provost's desk | Nothing | hidden |
+
+If Nozomi was never taken, the island's cells are empty, and the provost's notice for her is on the Duty Section's
+own board, which belongs to the ready room and not to this plan.
+
+### The scrapyard (Episode Seven)
+
+*Half a mile of wrecks on the mud flats, inside the mile.* It is a raid in machines, with finds hidden in the
+wreckage, a gantry that moves the fight, and the garrison at the gate. The six split by machine, and the crane
+decides where somebody ends up. **Its dialogue** is Shimazu at the gantry, on the third answer, and it may want the
+stage of its own that her model allows.
+
+| Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **The landward gate** (*proposed*, the garrison) | The yard's gate, where the mile ends, and the lane into the city (the Map Agent to confirm) | Lieutenant Arima, with his notebook; Hulda Brack, if she was brought | A rig bolts up the lane. Follow it with his leave, without it, or let it go | The wreck field; the city | Nothing | discovered |
+| **The wreck field** | Hulls, boilers, tram bodies | The Scrap Sisters, a dozen of them, in four rebuilt diggers | The rigs come out to meet them, on ground they chose. The Sisters put machines in the mud and send the bill | The landward gate; the gantry; the mud; Shimazu's shop | The wreckage, where the three small weapons may be | discovered |
+| **The gantry** | A magnet crane that can lift a lighter | Big Sister Shimazu, the Magnet | Whatever stands under it is picked up, pilot and all, and set down somewhere worse. On the third answer, the six walk up and talk to her | The wreck field; the mud | Nothing; it is the fight's twist | discovered |
+| **The mud** | The flats, and the tide | Nobody | Rigs sink in it, and a light vehicle goes further than a Frame. A Tug-Yard Hand knows when the rigs will sink | The wreck field; the gantry | Nothing | discovered |
+| **Shimazu's shop** | Her shelves of stock for the freelances; the three small weapons of exact workmanship; the customers' book | Nobody, during the fight | Shown one of the weapons, Pip goes very still | The wreck field | The shelves (the weapons), and the customers' book in a raid | hidden, *proposed* as glimpsed: a shed among the wrecks |
+
+### The booking office (Episode Eight)
+
+*Two rooms over a tram stop, with a painted sign: theatrical bookings, halls and squares.* It is a fight with a
+search inside it. The choice of where to look matters: whoever reads the wall and whoever searches the desk get
+different things. The six split between the dockers, the window and the desk. **Its dialogue** is the Anchor's
+offer of the door. It is short, and it opens the fight or ends it, so no stage of its own is needed.
+
+| Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
+| --- | --- | --- | --- | --- | --- | --- |
+| **The stair** | The street door and the painted sign | Nobody | The way in | The front office | Nothing | discovered |
+| **The front office** | Filing cabinets; a wall of handbills for magic shows, every hall Cicada has booked this spring | Four dockers playing cards on a trunk | A cabinet comes down across the doorway on the end of the hook | The stair; the back office | The handbills | discovered |
+| **The back office** (*proposed:* the scene does not say which of its two rooms holds what) | The desk; the calendar (Bell Street, a date, *for A.*); the window over the tram stop; in the desk's bottom drawer, the list | The man with the hook, at the desk, writing slowly with his left hand | If he knows them, he offers the door. Otherwise he holds the room until a docker gets the calendar out of the window, and then goes out of it himself | The front office; the tram roof | The calendar, read or copied; the bottom drawer, where the list is | discovered |
+| **The tram roof** | A tram pulling out below, and its live wire | The Anchor, if he went through the window | The chase over the tram roofs ends at the depot, where he is gone into the sheds | The back office; the depot | Nothing | hidden |
+
+### Not keyed, and why
+
+- **The discredited papers** is an investigation, but it runs across the city, not through one building. A paper
+  in the archive leads by three roads to a bill in somebody's pocket, the instrument makers' counter and a name
+  looked up on the first day, with a fourth through the doctor. A floor plan would have to invent an archive to hold
+  it. I would run it as GM Core's research subsystem at the mechanics pass instead. If the Boss would rather key
+  the archive alone, it is three or four rooms, and *proposed* throughout.
+- **Getting there first** is a map of three places (Bell Street, the small square and the warehouse), not rooms.
+  Rooms for the warehouse are a choice for Bell Street's own pass.
+- The rest are talk, a race or a choice: the refit, the school, the people who pay, the wall trap, the interview,
+  Playing the enemy (a fight on open ground), Kiri's show, the ambush, pump watch, Sports Day, the ready room, the
+  second queue, the rally, what irregular means, Visiting Day, the tarp and the Soldier's word.
+
+**For the line, in Chapters 1 and 2** (the rule decides each as it comes), the strongest candidates are:
+- the storm drain (Flood Tunnel Clearance);
+- the bell-post (twenty doors and a back room);
+- the stores audit;
+- the tug yard;
+- Bell Street by daylight;
+- the fish market.
+
+### The rule, for PROTOCOL 15.2 (provisional)
+
+Added to the narrative pass, once the form is agreed:
 
 > A scene whose objective is investigation, or which asks the players to resolve a complex problem, is keyed room
-> by room (C144): each room's name, what is there and what happened there, who is there and what they do, what
-> happens as the scene goes on, what is found and what finds it, whether it starts open, glimpsed or hidden, and
-> its doors to the other rooms, so that a stage map can show it (bi-yeu.21, `design/stagecraft/rooms.md`). "Lots of scenes won't need it" (C144), and those are not keyed. The mechanics pass gives
-> the same rooms their numbers in the card's Place block (`SCENE-MECHANICS.md`).
+> by room (C144), in the form agreed for `DEPTH.md`, the GM Book page and the stage (C145). "Lots of scenes won't
+> need it" (C144), and those are not keyed.
 
-**For the Stagecraft and Scene Agent, and the Book Agent, through the Boss.** Their design is already drafted
-(`../design/stagecraft/rooms.md`, sections 3 and 5). Its page shape for the Book is a room's id, `starts`
-(hidden, glimpsed or open), `doors`, here, people, happens and search. So the rooms in `DEPTH.md` will carry
-exactly those parts, in prose, and the Book Agent's page takes them over without inventing anything:
-
-- a list under **The rooms.**, one item a room, opening with its name in bold, unique in its scene, so that an
-  id can be made from it (**The back room.**);
-- what is there and what happened there; who is there and what they do; what happens, and when it changes;
-  what is found, and what finds it;
-- *Starts:* **open**, **glimpsed** or **hidden**, with why. This is plot: a back room behind a locked door starts
-  hidden, and the band's dressing room, seen through a curtain, starts glimpsed;
-- *Doors:* the rooms it opens onto, by name, written on both rooms.
-
-If their design changes, the form follows it. It is easier to agree now than after seven scenes.
+The details of what a room holds are left to that form, so that the rule does not fix a syntax before it is agreed.
 
 ---
 
@@ -294,14 +398,16 @@ wherever the edge really is.
 1. **Two new scenes.** Playing the enemy, and the Soldier's word, told from the ground up above. Both use people
    already in the Book. Either can be struck, and the second carries the floor.
 2. **Chapter 4 opening with the world's answers to Episodes Five and Six,** my reading of "now, from the plan".
-3. Nothing else needs her: the episode titles, the keyed rooms' form and the cut are mine to decide, and to tell her.
+3. Nothing else needs her now: the episode titles, the cut and which scenes are keyed are mine to decide, and to tell
+   her. How rooms are written in `DEPTH.md` comes to her with the Stagecraft and Scene Agent's form (C145).
 
 ## What I need from others, through the Boss
 
 - **D numbers,** when she agrees to the new scenes: a D record for each, claimed by message.
 - **The Map Agent:** where the mile's edge meets the scrapyard and Croglang Works.
-- **The Stagecraft and Scene Agent and the Book Agent:** whether the keyed rooms' form above suits bi-yeu.21's
-  design and the Book's parser (it follows `../design/stagecraft/rooms.md` as drafted today).
+- **The Stagecraft and Scene Agent, through the Boss:** the rooms' one form across `DEPTH.md`, the GM Book page and
+  the stage (C145), for me and the Rules Agent to agree. Until it is agreed, no room is written into `DEPTH.md`: the
+  keyed scenes' steps (3, 4, 6 and 7) write everything else, and their rooms go in once the form is agreed.
 - **The Paizo Rules and Mechanics Agent, at the line:** how an exercise with practice rounds is scored, and the
   Soldier's way of putting people down without killing them, on SF2E's own rules.
 - **The NPC Agent, at the line:** the Lance's machines and pilots as foes, and the Soldier's squad.
