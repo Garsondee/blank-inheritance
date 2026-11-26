@@ -261,7 +261,7 @@ mark: ◆ D09 · ◇ three of the nine
 ## S-sap · Where the Sap goes
 truth: Sap is the feedstock of the makers' machines. Manako has filled a standing order for it for thirty-seven years, without knowing that it keeps Baldwin alive. A share of every batch from the great still is piped to a cold room at Croglang Works. It feeds more than his blood: his own machine stands under that floor. A second, smaller order has gone for as long to a doctor's cupboard on the island, for the two who came back.
 cover: An unusual reagent, for a courteous buyer.
-holders: Baldwin · Evangeline.
+holders: Baldwin · Evangeline · the doctor, of the second order only: he placed it, and knows whom he buys from.
 table: B3.C9/the-audit
 six: B3.C9/the-audit
 world: never
@@ -454,7 +454,7 @@ pays: He is the answer to how a cult knows the name of their section.
 mark: ● the Young One · ◆ D91 · ◇ the Duty Lance; his name; the trail
 
 ## S-nobu · What the quartermaster saw
-truth: Nobu was the lab boy at the sink in 4879. He never knew what he saw, and his not knowing helped to cost Manako his career. He has been making up for it ever since: by being kind to recruits, and by quietly paying for the still. Once a month he signs a slip that lets its sealed crates cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. Nothing in them ever came from the stores.
+truth: Nobu was the lab boy at the sink in 4879. He never knew what he saw, and his not knowing helped to cost Manako his career. He has been making up for it ever since: by being kind to recruits, and by quietly paying the still's way on the island: not the still itself, which Baldwin's money gave, but its crates' carriage and their cover at the checkpoints. Once a month he signs a slip that lets its sealed crates cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. Nothing in them ever came from the stores.
 cover: A generous quartermaster.
 holders: Nobu · Manako · the doctor, from Chapter Four.
 table: B3.C9/the-audit
@@ -565,7 +565,7 @@ pays: A side quest, much later: the six help him find the Fey and undo the curse
 mark: ◆ C83 · ◇ the quarrel's details, and who the Fey is
 
 ## S-ibuki-free · Mr. Ibuki can lie, once the curse is lifted
-truth: If the six help Mr. Ibuki undo his curse, he can lie to everyone without being detected, and he tells nobody that this has changed. City Hall, the mayor and the six go on trusting the foxfire that is no longer there.
+truth: If the six help Mr. Ibuki undo his curse, he can lie to everyone without being detected, and he does not make it public that this has changed. City Hall and the mayor go on trusting the foxfire that is no longer there. The six know that the curse is gone, because they lifted it; what they may not think of is that from then on nothing shows when he lies, to them as to anyone.
 cover: He is still the man whose lies show.
 holders: Mr. Ibuki, once it happens.
 table: never
@@ -579,8 +579,8 @@ mark: ◆ C83 · ◇ that no card may let a check find it
 truth: Hinata, the gnome at Kamo-ya, is the youngest of the family that ran from Ondine Ninebells's household in the First World. She was fourteen when a young clerk lied for them; she never knew his name. Time barely passes in Ondine's part of the First World: the family served her there for centuries, ran, and came out unaged, to find everyone they had known long dead (C88). They are out of their time as well as on the run. Ondine took Mr. Kamo's petty commission because she was still looking: the quacking song is her cover, and its anchor, the lucky duck on the counter, is her way of watching the street. She has not recognised Hinata, who has spent every day since inside a duck costume, under a noise nobody can think through.
 cover: A Fey illusionist did a silly job for a duck shop, and went home.
 holders: Hinata · her family · Ondine, in part: she is watching, and has not found her.
-table: never
-six: never
+table: B1.C2/liberty-in-the-fortnight-kamo-ya
+six: B1.C2/liberty-in-the-fortnight-kamo-ya
 world: never
 roads: B1.C2/liberty-in-the-fortnight-kamo-ya, B3
 pays: At Kamo-ya, "call the Fey back" stops being a joke: Hinata begs the six not to. Later, lifting Mr. Ibuki's curse means facing Ondine for both of them, the clerk who lied and the girl he lied for, who have never met.

@@ -396,7 +396,8 @@ without it still grows up clever, but small, rough-skinned and quick-tempered: u
 mitflits that all Golarion knows are the same people as the tall ones, after two hundred generations with no
 upkeep and no school. It gives the two branches one cause. It is also why a man who drinks the ship's medicine
 stops growing old, and why the long work of lifting her people back towards what they were, which Anabala has
-spent centuries on, can work at all.)
+spent centuries on, can work at all. The medicine asks nothing of how a body came to be: it works as well in one
+that was built or grown, and that is the way into a Gen Two for a recruit who was made (D160).)
 
 Within a few centuries the Scattered were everywhere and were nothing: angry, primitive goblinoids with blue skin,
 the least of races, exactly as the alghollthu had said. The lie had made itself true.
@@ -998,7 +999,7 @@ In 4786 the Directorate finished a weapon of its own, built from study of the se
 found in the ship in 4731: the Lid, which fights a rift with a rift. The Council ordered it as a weapon against
 the next rift. The four led its making, and built into it the one thing the Council must never know they wanted: a
 way to open a rift and hold it open, so that it could be closed gently. The Council got a weapon, and the four got
-a key (D168). It was not fired for ninety years.
+a key (D168). It was not fired for more than ninety years.
 
 ### The machines
 
@@ -1206,10 +1207,11 @@ they are fed. (He was the third person to have it, and he has never known that.)
 (Why this matters. The makers' medicine is the only reason he is alive, and it makes one clean chain. He needs the
 stock. The stock is called Sap. In the end only one man in the world can make it.)
 
-The same stolen medicine let him do one thing more. In Cheliax he woke the forty-one sleepers he had taken,
-crudely, and without their memories: his family had known for generations how to empty a mind. They were High
-mitflits, and their hands knew things that no living mitflit knows. His people call them the old hands. The tiny,
-exact, impossible weapons that Kurose's gangs carry today are their work.
+The same stolen medicine let him do one thing more. In Cheliax, about 4812, after the Ban, he woke the forty-one
+sleepers he had taken on Whale Night, in 4797, crudely, and without their memories: his family had known for
+generations how to empty a mind. They were High mitflits, and their hands knew things that no living mitflit
+knows. His people call them the old hands. The tiny, exact, impossible weapons that Kurose's gangs carry today are
+their work.
 
 (Why their memories: an empty mind has no home to miss, and nobody else to ask. They woke in a warm room, at good
 benches, to a man who told them that they had been rescued from a cold vault, which was true. It is his whole
@@ -1312,9 +1314,9 @@ dye-house and a medicine counter. He was the clever one.
 
 In the spring of 4879, when he was twenty, the Directorate conscripted him as a junior chemist. It needed many
 that year. The island had a weapon of its own by then, its tenth: the Lid, which fights a rift with a rift
-(section 11). It had been finished in 4786 and never fired, and after ninety years the Council wanted proof that
-it worked. A test was being made ready. And the bank's assessor had named a batch of shelved samples from Kortos
-as safe to study.
+(section 11). It had been finished in 4786 and never fired, and after more than ninety years the Council wanted
+proof that it worked. A test was being made ready. And the bank's assessor had named a batch of shelved samples
+from Kortos as safe to study.
 
 In his first weeks he was sent into the city for a compound levelling bubble, quantity one. He came back
 empty-handed, and was laughed at. He has spent more than forty years working out what he should have done.
@@ -2688,9 +2690,10 @@ the city, under the roof of Sarenrae's temple, with the island's honest archive,
 
 - **What the quartermaster saw** (S-nobu). Nobu was the lab boy at the sink in 4879. He never knew what he saw,
   and his not knowing helped to cost Manako his career. He has been making up for it ever since: by being kind to
-  recruits, and by quietly paying for the still. Once a month he signs a slip that lets its sealed crates cross
-  the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. Nothing in them ever came
-  from the stores. *The table and the six learn it:* Book III, Chapter 9: The audit. *The world:* never.
+  recruits, and by quietly paying the still's way on the island: not the still itself, which Baldwin's money gave,
+  but its crates' carriage and their cover at the checkpoints. Once a month he signs a slip that lets its sealed
+  crates cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. Nothing in them
+  ever came from the stores. *The table and the six learn it:* Book III, Chapter 9: The audit. *The world:* never.
 
 <!-- /built -->
 
@@ -2783,8 +2786,10 @@ tanuki and a kitsune, the two great tricksters of the old stories, and both of t
   the bravest lie in the city. He was clever enough to make it his fortune: the one honest man in City Hall, the
   keeper of the mayor's book of promises. *The table, the six and the world learn it:* never.
 - **Mr. Ibuki can lie, once the curse is lifted** (S-ibuki-free). If the six help Mr. Ibuki undo his curse, he can
-  lie to everyone without being detected, and he tells nobody that this has changed. City Hall, the mayor and the
-  six go on trusting the foxfire that is no longer there. *The table, the six and the world learn it:* never.
+  lie to everyone without being detected, and he does not make it public that this has changed. City Hall and the
+  mayor go on trusting the foxfire that is no longer there. The six know that the curse is gone, because they
+  lifted it; what they may not think of is that from then on nothing shows when he lies, to them as to anyone.
+  *The table, the six and the world learn it:* never.
 
 <!-- /built -->
 
@@ -2939,8 +2944,8 @@ boat.
 
 - **Why Mr. Ibuki's lies show** (S-ibuki-curse). Told whole in the profile of Mr. Ibuki. *The table, the six and
   the world learn it:* never.
-- **Who Hinata is, and why the shop sings** (S-hinata). Told whole in the profile of Hinata. *The table, the six
-  and the world learn it:* never.
+- **Who Hinata is, and why the shop sings** (S-hinata). Told whole in the profile of Hinata. *The table and the
+  six learn it:* Book I, Chapter 2: Liberty in the fortnight: Kamo-ya. *The world:* never.
 
 <!-- /built -->
 
@@ -2982,7 +2987,8 @@ who cursed Mr. Ibuki.
   their time as well as on the run. Ondine took Mr. Kamo's petty commission because she was still looking: the
   quacking song is her cover, and its anchor, the lucky duck on the counter, is her way of watching the street.
   She has not recognised Hinata, who has spent every day since inside a duck costume, under a noise nobody can
-  think through. *The table, the six and the world learn it:* never.
+  think through. *The table and the six learn it:* Book I, Chapter 2: Liberty in the fortnight: Kamo-ya. *The
+  world:* never.
 
 <!-- /built -->
 
@@ -5116,7 +5122,7 @@ life.
 
 Then he teaches the count, as a game. He has a rack of twenty little hand bells that he tuned himself to the real
 ones. He rings some behind his back and asks: how many, which, and what do you do? He rings the Dawnflower last,
-and the whole class groans. That one does not count, sir. "It is recorded," says Ota, mildly, and moves on.
+and the rest of the class groans. That one does not count, sir. "It is recorded," says Ota, mildly, and moves on.
 
 On the classroom calendar is a date marked *Whale Night, half day.* If anybody asks, he is delighted. A beast in
 the bay, seven bells, the Nine fired for the only time, the city saved. And eleven years later it came out that
@@ -8104,7 +8110,9 @@ Nozomi is conducting the night tram on the temple line: up the hill and down aga
 cannot sleep. She took the job because nobody on that tram ever looks at the conductor. She is not hiding, quite.
 She walked out of a service she was already in, and that is answered for on the island: if she is taken, it is a
 court martial, before officers senior to her own (D181). The provost has her name, and the notice has a small
-reward on it.
+reward on it. Nobody has looked for her where she is: the notice hangs outside the adjutant's office on the
+island, where no tram passenger will read it; the provost has no cause to look at a city tram at night; and Hanae,
+the one person on the island who knows the line, has said nothing.
 
 She will tell the six what she saw, if they ask as people and not as a patrol. Somebody put a lens in her hand at
 the end of a show, and said: look up. The sky over the range was full of eyes on stalks, slowly turning, and every
