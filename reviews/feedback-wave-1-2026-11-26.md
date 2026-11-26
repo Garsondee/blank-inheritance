@@ -202,3 +202,15 @@ form (her word of 26 November); scenes not yet on the line take their point into
 - **The flat characters: asked.** Vetch, Kanbara, Ren, Lark, Dreng, Kagami and four of the Lance: how far to deepen
   them is hers.
 - **The strongest three** (the Errand, Second Period, Kit Issue) are the reader's yardstick for the rest.
+
+### Her answers (C141, 26 November)
+
+- **Bell Street:** the twist stays. The officers Hori served with told him the bells ring for danger, and people
+  near Bell Street keep an ear out, so a little knowledge put him on edge at the worst moment. It becomes a later
+  breadcrumb: the players can find out which bells rang that day, that only one rang when the first Child of the
+  Watcher appeared, and what that means. The Dawnflower is woven into the plot as a source of truth about
+  historical events like this. *To the Plot Agent, as the round after the seven fixes.*
+- **The Mind's Eye:** kept as it is. A long opening with exposition is her choice, not a weakness.
+- **Assembly:** kept as it is.
+- **The minor cast:** those met twice or more each get a moment of their own, from their own story, as their
+  scenes go down the line; one-scene faces stay as texture. *Into each scene's hand-over on the line.*

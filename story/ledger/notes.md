@@ -1498,3 +1498,11 @@ summary: Both paragraphs stay as they are. In Part One, section 8, the four crus
 words: 2026-11-26 · "Keep both and then you need to be ready to accept the first wave of feedback comments."
 status: done
 did: Nothing to change: both paragraphs have been in DEPTH.md since 69b93b06. The wave is taken in as it comes, with its own record.
+
+## C141 · Wave 1's four answers: the Dawnflower's twist stays and becomes a source of truth; the Mind's Eye and Assembly stay; the minor cast met twice or more is deepened
+when: 26 Nov 2026
+where: her answers to the Boss Agent's four questions on the first wave of feedback, an outside LLM's reading of DEPTH.md (reviews/feedback-wave-1-2026-11-26.md)
+summary: In Bell Street the Dawnflower's early ring stays as what made Hori fire. The officers he served with told him that the bells ring for danger, which is generally true, and people near Bell Street keep an ear out for a bell; so a little knowledge put him on edge at the worst possible moment. It becomes a later breadcrumb: the players can find out which bells rang that day, that when the first Child of the Watcher appeared only one bell rang, and what that means. The Dawnflower is to be woven into the plot as a source of truth about historical events like this one. The Mind's Eye stays as it is: a long opening, with exposition and little for the players to do, is her choice and not a weakness, because there is a lot of work to do to bring the players into this Golarion and this city. Assembly stays as it is. The minor people met twice or more each get a moment of their own, from their own story, as their scenes go down the line; one-scene faces stay as texture.
+words: 2026-11-26 · her four answers on the first wave of feedback
+status: open
+did: The Bell Street round goes to the Plot Agent once its first wave-1 round is committed. The minor cast goes into each scene's hand-over on the line.
