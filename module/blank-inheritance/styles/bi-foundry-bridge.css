@@ -666,6 +666,153 @@ body.bi-theme #pause::after {
 
 
 /* ==========================================================
+   4c. THE CHARACTER SHEET: A SERVICE RECORD (2026-11-26)
+   Ingram: "go into the character sheets and reskin those completely
+   too, even expanding them a little to allow for new Directorate
+   flavoured text and kanji to be added." sf2e's CharacterSheetPF2e is
+   never forked: section 1 retints its palette inside the window, these
+   rules replace its painted pictures (the parchment, the blue sidebar,
+   the Starfinder logo) and recolour the ones that carry numbers (the AC
+   and shield badges, the level badge), and foundry/dossier-band.mjs puts
+   the Directorate band above its form. The band holds no input and takes
+   no pointer events. Its words: core/dossier-band.mjs.
+   ========================================================== */
+
+body.bi-theme .app.sheet.actor.character > .window-content {
+  background: var(--bi-mil-od-800);
+}
+body.bi-theme .app.sheet.actor.character > .window-content > form.crb-style {
+  flex: 1;
+  min-height: 0;
+  background:
+    var(--bi-wear-stain) 0 0 / 640px 320px,
+    linear-gradient(180deg, var(--bi-mil-plate) 0%, var(--bi-mil-plate-lo) 100%);
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > aside {
+  background:
+    var(--bi-wear-grime-light),
+    linear-gradient(180deg, var(--bi-mil-od-700), var(--bi-mil-od-800) 60%, var(--bi-mil-od-900));
+  border-right: 3px solid #000;
+  box-shadow: inset -1px 0 0 var(--bi-mil-od-400);
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > aside .logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 64px;
+  background: none;
+  border-bottom: 1px solid var(--bi-mil-od-400);
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > aside .logo::before {
+  content: "空白相続";
+  color: var(--bi-mil-tan-100);
+  font-family: var(--bi-font-gothic);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > aside .logo::after {
+  content: "THE DIRECTORATE";
+  color: var(--bi-mil-tan-300);
+  font-family: var(--bi-font-marquee);
+  font-size: 13px;
+  letter-spacing: 0.42em;
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > header.char-header {
+  background: linear-gradient(180deg, var(--bi-mil-black-hi), var(--bi-mil-black));
+  border-bottom: 3px solid var(--bi-mil-od-600);
+  color: var(--bi-mil-tan-100);
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > header.char-header h1.char-name input {
+  height: auto;
+  padding-bottom: 2px;
+  color: var(--bi-mil-tan-100);
+  font-family: var(--bi-font-marquee);
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+}
+body.bi-theme .app.sheet.actor.character form.crb-style > nav.sheet-navigation {
+  background: var(--bi-mil-od-700);
+  border-bottom: 2px solid #000;
+}
+/* sf2e paints its AC, shield and level badges as pictures in Starfinder
+   blue, red and purple; a filter carries them into the kit without
+   shipping new art. The numbers on them are white and stay white. */
+body.bi-theme .app.sheet.actor.character form.crb-style .ac,
+body.bi-theme .app.sheet.actor.character form.crb-style > header.char-header .level {
+  filter: grayscale(1) sepia(0.85) hue-rotate(28deg) saturate(1.5) brightness(0.72);
+}
+body.bi-theme .app.sheet.actor.character form.crb-style .shield.hp {
+  filter: grayscale(1) sepia(0.9) saturate(1.2) brightness(0.62);
+}
+
+/* The Directorate band (core/dossier-band.mjs), shown only by the theme:
+   the markup carries an inline display: none, so with the theme off it is
+   not there. The bridge's one !important, because only an important
+   declaration outranks an inline style. Not the hidden attribute: Foundry's
+   reset holds [hidden] at display: none !important in an earlier layer, and
+   an earlier layer's important wins over a later one's. */
+body.bi-theme .app.sheet.actor.character > .window-content > .bi-dossier-band {
+  display: grid !important;
+  flex: none;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 8px 18px;
+  background:
+    var(--bi-vent-hatch) no-repeat calc(100% - 150px) 50% / 76px 8px,
+    linear-gradient(180deg, var(--bi-mil-od-700), var(--bi-mil-od-800));
+  border-bottom: 2px solid #000;
+  box-shadow: inset 0 1px 0 var(--bi-mil-od-400);
+  color: var(--bi-mil-tan-100);
+  pointer-events: none;
+  user-select: none;
+}
+body.bi-theme .app.sheet.actor.character .bi-dossier-band__stamp {
+  padding: 2px 8px;
+  border: 2px solid #e9b9a6;
+  color: #e9b9a6;
+  font-family: var(--bi-font-gothic);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+  transform: rotate(-4deg);
+}
+body.bi-theme .app.sheet.actor.character .bi-dossier-band__title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+body.bi-theme .app.sheet.actor.character .bi-dossier-band__title b {
+  font-family: var(--bi-font-marquee);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+body.bi-theme .app.sheet.actor.character .bi-dossier-band__title span {
+  color: var(--bi-mil-tan-300);
+  font-family: var(--bi-font-gothic);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+}
+body.bi-theme .app.sheet.actor.character .bi-dossier-band__file {
+  padding: 3px 10px;
+  background: linear-gradient(180deg, var(--bi-mil-plate-hi), var(--bi-mil-plate-lo));
+  border: 1px solid #000;
+  box-shadow: inset 0 1px 0 #fff;
+  color: var(--bi-mil-ink);
+  font-family: var(--bi-font-typed);
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================
    5. JOURNALS
    The campaign's journals are in-fiction documents, so they get the
    document treatment rather than the panel treatment.

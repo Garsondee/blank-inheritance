@@ -25,6 +25,7 @@ import {
   createRealSyncMacroIfMissing
 } from "./foundry/sync.mjs";
 import { registerThemeSettings, applyTheme } from "./foundry/theme.mjs";
+import { registerDossierBand } from "./foundry/dossier-band.mjs";
 import { mountCommandBar, refreshCommandBar } from "./foundry/command-bar.mjs";
 import { PlayerBar } from "./foundry/player-bar.mjs";
 import { DirectorBar } from "./foundry/director-bar.mjs";
@@ -272,6 +273,9 @@ Hooks.once("init", () => {
   // driven by the SAME updateToken event Foundry already sends everyone
   // for the marker's own movement, not a second, parallel broadcast.
   registerTravelCameraHook();
+
+  // The Directorate band over every sf2e character sheet (foundry/dossier-band.mjs; Ingram, 2026-11-26).
+  registerDossierBand();
 
   // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
   // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).
