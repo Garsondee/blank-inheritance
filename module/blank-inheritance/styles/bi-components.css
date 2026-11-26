@@ -7371,9 +7371,12 @@
 }
 
 .bi-deck__legend {
-  font-family: var(--bi-font-plate);
-  font-size: 12.5px;
-  font-weight: 500;
+  /* Readability pass, 2026-11-26 (Ingram: "make the buttons a bit more readable"): condensed, heavier, larger. */
+  font-family: var(--bi-font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   line-height: 1;
   color: var(--bi-ns-legend);
   white-space: nowrap;
@@ -7485,7 +7488,7 @@
   max-width: 42px;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 /* Every pill row stands clear of the plate's bottom screws too. */
 .bi-deck-shoulder > .bi-deck__pills { padding-left: 5px; padding-right: 5px; }
@@ -7529,8 +7532,10 @@
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 30%), inset 0 -4px 0 -1px var(--bi-vu-orange), 0 0 8px rgb(255 138 31 / 45%);
 }
 .bi-deck-pill__label {
-  font-family: var(--bi-font-plate);
-  font-size: 10.5px;
+  font-family: var(--bi-font-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   line-height: 1;
   color: var(--bi-ns-ink);
   text-shadow: 0 1px 0 rgb(255 255 255 / 45%);
@@ -7685,9 +7690,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-family: var(--bi-font-condensed);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.05;
-  color: #cfd4d7;
+  color: #eef1f2;
   text-shadow: 0 1px 1px rgb(0 0 0 / 60%);
 }
 /* The number beside its pips, centred between the grips. */
@@ -7858,8 +7865,10 @@
 .bi-deck-round--blank { cursor: default; opacity: 0.4; }
 .bi-deck-round__mod { font-family: var(--bi-font-readout); font-size: 15px; line-height: 1; }
 .bi-deck-round__label {
-  font-family: var(--bi-font-plate);
-  font-size: 10.5px;
+  font-family: var(--bi-font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   line-height: 1;
   color: var(--bi-ns-ink);
   white-space: nowrap;
@@ -8242,9 +8251,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.bi-orb__line--title { font-family: var(--bi-font-plate); font-size: 10.5px; line-height: 1.1; color: #f3c490; }
+.bi-orb__line--title { font-family: var(--bi-font-plate); font-size: 12.5px; font-weight: 600; line-height: 1.1; color: #f3c490; }
 .bi-orb__line--value { font-family: var(--bi-font-readout); font-size: 20px; line-height: 1; color: #ffe2b8; text-shadow: 0 0 8px rgb(255 150 50 / 55%); }
-.bi-orb__line--sub { font-family: var(--bi-font-plate); font-size: 10px; line-height: 1.1; color: #d99b5c; }
+.bi-orb__line--sub { font-family: var(--bi-font-plate); font-size: 11.5px; line-height: 1.1; color: #d99b5c; }
 .bi-orb__window[data-tone="good"] .bi-orb__line--value { color: #fff0cf; text-shadow: 0 0 10px rgb(255 200 90 / 80%); }
 .bi-orb__window[data-tone="bad"] .bi-orb__line--value { color: #ff9a86; text-shadow: 0 0 10px rgb(212 38 29 / 70%); }
 .bi-orb__window[data-mode="hover"] { box-shadow: inset 0 2px 6px rgb(0 0 0 / 85%), 0 1px 0 rgb(255 225 180 / 50%), 0 0 0 1px rgb(255 180 100 / 55%); }
@@ -8359,8 +8368,8 @@
 .bi-deck__engraved {
   flex: none;
   font-family: var(--bi-font-plate);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -8606,7 +8615,7 @@
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.2;
   color: #e9b67c;
 }
@@ -8759,18 +8768,21 @@
 .bi-deck-key__ask {
   padding: 1px 5px;
   border-radius: 999px;
-  font-family: var(--bi-font-plate);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-family: var(--bi-font-condensed);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--bi-vu-bright);
   box-shadow: inset 0 0 0 1px rgb(255 138 31 / 45%);
 }
-.bi-deck-round--ask .bi-deck-round__mod { font-family: var(--bi-font-plate); font-size: 10px; letter-spacing: 0.1em; color: var(--bi-vu-bright); }
+.bi-deck-round--ask .bi-deck-round__mod { font-family: var(--bi-font-condensed); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bi-vu-bright); }
 
 /* --- Annunciators printed on the orb's face ----------------------------- */
 
 .bi-orb__ann-label {
   font-family: var(--bi-font-condensed);
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-anchor: middle;
