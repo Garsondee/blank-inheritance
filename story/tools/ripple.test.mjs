@@ -77,7 +77,7 @@ test('in a copy, the line that names somebody is their own record\'s heading if 
 });
 
 const COPIES = [
-  { rel: 'canon/book/b1/01.md', text: 'Old Salt is a bell the six hear.\n' },
+  { rel: 'gm-book/b1/01.md', text: 'Old Salt is a bell the six hear.\n' },
   { rel: 'ledger/voices.md', text: '# V\nAnna wants it.\n' },
   { rel: 'ledger/cards.md', text: '# C\n\n## anna · Anna\nnames: Anna\n\n## salt · Old Salt\nnames: Old Salt\nis: Anna rings it.\n' },
   { rel: 'f1', text: 'the six\n' },
@@ -91,7 +91,7 @@ test('the ripple: who is named where DEPTH.md changed, and every copy that names
   assert.deepEqual(r.sections, ['B1.C1.S1']);
   assert.deepEqual(r.people.map((p) => p.card.id), ['anna', 'salt'], 'Bo is not in what changed');
   assert.deepEqual(r.people[0].files, [{ rel: 'ledger/voices.md', line: 2 }, { rel: 'ledger/cards.md', line: 3 }]);
-  assert.deepEqual(r.people[1].files, [{ rel: 'canon/book/b1/01.md', line: 1 }, { rel: 'ledger/cards.md', line: 6 }]);
+  assert.deepEqual(r.people[1].files, [{ rel: 'gm-book/b1/01.md', line: 1 }, { rel: 'ledger/cards.md', line: 6 }]);
   assert.deepEqual(r.everywhere.map((e) => [e.card.id, e.files.length]), [['six', 3]], 'named in half the copies or more: counted, not listed');
   assert.deepEqual(personLines(r.people[0]), ['Anna (anna), in 1 changed passage of B1.C1.S1:', '  ledger/voices.md:2', '  ledger/cards.md:3']);
   assert.deepEqual(personLines(r.people[0], { shown: 1 }), ['Anna (anna), in 1 changed passage of B1.C1.S1:', '  ledger/voices.md:2', '  ... and 1 more']);
@@ -111,12 +111,12 @@ test('the copies: the Book\'s pages, her edits and the sheets first, then the le
   try {
     const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
     for (const f of ['ledger/cards.md', 'ledger/voices.md', 'ledger/notes.md', 'ledger/decisions.md', 'scenes/a.md']) put(`plot/${f}`, 'x\n');
-    put('repo/canon/book/e0/01.md', 'x\n');
-    put('repo/data/book/e0.json', '{\n  "$comment": "Built by tools/book/build.mjs from canon/book; never edit by hand."\n}\n');
+    put('repo/gm-book/e0/01.md', 'x\n');
+    put('repo/data/book/e0.json', '{\n  "$comment": "Built by tools/book/build.mjs from gm-book; never edit by hand."\n}\n');
     put('repo/data/book/edits.json', '{ "entries": {} }\n');
     put('repo/data/npcs/anna.json', '{ "name": "Anna" }\n');
     const rels = readCopies(path.join(tmp, 'plot'), path.join(tmp, 'repo')).map((c) => c.rel);
-    assert.deepEqual(rels, ['canon/book/e0/01.md', 'data/book/edits.json', 'data/npcs/anna.json', 'ledger/voices.md', 'ledger/cards.md', 'scenes/a.md']);
+    assert.deepEqual(rels, ['gm-book/e0/01.md', 'data/book/edits.json', 'data/npcs/anna.json', 'ledger/voices.md', 'ledger/cards.md', 'scenes/a.md']);
     assert.ok(!rels.includes('ledger/notes.md') && !rels.includes('ledger/decisions.md'), 'her notes and decisions are records, not copies');
     assert.deepEqual(readCopies(path.join(tmp, 'plot'), null).map((c) => c.rel), ['ledger/voices.md', 'ledger/cards.md', 'scenes/a.md'], 'without the repository, the folder\'s own');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }

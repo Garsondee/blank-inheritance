@@ -99,7 +99,7 @@ const BUILT = /"\$comment":\s*"Built by /;
 
 /**
  * Every copy of the plot outside DEPTH.md, as { rel, text }, in the order they are listed, so that a person's list
- * cut at SHOWN keeps what reaches the table: first, in the repository, the GM Book's pages (canon/book), the Book's
+ * cut at SHOWN keeps what reaches the table: first, in the repository, the GM Book's pages (gm-book/), the Book's
  * data that is not built from them (data/book: her edits) and the NPC sheets (data/npcs); then, in this folder, the
  * ledger's indexes and the scenes' working files. A file built from another is left out: the page it is built from is
  * listed, and the build follows it.
@@ -116,7 +116,7 @@ export function readCopies(root, repo) {
     if (!BUILT.test(text)) out.push({ rel, path: where, text });
   };
   if (repo) {
-    for (const rel of walk(repo, 'canon/book').filter((f) => f.endsWith('.md'))) add(repo, rel);
+    for (const rel of walk(repo, 'gm-book').filter((f) => f.endsWith('.md'))) add(repo, rel);
     for (const rel of walk(repo, 'data/book').filter((f) => f.endsWith('.json'))) add(repo, rel);
     for (const rel of walk(repo, 'data/npcs').filter((f) => f.endsWith('.json'))) add(repo, rel);
   }

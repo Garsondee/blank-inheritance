@@ -18,14 +18,14 @@ import { parseArt } from './reader/model.mjs';
 import { attributionBySection, ATTRIBUTION_IS_ERROR, findTeamWords, sheetNotes } from './attribution.mjs';
 
 /**
- * The team's words on the pages that reach the table outside DEPTH.md: the GM Book's pages (canon/book) and the
+ * The team's words on the pages that reach the table outside DEPTH.md: the GM Book's pages (gm-book/) and the
  * sheets' notes (data/npcs), in the repository at `repo`. [{ owner, where, words }], one for each file or field.
  */
 export function teamWordsOnPages(repo) {
   if (!repo) return [];
   const out = [];
   const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : []);
-  for (const f of walk(path.join(repo, 'canon', 'book')).filter((x) => x.endsWith('.md'))) {
+  for (const f of walk(path.join(repo, 'gm-book')).filter((x) => x.endsWith('.md'))) {
     const hits = findTeamWords(fs.readFileSync(f, 'utf8'));
     if (hits.length) out.push({ owner: 'the Book Agent', where: `${path.relative(repo, f).replace(/\\/g, '/')}:${hits[0].line}`, words: [...new Set(hits.map((h) => h.word))] });
   }

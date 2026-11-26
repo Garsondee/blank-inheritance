@@ -191,12 +191,12 @@ test("the check reads the Book's pages and the sheets' notes for the team's word
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'team-words-'));
   const { dir, put } = folder();
   try {
-    fs.mkdirSync(path.join(repo, 'canon', 'book', 'e0'), { recursive: true });
+    fs.mkdirSync(path.join(repo, 'gm-book', 'e0'), { recursive: true });
     fs.mkdirSync(path.join(repo, 'data', 'npcs'), { recursive: true });
-    fs.writeFileSync(path.join(repo, 'canon', 'book', 'e0', '01.md'), '# A page\n\nThe Map Agent sited it.\n');
+    fs.writeFileSync(path.join(repo, 'gm-book', 'e0', '01.md'), '# A page\n\nThe Map Agent sited it.\n');
     fs.writeFileSync(path.join(repo, 'data', 'npcs', 'anna.json'), JSON.stringify({ designNotes: 'bi-a67.3', system: { details: { privateNotes: 'Asked of the Plot Agent (bi-a67.40).' } } }));
     assert.deepEqual(teamWordsOnPages(repo).map((t) => [t.owner, t.where, t.words]), [
-      ['the Book Agent', 'canon/book/e0/01.md:3', ['Map Agent']],
+      ['the Book Agent', 'gm-book/e0/01.md:3', ['Map Agent']],
       ['the NPC Agent', 'data/npcs/anna.json (system.details.privateNotes)', ['Plot Agent', 'bi-a67.40']],
     ]);
     assert.deepEqual(teamWordsOnPages(null), [], 'without the repository, nothing is read');
