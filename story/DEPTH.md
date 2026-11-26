@@ -1359,7 +1359,11 @@ He could not afterwards swear to any of it.
 
 (What kind of accident it was. He is not a clumsy man who dropped a sample. He is a careful man who was frightened
 by something real, and struck at it. It is the campaign's whole pattern in a single room, forty-two years early:
-something that means no harm shows itself, and the first human answer is fire.)
+something that means no harm shows itself, and the first human answer is fire. And on the hill, as he reached for
+the burner, the Dawnflower rang, asking for calm, as it does whenever a frightened person is about to strike at
+something that means no harm. No counted bell rang, because the bells never ring for the Watcher. The Bell
+Office's recorder marked that one stroke in the column nobody reads, and the strip is still in its back room,
+waiting for whoever sets it beside the night of the bench fire. Book Three's audit is where your players can.)
 
 The Directorate put it down to overwork and let him go, kindly. The doctor who signed the paper was a skeleton in
 a white coat.
@@ -2300,6 +2304,8 @@ founders, above.
   compound levelling bubble, comes back empty-handed, and is laughed at.
 - **Neth 4879** · A careful young chemist, Manako, feeds the Watcher by accident, sees an eye, and strikes at it
   with fire.
+- **Neth 4879** · As the young chemist reaches for the burner, one bell rings on the hill: the Dawnflower, asking
+  for calm. No counted bell rings, because the bells never ring for the Watcher.
 - **4880** · Manako has taken the jar. A fragment of the thing stays near him, like a dog near a man who once fed
   it. With its help he learns to make Sap.
 - **4881** · Manako treats a lens, and sees the whole sky full of eyes. He asks leave to show his old colleagues.
@@ -13000,6 +13006,14 @@ truth.)
 every tip from the steelworks, every broken gang under one agent's plate. Where the grey goes: a share to the cold
 room, and the rest to something nobody can name yet. And who has been paying for the still on the island: Nobu,
 and why. Not whose face is behind the name Croglang: that is Chapter 11's.)
+
+(One more true record, if they think to look. Once they know that the lab boy was Nobu, the night of the jar has a
+date: the registry's note that sent a junior chemist home for overwork, in Neth 4879, signed by a skeleton in a
+white coat, and the island's report of a bench fire, with its hour. The Bell Office keeps the strip of that night.
+At that hour there is one stroke, in the narrow column, and no counted bell: the Dawnflower. A table that reads it
+knows what the lab boy could never swear to: that the young chemist struck at something real, and that the one
+bell which asks for calm was asking him not to. Miss Tanuma, or Brother Calder, can find it in a minute. Nobody
+hands it to them, and it is the whole of the campaign's pattern on one strip of paper, forty-two years early.)
 
 (How the first two Books bend it. If the Counting House's ledgers came out of the fire, the audit begins with
 them, and is a week shorter. If the six asked Mr. Ibuki where his tips came from in Chapter Two, they have known

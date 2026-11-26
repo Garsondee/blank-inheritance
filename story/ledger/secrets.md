@@ -462,7 +462,7 @@ six: B3.C9/the-audit
 world: never
 roads: B1.C1.E1.S2, B1.C1.E1.S6, B3.C9/the-audit, B1.C1.E1.S11, B1.C3/the-counting-house, B1.C4/the-cells, B1.C2.E3.S4, B1/the-spoil-heap
 pays: Every repair the six rely on depends on him.
-rests: E-inert-12-opened
+rests: E-inert-12-opened, E-inert-12-dawnflower
 mark: ● the lab boy · ◇ that he pays for the still · ◆ D138: the slip, and that nothing came from the stores
 
 ## S-list · The list

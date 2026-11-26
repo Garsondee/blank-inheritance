@@ -912,6 +912,12 @@ told: P1.13/the-chemist
 key: yes
 line: A careful young chemist, Manako, feeds the Watcher by accident, sees an eye, and strikes at it with fire.
 
+## E-inert-12-dawnflower · The Dawnflower rings for the chemist
+when: 4879-11 | Neth 4879
+what: As the young chemist reaches for the burner, one bell rings on the hill: the Dawnflower, asking for calm. No counted bell rings, because the bells never ring for the Watcher
+record: The recorder, in the column nobody reads
+told: P1.13/the-chemist, B3.C9/the-audit
+
 ## E-jar-taken · Manako takes the jar home
 when: 4880 | 4880
 what: Manako has taken the jar. A fragment of the thing stays near him, like a dog near a man who once fed it. With its help he learns to make Sap
