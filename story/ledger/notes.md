@@ -1506,3 +1506,11 @@ summary: In Bell Street the Dawnflower's early ring stays as what made Hori fire
 words: 2026-11-26 · her four answers on the first wave of feedback
 status: open
 did: The Bell Street round goes to the Plot Agent once its first wave-1 round is committed. The minor cast goes into each scene's hand-over on the line.
+
+## C142 · DEPTH.md says where a choice that might look like a weakness is deliberate, for the outside reads to come
+when: 26 Nov 2026
+where: unprompted, to the Boss Agent, while the first wave's fixes were being committed
+summary: Outside reads of DEPTH.md will be done many times, so DEPTH.md explains, where each one stands, the things that might look like weaknesses but were deliberate choices. From the first wave: the cold open's one old player, the Mind's Eye's long opening, Assembly's speeches, the doctor who will not say, and the docket's joke; and, in the front matter, that DEPTH.md is the GM's book, which tells the GM every secret.
+words: 2026-11-26 · "You should consider adding notes to the DEPTH.md that explain where these things that might look like weaknesses were deliberate choices since we'll be doing this process multiple times."
+status: open
+did: To the Plot Agent, in one round with the Bell Street work of C141.
