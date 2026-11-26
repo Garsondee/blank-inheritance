@@ -4,7 +4,9 @@
 November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-one-read-2026-11-26.md`) and her four
 answers (C144, in the rants archive word for word).*
 
-**Where I am.** The plan is written, and nothing in `DEPTH.md` or the ledger has changed. On 26 November it was brought in step with C145, her model for rooms: each keyed scene now lists its rooms' contents, and no syntax for rooms is fixed. Next: the Boss's review.
+**Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Step 2 (R4) is
+done, by `tools/edition/r4-world-answers.mjs` and its text `r4-world-answers.md`, and waits for the Boss's commit.
+Step 1 waits on the Map Agent's answer about the mile's edge. Steps 3 onward wait for the rooms' form (C145).
 If the weekly limit stops me in the middle of a step, this line says which step and how far.
 
 ---
@@ -41,7 +43,7 @@ pass stops there.
 | 3 | **Episode Five**, cut from the deck and deepened, with its keyed place and the first new fight | B1.C3, the first half of its deck | large |
 | 4 | **Episode Six**, the same, with two keyed places | B1.C3, the second half | large |
 | 5 | **The world answers Episodes Five and Six** (R5). Chapter 4's Meanwhile becomes its full answers | B1.C4's opening; voices | large |
-| 6 | **Episode Seven**, with three keyed places | B1.C4, the first half of its deck | large |
+| 6 | **Episode Seven**, with two keyed places (the cells and the scrapyard), and the discredited papers as research | B1.C4, the first half of its deck | large |
 | 7 | **Episode Eight**, with one keyed place and the second new fight | B1.C4, the second half | large |
 | 8 | **The Book's own pages, swept.** How Book One is built (the shape table, the engine's line about Meanwhile, the turns table, what the thing in the sky learns), the record of Book One, the level counts again, and a report | B1's own sections, the record | medium |
 
@@ -66,6 +68,10 @@ is that reading. An R6 record of what Episodes Seven and Eight leave goes into t
 - **Order.** Chapter 2's episodes are in order, with a few scenes that come only when something is true. The new
   episodes are the same. The ambush still comes only when the six hold real evidence, and pump watch only when Vetch
   has a reason.
+- **The rooms come last, in rounds of their own** (the Boss, 26 November). Steps 3, 4, 6 and 7 do all their other
+  work before the rooms' form is agreed. A keyed scene's levers name its rooms already, so that its later round only
+  adds the block of rooms. The order of the steps stands: 2, then 1 after the Map Agent's answer, then 3 and 4,
+  then 5, 6 and 7.
 - **What deepening means here.** Each scene is read against the line's narrative questions, without its
   mechanics card:
   - who caused it, from the world's answers;
@@ -245,8 +251,8 @@ offer of the door. It is short, and it opens the fight or ends it, so no stage o
 - **The discredited papers** is an investigation, but it runs across the city, not through one building. A paper
   in the archive leads by three roads to a bill in somebody's pocket, the instrument makers' counter and a name
   looked up on the first day, with a fourth through the doctor. A floor plan would have to invent an archive to hold
-  it. I would run it as GM Core's research subsystem at the mechanics pass instead. If the Boss would rather key
-  the archive alone, it is three or four rooms, and *proposed* throughout.
+  it. **Decided** (the Boss, 26 November): it takes GM Core's research subsystem, the depth her rule asks for in
+  the form that fits, and the archive stays unkeyed. The Rules Agent sets the subsystem's numbers at the line.
 - **Getting there first** is a map of three places (Bell Street, the small square and the warehouse), not rooms.
   Rooms for the warehouse are a choice for Bell Street's own pass.
 - The rest are talk, a race or a choice: the refit, the school, the people who pay, the wall trap, the interview,

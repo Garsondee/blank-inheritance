@@ -261,6 +261,11 @@ level-after: 4
 ## B1.C3 · Chapter 3 · Retrofit
 kind: chapter
 
+## B1.C3/the-world-answers · The world answers
+kind: note
+key: yes
+beat: What every power in the city saw of the fortnight, what each makes of it, and what each does next, in its own voice. The refit week is built from the answers, and one scene in it is new: the Lance's exercise.
+
 ## B1.C3/the-refit · The refit
 kind: scene
 

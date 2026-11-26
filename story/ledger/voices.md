@@ -47,6 +47,14 @@ found: R1 and R2 had asked every voice about the table that went. Seventeen answ
 objections: Mr. Pell would not call six recruits who stood on the shore heroes; he says what the tug yard says of him, that the mayor would like the city to forgive them, and a raid is a good way to start, and The world answers now says so. The knight would not tell the hall that the six kept her company alive if they stood on the shore; on that road she speaks only of the drain. Mr. Kudo would not write to six recruits for the ferry's sake if they never went near it; he writes because they are the last people he has not written to. Captain Oshiro's never gave a reason that holds on one road only ("they did the Lance's work"); what she would not do is the same on both, so the reason goes.
 wrote: B1.C2/the-world-answers
 
+## R4 · After Episodes Three and Four
+when: 26 Nov 2026
+covers: B1.C2.E3, B1.C2.E4, B1.C2/liberty-in-the-fortnight-kamo-ya, B1.C2/liberty-in-the-fortnight-the-beetle-race
+assumes: The two episodes as DEPTH.md now writes them, on every road their landings allow: the tug yard broken, spared or third; the Point's herons left or struck, and whose tug learned; Nozomi turned in or not; Shinobu freed, adjourned or never visited; the painter handed in, given back or turned; the Board's book or truth; the fish market held or ran, by blows or by stillness, and the dozen spoken for or taken; and the report's lines. Both roads out of the third day still run underneath. Where a landing turns an answer, the answer says so, under If.
+found: Every scene of Chapter Three gained somebody who caused it. One scene is new: the Lance's exercise, which Captain Oshiro asked for, with Section Nine playing the hostiles (C144's Playing the enemy, written in Episode Five). The interview now happens on both roads out of the fish market, because Doctor Hirata walks into the Harbour Court herself. Chapter Three's Meanwhile is gone: every line of it is now an answer, with what the six can see, change and sway. Five windows were opened: the gulls that leave the range when the thing in the sky is watching, Hesk's written request quoting the six, Hirata on the court's steps, the exercise, and Lieutenant Arima at the edge of the mile.
+objections: Captain Oshiro would not take a third call on trust. Doctor Hirata would not hide while the police looked for the dozen's leader. Mr. Pell would not let the police take the Tally Men's ledgers. Mr. Nezu would not leave Cicada's accounts in a building the police mean to raid. The Soldier would not leave the six holding anything that names the dozen, nor hurt anybody taking it back. Major Hesk would not face another crowd without an order in writing. Hulda Brack would not lend her machines to the Lance's game with live rounds.
+wrote: B1.C3/the-world-answers, B1.C3, B1/the-engine
+
 # The island
 
 ## V-takamine · The Deputy Director
@@ -54,193 +62,193 @@ speaks: Takamine
 wants: An answer that he can file without lying.
 fears: Being wrong in public twice inside a year.
 would-rather-not: Reward a refused order, punish somebody for being right, or invent a third box on the day.
-knows: Everything the Plot Room logged. *If they went:* that six recruits disobeyed. *If they obeyed:* that six recruits obeyed him, and that the waterfront was hit. That the things stood up after the guns fired is in no report yet.
-next: Posts the official line. Puts the Duty Lance at an hour's notice whatever the count. Forbids Section Nine to speak to the papers. Answers a police sergeant with a stores audit.
-see: The official line and his order of the day are on the board on the first morning. The audit is his answer to a police sergeant, and the six do its lifting.
-change: No: the official line stands all fortnight. A letter carried up his stairs is read twice, and kept in his own drawer.
-sway: Whether they spoke to the papers, and what they write in the report. He keeps the truest version in his own drawer.
-at: B1.C2.E3.S1, B1.C2.E3.S4, B1.C2.E3.S5, B1.C2.E4.S8
-as-of: R3
+knows: Everything the Plot Room logged. *If they went:* that six recruits disobeyed. *If they obeyed:* that six recruits obeyed him, and that the waterfront was hit. That the things stood up after the guns fired is in no report yet. *After the fortnight:* The fortnight's reports: the Point's log, the fish market's count of the hurt, and the six's report, kept in his drawer whatever it says. The wire from the people who pay.
+next: Hands the wire and the delegation to the administrator, and lets Section Nine meet it on Wednesday. Approves Dreng's drill if the Board asked for it. Agrees to the Lance's exercise. Keeps the official line.
+see: The wire, face up on his desk when the report was handed in. The delegation, which he sends them to.
+change: No: the official line stands this week.
+sway: What they say to the delegation is what he answers the wire with.
+at: B1.C3/the-world-answers, B1.C3/the-people-who-pay
+as-of: R4
 
 ## V-hesk · The Plot Room
 speaks: Major Hesk
 wants: Never to be the man who got it wrong twice.
 fears: The book. He followed it last spring, and declared the Event for nothing.
 would-rather-not: Act without an order in writing.
-knows: The net, minute by minute. That he waited for a count which never came.
-next: Gets a Duty Section at five minutes, which is Section Four. Calls Section Nine as well, because Wren asks.
-see: On the net, at every call, reading from the book. Taka can say who asked for a Duty Section at five minutes.
-change: No: he calls whom he calls.
-sway: What they do when he calls. It is why the duty is theirs in Chapter Four.
-at: B1.C2.E3.S8, B1.C2.E4.S7
-as-of: R2
+knows: The net, minute by minute. That he waited for a count which never came. *After the fortnight:* The fish market, minute by minute: on a nought, three things in a hall of four hundred, and the book telling a constable to shout run. What the six said on the net.
+next: Asks the Commander for a standing order for hostiles in a crowd: signed in Chapter Four, and not the rule the six would have written. Calls both sections to the next call.
+see: On the net at every call. His written request quotes the six's words on the net.
+change: No: the order he gets is the Commander's.
+sway: What they said on the net at the market goes into his request, word for word.
+at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+as-of: R4
 
 ## V-lance · The Duty Lance
 speaks: Captain Oshiro
 wants: The fight it has been kept ready for, for twenty years.
 fears: That the day will come and go while it is stood down by a rule.
 would-rather-not: Ask for the recruits to be broken.
-knows: That it arrived forty minutes late, in front of the city. That one of its own was on the range before the call, and says he had a feeling.
-next: Summons the six. Asks for one Lance machine at every call, to watch and not to fight. Her youngest pilot volunteers.
-see: Face to face, in her ready room. After that, one Lance machine stands at the edge of every call.
-change: No: the Lance does not take the calls back, and does not fight.
-sway: What they tell her: what they saw, the official line, or a good story.
-at: B1.C2.E3.S3, B1.C2.E3.S8, B1.C2.E4.S7
-as-of: R3
+knows: That it arrived forty minutes late, in front of the city. That one of its own was on the range before the call, and says he had a feeling. *After the fortnight:* That its watching machine stood at the edge of the Point and of the market with its guns housed, while six recruits did what the Lance has trained twenty years to do. What the six told it in the ready room.
+next: Captain Oshiro asks for an exercise on the range: Section Nine plays the hostiles, against the Duty Lance, with practice rounds (C144). The Young One keeps the watching machine at every call.
+see: The order for the exercise, through Vetch; the exercise itself; the open hatch at every call.
+change: They can play it by the book, as soldiers, or play the things as they really are.
+sway: What Oshiro takes away from the exercise is what the Lance does when it walks, at Bell Street.
+at: B1.C3/the-world-answers, B1.C3, B1.C4/bell-street
+as-of: R4
 
 ## V-vetch · Section Officer Vetch
 speaks: Vetch
 wants: Two more years, and his pension.
 fears: A black mark. Kanbara. Being laughed at in the mess.
 would-rather-not: Go over the Deputy Director's head. Lie on a form.
-knows: That he gave a lawful order on an open net. *If they went:* that his section ignored it in front of the island. *If they obeyed:* that his section obeyed it, and that nobody in the mess will say so.
-next: Reissues the roster, with additions. Gives them the registry's sack of letters to sort, because it came from above him. Hates every request for them that comes from above. *If they obeyed:* is, for one fortnight, nearly pleased with them.
-see: Face to face: the roster, read out, with additions.
-change: They may complain of one addition, and he writes down which. Nothing comes off the roster.
-sway: No. *If they went:* he was overruled in front of the island, and nothing they say this fortnight mends it. *If they obeyed:* nothing they say adds to what he gained.
-at: B1.C2.E3.S1, B1.C2.E3.S5
-as-of: R3
+knows: That he gave a lawful order on an open net. *If they went:* that his section ignored it in front of the island. *If they obeyed:* that his section obeyed it, and that nobody in the mess will say so. *After the fortnight:* That his section spent the fortnight on the hill, in a court, on the roofs and in the papers, on errands from above him. What is in his book.
+next: Pump watch, on the first night his book gives him a reason. Signs the Lance's form for the exercise with bad grace. *If they obeyed:* is still, just, pleased with them, and his book is thinner.
+see: The roster read at muster, and his book in his hand.
+change: A week with nothing new in his book is a week without pump watch.
+sway: Whatever goes into his book: a defiance at the school, a refusal, insolence before the delegation.
+at: B1.C3/the-world-answers, B1.C3/pump-watch, B1.C3/the-test-pilots-school
+as-of: R4
 
 ## V-four · Section Four
 speaks: Section Officer Kanbara, and Reika Asano
 wants: To be the best section on the island again, and to be seen to be.
 fears: That obeying was the wrong thing to have done.
 would-rather-not: Disobey on the net. Cheat. Say aloud that it was unfair.
-knows: Exactly what happened on the range. They were there, in machines, with empty guns.
-next: Stands the Duty Section at five minutes. Is on the quay at the fish market, doing it by the book.
-see: At the canteen, and on the quay at the fish market, by the book. Taka says what their officer asked for, and what their leader said.
-change: At the fish market, whoever tells Reika Asano to stand her machines still is believed, or is not.
-sway: The wager on the range. It is the first thing either section says to the other after the third day.
-at: B1.C1.E2.S6, B1.C2.E3.S1, B1.C2.E4.S7
-as-of: R3
+knows: Exactly what happened on the range. They were there, in machines, with empty guns. *After the fortnight:* The quay at the fish market, held by the book. Whether the six told Reika Asano to stand her machines still, and whether the hall held.
+next: Stays the Duty Section, at five minutes, and is first through the gate at the Works Yard. *If Nozomi was turned in:* walks past the island's cells every morning, and does not look.
+see: Taka's account; Section Four in front of them at the next call.
+change: No: they are the Duty Section until Chapter Four.
+sway: How Reika meets them at the Works Yard is what they said to her on the quay, and whether a letter was carried for her.
+at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard, B1.C3/sports-day
+as-of: R4
 
 ## V-wren · Wren
 speaks: Wren
 wants: For the six to choose well, and to choose for themselves.
 fears: Becoming the voice that chooses for them.
 would-rather-not: Tell them what to do. Keep back a fact that she has.
-knows: The net, the count, and that one bell rang for eleven minutes while nobody listened.
-next: Keeps a contact log, and asks for them on either road. Reads the book aloud at the Point, and then says that she has nothing further.
-see: On the net. At the Point she reads the book aloud, and then says that she has nothing further.
-change: Left or struck, at the Point: it is the first line of her contact log.
-sway: No: she tells them what she can see, and will not choose for them.
-at: B1.C2.E3.S8
-as-of: R3
+knows: The net, the count, and that one bell rang for eleven minutes while nobody listened. *After the fortnight:* Two contact logs and the market: left alone, the herons did nothing; struck, they turned; held still, a hall lived. What the six said on the net.
+next: Asks Major Hesk to call Section Nine to every call. Lays the logs side by side at the end of Chapter Three, and asks the six what changed.
+see: The logs, which she gives them if they ask.
+change: No: she reports, and never chooses for them.
+sway: The newest line of each log is in their words.
+at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+as-of: R4
 
 ## V-brack · The machine shop
 speaks: Hulda Brack
 wants: Machines that come home.
 fears: Nothing she will admit to.
 would-rather-not: Send out a machine that she would not sit in. Take a side.
-knows: *If they went:* What six diggers look like after three of those things. *If they obeyed:* That six machines came home whole, and not what those things do to a hull they have not touched.
-next: Keeps the six on foot for the first week. Gives the machines back for the Point. *If they obeyed:* every machine on the island goes through her shop that week, theirs first, so the first week is on foot either way.
-see: In Hangar Two: six machines in a row with their plates off.
-change: No: nothing of theirs walks for five days, whoever helps.
-sway: No. *If they went:* she mends what is bent, in the order that it was bent. *If they obeyed:* she looks at every hull on the island, theirs first.
-at: B1.C2.E3.S1
-as-of: R3
+knows: *If they went:* What six diggers look like after three of those things. *If they obeyed:* That six machines came home whole, and not what those things do to a hull they have not touched. *After the fortnight:* Six machines back from the Point, mud to the hatches, and a refit owed at the level.
+next: The refit week, with nothing walking without the plate. For the Lance's exercise: practice rounds, or nothing, and the Lance pays for the paint.
+see: Her shop, open all week.
+change: What each refit is, is theirs to choose.
+sway: Machines brought home whole, and credit shared.
+at: B1.C3/the-world-answers, B1.C3/the-refit
+as-of: R4
 
 ## V-mordant · Medical
 speaks: Doctor Mordant
 wants: To keep six recruits together and alive, and to know what his screen is looking at.
 fears: That he has let six children into machines on the strength of a test he does not yet trust.
 would-rather-not: Say what the screen is for before he is permitted. Tell what the founders keep.
-knows: One for each born recruit, on the first six people he ever screened: a made recruit tests clean (D160). And if one of them is of a hidden people, what they are: he has told that recruit, privately, that he has seen it and will keep it (D161).
-next: Screens everybody on the island in the week after the third day. Says what he found in Chapter Four.
-see: The queue outside Medical on the first morning. Asked, he says that it is a fitness screen, and that he is not allowed to say more.
-change: No: the whole island is bled.
-sway: Every question they ask him is written down. In Book Two he answers each of them, in order.
-at: B1.C2.E3.S1, B1.C4/the-second-queue, B1.C4/what-irregular-means
-as-of: R2
+knows: One for each born recruit, on the first six people he ever screened: a made recruit tests clean (D160). And if one of them is of a hidden people, what they are: he has told that recruit, privately, that he has seen it and will keep it (D161). *After the fortnight:* The island's blood: the screen is not broken, and it is looking at something in a great many people.
+next: Says nothing yet. In Chapter Four he calls people back, and is allowed to tell the six.
+see: His door, and the trays of blood behind it.
+change: No: he may not say until he is told he may.
+sway: Every question they ask is written down, and answered in Chapter Four.
+at: B1.C3/the-world-answers, B1.C4/the-second-queue, B1.C4/what-irregular-means
+as-of: R4
 
 ## V-rand · The hand
 speaks: Rand, in green ink
 wants: A goddess's arm, out of a rift. For that it needs pilots.
 fears: That the six will be split up, or kept safe.
 would-rather-not: Trust anybody. Sign with any name but its own.
-knows: Everything on paper on the island, read at night: it crosses from the city on its kite. It read the doctor's note on the night it was written. Where it lives, nobody on the island knows, the doctor included.
-next: Orders the six to the Point, as a matter of medical fitness.
-see: The order that sends them to the Point is in green ink. Whoever asked about the hand on the first day sees the ink first.
-change: No: it has decided already, and it does not explain.
-sway: A letter put back in the sack is found by it anyway, and the reference still comes.
-at: B1.C2.E3.S5, B1.C2.E3.S8
-as-of: R2
+knows: Everything on paper on the island, read at night: it crosses from the city on its kite. It read the doctor's note on the night it was written. Where it lives, nobody on the island knows, the doctor included. *After the fortnight:* The six's report, and the doctor's sheets of the island's blood.
+next: Leaves a reference in green ink on the six's desk in Chapter Four.
+see: The green ink; a child's kite tied off under Sarenrae's eaves.
+change: No: nobody on the island knows where it lives.
+sway: Whoever asked about the doctor's cuff knows its ink at a glance.
+at: B1.C3/the-world-answers, B1.C4/the-discredited-papers
+as-of: R4
 
 ## V-fitter · The Certifying Fitter
 speaks: Evangeline Bright
 wants: To be asked. And the ship.
 fears: Nothing that shows.
 would-rather-not: Sign for something unsafe. Let her face tell anybody anything.
-knows: Six carriers in one section. That one of the things walked past her. That the recruits came back from the city with one man's handwriting.
-next: Audits the stores, because a policeman asked a question. Finds what the quartermaster has been doing, and certifies only what is true. Signs six machines back.
-see: The six do the lifting at her audit. She writes her count twice, in two books, and only one of them goes to the adjutant.
-change: No: she certifies only what is true, and all of it is true.
-sway: Whoever stood up for her at the chandler's is in a part of her memory that her patron has no key to.
-at: B1.C2.E3.S4
-as-of: R2
+knows: Six carriers in one section. That one of the things walked past her. That the recruits came back from the city with one man's handwriting. *After the fortnight:* The refits she is asked to sign. Who stood up for her at the chandler's.
+next: Signs, or does not; signs at night for somebody she rates. Every refit she signs is on her patron's desk within the day. Begins to feed a stray.
+see: Her bench and her signature. Whoever watches her write sees two books.
+change: No: who reads the second book stays hidden.
+sway: A refit shown working, argued or wagered on goes through, and whoever she rates is signed at night.
+at: B1.C3/the-world-answers, B1.C3/the-refit, B1.C3/the-wall-trap
+as-of: R4
 
 ## V-nobu · The quartermaster
 speaks: Nobu
 wants: To go on paying for something he saw at seventeen.
 fears: A police sergeant with a counterfoil.
 would-rather-not: Let a recruit go short. Inform on the people he pays.
-knows: That the slip on the crates in the drain is his.
-next: Brings the fitter tea. Belongs to her from now on, without knowing whose that makes him.
-see: He is grey in the face all day. Asked, he says that he has not been sleeping. Whoever he found things for is told a little more: it is his signature, on something that he never opened.
-change: No: the audit reaches his shelves before he has made up his mind.
-sway: Whoever he found things for can make him promise to go to the doctor. He keeps the promise in Chapter Four.
-at: B1.C2.E3.S4, B1.C4/the-discredited-papers
-as-of: R2
+knows: That the slip on the crates is his, and that the fitter knows. Whether he promised one of the six to see the doctor.
+next: Pays sixty a day at the hatch. *If he promised:* keeps it in Chapter Four.
+see: His grey face at the hatch.
+change: Only the promise, which they had to ask for in the first week.
+sway: A friend is told it is nothing.
+at: B1.C3/the-world-answers, B1.C4/the-discredited-papers
+as-of: R4
 
 ## V-test-pilot · The Test Pilot
 speaks: A gnoll, at the top of his voice
 wants: Pilots who are harder to kill.
 fears: The manual.
 would-rather-not: Give his name. Be careful with a machine. Be careless with a pilot.
-knows: *If they went:* The whole fight. He watched it from the far end of the range. *If they obeyed:* The whole morning, from the far end of the range: he watched them withdraw on a lawful order while three things walked up the waterfront.
-next: Sits in their machines at night, while they are in the shop. Leaves claw marks. Teaches them in Chapter Three: *If they went:* as people who have already broken the rules once. *If they obeyed:* the fall first, because it is the one the manual forbids most. *If some of each:* the ones who went first, and the ones who obeyed hardest, and he tells them they were all right.
-see: On the third day, at the far end of the range: a badly painted machine on its side, and somebody very large standing on it, shouting. In the week after, claw marks on a hatch, and a seat pushed right back.
-change: Whoever waits up in Hangar Two meets him a fortnight early, and is the first he teaches.
-sway: *If they went:* How they fought on the third day. It is why he has decided that they are worth teaching. *If they obeyed:* How they stood back. He wants to see whether they can do anything else, and that is why he teaches them.
-at: B1.C1.E2.S7, B1.C2.E3.S1, B1.C3/the-test-pilots-school
-as-of: R3
+knows: *If they went:* The whole fight. He watched it from the far end of the range. *If they obeyed:* The whole morning, from the far end of the range: he watched them withdraw on a lawful order while three things walked up the waterfront. *After the fortnight:* The third day, the shoal and the market. That the six have something worth bending.
+next: Waits at the end of the range at dawn, before the range officer is up, with the Laughing Stock's hatch open.
+see: The Laughing Stock at the end of the range.
+change: Turning up is theirs, and it goes into Vetch's book.
+sway: Whether they bring Section Four.
+at: B1.C3/the-world-answers, B1.C3/the-test-pilots-school
+as-of: R4
 
 ## V-taka · Taka
 speaks: Taka
 wants: Nothing. He likes them.
 would-rather-not: Betray them. Turn on his own section either.
-knows: What the mess says, table by table.
-next: Tells them what nobody official will.
-see: At their table, every day. He is the window.
-change: No: he would tell them anyway.
-sway: What they ask him. He knows what each table in the mess thinks, and who asked for the duty.
-at: B1.C2.E3.S1
-as-of: R2
+knows: What the mess says, table by table, about the plumbers and the market.
+next: Runs the book on Sports Day. Tells them what Duty Section means, in Chapter Four.
+see: Supper.
+change: No: he tells, and does not decide.
+sway: Whether anybody asks him to their own table.
+at: B1.C3/the-world-answers, B1.C3/sports-day, B1.C4/the-ready-room
+as-of: R4
 
 ## V-elf · The administrator
 speaks: The elf from the end of the platform
 wants: The island still paid for next year.
 fears: A wire from the people who pay.
 would-rather-not: Order anybody to lie. Waste a word.
-knows: The Deputy Director's files, and what is in his drawer.
-next: Reads. Sends for nobody yet. The delegation comes in Chapter Three.
-see: The carbon of their report comes back for the section's file with one line underlined in pencil. The Deputy Director does not use pencil.
-change: No: he sends for nobody yet.
-sway: What they write. He has read every word of it when he meets them in Chapter Three.
-at: B1.C2.E4.S8
-as-of: R2
+knows: Six files, the six's report, the wire, and the Deputy Director's drawer.
+next: Takes charge of the delegation on Wednesday, and sends for Section Nine. Plays the flute at the Blue Pigeon at night.
+see: The pencil line on their carbon; the summons; a tall flute player in a hat at the Blue Pigeon.
+change: No: the delegation is his to manage.
+sway: The clean account, the true one, or his: each earns something different from him.
+at: B1.C3/the-world-answers, B1.C3/the-people-who-pay, B1.C3/the-blue-pigeon
+as-of: R4
 
 ## V-school · The school
 speaks: Instructor Dreng, and Mister Ota
 wants: Pupils who notice. A proper drill.
 would-rather-not: Mark a wrong answer right. Teach what the book does not say.
-knows: That it taught, the day before, that nothing ever comes on a nought.
-next: A fifth request for a drill. The Board, at the end of the fortnight.
-see: Instructor Dreng asks the Board's question from the book, and she knows that the rule failed. She has asked for her drill five times.
-change: At the Board: the book, the truth, or both. If they earn it, the island holds her drill in Chapter Three.
-sway: What they say aloud, at attention, to three people at a table.
-at: B1.C2.E4.S6
-as-of: R2
+knows: That it taught, the day before, that nothing ever comes on a nought. *After the fortnight:* What the first-years said at the Board.
+next: *If most told the truth, or both:* Dreng's drill on Thursday. The relay on Sports Day, for the delegation. Advocate Kagami a friend, if Shinobu went home.
+see: The drill, the relay, and a nod in the corridor.
+change: The drill can be theirs to run, if they ask.
+sway: What they said at the Board.
+at: B1.C3/the-world-answers, B1.C3/sports-day
+as-of: R4
 
 # The city
 
@@ -249,99 +257,99 @@ speaks: Inspector Sumida
 wants: Nobody hurt in Bell Street again. A person to charge, or the truth that there is none.
 fears: Another file like last spring's.
 would-rather-not: Arrest somebody to make a drawer tidy. Let a prisoner be frightened.
-knows: That cannon were fired across his harbour with his constables on the quay. That last spring's counterfeit had no magic of any kind in it.
-next: Takes the six on the mayor's raids, so that he can look at them. Shows his file to people who were plain with him.
-see: Beside them on the mayor's raids, looking at them. Asked, he says what he thinks of the Directorate's drawer.
-change: No: he makes up his own mind.
-sway: People who told him plainly what they saw on the third are shown his file.
-at: B1.C2.E3.S7, B1.C2.E4.S2, B1.C2.E4.S7
-as-of: R2
+knows: That cannon were fired across his harbour with his constables on the quay. That last spring's counterfeit had no magic of any kind in it. *After the fortnight:* The market: everybody who kept still was passed over, and the kneeling dozen were not touched. Whether the six spoke for the dozen.
+next: Asks the six to sit in on Doctor Hirata's interview. Sets a dawn raid on the Tally Men, once the Blue Pigeon's permits lead there.
+see: His summons; his file, for the plain.
+change: Released on the six's word, Hirata goes home.
+sway: Whether they answer Hirata's question in front of him.
+at: B1.C3/the-world-answers, B1.C3/the-interview, B1.C3/the-counting-house
+as-of: R4
 
 ## V-banba · Sergeant Banba
 speaks: Sergeant Banba
 wants: To know where a delivery slip came from.
 would-rather-not: Let go of a piece of paper. Cut a corner.
-knows: A bell rang for fraud while the slip was in his hand. The same stamp was on crates in a drain that night, and one crate was full of grey paste.
-next: Asks the island. Is shown a correct ledger, and does not believe it. Wants the kneeling dozen arrested at the fish market.
-see: On the island with his counterfoil, on the day of the audit. At the fish market, wanting twelve people arrested.
-change: At the fish market their word frees the kneeling dozen, or does not.
-sway: He will trade a look at the police file for a look at a stores slip.
-at: B1.C2.E3.S4, B1.C2.E4.S2, B1.C2.E4.S7
-as-of: R2
+knows: A bell rang for fraud while the slip was in his hand. The same stamp was on crates in a drain that night, and one crate was full of grey paste. *After the fortnight:* The perfect books, the bell for fraud, and the dozen who knelt and were not touched.
+next: A warrant for the woman who leads the dozen. *If the dozen were taken:* she is in the cells already. Crosses again with his counterfoil, and asks how stores are written off.
+see: His counterfoil at the causeway gate.
+change: No: his warrant is his.
+sway: He trades a look at his file for a look at a stores slip.
+at: B1.C3/the-world-answers, B1.C3/the-interview
+as-of: R4
 
 ## V-arima · The garrison
 speaks: Lieutenant Arima
 wants: The Bargain kept, to the letter.
 fears: Failing a duty. His own goddess's bell rang once, on the night of the third.
 would-rather-not: Bend the treaty. Fire first. Be discourteous.
-knows: That last spring the garrison sealed the city on the Directorate's word, for nothing. That this spring something came, and the Directorate calls it nothing. *If they went:* If one of the six put a machine on the waterfront, to lift the tram clear or stand in the street, he watched it from the garrison's steps. *If they obeyed:* No machine of theirs left the island's shore.
-next: Grants the standing leave for the harbour mile within the week, and renews it in person. Is at the Point with a notebook. *If they went:* If a machine stood on the waterfront and the six tell him so plainly, the leave is born of it; if they deny it, he writes the denial down, and the leave comes a week later, to the letter.
-see: At the top of the shingle at the Point, exactly where the harbour mile begins, with a notebook.
-change: Whatever is done on that shoal goes into the notebook, and the notebook goes to the fort.
-sway: If the Sprats were left alone, it says so, and the mile is renewed without a question.
-at: B1.C1.E2.S9, B1.C2.E3.S8
-as-of: R3
+knows: That last spring the garrison sealed the city on the Directorate's word, for nothing. That this spring something came, and the Directorate calls it nothing. *If they went:* If one of the six put a machine on the waterfront, to lift the tram clear or stand in the street, he watched it from the garrison's steps. *If they obeyed:* No machine of theirs left the island's shore. *After the fortnight:* What his notebook says of the Point: the herons left alone, or struck. Every renewal of the harbour mile.
+next: Renews the mile again, in person, with his chop. Stands at the edge of the mile whenever the island's machines are near it.
+see: He is at the edge of the mile, with his notebook, whenever their machines come near it.
+change: What they do there is what he writes.
+sway: Asking leave.
+at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+as-of: R4
 
 ## V-mayor · City hall
 speaks: Mayor Okabe, and Mr. Ibuki
 wants: Kurose open for business. And, in secret, a way out for everybody on the day: the mayor's lifeboat.
 fears: An empty harbour. Another sealing. The city, or the Directorate, learning of the lifeboat before the day.
 would-rather-not: Close the fish market. Look closely at a tip, unless it is aimed at the Salt Dogs' tugs. Tell Mr. Ibuki what the tugs are for.
-knows: That the harbour was shut for six hours, and that half its lighters are matchwood. That the end may come: the mayor stood at his box on the morning after the nineteen. That the Salt Dogs' tugs are the boats of his plan, and that City Hall pays for their tallies.
-next: Announces that the harbour is open. Sends Mr. Ibuki to the island with the first request. When he hears that it is aimed at the tug yard, adds a line to the folder in his own hand.
-see: Mr. Ibuki, with a bow and a folder, and two hands in it. A City Hall stamp on the back of a brass tally. The mayor himself at the fish market, with a photographer, patting his belly when he bluffs.
-change: Each request in the folder has a third answer. Whether the lifeboat survives the tug yard.
-sway: Ask Mr. Ibuki where the tip came from. Ask the mayor why he wrote his line: a good speech, or a hard Perception check, and he admits that he needs those tugs.
-at: B1.C2.E3.S7, B1.C2.E4.S7, B1.C4/the-reopening-rally
-as-of: R3
+knows: That the harbour was shut for six hours, and that half its lighters are matchwood. That the end may come: the mayor stood at his box on the morning after the nineteen. That the Salt Dogs' tugs are the boats of his plan, and that City Hall pays for their tallies. *After the fortnight:* That the market held, or ran, and that the porter carried out was a friend of twenty years. *If the tug yard was broken:* that his tugs are gone.
+next: Sets a date to reopen the market: soon if it held, a month off if it ran. Signs the city's second request, the Blue Pigeon, which Mr. Ibuki brings.
+see: Mr. Ibuki and a folder; the radio, and the date.
+change: No: the date is his.
+sway: Asked well about the tugs, he says only that he needed them.
+at: B1.C3/the-world-answers, B1.C3/the-blue-pigeon
+as-of: R4
 
 ## V-papers · The papers
 speaks: Three headlines
 wants: A name, a face and a quarrel.
 would-rather-not: Print the same account as each other.
-knows: What three thousand people saw, and nothing about an order.
-next: Reporters at the causeway gate. *If they went:* A name for the six: the Navvies. *If they obeyed:* No name for them at all, which is worse, and a photograph of the waterfront after, with six machines standing on the island's shore.
-see: Under the door at reveille, and at the causeway gate by breakfast.
-change: Speak, or obey the order.
-sway: Spoke, the city has a face and a sentence for them. *If they went:* and the Slope likes them a step better. *If they obeyed:* and what they say is read as an excuse, or as an apology, and printed as one.
-at: B1.C2.E3.S1
-as-of: R3
+knows: What three thousand people saw, and nothing about an order. *After the fortnight:* The market, its count of the hurt, the porter's name and the mayor's photograph. *If the dozen were taken:* twelve summoners.
+next: Reporters at the gate again. All three want the six for Sports Day.
+see: Reporters at the gate.
+change: Whether the six speak, against the order.
+sway: Whatever they say is the city's sentence for them.
+at: B1.C3/the-world-answers, B1.C3/sports-day
+as-of: R4
 
 ## V-bell-street · The insurers and the bookmakers
 speaks: A clerk behind a grille, and Abacus
 wants: A hill that behaves.
 would-rather-not: Pay on a nought.
-knows: That every policy in the harbour pays on a red count, and that the count was nought.
-next: A queue of lightermen in Bell Street, ten yards from a tram pole with flowers on it. *If they obeyed:* The queue is longer and angrier: the waterfront was hit, and the uniforms in front of them stood on the shore.
-see: An insurer's letter in the sack. A hundred people shouting at a grille, ten yards from a tram pole with flowers on it, who turn round when they see the uniforms.
-change: No: the count was nought, and they cannot make it red.
-sway: The report. If the island calls it a counterfeit, nobody is paid.
-at: B1.C2.E3.S5, B1.C2.E4.S2, B1.C2.E4.S8
-as-of: R3
+knows: That every policy in the harbour pays on a red count, and that the count was nought. *After the fortnight:* That the market was a nought as well: no count, no claim.
+next: A longer queue. The bookmaker's nightly wager on tomorrow's count is the busiest it has been.
+see: The queue; the evening's wager at the count book.
+change: No: the count is the hill's.
+sway: What the six told the queue.
+at: B1.C3/the-world-answers, B1/the-count-book, B1.C3/the-counting-house
+as-of: R4
 
 ## V-bell-office · The Bell Office
 speaks: Miss Tanuma
 wants: Somebody to tell her what the two was for. To be believed that the recorder did not fail.
 would-rather-not: Let a strip leave the building.
-knows: Nought, and eleven minutes in the narrow column.
-next: Asks the island for runners, and gets Section Nine.
-see: They are her runners.
-change: Carry the refusal down the hill, and she rules a twentieth line on the form.
-sway: A friend at the hatch opens the back room.
-at: B1.C2.E3.S2
-as-of: R2
+knows: Nought, and eleven minutes in the narrow column. *After the fortnight:* Nought at the market, and the narrow column. *If the refusal came down:* a twentieth line on her form, in her own hand.
+next: Pins the market's strip above her desk. A friend at the hatch, for whoever was kind to her.
+see: The hatch, and the strips.
+change: No: what is on the strips is the recorder's.
+sway: Whether the six carried the refusal down.
+at: B1.C3/the-world-answers
+as-of: R4
 
 ## V-day-board · The Day Board
 speaks: Auntie Chalk, Dame Ottoline Marsh, and Lucky Drago
 wants: The hall-master: wages paid, and nobody dead on her floor. The knight: to have crossed the world for something. The captain of the Red Sashes: a paid war.
 would-rather-not: Cheat a company. Break her word. Work for nothing.
-knows: *If they went:* That thirty of them charged one, and that it followed them into a crowd, unless the six were on the waterfront and the knight was their friend: then one shout hauled her company back, and it made a fence between the thing and the crowd. *If they obeyed:* That they fought the waterfront's thing alone, while the island's machines stood on its shore, and that the hall has its own dead to count.
-next: Three companies take the same job. One arrests a seal. The knight says, to anybody, what the six did for her, or did to her. *If they obeyed:* The quarrel is harder to end: one sentence will not do it, and a good speech must.
-see: On the board itself: a bounty, a seal held against a receipt, and three companies on one job.
-change: If they made the Day Board theirs, one shout puts a company in a line with its swords grounded.
-sway: The knight: a friend, rank pulled, or bad blood.
-at: B1.C2.E4.S1, B1.C2.E3.S8, B1.C2.E4.S7
-as-of: R3
+knows: *If they went:* That thirty of them charged one, and that it followed them into a crowd, unless the six were on the waterfront and the knight was their friend: then one shout hauled her company back, and it made a fence between the thing and the crowd. *If they obeyed:* That they fought the waterfront's thing alone, while the island's machines stood on its shore, and that the hall has its own dead to count. *After the fortnight:* Who ended the quarrel. *If one shout grounded a company at the market:* that too. Lucky Drago, if he was stopped at the door, is sulking.
+next: The Unrung still pay triple. The freelances enter a team for Sports Day, on foot, with the knight's tram-stop sign for a standard.
+see: The hall, the knight and Auntie Chalk's board.
+change: One shout still stops a company, if the Board is theirs.
+sway: Treating them as people who came to help.
+at: B1.C3/the-world-answers, B1.C3/sports-day, B1/the-day-board-after-hours
+as-of: R4
 
 # The hill
 
@@ -349,38 +357,38 @@ as-of: R3
 speaks: Sister Marit
 wants: To know what her goddess did not see, and why her bell rang all the same.
 would-rather-not: Sign that her bell did not ring. Call the lost the dead.
-knows: Whatever the six told her in a waiting room. That the Dawnflower rang for eleven minutes.
-next: Refuses the Bell Office's statement. Carries the six's words into a conclave of twenty temples.
-see: She hands the form back in front of them. What the conclave decided comes down the hill with Brother Calder.
-change: Press a tired priestess to sign, or carry her refusal.
-sway: What they told her outside the hearing is what she carries into the conclave.
-at: B1.C2.E3.S2
-as-of: R2
+knows: Whatever the six told her in a waiting room. That the Dawnflower rang for eleven minutes. *After the fortnight:* That the Dawnflower rang at the market too, and was not counted. Whether her refusal is on a form now.
+next: The conclave leans to curiosity or to fear, by what the six told her in the waiting room.
+see: Her temple door.
+change: No: the conclave is the hill's.
+sway: Whoever asks her what the Dawnflower rings for is told plainly.
+at: B1.C3/the-world-answers, B1.C2.E4.S2
+as-of: R4
 
 ## V-sabine · The hill's swords
 speaks: Dame Sabine Ardier
 wants: An enemy that her goddess can see.
 fears: The silence when she prayed.
 would-rather-not: Tell her congregation that nothing answered. Stand by while the city is hurt.
-knows: That she called on her goddess in front of a waterfront, and nothing was there.
-next: Doubles the guard. Drills. Asks to lead whoever the hill sends to the next one. *If they obeyed:* Asks the six, at her door, why the island's machines stood on the shore while her champions went down the steps with steel and nothing else, and listens to the answer.
-see: At Iomedae's door, with the guard doubled.
-change: No: she drills whatever they say.
-sway: What they say to a knight who has stopped being answered moves the hill, one way or the other.
-at: B1.C2.E3.S2
-as-of: R3
+knows: That nothing answered her on the third, and nothing at the market.
+next: Doubles the guard, drills twice a day, and asks the conclave to let her lead the hill's people to the next one. It is decided in Chapter Four.
+see: At Iomedae's door.
+change: No: the conclave decides.
+sway: What they say to her moves the hill.
+at: B1.C3/the-world-answers, B1.C4/bell-street
+as-of: R4
 
 ## V-readers · The Readers
 speaks: Brother Calder
 wants: Figures that can be trusted again.
 would-rather-not: Count the Dawnflower, unless somebody shows him why he should.
-knows: Every stroke since the Bell Office opened. That three bells were silent on the third which ought not to have been (the Banker, Old Salt and the Dreamer), and that the Dawnflower rang.
-next: Writes a memorandum that nobody senior will sign. Gives it to the first people who show him the narrow column.
-see: In Abadar's counting room, with a slide rule and a memorandum.
-change: Show him the narrow column, and the memorandum is theirs.
-sway: Whom they show it to.
-at: B1.C2.E3.S2
-as-of: R2
+knows: Every stroke since the Bell Office opened. That three bells were silent on the third which ought not to have been (the Banker, Old Salt and the Dreamer), and that the Dawnflower rang. *After the fortnight:* A nought, three things and a bell, twice in a fortnight.
+next: Brother Calder posts his table, if the six showed him the column, and rides the night tram at midnight with a slide rule.
+see: His table; the night tram.
+change: No: his seniors file his memorandum in a drawer.
+sway: Showing him the narrow column.
+at: B1.C3/the-world-answers, B1/the-night-tram
+as-of: R4
 
 # The harbour
 
@@ -388,62 +396,62 @@ as-of: R2
 speaks: Captain Momo
 wants: To be left in peace, with her own face on. To learn who was calling.
 would-rather-not: Leave a child in the water. Lie about what she is, once she has been asked.
-knows: That two hundred people saw her arms.
-next: Waits on her own deck for the Harbour Office. The six's word at the counter decides it.
-see: On her own deck, chained to the quay, with eleven families round her.
-change: Their word at the Harbour Office counter stops the impounding.
-sway: Whether one of them spoke for her on the island's quay.
-at: B1.C2.E3.S7
-as-of: R2
+knows: That two hundred people saw her arms. *After the fortnight:* Whether the six spoke for her at the counter.
+next: *If they did:* runs the refreshments at Sports Day with six hands. *If not:* still chained to the quay, with the mothers' soup.
+see: Her quay.
+change: One word at the counter, if it was not said.
+sway: A straight question opens the laundress's book in Chapter Four.
+at: B1.C3/the-world-answers, B1.C3/sports-day, B1.C4/the-reopening-rally
+as-of: R4
 
 ## V-curtain · The people behind the curtain
 speaks: O-Riku
 wants: Nobody looking.
 would-rather-not: Go to the police.
-knows: That the papers have two stories about a woman with six arms, and that one of them ends with a search.
-next: The Paper Lantern keeps its shutters down for a week.
-see: The Paper Lantern's shutters are down all week. The captain says what the Salt Dogs' silence costs now.
-change: Raid the tug yard, leave it, or find the third answer. Left, the Salt Dogs lean harder on the bar.
-sway: Last orders at the Lantern, and whose side they were on.
-at: B1.C2.E3.S7
-as-of: R2
+knows: That the papers have two stories about a woman with six arms, and that one of them ends with a search. *After the fortnight:* What became of the tug yard.
+next: *If spared:* the price of silence up again, and the shutters half down. *If broken:* a new house flag that charges more. *If third:* the shutters up.
+see: The Paper Lantern.
+change: No: the tug yard's landing is made.
+sway: The captain's account of it.
+at: B1.C3/the-world-answers, B1/the-paper-lantern
+as-of: R4
 
 ## V-jiro · The Salt Dogs
 speaks: Dry Jiro
 wants: The harbour left as it is, his tallies honoured on the day, and his name on nobody's list.
 fears: That the island will trace three crates to his tug. The water.
 would-rather-not: Sell a tally that he does not mean to honour. Sell a secret: he sells silence, not secrets. Get into the water, until the day.
-knows: That the things stood up exactly where one of his tugs tipped a load. That City Hall pays for his tallies.
-next: Sends men in boats to the Point. Doubles the price of silence. Sells every tally he has.
-see: From a deck chair on a coal hulk, if they go and look: under an umbrella when it rains, and never within a stride of the edge. His men are in sculling boats at the Point.
-change: Raid, leave, or the third answer. At the Point: lift the other two crates, or let his men have them. Whose tug it was: reported, kept, or used.
-sway: The drain, and the Lantern. Knowing whose tug it was: stop taking O-Riku's money.
-at: B1.C2.E3.S7, B1.C2.E3.S8, B1.C2.E4.S8
-as-of: R2
+knows: That the things stood up exactly where one of his tugs tipped a load. That City Hall pays for his tallies. *After the fortnight:* What became of his yard, and of his tug.
+next: *If broken:* back on his hulk with nothing, and the landlord's plate on his yard. *If third:* pays his debts in brass. *If his tug was reported:* the police have his tugs.
+see: His hulk; his tallies.
+change: No: the yard's landing is made.
+sway: Six brass tallies, if they found the third answer.
+at: B1.C3/the-world-answers
+as-of: R4
 
 ## V-kudo · Mr. Kudo
 speaks: Mr. Kudo
 wants: A hearing for his daughter.
 would-rather-not: Shout.
-knows: Who kept that ferry afloat: he sold the tickets for it. *If they went:* Whether it was them, by the road they took. *If they obeyed:* That it was not the island.
-next: A letter in the registry's sack. A hat in his hands at the causeway.
-see: Four pages in the sack, and a hat in his hands at the causeway.
-change: Keep his letter out of the sack, and it opens a hearing.
-sway: Which road they took on the third day. He sold the tickets for that ferry.
-at: B1.C2.E3.S5, B1.C2.E4.S4
-as-of: R3
+knows: Who kept that ferry afloat: he sold the tickets for it. *If they went:* Whether it was them, by the road they took. *If they obeyed:* That it was not the island. *After the fortnight:* Whether Shinobu went home.
+next: *If she did:* thanks the six on the radio, and she is in Kiri's back room this week, the one who vouches for them. *If not:* on the radio again, and her name on the walls.
+see: The radio; the causeway gate.
+change: A hearing still, if nobody went.
+sway: Whatever they said in court.
+at: B1.C3/the-world-answers, B1.C3/kiris-card-and-her-show
+as-of: R4
 
 ## V-little-ones · The little ones
 speaks: Nobody yet. Pip, later
 wants: The water kept moving. To be asked in.
 would-rather-not: Be seen. Take what was not left for them.
-knows: What stood up in the harbour. Among themselves they have one word for it: eyes. And they saw big people hit them.
-next: They stop coming. Nobody notices yet. By Chapter Three a drain is backing up.
-see: Every saucer along the waterfront is full in the morning. It takes a second look to see what that means: nobody is eating.
-change: No: not this fortnight. When a drain backs up in Chapter Three, Pip can be asked.
-sway: What was left on a ledge on the first night.
-at: B1.C2.E3.S7
-as-of: R2
+knows: What stood up in the harbour. Among themselves they have one word for it: eyes. And they saw big people hit them. *After the fortnight:* That the big people hit the eyes, and that a crew chief threw a spanner at one of them in the market.
+next: Stay below, and the saucers stay full. One goes into a drain alone after a brass hinge, and is caught in an eel trap.
+see: The full saucers; the trap; the drain backing up.
+change: Freeing the one in the trap, with nothing asked.
+sway: A gift, with nothing asked; a thrown spanner, stopped or not.
+at: B1.C3/the-world-answers, B1.C3/the-wall-trap
+as-of: R4
 
 # The other side
 
@@ -452,134 +460,134 @@ speaks: Manako
 wants: The city to see what is in its sky before the Directorate decides what to do about it.
 fears: A field of craters.
 would-rather-not: Say anything false about what he has seen. Force a thing on somebody who has not asked, while his wife's way is still open.
-knows: That the guns fired first. Somebody who was watching the birds told him.
-next: A letter, which goes into a sack. If nobody answers it, he lets Kiri have her walls.
-see: The letter itself, in a hand that they know.
-change: Carried up, answered in person, put back, or burned.
-sway: Whoever was given his number, and what they say to him at the tea house. An honest answer to his question earns an honest answer to theirs. *If they went:* He asks: No bell rang. You were there. Did it seem to you like something the gods ought to have warned us of? *If they obeyed:* He asks: You were there, and you stood back. Did it seem to you like something that meant us harm?
-at: B1.C2.E3.S5, B1.C2.E3.S6
-as-of: R3
+knows: That the guns fired first. Somebody who was watching the birds told him. *After the fortnight:* That a market stood still, and that nobody who kept still was taken. Whether his letter was read, and whether his question was answered honestly.
+next: Lets Kiri send her card. *If his question was answered honestly:* thinks of that player at his window, and sends a kind message before Bell Street.
+see: The tea house, on any day, and Thursdays.
+change: No: what he is, he answers only if asked.
+sway: His question, answered honestly or turned aside.
+at: B1.C3/the-world-answers, B1.C4/getting-there-first
+as-of: R4
 
 ## V-kiri · Kiri
 speaks: Kiri
 wants: The whole city to look up, at once.
 would-rather-not: Wait for a letter to be answered. Ask a room to look without telling it why.
-knows: That twenty gods looked at the harbour, and not one bell rang.
-next: The slogan. Shows without lenses, for now.
-see: Three words in chalk beside every violet mark in the city.
-change: Burn the letter, and she has her walls a week sooner. Turn the painter, and they have the next three walls before they are painted.
-sway: No: she has stopped waiting. They can argue with her in Chapter Three.
-at: B1.C2.E3.S5, B1.C2.E4.S5
-as-of: R2
+knows: Twenty gods, a market, and not one bell. Who spoke for the dozen.
+next: Sends a card to one of the six, inviting them to a show: to whoever spoke for the dozen, if anybody did. NO BELL RANG beside every violet mark.
+see: The card; the walls; the show.
+change: Reporting her show gets forty people arrested.
+sway: Who says yes, argues, or reports.
+at: B1.C3/the-world-answers, B1.C3/kiris-card-and-her-show
+as-of: R4
 
 ## V-soldier · The Soldier
 speaks: The Soldier
 wants: Nobody dead, ever again.
 fears: A count that is no longer nought.
 would-rather-not: Kill. Leave a stranger in danger. Rob.
-knows: The manual that those recruits were never taught: he wrote some of it. Who taught them to walk.
-next: Forbids it. One circle does not think that he means them.
-see: At the fish market one of the kneeling dozen says it aloud: we were told not to.
-change: No: the circle had knelt the day before.
-sway: Whether they spoke for the dozen. He hears of it before he comes for them.
-at: B1.C2.E4.S7
-as-of: R3
+knows: The manual that those recruits were never taught: he wrote some of it. Who taught them to walk. *After the fortnight:* That a dozen of his knelt in a market the day before, against his word, and did not think he meant a prayer.
+next: Takes back whatever the six carry out of the week with Cicada's people's names in it, and hurts nobody doing it.
+see: *We were told not to*, heard at the market; a man in the cold pool at the Tortoise Bath; the ambush.
+change: Forethought keeps the evidence.
+sway: A life put in his way ends any fight with him.
+at: B1.C3/the-world-answers, B1.C3/the-ambush, B1/the-tortoise-bath
+as-of: R4
 
 ## V-anchor · The Anchor
 speaks: Genta
 wants: Every name on a list to answer.
 would-rather-not: Hurt a child. Let the old man see the list.
-knows: A section number, from a notice on the Day Board.
-next: His crews repaint the marks. A boy with a brush is told to keep his eyes open.
-see: A boy with a brush is at the edge of the street wherever they go in the city. It is hard to notice until the third time.
-change: Catch the painter: handed over, given back, or turned.
-sway: If they spoke to the papers, he has their names for nothing.
-at: B1.C2.E4, B1.C2.E4.S5
-as-of: R2
+knows: All six names. Whether the painter was given back, turned or handed in.
+next: His crews repaint the marks. In Chapter Four he offers the door first to whoever gave the boy back.
+see: The boy with the brush, or his absence.
+change: No: his list is his.
+sway: What they did with the boy.
+at: B1.C3/the-world-answers, B1.C4/the-booking-office
+as-of: R4
 
 ## V-bookkeeper · The Bookkeeper
 speaks: Mr. Nezu
 wants: The circle solvent. Not to look at who pays.
 would-rather-not: Keep two sets of books. Ask the landlord's name.
-knows: That somebody will follow the money now.
-next: The bounty on the Day Board.
-see: The bounty is on the Day Board, in a good clerk's hand. At the Point a company wades out with sacks.
-change: Where the grey crate goes: to Medical, to the Board, or to the police.
-sway: No: he buys from whoever will sell.
-at: B1.C2.E4.S1, B1.C2.E3.S8
-as-of: R2
+knows: That somebody will follow the money now. *After the fortnight:* That the police have followed the permits to the Tally Men, and that Cicada's accounts are in that building.
+next: Fetches them out on the night it burns: on the stair, coughing, with a deed box.
+see: The clerk who pays for grey at the Day Board after hours; the stair.
+change: Searching his box takes Cicada's accounts.
+sway: Helped out, and not searched, he remembers it in Book Three.
+at: B1.C3/the-world-answers, B1.C3/the-counting-house
+as-of: R4
 
 ## V-dawn-circle · The dawn circle
 speaks: Doctor Hirata
 wants: For somebody in a uniform to read the strip.
 would-rather-not: Name anybody. Resist.
-knows: The times on the strip for last spring. That nothing has ever risen while they were there.
-next: Near the end of the fortnight, the shrine corner of the fish market.
-see: The day before the call, at the shrine corner of the fish market: a dozen people on their knees, a puff of grey like incense, a prayer, and home.
-change: No: nothing rises while they are there, and nobody could know what it does.
-sway: Speak for them afterwards, or let them be taken.
-at: B1.C2.E4, B1.C2.E4.S7
-as-of: R2
+knows: The times on the strip for last spring. That nothing has ever risen while they were there. *After the fortnight:* That they were told not to, and did not think he meant a prayer. Whether they went home, or to the cells.
+next: *If they went home:* Doctor Hirata walks into the Harbour Court herself, before the warrant is served. *If taken:* the city's cells.
+see: Doctor Hirata on the steps of the Harbour Court; the interview.
+change: Released on the six's word, she goes home.
+sway: Whether the six spoke for the dozen.
+at: B1.C3/the-world-answers, B1.C3/the-interview, B1.C4/the-cells
+as-of: R4
 
 ## V-young-one · The Young One
 speaks: Lance Six
 wants: Nobody on the island to shoot at something innocent.
 would-rather-not: Hurt the six. Say what he has seen, until he is sure of them.
-knows: The order of things on the range: the guns, then the gulls, and then what stood up. He was at the butts, and he was the only one looking at the birds. He was running before the siren.
-next: Tells the old man what he saw. Asks the six one question in the ready room. Volunteers to watch every call.
-see: On the range before it began: the only one at the butts who is looking at the gulls. In the fight, by a hard Perception check, or freely for whoever marked him earlier: he left at a run before the siren, and his machine stands at the edge of the range for the second half, with its hatch open.
-change: No: nobody can stop him seeing, or telling. Hailed on the net, he stands his machine where he is told, and does not fire.
-sway: What they tell him in the ready room is repeated that night at a corner table on the Slope.
-at: B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C2.E3.S3, B1.C2.E3.S6
-as-of: R3
+knows: The order of things on the range: the guns, then the gulls, and then what stood up. He was at the butts, and he was the only one looking at the birds. He was running before the siren. *After the fortnight:* That at the market the six held a hall still. What they said to him in the ready room.
+next: Volunteers for the Lance's exercise, and never fires in it. *If Nozomi was turned in:* visits her cell every evening, and signs the book. Takes the last corner wide at Sports Day.
+see: The open hatch; the one pilot at the exercise who never fires; the last corner at Sports Day.
+change: Nobody can stop him telling the old man.
+sway: What they say to him is what the old man hears.
+at: B1.C3/the-world-answers, B1.C3/sports-day, B1.C4/the-cells
+as-of: R4
 
 ## V-landlord · The landlord
 speaks: Mr. Pell, for a man who does not show his face
 wants: A place among the gods. Until then: the still, a frightened city, and everything that the gangs own.
 would-rather-not: Show his face. Ask for anything. Leave a trail that ends at his own gate.
-knows: What the grey is, and where it went into the water. So he can see what the island cannot: that three things stood up exactly where it lay. Why, he does not know. And, from the fitter, that there are six carriers in one section.
-next: Lunch with the mayor's secretary. A word about the Salt Dogs.
-see: At second hand only: Mr. Ibuki's tip came from a gentleman at the steelworks. And at the Point three crates lie exactly where three things stood up.
-change: The third answer to a raid keeps a yard out of his hands.
-sway: Ask where the tip came from, and they have his trade a chapter early.
-at: B1.C2.E3.S7, B1.C2.E3.S8
-as-of: R3
+knows: What the grey is, and where it went into the water. So he can see what the island cannot: that three things stood up exactly where it lay. Why, he does not know. And, from the fitter, that there are six carriers in one section. *After the fortnight:* *If the tug yard was broken:* that he has the tugs, and the mayor's way out with them. Every refit the fitter signs.
+next: Mentions the Blue Pigeon over lunch with Mr. Ibuki. Burns the Counting House on the night before the police raid it. Sends a hamper to the delegation, with Mr. Croglang's regrets.
+see: A gentleman in grey gloves at a newspaper stall; brass plates; a hamper.
+change: No: nothing ties him to the fire but a seller's word and a pair of gloves.
+sway: Whether they ask the seller, and wait at the stall.
+at: B1.C3/the-world-answers, B1.C3/the-counting-house, B1.C3/the-people-who-pay
+as-of: R4
 
 # The sky, and far away
 
 ## V-watcher · The thing in the sky
 speaks: Nobody. It has no words yet
 wants: To observe, and to keep the record. To be taken aboard.
-knows: It was struck where it was thickest. It made bodies, to look. They were struck too, and it does not understand why.
-next: Small ones, that only watch. Then ones with hands.
-see: At the Point: a dozen small things on stalks, which turn to look at whatever moves, and do nothing else.
-change: Left, or struck. Struck, the next kind arrives a little readier.
-sway: Everything that they do in front of it. It copies what people look at.
-at: B1.C2.E3.S8, B1.C2.E4.S7
-as-of: R2
+knows: It was struck where it was thickest. It made bodies, to look. They were struck too, and it does not understand why. *After the fortnight:* That things which move are alive, that things which come at it strike it, and that some things stand still.
+next: Watches what the six do with their machines: the refits, the exercise and the race. Forms nothing until the Works Yard.
+see: The gulls leave the range on the morning of the exercise, and on Sports Day, and a set in the hangar hisses.
+change: No: it learns from whatever they do.
+sway: What they do in front of it is what the Works Yard's things have learned.
+at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+as-of: R4
 
 ## V-bells · The bells
 speaks: Two of the twenty
 wants: Sarenrae's: for somebody to hold a hand. The Empress's: a duty kept.
-knows: Nothing of what stood up. Everything about the people round it.
-next: The Dawnflower rings again at the fish market.
-see: On the strips at the Bell Office: one bell in the narrow column, a minute before everything else.
-change: No: no hand rings them.
-sway: The Dawnflower rings for what people are about to do, so it has been ringing for the six. Nobody has told them.
-at: B1.C2.E3.S2, B1.C2.E4.S7
-as-of: R2
+knows: Nothing of the market's things, and everything about the people round them.
+next: Old Salt rings once on Sports Day, and it rains.
+see: The count on the radio, with the weather.
+change: No: the bells ring for what the gods can see.
+sway: No: nothing the six do rings a bell.
+at: B1.C3/the-world-answers, B1.C3/sports-day
+as-of: R4
 
 ## V-benefactors · The people who pay
 speaks: A wire
 wants: To see what the money buys.
 would-rather-not: Pay for a second false alarm.
-knows: What the papers printed, a week late.
-next: A delegation, in Chapter Three.
-see: A wire lies face up on the Deputy Director's desk when the report is handed in. Reading it upside down is a hard Perception check, and gives its last line.
-change: No: they are far away, and a week behind.
-sway: The report is what he answers them with.
-at: B1.C2.E4.S8
-as-of: R2
+knows: What the papers printed, a week late. *After the fortnight:* The papers on the market, and the six's report, at second hand.
+next: A delegation on Wednesday: seven people in good coats, one of whom asks exact questions about the bells.
+see: The delegation, in the officers' mess.
+change: The true account cuts the budget, and the clean one keeps it.
+sway: What the six tell the delegation.
+at: B1.C3/the-world-answers, B1.C3/the-people-who-pay
+as-of: R4
 
 ## V-ondine · Ondine Ninebells
 speaks: Ondine Ninebells, a Fey of great power, from her part of the First World

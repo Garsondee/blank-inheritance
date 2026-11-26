@@ -3322,9 +3322,9 @@ same six people.
 Under those five there is a sixth, which your players never see: the world answers. After every episode, each
 power in the city is asked what it saw, what it made of it, and what it does next, and it answers for itself. Each
 answer is then asked what your players can see of it, change in it, or sway. Chapter 2 opens with the first full
-set of answers, and both of its episodes are built from them. Chapters 3 and 4 still open with a short list called
-**Meanwhile**, which is the same thing in outline. Once play begins, the answers are worked out again after every
-evening, from what your players really did.
+set of answers, and both of its episodes are built from them. Chapter 3 opens with the second set, the answers to
+Chapter 2. Chapter 4 still opens with a short list called **Meanwhile**, which is the same thing in outline. Once
+play begins, the answers are worked out again after every evening, from what your players really did.
 
 ### Standing
 
@@ -8696,31 +8696,322 @@ Vetch's book; the bell-post; the tug yard, broken, spared or third; the Point, a
 or not; Shinobu, freed, adjourned or never visited; the fish market, held or ran, by blows or by stillness; the
 report's lines; and Kamo-ya, the beetle race and Kamo's letter, if any of them happened.)
 
-**Meanwhile, this week.**
+### The world answers
 
-- **The Directorate.** On Wednesday the benefactors' delegation arrives: seven people in good coats, sent by the
-  powers that pay, to see what the money buys. The elf from the end of the platform takes charge of them himself.
-  If most of the six gave Dreng the truth, or both, the island holds her drill on Thursday, and a hundred people
-  practise standing still.
-- **The Duty Lance** has one machine at the edge of every call now, to watch and not to fight. Its pilot keeps his
-  hatch open.
-- **Doctor Mordant** has the whole island's blood on his bench, and has stopped thinking that his screen is
-  broken. He says nothing yet.
-- **The cells.** If Nozomi was turned in, she is held on the island for her court martial, before officers senior
-  to her own (D181). She will not talk to the six. Section Four walks past the cell block on its way to the
-  hangar, every morning, and does not look at it.
-- **The police** bring in a retired physician, and ask the six to sit in. Sergeant Banba has read the island's
-  audit, which told him nothing. He crosses again with his counterfoil, and this time he asks how stores are
-  written off.
-- **The mayor** sets a date to reopen the fish market, and wants a clean week before it. If the market held, the
-  date is soon, and he says so on the radio. If it ran, the date is a month off, and the porters are angry.
-- **Cicada** answers back, and its four lieutenants do not agree how. Kiri wants the six invited. The Soldier
-  wants the evidence taken off them, gently. The Anchor wants to know their names. The Bookkeeper wants the money
-  moved before anybody finds it.
-- **The landlord.** Mr. Pell mentions a jazz club over lunch. On the night before the police can reach the
-  Counting House, it burns. And every refit that the fitter signs is on his desk within the day.
-- **The fitter** signs, or does not. She begins to feed a stray.
-- **The thing in the sky** watches Sports Day.
+Before a scene of this week was written, every power in the city was asked the same three things about the
+fortnight. What did it see? What does it make of it? And what does it do about it: in the first half hour, in the
+first day, and in the first week? Each of them answers below, for itself. Then every answer is asked three things
+about your players. Can the six see it happen? Can they change it? Does anything they chose, or said, sway it? No
+answer is allowed to say no to the first. The week that follows is built out of the answers. The same is done
+again after the fortnight is played, from what your players really did, and after every evening once you are
+playing. The voices are kept in `ledger/voices.md`.
+
+(The world answers, and each faction is its own advocate, as it was after the third day. Argue with any of them as
+that person would.)
+
+**The fortnight came out a dozen ways, and the world answers whichever it was.** The third day turned on one
+choice. The fortnight turned on many, and each is a landing, read again here: the tug yard, the Point, Nozomi,
+Shinobu, the painter, the Board and the report, and above all the fish market. Each answer below says what that
+power does, and where a landing would change it, under *If*. The two roads out of the third day still run
+underneath: where the six obeyed, the city has not forgiven them yet, and the answers that differ say so. If some
+of the six went one way and some another, every voice answers each recruit by name.
+
+**What happened, and who saw it.** A thing that nobody saw changes nothing. A thing that four hundred people saw
+in a market at dawn changes everything.
+
+| What happened | Who saw it | What the city is saying by supper |
+| --- | --- | --- |
+| The papers named the six the Navvies, or found no name for them at all | The city | Whatever the six said at the gate, if they spoke; nothing, if they kept the order |
+| Six runners took the Bell Office's form up the hill, and Sarenrae's temple would not sign | The hill, and the Bell Office | If the refusal came down, the form now says *recorded, and not counted* in a clerk's own hand, and the Slope reads it |
+| The Lance asked them how the things move | Seven pilots | The mess knows by supper whether the plumbers told the truth or a good story |
+| The island counted its own stores for a police sergeant, and found nothing | Sergeant Banba, the fitter and the quartermaster | Nothing. Banba does not believe the books |
+| Four hundred letters were sorted, and one came from a tea house | The registry, and whoever read it | Nothing |
+| The Salt Dogs' tug yard was raided: broken, spared, or the third answer | The whole harbour | Broken: a brass plate on the yard, and dearer fish. Spared: nothing at all. Third: Dry Jiro pays in brass |
+| A dozen things like herons stood on the shoal, and were struck, or left | Medical's party, the men in the boats, and a lieutenant of the garrison | Nothing in the city. On the island, a line in Wren's log, and a report to the fort |
+| Three companies of freelances were stopped from fighting over one job, or were not | The hiring hall | The Board knows who ended it |
+| A strip of paper was laid beside a police file, and a sum was done | Whoever the six told | Nothing. Nobody else has done it |
+| A deserter on the night tram was turned in for the reward, or was not | Section Four, and the Slope | Turned in: the Slope thinks less of the island. Kept: nothing, which Hanae notices |
+| A girl of seventeen was freed from the Calm Statute, or was not | The Harbour Court, and the Slope | Freed: her father thanks them on the radio. Not: her name on the walls beside the violet marks |
+| A boy who paints violet marks was chased over the roofs | The Slope, and a man with a hook | Handed in: the Slope is cold. Given back or turned: the Slope has heard by morning. Not caught: the marks are fresh again on the third night |
+| The first-years stood the Board, and Instructor Dreng asked her question | The school | If most told the truth, or both, a drill on Thursday: a hundred people practising standing still |
+| Three things came up through the fish market's floor at dawn | Three or four hundred people, and then every paper | *The market held*, or *the market ran*, with the number, and a porter's name |
+| Whoever kept still was passed over, and the kneeling dozen were not touched | The hall | Two stories: stand still and live; or the cult's monsters know their masters |
+| The dozen were spoken for, or taken | Inspector Sumida, Sergeant Banba and the mayor's photographer | Spoken for: nothing in print. Taken: twelve summoners arrested, in every paper |
+| One of the three had made itself in the shape of the Harbour Gnoll | Whoever was in that aisle | A joke by noon, and by evening not a joke |
+| A crew chief threw a spanner at something small and blue | Two porters, and whoever stopped his arm | Nothing |
+| The six wrote their report: the official line, what they saw, or the guns | The Deputy Director, and somebody with a pencil | Nothing. It is in his drawer |
+| The fish porters' guild left a box at the causeway gate | The causeway, and the evening papers | *For the ones who said stand still*, or *for the ones who came* |
+| The count was nought, and the Dawnflower was heard | Everybody who was awake | Nothing. It is not counted |
+
+(*The market held*, or *ran*. Three hurt or fewer, and the papers say it held. More, and they say it ran. Every
+answer below that turns on it says which. And on either road a porter is dead, and the mayor worked that hall with
+him for twenty years.)
+
+**And who was watching the six.** Four people watched them through the fortnight, and each of them can be noticed.
+The elf from the end of the platform has read their report, and his pencil line is on the carbon. The Young One
+stood at the edge of the Point and of the fish market in a Lance machine, with his hatch open, and did not fire. A
+boy with a brush was at the edge of every street they walked down. And Lieutenant Arima wrote down, at the top of
+the shingle, everything the island did with its first week of leave. A watcher whom the six could never have
+noticed is a cheat, and this story does not keep any.
+
+**Each of them, for itself.** First what it says, in its own voice. Then what it does.
+
+*The island.*
+
+- **The Deputy Director.** *I said persons unknown, and the fish market made me answer for it in front of a
+  photographer. I have a report in my drawer that I cannot file and will not burn, and a wire on my desk that asks
+  what the money bought. I will give the wire to the one man on this island who reads everything before he
+  answers.* He hands the people who pay to the elf, lets Section Nine meet the delegation, and approves Dreng's
+  drill if the Board asked for it. The official line stands, counterfeits made by persons unknown, and after the
+  market the papers have written a cult into it for him. *If the six wrote the guns,* he reads it again on
+  Wednesday, before the elf comes down. **The six:** The wire was face up on his desk when they handed the report
+  in. They cannot change the official line this week. What they say to the delegation is what he answers the wire
+  with.
+- **Major Hesk, who is Plot.** *On a nought, with no warning, three things came up in a hall of four hundred
+  people, and the book told a constable to shout run. I will not stand in front of another crowd without an order
+  in writing.* He asks the Commander for a standing order for hostiles in a crowd. It is not signed until Chapter
+  Four, and it is not the rule the six would have written. He calls both sections to the next one, as before.
+  **The six:** On the net at every call. Whatever they said on the net at the market goes into his request word
+  for word. Whether the Commander reads it is not theirs to decide.
+- **Captain Oshiro, of the Duty Lance.** *Twice now a machine of mine has stood at the edge of a call with its
+  guns housed, by my order, and watched six recruits do what my Lance has trained twenty years to do. I will not
+  take a third call on trust. I want to see how those things move, with my pilots in front of them, and the only
+  people on this island who can show me are the plumbers.* She asks the Deputy Director for an exercise on the
+  range: Section Nine plays the hostiles, in their refitted machines, against the Duty Lance, with practice
+  rounds. He agrees, and Vetch is told. *If the six told her a good story in her ready room,* she still asks,
+  because a good story is not a drill. **The six:** The order comes through Vetch, who hates it. They can play it
+  by the book, as soldiers, or as the things really are, which no rule of engagement covers. What she takes away
+  is what the Lance does when it walks.
+- **Vetch.** *A fortnight of additions, and my section spent it on the hill, in a court, on the roofs and in the
+  papers. Every one of those came from above me. Now the Lance wants to borrow them to play at monsters. I have a
+  book, and it is not empty.* He puts them on pump watch on the first night that his book gives him a reason, and
+  signs the Lance's form with the worst grace on the island. *If they obeyed on the third,* he is still, just,
+  pleased with them, and his book is thinner. **The six:** The roster, read out at muster, and his book in his
+  hand. A week in which nothing new goes into it is a week without pump watch. Nobody has managed it yet.
+- **Section Four.** *If the six told Reika Asano on the quay to stand her machines still, and she did:* *Nine told
+  us to stand still, and the hall held. I will say it once.* *If not:* *We held the quay by the book, in good
+  order, and the papers printed somebody else's names.* Kage makes the jokes for both of them. They are still the
+  Duty Section, at five minutes, and they will be first through the gate at the next call. *If Nozomi was turned
+  in,* they walk past the island's cells every morning on the way to the hangar, and do not look at them. *If a
+  letter was carried for Reika,* she owes the six, and hates that she does. **The six:** Taka tells them all of
+  it. At the next call Section Four is in front of them, and how Reika meets them there is what they said to her
+  on the quay.
+- **Wren.** *Two logs and a market. Left alone, the herons did nothing. Struck, they turned. Held still, a hall
+  lived. I have written it down three times, and nobody above me has asked to read it.* She asks Major Hesk to
+  call Section Nine to every call, and he does. At the end of the week she lays the logs side by side. **The
+  six:** They can ask her for the logs, and she gives them. What they said on the net at the market is the newest
+  line, in their words.
+- **Hulda Brack.** *Machines back, mud to the hatches, and the level's refit owed. One new thing on each, and
+  nothing walks without the plate.* Her shop is open all week. When the Lance's exercise is put to her, she says:
+  practice rounds, or nothing, and the Lance pays for the paint. **The six:** The refit is theirs to choose. Her
+  door is open, and the plate is the fitter's.
+- **Doctor Mordant.** *I have the island's blood on my bench, and the screen is not broken. It is looking at
+  something, in a great many people. I may not say what until I am told I may.* He stops thinking that his screen
+  is wrong, and says nothing yet. **The six:** His door, and the trays of the island's blood behind it. They can
+  ask him. He writes every question down, and answers them in Chapter Four.
+- **The hand.** It cannot speak, and it writes very little. It reads everything on paper on the island at night,
+  the doctor's sheets and the six's report among them, and it crosses from the city on a kite. In Chapter Four it
+  leaves a reference in green ink on their desk. **The six:** Green ink, which whoever asked about the doctor's
+  cuff knows at a glance, and a child's kite tied off under Sarenrae's eaves, for whoever climbed the hill.
+- **The fitter.** *Refit week. What works, I sign. What does not, I do not. What is brilliant and breaks three
+  rules, I sign at night, for somebody I rate, and I take the consequences.* Every refit she signs is on her
+  patron's desk within the day. And she begins to feed a stray. **The six:** Her bench, her signature, and her
+  answer: I am not signing that, at first. Whoever watches her write sees two books. Who reads the second, they
+  cannot see.
+- **Nobu.** *If he promised to see the doctor:* *I promised, and I keep my promises. Not this week.* *If not:* *I
+  have not been sleeping, that is all.* He pays sixty a day at the hatch. **The six:** His face, which is grey. A
+  friend is told it is nothing. The promise, if they asked for it, is kept in Chapter Four.
+- **The Test Pilot.** *Six pups, a shoal and a market that stood still. Now they have something worth bending.* He
+  waits at the end of the range at dawn, before the range officer is up, in the worst machine ever built, with its
+  hatch open. **The six:** The Laughing Stock at the end of the range. Turning up is defying Vetch, and it goes in
+  his book.
+- **Taka.** *Everybody in the mess has an opinion about the plumbers, and I am the only one who sits with them.*
+  He runs the book on Sports Day. **The six:** Supper, and what nobody official will tell them.
+- **The administrator.** *Six files, one report, a wire, and whatever the Deputy Director keeps in his drawer. I
+  read all of it before I answer, and I answer once.* He takes charge of the delegation on Wednesday, and sends
+  for Section Nine. **The six:** The pencil line on the carbon of their report. A summons on Wednesday. And at
+  night, if they ever go to the Blue Pigeon, a tall flute player in a hat and dark glasses.
+- **The school.** *Instructor Dreng,* if most of the six gave the truth, or both, at the Board: *Five times I
+  asked for a drill, and five times I was told that nothing ever comes on a nought. Thursday, then.* A hundred
+  people practise standing still. *Mister Ota:* the relay on Saturday, for the delegation. *Advocate Kagami,* if
+  Shinobu went home: a nod in the corridor, and his name, if they ever need an advocate. **The six:** The drill
+  can be theirs to run, if they ask. The relay is theirs to win.
+
+*The city.*
+
+- **Inspector Sumida.** *Three things in a market, on a nought, and everybody who kept still was passed over. The
+  dozen on their knees were not touched, and my sergeant wants them for it. I want to know who let go of the grey,
+  and I would like the six beside me when I ask.* He sends for the six to sit in on an interview. And when the
+  Blue Pigeon's permits lead to a counting house, he sets a raid for dawn. **The six:** He sends for them. Whoever
+  has been plain with him has seen his file.
+- **Sergeant Banba.** *The island's books were perfect, and a bell rang for fraud while the slip was in my hand.
+  The dozen knelt and nothing touched them. I have a warrant for the woman who leads them.* *If the dozen were
+  taken,* they are in the city's cells already, and she is among them. *If they were spoken for,* he goes to fetch
+  their leader, and she is at the Harbour Court before him. He crosses to the island again with his counterfoil,
+  and asks how stores are written off. **The six:** His counterfoil at the causeway gate. He still trades a look
+  at his file for a look at a stores slip.
+- **Lieutenant Arima.** *A week's leave, a shoal, and a notebook. If the island left those herons alone, I wrote
+  that it did, and I renewed the mile without a question. If it struck them, I wrote that too. This week the
+  island refits its machines, and then they walk inside my mile again. I will be standing where it ends.* He
+  renews the harbour mile again, in person, with his chop. **The six:** He is at the edge of the mile whenever
+  their machines are near it, with his notebook. What they do there is what he writes. Asking leave is what wins
+  him.
+- **The mayor.** *If the market held:* *Kurose held. The market opens again, and soon, with a band.* *If it ran:*
+  *A month, then, and the porters can have their say first.* Either way: *I worked that floor for twenty years,
+  and the porter they carried out was a friend of mine.* He sets the date, and signs the city's second request,
+  which Mr. Ibuki brings with a bow. The tip for it came over lunch from a gentleman at the steelworks. *If the
+  tug yard was broken,* he knows that his tugs are gone, and asks nobody why. **The six:** Mr. Ibuki and a folder.
+  The radio, and the date. Asked well about the tugs, he still says only that he needed them.
+- **The papers.** *The market held*, or *the market ran*, and the porter's name, and the mayor's photograph. *If
+  the dozen were taken,* every paper prints *summoners*. All three want the six for Sports Day, by their name if
+  they have one. **The six:** Reporters at the gate again. The order not to speak still stands.
+- **Bell Street.** *No count, no claim,* says the clerk behind the grille: the market was a nought as well. The
+  queue is longer than it was. Three doors down, the bookmaker's nightly wager on tomorrow's count is the busiest
+  it has ever been. **The six:** The queue, and whatever they told it. Whoever plays the evening's wager at the
+  count book is upstairs in the Tally Men's building on the night it burns.
+- **Miss Tanuma.** *If the refusal was carried down:* *It is on the form now, in my own hand, and the telephone
+  has slowed.* *If not:* *Twenty signatures, by six o'clock, and the telephone has not stopped.* The market's
+  strip is pinned above her desk: nought, and the narrow column. **The six:** The hatch, and the strips, for a
+  friend. Whoever was kind to her in the first week is one still.
+- **The Day Board.** *If the six ended the quarrel,* the hall knows them, and the knight says what they did. *If
+  one shout at the market grounded a company's swords,* the knight says that too. Lucky Drago, if he was stopped
+  at the door, is sulking, and still believes that a thing which comes apart can be killed. The Unrung pay triple,
+  and a clerk in an overcoat has bought his third jar of grey at closing. The freelances enter a team for Sports
+  Day, on foot, with the knight's tram-stop sign for a standard. **The six:** The hall, the knight and Auntie
+  Chalk's board. One shout still stops a company, if the Board is theirs.
+
+*The hill.*
+
+- **Sister Marit.** *Our bell rang at the market too, and nobody counted it. If the six carried my refusal down,
+  it is written on a form now, and children are reading it.* The conclave of twenty temples has heard what the six
+  told her in the waiting room, and leans to curiosity or to fear by it. **The six:** Her temple door. Whoever
+  asks her what the Dawnflower rings for is told plainly.
+- **Dame Sabine Ardier.** *Nothing answered me on the third, and nothing answered at the market. I have doubled
+  the guard, and drilled them twice a day. When the hill goes down to see one of these with its own eyes, I will
+  lead it.* She asks the conclave for that, and it is not yet decided. **The six:** At Iomedae's door. What they
+  say to her moves the hill.
+- **Brother Calder.** *A nought, three things and a bell, twice in a fortnight. My seniors say that twice is a
+  coincidence.* If the six showed him the narrow column, his table is in the post. **The six:** His table, if they
+  showed him the column, and the night tram at midnight, where he rides with a slide rule in his coat.
+
+*The harbour.*
+
+- **Captain Momo.** *If the six spoke for her at the counter:* *Two hundred people saw my arms, and the harbour
+  brought me soup.* She runs the refreshments at Sports Day with six hands. *If not,* she is still chained to the
+  quay, and the mothers still bring soup. **The six:** Her quay. A straight question to her opens the laundress's
+  book in Chapter Four.
+- **O-Riku.** *If the tug yard was spared,* the price of silence went up again, and the Paper Lantern's shutters
+  stay half down. *If it was broken,* the Salt Dogs are gone and the new house flag charges more. *If third,* the
+  shutters are up. **The six:** The Lantern, and the captain's account of it.
+- **Dry Jiro.** *If the yard was broken:* his tugs are the landlord's now, under a brass plate, and the mayor's
+  way out has gone with them, though only the mayor knows it. He is back on his hulk, with nothing. *If third:*
+  *Six brass tallies, and I pay my debts.* *If his tug was reported,* the police have his tugs whatever became of
+  the yard. **The six:** His hulk, if they go and look, and his tallies.
+- **Mr. Kudo.** *If Shinobu went home:* he thanks the six on the radio, by name, and she is in Kiri's back room
+  this week, the one who vouches for them. *If not,* his voice is on the radio again, asking for a hearing, and
+  her name is on the walls. **The six:** The radio, and the causeway gate.
+- **The little ones.** Nobody speaks for them. The saucers along the waterfront are still full every morning, and
+  at the market a crew chief threw a spanner at one of them. They stay below. One goes into a drain alone after a
+  brass hinge, and is caught in an old eel trap in the sea wall. **The six:** The full saucers, the trap, and
+  whoever stopped the spanner. The harbour patrol finds the drain backing up.
+
+*The other side.*
+
+Cicada answers back this week, and its four lieutenants do not agree how.
+
+- **Manako.** *A market stood still, and nobody who kept still was taken. Somebody in that hall knew what to do. I
+  would like to know who taught them.* *If they answered his question honestly at the tea house,* it is that
+  player he thinks of at his window. *If his letter was read,* he knows by whom. He lets Kiri send her card. **The
+  six:** The tea house, on any day, and Thursdays. His question.
+- **Kiri.** *Twenty gods and a market, and not one bell. I am done waiting for letters to be answered.* She sends
+  a card to one of the six, inviting them to a show. *If one of them spoke for the dozen,* it is that one. *If
+  Madam Suzume is in their debt,* it is she who puts it into their hands. NO BELL RANG is chalked beside every
+  violet mark in the city. **The six:** The card. The walls. Her show.
+- **The Soldier.** *I said no grey near a crowd, and a dozen of ours knelt in a market the day before and did not
+  think I meant a prayer. Whatever the six carry out of this week with our people's names in it, I will take back,
+  and nobody will bleed for it.* He comes once they hold something worth taking. **The six:** *We were told not
+  to*, if they heard it at the market. A man in the cold pool at the Tortoise Bath, for whoever goes there. And
+  the man himself, in a lane.
+- **The Anchor.** *Six names, and I have them all now. One of them gave me back a boy,* or *handed him to the
+  police.* His crews repaint the marks. **The six:** The boy with the brush, or his absence. Chapter Four's
+  booking office, where the Anchor offers the door first to whoever gave the boy back.
+- **The Bookkeeper.** *The police have followed the permits to the Tally Men, and Cicada's accounts are in that
+  building. I will fetch them out before the police do.* On the night it burns he is on the stair, coughing, with
+  a deed box. **The six:** The clerk who pays for grey at the Day Board after hours, and the stair.
+- **The dawn circle.** *We were told not to. We did not think he meant a prayer.* *If the dozen were spoken for,*
+  they are home, and Doctor Hirata does not wait to be fetched. *If they were taken,* they are in the city's
+  cells. **The six:** The interview. Whoever spoke for the dozen meets her on the steps of the Harbour Court.
+- **The Young One.** *Twice I have stood where I was told with my guns housed, and at the market they held a hall
+  still. I told the old man. Now the Captain wants to play at it, and I will be one of the seven.* *If Nozomi was
+  turned in,* he visits her cell every evening, and signs the book. **The six:** The open hatch. The one Lance
+  pilot at the exercise who never fires. The last corner at Sports Day.
+- **The landlord.** He does not speak, and Mr. Pell does. *If the tug yard was broken:* *The tugs are ours now,
+  under the plate, and the mayor has not noticed what he lost.* *A jazz club next. Its singer cannot be bought, so
+  it will have to be raided.* Over lunch he mentions the Blue Pigeon to the mayor's secretary. When the police set
+  a dawn raid on the Tally Men, the building burns the night before. Every refit the fitter signs is on his desk
+  within the day, and a hamper goes to the delegation with Mr. Croglang's regrets. **The six:** A gentleman in
+  grey gloves at a newspaper stall. Brass plates by the doors of whatever they break. A hamper.
+
+*The sky, and far away.*
+
+- **The thing in the sky.** It has no words. At the market it learned that things which move are alive, that
+  things which come at it strike it, and that some things stand still. Now it watches what the six do with their
+  machines: the refits, the exercise and the race. It does not form all week, until the Works Yard. **The six:**
+  On the morning of the exercise, and on Sports Day, the gulls leave the range, and a set in the hangar hisses.
+  Whoever asked the Young One about the gulls notices.
+- **The bells.** Nought at the market, and the Dawnflower heard. On Sports Day Old Salt rings once, and it rains.
+  **The six:** The count on the radio, with the weather.
+- **The people who pay.** *Last spring, four minutes of bells, and nothing. This spring, no bells, and something,
+  twice. What are we paying for?* A delegation crosses on Wednesday, seven people in good coats, and one of them
+  has read every paper on the fish market. **The six:** The delegation, in the officers' mess. The clean account,
+  the true one, or the elf's.
+
+**Where they said no.** A voice is there to object, and seven of them did. The plan changed every time.
+
+- **Captain Oshiro** would not take a third call on trust. So there is an exercise this week, and Section Nine
+  plays the enemy. It is new, and it is written into Episode Five.
+- **Doctor Hirata** would not hide while the police looked for the woman who leads the dozen. So on the road where
+  the dozen went home, she walks into the Harbour Court herself before the warrant can be served, and the
+  interview happens on both roads.
+- **Mr. Pell** would not let the police take the Tally Men's ledgers, because the ledgers lead upward. So the
+  Counting House burns on the night before the raid.
+- **Mr. Nezu** would not leave Cicada's accounts in a building that the police mean to raid. So he is on the stair
+  the night it burns.
+- **The Soldier** would not leave anything in the six's hands that names the dozen, and would not hurt anybody
+  taking it back. So the ambush comes once they hold it, and nobody bleeds.
+- **Major Hesk** would not stand in front of another crowd without an order in writing. So he asks for one this
+  week, and Chapter Four's standing order is the answer: not the one the six would have written.
+- **Hulda Brack** would not lend her machines to the Lance's game with live rounds. So the exercise is fought with
+  practice rounds, and the Lance pays for the paint.
+
+**What the answers changed.** Every scene of this week now has somebody who caused it:
+- the refit comes with the level, through Hulda Brack's shop;
+- the school is the Test Pilot's;
+- the people who pay are answering a wire;
+- the Blue Pigeon is Mr. Pell's lunch;
+- Kiri's card is Kiri's;
+- the Counting House is Inspector Sumida's raid and Mr. Pell's fire;
+- the interview is Sergeant Banba's warrant, or Doctor Hirata's own walk to the Harbour Court;
+- the wall trap is the little ones' absence;
+- the ambush is the Soldier's;
+- pump watch is Vetch's book;
+- Sports Day is the school's, for the delegation;
+- the Works Yard is the thing in the sky's.
+
+One scene is new, the Lance's exercise, which Captain Oshiro asked for. And when each answer was asked what the
+six could see of it, five windows needed opening:
+- the gulls that leave the range when the thing in the sky is watching;
+- Hesk's request, which quotes the six's words on the net;
+- Doctor Hirata on the steps of the Harbour Court;
+- the exercise itself;
+- Lieutenant Arima at the edge of the mile, wherever their machines come near it.
+
+(Where it bends for the six you have. A Fish-Market Family recruit hears the porters' version of the market first,
+and the dead porter's name before the papers have it. A Constable's Child hears of the warrant for the dozen's
+leader before it is served. A Temple-Hill Child hears that the Dawnflower is on a form now, if it is. A Tram
+Family recruit knows whether the night tram has had the same conductor all week. A Behind the Curtain recruit
+knows when the Paper Lantern's shutters go up. A mitflit recruit (D182) hears about the spanner from the little
+ones, if they go where the little ones are, and is the only one of the six who could.)
 
 ### The refit
 
