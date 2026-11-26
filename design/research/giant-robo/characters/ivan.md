@@ -51,7 +51,7 @@
 
 **Worth avoiding:** killing him before the explanation lands. His death only works because the audience has heard him.
 
-**Where it might attach:** the campaign's antagonist material currently has guidelines and a long-arc figure but very little middle (`data/antagonists/`). An aide-level NPC with a legitimate grievance is exactly the sort of stub the `feedback_npc_stubs_by_default` policy says to create freely — a name, a home town, a complaint, and nothing else until he is needed.
+**Where it might attach:** the campaign's antagonist material currently has guidelines and a long-arc figure but very little middle (`attic/data/antagonists/`). An aide-level NPC with a legitimate grievance is exactly the sort of stub the `feedback_npc_stubs_by_default` policy says to create freely — a name, a home town, a complaint, and nothing else until he is needed.
 
 ---
 

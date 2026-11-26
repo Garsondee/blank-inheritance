@@ -55,7 +55,7 @@ The roster, assembled from a single late-episode line and supporting material:
 
 **Worth avoiding:** the unpaid debt. Nine names is a lot of promise. Three is plenty.
 
-**Where it might attach:** this campaign has an obvious candidate structure in the legacy-Frame graveyard (`data/hangar/legacy-units.json`, currently empty) — machines and pilots who came before, with names and reputations and reasons they are not available. That file's emptiness is a design opportunity, not an omission, and **what goes in it is the user's call.**
+**Where it might attach:** this campaign has an obvious candidate structure in the legacy-Frame graveyard (`attic/data/hangar/legacy-units.json`, currently empty) — machines and pilots who came before, with names and reputations and reasons they are not available. That file's emptiness is a design opportunity, not an omission, and **what goes in it is the user's call.**
 
 ---
 

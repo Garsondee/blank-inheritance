@@ -32,7 +32,7 @@
 - the gazetteer's 207 locations and their NPCs;
 - `quarantine/ideas/story/bible/` — its characters, locations and species;
 - `attic/ideas/entries/` — a long tail of ideas with real statuses;
-- `data/locations/`, `data/hangar/legacy-units.json` (empty, and therefore an invitation), `data/npcs/`;
+- `data/locations/`, `attic/data/hangar/legacy-units.json` (empty, and therefore an invitation), `data/npcs/`;
 - the battle-simulator's fixtures, which are explicitly **not** casting proposals and should stay that way.
 
 **[U] The method, in four steps:**

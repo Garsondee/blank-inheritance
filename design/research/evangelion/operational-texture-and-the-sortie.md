@@ -61,4 +61,4 @@ The Directorate is currently a faction file and three unnamed poles, and `design
 
 **Related on this shelf:** [the-enemy-as-puzzle.md](the-enemy-as-puzzle.md), [the-institution-that-uses-children.md](the-institution-that-uses-children.md), [characters/misato-katsuragi.md](characters/misato-katsuragi.md), [characters/the-bridge-crew.md](characters/the-bridge-crew.md).
 
-**Related in this project:** `design/strategy-layer.md`, `design/science-fiction-and-mecha-conventions.md` (the sortie ritual), `design/ux-doctrine.md` §10 (the Director's console), `data/factions/directorate.json`.
+**Related in this project:** `design/strategy-layer.md`, `design/science-fiction-and-mecha-conventions.md` (the sortie ritual), `design/ux-doctrine.md` §10 (the Director's console), `attic/data/factions/directorate.json`.

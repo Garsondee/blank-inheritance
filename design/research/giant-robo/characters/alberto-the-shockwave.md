@@ -54,7 +54,7 @@
 
 **Worth avoiding:** letting him win too many times. He appears, wins, and then is *betrayed* — which is what keeps the party from simply being beaten repeatedly by the same man. The plot removes him from the board before the treadmill starts.
 
-**Where it might attach:** an antagonist of this shape needs a faction with a code to be loyal to. Whether any of ours has one — the Claimants have build rules rather than a culture in `data/antagonists/claimants/claimant-guidelines.json` — is an open creative question and not settled here.
+**Where it might attach:** an antagonist of this shape needs a faction with a code to be loyal to. Whether any of ours has one — the Claimants have build rules rather than a culture in `attic/data/antagonists/claimants/claimant-guidelines.json` — is an open creative question and not settled here.
 
 ---
 

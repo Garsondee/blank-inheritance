@@ -45,7 +45,7 @@
 - Our bible supplies **the reason** — not malice, but a series of ordinary flinches that nobody has ever gone back and corrected.
 - The Giant Robo shelf supplies **the people** — adults who are warm, funny, competent and on the children's side, which is what keeps the result playable rather than bleak.
 
-**[U]** The suggestion is only this: when writing our institution, take the mechanism from here, the motive from the bible, and the temperature from the other shelf. **What our institution actually does, and to whom, is the user's call** — `data/factions/directorate.json`, `data/npcs/`, `design/induction.md` and `data/campaign/open-questions.json` are where those decisions live.
+**[U]** The suggestion is only this: when writing our institution, take the mechanism from here, the motive from the bible, and the temperature from the other shelf. **What our institution actually does, and to whom, is the user's call** — `attic/data/factions/directorate.json`, `data/npcs/`, `design/induction.md` and `data/campaign/open-questions.json` are where those decisions live.
 
 ## 5. Three mechanisms worth stealing, restated as instructions **[U]**
 
@@ -59,4 +59,4 @@
 
 **Related on this shelf:** [characters/misato-katsuragi.md](characters/misato-katsuragi.md), [characters/gendo-ikari.md](characters/gendo-ikari.md), [characters/toji-suzuhara.md](characters/toji-suzuhara.md), [characters/keel-lorenz-and-seele.md](characters/keel-lorenz-and-seele.md), [operational-texture-and-the-sortie.md](operational-texture-and-the-sortie.md), [school-life-and-the-ordinary-day.md](school-life-and-the-ordinary-day.md).
 
-**Related in this project:** `quarantine/ideas/story/blank-inheritance-v4.md`, `design/induction.md`, `data/factions/directorate.json`, `design/strategy-layer.md`, [design/research/giant-robo/npc-archetype-catalogue.md](../giant-robo/npc-archetype-catalogue.md) (for the warm adults).
+**Related in this project:** `quarantine/ideas/story/blank-inheritance-v4.md`, `design/induction.md`, `attic/data/factions/directorate.json`, `design/strategy-layer.md`, [design/research/giant-robo/npc-archetype-catalogue.md](../giant-robo/npc-archetype-catalogue.md) (for the warm adults).

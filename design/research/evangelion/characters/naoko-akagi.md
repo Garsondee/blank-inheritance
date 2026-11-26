@@ -43,7 +43,7 @@
 
 **Worth avoiding:** the manner of her death as spectacle. It is one line in a history, and that is the right weight for it. `design/ttrpg-campaign-and-session-craft.md` on safety tools applies to anything heavier.
 
-**Where it might attach:** `data/hangar/legacy-units.json` is empty and `design/strategy-layer.md` already models an institution with standing rules and Clearance rungs. **A rule with an author is better content than a rule without one**, and this archetype is the cheapest way to give an institution a history: one dead name, attached to one restriction the party keeps running into. Whether our institution has such a person is the user's call.
+**Where it might attach:** `attic/data/hangar/legacy-units.json` is empty and `design/strategy-layer.md` already models an institution with standing rules and Clearance rungs. **A rule with an author is better content than a rule without one**, and this archetype is the cheapest way to give an institution a history: one dead name, attached to one restriction the party keeps running into. Whether our institution has such a person is the user's call.
 
 ---
 

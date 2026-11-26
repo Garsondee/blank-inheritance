@@ -100,7 +100,7 @@
 
 **[U]** Turning this catalogue into an actual cast for our adventure requires decisions this shelf cannot make:
 
-- **Which factions exist**, beyond the Directorate (`data/factions/directorate.json`, `data/npcs/`) — a council-shaped enemy is a structural claim about the setting.
+- **Which factions exist**, beyond the Directorate (`attic/data/factions/directorate.json`, `data/npcs/`) — a council-shaped enemy is a structural claim about the setting.
 - **Names.** The naming placeholders in `data/campaign/open-questions.json` are the register, and the naming conventions are in `design/prose-craft-and-naming.md` §11–13 and [epithets-and-name-calling.md](epithets-and-name-calling.md).
 - **The six kids and their Frames**, which CLAUDE.md reserves explicitly as collaborative creative work with the user, and which nothing on this shelf touches.
 - **The open questions** that any antagonist economy would brush against, in `data/campaign/open-questions.json`.

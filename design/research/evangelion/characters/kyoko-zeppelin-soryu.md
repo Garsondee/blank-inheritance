@@ -49,7 +49,7 @@ This is a short entry because the facts are few and heavy, and they are stated p
 
 **Worth taking:** the prehistory of the technology, told through one casualty; one concrete domestic object standing in for a long history; a living relative in the present who will not discuss it; equipment with a name attached to it in an old report.
 
-**Where it might attach:** `data/hangar/legacy-units.json` is empty, and `attic/ideas/entries/redacted-document-chain.json` describes a chain of redacted documents. **An incident report about the programme that preceded our Frames is the intersection of those two** — and what happened in it, and to whom, is a story-bible decision for the user, not this shelf's.
+**Where it might attach:** `attic/data/hangar/legacy-units.json` is empty, and `attic/ideas/entries/redacted-document-chain.json` describes a chain of redacted documents. **An incident report about the programme that preceded our Frames is the intersection of those two** — and what happened in it, and to whom, is a story-bible decision for the user, not this shelf's.
 
 ---
 

@@ -69,3 +69,19 @@ under its old path: `design/node-registry.md` is now `attic/design/node-registry
 | `tools/casebook/`, `test/casebook-generated.test.mjs`, `test/casebook-part-zero.test.mjs` | The Casebook, generated from canon (canon D080): the whole old plot as one page, and Part Zero's scenes in full | Canon era (D76); its last build, `data/generated/casebook.md`, follows with the shipped data. Its gitignored build output stays at `tools/casebook/out/` until someone deletes it |
 | `tools/qc-bot/`, `test/qc-bot/`, `reviews/qc/`, `design/qc-bot.md` | The QC bot (14 Oct): a scheduled cloud agent proposing improvements to the old Episode One's scenes, its tools, briefing (`PROTOCOL.md`) and creator prompt (`CREATOR-PROMPT.md`), its reports and her decisions, its design | Old plot (D76; its memory note is filed under Old plot only); the npm scripts `qc` and `test:qc` went with it. Its cloud routine reads the pushed branch and is checked by the Boss; two `origin/qc/2026-10-14-*` branches remain on the remote. Its gitignored page stays at `reviews/qc/inbox.html` until someone deletes it |
 | `.claude/commands/qc-merge.md` | The `/qc-merge` slash command: bring the QC bot's reports home, take her decisions, merge what she accepted | It ran `tools/qc-bot/qc.mjs`, now in the attic; moved by the Boss, since `.claude/` is the Boss's (D189) |
+
+## Batch 4: shipped data that nothing read (26 November 2026)
+
+Moved with the auto-sync paused. The data channel ships a folder only if it exists, so these simply stop shipping, and
+the next deploy retires any world document made from them into "Old plot (retired)", never deleting it.
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `data/antagonists/` | `the-watcher.json` and `claimants/claimant-guidelines.json`, the old plot's antagonist files (14 Oct) | Old plot (D76: the story files in data/); no module code, tool or Book page read them |
+| `data/factions/` | `directorate.json`, the old plot's Directorate (26 Sep) | Old plot (D76); only comments named it |
+| `data/hangar/` | `legacy-units.json`, the old plot's hangar (16 Sep), empty of units | Old plot (D76); 2.0's machines are `story/FRAME-SCALE.md` (D151) |
+| `data/characters/` | Two READMEs, `frames/` and `kids/`, left where the old characters were | The six TEST ONLY kids went to `quarantine/old-plot/data/characters/kids/` on 23 Nov (D154 step 2); the READMEs said so |
+| `data/campaign/gm-notes.json` | GM notes of the old world (26 Sep) | No code, tool or test named it |
+| `data/campaign/art-status.md` | An art status note of the old cast (4 Oct), with the casting contact sheet's commands | Nothing read it; the casting tool went to the attic in batch 3 |
+| `data/generated/npc-asset-gaps.json` | The NPC art-gap report, built by `tools/npc-gaps` | Its tool went to the attic in batch 3 |
+| `data/generated/casebook.md` | The Casebook's last Markdown build (canon era) | Its tool went to the attic in batch 3 |

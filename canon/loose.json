@@ -10,14 +10,6 @@
     "todo": "story still to be moved into canon: it has a card"
   },
   "files": {
-    "data/antagonists/the-watcher.json": {
-      "disposition": "history",
-      "note": "the Watcher's old data file: what it is and wants is canon's watcher (D031 and after), imported and covered; it is synced as data but no module code reads it"
-    },
-    "data/campaign/art-status.md": {
-      "disposition": "tooling",
-      "note": "the art pipeline's status"
-    },
     "data/campaign/asset-registry.json": {
       "disposition": "tooling",
       "note": "which art and audio is reserved for what"

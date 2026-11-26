@@ -45,7 +45,7 @@
 
 **Worth avoiding:** **the loss-of-control mechanics, imported wholesale.** Our campaign cut its own loss-of-control systems (Bleed and berserk) on 2026-09-20 and has no berserk anywhere (LEDGER #31), so there is nothing here to import. The machine–pilot ground belongs to `data/campaign/open-questions.json` (see `#mother-in-gen2`), and this shelf does not touch it.
 
-**Where it might attach:** our Frames are PCs with their own character sheets, not NPC equipment, so the archetype does not transfer to them directly. **Where it could live is the legacy hangar** (`data/hangar/legacy-units.json`, currently empty) — a machine from the previous programme that the institution describes in language the party will eventually discover is false. Whether anything goes in that file is the user's call.
+**Where it might attach:** our Frames are PCs with their own character sheets, not NPC equipment, so the archetype does not transfer to them directly. **Where it could live is the legacy hangar** (`attic/data/hangar/legacy-units.json`, currently empty) — a machine from the previous programme that the institution describes in language the party will eventually discover is false. Whether anything goes in that file is the user's call.
 
 ---
 

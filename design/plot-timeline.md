@@ -96,7 +96,7 @@ wins wherever the two differ.*
     a park, an ink, a clash with Claude's edit arriving mid-typing, a note answered live, and a batch of her own words.
 - **Phase 6, 2026-10-07:** everything else in, and the clean-up.
   - **The import** (D072 to D078, `kind: import`, seven agents, one record each): every one of the 1,132 sections of the old stores has a home in canon or a stated reason, proved by `tools/story/import/old-coverage.mjs` (`--missing` lists any gap). About 700 new pencil items, 25 new entity files, 60 new open facts, and each record's Conflicts section is the list for Ingram to rule on.
-  - **Quarantine:** `ideas/story/` moved (with git history) to `quarantine/ideas/story/`, read-only (the pre-edit hook refuses writes there and new files under the old path); 97 files' path references were rewritten to match, decision records left as history. The Casebook's repo copy, which the builder generates, is now `data/generated/casebook.md`.
+  - **Quarantine:** `ideas/story/` moved (with git history) to `quarantine/ideas/story/`, read-only (the pre-edit hook refuses writes there and new files under the old path); 97 files' path references were rewritten to match, decision records left as history. The Casebook's repo copy, which the builder generates, is now `attic/data/generated/casebook.md`.
   - **Registry:** frozen, not deleted. Its session-start hook is retired and nothing new is authored as a Node; the generator reads the quarantined copy and its tests pass. **Sign-Off checks M7, M23 and M26 still cite it**: they change how Ingram grades scenes, so they are hers to retire.
   - **Not done, on purpose:** splitting the story half out of `data/campaign/open-questions.json`. The Approvals Desk (`foundry/approvals-desk.mjs`) counts its 48 open entries as her pending decisions, and the replacements (canon's open facts) are not in the Desk yet. Doing it means changing the Desk first.
   - **Guards for what comes next:** the pre-edit hook reminds Claude, on any write outside canon (design documents, idea entries, NPC and location files, CLAUDE.md, memory) that names a canon person, place or thing, that story belongs in canon; CLAUDE.md and memory hold no story facts and point at canon.
@@ -221,7 +221,7 @@ wins wherever the two differ.*
 - **The Casebook is generated from canon, 2026-10-07 (D080).** Every section after Part Zero is derived by
   `attic/tools/casebook/derive.mjs` and drawn by `render.mjs` (with `style.mjs`): the world by entity, the plan by Book and
   chapter, the threads, the questions and their roads, her calls (her words, newest first), what is still hers, and the
-  ideas. `build.mjs` exports `buildCasebook()`, and `--repo` writes the Markdown copy to `data/generated/casebook.md`.
+  ideas. `build.mjs` exports `buildCasebook()`, and `--repo` writes the Markdown copy to `attic/data/generated/casebook.md`.
   Part Zero (every Episode One scene) is unchanged (`detail.mjs`). The rule that shapes it: **every fact has exactly one
   record on the page** (an open one under "Still hers", else in its chapter if the table is told it there, else at its
   entity) and is only pointed at by id anywhere else; the build reports any fact it would place twice or not at all, and
@@ -665,7 +665,7 @@ A progress count runs by group, and her own earlier words (`by: ingram`) can be 
   and how far the claude.ai copy is behind.
 - **Staleness, closed for good:**
   - the export carries a canon hash, and `tools/timeline/out/published.json` records what was published;
-  - the Casebook's repo copy moves to `data/generated/casebook.md`;
+  - the Casebook's repo copy moves to `attic/data/generated/casebook.md`;
   - the retired-wording scan extends to `CLAUDE.md`;
   - `CLAUDE.md` and memory stop retelling the story (refactor §6.4), and a `/plot` command carries the routine.
 

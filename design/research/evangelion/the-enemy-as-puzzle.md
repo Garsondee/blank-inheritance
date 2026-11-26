@@ -48,7 +48,7 @@ The shared rule does the work of making them feel like a species and gives the p
 
 ## 4. For this campaign **[U]**
 
-Our antagonist material is currently build rules rather than a bestiary — `data/antagonists/claimants/claimant-guidelines.json` describes how a Claimant is constructed and no individual Claimants exist yet. That is the right moment to take this pattern seriously, and the suggestion is narrow:
+Our antagonist material is currently build rules rather than a bestiary — `attic/data/antagonists/claimants/claimant-guidelines.json` describes how a Claimant is constructed and no individual Claimants exist yet. That is the right moment to take this pattern seriously, and the suggestion is narrow:
 
 - **Define the one universal property** every Claimant shares, which the players learn once and rely on forever. This is a setting and rules question that belongs to the user (the Watcher's children, `quarantine/ideas/story/dossier-observer.md`), not here.
 - **Give each individual exactly one gimmick**, and write the intended solution down at the same time — mirroring the rule in [the Giant Robo antagonist engine](../giant-robo/the-recurring-antagonist-engine.md) §3 about writing the counter before the first appearance.
@@ -63,4 +63,4 @@ Our antagonist material is currently build rules rather than a bestiary — `dat
 
 **Related on this shelf:** [characters/the-angels.md](characters/the-angels.md), [operational-texture-and-the-sortie.md](operational-texture-and-the-sortie.md), [characters/kaworu-nagisa.md](characters/kaworu-nagisa.md), [tone-guardrail.md](tone-guardrail.md).
 
-**Related in this project:** `data/antagonists/claimants/claimant-guidelines.json`, `design/rpg-systems-design.md`, `design/mystery-and-investigation-design.md`, [design/research/giant-robo/the-recurring-antagonist-engine.md](../giant-robo/the-recurring-antagonist-engine.md).
+**Related in this project:** `attic/data/antagonists/claimants/claimant-guidelines.json`, `design/rpg-systems-design.md`, `design/mystery-and-investigation-design.md`, [design/research/giant-robo/the-recurring-antagonist-engine.md](../giant-robo/the-recurring-antagonist-engine.md).

@@ -54,7 +54,7 @@
 
 **Worth avoiding:** leaving him with nothing to do. He is under-used in the series — he states the objection, he is overruled, and he watches. If a figure like this is cast here, he needs at least one scene where his restraint fails or is tested.
 
-**Where it might attach:** the campaign's factions are still thin outside the Directorate (`data/factions/directorate.json`, `data/npcs/`). A reasonable chairman is a strong shape for an opposing institution, but institutional design touches open questions and the story bible, so **this shelf suggests the shape and stops.**
+**Where it might attach:** the campaign's factions are still thin outside the Directorate (`attic/data/factions/directorate.json`, `data/npcs/`). A reasonable chairman is a strong shape for an opposing institution, but institutional design touches open questions and the story bible, so **this shelf suggests the shape and stops.**
 
 ---
 

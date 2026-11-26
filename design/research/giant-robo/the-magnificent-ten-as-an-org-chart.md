@@ -77,4 +77,4 @@ A checklist, in the order the series' own structure suggests.
 
 **Related on this shelf:** [the-recurring-antagonist-engine.md](the-recurring-antagonist-engine.md), [characters/big-fire.md](characters/big-fire.md), [characters/shokatsu-koumei.md](characters/shokatsu-koumei.md), [characters/hanzui.md](characters/hanzui.md), [characters/kawarazaki.md](characters/kawarazaki.md), [characters/the-big-nine.md](characters/the-big-nine.md).
 
-**Related in this project:** `data/factions/directorate.json`, `data/antagonists/`, `design/strategy-layer.md` (faction tracks), `design/quests-objectives-and-threads.md`.
+**Related in this project:** `attic/data/factions/directorate.json`, `attic/data/antagonists/`, `design/strategy-layer.md` (faction tracks), `design/quests-objectives-and-threads.md`.

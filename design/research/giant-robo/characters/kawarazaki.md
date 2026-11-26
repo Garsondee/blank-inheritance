@@ -50,7 +50,7 @@
 
 **Worth avoiding:** promising a power and never spending it. The kite is charming, but a table will read an undemonstrated superweapon as a GM keeping something in reserve. If the Emeritus has a signature capability, **spend it once**, in a scene where it solves something rather than settles a fight.
 
-**Where it might attach:** the Directorate already has three poles rather than a hierarchy (`data/npcs/`, `data/factions/directorate.json`). An Emeritus figure implies a *succession*, which is a structural claim about an institution and therefore the user's call.
+**Where it might attach:** the Directorate already has three poles rather than a hierarchy (`data/npcs/`, `attic/data/factions/directorate.json`). An Emeritus figure implies a *succession*, which is a structural claim about an institution and therefore the user's call.
 
 ---
 

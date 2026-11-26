@@ -45,7 +45,7 @@
 
 **Worth avoiding:** revealing it as a twist. It is not a twist; it is an explanation the audience has been owed for twenty episodes, and it works because it was owed.
 
-**Where it might attach:** our Frames are PCs with their own sheets rather than haunted equipment, so this does not transfer directly — but `data/hangar/legacy-units.json` is empty, and a legacy unit with a history and a former pilot is precisely where a shape like this would live. **What goes in that file is the user's call**, and the Giant Robo shelf's [father who left a question](../../giant-robo/characters/doctor-kusama.md) is the warmer sibling of this same idea. Both shelves independently arrive at a machine carrying a dead parent's intention, which is worth noticing before either is used.
+**Where it might attach:** our Frames are PCs with their own sheets rather than haunted equipment, so this does not transfer directly — but `attic/data/hangar/legacy-units.json` is empty, and a legacy unit with a history and a former pilot is precisely where a shape like this would live. **What goes in that file is the user's call**, and the Giant Robo shelf's [father who left a question](../../giant-robo/characters/doctor-kusama.md) is the warmer sibling of this same idea. Both shelves independently arrive at a machine carrying a dead parent's intention, which is worth noticing before either is used.
 
 ---
 
