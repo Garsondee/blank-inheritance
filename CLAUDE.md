@@ -23,8 +23,8 @@ story, and never for how to work.
   to her from the ground up. Plot holes are hunted in every scene: small ones fixed and reported, big ones solved with
   her (C71, D157).
 - **Old material is a possible pathogen** (D76): the old plot in `canon/` (except the GM Book's build folder,
-  `canon/book/`, which is being emptied for 2.0's pages), the story files in `data/`, the story documents in `design/`
-  and `ideas/`, `quarantine/`, and `story/archive/`. Don't open it by default, never copy its wording, and
+  `canon/book/`, which is being emptied for 2.0's pages), the story files in `data/`, the story documents in `design/`,
+  `quarantine/`, the attic (`attic/`: everything that left the house, D189, `ideas/` among it), and `story/archive/`. Don't open it by default, never copy its wording, and
   never let it correct DEPTH.md. Memory notes filed under "Old plot only" are the same. Technical documents about the
   modules and tools are not old material: they are the reference for how things work.
 - **The six player characters belong to their players** (D75). Never invent their names, classes or stories.
