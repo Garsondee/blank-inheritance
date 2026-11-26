@@ -19,8 +19,8 @@
 - **Each part is checked before the next begins,** by the Boss, against the table, the people's stories and the sweep's
   checklist. At the end, a reader who wrote none of it sweeps the whole document again.
 - **Kept word for word:** her own words wherever they are quoted, and "Kept for later". The live scenes are rewritten
-  like the rest, but their meaning is kept, by her rule of 24 November ("Seals still guard meaning, not wording"). Their
-  Book pages follow.
+  like the rest, but their meaning is kept, by her word of 24 November: "As long as you don't rewrite in a way that
+  completely changes the meaning it should be fine." Their Book pages follow.
 - **The live game is safe meanwhile.** DEPTH.md is not shipped to the server. A live page changes only when the Book
   Agent updates it.
 
@@ -134,7 +134,8 @@ The same checklist, and then the same kind of fix, on what feeds DEPTH.md or is 
 
 - the ledger's cards, voices and secrets, where "Cannot happen" and `never:` lines made absolutes of people;
 - the scene working files (`scenes/`), and the live Book pages, which must say what the rewritten scenes say;
-- FOUNDERS.md, RIFTS.md, FRAME-SCALE.md, READ-ALOUD.md and the other study documents, for stale facts;
+- FRAME-SCALE.md, READ-ALOUD.md and the other study documents, for stale facts (FOUNDERS.md and RIFTS.md are merged
+  into DEPTH.md and in the attic since C137);
 - the GM notes on the NPC sheets.
 
 ## Step 3: memory and the protocols
