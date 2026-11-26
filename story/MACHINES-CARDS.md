@@ -3,7 +3,8 @@
 Drafted by the Paizo Rules and Mechanics Agent on 24 November 2026, at Ingram's "Yes, write them", for the Boss to
 file under bi-a67.36. The design is `FRAME-SCALE.md` (D151, D158, D175 to D180); the rules for building it are
 `design/foundry-module-design.md` and `design/testing-strategy.md` (pure logic in `scripts/core/`, a thin Foundry
-layer, contract tests against the local sf2e and Foundry trees). Who builds them is Ingram's word (a Machines Agent).
+layer, contract tests against the local sf2e and Foundry trees). The Paizo Rules and Mechanics Agent builds them, as
+well as ruling on them: Ingram's word of 26 November, "Give it to the Rules Agent" (bi-a67.36.19).
 
 Each card names what it does, the places it touches sf2e or Foundry, the test that holds it, and what it waits on.
 **Every sf2e touch point is on one list** (card 1 starts it, in the module's README), and each has a Tier 3 contract

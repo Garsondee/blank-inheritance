@@ -24,7 +24,7 @@ do one job two ways.
 | --- | --- |
 | **Boss** | The line: which scene is next and who works on it; Ingram's questions; the live server; both modules; the sweep of old material; the board; the commits |
 | **Plot** | The story: `DEPTH.md` and the story's ledger, with the only pen on `DEPTH.md`; the narrative pass, which judges whether each scene is a good story and hangs together; every new edition; the reader |
-| **Paizo Rules and Mechanics** | The rules and the numbers: the mechanics pass, each scene's card and the gallery entries it needs; every ruling on the rules, for the whole team; every line, anywhere, that states a rule, a number or a named mechanic, before it changes (24 November); the machines (`FRAME-SCALE.md`) |
+| **Paizo Rules and Mechanics** | The rules and the numbers: the mechanics pass, each scene's card and the gallery entries it needs; every ruling on the rules, for the whole team; every line, anywhere, that states a rule, a number or a named mechanic, before it changes (24 November); the machines (`FRAME-SCALE.md`), and building them into Foundry (bi-a67.36, her word of 26 November) |
 | **Map** | `ledger/places.md`, and every place on the live map (the locations and the Atlas). Only the Map Agent sites anything |
 | **Midjourney** | Every picture, chosen with the Boss (`ART.md`), with its upscale and its repairs |
 | **NPC** | A statblock and a token for every person, creature and hazard; the attitude ledger |
@@ -342,5 +342,5 @@ agents do not commit.
 - **CSS / Style Agent**, above, started by the Boss on 26 November, when Ingram chose "New session" for her restyle of
   Foundry and the SF2E sheets (C132). Its first task, a plan and a look previewed in the local Foundry only, she saw and
   took on with it directly.
-- Later, once `FRAME-SCALE.md` has settled the machines, a Machines Agent may be needed to build them into Foundry
-  (bi-a67.36): Episode Two's Scenes 4 to 8 wait on them. Its start is Ingram's word.
+- No Machines Agent: the Paizo Rules and Mechanics Agent builds the machines into Foundry as well as ruling on them
+  (bi-a67.36), at Ingram's word on 26 November ("Give it to the Rules Agent"). Episode Two's Scenes 4 to 8 wait on them.
