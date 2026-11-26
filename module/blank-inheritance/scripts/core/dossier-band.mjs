@@ -20,7 +20,7 @@ export const DOSSIER_WORDS = Object.freeze({
   stamp: "部外秘",
   title: "The Directorate · Section Nine",
   subtitleJa: "搭乗員記録",
-  subtitleEn: "personnel record",
+  subtitleEn: "crew record",   // 搭乗員記録 is a crew record; a personnel record would be 人事記録
   file: "File"
 });
 

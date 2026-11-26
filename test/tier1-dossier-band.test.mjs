@@ -21,6 +21,8 @@ test("the band carries the stamp, the Directorate's name, the crew record and a 
   const html = dossierBandHtml({ actorId: "rS2CgPnobTuVyBWP" });
   assert.match(html, /^<header class="bi-dossier-band" style="display: none" aria-hidden="true">/);
   assert.ok(html.includes("部外秘") && html.includes("搭乗員記録"));
+  assert.ok(html.includes("搭乗員記録 · crew record"), "the English says what the kanji say: a crew record");
+  assert.ok(!html.includes("personnel"), "not a personnel record, which would be 人事記録");
   assert.ok(html.includes("The Directorate · Section Nine"));
   assert.ok(html.includes("File RS2CGP"));
   assert.doesNotMatch(html, /<input|<button|<select|<textarea|<a /, "the band holds nothing that acts or submits");
