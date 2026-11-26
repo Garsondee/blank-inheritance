@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /**
- * Build the GM Book: canon/book/**.md in, data/book/<episode>.json out (design/gm-book.md §5).
+ * Build the GM Book: gm-book/**.md in, data/book/<episode>.json out (design/gm-book.md §5).
+ *
+ * The pages live in gm-book/, the Book's own home at the top of the repo. Until 26 November 2026 they were in
+ * canon/book/, inside the old plot's store; the canon cut (D189) gave them their own home. The deploy never ships the
+ * pages themselves: it ships data/book, which this build makes from them.
  *
  *   npm run book            build, stop on any error, print warnings
  *   npm run book -- check   the same checks, writing nothing
@@ -23,12 +27,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCast, parseEpisode, parsePage, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
-import { hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
+import { BOOK_HOME, hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
 import { MODULE_DIR as RIG_MODULE_DIR, RIG_BOOK_DIR } from "../playtest/paths.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const BOOK_DIR = path.join(REPO, "canon", "book");
+/** The pages: gm-book/ (core/book/edits.mjs#BOOK_HOME, the home her edit and seal records name). */
+export const BOOK_DIR = path.join(REPO, BOOK_HOME);
 export const OUT_DIR = path.join(REPO, "data", "book");
 /** Where the playtest rig's Foundry reads the Book from: what `--rig` writes, over the copy of data/book that push-rig made. */
 export const RIG_OUT_DIR = RIG_BOOK_DIR;
@@ -96,7 +101,7 @@ export function withLiveStatus(text) {
   return next + text.slice(end);
 }
 
-/** Where the Sign-Off keeps one Book page's review record (tools/scene-signoff/seal.mjs is its only writer). */
+/** Where one Book page's review record is kept, beside the pages (tools/book/seal.mjs is its only writer). */
 export const bookReviewPath = (sceneId, dir = BOOK_DIR) => path.join(dir, "reviews", `${sceneId}.json`);
 
 /**
@@ -118,7 +123,7 @@ export function unsealedLivePages(books, { dir = BOOK_DIR, passes = SIGNOFF_PASS
       const byPasses = passes.every((p) => a?.review?.passes?.[p]?.verdict === "CLEAR");
       const byReading = a?.review?.route === "read-in-the-book" && Boolean(a.review.readBy) && Boolean(a.review.recordId);
       const clear = a?.status === "live" && (byPasses || byReading);
-      if (!clear) out.push({ level: "error", file: book.files.scenes[scene.id], line: 0, message: "says status: live, but the Sign-Off has not sealed it (only tools/scene-signoff/seal.mjs may mark a page live)" });
+      if (!clear) out.push({ level: "error", file: book.files.scenes[scene.id], line: 0, message: "says status: live, but it has not been sealed (only tools/book/seal.mjs may mark a page live)" });
     }
   }
   return out;
@@ -225,7 +230,7 @@ export async function readBook(dir = BOOK_DIR) {
         else if (mark) files.rig.push(scene.id);
       }
     }
-    // The episode's own papers (bi-a67.19): canon/book/<episode>/handouts/<id>.md, their words from DEPTH.md's gallery.
+    // The episode's own papers (bi-a67.19): gm-book/<episode>/handouts/<id>.md, their words from DEPTH.md's gallery.
     const handouts = [];
     const handoutDir = path.join(epDir, "handouts");
     if (existsSync(handoutDir)) {
@@ -295,7 +300,7 @@ export function compile(book) {
   }
   return {
     $schema: "../schema/book-episode.schema.json",
-    $comment: "Built by tools/book/build.mjs from canon/book; never edit by hand.",
+    $comment: "Built by tools/book/build.mjs from gm-book; never edit by hand.",
     version: 1,
     episode: book.episode,
     scenes: book.scenes.map((s) => {
@@ -331,7 +336,7 @@ function judge(set, known, { draft, dir }) {
  * @param {boolean} [o.write]   write the compiled files (false: check only)
  * @param {boolean} [o.draft]   a flag not yet paid off is a warning
  * @param {boolean} [o.rig]     the whole Book, pages on the line included, into the playtest rig (else the live part into data/book)
- * @param {string}  [o.dir]     the pages (canon/book)
+ * @param {string}  [o.dir]     the pages (gm-book)
  * @param {string}  [o.outDir]  where to write (data/book, or the rig's copy of it with `rig`)
  * @param {object}  [o.known]   what exists outside the Book (knownIds)
  */

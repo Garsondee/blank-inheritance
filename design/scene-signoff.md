@@ -113,6 +113,11 @@ them.
 `assertNotPromotedStatus()` now refuses `live` alongside `sound` and `final`, so no generator, sync
 path or bulk edit can emit it.
 
+**Since 26 November 2026 (D189, the canon cut)** that one writer is `tools/book/seal.mjs`, the Book's
+seal, and it seals only GM Book pages (design/gm-book.md §12): the scene briefs this section was written
+for went with the old plot, and the seal left the Sign-Off so that it needs nothing of it but the
+checklist. The commands below are the same, run as `node tools/book/seal.mjs`.
+
 **Enforcement by construction, not by discipline.** `seal()` refuses any scene whose record does not
 show all four passes `CLEAR`. The record is written one pass at a time, as the conversation happens.
 So "I sealed a scene we never actually talked about" is not a thing I can do, and Ingram does not have

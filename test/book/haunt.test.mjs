@@ -278,7 +278,7 @@ test("the validator holds a haunt to its own rules", () => {
 });
 
 test("Ingram's edits and seals can name a haunt page", () => {
-  const r = makeEditRecord({ sceneId: "rest--sample", episode: "haunts", file: "canon/book/haunts/01-sample.md", baseText: "a", text: "b", at: "2027-02-05T20:15:00.000Z", rand: "abc123", by: "Gamemaster" });
+  const r = makeEditRecord({ sceneId: "rest--sample", episode: "haunts", file: "gm-book/haunts/01-sample.md", baseText: "a", text: "b", at: "2027-02-05T20:15:00.000Z", rand: "abc123", by: "Gamemaster" });
   assert.match(r.id, /^book-edit-rest--sample-20270205T201500000-abc123$/);
   assert.deepEqual(validateEditRecord(r), []);
 });

@@ -133,7 +133,7 @@ export function promote(entity, status, { gradedBy, note = null, batchId = null,
  * Raises a SCENE's authoring.status to "live" -- the Sign-Off's seal
  * (design/scene-signoff.md §3). Pure, same contract as promote(): takes and
  * returns the already-loaded entity, does no I/O, and is called by
- * tools/scene-signoff/seal.mjs which owns reading and writing the file.
+ * tools/book/seal.mjs which owns reading and writing the file.
  *
  * The precondition is the whole point, and it is why this is a separate
  * function rather than a third value promote() accepts: a seal is only legal
@@ -193,7 +193,7 @@ export function seal(entity, { sealedBy, review, sessionRef = null } = {}) {
  * The second way a seal is granted, for a GM Book page only (D097, 2026-10-25): Ingram read the page in the Book and
  * pressed Seal this page. Her press is the approval, so no Sign-Off passes are required; what is required is the
  * record of the press itself: who pressed it, when, which text they read (its hash), and the storage record that
- * carried it. Like seal(), this decides and returns; tools/scene-signoff/seal.mjs is still the one file that writes.
+ * carried it. Like seal(), this decides and returns; tools/book/seal.mjs is still the one file that writes.
  */
 export function sealByReading(entity, { sealedBy, readAt, sourceHash, recordId } = {}) {
   if (!entity || typeof entity !== "object" || Array.isArray(entity)) {

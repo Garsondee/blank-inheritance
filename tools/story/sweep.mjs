@@ -30,8 +30,9 @@ export const DISPOSITIONS = Object.freeze({
 const SKIP_DIRS = new Set(["node_modules", ".git", ".beads", "canon", "quarantine", "attic", "foundryvtt", "gamesystems", "third-party", "artwork", "audio", "reference", "out", "dist", "playtests", "ui", "stagecraft", "research", "tmp", "foundry-data", "harvest", "reviews"]);
 // The plot's home, by its path from the top: story/ since D189 (25 November 2026), which was reviews/plot-2.0/ and skipped
 // with reviews/ above. Its own protocol keeps its story, not canon's register. By path, so that tools/story/ and
-// test/story/ are still swept as before.
-const SKIP_PATHS = new Set(["story"]);
+// test/story/ are still swept as before. The GM Book's pages likewise: gm-book/ since D189 (26 November 2026), which was
+// canon/book/ and skipped with canon/ above. They are the play text written from DEPTH.md, not story to be filed in canon.
+const SKIP_PATHS = new Set(["story", "gm-book"]);
 const TEXT = /\.(md|json)$/i;
 const MAX_BYTES = 600_000;
 /**

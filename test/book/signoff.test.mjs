@@ -1,5 +1,5 @@
 // The Sign-Off on GM Book pages (design/gm-book.md §12): a page is sealed with the same passes and the same seal()
-// decision as any scene; its record lives in canon/book/reviews/; and a page can say status: live only when that
+// decision as any scene; its record lives in gm-book/reviews/; and a page can say status: live only when that
 // record says it was sealed, so a status typed into a page by hand (an edit included) fails the build.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -14,7 +14,7 @@ import { parseScene } from "../../module/blank-inheritance/scripts/core/book/par
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // A sample page made for these tests (test/fixtures/book/sample-page.md), standing at PAGE_FILE in a scratch repo.
-const PAGE_FILE = "canon/book/c9e9/01-the-sample.md";
+const PAGE_FILE = "gm-book/c9e9/01-the-sample.md";
 const PAGE = readFileSync(path.join(REPO, "test", "fixtures", "book", "sample-page.md"), "utf8").replace(/\r\n/g, "\n");
 
 test("a seal changes the page's status line and nothing else", () => {
@@ -50,7 +50,7 @@ test("a page marked live without a sealed record fails the build; with one, it p
 });
 
 test("seal.mjs stays the one writer: the Book branch seals through core/promote.mjs's seal() and marks the page with withLiveStatus", () => {
-  const src = readFileSync(path.join(REPO, "tools", "scene-signoff", "seal.mjs"), "utf8");
+  const src = readFileSync(path.join(REPO, "tools", "book", "seal.mjs"), "utf8");
   assert.match(src, /const markPageLive = \(\) => writeFileSync\(bookPage\.file, withLiveStatus\(readFileSync\(bookPage\.file, "utf8"\)\)\);/);
   assert.match(src, /sealed = sealEntity\(bundle\.scene, \{ sealedBy: by, review, sessionRef: opt\("--session"\) \}\);/, "the decision is still seal()'s");
   assert.match(src, /updateScene\(\(\) => sealed\.authoring\);\n\s+onSeal\(\);/, "the page is marked only after the record is sealed");

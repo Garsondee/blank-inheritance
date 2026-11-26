@@ -99,3 +99,16 @@ test("a document in the attic is never swept, however much story it holds (D189)
     assert.deepEqual(sweep({ world: model.world }, root).map((h) => h.file), ["design/new-notes.md"], "what left the house is kept as it was, not judged again");
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+
+test("the GM Book's pages are never swept, however much story they hold: gm-book/ is skipped as canon/book/ was (D189)", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "sweep-book-"));
+  try {
+    const story = "Kiri works for Manako. Cicada recruits at shows. Vetch and Shucks and Rupiah disagree about the Section Officer and the Mayor.";
+    fs.mkdirSync(path.join(root, "design"), { recursive: true });
+    fs.mkdirSync(path.join(root, "gm-book/e0"), { recursive: true });
+    fs.writeFileSync(path.join(root, "design/new-notes.md"), story);
+    fs.writeFileSync(path.join(root, "gm-book/cast.md"), story);
+    fs.writeFileSync(path.join(root, "gm-book/e0/01-a-page.md"), story);
+    assert.deepEqual(sweep({ world: model.world }, root).map((h) => h.file), ["design/new-notes.md"], "the play text is not canon's to judge");
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});

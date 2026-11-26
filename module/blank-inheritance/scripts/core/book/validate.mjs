@@ -55,7 +55,7 @@ export function validateBook(books, known = {}) {
   const out = [];
   const cast = new Map();
   for (const book of books) for (const p of book.cast ?? []) cast.set(p.id, p);
-  // The Book's own handouts (canon/book/<episode>/handouts/, bi-a67.19): one id each, and a body that renders for a reader.
+  // The Book's own handouts (gm-book/<episode>/handouts/, bi-a67.19): one id each, and a body that renders for a reader.
   const bookHandouts = new Set();
   const handoutTitle = new Map();
   for (const book of books) for (const h of book.handouts ?? []) if (h?.id) handoutTitle.set(h.id, h.title ?? h.id);
@@ -175,7 +175,7 @@ export function validateBook(books, known = {}) {
         if (lever.kind === "give") {
           if (!lever.handout) finding(out, "error", l, "a give lever needs handout: <handout id>");
           else if (!lever.handout.briefRef) {
-            if (!bookHandouts.has(lever.handout.handoutId)) finding(out, "error", l, `handout "${lever.handout.handoutId}" is not one of the Book's (canon/book/<episode>/handouts/)`);
+            if (!bookHandouts.has(lever.handout.handoutId)) finding(out, "error", l, `handout "${lever.handout.handoutId}" is not one of the Book's (gm-book/<episode>/handouts/)`);
           } else if (known.handouts && !known.handouts.has(`${lever.handout.briefRef}/${lever.handout.handoutId}`)) finding(out, "error", l, `handout "${lever.handout.briefRef}/${lever.handout.handoutId}" does not exist`);
         }
         if (lever.clock && known.subsystems && !known.subsystems.has(lever.clock)) finding(out, "error", l, `clock "${lever.clock}" is not a subsystem`);

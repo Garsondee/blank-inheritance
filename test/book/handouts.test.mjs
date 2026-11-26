@@ -1,4 +1,4 @@
-// 2.0's handouts live in the GM Book (bd bi-a67.19): canon/book/<episode>/handouts/<id>.md, their words from DEPTH.md's
+// 2.0's handouts live in the GM Book (bd bi-a67.19): gm-book/<episode>/handouts/<id>.md, their words from DEPTH.md's
 // gallery, compiled into the episode and given from a Give card (`handout: <id>`). Foundry's server keeps only the HTML on
 // its allowlist (common/constants.mjs) and publishes the rest bare, so every paper is checked against the real list.
 import { test } from "node:test";

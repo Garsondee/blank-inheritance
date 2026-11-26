@@ -10,8 +10,8 @@
  *      saves into the rig's storage/ and the Book shows it at once, marked as her edit.
  *   3. Her seal (D097): Seal this page arms, then seals the page as she sees it (her edit included); the Book shows it
  *      sealed at once.
- *   4. Home: `tools/book/edits.mjs pull --rig` merges the edit into canon/book word for word, then records the seal
- *      through seal.mjs: the page says status: live and its review record says who sealed it in the Book.
+ *   4. Home: `tools/book/edits.mjs pull --rig` merges the edit into gm-book/ word for word, then records the seal
+ *      through tools/book/seal.mjs: the page says status: live and its review record says who sealed it in the Book.
  *
  *   PT_FOUNDRY_PORT=30100 node tools/book/live-check.mjs [--shots reviews/gm-book-shots/after]
  *
@@ -24,10 +24,12 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import { joinFoundry, launchChrome, sleep } from "../playtest/browser/chrome.mjs";
 import { MODULE_DIR, REPO } from "../playtest/paths.mjs";
+import { BOOK_HOME } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 
 const args = process.argv.slice(2);
 const SHOTS = args.includes("--shots") ? path.resolve(REPO, args[args.indexOf("--shots") + 1]) : null;
-const PAGE_FILE = "canon/book/c1e1/09-the-train-back.md";
+// The old plot's page, retired on 23 November 2026 (D154): this check needs a 2.0 page before it can run again.
+const PAGE_FILE = `${BOOK_HOME}/c1e1/09-the-train-back.md`;
 const STORAGE = path.join(MODULE_DIR, "storage");
 const results = [];
 const check = (name, ok, detail = "") => {
@@ -41,7 +43,7 @@ const LEDGER = path.join(REPO, "data", "book", "edits.json");
 const ledgerBefore = existsSync(LEDGER) ? readFileSync(LEDGER, "utf8") : null;
 let recordName = null;
 let sealName = null;
-const REVIEW = path.join(REPO, "canon", "book", "reviews", "c1e1-the-train-back.json");
+const REVIEW = path.join(REPO, BOOK_HOME, "reviews", "c1e1-the-train-back.json");
 try {
   const page = await (await browser.createBrowserContext()).newPage();
   await page.setViewport({ width: 2560, height: 1271 });

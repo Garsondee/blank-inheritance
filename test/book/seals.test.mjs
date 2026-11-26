@@ -1,9 +1,9 @@
 // Ingram's seal on a Book page (D097, 2026-10-25): she reads the page in the Book and presses Seal this page. The press
-// is a record in storage/; the Book shows the page sealed at once; repo-side it is applied through seal.mjs, the one
+// is a record in storage/; the Book shows the page sealed at once; repo-side it is applied through tools/book/seal.mjs, the one
 // writer of a seal, only if the page is still the text she read.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,7 @@ import { folderInbox } from "../../tools/scene-edits/inbox.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // A sample page made for these tests (test/fixtures/book/sample-page.md), standing at PAGE_FILE in a scratch repo.
-const PAGE_FILE = "canon/book/c9e9/01-the-sample.md";
+const PAGE_FILE = "gm-book/c9e9/01-the-sample.md";
 const PAGE = readFileSync(path.join(REPO, "test", "fixtures", "book", "sample-page.md"), "utf8").replace(/\r\n/g, "\n");
 const seal = (sourceHash, at = "2027-01-20T21:00:00.000Z", rand = "seal01") =>
   makeSealRecord({ sceneId: "c9e9-the-sample", episode: "c9e9", file: PAGE_FILE, sourceHash, at, rand, by: "Ingram" });
@@ -54,7 +54,7 @@ test("sealing by reading needs the press itself: who, when, which text, which re
 
 function scratch() {
   const repo = mkdtempSync(path.join(os.tmpdir(), "book-seals-test-"));
-  mkdirSync(path.join(repo, "canon", "book", "c9e9"), { recursive: true });
+  mkdirSync(path.join(repo, "gm-book", "c9e9"), { recursive: true });
   writeFileSync(path.join(repo, PAGE_FILE), PAGE);
   const storage = path.join(repo, "storage");
   mkdirSync(storage);
@@ -98,11 +98,35 @@ test("the build lets a page say live when it was sealed by reading in the Book",
 });
 
 test("seal.mjs records a seal by reading only through sealByReading, and only for the exact text that was sealed", () => {
-  const src = readFileSync(path.join(REPO, "tools", "scene-signoff", "seal.mjs"), "utf8");
+  const src = readFileSync(path.join(REPO, "tools", "book", "seal.mjs"), "utf8");
   assert.match(src, /if \(command === "book-key"\) \{/);
   assert.match(src, /if \(hashSource\(readFileSync\(bookPage\.file, "utf8"\)\) !== hash\) die\(/, "a changed page refuses the seal");
   assert.match(src, /sealed = sealByReading\(/);
   const pull = readFileSync(path.join(REPO, "tools", "book", "edits.mjs"), "utf8");
   assert.doesNotMatch(pull, /authoring\.status\s*=/, "the pull never writes a seal itself");
   assert.match(pull, /"book-key", record\.sceneId/);
+});
+
+test("a seal she pressed before the canon cut names its page in canon/book/: it is applied to the page in gm-book/", async () => {
+  const s = scratch();
+  try {
+    const old = makeSealRecord({ sceneId: "c9e9-the-sample", episode: "c9e9", file: "canon/book/c9e9/01-the-sample.md", sourceHash: hashSource(PAGE), at: "2027-01-20T21:00:00.000Z", rand: "old001", by: "Ingram" });
+    assert.deepEqual(validateSealRecord(old), [], "the module still takes the record");
+    writeFileSync(path.join(s.storage, sealFilename(old)), JSON.stringify(old));
+    await pullSeals({ inbox: folderInbox(s.storage), paths: s.paths });
+    const calls = [];
+    const [result] = applySeals({ paths: s.paths, log: () => {}, sealer: (record) => (calls.push(record.id), { ok: true, message: "sealed" }) });
+    assert.deepEqual(calls, [old.id], "the page at its new home is the text she sealed, so the seal goes through");
+    assert.equal(result.entry.state, "sealed");
+    assert.equal(result.entry.file, PAGE_FILE, "the ledger names the page where it is now");
+  } finally {
+    s.done();
+  }
+});
+
+test("the real sealer is the Book's own seal, tools/book/seal.mjs", () => {
+  const pull = readFileSync(path.join(REPO, "tools", "book", "edits.mjs"), "utf8");
+  assert.match(pull, /path\.join\(paths\.repo, "tools", "book", "seal\.mjs"\), "book-key"/);
+  assert.ok(existsSync(path.join(REPO, "tools", "book", "seal.mjs")));
+  assert.equal(existsSync(path.join(REPO, "tools", "scene-signoff", "seal.mjs")), false, "the Sign-Off has no seal of its own any more");
 });

@@ -4,9 +4,11 @@
  * She reads a page in the Book and presses Seal this page: that is her approval of what the page says, and it replaces
  * the Sign-Off's five passes for a Book page. The press is one immutable record in the module's storage/, naming the
  * page and the hash of the text she read. The Book shows the page as sealed at once; repo-side, tools/book/edits.mjs
- * brings the record home and, if the page in the repo is still the text she sealed, has tools/scene-signoff/seal.mjs
- * (the one writer of a seal) record it. Nothing here touches Foundry or the file system.
+ * brings the record home and, if the page in the repo is still the text she sealed, has tools/book/seal.mjs (the one
+ * writer of a seal) record it. Nothing here touches Foundry or the file system.
  */
+
+import { BOOK_PAGE_FILE } from "./edits.mjs";
 
 export const SEAL_PREFIX = "book-seal-";
 // Any page id in slug form, as core/book/edits.mjs takes it (2.0's ids are the section id and a slug).
@@ -32,7 +34,7 @@ export function validateSealRecord(record) {
   if (!ID.test(record.id ?? "")) out.push("its id is not a Book seal id");
   for (const key of ["sceneId", "episode", "file", "at"]) if (typeof record[key] !== "string") out.push(`it has no ${key}`);
   if (!/^[0-9a-f]{16}$/.test(record.sourceHash ?? "")) out.push("it does not say which text was sealed");
-  if (typeof record.file === "string" && !/^canon\/book\/[a-z0-9-]+\/\d{2}-[a-z0-9-]+\.md$/.test(record.file)) out.push("its file is not a Book page");
+  if (typeof record.file === "string" && !BOOK_PAGE_FILE.test(record.file)) out.push("its file is not a Book page");
   if (record.sceneId && record.id && !record.id.startsWith(`${SEAL_PREFIX}${record.sceneId}-`)) out.push("its id names another scene");
   return out;
 }

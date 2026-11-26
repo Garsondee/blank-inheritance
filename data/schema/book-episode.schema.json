@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "book-episode.schema.json",
   "title": "GM Book: a compiled episode",
-  "description": "One episode of the GM Book as tools/book/build.mjs writes it from canon/book (design/gm-book.md §5). Built, never edited by hand: the pages in canon/book are the source, and test/book/corpus.test.mjs holds this file to them.",
+  "description": "One episode of the GM Book as tools/book/build.mjs writes it from gm-book (design/gm-book.md §5). Built, never edited by hand: the pages in gm-book are the source, and test/book/corpus.test.mjs holds this file to them.",
   "type": "object",
   "required": ["$schema", "version", "episode", "scenes", "cast"],
   "properties": {
@@ -43,7 +43,7 @@
         "else": { "properties": { "landings": { "minItems": 1 } } },
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)+$" },
-          "kind": { "const": "haunt", "description": "A haunt page (canon/book/haunts/): a place run as a menu, read by core/book/haunt.mjs. A page without kind is a scene." },
+          "kind": { "const": "haunt", "description": "A haunt page (gm-book/haunts/): a place run as a menu, read by core/book/haunt.mjs. A page without kind is a scene." },
           "title": { "type": "string" },
           "order": { "type": ["integer", "null"] },
           "shape": { "type": "array", "items": { "type": "string" } },
@@ -77,7 +77,7 @@
           "ifThey": { "type": "array" },
           "landings": { "type": "array", "items": { "type": "object", "required": ["id", "title", "told"] } },
           "threads": { "type": "array" },
-          "file": { "type": "string", "pattern": "^canon/book/[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+[.]md$", "description": "The page this scene was built from." },
+          "file": { "type": "string", "pattern": "^gm-book/[a-z0-9-]+/[0-9]{2}-[a-z0-9-]+[.]md$", "description": "The page this scene was built from, as its path in the repo (in canon/book/ until the canon cut, D189)." },
           "source": { "type": "string", "description": "The page's Markdown, line endings made LF: what the Book's Edit key opens." },
           "sourceHash": { "type": "string", "pattern": "^[0-9a-f]{16}$", "description": "core/book/edits.mjs#hashSource of source: how the Book tells whether one of Ingram's saved edits is already deployed." }
         }

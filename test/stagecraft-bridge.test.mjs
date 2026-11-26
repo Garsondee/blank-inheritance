@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { rawKeyOf, partySlot, partyYaw, placeFor, mirrorCards, momentMoves, sameCards, summonsForTrigger, entryFor, descriptionFor, layoutOf, deckCover, ORB_COLLAR, DECK_MAX_SCALE, STAGES_PATH, presentKeysOf, voiceKeyByCardId } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
 import { publishedCast, leaksConcealed } from "../module/blank-inheritance/scripts/core/stage-layout.mjs";
+import { BOOK_HOME } from "../module/blank-inheritance/scripts/core/book/edits.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const moduleDir = path.join(root, "module", "blank-inheritance");
@@ -55,13 +56,13 @@ const bookPages = (() => {
       }
     }
   };
-  walk(path.join(root, "canon", "book"));
+  walk(path.join(root, BOOK_HOME));
   return out;
 })();
-/** cast.md's `npc:` per cast id (canon/book/cast.md: `## Name {#id}` then `npc: <actor id>`). */
+/** cast.md's `npc:` per cast id (gm-book/cast.md: `## Name {#id}` then `npc: <actor id>`). */
 const castNpc = (() => {
   const out = new Map();
-  const file = path.join(root, "canon", "book", "cast.md");
+  const file = path.join(root, BOOK_HOME, "cast.md");
   if (!existsSync(file)) return out;
   let id = null;
   for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {

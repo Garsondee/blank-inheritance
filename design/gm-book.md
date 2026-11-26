@@ -97,7 +97,7 @@ page that reads like a printed module, so it can be written and read in any edit
 build names the line of any mistake.
 
 ```
-canon/book/
+gm-book/
   cast.md                    every recurring person, once: who they are, how they talk, their DCs
   c1e1/_episode.md           the episode: its point, threads, flags, and what is NOT a thread
   c1e1/01-from-up-here.md    one file per scene, in play order
@@ -201,7 +201,7 @@ Stagecraft stages built for the old briefs are the Book's backdrops (`backdrop:`
 ## 9. Tests
 
 `test/book/*.test.mjs`: the parser (grammar, errors with line numbers), the state model, the view model, and the corpus
-(every page in `canon/book` builds, every reference resolves, every flag is set and read, every choice has a blurb and
+(every page in `gm-book` builds, every reference resolves, every flag is set and read, every choice has a blurb and
 a consequence, every landing has a `told` line, every scene fits its budget); `test/book/haunt.test.mjs` (the haunt
 grammar, the engine's shape, the view, and that every haunt page carries everything its scene brief did while it is
 still the imported text); `test/book/jobs.test.mjs` (objective chips, stage cues, a fight's clock, the day ring, and
@@ -263,14 +263,14 @@ Ingram rewrites scenes only on the live server, and nothing old may overwrite wh
 first press arms it, the second seals the page as it reads now, her own edit included). The press is one record in the
 module's `storage/` (`core/book/seals.mjs`), naming the page and the hash of the text she read; the Book shows the page
 sealed at once (the Draft mark and the key go, "Sealed · saved just now" shows). `npm run book:edits` (and deploy step
-0) brings the record home and, after her edits are merged, applies it through `seal.mjs book-key`, which refuses if the
+0) brings the record home and, after her edits are merged, applies it through `tools/book/seal.mjs book-key`, which refuses if the
 page is no longer exactly the text she sealed; `core/promote.mjs#sealByReading` decides, as `seal()` does for the passes.
 No Sign-Off passes are needed for a Book page. She may also seal by saying so in chat, which Claude records with
-`seal.mjs`.
+`tools/book/seal.mjs`.
 
 **Or the Sign-Off's passes.** A Book page can still be sealed with the Sign-Off's own commands and the same `seal()` decision (`node
-tools/scene-signoff/seal.mjs pass c1e1-assembly comprehension CLEAR` and so on). Its record lives beside the pages in
-`canon/book/reviews/<scene id>.json`, written only by `seal.mjs`; a seal sets the page's front-matter status to
+tools/book/seal.mjs pass b1c1e1s1-dawn comprehension CLEAR` and so on). Its record lives beside the pages in
+`gm-book/reviews/<scene id>.json`, written only by `tools/book/seal.mjs`; a seal sets the page's front-matter status to
 `live`, which takes the Draft mark off its header and its Go live key. The build refuses a page that says `status:
 live` without a sealed record behind it, so a status typed into a page (an edit included) cannot pass as a seal.
 
@@ -278,7 +278,7 @@ live` without a sealed record behind it, so a status typed into a page (an edit 
 
 A haunt (design/haunts.md) is a place the group keeps coming back to: its regulars remember them, a deck of events is
 drawn from at random and never repeats what the table saw, and a night there restores a fraction of maximum HP. Haunt
-pages live in `canon/book/haunts/` (the Book's third "episode", `kind: haunts`, after Episodes One and Two), one per
+pages live in `gm-book/haunts/` (the Book's third "episode", `kind: haunts`, after Episodes One and Two), one per
 place, in the order The City offers them after Flood Tunnel Clearance. `tools/book/import-haunts.mjs` brought the
 twelve in from their scene briefs and checked each against the brief it came from through the engine's own readers;
 `check` re-runs that comparison.
@@ -477,7 +477,7 @@ the Book's own checks, with the first page that gives one.
 
 ## 18. 2.0's handouts live in the Book (2026-11-23, bd bi-a67.19)
 
-A paper the players are given is a file of its episode: `canon/book/<episode>/handouts/<id>.md`. Its front matter is
+A paper the players are given is a file of its episode: `gm-book/<episode>/handouts/<id>.md`. Its front matter is
 `id`, `title`, `personal: yes` (a copy of their own to each player, their recruit's name typed in), `page name`, and
 `from` (the DEPTH.md gallery entry its words are copied from; the gallery is the one source of a paper's words, as it is
 of read-aloud). Its body is the HTML that `core/handouts.mjs` renders and files: `<typed>…</typed>` for typewritten
@@ -510,3 +510,33 @@ person and each landing. A ticked section dims, and comes back to full ink under
   nothing for anyone. The two stay apart.
 - **GM only.** The Book is the GM's, and the handler refuses anyone else.
 - **Tests:** `test/book/ticks.test.mjs`.
+
+## 20. The Book's own home: gm-book/ (2026-11-26, D189, the canon cut)
+
+The pages, `cast.md`, `index.json`, the handouts and `reviews/` moved with `git mv` from `canon/book/` to
+`gm-book/`, at the top of the repo beside `story/`, so that the old plot's store can go to the attic whole. Its own
+folder because the Book is neither the plot (`story/`, the Plot Agent's) nor data (`data/book` is what the build makes,
+and the deploy ships that folder whole), nor module code (`module/` ships whole too, so the pages would go to the
+server a second time beside `data/book`, and every page edit would be a module deploy). The pages never shipped
+themselves, from `canon/` or anywhere: the deploy ships `data/book`, which `npm run book` makes from them, and deploy
+step 0 writes her edits into them.
+
+- **One name for the home:** `core/book/edits.mjs#BOOK_HOME`. `tools/book/build.mjs#BOOK_DIR` is built from it, and
+  so are the record rule (`BOOK_PAGE_FILE`), the improvised pages' folder (`gm-book/improvised/`) and the live check.
+- **Her records keep working:** a record names its page by its path in the repo. One saved before the move names
+  `canon/book/…`, and it is still a Book page: the module accepts both homes, and `tools/book/edits.mjs` merges and seals
+  it into the page at its home now (`pageFileNow`). `test/book/page-ids.test.mjs`, `edits.test.mjs` and `seals.test.mjs`
+  hold it.
+- **What changed in what she is served:** each compiled scene's `file` and each episode's `$comment` name `gm-book`
+  (18 lines across `data/book/b1c1e1.json` and `e0.json`); every other byte, her pages' text and their hashes
+  included, is the same.
+- **The seal left the Sign-Off:** `tools/scene-signoff/seal.mjs` is now `tools/book/seal.mjs`. It loaded the Sign-Off's
+  whole corpus, and through it the old story model of `canon/`, even for her press; now it reads the Book and, for
+  the passes only, the checklist (`data/campaign/signoff-checklist.json`). The old plot's scenes it also sealed are gone
+  (`data/episodes`), so it seals Book pages alone. It is still the one writer of `live`
+  (`test/tier1-writer-audit.test.mjs`, `data/schema/common/authoring.schema.json`).
+- **The canon build never fed the Book.** The auto-sync's "canon" step (`tools/story/story.mjs build`) wrote no Book file.
+  Its one reach into the Book was `tools/story/copies.mjs`, which wrote the old plot's facts into `cast.md`'s `knows:`
+  and `next:` lines wherever an old fact named a cast id. Two old facts did, both about one person of 2.0's cast, and they
+  wrote nothing only because that person's entry has neither line. With the pages out of `canon/`, it cannot reach them.
+- **Tests:** `test/book/home.test.mjs`.

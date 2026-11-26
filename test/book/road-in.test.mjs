@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readBook, rigOnlyLine } from "../../tools/book/build.mjs";
+import { BOOK_DIR, readBook, rigOnlyLine } from "../../tools/book/build.mjs";
 import { heldBackNames } from "../../tools/playtest/core/canaries.mjs";
 import { emptyBookState, recordPicks } from "../../module/blank-inheritance/scripts/core/book/state.mjs";
 
@@ -25,7 +25,7 @@ test("six pages after the Mind's Eye: the choice, then a road each, on its own s
   assert.equal(page("b1c1e1s2-roads").backdrop, "b1c1e1s1-close", "the choice is made over the city at night, with the six's cards");
   for (const r of ROADS) assert.equal(page(`b1c1e1s2-${r}`).backdrop, `b1c1e1s2-${r}`);
   for (const [i, id] of IDS.entries()) {
-    const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(9 + i).padStart(2, "0")}-${id.replace("b1c1e1s2-", "")}.md`);
+    const file = path.join(BOOK_DIR, "b1c1e1", `${String(9 + i).padStart(2, "0")}-${id.replace("b1c1e1s2-", "")}.md`);
     assert.equal(rigOnlyLine(readFileSync(file, "utf8")), null, `${id} is live`);
   }
   const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8")).scenes.map((s) => s.id);

@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildLibraryIndex } from "../module/blank-inheritance/scripts/core/audio-library.mjs";
 import { validateCue } from "../module/blank-inheritance/scripts/core/audio-director.mjs";
+import { BOOK_HOME } from "../module/blank-inheritance/scripts/core/book/edits.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(path.join(root, p), "utf8"));
@@ -20,7 +21,7 @@ const stageCues = cues.filter((c) => (c.triggers ?? []).some((t) => t.on === "st
 // every `- <id> [@lever]: text` line under a page's `## Stage`, in every Book folder
 function pageStageCues() {
   const ids = new Set();
-  const bookRoot = path.join(root, "canon/book");
+  const bookRoot = path.join(root, BOOK_HOME);
   for (const dir of readdirSync(bookRoot, { withFileTypes: true }).filter((d) => d.isDirectory())) {
     for (const f of readdirSync(path.join(bookRoot, dir.name)).filter((n) => n.endsWith(".md"))) {
       const lines = readFileSync(path.join(bookRoot, dir.name, f), "utf8").split(/\r?\n/);

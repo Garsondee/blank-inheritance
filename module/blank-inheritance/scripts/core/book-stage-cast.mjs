@@ -3,7 +3,7 @@
  *
  * Until 2.0, a stage took its people from the scene brief its scene-set entry named (`briefRef`, data/scene-briefs/). The
  * old briefs are retired; a 2.0 scene's `briefRef` is its Book page's own id, and its people are the page's `cast:`, each
- * resolved through its episode's cast (canon/book/cast.md, compiled into data/campaign/book/<episode>.json). This turns a
+ * resolved through its episode's cast (gm-book/cast.md, compiled into data/campaign/book/<episode>.json). This turns a
  * compiled episode's page into the brief-shaped object the stage's code already reads (`{ cast, beats }`), so the
  * stage-names protection, the wings, the present-on-open rule and the triggers all work unchanged (agreed with the Book
  * Agent, 2026-11-23). Pure: the caller fetches the compiled episodes.

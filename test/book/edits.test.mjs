@@ -25,7 +25,7 @@ import { folderInbox } from "../../tools/scene-edits/inbox.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 // A sample page made for these tests (test/fixtures/book/sample-page.md), standing at PAGE_FILE in a scratch repo.
-const PAGE_FILE = "canon/book/c9e9/01-the-sample.md";
+const PAGE_FILE = "gm-book/c9e9/01-the-sample.md";
 const PAGE = readFileSync(path.join(REPO, "test", "fixtures", "book", "sample-page.md"), "utf8").replace(/\r\n/g, "\n");
 const SCENE_ID = "c9e9-the-sample";
 
@@ -98,7 +98,7 @@ test("a save time reads the way a person says it", () => {
 
 function scratch() {
   const repo = mkdtempSync(path.join(os.tmpdir(), "book-edits-test-"));
-  mkdirSync(path.join(repo, "canon", "book", "c9e9"), { recursive: true });
+  mkdirSync(path.join(repo, "gm-book", "c9e9"), { recursive: true });
   writeFileSync(path.join(repo, PAGE_FILE), PAGE);
   const storage = path.join(repo, "storage");
   mkdirSync(storage);
@@ -244,6 +244,29 @@ test("a pull with nothing new leaves the ledger untouched (a quiet deploy writes
   try {
     assert.equal(mergePending({ paths: s.paths, log: quiet }).length, 0);
     assert.equal(existsSync(s.paths.ledger), false, "no ledger is written when nothing came home");
+  } finally {
+    s.done();
+  }
+});
+
+test("an edit she saved before the canon cut names its page in canon/book/: it merges into the page in gm-book/, and the guard reads it there", async () => {
+  const s = scratch();
+  try {
+    const hers = PAGE.replace("A quiet ride back", "A slow ride back");
+    const old = makeEditRecord({ sceneId: SCENE_ID, episode: "c9e9", file: "canon/book/c9e9/01-the-sample.md", baseText: PAGE, text: hers, at: "2027-02-05T20:15:00.000Z", rand: "old001", by: "Gamemaster" });
+    assert.deepEqual(validateEditRecord(old), [], "the module still takes the record");
+    s.put(old);
+    await pullRecords({ inbox: folderInbox(s.storage), paths: s.paths });
+    const [result] = mergePending({ paths: s.paths, log: quiet });
+    assert.equal(result.entry.state, "merged");
+    assert.equal(result.entry.file, PAGE_FILE, "the ledger names the page where it is now");
+    assert.equal(s.page(), hers, "her words are in the page at its new home");
+    assert.equal(existsSync(path.join(s.repo, "canon")), false, "nothing is written to the old home");
+    assert.deepEqual(status(s.paths).map((r) => r.file), [PAGE_FILE]);
+    writeFileSync(path.join(s.repo, PAGE_FILE), PAGE);
+    assert.equal(checkReversions(s.paths).length, 1, "the guard finds her missing line in the page at its new home");
+    resolveHers(old.id, { paths: s.paths });
+    assert.equal(s.page(), hers, "settled her way, into the page at its new home");
   } finally {
     s.done();
   }

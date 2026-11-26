@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readBook, rigOnlyLine } from "../../tools/book/build.mjs";
+import { BOOK_DIR, readBook, rigOnlyLine } from "../../tools/book/build.mjs";
 import { heldBackNames } from "../../tools/playtest/core/canaries.mjs";
 import { emptyBookState, recordPicks } from "../../module/blank-inheritance/scripts/core/book/state.mjs";
 
@@ -22,7 +22,7 @@ test("seven pages after the cold open, in play order, each on its own stage, all
   assert.deepEqual(book.scenes.map((s) => s.id).slice(0, 8), ["b1c1e1-cold-open-first-light", ...IDS], "the cold open, then these seven (later scenes follow)");
   for (const page of pages) {
     assert.equal(page.backdrop, page.id, `${page.id} plays on its own stage`);
-    const file = path.join(REPO, "canon", "book", "b1c1e1", `${String(IDS.indexOf(page.id) + 2).padStart(2, "0")}-${page.id.replace("b1c1e1s1-", "")}.md`);
+    const file = path.join(BOOK_DIR, "b1c1e1", `${String(IDS.indexOf(page.id) + 2).padStart(2, "0")}-${page.id.replace("b1c1e1s1-", "")}.md`);
     assert.equal(rigOnlyLine(readFileSync(file, "utf8")), null, `${page.id} is live`);
   }
   const live = JSON.parse(readFileSync(path.join(REPO, "data", "book", "b1c1e1.json"), "utf8"));

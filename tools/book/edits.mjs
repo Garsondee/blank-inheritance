@@ -10,7 +10,7 @@
  *   npm run book:edits -- check              the guard: every line she wrote is still in the pages
  *
  * Her seals come home the same way (D097): a press of Seal this page in the Book is a record naming the page and the
- * hash of the text she read. After her edits are merged, each seal is applied through tools/scene-signoff/seal.mjs
+ * hash of the text she read. After her edits are merged, each seal is applied through tools/book/seal.mjs
  * (the one writer of a seal) if the page is still exactly that text; if it is not, the seal is reported, never forced.
  *
  * Each record is the whole page as she saved it, with the page she started from. Merging is three ways (git
@@ -21,7 +21,8 @@
  * she writes.
  *
  * READ-ONLY against the server: it lists and reads storage/, and never writes, moves or deletes anything there. It
- * writes the pages in canon/book, the harvested records in harvest/book-edits/, the ledger data/book/edits.json (which
+ * writes the pages in gm-book/ (a record saved before the canon cut names its page in canon/book/, the old home: the
+ * same page is in gm-book/ now, core/book/edits.mjs#pageFileNow), the harvested records in harvest/book-edits/, the ledger data/book/edits.json (which
  * deploys with the Book, so the Book stops laying settled records over the pages), and then rebuilds data/book.
  */
 
@@ -37,6 +38,7 @@ import {
   hashSource,
   missingHerLines,
   normalizeSource,
+  pageFileNow,
   recordFilename,
   sortEdits,
   validateEditRecord
@@ -167,11 +169,12 @@ export function herChange(base, hers) {
  * leave unreadable is put back and reported as a clash too.
  */
 export function mergeRecord(record, { paths, now = () => new Date().toISOString() }) {
-  const file = path.join(paths.repo, record.file);
+  const page = pageFileNow(record.file);
+  const file = path.join(paths.repo, page);
   const at = now();
-  if (!existsSync(file)) return { state: "clash", at, file: record.file, note: "The page no longer exists in the repo." };
+  if (!existsSync(file)) return { state: "clash", at, file: page, note: "The page no longer exists in the repo." };
   const current = normalizeSource(readFileSync(file, "utf8"));
-  if (hashSource(current) === record.textHash) return { state: "merged", at, file: record.file, note: "Her page was already in the repo." };
+  if (hashSource(current) === record.textHash) return { state: "merged", at, file: page, note: "Her page was already in the repo." };
   let next;
   let note;
   if (hashSource(current) === record.baseHash) {
@@ -179,18 +182,18 @@ export function mergeRecord(record, { paths, now = () => new Date().toISOString(
     note = "Her page, word for word.";
   } else {
     const merged = mergeThree(current, record.baseText, record.text);
-    if (merged.conflicts > 0) return { state: "clash", at, file: record.file, note: `The repo changed the same lines since she started (${merged.conflicts} place${merged.conflicts === 1 ? "" : "s"}). Nothing written.` };
+    if (merged.conflicts > 0) return { state: "clash", at, file: page, note: `The repo changed the same lines since she started (${merged.conflicts} place${merged.conflicts === 1 ? "" : "s"}). Nothing written.` };
     next = merged.text;
     note = "Merged with changes made in the repo since she started.";
   }
   try {
-    const parsed = parsePage(next, { file: record.file });
+    const parsed = parsePage(next, { file: page });
     if (parsed.id !== record.sceneId) throw new Error(`the page's id became ${parsed.id}`);
   } catch (err) {
-    return { state: "clash", at, file: record.file, note: `The merged page would not read as a page (${err.message}). Nothing written.` };
+    return { state: "clash", at, file: page, note: `The merged page would not read as a page (${err.message}). Nothing written.` };
   }
   writeFileSync(file, next);
-  return { state: "merged", at, file: record.file, note };
+  return { state: "merged", at, file: page, note };
 }
 
 /** Merge every harvested record the ledger has not settled, oldest first. */
@@ -203,7 +206,7 @@ export function mergePending({ paths, log = console.log, now }) {
     const entry = mergeRecord(record, { paths, now });
     ledger.entries[record.id] = { ...entry, by: record.by, savedAt: record.at };
     results.push({ record, entry });
-    log(`\n${entry.state === "merged" ? "MERGED" : "CLASH "}  ${record.file}  (${record.id}, saved by ${record.by ?? "?"} at ${record.at})`);
+    log(`\n${entry.state === "merged" ? "MERGED" : "CLASH "}  ${entry.file}  (${record.id}, saved by ${record.by ?? "?"} at ${record.at})`);
     log(`        ${entry.note}`);
     const change = herChange(record.baseText, record.text);
     if (change) log(change.split("\n").map((l) => `        ${l}`).join("\n"));
@@ -213,9 +216,9 @@ export function mergePending({ paths, log = console.log, now }) {
   return results;
 }
 
-/** The real sealer: tools/scene-signoff/seal.mjs book-key, the one writer of a seal, against this repo. */
+/** The real sealer: tools/book/seal.mjs book-key, the one writer of a seal, against this repo. */
 export function sealWithSealMjs(record, { paths }) {
-  const run = spawnSync(process.execPath, [path.join(paths.repo, "tools", "scene-signoff", "seal.mjs"), "book-key", record.sceneId, "--by", record.by ?? "Ingram", "--read-at", record.at, "--hash", record.sourceHash, "--record", record.id], { cwd: paths.repo, encoding: "utf8" });
+  const run = spawnSync(process.execPath, [path.join(paths.repo, "tools", "book", "seal.mjs"), "book-key", record.sceneId, "--by", record.by ?? "Ingram", "--read-at", record.at, "--hash", record.sourceHash, "--record", record.id], { cwd: paths.repo, encoding: "utf8" });
   return { ok: run.status === 0, message: (run.stdout || run.stderr || "").trim() };
 }
 
@@ -229,17 +232,18 @@ export function applySeals({ paths, log = console.log, sealer = sealWithSealMjs,
   const results = [];
   for (const record of seals) {
     if (["sealed", "superseded", "withdrawn"].includes(ledger.entries[record.id]?.state)) continue;
-    const file = path.join(paths.repo, record.file);
+    const page = pageFileNow(record.file);
+    const file = path.join(paths.repo, page);
     const current = existsSync(file) ? hashSource(readFileSync(file, "utf8")) : null;
     let entry;
-    if (current !== record.sourceHash) entry = { state: "clash", at: now(), file: record.file, note: "The page changed after it was sealed; it needs reading and sealing again." };
+    if (current !== record.sourceHash) entry = { state: "clash", at: now(), file: page, note: "The page changed after it was sealed; it needs reading and sealing again." };
     else {
       const done = sealer(record, { paths });
-      entry = done.ok ? { state: "sealed", at: now(), file: record.file, note: done.message || "Sealed." } : { state: "clash", at: now(), file: record.file, note: `The seal could not be recorded: ${done.message}` };
+      entry = done.ok ? { state: "sealed", at: now(), file: page, note: done.message || "Sealed." } : { state: "clash", at: now(), file: page, note: `The seal could not be recorded: ${done.message}` };
     }
     ledger.entries[record.id] = { ...entry, by: record.by, savedAt: record.at };
     results.push({ record, entry });
-    log(`\n${entry.state === "sealed" ? "SEALED" : "NOT SEALED"}  ${record.file}  (${record.id}, by ${record.by ?? "?"} at ${record.at})\n        ${entry.note}`);
+    log(`\n${entry.state === "sealed" ? "SEALED" : "NOT SEALED"}  ${page}  (${record.id}, by ${record.by ?? "?"} at ${record.at})\n        ${entry.note}`);
   }
   if (results.length) writeLedger(paths, ledger);
   return results;
@@ -251,9 +255,10 @@ export function resolveHers(id, { paths, now = () => new Date().toISOString() })
   const text = harvestedRecords(paths).get(name);
   if (!text) throw new Error(`No harvested edit ${id}.`);
   const record = JSON.parse(text);
-  writeFileSync(path.join(paths.repo, record.file), record.text);
+  const page = pageFileNow(record.file);
+  writeFileSync(path.join(paths.repo, page), record.text);
   const ledger = readLedger(paths);
-  ledger.entries[id] = { state: "merged-hers", at: now(), file: record.file, note: "Settled her way: her page, word for word.", by: record.by, savedAt: record.at };
+  ledger.entries[id] = { state: "merged-hers", at: now(), file: page, note: "Settled her way: her page, word for word.", by: record.by, savedAt: record.at };
   writeLedger(paths, ledger);
   return record;
 }
@@ -263,7 +268,7 @@ export function checkReversions(paths) {
   const ledger = readLedger(paths);
   const merged = [...harvestedRecords(paths).values()].map((t) => JSON.parse(t)).filter((r) => ["merged", "merged-hers"].includes(ledger.entries[r.id]?.state));
   const byFile = new Map();
-  for (const r of merged) byFile.set(r.file, [...(byFile.get(r.file) ?? []), r]);
+  for (const r of merged) byFile.set(pageFileNow(r.file), [...(byFile.get(pageFileNow(r.file)) ?? []), r]);
   const out = [];
   for (const [file, records] of byFile) {
     const full = path.join(paths.repo, file);
@@ -276,7 +281,7 @@ export function checkReversions(paths) {
 export function status(paths) {
   const ledger = readLedger(paths);
   const records = sortEdits([...harvestedRecords(paths).values()].map((t) => JSON.parse(t)));
-  return records.map((r) => ({ id: r.id, file: r.file, at: r.at, by: r.by, state: ledger.entries[r.id]?.state ?? "pending", lines: addedLines(r.baseText, r.text).length }));
+  return records.map((r) => ({ id: r.id, file: pageFileNow(r.file), at: r.at, by: r.by, state: ledger.entries[r.id]?.state ?? "pending", lines: addedLines(r.baseText, r.text).length }));
 }
 
 /**
@@ -347,7 +352,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       process.exit(1);
     }
     const record = resolveHers(id, { paths });
-    console.log(`Settled her way: ${record.file} is her page, word for word.`);
+    console.log(`Settled her way: ${pageFileNow(record.file)} is her page, word for word.`);
     await rebuild(console.log);
   } else if (cmd === "check") {
     const missing = checkReversions(paths);

@@ -17,6 +17,22 @@ export const RECORD_PREFIX = "book-edit-";
 // c1e1-… and rest--…): the stamp and the random suffix anchor the end, so the id is never mistaken for them.
 const ID = /^book-edit-([a-z0-9]+(?:-{1,2}[a-z0-9]+)*)-(\d{8}T\d{9})-([A-Za-z0-9]{4,12})$/;
 
+/**
+ * Where the Book's pages live in the repo (tools/book/build.mjs reads them there), and so the path a record names its
+ * page by: the home, an episode folder, then the page (gm-book/b1c1e1/02-dawn.md). Until 26 November 2026 the pages were
+ * in canon/book/ (D189, the canon cut), so a record saved before the move names its page there: it is still a Book
+ * page, and `pageFileNow` gives the path it has today.
+ */
+export const BOOK_HOME = "gm-book";
+const OLD_BOOK_HOME = "canon/book";
+export const BOOK_PAGE_FILE = /^(?:gm-book|canon\/book)\/[a-z0-9-]+\/\d{2}-[a-z0-9-]+\.md$/;
+
+/** A record's page as it is named today: a page named in the old home (canon/book/…) is the same page in gm-book/. */
+export function pageFileNow(file) {
+  const f = String(file ?? "");
+  return f.startsWith(`${OLD_BOOK_HOME}/`) ? `${BOOK_HOME}/${f.slice(OLD_BOOK_HOME.length + 1)}` : f;
+}
+
 /** The text a hash is taken of: line endings made LF, so a Windows checkout and a browser agree. */
 export function normalizeSource(text) {
   return String(text ?? "").replace(/\r\n?/g, "\n");
@@ -79,7 +95,7 @@ export function validateEditRecord(record) {
   }
   if (typeof record.text === "string" && hashSource(record.text) !== record.textHash) out.push("its text does not match its hash");
   if (typeof record.baseText === "string" && hashSource(record.baseText) !== record.baseHash) out.push("its starting text does not match its hash");
-  if (typeof record.file === "string" && !/^canon\/book\/[a-z0-9-]+\/\d{2}-[a-z0-9-]+\.md$/.test(record.file)) out.push("its file is not a Book page");
+  if (typeof record.file === "string" && !BOOK_PAGE_FILE.test(record.file)) out.push("its file is not a Book page");
   if (record.sceneId && record.id && !record.id.startsWith(`${RECORD_PREFIX}${record.sceneId}-`)) out.push("its id names another scene");
   return out;
 }

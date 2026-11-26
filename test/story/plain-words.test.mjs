@@ -9,6 +9,7 @@ import path from "node:path";
 
 import { ROOT } from "../../tools/story/lib.mjs";
 import { quoteParts } from "../../module/blank-inheritance/scripts/core/timeline-views.mjs";
+import { BOOK_HOME } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 
 export const EMPTY_PHRASES = [
   [/\bif the (?:story|answer|line) lands\b/i, "say what the player has to do (D115)"],
@@ -28,7 +29,7 @@ function files() {
   const out = [];
   const walk = (dir) => { for (const n of fs.readdirSync(dir)) { const p = path.join(dir, n); if (fs.statSync(p).isDirectory()) walk(p); else if (n.endsWith(".md")) out.push(p); } };
   walk(path.join(ROOT, "canon/world"));
-  walk(path.join(ROOT, "canon/book"));
+  walk(path.join(ROOT, BOOK_HOME));
   return out.filter((p) => !/[\/]reviews[\/]/.test(p));
 }
 

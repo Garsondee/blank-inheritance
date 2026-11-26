@@ -135,10 +135,30 @@ test("the write-detection regex: distinguishes a real assignment from a read, a 
 // reintroduced by the very mechanism that cites it.
 // ---------------------------------------------------------------------------
 
-test("tools/scene-signoff/: only seal.mjs writes authoring -- every other file is read-only or clean", () => {
+// Since 26 November 2026 (D189, the canon cut) the writer is tools/book/seal.mjs, the Book's seal: it left the
+// Sign-Off, whose other files are left behind and must write nothing.
+test("tools/scene-signoff/ writes no authoring at all -- its seal moved to tools/book/seal.mjs", () => {
   const dir = path.join(repoRoot, "tools", "scene-signoff");
   const files = jsonFilesIn(dir, ".mjs");
   assert.ok(files.length >= 4, "expected to actually find the scene-signoff tool files");
+
+  for (const file of files) {
+    const name = path.basename(file);
+    const text = readFileSync(file, "utf8");
+    assert.equal(
+      WRITES_AUTHORING.test(text),
+      false,
+      `tools/scene-signoff/${name} now writes authoring -- only tools/book/seal.mjs may, per ` +
+      `data/schema/common/authoring.schema.json's owner declaration. If this is deliberate, the ownership ` +
+      `declaration and design/scene-signoff.md §3 both have to change first.`
+    );
+  }
+});
+
+test("tools/book/: only seal.mjs writes authoring -- every other file is read-only or clean", () => {
+  const dir = path.join(repoRoot, "tools", "book");
+  const files = jsonFilesIn(dir, ".mjs");
+  assert.ok(files.some((f) => path.basename(f) === "seal.mjs"), "expected to find the Book's seal");
 
   for (const file of files) {
     const name = path.basename(file);
@@ -147,7 +167,7 @@ test("tools/scene-signoff/: only seal.mjs writes authoring -- every other file i
     assert.equal(
       WRITES_AUTHORING.test(text),
       false,
-      `tools/scene-signoff/${name} now writes authoring -- only seal.mjs may, per ` +
+      `tools/book/${name} now writes authoring -- only seal.mjs may, per ` +
       `data/schema/common/authoring.schema.json's owner declaration. If this is deliberate, the ownership ` +
       `declaration and design/scene-signoff.md §3 both have to change first.`
     );
@@ -155,7 +175,7 @@ test("tools/scene-signoff/: only seal.mjs writes authoring -- every other file i
 });
 
 test("seal.mjs is the declared writer, and delegates the decision to core/promote.mjs's seal()", () => {
-  const text = readFileSync(path.join(repoRoot, "tools", "scene-signoff", "seal.mjs"), "utf8");
+  const text = readFileSync(path.join(repoRoot, "tools", "book", "seal.mjs"), "utf8");
   assert.equal(WRITES_AUTHORING.test(text), true, "seal.mjs is supposed to be the one file that writes this field");
   assert.match(
     text,
@@ -175,6 +195,7 @@ test("the authoring schema declares the split ownership, so the rule is discover
   );
   const comment = schema.$defs.authoring.$comment;
   assert.match(comment, /scene-signoff/, "the Sign-Off must be named as an owner");
+  assert.match(comment, /tools\/book\/seal\.mjs/, "the Book's seal must be named as the one writer of 'live' now");
   assert.match(comment, /foundry-approvals-desk/, "the Desk must still be named as the owner of everything else");
   assert.ok(
     schema.$defs.authoring.properties.status.enum.includes("live"),

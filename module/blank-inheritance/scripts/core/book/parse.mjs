@@ -308,7 +308,7 @@ function parseLever(block, file) {
   if (f.values.departure) lever.departure = f.values.departure;
   if (f.values.tool) lever.tool = f.values.tool;
   if (f.values.handout) {
-    // `<handout id>`: one of the Book's own (canon/book/<episode>/handouts/, bi-a67.19); `<brief>/<handout id>`: an old brief's.
+    // `<handout id>`: one of the Book's own (gm-book/<episode>/handouts/, bi-a67.19); `<brief>/<handout id>`: an old brief's.
     const parts = f.values.handout.split("/").map((s) => s.trim());
     if (parts.length > 2 || parts.some((p) => !p)) throw new BookParseError(file, f.lines.handout, `a handout is "<handout id>", or "<old brief id>/<handout id>" (got "${f.values.handout}")`);
     lever.handout = parts.length === 1 ? { briefRef: null, handoutId: parts[0] } : { briefRef: parts[0], handoutId: parts[1] };
@@ -557,7 +557,7 @@ export function parseEpisode(source, { file = "_episode.md" } = {}) {
     next: front.next ?? null,
     // The episode file the rest of the campaign knows it by (data/episodes/<ref>.json): its scenes' day and quarter.
     ref: front.ref ?? null,
-    // "haunts" for canon/book/haunts/_episode.md: the places the group comes back to, not a chunk of the story.
+    // "haunts" for gm-book/haunts/_episode.md: the places the group comes back to, not a chunk of the story.
     kind: front.kind === "haunts" ? "haunts" : "episode",
     point: null,
     threads: [],
@@ -623,7 +623,7 @@ export function parseCast(source, { file = "cast.md" } = {}) {
 /* ------------------------------------------------------------------ haunts */
 
 /*
- * A haunt page (`kind: haunt`, canon/book/haunts/): a place the group keeps coming back to, run as a menu rather than a
+ * A haunt page (`kind: haunt`, gm-book/haunts/): a place the group keeps coming back to, run as a menu rather than a
  * script (design/haunts.md). Its regulars remember the group per place, its deck of events is drawn at random and never
  * repeats what the table saw, and a night there restores a fraction of maximum HP. design/gm-book.md §13 is the grammar
  * in prose. core/book/haunt.mjs turns a parsed page into the shape the haunt engine has always read.

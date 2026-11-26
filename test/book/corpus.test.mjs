@@ -1,4 +1,4 @@
-// The GM Book's own pages (canon/book): every page parses, the whole Book passes its checks, and the compiled files in
+// The GM Book's own pages (gm-book): every page parses, the whole Book passes its checks, and the compiled files in
 // data/book are what the pages say. The checks are the design (design/gm-book.md §5): every flag set is read later,
 // every flag read is set first, every choice has a player's line and a GM's line, every landing tells the players
 // something, every scene fits its budget.

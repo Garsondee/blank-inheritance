@@ -40,7 +40,7 @@ The harvest brings the records home (`harvest/book-improv-*.json`). The debrief'
 with its place, people and checks, and how it landed, so the first round of questions starts from it. Then, by the
 debrief's own steps:
 
-- the page is filed as the record of what happened: `canon/book/improvised/<id>.md` (`npm run book:improvised`);
+- the page is filed as the record of what happened: `gm-book/improvised/<id>.md` (`npm run book:improvised`);
 - a new place picked by the Book is made official with the Map Finder (`places adopt <building>`), or found with it if
   she said "decide later";
 - new people get their world files, and what happened becomes Finished facts from her words.
