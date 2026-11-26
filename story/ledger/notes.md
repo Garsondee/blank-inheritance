@@ -1522,3 +1522,11 @@ summary: The night a young chemist, Manako, fed the Watcher by accident, saw an 
 words: 2026-11-26 · she pressed "Yes, it rang (Recommended)"
 status: done
 did: Part One, section 13, The chemist, and the spine's E-inert-12-dawnflower; the strip is a road at Book Three's audit, once the six know the lab boy was Nobu (92c3cecc). Calder's table is left alone: a bench fire is not one of the city's worst nights.
+
+## C144 · Book One read by the Boss: the line stays one scene at a time; Chapters 3 and 4 become episodes now; investigation scenes keyed room by room, with simple room maps on the stage; a few more fights
+when: 26 Nov 2026
+where: her four answers on the Boss Agent's read of Book One (reviews/book-one-read-2026-11-26.md)
+summary: The line keeps taking one scene at a time, each with its full pass and its report. Chapters 3 and 4 are cut into episodes now, from the plan: the world answers Episodes Three and Four as written, the decks become Episodes Five to Eight and are deepened, and they are answered again after play. Any scene whose objective is investigation, or which asks the players to resolve a complex problem, gets room-by-room depth; and the Foundry module and Stagecraft gain a way to show a simple interior map over a single scene picture, so that one Foundry scene can hold several rooms and the players can see them and choose which to investigate, in the theatre of the mind. Lots of scenes will not need it. A few more fights are added where a level is light, each one plot-critical.
+words: 2026-11-26 · her four answers on the Boss's read of Book One
+status: open
+did: Cards bi-a67.87 (the Plot Agent's pass on Chapters 3 and 4: the world's answers, Episodes Five to Eight, keyed investigation scenes, a few plot-critical fights, the ending's floor and a garrison moment) and bi-yeu.21 (Stagecraft's room maps). In Chapters 1 and 2 each investigation scene is keyed by the line's narrative pass as it comes.
