@@ -1,7 +1,8 @@
-// Tier 3 — the Codex against what Foundry itself will do with it (D098, design/linked-story.md).
+// Tier 3 — the Codex against what Foundry itself will do with it (D098, attic/design/linked-story.md).
 //
 // Foundry cleans every HTML field on the server (common/constants.mjs ALLOWED_HTML_TAGS / ALLOWED_HTML_ATTRIBUTES) and silently
-// drops a tag or attribute it does not allow. Every page of the real Codex is rendered exactly as the sync writes it and every
+// drops a tag or attribute it does not allow. Every page of a Codex with one entry of each page kind (test/fixtures/codex/
+// synthetic.mjs, made up: the old canon went to the attic, D189) is rendered exactly as the sync writes it and every
 // tag and attribute is checked against the real allowlist read out of the local Foundry source; the journal and page data are
 // checked against Foundry's real JournalEntry and JournalEntryPage field names, and the `@UUID` links against the pattern its
 // text enricher uses (client/applications/ux/text-editor.mjs).
@@ -14,17 +15,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildCodexSource } from "../module/blank-inheritance/scripts/core/codex.mjs";
-import { loadModel } from "../tools/story/lib.mjs";
-import { codexFile } from "../tools/story/codex.mjs";
+import { CODEX } from "./fixtures/codex/synthetic.mjs";
 import { buildJournalEntryData } from "../module/blank-inheritance/scripts/core/generators/journal.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const APP = path.join(repoRoot, "foundryvtt", "Foundry Virtual Tabletop", "resources", "app");
 const FOUNDRY_CONSTANTS = path.join(APP, "common", "constants.mjs");
-// the whole canon Codex, built in memory: the shipped file is empty since the old plot left (D154, tools/story/codex.mjs#shippedCodex),
-// and these are checks of how ANY Codex renders, so they run on the biggest one there is
-const codex = codexFile(loadModel());
+// checks of how ANY Codex renders, so they run on one with every kind of page (the shipped file is empty since D154)
+const codex = CODEX;
 
 function startTags(html) {
   const tags = [];
@@ -86,5 +85,5 @@ test("the links on a page match the pattern Foundry's text enricher resolves", a
     assert.match(m[1], /^JournalEntry\.[A-Za-z0-9]{16}\.JournalEntryPage\.[A-Za-z0-9]{16}$/);
     assert.ok(m[2] && m[2].length > 0, "every link has a label");
   }
-  assert.ok(n > 500);
+  assert.ok(n >= 10, `${n} links`);
 });

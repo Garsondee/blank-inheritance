@@ -12,20 +12,12 @@ import { fileURLToPath } from "node:url";
 import { installMockFoundry } from "./support/mock-foundry.mjs";
 import { syncCodex, openCodex, codexJournal } from "../module/blank-inheritance/scripts/foundry/codex.mjs";
 import { CODEX_PATH, codexIds } from "../module/blank-inheritance/scripts/core/codex.mjs";
-import { loadModel } from "../tools/story/lib.mjs";
-import { codexFile } from "../tools/story/codex.mjs";
+import { CODEX, SMALL } from "./fixtures/codex/synthetic.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
-// the whole canon Codex, built in memory (the shipped file is empty since the old plot left, D154): how a big one writes
-const REAL = codexFile(loadModel());
-const SMALL = {
-  version: 1, byCast: { vetch: "section-officer" }, byNpc: {},
-  entries: [
-    { id: "section-officer", type: "entity", kind: "person", title: "The Section Officer", names: [], settled: [{ id: "a.b", text: "Vetch.", status: "decided", known: "some", told: "start" }], open: [], pencil: 0, linked: [], pages: [], scenes: [], threads: [], questions: [] },
-    { id: "who-is-rand", type: "question", kind: "question", title: "Who is Rand?", text: "", answer: null, misdirect: null, raised: null, answered: null, roads: [] },
-  ],
-};
+// made-up Codexes (the shipped file is empty since D154, and the old canon went to the attic, D189): one of each page kind, and two entries
+const REAL = CODEX;
 const withMock = (files, fn) => async () => {
   const { world, uninstall } = installMockFoundry({ moduleFiles: files });
   try { await fn(world); } finally { uninstall(); }
@@ -50,13 +42,13 @@ test("a second sync with canon unchanged writes nothing; a change rewrites it on
   const again = await syncCodex();
   assert.deepEqual([again.skipped, again.reason], [true, "canon has not changed"]);
   assert.strictEqual(codexJournal(), before, "the same document, not a rebuilt one");
-  const changed = { ...SMALL, entries: [{ ...SMALL.entries[0], settled: [{ id: "a.c", text: "Vetch changed.", status: "decided", known: "some", told: "start" }] }, SMALL.entries[1]] };
+  const changed = { ...SMALL, entries: [{ ...SMALL.entries[0], settled: [{ id: "a.c", text: "Fact one, changed.", status: "decided", known: "some", told: "start" }] }, SMALL.entries[1]] };
   const files = { [CODEX_PATH]: changed };
   const { world: w2, uninstall } = installMockFoundry({ moduleFiles: files });
   try {
     await syncCodex();
     const first = codexJournal();
-    assert.ok(first.pages.find((p) => p.text.content.includes("Vetch changed.")));
+    assert.ok(first.pages.find((p) => p.text.content.includes("Fact one, changed.")));
     assert.equal(w2.journal.size, 1);
   } finally { uninstall(); }
   void world;
@@ -80,11 +72,11 @@ test("opening the Codex shows its sheet at the page of the person named, or at t
   await syncCodex();
   const calls = [];
   codexJournal().sheet = { render: async (force, options) => { calls.push([force, options]); } };
-  await openCodex({ castId: "vetch" });
+  await openCodex({ castId: "cast-a" });
   const ids = await codexIds(SMALL);
-  assert.deepEqual(calls[0], [true, { pageId: ids.pageIds.get("entity:section-officer") }]);
-  await openCodex({ type: "question", id: "who-is-rand" });
-  assert.deepEqual(calls[1], [true, { pageId: ids.pageIds.get("question:who-is-rand") }]);
+  assert.deepEqual(calls[0], [true, { pageId: ids.pageIds.get("entity:example-person") }]);
+  await openCodex({ type: "question", id: "example-question" });
+  assert.deepEqual(calls[1], [true, { pageId: ids.pageIds.get("question:example-question") }]);
   await openCodex({ castId: "nobody-at-all" });
   assert.deepEqual(calls[2], [true, {}], "an unknown person opens it at the top");
   await openCodex();
@@ -96,13 +88,13 @@ test("opening the Codex before it has been written writes it first", withMock({ 
   const calls = [];
   const original = globalThis.JournalEntry.create;
   globalThis.JournalEntry.create = async (...args) => { const doc = await original.apply(globalThis.JournalEntry, args); doc.sheet = { render: async (f, o) => calls.push([f, o]) }; return doc; };
-  await openCodex({ castId: "vetch" });
+  await openCodex({ castId: "cast-a" });
   assert.equal(world.journal.size, 1);
   assert.equal(calls.length, 1);
   assert.ok(calls[0][1].pageId);
 }));
 
-test("REAL DATA: the whole Codex writes, with a page for every entry and every link pointing at a page that is there", withMock({ [CODEX_PATH]: REAL }, async (world) => {
+test("a Codex of every page kind writes, with a page for every entry and every link pointing at a page that is there", withMock({ [CODEX_PATH]: REAL }, async (world) => {
   const r = await syncCodex();
   assert.equal(r.pages, REAL.entries.length);
   const journal = codexJournal();

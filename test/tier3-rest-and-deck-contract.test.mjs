@@ -1,4 +1,4 @@
-// Tier 3 — the haunts' event deck and rest (canon/decisions/D050.md), pinned by reading the source. The GM Book runs them
+// Tier 3 — the haunts' event deck and rest (attic/canon/decisions/D050.md), pinned by reading the source. The GM Book runs them
 // since the Scene Runner was retired (bd bi-jrj); the rules are tested in tier1-rest-and-deck.test.mjs and the Book's
 // haunt pages in test/book/haunt.test.mjs.
 

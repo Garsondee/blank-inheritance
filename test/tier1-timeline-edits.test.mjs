@@ -1,5 +1,5 @@
 // Editing the plot timeline, the pure half (module/blank-inheritance/scripts/core/timeline-edits.mjs;
-// design/plot-timeline.md §4 and §5, D070): the fields each kind of item offers, the ops a save sends, what a drag
+// attic/design/plot-timeline.md §4 and §5, D070): the fields each kind of item offers, the ops a save sends, what a drag
 // writes back, the undo of a save, the review queue and what changed between two snapshots.
 import { test } from "node:test";
 import assert from "node:assert/strict";

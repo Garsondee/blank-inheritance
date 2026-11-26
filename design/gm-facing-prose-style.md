@@ -64,7 +64,7 @@ Anything that serves none of the three stays out of the Runner.
 | To keep | Put it in |
 |---|---|
 | Why a beat is built this way | Prep notes (`notes`): the Casebook shows them, the Runner doesn't |
-| A rule about the world | A canon fact in `canon/world/` |
+| A rule about the world | A canon fact in `attic/canon/world/` |
 | What a later scene must not reveal | A canon fact with `told: later`, which `story check` enforces |
 | What changed, and why | The commit message, and the message to Ingram |
 | A rule the Runner can show (required, whole table, free roll) | A data field the Runner shows as a chip |

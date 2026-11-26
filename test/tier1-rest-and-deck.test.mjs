@@ -1,4 +1,4 @@
-// Tier 1 — canon/decisions/D050.md's systems, pure half: the event deck
+// Tier 1 — attic/canon/decisions/D050.md's systems, pure half: the event deck
 // (core/event-deck.mjs) and a night's rest (core/rest.mjs). The spectrum
 // banner (core/scene-spectrum.mjs) was the Scene Runner's and went with it
 // (bd bi-orp); the GM Book draws a haunt's deck and rest itself.

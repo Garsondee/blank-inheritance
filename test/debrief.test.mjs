@@ -1,5 +1,5 @@
 // The debrief (design/session-cycle.md §4; D119): the harvest becomes an evening's digest. Its draft reports and their Finished
-// facts were canon's, and left with it in the canon cut (D189); the old report checker's tests are in test/story/debrief-reports.test.mjs.
+// facts were canon's, and left with it in the canon cut (D189); the old report checker's tests are in attic/test/story/debrief-reports.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -40,8 +40,8 @@ test("the digest says what the harvest holds and what it can't know", () => {
   assert.match(digest(gatherEvening({ date: "2030-01-01" })), /Nothing: no session log/);
 });
 
-// The two tests of the old report checker (tools/story/reports.mjs: a draft report, a Finished fact) moved to
-// test/story/debrief-reports.test.mjs on 26 November 2026, so that they leave with tools/story (D189, the canon cut).
+// The two tests of the old report checker (attic/tools/story/reports.mjs: a draft report, a Finished fact) moved to
+// attic/test/story/debrief-reports.test.mjs on 26 November 2026, so that they leave with tools/story (D189, the canon cut).
 
 test("evenings with no report are found, a report covering its night and the morning after", () => {
   const r = { played: "2027-02-08" };
@@ -74,7 +74,7 @@ test("a page made at the table is in the digest and the report, and files home a
   }
 });
 
-test("the debrief's start is retired with canon/ (D189): it refuses, and writes nothing, so neither canon/book nor canon/reports comes back", async () => {
+test("the debrief's start is retired with attic/canon/ (D189): it refuses, and writes nothing, so neither attic/canon/book nor attic/canon/reports comes back", async () => {
   const { spawnSync } = await import("node:child_process");
   const fs = await import("node:fs");
   const os = await import("node:os");
@@ -90,7 +90,7 @@ test("the debrief's start is retired with canon/ (D189): it refuses, and writes 
     assert.equal(run.status, 1, "start refuses");
     assert.match(run.stderr, /retired with canon\/ \(D189/);
     assert.match(run.stderr, /npm run book:improvised \(into gm-book\/improvised\/\)/, "it says where the pages made at the table go now");
-    assert.deepEqual(there(), before, "no canon/book or canon/reports is made");
+    assert.deepEqual(there(), before, "no attic/canon/book or attic/canon/reports is made");
     assert.deepEqual(fs.readdirSync(harvest), [], "and nothing is written in the harvest either");
     const src = fs.readFileSync(path.join(repo, "tools", "debrief", "debrief.mjs"), "utf8");
     assert.doesNotMatch(src, /"canon", "(book|reports)"/, "no path into the old store is left in it");
@@ -99,7 +99,7 @@ test("the debrief's start is retired with canon/ (D189): it refuses, and writes 
   }
 });
 
-test("the debrief reads nothing of tools/story or canon/: its status lists the harvest's evenings, and canon's reports are gone (D189)", async () => {
+test("the debrief reads nothing of tools/story or attic/canon/: its status lists the harvest's evenings, and canon's reports are gone (D189)", async () => {
   const { spawnSync } = await import("node:child_process");
   const fs = await import("node:fs");
   const os = await import("node:os");

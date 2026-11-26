@@ -295,7 +295,7 @@ test("sceneSetPlan: cleanName is never prefixed — a player-facing pin/journal 
 test("a proposed location match is labelled as proposed rather than asserted", () => {
   // `approximate` (data/schema/scene-set.schema.json) is the schema's own
   // authoritative "this locationRef is a guess" flag -- the Sign-Off's own
-  // P2 check reads it directly (tools/scene-signoff/checklist.mjs). A
+  // P2 check reads it directly (attic/tools/scene-signoff/checklist.mjs). A
   // locationNote's mere existence is NOT that signal, and neither is the
   // word "PROPOSED" appearing in its prose: e1-the-tram-back, e2-as-discussed,
   // e1-assembly and several other scenes all carry a locationNote that states
@@ -306,7 +306,7 @@ test("a proposed location match is labelled as proposed rather than asserted", (
     assert.ok(scene.locationRef, `${scene.id} is flagged approximate but names no locationRef to be approximate about`);
     assert.ok(scene.locationNote, `${scene.id} is flagged approximate but carries no locationNote explaining the guess`);
   }
-  // The call was made on 2026-10-07 (canon/decisions/D065.md; Ingram: "Any
+  // The call was made on 2026-10-07 (attic/canon/decisions/D065.md; Ingram: "Any
   // locations which feel wrong are probably wrong"): the Old Landing is the
   // right district for Flood Tunnel Clearance and The Walk Down, but not the
   // exact chamber, hatch or Dock C the briefs describe, so those entries (and

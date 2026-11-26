@@ -80,7 +80,7 @@ Trackers are kept in the Book's state, so they come home with the evening for th
 
 ## 4. Session X
 
-Session X (`canon/ideas/session-x.md`) tests all three: the players choose where they go, Ingram makes the scene from a
+Session X (`attic/canon/ideas/session-x.md`) tests all three: the players choose where they go, Ingram makes the scene from a
 backdrop, brings on someone made at the table and someone from the compendium, and runs at least one tracker. The
 debrief reports how fast each was and what got in the way.
 

@@ -135,26 +135,8 @@ test("the write-detection regex: distinguishes a real assignment from a read, a 
 // reintroduced by the very mechanism that cites it.
 // ---------------------------------------------------------------------------
 
-// Since 26 November 2026 (D189, the canon cut) the writer is tools/book/seal.mjs, the Book's seal: it left the
-// Sign-Off, whose other files are left behind and must write nothing.
-test("tools/scene-signoff/ writes no authoring at all -- its seal moved to tools/book/seal.mjs", () => {
-  const dir = path.join(repoRoot, "tools", "scene-signoff");
-  const files = jsonFilesIn(dir, ".mjs");
-  assert.ok(files.length >= 4, "expected to actually find the scene-signoff tool files");
-
-  for (const file of files) {
-    const name = path.basename(file);
-    const text = readFileSync(file, "utf8");
-    assert.equal(
-      WRITES_AUTHORING.test(text),
-      false,
-      `tools/scene-signoff/${name} now writes authoring -- only tools/book/seal.mjs may, per ` +
-      `data/schema/common/authoring.schema.json's owner declaration. If this is deliberate, the ownership ` +
-      `declaration and design/scene-signoff.md §3 both have to change first.`
-    );
-  }
-});
-
+// Since 26 November 2026 (D189, the canon cut) the writer is tools/book/seal.mjs, the Book's seal; the rest of the
+// Sign-Off went to the attic (attic/tools/scene-signoff/).
 test("tools/book/: only seal.mjs writes authoring -- every other file is read-only or clean", () => {
   const dir = path.join(repoRoot, "tools", "book");
   const files = jsonFilesIn(dir, ".mjs");

@@ -1044,3 +1044,9 @@ Two rows that did move needed a fix first. `design/episode-one-redesign.md` and 
 | `data/watcher/` | **unsure** | not shipped (deliberately off the sync list); its rules (observations from the children's Recall Knowledge) may be C130's |
 | `tools/scene-thumbs/` | **live** | its 49 thumbnails ship in `module/blank-inheritance/assets/scenes/thumbs/`, read by `foundry/city-layer.mjs` |
 | `data/schema/creature`, `kid`, `frame` | **live** | test fixtures, the module's generators and other schemas' `$ref`s use them |
+
+**Batch 5a** (26 November) moved `canon/`, the story store, the timeline and the Sign-Off. `design/linked-story.md` went
+with them: the Codex it also describes keeps its account in `core/codex.mjs`, and its tests now run on made-up data
+(`test/fixtures/codex/synthetic.mjs`). The module's 12 timeline files (`core/timeline-*.mjs`) and `story-links.mjs` and
+`table-knows.mjs` are not loaded by Foundry (traced from `module.json`); they stay in the module, with their own tests,
+until the Boss decides on them.

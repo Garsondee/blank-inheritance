@@ -1,5 +1,5 @@
 // The plot timeline's model and health strip (core/timeline-model.mjs, core/timeline-health.mjs, core/timeline-eras.mjs;
-// design/plot-timeline.md §4, D070), on small synthetic snapshots of canon.
+// attic/design/plot-timeline.md §4, D070), on small synthetic snapshots of canon.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

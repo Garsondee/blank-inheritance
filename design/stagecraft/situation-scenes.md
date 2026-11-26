@@ -210,8 +210,8 @@ not "what's next?" but "where are they, and what happens if they do that?"
 
 ## 8. A worked example: The Errand, as a situation
 
-*Illustration of the shape only, drawn when The Errand was an old draft (`canon/plan/chapter-01.md`, Scene 7). It has
-since been rebuilt in canon (`canon/scenes/episode-c1e1--the-errand.json`), and the sketch below no longer matches it:
+*Illustration of the shape only, drawn when The Errand was an old draft (`attic/canon/plan/chapter-01.md`, Scene 7). It has
+since been rebuilt in canon (`attic/canon/scenes/episode-c1e1--the-errand.json`), and the sketch below no longer matches it:
 the scene's instrument maker is a *she*, not a *he*, and the scene has no apprentice. Where the two differ, the canon
 scene is the newer. None of this is canon.*
 

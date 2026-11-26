@@ -127,7 +127,7 @@ candidates.
 
 **Added 2026-09-22, when `authoring.status` became the first field with two legitimate owners.**
 `design/scene-signoff.md` gave scenes their own top rung, `live`, written by
-`tools/scene-signoff/seal.mjs` rather than by the Approvals Desk. That is a second writer on a
+`attic/tools/scene-signoff/seal.mjs` rather than by the Approvals Desk. That is a second writer on a
 `lifecycle` field, which is precisely what this document exists to prevent, so it needed either a
 refusal or a rule. The rule:
 
@@ -143,7 +143,7 @@ split must not give up.
 
 Two tests hold it: `assertNotPromotedStatus()` refuses all three advanced values from any other
 caller, and `test/tier1-writer-audit.test.mjs` asserts that exactly one file in
-`tools/scene-signoff/` writes the field and that it delegates the decision to the guarded path rather
+`attic/tools/scene-signoff/` writes the field and that it delegates the decision to the guarded path rather
 than assigning the status itself. The canary earned its keep immediately — it caught a *comment* in
 `board.mjs` that spelled out the pattern it was warning about.
 

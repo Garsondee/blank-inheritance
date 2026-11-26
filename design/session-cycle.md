@@ -5,14 +5,14 @@ for the next session so that I can have fun being a GM."*
 
 Sessions run on Mondays, online with voice. Between two Mondays the work goes round one loop. This document maps each
 step of her loop to what the project already has, says what was built for it on 2026-11-01, and lists what is still
-missing. Her words are in `canon/decisions/D119.md`.
+missing. Her words are in `attic/canon/decisions/D119.md`.
 
 ## 1. The loop, step by step
 
 | | Her step (D119) | What carries it | State |
 |---|---|---|---|
-| a | Brainstorm fun ideas; sketch whole arcs | `/narrative`, `/lore`, `canon/ideas/`, the Timeline | built |
-| b | Outline scenes together; Claude adds the depth | `/plot`, the GM Book pages (`canon/book/`), `design/gm-book.md` | built |
+| a | Brainstorm fun ideas; sketch whole arcs | `/narrative`, `/lore`, `attic/canon/ideas/`, the Timeline | built |
+| b | Outline scenes together; Claude adds the depth | `/plot`, the GM Book pages (`attic/canon/book/`), `design/gm-book.md` | built |
 | c | She reads each scene: approve, or ask for changes. No changes left = **Ink** (a flag in the sand, still editable) | Seal this page (D097), the Timeline's ink/pencil | built |
 | d | Claude keeps the context fresh and becomes a co-GM who writes ahead | The Core, `story research` / `ripple`, **the reports** | reports built 2026-11-01 |
 | e | Systems that build the content in Foundry and save her setup time | `npm run book`, deploy/autosync, Location Editor, NPC generator | built; see §5 |
@@ -63,7 +63,7 @@ Nothing pulls automatically after a session: the debrief pulls when she invokes 
 
 ### The report
 
-`canon/reports/Rnnn.md` (`tools/story/reports.mjs`): a head (`session`, `played`, `episodes`, `scenes`, `players`,
+`attic/canon/reports/Rnnn.md` (`attic/tools/story/reports.mjs`): a head (`session`, `played`, `episodes`, `scenes`, `players`,
 `state: draft | confirmed`) and sections: At a glance · What happened (one `###` per scene) · The players · Choices ·
 What worked · What didn't · Ingram · Finished · Ripples · For next session · Questions still open. A report is to play
 what a decision record is to the plan: her words in it make what is filed from it ink. It is `confirmed` only on her word.
@@ -77,7 +77,7 @@ scene a report covers is marked **played** on the Timeline. The page reads; she 
 
 - ~~The improvised scene tool~~: built 2026-11-01 (design/improvised-scenes.md), and the Map Finder with it
   (design/map-finder.md) for Claude to make any new place official.
-- **Session X** (`canon/ideas/session-x.md`): a fun, simple test session in Kurose for her and two playtesters, that
+- **Session X** (`attic/canon/ideas/session-x.md`): a fun, simple test session in Kurose for her and two playtesters, that
   exercises every system and is debriefed like a real one. The debrief's first real run. Beads card.
 - ~~The roll interpreter~~: reads the GM Book since 2026-11-01 (`liveSceneAt`, `bookSkillsByScene`): each roll is
   checked against the page that was live when it was made.

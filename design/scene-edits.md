@@ -117,7 +117,7 @@ One JSON file per change, `scene-edit-<time>-<random>.json`:
 | `harvest/scene-edits/` (tracked) | every record, byte for byte as pulled, hash-checked | `tools/scene-edits` |
 | `data/campaign/scene-edits.json` (deployed) | the ledger: merged / superseded / done / withdrawn | `tools/scene-edits` only |
 | `data/scene-briefs/`, `data/challenges/` | her words, merged | `tools/scene-edits` (a merge), and me |
-| `canon/scenes/`, `canon/challenges/` | her words, merged, for a scene canon has rebuilt | `tools/scene-edits` (a merge), instead of the row above |
+| `attic/canon/scenes/`, `attic/canon/challenges/` | her words, merged, for a scene canon has rebuilt | `tools/scene-edits` (a merge), instead of the row above |
 
 ## 5. Keeping them
 
@@ -176,26 +176,26 @@ because new words are not old words. It is my rule to say so loudly
 Only one merge runs at a time (a lock in `harvest/scene-edits/`), because several conversations can
 start at once.
 
-### 5.5 A scene under canon: the merge writes into `canon/`, not `data/`
+### 5.5 A scene under canon: the merge writes into `attic/canon/`, not `data/`
 
 Found 2026-09-27, testing this system for real on Scene 0 -- the first scene rebuilt in the new canon
 tree (`attic/design/story-data-refactor.md`), which requires `data/scene-briefs|challenges/<id>.json` to stay
-a byte-identical copy of `canon/scenes|challenges/<id>.json` and errors otherwise. Before this fix, a
+a byte-identical copy of `attic/canon/scenes|challenges/<id>.json` and errors otherwise. Before this fix, a
 merge wrote her words straight into `data/`, same as any other scene. The next routine `story build`
 would have overwritten them with the old canon text -- the one thing this whole system exists to
 prevent -- and canon's own check would then have flagged the resulting mismatch as if it were a mistake
 of mine, with no sign her edit was ever there.
 
 The fix (`tools/scene-edits/edits.mjs#canonFilePath`, `#repoDocs`): before writing, a merge asks whether
-`canon/scenes|challenges/<id>.json` exists for that file. If it does, that is the copy it merges into,
-and `data/` is resynced from canon (`tools/story/lib.mjs#build`) in the same step, so canon's invariant
+`attic/canon/scenes|challenges/<id>.json` exists for that file. If it does, that is the copy it merges into,
+and `data/` is resynced from canon (`attic/tools/story/lib.mjs#build`) in the same step, so canon's invariant
 is never seen broken -- not even between two lines of a script. If it does not, nothing changes: the
 merge writes straight into `data/`, as it always did, for every scene canon has not touched yet. A scene
-already `approved` (canon/README.md) that she then edits is correctly flagged as needing her read again,
+already `approved` (attic/canon/README.md) that she then edits is correctly flagged as needing her read again,
 the same as any other change to it -- an edit is not a review (§9), even hers.
 
 Tested in `test/scene-edits/canon-reconciliation.test.mjs`: a canon-tracked scene's edit lands in
-`canon/`, `data/` matches byte for byte in the same pull, and a second edit right after finds no clash
+`attic/canon/`, `data/` matches byte for byte in the same pull, and a second edit right after finds no clash
 (the merge compares against the canon copy, never a stale `data/` one).
 
 ## 6. Seeing what she changes

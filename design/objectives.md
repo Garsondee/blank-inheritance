@@ -159,9 +159,9 @@ creation), read-only for players like a given one.
 
 ## 7. Authoring
 
-An objective is `canon/objectives/<id>.json` (schema `data/schema/objective.schema.json`), copied to
+An objective is `attic/canon/objectives/<id>.json` (schema `data/schema/objective.schema.json`), copied to
 `data/objectives/` by `node tools/story/story.mjs build`. Its scenes carry the chips. `story check`
-(`tools/story/objectives.mjs`) holds it to the rule:
+(`attic/tools/story/objectives.mjs`) holds it to the rule:
 
 - the giver is in the giving scene's cast, or it came on that scene's handout;
 - its `said` is word for word in that scene (fragments between " … ");
@@ -217,4 +217,4 @@ Manako's way, a requisition against the docket, is revealed in its place. Person
 
 *Related: `design/ux-doctrine.md` (Laws 6, 11, 13, 14, 17, 19; §7a for personal missions' visibility),
 `attic/design/directorate-discipline.md`, `design/haunts.md`, `design/handouts.md`, `design/notebook.md`,
-`design/quests-objectives-and-threads.md`, `canon/decisions/D057.md`.*
+`design/quests-objectives-and-threads.md`, `attic/canon/decisions/D057.md`.*

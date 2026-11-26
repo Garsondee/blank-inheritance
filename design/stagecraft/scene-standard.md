@@ -1,7 +1,7 @@
 # Scene requirements: the Standard
 
 *Drafted 2026-10-01 at Ingram's request. **A proposal**: when she approves it (with her changes), it becomes a
-decision in `canon/decisions/` and version 1 of the Standard. Companions: [`stage.md`](stage.md) (the
+decision in `attic/canon/decisions/` and version 1 of the Standard. Companions: [`stage.md`](stage.md) (the
 stage systems these requirements feed) and [`situation-scenes.md`](situation-scenes.md) (the third kind of scene).*
 
 ---
@@ -226,9 +226,9 @@ How many items are required (R) or recommended (r) for each shape:
   lines present and player-safe; the painting has a well-formed rig; every place is on the floor and clear of the deck; `called` lines and name timings; four degrees on every check; DCs on the level
   table; the likely-moves coverage table; three routes per needed discovery; no dead ends; a cause on every clock
   tick; the "If they…" lint.
-- **Tests** in `test/canon.test.mjs` for each rule, and a leak test for hidden zones and unknown rooms.
+- **Tests** in `attic/test/canon.test.mjs` for each rule, and a leak test for hidden zones and unknown rooms.
 - **`story standard <scene>`**: the report.
-- **Re-read questions for staging**, proposed as R26 to R30 for `canon/reread.md`:
+- **Re-read questions for staging**, proposed as R26 to R30 for `attic/canon/reread.md`:
   - R26 Look at the stage proof. Is any face or key covered, at either screen size?
   - R27 Does every zone's name say what the picture shows there?
   - R28 Could a player tell, from the picture and the labels alone, where they can go?
@@ -277,7 +277,7 @@ Until a scene is rebuilt it runs with the amber badge and a confirm.
 
 ## 9. One standard, not a fourth checklist
 
-- **The re-read** (`canon/reread.md`) stays the method: how Claude reads a scene before Ingram does. Its questions
+- **The re-read** (`attic/canon/reread.md`) stays the method: how Claude reads a scene before Ingram does. Its questions
   are cited by the requirements they check.
 - **The Standard** is the specification: what a scene must contain, by shape.
 - **The Sign-Off** (`scene-signoff.md`): story-data-refactor §15 already proposes that, for canon scenes, Ingram's full

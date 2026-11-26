@@ -232,7 +232,7 @@ scene-edit-sheet, scene-spectrum) are gone with their tests.
 
 Not yet: the Approvals Desk does not read Book pages (the Sign-Off does, §12). The Sign-Off's
 automatic checklist (the board's Completeness checks) reads the old briefs; on a Book page the four passes are run in
-the conversation and recorded with the same commands. `canon/scenes/` still holds the old briefs, which the story tools
+the conversation and recorded with the same commands. `attic/canon/scenes/` still holds the old briefs, which the story tools
 read; the Book's pages have moved on from them (the Episode One rewrite, the prose pass), so the pages are the play
 text and the briefs are what the story tools know.
 
@@ -456,7 +456,7 @@ part.
 ## 17. The old plot's pages are retired (2026-11-23, D154)
 
 The old plot's 33 pages (Episodes One and Two, the haunts), their episode files and `cast.md` moved with `git mv` to
-`quarantine/old-plot/canon/book/`, and their compiled files to `quarantine/old-plot/data/book/`. `canon/book/` now holds
+`quarantine/old-plot/canon/book/`, and their compiled files to `quarantine/old-plot/data/book/`. `attic/canon/book/` now holds
 only its index (no episodes yet) and `reviews/`, for 2.0's pages; the Book builds empty, and the module reads an empty
 index as no episode. Gone with them: `tools/book/playthrough.mjs` and `import-haunts.mjs`, the playthrough test, the
 rig's walk-plan and oracle-coverage tests, and the tests that held old content (Episode One's cues and objective acts,
@@ -466,9 +466,9 @@ played states came from the retired playthrough; 2.0 pages get a plan of their o
 
 What the retirement left to do, all done on 2026-11-23: a backdrop names a Scene Set entry (section 16), 2.0's handouts
 live in the Book (section 18), and Ingram's edit and seal records take any page id in slug form, in any episode folder
-of `canon/book/` (`core/book/edits.mjs`, `seals.mjs`; `test/book/page-ids.test.mjs`).
+of `attic/canon/book/` (`core/book/edits.mjs`, `seals.mjs`; `test/book/page-ids.test.mjs`).
 
-**Objectives, the same day.** The old objectives (`canon/objectives/` and `data/objectives/`) are retired too. The objective
+**Objectives, the same day.** The old objectives (`attic/canon/objectives/` and `data/objectives/`) are retired too. The objective
 chips' mechanism tests (`test/tier4-objectives.test.mjs`, `test/tier1-objectives-pull.test.mjs`) run on sample
 objectives in `test/fixtures/objectives/`; `test/tier2-objectives-canon.test.mjs`, which held the old canon store's
 objectives to D057's rules, is in `quarantine/tests/`. 2.0's objectives need a home the chips can read, and those rules
@@ -513,30 +513,30 @@ person and each landing. A ticked section dims, and comes back to full ink under
 
 ## 20. The Book's own home: gm-book/ (2026-11-26, D189, the canon cut)
 
-The pages, `cast.md`, `index.json`, the handouts and `reviews/` moved with `git mv` from `canon/book/` to
+The pages, `cast.md`, `index.json`, the handouts and `reviews/` moved with `git mv` from `attic/canon/book/` to
 `gm-book/`, at the top of the repo beside `story/`, so that the old plot's store can go to the attic whole. Its own
 folder because the Book is neither the plot (`story/`, the Plot Agent's) nor data (`data/book` is what the build makes,
 and the deploy ships that folder whole), nor module code (`module/` ships whole too, so the pages would go to the
 server a second time beside `data/book`, and every page edit would be a module deploy). The pages never shipped
-themselves, from `canon/` or anywhere: the deploy ships `data/book`, which `npm run book` makes from them, and deploy
+themselves, from `attic/canon/` or anywhere: the deploy ships `data/book`, which `npm run book` makes from them, and deploy
 step 0 writes her edits into them.
 
 - **One name for the home:** `core/book/edits.mjs#BOOK_HOME`. `tools/book/build.mjs#BOOK_DIR` is built from it, and
   so are the record rule (`BOOK_PAGE_FILE`), the improvised pages' folder (`gm-book/improvised/`) and the live check.
 - **Her records keep working:** a record names its page by its path in the repo. One saved before the move names
-  `canon/book/…`, and it is still a Book page: the module accepts both homes, and `tools/book/edits.mjs` merges and seals
+  `attic/canon/book/…`, and it is still a Book page: the module accepts both homes, and `tools/book/edits.mjs` merges and seals
   it into the page at its home now (`pageFileNow`). `test/book/page-ids.test.mjs`, `edits.test.mjs` and `seals.test.mjs`
   hold it.
 - **What changed in what she is served:** each compiled scene's `file` and each episode's `$comment` name `gm-book`
   (18 lines across `data/book/b1c1e1.json` and `e0.json`); every other byte, her pages' text and their hashes
   included, is the same.
-- **The seal left the Sign-Off:** `tools/scene-signoff/seal.mjs` is now `tools/book/seal.mjs`. It loaded the Sign-Off's
-  whole corpus, and through it the old story model of `canon/`, even for her press; now it reads the Book and, for
+- **The seal left the Sign-Off:** `attic/tools/scene-signoff/seal.mjs` is now `tools/book/seal.mjs`. It loaded the Sign-Off's
+  whole corpus, and through it the old story model of `attic/canon/`, even for her press; now it reads the Book and, for
   the passes only, the checklist (`data/campaign/signoff-checklist.json`). The old plot's scenes it also sealed are gone
   (`data/episodes`), so it seals Book pages alone. It is still the one writer of `live`
   (`test/tier1-writer-audit.test.mjs`, `data/schema/common/authoring.schema.json`).
-- **The canon build never fed the Book.** The auto-sync's "canon" step (`tools/story/story.mjs build`) wrote no Book file.
-  Its one reach into the Book was `tools/story/copies.mjs`, which wrote the old plot's facts into `cast.md`'s `knows:`
+- **The canon build never fed the Book.** The auto-sync's "canon" step (`attic/tools/story/story.mjs build`) wrote no Book file.
+  Its one reach into the Book was `attic/tools/story/copies.mjs`, which wrote the old plot's facts into `cast.md`'s `knows:`
   and `next:` lines wherever an old fact named a cast id. Two old facts did, both about one person of 2.0's cast, and they
-  wrote nothing only because that person's entry has neither line. With the pages out of `canon/`, it cannot reach them.
+  wrote nothing only because that person's entry has neither line. With the pages out of `attic/canon/`, it cannot reach them.
 - **Tests:** `test/book/home.test.mjs`.

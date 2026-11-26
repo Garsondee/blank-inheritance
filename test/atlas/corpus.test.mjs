@@ -33,7 +33,7 @@ test("every place a Book scene uses is somewhere a token can stand", () => {
 });
 
 // The canon cut (D189, 26 November 2026): the Atlas reads 2.0's places, story/ledger/places.md and data/locations, where it read
-// canon/world's place files.
+// attic/canon/world's place files.
 test("the story's places record names each place the live map has, by its data/locations id, and the Atlas reads it there (D189)", async () => {
   const fs = await import("node:fs");
   const os = await import("node:os");

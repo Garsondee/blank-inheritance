@@ -1,5 +1,5 @@
 // The plot timeline's other ways in, the pure half (module/blank-inheritance/scripts/core/timeline-views.mjs and the
-// model's "not placed" list; design/plot-timeline.md §4, D070, D079): most of the story is not an event in time, so
+// model's "not placed" list; attic/design/plot-timeline.md §4, D070, D079): most of the story is not an event in time, so
 // every fact must be reachable by who it is about, by what is still undecided, by search, and by what the strip could
 // not place.
 import { test } from "node:test";

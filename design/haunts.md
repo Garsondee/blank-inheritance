@@ -1,6 +1,6 @@
 # Haunts
 
-*A type of scene, begun 2026-09-29 (`canon/decisions/D050.md`, `D051.md`). The ten night rests at the end of Episode
+*A type of scene, begun 2026-09-29 (`attic/canon/decisions/D050.md`, `D051.md`). The ten night rests at the end of Episode
 One are the first haunts.*
 
 > "Make a good foundation for a new type of scene based on a location the group often come back to." ... "we're not
@@ -146,11 +146,11 @@ only the ones that are actually a fight rather than, say, a chase or a scare.
 
 Alongside the ten named rests, a player can choose "somewhere new" instead: they don't know what they'll get or
 where they'll go. `haunt.discovery: true` marks a haunt as reachable this way; `haunt.oneTime: true` marks one that
-plays once rather than becoming a repeatable haunt (the first night's Magic Show, `canon/scenes/discovery--the-magic-show.json`).
+plays once rather than becoming a repeatable haunt (the first night's Magic Show, `attic/canon/scenes/discovery--the-magic-show.json`).
 Discovered places carry riskier and more powerful buffs, debuffs and encounters than the ordinary ten. A discovery
 that survives its first visit and isn't one-time becomes an eleventh (twelfth, ...) ordinary haunt going forward.
 The world-map wiring for offering "somewhere new" as a destination (`core/departures.mjs`'s `mystery` flag already
-exists for this) is not yet built — see `canon/plan/chapter-01.md`.
+exists for this) is not yet built — see `attic/canon/plan/chapter-01.md`.
 
 ## 2026-11-22: a regular's attitude lives in the attitude ledger
 

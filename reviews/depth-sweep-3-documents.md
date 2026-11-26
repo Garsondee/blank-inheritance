@@ -18,7 +18,7 @@ ledger is weighed a step higher than the same slip in a study, because the ledge
 acef51b8's DEPTH.md, 12,567 lines. Each finding also quotes the text.
 
 **Sources used:** DEPTH.md, `reviews/plot-2.0/ledger/`, the two sweeps, and the documents in scope. No old material
-was opened (D76): not canon/ beyond canon/book/, not the story files in data/, not design/ or ideas/, quarantine/ or
+was opened (D76): not attic/canon/ beyond attic/canon/book/, not the story files in data/, not design/ or ideas/, quarantine/ or
 reviews/plot-2.0/archive/.
 
 **Section 7 of the second sweep waits on Ingram** (a recruit of a Starfinder people and the marker; a mitflit
@@ -47,7 +47,7 @@ In the Boss's order, most-read first, in stretches, each reported when it ends:
 
 1. The ledger: cards.md, voices.md, secrets.md, spine.md and facts.md, about 43,000 words. Read whole, every record
    checked against DEPTH.md where it states a fact, a trait or a holder.
-2. The live Book pages: canon/book/e0/, canon/book/b1c1e1/ and cast.md, each against its scene in DEPTH.md.
+2. The live Book pages: attic/canon/book/e0/, attic/canon/book/b1c1e1/ and cast.md, each against its scene in DEPTH.md.
 3. The scene working files, scenes/*.md: the live scenes first, then Assembly, Kamo-ya and the beetle races.
 4. The studies, for stale facts only.
 5. The GM notes on the 21 NPC sheets in data/npcs/, each against that person's whole story.
@@ -164,7 +164,7 @@ The read-aloud matches DEPTH.md word for word wherever both have it, and so do t
 choices pass finds the pages as well covered as their scenes: every lever has its landing, and a table that nobody
 plans for (a player away, nobody on the ferry, a recruit by another road) has a line.
 
-#### Episode 0 (canon/book/e0/)
+#### Episode 0 (attic/canon/book/e0/)
 
 - **01-the-induction.md L54: "The ten backgrounds as sf2e items are bd bi-a67.9.1, the NPC Agent's."** The Boss's
   seed: a card number and an agent named on a page she reads at the table. The other sentences of that lever are the
@@ -172,7 +172,7 @@ plans for (a player away, nobody on the ferry, a recruit by another road) has a 
 - The page and DEPTH.md otherwise agree throughout. The players' page still promises "twenty to forty of those
   evenings", the second sweep's question 3, which waits on her; left alone.
 
-#### Episode One (canon/book/b1c1e1/)
+#### Episode One (attic/canon/book/b1c1e1/)
 
 - **01-cold-open-first-light.md L41 and L53, and cast.md L8 and L21: "Hyuck Bonebox", "Anabala Macthata".** Neither
   surname is in DEPTH.md or the cards. The card's rule is that "a name belongs to one card", and that "a card says

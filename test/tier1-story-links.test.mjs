@@ -1,4 +1,4 @@
-// The story's web (module core/story-links.mjs, design/linked-story.md, D098): what words are linked to what, and the
+// The story's web (module core/story-links.mjs, attic/design/linked-story.md, D098): what words are linked to what, and the
 // graph that gathers every written-down link with the links read from words. Pure, so these tests hand it small canons.
 import { test } from "node:test";
 import assert from "node:assert/strict";

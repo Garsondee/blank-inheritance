@@ -10,7 +10,7 @@ Six player agents and one GM agent, each at its own browser seat in a real local
 
 **Two goals, in her order.** (1) Does every surface work, and read clearly, in the hands of someone who was never shown how? (2) Where does the material strand a player, or make the GM invent?
 
-**What it is not.** It is not a Sign-Off pass and grades nothing. Nothing here marks a scene `live` or approved, and no finding edits `data/`, `canon/` or a scene of hers (`design/scene-signoff.md`, `design/scene-edits.md`). It produces evidence those passes can use.
+**What it is not.** It is not a Sign-Off pass and grades nothing. Nothing here marks a scene `live` or approved, and no finding edits `data/`, `attic/canon/` or a scene of hers (`design/scene-signoff.md`, `design/scene-edits.md`). It produces evidence those passes can use.
 
 **Where it sits.**
 - `design/scene-simulation-testing.md` (2026-09-09) ran one mind playing all seven roles on paper, with a cross-check against the live panel. It found four of five predicted content gaps and no UI bug. Its two weaknesses are what this fixes: one mind leaks what it knows from role to role, and a mind that never touches the interface cannot be confused by it. This keeps that document's personas, its predictions-first rule, its curveballs and its split of "table feel" from "UI/UX".
@@ -51,7 +51,7 @@ Six player agents and one GM agent, each at its own browser seat in a real local
 | P5 | QUIET ONE | never played, reads everything slowly | reduced motion on; 150 ms latency, 5 Mbit/s (a remote player) | every optional field left blank, no portrait | the reduced-motion opening; reconnect; the saved draft (reload mid-form); Papers |
 | P6 | CHAOS AGENT | any | 1920 x 1080 | a very long name with emoji; a real portrait upload as a plain Player (A-7) | Page 6's upload and crop; double clicks; browser Back; closing windows mid-action; chalk |
 
-The GM agent is competent, prepared and honest about gaps. It sees what the module gives a GM (the GM Book, the console and palette, NPC cards, the intake whispers) and nothing from `design/`, `canon/` or the Casebook; a GM who has to leave Foundry to find something has found a gap. A second run can swap in a GM who never saw the module.
+The GM agent is competent, prepared and honest about gaps. It sees what the module gives a GM (the GM Book, the console and palette, NPC cards, the intake whispers) and nothing from `design/`, `attic/canon/` or the Casebook; a GM who has to leave Foundry to find something has found a gap. A second run can swap in a GM who never saw the module.
 
 ## 4. The rig
 
@@ -85,7 +85,7 @@ The GM agent is competent, prepared and honest about gaps. It sees what the modu
 
 ## 5. Who may read what
 
-| | Persona brief | Own seat | Public table | Own memory | Repo (`data/`, `canon/`, `design/`) | GM-private log | `eval` |
+| | Persona brief | Own seat | Public table | Own memory | Repo (`data/`, `attic/canon/`, `design/`) | GM-private log | `eval` |
 |---|---|---|---|---|---|---|---|
 | Player | yes | yes | public, and whispers to them | yes | **no** | no | no |
 | GM | yes | yes | all | yes | **no** | yes | no |
@@ -185,7 +185,7 @@ One line of JSON per finding in `findings.jsonl`:
 
 **The bypass ladder** (when a seat or the scene is blocked): 1. retry the same action; 2. reload the seat; 3. another route (keyboard, palette, the other window); 4. a GM-side workaround (Admin: jump to the scene, set the clock); 5. an orchestrator fix-up with `eval`, the exact code recorded. Every rung is a finding, never lower than the rung's number would suggest (rung 4 or 5 is at least S1).
 
-**Material findings** are filed against the project's own vocabulary so they land where it already files things: the scene-audit categories (`design/scene-audit.md`), Sign-Off checks, and the re-read questions by number (R9, R10 and the others `canon/reread.md` carries). *"The GM improvised here"* is the strongest single signal, counted by beat: a cluster of `improv` entries on one beat is a hole in the scene.
+**Material findings** are filed against the project's own vocabulary so they land where it already files things: the scene-audit categories (`design/scene-audit.md`), Sign-Off checks, and the re-read questions by number (R9, R10 and the others `attic/canon/reread.md` carries). *"The GM improvised here"* is the strongest single signal, counted by beat: a cluster of `improv` entries on one beat is a hole in the scene.
 
 ## 8. The report
 
@@ -407,4 +407,4 @@ earlier choice the walk did not make, as they should. Two more walker faults wer
 combat away while the setup was still rolling the creatures' initiative, and it counted a paper already filed by an
 earlier run as not filed.
 
-*Related: `design/scene-simulation-testing.md` (the narrated version, the personas and the predictions rule this builds on), `design/testing-strategy.md` (the tiers; §5 is stale), `design/admin-panel.md` (the reset, snapshots and autopilot this relies on), `design/launch-checklist.md` (the gates the verdict is written against), `design/induction-terminal.md` and `design/induction.md` (what Induction is), `canon/plan/chapter-01.md` (Episode One's scenes in play order), `design/scene-signoff.md` and `design/scene-edits.md` (what the run must not touch), `tools/overlay-check/` and `tools/check-console/live-check.mjs` (the harness idioms reused), the memory notes `live-server-testing`, `foundry-test-cleanup` and `scene-quality-ratchet`.*
+*Related: `design/scene-simulation-testing.md` (the narrated version, the personas and the predictions rule this builds on), `design/testing-strategy.md` (the tiers; §5 is stale), `design/admin-panel.md` (the reset, snapshots and autopilot this relies on), `design/launch-checklist.md` (the gates the verdict is written against), `design/induction-terminal.md` and `design/induction.md` (what Induction is), `attic/canon/plan/chapter-01.md` (Episode One's scenes in play order), `design/scene-signoff.md` and `design/scene-edits.md` (what the run must not touch), `tools/overlay-check/` and `tools/check-console/live-check.mjs` (the harness idioms reused), the memory notes `live-server-testing`, `foundry-test-cleanup` and `scene-quality-ratchet`.*

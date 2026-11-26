@@ -41,7 +41,7 @@ shops in a real city, and the story's places are its own. Only the use is kept.
 5. **Adopt.** `places adopt <building> --id <id> --name ...` makes it official in one step:
    - `data/locations/<id>.json`, with the exact outline, `drafted`, through the same bridge a Location Editor drawing
      goes through (`from-handoff.mjs`, `apply_geometry.py`), its region found, and the region's contents list updated;
-   - the canon place file `canon/world/<id>.md` (`kind: place`, `names:`), which a scene must have to be set there;
+   - the canon place file `attic/canon/world/<id>.md` (`kind: place`, `names:`), which a scene must have to be set there;
    - optionally the scene placed at it (`--scene`), as the Location Editor's Story tab does;
    - the arrival test run again from every place named with `--from`, and printed.
 6. **Show her.** The contact sheet and the close-up go in the reply, with the route times. She can move it in the
@@ -58,7 +58,7 @@ shops in a real city, and the story's places are its own. Only the use is kept.
 | `show <building> [--image <png>]` | one building: kind, use, storeys, area, region, the places around it, the nearest street, whether a place already sits on it |
 | `route <from> <to>` | the journey, with the game's router and the Journeys checks; each end a place id, a building id or `x,y` |
 | `adopt <building> --id <id> --name <name> [--kind --tags --summary --player-facing --gm-only --fields <json>] [--scene <slot>] [--from a,b] [--dry-run]` | the location, the region list, the siting, the arrival tests; the place's story goes in `story/ledger/places.md` |
-| `adopt ... --no-canon` | the same: still accepted, and changes nothing. Until the canon cut (D189) adopt also wrote a canon place file, `canon/world/<id>.md`, unless told this; it never does now |
+| `adopt ... --no-canon` | the same: still accepted, and changes nothing. Until the canon cut (D189) adopt also wrote a canon place file, `attic/canon/world/<id>.md`, unless told this; it never does now |
 | `adopt <building> --id <place> --resite [--note <why>] [--dry-run]` | moves a `drafted` place onto this building, keeping its id, its words and every link to it (scenes, travel points, canon); a promoted place or a region is refused. Before moving one, read its `authoring.note`: a place Ingram picked herself stays hers (the Paper Lantern, 2026-11-21) |
 | `uses [--near ... --within ...]` | what uses exist around a point, to know what to ask for |
 

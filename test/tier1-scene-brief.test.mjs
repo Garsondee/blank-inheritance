@@ -456,7 +456,7 @@ test("a run stored before nudges existed (no `adjust`) reads exactly as it did",
 // In rebuilt around each player's own opening -- look, first shot, a small
 // problem on the way in, the skill they used, a roll against a normal DC, and
 // a few sentences of how it went, told by the player.
-// 2026-09-27, after Ingram's full read (canon/decisions/D048.md): Scene 0 is the one scene with no skill rolls and no
+// 2026-09-27, after Ingram's full read (attic/canon/decisions/D048.md): Scene 0 is the one scene with no skill rolls and no
 // questions, and it builds mystery: the four founders are not named, and the prophecy, where the rift stopped and
 // Cicada all come later. The Recall Knowledge answers the first re-read had added are gone.
 test("emptyRunState carries a results bag for each character's own result, apart from ticked (2026-10-04, D059)", () => {

@@ -1,4 +1,4 @@
-// Plain-words dates for canon's `when:` field (design/plot-timeline.md §3, D070). Ingram edits these by hand, so every
+// Plain-words dates for canon's `when:` field (attic/design/plot-timeline.md §3, D070). Ingram edits these by hand, so every
 // form must read back exactly as it was written, and every mistake must say what the words should look like.
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -1,4 +1,4 @@
-// Tier 1 — haunts (canon/decisions/D051.md): the rumour mill's deal
+// Tier 1 — haunts (attic/canon/decisions/D051.md): the rumour mill's deal
 // (core/rumours.mjs), event kinds, episodes and the header alert
 // (core/event-deck.mjs) and the regulars' attitudes (core/haunt-regulars.mjs).
 

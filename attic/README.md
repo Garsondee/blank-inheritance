@@ -110,3 +110,16 @@ the auto-sync paused.
 | `design/induction-backgrounds.md` | A canon-era proposal (canon D066, 7 Oct) for the Induction's backgrounds | 2.0's backgrounds (`data/backgrounds/`, 23 Nov) were made without it; only an old data note named it |
 | `data/campaign/naming-placeholders.json`, `data/schema/naming-placeholders.schema.json` | Things that needed names (Sep), and its schema | By its own status line merged into `open-questions.json` on 19 Sep; nothing read it |
 | `data/schema/antagonist.schema.json`, `claimant-guidelines.schema.json`, `faction.schema.json`, `gm-notes.schema.json`, `hangar.schema.json`, `manga-issue.schema.json` | The schemas of data that went to the attic in batches 4 and 5 | They validated no file; `test/tier2-authoring-lifecycle.test.mjs` dropped its antagonist and faction entries |
+
+## Batch 5a: the canon cut, the old story store and the Sign-Off (26 November 2026)
+
+After the Book Agent cut every live path to them (D189 batch 5, steps 1 to 3; `test/canon-cut.test.mjs` follows the live
+entry points and fails if one reaches the attic), with the auto-sync paused.
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `canon/` | The old plot's store (30 Sep to 25 Nov, 349 files): its people and places (`world/`), the canon-era decisions D001 to D124 (`decisions/`), ideas, plan, questions, threads, the old Core, the filing rules, the loose-file judge and the re-read | Old plot (D76). The GM Book's pages left for `gm-book/` and her story talk for `story/sources/` first (steps 1 and 2) |
+| `tools/story/` (35 files), `test/story/` (19), `test/canon.test.mjs`, `test/tier1-table-knows.test.mjs`, `test/tier1-timeline-brief.test.mjs`, `test/tier1-timeline-play.test.mjs` | The linked story store (canon D098): the canon model, its build into data, its checks, the old edit hook, the briefs and the reports, and the tests that read it | Canon era (D76); nothing live runs it since step 3. `tools/story/pre-edit.mjs` is now a forwarding stub to `tools/house/pre-edit.mjs`, for sessions still holding the old hook config |
+| `tools/timeline/` (18), `test/timeline/` (9), `design/plot-timeline.md` | The plot timeline: her page for editing canon on one timeline, its server, and its design | Canon era; `npm run timeline` went with it. Its gitignored copy and state stay at `tools/timeline/` until someone deletes them |
+| `tools/scene-audit/`, `tools/scene-signoff/` (9), `reviews/README.md`, `test/tier1-signoff.test.mjs`, `test/tier2-signoff-board.test.mjs` | The canon-era scene audit, the Sign-Off and its board, and their tests | Retired with `/signoff` (quarantine/README.md); the seal it held moved to `tools/book/seal.mjs` (step 1), and the writer audit dropped its Sign-Off case |
+| `design/linked-story.md`, `design/narrative-agent.md` | The linked story store's design, and the retired Narrative Agent's | The store went above; the live Codex keeps its own account in `module/blank-inheritance/scripts/core/codex.mjs` |

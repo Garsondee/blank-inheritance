@@ -1,4 +1,4 @@
-// The plot timeline's axis (core/timeline-axis.mjs; design/plot-timeline.md §4, D070): one strip of eras, each with
+// The plot timeline's axis (core/timeline-axis.mjs; attic/design/plot-timeline.md §4, D070): one strip of eras, each with
 // its own plain scale, a labelled break between them, and a round trip from position to pixel and back.
 import { test } from "node:test";
 import assert from "node:assert/strict";

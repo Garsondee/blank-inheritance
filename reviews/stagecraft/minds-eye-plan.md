@@ -57,7 +57,7 @@ One Foundry scene and one Stagecraft stage per glimpse, six in all, plus the ope
 The bridge takes a stage's people from the scene brief its scene-set entry names (`briefRef`, through
 `foundry/stage-cast.mjs#loadBrief` and `data/scene-briefs/`). The old briefs are retired and 2.0 scenes are Book pages,
 whose `backdrop:` names a `briefRef`. So, for a 2.0 stage: where does its cast come from (the Book page's cast cards,
-`canon/book/cast.md`), and what does `backdrop:` name when there is no brief? Agree this with the Book Agent before
+`attic/canon/book/cast.md`), and what does `backdrop:` name when there is no brief? Agree this with the Book Agent before
 stage 5.
 
 **Settled with the Book Agent, 23 November.** (a) A 2.0 stage's cast is the live Book page's `cast:`, resolved through

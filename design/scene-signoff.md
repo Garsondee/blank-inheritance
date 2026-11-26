@@ -107,7 +107,7 @@ them.
 ### Who may write it
 
 `authoring.status: "live"` and the `review` block have exactly one legal writer:
-`tools/scene-signoff/seal.mjs`, through `seal()` in `core/promote.mjs`. This is declared in
+`attic/tools/scene-signoff/seal.mjs`, through `seal()` in `core/promote.mjs`. This is declared in
 `data/schema/common/authoring.schema.json`'s owner `$comment` and enforced by
 `test/tier1-writer-audit.test.mjs`, the same canary that guards the Desk's own values.
 `assertNotPromotedStatus()` now refuses `live` alongside `sound` and `final`, so no generator, sync
@@ -655,7 +655,7 @@ Next up:  episode-c1e1--the-road-in  (The Road In)
 Eleven scenes with nowhere to happen, five dangling `npcRef`s (`clerk`, `storekeeper`,
 `civil-defence-instructor`, `night-stand-cook`, `crew-chief`), two reveal beats with no read-aloud
 written, one missing outro transition, and two scenes with no skilled check — one of which is
-deliberate and will be waived. **Every one of those is a real finding, and `tools/scene-audit/audit.mjs`
+deliberate and will be waived. **Every one of those is a real finding, and `attic/tools/scene-audit/audit.mjs`
 reports all eleven Episode One scenes clean.** The two tools are not redundant: that one asks whether
 a scene is well-built, and this one asks whether it is finished.
 
@@ -686,7 +686,7 @@ audit found one skill sitting on 66% of all checks while every individual scene 
 
 ### What this is beneath, and above
 
-- **Above `tools/scene-audit/audit.mjs`** — that is the mechanical critique and runs inside pass 2.
+- **Above `attic/tools/scene-audit/audit.mjs`** — that is the mechanical critique and runs inside pass 2.
   It cannot tell you whether a scene is any good, and a clean report from it is not evidence.
 - **Beneath `design/scene-simulation-testing.md`** — the expensive self-play protocol. Escalate to it
   when a pass cannot settle whether something works at the table. Rare, and not required.
@@ -727,10 +727,10 @@ Growth should mean *replacing* weak checks more often than adding new ones, and 
 
 ## 9. Status
 
-**The process is in use; the tooling is built.** `tools/scene-signoff/` (console, seal path, the
+**The process is in use; the tooling is built.** `attic/tools/scene-signoff/` (console, seal path, the
 Place renderer), `data/campaign/signoff-checklist.json` (version 7, dated 2026-10-04), the `live` rung and
 the `review` block in `authoring.schema.json`, `seal()` in `core/promote.mjs`, and the tests in
-`test/tier1-signoff.test.mjs` and `test/tier2-signoff-board.test.mjs` all exist and run.
+`attic/test/tier1-signoff.test.mjs` and `attic/test/tier2-signoff-board.test.mjs` all exist and run.
 
 No scene is `live`. The Road In went through the first dry run on 2026-09-22 and was sealed (checklist v5); that seal no
 longer counts, because the scene was rewritten whole on 2026-10-01 (`reviews/` keeps the record). Since
