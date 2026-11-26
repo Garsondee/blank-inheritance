@@ -54,36 +54,6 @@
       "port": 30177
     },
     {
-      "name": "plot-timeline",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "tools/timeline/serve.mjs"
-      ],
-      "port": 4193
-    },
-    {
-      "name": "plot-timeline-sandbox",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "tools/timeline/serve.mjs",
-        "--sandbox",
-        "--port",
-        "4194"
-      ],
-      "port": 4194
-    },
-    {
-      "name": "plot-timeline-copy",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "tools/timeline/serve.mjs",
-        "copy",
-        "--port",
-        "4195"
-      ],
-      "port": 4195
-    },
-    {
       "name": "plot-reader",
       "runtimeExecutable": "node",
       "runtimeArgs": [

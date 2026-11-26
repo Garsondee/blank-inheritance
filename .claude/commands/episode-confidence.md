@@ -139,5 +139,5 @@ When she says she has graded:
    ```
 
    This appends the scorecard to `design/playtests/copilot-scorecard.md`.
-3. Then fix what she graded useful, scene by scene, through the normal rules (canon first, `story build`, the re-read, tests,
-   `npm run deploy`).
+3. Then fix what she graded useful, scene by scene, through the normal rules (the plot through the Plot Agent and `story/DEPTH.md`, the Book through the Book Agent, tests; the
+   auto-sync deploys, and only the Boss commits).

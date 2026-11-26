@@ -22,8 +22,8 @@ story, and never for how to work.
   when the Boss has confirmed it there (D153). Questions for Ingram go to the Boss with their context, and plot is told
   to her from the ground up. Plot holes are hunted in every scene: small ones fixed and reported, big ones solved with
   her (C71, D157).
-- **Old material is a possible pathogen** (D76): the old plot in `canon/` (the GM Book's pages left it for
-  `gm-book/` on 26 November, D189), the story files in `data/`, the story documents in `design/`,
+- **Old material is a possible pathogen** (D76): the old plot, in the attic since 26 November (`attic/canon/`, D189;
+  the GM Book's pages left it first, for `gm-book/`), the story files in `data/`, the story documents in `design/`,
   `quarantine/`, the attic (`attic/`: everything that left the house, D189, `ideas/` among it), and `story/archive/`. Don't open it by default, never copy its wording, and
   never let it correct DEPTH.md. Memory notes filed under "Old plot only" are the same. Technical documents about the
   modules and tools are not old material: they are the reference for how things work.
