@@ -1440,40 +1440,40 @@ when: 26 Nov 2026
 where: her message to the Boss Agent, answering its report that attic batches 4 and 5 would wait for the weekly usage reset
 summary: The Boss holds back less than it fears it must: usage runs lower than it expects. The house's reorganisation (D189) is to be completed now, the attic's last batches and the tidy-up with them.
 words: 2026-11-26 · "Continue going. You do not use as much usage as you fear. We need to get this migration and tidy up complete."
-status: open
-did: Batch 4 (the shipped data nothing reads) to the QA Agent, with the auto-sync paused; batch 5, the canon cut, begun with its first step. The Boss's role note and her taste file now say never to park planned work for the weekly reset. Open until D189 is done (card bi-a67.83).
+status: done
+did: The migration and the tidy-up are finished, and nothing was parked: D189's batches (79a56c85 to 59953b2f, by the QA and Book Agents), the old plot deleted for good (eb42d257, C135), the board's clean slate (46b7bcef, C136) and story/'s tidy (6f3519c8 to 3aaa87bd, C137). Card bi-a67.83 is closed. Its last child, removing the forwarding stub tools/story/pre-edit.mjs once every session has restarted, is bi-a67.83.1.
 
 ## C134 · The canon cut: Launch Control and four dormant features retire; her story-talk record moves beside the plot
 when: 26 Nov 2026
 where: her answers to the Boss Agent's three questions for the canon cut (D189, batch 5)
 summary: Launch Control, her control-panel mod of October, switched off and reading the old canon, retires to the attic. So do all four dormant features of the old plot: the propaganda manga, the music lab, the haunts pull and the Service Agreement page. Her story-talk record, canon/sources/S002.md, moves to story/sources/S002.md, and the line of her global CLAUDE.md that names it changes to match.
 words: 2026-11-26 · she pressed "Retire to the attic (Recommended)"; "All of them."; she pressed "Move it and update the line (Recommended)"
-status: open
-did: Launch Control and the four features go to the QA Agent's next batch. The Boss moves canon/sources and updates its readers and her global CLAUDE.md's line. Card bi-a67.83.
+status: done
+did: Her story-talk records moved to story/sources/, with their readers and her global CLAUDE.md's line (6b9c0f2f). Launch Control and the four dormant features went to the attic (7081f9d8), and canon, the story store, the timeline and the Sign-Off followed in batch 5a (e4a53b17), with CLAUDE.md, two commands and launch.json pointed away from them (32694959).
 
 ## C135 · The old plot is deleted for good; its cards close; the old ideas go; the old marketplace and build outputs go
 when: 26 Nov 2026
 where: her answers to the Boss Agent's four questions after the QA Agent's board review (D189)
 summary: The board's cards about the old plot's Episodes One and Two close as retired. The old plot itself, in the attic since the reorganisation, is deleted for good, as her D108 once asked; git history keeps it. Neither the cast arcs (bi-ies) nor Session X (bi-lfb.10) is wanted for 2.0. Launch Control's old plugin marketplace leaves Claude Code's settings, and the retired tools' rebuildable build outputs are deleted.
 words: 2026-11-26 · she pressed "Close them (Recommended)"; she pressed "Delete it for good"; "Neither."; she ticked "Old marketplace entries" and "Old build outputs"
-status: open
-did: 28 cards closed (bi-bm3 and its open children, bi-dah.9, bi-dah.10.1 to .7 and .10.10, bi-ies, bi-lfb.10). The marketplace entries removed from .claude/settings.local.json and ~/.claude/plugins/known_marketplaces.json. The music lab's renders and the timeline's and Casebook's outputs deleted (about 40 MB); the music lab's source audio and the timeline's saves log kept, since they are not rebuildable. The server's 26 leftovers pruned. The old plot's deletion goes to the QA Agent, with a manifest so the deploy's guard still refuses a resurrected copy; bi-mc4 closes with it.
+status: done
+did: 28 cards closed (bi-bm3 and its open children, bi-dah.9, bi-dah.10.1 to .7 and .10.10, bi-ies, bi-lfb.10). The marketplace entries removed from .claude/settings.local.json and ~/.claude/plugins/known_marketplaces.json. The music lab's renders and the timeline's and Casebook's outputs deleted (about 40 MB); the music lab's source audio and the timeline's saves log kept, since they are not rebuildable. The server's 26 leftovers pruned. The old plot was deleted for good by the QA Agent, with a manifest so that the deploy's guard still refuses a resurrected copy (eb42d257), and bi-mc4 closed with it.
 
 ## C136 · The board, a clean slate: every card reviewed from the oldest, the stale deleted, the rest reorganised
 when: 26 Nov 2026
 where: her message to the Boss Agent, after the attic was finished
 summary: Go through every card on the board, oldest first. Delete what is suspected stale; reorganise what is not. She wants a clean slate.
 words: 2026-11-26 · "You should probably go through every bead and reorganise them. Start with the oldest and just delete things you suspect of being stale. If it's not stale then it needs to be reorganised. I'm looking for a clean slate here."
-status: open
-did: The QA Agent at max, after a snapshot of the whole board into attic/board/ so that a deleted card can be recovered (bd delete is permanent). The Boss commits.
+status: done
+did: The QA Agent, at max, after a snapshot of the whole board (attic/board/2026-11-26-before-the-clean-slate.jsonl; 46b7bcef): every card reviewed from the oldest, the stale deleted, the rest reorganised, and the session-start line showing only open epics (94db1ee1). Her decision cards were then answered in five rounds (C139), and the board shows none waiting on her.
 
 ## C137 · story/ tidied as the Plot Agent proposed: three studies to references/, RIFTS and FOUNDERS merged into DEPTH.md, RECOMMENDATIONS to the attic
 when: 26 Nov 2026
 where: her answer to the Boss Agent, after the Plot Agent's table of story/'s 21 pages
 summary: Keep fourteen pages where they are. GM-CORE, KINGMAKER and SF2E-ADVENTURE-COMPARISON move to story/references/. RIFTS and then FOUNDERS are merged into DEPTH.md by edition, each read back and rippled, then go to the attic. RECOMMENDATIONS goes to the attic now. README is rewritten last as the folder's index. Decisions whose in: names a moved page are re-locked under this note.
 words: 2026-11-26 · she pressed "Yes, as proposed"
-status: open
-did: The Plot Agent, at max, one step per commit by the Boss.
+status: done
+did: Step 1, the three studies to references/ (6f3519c8). Step 2, RECOMMENDATIONS to the attic (1dd8a524). Step 3a, RIFTS merged and sent to the attic, with D191 and two small plot holes mended (69b93b06; E0 re-sealed, 45cf69ad). Step 3b, FOUNDERS merged and sent to the attic, its undecided threads waiting there under C56 and C57 (9e9ecc38). Step 4, the README rewritten as the folder's index (3aaa87bd). Decisions that named a moved page were pointed to its new place in each step, and REWRITE.md's list followed (5c19b62c).
 
 ## C138 · A mitflit recruit counts as one of Golarion's own peoples, the one exception to her rule of 26 September
 when: 26 Nov 2026
