@@ -1055,3 +1055,7 @@ until the Boss decides on them.
 and the old-plot check aimed at it, and took the module's dead code with it, by the Boss's word: the 12 timeline files,
 `story-links.mjs`, `table-knows.mjs` and `demo-party.mjs`, with their seven tests. The load graph from `module.json` is
 the same 290 files before and after. `core/scene-brief.mjs` stays: it loads, through `foundry/stagecraft-bridge.mjs`.
+
+**Batch 5c** (26 November) moved `data/campaign/told-facts.json` and its schema into the attic: every reader the
+inventory found (`tools/story/lib.mjs`, `tools/timeline/serve.mjs`, two tests) had gone in batches 3 and 5a, and no
+module code reads it, by name or by a path built at run time.

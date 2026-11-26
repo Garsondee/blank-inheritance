@@ -141,3 +141,11 @@ Kept: `core/scene-brief.mjs` (it loads, through `foundry/stagecraft-bridge.mjs`)
 loaded, but kept with `data/watcher/` until its owner is known). Seven other unloaded scripts stay because live tools use
 them: the Atlas's `checks` and `query`, `book/validate`, `director`, `harvest-inference`, `marker-layout` and
 `npc-generator/hazard`.
+
+## Batch 5c: told-facts (26 November 2026)
+
+With the auto-sync paused.
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `data/campaign/told-facts.json`, `data/schema/told-facts.schema.json` | The words of every fact a canon scene said out loud, built by `tools/story` for the Scene Runner's "the table knows" drawer (canon D059, 4 Oct), and its schema | Nothing live read it since the Scene Runner went (25 Oct, bi-jrj); its builder and its last readers went to the attic in batch 5a, and since D154 it held no facts. Card bi-ejw |

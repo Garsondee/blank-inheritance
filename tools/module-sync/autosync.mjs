@@ -30,8 +30,9 @@
  * plot's words into live files (the cast's knows: and next: lines, and the NPC
  * files' secrets), besides stamping canon/core.md. What it wrote is no longer
  * rebuilt. data/campaign/codex.json (empty since D154; the world sync and the
- * Book read it), open-decisions.json (the Approvals Desk) and told-facts.json
- * (read by nothing live since the Scene Runner went) stay as they were.
+ * Book read it) and open-decisions.json (the Approvals Desk) stay as they were;
+ * told-facts.json, read by nothing live since the Scene Runner went, is in the
+ * attic with its schema (D189, 26 November 2026).
  * actor-notes.json is kept empty: the module makes each NPC sheet's blurb live
  * from its own file (core/actor-notes.mjs#sheetEntry).
  *
