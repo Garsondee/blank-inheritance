@@ -214,3 +214,12 @@ form (her word of 26 November); scenes not yet on the line take their point into
 - **Assembly:** kept as it is.
 - **The minor cast:** those met twice or more each get a moment of their own, from their own story, as their
   scenes go down the line; one-scene faces stay as texture. *Into each scene's hand-over on the line.*
+
+### Done
+
+- The seven small fixes and the two checks: ac823a32.
+- Bell Street, the Dawnflower as a source of truth, and the "(On purpose." notes (C141, C142): ac59fe79; the three sealed
+  scenes re-sealed: 632c1966.
+- The Dawnflower rang in Neth 4879 (C143): 92c3cecc.
+- Still to come: the minor cast met twice or more, scene by scene on the line (bi-dkb); the Train Back weighed in its
+  own narrative pass.

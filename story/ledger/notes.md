@@ -1505,20 +1505,20 @@ where: her answers to the Boss Agent's four questions on the first wave of feedb
 summary: In Bell Street the Dawnflower's early ring stays as what made Hori fire. The officers he served with told him that the bells ring for danger, which is generally true, and people near Bell Street keep an ear out for a bell; so a little knowledge put him on edge at the worst possible moment. It becomes a later breadcrumb: the players can find out which bells rang that day, that when the first Child of the Watcher appeared only one bell rang, and what that means. The Dawnflower is to be woven into the plot as a source of truth about historical events like this one. The Mind's Eye stays as it is: a long opening, with exposition and little for the players to do, is her choice and not a weakness, because there is a lot of work to do to bring the players into this Golarion and this city. Assembly stays as it is. The minor people met twice or more each get a moment of their own, from their own story, as their scenes go down the line; one-scene faces stay as texture.
 words: 2026-11-26 · her four answers on the first wave of feedback
 status: open
-did: The Bell Street round goes to the Plot Agent once its first wave-1 round is committed. The minor cast goes into each scene's hand-over on the line.
+did: Bell Street and the Dawnflower are written (ac59fe79): Hori told by the officers he served with; the two brackets tied, no paradox; the Dawnflower's record a source of truth in Part One, section 12, at the bell-post, in Bell Street by daylight and in Bell Street; her name, the first Child of the Watcher. The minor people met twice or more get their moments as their scenes go down the line: card bi-dkb, which keeps this open.
 
 ## C142 · DEPTH.md says where a choice that might look like a weakness is deliberate, for the outside reads to come
 when: 26 Nov 2026
 where: unprompted, to the Boss Agent, while the first wave's fixes were being committed
 summary: Outside reads of DEPTH.md will be done many times, so DEPTH.md explains, where each one stands, the things that might look like weaknesses but were deliberate choices. From the first wave: the cold open's one old player, the Mind's Eye's long opening, Assembly's speeches, the doctor who will not say, and the docket's joke; and, in the front matter, that DEPTH.md is the GM's book, which tells the GM every secret.
 words: 2026-11-26 · "You should consider adding notes to the DEPTH.md that explain where these things that might look like weaknesses were deliberate choices since we'll be doing this process multiple times."
-status: open
-did: To the Plot Agent, in one round with the Bell Street work of C141.
+status: done
+did: "(On purpose." brackets at the cold open, the Mind's Eye, Intake Medicals, Assembly and Kit Issue's docket, and the front matter's note on reading DEPTH.md (ac59fe79). The three sealed scenes gained only their bracket and were re-sealed (632c1966); their live pages needed nothing.
 
 ## C143 · The Dawnflower rang in Neth 4879, when Manako struck at the eye
 when: 26 Nov 2026
 where: her answer to the Boss Agent, on the one place the Plot Agent left open while weaving the Dawnflower in as a source of truth (C141)
 summary: The night a young chemist, Manako, fed the Watcher by accident, saw an eye, and struck at it, the Dawnflower rang, asking for calm, as it does when a frightened person is about to strike. That night's paper strip at the Bell Office becomes one more true record, and a quiet road the six can follow back to Manako's past.
 words: 2026-11-26 · she pressed "Yes, it rang (Recommended)"
-status: open
-did: To the Plot Agent, as a small round after C141 and C142 (ac59fe79).
+status: done
+did: Part One, section 13, The chemist, and the spine's E-inert-12-dawnflower; the strip is a road at Book Three's audit, once the six know the lab boy was Nobu (92c3cecc). Calder's table is left alone: a bench fire is not one of the city's worst nights.
