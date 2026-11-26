@@ -208,6 +208,27 @@ Every bridge rule is gated behind `body.bi-theme`. Dropping one class returns Fo
 stock instantly. A theme that cannot be switched off is a theme that can end a session,
 and this one will be live in front of six players. Enforced by test.
 
+
+## 2b. The field kit: Foundry and sf2e in olive and tan (2026-11-26)
+
+Ingram, 26 November: "a completely new colour scheme made from military olives and tan and made elegant but
+absolutely more militaristic", Foundry's interface made "more like the white and black panelling of the main lower
+UI", the pause overlay restyled, the sheets reskinned with room for Directorate text and kanji, and the deck clear of
+the chat popups. She picked the look from a preview (Interface Agent, phase 1 shots) and said "Do all of it please".
+
+- **The look is field equipment:** an olive drab case (window frames, keys, folders), a black face with tan legends
+  (window bodies, the sidebar), and a white enamel plate with black stencilled type (window titles, the pressed tab,
+  directory headers): the deck's own silver-and-black panelling, warmed to enamel. The deck's VU orange stays the one
+  warm signal. Tokens: `--bi-mil-*`, bi-tokens.css section 7b.
+- **Where a remap is declared matters as much as what it says.** sf2e declares its palette on `body, .app,
+  .themed.theme-light`; Foundry re-declares its theme variables on every `.themed` window. A value set on a parent
+  loses to one the element declares itself, so the steel-and-brass remap this replaced, set on `<body>` only, never
+  reached inside a sheet. The bridge now declares every remap on `body.bi-theme`, `.app`, `.application` and
+  `.themed`, and test/tier3-field-kit-theme.test.mjs reads both source trees and fails if a remapped variable misses
+  a scope upstream uses. The same test holds every text pair of the palette to WCAG AA.
+- **Why no `!important`:** Foundry 14 imports a module's styles into `@layer modules` (dist/server/views/view.mjs),
+  after `@layer system` (sf2e) and all of Foundry's own layers, so the bridge wins on layer order alone.
+
 ---
 
 ## 3. The command bar and the instrument

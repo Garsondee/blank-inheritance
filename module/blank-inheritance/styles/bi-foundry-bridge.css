@@ -26,128 +26,216 @@
    ===================================================================== */
 
 /* ==========================================================
-   1. FOUNDRY CORE VARIABLE REMAP
-   Every property below is declared by foundry2.css upstream.
+   1. THE PALETTE REMAP: FOUNDRY'S RAMPS AND SF2E'S OWN, TO THE FIELD KIT
+   (2026-11-26; design/visual-identity.md section 2b.)
+
+   WHERE, not only what. A custom property set on <body> is inherited
+   only until an element declares its own, and both upstreams re-declare:
+   sf2e sets its palette on `body, .app, .themed.theme-light`, Foundry its
+   theme variables on every `.themed` window. The steel-and-brass remap
+   this replaced was set on <body> alone, so inside every sf2e sheet
+   sf2e's own blue won (measured 2026-11-26: --primary #252c29 on <body>,
+   #1d3c53 in the character sheet). So every remap is declared on the
+   same scopes upstream uses; test/tier3-field-kit-theme.test.mjs reads
+   both source trees and fails if one is missed.
+
+   Module styles load into @layer modules (Foundry 14,
+   dist/server/views/view.mjs), after @layer system (sf2e) and all of
+   Foundry's own layers, so these win without !important.
    ========================================================== */
 
-body.bi-theme {
-  /* --- Text ramp --- */
-  --color-text-primary:   var(--bi-bone);
-  --color-text-secondary: var(--bi-bone-dim);
-  --color-text-emphatic:  #f3ecdb;
-  --color-text-subtle:    var(--bi-bone-dark);
+body.bi-theme,
+body.bi-theme .app,
+body.bi-theme .application,
+body.bi-theme .themed {
+  /* --- Foundry's ramps. Its themes are composed from these, so this is
+     what carries the kit into dialogs nobody has looked at. In the dark
+     theme the light ramp is text and the cool ramp is ground; in the
+     light theme the reverse. --- */
+  --color-cool-3: var(--bi-mil-od-500);
+  --color-cool-4: var(--bi-mil-od-700);
+  --color-cool-5: var(--bi-mil-black);
+  --color-cool-5-25: rgb(23 25 19 / 25%);
+  --color-cool-5-50: rgb(23 25 19 / 50%);
+  --color-cool-5-75: rgb(23 25 19 / 75%);
+  --color-cool-5-90: rgb(23 25 19 / 94%);
+  --color-warm-1: var(--bi-mil-signal);
+  --color-warm-2: var(--bi-mil-tan-300);
+  --color-warm-3: var(--bi-mil-od-600);
+  --color-light-1: var(--bi-mil-plate-hi);
+  --color-light-2: var(--bi-mil-tan-100);
+  --color-light-3: var(--bi-mil-tan-200);
+  --color-light-4: var(--bi-mil-tan-300);
+  --color-light-5: var(--bi-mil-tan-500);
+  --color-light-6: var(--bi-mil-tan-700);
+  --color-dark-1: var(--bi-mil-black-lo);
+  --color-dark-2: var(--bi-mil-black);
+  --color-dark-3: var(--bi-mil-black-hi);
+  --color-dark-4: var(--bi-mil-od-900);
+  --color-dark-5: var(--bi-mil-ink-soft);
+  --color-dark-6: var(--bi-mil-od-500);
+  --hr-gradient: linear-gradient(90deg, transparent 0%, var(--bi-mil-tan-500) 50%, transparent 100%);
+  --color-text-selection-bg: var(--bi-mil-od-500);
+  --sidebar-background: var(--bi-mil-black);
+  --sidebar-separator: 1px solid var(--bi-mil-hair);
 
-  /* --- Foundry's neutral ramps, retinted to steel ---
-     Foundry composes most of its chrome from these, so retinting them
-     is what carries the theme into dialogs we have never looked at. */
-  --color-dark-2: var(--bi-steel-800);
-  --color-light-2: var(--bi-bone-dim);
-
-  /* --- The cool/warm accent ramps --- */
-  --color-cool-3: var(--bi-steel-600);
-  --color-cool-4: var(--bi-brass-dark);
-  --color-cool-5: var(--bi-steel-900);
-  --color-warm-1: var(--bi-brass-lit);
-  --color-warm-2: var(--bi-brass);
-  --color-warm-3: var(--bi-brass-dark);
-
-  /* --- Status levels: keep meaning, change material --- */
-  --color-level-error:   var(--bi-vermilion);
+  /* --- Status levels keep their meaning. --- */
+  --color-level-error:   var(--bi-mil-alarm);
   --color-level-warning: var(--bi-amber);
   --color-level-success: var(--bi-phosphor);
   --color-level-info:    var(--bi-cyan);
 
-  /* --- Typography ---
-     Bruno Ace and Signika both ship inside Foundry already, so this adds
-     no network request and no font licensing question. */
+  /* --- Typography: Signika and the bundled faces; no network request. --- */
   --font-primary: var(--bi-font-body);
   --font-body:    var(--bi-font-body);
-  --font-h1:      var(--bi-font-display);
-  --font-h2:      var(--bi-font-display);
-  --font-h3:      var(--bi-font-legend);
+  --font-h1:      var(--bi-font-marquee);
+  --font-h2:      var(--bi-font-marquee);
+  --font-h3:      var(--bi-font-marquee);
+  --color-scrollbar: var(--bi-mil-od-500);
 
-  /* --- Scrollbars --- */
-  --color-scrollbar: var(--bi-brass-dark);
+  /* --- sf2e's palette (declared by sf2e.css on body, .app and
+     .themed.theme-light). Its PF2e crimson and Starfinder blue become
+     olive drab; its khaki alternate becomes coyote tan; its parchment
+     becomes the white plate. --- */
+  --color-pf-primary:         var(--bi-mil-od-600);
+  --color-pf-primary-dark:    var(--bi-mil-od-700);
+  --color-pf-primary-darker:  var(--bi-mil-od-900);
+  --color-pf-primary-light:   var(--bi-mil-od-500);
+  --color-pf-primary-lighter: var(--bi-mil-od-400);
+  --color-pf-secondary:       var(--bi-mil-black-hi);
+  --color-pf-secondary-dark:  var(--bi-mil-black);
+  --color-pf-secondary-light: var(--bi-mil-od-700);
+  --color-pf-alternate:       var(--bi-mil-tan-500);
+  --color-pf-alternate-dark:  var(--bi-mil-tan-700);
+  --color-pf-tertiary:        var(--bi-mil-tan-200);
+  --color-pf-tertiary-dark:   var(--bi-mil-tan-300);
+  --color-pf-tertiary-light:  var(--bi-mil-plate-hi);
+  --primary:      var(--color-pf-primary);
+  --primary-dark: var(--color-pf-primary-dark);
+  --primary-darker: var(--color-pf-primary-darker);
+  --secondary:    var(--color-pf-secondary);
+  --tertiary:     var(--color-pf-tertiary);
+  --alt:          var(--color-pf-alternate);
+  --alt-dark:     var(--color-pf-alternate-dark);
+  --bg:           var(--bi-mil-plate);
+  --bg-dark:      var(--bi-mil-plate-lo);
+  --body-serif:   var(--bi-font-body);
+
+  /* Degree of success: four bands, kept apart and readable on the plate. */
+  --color-pf-text-critical-success: #2f6f2a;
+  --color-pf-text-success:          #2c4f7a;
+  --color-pf-text-failure:          #a4561a;
+  --color-pf-text-critical-failure: var(--bi-mil-alarm);
+
+  --color-border-divider: var(--bi-mil-tan-500);
+  --color-bg-trait:       var(--bi-mil-od-700);
+  --color-border-trait:   var(--bi-mil-tan-300);
+  --color-pf-health-bg:      var(--bi-mil-alarm);
+  --color-pf-health-temp-bg: var(--bi-mil-od-500);
+  --color-proficiency-trained:   var(--bi-mil-od-600);
+  --color-proficiency-expert:    #3e5a5a;
+  --color-proficiency-master:    #7a5a1c;
+  --color-proficiency-legendary: var(--bi-mil-stamp);
 }
 
 /* ==========================================================
-   2. FOUNDRY WINDOW CHROME
-   ApplicationV2 windows, dialogs, and the sidebar all share these
-   locally-scoped properties (--background-color, --border-color,
-   --input-background-color). Setting them on the window scope means
-   we restyle every application at once.
+   2. WINDOW CHROME: THE OLIVE CASE, THE WHITE PLATE, THE BLACK FACE
+   ApplicationV2 windows and dialogs (.application) and sf2e's classic
+   sheets (.app.window-app) get the same case and title plate. A
+   dark-themed window's face is the deck's black; a light-themed one
+   (sf2e's sheets) keeps its own paper, retinted by section 1.
    ========================================================== */
 
 body.bi-theme .application,
-body.bi-theme .app,
-body.bi-theme dialog.application {
-  --background-color: var(--bi-steel-800);
-  --border-color: var(--bi-brass-dark);
-  --input-background-color: var(--bi-steel-900);
-  --button-background-color: var(--bi-steel-600);
-  --button-border-color: var(--bi-brass-dark);
-  --button-text-color: var(--bi-bone);
-  --button-hover-background-color: var(--bi-steel-500);
-  --button-hover-border-color: var(--bi-brass);
-  --button-hover-text-color: #fff;
-
-  background: var(--bi-mat-steel);
+body.bi-theme .app.window-app {
+  border: 3px solid var(--bi-mil-od-700);
+  border-radius: 6px;
+  background: var(--bi-mil-od-700);
   box-shadow:
-    var(--bi-bevel-up),
-    0 12px 40px rgb(0 0 0 / 72%),
-    0 0 0 1px var(--bi-brass-shadow);
+    inset 0 0 0 1px var(--bi-mil-od-400),
+    0 0 0 1px #000,
+    0 18px 48px rgb(0 0 0 / 70%);
 }
 
-body.bi-theme .application > .window-header {
-  background: linear-gradient(180deg, var(--bi-steel-600) 0%, var(--bi-steel-800) 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 1px 0 var(--bi-void);
-  font-family: var(--bi-font-display);
-  font-size: 12px;
+body.bi-theme .application > .window-header,
+body.bi-theme .app.window-app > .window-header {
+  position: relative;
+  min-height: 38px;
+  padding: 0 26px;
+  background:
+    var(--bi-screw-a) no-repeat 8px 50% / 11px 11px,
+    var(--bi-screw-b) no-repeat calc(100% - 8px) 50% / 11px 11px,
+    linear-gradient(180deg, var(--bi-mil-plate-hi) 0%, var(--bi-mil-plate) 55%, var(--bi-mil-plate-lo) 100%);
+  border: none;
+  border-bottom: 2px solid var(--bi-mil-black);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 18%);
+  color: var(--bi-mil-ink);
+  font-family: var(--bi-font-marquee);
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--bi-bone);
-  border: none;
+}
+body.bi-theme .application > .window-header .window-title,
+body.bi-theme .app.window-app > .window-header .window-title {
+  color: var(--bi-mil-ink);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 60%);
+}
+body.bi-theme .application > .window-header .header-control,
+body.bi-theme .app.window-app > .window-header a,
+body.bi-theme .app.window-app > .window-header .header-button {
+  --button-text-color: var(--bi-mil-ink-soft);
+  color: var(--bi-mil-ink-soft);
+}
+body.bi-theme .application > .window-header .header-control:hover,
+body.bi-theme .app.window-app > .window-header a:hover {
+  color: var(--bi-mil-ink);
 }
 
-/* ==========================================================
-   3. SF2E SYSTEM REMAP
-   sf2e ships PF2e's crimson (#5e0000) alongside Starfinder's steel blue
-   (#1d3c53) and a warm khaki alternate (#786452). That khaki/steel pair
-   is already most of the way to a naval-industrial palette, so this is a
-   pivot rather than a fight.
-   ========================================================== */
+/* The black face: every window Foundry draws dark (dialogs, settings,
+   directories, configuration sheets). */
+body.bi-theme .application.theme-dark,
+body.bi-theme.theme-dark .application:not(.theme-light) {
+  --background: var(--bi-mil-black);
+  --color-border: var(--bi-mil-hair);
+  --color-header-background: var(--bi-mil-od-800);
+  --color-fieldset-border: var(--bi-mil-hair);
+  --color-form-label: var(--bi-mil-tan-300);
+  --color-form-hint: var(--bi-mil-tan-500);
+  --input-background-color: var(--bi-mil-black-lo);
+  --input-border-color: var(--bi-mil-hair);
+  --input-text-color: var(--bi-mil-tan-100);
+}
+body.bi-theme .application.theme-dark > .window-content,
+body.bi-theme.theme-dark .application:not(.theme-light) > .window-content {
+  background:
+    var(--bi-wear-grime-light),
+    linear-gradient(180deg, var(--bi-mil-black-hi) 0%, var(--bi-mil-black) 22%, var(--bi-mil-black-lo) 100%);
+  color: var(--bi-mil-tan-100);
+  backdrop-filter: none;
+}
 
-body.bi-theme {
-  --primary:            var(--bi-steel-700);
-  --primary-dark:       var(--bi-steel-800);
-  --primary-darker:     var(--bi-steel-900);
-  --secondary:          var(--bi-brass-dark);
-  --alt:                var(--bi-brass);
-  --alt-dark:           var(--bi-brass-dark);
-  --bg:                 var(--bi-steel-800);
-  --bg-dark:            var(--bi-steel-900);
-  --primary-background: var(--bi-steel-800);
-  --secondary-background: var(--bi-steel-900);
-  --alternate-background: var(--bi-steel-700);
-  --font-primary:       var(--bi-font-body);
-  --body-serif:         var(--bi-font-body);
-
-  --color-pf-primary:         var(--bi-steel-700);
-  --color-pf-primary-dark:    var(--bi-steel-800);
-  --color-pf-primary-darker:  var(--bi-steel-900);
-  --color-pf-secondary:       var(--bi-brass-dark);
-  --color-pf-alternate:       var(--bi-brass);
-  --color-pf-alternate-dark:  var(--bi-brass-dark);
-
-  /* Degree of success — four bands, four materials. */
-  --color-pf-text-critical-success: var(--bi-phosphor);
-  --color-pf-text-success:          var(--bi-phosphor-dim);
-  --color-pf-text-failure:          var(--bi-amber);
-  --color-pf-text-critical-failure: var(--bi-vermilion);
-
-  --color-border-divider: var(--bi-brass-dark);
-  --color-bg-trait:       var(--bi-steel-700);
-  --color-border-trait:   var(--bi-brass-dark);
+/* Keys: olive caps with tan legends; the form's own submit is a white plate. */
+body.bi-theme .application button:not(.header-control):not(.icon):not(.ui-control),
+body.bi-theme .app.window-app button:not(.icon) {
+  --button-background-color: var(--bi-mil-od-600);
+  --button-border-color: #000;
+  --button-text-color: var(--bi-mil-tan-100);
+  --button-hover-background-color: var(--bi-mil-od-500);
+  --button-hover-border-color: var(--bi-mil-signal);
+  --button-hover-text-color: #fff;
+  font-family: var(--bi-font-marquee);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), inset 0 -2px 0 rgb(0 0 0 / 35%);
+}
+body.bi-theme .application .form-footer button[type=submit],
+body.bi-theme .application .form-footer button.default,
+body.bi-theme dialog.application .form-footer button[autofocus] {
+  --button-background-color: var(--bi-mil-plate);
+  --button-text-color: var(--bi-mil-ink);
+  --button-hover-background-color: var(--bi-mil-plate-hi);
+  --button-hover-text-color: #000;
 }
 
 /* ==========================================================
@@ -412,36 +500,86 @@ body.bi-theme:has(#bi-command-bar.bi-deck) #ui-right #ui-right-column-1 {
    is trivially reversible mid-session. */
 body.bi-theme #players #players-active,
 body.bi-theme #players #players-inactive {
-  background: var(--bi-mat-steel);
-  border: 1px solid var(--bi-brass-dark);
+  background: linear-gradient(180deg, var(--bi-mil-black-hi), var(--bi-mil-black));
+  border: 2px solid var(--bi-mil-od-700);
   border-radius: 4px;
-  box-shadow: var(--bi-bevel-up), 0 3px 10px rgb(0 0 0 / 60%);
+  box-shadow: inset 0 0 0 1px var(--bi-mil-od-400), 0 3px 10px rgb(0 0 0 / 60%);
 }
 body.bi-theme #players {
-  --background-color: var(--bi-steel-800);
-  --border-color: var(--bi-brass-dark);
-  --text-color: var(--bi-bone-dim);
-  --player-name-color: var(--bi-bone);
+  --background-color: var(--bi-mil-black);
+  --border-color: var(--bi-mil-od-700);
+  --text-color: var(--bi-mil-tan-200);
+  --player-name-color: var(--bi-mil-tan-100);
   font-family: var(--bi-font-legend);
   letter-spacing: 0.06em;
 }
 body.bi-theme.bi-roster-in-bar #players { display: none; }
 
-/* --- The right-hand sidebar ("the accordion") ---
-   Touched gracefully: retinted and given the same brass edge, but its
-   collapse/expand behaviour and width are left entirely alone. Foundry
-   owns that interaction and there is no reason for us to take it. */
-body.bi-theme #sidebar {
-  --background-color: var(--bi-steel-800);
-  --border-color: var(--bi-brass-dark);
+/* --- The right-hand sidebar ("the accordion"), the field kit's way ---
+   An olive strip of keys (the pressed one a white plate) over a black
+   face in an olive frame; each tab's header a white plate. Its
+   collapse/expand behaviour and width are Foundry's and left alone. */
+body.bi-theme #sidebar-tabs {
+  background: linear-gradient(90deg, var(--bi-mil-od-800), var(--bi-mil-od-700) 60%, var(--bi-mil-od-800));
+  border: 2px solid #000;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset 1px 1px 0 var(--bi-mil-od-400);
+}
+body.bi-theme #sidebar-tabs button.ui-control {
+  --button-text-color: var(--bi-mil-tan-200);
+  color: var(--bi-mil-tan-200);
+}
+body.bi-theme #sidebar-tabs button.ui-control[aria-pressed=true] {
+  background: linear-gradient(180deg, var(--bi-mil-plate-hi), var(--bi-mil-plate-lo));
+  color: var(--bi-mil-ink);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #000, inset 0 1px 0 #fff;
 }
 body.bi-theme #sidebar-content {
-  background: var(--bi-mat-steel);
-  box-shadow: var(--bi-bevel-up), 0 0 0 1px var(--bi-brass-shadow);
+  background:
+    var(--bi-wear-grime-light),
+    linear-gradient(180deg, var(--bi-mil-black-hi), var(--bi-mil-black) 30%, var(--bi-mil-black-lo));
+  border-left: 4px solid var(--bi-mil-od-700);
+  box-shadow: inset 1px 0 0 var(--bi-mil-od-400), -1px 0 0 #000;
+  color: var(--bi-mil-tan-100);
 }
-body.bi-theme #sidebar-tabs {
-  background: linear-gradient(180deg, var(--bi-steel-600), var(--bi-steel-800));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
+body.bi-theme #sidebar-content .directory-header {
+  gap: 6px;
+  padding: 6px;
+  background: linear-gradient(180deg, var(--bi-mil-plate-hi), var(--bi-mil-plate-lo));
+  border-bottom: 2px solid #000;
+  color: var(--bi-mil-ink);
+}
+body.bi-theme #sidebar-content .directory-header input[type=search] {
+  --input-background-color: var(--bi-mil-plate-hi);
+  --input-text-color: var(--bi-mil-ink);
+  --input-border-color: var(--bi-mil-tan-500);
+  color: var(--bi-mil-ink);
+}
+body.bi-theme #sidebar-content .directory-header .header-search > i,
+body.bi-theme #sidebar-content .directory-header .header-search button {
+  color: var(--bi-mil-ink);
+}
+body.bi-theme #sidebar-content .folder > .folder-header {
+  background: var(--bi-mil-od-700);
+  border-top: 1px solid var(--bi-mil-od-400);
+  color: var(--bi-mil-tan-100);
+  font-family: var(--bi-font-marquee);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.bi-theme #sidebar .chat-message {
+  background: linear-gradient(180deg, var(--bi-mil-black-hi), var(--bi-mil-black));
+  border: 1px solid var(--bi-mil-hair);
+  border-left: 4px solid var(--bi-mil-od-500);
+  color: var(--bi-mil-tan-100);
+}
+body.bi-theme #sidebar .chat-message .message-header .message-sender {
+  color: var(--bi-mil-tan-200);
+  font-family: var(--bi-font-marquee);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ==========================================================

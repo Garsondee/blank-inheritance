@@ -559,6 +559,42 @@
   --bi-attr-cha: #95618f;   /* heather plum  Charisma     */
 
   /* ---------------------------------------------------------------
+     7b. THE FIELD KIT — Foundry's and sf2e's own windows (2026-11-26)
+     Ingram: "a completely new colour scheme made from military olives and
+     tan and made elegant but absolutely more militaristic", Foundry's panels
+     made "more like the white and black panelling of the main lower UI".
+     Military field equipment: an olive drab CASE, a black control FACE
+     with tan legends, and a white enamel PLATE stencilled in black ink,
+     the deck's own silver-and-black panelling warmed to enamel. The deck's
+     VU orange stays the one warm signal. Contrast of every pair the bridge
+     sets: test/tier3-field-kit-theme.test.mjs (AA at least; most are AAA).
+     design/visual-identity.md section 2b.
+     --------------------------------------------------------------- */
+  --bi-mil-black-lo: #0f100c;
+  --bi-mil-black:    #171913;   /* the face: the deck's black, olive-cast */
+  --bi-mil-black-hi: #23261d;
+  --bi-mil-hair:     #3d4231;   /* a cell's hairline on black            */
+  --bi-mil-od-900:   #20251a;
+  --bi-mil-od-800:   #2b3121;
+  --bi-mil-od-700:   #384029;
+  --bi-mil-od-600:   #475133;   /* olive drab: the case paint            */
+  --bi-mil-od-500:   #5b6640;
+  --bi-mil-od-400:   #77815a;   /* a worn edge                           */
+  --bi-mil-plate-hi: #f1ede1;
+  --bi-mil-plate:    #e3ddcc;   /* the white plate                       */
+  --bi-mil-plate-lo: #c8c0a8;
+  --bi-mil-tan-100:  #eee5cd;   /* legend on black                       */
+  --bi-mil-tan-200:  #dccfab;
+  --bi-mil-tan-300:  #c4b287;   /* khaki: labels                         */
+  --bi-mil-tan-500:  #9b8a5e;   /* coyote: hints                         */
+  --bi-mil-tan-700:  #6a5c3c;
+  --bi-mil-ink:      #1c1e16;   /* stencil ink on a plate                */
+  --bi-mil-ink-soft: #4b4d3d;
+  --bi-mil-stamp:    #8e2a17;   /* the classification stamp's red-brown  */
+  --bi-mil-alarm:    #c0391f;
+  --bi-mil-signal:   var(--bi-vu-orange);
+
+  /* ---------------------------------------------------------------
      7b. RUNTIME-DRIVEN
      Set by script rather than authored here, but declared so the
      default is documented and every surface has a sane value before
