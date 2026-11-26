@@ -26,7 +26,8 @@ export const DISPOSITIONS = Object.freeze({
   todo: "story still to be moved into canon: it has a card",
 });
 
-const SKIP_DIRS = new Set(["node_modules", ".git", ".beads", "canon", "quarantine", "foundryvtt", "gamesystems", "third-party", "artwork", "audio", "reference", "out", "dist", "playtests", "ui", "stagecraft", "research", "tmp", "foundry-data", "harvest", "reviews"]);
+// The attic (D189) is skipped like the quarantine: what left the house is kept as it was, not judged again.
+const SKIP_DIRS = new Set(["node_modules", ".git", ".beads", "canon", "quarantine", "attic", "foundryvtt", "gamesystems", "third-party", "artwork", "audio", "reference", "out", "dist", "playtests", "ui", "stagecraft", "research", "tmp", "foundry-data", "harvest", "reviews"]);
 // The plot's home, by its path from the top: story/ since D189 (25 November 2026), which was reviews/plot-2.0/ and skipped
 // with reviews/ above. Its own protocol keeps its story, not canon's register. By path, so that tools/story/ and
 // test/story/ are still swept as before.

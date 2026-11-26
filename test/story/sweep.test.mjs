@@ -35,8 +35,8 @@ test("REAL DATA: story still to be moved into canon is only ever left with a car
   for (const [file, e] of todo) assert.match(e.card || "", /^bi-[a-z0-9]+(\.\d+)?$/, `${file} is a todo with no beads card`);
 });
 
-test("REAL DATA: nothing in canon's own tree or the old stores' quarantine is swept, and generated copies are not asked about", () => {
-  assert.ok(!found.some((f) => /^(canon|quarantine)\//.test(f.file)));
+test("REAL DATA: nothing in canon's own tree, the old stores' quarantine or the attic (D189) is swept, and generated copies are not asked about", () => {
+  assert.ok(!found.some((f) => /^(canon|quarantine|attic)\//.test(f.file)));
   assert.ok(!found.some((f) => GENERATED.some((re) => re.test(f.file))));
   assert.ok(found.every((f) => f.count >= 6));
   assert.ok(found.every((f, i) => i === 0 || found[i - 1].count >= f.count), "most first");
@@ -85,5 +85,17 @@ test("a new document that talks about the story is found, and is unjudged until 
     assert.deepEqual(unjudged(hits, readLedger(root)).map((h) => h.file), ["design/new-notes.md"]);
     fs.writeFileSync(path.join(root, "canon/loose.json"), JSON.stringify({ files: { "design/new-notes.md": { disposition: "craft", note: "an example in craft notes" } } }));
     assert.deepEqual(unjudged(hits, readLedger(root)), []);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test("a document in the attic is never swept, however much story it holds (D189)", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "sweep-attic-"));
+  try {
+    const story = "Kiri works for Manako. Cicada recruits at shows. Vetch and Shucks and Rupiah disagree about the Section Officer and the Mayor.";
+    fs.mkdirSync(path.join(root, "design"), { recursive: true });
+    fs.mkdirSync(path.join(root, "attic/design"), { recursive: true });
+    fs.writeFileSync(path.join(root, "design/new-notes.md"), story);
+    fs.writeFileSync(path.join(root, "attic/design/old-notes.md"), story);
+    assert.deepEqual(sweep({ world: model.world }, root).map((h) => h.file), ["design/new-notes.md"], "what left the house is kept as it was, not judged again");
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
