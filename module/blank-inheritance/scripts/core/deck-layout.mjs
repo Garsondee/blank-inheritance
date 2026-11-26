@@ -82,6 +82,22 @@ export function deckFit({
 }
 
 /**
+ * How much of the window's right edge the deck must leave alone (Ingram, 2026-11-26: the deck "might need to move
+ * left so that it never overlaps with the chat toaster popups and things like that on the right").
+ *
+ * Two things claim it: the sidebar (always, open or shut, as before), and Foundry's chat column, whose popups and
+ * chat box stand to the sidebar's left, but only while Foundry would show popups there at all
+ * (`ChatLog#_shouldShowNotifications`: not with the Chat tab open in the sidebar, not in "pip" mode). The deck's
+ * right edge stops at whichever claim reaches furthest left, so the popups drop to the bottom corner beside the deck
+ * instead of being lifted over it. A missing or empty element (null, or a NaN edge) claims nothing.
+ */
+export function rightClaim({ viewportWidth, sidebarLeft = null, chatColumnLeft = null, chatPopups = false } = {}) {
+  const edges = [sidebarLeft, chatPopups ? chatColumnLeft : null].filter((x) => Number.isFinite(x));
+  if (!edges.length || !(viewportWidth > 0)) return 0;
+  return round(Math.max(0, viewportWidth - Math.min(...edges)));
+}
+
+/**
  * A point on a dial face, for a viewBox of `size` units: degrees measured
  * from straight up, clockwise — the same convention core/day-ring.mjs's arc
  * slices and core/vu-meter.mjs's scale already use, so a glyph placed with

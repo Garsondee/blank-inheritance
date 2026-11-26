@@ -24,6 +24,7 @@ import {
   lampRow,
   loreDisplayName,
   pageOf,
+  rightClaim,
   selectorState,
   splitChecks,
   variantShort
@@ -884,7 +885,24 @@ export function fitDeck() {
   // right-hand panel (tabs plus content), and it slides rather than resizes,
   // so its rect is where it actually is right now.
   const sidebar = document.getElementById("sidebar")?.getBoundingClientRect();
-  const rightReserve = sidebar && sidebar.width > 0 ? Math.max(0, viewportWidth - sidebar.left) : 0;
+  // Foundry's chat column (popups and, with the sidebar shut, the chat box) stands to the sidebar's left. The deck
+  // stops short of it whenever Foundry would show popups there, asking Foundry's own rule rather than guessing it
+  // (test/tier3-deck-contract.test.mjs checks the method still exists). bi-foundry-bridge.css then lets the column
+  // reach the bottom of the screen instead of lifting it over the deck (body.bi-deck-claims-chat).
+  const column = document.getElementById("ui-right-column-1")?.getBoundingClientRect();
+  let chatPopups = false;
+  try {
+    chatPopups = Boolean(ui.chat?._shouldShowNotifications?.());
+  } catch {
+    chatPopups = false;
+  }
+  const rightReserve = rightClaim({
+    viewportWidth,
+    sidebarLeft: sidebar && sidebar.width > 0 ? sidebar.left : null,
+    chatColumnLeft: column && column.width > 0 ? column.left : null,
+    chatPopups
+  });
+  document.body.classList.toggle("bi-deck-claims-chat", chatPopups && column?.width > 0);
   // The GM's left drawer, the Book or the Scene Runner, whichever is open
   // (foundry/drawer-edge.mjs reads whether it is actually OPEN before
   // trusting a rect, since a closed drawer's host keeps its full width).
@@ -966,5 +984,8 @@ export function installDeckFitting() {
   if (iface) new MutationObserver(schedule).observe(iface, { childList: true });
   // The sidebar slides on a 250ms margin transition; catch where it lands.
   Hooks.on("collapseSidebar", () => setTimeout(fitDeck, 300));
+  // Opening or leaving the Chat tab decides whether Foundry shows chat popups, and so whether the deck stands clear
+  // of the chat column (core/deck-layout.mjs#rightClaim).
+  Hooks.on("changeSidebarTab", () => setTimeout(fitDeck, 50));
   fitDeck();
 }

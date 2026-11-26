@@ -485,11 +485,18 @@ body.bi-theme:has(#bi-command-bar.bi-deck) #hotbar #action-bar {
 
    Both columns are scaled by --ui-scale (foundry2.css, "Game Layout"), and
    --bi-bar-height is in screen pixels, so the reservation is divided back
-   into the columns' own coordinate space. The sidebar itself is NOT lifted —
+   into the columns' own coordinate space.
+   SINCE 2026-11-26 (Ingram: the deck "might need to move left so that it
+   never overlaps with the chat toaster popups"): while Foundry would show
+   chat popups, the deck stops short of the chat column instead
+   (core/deck-layout.mjs#rightClaim, foundry/deck.mjs#fitDeck sets
+   body.bi-deck-claims-chat), so that column is no longer lifted: its popups
+   and chat box reach the bottom corner beside the deck. With the Chat tab
+   open in the sidebar there are no popups, and the lift returns. The sidebar itself is NOT lifted —
    it is the one thing that genuinely runs the full height of the screen, so
    foundry/deck.mjs reserves its width instead. */
 body.bi-theme:has(#bi-command-bar.bi-deck) #ui-left #ui-left-column-1,
-body.bi-theme:has(#bi-command-bar.bi-deck) #ui-right #ui-right-column-1 {
+body.bi-theme:not(.bi-deck-claims-chat):has(#bi-command-bar.bi-deck) #ui-right #ui-right-column-1 {
   padding-bottom: calc(var(--bi-bar-height) / var(--ui-scale, 1) + 12px);
 }
 

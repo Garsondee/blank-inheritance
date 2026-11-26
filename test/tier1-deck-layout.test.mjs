@@ -13,6 +13,7 @@ import {
   arcPathUnder,
   askTheTable,
   deckFit,
+  rightClaim,
   dialPoint,
   lampPositions,
   lampRow,
@@ -270,4 +271,27 @@ test("askTheTable turns the full SF2E check list into keys that ask rather than 
   assert.deepEqual([...banks.left.defences, ...banks.right.defences].map((d) => d.slug), ["perception", "fortitude", "reflex", "will"]);
   assert.ok([...banks.left.defences, ...banks.right.defences].every((d) => d.ask));
   assert.deepEqual(banks.lores, []);
+});
+
+/* ---------------------------------------------------------------- */
+/*  rightClaim: the deck stands clear of the chat popups (2026-11-26) */
+/* ---------------------------------------------------------------- */
+
+test("rightClaim keeps the deck clear of the chat column while Foundry shows popups there", () => {
+  // Her window, measured in the local Foundry: the chat column from x 2196, the shut sidebar's tabs from 2512.
+  const viewportWidth = 2560;
+  assert.equal(rightClaim({ viewportWidth, sidebarLeft: 2512, chatColumnLeft: 2196, chatPopups: true }), 364);
+  // With the Chat tab open in the sidebar Foundry shows no popups: only the sidebar is claimed.
+  assert.equal(rightClaim({ viewportWidth, sidebarLeft: 2200, chatColumnLeft: 1900, chatPopups: false }), 360);
+  // Nothing measured claims nothing; a NaN edge is ignored rather than poisoning the fit.
+  assert.equal(rightClaim({ viewportWidth }), 0);
+  assert.equal(rightClaim({ viewportWidth, sidebarLeft: Number.NaN, chatColumnLeft: 2196, chatPopups: true }), 364);
+});
+
+test("at her window the deck then stops short of the chat column, about 4% smaller", () => {
+  const before = deckFit({ viewportWidth: 2560, viewportHeight: 1271, leftReserve: 236, rightReserve: 48, maxScale: 1.25 });
+  const rightReserve = rightClaim({ viewportWidth: 2560, sidebarLeft: 2512, chatColumnLeft: 2196, chatPopups: true });
+  const after = deckFit({ viewportWidth: 2560, viewportHeight: 1271, leftReserve: 236, rightReserve, maxScale: 1.25 });
+  assert.ok(after.left + after.width <= 2196 - 16, "the deck's right edge clears the chat column by the margin");
+  assert.ok(after.scale < before.scale && after.scale > before.scale * 0.9, "a small loss of scale, not a collapse");
 });

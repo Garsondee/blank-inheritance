@@ -316,3 +316,25 @@ test("the Director's script is a pill on the deck's own shoulder, not only a flo
   assert.match(directorBar, /openRunner:\s*DirectorBar\.#onOpenRunner/, "DirectorBar no longer wires the script pill's action");
   assert.match(directorBar, /import\s*\{[^}]*toggleBook[^}]*\}\s*from\s*"\.\/book\.mjs"/);
 });
+
+test("the deck stands clear of the chat column while Foundry shows popups, and the column then reaches the bottom (2026-11-26)", (t) => {
+  // Ingram: the deck "might need to move left so that it never overlaps with the chat toaster popups".
+  assert.match(deckAdapter, /rightClaim\(/, "fitDeck reserves the chat column through core/deck-layout.mjs#rightClaim");
+  assert.match(deckAdapter, /_shouldShowNotifications/, "it asks Foundry's own rule for when popups show");
+  assert.match(deckAdapter, /bi-deck-claims-chat/, "and marks <body> so the bridge stops lifting the column");
+  assert.match(deckAdapter, /Hooks\.on\("changeSidebarTab"/, "opening or leaving the Chat tab refits the deck");
+  const lift = bridge.match(/([^{}]*#ui-right-column-1[^{}]*)\{([^}]*padding-bottom[^}]*)\}/);
+  assert.ok(lift && /:not\(\.bi-deck-claims-chat\)[^,]*#ui-right-column-1/.test(lift[1]),
+    "the right column is lifted over the deck only when the deck does not already stand clear of it");
+  const chatLog = path.join(moduleRoot, "..", "..", "foundryvtt", "Foundry Virtual Tabletop", "resources", "app", "client",
+    "applications", "sidebar", "tabs", "chat.mjs");
+  let source;
+  try {
+    source = readFileSync(chatLog, "utf8");
+  } catch {
+    t.skip("foundryvtt/ absent (gitignored): cannot check ChatLog#_shouldShowNotifications still exists.");
+    return;
+  }
+  assert.match(source, /_shouldShowNotifications\(\{closing=false\}=\{\}\)/,
+    "Foundry renamed or removed ChatLog#_shouldShowNotifications; fitDeck would stop reserving the chat column");
+});
