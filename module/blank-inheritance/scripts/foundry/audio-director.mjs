@@ -529,8 +529,19 @@ function sceneKeys(scene) {
   return [scene?.getFlag?.(MODULE_ID, "sourceId"), scene?.id, scene?.name].filter(Boolean);
 }
 
-async function onSceneActivated(scene) {
-  if (!game.user.isGM || !scene) return;
+/**
+ * The one GM screen that answers what reaches every screen (card bi-lfb.15). With Ingram and the Watcher, an Assistant
+ * GM, both in the world, Foundry's activeGM is hers, so a scene going live, the clock turning, a splash or a fight ending
+ * sounds once, not once per GM. A GM alone, or before Foundry has reported an active GM, still answers.
+ */
+function actingGM() {
+  const gm = game.users?.activeGM;
+  return !!game.user?.isGM && (!gm || gm.id === game.user.id);
+}
+
+/** Exported so a test can await it directly. A scene going live reaches every screen; only the acting GM answers. */
+export async function onSceneActivated(scene) {
+  if (!actingGM() || !scene) return;
   const bound = scene.getFlag(MODULE_ID, "audio")?.soundscape;
   if (bound) {
     try {
@@ -542,7 +553,10 @@ async function onSceneActivated(scene) {
   for (const key of sceneKeys(scene)) await fireEvent({ on: "scene-activate", scene: key });
 }
 
-/** Exported so a test can await it directly — Hooks.callAll never awaits its own listeners, real Foundry included. */
+/**
+ * Exported so a test can await it directly — Hooks.callAll never awaits its own listeners, real Foundry included.
+ * Foundry calls combatStart only on the screen that begins the fight (Combat#startCombat), so it sounds once.
+ */
 export async function onCombatStart(combat) {
   if (!game.user.isGM) return;
   for (const key of sceneKeys(combat?.scene ?? canvas?.scene)) await fireEvent({ on: "combat-start", scene: key });
@@ -568,7 +582,9 @@ export async function onCombatStart(combat) {
 }
 
 export async function onCombatEnd(combat) {
-  if (!game.user.isGM) return;
+  // Every screen hears a fight end (deleteCombat), but one answers: the screen that began it, which holds what to come
+  // back to, or else the acting GM (bi-lfb.15).
+  if (!game.user.isGM || (!combatMemory && !actingGM())) return;
   for (const key of sceneKeys(combat?.scene ?? canvas?.scene)) await fireEvent({ on: "combat-end", scene: key });
   if (combatMemory?.priorStep) {
     const step = combatMemory.priorStep;
@@ -592,14 +608,15 @@ export async function onCombatEnd(combat) {
   }
 }
 
-/** Called from the module entry point when the campaign clock turns a quarter. */
+/** Called from the module entry point when the campaign clock turns a quarter: on every screen, so the acting GM answers. */
 export async function onSegmentChanged(moment) {
+  if (!actingGM()) return;
   await fireEvent({ on: "segment-advance", quarter: moment?.quarter ?? null });
 }
 
-/** Called when the stage reveals or splashes someone — a villain's theme lives here. */
+/** Called when the stage reveals or splashes someone — a villain's theme lives here. Every screen plays the splash. */
 export async function onCastRevealed({ actorId, sting }) {
-  if (!actorId) return;
+  if (!actingGM() || !actorId) return;
   await fireEvent({ on: sting === "splash" ? "splash" : "stage-reveal", actor: actorId });
 }
 
