@@ -28,13 +28,11 @@
  *   npm run edits -- pull --from <folder>   read a local storage/ instead of the server
  */
 
-import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { findReversions, pathToString, sortRecords } from "../../module/blank-inheritance/scripts/core/scene-edits.mjs";
-import { build as buildCanon, loadModel as loadCanonModel } from "../story/lib.mjs";
 import { folderInbox, pullDocumentEdits, pullNew, serverInbox } from "./inbox.mjs";
 import { answerNote, documentCache, mergePending, previewMerge, resolveClash, restoreReversions, supersede } from "./merge.mjs";
 import { describeEdit, pullReport } from "./report.mjs";
@@ -77,29 +75,19 @@ export function pathsFor(repoRoot = DEFAULT_PATHS.repoRoot) {
   };
 }
 
-/**
- * A scene or challenge that has been rebuilt in `canon/` (attic/design/story-data-refactor.md) has two things
- * claiming to own `data/scene-briefs|challenges/<id>.json`: canon's own check, which requires that file to be a
- * byte-identical copy of `canon/scenes|challenges/<id>.json`, and a scene-edits merge, which used to write
- * straight into it. Left alone, the two fight: a routine `story build` after a merge would silently overwrite
- * her words with the old canon copy, then canon's "differs from its canon source" check would immediately catch
- * the collision she was never told about. So for a file canon has rebuilt, canon is the one repo copy scene-edits
- * writes to; `data/` stays purely derived, kept in sync automatically (see repoDocs' cache.write below).
+/*
+ * Her edits land in data/ only. Until 26 November 2026, an edit of a scene or challenge that had been rebuilt in canon/
+ * went into canon/scenes|challenges instead, and the same step rebuilt canon into data/ with the story build (the old
+ * canonFilePath; attic/design/story-data-refactor.md). The canon cut (D189) ended both: canon/ is the old plot's store,
+ * nothing rebuilds data/ from it any more, and so data/ is the one repo copy of what she edits.
  */
-export function canonFilePath(repoRoot, file) {
-  const m = file.match(/^(scene-briefs|challenges)\/([a-z0-9][a-z0-9-]*)$/);
-  if (!m) return null;
-  const dir = m[1] === "scene-briefs" ? "scenes" : "challenges";
-  const p = path.join(repoRoot, "canon", dir, `${m[2]}.json`);
-  return existsSync(p) ? p : null;
-}
 
 /** A document cache over the repo's data files that remembers each file's line ending for writing back. */
 function repoDocs(paths) {
   const eols = new Map();
   const resolved = new Map();
   const cache = documentCache((file) => {
-    const absPath = canonFilePath(paths.repoRoot, file) ?? dataFilePath(paths.dataRoot, file);
+    const absPath = dataFilePath(paths.dataRoot, file);
     resolved.set(file, absPath);
     const found = readJsonFile(absPath);
     if (!found) return null;
@@ -107,18 +95,10 @@ function repoDocs(paths) {
     return found.doc;
   });
   cache.write = (files) => {
-    let touchedCanon = false;
     for (const file of files) {
       const doc = cache.get(file);
       if (!doc) continue;
-      const absPath = resolved.get(file) ?? dataFilePath(paths.dataRoot, file);
-      writeJsonFile(absPath, doc, eols.get(file) ?? "\n");
-      if (absPath.startsWith(path.join(paths.repoRoot, "canon") + path.sep)) touchedCanon = true;
-    }
-    // Keep canon's invariant true in the same step: data/ is never seen out of sync with what was just merged.
-    if (touchedCanon) {
-      const changed = buildCanon(loadCanonModel(paths.repoRoot), paths.repoRoot);
-      for (const where of changed) console.log(`  resynced ${where} from canon`);
+      writeJsonFile(resolved.get(file) ?? dataFilePath(paths.dataRoot, file), doc, eols.get(file) ?? "\n");
     }
   };
   return cache;

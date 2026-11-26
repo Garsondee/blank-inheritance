@@ -48,16 +48,17 @@ npm run autosync -- start     # make sure it is running (the SessionStart hook d
 npm run autosync -- stop
 ```
 
-**What it watches** (`autosync-plan.mjs`, `WATCH_ROOTS` + `classifyPath`): the module (not `storage/`, not its local `data/campaign/` mirror), the files Stagecraft ships, the allow-listed campaign `data/`, `canon/`, the finished opening-title renders, and `audio/library/`. Editor droppings, `.git`, `node_modules` and anything else are ignored.
+**What it watches** (`autosync-plan.mjs`, `WATCH_ROOTS` + `classifyPath`): the module (not `storage/`, not its local `data/campaign/` mirror), the files Stagecraft ships, the allow-listed campaign `data/`, the finished opening-title renders, and `audio/library/`. Not `canon/`, since the canon cut (D189): it is the old plot's store. Editor droppings, `.git`, `node_modules` and anything else are ignored.
 
 **When it pushes.** A burst of edits has to go quiet for 30 seconds (audio: 60), and two deploys never start closer than 2 minutes apart (the module re-syncs the world after each deploy, which interrupts a table in play). It decides *whether* to deploy by comparing file hashes with `.last-deploy.json`, never because "an event happened": a save with no change, or the deploy's own staged art, starts nothing. It also ignores watcher events where a file's size and modified time did not move, because on this machine (NTFS last-access updates on) merely reading a file reports a change.
 
 **What it does around the deploy:**
 
-1. canon or world facts changed -> `node tools/story/story.mjs build` (the idempotent canon-to-`data/` copy).
-2. Stagecraft's bundle older than its sources, or a dev build -> `node module/stagecraft/tools/build.mjs`.
-3. `deploy.mjs`, with `--no-video` unless a video changed and `--no-art` unless `asset-registry.json` changed (the art step takes minutes). **Never `--prune`**: deleting server files stays a deliberate `npm run deploy -- --prune`.
-4. Audio is its own lane: `audio-pipeline.mjs upload` (incremental, verified) when the processed library's size-and-time fingerprint changes.
+1. Stagecraft's bundle older than its sources, or a dev build -> `node module/stagecraft/tools/build.mjs`.
+2. `deploy.mjs`, with `--no-video` unless a video changed and `--no-art` unless `asset-registry.json` changed (the art step takes minutes). **Never `--prune`**: deleting server files stays a deliberate `npm run deploy -- --prune`.
+3. Audio is its own lane: `audio-pipeline.mjs upload` (incremental, verified) when the processed library's size-and-time fingerprint changes.
+
+Until 26 November 2026 a change in `canon/` also ran `node tools/story/story.mjs build` (canon into `data/`) before the deploy, and so did every start. The canon cut (D189) took it out, because that build wrote the old plot's words into live files. What it wrote is no longer rebuilt: `data/campaign/codex.json`, `open-decisions.json` and `told-facts.json` stay as they were, and `actor-notes.json` is kept empty, because the module makes each NPC sheet's blurb live from its own file (the head of `autosync.mjs` says who reads each).
 
 **When it fails** (preflight refuses, the connection drops) it keeps the work pending and retries after 30 s, 1, 2, 5 and then every 10 minutes; any new edit cancels the wait, because the person may just have fixed it. `status` prints the reason. A safety-net comparison runs every 10 minutes for events a watcher drops (a `git checkout`, a buffer overflow).
 

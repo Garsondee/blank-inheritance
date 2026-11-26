@@ -6,6 +6,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   classifyPath,
@@ -51,10 +52,10 @@ test("classifyPath: data counts only inside the allow-list, the registry is its 
   assert.equal(classifyPath("data/campaign/build.json"), null);
 });
 
-test("classifyPath: canon text is a reason to rebuild data; the opening renders count only as mp4; audio is its own lane", () => {
-  assert.deepEqual(classifyPath("canon/scenes/episode-c1e1--canteen.json"), { lane: "deploy", kind: "canon" });
-  assert.deepEqual(classifyPath("canon/world/watcher.md"), { lane: "deploy", kind: "canon" }, "told-facts.json is built from world facts");
-  assert.equal(classifyPath("canon/sources/some-scan.pdf"), null);
+test("classifyPath: canon/ is nothing to the deploy since the canon cut (D189); the opening renders count only as mp4; audio is its own lane", () => {
+  for (const f of ["canon/scenes/episode-c1e1--canteen.json", "canon/world/watcher.md", "canon/core.md", "canon/sources/some-scan.pdf"]) {
+    assert.equal(classifyPath(f), null, `${f}: the old plot's store wakes no deploy and no story build`);
+  }
   assert.deepEqual(classifyPath("artwork/title-sequences/opening/renders/opening-full.mp4"), { lane: "deploy", kind: "video" });
   assert.equal(classifyPath("artwork/title-sequences/opening/renders/opening-so-far-14.log"), null);
   assert.deepEqual(classifyPath("audio/library/music/theme.ogg"), { lane: "audio", kind: "audio" });
@@ -79,7 +80,7 @@ test("classifyPath: editor droppings, git internals, our own state and everythin
 });
 
 test("every watch root is a place classifyPath can produce a lane for", () => {
-  const probes = { "module/blank-inheritance": "scripts/a.mjs", "module/stagecraft": "scripts/a.mjs", data: "scene-briefs/a.json", canon: "scenes/a.json", "artwork/title-sequences/opening/renders": "a.mp4", "artwork/title-sequences/episode-titles": "a.mp4", "audio/library": "a.ogg" };
+  const probes = { "module/blank-inheritance": "scripts/a.mjs", "module/stagecraft": "scripts/a.mjs", data: "scene-briefs/a.json", "artwork/title-sequences/opening/renders": "a.mp4", "artwork/title-sequences/episode-titles": "a.mp4", "audio/library": "a.ogg" };
   assert.deepEqual([...WATCH_ROOTS].sort(), Object.keys(probes).sort());
   for (const [root, file] of Object.entries(probes)) assert.ok(classifyPath(`${root}/${file}`), root);
 });
@@ -309,4 +310,14 @@ test("statusLine: says whether it is running, paused, waiting, or failed, and wh
   assert.match(statusLine({ pid: 7, deploy: { running: true } }, alive), /deploying now/);
   assert.match(statusLine({ pid: 7, deploy: {} }, { ...alive, paused: true }), /PAUSED/);
   assert.match(statusLine({ pid: 7, deploy: {}, audio: { lastAt: now, ok: false } }, alive), /audio upload FAILED/);
+});
+
+// -- the canon cut (D189, 26 November 2026) ----------------------------------
+
+test("the watcher runs no story build any more: canon/ is not watched, and nothing in it spawns tools/story", () => {
+  assert.ok(!WATCH_ROOTS.includes("canon"), "canon/ is not a watch root");
+  const src = readFileSync(new URL("../../tools/module-sync/autosync.mjs", import.meta.url), "utf8");
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /story\.mjs|"story"|story build/, "no story build in the deploy lane");
+  assert.doesNotMatch(code, /"canon"/, "no canon kind is queued, at a change or at the start");
 });

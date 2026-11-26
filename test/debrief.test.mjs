@@ -101,3 +101,28 @@ test("a page made at the table is in the digest and the report, and files home a
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("the debrief's start is retired with canon/ (D189): it refuses, and writes nothing, so neither canon/book nor canon/reports comes back", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const harvest = fs.mkdtempSync(path.join(os.tmpdir(), "debrief-retired-"));
+  const there = () => ["book", "reports"].filter((d) => fs.existsSync(path.join(repo, "canon", d)));
+  try {
+    const before = there();
+    // --no-pull and a scratch harvest: never the server, never the real harvest, whatever start once did.
+    const run = spawnSync(process.execPath, [path.join(repo, "tools", "debrief", "debrief.mjs"), "start", "--no-pull", "--harvest", harvest], { cwd: repo, encoding: "utf8" });
+    assert.equal(run.status, 1, "start refuses");
+    assert.match(run.stderr, /retired with canon\/ \(D189/);
+    assert.match(run.stderr, /npm run book:improvised \(into gm-book\/improvised\/\)/, "it says where the pages made at the table go now");
+    assert.deepEqual(there(), before, "no canon/book or canon/reports is made");
+    assert.deepEqual(fs.readdirSync(harvest), [], "and nothing is written in the harvest either");
+    const src = fs.readFileSync(path.join(repo, "tools", "debrief", "debrief.mjs"), "utf8");
+    assert.doesNotMatch(src, /"canon", "(book|reports)"/, "no path into the old store is left in it");
+  } finally {
+    fs.rmSync(harvest, { recursive: true, force: true });
+  }
+});

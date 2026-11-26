@@ -100,7 +100,7 @@ export function digest(evening) {
     for (const l of s.lines) out.push(`  - ${hhmm(l.at)} ${l.text}`);
   }
   if (evening.improvised?.length) {
-    out.push("", "## Made at the table", "", "Pages the GM made mid-session (filed by `npm run book:improvised` as canon/book/improvised/<id>.md). Each needs its place made official (`places adopt`, or `places find` if it was left for later) and its new people given world files.", "");
+    out.push("", "## Made at the table", "", "Pages the GM made mid-session (filed by `npm run book:improvised` as gm-book/improvised/<id>.md). Each needs its place made official (`places adopt`, or `places find` if it was left for later) and its new people given world files.", "");
     for (const p of evening.improvised) {
       out.push(`- \`${p.id}\` · ${p.title} (${hhmm(p.at)}): ${p.place}${p.buildingId ? ` [building ${p.buildingId}]` : ""}${p.locationId ? ` [${p.locationId}]` : ""}`);
       if (p.cast.length) out.push(`  - who: ${p.cast.join(", ")}${p.newPeople.length ? ` (new: ${p.newPeople.join(", ")})` : ""}`);

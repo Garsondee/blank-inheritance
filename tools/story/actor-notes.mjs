@@ -129,10 +129,32 @@ export function actorNotes(model, npcs) {
 }
 
 /**
- * data/campaign/actor-notes.json as text. `npcs` is a list of NPC sources, or the repo root to read data/npcs/ from. Problems
- * (a `canon` that names nothing) are pushed on `model.problems`, where `story check` reports them.
+ * Whether `story build` fills data/campaign/actor-notes.json. False since 26 November 2026 (D189, the canon cut). Every entry
+ * the file held was the NPC file's own blurb (no 2.0 person has a `canon` link, so none held a fact), and the module computes
+ * that blurb live (core/actor-notes.mjs#npcBlurb, through #sheetEntry and #sheetNotes), which is the one source now, so nothing
+ * can go stale. The build writes the file kept empty, with its reason, and cannot refill it; fullActorNotesFile still builds
+ * every entry, for the story tools and their tests. The same split as codex.mjs#CODEX_SHIPS_CANON.
  */
+export const ACTOR_NOTES_SHIP = false;
+
+/** The file as `story build` writes it while ACTOR_NOTES_SHIP is false: no entries, and why. */
+export const EMPTY_ACTOR_NOTES = Object.freeze({
+  $schema: "../schema/actor-notes.schema.json",
+  $comment: "KEPT EMPTY ON PURPOSE since 26 November 2026 (D189, the canon cut). Each NPC's Actor sheet takes its blurb live from its own data/npcs file (the module's core/actor-notes.mjs#npcBlurb, through sheetEntry and sheetNotes): that is the one source, so nothing here can go stale. Every entry this file held until then was that same blurb, and none held a canon fact, so the world sync builds the same Actors, with the same source hashes. Do not refill it: tools/story/actor-notes.mjs#actorNotesFile writes only this empty file while ACTOR_NOTES_SHIP is false, and an entry here needs a reason, recorded as a decision.",
+  npcs: Object.freeze({}),
+});
+
+/** data/campaign/actor-notes.json as `story build` writes it: kept empty while ACTOR_NOTES_SHIP is false (D189), else every entry. */
 export function actorNotesFile(model, npcs) {
+  if (!ACTOR_NOTES_SHIP) return JSON.stringify(EMPTY_ACTOR_NOTES, null, 2) + "\n";
+  return fullActorNotesFile(model, npcs);
+}
+
+/**
+ * The full file as text: every NPC's entry, as the build wrote it until D189. `npcs` is a list of NPC sources, or the repo root
+ * to read data/npcs/ from. Problems (a `canon` that names nothing) are pushed on `model.problems`, where `story check` reports them.
+ */
+export function fullActorNotesFile(model, npcs) {
   const list = typeof npcs === "string" ? loadNpcSources(npcs, model) : npcs;
   const built = actorNotes(model, list);
   if (Array.isArray(model.problems)) model.problems.push(...built.problems);

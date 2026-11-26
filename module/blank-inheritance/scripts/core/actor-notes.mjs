@@ -148,3 +148,13 @@ export function sheetNotes(source, entry = null) {
   const blurb = own || npcBlurb(source);
   return { blurb, publicNotes: renderPublicNotes(blurb), privateNotes: renderPrivateNotes(entry) };
 }
+
+/**
+ * The entry a person's Actor is built and hashed from (foundry/sync.mjs): their entry in actor-notes.json, or, with none, the
+ * blurb-only entry made from their own NPC file. Since 26 November 2026 (D189, the canon cut) the file is kept empty and this
+ * live blurb is the one source. Until then the file held exactly this entry for every person (no 2.0 person has a canon fact),
+ * so a world synced from the full file finds the same Actors, with the same source hashes, and the sync writes nothing.
+ */
+export function sheetEntry(source, entry = null) {
+  return entry ?? { blurb: npcBlurb(source) };
+}

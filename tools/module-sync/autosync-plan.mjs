@@ -33,7 +33,6 @@ export const WATCH_ROOTS = Object.freeze([
   "module/blank-inheritance",
   "module/stagecraft",
   "data",
-  "canon",
   "artwork/title-sequences/opening/renders",
   "artwork/title-sequences/episode-titles",
   "audio/library"
@@ -64,8 +63,12 @@ const VIDEO_DIRS = ["artwork/title-sequences/opening/renders/", "artwork/title-s
  *
  *   module / data / video / stagecraft   a channel of deploy.mjs
  *   registry   data/campaign/asset-registry.json -- the art step must run
- *   canon      canon/ -- `story build` must copy it into data/ first
  *   audio      the processed audio library
+ *
+ * canon/ is none of its business since 26 November 2026 (D189, the canon cut). It was a kind of its own, "canon", whose
+ * deploy first ran `node tools/story/story.mjs build`, canon into data/. canon/ is the old plot's store, and that build
+ * wrote the old plot's words into live files, so it left the deploy. What it wrote is no longer rebuilt (autosync.mjs
+ * says what became of each file).
  */
 export function classifyPath(input) {
   const rel = String(input ?? "").replaceAll("\\", "/").replace(/^\.\//, "").replace(/^\/+/, "");
@@ -88,7 +91,6 @@ export function classifyPath(input) {
     if (first === "map" && second && !more.length && SYNCED_MAP_FILES.includes(second)) return { lane: "deploy", kind: "data" };
     return null;
   }
-  if (rel.startsWith("canon/")) return /\.(json|md)$/i.test(rel) ? { lane: "deploy", kind: "canon" } : null;
   if (VIDEO_DIRS.some((d) => rel.startsWith(d))) return /\.mp4$/i.test(rel) ? { lane: "deploy", kind: "video" } : null;
   if (rel.startsWith("audio/library/")) return { lane: "audio", kind: "audio" };
   return null;

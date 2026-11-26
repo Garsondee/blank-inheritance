@@ -1,25 +1,26 @@
-// A scene rebuilt in canon/ (attic/design/story-data-refactor.md) has two rules that used to fight: canon's own check
-// requires data/scene-briefs|challenges/<id>.json to be a byte-identical copy of canon/scenes|challenges/<id>.json,
-// and a scene-edits merge (design/scene-edits.md) used to write her words straight into that same data/ file. Left
-// alone, a routine `story build` after her edit would have silently put the old canon words back over hers -- the
-// one thing this whole system exists to prevent. Found and fixed 2026-09-27, testing this with Scene 0 itself.
+// Her scene edits and canon/ (design/scene-edits.md). Until 26 November 2026 a scene rebuilt in canon/
+// (attic/design/story-data-refactor.md) had two copies: canon/scenes|challenges/<id>.json and the data/ file built from
+// it. Her edit went into the canon copy, and the same pull rebuilt canon into data/ with the story build (edits.mjs's old
+// canonFilePath and repoDocs), so that a later `story build` could not put the old canon words back over hers.
 //
-// The fix: for a file canon has rebuilt, a merge writes into the canon copy, and data/ is resynced from canon in
-// the same step (edits.mjs's canonFilePath + repoDocs). Offline, scratch repo, same pattern as
+// The canon cut (D189) ended both: canon/ is the old plot's store, nothing rebuilds data/ from it any more, so data/ is
+// the one repo copy of what she edits, and the merge neither writes canon/ nor runs the old story model. These tests hold
+// that, with an old canon copy of the scene still lying about. Offline, scratch repo, same pattern as
 // test/scene-edits/tools.test.mjs.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { makeRecord, recordFilename } from "../../module/blank-inheritance/scripts/core/scene-edits.mjs";
 import { formatJson, readJsonFile } from "../../tools/scene-edits/store.mjs";
 import { folderInbox } from "../../tools/scene-edits/inbox.mjs";
-import { canonFilePath, checkReversions, pathsFor, runPull } from "../../tools/scene-edits/edits.mjs";
-import { build, loadModel } from "../../tools/story/lib.mjs";
+import * as edits from "../../tools/scene-edits/edits.mjs";
 
+const { checkReversions, pathsFor, runPull } = edits;
 const BRIEF_ID = "episode-t9--canon-speech";
 const FILE = `scene-briefs/${BRIEF_ID}`;
 
@@ -36,7 +37,7 @@ function sceneBrief(readAloud) {
   };
 }
 
-/** A scratch repo where this scene has already been rebuilt in canon: canon/scenes/ and data/scene-briefs/ agree. */
+/** A scratch repo where this scene was once rebuilt in canon: canon/scenes/ and data/scene-briefs/ agree. */
 function scratch() {
   const root = mkdtempSync(path.join(os.tmpdir(), "bi-scene-edits-canon-"));
   const storage = path.join(root, "server-storage");
@@ -67,46 +68,27 @@ function scratch() {
     writeFileSync(path.join(storage, recordFilename(record)), JSON.stringify(record, null, 2));
     return record;
   };
-  return { root, storage, paths: pathsFor(root), edit, cleanup: () => rmSync(root, { recursive: true, force: true }) };
+  const canonPath = path.join(root, "canon", "scenes", `${BRIEF_ID}.json`);
+  const dataPath = path.join(root, "data", "scene-briefs", `${BRIEF_ID}.json`);
+  return { root, storage, paths: pathsFor(root), edit, canonPath, dataPath, oldCanon: text, cleanup: () => rmSync(root, { recursive: true, force: true }) };
 }
 
-test("canonFilePath finds the canon copy when one exists, and says so only then", () => {
-  const s = scratch();
-  try {
-    assert.equal(canonFilePath(s.root, FILE), path.join(s.root, "canon", "scenes", `${BRIEF_ID}.json`));
-    assert.equal(canonFilePath(s.root, "scene-briefs/no-such-scene"), null);
-    assert.equal(canonFilePath(s.root, "episodes/episode-t9"), null, "episodes are not part of the canon tree");
-  } finally {
-    s.cleanup();
-  }
-});
-
-test("her edit to a canon-tracked scene lands in canon/, and data/ is resynced to match in the same pull", async () => {
+test("her edit lands in data/, even where an old canon copy of the scene lies about: canon/ is never written (D189)", async () => {
   const s = scratch();
   try {
     s.edit({ op: "set", path: ["beats", { id: "open" }, "readAloud"], before: "Start high.", after: "Start high, high enough to see the world curve." });
     const result = await runPull({ paths: s.paths, inbox: folderInbox(s.storage) });
     assert.equal(result.results[0]?.result, "merged", JSON.stringify(result.results));
-
-    const canonPath = path.join(s.root, "canon", "scenes", `${BRIEF_ID}.json`);
-    const dataPath = path.join(s.root, "data", "scene-briefs", `${BRIEF_ID}.json`);
-    const canonDoc = readJsonFile(canonPath).doc;
-    assert.equal(canonDoc.beats[0].readAloud, "Start high, high enough to see the world curve.", "her words are in the canon copy");
-
-    const canonText = readFileSync(canonPath, "utf8");
-    const dataText = readFileSync(dataPath, "utf8");
-    assert.equal(dataText, canonText, "data/ was resynced from canon in the same step, byte for byte");
-
-    // Canon's own invariant (tools/story/lib.mjs#checkModel) holds without a separate `story build` step.
-    assert.deepEqual(build(loadModel(s.root), s.root), [], "already in sync: a second build changes nothing");
-
+    assert.equal(readJsonFile(s.dataPath).doc.beats[0].readAloud, "Start high, high enough to see the world curve.", "her words are in data/");
+    assert.equal(readFileSync(s.canonPath, "utf8"), s.oldCanon, "the old canon copy is left exactly as it was");
+    assert.deepEqual(readdirSync(path.join(s.root, "canon", "scenes")), [`${BRIEF_ID}.json`], "nothing new is written in canon/");
     assert.deepEqual(checkReversions(s.paths), [], "nothing old crept back in");
   } finally {
     s.cleanup();
   }
 });
 
-test("a second edit after the first pull still finds no clash (the merge compares against the canon copy, not a stale data/ one)", async () => {
+test("a second edit after the first pull finds no clash: the merge compares against data/, where her first edit went", async () => {
   const s = scratch();
   try {
     s.edit({ op: "set", path: ["title"], before: "The Canon Speech", after: "The Speech, Rewritten" });
@@ -114,10 +96,22 @@ test("a second edit after the first pull still finds no clash (the merge compare
     s.edit({ op: "set", path: ["runsAbout"], before: "6 minutes", after: "9 minutes" });
     const second = await runPull({ paths: s.paths, inbox: folderInbox(s.storage) });
     assert.ok(second.results.every((r) => r.result === "merged"), JSON.stringify(second.results));
-    const canonDoc = readJsonFile(path.join(s.root, "canon", "scenes", `${BRIEF_ID}.json`)).doc;
-    assert.equal(canonDoc.title, "The Speech, Rewritten");
-    assert.equal(canonDoc.runsAbout, "9 minutes");
+    const doc = readJsonFile(s.dataPath).doc;
+    assert.equal(doc.title, "The Speech, Rewritten");
+    assert.equal(doc.runsAbout, "9 minutes");
+    assert.equal(readFileSync(s.canonPath, "utf8"), s.oldCanon, "canon/ is still untouched");
   } finally {
     s.cleanup();
   }
+});
+
+test("the scene edits need nothing of the old story tools: no import of tools/story, and no canon routing left", () => {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "scene-edits");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".mjs"));
+  assert.ok(files.includes("edits.mjs"), "found the scene-edits tools");
+  for (const f of files) {
+    const src = readFileSync(path.join(dir, f), "utf8");
+    assert.doesNotMatch(src, /from "\.\.\/story\//, `tools/scene-edits/${f} imports nothing from tools/story`);
+  }
+  assert.equal(edits.canonFilePath, undefined, "edits.mjs no longer sends an edit into canon/");
 });

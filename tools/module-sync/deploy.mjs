@@ -72,7 +72,6 @@ import { personNamedArt, personNames } from "./person-art.mjs";
 import { DEFAULT_VIDEO_FOLDER, EPISODE_TITLE_FOLDER, OPENING_FILES } from "../../module/blank-inheritance/scripts/core/opening-titles.mjs";
 import { checkReversions, pathsFor, sceneEditsForDeploy } from "../scene-edits/edits.mjs";
 import { bookEditsForDeploy, checkReversions as checkBookReversions, pathsFor as bookEditPaths } from "../book/edits.mjs";
-import { checkTimelineReversions } from "../story/guard.mjs";
 
 const execFileAsync = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -346,21 +345,9 @@ export async function runDeploy(
     process.exitCode = 1;
     return result;
   }
-  // The same rule for what she set on the plot timeline (tools/story/guard.mjs, design/plot-timeline.md §5).
-  let timeline = [];
-  try {
-    timeline = (deps.checkTimelineReversions ?? checkTimelineReversions)(config.repoRoot);
-  } catch (err) {
-    result.warnings.push(`the timeline's guard couldn't read canon (${err.message}); deploying without it`);
-  }
-  if (timeline.length) {
-    const where = timeline.map((r) => `${r.id} ${r.field}`).join("; ");
-    const error = `canon has gone back to older words than Ingram set on the plot timeline in ${timeline.length} place(s): ${where}. Run \`node tools/story/story.mjs restore\`, then deploy again.`;
-    log(`REFUSED: ${error}`);
-    result.errors.push(error);
-    process.exitCode = 1;
-    return result;
-  }
+  // Until 26 November 2026 the same rule held for what she set on the canon plot timeline (tools/story/guard.mjs). The
+  // canon cut (D189) retires the timeline with canon/, and the deploy no longer reads either: her words are guarded
+  // above, in her scene edits and her Book edits.
 
   // 0. Preflight -------------------------------------------------------------
   const moduleDir = path.join(config.repoRoot, "module", "blank-inheritance");

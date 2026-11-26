@@ -437,19 +437,20 @@ test("deploy: with the pull switched off (--no-edits), the check that the repo h
   }
 });
 
-test("deploy: CRITICAL -- if canon holds older words than she set on the plot timeline, NOTHING is sent", async () => {
+test("deploy: the canon timeline's guard went with the timeline (D189): the deploy never reads canon or tools/story", async () => {
+  const src = readFileSync(new URL("../../tools/module-sync/deploy.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /from "\.\.\/story\//, "deploy.mjs imports nothing from tools/story");
+  assert.doesNotMatch(src, /checkTimelineReversions/, "no timeline guard is called");
   const repo = await repoTree();
   const server = fakeServer();
   try {
-    const { result, exitCode, lines } = await deploy(config(repo.root, { sceneEdits: false }), server, {
+    // Were the old guard still wired in, this reversion would refuse the deploy.
+    const { result } = await deploy(config(repo.root, { sceneEdits: false }), server, {
       ...DEPS,
       checkReversions: () => [],
       checkTimelineReversions: () => [{ id: "manako.inert-12", field: "when", record: "D073", expected: "about 46 years ago", found: "about 44 years ago" }]
     });
-    assert.equal(result.ok, false);
-    assert.equal(exitCode, 1);
-    assert.equal(server.calls.uploadFiles.length, 0);
-    assert.ok(lines.some((l) => l.includes("REFUSED") && l.includes("story.mjs restore") && l.includes("manako.inert-12 when")), lines.join("\n"));
+    assert.equal(result.ok, true, "the old timeline's records no longer stop a deploy");
   } finally {
     await repo.cleanup();
   }

@@ -7,10 +7,13 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { loadModel, factIndex, ROOT } from "../story/lib.mjs";
-import { mergedInto } from "../story/merges.mjs";
 import { boardReport } from "./board.mjs";
+
+// It reads the cards alone. Until 26 November 2026 it also loaded the old story model of canon/ (tools/story/lib.mjs), to
+// check cards against canon's plan and facts; the canon cut (D189) took that out (board.mjs says what took its place).
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** bd's own executable: the machine install named in the setup notes, else whatever PATH finds. */
 function bdPath() {
@@ -23,23 +26,11 @@ function bdJson(...args) {
   return JSON.parse(out.replace(/^\u{FEFF}/u, "") || "[]");
 }
 
-/** Episode One's scenes must each have a card; the plan's other rows are tracked at chapter level. */
-const wantsCard = (sceneId) => sceneId.startsWith("episode-c1e1--");
-
 try {
   const cards = bdJson("list", "--all", "--limit", "0");
   const ready = new Set(bdJson("ready", "--limit", "0").map((c) => c.id));
-  const model = loadModel();
-  const facts = new Map([...factIndex(model).values()].map((f) => [f.id, f.status]));
-  const canon = {
-    scenes: new Map(model.plan.map((r) => [r.scene, r.state])),
-    facts,
-    mergedInto: (id) => mergedInto(model, id)?.kept ?? null,
-    records: new Set([...model.sources.map((s) => s.id), ...model.decisions.map((d) => d.id)]),
-    wantsCard,
-  };
   const today = new Date().toISOString().slice(0, 10);
-  console.log(boardReport(cards, { canon, today, ready, full: process.argv.includes("--full") }).join("\n"));
+  console.log(boardReport(cards, { today, ready, full: process.argv.includes("--full") }).join("\n"));
 } catch (err) {
   console.log(`Launch board: not read (${String(err.message || err).split("\n")[0]}).`);
 }

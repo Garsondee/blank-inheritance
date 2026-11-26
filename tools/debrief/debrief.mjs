@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // The debrief (design/session-cycle.md §4; D119; the routine is /debrief).
 //
-//   node tools/debrief/debrief.mjs start [--date YYYY-MM-DD] [--session 1|x] [--no-pull]
-//       Pull the harvest home, gather the evening, write its digest to harvest/debrief/<date>.md and, if no report
-//       covers that evening yet, a draft report canon/reports/Rnnn.md. Prints both paths.
+//   node tools/debrief/debrief.mjs start
+//       Retired with canon/ (D189, the canon cut, 26 November 2026): it refuses, and writes nothing. It pulled the harvest
+//       home, wrote the evening's digest, drafted a report canon/reports/Rnnn.md and filed the pages made at the table into
+//       canon/book/improvised/; run now, it would recreate both in the old store. 2.0 has no debrief of its own yet.
 //   node tools/debrief/debrief.mjs evidence [--date YYYY-MM-DD]   reprint an evening's digest
 //   node tools/debrief/debrief.mjs status                          every report, what is still open, evenings with none
 //   --harvest <dir>  read another storage/ copy instead of harvest/ (a drill on the playtest rig's), with --no-pull
@@ -11,13 +12,12 @@
 // It writes nothing but the digest and a new draft: the report's words are written in the debrief, with her.
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 
-import { digest, evenings, gatherEvening, reportSkeleton } from "./core.mjs";
-import { loadReports, nextReportId } from "../story/reports.mjs";
-import { fileImprovised, readImprovRecords } from "../book/improvised.mjs";
+import { digest, evenings, gatherEvening } from "./core.mjs";
+import { loadReports } from "../story/reports.mjs";
+import { readImprovRecords } from "../book/improvised.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 /** Where the evening is read from: the harvest, or (--harvest) another storage/ copy, such as the playtest rig's for a drill. */
@@ -52,26 +52,13 @@ function main() {
   for (const p of problems) console.error(`${p.level}: ${p.where}: ${p.message}`);
 
   if (cmd === "start") {
-    if (!values["no-pull"]) {
-      console.log("Pulling the harvest from the server…");
-      const r = spawnSync(process.execPath, [path.join(ROOT, "tools/module-sync/sync-harvest.mjs")], { cwd: ROOT, stdio: "inherit" });
-      if (r.status !== 0) console.log("The pull failed: working from what is already home. Say so to her.");
-    }
-    const made = fileImprovised(readImprovRecords(HARVEST).records, path.join(ROOT, "canon", "book", "improvised"));
-    if (made.some((m) => m.state !== "kept")) console.log(`Made at the table: ${made.filter((m) => m.state !== "kept").map((m) => m.title).join(", ")} (filed in canon/book/improvised/)`);
-    const date = values.date || latest();
-    const evening = load(date);
-    fs.mkdirSync(path.join(HARVEST, "debrief"), { recursive: true });
-    const digestPath = path.join(HARVEST, "debrief", `${date}.md`);
-    fs.writeFileSync(digestPath, digest(evening));
-    console.log(`Digest: ${path.relative(ROOT, digestPath)}`);
-    const existing = reports.find((r) => r.played === date);
-    if (existing) { console.log(`Report: canon/reports/${existing.file} (already exists, ${existing.state}): continue it.`); return; }
-    const id = nextReportId({ reports });
-    fs.mkdirSync(path.join(ROOT, "canon", "reports"), { recursive: true });
-    const file = path.join(ROOT, "canon", "reports", id + ".md");
-    fs.writeFileSync(file, reportSkeleton({ id, date, session: values.session ?? null, evening }));
-    console.log(`Report: canon/reports/${id}.md (new draft, ${evening.scenes.length} scene(s) from the Book)`);
+    console.error(
+      "debrief: start is retired with canon/ (D189, the canon cut). It drafted the evening's report in canon/reports/ and filed " +
+        "the pages made at the table in canon/book/improvised/, and both homes went with the old plot's store, so it writes nothing. " +
+        "The pages made at the table: npm run book:improvised (into gm-book/improvised/). An evening's digest: " +
+        "node tools/debrief/debrief.mjs evidence --date <date>."
+    );
+    process.exitCode = 1;
     return;
   }
   if (cmd === "evidence") {
@@ -85,7 +72,7 @@ function main() {
       console.log(`${r.id} · ${r.played} · ${r.title} · ${r.state}${r.open.length ? ` · ${r.open.length} question(s) open` : ""}${todo ? ` · ${todo} to prepare` : ""} · ${r.finished.length} Finished`);
     }
     const left = evenings({ sessionDates: sessionDates(), bookDates: bookDates(), reports }).filter((d) => d >= DEBRIEF_FROM);
-    if (left.length) console.log(`Evenings with no report: ${left.join(", ")}  (node tools/debrief/debrief.mjs start --date <date>)`);
+    if (left.length) console.log(`Evenings with no report: ${left.join(", ")}  (no debrief writes one since the canon cut, D189)`);
     return;
   }
   console.error(`unknown command "${cmd}": start | evidence | status`);

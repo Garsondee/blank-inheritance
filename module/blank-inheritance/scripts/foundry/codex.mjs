@@ -7,6 +7,9 @@
  * a page per person, place, group, thing, thread and question. Its ids are derived, so a re-sync lands on the same documents
  * and the links between pages keep working. It is generated: the page says so, and an edit made here is overwritten the next
  * time canon changes, because the story is changed on the plot timeline, not in a journal.
+ *
+ * Since 26 November 2026 (D189, the canon cut) data/campaign/codex.json is no longer rebuilt from canon: it stays as it was,
+ * empty since D154, so the journal has no pages until 2.0 has a Codex of its own.
  */
 import { fetchModuleJson } from "./io.mjs";
 import { buildJournalEntryData } from "../core/generators/journal.mjs";

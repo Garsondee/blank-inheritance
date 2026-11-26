@@ -1,14 +1,14 @@
 // The launch board's report (bd, design/launch-checklist.md): how far each road to Session 0 and Session 1 has come,
 // what waits on Ingram, and every card that has fallen out of step, so the board can never quietly go stale.
 //
-// Pure: it takes the cards as `bd list --all --json` prints them and a small view of canon, and returns lines. The
-// command that gathers both and prints them is board-line.mjs, run by the SessionStart hook.
+// Pure: it takes the cards as `bd list --all --json` prints them, and returns lines. The command that gathers them and
+// prints the report is board-line.mjs, run by the SessionStart hook.
 //
-// A card keeps step with canon through its external ref:
-//   canon:<scene id>   a scene in canon/plan; its label stage:<state> must match the plan's state
-//   canon:<fact id>    an open question in canon; the card must close once canon settles it
-//   canon:<S or D id>  one of her sources or a decision record: history that never settles, so it is never drift while the record exists
-// and every Episode One scene in the plan must have a card.
+// Until 26 November 2026 a card kept step with canon through its external ref (canon:<scene id>, a scene in canon/plan;
+// canon:<fact id>, an open question in canon; canon:<S or D id>, one of her sources or a decision record), and the board
+// checked each against canon, and that every Episode One scene in the plan had a card. The canon cut (D189) retires canon/
+// with the old plot, so the board no longer reads it: an open card whose external ref still names canon is reported
+// instead (oldRefs), to be pointed at its 2.0 home or closed.
 
 export const STALE_DAYS = 14;
 /** Whose cards wait on Ingram: the assignee her bd actor carries (git user.name). */
@@ -31,38 +31,11 @@ const daysBetween = (from, to) => Math.round((Date.parse(day(to)) - Date.parse(d
 const shortName = (title) => (SHORT.find(([re]) => re.test(title)) || [null, title])[1];
 const label = (c) => `${c.id} ${c.title}`;
 
-/**
- * Cards out of step with canon.
- * `canon` = { scenes: Map<sceneId, state>, facts: Map<factId, status>, records?: Set<S/D id>, mergedInto(id) -> keptId | null,
- *             wantsCard(sceneId) -> boolean (the plan rows that must have a card) }
- */
-export function drift(cards, canon) {
-  const out = [];
-  const refs = new Set();
-  for (const c of cards) {
-    const ref = String(c.external_ref || "");
-    if (!ref.startsWith("canon:")) continue;
-    const id = ref.slice("canon:".length);
-    refs.add(id);
-    if (!isOpen(c)) continue;
-    if (canon.scenes.has(id)) {
-      const state = canon.scenes.get(id);
-      const stage = (c.labels || []).find((l) => l.startsWith("stage:"));
-      if (stage !== `stage:${state}`) out.push(`${label(c)}: canon says ${state}, the card says ${stage ? stage.slice(6) : "nothing"}`);
-    } else if (canon.facts.has(id)) {
-      const status = canon.facts.get(id);
-      if (status !== "open") out.push(`${label(c)}: settled in canon (${status}); close the card`);
-    } else if (canon.records?.has(id)) {
-      // a source or decision record: it never settles, so a card may keep pointing at her words
-    } else {
-      const kept = canon.mergedInto(id);
-      out.push(kept ? `${label(c)}: ${id} was merged into ${kept}; point the card there` : `${label(c)}: ${id} is not in canon any more`);
-    }
-  }
-  for (const [id, state] of canon.scenes) {
-    if (canon.wantsCard(id) && !refs.has(id)) out.push(`${id} (${state}) is in the plan with no card`);
-  }
-  return out;
+/** Open cards whose external ref still names the retired canon (canon:<id>, D189): each to point at its 2.0 home, or close. */
+export function oldRefs(cards) {
+  return cards
+    .filter((c) => isOpen(c) && String(c.external_ref || "").startsWith("canon:"))
+    .map((c) => `${label(c)}: its external ref ${c.external_ref} names the retired canon; point it at its 2.0 home or close it`);
 }
 
 /** Open work cards nobody has touched for `days` days (pinned, deferred, epics and milestones excepted). */
@@ -79,7 +52,7 @@ export function pastDue(cards, today) {
  * The report. `ready` is the set of card ids bd ready lists (open, nothing blocking).
  * Returns the short form by default; `full` adds every card behind each count.
  */
-export function boardReport(cards, { canon, today, ready = new Set(), full = false }) {
+export function boardReport(cards, { today, ready = new Set(), full = false }) {
   const lines = [];
   const milestones = cards.filter((c) => c.issue_type === "milestone" && isOpen(c)).sort((a, b) => day(a.due_at).localeCompare(day(b.due_at)));
   const when = milestones.map((m) => {
@@ -104,17 +77,17 @@ export function boardReport(cards, { canon, today, ready = new Set(), full = fal
   const mine = cards.filter((c) => isOpen(c) && c.assignee === "Claude" && ready.has(c.id));
   lines.push(`  Waiting on Ingram: ${hers.length}${urgent.length ? ` (P0: ${urgent.map((c) => c.title).join("; ")})` : ""}. Ready for Claude: ${mine.length}.`);
 
-  const d = drift(cards, canon);
+  const d = oldRefs(cards);
   const s = stale(cards, today);
   const p = pastDue(cards, today);
   const problems = [
-    d.length ? `out of step with canon ${d.length}` : null,
+    d.length ? `point at the retired canon ${d.length}` : null,
     s.length ? `untouched ${STALE_DAYS}+ days ${s.length}` : null,
     p.length ? `past due ${p.length}` : null,
   ].filter(Boolean);
   lines.push(problems.length ? `  Needs attention: ${problems.join(" · ")} (node tools/beads/board-line.mjs --full).` : "  Nothing out of step, stale or past due.");
   if (full) {
-    for (const x of d) lines.push(`    drift: ${x}`);
+    for (const x of d) lines.push(`    old ref: ${x}`);
     for (const c of s) lines.push(`    stale: ${label(c)} (last touched ${day(c.updated_at)})`);
     for (const c of p) lines.push(`    past due: ${label(c)} (due ${day(c.due_at)})`);
   }

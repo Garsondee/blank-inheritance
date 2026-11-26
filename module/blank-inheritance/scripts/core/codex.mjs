@@ -5,7 +5,9 @@
  * canon has settled, what is still Ingram's to decide, who and what it is linked to, and where the GM Book stands on it, and
  * every name on it is a link to that name's own page, so the GM can follow a connection in two clicks without leaving the table.
  *
- * The entries are built from canon by tools/story/codex.mjs into data/campaign/codex.json. This turns an entry into a journal
+ * The entries were built from canon by tools/story/codex.mjs into data/campaign/codex.json. Since 26 November 2026 (D189, the
+ * canon cut) that build is out of the deploy, so the file is no longer rebuilt: it stays as it was, empty since D154, until
+ * 2.0 has a Codex of its own. This turns an entry into a journal
  * page (buildCodexSource, for core/generators/journal.mjs#buildJournalEntryData, so ids are deterministic and every re-sync lands
  * on the same documents) and writes the links as Foundry's own `@UUID[...]{label}` enrichers, which it resolves when a page is shown.
  *

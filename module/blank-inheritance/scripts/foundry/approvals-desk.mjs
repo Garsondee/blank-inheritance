@@ -143,13 +143,16 @@ export async function loadCatalog() {
   } catch (err) {
     console.warn("Blank Inheritance | Approvals Desk could not load open-questions.json", err);
   }
+  // open-decisions.json was rebuilt from canon's open facts by the story build. Since 26 November 2026 (D189, the canon
+  // cut) it is no longer rebuilt: it holds the old plot's open questions as they stood then.
   try {
     openDecisions = await fetchModuleJson("data/campaign/campaign/open-decisions.json");
   } catch (err) {
     console.warn("Blank Inheritance | Approvals Desk could not load open-decisions.json", err);
   }
   // What each NPC's Actor sheet says, generated from canon (D080): an NPC's card here shows it where the retired
-  // `description` used to be. Absent is fine: the card then shows the role and design notes alone.
+  // `description` used to be. Absent is fine: the card then shows the role and design notes alone. Since 26 November 2026
+  // (D189, the canon cut) the file is kept empty, and every card's blurb is made from the NPC file itself (sheetNotes).
   let actorNotes = null;
   try {
     actorNotes = await fetchModuleJson("data/campaign/campaign/actor-notes.json");

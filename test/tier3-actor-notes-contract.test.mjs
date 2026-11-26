@@ -10,7 +10,7 @@ import "./setup.mjs";
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,8 +23,10 @@ const SF2E_TEMPLATE = path.join(repoRoot, "gamesystems", "sf2e", "template.json"
 const SF2E_NOTES_TAB = path.join(repoRoot, "gamesystems", "sf2e", "templates", "actors", "npc", "tabs", "notes.hbs");
 const SF2E_LIMITED_SHEET = path.join(repoRoot, "gamesystems", "sf2e", "templates", "actors", "limited", "npc-sheet.hbs");
 
+// Every NPC file, each with its entry when the generated file has one. Since D189 (26 November 2026) the file is kept empty and
+// every sheet's notes are made from the NPC file itself (core/actor-notes.mjs#sheetEntry), so the people come from data/npcs.
 const generated = JSON.parse(readFileSync(path.join(repoRoot, "data", "campaign", "actor-notes.json"), "utf8")).npcs;
-const npcs = Object.keys(generated).map((id) => JSON.parse(readFileSync(path.join(repoRoot, "data", "npcs", `${id}.json`), "utf8")));
+const npcs = readdirSync(path.join(repoRoot, "data", "npcs")).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(path.join(repoRoot, "data", "npcs", f), "utf8")));
 
 /** Every start tag in some HTML, with its attributes. */
 function startTags(html) {

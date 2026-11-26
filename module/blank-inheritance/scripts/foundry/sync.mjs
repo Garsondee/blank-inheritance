@@ -2,6 +2,7 @@ import { deriveFoundryId, contentHash } from "../core/ids.mjs";
 import { buildCreatureActorData } from "../core/generators/creature.mjs";
 import { stagedArtId } from "../core/staged-art.mjs";
 import { buildNpcActorData, sideUpdate } from "../core/generators/npc.mjs";
+import { sheetEntry } from "../core/actor-notes.mjs";
 import { authoredProfileFromNpc } from "../core/authored-profile.mjs";
 import { authoredProfileFor, writeAuthoredProfile } from "./social-store.mjs";
 import { buildCharacterActorData } from "../core/generators/character.mjs";
@@ -306,7 +307,10 @@ async function runRealCreatureCase(fetchPath, { tokenImage = null, portraitImage
 // `notes` is this person's entry in the generated data/campaign/actor-notes.json
 // (core/actor-notes.mjs): the GM-only text the sheet carries, made from canon. The
 // hash covers it, so a canon change that moves a fact rebuilds the Actor even though
-// the NPC file itself did not change.
+// the NPC file itself did not change. Since 26 November 2026 (D189, the canon cut) the
+// file is kept empty: a person with no entry is built and hashed from the blurb-only
+// entry made from their own file (core/actor-notes.mjs#sheetEntry), which is what the
+// file held for every person, so an emptied file rebuilds no Actor.
 /**
  * A foe or a hazard the NPC Agent made (data/creatures, data/hazards; design/npc-agent.md), synced as a GM-only Actor exactly as a
  * person is (Ingram, 2026-11-22: "Yes, sync them"): no approval gate, because a GM-only sheet finalizes nothing a player sees; sf2e's
@@ -364,10 +368,12 @@ async function runRealNpcCase(fetchPath, { tokenImage = null, portraitImage = nu
 
   // a person reskinned from a Paizo NPC has its pf2e links mended against the world's own sf2e packs, as a foe's reskin has
   const relink = source.reskin?.base ? await sf2eRelinker() : null;
-  const data = await buildNpcActorData(source, { tokenImage, portraitImage, notes, relink });
+  // Their entry in actor-notes.json, or the blurb-only one made from their own file: the same Actor, and the same hash (D189).
+  const entry = sheetEntry(source, notes);
+  const data = await buildNpcActorData(source, { tokenImage, portraitImage, notes: entry, relink });
   // a reskinned person is checked against what was sent, as a foe's reskin is; a statblock person against its statblock
   const verify = async (actor) => (source.reskin?.base ? validateBuiltActor(actor, data, source.id, "npc") : validateActor(actor, source, data._id, "npc"));
-  const hash = await contentHash(notes ? { source, notes } : source);
+  const hash = await contentHash({ source, notes: entry });
 
   const existing = game.actors.get(data._id);
   if (shouldSkip(existing, hash)) {

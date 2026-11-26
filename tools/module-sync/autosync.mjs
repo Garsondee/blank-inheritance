@@ -14,16 +14,26 @@
  *
  * What it runs is the SAME verified `deploy.mjs` -- preflight, the scene-edits
  * guard, checksums on both sides, the build stamp -- so it can send nothing a
- * hand-run deploy would refuse. Around it, it does the two preparation steps a
+ * hand-run deploy would refuse. Around it, it does the one preparation step a
  * person used to remember:
  *
- *   canon -> data   `node tools/story/story.mjs build` (idempotent copy)
  *   stagecraft      `node module/stagecraft/tools/build.mjs` when the bundle is
  *                   older than its sources, or is a dev build (a deploy refuses
  *                   both)
  *
  * and a second lane for audio: `audio-pipeline.mjs upload`, incremental and
  * verified, when the processed library changes.
+ *
+ * Until 26 November 2026 it also ran `node tools/story/story.mjs build` (canon
+ * into data/) at every canon/ change and at every start. The canon cut (D189)
+ * took it out: canon/ is the old plot's store, and the build wrote the old
+ * plot's words into live files (the cast's knows: and next: lines, and the NPC
+ * files' secrets), besides stamping canon/core.md. What it wrote is no longer
+ * rebuilt. data/campaign/codex.json (empty since D154; the world sync and the
+ * Book read it), open-decisions.json (the Approvals Desk) and told-facts.json
+ * (read by nothing live since the Scene Runner went) stay as they were.
+ * actor-notes.json is kept empty: the module makes each NPC sheet's blurb live
+ * from its own file (core/actor-notes.mjs#sheetEntry).
  *
  *   node tools/module-sync/autosync.mjs start    make sure it is running (one line; the SessionStart hook)
  *   node tools/module-sync/autosync.mjs status   what it is doing and what it did last
@@ -271,13 +281,13 @@ async function runDaemon() {
     const record = readRecord();
     const now = Date.now();
     if (!record) {
-      scheduler.markStale("deploy", new Set(["module", "data", "video", "registry", "canon", "stagecraft"]), now);
+      scheduler.markStale("deploy", new Set(["module", "data", "video", "registry", "stagecraft"]), now);
       log(`${reason}: this machine has no deploy record; a full deploy is queued`);
     } else {
       const diff = compareToRecord(record, await currentLocalState());
       const kinds = kindsFromDiff(diff);
-      // On startup the preparation steps run once too: canon or Stagecraft sources may have changed while no one was watching.
-      if (startup) for (const k of ["canon", "stagecraft"]) kinds.add(k);
+      // On startup the preparation step runs once too: Stagecraft's sources may have changed while no one was watching.
+      if (startup) kinds.add("stagecraft");
       if (kinds.size) {
         scheduler.markStale("deploy", kinds, now);
         const total = diff.changed.length + diff.added.length + diff.removed.length;
@@ -293,11 +303,7 @@ async function runDaemon() {
 
   // -- the deploy lane
   async function deployLane(kinds) {
-    // 1. preparation: things a deploy cannot do for itself
-    if (kinds.has("canon")) {
-      const built = await runNode("story build", [path.join(REPO_ROOT, "tools", "story", "story.mjs"), "build"], { timeoutMs: BUILD_TIMEOUT_MS });
-      if (built.code !== 0) log("story build failed; deploying the data as it stands");
-    }
+    // 1. preparation: what a deploy cannot do for itself (the story build is no longer one: D189, see the head of this file)
     if (kinds.has("stagecraft")) {
       const stale = await staleStagecraftBundle(REPO_ROOT);
       if (stale) {
