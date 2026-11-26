@@ -30,6 +30,8 @@ import {
 } from "../core/deck-layout.mjs";
 import { valueToDeg, vuFace } from "../core/vu-meter.mjs";
 import { ORB_ROLL_HOLD_MS, orbMode, rollFromMessage, rollSummary } from "../core/orb-readout.mjs";
+import { checkContext, rollSlug } from "../core/roll-echo.mjs";
+import { actionCostOf, spendPips, spendsNow } from "../core/action-spend.mjs";
 import {
   ACTION_GLYPHS,
   DETENT_RADIUS,
@@ -193,6 +195,32 @@ export function toggleActionPip(actor, index) {
   const next = [...actionPipsFor(actor)];
   next[index] = !next[index];
   actionPips.set(actionKey(actor), next);
+}
+
+/**
+ * A chat card spends the pips it cost (core/action-spend.mjs; Ingram, 2026-11-26: link sf2e and the deck): a strike
+ * one action, an action, feat or spell its own sf2e actionCost, on the creature's own turn; a reaction on any turn.
+ * Every client reads the same message, so every bezel agrees. Returns whether anything changed.
+ */
+export function spendActionsFor(message) {
+  const combat = game.combat;
+  const actorId = message?.speaker?.actor;
+  if (!combat?.started || !actorId) return false;
+  const context = message.flags?.sf2e?.context ?? message.flags?.pf2e?.context ?? null;
+  let itemCost = null;
+  try {
+    itemCost = message.item?.actionCost ?? null;
+  } catch {
+    itemCost = null;
+  }
+  const cost = actionCostOf({ contextType: context?.type ?? null, itemCost });
+  if (!spendsNow(cost, { started: true, isTheirTurn: combat.combatant?.actor?.id === actorId })) return false;
+  const actor = game.actors?.get(actorId) ?? { id: actorId };
+  const before = actionPipsFor(actor);
+  const after = spendPips(before, cost);
+  if (after.every((v, i) => v === before[i])) return false;
+  actionPips.set(actionKey(actor), after);
+  return true;
 }
 
 /** Every pip back to available — called when a combatant's turn begins. */
@@ -678,6 +706,23 @@ export function paintOrbWindow(root = document.getElementById("bi-command-bar"))
 }
 
 /**
+ * Light the deck key a roll belongs to, however it was rolled (Ingram, 2026-11-26: link sf2e and the deck): a check
+ * made on the sf2e sheet or a chat card fires its key here just as a press of the key does (core/roll-echo.mjs#rollSlug
+ * reads sf2e's domains).
+ */
+function lightKeyForRoll(flags) {
+  const root = document.getElementById("bi-command-bar");
+  if (!root) return;
+  const keys = [...root.querySelectorAll('[data-action="rollCheck"][data-slug]')];
+  const slug = rollSlug(checkContext(flags), keys.map((k) => k.dataset.slug));
+  const key = keys.find((k) => k.dataset.slug === slug);
+  if (!key || key.classList.contains("is-fired")) return;
+  for (const lit of root.querySelectorAll(".is-fired")) lit.classList.remove("is-fired");
+  key.classList.add("is-fired");
+  setTimeout(() => key.classList.remove("is-fired"), 1400);
+}
+
+/**
  * A chat message landed. If it is a check rolled for the deck's current
  * subject, it becomes the readout for a while — then the window gives way to
  * idle again on its own. Content the viewer cannot see is never read out.
@@ -697,6 +742,7 @@ export function noteRoll(message) {
   });
   if (!roll) return;
   readout.lastRoll = roll;
+  lightKeyForRoll(message.flags);
   paintOrbWindow();
   clearTimeout(readout.timer);
   readout.timer = setTimeout(() => paintOrbWindow(), ORB_ROLL_HOLD_MS + 50);

@@ -29,7 +29,8 @@ import { registerDossierBand } from "./foundry/dossier-band.mjs";
 import { mountCommandBar, refreshCommandBar } from "./foundry/command-bar.mjs";
 import { PlayerBar } from "./foundry/player-bar.mjs";
 import { DirectorBar } from "./foundry/director-bar.mjs";
-import { installDeckFitting, noteRoll, resetActionPips } from "./foundry/deck.mjs";
+import { installDeckFitting, noteRoll, resetActionPips, spendActionsFor } from "./foundry/deck.mjs";
+import { registerRollEcho } from "./foundry/roll-echo.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
 import { checkStorageRoot } from "./foundry/storage-check.mjs";
 import { ensureIntelVault, writeAuthoredProfile } from "./foundry/social-store.mjs";
@@ -276,6 +277,9 @@ Hooks.once("init", () => {
 
   // The Directorate band over every sf2e character sheet (foundry/dossier-band.mjs; Ingram, 2026-11-26).
   registerDossierBand();
+
+  // Every check rolled anywhere goes into the session log, once, from the acting GM (foundry/roll-echo.mjs).
+  registerRollEcho();
 
   // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
   // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).
@@ -966,6 +970,8 @@ for (const hook of ["updateActor", "createItem", "updateItem", "deleteItem"]) {
 Hooks.on("createChatMessage", (message) => {
   try {
     noteRoll(message);
+    // A card posted on a creature's turn spends the action pips it cost (foundry/deck.mjs#spendActionsFor).
+    if (spendActionsFor(message)) refreshCommandBar();
   } catch (err) {
     console.error("Blank Inheritance | Could not read a roll onto the deck:", err);
   }
