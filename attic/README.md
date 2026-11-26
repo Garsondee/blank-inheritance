@@ -175,3 +175,76 @@ it. `test/module-sync/deploy.test.mjs` proves both, with a file brought back fro
 **To recover any of it:** the commit before the deletion is `0a51a1e2` (the manifest's `before`). One file:
 `git show 0a51a1e2:attic/canon/world/<file>`; a folder back into the tree: `git checkout 0a51a1e2 -- attic/canon/plan`. It is
 old material (D76): read it for a fact, never copy its wording, and never put it back in the build (the guard would refuse it).
+
+## The board's clean slate, 26 November 2026, at her word (C136)
+
+Ingram: "You should probably go through every bead and reorganise them. Start with the oldest and just delete things you
+suspect of being stale. If it's not stale then it needs to be reorganised. I'm looking for a clean slate here."
+
+**The snapshot.** `attic/board/2026-11-26-before-the-clean-slate.jsonl` is the whole board as it was before (bd's own
+export: 355 cards, 167 closed and 188 not), so any card below can be read again: search the file for its id. `bd delete`
+is permanent, and rewrote other cards' mentions of a deleted card as `[deleted:ID]`.
+
+**What happened to the 188.** 52 deleted, 8 closed with a reason (finished, but cited by live files, so `bd show`
+still finds them), and 128 kept and reorganised under eight epics (the 2.0 line, the table, the adventure module, Stagecraft, art,
+audio, video, the house), with 3 new epics and 4 new cards. The board's read-me card, `bi-h0o`, says how it works now.
+
+**Deleted (52).**
+
+| Card | What it was | Why it went |
+|---|---|---|
+| `bi-se9.2` | Decide: switch the Service Agreement on, or launch without it | the Service Agreement page retired at her word (C134, 'All of them.'); it stays switched off |
+| `bi-se9.5` | Decide: how a GM is online when a player presses Confirm | superseded by DEPTH.md's Episode 0: the Induction is one evening with her at the table, so a GM is online for every Confirm; a recruit who misses it is made with her before the first evening |
+| `bi-se9.6` | Induction terminal: Finish button and the pre-release UX pass | done or superseded: the Finish button is built (templates/induction/page9-review.hbs, finishInduction), and the UX pass became Episode 0's proof down the line (bi-a67.9, closed) and its own cards (bi-a67.25, bi-a67.30) |
+| `bi-se9.8` | Clean the world before sign-ups: test PCs and demo actors out | superseded: its repo part went with the old plot (the test kids are deleted), and its live part is now bi-a67.21 (noted there) and the admin reset (bi-a67.20) |
+| `bi-se9.9` | Decide: the shape of induction by post | the Induction by post (canon D055) is superseded by DEPTH.md's Episode 0: one evening at the table, and a recruit who misses it is made with her before the first evening |
+| `bi-se9.10` | Induction by post: build the GM's 'enter this for a player' route | the by-post route it builds is superseded with bi-se9.9 (DEPTH.md, Episode 0) |
+| `bi-dah` | Book I's plot, worked out in detail | the canon-era Book I plot (canon/plan, the timeline, /narrative), superseded by DEPTH.md (D124), where Book One is written at depth; canon is deleted (bi-mc4) |
+| `bi-dah.2` | Decide: what Nozomi says if the interview goes well | a canon-era plot question filed for canon; in 2.0, Nozomi has her profile in DEPTH.md (The people, Nozomi) and the Plot Agent's ledger holds what is open |
+| `bi-dah.3` | Decide: the Watcher's first new kind of child | a canon-era plot question (G1, the Sap); 2.0's Children of the Watcher are DEPTH.md's own (bi-a67.85) |
+| `bi-dah.4` | Decide: who Taka is (age, rank, Frame time, the silence) | a canon-era plot question; Taka is in DEPTH.md (66 mentions), the place for who he is |
+| `bi-dah.5` | Decide: why the Watcher starts probing the city's defences | a canon-era plot question about the old Chapter 3 plan, superseded by DEPTH.md |
+| `bi-dah.6` | Decide: what people call the second-generation Frames | the old plot's Gen 2 Frames: DEPTH.md has no Gen 2 |
+| `bi-dah.7` | Decide: Hyuck's protocol for Gen 2 | the old plot's Gen 2 protocol: DEPTH.md has no Gen 2 |
+| `bi-dah.8` | Decide: Jamie's and Anne's flashback characters | superseded by D164: the two strangers' flashback sheets are made from scratch and handed over (bi-kv1) |
+| `bi-dah.10` | Chapter 1's story moments, Episode Two included | the old Chapter 1 and Episode Two plan; its ten children closed at her word (C135); 2.0's Episode Two is on the line (B1.C1.E2) |
+| `bi-dah.11` | Chapter 2's story moments (The Fortnight) | the old Chapter 2 plan in canon/plan, superseded by DEPTH.md |
+| `bi-dah.12` | Chapter 3's story moments (Retrofit) | the old Chapter 3 plan in canon/plan, superseded by DEPTH.md |
+| `bi-dah.13` | Chapter 4's story moments (Irregular) | the old Chapter 4 plan in canon/plan, superseded by DEPTH.md |
+| `bi-dah.14` | Every Book I question has three roads to its answer | the old plot's questions (story horizon, canon); 2.0's 'many ways in' is PAIZO-CONTENT-COMPLETE.md, checked scene by scene |
+| `bi-ies.1` | Decide: who counts as the recurring cast | the cast arcs are not wanted for 2.0 (C135, 'Neither.'); its epic bi-ies is closed |
+| `bi-ies.2` | Arcs: Cicada and its people | cast arcs: not wanted (C135) |
+| `bi-ies.3` | Arcs: the Directorate's people | cast arcs: not wanted (C135) |
+| `bi-ies.4` | Arcs: the founders and the mitflits | cast arcs: not wanted (C135) |
+| `bi-ies.5` | Arcs: the city | cast arcs: not wanted (C135) |
+| `bi-anl` | The opening titles, finished | superseded by the new opening titles, made from scratch (D165, bi-aw6); its own note says so |
+| `bi-anl.1` | List every shot still on a stand-in or the wrong art | the old opening's stand-in shots (R00 to R111), superseded by D165 |
+| `bi-anl.2` | Make the missing art for the opening | art for the old opening's shots, superseded by D165 |
+| `bi-anl.3` | The players' own portraits on the six cast cards | the old opening's six cast cards (R11), superseded by D165; whether the new opening shows the players is the Video Director's design |
+| `bi-anl.4` | Review passes until Ingram calls the opening finished | review passes on the old opening, superseded by D165 |
+| `bi-cy2` | Beads replaces GitHub issues | finished: GitHub issues were fully retired on 18 Oct (bi-h0o's note); its last open card moves to the house |
+| `bi-kr7` | A campaign Discord server (optional) | iced since 18 Oct, optional by its own words, and no 2.0 document or card has asked for it since (an idea of D055's, the canon era); listed in the report so she can bring it back |
+| `bi-1ij` | Combat AI and battle simulator (iced) | the iced simulator roadmap; the live idea is bi-lfb.14 (Claude runs combat as the Watcher, 'the old battle simulator is a start'), which gets a note pointing at this card in the snapshot |
+| `bi-e8j` | Frames and vehicles as PC-grade sheets, linked to their pilot | superseded by the 2.0 machines (D151, D158, D175 to D180; epic bi-a67.36): our own hybrid system, each machine its own actor |
+| `bi-cng` | Frame-scale combat at the table (iced) | written against the cut Resonance and ground roles; superseded by the 2.0 machines' Frame-scale layer and panel (bi-a67.36.8, bi-a67.36.1) |
+| `bi-i2p` | Days, downtime and the strategy layer (iced) | the September strategy layer and the old Chapter 2 economy, superseded by DEPTH.md's own days, liberty and Standing |
+| `bi-o91` | The phone, correspondence and check-ins (iced) | the canon era's phone device; 2.0's Kurose has telephones and valves, no personal phone |
+| `bi-ohr` | Audio extras (iced) | iced extras of the canon era (an asset review UI, mech radio chatter, a static outro) that no 2.0 card or document has revived; the Audio Technician works from DEPTH.md's scenes |
+| `bi-e4q` | Stage: channels, private reveals, signature entrances (iced) | iced Stagecraft extras from the October triage (channels, private reveals, signature entrances) that no 2.0 card has revived; Stagecraft's own epic holds what is live |
+| `bi-ies.6` | Decide: what sort of person the mayor of Kurose is | the cast arcs are not wanted (C135); Mayor Okabe has his profile in DEPTH.md (The people, Mayor Okabe) |
+| `bi-ies.7` | Decide: whom the mayor really works for | the cast arcs are not wanted (C135); DEPTH.md's profile says who plays the mayor |
+| `bi-dah.15` | Decide: what the Cold Storage vault is | a canon-era plot question; DEPTH.md has no Cold Storage vault, and tells the second vial's resting place itself |
+| `bi-dah.16` | Decide: when the city starts to leave | a canon-era plot question about the old chapter plans; when the city leaves is DEPTH.md's to tell |
+| `bi-dah.17` | Decide: what the Directorate and Minkai know about the vial in Kurose | a canon-era plot question; DEPTH.md tells the second vial's history and who knows it (the Lid, built from its study) |
+| `bi-dah.18` | Decide: when the party goes down into the vault | a canon-era plot question about the old twenty-chapter plan, superseded by DEPTH.md's Books |
+| `bi-dah.19` | Decide: how the Watcher is sentient | a canon-era plot question; the Watcher's nature and voice are DEPTH.md's |
+| `bi-dah.20` | Decide: who took the second vial | a canon-era plot question; DEPTH.md tells the vials' story itself |
+| `bi-dah.21` | Decide: the words the crowd chants | settled in 2.0: 'Heroes' is the song, not its chant (her word of 24 Nov, in the taste record and DEPTH.md) |
+| `bi-j4u.13` | Render the Lab's remaining case studies against real casting | the Music Lab's case studies; the Lab retired at her word (C134, 'All of them.') |
+| `bi-8iv` | Flaky test: scene-edits merge lock times out under the full parallel suite | a duplicate of bi-a67.78 (the same scene-edits lock test, flaky under the full suite), which stays |
+| `bi-6e4` | The empty objectives tracker catches clicks where it paints nothing | the top-right objectives tracker it names is gone: objectives moved to the deck's left shoulder (bi-yeu.17), and no #bi-objectives element is left in the module's styles |
+| `bi-yeu.9` | Five Stagecraft test beds, measured by scene geometry, on the server | done but never closed: the five test beds were built, deployed (build d9e00284) and verified on the server; that she has not looked at them yet is said in the report |
+| `bi-a67.23` | E0 R1: the Admin jump and Book navigation fetch the retired old episode file (404) | a duplicate of bi-a67.76, which takes out every read of the old episode files, the Admin jump's included, with a test |
+
+**Closed, not deleted (8),** because live files cite them: `bi-cg4`, `bi-4nv`, `bi-my1`, `bi-a67.1`, `bi-a67.3`, `bi-a67.9.1`, `bi-a67.31`, `bi-a67.83`. Each carries its
+reason on the board.

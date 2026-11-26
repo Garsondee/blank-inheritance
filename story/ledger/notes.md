@@ -1458,3 +1458,11 @@ summary: The board's cards about the old plot's Episodes One and Two close as re
 words: 2026-11-26 · she pressed "Close them (Recommended)"; she pressed "Delete it for good"; "Neither."; she ticked "Old marketplace entries" and "Old build outputs"
 status: open
 did: 28 cards closed (bi-bm3 and its open children, bi-dah.9, bi-dah.10.1 to .7 and .10.10, bi-ies, bi-lfb.10). The marketplace entries removed from .claude/settings.local.json and ~/.claude/plugins/known_marketplaces.json. The music lab's renders and the timeline's and Casebook's outputs deleted (about 40 MB); the music lab's source audio and the timeline's saves log kept, since they are not rebuildable. The server's 26 leftovers pruned. The old plot's deletion goes to the QA Agent, with a manifest so the deploy's guard still refuses a resurrected copy; bi-mc4 closes with it.
+
+## C136 · The board, a clean slate: every card reviewed from the oldest, the stale deleted, the rest reorganised
+when: 26 Nov 2026
+where: her message to the Boss Agent, after the attic was finished
+summary: Go through every card on the board, oldest first. Delete what is suspected stale; reorganise what is not. She wants a clean slate.
+words: 2026-11-26 · "You should probably go through every bead and reorganise them. Start with the oldest and just delete things you suspect of being stale. If it's not stale then it needs to be reorganised. I'm looking for a clean slate here."
+status: open
+did: The QA Agent at max, after a snapshot of the whole board into attic/board/ so that a deleted card can be recovered (bd delete is permanent). The Boss commits.
