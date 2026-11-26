@@ -4,7 +4,7 @@
 Quartermaster Agent's plan, for the Boss and for Ingram · 25 November 2026*
 
 Everything marked ◇ is a proposal of mine. A D number is a decision of hers. The numbers in sections 3.1 to 3.3 are
-ruled by the Paizo Rules and Mechanics Agent (25 November; `GM-CORE.md`, step 3, under direction 13 as ruled), and
+ruled by the Paizo Rules and Mechanics Agent (25 November; `references/GM-CORE.md`, step 3, under direction 13 as ruled), and
 `DEPTH.md`'s gallery has taken them in (7d233a95). Nothing in the Book or the modules changes until the Boss says go.
 
 ---
@@ -31,7 +31,7 @@ ruled by the Paizo Rules and Mechanics Agent (25 November; `GM-CORE.md`, step 3,
   experience". Every kind of item is welcome, "flavour or RP items" included, "as long as these are things which
   could possibly be useful in some future scene if used creatively". A commission that is simple and reasonable
   is granted, and she is told; anything else is worked out with her between sessions.
-- **Against GM-CORE.md** (section 7): seven differences, all now settled. The last, automatic bonus progression,
+- **Against references/GM-CORE.md** (section 7): seven differences, all now settled. The last, automatic bonus progression,
   which the study had advised trying, is ruled out.
 
 ## 1. The budget for six
@@ -209,7 +209,7 @@ the storm drain, then 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 
   covers level 1, as now.
 - **The core step comes first.** The stores offer the level's core step first, at its price, and the machine shop
   fits it overnight: an item is improved in a day by paying the rest of its price (Player Core pg. 236), as
-  GM-CORE.md's direction 13 has the machine shop fit the level's gear. A player who wants something else may take
+  references/GM-CORE.md's direction 13 has the machine shop fit the level's gear. A player who wants something else may take
   it, and the Book shows the GM that their kit is behind.
 - **A dearer core step.** A recruit whose core step costs more takes the difference from that level's finds, with
   items aimed at them, never from a bigger promotion (ruled). Two weapons at level 2 cost 700, and a tactical shield
@@ -250,7 +250,7 @@ the storm drain, then 1,700 at 2, 2,900 at 3, 4,700 at 4, 7,400 at 5 and 11,100 
 ### 3.4 What scenes hold
 
 - **Kinds, as she asked** (25 November): loot, fun things, unique items of our own, and flavour or role-play items.
-  They come as gifts (a regular's thanks, a Want's reward, and each level mark's gift, made an item by GM-CORE.md's
+  They come as gifts (a regular's thanks, a Want's reward, and each level mark's gift, made an item by references/GM-CORE.md's
   direction 37); as finds (in a keyed room, or after a fight, as its Leaves); as a beaten foe's kit, as in any SF2E
   game; as winnings and rewards, which are currency and count as finds, never on top of them (ruled); and from
   shops.
@@ -450,7 +450,7 @@ is the plan's allowance from the stores hatch. And step 3's vehicles, which cost
   NPCs on by default (about line 114336); a dead NPC lootable by that setting or its flag (about line 34744);
   `ItemTransfer` (about line 29016); Loot and Merchant actors (about line 37714); `addCurrency` (about line 30557).
   The equipment pack holds 650 items, read with `tools/pack-extractor`.
-- **`GM-CORE.md`** (the Rules Agent's study): step 3; directions 13, 25, 26 and 37; the step on anachronistic games;
+- **`references/GM-CORE.md`** (the Rules Agent's study): step 3; directions 13, 25, 26 and 37; the step on anachronistic games;
   compared in section 7.
 - **The story:** `DEPTH.md` (The shape, Liberty, The gallery's rules, Kit Issue, the stores audit), the ledger's facts,
   voices and decisions (D149, D156, D181), and Nobu's and Vetch's briefs, read whole before anything here was written

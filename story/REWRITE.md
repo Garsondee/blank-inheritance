@@ -72,9 +72,9 @@ wasted effort if none of our bots are regularly looking things up in there. If t
 about how scenes need things for players to claim as loot? The same with credits." So:
 
 - **Every scene:** its questions in `PAIZO-CONTENT-COMPLETE.md` (the core twelve, its kind's, and the writing's),
-  and `GM-CORE.md` and `KINGMAKER.md` wherever they speak to it. Each part's report names what it applied.
+  and `references/GM-CORE.md` and `references/KINGMAKER.md` wherever they speak to it. Each part's report names what it applied.
 - **Every level, once its scenes are written:** the "Across a level" count (fights, a contest, small wants, new
-  people, keyed places, checks, rest, the six's gear, the skill families), against `KINGMAKER.md` and `GM-CORE.md`,
+  people, keyed places, checks, rest, the six's gear, the skill families), against `references/KINGMAKER.md` and `references/GM-CORE.md`,
   read and not only counted (bi-a67.68). What is thin is mended in the next part.
 - **Things to find and take:** each scene says what can be found, given or taken, and why. In her words: "a normal
   SF2E experience, give them loot, give them fun things, give them unique items we create, give them flavour or RP

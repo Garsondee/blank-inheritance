@@ -318,7 +318,7 @@ test("GM Core's treasure, prices and starting wealth are the SRD mirror's, where
   for (const [lv, r] of Object.entries(CONSUMABLE_PRICE)) assert.deepEqual(r, cons[lv], `consumable price at level ${lv}`);
 });
 
-test('the treasure for six, and its three roads, are the figures of the ruling (GM-CORE.md, direction 13)', () => {
+test('the treasure for six, and its three roads, are the figures of the ruling (references/GM-CORE.md, direction 13)', () => {
   const shares = [1, 2, 3, 4, 5].map((l) => treasureFor(l).share);
   assert.deepEqual(shares, [438, 750, 1250, 2125, 3375]);
   assert.deepEqual([1, 2, 3, 4, 5].map((l) => treasureFor(l).roads.finds), [166, 287, 481, 781, 1238]);

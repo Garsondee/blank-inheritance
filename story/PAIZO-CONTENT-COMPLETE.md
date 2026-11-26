@@ -1,6 +1,6 @@
 # Paizo Content Complete: the checklist for every scene
 
-*Plot 2.0 · D134, from C54 · built from `KINGMAKER.md`, `GM-CORE.md` and `SF2E-ADVENTURE-COMPARISON.md`, and aligned
+*Plot 2.0 · D134, from C54 · built from `references/KINGMAKER.md`, `references/GM-CORE.md` and `references/SF2E-ADVENTURE-COMPARISON.md`, and aligned
 with the first two on 22 November (C61) · with D133 (two passes), D139 and D143 (the mechanics, and how they are
 written), D144 (a scene at a time) and C71 (the writing, and the hunt for holes) · it changes nothing in `DEPTH.md`*
 
@@ -17,7 +17,7 @@ single scene can carry goes into `RECOMMENDATIONS.md`. Once the reader and the c
 the mechanics card (`SCENE-MECHANICS.md`), the questions marked *the check* are answered by `tools/plot.mjs` on every
 run, and the reader shows each scene what it still lacks.
 
-It replaces the draft at the end of `SF2E-ADVENTURE-COMPARISON.md`, which had grown to 125 questions. Those stay
+It replaces the draft at the end of `references/SF2E-ADVENTURE-COMPARISON.md`, which had grown to 125 questions. Those stay
 there, as the record of where each question came from; this is the short list that is used.
 
 ## What the studies found, as a whole
@@ -72,7 +72,7 @@ Each question says which pass it belongs to (D133), *narrative*, *mechanics* or 
 check*, from the mechanics card once it is built, or *reading*. Each names the draft questions it gathers up, by the
 part of the study they came from: ◆ for yours; café, Ghellon, message, chase, alley, leads, cache, stalker, city,
 casino, archive, trial and finale for the study's scenes and lessons; *first draft* for the questions drawn from
-`KINGMAKER.md` and `GM-CORE.md` before the study began; and *Kingmaker* or *GM Core* for what was taken straight
+`references/KINGMAKER.md` and `references/GM-CORE.md` before the study began; and *Kingmaker* or *GM Core* for what was taken straight
 from those two studies when the checklist was aligned with them (C61): Kingmaker's findings and its layer for our
 cards (sections 11, 14, 16, 18 and 19), and GM Core's register (step 9).
 
@@ -443,7 +443,7 @@ be made into history, with a reason a decent person would have had, and a road b
 ## Across a level, and across the Book
 
 Some things are not one scene's to carry. They are counted when a level's scenes are done, against the yardstick of
-`KINGMAKER.md` (section 10, and its findings) and GM Core's numbers for six (`GM-CORE.md`, step 9). A count finds
+`references/KINGMAKER.md` (section 10, and its findings) and GM Core's numbers for six (`references/GM-CORE.md`, step 9). A count finds
 what is thin; only reading finds what does not follow.
 
 **Across a level.** At your table a level is about ten evenings from level 3 on, and about three for each of levels
@@ -462,7 +462,7 @@ what is thin; only reading finds what does not follow.
 - rest and healing placed before each peak;
 - the six's gear for the level, as GM Core gives it for six (600 credits at level 1, 7,500 at level 6, with its
   items), by its three roads: promotion at the level mark, the allowance, and the Items placed in its scenes, from
-  its share up to about 1.4 times it (`GM-CORE.md`, direction 13, as ruled; no automatic bonus progression);
+  its share up to about 1.4 times it (`references/GM-CORE.md`, direction 13, as ruled; no automatic bonus progression);
 - and a scene where each family of skills matters.
 
 *mechanics and narrative · counted by script (`node tools/plot.mjs level <n>`), then read · from: Kingmaker, GM Core*
@@ -517,7 +517,7 @@ gallery, through `node tools/plot.mjs check` and, for one scene, `node tools/plo
   range for the level), and its four results, or the ones that change nothing.
 - Core 7, in part: every clue lists its roads, and how many; every handout named is in the gallery.
 - The chase's and the fight's numbers: Chase Points for six and two ways past each obstacle, and the threat for six,
-  worked out from the foes' levels, with Foundry's own label where it differs (`GM-CORE.md`, under its budget table).
+  worked out from the foes' levels, with Foundry's own label where it differs (`references/GM-CORE.md`, under its budget table).
 - The rest's small wants, each with its three lines; and a keyed place's rooms, counted.
 - In Foundry: the place, the picture and every statblock (D145), each still wanted named as an open task.
 - The writing (C71), in part: every wording you have struck (`ledger/corrections.md`) and every quotation of yours

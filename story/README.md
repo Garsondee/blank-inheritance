@@ -62,15 +62,15 @@ with any of them as that person would.
   `HOW-WE-WRITE.md`, and the whole is read when a task needs it. Correct it whenever it is wrong.
 - `ART.md` is the pictures: the look, how each is made, and the chosen ones, each tied to its section of
   `DEPTH.md`.
-- `KINGMAKER.md` is a study of Paizo's Kingmaker, from level 1 to 20: what twenty levels hold, a yardstick to
+- `references/KINGMAKER.md` is a study of Paizo's Kingmaker, from level 1 to 20: what twenty levels hold, a yardstick to
   measure any Book of ours by, and Book One measured against it (C37); then, in Part Two, Book One beside
   Kingmaker's first five levels, and how Paizo puts a level together (C43). It is a review, so it changes nothing
   in `DEPTH.md` until you decide.
-- `GM-CORE.md` is a study of the Starfinder GM Core, done in nine steps and now complete: how Paizo means a GM to
+- `references/GM-CORE.md` is a study of the Starfinder GM Core, done in nine steps and now complete: how Paizo means a GM to
   work, and what that means for our story (C45). Its short version is at the top, and step 9 lists every issue it
   found in one register, each marked for the narrative or the mechanics pass (D133). It is a review too, and
   changes nothing.
-- `SF2E-ADVENTURE-COMPARISON.md` is a study of Murder in Metal City, Paizo's boxed adventure for Starfinder's second
+- `references/SF2E-ADVENTURE-COMPARISON.md` is a study of Murder in Metal City, Paizo's boxed adventure for Starfinder's second
   edition, done in steps: how Paizo lays out and fleshes out a scene that roleplayers can investigate (C54). Its
   first five scenes were read one at a time (C55), and the rest is read by lesson (C58). It leads to two documents
   of their own, a checklist for whether each scene is "Paizo Content Complete" (D134) and recommendations on

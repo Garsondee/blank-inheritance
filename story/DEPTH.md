@@ -12259,7 +12259,7 @@ Book One hands it, by route, from the record.
 **What each level brings.** Promotion at each mark, the core step first (Rule · Promotion; Book Two's figures are
 not set yet, and come from GM Core's table, as Book One's did), fitted overnight. The allowance stays at a hundred
 a day unless a rise is set. Every machine's refit at each mark, from its own list (`FRAME-SCALE.md`, step 7). And
-each level's finds, across the level, unpriced, by the three roads (`GM-CORE.md`, direction 13, as ruled).
+each level's finds, across the level, unpriced, by the three roads (`references/GM-CORE.md`, direction 13, as ruled).
 
 **Still to build, before your table is here.** (What is still thin in this Book. It is a work list, and none of it
 is story yet.)

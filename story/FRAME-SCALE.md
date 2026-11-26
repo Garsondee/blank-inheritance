@@ -54,7 +54,7 @@ it, plan it, "and even test as raw numbers".
 | --- | --- | --- |
 | Vehicles (GM Core pg. 234) | A vehicle is an object: object immunities, hardness, a Broken Threshold, a size with set dimensions, a capacity | It cannot act, and its encounter rules are the movement you have ruled out |
 | Cinematic starship scenes (GM Core pg. 226) | Each player takes a role aboard, which sets their initiative skill and gives them role actions; the threats act on routines, as complex hazards do; the scene is won by its victory conditions | Built for one ship and its crew, not for six machines each with a pilot |
-| Hazards, and building hazards (GM Core pg. 104 and after) | A complex hazard acts on a routine each round and has a track to disable it: GM-CORE.md's model for the things from the sea | A hazard alone does not fight back the way a creature does |
+| Hazards, and building hazards (GM Core pg. 104 and after) | A complex hazard acts on a routine each round and has a track to disable it: references/GM-CORE.md's model for the things from the sea | A hazard alone does not fight back the way a creature does |
 | Immunities, weaknesses and resistances | Resistance cuts each hit of a damage type by a set amount: the rules' own way to make a foe hard to hurt with small weapons | Set too high, it makes a foe immune and the fight dull |
 | Size, and items and sizes | What Huge and Gargantuan mean for space, reach and weapons: the rules' own handle on "bigger" | It stops at Gargantuan |
 | Armour, and armour upgrades | How SF2E improves protective gear over levels: a pattern for refits | Made for a person, not a machine |
@@ -82,7 +82,7 @@ it, plan it, "and even test as raw numbers".
   Duty Lance (the film stars' machine), and the kettle.
 - **No vehicle of the six's own appears yet.** The city's vehicles are its trams, tugs, ferries, boats, lorries and
   vans. The vehicle track is new design.
-- **The Frame-scale foes** are the things from the sea, which have no statistics yet (`GM-CORE.md`, issue 3), and at
+- **The Frame-scale foes** are the things from the sea, which have no statistics yet (`references/GM-CORE.md`, issue 3), and at
   the end of the story Baldwin's own Frame (D86).
 
 ### What is left of the old design
@@ -396,7 +396,7 @@ these are the things bolted on. Every one is mine (◇), for our talk.
    moves standing at the end of the fight. A fight won with the city standing is worth more than one won through it:
    Book One's theme, that the first blow is usually a mistake, in numbers.
 9. **The big foes are puzzles as well as fights.** The things from the sea are creatures and complex hazards at once
-   (`GM-CORE.md`, issue 3). Each has a habit (it comes at warmth, at sound, at whatever runs) and a routine with a
+   (`references/GM-CORE.md`, issue 3). Each has a habit (it comes at warmth, at sound, at whatever runs) and a routine with a
    clock, and a fight can be won without a blow, by leading, holding or starving it, as the fish market is.
 
 ---
@@ -542,7 +542,7 @@ Atlas (step 3).
 - **The weapon keeps pace** with its pilot's grade (commercial, then tactical at 2, advanced at 4). A machine's
   Strike is its pilot's own weapon, bought with promotion as the core step and fitted by the shop overnight.
   Promotion pays for nothing else on a machine: the machine keeps pace at the Directorate's cost (Rule · Promotion,
-  and `GM-CORE.md`, direction 13, as ruled).
+  and `references/GM-CORE.md`, direction 13, as ruled).
 - **The quartermaster** can make a tool of a player's own design (D149).
 - **Vehicles** take the refit like every machine. They are swapped at a level mark, as a Frame is changed (below),
   and the vehicles are many, so one is nearly always free. (Corrected 25 November: this line said that vehicles were

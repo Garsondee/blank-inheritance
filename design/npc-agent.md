@@ -253,7 +253,7 @@ The rule: when a question is about what sf2e or Foundry does, read the source, d
 | Token dispositions, display modes, document schemas | `foundryvtt/.../common/constants.mjs`, `common/documents/token.mjs` |
 | Inline rolls | `design/foundry-technical-reference.md` (@Check, @Damage, @Template, with examples from the packs) |
 | GM Core's numbers | the extracted tables above; the SRD mirror `reference/srd/gm-core/` (Building Creatures 989-1014, Building Hazards 979); the PDF in `third-party/pdfs/` |
-| Encounter budget for six | `story/GM-CORE.md` (120 / 180 / 240 XP) and `reference/tables/encounter-and-rewards-math.json` |
+| Encounter budget for six | `story/references/GM-CORE.md` (120 / 180 / 240 XP) and `reference/tables/encounter-and-rewards-math.json` |
 
 ## How the work is proved
 

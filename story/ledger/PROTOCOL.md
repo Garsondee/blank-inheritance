@@ -103,7 +103,7 @@ A rant is her saying how she feels when she reads something. A correction is app
 - No dialogue for scenes that are a long way off (D87). Say what a person wants and what they threaten with.
 - A year below 1000 is written with the words: "the year 62". The check reads it then, like any other year.
 - A level needs enough to play. Her worry is that the material is "too slim per level" (C9). A level is counted in
-  what it holds, not in evenings (aligned with `KINGMAKER.md` and `GM-CORE.md`, C61): at her table it is about ten
+  what it holds, not in evenings (aligned with `references/KINGMAKER.md` and `references/GM-CORE.md`, C61): at her table it is about ten
   evenings from level 3 on, and about three for each of levels 1 and 2 (The shape, in `DEPTH.md`). It holds its
   deed; five or six fights (◇ the measured target of both studies), one in machines from level 2, one on foot, one
   with a twist, fewer than a Paizo adventure has, but each of them plot-critical or interesting, and a lot harder
@@ -129,13 +129,13 @@ A rant is her saying how she feels when she reads something. A correction is app
 - **Two layers, two passes** (D133). When the main work on the plot is done, the pure narrative and the mechanics
   are critiqued, improved and verified in separate passes, and each finding is filed under the pass it belongs
   to. The narrative pass is the story: who wants what, what happens, and what the six can see, change and sway.
-  The mechanics pass is the game: fights, checks, numbers, subsystems, machines, treasure and levels. `KINGMAKER.md`
-  and `GM-CORE.md` are studies for the mechanics pass.
+  The mechanics pass is the game: fights, checks, numbers, subsystems, machines, treasure and levels. `references/KINGMAKER.md`
+  and `references/GM-CORE.md` are studies for the mechanics pass.
 - **Paizo Content Complete** (D134). Every scene will be run against a checklist that decides whether it holds a
   good amount of ways to interact with it that use SF2E's mechanics: tracked attitudes and what moves them, both
   critical results of each check, several routes, breadcrumbs for other scenes, and the way or ways out. The
-  checklist is `PAIZO-CONTENT-COMPLETE.md`, built from `KINGMAKER.md`, `GM-CORE.md` and
-  `SF2E-ADVENTURE-COMPARISON.md`: twelve core questions for every scene, and a short list for each of eleven kinds of
+  checklist is `PAIZO-CONTENT-COMPLETE.md`, built from `references/KINGMAKER.md`, `references/GM-CORE.md` and
+  `references/SF2E-ADVENTURE-COMPARISON.md`: twelve core questions for every scene, and a short list for each of eleven kinds of
   scene, each question marked with its pass and with who answers it, the check or a reader.
 - **The mechanics in our own syntax** (D139). When `DEPTH.md` is brought up to Paizo's completeness, every scene
   carries everything needed to run it (checks, attitudes, fights, chases, clues, handouts, what it pays) in the
@@ -367,7 +367,7 @@ confirmed, and the steps below are stages 1 to 3 and 7 of the line in `TEAM.md`,
    (`SCENE-MECHANICS.md`, How it is built).
 2. **What no scene carries** (written 22 November). `RECOMMENDATIONS.md` holds what belongs to the whole Book and to
    no single scene: the gallery as a whole, the handouts, each level's counts, the page before the Induction, the
-   pace, the machines and the cast. It is built from the registers of `KINGMAKER.md` and `GM-CORE.md` and the
+   pace, the machines and the cast. It is built from the registers of `references/KINGMAKER.md` and `references/GM-CORE.md` and the
    checklist's Across a level, each finding filed under its pass (D133), so that the first scene does not decide for
    the whole Book. She decided its four questions the same day (D148 to D151), and the machines became a study of
    their own, `FRAME-SCALE.md`.

@@ -100,14 +100,14 @@ compendium, by its name, or the NPC Agent's), or *Wanted* while the NPC Agent ma
 written out here (rule 8). A Person may also have a **Card** line, the id of their card in `ledger/cards.md`, when
 the entry's name is not one of the card's names.
 
-This card carries the four blocks that `KINGMAKER.md` (section 18) proposed for our cards, the fight, the hard talk,
+This card carries the four blocks that `references/KINGMAKER.md` (section 18) proposed for our cards, the fight, the hard talk,
 the want and the place, with D143's ruling for talk: nobody needs to roll, and a check is there for whoever would
 rather.
 
 ## What it looks like
 
 As an example only, here is the storm drain (Episode One, Scene 11) with its mechanics card written out. `DEPTH.md`
-does not change. The numbers marked ◇ are mine, from `GM-CORE.md` (step 5); the rest is what the scene already says.
+does not change. The numbers marked ◇ are mine, from `references/GM-CORE.md` (step 5); the rest is what the scene already says.
 
 **The mechanics.** A fight with a clock, and two groups who would rather talk · level 1 · six players
 
@@ -196,7 +196,7 @@ tables wherever `reference/` is present.
 scenes against the checklist's eleven things (`PAIZO-CONTENT-COMPLETE.md`, Across a level). Each one comes out as
 ok, thin, over, or to be read. The numbers come from GM Core for six and Kingmaker's level, and a level shorter than
 ten evenings is scaled by its evenings (The shape). The six's gear is counted by its three roads, as ruled
-(`GM-CORE.md`, direction 13): promotion, the allowance, and the Items placed. It warns and never fails (D78 as
+(`references/GM-CORE.md`, direction 13): promotion, the allowance, and the Items placed. It warns and never fails (D78 as
 changed): a count finds what is thin, and only reading finds what does not follow. The families of skill it counts
 are body, talk, knowledge, tools and machines, stealth and hands, care and the wild, and Perception. A scene in
 machines counts as a fight when it names a foe with its level. If it names none, and its name, its first line or the

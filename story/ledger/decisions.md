@@ -1067,7 +1067,7 @@ status: fixed
 says: The adventure should play into the strengths of SF2E, so it includes a reasonable number of fights. But there are fewer fights than in a Paizo adventure, and those fights are more plot-critical or interesting, and a lot harder. The goal is not a copy of a Paizo adventure, though it would not hurt if it felt like one.
 topic: method
 from: C43
-in: pending, doc:ledger/PROTOCOL.md, doc:KINGMAKER.md
+in: pending, doc:ledger/PROTOCOL.md, doc:references/KINGMAKER.md
 status: fixed
 
 ## D130 · Mayor Okabe and Mr. Ibuki are canon: the tanuki, the kitsune, and the mayor's lifeboat
@@ -1095,14 +1095,14 @@ status: fixed
 says: When the 2.0 plot is enacted, its analysis has two layers, because there are two separate domains to critique, to improve and to verify: the pure narrative, and the mechanics. When the main work is done later on, they are separate passes.
 topic: method
 from: C52
-in: doc:ledger/PROTOCOL.md, doc:HOUSE-STYLE.md, doc:GM-CORE.md
+in: doc:ledger/PROTOCOL.md, doc:HOUSE-STYLE.md, doc:references/GM-CORE.md
 status: fixed
 
 ## D134 · Every scene is run against a 'Paizo Content Complete' checklist
 says: A scene is 'Paizo Content Complete' when it holds a good amount of ways to interact with it that involve SF2E mechanics, and a checklist is run against every scene to decide it. Her first questions for it: are the attitudes of its people tracked, and is it known what happens when they go up or down; is a critical success and a critical failure known for each check; are there several routes to do things; does it leave interesting breadcrumbs for other scenes; is there a clear route out into the next scene, or routes, if the party can split or choose its next path. The questions are to be thought through further, with Murder in Metal City and Kingmaker held as the well-made models, Kingmaker's kingdom-running aside.
 topic: method
 from: C54
-in: pending, doc:SF2E-ADVENTURE-COMPARISON.md, doc:ledger/PROTOCOL.md, doc:HOUSE-STYLE.md
+in: pending, doc:references/SF2E-ADVENTURE-COMPARISON.md, doc:ledger/PROTOCOL.md, doc:HOUSE-STYLE.md
 status: fixed
 
 ## D135 · Rupiah is not chased home: he plays his instrument in the city at night, incognito
@@ -1165,7 +1165,7 @@ status: fixed
 says: She is happy to go with my recommendations so far, so SCENE-MECHANICS.md is taken as it stands. Each scene gains a second card, The mechanics, after To run it. Each person, group, foe, shared rule and handout is written once, in a gallery inside DEPTH.md near the head of Book One, and the reader shows it wherever a scene names it. As the proposal's own rules put the two rulings that the study had set aside for the checklist: every check gives what each of its four results does, or says which of them change nothing; and a person's attitude moves by deeds and words, as a good speech passes without a roll everywhere in Book One, with a check written as well where a person has one, for a player who would rather roll. Nothing is built yet: the reader and the check learn the card before the mechanics pass.
 topic: method
 from: C60
-in: pending, doc:SCENE-MECHANICS.md, doc:SF2E-ADVENTURE-COMPARISON.md, doc:ledger/PROTOCOL.md, doc:README.md
+in: pending, doc:SCENE-MECHANICS.md, doc:references/SF2E-ADVENTURE-COMPARISON.md, doc:ledger/PROTOCOL.md, doc:README.md
 status: fixed
 
 ## D144 · Each scene is taken through on its own, and then stamped ready to play
@@ -1194,7 +1194,7 @@ status: fixed
 says: The plan for this adventure is milestone levelling only: the six reach a level when the story says so, at the milestone lines of DEPTH.md, as GM Core's story-based levelling allows. XP is never awarded, for a fight, a talk, a discovery or an accomplishment. It stays a concept: GM Core's encounter budget, which measures how hard a fight is for six, and a yardstick for comparing the size and density of this adventure with Paizo's. What a scene pays is a level at its milestone, treasure, a boon, standing, knowledge or a hero point, never XP, and the check holds every mechanics card to it.
 topic: method
 from: C65
-in: doc:SCENE-MECHANICS.md, doc:PAIZO-CONTENT-COMPLETE.md, doc:GM-CORE.md, doc:tools/card.mjs
+in: doc:SCENE-MECHANICS.md, doc:PAIZO-CONTENT-COMPLETE.md, doc:references/GM-CORE.md, doc:tools/card.mjs
 status: fixed
 
 ## D148 · No player character dies without the player's choice, and every hard fight has its other endings planned

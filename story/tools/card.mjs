@@ -586,10 +586,10 @@ export function stillMissing(findings) {
 //
 // The eleven things a level must hold, counted from the cards of its scenes (bi-a67.68). It warns and never stops
 // anything (D78 as changed): a count finds what is thin, and only reading finds what does not follow. The yardsticks
-// are GM Core's numbers for six (GM-CORE.md, steps 3 and 9) and Kingmaker's level (KINGMAKER.md, sections 3 and 10).
+// are GM Core's numbers for six (references/GM-CORE.md, steps 3 and 9) and Kingmaker's level (references/KINGMAKER.md, sections 3 and 10).
 // The treasure is GM Core's (pg. 58 to 61 and 137), looked up on 25 November 2026 in reference/tables/ and
 // reference/srd/gm-core/, and the six's gear by its three roads is the Rules Agent's ruling on the Quartermaster's plan
-// (GM-CORE.md, direction 13, as ruled on 25 November).
+// (references/GM-CORE.md, direction 13, as ruled on 25 November).
 
 /** GM Core's party treasure for four, by level (pg. 58): [total value, currency, currency for each player beyond four]. */
 export const TREASURE = { 1: [1750, 400, 100], 2: [3000, 700, 180], 3: [5000, 1200, 300], 4: [8500, 2000, 500],
@@ -607,7 +607,7 @@ export const CHARACTER_WEALTH = { 1: 150, 2: 300, 3: 750, 4: 1400, 5: 2700, 6: 4
   10: 23000 };
 
 /**
- * Book One's three roads, each recruit's (GM-CORE.md, direction 13, as ruled): promotion at each level mark (level 1's
+ * Book One's three roads, each recruit's (references/GM-CORE.md, direction 13, as ruled): promotion at each level mark (level 1's
  * is Kit Issue), the allowance as [credits a day, days at the level] (the days are The shape's, in DEPTH.md), and
  * level 1's finds, which are cut to about 50 because Kit Issue already is level 1's whole share.
  */
@@ -672,7 +672,7 @@ export const familyOf = (skill) => (/\sLore$/.test(skill) ? 'knowledge'
 
 /**
  * What a level holds at about ten of her evenings (PAIZO-CONTENT-COMPLETE.md, Across a level): [fewest, most], with
- * Kingmaker's own per-level number beside it (KINGMAKER.md, section 3). A shorter level is scaled by its evenings,
+ * Kingmaker's own per-level number beside it (references/KINGMAKER.md, section 3). A shorter level is scaled by its evenings,
  * never below one.
  */
 export const LEVEL_HOLDS = {

@@ -243,7 +243,7 @@ effects: a rider's hero point is theirs, not a charm (plot hole 2, ruled).
   credits, a consumable), reskinned as the labs' chemistry and not magic, so the Rock does not drink it. Drunk with
   one action (manipulate), it makes the drinker Tiny, with their equipment, for 5 minutes, reach 0 feet, as the Shrink
   spell does. A Small drinker needs half a capful, and the labs write it down. A pocketed capful is a find worth 120
-  credits, counted with the level's finds (`GM-CORE.md`, direction 13, as ruled). It works the same off the Rock. The
+  credits, counted with the level's finds (`references/GM-CORE.md`, direction 13, as ruled). It works the same off the Rock. The
   Quartermaster prices it, and the NPC Agent or the builder makes it.
 - **The stake.** A week's allowance to enter: 175 credits at level 3 (Rule · The allowance), into a pot that the winning
   rider takes. A pot of six riders and three rivals is 1,575 credits. It is winnings, counted with the finds, and
