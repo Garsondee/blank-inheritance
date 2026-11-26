@@ -18,8 +18,9 @@ const card = (o) => ({ status: "open", priority: 2, issue_type: "task", labels: 
 const BOARD = [
   card({ id: "bi-m0", title: "Session 0: induction opens to the six", issue_type: "milestone", due_at: "2027-01-08T00:00:00Z" }),
   card({ id: "bi-m1", title: "Session 1: the first evening at the table", issue_type: "milestone", due_at: "2027-02-05T00:00:00Z" }),
-  card({ id: "bi-e4", title: "Episode One, playable", issue_type: "epic" }),
-  card({ id: "bi-e1", title: "Induction ready: the six can make their characters", issue_type: "epic" }),
+  card({ id: "bi-e4", title: "Blank Inheritance 2.0: every scene down the line", issue_type: "epic" }),
+  card({ id: "bi-e1", title: "Session 0, the Induction: the six can make their characters", issue_type: "epic" }),
+  card({ id: "bi-e9", title: "The table: everything around the scenes", issue_type: "epic", status: "closed" }),
   card({ id: "bi-e4.1", parent: "bi-e4", title: "Episode One: The Road In", assignee: INGRAM, labels: ["human", "stage:awaiting-read"] }),
   card({ id: "bi-e4.2", parent: "bi-e4", title: "Episode One: The Gate", assignee: "Claude", labels: ["stage:unwritten"] }),
   card({ id: "bi-e1.1", parent: "bi-e1", title: "Read the questions", assignee: INGRAM, priority: 0, status: "closed" }),
@@ -29,7 +30,7 @@ const BOARD = [
 test("a board in step reports its milestones, each road's progress and what waits on Ingram", () => {
   const lines = boardReport(BOARD, { today: TODAY, ready: new Set(["bi-e4.2"]) });
   assert.equal(lines[0], "Launch board: Session 0 in 82 days (2027-01-08) · Session 1 in 110 days (2027-02-05).");
-  assert.equal(lines[1], "  Induction 1/2 · Episode One 0/2.", "epics in road order, children counted by parent");
+  assert.equal(lines[1], "  2.0 line 0/2 · Induction 1/2.", "open epics in road order, children counted by parent; a closed epic is left out");
   assert.match(lines[2], /^  Waiting on Ingram: 2 \(P0: Decide: something\)\. Ready for Claude: 1\.$/);
   assert.equal(lines[3], "  Nothing out of step, stale or past due.");
 });

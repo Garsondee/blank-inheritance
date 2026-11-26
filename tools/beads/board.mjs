@@ -13,15 +13,18 @@
 export const STALE_DAYS = 14;
 /** Whose cards wait on Ingram: the assignee her bd actor carries (git user.name). */
 export const INGRAM = "Ingram Blakelock";
-/** Short names for the epics, by title, so the progress line stays one line. */
+/** Short names for the open epics, by title, in road order, so the progress line stays one line (the clean slate, C136). */
 const SHORT = [
-  [/^Induction ready/, "Induction"],
-  [/^Book I's plot/, "Book I plot"],
-  [/recurring cast's arcs/, "Cast arcs"],
-  [/^Episode One, playable/, "Episode One"],
-  [/^The table, ready/, "Table"],
-  [/^The opening titles/, "Opening"],
-  [/^Beads replaces GitHub/, "GitHub"],
+  [/^Blank Inheritance 2\.0/, "2.0 line"],
+  [/^The machines in Foundry/, "Machines"],
+  [/^Session 0, the Induction/, "Induction"],
+  [/^The table/, "Table"],
+  [/^The adventure module/, "Module"],
+  [/^Stagecraft/, "Stagecraft"],
+  [/^Art/, "Art"],
+  [/^Audio/, "Audio"],
+  [/^Video/, "Video"],
+  [/^The house/, "House"],
 ];
 
 const OPEN = new Set(["open", "in_progress", "blocked", "hooked"]);
@@ -64,7 +67,8 @@ export function boardReport(cards, { today, ready = new Set(), full = false }) {
   lines.push(`Launch board: ${when.join(" · ") || "no open milestones"}.`);
 
   const rank = (title) => { const i = SHORT.findIndex(([re]) => re.test(title)); return i < 0 ? SHORT.length : i; };
-  const epics = cards.filter((c) => c.issue_type === "epic").sort((a, b) => rank(a.title) - rank(b.title));
+  // open epics only: a closed one is finished, and its count would only crowd the line
+  const epics = cards.filter((c) => c.issue_type === "epic" && isOpen(c)).sort((a, b) => rank(a.title) - rank(b.title));
   const progress = epics.map((e) => {
     const kids = cards.filter((c) => c.parent === e.id);
     const done = kids.filter((c) => c.status === "closed").length;
