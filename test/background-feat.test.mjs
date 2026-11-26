@@ -99,7 +99,7 @@ test("sf2e's own 154: every background that grants a feat has it planned, or lef
     if (plan) assert.ok(!(plan.source.system.rules ?? []).some((r) => r.key === "ChoiceSet" && r.selection == null), `${bg.name}: no unanswered question is embedded`);
   }
   assert.ok(granted >= 125, `most backgrounds grant their feat at creation (${granted})`);
-  // sf2e 1.4.1: 142 backgrounds grant a feat (136 in system.items, 6 more by a GrantItem rule); 125 are granted at creation (more
+  // sf2e 1.4.1: 142 backgrounds grant a feat (135 in system.items, 7 more by a GrantItem rule); 125 are granted at creation (more
   // once a player answers Advocate's, Starfinder Hopeful's or Robot Adversary's own question); 17 ask a choice (a skill of their choice,
   // "that Lore skill", a terrain, a craft) and wait for the sheet
   assert.ok(deferred.length <= 17, `only the feats that ask an unanswerable question wait for the sheet: ${deferred.join("; ")}`);
