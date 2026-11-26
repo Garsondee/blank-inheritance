@@ -1,0 +1,45 @@
+# The attic
+
+What left the house when it was reorganised in place (D189, card bi-a67.83, from 25 November 2026). Each thing sits
+under its old path: `design/node-registry.md` is now `attic/design/node-registry.md`. The one exception is the old root
+`README.md`, which would collide with this index; it is `attic/root/README.md`. Git keeps every move, so `git log
+--follow` on the new path shows the whole history.
+
+- **Read-only.** The edit hook refuses any Edit or Write under `attic/` except this index (b98c7790). Things come in
+  or go out only by `git mv`, with a line here.
+- **Never copied from.** Old material is a possible pathogen (D76). Look something up here to learn how an old tool
+  worked, or why something was retired. Never take wording or story from it, and never let it correct `story/DEPTH.md`.
+- **Default searches skip it** (`.ignore`). Only this index stays searchable. Use `rg --no-ignore` when you really
+  need to look inside.
+- **Two decision series share the letter D.** Decisions of the canon era are `canon/decisions/D001` to `D124`. 2.0's
+  decisions are `story/ledger/decisions.md`, D01 onward. Canon D074 is not 2.0's D74, so cite an old one as
+  "canon D074".
+- **The quarantine** (`quarantine/`, D154) holds the old plot itself. It joins the attic in a later batch.
+
+## Batch 1: nothing read them (25 November 2026)
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `bash.exe.stackdump` | A crash dump of Git Bash's bash.exe (3 Oct), committed by accident | Nothing read it (inventory, D189) |
+| `du.exe.stackdump` | A crash dump of du.exe (26 Sep), committed by accident | Nothing read it (D189) |
+| `README.md` (now `attic/root/README.md`) | The front page of the canon era: the pre-2.0 pitch, linking the design bible and the quarantined story ledger | Replaced by a front page of pointers only (D189) |
+| `docs/simulations/` | A solo simulation of the old Episode One's intake medicals (9 Sep) | Old plot (D76); only an old design document named it |
+| `design/scene-writing-session-record.md` | A record of the old Episodes One and Two writing pass (Sep) | Old plot (D76) |
+| `design/scene-audit-question-bank.md` | The raw questions behind the canon-era scene audit (18 Sep) | Canon era; the scene audit itself goes in batch 2 |
+| `design/downtime-activities.md` | A September proposal for the old plot's rest and downtime systems | Old plot (D76); links in the Craft Library now point here |
+| `design/node-registry.md` | The Node Registry, frozen on 7 Oct and superseded by canon (canon D079) | Canon era (D76) |
+| `reviews/episode-c1e1--the-road-in.json` | A Sign-Off report on the old Episode One (14 Oct) | The Sign-Off was retired (quarantine/README.md) |
+| `reviews/episode-one-prose-pass-2026-10-25.md` | A prose pass on the old Episode One | Old plot (D76) |
+| `reviews/github-triage-2026-10.md` | A triage of the GitHub issues (Oct) | GitHub issues are retired; the board is Beads |
+| `reviews/gm-book-cold-review.md` | A cold review of the old Episodes One and Two in the GM Book (25 Oct) | Old plot (D76, D154) |
+| `story/PROJECT-BOSS.md` (first `reviews/plot-2.0/PROJECT-BOSS.md`) | A proposal for a Claude Project above the team | Declined: "Let's continue as we are" (24 Nov) |
+| `tools/foundry-macros/` | `scatter-party.js`, by its own header a temporary demo macro (22 Sep) | One-off; the module's demo party took its place |
+| `harvest/sessions/` | The Director's log bar for nine days of the old plot's tests (Sep to Oct) | Records of the old world (D154); read only by `tools/module-sync/review-harvest.mjs`, which nothing runs |
+| `harvest/chat-*.json` | Twenty days of Foundry chat from the old plot's tests (17 Sep to 25 Oct) | The same |
+| `harvest/admin-snapshot-20261001T004020274Z.json` | An admin-panel snapshot of the old world (1 Oct) | A copy nothing read (D154) |
+| `harvest/haunt-attitudes.json` | The old haunts' attitudes | The old haunts were retired (D154 step 2) |
+| `harvest/location-draw-session.json` | The Location Editor's draft session on the old world | A copy nothing read |
+| `harvest/notebook.json` | The party notebook as the old world held it | A copy nothing read |
+| `harvest/stage-art-p1b686fde87aa.webp` | One stage picture pulled from the old world | A copy nothing read |
+| `harvest/stage-places.json` | Her stage places on the old world (`npm run stages` keeps the live record in `harvest/stage-places/`) | A copy nothing read |
+| `.beads/hooks/post-checkout.backup`, `post-merge.backup`, `pre-push.backup` | Copies of the git-lfs hooks that `bd init` replaced (18 Oct) | Git never runs a `.backup` |

@@ -52,7 +52,7 @@ function walkJson(dir, out = []) {
 // file left on disk from actually using the tool must not fail this tier
 // either (found 2026-09-11, verifying the gazetteer itself, same class of bug).
 // data/generated/ is a third instance, found 2026-09-19 building the Node
-// Registry (design/node-registry.md): tools/node-registry/generate.mjs's own
+// Registry (attic/design/node-registry.md): tools/node-registry/generate.mjs's own
 // output (node-index.json) is a computed report over the rest of the repo,
 // like data/map/editor-submissions/ — not itself campaign entity data, so it
 // has no meaningful $schema to declare and shouldn't be asked for one. Unlike

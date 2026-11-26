@@ -10,7 +10,7 @@ framing, which is the whole argument:
 > adventure using only the core SF2E concepts first and if it's playable then we know we're in safe
 > waters to tinker with things that are unique to this adventure."
 
-This governs `downtime-activities.md`, `ux-doctrine.md`, `strategy-layer.md` and every encounter
+This governs `attic/design/downtime-activities.md`, `ux-doctrine.md`, `strategy-layer.md` and every encounter
 that ever gets authored. Where any of them conflicts with the sequencing here, this wins.
 
 ---

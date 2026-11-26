@@ -98,7 +98,7 @@ const DELIBERATE = /\b(?:no|none|nothing|not|never|deliberate(?:ly)?|on purpose|
 // A chapter number sitting next to payoff language. This is the one prose/Node
 // collision this project has actually had: The Road In's own beat claimed "pays
 // off Ch5" while the Ledger's payoff column had been cleared (found live
-// 2026-09-19, design/node-registry.md §11 Bug A). Which chapter pays a plant off
+// 2026-09-19, attic/design/node-registry.md §11 Bug A). Which chapter pays a plant off
 // is the Node's fact to hold, so naming it here is a duplicate by construction.
 const PAYOFF_CHAPTER = /\b(?:pays?(?: it)? off|payoff|resolves?|lands?)\b[^.!?]{0,40}\bch(?:apter)?\.?\s*\d/i;
 

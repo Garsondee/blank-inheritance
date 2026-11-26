@@ -82,7 +82,7 @@ stronger by citing a known Fact as the approach.
 **A known, well-matched Fact should make the attempt genuinely stronger** — proposed as a **+2
 circumstance bonus** to the check when the player's stated approach clearly uses a revealed Fact
 (matches this project's own established small-bonus convention — the Night Out rest bonus in
-`design/downtime-activities.md` is the same size). **Whether a given Fact actually fits the current
+`attic/design/downtime-activities.md` is the same size). **Whether a given Fact actually fits the current
 ask is a GM call, never automated** — the same "never automate — artistic choice" band
 `design/ux-doctrine.md` §10.4 already draws the line at. Knowing someone is bribable doesn't help
 you talk them out of a belief; the system can hand the player the bonus once the GM agrees the
@@ -104,7 +104,7 @@ missing from the table above, and both more common at a table than any single ro
   invokes a Fact, nobody rolls Request or Coerce. Nothing reveals, nothing shifts, nothing logs.
   This isn't a Failure (which requires an attempt that didn't land) and it isn't a row on the
   degree-of-success table at all — the table only exists once a check happens. It's the same shape
-  `design/downtime-activities.md` already uses for Quiet Hobby Time: "no check, no payout,"
+  `attic/design/downtime-activities.md` already uses for Quiet Hobby Time: "no check, no payout,"
   included there on purpose, because a menu that only ever rewards is a bug.
 - **A resolved check the GM reads as not really mattering either way.** SF2E's own four degrees are
   the mechanical result; whether that result *narratively* moves anything is still the GM's call,
