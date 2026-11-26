@@ -1490,3 +1490,11 @@ summary: Every fight will have a top-down battle map, but none is made now beyon
 words: 2026-11-26 · Rounds 1 to 5 of the cards waiting on her, and her word on bi-lfb.7
 status: open
 did: Nine cards closed with her answer as the reason (bi-a67.36.19, bi-se9.12, bi-lfb.8, bi-9t6, bi-cy2.6, bi-se9.1, bi-se9.4, bi-bxa, bi-lfb.6); bi-lfb.7 deleted at her word ("Get rid of it"); bi-a67.35 deferred to December, still hers; bi-di9 deferred for the Map Agent; seven handed to the agents (bi-a67.30 to the QA Agent, bi-se9.11 to the Book Agent, bi-dyi and bi-j4u.11 to the Stagecraft and Scene Agent, and the music's three, bi-j4u.8, bi-j4u.9 and bi-j4u.12, to it and the Audio Technician). The mitflit is carried as D191, with E0's page in step (9872ca93) and E0 re-sealed (45cf69ad). TEAM.md and MACHINES-CARDS.md say the Rules Agent builds the machines (9765c341). Open until the handed cards are done.
+
+## C140 · The two plot holes mended in the RIFTS merge stay as written; a first wave of feedback is coming
+when: 26 Nov 2026
+where: her answer to the Boss Agent, after its account of the two small plot holes the Plot Agent mended in C137's step 3a
+summary: Both paragraphs stay as they are. In Part One, section 8, the four crushed the first rift instead of closing it gently, because one petal closes only a small tear, and after seventeen days the rift was inside Absalom, where only the whole flower, broken at once, was fast enough. In section 9, the four's augury never saw Baldwin, because no god's sight sees what runs through the makers' work, and he has lived on their medicine since 4741, in a machine built from their drawings. She also asks the Boss to be ready to take in a first wave of feedback comments.
+words: 2026-11-26 · "Keep both and then you need to be ready to accept the first wave of feedback comments."
+status: done
+did: Nothing to change: both paragraphs have been in DEPTH.md since 69b93b06. The wave is taken in as it comes, with its own record.
