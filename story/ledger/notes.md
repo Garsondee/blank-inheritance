@@ -1434,3 +1434,19 @@ summary: The module overrides the CSS of Foundry and of the SF2E system with a c
 words: 2026-11-26 · "our module overrides those values with a completely new colour scheme made from military olives and tan and made elegant but absolutely more militaristic"; "We could remodel the CSS for the Foundry interface to look more like the white and black panelling of the main lower UI which would look really nice and unify those two UI elements together nicely."; "We should completely restyle the pause overlay."; "You could then go into the character sheets and reskin those completely too, even expanding them a little to allow for new Directorate flavoured text and kanji to be added."; "consider the position of the lower UI, it might need to move left so that it never overlaps with the chat toaster popups and things like that on the right"; she pressed "New session"; asked whether the Section Nine band shows only on the six's own sheets, she pressed "Every character sheet"
 status: open
 did: The CSS / Style Agent, started by the Boss (card bi-lfb.16). Its first phase, a plan and a look previewed in the local Foundry only, changed nothing in the repository; she saw it and is steering the agent directly. Each build phase pauses the auto-sync first and ships with its test. The band shows on every character sheet, the flashback premades of D164 included, by her answer.
+
+## C133 · Carry on: the migration and the tidy-up are to be finished, not parked for the weekly reset
+when: 26 Nov 2026
+where: her message to the Boss Agent, answering its report that attic batches 4 and 5 would wait for the weekly usage reset
+summary: The Boss holds back less than it fears it must: usage runs lower than it expects. The house's reorganisation (D189) is to be completed now, the attic's last batches and the tidy-up with them.
+words: 2026-11-26 · "Continue going. You do not use as much usage as you fear. We need to get this migration and tidy up complete."
+status: open
+did: Batch 4 (the shipped data nothing reads) to the QA Agent, with the auto-sync paused; batch 5, the canon cut, begun with its first step. The Boss's role note and her taste file now say never to park planned work for the weekly reset. Open until D189 is done (card bi-a67.83).
+
+## C134 · The canon cut: Launch Control and four dormant features retire; her story-talk record moves beside the plot
+when: 26 Nov 2026
+where: her answers to the Boss Agent's three questions for the canon cut (D189, batch 5)
+summary: Launch Control, her control-panel mod of October, switched off and reading the old canon, retires to the attic. So do all four dormant features of the old plot: the propaganda manga, the music lab, the haunts pull and the Service Agreement page. Her story-talk record, canon/sources/S002.md, moves to story/sources/S002.md, and the line of her global CLAUDE.md that names it changes to match.
+words: 2026-11-26 · she pressed "Retire to the attic (Recommended)"; "All of them."; she pressed "Move it and update the line (Recommended)"
+status: open
+did: Launch Control and the four features go to the QA Agent's next batch. The Boss moves canon/sources and updates its readers and her global CLAUDE.md's line. Card bi-a67.83.
