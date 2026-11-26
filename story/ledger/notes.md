@@ -1466,3 +1466,11 @@ summary: Go through every card on the board, oldest first. Delete what is suspec
 words: 2026-11-26 · "You should probably go through every bead and reorganise them. Start with the oldest and just delete things you suspect of being stale. If it's not stale then it needs to be reorganised. I'm looking for a clean slate here."
 status: open
 did: The QA Agent at max, after a snapshot of the whole board into attic/board/ so that a deleted card can be recovered (bd delete is permanent). The Boss commits.
+
+## C137 · story/ tidied as the Plot Agent proposed: three studies to references/, RIFTS and FOUNDERS merged into DEPTH.md, RECOMMENDATIONS to the attic
+when: 26 Nov 2026
+where: her answer to the Boss Agent, after the Plot Agent's table of story/'s 21 pages
+summary: Keep fourteen pages where they are. GM-CORE, KINGMAKER and SF2E-ADVENTURE-COMPARISON move to story/references/. RIFTS and then FOUNDERS are merged into DEPTH.md by edition, each read back and rippled, then go to the attic. RECOMMENDATIONS goes to the attic now. README is rewritten last as the folder's index. Decisions whose in: names a moved page are re-locked under this note.
+words: 2026-11-26 · she pressed "Yes, as proposed"
+status: open
+did: The Plot Agent, at max, one step per commit by the Boss.
