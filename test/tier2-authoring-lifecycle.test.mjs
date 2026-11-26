@@ -61,15 +61,13 @@ const ENTITY_SCHEMAS = [
   { file: "location.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "npc.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "creature.schema.json", authoringAt: (s) => s.allOf[1].properties.authoring, requiredAt: (s) => s.allOf[1].required },
-  { file: "antagonist.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "episode.schema.json", label: "episode.schema.json (episode itself)", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "episode.schema.json", label: "episode.schema.json (per-scene)", authoringAt: (s) => s.properties.scenes.items.properties.authoring, requiredAt: (s) => s.properties.scenes.items.required },
   { file: "encounter.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "challenge.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "subsystem.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required },
   { file: "kid.schema.json", authoringAt: (s) => s.allOf[1].properties.authoring, requiredAt: (s) => s.allOf[1].required },
-  { file: "frame.schema.json", authoringAt: (s) => s.allOf[1].properties.authoring, requiredAt: (s) => s.allOf[1].required },
-  { file: "faction.schema.json", authoringAt: (s) => s.properties.authoring, requiredAt: (s) => s.required }
+  { file: "frame.schema.json", authoringAt: (s) => s.allOf[1].properties.authoring, requiredAt: (s) => s.allOf[1].required }
 ];
 
 test("every entity schema issue #166 names $refs the shared $def and requires it, on every entity type", () => {
@@ -102,13 +100,9 @@ test("location.schema.json's authoring migration additionally still requires 'no
 // added 2026-09-22 and sealed for real on The Road In the same day.
 const VALID_STATUSES = new Set(["needs-lore", "drafted", "sound", "final", "live", "cut"]);
 
-// type -> the data/ subpath holding its real files, as one non-recursive
-// readdir (never data/antagonists/claimants/, which holds a DIFFERENT schema
-// type -- claimant-guidelines -- not antagonist instances).
+// type -> the data/ subpath holding its real files, as one non-recursive readdir.
 const TYPE_TO_DIR_PARTS = {
   npc: ["npcs"],
-  antagonist: ["antagonists"],
-  faction: ["factions"],
   challenge: ["challenges"],
   subsystem: ["subsystems"],
   encounter: ["encounters"],

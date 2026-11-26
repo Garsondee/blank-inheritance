@@ -1180,7 +1180,7 @@ live Foundry world will eventually perform.
   filter `<defs>` on `ready` — that wiring is real and tested (`test/tier3-theme-contract
   .test.mjs`). What is still unverified is Foundry itself: the palette, typography,
   redaction and the "any width/height" fixes are all proven in a plain browser against
-  the real `foundry2.css`/`sf2e.css` (`design/ui/foundry-harness.html`) and by
+  the real `foundry2.css`/`sf2e.css` (`attic/design/ui/foundry-harness.html`) and by
   `getComputedStyle` sweeps, never inside an actual running Foundry session with a real
   canvas, real ApplicationV2 windows, and real scene dimensions. Still the single
   biggest open item.

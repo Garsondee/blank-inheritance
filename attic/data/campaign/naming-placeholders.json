@@ -1,0 +1,6 @@
+{
+  "$schema": "../schema/naming-placeholders.schema.json",
+  "id": "naming-placeholders",
+  "status": "MERGED into open-questions.json, 2026-09-19 -- see design/node-registry.md §12. All ten ids below moved there unchanged (same id, same meaning: label -> label, description -> notes, finalName -> resolution) and are referenced from data files the same way as before -- `namingPlaceholderRef` still resolves correctly, nothing that pointed here needs to change. Kept as an empty stub rather than deleted outright, per the standing 'back things up just in case' rule on tooling that touches many files at once. A handful of markdown citations that still literally say `naming-placeholders.json#<id>` (data/campaign/naming-placeholders.json#the-original-cultist, #school-name, #section-officer-name -- see the citation sweep behind design/node-registry.md §12) have not all been repointed to open-questions.json yet; the ids they point to are still correct and findable there, just via this note rather than a direct hop.",
+  "placeholders": []
+}

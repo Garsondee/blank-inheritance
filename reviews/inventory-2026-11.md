@@ -1030,3 +1030,17 @@ wrong, and stays where it is:
 Two rows that did move needed a fix first. `design/episode-one-redesign.md` and `tools/art-review/` were judged in
 `canon/loose.json`, which the old story sweep's test checks; they moved in batch 2, after the sweep learned to skip
 `attic/` (025cf91d) and their entries left the ledger.
+
+**Settled in batch 6** (26 November), the rest of the unsure rows, with the evidence:
+
+| Row | Is | Why |
+|---|---|---|
+| `design/ui/` | **split** | `style-prototype.html`, `console.js`, `phone.js`, `redaction-sample.js`, `build-redaction-sample.mjs` and `assets/` stay: eight tests in `test/tier3-theme-contract.test.mjs` and two in `test/tier1-redaction.test.mjs` still read them (the CSS / Style Agent's to trim). `handout-preview.html` and `serve.py` are live. `foundry-harness.html` and `shots/` went |
+| `design/location-depth.md`, `location-rank.md` | **reference** | the design of `tools/location-sync/core/depth.*` and `lore_library.py`, and of their tests |
+| `design/map-generation.md` | **reference** | the design the city map's code cites throughout (`tools/city-map/`, its tests) |
+| `design/scene-triggers-and-depth.md` | **reference** | the authoring syntax of the shipped inline triggers and `choicePoint` (`core/inline-triggers.mjs`, `choice-prompt.mjs`, four tests) |
+| `design/linked-story.md` | **batch 5** | the shipped Codex and `tools/story/` both cite it |
+| `design/launch-checklist.md` | **unsure** | its items are the old campaign's, but `design/playtest-process.md:194` still files the confidence run's verdict against them |
+| `data/watcher/` | **unsure** | not shipped (deliberately off the sync list); its rules (observations from the children's Recall Knowledge) may be C130's |
+| `tools/scene-thumbs/` | **live** | its 49 thumbnails ship in `module/blank-inheritance/assets/scenes/thumbs/`, read by `foundry/city-layer.mjs` |
+| `data/schema/creature`, `kid`, `frame` | **live** | test fixtures, the module's generators and other schemas' `$ref`s use them |

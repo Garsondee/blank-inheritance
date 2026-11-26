@@ -99,3 +99,14 @@ the auto-sync paused.
 | `tools/music-lab/`, `test/audio-pipeline/music-lab-*.test.mjs` | The Music Lab (24 Oct): an offline renderer and browser harness for dynamic music case studies, and its two tests | Retired at her word (C134); the module's own dynamic music stays. Its gitignored renders stay at `tools/music-lab/` until someone deletes them |
 | `tools/haunts/`, `harvest/haunts/` | The haunts pull (`npm run haunts`, 30 Sep): the Scene Runner's haunt attitudes brought home | Retired at her word (C134); no 2.0 Book page uses the haunts' regulars, and 2.0's standings are the attitude ledger (`npm run attitudes`) |
 | `tools/induction-agreement/`, `data/induction-agreement/` | The Service Agreement's builder, source and preview (25 Sep), and the GM's copy with the hook index | Retired at her word (C134). The page itself is still in the module, off by default, with its built asset |
+
+## Batch 6: the inventory's unsure rows, settled (26 November 2026)
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `design/research/manga/`, `test/manga-research.test.mjs` | The manga research shelf, gathered on 26 Sep for the propaganda manga's plan, and the test that kept the shelf in order | It follows the manga, by her "All of them." (C134) |
+| `design/ui/foundry-harness.html` | A September page that set the module's styles inside Foundry's own CSS, for review | Nothing read it; the rest of `design/ui/` stays (a live test still reads the V1 prototype, and the handout preview and its server are live) |
+| `design/ui/shots/` | Screenshots from the October live checks (check console, deck keys, grime, objectives) | Records of old runs; the live checks still write new ones into `design/ui/shots/` |
+| `design/induction-backgrounds.md` | A canon-era proposal (canon D066, 7 Oct) for the Induction's backgrounds | 2.0's backgrounds (`data/backgrounds/`, 23 Nov) were made without it; only an old data note named it |
+| `data/campaign/naming-placeholders.json`, `data/schema/naming-placeholders.schema.json` | Things that needed names (Sep), and its schema | By its own status line merged into `open-questions.json` on 19 Sep; nothing read it |
+| `data/schema/antagonist.schema.json`, `claimant-guidelines.schema.json`, `faction.schema.json`, `gm-notes.schema.json`, `hangar.schema.json`, `manga-issue.schema.json` | The schemas of data that went to the attic in batches 4 and 5 | They validated no file; `test/tier2-authoring-lifecycle.test.mjs` dropped its antagonist and faction entries |
