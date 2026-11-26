@@ -85,3 +85,17 @@ the next deploy retires any world document made from them into "Old plot (retire
 | `data/campaign/art-status.md` | An art status note of the old cast (4 Oct), with the casting contact sheet's commands | Nothing read it; the casting tool went to the attic in batch 3 |
 | `data/generated/npc-asset-gaps.json` | The NPC art-gap report, built by `tools/npc-gaps` | Its tool went to the attic in batch 3 |
 | `data/generated/casebook.md` | The Casebook's last Markdown build (canon era) | Its tool went to the attic in batch 3 |
+
+## Five dormant features, retired at her word (26 November 2026)
+
+Ingram (C134): "All of them." for the four dormant features, and "Retire to the attic" for Launch Control. Moved with
+the auto-sync paused.
+
+| Old path | What it was | Why it left |
+|---|---|---|
+| `claude-mods/` | Launch Control, her control panel as a Claude Code mod (19 to 20 Oct, epic bi-2tu): its plugin marketplace, the mod, its own tests | Retired at her word (C134); it was switched off, and it read the old plot in `canon/` |
+| `tools/launch-control/`, `test/launch-control/`, `harvest/launch-control/`, `design/control-panel.md` | Launch Control's engine, its 10 tests and fixture, its state file, its plan | The same |
+| `tools/manga/`, `test/manga/`, `data/manga/`, `design/propaganda-manga.md`, `design/propaganda-manga-prompts.md` | The propaganda manga (Sep to Oct): the Directorate's recruitment comic, its renderer, its Python tests, its first issue, its plan and prompts | Retired at her word (C134); `npm run test:manga` went with it. Its research shelf, `design/research/manga/`, stays as reference |
+| `tools/music-lab/`, `test/audio-pipeline/music-lab-*.test.mjs` | The Music Lab (24 Oct): an offline renderer and browser harness for dynamic music case studies, and its two tests | Retired at her word (C134); the module's own dynamic music stays. Its gitignored renders stay at `tools/music-lab/` until someone deletes them |
+| `tools/haunts/`, `harvest/haunts/` | The haunts pull (`npm run haunts`, 30 Sep): the Scene Runner's haunt attitudes brought home | Retired at her word (C134); no 2.0 Book page uses the haunts' regulars, and 2.0's standings are the attitude ledger (`npm run attitudes`) |
+| `tools/induction-agreement/`, `data/induction-agreement/` | The Service Agreement's builder, source and preview (25 Sep), and the GM's copy with the hook index | Retired at her word (C134). The page itself is still in the module, off by default, with its built asset |

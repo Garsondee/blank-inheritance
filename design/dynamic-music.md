@@ -282,7 +282,7 @@ plain 1 — proving the correction no longer touches playback, however large it 
 | Reverb synthesis, gain math | `audio-mix.mjs` | — |
 | Conform: eligibility, ratios, ffmpeg args | `tools/audio-pipeline/core/conform-plan.mjs` | `tools/audio-pipeline/adapters/ffmpeg.mjs` |
 | Set grouping, compatibility, keys | `tools/audio-pipeline/core/music-sets.mjs` | — |
-| The Music Lab | `tools/music-lab/` (offline renderer + browser harness, shares the pure core above) | |
+| The Music Lab | `attic/tools/music-lab/` (offline renderer + browser harness, shares the pure core above) | |
 
 Tests: `test/tier1-{audio-mix,audio-director,music-director,music-score}.test.mjs`,
 `test/tier4-{music-engine,dynamic-music-cues}.test.mjs`, `test/audio-pipeline/{music-sets,conform-plan}.test.mjs`.

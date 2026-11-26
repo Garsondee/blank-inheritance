@@ -1,6 +1,6 @@
 # The period look and language: youth magazines and recruitment material, c. 1950–1963
 
-*Part of the [manga research shelf](README.md), gathered 2026-09-26 for [`design/propaganda-manga.md`](../../propaganda-manga.md). **Research, not lore, and not a decision:** it says what the sources say and what might transfer, and the plan decides. Every factual claim links its source; **(unverified)** marks what could not be confirmed. It names real works, people and places because it is GM-facing; none of them belongs in the comic.*
+*Part of the [manga research shelf](README.md), gathered 2026-09-26 for [`attic/design/propaganda-manga.md`](../../../attic/design/propaganda-manga.md). **Research, not lore, and not a decision:** it says what the sources say and what might transfer, and the plan decides. Every factual claim links its source; **(unverified)** marks what could not be confirmed. It names real works, people and places because it is GM-facing; none of them belongs in the comic.*
 
 Research note for the in-universe recruitment manga (a front cover and at most four pages, in Japanese and English). Every factual claim links a source. Anything I could not confirm is marked **(unverified)**. My recommendations are labelled as recommendations, not findings.
 

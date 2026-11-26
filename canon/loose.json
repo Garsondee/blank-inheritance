@@ -82,10 +82,6 @@
       "disposition": "tooling",
       "note": "the design of the Timeline and of canon's tools"
     },
-    "design/propaganda-manga.md": {
-      "disposition": "tooling",
-      "note": "the production design of the in-world manga"
-    },
     "design/prose-craft-and-naming.md": {
       "disposition": "craft",
       "note": "craft: mentions the story's names as examples and holds no story fact"

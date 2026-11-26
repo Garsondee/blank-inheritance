@@ -230,7 +230,7 @@ means plate 38 already shows it.
 | **The photograph** | Render the stage to an image at 4K, run it through a Polaroid shader, file it in Papers (`diorama.md` §8.1, `design/handouts.md`) | S |
 | **Replays and recaps** | The stage's inputs are small and deterministic, so a session can be played back and rendered to a video for "previously on". My spike's video was made this way: the stage redrawn at 103 consecutive moments from the same inputs | M |
 | **A clean table display** | The stage alone on a TV in the middle of an in-person table | S |
-| **Handouts as objects**: a letter that unfolds, a booklet whose pages turn (the propaganda manga), a card that flips | `design/handouts.md`, `design/propaganda-manga.md` | L |
+| **Handouts as objects**: a letter that unfolds, a booklet whose pages turn (the propaganda manga), a card that flips | `design/handouts.md`, `attic/design/propaganda-manga.md` | L |
 | **The blueprint as a model** one can turn, not only a plan (`stage.md` §9) | | L |
 | **Video on a surface**: the opening titles or a Directorate broadcast on a screen in the room | | M |
 | **Positional sound**: a bang pans to where it happened (our audio system owns the mix; Stagecraft only reports where) | | S |

@@ -1,7 +1,6 @@
 // Tier 1 — haunts (canon/decisions/D051.md): the rumour mill's deal
 // (core/rumours.mjs), event kinds, episodes and the header alert
-// (core/event-deck.mjs), the regulars' attitudes (core/haunt-regulars.mjs),
-// and the summary tools/haunts/pull.mjs brings home.
+// (core/event-deck.mjs) and the regulars' attitudes (core/haunt-regulars.mjs).
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -18,7 +17,6 @@ import {
   toggleSetback,
   toggleUpgrade
 } from "../module/blank-inheritance/scripts/core/haunt-regulars.mjs";
-import { summarise } from "../tools/haunts/pull.mjs";
 
 /* ------------------------------------------------------------------ */
 /*  The rumour mill                                                    */
@@ -161,12 +159,6 @@ test("trashing the bar lowers the attitude, keeps the reason, and the scene read
 test("an event's shifts only name real regulars, and are capped at two steps", () => {
   assert.deepEqual(eventShifts(BAR.events[0], BAR), [{ regular: "chief", change: -1, when: "failure" }]);
   assert.deepEqual(eventShifts({ shifts: [{ regular: "chief", change: 9 }] }, BAR), [{ regular: "chief", change: 2, when: "any" }]);
-});
-
-test("what comes home to Claude names each place's regulars, their attitude and the latest reason", () => {
-  const { state } = shiftRegular(BAR, null, "chief", -1, { why: "The bar gets trashed" });
-  assert.deepEqual(summarise({ places: { "the-crew-mess": state } }), ["the-crew-mess: The crew chief unfriendly (The bar gets trashed)"]);
-  assert.deepEqual(summarise({}), []);
 });
 
 /* ------------------------------------------------------------------ */

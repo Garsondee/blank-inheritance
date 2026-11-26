@@ -1,6 +1,6 @@
 # Page craft and print production
 
-*Part of the [manga research shelf](README.md), gathered 2026-09-26 for [`design/propaganda-manga.md`](../../propaganda-manga.md). **Research, not lore, and not a decision:** it says what the sources say and what might transfer, and the plan decides. Every factual claim links its source; **(unverified)** marks what could not be confirmed and **(derived)** marks arithmetic from cited figures. It names real works, people and places because it is GM-facing; none of them belongs in the comic.*
+*Part of the [manga research shelf](README.md), gathered 2026-09-26 for [`attic/design/propaganda-manga.md`](../../../attic/design/propaganda-manga.md). **Research, not lore, and not a decision:** it says what the sources say and what might transfer, and the plan decides. Every factual claim links its source; **(unverified)** marks what could not be confirmed and **(derived)** marks arithmetic from cited figures. It names real works, people and places because it is GM-facing; none of them belongs in the comic.*
 
 This report collects the facts a program needs to lay out a cover plus up to four manga pages in an 8-page saddle-stitched booklet, in two editions: Japanese (read right to left, 右綴じ) and English.
 

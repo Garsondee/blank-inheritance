@@ -1,6 +1,6 @@
 # The manga research shelf
 
-*Gathered 2026-09-26 for [`design/propaganda-manga.md`](../../propaganda-manga.md), the plan for the Directorate's
+*Gathered 2026-09-26 for [`attic/design/propaganda-manga.md`](../../../attic/design/propaganda-manga.md), the plan for the Directorate's
 recruitment comic. **Research, not lore, and not a decision:** a document here says what its sources say and what
 might transfer to us. Nothing in it exists in the setting, and nothing in it settles a question; the plan proposes,
 and Ingram decides. The documents name real works, people, places and decades because they are GM-facing. None of
@@ -90,7 +90,7 @@ At A5 print size (148 × 210 mm) unless stated. Each figure's source and caveats
 
 ## 5. Where the strands disagree
 
-The plan (`design/propaganda-manga.md` §4.9) proposes an answer to each.
+The plan (`attic/design/propaganda-manga.md` §4.9) proposes an answer to each.
 
 1. **Dots on screen.** Print wants real screentone dots; the screen edition shimmers if dots are scaled, so two
    strands recommend flat greys on screen. Spike 3 rendered dots that looked right at one fixed size.

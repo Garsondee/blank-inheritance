@@ -1,5 +1,5 @@
 """Static server for the module preview pages (tools/induction-terminal/preview.html,
-tools/induction-agreement/preview.html). Serves the repo root with caching disabled, so an edited
+and the retired attic/tools/induction-agreement/preview.html). Serves the repo root with caching disabled, so an edited
 module file shows up on the next reload instead of a stale cached copy.
 
     python tools/induction-terminal/serve.py [port]    (default 4190; binds 127.0.0.1 only)

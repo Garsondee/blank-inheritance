@@ -35,17 +35,17 @@ missing, moved, or reworded to say less.
 
 | File | Ships? | What it is |
 |---|---|---|
-| `tools/induction-agreement/source.mjs` | No | The hand-written clauses, the generator's vocabulary, the hook list with GM notes, the joke note |
-| `tools/induction-agreement/build.mjs` | No | Builds the document deterministically (one seeded PRNG) and writes both outputs |
+| `attic/tools/induction-agreement/source.mjs` | No | The hand-written clauses, the generator's vocabulary, the hook list with GM notes, the joke note |
+| `attic/tools/induction-agreement/build.mjs` | No | Builds the document deterministically (one seeded PRNG) and writes both outputs |
 | `module/blank-inheritance/assets/induction/agreement.dat` | **Yes** | The only copy a player's client sees: packed JSON (deflate, XOR keystream, base64) |
-| `data/induction-agreement/agreement-gm.md` | No | **The GM copy**: the full text with clause numbers and the hook index. Not in `SYNCED_CAMPAIGN_DIRS`, so it never syncs |
+| `attic/data/induction-agreement/agreement-gm.md` | No | **The GM copy**: the full text with clause numbers and the hook index. Not in `SYNCED_CAMPAIGN_DIRS`, so it never syncs |
 | `module/blank-inheritance/scripts/core/agreement-codec.mjs` | Yes | Pack/unpack, shared by the build and the browser |
 | `module/blank-inheritance/scripts/core/agreement-layout.mjs` | Yes | Word wrap, justification, virtual scrolling; pure and tested |
 | `module/blank-inheritance/scripts/foundry/induction-agreement-view.mjs` | Yes | Draws the text on a canvas and blocks copying |
 | `module/blank-inheritance/templates/induction/page1b-agreement.hbs` | Yes | The page: no agreement text in it at all |
 | `module/blank-inheritance/styles/bi-agreement.css` | Yes | "Security paper" background, no text selection |
 
-Rebuild after any change to the source: `node tools/induction-agreement/build.mjs`. The test
+Rebuild after any change to the source: `node attic/tools/induction-agreement/build.mjs`. The test
 `test/tier1-induction-agreement.test.mjs` fails if either output is stale.
 
 ## How the hooks are meant to be used

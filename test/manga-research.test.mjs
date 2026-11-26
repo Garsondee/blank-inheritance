@@ -1,6 +1,6 @@
 // Tier 0 — manga research shelf structural lint. Instant, no fixtures, no Foundry.
 //
-// design/research/manga/ is the research behind design/propaganda-manga.md, the
+// design/research/manga/ is the research behind attic/design/propaganda-manga.md, the
 // Directorate's recruitment comic: six documents behind one index. It is not a
 // close reading of one work like the Giant Robo and Evangelion shelves, so it
 // has no characters/ folder and does not use their [S]/[R]/[U] tags; its
@@ -21,7 +21,6 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
 const shelfRoot = path.join(repoRoot, "design", "research", "manga");
-const plan = path.join(repoRoot, "design", "propaganda-manga.md");
 
 // Exactly as design/research/manga/README.md §3 lists them.
 const documents = [
@@ -77,10 +76,10 @@ test("manga shelf: every document has a title and keeps its Best sources list", 
   }
 });
 
-test("manga shelf: no relative markdown link on the shelf or in the plan is broken", () => {
+test("manga shelf: no relative markdown link on the shelf is broken", () => {
   // Resolved against each file's own directory, since shelf documents reach
-  // back out to the plan with ../../ and the plan reaches in with research/manga/.
-  for (const file of [plan, shelfFile("README.md"), ...documents.map(shelfFile)]) {
+  // back out to the plan, now in the attic, with ../../../attic/design/.
+  for (const file of [shelfFile("README.md"), ...documents.map(shelfFile)]) {
     const dir = path.dirname(file);
     for (const [, target] of read(file).matchAll(/\]\(([^)\s#]+\.md)(?:#[^)]*)?\)/g)) {
       if (/^[a-z]+:/i.test(target)) continue;
@@ -92,11 +91,3 @@ test("manga shelf: no relative markdown link on the shelf or in the plan is brok
   }
 });
 
-test("manga shelf: the plan and the shelf point at each other", () => {
-  const planBody = read(plan);
-  assert.ok(planBody.includes("design/research/manga/"), "the plan never points at its research shelf");
-  for (const doc of documents) {
-    assert.ok(planBody.includes(doc), `the plan never cites ${doc}`);
-  }
-  assert.ok(read(shelfFile("README.md")).includes("propaganda-manga.md"), "the shelf index never points at the plan");
-});
