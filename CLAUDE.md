@@ -5,7 +5,7 @@ and their machine, a Frame or a vehicle, and the party levels by milestone only 
 end of January 2027.
 
 **This file was rewritten for Blank Inheritance 2.0 on 22 and 23 November 2026.** The long version it replaced is kept
-word for word in `quarantine/CLAUDE-2026-11-22.md`. Search it for how a tool or a module part works; never for the
+word for word in `attic/quarantine/CLAUDE-2026-11-22.md`. Search it for how a tool or a module part works; never for the
 story, and never for how to work.
 
 ## Blank Inheritance 2.0: start here
@@ -24,7 +24,7 @@ story, and never for how to work.
   her (C71, D157).
 - **Old material is a possible pathogen** (D76): the old plot, in the attic since 26 November (`attic/canon/`, D189;
   the GM Book's pages left it first, for `gm-book/`), the story files in `data/`, the story documents in `design/`,
-  `quarantine/`, the attic (`attic/`: everything that left the house, D189, `ideas/` among it), and `story/archive/`. Don't open it by default, never copy its wording, and
+  the attic (`attic/`: everything that left the house, D189, `ideas/` and the old quarantine among it), and `story/archive/`. Don't open it by default, never copy its wording, and
   never let it correct DEPTH.md. Memory notes filed under "Old plot only" are the same. Technical documents about the
   modules and tools are not old material: they are the reference for how things work.
 - **The six player characters belong to their players** (D75). Never invent their names, classes or stories.

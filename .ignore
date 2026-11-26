@@ -2,7 +2,6 @@
 # this file; `rg --no-ignore` still searches everything, as the name search must. git does not read this file.
 # Her own words (story/sources/) and the GM Book (gm-book/) live outside canon/, and stay searchable.
 /canon/*
-/quarantine/
 /story/archive/
 # The attic (D189): what left the house, under its old path; its index, attic/README.md, stays searchable.
 /attic/*
