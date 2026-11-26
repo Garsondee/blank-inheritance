@@ -5,8 +5,9 @@ November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-on
 answers (C144, in the rants archive word for word).*
 
 **Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Step 2 (R4) is
-done, by `tools/edition/r4-world-answers.mjs` and its text `r4-world-answers.md`, and waits for the Boss's commit.
-Step 1 waits on the Map Agent's answer about the mile's edge. Steps 3 onward wait for the rooms' form (C145).
+done (e61b3291). Step 1 is done, on the ground the Map Agent checked (c79255ef), by
+`tools/edition/c144-step1.mjs`, and waits for the Boss's commit. Steps 3 and 4 are next; each keyed scene's rooms
+follow in a round of their own once the rooms' form (C145) is agreed.
 If the weekly limit stops me in the middle of a step, this line says which step and how far.
 
 ---
@@ -187,11 +188,11 @@ will split, because there are three jobs. **No dialogue here needs its own stage
 | **The gatehouse** | The lobby, with three portraits (the founder, his son and the present Mr. W. Croglang, all with the same chin), and a framed photograph of the Croglang Home | The works manager on the steps, begging the Directorate to keep the things from the shed; afterwards, Pip at the gate, if a friend | He says "process chemicals", and believes it | The rolling mill; the crane track | The portraits and the photograph: whether anybody looked | discovered |
 | **The rolling mill** | A mill the length of a street, hot | Two hundred workers; the hurt | Emptied first, or last. The last out tell the papers who pulled them out | The gatehouse; the crane track | Nothing; the hurt are found by whoever looks for them | discovered |
 | **The crane track** | The track down the middle of the yard | Two of Section Four's five machines, sitting down with their pilots inside; Reika Asano | The things go for the same joint on every digger. Lead them down the track, and the mill empties behind them. The Laughing Stock drags out whoever is down | The gatehouse; the rolling mill; the slag heaps; the east shed | Afterwards, the crust of grey the things leave | discovered |
-| **The slag heaps** | Slag along the canal wharf; the canal fence | Nobody; the Laughing Stock, through the fence, as the net | A road for a machine that can climb | The crane track; the canal bridge | Nothing | discovered |
+| **The slag heaps** | Slag along the canal wharf; the canal fence | Nobody; the Laughing Stock, through the fence, as the net | A road for a machine that can climb | The crane track | Nothing | discovered |
 | **The east shed** | Low, windowless, one small door | A works policeman, under orders to admit nobody, the Directorate included | The things make for it, and deal with whatever stands in between | The crane track; the cold room | The door itself: forced, it opens on frost | discovered |
 | **The cold room** | Racks of sealed drums under frost; a pipe | Nobody | Reached by one of the things, it goes through the wall as if it were paper, and the fight is twice as hard | The east shed; the pit | The drums, for a breath before the frost closes the view | hidden |
 | **The pit** | Beyond the racks: something the size of a house, under a tarpaulin | Nobody | A shape, seen for one breath, and no more (S-benefactor) | The cold room | Nothing; it is seen, not searched | hidden |
-| **The canal bridge** (*proposed*, the garrison) | The bridge behind the works, where the mile ends (the Map Agent to confirm) | Lieutenant Arima | Leading the things across it means asking his leave | The slag heaps; the city | Nothing | discovered |
+| **The shore road** (the garrison) | The corner behind the works, about 250 m down the gate road, where the gate road meets the shore road and the mile ends | Lieutenant Arima | Leading the things across it, or following them, means asking his leave | The gatehouse; the city | Nothing | discovered |
 
 ### The cells (Episode Seven)
 
@@ -226,7 +227,8 @@ stage of its own that her model allows.
 
 | Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
 | --- | --- | --- | --- | --- | --- | --- |
-| **The landward gate** (*proposed*, the garrison) | The yard's gate, where the mile ends, and the lane into the city (the Map Agent to confirm) | Lieutenant Arima, with his notebook; Hulda Brack, if she was brought | A rig bolts up the lane. Follow it with his leave, without it, or let it go | The wreck field; the city | Nothing | discovered |
+| **The landward gate** | The yard's gate, onto the open mud flats, well inside the mile | Hulda Brack, if she was brought | The way in, and the way a bolting rig goes out | The wreck field; the flats lane | Nothing | discovered |
+| **The flats lane** (the garrison) | A lane across the flats, past the long sheds, about 550 m to its head, where it meets the first city street and the mile ends | Lieutenant Arima, with his notebook, at the head of the lane | A rig makes a run for the city. Follow it with his leave, without it, or let it go | The landward gate; the city | Nothing | discovered |
 | **The wreck field** | Hulls, boilers, tram bodies | The Scrap Sisters, a dozen of them, in four rebuilt diggers | The rigs come out to meet them, on ground they chose. The Sisters put machines in the mud and send the bill | The landward gate; the gantry; the mud; Shimazu's shop | The wreckage, where the three small weapons may be | discovered |
 | **The gantry** | A magnet crane that can lift a lighter | Big Sister Shimazu, the Magnet | Whatever stands under it is picked up, pilot and all, and set down somewhere worse. On the third answer, the six walk up and talk to her | The wreck field; the mud | Nothing; it is the fight's twist | discovered |
 | **The mud** | The flats, and the tide | Nobody | Rigs sink in it, and a light vehicle goes further than a Frame. A Tug-Yard Hand knows when the rigs will sink | The wreck field; the gantry | Nothing | discovered |
@@ -379,23 +381,24 @@ night still finds them (Getting there first says how).
 The garrison is the thinnest of the eight standings: before Bell Street the six can move it only at the Hearing
 and the Point. What wins it is asking leave, so its moments go where a machine reaches the edge of the mile.
 
-1. **The scrapyard (Episode Seven), the main moment.** The yard's landward side is where the mile ends, and
-   Lieutenant Arima is at that gate with his notebook, as he was at the Point, because it is the first raid in
-   machines. When the fight, or the third answer, sends a rig up the lane into the city, a machine that follows it
-   leaves the mile:
-   - **asked**, Arima gives a leave for that lane and that hour, writes it down, and the standing rises a step;
+1. **The scrapyard (Episode Seven), the main moment.** Written in step 1. The yard is well inside the mile: its
+   landward gate opens onto the open mud flats. A lane runs from the gate across the flats, past the long sheds, to
+   the head of the flats lane, about 550 m up, where it meets the first city street. That corner is the mile's edge,
+   and Arima stands there with his notebook. When the fight turns, a rig makes a run for the city, and the run up
+   the lane is the moment:
+   - **asked**, Arima gives a leave for that street and that hour, writes it down, and the standing rises a step;
    - **followed without leave**, it is "a machine where it has no leave", and the standing falls;
-   - **let go**, the rig gets away, and with it what it was carrying.
-2. **The Works Yard (Episode Six), a smaller one.** Croglang Works is inside the mile, and the canal bridge behind
-   it is the mile's edge. "Where to lead three things that want to be somewhere else" can mean across that bridge,
-   and Arima is on it. Asking his leave on the net is one lever among many in the chapter's great fight, and a
-   table that thinks of it is remembered at Bell Street.
+   - **let go**, the rig is gone into the city with its Sister, and the city's bounty for it.
+2. **The Works Yard (Episode Six), a smaller one.** Written in step 1. Croglang Works is inside the mile. Behind it
+   the gate road runs about 250 m to the shore road, which is the mile's edge, and Arima is at that corner. The
+   railway's crossing is further inland, outside the mile. Leading the things across the shore road, or following
+   them, means asking his leave on the net. A table that leads them down the crane track, inside the walls, never
+   needs to.
 3. **His voice in both answers passes,** with what the six can see, change and sway, so that he is named in more
    than three lines.
 
-*The map.* Where the mile's edge meets the scrapyard and the Works is the Map Agent's call: the mile is drawn as one
-band (`ledger/places.md`, at-harbour-mile). I ask through the Boss before step 1 is written, and the moments follow
-wherever the edge really is.
+*The map.* The Map Agent checked both edges (c79255ef, at-harbour-mile's `checked:` line), and the moments follow
+the ground it found. Neither corner is a named place. Whether either should be is a question put to the Boss.
 
 ---
 

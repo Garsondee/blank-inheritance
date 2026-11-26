@@ -387,7 +387,10 @@ scene's working file is `scenes/<section id>.md`, and it is kept: it is the reco
 **The narrative pass** (D133). The checklist's narrative questions, core and kind. Each force in the scene is read
 against its voice (would they do this?); each secret it plants or lets out is read against `ledger/secrets.md`, so
 that nothing comes out early; its place is read against `ledger/places.md`, and a new place, or one that must
-move, is sent to the Map Agent (section 14), never sited here; what the six can see, change and sway is written.
+move, is sent to the Map Agent (section 14), never sited here; what the six can see, change and sway is written. A
+scene whose objective is investigation, or which asks the players to resolve a complex problem, is keyed room by
+room (C144), in the form agreed for `DEPTH.md`, the GM Book page and the stage (C145). "Lots of scenes won't need
+it" (C144), and those are not keyed.
 Findings are numbered and weighed, each with a direction of mine (◇). What is small I decide (section 9, rule 3);
 what is hers is asked, with its brief. 3. **The mechanics pass** (D133). The checklist's mechanics questions, and
 the scene's mechanics card, in the syntax of `SCENE-MECHANICS.md`, with the gallery entries it needs: checks with

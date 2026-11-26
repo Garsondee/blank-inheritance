@@ -10022,6 +10022,13 @@ track, and the mill empties behind them. But the shed is the firm's, the policem
 rights, and the works manager is on the gatehouse steps, begging the Directorate to keep those things away from
 it. Process chemicals, he says. Very costly.
 
+(The edge of the mile. Croglang Works is inside it. Behind the works the gate road runs a few hundred yards to the
+shore road, and the shore road is where the mile ends. The railway's crossing is further inland, outside it.
+Lieutenant Arima is at the corner where the gate road meets the shore road. Three things led out of the yard and
+across that road have left the mile, and so has any machine that follows them. Asked on the net, he gives leave
+for the hour, and the garrison's standing rises a step. Not asked, he writes it down, and it falls. A table that
+leads them the other way, down the crane track and inside the walls, never needs to ask him anything.)
+
 (The choice in it: if the six hold the things off the shed, they have done what the firm asked, two hundred people
 are out, and nobody ever sees what is behind that door. If they let one reach it, it goes through the wall as if
 the wall were paper. For a moment there is a cold room, with racks of sealed drums under frost. Beyond the racks
@@ -10081,12 +10088,12 @@ point, if you give one, is for whoever reads what the things are after, and uses
 
 - **Levers.** Section Four, down in the track. The mill, and its two hundred. Where to lead three things that want
   to be somewhere else. A locked shed, and a man with every right to keep it locked. A gnoll's trick. The list of
-  what each machine leans on.
+  what each machine leans on. The shore road behind the works, and a lieutenant at its corner.
 - **Landings.** *The workers:* **all out**, or the number who were not. *Section Four:* **got clear with grace**,
   **got clear and told about it**, or **left to themselves**. It is Reika Asano's last word on the six before they
   take her posting. *The shed:* **held**, or **breached**, and what was seen. *The hamper:* **eaten**, **sent
   back**, or **given to the crews**. *The portraits and the photograph:* whether anybody looked. *The grey:* where
-  it went.
+  it went. *The garrison:* **asked**, or **crossed without leave**, if anything was led over the shore road.
 - **Kept back.** What is under the tarpaulin: a shape, for one breath, and no more; it is Book Four's
   (S-benefactor). Mr. Croglang is not there: who he is waits for Book Two (S-croglang). Nobody in Section Four is
   killed.
@@ -10125,11 +10132,12 @@ And Wren tells them the truth, and will not choose for them.)
 **The chapter's question:** what does irregular mean?
 
 **How to deal it.** The week ends on a fixed evening, which is an anniversary. Before it there is a deck of ten.
-The ready room opens the week, and Getting there first closes it. Getting there first needs at least two of three
+The ready room opens the week, and Getting there first closes it. Getting there first is planned from three
 things: the discredited papers, the calendar in the booking office, and the walls that a boy has been painting.
-Liberty goes on every evening until the anniversary, and Nobu pays a hundred a day at the hatch now (Rule · The
-allowance). This week a back-street show can still turn, if it has not already; home can, for anybody whose family
-is in the city; and the Spoil Heap can, on the night the fitter signs the walk.
+Two of them let the six plan the night; one, and Sumida trades; none, and the night still finds them (Getting
+there first says how). Liberty goes on every evening until the anniversary, and Nobu pays a hundred a day at the
+hatch now (Rule · The allowance). This week a back-street show can still turn, if it has not already; home can,
+for anybody whose family is in the city; and the Spoil Heap can, on the night the fitter signs the walk.
 
 **What there is to find this week.** Level 5's finds come to about 1,235 credits a recruit across the level (Rule
 · Found and taken), and the mill's gift at the mark was the first of them. Each scene says what it holds, and its
@@ -10437,6 +10445,17 @@ mud, walk up to the gantry, and talk to a woman who was sacked by the people the
 delivers the small exact weapons, and on which nights, in exchange for one thing: somebody from that island saying
 to her face that it was wrong to let her go. Hulda Brack will say it, if she is asked.
 
+**The lane, and the lieutenant.** The yard is well inside the mile: its landward gate opens onto the open mud
+flats, not the city. A lane runs from the gate across the flats, past the long sheds, to the head of the flats
+lane, a third of a mile up, where it meets the first city street. That corner is the edge of the mile, and
+Lieutenant Arima is standing on it with his notebook, as he stood at the Point, because this is the first raid in
+machines. When the fight turns, one of the four rigs makes a run for the city. Whatever follows it has a third of
+a mile of open flats to cross before it leaves the mile, with the lieutenant at the end of the lane, and the run
+up the lane can be the evening's best moment. Asked on the way, he gives leave for that street and that hour, and
+writes it down: the garrison's standing rises a step. Followed past him without asking, it is a machine where it
+has no leave, and the standing falls. Let go, the rig is gone into the city with its Sister, and the city's bounty
+for it goes with it.
+
 (If they check the fitter. A sharp table will, here or after the night of Bell Street. Let them. Everything she
 has done has an innocent reading, and each reading is true. A weapon with an unregistered maker's mark must go to
 the proof house on the mainland: that is the law, it was made after Whale Night, and it allows one in three to be
@@ -10480,10 +10499,11 @@ is for whoever gets out from under the magnet crane on their own.
 **To run it.** An evening.
 
 - **Levers.** Four rigs, a magnet, and mud. What to do about a woman who is right to be angry. Three weapons.
-  Whether to check a signature.
+  Whether to check a signature. A rig on the flats lane, and a lieutenant at the end of it.
 - **Landings.** *The yard:* **broken**, or **third**. *The weapons:* **one kept**, and whether Pip was shown it.
   *The fitter:* **checked**, or trusted. Checked, she rates them higher. *Shimazu:* **an enemy**, or **in their
-  debt**, with a night and a place where a delivery is made.
+  debt**, with a night and a place where a delivery is made. *The garrison:* **asked** at the head of the lane,
+  **crossed without leave**, or the rig **let go**.
 - **Kept back.** No Scrap Sister is killed: they want nobody dead either, and their yard is the island's own
   doing. What the script says: Pip does not say it, and the old hands who made the weapons are Book Two's
   (S-sleepers).
@@ -10978,6 +10998,16 @@ all agree that something is paying attention to the foot of the hill. And a boy 
 doorman, or a kind message, gives a place where crowds wait and the hill can be seen. If the six have only one,
 Inspector Sumida has another, and will trade.
 
+(If they have none of the three. The night still finds them, by two roads that are already in the world. In the
+last week the Soldier comes for them once more, in the lanes of the Slope, and tells them in the only way he knows
+to keep their guns off the Slope on the fourteenth: the Soldier's word, in Episode Eight. And at dusk on the day,
+if nobody has telephoned them the count, Wren says it on the net in her footnote voice: the count is nought, and
+it is a year tonight. She does not say go. So they can be in Bell Street, knowing less than a table that planned.
+They have no method, so they cannot know what will rise, or when. Nothing is known of the stewards or the
+warehouse, Section Four and the inspector have not been told, and there is no plan on the fitter's bench. They
+come from the island as the lanterns catch, and if they ask the fitter for their machines, she signs them out,
+live, as the standing order says. A table that chose to obey Vetch has heard both, and stays where it chose.)
+
 **Three places, and six people.** They cannot cover all of it, and each place they leave has a price that is
 already written.
 
@@ -11015,6 +11045,8 @@ A table that stays together chooses which two to lose.)
 (Ways it can go, and what to do.
 - **They obey Vetch, and stay on the island.** It is a lawful order. Then Bell Street happens without them, as
   Bell Street says, and the island hears it on the net.
+- **They have none of the three.** The Soldier's word and Wren's footnote bring them, late, as the bracket above
+  says. Bell Street is played as written from the moment they arrive.
 - **They go on foot.** No plate is needed for a walk in the city. They are six people in uniform in a crowd, which
   is the one thing nobody planned for.
 - **They tell the Deputy Director.** He takes the plan, and puts it in his own drawer, and says that he will
@@ -12508,7 +12540,7 @@ and the secrets keep the times their records give them.)
 | The ambush | *The evidence:* **taken**, or **kept**; *his face:* **seen**; *the word:* **noticed**; *who went down to the fall* | The Works Yard; Bell Street; every later meeting |
 | Pump watch | *The pump:* **mended by Pip**, **mended by one of the six**, or **logged as failed**; *the tools:* **left**, or **taken**; *the door:* **touched**; *the talk* | The hoist, in Book Two |
 | Sports Day | *The race:* **won**, **placed**, or **wrecked**; *Section Four:* **spoken for**, or **inherited from**; *the fall:* **caught**; *the star* | The ready room; the Kinema |
-| The Works Yard | *The workers:* **all out**, or the number; *Section Four:* **got clear with grace**, **got clear and told about it**, or **left to themselves**; *the shed:* **held**, or **breached**; *the hamper:* **eaten**, **sent back**, or **given to the crews**; *the portraits and the photograph*; *the grey* | The ready room; Founding Day; Book Three |
+| The Works Yard | *The workers:* **all out**, or the number; *Section Four:* **got clear with grace**, **got clear and told about it**, or **left to themselves**; *the shed:* **held**, or **breached**; *the hamper:* **eaten**, **sent back**, or **given to the crews**; *the portraits and the photograph*; *the grey*; *the garrison:* **asked**, or **crossed without leave** | The ready room; Founding Day; Bell Street; Book Three |
 
 **Chapter 4 · Irregular.**
 
@@ -12517,7 +12549,7 @@ and the secrets keep the times their records give them.)
 | The ready room | *Section Four:* **allies**, or **rivals**; *the Lance*; *the case*; *his answer:* **asked which tea house** | The small square; the tea house, on liberty; Book Two |
 | The discredited papers | *The method:* **learned**; *the author:* **known**; *the afternoon* | Getting there first; the tea house; Book Two's corner table |
 | The cells | For each: **released on their word**, or left; *what was learned*; *Nozomi:* **held**, and the visitors' book **read**; or the notice **served**, **left**, or **taken down** | Bell Street; the record's Nozomi, below |
-| The scrapyard | *The yard:* **broken**, or **third**; *the weapons:* **one kept**, and whether Pip was shown it; *the fitter:* **checked**, or trusted; *Shimazu:* **an enemy**, or **in their debt** | The warehouse's rigs; the delivery night; Book Two |
+| The scrapyard | *The yard:* **broken**, or **third**; *the weapons:* **one kept**, and whether Pip was shown it; *the fitter:* **checked**, or trusted; *Shimazu:* **an enemy**, or **in their debt**; *the garrison:* **asked**, **crossed without leave**, or **let go** | The warehouse's rigs; the delivery night; Bell Street; Book Two |
 | The reopening rally | *The square:* **cleared**, **shared**, or **spoiled for the mayor**; *the book:* **opened**; *the stewards* | The Paper Lantern; Bell Street; Book Five's ports of call |
 | The booking office | *The office:* **broken**, or **left standing**; *the calendar:* **read**, or **lost**; *the list:* **found**; *the Anchor:* **fought**, or **parted from** | Getting there first; Bell Street; Book Three |
 | The second queue | *Reika:* **told**, or **left**; *the queue*; *Taka* | The small square; the tarp |
