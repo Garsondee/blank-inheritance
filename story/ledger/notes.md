@@ -1530,3 +1530,11 @@ summary: The line keeps taking one scene at a time, each with its full pass and 
 words: 2026-11-26 · her four answers on the Boss's read of Book One
 status: open
 did: Cards bi-a67.87 (the Plot Agent's pass on Chapters 3 and 4: the world's answers, Episodes Five to Eight, keyed investigation scenes, a few plot-critical fights, the ending's floor and a garrison moment) and bi-yeu.21 (Stagecraft's room maps). In Chapters 1 and 2 each investigation scene is keyed by the line's narrative pass as it comes.
+
+## C145 · Rooms are a floor plan of plain polygons over the scene's own picture, never a painted cutaway
+when: 26 Nov 2026
+where: her answers to the Boss Agent on the Stagecraft and Scene Agent's first rooms design (bi-yeu.21), which assumed a painted cutaway
+summary: No picture is made for the rooms. The scene keeps its own picture, such as the front of Manako's tea house as the players arrive. A rooms mode darkens it slightly and draws the building's floor plan, in plain polygon shapes, above where the Stagecraft cards normally stand; the cards may be hidden meanwhile. The players click on rooms and move a small round version of their token into a room to say where they are. Simple, elegant labels say what each room is for. Rooms can be hidden and then discovered. Asking Midjourney for exact plans "just won't work or look very good". A critical dialogue may need a separate scene of its own. The whole idea needs careful thought and fleshing out: how it works, and how it is written in DEPTH.md, so that everything stays consistent.
+words: 2026-11-26 · her two answers on the rooms design
+status: open
+did: Back to the Stagecraft and Scene Agent, at max, for a careful redesign on her model, with the rooms' form in DEPTH.md, the GM Book page and the stage drawn up as one, for the Plot Agent and the Rules Agent to agree through the Boss (bi-yeu.21).
