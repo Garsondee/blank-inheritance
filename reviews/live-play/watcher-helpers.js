@@ -79,14 +79,12 @@
   async function act(fn) { busy++; try { return await fn(); } finally { busy--; } }
 
   // ---- The lamp (module part foundry/watcher-lamp.mjs draws it on GM screens) -----------------------------------
-  let heartbeat = null, lastLines = [];
+  // The lamp's "still here" refresh is the doorbell heartbeat below: only while I'm acting or the bell is armed.
+  let lastLines = [];
   async function status(lines = lastLines, active = true) {
     const list = (Array.isArray(lines) ? lines : [lines]).map((l) => String(l ?? "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 2);
     lastLines = list;
     await game.user.setFlag("blank-inheritance", "watcher", { active: !!active, lines: list, at: Date.now() });
-    clearInterval(heartbeat);
-    // The lamp goes stale after 3 minutes of silence; while active, say "still here" every minute.
-    if (active) heartbeat = setInterval(() => game.user.setFlag("blank-inheritance", "watcher.at", Date.now()), 60 * 1000);
     return list;
   }
 
@@ -292,7 +290,54 @@
     return { enemyTurn: enemyTurn(), events: events.splice(0), board: board() };
   }
 
+  // ---- The doorbell (tools/live-play/doorbell.mjs): how I sleep between turns and still wake for each one ---------
+  // The bell runs on this PC; this page rings it the moment an enemy's turn starts, or when a GM types the wake word.
+  // Ringing makes the bell exit, and Claude Code wakes me when a background command exits.
+  const BELL = "http://127.0.0.1:30031";
+  const WAKE_WORD = /^\s*!watcher\b/i;
+  const turnKey = () => { const c = game.combat; return c ? `${c.id}:${c.round}:${c.turn}` : null; };
+  let handled = null, rungFor = null, retry = null, lastArmed = 0;
+  /** I am taking this turn: no ring for it (call at the start of each enemy turn). */
+  function claim() { handled = turnKey(); return handled; }
+  async function ring(reason, key = null) {
+    clearTimeout(retry);
+    try {
+      await fetch(`${BELL}/ring`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: reason });
+      if (key) rungFor = key;
+      return true;
+    } catch {
+      // Not armed (I am mid-turn, or asleep without a bell): try again shortly, if the reason still holds.
+      retry = setTimeout(() => (key ? ringForTurn() : ring(reason)), 5000);
+      return false;
+    }
+  }
+  function ringForTurn() {
+    const key = turnKey();
+    if (!enemyTurn() || key === handled || key === rungFor) return;
+    const c = game.combat;
+    ring(`enemy turn: ${c.combatant.name}, round ${c.round}, turn ${c.turn + 1}`, key);
+  }
+  async function armed() {
+    try { const r = await fetch(`${BELL}/health`); return (await r.json()).armed === true; } catch { return false; }
+  }
+  if (!window.__watcherBellHooked) {
+    window.__watcherBellHooked = true;
+    Hooks.on("updateCombat", () => window.W?.ringForTurn());
+    Hooks.on("combatStart", () => window.W?.ringForTurn());
+    Hooks.on("createChatMessage", (m) => {
+      const text = (m.content ?? "").replace(/<[^>]+>/g, " ");
+      if (m.author?.isGM && !m.isAuthor && WAKE_WORD.test(text)) window.W?.ring(`wake word from ${m.author.name}: ${text.trim().slice(0, 300)}`);
+    });
+  }
+  // The lamp's heartbeat tells the truth: refreshed only while I'm acting or the bell is armed (core/watcher-lamp.mjs
+  // turns it amber after 3 minutes without one).
+  clearInterval(window.__watcherHeartbeat);
+  window.__watcherHeartbeat = setInterval(async () => {
+    if (busy || await armed()) { lastArmed = Date.now(); if (game.user.getFlag("blank-inheritance", "watcher")?.active) game.user.setFlag("blank-inheritance", "watcher.at", Date.now()); }
+  }, 60 * 1000);
+
   window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, endTurn,
-    beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn };
+    beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
+    claim, ring, ringForTurn, armed, turnKey };
   return "W ready: " + Object.keys(window.W).join(", ");
 })();

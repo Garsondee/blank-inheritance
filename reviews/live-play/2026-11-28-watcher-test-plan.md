@@ -72,3 +72,21 @@ and the Boss.
 - The dialogs are skipped by sending an event with Shift set to the user's dialog setting (sf2e's `eventToRollParams`).
 - An Assistant GM counts as `isGM` in Foundry's source (`hasRole(ASSISTANT)`), so the combat tracker, NPC tokens and
   damage to her PC are within The Watcher's rights; untested live until she says go.
+
+## Staying awake through a session (added after the first live test, 28 November)
+
+She asked that I never fall asleep during a fight. I only act while working on a reply, and nothing in Foundry can
+start one, so I sleep with a doorbell instead of polling:
+
+1. Arm: `node tools/live-play/doorbell.mjs` with run_in_background (127.0.0.1:30031). It prints `ARMED`, then waits.
+2. After any (re)load of my page: `eval(await (await fetch("http://127.0.0.1:30031/helper.js")).text())`, then
+   `W.status([...], true)` and `W.idle(true)`.
+3. My page rings the bell the instant an enemy's turn starts (`updateCombat`, `combatStart`), or when a GM types
+   `!watcher ...` in chat. A failed ring retries every 5 s while the reason still holds.
+4. The bell prints `RING <reason>` and exits; Claude Code wakes me. I `W.claim()` the turn, take it (and any enemy
+   turns straight after it), then check `W.enemyTurn()` once more and re-arm.
+5. The lamp is refreshed only while I act or the bell is armed, so if I truly drop out it turns amber within 3 min.
+
+Proved live 28 November: armed at 15:54:37, the live page rang it 25 s later, and I woke by myself.
+Still on the users' side: usage limits (nothing wakes me past one), keeping this PC awake (I ask the app), the
+server's 03:00 UTC restart (rejoin), and starting this session before play.
