@@ -105,8 +105,9 @@ body.bi-theme .themed {
   --color-pf-secondary:       var(--bi-mil-black-hi);
   --color-pf-secondary-dark:  var(--bi-mil-black);
   --color-pf-secondary-light: var(--bi-mil-od-700);
-  --color-pf-alternate:       var(--bi-mil-tan-500);
-  --color-pf-alternate-dark:  var(--bi-mil-tan-700);
+  /* White text sits on these (sf2e's .tag_alt trait tags): tan-500 gave 3.4:1, found live 2026-11-28. */
+  --color-pf-alternate:       var(--bi-mil-tan-700);
+  --color-pf-alternate-dark:  var(--bi-mil-tan-900);
   --color-pf-tertiary:        var(--bi-mil-tan-200);
   --color-pf-tertiary-dark:   var(--bi-mil-tan-300);
   --color-pf-tertiary-light:  var(--bi-mil-plate-hi);
@@ -585,14 +586,26 @@ body.bi-theme #sidebar-content .folder > .folder-header {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-body.bi-theme #sidebar .chat-message {
-  background: linear-gradient(180deg, var(--bi-mil-black-hi), var(--bi-mil-black));
-  border: 1px solid var(--bi-mil-hair);
+/* Chat cards, in the log and as popups: the white plate, stencilled in ink.
+   FOUND LIVE 2026-11-28 (Ingram: "CSS text visibility issues", with a
+   screenshot of a drillworm's save and strike cards): the first pass set the
+   log's cards on the black face, but sf2e writes a card's labels, tags,
+   timestamp and result line in a dark ink meant for a light card, so they
+   were 1.02:1, invisible. A card is paperwork: it is the plate, as the
+   popups already were, with Foundry's text ramp set to the plate's inks
+   inside it. test/tier3-chat-cards.test.mjs. */
+body.bi-theme .chat-message {
+  --color-text-primary: var(--bi-mil-ink);
+  --color-text-secondary: var(--bi-mil-ink-soft);
+  --color-text-subtle: var(--bi-mil-ink-soft);
+  --color-text-emphatic: #000;
+  background: linear-gradient(180deg, var(--bi-mil-plate-hi), var(--bi-mil-plate));
+  border: 1px solid var(--bi-mil-tan-500);
   border-left: 4px solid var(--bi-mil-od-500);
-  color: var(--bi-mil-tan-100);
+  color: var(--bi-mil-ink);
 }
-body.bi-theme #sidebar .chat-message .message-header .message-sender {
-  color: var(--bi-mil-tan-200);
+body.bi-theme .chat-message .message-header .message-sender {
+  color: var(--bi-mil-ink);
   font-family: var(--bi-font-marquee);
   letter-spacing: 0.06em;
   text-transform: uppercase;

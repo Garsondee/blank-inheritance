@@ -74,7 +74,7 @@ test("the bridge remaps Foundry's ramps and sf2e's palette to the field kit", ()
   const bridge = read(BRIDGE);
   for (const [name, value] of [
     ["--color-cool-5", "--bi-mil-black"], ["--color-cool-4", "--bi-mil-od-700"], ["--color-light-2", "--bi-mil-tan-100"],
-    ["--color-pf-primary", "--bi-mil-od-600"], ["--color-pf-alternate", "--bi-mil-tan-500"], ["--bg", "--bi-mil-plate"]
+    ["--color-pf-primary", "--bi-mil-od-600"], ["--color-pf-alternate", "--bi-mil-tan-700"], ["--bg", "--bi-mil-plate"]
   ]) {
     assert.match(bridge, new RegExp(`${name}\\s*:\\s*var\\(${value}\\)`), `${name} should be var(${value})`);
   }
@@ -96,7 +96,10 @@ test("each upstream variable is remapped on every scope upstream declares it on"
     { name: ".app", up: (s) => /(^|\s)\.app(\.|\s|$)/.test(s) && !/\s/.test(s.trim()), mine: (s) => /body\.bi-theme \.app$/.test(s) },
     { name: ".themed", up: (s) => /^\.themed\.theme-(light|dark)$/.test(s), mine: (s) => /body\.bi-theme \.themed$/.test(s) }
   ];
-  const remapped = new Set(ours.flatMap((r) => [...r.body.matchAll(/(--(?!bi-)[\w-]+)\s*:/g)].map((m) => m[1])));
+  // The palette-wide remap: what the bridge declares on <body> itself. A value set on purpose inside one element (a
+  // chat card's inks, 2026-11-28) is local by design and not a remap.
+  const remapped = new Set(ours.filter((r) => r.selectors.includes("body.bi-theme"))
+    .flatMap((r) => [...r.body.matchAll(/(--(?!bi-)[\w-]+)\s*:/g)].map((m) => m[1])));
   const missing = [];
   for (const name of remapped) {
     for (const scope of scopes) {
