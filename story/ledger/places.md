@@ -17,20 +17,20 @@ live map. When 2.0 replaces the old plot, the map is built from these records.
 
 ## at-rock · The Rock
 card: rock
-meant: The island the Directorate stands on: a black island of volcanic glass, born in one eruption, that drinks magic and is very slowly getting taller; the island was poured round it, and nine doors are in its ground (Part One section 11; the card).
-about: The island under the island: black volcanic glass, cold and dry at the waterline at any tide, with no weed on it. Paint will not take on it, and a charm held against it goes out. Most of it lies buried under the concrete the Directorate poured round it; it shows where the bottom course of the sea wall ends by the Point, and in the Shaft, and the survey marks on the end pier say it is a little taller every year. At the table: the ground everything on the island stands on, a place where magic goes quiet, and the oldest secret in Book One, under the parade ground.
+meant: The island the Directorate stands on: a black island of marble, as glassy as obsidian, born in one eruption, that drinks magic and is very slowly getting taller; the island was poured round it, and nine doors are in its ground (Part One section 11; the card).
+about: The island under the island: black marble, as dark and as glassy as obsidian, cold and dry at the waterline at any tide, with no weed on it. Paint will not take on it, and a charm held against it goes out. Most of it lies buried under the concrete the Directorate poured round it; it shows where the bottom course of the sea wall ends by the Point, and in the Shaft, and the survey marks on the end pier say it is a little taller every year. At the table: the ground everything on the island stands on, a place where magic goes quiet, and the oldest secret in Book One, under the parade ground.
 stands: area 6123,6369; 6457,5552; 6478,5534; 6578,5452; 7112,5038; 8544,5353; 10874,6904; 10827,6986; 9444,7851; 8731,8294; 7376,8317; 7047,8120; 6994,8041; 6332,7051; 6160,6785
 at: 7672, 6776 · in the map region island-centre (Island Centre)
-checked: 2026-11-22 · the whole island, as DEPTH.md uses the name: Minkai gave the Directorate the Rock and nothing but the Rock, and the ruling of 4721 holds on the Rock and stops at the causeway. Drawn as the outline round the island's six map regions, basins included. Its black glass shows at the waterline where the sea wall ends, by the Point (Slack Water), and the Shaft is capped at the south shore
+checked: 2026-11-22 · the whole island, as DEPTH.md uses the name: Minkai gave the Directorate the Rock and nothing but the Rock, and the ruling of 4721 holds on the Rock and stops at the causeway. Drawn as the outline round the island's six map regions, basins included. Its black marble shows at the waterline where the sea wall ends, by the Point (Slack Water), and the Shaft is capped at the south shore. 2026-11-28 · the stone is black marble, as glassy as obsidian, not glass (C154, D33 re-locked; bi-a67.90): this record and the Shaft, the Point and the hall of names aligned
 status: valid
 
 ## at-shaft · The Shaft
 card: shaft
 meant: The way down through the Rock, perfectly round, under one sealed door set flat into the rock: the upper half the makers’ work, the lower half the Directorate’s, with a hoist; the nine great cells near the top hold the Gifts (Part One section 11; B1.C3.E6.S4).
-about: The way down through the black glass: a perfectly round bore with a hoist in it. The upper half is as smooth as the inside of a bell, and the island thinks the Directorate cut it; lower down the blasting marks begin, where the Directorate went on digging. Near the top are the nine great cells where the Gifts are kept, and a gallery of old pumps that runs all night, whose watch is a punishment detail. At the table: pump watch for defaulters, a door that is asleep and must not be woken, and the place where the island's two histories meet.
+about: The way down through the black marble: a perfectly round bore with a hoist in it. The upper half is as smooth as the inside of a bell, and the island thinks the Directorate cut it; lower down the blasting marks begin, where the Directorate went on digging. Near the top are the nine great cells where the Gifts are kept, and a gallery of old pumps that runs all night, whose watch is a punishment detail. At the table: pump watch for defaulters, a door that is asleep and must not be woken, and the place where the island's two histories meet.
 stands: area 8403,7956; 8298,8115; 8383,8123; 8426,8111; 8468,8075; 8504,8022
 at: 8414, 8067 · in no map region
-checked: 2026-11-22 · the painted structure on the island's south shore, a fortified cap with round heads and an inner block: the head of the Shaft over the black glass, with the sealed door and the hoist gate where every charm goes out. Its outline is the painting's own, not an indexed building, so it stands as an area
+checked: 2026-11-22 · the painted structure on the island's south shore, a fortified cap with round heads and an inner block: the head of the Shaft over the black marble, with the sealed door and the hoist gate where every charm goes out. Its outline is the painting's own, not an indexed building, so it stands as an area
 status: valid
 
 ## at-causeway · The causeway
@@ -124,7 +124,7 @@ status: valid
 
 ## at-range-point · The Point
 meant: The range point, and the shoal off it that the lowest tide of the fortnight uncovers for an hour and a half (B1.C2.E3.S8).
-about: The island's north-western tip, where the tide runs hard round the corner and the black glass shows at the end of the wall. Off it lies a shoal that the lowest tide of the fortnight uncovers for an hour and a half: mud, weed, three crates, a slick the gulls will not land on, and small things on stalks that stand in the shallows as still as herons. At the table: a race against the tide, a job done in machines with grabs and winches, and a dozen wet eyes that turn to look.
+about: The island's north-western tip, where the tide runs hard round the corner and the black marble shows at the end of the wall. Off it lies a shoal that the lowest tide of the fortnight uncovers for an hour and a half: mud, weed, three crates, a slick the gulls will not land on, and small things on stalks that stand in the shallows as still as herons. At the table: a race against the tide, a job done in machines with grabs and winches, and a dozen wet eyes that turn to look.
 stands: point 7450, 5150
 at: 7450, 5150 · in the map region garrison (The Garrison)
 checked: 2026-11-22 · the range's north corner, with two sandbars just off it in the painting: the shoal the lowest tide uncovers. Medical looks onto it from across the road, as fits the order in green ink that sends the six out to it
@@ -209,7 +209,7 @@ meant: A long, cold hall inside the island, with the wall of the lost: names cut
 about: A long, cold hall inside the island, lit by lamps on brackets, with the wall of the lost down one side: names cut into black stone from the floor to higher than a ladder reaches, more than anybody could read in a lifetime. People come in the evening, touch a name and go; an old elf widow reads one aloud every night, and a dwarf sergeant polishes the brass rail. Two of the names were cut out again long ago, and the stone is smooth where they were. At the table: grief kept by hand, a name to look for, and two smooth places in the stone that a sharp player will ask about.
 stands: point 8400, 7975
 at: 8400, 7975 · in no map region
-checked: 2026-11-22 · a point at the north side of the Shaft's cap: the way into a long cold hall cut inside the island, whose wall of the lost is black stone, the Rock's own glass. A recruit at liberty can walk to it, about 2 km from the barracks
+checked: 2026-11-22 · a point at the north side of the Shaft's cap: the way into a long cold hall cut inside the island, whose wall of the lost is black stone, the Rock's own black marble. A recruit at liberty can walk to it, about 2 km from the barracks
 status: valid
 
 ## at-rule-house · The Rule House
@@ -361,6 +361,15 @@ stands: building 9bf861332c86d28b
 at: 3816, 5024 · in the map region slope (The Slope)
 map: the-tortoise-bath (The Tortoise Bath), the live map's place there
 checked: 2026-11-22 · a square building of 367 m2 where several lanes meet in the Slope's old quarter: room for a high desk between two sides, a hot room, a cold pool and a deep pool, and a boiler. It is on the Slope, below the hill whose towers are painted on its tiles, about 180 m below Shigure-an
+status: valid
+
+## at-tortoise-stair · The stair below the Tortoise Bath
+card: tortoise-bath
+meant: Where the Soldier summons Section Nine on Visiting Day, at ten at night: three flights of stone steps below the Tortoise Bath, between shuttered shops, too narrow for a handcart and for any machine, with washing lines, shrine lanterns and roof gardens (B1.C4.E8.S5).
+about: A stepped lane of three flights going down from the lane below the Tortoise Bath to the next street, between small shops whose families live over them: too narrow for a handcart, washing lines strung across from window to window, a shrine lantern at each landing, and roof gardens on the low roofs either side. By day it is a short cut; on the night the Slope lends it to the Soldier, every shutter is down and every lamp behind them out. At the table: a fight no machine can reach, nets dropped from the washing lines and off the roof gardens, and doors that open, or stay shut, by the Slope's standing.
+stands: point 3818, 5090
+at: 3818, 5090 · in the map region slope (The Slope)
+checked: 2026-11-28 · the footpath on the painted map that runs down from the lane below the Tortoise Bath (about 3812, 5060, some 20 m from its door) to the street below (about 3815, 5125): a lane drawn as a thin line, not a street, threading between small buildings for about 100 m, downhill and away from the hill, inside the Slope's outline. Small houses stand close on both sides, so the roof gardens are a step off the roofs. It is a new spot inside at-slope, not a building; it reaches the live map when its scene is built (stage 5)
 status: valid
 
 ## at-dye-house · The old dye-house
