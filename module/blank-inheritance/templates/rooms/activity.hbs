@@ -1,0 +1,20 @@
+{{!--
+    A player's activity, chosen on their own token on the plan (foundry/rooms/activity-menu.mjs, C147). One button per
+    exploration activity on their sheet, the one they are doing marked; pressing it again stops it. Saved to the sheet.
+    Must render exactly ONE top-level element.
+--}}
+<div class="bi-rooms-activity__body">
+    <p class="bi-rooms-activity__who">{{name}}</p>
+    <p class="bi-rooms-activity__intro">{{intro}}</p>
+    {{#if none}}
+    <p class="bi-rooms-activity__intro">{{none}}</p>
+    {{else}}
+    <div class="bi-rooms-activity__list">
+        {{#each choices}}
+        <button type="button" class="bi-rooms-activity__choice{{#if this.on}} bi-rooms-activity__choice--on{{/if}}" data-action="choose" data-item-id="{{this.id}}" aria-pressed="{{this.on}}">
+            <i class="fa-solid {{this.icon}}" aria-hidden="true"></i> {{this.name}}
+        </button>
+        {{/each}}
+    </div>
+    {{/if}}
+</div>

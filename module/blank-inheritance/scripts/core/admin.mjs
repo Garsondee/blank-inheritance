@@ -33,6 +33,7 @@ import { emptyPromptState } from "./choice-prompt.mjs";
 import { emptyConsoleState } from "./check-console.mjs";
 import { emptyMusicState } from "./music-director.mjs";
 import { emptyTrackers } from "./trackers.mjs";
+import { emptyRoomsLive } from "./rooms/live.mjs";
 import { emptyCityState, eligible, isChoosing, STATUS, takers } from "./departures.mjs";
 import { offersAt } from "./commitments.mjs";
 import { rollTagFromOptions } from "./runner-view.mjs";
@@ -68,7 +69,9 @@ export const RESET_SETTINGS = Object.freeze([
   "runnerDecks",
   "hauntAttitudes",
   "hauntFactions",
-  "musicState"
+  "musicState",
+  // Rooms mode's live record of the building on the screen (design/stagecraft/rooms.md §8.5): a reset takes it down.
+  "roomsLive"
 ]);
 
 /** World settings a reset leaves alone, and why. Configuration and records, not play. */
@@ -78,6 +81,7 @@ export const KEPT_SETTINGS = Object.freeze({
   audioAutoCombat: "a GM preference",
   inductionAgreementEnabled: "a switch Ingram sets once the agreement text is graded",
   dynamicMusic: "a switch Ingram turns on once she is ready to use the dynamic-music engine",
+  roomsMode: "a switch Ingram turns on once rooms mode is ready to play (design/stagecraft/rooms.md): off, no screen shows a plan",
   openingVideoFolder: "where the opening videos are served from",
   adminSnapshot: "the admin panel's own record of the last reset, which undo reads",
   adminTestParty: "which characters the admin panel lent to which player accounts",
@@ -126,7 +130,9 @@ export function resetValues(start) {
     // Every faction back to indifferent too (D052).
     hauntFactions: {},
     // No dynamic score playing on anyone's screen.
-    musicState: emptyMusicState()
+    musicState: emptyMusicState(),
+    // No floor plan up on anyone's screen (design/stagecraft/rooms.md §8.5).
+    roomsLive: emptyRoomsLive()
   };
 }
 

@@ -423,6 +423,10 @@
       "DynamicMusic": {
         "Name": "Dynamic music (experimental)",
         "Hint": "Layered stems that build and recede with a GM's own slider, instead of a single looping track. Off by default: a world setting, so it never plays until a GM switches it on."
+      },
+      "RoomsMode": {
+        "Name": "Rooms mode (prototype)",
+        "Hint": "A building's floor plan over a scene's picture, for searching it room by room in rounds: every player picks where their character goes, and the exploration activities roll what they call for, secret. Off by default: a world setting, so no screen shows a plan until a GM switches it on."
       }
     },
     "Notebook": {
@@ -2001,6 +2005,72 @@
         "Group": "Rules",
         "Search": "Search the rules: {query}",
         "Article": "Rules: {title}"
+      }
+    },
+    "Rooms": {
+      "DeskTitle": "Rooms",
+      "Off": "Rooms mode is off in this world (Configure Settings, Blank Inheritance, Rooms mode).",
+      "NotUp": "No floor plan is up. Show the rooms to put this scene's building over its picture.",
+      "NoStagecraft": "Rooms mode needs the Stagecraft module, and it is not here.",
+      "NoRoomsHere": "{scene} has no rooms: its stage names no floor plan.",
+      "NoPlan": "The floor plan \"{plan}\" could not be read.",
+      "Show": "Show the rooms",
+      "Back": "Back to the stage",
+      "Playing": "Playing on the stage:",
+      "BackToPlan": "Back to the plan",
+      "Question": "Where do you go?",
+      "Ask": "Where do you go?",
+      "Go": "Go",
+      "StillPicking": "still picking",
+      "RoundExplore": "Round {n}",
+      "RoundDanger": "Round {n} · danger",
+      "Here": "We're here",
+      "Play": "Play this room",
+      "InTime": "Found, in time",
+      "Again": "Search again",
+      "Reveal": "Reveal on the plan",
+      "Revealed": "Revealed on the plan.",
+      "Missed": "Hidden things missed:",
+      "Knows": "knows it",
+      "NoRoll": "no roll was made",
+      "FoundNothing": "found nothing",
+      "Unnoticed": "not noticed",
+      "NoticedBy": "noticed by {n}",
+      "MagicHere": "Magic here (strongest rank {rank}, source {source})",
+      "NoMagic": "Detect Magic finds nothing here. {why}",
+      "Rolled": "{total} (d20: {die})",
+      "NothingLeft": "Nothing is still hidden there.",
+      "NoRoundOpen": "No round is open. Press Where do you go? first.",
+      "Refused": "No way through for {names}: they stay where they are.",
+      "NotFromHere": "You cannot get there from where you are this round.",
+      "NoWayThrough": "Your character cannot get there this round. Pick a place that is lit, or Something else.",
+      "PickOnPlan": "Pick a room on the plan, or Something else.",
+      "YourPick": "Your pick: {pick}",
+      "PickHint": "Press a lit room, or a stair's Up or Down. Press your pick again to take it back.",
+      "ActivityTitle": "What are you doing?",
+      "ActivityIntro": "Your exploration activity, saved to your sheet. Press it again to stop.",
+      "ActivityNone": "Your sheet has no exploration activities yet. Ask the GM to give you some.",
+      "RecordShown": "Rooms mode: the floor plan of {scene} is up.",
+      "RecordBack": "Rooms mode: back to the stage.",
+      "RecordHere": "We're here: {room}.",
+      "RecordInTime": "Found, in time: {room}, searched thoroughly.",
+      "RecordPlay": "Played on the stage: {room}.",
+      "Degree": {
+        "criticalFailure": "critical failure",
+        "failure": "failure",
+        "success": "success",
+        "criticalSuccess": "critical success"
+      },
+      "Kind": {
+        "search": "searched",
+        "hazard": "looked about",
+        "seek": "sought",
+        "investigate": "investigated",
+        "knows": "knows this place",
+        "magic": "detected magic",
+        "environment": "read the gauges",
+        "avoidNotice": "moved unseen",
+        "foundInTime": "searched thoroughly"
       }
     }
   }

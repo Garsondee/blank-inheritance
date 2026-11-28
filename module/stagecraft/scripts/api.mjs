@@ -23,13 +23,13 @@ import { registerDeskStrip } from "./foundry/light-desk.mjs";
 import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 import { setDiceChooser, throwDice, DIE_KINDS } from "./foundry/dice.mjs";
 import { MOODS } from "./core/dice/decide.mjs";
-import { roomsOn } from "./foundry/rooms.mjs";
+import { roomsOn, allowRooms } from "./foundry/rooms.mjs";
 import {
   checkPlan, startState, targetsFor, publicTarget, resolveMoves, reveal as revealRooms, setWayState, setCondition, placeToken,
-  setTokenHidden, setFocus, viewFor, landingOf, parseLanding
+  setTokenHidden, setFocus, viewFor, landingOf, parseLanding, indexPlan, landingVisible
 } from "./core/rooms.mjs";
 
-export const API_VERSION = "0.23.0";
+export const API_VERSION = "0.24.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -203,6 +203,15 @@ export function createApi({ skins, current }) {
     rooms: {
       /** Whether rooms mode may be shown. */
       on: () => roomsOn(),
+      /**
+       * Allow rooms mode on this screen (true), or withdraw it (false), as a calling module's own switch says. Withdrawn, a
+       * plan that is up comes down. Returns whether rooms mode may be shown now.
+       */
+      allow: (on) => {
+        allowRooms(on);
+        if (!roomsOn()) current.host?.rooms?.hide();
+        return roomsOn();
+      },
       /** Show the plan on this screen: { plan, state, seat?, tokens?, picks?, words? }. Returns whether it is shown. */
       show: (payload) => current.host?.roomsLayer?.show(payload) ?? false,
       /** The same plan with a new state, tokens or picks: what is new unfolds, a token that moved glides. */
@@ -216,7 +225,7 @@ export function createApi({ skins, current }) {
       /** The drawing as it stands on this screen (its report, tokens and picks), for checks; null when none is up. */
       drawn: () => (current.host?.rooms?.shown ? current.host.rooms.drawn() : null),
       /** The plan's rules, pure: where anybody can go, what a round's moves find, what each seat may see (core/rooms.mjs). */
-      core: Object.freeze({ checkPlan, startState, targetsFor, publicTarget, resolveMoves, reveal: revealRooms, setWayState, setCondition, placeToken, setTokenHidden, setFocus, viewFor, landingOf, parseLanding })
+      core: Object.freeze({ checkPlan, startState, targetsFor, publicTarget, resolveMoves, reveal: revealRooms, setWayState, setCondition, placeToken, setTokenHidden, setFocus, viewFor, landingOf, parseLanding, indexPlan, landingVisible })
     },
 
     /** The stage on screen now, or null: { stage, backend, dice } (dice: its dice, for checks and inspection). */

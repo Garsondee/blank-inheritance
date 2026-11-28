@@ -1,0 +1,75 @@
+{{!--
+    The GM's rooms desk (foundry/rooms/desk.mjs): a rooms scene's keys until the Book Agent's page carries them under its
+    ## Rooms. GM only. Must render exactly ONE top-level element.
+--}}
+<div class="bi-rooms-desk__body">
+    {{#unless mode}}
+    <p class="bi-rooms-desk__note">{{localize "BLANKINHERITANCE.Rooms.Off"}}</p>
+    {{else}}
+    {{#unless up}}
+    <p class="bi-rooms-desk__note">{{localize "BLANKINHERITANCE.Rooms.NotUp"}}</p>
+    <button type="button" class="bi-rooms-desk__key bi-rooms-desk__key--main" data-action="show"><i class="fa-solid fa-building" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Show"}}</button>
+    {{else}}
+    <div class="bi-rooms-desk__row">
+        {{#if shown}}
+        <button type="button" class="bi-rooms-desk__key" data-action="back"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Back"}}</button>
+        {{else}}
+        <button type="button" class="bi-rooms-desk__key bi-rooms-desk__key--main" data-action="show"><i class="fa-solid fa-building" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Show"}}</button>
+        {{/if}}
+    </div>
+    {{#if playing}}
+    <p class="bi-rooms-desk__note">{{localize "BLANKINHERITANCE.Rooms.Playing"}} {{playing}}</p>
+    <button type="button" class="bi-rooms-desk__key bi-rooms-desk__key--main" data-action="plan"><i class="fa-solid fa-building" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.BackToPlan"}}</button>
+    {{/if}}
+    {{#if shown}}
+    <h3 class="bi-rooms-desk__head">{{roundTitle}}</h3>
+    {{#if round.open}}
+    <ul class="bi-rooms-desk__picks">
+        {{#each picking}}
+        <li class="bi-rooms-desk__pick{{#unless this.pick}} bi-rooms-desk__pick--waiting{{/unless}}"><span class="bi-rooms-desk__who">{{this.who}}</span> <span class="bi-rooms-desk__where">{{#if this.pick}}{{this.pick}}{{else}}{{localize "BLANKINHERITANCE.Rooms.StillPicking"}}{{/if}}</span></li>
+        {{/each}}
+    </ul>
+    <button type="button" class="bi-rooms-desk__key bi-rooms-desk__key--main" data-action="go"><i class="fa-solid fa-person-walking-arrow-right" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Go"}}</button>
+    {{else}}
+    <button type="button" class="bi-rooms-desk__key bi-rooms-desk__key--main" data-action="round"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Ask"}}</button>
+    {{#each rooms}}
+    <section class="bi-rooms-desk__room{{#if this.focus}} bi-rooms-desk__room--here{{/if}}">
+        <header class="bi-rooms-desk__room-head">
+            <span class="bi-rooms-desk__room-name">{{this.label}}</span>
+            <span class="bi-rooms-desk__room-who">{{#each this.who}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+        </header>
+        <div class="bi-rooms-desk__row">
+            <button type="button" class="bi-rooms-desk__key" data-action="here" data-landing="{{this.landing}}" aria-pressed="{{this.focus}}">{{localize "BLANKINHERITANCE.Rooms.Here"}}</button>
+            <button type="button" class="bi-rooms-desk__key" data-action="play" data-landing="{{this.landing}}">{{localize "BLANKINHERITANCE.Rooms.Play"}}</button>
+            <button type="button" class="bi-rooms-desk__key" data-action="intime" data-landing="{{this.landing}}">{{localize "BLANKINHERITANCE.Rooms.InTime"}}</button>
+        </div>
+        <div class="bi-rooms-desk__row">
+            {{#each this.people}}
+            <button type="button" class="bi-rooms-desk__key" data-action="again" data-token="{{this.id}}">{{localize "BLANKINHERITANCE.Rooms.Again"}}: {{this.name}}</button>
+            {{/each}}
+        </div>
+        {{#each this.results}}
+        <div class="bi-rooms-desk__result">
+            <p class="bi-rooms-desk__result-head"><span class="bi-rooms-desk__who">{{this.who}}</span> {{this.what}}{{#if this.roll}} · {{this.roll}}{{/if}}</p>
+            {{#if this.line}}<p class="bi-rooms-desk__note">{{this.line}}</p>{{/if}}
+            {{#each this.finds}}
+            <div class="bi-rooms-desk__find">
+                <p class="bi-rooms-desk__find-name">{{this.name}} <span class="bi-rooms-desk__degree">{{this.degree}}</span></p>
+                {{#if this.tell}}<p class="bi-rooms-desk__tell">{{this.tell}}</p>{{/if}}
+                {{#if this.revealed}}
+                <p class="bi-rooms-desk__note">{{localize "BLANKINHERITANCE.Rooms.Revealed"}}</p>
+                {{else}}
+                <button type="button" class="bi-rooms-desk__key bi-rooms-desk__key--main" data-action="reveal" data-result="{{../id}}" data-thing="{{this.id}}">{{localize "BLANKINHERITANCE.Rooms.Reveal"}}</button>
+                {{/if}}
+            </div>
+            {{/each}}
+            {{#if this.missed}}<p class="bi-rooms-desk__note">{{localize "BLANKINHERITANCE.Rooms.Missed"}} {{this.missed}}</p>{{/if}}
+        </div>
+        {{/each}}
+    </section>
+    {{/each}}
+    {{/if}}
+    {{/if}}
+    {{/unless}}
+    {{/unless}}
+</div>

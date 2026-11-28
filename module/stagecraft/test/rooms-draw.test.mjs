@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PLAN, deepFreeze } from "./rooms-fixture.mjs";
-import { startState, resolveMoves, indexPlan, landingVisible, roomFound, setCondition, setWayState, reveal } from "../scripts/core/rooms.mjs";
+import { startState, resolveMoves, indexPlan, landingVisible, roomFound, setCondition, setWayState, reveal, targetsFor } from "../scripts/core/rooms.mjs";
 import { drawPlan, fitLabel, estimateWidth, MIN_TEXT, DRAW, clickables } from "../scripts/core/rooms-draw.mjs";
 import { pointInPolygon } from "../scripts/core/zones.mjs";
 
@@ -222,6 +222,20 @@ test("two picks of one room stand on two spots; two picks of one way are a ring 
     for (const p of [ann, bo]) assert.ok(pointInPolygon(front, p.x, p.y), "each where its picker will stand, in the room");
     assert.ok(Math.abs(cy.x - dee.x) < 0.5 && Math.abs(cy.y - dee.y) < 0.5 && dee.ring > cy.ring, "the second pick of the stair is a wider ring round the first");
   }
+});
+
+test("where a player may go this round lights up, and nothing else does; a chip says its way and the landing it stands at", () => {
+  const s = startState(PLAN, { arrive: "kiosk@ground", tokens: SIX });
+  const targets = targetsFor(PLAN, s, "ann", { round: "explore" });
+  const d = drawPlan({ plan: PLAN, state: s, box: SCREENS["a player at 1920 x 1080"], tokens: TOKENS, targets });
+  const lit = new Set([...d.svg.matchAll(/class="rooms-room[^"]*is-target[^"]*" data-landing="([^"]+)"/g)].map((m) => m[1]));
+  const want = new Set(targets.filter((t) => t.id === "stay" || t.id.startsWith("go:")).map((t) => t.to));
+  assert.deepEqual([...lit].sort(), [...want].sort(), "the rooms lit are the rooms Ann may pick");
+  const ways = new Set([...d.svg.matchAll(/class="rooms-chip[^"]*is-target[^"]*" data-way="([^"]+)"/g)].map((m) => m[1]));
+  for (const t of targets.filter((x) => x.id.startsWith("way:") && (x.kind === "stair" || x.kind === "climb"))) assert.ok(ways.has(t.id), `the stair's ${t.dir} into the unknown lights up`);
+  assert.match(d.svg, /class="rooms-chip[^"]*" data-way="way:\d+" data-landing="stair@ground"/);
+  const plain = drawPlan({ plan: PLAN, state: s, box: SCREENS["a player at 1920 x 1080"], tokens: TOKENS });
+  assert.ok(!/is-target/.test(plain.svg), "with no round open, nothing is lit");
 });
 
 test("the GM sees every pick too, a stair's on its chip (regression: her chips carry the way's own id, a pick its number)", () => {

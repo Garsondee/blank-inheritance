@@ -1667,6 +1667,8 @@
 :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button:hover:not(:disabled) { background: rgba(230, 201, 141, 0.16); }
 :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button:focus-visible { outline: 2px solid #f0c978; outline-offset: 1px; }
 :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button.on { background: #e6c98d; border-color: #e6c98d; color: #1b1208; }
+/* a key that is on stays filled under the pointer (regression: the hover's faint wash outranked it, leaving dark words on dark) */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button.on:hover:not(:disabled) { background: #f0d9a6; border-color: #f0d9a6; color: #1b1208; }
 :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button:disabled { opacity: 0.4; cursor: default; }
 :is(#stagecraft-stage, #stagecraft-dock) .stagecraft-panel button.danger { border-color: rgba(240, 106, 90, 0.55); }
 
@@ -1914,6 +1916,11 @@
 #stagecraft-stage .rooms-svg .rooms-room.cond-dark { fill: rgba(0, 0, 0, 0.62); }
 #stagecraft-stage .rooms-svg .rooms-room.cond-water { fill: rgba(70, 96, 120, 0.5); }
 #stagecraft-stage .rooms-svg .rooms-room.is-focus { stroke: var(--rooms-focus); stroke-width: 3; filter: drop-shadow(0 0 6px var(--rooms-focus)); }
+/* where this screen's player may go this round: the rooms and the ways into the unknown light up (rooms.md §4.1) */
+#stagecraft-stage .rooms-svg .rooms-room.is-target { stroke: var(--rooms-found); stroke-width: 2.4; }
+#stagecraft-stage .rooms-svg .rooms-way.is-target { stroke: var(--rooms-found); }
+#stagecraft-stage .rooms-svg .rooms-chip.is-target rect { stroke: var(--rooms-found); stroke-width: 1.6; }
+#stagecraft-stage .rooms-svg .rooms-chip.is-target text { fill: var(--rooms-found); }
 #stagecraft-stage .rooms-svg .rooms-tread { stroke: var(--rooms-wall-dim); stroke-width: 1; }
 #stagecraft-stage .rooms-svg .rooms-label { fill: var(--rooms-label); font-size: 14px; }
 #stagecraft-stage .rooms-svg .rooms-label .rooms-condition { fill: var(--rooms-wall-dim); letter-spacing: 2px; }
@@ -1969,18 +1976,46 @@
   transition: transform 300ms ease;
 }
 #stagecraft-stage .stagecraft-rooms .rooms-pick.is-mine { opacity: 1; border-width: 3px; }
-#stagecraft-stage .stagecraft-rooms .rooms-gm { position: absolute; }
-#stagecraft-stage .stagecraft-rooms:not(.is-gm) .rooms-gm { display: none; }
-#stagecraft-stage .stagecraft-rooms .rooms-cards-key {
-  pointer-events: all;
-  padding: 6px 14px;
-  border: 1px solid var(--rooms-wall-dim);
-  border-radius: 4px;
-  background: var(--rooms-paper);
+/* what the person is doing (an exploration activity), given by the caller: a small disc at the token's lower right */
+#stagecraft-stage .stagecraft-rooms .rooms-token .rooms-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1.5px solid var(--token-colour, var(--rooms-wall));
+  background: #1b1d16;
   color: var(--rooms-label);
-  font: 14px var(--rooms-font);
-  letter-spacing: 1px;
-  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+/* the GM's key for the cards, at the top of the GM's own panel while a floor plan is up (foundry/rail.mjs#roomsKey) */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-rooms-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -4px 8px;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid rgba(230, 201, 141, 0.22);
+}
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-rooms-bar .rooms-bar-name { font: 600 14px/1.2 system-ui, "Segoe UI", sans-serif; color: #e8dcc4; }
+/* the key itself is a panel button like any other (its look, its hover, its "on"), a little more compact */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-rooms-bar .rooms-cards-key { min-height: 32px; padding: 4px 12px; font-size: 14px; }
+/* the Stage key, while a floor plan is up and the panel is put away: a small mark that the cards are hidden */
+:is(#stagecraft-stage, #stagecraft-dock) .stagecraft-stagekey.rooms-up::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e6c98d;
+  box-shadow: 0 0 0 2px rgba(27, 18, 8, 0.9);
 }
 /* a floor newly reached unfolds from its stair's landing: its outline draws itself, its rooms appear outwards */
 #stagecraft-stage .rooms-svg .rooms-floor.is-unfolding .rooms-shell { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rooms-draw 1100ms ease-out forwards; }

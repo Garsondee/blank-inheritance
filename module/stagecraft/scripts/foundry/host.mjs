@@ -678,6 +678,9 @@ export class StageHost {
     if (!marginsMoved(m, this.homeMargins)) return;
     const first = this.homeMargins === undefined;
     this.homeMargins = m;
+    // the Stage key keeps clear of the interface from the first measure on, glide or none (regression: margins already known
+    // at the first watch left it where it was built, over Foundry's controls, and the GM read "tage")
+    this.rail?.place();
     if (first) return;
     this.home();
     this.#placeBox();

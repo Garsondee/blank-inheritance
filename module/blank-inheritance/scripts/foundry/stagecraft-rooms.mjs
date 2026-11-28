@@ -1,0 +1,83 @@
+/**
+ * Rooms mode's half of the adventure's one bridge to Stagecraft (design/stagecraft/rooms.md §11). The bridge is
+ * stagecraft-bridge.mjs and its siblings named stagecraft-*.mjs, the only files of the adventure that may name the module
+ * (test/stagecraft-boundary.test.mjs, rule 3). Everything the adventure does with Stagecraft's floor plan passes through
+ * here: allowing it on this screen, drawing this screen's view of a building, taking it down, hearing a press on it, the
+ * plan's file and a scene's rooms entry, and the stage's own rules (where anybody can go, what a round's moves find, what
+ * each seat may see), which the adventure is given and never works out for itself.
+ *
+ * The round, the record, the secret checks and the GM's desk are the adventure's own (foundry/rooms/).
+ */
+
+import { MODULE_ID } from "./stage-store.mjs";
+import { fetchModuleJson } from "./io.mjs";
+import { loadStages } from "./stagecraft-bridge.mjs";
+import { STAGECRAFT_ID as NS, entryFor } from "../core/stagecraft-bridge.mjs";
+import { roomsEntry } from "../core/rooms/live.mjs";
+
+const rooms = () => game.modules.get(NS)?.api?.rooms ?? null;
+
+/** Is Stagecraft here, with rooms mode in it? */
+export const roomsAvailable = () => typeof rooms()?.show === "function" && !!rooms()?.core;
+
+/** The stage's rules for a plan, pure (Stagecraft's core/rooms.mjs), or null when Stagecraft is not here. */
+export const roomsCore = () => rooms()?.core ?? null;
+
+/** Allow rooms mode on this screen, or withdraw it (which takes down a plan that is up), as the adventure's setting says. */
+export function allowRoomsMode(on) {
+  return rooms()?.allow?.(!!on) ?? false;
+}
+
+/** Draw this screen's view of a building: `{ plan, state, seat, tokens, picks, targets, mine }`. Returns whether it is up. */
+export function drawRooms(payload) {
+  const api = rooms();
+  if (!api) return false;
+  return api.showing() ? api.update(payload) : api.show(payload);
+}
+
+/** Take the plan down on this screen: the stage and its cards come back. */
+export function hideRooms() {
+  return rooms()?.hide() ?? false;
+}
+
+/** Is a plan up on this screen? */
+export const roomsShowing = () => !!rooms()?.showing();
+
+/** The drawing as it stands on this screen (its report), for checks. */
+export const roomsDrawn = () => rooms()?.drawn?.() ?? null;
+
+/**
+ * A press on the plan, on the screen that pressed it: `fn({ landing, way, token, user, scene })`. A room gives its landing,
+ * a way its id as this screen knows it, a stair's chip both, a token its id. Returns the hook's id.
+ */
+export function onRoomPressed(fn) {
+  return Hooks.on(`${NS}.roomClicked`, fn);
+}
+
+const plans = new Map();
+
+/** A plan by its id (`stagecraft/plans/<id>.json` in the adventure's folder), loaded once and kept. Null if it cannot be read. */
+export async function loadPlan(id) {
+  if (!id) return null;
+  if (plans.has(id)) return plans.get(id);
+  try {
+    const plan = await fetchModuleJson(`stagecraft/plans/${id}.json`);
+    const problems = rooms()?.core?.checkPlan?.(plan) ?? [];
+    if (problems.length) console.warn(`Blank Inheritance | the plan "${id}" has problems:`, problems);
+    plans.set(id, plan);
+    return plan;
+  } catch (err) {
+    console.warn(`Blank Inheritance | could not read the plan "${id}":`, err);
+    return null;
+  }
+}
+
+/** A plan already loaded on this screen (for a judge that must answer at once), or null. */
+export const planLoaded = (id) => plans.get(id) ?? null;
+
+/** A scene's rooms entry, from its stage entry in stages.json (core/rooms/live.mjs#roomsEntry), or null when it has none. */
+export async function roomsEntryFor(scene) {
+  if (!scene) return null;
+  const stages = await loadStages();
+  return roomsEntry(entryFor(stages, scene.getFlag?.(MODULE_ID, "sourceId"))?.rooms ?? null);
+}

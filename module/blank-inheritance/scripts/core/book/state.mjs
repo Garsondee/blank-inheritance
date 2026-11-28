@@ -115,6 +115,9 @@ const leverKey = (sceneId, leverId) => `${sceneId}/${leverId}`;
 const withEvent = (state, at, scene, text) =>
   text ? { ...state, events: [...state.events, { at, scene, text }].slice(-MAX_EVENTS) } : state;
 
+/** A line of the record that happened outside the Book's own keys (a rooms round, foundry/rooms/round.mjs), into its events. */
+export const recordEvent = (state, { at = null, scene = null, text = null } = {}) => withEvent(state, at, scene, text);
+
 /* ------------------------------------------------------------------ where the GM and the table are */
 
 export function setEpisode(state, episodeId) {

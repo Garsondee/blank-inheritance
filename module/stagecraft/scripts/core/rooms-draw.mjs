@@ -196,10 +196,14 @@ function rotateToNearest(shell, [px, py]) {
  * img, badge }`; `picks` is `[{ token, target }]` (a target id from `targetsFor`). `words` are the drawing's few words,
  * already in the table's language.
  */
-export function drawPlan({ plan, state, seat = "player", box, measure = estimateWidth, tokens = {}, picks = [], words = {}, tokenSize = DRAW.token } = {}) {
+export function drawPlan({ plan, state, seat = "player", box, measure = estimateWidth, tokens = {}, picks = [], targets = [], words = {}, tokenSize = DRAW.token } = {}) {
   const say = { notYet: "not yet reached", up: "UP", down: "DOWN", key: "KEY", ...words };
   const view = viewFor(plan, state, seat);
   const gm = seat === "gm";
+  // where this screen’s player may go this round (their token’s targets): those rooms, and the chips and ways into the
+  // unknown, light up (rooms.md §4.1)
+  const aimAt = new Set((targets ?? []).filter((x) => x && (x.id === "stay" || String(x.id).startsWith("go:")) && x.to).map((x) => x.to));
+  const aimWay = new Set((targets ?? []).filter((x) => x && String(x.id).startsWith("way:")).map((x) => x.id));
   // laid out until it settles: room kept below the sheets for a legend once a label gives way to a key, and a strip at the
   // foot of every sheet once people outside cannot all stand round their place (at most a few rows of them)
   const footMost = DRAW.footRows * (tokenSize + DRAW.gap);
@@ -242,7 +246,7 @@ export function drawPlan({ plan, state, seat = "player", box, measure = estimate
     const far = Math.max(1, ...rooms.filter((r) => r.floor === s.floor).map((r) => Math.hypot(r.anchor[0] - entry[0], r.anchor[1] - entry[1])));
     for (const r of rooms.filter((x) => x.floor === s.floor)) {
       const unseen = gm && !r.drawn;   // the GM's mark for what the players have not found
-      const cls = ["rooms-room", r.outside ? "is-outside" : "", r.kind === "stair" || r.kind === "climb" ? `is-${r.kind}` : "", unseen ? "is-unfound" : "", state.focus === r.landing ? "is-focus" : "", ...r.conditions.map((c) => `cond-${esc(c)}`)].filter(Boolean).join(" ");
+      const cls = ["rooms-room", r.outside ? "is-outside" : "", r.kind === "stair" || r.kind === "climb" ? `is-${r.kind}` : "", unseen ? "is-unfound" : "", state.focus === r.landing ? "is-focus" : "", aimAt.has(r.landing) ? "is-target" : "", ...r.conditions.map((c) => `cond-${esc(c)}`)].filter(Boolean).join(" ");
       const delay = Math.round((Math.hypot(r.anchor[0] - entry[0], r.anchor[1] - entry[1]) / far) * 600);
       parts.push(`<polygon class="${cls}" data-landing="${esc(r.landing)}" style="--delay:${delay}ms" points="${pts(r.px)}"/>`);
       if (r.kind === "stair" || r.kind === "climb") {
@@ -260,7 +264,7 @@ export function drawPlan({ plan, state, seat = "player", box, measure = estimate
       const seg = segmentOn(w, s.floor);
       if (!seg) continue;
       const [a, b] = seg.map((p) => s.toPx(p));
-      const stateCls = (w.state && w.state !== "open" ? ` is-${esc(w.state)}` : "") + (gm && !w.drawn ? " is-unfound" : "");
+      const stateCls = (w.state && w.state !== "open" ? ` is-${esc(w.state)}` : "") + (gm && !w.drawn ? " is-unfound" : "") + (aimWay.has(w.id) ? " is-target" : "");
       if (w.kind === "hatch") {
         const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
         parts.push(`<rect class="rooms-way rooms-hatch${stateCls}" data-way="${esc(w.id)}" x="${r1(mx - 6)}" y="${r1(my - 6)}" width="12" height="12"/>`);
@@ -270,7 +274,8 @@ export function drawPlan({ plan, state, seat = "player", box, measure = estimate
     }
     for (const c of chips.filter((x) => x.floor === s.floor)) {
       const blocked = c.state === "blocked" || c.state === "locked";
-      parts.push(`<g class="rooms-chip${blocked ? " is-blocked" : ""}" data-way="${esc(c.way)}"><rect x="${r1(c.box.x)}" y="${r1(c.box.y)}" width="${r1(c.box.w)}" height="${r1(c.box.h)}" rx="3"/><text x="${r1(c.box.x + c.box.w / 2)}" y="${r1(c.box.y + c.box.h / 2 + 5)}" text-anchor="middle">${esc(c.word)}</text></g>`);
+      // a chip says its way and the landing it stands at, so a press on it is "this flight, from here"
+      parts.push(`<g class="rooms-chip${blocked ? " is-blocked" : ""}${aimWay.has(c.way) ? " is-target" : ""}" data-way="${esc(c.way)}" data-landing="${esc(c.landing)}"><rect x="${r1(c.box.x)}" y="${r1(c.box.y)}" width="${r1(c.box.w)}" height="${r1(c.box.h)}" rx="3"/><text x="${r1(c.box.x + c.box.w / 2)}" y="${r1(c.box.y + c.box.h / 2 + 5)}" text-anchor="middle">${esc(c.word)}</text></g>`);
     }
     for (const l of labels.filter((x) => x.floor === s.floor)) {
       const lh = l.font * 1.3;
@@ -519,7 +524,7 @@ function drawOnce({ plan, state, seat, view, box, band, foot, measure, say, toke
     list.forEach((t, i) => {
       const at = spots[i] ?? null;
       const info = tokens[t.id] ?? {};
-      placed.push({ id: t.id, kind: t.kind, landing: r.landing, floor: r.floor, x: at?.[0] ?? null, y: at?.[1] ?? null, size: fit.size, hiddenInCrowd: !at, name: info.name ?? null, colour: info.colour ?? null, img: info.img ?? null, badge: info.badge ?? null });
+      placed.push({ id: t.id, kind: t.kind, landing: r.landing, floor: r.floor, x: at?.[0] ?? null, y: at?.[1] ?? null, size: fit.size, hiddenInCrowd: !at, name: info.name ?? null, colour: info.colour ?? null, img: info.img ?? null, badge: info.badge ?? null, badgeTitle: info.badgeTitle ?? null });
     });
   }
   return { layout, rooms, labels, keys, chips, placed, tokenReport, crowds, footShort, notes, spotsFor };

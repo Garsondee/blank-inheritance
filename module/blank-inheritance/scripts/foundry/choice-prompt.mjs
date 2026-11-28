@@ -96,6 +96,13 @@ export function registerChoicePromptConversation() {
   syncChoicePromptWindow();
 }
 
+/** What a player is told when a pick does not go through, by its reason. */
+export function pickRefusal(reason) {
+  if (reason === "no-gm") return "BLANKINHERITANCE.ChoicePrompt.NoGM";
+  if (reason === "no-way-through") return "BLANKINHERITANCE.Rooms.NoWayThrough";
+  return "BLANKINHERITANCE.ChoicePrompt.NotTaken";
+}
+
 /** A player's pick, sent to the active GM and answered. `optionId` null takes it back. Resolves to `{ ok, reason? }`. */
 export async function requestChoicePick(optionId) {
   if (game.user?.isGM) return { ok: false, reason: "gm-records-it" };
@@ -111,11 +118,23 @@ export async function requestChoicePick(optionId) {
 function gmChoicePick(userId, optionId) {
   return serially(async () => {
     if (!game.user?.isGM || !userId) return { ok: false, reason: "not-gm" };
-    const result = applyPromptPick(currentChoicePrompt(), { userId, optionId });
+    // a prompt of a kind of its own is judged by that kind (a rooms round: only where that player's character can go)
+    const judge = KINDS.get(currentChoicePrompt()?.kind)?.judge;
+    const result = judge ? judge(currentChoicePrompt(), { userId, optionId }) : applyPromptPick(currentChoicePrompt(), { userId, optionId });
     if (!result.ok) return { ok: false, reason: result.reason };
     await writePrompt(result.prompt);
     return { ok: true, optionId };
   });
+}
+
+/**
+ * The kinds of prompt beyond a beat's plain question, each with its own judge of a pick: `judge(prompt, { userId,
+ * optionId })` returns `{ ok, prompt }` or `{ ok: false, reason }`, on the active GM's screen. A rooms round is one
+ * (foundry/rooms/round.mjs).
+ */
+const KINDS = new Map();
+export function registerPromptKind(kind, { judge } = {}) {
+  KINDS.set(kind, { judge: typeof judge === "function" ? judge : null });
 }
 
 /* ------------------------------------------------------------------ */
@@ -134,6 +153,12 @@ export async function openChoicePrompt({ briefId, beatId, choicePoint }) {
     elseLabel: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.ElseLabel"),
     elseBlurb: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.ElseBlurb")
   });
+  return writePrompt(prompt);
+}
+
+/** Put a prompt made by a kind of its own to the table (a rooms round, core/rooms/round.mjs#openRoomsRound). Replaces any open one. */
+export async function openPreparedPrompt(prompt) {
+  if (!game.user?.isGM || !prompt?.id) return null;
   return writePrompt(prompt);
 }
 
@@ -174,7 +199,8 @@ export function syncChoicePromptWindow() {
     windowApp.closeFromSync();
   }
   if (dismissedId === prompt.id) return;
-  const app = new ChoicePromptWindow(prompt.id);
+  // a rooms round is picked on the plan: its window is one line and a button, in the corner, off the plan (rooms.md §4.3)
+  const app = new ChoicePromptWindow(prompt.id, prompt.kind === "rooms" ? { position: { left: 72, top: 8, width: 380 } } : {});
   windowApp = app;
   app.render({ force: true }).catch((err) => {
     console.error("Blank Inheritance | Could not open the choice window:", err);
@@ -220,6 +246,22 @@ class ChoicePromptWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!prompt || prompt.id !== this.#promptId) return { question: null, options: [], waiting: "" };
     const tally = promptTally(prompt, choiceRoster());
     const mine = prompt.picks?.[game.user.id] ?? null;
+    if (prompt.kind === "rooms") {
+      // picked on the plan: the window says so, shows the pick, and keeps only Something else
+      const picked = prompt.options.find((o) => o.id === mine && !o.isElse)?.label ?? null;
+      return {
+        question: prompt.question,
+        intro: game.i18n.localize("BLANKINHERITANCE.Rooms.PickOnPlan"),
+        myPick: picked ? game.i18n.format("BLANKINHERITANCE.Rooms.YourPick", { pick: picked }) : null,
+        // Something else, without its explanation: the window stays small, over as little of the plan as it can
+        options: prompt.options.filter((o) => o.isElse).map((option) => {
+          const row = tally.byOption.find((o) => o.id === option.id);
+          return { ...option, blurb: null, takers: (row?.takers ?? []).join(", "), isMine: option.id === mine };
+        }),
+        hint: game.i18n.localize("BLANKINHERITANCE.Rooms.PickHint"),
+        progress: game.i18n.format("BLANKINHERITANCE.ChoicePrompt.Progress", { done: tally.done, total: tally.total })
+      };
+    }
     return {
       question: prompt.question,
       intro: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.Intro"),
@@ -240,11 +282,7 @@ class ChoicePromptWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const optionId = target.dataset.optionId;
     const mine = currentChoicePrompt()?.picks?.[game.user.id] ?? null;
     const result = await requestChoicePick(mine === optionId ? null : optionId);
-    if (!result.ok) {
-      ui.notifications.warn(
-        game.i18n.localize(result.reason === "no-gm" ? "BLANKINHERITANCE.ChoicePrompt.NoGM" : "BLANKINHERITANCE.ChoicePrompt.NotTaken")
-      );
-    }
+    if (!result.ok) ui.notifications.warn(game.i18n.localize(pickRefusal(result.reason)));
     this.render({});
   }
 

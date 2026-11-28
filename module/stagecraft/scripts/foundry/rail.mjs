@@ -137,6 +137,22 @@ export class StageControls {
     panel.id = "stagecraft-controls";
     panel.setAttribute("aria-label", t("Label"));
     panel.hidden = true;
+    // while a floor plan covers the stage (foundry/rooms.mjs), the top of the panel holds the key that shows the cards under
+    // it for a moment (Ingram, C146: "A key or button on the GM panel"): off the picture, where the GM's controls already are
+    const roomsBar = document.createElement("div");
+    roomsBar.className = "stagecraft-rooms-bar";
+    roomsBar.hidden = true;
+    const roomsName = document.createElement("span");
+    roomsName.className = "rooms-bar-name";
+    roomsName.textContent = game.i18n.localize("STAGECRAFT.Rooms.BarName");
+    const cardsKey = document.createElement("button");
+    cardsKey.type = "button";
+    cardsKey.className = "rooms-cards-key";
+    cardsKey.addEventListener("click", () => this.onCardsKey?.());
+    roomsBar.append(roomsName, cardsKey);
+    panel.append(roomsBar);
+    this.roomsBar = roomsBar;
+    this.cardsKey = cardsKey;
     const tabs = document.createElement("nav");
     tabs.className = "stagecraft-tabs";
     tabs.setAttribute("role", "tablist");
@@ -334,6 +350,21 @@ export class StageControls {
       this.openKey = null;
       if (this.mode === "docked") this.open("scene"); else this.close();
     }
+  }
+
+  /**
+   * The cards' key, at the top of the panel while a floor plan is up on this screen: `on` shows it, `peeking` says whether
+   * the cards are showing under the plan now, and `onToggle` is called on a press. The Stage key wears the "on" dot while
+   * the plan is up, so a GM whose panel is put away still sees that the cards are hidden.
+   */
+  roomsKey({ on = false, peeking = false, onToggle = null } = {}) {
+    if (!this.roomsBar) return;
+    this.roomsBar.hidden = !on;
+    this.onCardsKey = on ? onToggle : null;
+    this.cardsKey.textContent = game.i18n.localize(peeking ? "STAGECRAFT.Rooms.HideCards" : "STAGECRAFT.Rooms.ShowCards");
+    this.cardsKey.setAttribute("aria-pressed", peeking ? "true" : "false");
+    this.cardsKey.classList.toggle("on", !!peeking);
+    this.key?.classList.toggle("rooms-up", !!on);
   }
 
   /** The line at the top of the stage: what a press is waiting for, and how many are chosen. Empty: hidden. */

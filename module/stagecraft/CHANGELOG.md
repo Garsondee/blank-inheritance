@@ -4,6 +4,23 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.24.0 — 2026-11-28
+
+**Rooms mode, allowed by its caller.** `api.rooms.allow(on)` lets a calling module turn rooms mode on for its screen, as a
+setting of its own says, and withdraw it (a plan that is up comes down); the module's own switch stays off. The GM's key
+for the cards moves off the picture into her own panel (Ingram, C146: "A key or button on the GM panel"): a bar at the
+panel's top while a plan is up, and a small mark on the Stage key when the panel is put away. A plan's token wears the
+badge its caller gives (what that person is doing, such as an exploration activity), a Font Awesome icon or a short
+word, and its name in the tooltip. A plan given a player's `targets` (where their token may go this round) lights those
+rooms and the ways into the unknown (rooms.md §4.1). A stair's Up or Down says both its way and the landing it stands at
+when pressed, so a caller can tell "this flight, from here". `api.rooms.core` adds `indexPlan` and `landingVisible`.
+
+- The Stage key, standing on the stage when nothing gives the controls a home, now keeps clear of the interface from the
+  first measure of its margins (regression: margins already known at the first watch left it over Foundry's controls,
+  and the GM read "tage").
+- A panel key that is on stays filled under the pointer (regression: the hover's faint wash outranked it, leaving dark
+  words on dark).
+
 ## 0.23.0 — 2026-11-28
 
 **Rooms mode, behind its switch (off).** Ingram, 2026-11-26: "we have a mode that slightly darkens this graphic and

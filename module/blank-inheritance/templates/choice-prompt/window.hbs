@@ -16,6 +16,7 @@
     {{#if question}}
     <p class="bi-choice__question">{{question}}</p>
     <p class="bi-choice__intro">{{intro}}</p>
+    {{#if myPick}}<p class="bi-choice__mine"><i class="fa-solid fa-check" aria-hidden="true"></i> {{myPick}}</p>{{/if}}
     <div class="bi-choice__options">
         {{#each options}}
         <button type="button" class="bi-choice__option{{#if this.isElse}} bi-choice__option--else{{/if}}{{#if this.isMine}} bi-choice__option--mine{{/if}}"

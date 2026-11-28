@@ -428,8 +428,12 @@ of the scene's three choices, is always on the plan.
    sidebar and the chat box. The six's tokens stand at the way in, or where the record already puts a recruit.
 3. **Rounds** (§4), and the building unfolding (§5).
 4. **A conversation on its own picture.** A room that `DEPTH.md` marks for it has a stage of its own. **Play this
-   room** takes every screen there, with whoever's token is in the room brought on as their card and the room's people
-   as theirs; the rest stay in the deck. **Back to the plan** returns, every token in place.
+   room** takes the plan down on every screen, so the room is played on the stage, and marks it as the room being
+   played. Her rule for the party's deck stands (2026-11-23: only a player's own pull puts their card in the scene), so
+   the players whose tokens are in that room pull their own cards, and the GM brings the room's people on from the
+   wings as always. **Back to the plan** returns, every token in place. (As built in stage three, the room is played on
+   the scene's own stage; a room's own stage, from the scene's `rooms` entry, comes with the first real scene that
+   needs one.)
 5. **A fight.** Rooms mode closes, as the scene's fight is set up: on the grid, where the Combat Map Agent has a map,
    or on the stage. Scout and Avoid Notice have already done their part.
 6. **Back to the stage.** The plan fades; the picture brightens; the cards come back where they stood. The plan keeps
@@ -626,9 +630,17 @@ environment: heat, rising; air, thin
 
 ### 8.5 Live state, and the record
 
-- **At the table**, Stagecraft keeps the plan's state on the building's scene: the mode, which floors are unfolded,
-  what is found, conditions, who is where, the room being played. The round's picks are the choice prompt's, in its
-  world setting. One writer, the GM's screen; a player's click is a request to it.
+- **At the table** (as built in stage three), the adventure keeps the plan's state, and Stagecraft draws what each
+  screen is given. One world setting, `roomsLive`, holds the building on the screen: its scene and plan, which floors
+  are unfolded, what is found and revealed, the ways' states, conditions, who is where, the room being played, the round
+  and what each character has already tried where. Its one writer is the GM's screen; every screen redraws from it when
+  it changes, as the choice prompt's does. The round's picks are the choice prompt's, in its world setting; a player's
+  click is a request to the active GM, judged there. It holds ids and places, like the plan file, and no word of what
+  is hidden. (The design first had Stagecraft keep this on the scene; stage two built Stagecraft to draw what it is
+  given, so the adventure keeps it, beside the round it belongs to.)
+- **What a secret check found** never enters a world setting: it is kept on the GM's own browser (`roomsDesk`, a client
+  setting) and shown on her desk, with what to tell, until she reveals it. Foundry hides another user's whisper from
+  the screen but still sends it, so nothing GM-only is put where every screen holds it.
 - **For the record**, every change goes into the Book's record as it happens (§4.8), and the Book's export brings it
   home for the debrief.
 - **Between visits**, the record keeps per place what the six have found, and the bridge hands it to the stage when a
@@ -761,18 +773,20 @@ Kurose. The boundary test holds it.
   measure of a word's width (the page's canvas in Foundry, an estimate in the tests).
 - `foundry/rooms.mjs` (**built in stage two**, behind the switch): the drawing put on the page as a layer above the
   stage's canvas and below Foundry's own windows, in the open middle the margins leave, with a dark wash; tokens kept
-  from one drawing to the next so that a move is a glide; what is new marked to unfold or glow (none of it in calm
-  mode); the GM's key for the cards (**Show the cards**, just below the plan's corner); and a press on a room, a way or a
-  token said as `stagecraft.roomClicked`. While the plan covers the stage the cards are hidden and the stage draws once,
-  then not at all; the key lets the cards show under the plan for a moment. The right-click menu comes in stage three.
-- `api.rooms` (0.23.0, built in stage two): `on`, `show`, `update`, `hide`, `peekCards`, `showing`, `drawn`, and `core`
-  (the pure functions above, so that the adventure keeps the state and Stagecraft only draws it). The hook
-  `stagecraft.roomClicked` is built. Still to come, in stage three: `roomsChanged` (the whole state, once, on the GM's
-  screen, for the record), `roomPlay` (the GM asks to play a room on its own picture), and a token's activity badge.
-- **The switch.** Rooms mode cannot be shown until it is switched on: Stagecraft's own switch is off
-  (`ROOMS_SWITCH`), and only a bench page turns it on for itself (`?rooms=1`). In stage three the adventure turns it on
-  for a scene that has rooms, behind a world setting of its own that is off by default, so that a deploy never shows
-  the table half a feature (the Boss, 28 November).
+  from one drawing to the next so that a move is a glide, each wearing the badge its caller gives; what is new marked to
+  unfold or glow (none of it in calm mode); where this screen's player may go lit while a round is open; and a press on
+  a room, a way, a stair's chip or a token said as `stagecraft.roomClicked`. While the plan covers the stage the cards are
+  hidden and the stage draws once, then not at all. **The GM's key for the cards is in her own panel** (stage three,
+  C146: "A key or button on the GM panel"): a bar at the top of Stagecraft's controls, docked in the Book's Stage drawer,
+  shows them under the plan for a moment; the Stage key wears a mark while the plan is up.
+- `api.rooms` (0.24.0): `on`, `allow`, `show`, `update`, `hide`, `peekCards`, `showing`, `drawn`, and `core` (the pure
+  functions above, with `indexPlan` and `landingVisible`, so that the adventure keeps the state and Stagecraft only draws
+  it). The hook `stagecraft.roomClicked`. The design's `roomsChanged` and `roomPlay` hooks proved unneeded: the adventure
+  keeps the state and plays the room itself.
+- **The switch.** Rooms mode cannot be shown until it is allowed: Stagecraft's own switch is off (`ROOMS_SWITCH`); a
+  calling module allows it on its screen (`api.rooms.allow`), and a bench page for itself (`?rooms=1`). The adventure
+  allows it only while its world setting `roomsMode` is on, which is off by default and kept across a reset, so that a
+  deploy never shows the table half a feature (the Boss, 28 November).
 
 **The adventure:**
 
@@ -785,14 +799,31 @@ Kurose. The boundary test holds it.
   and what each has already tried where, the checks to roll and the facts to show (§4.4); and, given a total and the
   die, what it finds, by Player Core's degrees (pg. 393). It also holds one activity at a time and the five feats, Scout's
   cover, Follow the Expert's effect, Stealth initiative, and the GM's presses (Seek, Search again, Found, in time).
-- `foundry/rooms/explore.mjs`: reads the activities (§3.2), rolls the secret checks through sf2e's own statistics, sets
-  Stealth initiative, applies sf2e's effects, and writes the record. A secret check is rolled with the `secret` trait
-  (sf2e keeps only action traits, and `secret` is one: R8 holds it) and with the GM-only message mode as well, so it
-  stays secret even if a trait were ever dropped.
-- The page's `## Rooms` parse, its keys and the round's prompt (the Book Agent's), and the bridge between them and
-  `api.rooms`.
+- `core/rooms/live.mjs`, pure (**built in stage three**): the live record (§8.5); a scene's `rooms` entry made plain; the
+  party as the plan has them; what every screen draws for each token (the badge of what they are doing); the round's
+  picks as the plan marks them; **a press on the plan made into the pick it means**, from where the player's character
+  stands (a stair's chip is "this flight, from here": the landing at its far end once drawn, the way itself while it
+  leads into the unknown); the GM's desk; and the record's lines.
+- `foundry/rooms/` (**built in stage three**): `live.mjs` (the settings: `roomsMode`, `roomsLive`, and the GM's own
+  `roomsDesk`), `party.mjs` (the party from the players' characters, their activities read from the sheet, the one write
+  a player makes), `table.mjs` (every screen's drawing; a press made into a pick, sent to the active GM and judged
+  there; on the GM's screen the round, Go, the secret checks, Reveal, We're here, Search again, Found in time, Play this
+  room, and the record), `desk.mjs` (the GM's desk, the stand-in for the page's keys, opened by itself on a scene with
+  rooms while the switch is on) and `activity-menu.mjs` (a player's activity, chosen on their own token). A secret check
+  is rolled through sf2e's own statistic with the `secret` trait (sf2e keeps only action traits, and `secret` is one: R8
+  holds it) and the GM-only message mode as well, so it stays secret even if a trait were ever dropped. Stealth
+  initiative, Scout's and Follow the Expert's effects are computed by the core (explore.mjs) and wait for the first fight
+  in rooms mode to be applied.
+- `foundry/stagecraft-rooms.mjs` (**built in stage three**): rooms mode's half of the one bridge (rule 3 of the boundary
+  test: only `stagecraft-*.mjs` may name the module): allow, draw, take down, the press, the plan's file
+  (`stagecraft/plans/<id>.json`) and a scene's `rooms` entry.
+- The choice prompt (`foundry/choice-prompt.mjs`) learned kinds: a prepared prompt, a judge for each kind on the GM's
+  screen, and for a rooms round a player's window of one line ("Pick a room on the plan, or Something else") in the
+  corner, off the plan.
+- Still the Book Agent's: the page's `## Rooms`, its keys (which will call the desk's functions) and the record's place
+  for what the six found at a place between visits.
 
-**Versions**: Stagecraft 0.23.0. **Known traps** (`.claude/rules/stagecraft.md`): the host's Escape handler is on
+**Versions**: Stagecraft 0.24.0. **Known traps** (`.claude/rules/stagecraft.md`): the host's Escape handler is on
 `document`, capture, so the plan's menu listens on `window`, capture; bench checks on SwiftShader; rebuild the bundle
 before any live Foundry check.
 
@@ -836,16 +867,29 @@ was paused by the Boss before step 1. Each stage stops for the Boss's commit, wi
    - rooms mode out.
    The drawing rate under the plan, against without it: the stage is drawn no times in 2.5 seconds under the plan, and
    draws its cards again the moment the plan goes or the GM peeks.
-3. **In the rig, as the GM and two players** (stage three), with two test recruits who have the activities on their
-   sheets:
-   - a round on both players' screens;
-   - one Searching in a room with a hidden door, the secret check on the GM's screen alone and nothing on the players';
-   - **Reveal** reaching both;
-   - one Avoiding Notice, with their initiative statistic set to Stealth;
-   - an activity chosen on a token and seen on the sheet;
-   - a reload in the middle of a round;
-   - **Play this room** and back;
-   - the record afterwards.
+3. **In the rig, as the GM and two players** (stage three, **built**): `tools/stagecraft/rooms-rig-check.mjs`, real
+   Foundry 14 and sf2e 1.4.1 on the playtest rig's port 30100, three browser contexts (the GM at 1920 by 1080, a player
+   at 1920 by 1080, a player on a 1280 by 720 laptop), real pointer presses, SwiftShader only. Two test recruits with
+   sf2e's own exploration activities on their sheets, a scene of the rig's own stage, and the world's switch turned on
+   (and the game unpaused) for the run, and put back after. The test house's plan and the stage's `rooms` entry exist in the rig's copy alone, never
+   in the repo's module. It leaves the world as it found it, whatever happens. Screenshots in
+   `reviews/stagecraft/rooms-stage3/`. It proves:
+   - the GM's desk opening by itself on a scene with rooms, and coming back with her plan after a reload;
+   - **Show the rooms** on all three screens, with nothing unfound in a player's page;
+   - **Where do you go?**: each player's window one line, the places they may go lit, the GM's plan unlit;
+   - picks made by pressing the plan (a room; a stair's Down), seen on all three screens as they come and on the desk;
+   - a player's reload in the middle of a round: their plan, every pick, and their own;
+   - **Go**: everybody moves at once, and the cellar unfolds on every screen;
+   - an activity chosen on a token, saved to the sheet, its badge on the other player's screen; Avoid Notice setting
+     initiative to Stealth, and stopping it putting Perception back;
+   - a Searcher's secret Perception check (the `secret` trait and the GM-only message mode), its content hidden from the
+     players, its find on her desk and on no player's plan until **Reveal**, which reaches both;
+   - the cards' key in her own panel, docked in the Book's Stage drawer;
+   - **Play this room** taking the plan down on every screen, and **Back to the plan**, every token in place;
+   - the record: the rounds, the look, the reveal and the room played, in the Book's events;
+   - **Back to the stage**; and with the switch off, no screen may show a plan.
+   For that one roll the d20 is forced to 20 on the GM's screen (Foundry 14 maps a draw u to a face as
+   `ceil((1 - u) * faces)`), so the find is certain; every other roll is the dice's own.
 4. **Her look**: the screenshots to the Boss for Ingram.
 5. **Then for real**, once the forms are agreed: the Book Agent's `## Rooms`, R1 to R5, and the first real scene with
    rooms, a scene at a time down the line.
@@ -946,7 +990,25 @@ The design is researched and answered (C146, C147, C149; rooms-rules.md), and th
     clerk standing there; two picks of one way drawn as one ring; a token drawn at 22 px under an Up that could stand
     above it; the GM's screen marking no pick of a stair; the Stage key, standing on the stage, on the cellar's title.
 
-Stage three, the rig as the GM and two players, comes next, after the commit. Waiting elsewhere, and routed by the Boss:
+**Stage two is committed** (3a53f4d1). **Stage three, the rig as the GM and two players, is built** (28 November),
+waiting for the Boss's commit:
+- **Stagecraft 0.24.0**: `api.rooms.allow` (a calling module's switch); the cards' key moved into the GM's own panel
+  (C146); a token's badge; a player's targets lit; a stair's chip carrying its landing; the Stage key fully on screen from
+  the first measure of its margins (the Boss's "tage"); and a pressed panel key filled under the pointer.
+- **The adventure**: the world setting `roomsMode` (off by default, kept across a reset) and the live record
+  `roomsLive` (cleared by a reset); the GM's own `roomsDesk`; the round on the choice prompt, of the rooms kind, judged
+  on the GM's screen; the secret checks, Reveal, We're here, Search again, Found in time, Play this room; activities
+  chosen on the token and saved to the sheet (Avoid Notice's Stealth initiative with it); the record in the Book's
+  events; and the GM's desk, the stand-in for the page's keys (§11).
+- **Tests**: `test/rooms-live.test.mjs` (11), and the drawing's tests grown to 28; the rig check above.
+- **What the rig found**, each fixed: the GM's desk not opening when she logged in to a rooms scene already on her screen
+  (that scene is drawn before the module is ready); a plan not coming back after a reload until something changed (the
+  stage not up yet on that screen: it now tries again for half a minute); a player's round window covering more of the
+  plan than it needs (now one line and Something else, in the corner); and in the check itself, a scene made active while
+  the GM's first scene still loaded, Foundry's SwiftShader banner over the plan's top rooms, a background page's paused
+  fade-in, a whispered roll's visibility read the wrong way, and a forced die read the wrong way round.
+
+Stage four is her look: the screenshots to the Boss for Ingram. Waiting elsewhere, and routed by the Boss:
 - the Rules Agent's confirmation of one look, one roll (§4.4);
 - the rooms table and the Place piece, for the Plot Agent and the Rules Agent to agree (§8.2), and then R1;
 - the page's `## Rooms` and the round's prompt, for the Book Agent (§4.3, §8.3);

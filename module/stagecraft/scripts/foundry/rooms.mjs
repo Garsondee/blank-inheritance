@@ -5,10 +5,11 @@
  * drawing on the page, keeps the tokens from one drawing to the next so that a move is a glide, marks what is new so that
  * it can unfold, and says when a room, a way or a token is clicked.
  *
- * Off until the caller turns it on: `roomsOn()` is the module's switch (off) or a bench page's own
- * (`globalThis.STAGECRAFT_ROOMS`). In Foundry the adventure turns it on for a scene that has rooms, behind a world setting
- * of its own, so that a deploy never shows the table half a feature. Nothing here is written to the scene: what a screen
- * shows is what it is given, and the caller keeps the plan's state.
+ * Off until the caller turns it on: `roomsOn()` is the module's switch (off), a calling module's allowance on this screen
+ * (`api.rooms.allow`: the adventure gives it behind a world setting of its own, so that a deploy never shows the table half
+ * a feature), or a bench page's own (`globalThis.STAGECRAFT_ROOMS`). Nothing here is written to the scene: what a screen
+ * shows is what it is given, and the caller keeps the plan's state. The GM's key for the cards is in the GM's own panel
+ * (foundry/rail.mjs#roomsKey), never on the picture.
  */
 
 import { drawPlan, newlyUnfolded, DRAW } from "../core/rooms-draw.mjs";
@@ -18,8 +19,14 @@ import { isCalm } from "./settings.mjs";
 
 /** The module's own switch for rooms mode: off. */
 export const ROOMS_SWITCH = false;
-/** Whether rooms mode may be shown: the switch, or a bench page's own (`globalThis.STAGECRAFT_ROOMS`). */
-export const roomsOn = () => ROOMS_SWITCH || globalThis.STAGECRAFT_ROOMS === true;
+let allowed = false;
+/** A calling module allows rooms mode on this screen, or withdraws it. Returns whether it is allowed now. */
+export function allowRooms(on) {
+  allowed = !!on;
+  return allowed;
+}
+/** Whether rooms mode may be shown: the switch, a caller's allowance, or a bench page's own (`globalThis.STAGECRAFT_ROOMS`). */
+export const roomsOn = () => ROOMS_SWITCH || allowed || globalThis.STAGECRAFT_ROOMS === true;
 
 /** The breath of space between the plan and whatever stands round it. */
 const BREATH = 20;
@@ -41,13 +48,7 @@ export class RoomsLayer {
     this.wash = make("div", "rooms-wash");
     this.plan = make("div", "rooms-plan");
     this.marks = make("div", "rooms-marks");
-    this.gm = make("div", "rooms-gm");
-    this.cardsKey = make("button", "rooms-cards-key");
-    this.cardsKey.type = "button";
-    this.cardsKey.textContent = t("ShowCards");
-    this.cardsKey.addEventListener("click", () => this.peek(!this.peeking));
-    this.gm.append(this.cardsKey);
-    this.el.append(this.wash, this.plan, this.marks, this.gm);
+    this.el.append(this.wash, this.plan, this.marks);
     (host.root ?? document.body).appendChild(this.el);
     // a press on a room, a way or a token: said, for whoever decides what it means (the adventure's round)
     this.onDown = (e) => {
@@ -69,9 +70,11 @@ export class RoomsLayer {
   }
 
   /**
-   * Show the plan: `{ plan, state, seat?, tokens?, picks?, words? }`. `seat` is "gm" or "player" (this screen's user by
-   * default); `tokens` maps a token id to `{ name, colour, img, badge }`; `picks` is `[{ token, target }]`. Resolves to
-   * whether it is shown (false while rooms mode is off).
+   * Show the plan: `{ plan, state, seat?, tokens?, picks?, targets?, mine?, words? }`. `seat` is "gm" or "player" (this
+   * screen's user by default); `tokens` maps a token id to `{ name, colour, img, badge, badgeTitle }`; `picks` is
+   * `[{ token, target }]`; `targets` are where this screen's player may go this round (their token's, from `targetsFor`),
+   * which light up; `mine` is their token, whose pick is drawn stronger. Resolves to whether it is shown (false while rooms
+   * mode is off).
    */
   show(payload) {
     if (!roomsOn() || !payload?.plan || !payload?.state) return false;
@@ -82,6 +85,7 @@ export class RoomsLayer {
     this.el.classList.toggle("is-gm", this.#seat() === "gm");
     this.el.classList.toggle("is-calm", isCalm());
     this.render();
+    this.#gmKey();
     this.host.coverChanged?.();
     return true;
   }
@@ -106,6 +110,7 @@ export class RoomsLayer {
     this.drawnState = null;
     this.plan.replaceChildren();
     this.marks.replaceChildren();
+    this.#gmKey();
     this.host.coverChanged?.();
     return true;
   }
@@ -115,9 +120,15 @@ export class RoomsLayer {
     if (!this.shown) return false;
     this.peeking = !!on;
     this.el.classList.toggle("is-peeking", this.peeking);
-    this.cardsKey.textContent = t(this.peeking ? "HideCards" : "ShowCards");
+    this.#gmKey();
     this.host.coverChanged?.();
     return this.peeking;
+  }
+
+  /** The cards' key in the GM's own panel, while the plan is up on a GM's screen. */
+  #gmKey() {
+    const gm = this.shown && this.#seat() === "gm" && !!game.user?.isGM;
+    this.host.rail?.roomsKey({ on: gm, peeking: this.peeking, onToggle: () => this.peek(!this.peeking) });
   }
 
   /** The window or the interface round the stage moved: lay the plan out again. */
@@ -166,10 +177,10 @@ export class RoomsLayer {
   }
 
   render({ relayout = false } = {}) {
-    const { plan, state, tokens = {}, picks = [], words = {} } = this.payload;
+    const { plan, state, tokens = {}, picks = [], targets = [], words = {} } = this.payload;
     if (relayout) this.measurer = null;
     const drawn = drawPlan({
-      plan, state, seat: this.#seat(), box: this.box(), measure: this.#measure(), tokens, picks,
+      plan, state, seat: this.#seat(), box: this.box(), measure: this.#measure(), tokens, picks, targets,
       words: { notYet: t("NotYet"), up: t("Up"), down: t("Down"), key: t("Key"), ...words }
     });
     this.last = drawn;
@@ -186,16 +197,6 @@ export class RoomsLayer {
     }
     this.#place(this.marks, ".rooms-token", "token", drawn.tokens.filter((x) => x.x !== null), (el, x) => this.#token(el, x));
     this.#place(this.marks, ".rooms-pick", "pick", drawn.picks, (el, x) => this.#pick(el, x));
-    // the GM's key for the cards, just below the sheets' bottom right corner (above their top, when there is no room below),
-    // clear of every title and every room
-    const corner = drawn.report.corner;
-    if (corner) {
-      const w = this.gm.offsetWidth || 150;
-      const h = this.gm.offsetHeight || 32;
-      const below = corner.y + 8 + h <= window.innerHeight - marginsNow().bottom;
-      this.gm.style.left = `${corner.x - w}px`;
-      this.gm.style.top = `${below ? corner.y + 8 : Math.max(4, corner.top - h - 8)}px`;
-    }
   }
 
   #markNew(before, state, plan) {
@@ -236,9 +237,19 @@ export class RoomsLayer {
     el.classList.toggle("is-person", x.kind !== "pc");
     if (x.colour) el.style.setProperty("--token-colour", x.colour);
     el.style.backgroundImage = x.img ? `url("${route(x.img)}")` : "";
-    el.textContent = x.img ? "" : String(x.name ?? "?").slice(0, 1);
-    el.title = x.name ?? "";
-    el.dataset.badge = x.badge ?? "";
+    const initial = x.img ? "" : String(x.name ?? "?").slice(0, 1);
+    el.replaceChildren(...(initial ? [document.createTextNode(initial)] : []));
+    // the badge the caller gives (what the person is doing, such as an exploration activity): a Font Awesome icon by its
+    // class, or a short word, in a small disc at the token's lower right
+    const badge = x.badge ?? "";
+    if (badge) {
+      const b = make("span", "rooms-badge");
+      if (/^fa-[\w-]+$/.test(badge)) b.classList.add("fa-solid", badge);
+      else b.textContent = badge;
+      el.append(b);
+    }
+    el.dataset.badge = badge;
+    el.title = x.badgeTitle ? `${x.name ?? ""} · ${x.badgeTitle}` : x.name ?? "";
   }
 
   #pick(el, x) {

@@ -355,7 +355,8 @@
       "Down": "DOWN",
       "Key": "KEY",
       "ShowCards": "Show the cards",
-      "HideCards": "Hide the cards"
+      "HideCards": "Hide the cards",
+      "BarName": "Floor plan up"
     },
     "PartyDeck": {
       "Label": "The party’s deck",

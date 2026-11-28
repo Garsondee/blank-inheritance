@@ -225,14 +225,26 @@ try {
     check(`${tag}: the GM's Stage key, on the stage, lies on no sheet`, g2.keyClash === 0, `${g2.keyClash} sheets under it`);
     await shot(gm, "5-gm-sees-everything");
 
-    // 5. the GM's key: the cards for a moment
-    const peekOn = await gm.evaluate(() => window.host.rooms.peek(true));
+    // 5. the GM's key: the cards for a moment, pressed in the GM's own panel (C146: "A key or button on the GM panel")
     await gm.bringToFront();
+    const keyAt = await gm.evaluate(() => {
+      const k = document.querySelector(".stagecraft-stagekey");
+      const r = k && !k.hidden ? k.getBoundingClientRect() : null;
+      return { r: r && { left: r.left, top: r.top, right: r.right, bottom: r.bottom }, onPicture: !!document.querySelector(".stagecraft-rooms .rooms-cards-key"), w: innerWidth };
+    });
+    check(`${tag}: the Stage key stands wholly on screen, clear of the controls down the left; the cards' key is not on the picture`, !!keyAt.r && keyAt.r.left >= 60 && keyAt.r.top >= 0 && keyAt.r.right <= keyAt.w && !keyAt.onPicture, keyAt.r ? `key at ${Math.round(keyAt.r.left)},${Math.round(keyAt.r.top)}` : "no key");
+    await gm.click(".stagecraft-stagekey");
+    await sleep(400);
+    const bar = await gm.evaluate(() => { const b = document.querySelector(".stagecraft-panel .stagecraft-rooms-bar"); return { shown: !!b && !b.hidden && b.offsetParent !== null, text: b?.textContent ?? "" }; });
+    await gm.click(".stagecraft-panel .rooms-cards-key");
     await sleep(1500);
     const peeking = await measure(gm);
-    check(`${tag}: the GM's key shows the cards under the plan`, peekOn === true && peeking.cardsShown > 0, `cards drawn ${peeking.cardsShown}`);
+    const peekOn = await gm.evaluate(() => window.host.rooms.peeking);
+    check(`${tag}: the GM's key, in her panel, shows the cards under the plan`, bar.shown && peekOn === true && peeking.cardsShown > 0, `${bar.text}; cards drawn ${peeking.cardsShown}`);
     await shot(gm, "6-cards-peek");
-    await gm.evaluate(() => window.host.rooms.peek(false));
+    await gm.click(".stagecraft-panel .rooms-cards-key");
+    await sleep(300);
+    await gm.click(".stagecraft-stagekey");
 
     // 6. rooms mode off
     for (const p of [gm, player]) await p.evaluate(() => window.host.rooms.hide());

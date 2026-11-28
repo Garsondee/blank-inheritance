@@ -108,6 +108,9 @@ import { registerObjectives, remountObjectives, startObjectives } from "./foundr
 import { createLocationEditorMacroIfMissing, openLocationEditor, registerLocationEditorHooks } from "./foundry/location-editor.mjs";
 import { registerLocationDrawKeybindings, registerLocationDrawLayer } from "./foundry/location-draw-layer.mjs";
 import { reloadStages, startMusicPresenceSync, startStagecraftBridge } from "./foundry/stagecraft-bridge.mjs";
+import { registerRoomsSettings } from "./foundry/rooms/live.mjs";
+import { redrawRooms, startRooms, showRooms, backToStage, openRound as openRoomsRound, go as roomsGo, deskNow } from "./foundry/rooms/table.mjs";
+import { openRoomsDesk } from "./foundry/rooms/desk.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -175,6 +178,9 @@ Hooks.once("init", () => {
       // The admin panel: reset to the start, stand-in players, and the other
       // unusual things a GM testing alone needs (foundry/admin-panel.mjs).
       openAdminPanel,
+      // Rooms mode (design/stagecraft/rooms.md), the prototype: the GM's desk and its keys, for the console and the rig, until
+      // the Book Agent's page carries them. Nothing shows while the world's rooms setting is off.
+      rooms: { openDesk: openRoomsDesk, show: showRooms, back: backToStage, round: openRoomsRound, go: roomsGo, desk: deskNow, redraw: redrawRooms },
       // The GM's notepad (design/session-notes.md): the "Session notes" macro calls this.
       openSessionNotes: async () => (await import("./foundry/book.mjs")).openBook().then((book) => book?.showNotes()),
       // The Location Editor (design/location-editor.md): drawing and
@@ -319,6 +325,11 @@ Hooks.once("init", () => {
     syncChoicePromptWindow();
     refreshBook();
   });
+
+  // Rooms mode (design/stagecraft/rooms.md): the world's switch (off by default) and the live record of the building on
+  // the screen, both GM-written; every screen redraws its own view when either changes (and when a rooms round's picks
+  // arrive in the choice prompt's setting: foundry/rooms/table.mjs listens for that itself).
+  registerRoomsSettings({ onMode: () => redrawRooms(), onLive: () => redrawRooms() });
 
   // The check console (2026-10-05): the check put to the table, the ways it can
   // be met, the DC and each player's result. A player's window follows it; the
@@ -530,6 +541,14 @@ Hooks.once("ready", async () => {
     registerChoicePromptConversation();
   } catch (err) {
     console.error("Blank Inheritance | Could not open the choice-prompt conversation:", err);
+  }
+
+  // Rooms mode: the GM's judge of a round's picks, a press on the plan, and every screen's drawing kept in step. Its own
+  // try: a rooms problem must never stop the rest of ready.
+  try {
+    startRooms();
+  } catch (err) {
+    console.error("Blank Inheritance | Could not start rooms mode:", err);
   }
 
   // The check console: the active GM lights each gem as its roll lands, and a
