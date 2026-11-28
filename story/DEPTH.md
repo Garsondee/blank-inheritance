@@ -4287,7 +4287,8 @@ indifferent.
 - **Known by.** Society, standard (15), or Kurose Lore, easy (13), at the six's level: the Salt Dogs' collector. A
   Tug-Yard Hand knows him by sight, with no roll, and he knows them.
 - **Level.** 1, for a fight and for talk.
-- **Statblock.** Wanted: an orc with a club, level 1.
+- **Statblock.** data/npcs/sanza.json in the repository: NPC Core's Ruffian, weak, level 1, reworded for Kurose
+  (provisional).
 
 **Person · Nib.** A goblin of fifteen with a boat-hook, a Salt Dog, and Auntie Chalk's nephew, though at the Day
 Board she will swear she has never seen him (card `nib`). Dry Jiro is teaching him the tide tables. Starts
@@ -4299,7 +4300,8 @@ indifferent.
   go. Indifferent: he does what Sanza does. Unfriendly or worse: he fights beside the Dogs at the yard.
 - **Known by.** Society, hard (17), or Kurose Lore, standard (15): a tug-yard boy of the Salt Dogs.
 - **Level.** 0, for a fight.
-- **Statblock.** Wanted: a goblin with a boat-hook, level 0.
+- **Statblock.** data/npcs/nib.json in the repository: NPC Core's Dockhand, level 0, made small, reworded for
+  Kurose (provisional).
 
 **Foe · Giant centipede.** Level −1, an animal, with a climb Speed and darkvision. They come at warmth, and run
 from a hard light. **Statblock.** SF2E's compendium: giant centipede (Tales from the Vast).
@@ -6247,8 +6249,8 @@ notes in the corridor is a scene of its own, and the player who fits the pieces 
 
 ### Scene 3 · Slack Water
 
-Vetch's first job: scrape and repaint a stretch of the sea wall before the tide turns. It makes six strangers work
-as a section.
+Vetch's first job, on the afternoon of the second day: scrape and repaint a stretch of the sea wall before the
+tide turns, at about half past four. It makes six strangers work as a section.
 
 Under the old growth they find a violet stencil. In the rocks, a split crate. On the water, a grey sheen that the
 gulls will not land on. Cut into the end pier is a column of survey marks, each with a year, each a hand's breadth
