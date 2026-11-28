@@ -171,3 +171,95 @@ My proposal is in the reply of 28 November. In short:
 - **The ripple afterwards,** reported.
 
 Where the page lives (the reader, or a page of its own), and how often we meet, are hers to choose.
+
+---
+
+## Discussed on 28 November (C150)
+
+**How we work now.** The discussions are simply part of the Plot Agent's output, talked through conversationally,
+with her licence to talk freely about problems and about narrative that feels weak or incorrect. This file keeps
+the record of what was raised, what she decided, and what is still open.
+
+### Subject 1, decided: why the Directorate keeps its best at home
+
+**Her answer.** Two reasons, in place of the Plot Agent's "counterfeit doctrine", which she called the weaker one:
+- **The city is too big to know where to be.**
+- **The Children appear in under a minute, basically anywhere,** so the base itself could be next. The Directorate
+  knows that rifts come from the exotic fuel, and must assume that the Second Impact means the aliens reaching the
+  last fuel sample in the Rock's deepest reaches. So it wants to help the city, and is paralysed protecting it.
+
+Its not coming is a real tension with Kurose, which would be far more afraid if it knew that the chemical behind
+the first rift is stored nearby.
+
+**What the Book already gives it.**
+- **The fuel is there.** The second vial of the ship's fuel lies under the Rock, "under a warning carved over the
+  last door", and almost nobody was told (Part One, section 11).
+- **The dramatic irony is already written.** By the end of Book Three "the vault's cradle is empty, and the fitter
+  is not surprised". The Directorate guards the fuel against the aliens, and loses it from inside.
+- **The Directorate's fear is mistaken, but reasonable.** The Children form only where Sap has been spilt, and the
+  Directorate does not know that. A table that learns it could argue the Lance out of the Rock: a lever for a
+  later Book.
+- **The harbour mile is a reason too.** The Directorate's machines walk only where the garrison gives leave, so the
+  island cannot be everywhere even when it wants to be.
+
+**Proposed for the Book.**
+1. **Before the third day,** the rule stands: readiness follows the count, and the Lance stands down on a nought.
+   That is why it was ashore.
+2. **After it,** the Directorate understands the threat, and the Lance never leaves the Rock: at five minutes for
+   the island, never for the city. A Duty Section goes to the city, and one Lance machine watches. Chapter 2's
+   answers, which now say "an hour's notice whatever the count", change to this, with the reason given in public
+   ("the island first") and the true one kept.
+3. **The city's side.** "Where was the Lance?" grows into the island keeping its best at home, and the six, the
+   leftovers who come, become the island's face in the city.
+4. **When each learns the truth.** The six hear the official half in Chapter Four, when they are made Duty Section,
+   and the real reason (the vial) in Book Two's descent. The city learns it with the ship, in Book Four's "A city
+   that knows". This wants a secret record of its own.
+
+**Open:** where and when the Lance is wrecked, the six surpass it, and Section Nine is posted in its support.
+Subject 4 now carries the first of these.
+
+### Subject 2, decided in part: Croglang's Frames on trial
+
+**Her answer.** Croglang's works build Frames of their own, to sell to the Directorate as combat models. The six,
+by then much higher in rank, are sent to give their technical opinion, with some of their own machines to confirm
+the specs. Baldwin's Frames attack them, on a new map: perhaps a quarry, outside Kurose but "not countries away".
+
+**What the Book already gives it.** The Benefactor, Baldwin's own Frame under the east shed, built for sixty years
+on the Gen Two drawings that the fitter copied for him (S-benefactor). The combat models can be its production
+line, built by the old hands, whose script is on the tiny weapons at the scrapyard.
+
+**Open:**
+- the Book, Two or Three;
+- why the Frames turn: the six's checks expose them, or Baldwin wants his machines tested against the six's living
+  ones, or both;
+- who pilots them;
+- the quarry, for the Map Agent to site, never sited here.
+
+The raijū waits for subject 8.
+
+### Subject 4, decided in part: the great shot
+
+**Her answer.** The weapon is linked to tyrants and to Baldwin's weapons, and tells two points at once: after the
+shot the group learns where it came from and what went into making it, and they can learn it early and form a
+different plan. It tempts as the giant laser gun that answers a Child too dangerous to approach in the normal way,
+after that angel has destroyed military-grade Frames and the Directorate has retreated to the fortress. It is a
+genuinely dangerous fight, in which the enemy forces them to adapt and fight from a distance. It is not the Lid,
+which comes later.
+
+**What the Book already gives it.**
+- **The Nine Gifts are the tyrants' weapons,** kept in the nine great round cells under the Rock, "pointed at the
+  sky", and fired only once, on Whale Night.
+- **Three of them are Baldwin's** (S-gifts): built by mitflits at his benches, his stamp under the donors' crests.
+  The table learns it in Flashback 5.
+- **So the order works.** The shot comes before Flashback 5, the truth after it, and the early road is already in
+  Book One: the old hands' script, which Pip and a mitflit recruit can read on the scrapyard's weapons, is under
+  the gun's crest too.
+- **The Lance's first shot.** Book Three says the Lance "has never fired a shot, and in this Book it is asked to".
+  The angel can be where it does, and where parts of it are wrecked.
+
+**Open:**
+- which of Baldwin's three Gifts it is;
+- whether the donor nation's own mages come to power the gun that their nation never built;
+- what the angel learned that makes it deadly up close;
+- what it tries mid-fight that forces the six to adapt;
+- what the city gives up for the shot.
