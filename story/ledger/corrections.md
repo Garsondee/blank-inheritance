@@ -113,11 +113,6 @@ bad: crawling out of the wreck | left when the sky cleared | thousand years of d
 only: DEPTH.md
 why: C9, D79. The ship lay under the sea with its people asleep until Kortos rose.
 
-## X-her-pen · The fitter gives the table no tells
-bad: Her pen has stopped | looks at one for a long moment
-only: DEPTH.md
-why: The red team, G5. The story's own rule is that she is never given a pause, a look, or a line that means two things. What she makes of a thing is said in brackets, for the GM alone.
-
 ## X-market-closed · The tug yard does not need the fish market closed
 bad: the fish market has just closed
 only: DEPTH.md
@@ -171,15 +166,3 @@ why: C38, D125. Rand has gone rogue and lives hidden in the city, and Shucks doe
 bad: talk is never counted in points | never counted in points
 why: C39. She does not mind influence encounters; she awards success for good roleplay instead of a roll.
 
-## X-manako-never-lies · Manako lies if he needs to; he is right about what he has seen
-bad: fears, and he never lies | founded Cicada\. He does not lie | founded Cicada, and does not lie | never: Lie\. Force a thing | He has never lied to them | He does not lie\. He does not ask them | he does not lie, he asks nobody | nothing that is a hint, and nothing that is false | at a first meeting, and never lies | (?<!saying )Manako (never lies|does not lie|doesn't lie|cannot lie|never lied|has never lied)
-why: N050, D127. "Never lies" was a pithy and confusing way to say that he is correct about what he sees, and spreads no disinformation. He lies if he needs to, to keep his people safe, and he is not a typical lying bad guy. Doctor Mordant's "never lies", and the fitter's, belong to other people, and stand.
-
-## X-hold-back · Say hold back, or do not strike: never "hold your hand"
-bad: (asking|telling|asks|tells|asked|told) (him|her|them|you|a town|the city) to hold (his|her|their|your|its) hands?|the way to save them is to hold (your|his|her|their) hands?|saved by holding (your|his|her|their) hands?
-why: C47. She did not understand "rings when someone can still be saved by holding your hand": "err... what?" The idiom, to hold one's hand for to refrain from striking, reads as holding somebody's hand. Say the plain thing: hold back, do not strike, do not shoot.
-
-## X-dawnflower-plain · The Dawnflower is known to ring when someone can still be saved, and no more
-bad: rings when frightened people|rings for frightened people|the way to save them is to hold back
-only: DEPTH.md, ledger/places.md
-why: C48, D131. "I thought the logic was that the bell rang when 'Someone could be saved.'" To say that it rings when frightened people are about to strike something harmless announces the subtext as text: "if the bell is known to ring for such a specific reason that would be a problem." Say the simple, open thing; keep the why in brackets and in S-bells-blind.

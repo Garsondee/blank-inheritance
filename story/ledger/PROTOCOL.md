@@ -99,53 +99,54 @@ A rant is her saying how she feels when she reads something. A correction is app
 
 ## 5. Writing anything
 
-- Brief first. Write from the brief and from `DEPTH.md`, never from recall.
-- A new fact is hers (with its D or N number) or mine, and the ledger says which (◆ or ◇). Nothing is marked hers without a number. `DEPTH.md` never says who wrote what (N054): no ◇ or ★, no bracket or sentence labelled Mine or Yours, no "I chose" or "my advice". It tells the reason plainly, and a decision's id may stand as a citation. `plot.mjs check` flags each mark (`attribution`, `tools/attribution.mjs`).
-- The six belong to their players. Plan the world and the pressure on them, never what they do (D75).
-- Explain every mystery to the GM in brackets: what it really is, and why it is there.
-- Plain words, short sentences, no reply-style sentences, and her own images kept.
-- No dialogue for scenes that are a long way off (D87). Say what a person wants and what they threaten with.
-- A year below 1000 is written with the words: "the year 62". The check reads it then, like any other year.
-- A level needs enough to play. Her worry is that the material is "too slim per level" (C9). A level is counted in
-  what it holds, not in evenings (aligned with `references/KINGMAKER.md` and `references/GM-CORE.md`, C61): at her table it is about ten
-  evenings from level 3 on, and about three for each of levels 1 and 2 (The shape, in `DEPTH.md`). It holds its
-  deed; five or six fights (◇ the measured target of both studies), one in machines from level 2, one on foot, one
-  with a twist, fewer than a Paizo adventure has, but each of them plot-critical or interesting, and a lot harder
-  (D129); one set piece that is not a fight; two or three small wants; five or six new people, each with a want and
-  a place to be met; one or two places keyed room by room; about thirty written checks, most of them not talk; one
-  scene of ordinary life; one with a friend and one with an enemy who has a face; one choice written down that comes
-  back; one step on a mystery, from a clue the players find; and one new thing to play with. The checklist counts it
-  (`PAIZO-CONTENT-COMPLETE.md`, Across a level). The first draft, three or four evenings and three fights or more,
-  was the red team's, at Paizo's pace; the red team itself is in `archive/retired-2026-11-21/`.
-- **Book One is written to be run, and the later Books are kept light** (D95). Every scene in Book One ends with a
-  card: Levers, Landings, and, where the scene has one, what is Kept back: a secret it must not let out, or a road
-  the story truly closes, with its reason (D183). Every landing is in the record at the end of the Book, with
-  where it is read again. A good speech passes without a roll. An influence encounter is welcome, and its
-  successes are awarded for good roleplay, never rolled for (C39). The later Books hold the shape, the good ideas,
-  and where Book One's choices pay off. Their scenes are written in depth when the table is near them. No budget
-  is placed on length.
-- **The six are not chosen** (D96). Nothing explains why these six: it is luck, and a great many people carry what
-  they carry. A cause for it is never invented, however neat.
-- **A Book has a size** (D98). Four to five years is about forty evenings a Book, as a ceiling. Book One is there
-  already, so it gets deeper, and not longer.
-- **Little is asked of the two new players** (D99). Nothing early in the campaign asks either of them to know a
-  second character.
-- **Two layers, two passes** (D133). When the main work on the plot is done, the pure narrative and the mechanics
-  are critiqued, improved and verified in separate passes, and each finding is filed under the pass it belongs
-  to. The narrative pass is the story: who wants what, what happens, and what the six can see, change and sway.
-  The mechanics pass is the game: fights, checks, numbers, subsystems, machines, treasure and levels. `references/KINGMAKER.md`
-  and `references/GM-CORE.md` are studies for the mechanics pass.
-- **Paizo Content Complete** (D134). Every scene will be run against a checklist that decides whether it holds a
+- Brief first. Write from the brief and from `DEPTH.md`, never from recall. - A new fact is hers (with its D or N
+  number) or mine, and the ledger says which (◆ or ◇). Nothing is marked hers without a number. `DEPTH.md` never
+  says who wrote what (N054): no ◇ or ★, no bracket or sentence labelled Mine or Yours, no "I chose" or "my
+  advice". It tells the reason plainly, and a decision's id may stand as a citation. `plot.mjs check` flags each
+  mark (`attribution`, `tools/attribution.mjs`). - The six belong to their players. Plan the world and the
+  pressure on them, never what they do (D75). - Explain every mystery to the GM in brackets: what it really is,
+  and why it is there. - Plain words, short sentences, no reply-style sentences, and her own images kept. - No
+  dialogue for scenes that are a long way off (D87). Say what a person wants and what they threaten with. - A year
+  below 1000 is written with the words: "the year 62". The check reads it then, like any other year. - A level
+  needs enough to play. Her worry is that the material is "too slim per level" (C9). A level is measured by what
+  it holds, not by evenings (aligned with `references/KINGMAKER.md` and `references/GM-CORE.md`, C61): at her
+  table it is about ten evenings from level 3 on, and about three for each of levels 1 and 2 (The shape, in
+  `DEPTH.md`). It holds its deed; five or six fights (◇ the measured target of both studies), one in machines from
+  level 2, one on foot, one with a twist, fewer than a Paizo adventure has, but each of them plot-critical or
+  interesting, and a lot harder (D129); one set piece that is not a fight; two or three small wants; five or six
+  new people, each with a want and a place to be met; one or two places keyed room by room; about thirty written
+  checks, most of them not talk; one scene of ordinary life; one with a friend and one with an enemy who has a
+  face; one choice written down that comes back; one step on a mystery, from a clue the players find; and one new
+  thing to play with. It is judged by reading the level whole against the checklist's Across a level
+  (`PAIZO-CONTENT-COMPLETE.md`): no code counts its fights or its people (C155), and `node tools/plot.mjs level`
+  sums only the six's gear against GM Core's treasure. The first draft, three or four evenings and three fights or
+  more, was the red team's, at Paizo's pace; the red team itself is in `archive/retired-2026-11-21/`. - **Book One
+  is written to be run, and the later Books are kept light** (D95). Every scene in Book One ends with a card:
+  Levers, Landings, and, where the scene has one, what is Kept back: a secret it must not let out, or a road the
+  story truly closes, with its reason (D183). Every landing is in the record at the end of the Book, with where it
+  is read again. A good speech passes without a roll. An influence encounter is welcome, and its successes are
+  awarded for good roleplay, never rolled for (C39). The later Books hold the shape, the good ideas, and where
+  Book One's choices pay off. Their scenes are written in depth when the table is near them. No budget is placed
+  on length. - **The six are not chosen** (D96). Nothing explains why these six: it is luck, and a great many
+  people carry what they carry. A cause for it is never invented, however neat. - **A Book has a size** (D98).
+  Four to five years is about forty evenings a Book, as a ceiling. Book One is there already, so it gets deeper,
+  and not longer. - **Little is asked of the two new players** (D99). Nothing early in the campaign asks either of
+  them to know a second character. - **Two layers, two passes** (D133). When the main work on the plot is done,
+  the pure narrative and the mechanics are critiqued, improved and verified in separate passes, and each finding
+  is filed under the pass it belongs to. The narrative pass is the story: who wants what, what happens, and what
+  the six can see, change and sway. The mechanics pass is the game: fights, checks, numbers, subsystems, machines,
+  treasure and levels. `references/KINGMAKER.md` and `references/GM-CORE.md` are studies for the mechanics pass. -
+  **Paizo Content Complete** (D134). Every scene will be run against a checklist that decides whether it holds a
   good amount of ways to interact with it that use SF2E's mechanics: tracked attitudes and what moves them, both
   critical results of each check, several routes, breadcrumbs for other scenes, and the way or ways out. The
   checklist is `PAIZO-CONTENT-COMPLETE.md`, built from `references/KINGMAKER.md`, `references/GM-CORE.md` and
-  `references/SF2E-ADVENTURE-COMPARISON.md`: twelve core questions for every scene, and a short list for each of eleven kinds of
-  scene, each question marked with its pass and with who answers it, the check or a reader.
-- **The mechanics in our own syntax** (D139). When `DEPTH.md` is brought up to Paizo's completeness, every scene
+  `references/SF2E-ADVENTURE-COMPARISON.md`: twelve core questions for every scene, and a short list for each of
+  eleven kinds of scene, each question marked with its pass and with who answers it, the check or a reader. -
+  **The mechanics in our own syntax** (D139). When `DEPTH.md` is brought up to Paizo's completeness, every scene
   carries everything needed to run it (checks, attitudes, fights, chases, clues, handouts, what it pays) in the
-  syntax proposed in `SCENE-MECHANICS.md`: a second card, The mechanics, after To run it, and a gallery near the head
-  of Book One for people, groups, foes, shared rules and handouts, which the reader shows wherever a scene names
-  them. She took it as recommended (D143): the card called The mechanics after To run it, the gallery inside
+  syntax proposed in `SCENE-MECHANICS.md`: a second card, The mechanics, after To run it, and a gallery near the
+  head of Book One for people, groups, foes, shared rules and handouts, which the reader shows wherever a scene
+  names them. She took it as recommended (D143): the card called The mechanics after To run it, the gallery inside
   `DEPTH.md`, every check's four results or which of them change nothing, and attitudes moved by deeds and words,
   with a check where a person has one. Nothing is built yet, and none of it is written into `DEPTH.md` before the
   mechanics pass.
@@ -264,24 +265,24 @@ table, from what the players really did, and never from what was planned. The ch
 last pass is older than an episode it covers: when `DEPTH.md` has changed there since the pass was added (D183).
 
 1. **List what happened, and how public each thing was.** Who saw it, and what the city is saying by supper. A
-   thing that nobody saw changes nothing.
-2. **Ask every voice** in `ledger/voices.md` what it saw, what it makes of that, and what it does: in the first
-   half hour, in the first day, and in the first week. Write what it says first, in its own voice. Then what it
-   does. `node tools/plot.mjs brief <names>` prints the voices of the people named.
-3. **Let it object.** If a person would not do what the plan needs, the plan changes, and the objection is written
-   down. A pass that found no objection was not done properly.
-4. **Ask what the six can see, change and sway** (D101). Each answer is asked at once: can the players witness it,
-   can they change it, and does a choice or a word of theirs sway its outcome? `change` and `sway` may be No, with
-   the reason. `see` may not: where they cannot prevent a thing, they can at least learn something from it, and
-   the check refuses a voice that shows them nothing. Somebody who watches what the six do can be noticed by them
-   in that scene, even by a hard Perception check, and even if they do not yet know who it is. Where a window is
-   missing, open one in a scene that exists: a lever, a thing to notice, or a landing that is read again.
-5. **Give scenes their causes.** Every scene of the next episode should be something that somebody did because of
-   the last one. New scenes come out of the answers. Old scenes gain a reason.
-6. **Begin with the players, once there are any.** What they did differently, and what they grew fond of, goes at
-   the top of the list, and the pass builds on it.
-7. **Ledger first.** Each voice that moved gets a new `knows`, `next`, `see`, `change`, `sway`, `at` and `as-of`; what it says, in its own words, goes into `DEPTH.md`, in The world answers or its scene (D183). The pass gets an **R** record:
-   `when`, `covers`, `assumes`, `found`, `objections`, `wrote`. Then the story is changed, by section 10a.
+   thing that nobody saw changes nothing. 2. **Ask every voice** in `ledger/voices.md` what it saw, what it makes
+   of that, and what it does: in the first half hour, in the first day, and in the first week. Write what it says
+   first, in its own voice. Then what it does. `node tools/plot.mjs brief <names>` prints the voices of the people
+   named. 3. **Let it object.** If a person would not do what the plan needs, the plan changes, and the objection
+   is written down. A pass that found no objection was not done properly. 4. **Ask what the six can see, change
+   and sway** (D101). Each answer is asked at once: can the players witness it, can they change it, and does a
+   choice or a word of theirs sway its outcome? `change` and `sway` may be No, with the reason. `see` may not:
+   where they cannot prevent a thing, they can at least learn something from it. So the pass asks of every voice
+   what the six see of its move, and a voice that shows them nothing is a finding of the pass. Somebody who
+   watches what the six do can be noticed by them in that scene, even by a hard Perception check, and even if they
+   do not yet know who it is. Where a window is missing, open one in a scene that exists: a lever, a thing to
+   notice, or a landing that is read again. 5. **Give scenes their causes.** Every scene of the next episode
+   should be something that somebody did because of the last one. New scenes come out of the answers. Old scenes
+   gain a reason. 6. **Begin with the players, once there are any.** What they did differently, and what they grew
+   fond of, goes at the top of the list, and the pass builds on it. 7. **Ledger first.** Each voice that moved
+   gets a new `knows`, `next`, `see`, `change`, `sway`, `at` and `as-of`; what it says, in its own words, goes
+   into `DEPTH.md`, in The world answers or its scene (D183). The pass gets an **R** record: `when`, `covers`,
+   `assumes`, `found`, `objections`, `wrote`. Then the story is changed, by section 10a.
 
 **Limits.** The six have no voice: they are their players' (D75). An answer is mine (◇) until she rules on it, and
 she may argue with any of them as that person would. A voice knows only what its `knows` line gives it. And a pass
@@ -391,32 +392,36 @@ scene's working file is `scenes/<section id>.md`, and it is kept: it is the reco
 **The narrative pass** (D133). The checklist's narrative questions, core and kind. Each force in the scene is read
 against its voice (would they do this?); each secret it plants or lets out is read against `ledger/secrets.md`, so
 that nothing comes out early; its place is read against `ledger/places.md`, and a new place, or one that must
-move, is sent to the Map Agent (section 14), never sited here; what the six can see, change and sway is written. A
-scene whose objective is investigation, or which asks the players to resolve a complex problem, is keyed room by
-room (C144), in the form agreed for `DEPTH.md`, the GM Book page and the stage (C145). "Lots of scenes won't need
-it" (C144), and those are not keyed.
-Findings are numbered and weighed, each with a direction of mine (◇). What is small I decide (section 9, rule 3);
-what is hers is asked, with its brief. 3. **The mechanics pass** (D133). The checklist's mechanics questions, and
-the scene's mechanics card, in the syntax of `SCENE-MECHANICS.md`, with the gallery entries it needs: checks with
-their skills, DCs from GM Core's table for the level, and their four results; each person's attitude, what moves
-it, and what each step gives; fights with their foes by level, the threat for six worked out by the check, the
-ground, the net; chases and other subsystems with numbers for six; clues with their roads counted; handouts; what
-it pays; and a time. Creatures and rules are looked up, never remembered. Every person, creature and hazard it
-names has a gallery entry with its Statblock line (D145). 4. **The new edition** (section 10a). The old edition
-copied into `archive/editions/`; the ledger first; the scene and its card changed by script; every new or changed
-paragraph read back from the file; the check passing; every quotation found. 5. **The in-depth description.** A
-report written to be read on its own: what the scene is now, from the ground up (who is there, what they want,
-what they do, and what it puts in front of the players); what changed in each pass, and why; the checklist's
-verdict, question by question; the numbers for six; what it has in Foundry, and what is still asked of whom; what
-is still hers to decide, each with its brief; and where to look in the reader. It is kept in the scene's file too,
-thinned (D183): there it points to the scene in `DEPTH.md` for what the scene is, and keeps only what `DEPTH.md`
-does not hold. 6. **The stamp** (D153). When the scene is on the live server and the Boss has seen it there
-(`TEAM.md`, stage 7), the Boss runs `validate <section> --note C67`, and the stamp is written into the scene's
-file. Her stamp is no longer needed: "I don't want anything to get in the way of you being able to call a scene
-done" (C67). `validate` refuses a scene that is not complete: one with anything still to finish, or still open in
-Foundry (D145). From then on the scene's words change only with a note: hers, or a finding from her reading of the
-scene, which she still does for every scene before it is run at the table; nothing in it changes silently. The
-reader shows the stamp as a seal, Ready to play (the Plot Agent, 22 November).
+move, is sent to the Map Agent (section 14), never sited here; what the six can see, change and sway is written.
+The pass also reads for what code no longer counts (C155): a clue the story needs with only one road to it, or an
+obstacle with only one way past; a secret the six could learn before the table does (its *the six learn* is never
+earlier than its *players learn*); a choice that sets nothing, where every choice should set something that is
+read again; a severe fight without its way out, its net, written; and a line for a player that names dice. A scene
+whose objective is investigation, or which asks the players to resolve a complex problem, is keyed room by room
+(C144), in the form agreed for `DEPTH.md`, the GM Book page and the stage (C145). "Lots of scenes won't need it"
+(C144), and those are not keyed. Findings are numbered and weighed, each with a direction of mine (◇). What is
+small I decide (section 9, rule 3); what is hers is asked, with its brief. 3. **The mechanics pass** (D133). The
+checklist's mechanics questions, and the scene's mechanics card, in the syntax of `SCENE-MECHANICS.md`, with the
+gallery entries it needs: checks with their skills, DCs from GM Core's table for the level, and their four
+results; each person's attitude, what moves it, and what each step gives; fights with their foes by level, the
+threat for six worked out by the check, the ground, the net; chases and other subsystems with numbers for six;
+clues with their roads counted; handouts; what it pays; and a time. Creatures and rules are looked up, never
+remembered. Every person, creature and hazard it names has a gallery entry with its Statblock line (D145). 4.
+**The new edition** (section 10a). The old edition copied into `archive/editions/`; the ledger first; the scene
+and its card changed by script; every new or changed paragraph read back from the file; the check passing; every
+quotation found. 5. **The in-depth description.** A report written to be read on its own: what the scene is now,
+from the ground up (who is there, what they want, what they do, and what it puts in front of the players); what
+changed in each pass, and why; the checklist's verdict, question by question; the numbers for six; what it has in
+Foundry, and what is still asked of whom; what is still hers to decide, each with its brief; and where to look in
+the reader. It is kept in the scene's file too, thinned (D183): there it points to the scene in `DEPTH.md` for
+what the scene is, and keeps only what `DEPTH.md` does not hold. 6. **The stamp** (D153). When the scene is on the
+live server and the Boss has seen it there (`TEAM.md`, stage 7), the Boss runs `validate <section> --note C67`,
+and the stamp is written into the scene's file. Her stamp is no longer needed: "I don't want anything to get in
+the way of you being able to call a scene done" (C67). `validate` refuses a scene that is not complete: one with
+anything still to finish, or still open in Foundry (D145). From then on the scene's words change only with a note:
+hers, or a finding from her reading of the scene, which she still does for every scene before it is run at the
+table; nothing in it changes silently. The reader shows the stamp as a seal, Ready to play (the Plot Agent, 22
+November).
 
 **What a scene needs in Foundry** (D145, from C62). A scene is complete only with its place on the map, its
 background image, and a statblock for everybody and everything in it. Each is made by the agent whose job it is, and
@@ -432,5 +437,6 @@ asked for in the pass that finds it missing; each one still wanted is an open ta
 - **Its statblocks:** the NPC Agent: the section id, who or what each is, its level, its job (a fight, a talk, a
   hazard) and what it has to be able to do. Its gallery entry says *Wanted* until it is made.
 
-**After the last scene of an episode is ready,** the reaction pass (section 12) runs before the next episode. **After
-the last scene of a level,** the level is counted against the checklist's Across a level.
+**After the last scene of an episode is ready,** the reaction pass (section 12) runs before the next episode.
+**After the last scene of a level,** the level is read whole against the checklist's Across a level, and only its
+gear is counted, by `plot.mjs level` (C155).
