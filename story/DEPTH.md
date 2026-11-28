@@ -104,9 +104,9 @@ evenings. Nothing after them needs to be in your head yet.
 **Waiting for you.** Three questions, each needed by a different time.
 
 - **The clause in the Charter, before Flashback 3.** Your players write it at Flashback 3, in Book Two's Chapter
-7, and in Book Four the six are given the Directorate under it. What it must do can be fixed now: say who commands
-in the hour of the rift, in words that can reach six pilots who are not born yet, without naming them. Its wording
-stays your players'.
+  7, and in Book Four the Directorate passes under it. What it must do waits on a question for you: should the
+  clause give command only for the hour of the rift, with the founders, won as allies, handing it over for good at
+  the end? Its wording stays your players'.
 
 - **Who stays at the rift, before Book Four is written in depth.** When a rift opens over the city in Book Four,
   founders stay to stop it spreading, and the six go into space. Who stays is still open, and your ways are
@@ -3170,7 +3170,8 @@ is Book and chapter. Up to the end of Episode Two this is the working story. Eve
 so that it can bend when your players do something better.
 
 (The days. This page gives the days of the week by their Earth names. On the Directorate's printed paper they are
-Absalom's, as the letter has it: Moonday for Monday, and so on through the week.)
+Absalom's, as the letter has it: Moonday, Toilday, Wealday, Oathday, Fireday, Starday and Sunday, for Monday to
+Sunday.)
 
 ## Episode 0 · Induction
 
@@ -4314,12 +4315,12 @@ is answered for with a scrubbing brush, by the recruit's own section officer.
 offence of the scrubbing-brush kind, with the day. An entry is answered with a scrubbing brush and nothing more.
 The book is read again at the Hearing, whose pass decides what its entries weigh there.
 
-**Rule · Who reads their messages.** S-mail, written once so that every scene can name it. Whatever the six type
-to anybody, the old man included, the Directorate reads, under a clause none of them noticed signing, and so does
-the thing in the sky. Each message to the old man is a mark on that recruit's file in the Plot Room, and in the
-thing in the sky's file of them. What is said aloud, in a room, is not counted: only what is typed. Nothing comes
-of the marks in Book One. In Book Two, at Down, the file is opened (S-mail). That is the clock your table cannot
-see.
+**Rule · Who reads their messages.** S-mail, written once so that every scene can name it. Every message that
+crosses the island's desks, received or sent, by letter, telegram or telephone note, the Directorate reads, under
+a clause none of them noticed signing, and so does the thing in the sky. Each message to the old man is a mark on
+that recruit's file in the Plot Room, and in the thing in the sky's file of them. Only what the six send is
+marked, and what is said aloud, in a room, is not counted. Nothing comes of the marks in Book One. In Book Two, at
+Down, the file is opened (S-mail). That is the clock your table cannot see.
 
 **Person · Deputy Director Takamine.** Starts indifferent to the six. Who he is: his profile, in The people.
 
@@ -6600,9 +6601,9 @@ the harbour.)
 
 Then the ferry's people are walked up past the hangars to the mess for blankets, two hundred of them in a long wet
 line, and they see the six machines going in. Somebody at the front shouts it: *Heroes!* The line takes it up, and
-it becomes a chant. Under it, for the first time, the choir from the opening titles plays alone, and nobody on the
-quay can hear it but your table. Across the channel, faint over the water, the waterfront answers. They have just
-saved the day, and the city says so.
+it becomes a chant. Across the channel, faint over the water, the waterfront answers. Then the chant dies away,
+and for the first time the choir from the opening titles plays alone, which nobody on the quay can hear but your
+table. They have just saved the day, and the city says so.
 
 Out of the line comes a ratfolk girl of about eight, wet to the knees and down to one shoe. An hour ago a tug's
 captain lifted her over a rail. She goes straight to the nearest of the six, out of breath, and asks: *Are you
@@ -6818,7 +6819,9 @@ whoever was going to come in, and nobody did.
 
 **The six reach level 3.**
 
-(Hope and fear, again. Ask each player once more, and write down what has changed since the Induction.)
+(Hope and fear, again. Ask each player once more, and write down what has changed since the Induction. Then
+choose, from the answer, one place in the fortnight to put it in front of them: the fish market is the natural
+one.)
 
 In the morning, at the stores, Nobu has their promotion ready (Rule · Promotion): the core step first, a +1 skill
 item, 600 credits' worth.
@@ -7420,8 +7423,9 @@ other half wants to shake their hands, and it is the same half before and after 
 - **They refuse the needle,** today or again. The doctor writes *deferred*, as he did at Intake Medicals, and asks
   once more at the second queue in Chapter Four.
 - **A recruit wrote something untrue on their Intake form.** As they reach the door, the doctor reads that line
-  back to them from the form, and writes something beside it. Nothing comes of it yet. The player now knows that
-  the island keeps its paper.
+  back to them, quietly, so that only they hear it, and writes something beside it only if it is a line he can
+  prove. He keeps a hidden recruit's secret as he promised: what he reads back is never what they are. Nothing
+  comes of it yet. The player now knows that the island keeps its paper.
 - **They ask the doctor why.** It is a fitness screen, and he is not allowed to say more. He writes down who asked.
 - **They try to help Brack, to make it four days.** She lets them carry, and it is still five days. Whoever carried
   is a name to her.
@@ -8139,10 +8143,11 @@ a place where one of the things drained away, and a company wades out with sacks
 lieutenant:** whatever is done on that shoal goes into his notebook, and his report goes to the fort tonight. It
 is the garrison's first sight of what the Directorate does with a week's leave.
 
-**The men in the boats.** If the six lift a crate before the boats can, the boats come in. There are eight Salt
-Dogs in them, with boat-hooks and gaffs, paid to fetch a crate and not to ask what is in it, and they try to take
-it by force from recruits who are down in the mud beside their machines, or out on the shoal with a line. It is a
-fair fight, on foot, in mud to the knee, and nobody will regret it.
+**The men in the boats.** If the six lift a crate before the boats can, the boats come in. If they lift nothing,
+the boats come in for the crates all the same as the tide turns, and the fight comes to whoever stands in the way.
+There are eight Salt Dogs in them, with boat-hooks and gaffs, paid to fetch a crate and not to ask what is in it,
+and they try to take it by force from recruits who are down in the mud beside their machines, or out on the shoal
+with a line. It is a fair fight, on foot, in mud to the knee, and nobody will regret it.
 
 (Why it is worth having. It is the fortnight's one fight that the six should win, and it matters to the plot:
 whoever holds the crates at the end holds the question of whose tug it was, and a Salt Dog pulled out of the mud
@@ -8175,7 +8180,8 @@ it.)
   and the dozen turn on the freelances. Six machines can pull them out, or not.
 - **They hail the Lance machine.** Its pilot stands where he is told, again, and still does not fire.
 - **They talk the boats down.** Ask the men whose men they are, and they say it. A recruit who offers them the two
-  clean crates and keeps the grey one gets the deal, and no blow is struck.
+  clean crates and keeps the grey one gets the deal, and no blow is struck. If the grey crate is already on the
+  fitter's shelf, the deal is the two clean crates, and nothing more is on the shoal.
 - **They signal to the Sprats.** Each turns to look at whoever is signalling, for a breath. Nothing else happens, and
   Wren logs it.
 - **They try to bottle one.** Whatever is grabbed turns on whoever grabbed it, like anything struck. Whatever is
@@ -8747,10 +8753,10 @@ before the siren stops. Say nothing. Let one of them remember it.)
 (Why here, and why at dawn. In Book One the children can only form where Sap has been spilt. Yesterday the
 Faithful released a little at the shrine corner, as they do: a puff of grey, a prayer, and home. It ran into the
 drains. And the swarm goes where the noise is. That is why the children always form hours after the grey is let
-go, and never as it is let go. This morning the dozen came back at dawn to pray, as the circle does, and they were
-on their knees as the things rose, which is exactly why it looks like summoning. That the things came a day after
-the grey, and not while it was let go, is the first thing that should make a careful investigator doubt the word
-"summoned".)
+go, when the place is next at its loudest, and never as it is let go: here, that was this morning's auction, a day
+after. This morning the dozen came back at dawn to pray, as the circle does, and they were on their knees as the
+things rose, which is exactly why it looks like summoning. That the things came a day after the grey, and not
+while it was let go, is the first thing that should make a careful investigator doubt the word "summoned".)
 
 (Why the Faithful are untouched. They kneel, because not resisting is their doctrine, so they are still. To the
 police it looks exactly like a cult whose monsters know their masters. It is the most damning evidence there could
@@ -8917,14 +8923,16 @@ done more than a check could.
 
 **The six reach level 4.**
 
-(Hope and fear, again: ask each player, as the Induction promised.)
+(Hope and fear, again: ask each player, as the Induction promised. Then choose, from the answer, one place to put
+it in front of them: the Works Yard is the natural one.)
 
 Next morning there is a box at the causeway gate from the fish porters' guild: the first of the catch, on ice,
 with a tag. If they held the market still, it says: *for the ones who said stand still.* If they did not, it says:
-*for the ones who came.* Under the ice, wrapped in oilcloth, the guild has put something for each of them: a
-memento of the market, and worth having. In the Plot Room their callsigns go up on the wall slate in paint. At the
-stores, Nobu has their promotion ready (Rule · Promotion): the core step first, an advanced weapon, which the
-machine shop fits overnight. And from today their allowance is sixty a day (Rule · The allowance).
+*for the ones who came.* Either way it is signed *for Masa's hall*. Under the ice, wrapped in oilcloth, the guild
+has put something for each of them: a memento of the market, and worth having. In the Plot Room their callsigns go
+up on the wall slate in paint. At the stores, Nobu has their promotion ready (Rule · Promotion): the core step
+first, an advanced weapon, which the machine shop fits overnight. And from today their allowance is sixty a day
+(Rule · The allowance).
 
 ---
 
@@ -8940,7 +8948,7 @@ have been investigating answer back.
 (The answer, for you. Two ways at once, and a third that is not the cult's. The best young pilot on the island is
 Cicada's source inside it: Lance Six of the Duty Lance, whom the papers call the Young One. One of the six may
 have been talking to a kind old man, on the number he gave them at the Errand. And something else knows them
-better than either: the thing in the sky has opened a file on each of them, from everything they type.)
+better than either: the thing in the sky has opened a file on each of them, from everything they send.)
 
 (Who the Young One is. He is not Taka, and he is not evil. He is a very good pilot who has seen what Cicada shows.
 He went to one of Aoi's evenings, before she died, and looked up. Since then he has believed that the Directorate
@@ -9541,8 +9549,8 @@ tells Pip. Pip does not believe her, and comes in by the window. Chief Marrow do
 grandmothers lived beside fey whom cold iron burns, she says, and learned to be afraid of it from them, and her
 people have kept that fear longer than they have kept anything but the drains. Most of them carry a piece of it in
 their heads as well. It holds them back, and keeps them civil when they should be furious. Then she looks at Pip.
-This one is afraid of it, like the rest of us, she says. What this one has not got is the other piece: the one in
-the head that keeps us polite.)
+This one fears it in the hands, like the rest of us, and nowhere else, she says. Nothing in the head holds this
+one back.)
 
 (What the fitter has herself. Her patron took the cold iron out of her head and put getting even in its place, so
 her stillness at the chandler's was a choice, not a fear. The table cannot know that yet. It is the most dangerous
@@ -9885,18 +9893,17 @@ If they wrote that the guns fired first, he has underlined it, and that is the l
 **The delegation.** A quarter of an hour in the officers' mess, with tea that nobody drinks. One of the seven asks
 very exact questions about what the bells did, and has read the papers on the fish market. The others want to know
 whether the recruits sleep well. The seven come from the powers whose crests hang in the drill hall, and the one
-who asks the exact questions is Abadar's banker: the church that banks the island at a price, that whatever is
-judged safe must be studied, and the knowledge released (Part One, section 4). At the end the banker asks to be
-shown what the island keeps, a Frame up close and the far hangar, is told no, courteously, and writes that down
-too.
+who asks the exact questions is Abadar's banker: the church that banks the island, at the price that whatever is
+judged safe is studied, and the knowledge released (Part One, section 4). At the end the banker asks to be shown
+what the island keeps, a Frame up close and the far hangar, is told no, courteously, and writes that down too.
 
-(What it decides, for you. The seven decide on two things together: what the six tell them here, and what they see
-on Saturday at Sports Day. *The clean account, and the race won:* the island is paid for another year. *The clean
-account, and a wreck:* the budget is cut all the same, a little. *The true account, and the race won:* it is cut,
-but the school is kept whole, because the seven saw it worth keeping. *The true account, and a wreck:* it is cut
-hard. *Split, or let him speak:* it is cut, unless the race is won. Wherever it is cut, the cut falls first on
-Hulda Brack's shop, which loses a third of its crews before Book Two, so every refit waits a little longer. The
-letter that says so is on the Deputy Director's desk in Chapter 4.)
+(What it decides, for you. The seven decide on two things together: what the six tell them here, and how the race
+goes on Saturday at Sports Day. *The clean account:* won or placed, the island is paid for another year; wrecked,
+the budget is cut all the same, a little. *The true account:* won, it is cut, but the school is kept whole,
+because the seven saw it worth keeping; placed, it is cut; wrecked, it is cut hard. *Split, or let him speak:*
+won, the island is paid for; placed or wrecked, it is cut. Wherever it is cut, the cut falls first on Hulda
+Brack's shop, which loses a third of its crews before Book Two, so every refit waits a little longer. The letter
+that says so is on the Deputy Director's desk in Chapter 4.)
 
 (Ways it can go, and what to do.
 - **They split.** Some give the clean account and some the true. The delegation goes home unsure, which is worse
@@ -9937,10 +9944,10 @@ if you give one, is for whoever tells the elf the truth to his face, about what 
 - **Levers.** What to say to him. What to say to seven people in good coats, one of whom asks very exact questions
   about what the bells did.
 - **Landings.** **The clean account:** the delegation goes home content, the island is paid for unless the race is
-  a wreck, and the elf owes them a favour, which he will honour to the letter. **The true account:** the
+  wrecked, and the elf owes them a favour, which he will honour to the letter. **The true account:** the
   delegation is alarmed, and the budget is cut before Book Two, by as much as the race decides. He tells them,
-  without heat, exactly what it cost. He also never doubts their word again. **Let him speak:** nothing changes,
-  and he notes that they chose not to choose.
+  without heat, exactly what it cost. He also never doubts their word again. **Let him speak:** the money turns on
+  the race alone, as the bracket above says, and he notes that they chose not to choose.
 
 ### Scene 7 · The Blue Pigeon
 
@@ -9974,9 +9981,9 @@ him, on Wednesday or across the drill hall, can know him by his hands. He does n
 never says that he was there.)
 
 (And he knows the six are coming. He reads everything that crosses the island's desks, the city's request among
-it, and he will not use his post to save his own Saturday nights. He plays anyway, because he wants to see what
-the six do when nobody tells them. If they bring the tip to him, it is he who withdraws it, and he remembers who
-brought it.)
+it, and he will not use his post to save his own evenings. He plays anyway, because he wants to see what the six
+do when nobody tells them. If the six tell him of the request, it is the elf, as the island's administrator, who
+withdraws it, and he remembers who brought it.)
 
 **The fight.** If it comes to one, it happens during the second set, and the band does not stop: her rule is that
 the music stops for nobody. So the room has a beat, and the beat changes. On a slow number everybody can see
@@ -10056,10 +10063,11 @@ Then the Plot Room calls.
 takes back whatever names his people, and hurts nobody doing it. And a works manager who wants a shed kept shut,
 and has never been inside it. Only the first of them knows what is really under it.)
 
-**How to run it.** Kiri's card comes after the Blue Pigeon, or on the Monday if she was hurried in Chapter Two.
-The Counting House burns on the night before the police's dawn raid. The ambush comes only when the six hold
-something worth taking back, and pump watch only when Vetch's book gives him a reason. Sports Day is on the
-Saturday. The Plot Room's call comes after it, whatever they chose, and ends the chapter.
+**How to run it.** Kiri's card comes after the Blue Pigeon, or on the Monday if she was hurried in Chapter Two;
+either way her show is on the Friday. The Counting House burns on the night before the police's dawn raid. The
+ambush comes only when the six hold something worth taking back, and pump watch only when Vetch's book gives him a
+reason. Sports Day is on the Saturday. The Plot Room's call comes after it, whatever they chose, and ends the
+chapter.
 
 **A default week, which bends.** *Thursday:* the drill at dawn. Whatever names Cicada that the six hold, the
 permits above all, reaches Inspector Sumida that day or has already, and he sets his raid on the Counting House
@@ -10179,12 +10187,12 @@ one, is for whoever makes Kiri stop and think in front of her own room.
 - **Levers.** Go alone, as invited, or bring the section. Listen, argue, or report it. Say yes to the next one, or
   no.
 - **Landings.** **Persuaded:** one of the six has said yes. Kiri counts that player as hers, and if that player
-  types a word of it to the old man afterwards, the Directorate counts it too (Rule · Who reads their messages).
+  sends a word of it to the old man afterwards, the Directorate counts it too (Rule · Who reads their messages).
   The next one is the basin, at a back-street show. **Argued:** they gave the room the Directorate's answer, that
   the silence of the bells proves nothing. Half the room had never heard it, and Kiri respects them for it.
   **Reported:** forty kind people are arrested under the statute within the week, on the six's word. The Slope's
   standing falls two steps, and Kiri never forgives it. **Kept to themselves:** nothing changes yet, and anything
-  they typed about it is on the clock that your table cannot see (Rule · Who reads their messages).
+  they sent about it is on the clock that your table cannot see (Rule · Who reads their messages).
 - **Kept back.** No crime: nothing in that room breaks a law. If it is reported, the arrests are made all the
   same, on suspicion of raising the things, under the statute that tried the old man's circle last summer, and the
   magistrate lets most of the forty go within the fortnight; one schoolteacher is still in the city's cells in
@@ -10767,7 +10775,8 @@ between one fight and the next. The first line of the first log is the one they 
 
 **The six reach level 5.**
 
-(Hope and fear, again: ask each player, as the Induction promised.)
+(Hope and fear, again: ask each player, as the Induction promised. Then choose, from the answer, one place to put
+it in front of them: Bell Street is the natural one.)
 
 The next morning there is something for each of them at the causeway gate from the mill's night shift, made from
 the yard's own steel: a memento of the Works Yard, and worth having. At the stores, Nobu has their promotion ready
@@ -11355,9 +11364,9 @@ still alive. They can say so.
 Taka is not in the queue. He has walked past it four times.
 
 (If one of the six refused the needle at Intake Medicals. The doctor asks again here, as he promised, and only
-once: a nurse comes down the queue with a note in his left hand, asking whether they will give it now. Write down
-the answer. *Yes:* their blood is in the second count, and on Thursday they hear what the others hear. *No:* he
-writes *declined* again, and asks nothing more.)
+once: the doctor comes down the queue himself, a note in his left hand, and asks whether they will give it now.
+Write down the answer. *Yes:* their blood is in the second count, and on Thursday they hear what the others hear.
+*No:* he writes *declined* again, and asks nothing more.)
 
 (More testing follows the six, and it finds others, the Young One among them. The queue, and who is in it, is the
 plainest way to show your table that they are not chosen: a cook has it. It is also the one scene in which the six
@@ -11789,8 +11798,8 @@ made, and there is no mother's line in you for my screen to find. Five in one se
 Their seat is their own machine, as it has been from the first day (Rule · A made recruit).)
 
 (If one of the six still declined at the second queue. He has nothing of their blood, and says so, plainly and
-without reproach. The note on his desk still says *One declined*. Whatever he tells the others is true of them
-too, or not, and he cannot say which.)
+without reproach. The note on his desk still says *One declined*. Whatever he tells the others, he cannot yet say
+of them, and he says that too.)
 
 (There is nothing special about the six. They are not chosen. Many people in Kurose carry the marker, and many
 across Golarion, and these six were lucky enough to land in one group. He gives no names. Anybody who saw the
@@ -11910,9 +11919,10 @@ give one, is for whoever takes the chain out of his hand.
 
 - **Levers.** The door, if he offers it. The calendar. The desk. A window, and a tram.
 - **Landings.** *The office:* **broken**, or **left standing**, by the broom's words above. *The calendar:*
-  **read**, or **lost**. Read, they have the date, and two words: *for A.* *The list:* **found**, or not. Found,
-  the doctor's name is on a paper that nobody can explain, and whoever shows it to him watches him fold it very
-  small. *The Anchor:* **fought**, or **parted from**. Either way, he is in Bell Street on the night.
+  **read**, or **lost**. Read, they have the date, and two words: *for A.*, and the second vigil under it. *The
+  list:* **found**, or not. Found, the doctor's name is on a paper that nobody can explain, and whoever shows it
+  to him watches him fold it very small. *The Anchor:* **fought**, or **parted from**. Either way, he is in Bell
+  Street on the night.
 - **Kept back.** The man with the hook is not taken: he is the Anchor, and his list is Book Three's (S-list). The
   old man: nothing in the office names him (S-manako).
 
@@ -11968,9 +11978,9 @@ she sees them.)
   six says something. Then they are served first, and nobody quite knows why.
 - **A made recruit's maker comes,** or whoever stands for family. The doctor's question about mothers does not
   apply, and there is nothing about a mother to ask at home.
-- **A recruit lied on their Intake form.** Their family at the tea tent does not match it, and Vetch is standing
-  next to them with the section's files under his arm. What the recruit says is theirs. What Vetch writes down is
-  the island's, and it is paid later.)
+- **A recruit lied on their Intake form about their family.** Their family at the tea tent does not match it, and
+  Vetch is standing next to them with the section's files under his arm. What the recruit says is theirs. What
+  Vetch writes down is the island's, and it is paid later.)
 
 **What can be found, given or taken.** *Captain Momo's cake,* for the whole section. *Whatever a family brings,*
 which the player says: a parcel from home, a grandfather's old charm, a little brother's drawing. *Noboru's
@@ -12015,8 +12025,7 @@ in them to answer (D160). Their seat is their own machine, as it always has been
 these. The made recruit's way into one of these machines comes later, and at a price, and it is not for Book One.)
 
 (If one of the six declined both needles. They walk into the far hangar not knowing, and they are the one player
-for whom a waking machine is news. Whether one wakes for them is a fact about their recruit's mother's line, and
-that is the player's to say, as their recruit's story is (D75).)
+for whom a waking machine is news. The machine wakes for them as for the others.)
 
 (If one of the six is a mitflit (D182). Their machine wakes as the others do, and nothing at the table marks it
 out. The fitter at the door sees it wake for one of her own people. She says nothing. From this evening she
@@ -12229,9 +12238,9 @@ Whoever answered his question honestly at the tea house, and has his number, get
 a kind one: *Come and see me on the fifteenth, not the fourteenth. The streets at the foot of the hill will be
 very crowded that evening, and an old man would sleep better if you kept away from them.*
 
-(The Plot Room reads it, as it reads everything the six receive, and files it as an old man's kindness. It is coy
-enough to pass a switchboard and plain enough for a friend, which is why it is written so. A table that knows who
-he is, and says nothing, is on the clock in Rule · Who reads their messages.)
+(The Plot Room reads it, as it reads every message that crosses the island's desks, and files it as an old man's
+kindness. It is coy enough to pass a switchboard and plain enough for a friend, which is why it is written so. A
+table that knows who he is, and says nothing, is on the clock in Rule · Who reads their messages.)
 
 The papers, the calendar, the dogs and a barometer let the six predict it. At dusk on the day, Miss Tanuma
 telephones them the count. It is nought. That is the sign.
@@ -12295,10 +12304,12 @@ already written.
 - **The small square,** two stops on. Another section will be sent, and it is Section Four. (Why anything rises
   there, and how Four gets there. The calendar on the booking office's wall has a second vigil under the first, at
   the same hour: twenty of the Faithful in a square two stops on, with lanterns filled from the same oil, and the
-  six can read it there. Hulda Brack signs Four's two mended machines back on the morning of the fourteenth, and
-  Reika says so at breakfast, so the six know who will be sent. When the second call comes, Hesk sends Section
-  Four to it by the book.) If they are allies, and if the island had its drill, they stand their machines still,
-  and nothing happens there. If they are rivals, they do it by the book, and the book says engage.
+  six can read it there. It is the dawn circle's own: Doctor Hirata's dozen, and the families of Aoi's guests who
+  live round that square, who will not bring their children into the crowd in Bell Street. Hulda Brack signs
+  Four's two mended machines back on the morning of the fourteenth, and Reika says so at breakfast, so the six
+  know who will be sent. When the second call comes, Hesk sends Section Four to it by the book.) If they are
+  allies, and if the island had its drill, they stand their machines still, and nothing happens there. If they are
+  rivals, they do it by the book, and the book says engage.
 - **The warehouse,** across the city, by the canal. Mr. Pell's hired rigs empty it at the hour when every eye is
   on the hill. Whoever goes there finds a fight in machines, a watchman tied to a chair, and a ratfolk clerk on
   the roof who has been trying all night to telephone somebody. If the warehouse is saved, Cicada keeps its own
@@ -12403,7 +12414,8 @@ the Duty Lance is on the island with its engines warm, at five minutes for the R
 it. To this call, as to every call, it sends one machine to watch, and tonight that should be Lance Six's. Lance
 Six has reported a fault, and afterwards no fitter can find it. So Captain Oshiro takes the watching machine
 herself, with her notebook on her knee, and stops at the edge of the harbour mile, which is as far as any machine
-of the island has leave to go.
+of the island has leave to go. From there she cannot see the street. She watches it by the net, as Wren reads it
+out, and by the telephone at the tram depot, where Lieutenant Arima can see it.
 
 The lamp oil is Manako's chemical. As the lanterns catch, four things rise among the kneeling people.
 
@@ -12483,7 +12495,9 @@ with that group, if they are indifferent, and if they are unfriendly or worse.
   mile's edge on a recruit's word. *Indifferent:* the Major asks twice, and somebody has to tell him the truth in
   ten words. *Unfriendly:* Hesk orders the watching machine on, past the mile, and it comes to the end of the
   street with its guns out: one more party in the street that can fire. It is the only machine the order lets him
-  send, and he sends it further than the order meant.
+  send, and he sends it further than the order meant. It has no leave to be there: Arima writes it down, the
+  garrison's standing falls a step, and at the hearing the breach is the Lance's, and Oshiro answers for it
+  herself.
 - **The Slope,** in the street itself: sixty people on their knees, Kiri among the children, the Soldier's squad
   in the alleys, and the Anchor at the far end, ten feet from the first name on his list. *Friendly:* the kneeling
   stay down, because somebody they trust has asked them to, and the Soldier steps out with his hands open.
@@ -12584,10 +12598,11 @@ into the hangar that night, counts the ammunition, finds every round still there
   Asano is very good. A square is wrecked, and the morning papers have a second story that contradicts the first.
 - **The warehouse.** If nobody went, it is empty by morning. From tomorrow the old man buys what his still runs on
   from his landlord, and does not yet know who his landlord is. If some of the six went, it is a fight in machines
-  beside a canal, against hired rigs, with Mr. Pell watching from a motor car with the hood up. Beside him in the
-  back is a man in a smiling okina mask, who never speaks: the landlord, seen once by whoever holds the doors, and
-  gone by the time they hold. Win it, and Mr. Nezu comes down off the roof with a ledger under his arm, and a
-  great deal to think about.
+  beside a canal, against hired rigs, with Mr. Pell watching from a motor car with its hood down. Beside him in
+  the back is a man in a smiling okina mask, who never speaks: the landlord. A lamp from the loading door lights
+  the back seat for a breath, and whoever is at the doors sees him once; by the time the doors are held, the motor
+  car is gone. Win it, and Mr. Nezu comes down off the roof with a ledger under his arm, and a great deal to think
+  about.
 
 (Whose rigs they are. If the scrapyard was raided, the four old diggers it lost were sold to an agent as scrap,
 and they are the rigs at the warehouse tonight, with hired men in them who do not know them half as well as the
@@ -12665,9 +12680,11 @@ gives evidence, and it is the worst morning of his life, because every word of h
 plan, in her own hand, is among the papers on the table, and she says, before anybody asks her, that she wrote it.
 Then the Deputy Director rules, and what he rules depends on the street.
 
-(If they stayed on the island, or went on foot. There is no hearing, because nothing walked out of the gate. Vetch
-has nothing to complain of, and says so, and is not pleased. The Deputy Director's ruling is the same as below,
-and it depends on the street all the same.)
+(If they stayed on the island, there is no hearing. Vetch has nothing to complain of, and says so, and is not
+pleased, and the Deputy Director's ruling is the same as below, depending on the street all the same. If they went
+on foot, nothing walked out of the gate, so the walk and the mile are not tried. The refused order is: Vetch
+repeated Hesk's order to open fire on the section's own channel, and the six refused it in the street. The hearing
+is short, on that one charge, and the ruling on it is the same as below.)
 
 **If Bell Street held.** He reads their report, and rules on the refused order first: it was lawful, and refusing
 it was right, and that is why he changes the Directorate's line in front of them. Major Hesk, whose order was
@@ -12730,7 +12747,8 @@ one, is for whoever gives him the word he writes on the form.
 
 **The six reach level 6.**
 
-(Hope and fear, again: ask each player, as the Induction promised, and keep the answers for Book Two.)
+(Hope and fear, again: ask each player, as the Induction promised, and keep the answers for Book Two. Choose, from
+each answer, one place to put it in front of them: the opening of Book Two is the natural one.)
 
 The next morning there is something for each of them: a memento of Bell Street, and worth having. If the street
 held, it is from the Slope, left at the causeway gate. If it did not, it is from a family whose child one of them
@@ -13878,7 +13896,7 @@ and the secrets keep the times their records give them.)
 | Where it is set | What is written down | Where it is read again |
 | --- | --- | --- |
 | The refit | For each: **what the machine now leans on**, and **signed by day**, **signed at night**, or **refused**; *a change*; *the fall*; *the question* | The Works Yard; the ready room (his answer); the Spoil Heap; Book Two |
-| Playing the enemy | *The exercise:* **won**, **lost with honour**, or **no contact**; *how they played it:* **as soldiers**, **as monsters**, or **as the things really are**; *Oshiro's notebook*; *the one who never fired*; *Thimble's question*; *Kanbara's slip* | The Works Yard; Bell Street, when the Lance walks |
+| Playing the enemy | *The exercise:* **won**, **lost with honour**, or **no contact**; *how they played it:* **as soldiers**, **as monsters**, or **as the things really are**; *Oshiro's notebook*; *the one who never fired*; *Thimble's question*; *Kanbara's slip* | The Works Yard; Bell Street, where Oshiro watches |
 | The test pilot's school | For each: **the trick they learned**, or **the machine they bent**; *Section Four:* **brought**, or **left out**; *Vetch:* **defied** | The ambush; Sports Day; the Works Yard; the ready room; the Spoil Heap |
 | The people who pay | **The clean account**, **the true account**, or **let him speak** | Sports Day; the letter on the Deputy Director's desk, in Chapter 4; Book Two's budget, and the elf's regard |
 | The Blue Pigeon | *The club:* **broken**, **spared**, or **third**; *the list:* **found**; *Suzume:* **an enemy**, or **in their debt**; *the band:* **the elf known**, and **kept**, or **told** | Kiri's card; the cells; Book Two |
@@ -14028,6 +14046,8 @@ Book One hands it, by route, from the record.
   Where it was spared, the gang is its own master still, and leans on whoever it leaned on.
 - **The donors' demand.** The delegation's question grows into a demand to be shown what the makers left: Rupiah's
   to answer, and his to ask of the six (`Kept for later`: The donors want to see alien technology).
+- **The budget.** If the delegation cut it, Hulda Brack's shop has lost a third of its crews, and every refit
+  waits longer for it.
 - **The enemies who got away** come back, each with one new trick: the Soldier, the Anchor, Kiri, Whistle Sanza
   (if he is not in a cell), Lucky Drago and Mr. Pell, who in Book One was only ever glimpsed and left gifts.
 - **The marker is common.** The Young One carries it. So does Reika Asano, and so does a good part of the old
@@ -14341,8 +14361,10 @@ whose office has been sending them on raids all this time.
 
 The benefactors' delegation is chaired this year by a charming industrialist, Mr. Croglang, who thanks the six
 warmly, by name, for whatever the record of Book One says they saved. If they saved nothing, he thanks them all
-the same, warmly and in detail, as a man who has read everything about them, which is worse. He gives everyone he
-meets something they need. Four of your players will hear his voice, and go very still.
+the same, warmly and in detail, as a man who has read everything about them, which is worse. If they fought at his
+broken wall, he thanks them for his drums. If they stood back and let the things drink, he knows exactly what they
+saw in his cold room, and thanks them all the more warmly. He gives everyone he meets something they need. Four of
+your players will hear his voice, and go very still.
 
 (He can step out because he is young. A year of the still has rebuilt him. He is courting the six, because the
 ship's bridge answers people who carry the marker, and he means to own a ship.)
@@ -15740,11 +15762,10 @@ of it.
 
 And when a ship with its crew, its Memory and its eyes opens gently what has been held, everyone comes home. The
 people of the first rift, whose names have been read aloud every summer for two hundred years: at the door an elf
-widow from the Slope is still waiting, and the name she has read aloud every evening walks out to her. The people
-who stood their ground beside it. A very old man who wanted to be a god, if that is where your table sent him,
-coming out into the light with a court waiting for him. And two gods, who have been in the dark since before the
-first city was built. One of them has a theft to answer for. The other has to be told what it was that she
-avenged.
+widow from the Slope is still waiting, and her husband walks out to her. The people who stood their ground beside
+it. A very old man who wanted to be a god, if that is where your table sent him, coming out into the light with a
+court waiting for him. And two gods, who have been in the dark since before the first city was built. One of them
+has a theft to answer for. The other has to be told what it was that she avenged.
 
 And a city. The heart of Azlant is set down whole in the western ocean, with everybody who was standing in it, ten
 thousand years late. Nobody on Golarion is ready for that. What it does to the world is the campaign you run after
