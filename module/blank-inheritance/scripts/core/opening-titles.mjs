@@ -42,6 +42,7 @@
  */
 
 import { SILENCE_DB } from "./audio-mix.mjs";
+import { FIRST_FADE_IN_MS } from "./scene-fade.mjs";
 
 /* ---------------------------------------------------------------------- */
 /*  Versions and the per-player preference                                 */
@@ -583,11 +584,12 @@ export function partLabels(part) {
 }
 
 /**
- * "At its end the overlay fades out over about 1.5 seconds, revealing the
- * episode's first scene." The stylesheet's `.bi-opening.is-revealing` rule
- * carries the same number (pinned by test/tier3-episode-start-contract).
+ * At its end the overlay fades out onto the episode's first scene: the session's first fade in from black, ten seconds,
+ * "really slow" (Ingram, C158: "The first fade in should be 10 seconds long"; core/scene-fade.mjs, which the Book's own
+ * scene changes share). Was 1.5 seconds. The stylesheet's `.bi-opening.is-revealing` rule carries the same number
+ * (pinned by test/tier3-episode-start-contract).
  */
-export const REVEAL_FADE_MS = 1500;
+export const REVEAL_FADE_MS = FIRST_FADE_IN_MS;
 
 /**
  * How a reel ends. A press that named an episode (or a scene) fades out onto

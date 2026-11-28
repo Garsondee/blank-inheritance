@@ -33,7 +33,8 @@ test("runTravelSequence always cues the destination, whether or not the map anim
   assert.match(fn[0], /try\s*\{\s*await animateOnHub\(/, "the animation is no longer wrapped in its own try");
   assert.match(fn[0], /\}\s*catch\s*\(err\)\s*\{/);
   const afterCatch = fn[0].slice(fn[0].indexOf("} catch"));
-  assert.match(afterCatch, /await cueScene\(destinationSceneId,/, "the final cut to the destination no longer runs unconditionally after the catch");
+  // since C158 the cut goes through the table's black curtain (foundry/scene-curtain.mjs)
+  assert.match(afterCatch, /await changeSceneThroughBlack\(destinationSceneId\)/, "the final cut to the destination no longer runs unconditionally after the catch");
 });
 
 test("the hub scene is found by its sourceId flag first, not only by the deterministic id (regression: an ADOPTED hub, e.g. the real Campaign Map, keeps its own foreign id forever)", () => {
@@ -82,8 +83,9 @@ test("convergeTokensOnHub shares the SAME calibration, graph, and hop planning a
 test("convergeTokensOnHub cuts the viewed canvas to the hub itself before moving anything — the exact live bug found 2026-09-23 (tokens moved correctly, but nothing was visible because the viewed scene never changed)", () => {
   const fn = travel.match(/export async function convergeTokensOnHub\([\s\S]*?\n\}/);
   assert.ok(fn, "convergeTokensOnHub is missing");
-  assert.match(fn[0], /await cueScene\(hub\.id, \{ transitionType: "fade", transitionDuration: FADE_MS \}\);/, "no longer cuts the table's own view to the hub before the crossing — the movement would be real but invisible again");
-  assert.match(fn[0], /await wait\(FADE_MS\);/, "no longer waits for the fade-in before the first token starts moving");
+  assert.match(fn[0], /await changeSceneThroughBlack\(hub\.id\);/, "no longer cuts the table's own view to the hub before the crossing — the movement would be real but invisible again");
+  // the curtain (foundry/scene-curtain.mjs) resolves once it has lifted on the GM's screen: awaiting it is the wait for the fade-in
+  assert.ok(fn[0].indexOf("await changeSceneThroughBlack(hub.id)") < fn[0].indexOf("animateTokenAlongHops") || !fn[0].includes("animateTokenAlongHops"), "no longer waits for the fade-in before the first token starts moving");
 });
 
 test("scene-build stamps every real scene with the same locationRef flag travel.mjs and the GM Book both read", () => {

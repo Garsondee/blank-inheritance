@@ -50,7 +50,6 @@ const SOCKET = `module.${MODULE_ID}`;
 const QUERY_PICK = `${MODULE_ID}.cityPick`;
 const QUERY_MINE = `${MODULE_ID}.cityMine`;
 const VAULT_FLAG = "cityPrivate";
-const FADE_MS = 10000;
 const ACTIVITY_THROTTLE_MS = 8000;
 
 export { emptyCityState };
@@ -217,10 +216,11 @@ export function sceneForBrief(briefRef) {
   return scenes.find((s) => s.getFlag(MODULE_ID, "kind") !== "sub") ?? scenes[0] ?? null;
 }
 
+/** The table to a scene through the black curtain (foundry/scene-curtain.mjs; C158: to black and back in five seconds). */
 async function cue(sceneId) {
   if (!sceneId) return;
-  const { cueScene } = await import("./director-panel.mjs");
-  await cueScene(sceneId, { transitionType: "fade", transitionDuration: FADE_MS });
+  const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+  await changeSceneThroughBlack(sceneId);
 }
 
 /**

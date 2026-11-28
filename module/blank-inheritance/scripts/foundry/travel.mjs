@@ -53,15 +53,15 @@ const LOCATION_PATH = (id) => `data/campaign/locations/${id}.json`;
 const HUB_SOURCE_ID = "the-city";
 const TRAVEL_TOKEN_SOURCE_ID = "travel-party-marker";
 
-// road-network-routing.json's own resolved choreography names 10 seconds
-// for each fade. The travel time itself is no longer a fixed budget split
+// road-network-routing.json's own resolved choreography named 10 seconds
+// for each fade; since C158 (bi-92s.4) every change of scene passes through the
+// table's black curtain instead (foundry/scene-curtain.mjs: to black and back in
+// five seconds), which resolves once the curtain has lifted on the GM's screen. The travel time itself is no longer a fixed budget split
 // across however many hops a route happens to have — core/travel-speed.mjs's
 // own per-hop, per-mode duration replaced that 2026-09-23, after a fixed
 // ~8-second total made a genuine ~6km crossing look instantaneous and a
 // genuine 300m one look sluggish (Ingram, live: "it took seconds, yet the
 // tokens had to travel from the edges of the map to the middle").
-const FADE_MS = 10000;
-
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let graphCache = null;
@@ -310,9 +310,8 @@ async function animateOnHub(legs) {
   }
   if (planned.length === 0) return;
 
-  const { cueScene } = await import("./director-panel.mjs");
-  await cueScene(hub.id, { transitionType: "fade", transitionDuration: FADE_MS });
-  await wait(FADE_MS); // let the fade-in land before anything starts moving
+  const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+  await changeSceneThroughBlack(hub.id); // resolves once the curtain has lifted: nothing moves before the map is seen
 
   // Resolve/create every leg's own token FIRST, then announce the whole
   // journey in one Scene flag (foundry/travel-camera.mjs's own
@@ -382,12 +381,11 @@ export async function convergeTokensOnHub(moves) {
   if (planned.length === 0) return;
 
   // Already on the map (a departure is played there: design/world-map-destinations.md)?
-  // Then the table is watching already, and a ten-second fade into the scene it
-  // is looking at would only be ten seconds of nothing after the GM pressed Go.
+  // Then the table is watching already, and a fade into the scene it is
+  // looking at would only be seconds of nothing after the GM pressed Go.
   if (game.scenes.active?.id !== hub.id) {
-    const { cueScene } = await import("./director-panel.mjs");
-    await cueScene(hub.id, { transitionType: "fade", transitionDuration: FADE_MS });
-    await wait(FADE_MS);
+    const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+    await changeSceneThroughBlack(hub.id);
   }
 
   // Same "announce the whole journey once, before anything moves" contract
@@ -423,8 +421,8 @@ export async function runTravelSequenceForPositions(fromPosition, toPosition, de
   } catch (err) {
     console.warn("Blank Inheritance | Map travel failed -- cutting straight to the destination:", err);
   }
-  const { cueScene } = await import("./director-panel.mjs");
-  await cueScene(destinationSceneId, { transitionType: "fade", transitionDuration: FADE_MS });
+  const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+  await changeSceneThroughBlack(destinationSceneId);
 }
 
 export async function runTravelSequence(fromLocationRef, toLocationRef, destinationSceneId) {
@@ -434,6 +432,6 @@ export async function runTravelSequence(fromLocationRef, toLocationRef, destinat
   } catch (err) {
     console.error("Blank Inheritance | Travel animation failed — cutting straight to the destination instead:", err);
   }
-  const { cueScene } = await import("./director-panel.mjs");
-  await cueScene(destinationSceneId, { transitionType: "fade", transitionDuration: FADE_MS });
+  const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+  await changeSceneThroughBlack(destinationSceneId);
 }

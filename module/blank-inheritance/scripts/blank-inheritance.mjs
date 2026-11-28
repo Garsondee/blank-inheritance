@@ -102,6 +102,7 @@ import { registerSceneRetry } from "./foundry/scene-retry.mjs";
 import { registerTravelTrailHook } from "./foundry/travel-trail.mjs";
 import { mountSessionRail, noteSceneActivated, refreshSessionRail, registerSessionRailSettings } from "./foundry/session-rail.mjs";
 import { playOpeningForTable, registerOpeningSocket, registerOpeningTitleSettings } from "./foundry/opening-titles.mjs";
+import { registerSceneCurtain } from "./foundry/scene-curtain.mjs";
 import { playersWhoCanBrowseFiles } from "./core/file-exposure.mjs";
 import { registerNotebook, startNotebook } from "./foundry/notebook.mjs";
 import { registerObjectives, remountObjectives, startObjectives } from "./foundry/objectives.mjs";
@@ -527,6 +528,13 @@ Hooks.once("ready", async () => {
     registerOpeningSocket();
   } catch (err) {
     console.error("Blank Inheritance | Could not open the opening-titles socket:", err);
+  }
+
+  // The black curtain a change of scene passes through (C158, bi-92s.4): every client hears the GM begin one.
+  try {
+    registerSceneCurtain();
+  } catch (err) {
+    console.error("Blank Inheritance | Could not open the scene curtain's socket:", err);
   }
 
   // Departures: players send their picks to the active GM (CONFIG.queries),

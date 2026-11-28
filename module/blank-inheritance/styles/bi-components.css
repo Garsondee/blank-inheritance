@@ -10230,7 +10230,7 @@
    reduced-motion opening dissolves its own cuts, and a black screen cut
    straight to a bright scene is the harsher change of the two. */
 .bi-opening.is-revealing {
-  transition-duration: 1500ms;
+  transition-duration: 10000ms;
   pointer-events: none;
 }
 .bi-opening__video {

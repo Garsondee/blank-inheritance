@@ -208,5 +208,5 @@ test("a timeline of one leg plays just that leg", () => {
 test("the speeds offered include real time and are in order; a scene cut also costs the table its fade, which is reported and never played", () => {
   assert.ok(SPEEDS.includes(1));
   assert.deepEqual([...SPEEDS], [...SPEEDS].sort((a, b) => a - b));
-  assert.equal(CUT_LEAD_SECONDS, 10);
+  assert.equal(CUT_LEAD_SECONDS, 5, "the curtain between scenes: to black and back in five seconds (C158)");
 });

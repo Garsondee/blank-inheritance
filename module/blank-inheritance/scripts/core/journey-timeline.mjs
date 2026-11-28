@@ -13,8 +13,8 @@ import { pointAtDistance, polylineUpTo } from "./journey-draw.mjs";
 
 /** The pause at the end of each step in a playlist, in ms. */
 export const DWELL_MS = 900;
-/** What the table also sits through before a scene cut's walk begins: the fade to the map (foundry/travel.mjs FADE_MS, 10 s). Reported, never played. */
-export const CUT_LEAD_SECONDS = 10;
+/** What the table also sits through before a scene cut's walk begins: the curtain to the map (core/scene-fade.mjs, to black and back in 5 s). Reported, never played. */
+export const CUT_LEAD_SECONDS = 5;
 export const SPEEDS = Object.freeze([0.5, 1, 2, 4, 8]);
 
 const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
