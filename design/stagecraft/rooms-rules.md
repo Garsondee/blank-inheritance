@@ -436,3 +436,22 @@ the quay.** I recommend the Plot Agent read their table that way.
 - **§4.7, a danger round:** about a minute; one move and one task; no activities; Seek pressed by the GM; Hustle
   gives two moves and no task.
 - **§3.2, one activity,** and a second only for the five feats in question 11.
+
+## 5. One look, one roll (`rooms.md` §4.4), confirmed (28 November, bi-lh3)
+
+**Confirmed, with three points made exact.** The rule is GM Core's own. Its example for Search (pg. 42) is an area
+with a secret door of DC 30 and a trap of DC 25, and a Searching character whose one Perception result of 28 finds
+the trap and not the door. One result is compared against every hidden thing in the area, hazards among them, and
+the door needs another Search for another chance. Hazards (pg. 102) are rolled for each PC on first entering the
+area when they need no minimum proficiency, and only for somebody Searching, of the rank they need, when they do.
+So a character's one look in a room is one roll, compared against everything they are entitled to notice there.
+
+- **The look is a Searcher's first round Searching in that room,** not their first round in it. Somebody who came in
+  doing something else, and Searches there later, gets their look then.
+- **The second round, for *only by a thorough search*, is a new look at those things only.** It is not a second
+  chance at what the first roll missed: that needs another way (pg. 42), which is the GM's press, *search again,
+  another way*.
+- **A non-Searcher's look is once a hazard,** on first entering its room, against the hazards that need no minimum
+  proficiency, whatever round it is. Coming back into the room is not a new look.
+
+A Seek in a danger round is an action, and a new roll, as the packs have it.

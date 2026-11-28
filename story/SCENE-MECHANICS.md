@@ -76,7 +76,7 @@ few lines under it, each with a lead-in of its own.
 | **Clue** | something the players can learn | what it is | Roads (each way to it); Points to (where it leads) |
 | **Handout** | something put into the players' hands | when, and to whom | What it does (a key, a manual, a mystery) |
 | **Want** | a small want somebody has, written as a quest | who asks | Done (what done looks like); Gives (a boon on SF2E's own terms, or a warmer attitude) |
-| **Place** | a place keyed room by room | the place, and how many rooms | one line for each room, in order: what is there, who is there and what they do when they start to lose, any hazard, and what is found, with the check that finds it |
+| **Place** | the mechanics of a place keyed room by room; its story is the scene's rooms table (`design/stagecraft/rooms.md` §8.2) | the place, its floors and rooms, and what a round is: *a round is ten minutes*, or *a round is the fire's, about a minute*, naming the Hazard or the Clock that drives it | one line for each room, in the rooms table's order, led by its label (*Nothing to find.* for a room with nothing): Hidden (each hidden thing and hidden way, with what finds it: a DC, a Hazard's or a hider's Stealth DC, or a Knows; *only by a thorough search* where it applies), Investigate (a secret Check of this card), Magic, Environment and Notice (who could notice an intruder, by name; *a crowd* where ten or more stand), each only where there is one |
 | **Item** | something the six can take: a find, a gift, a beaten foe's kit, winnings | what it is, how many, its level and its price, as `Two medpatches (commercial), level 1, 30 credits each`; `counted at half` for archaic gear or a lower-level item given as currency | Why here; Found (in plain sight, or a check with its DC and its four results); Taken (by whom, and how: a Give card, a crate, a beaten foe); Later (a scene where it could be useful, if used creatively) |
 | **Pays** | what the scene gives that is not already a landing | a level at its milestone, treasure, a boon, a hero point: never XP, since the six level by milestone only (D147) | |
 
@@ -191,6 +191,13 @@ tables wherever `reference/` is present.
 - That no card pays XP: the six level by milestone only (D147), so a scene pays a level at its milestone, treasure, a
   boon, standing or a hero point.
 - That every Item has a price that can be read.
+- That a scene's rooms table and its Place piece agree (R1, built 28 November; warn-only, by her yes, C149): the same
+  rooms with the same labels in the same order, and the counts the first line gives; every room that starts hidden,
+  and every way marked *(hidden)*, with a Hidden entry that says what finds it; every Investigate a secret Check of the
+  card with its four results; every name under Notice a Person or Foe with a Statblock line; a round said, a danger's
+  naming a Hazard or a subsystem the card has; and no skill with a DC in the rooms table. Each DC in the Place piece is
+  judged against GM Core as every other is. It judges the form, never the story (C155). The rules behind it are
+  `design/stagecraft/rooms-rules.md`.
 
 **Across a level** (built 25 November, bi-a67.68; cut to the gear on 28 November, C155). `node tools/plot.mjs level
 <n|all>` sums the six's gear at each level by its three roads, as ruled (`references/GM-CORE.md`, direction 13):

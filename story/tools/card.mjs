@@ -341,9 +341,253 @@ function readPiece(node, card) {
 
   if (piece.kind === 'Place') {
     const rooms = new RegExp(`\\b(\\d+|${COUNT_WORD})\\s+rooms?\\b`, 'i').exec(piece.first);
-    piece.rooms = { said: rooms ? numberOf(rooms[1]) : null, listed: piece.lines.length };
+    const floors = new RegExp(`\\b(\\d+|${COUNT_WORD})\\s+floors?\\b`, 'i').exec(piece.first);
+    piece.rooms = { said: rooms ? numberOf(rooms[1]) : null, listed: piece.lines.length, floors: floors ? numberOf(floors[1]) : null };
+    const round = /\ba round is\s+(.+?)(?:\.\s|\.$|;|$)/i.exec(piece.first);
+    piece.round = round ? round[1].trim() : null;
+    const danger = piece.round ? /^(?:the\s+|an?\s+)?(.+?)['’]s\b/i.exec(piece.round) : null;
+    piece.danger = danger ? danger[1].trim() : null;
+    piece.keyed = piece.lines.map((l) => ({
+      label: l.lead, text: l.text,
+      parts: l.items.map((p) => ({ lead: p.lead, text: p.text, hidden: /^hidden$/i.test(p.lead) ? readHidden(p.text) : null })),
+    }));
   }
   return piece;
+}
+
+// ---------------------------------------------------------------- rooms: the story's table and the card's Place (R1)
+//
+// A scene keyed room by room is written twice, each fact once (design/stagecraft/rooms.md §8.2; the rules are
+// design/stagecraft/rooms-rules.md §2): its story in a rooms table, by the Plot Agent, and its mechanics in the card's
+// Place piece, by the Rules Agent. R1 holds the two together. It warns and never fails (her yes, C149), and it judges
+// the form, never the story (C155).
+
+/** The five parts a room's line may have under it in a Place piece. */
+export const ROOM_PARTS = ['Hidden', 'Investigate', 'Magic', 'Environment', 'Notice'];
+/** The floors a rooms table names (rooms.md §8.2); "Every floor" and "Outside" are not floors of their own. */
+export const FLOORS = ['cellar', 'ground', 'first', 'second', 'third', 'top', 'roof'];
+const COLUMNS = { room: /^room$/i, floor: /^floor$/i, leads: /^(leads to|connects to)$/i, find: /^(to find|what can be searched)$/i,
+  starts: /^starts$/i };
+const REF = /\b(Hazard|Person|Foe|Knows|Check|Clock) · (.+?)(?=[;,]|(?<!\b(?:Mr|Mrs|Ms|Dr|St))\.(?:\s|$)|\s+or\s|$)/g;
+const unmark = (s) => tidy(String(s ?? '').replace(/\*+/g, ''));
+const cellsOf = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+
+/** The pieces and gallery entries a piece of text names: "Knows · The coal door" -> [{ kind: 'Knows', name: 'The coal door' }]. */
+export function refsIn(text) {
+  return [...tidy(text).matchAll(REF)].map((m) => ({ kind: m[1], name: m[2].trim() }));
+}
+
+/**
+ * A room's Hidden part: "The coal door: Perception, standard (18), found by searching; or Knows · The coal door"
+ * -> [{ name: 'The coal door', finder: 'Perception, standard (18), found by searching; or Knows · The coal door' }].
+ * Semicolons part the things; a part with no "name:" before it (an "or ...") carries on the thing before.
+ */
+export function readHidden(text) {
+  const out = [];
+  for (const seg of tidy(text).replace(/\.$/, '').split(/\s*;\s*/).filter(Boolean)) {
+    const m = /^([^:]+):\s*(.*)$/.exec(seg);
+    if (m && !/^or\b/i.test(seg)) out.push({ name: m[1].trim(), finder: m[2].trim() });
+    else if (out.length) out[out.length - 1].finder += `; ${seg}`;
+    else out.push({ name: '', finder: seg });
+  }
+  return out;
+}
+
+/** A way in a rooms table's Leads to: "the quay, by the coal door (hidden)" -> { to: 'the quay', by: 'the coal door', hidden: true }. */
+function readWay(seg) {
+  const text = unmark(seg);
+  const by = /\bby\s+(.+?)\s*(?:\(|$)/i.exec(text);
+  return { text, to: text.replace(/\(.*?\)/g, '').replace(/,?\s+by\s+.*$/i, '').trim(), by: by ? by[1].trim() : null,
+    hidden: /\(hidden\)/i.test(text), locked: /\(locked\)/i.test(text) };
+}
+
+/**
+ * Every rooms table in a piece of text: a Markdown table whose first column is Room. Each row keeps its label (the
+ * bold in the Room cell), its floor, its ways out, what there is to find, how it starts, and every cell, for R1.
+ * The older columns of C144 (Connects to, What can be searched) are read as Leads to and To find.
+ */
+export function readRoomsTables(text) {
+  const lines = String(text ?? '').replace(/\r\n/g, '\n').split('\n');
+  const tables = [];
+  for (let i = 0; i < lines.length - 1; i += 1) {
+    if (!/^\s*\|/.test(lines[i]) || !/^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) continue;
+    const head = cellsOf(lines[i]).map(unmark);
+    if (!COLUMNS.room.test(head[0] || '')) continue;
+    const col = Object.fromEntries(Object.entries(COLUMNS).map(([k, re]) => [k, head.findIndex((h) => re.test(h))]));
+    const rows = [];
+    let j = i + 2;
+    for (; j < lines.length && /^\s*\|/.test(lines[j]); j += 1) {
+      const cells = cellsOf(lines[j]);
+      const at = (k) => (col[k] >= 0 ? cells[col[k]] ?? '' : null);
+      const bold = /\*\*(.+?)\*\*/.exec(cells[0] || '');
+      const starts = at('starts');
+      rows.push({
+        line: j, label: unmark(bold ? bold[1] : cells[0]), floor: at('floor') == null ? null : unmark(at('floor')),
+        ways: at('leads') == null ? [] : unmark(at('leads')).split(/\s*;\s*/).filter(Boolean).map(readWay),
+        find: at('find') == null ? '' : unmark(at('find')), starts: starts == null ? null : unmark(starts),
+        hidden: starts != null && /^hidden\b/i.test(unmark(starts)),
+        cells: cells.map((c, k) => ({ column: head[k] ?? '', text: unmark(c) })),
+      });
+    }
+    tables.push({ line: i, columns: head, rows });
+    i = j - 1;
+  }
+  return tables;
+}
+
+/** The floors a rooms table's rows stand on, each once: "Cellar", "Ground", ... ("Every floor" and "Outside" add none). */
+export function floorsOf(rows) {
+  const seen = new Set();
+  for (const r of rows) {
+    const f = String(r.floor ?? '').toLowerCase();
+    if (!f || /\bevery floor\b/.test(f) || /^outside\b/.test(f)) continue;
+    for (const w of FLOORS) if (new RegExp(`\\b${w}\\b`).test(f)) seen.add(w);
+  }
+  return [...seen];
+}
+
+const sameName = (a, b) => { const x = nameKey(a); const y = nameKey(b); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
+
+/** R1's seven tests (rooms-rules.md §2) for one card, as warnings. */
+function judgeRooms(card, ctx, add) {
+  const places = card.pieces.filter((p) => p.kind === 'Place');
+  const tables = card.roomsTables || [];
+  const r1 = (code, msg, piece) => add('warning', code, msg, { rule: 'R1', ...(piece ? { piece: piece.label } : {}) });
+  const gallery = Array.isArray(ctx.gallery) ? ctx.gallery : null;
+  const checks = card.pieces.filter((p) => p.kind === 'Check');
+  const knows = card.pieces.filter((p) => p.kind === 'Knows');
+
+  // 7. No numbers in the story: a skill with a DC in the rooms table belongs in the card.
+  for (const t of tables) for (const r of t.rows) {
+    const dcs = r.cells.slice(1).flatMap((c) => readDcs(c.text, card).map((d) => ({ ...d, column: c.column })));
+    const bare = r.cells.slice(1).filter((c) => /\bDC\s*\d+/i.test(c.text) && !dcs.some((d) => d.column === c.column));
+    for (const d of dcs) r1('rooms-story', `the rooms table's ${r.label} has "${d.text}" in ${d.column}: a skill and a DC belong in the card's Place piece`);
+    for (const c of bare) r1('rooms-story', `the rooms table's ${r.label} has a DC in ${c.column}: it belongs in the card's Place piece`);
+  }
+
+  if (places.length && !tables.length) r1('rooms', `${places[0].label} keys rooms, and the scene's story has no rooms table`, places[0]);
+  if (tables.length && !places.length) r1('rooms', 'the scene has a rooms table, and its card no Place piece: the mechanics of its rooms');
+  if (places.length && tables.length && places.length !== tables.length) {
+    r1('rooms', `the scene has ${tables.length} rooms table${tables.length > 1 ? 's' : ''} and ${places.length} Place piece${places.length > 1 ? 's' : ''}: one of each for each place, in the same order`);
+  }
+
+  places.forEach((place, n) => {
+    const table = tables[n];
+    const keyed = place.keyed || [];
+
+    // 6. A round is said, and a danger's round names a Hazard or a subsystem the card has.
+    if (!place.round) r1('rooms-round', `${place.label}'s first line does not say what a round is: "a round is ten minutes", or "a round is the fire's, about a minute"`, place);
+    else if (place.danger) {
+      const known = [
+        ...card.pieces.filter((p) => p.kind === 'Fight').flatMap((p) => (p.foes || []).filter((f) => f.hazard).map((f) => f.name)),
+        ...card.pieces.filter((p) => SUBSYSTEMS.includes(p.kind)).map((p) => p.name),
+        ...(gallery ? gallery.filter((e) => e.kind === 'Hazard').map((e) => e.name)
+          : refsIn([place.first, ...keyed.flatMap((k) => k.parts.map((p) => p.text))].join('; ')).filter((r) => r.kind === 'Hazard' || r.kind === 'Clock').map((r) => r.name)),
+      ];
+      if (!known.some((k) => sameName(k, place.danger))) {
+        r1('rooms-round', `${place.label}: a round is "${place.round}", and the card has no Hazard, fight hazard or subsystem called "${place.danger}" to drive it`, place);
+      }
+    }
+
+    // The form of each room's line.
+    for (const k of keyed) {
+      if (!k.label) r1('rooms', `${place.label}: a room's line has no label in bold`, place);
+      if (!k.text && !k.parts.length) r1('rooms', `${place.label}: ${k.label} gives nothing; write "Nothing to find." for a room with nothing`, place);
+      for (const p of k.parts) {
+        if (!ROOM_PARTS.some((x) => x.toLowerCase() === p.lead.toLowerCase())) {
+          r1('rooms', `${place.label}: ${k.label} has "${p.lead || p.text.slice(0, 30)}", which is not one of a room's parts (${ROOM_PARTS.join(', ')})`, place);
+        }
+      }
+    }
+
+    // 1. The same rooms, with the same labels, in the same order, and the counts the first line gives.
+    if (table) {
+      const tl = table.rows.map((r) => r.label);
+      const pl = keyed.map((k) => k.label);
+      const missing = tl.filter((l) => !pl.some((x) => nameKey(x) === nameKey(l)));
+      const extra = pl.filter((l) => !tl.some((x) => nameKey(x) === nameKey(l)));
+      if (missing.length) r1('rooms', `${place.label} does not key ${andList(missing.map((l) => `"${l}"`))}, which the rooms table has`, place);
+      if (extra.length) r1('rooms', `${place.label} keys ${andList(extra.map((l) => `"${l}"`))}, which the rooms table does not have`, place);
+      if (!missing.length && !extra.length && tl.some((l, i) => nameKey(l) !== nameKey(pl[i]))) {
+        r1('rooms', `${place.label} keys its rooms in another order than the rooms table: ${tl.join(', ')}`, place);
+      }
+      if (place.rooms.said != null && place.rooms.said !== tl.length && place.rooms.said === place.rooms.listed) {
+        r1('rooms', `${place.label} says ${place.rooms.said} rooms, and the rooms table has ${tl.length}`, place);
+      }
+      const floors = floorsOf(table.rows);
+      if (place.rooms.floors != null && floors.length && place.rooms.floors !== floors.length) {
+        r1('rooms', `${place.label} says ${place.rooms.floors} floors, and the rooms table stands on ${floors.length} (${floors.join(', ')})`, place);
+      }
+    }
+
+    // 2. Every hidden thing has what finds it, and is named as the table names it.
+    const lineOf = (label) => keyed.find((k) => nameKey(k.label) === nameKey(label));
+    const hiddenIn = (k) => (k ? k.parts.filter((p) => p.hidden).flatMap((p) => p.hidden) : []);
+    const allHidden = keyed.flatMap((k) => hiddenIn(k).map((h) => ({ ...h, room: k.label })));
+    if (table) {
+      for (const r of table.rows) {
+        const own = hiddenIn(lineOf(r.label));
+        if (r.hidden && !own.length && !allHidden.some((h) => sameName(h.name, r.label))) {
+          r1('rooms-hidden', `${place.label}: ${r.label} starts hidden, and no Hidden entry says what finds it`, place);
+        }
+        for (const w of r.ways.filter((x) => x.hidden)) {
+          if (!own.some((h) => sameName(h.name, w.by || '') || sameName(h.name, w.to))) {
+            r1('rooms-hidden', `${place.label}: ${r.label}'s way to ${w.to}${w.by ? `, by ${w.by},` : ''} is hidden, and ${r.label}'s line has no Hidden entry for it`, place);
+          }
+        }
+      }
+    }
+    for (const h of allHidden) {
+      const what = h.name ? `${h.room}'s ${h.name}` : `${h.room}: a hidden thing`;
+      if (!h.name) r1('rooms-hidden', `${place.label}: ${h.room} has a Hidden entry with no name; write "The coal door: ..."`, place);
+      const refs = refsIn(h.finder);
+      const dc = readDcs(h.finder, card).some((d) => d.dc != null);
+      const stealth = /\bStealth DC\b/i.test(h.finder) && refs.some((x) => ['Hazard', 'Foe', 'Person'].includes(x.kind));
+      const other = refs.some((x) => x.kind === 'Knows' || x.kind === 'Check');
+      if (!dc && !stealth && !other) {
+        r1('rooms-hidden', `${place.label}: ${what} does not say what finds it: a DC as "Perception, hard (20)", "Hazard · <name>, its Stealth DC", "Person · <name>, the hider's Stealth DC", or a Knows`, place);
+      }
+      for (const x of refs) {
+        if (x.kind === 'Knows' && !knows.some((p) => nameKey(p.name) === nameKey(x.name))) r1('rooms-hidden', `${place.label}: ${what} is found by Knows · ${x.name}, which the card does not have`, place);
+        if (x.kind === 'Check' && !checks.some((p) => nameKey(p.name) === nameKey(x.name))) r1('rooms-hidden', `${place.label}: ${what} is found by Check · ${x.name}, which the card does not have`, place);
+        if (gallery && ['Hazard', 'Foe', 'Person'].includes(x.kind) && !findEntry(ctx, x.name, [x.kind])) r1('rooms-hidden', `${place.label}: ${what} names ${x.kind} · ${x.name}, which the gallery does not have`, place);
+      }
+      if (table && h.name) {
+        const row = table.rows.find((r) => nameKey(r.label) === nameKey(h.room));
+        const named = [row?.find, ...(row?.ways || []).flatMap((w) => [w.to, w.by]), ...table.rows.map((r) => r.label)].filter(Boolean);
+        if (row && !named.some((t) => sameName(t, h.name))) {
+          r1('rooms-hidden', `${place.label}: ${what} is not named in the rooms table's ${row.label} (its To find or Leads to)`, place);
+        }
+      }
+    }
+
+    // 3. Every DC in range: each DC in the Place piece is in its dcs, judged by judgeCard as every piece's is.
+
+    // 4. Investigate is whole: a secret Check of this card (its four results are the Check's own test).
+    for (const k of keyed) for (const p of k.parts.filter((x) => /^investigate$/i.test(x.lead))) {
+      const named = refsIn(p.text).filter((x) => x.kind === 'Check');
+      if (!named.length) r1('rooms-investigate', `${place.label}: ${k.label}'s Investigate names no Check; write "Check · <name>", a secret Check of this card`, place);
+      for (const x of named) {
+        const c = checks.find((q) => nameKey(q.name) === nameKey(x.name));
+        if (!c) r1('rooms-investigate', `${place.label}: ${k.label}'s Investigate names Check · ${x.name}, which the card does not have`, place);
+        else if (c.roll !== 'secret') r1('rooms-investigate', `${place.label}: ${k.label}'s Investigate is ${c.label}, which is not rolled in secret`, place);
+      }
+    }
+
+    // 5. Notice names somebody real: a Person or Foe whose statblock holds the Perception DC.
+    if (gallery) {
+      for (const k of keyed) for (const p of k.parts.filter((x) => /^notice$/i.test(x.lead))) {
+        const names = p.text.replace(/\([^)]*\)/g, '').replace(/\.$/, '').split(/\s*;\s*|,\s+|\s+and\s+/).map((s) => s.replace(/^(?:Person|Foe) · /, '').trim())
+          .filter((s) => s && !/^an?\s+crowd$/i.test(s));
+        for (const name of names) {
+          const e = findEntry(ctx, name, ['Person', 'Foe', 'Group']);
+          if (!e) r1('rooms-notice', `${place.label}: ${k.label}'s Notice names "${name}", and the gallery has no Person or Foe of that name`, place);
+          else if (e.kind === 'Group') r1('rooms-notice', `${place.label}: ${k.label}'s Notice names ${e.name}, a Group: name the Person or Foe whose Perception DC it uses`, place);
+          else if (e.statblock == null) r1('rooms-notice', `${place.label}: ${k.label}'s Notice names ${e.kind} · ${e.name}, who has no Statblock line to hold the Perception DC`, place);
+        }
+      }
+    }
+  });
 }
 
 /**
@@ -365,7 +609,7 @@ export function parseCard(text) {
   const card = {
     line: at, head: tidy(head), kind: parts[0] || '', level: lv ? levelOf(lv[1]) : null,
     players: pl ? numberOf(pl[1]) ?? 6 : 6, system: parts.some((p) => /\bPF2E\b/.test(p)) ? 'PF2E' : 'SF2E',
-    pieces: [], problems: [],
+    pieces: [], problems: [], roomsTables: readRoomsTables(lines.slice(0, at).join('\n')),
   };
   if (card.level === null) card.problems.push({ code: 'level', msg: 'the card does not say its level, as "· level 1 ·"' });
   else if (!dcRange(card.level)) card.problems.push({ code: 'level', msg: `level ${card.level} is not a level GM Core gives DCs for` });
@@ -513,6 +757,8 @@ export function judgeCard(card, ctx = {}, sectionId = '') {
       add('warning', 'rooms', `${piece.label} says ${piece.rooms.said} rooms and keys ${piece.rooms.listed}`, at);
     }
   }
+
+  judgeRooms(card, ctx, add);
 
   for (const e of statted.values()) {
     if (e.statblock == null) add('error', 'statblock', `${e.kind} · ${e.name} has no Statblock line in the gallery: where its statblock is, or "Wanted"`);
