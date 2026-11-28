@@ -33,8 +33,9 @@
   // Ingram: "it needs life and a bit more randomness". The motion is the pure module's; here it is only played out:
   // each point broadcast with User#broadcastActivity({cursor}), timed by a worker clock (a hidden page's own timers
   // can be slowed to once a minute by Chrome; a worker's are not).
-  let C = null;
+  let C = null, Cam = null;
   try { C = await import(`${BELL_URL}/lib/cursor.mjs`); } catch (err) { console.warn("Watcher | cursor module not loaded; plain glides", err); }
+  try { Cam = await import(`${BELL_URL}/lib/camera.mjs`); } catch (err) { console.warn("Watcher | camera module not loaded; no pulls", err); }
   const clock = (() => {
     try {
       const w = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
@@ -74,6 +75,28 @@
     tok(ref).setTarget(true, { releaseOthers: true, groupSelection: false });
   }
   function untarget() { for (const t of [...game.user.targets]) t.setTarget(false, { releaseOthers: false, groupSelection: false }); }
+
+  // ---- The camera (tools/live-play/camera.mjs): Ingram, "so that the cameras of all the players are positioned to
+  // see the action". The hand goes there first, then Foundry's pull ping pans every screen (canvas.ping, pull: true).
+  let lastPull = null;
+  async function pull(point, reason = "turn") {
+    if (!Cam || !point || !canvas.dimensions.rect.contains(point.x, point.y)) return "no pull";
+    const d = Cam.shouldPull(lastPull, { point, reason }, Date.now());
+    if (!d.pull) return d.why;
+    await glide(point);
+    await sleep(150 + Math.random() * 200);
+    canvas.ping(point, { pull: true, style: CONFIG.Canvas.pings.types.PULL, zoom: Cam.pullZoom(canvas.scene?.initial?.scale) });
+    lastPull = { x: point.x, y: point.y, at: Date.now() };
+    mouse = { x: point.x, y: point.y };
+    await sleep(CONFIG.Canvas.pings.pullSpeed + 300);
+    return "pulled: " + reason;
+  }
+  /** An enemy's turn begins: claim it (no doorbell for it), pull every camera to it, and rest the hand on it. */
+  async function beginTurn(ref) {
+    const t = tok(ref);
+    claim();
+    return act(async () => { const why = await pull({ x: t.center.x, y: t.center.y }, "turn"); await beat(600); return why; });
+  }
 
   /** What the idle hand may look at: whoever acts, who acts next, who last moved, any visible token. */
   let recent = null;
@@ -232,6 +255,9 @@
         const p = gr.getTopLeftPoint(b); out.push({ x: p.x, y: p.y });
       }
       if (!out.length) return { moved: 0, completed: true };
+      // A long move (over three squares): frame where it starts and ends before it goes.
+      const endP = out[out.length - 1];
+      if (cost > 3 * step) await pull(Cam ? Cam.framePoint(t.center, { x: endP.x + t.w / 2, y: endP.y + t.h / 2 }) : null, "move");
       await point(t); await sleep(400);
       const completed = await t.document.move(out, { showRuler: true });
       // move() can resolve before the new position lands (seen locally, 2026-11-28): wait for it and the animation,
@@ -259,6 +285,7 @@
         const reach = t.actor.getReach({ action: "attack", weapon: s.item }) ?? 5;
         if (t.distanceTo(tgt, { reach }) > reach) return { error: `${tgt.name} is ${t.distanceTo(tgt)} ft away, beyond ${reach} ft reach` };
       }
+      await pull(Cam ? Cam.framePoint(t.center, tgt.center) : null, "attack");
       await target(tgt); await sleep(700);
       const roll = await s.variants[variant].roll({ event: ev("check"), target: tgt });
       if (!roll) return { error: "no roll (out of range, or cancelled)" };
@@ -372,7 +399,7 @@
 
   window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, endTurn,
     beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
-    claim, ring, ringForTurn, armed, turnKey, noteRecent: (id) => { if (id) recent = id; } };
+    claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, noteRecent: (id) => { if (id) recent = id; } };
   idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");
 })();

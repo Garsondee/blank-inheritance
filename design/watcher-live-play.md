@@ -38,11 +38,20 @@ never switched on in the live page. Now:
   in every sample. Each player's Foundry eases the cursor a tenth of the way to each new point per frame, which softens
   the curves a little and keeps every motion smooth.
 
-## 3. The camera (planned)
+## 3. The camera (built, A2, 28 November)
 
 Her ask: use Foundry's pull-everyone's-view ping during my turns, "so that the cameras of all the players are
-positioned to see the action". Done by `canvas.ping(point, {pull: true})` (what shift-click does), at the start of each
-enemy turn on that enemy, and on the target before an attack. Not on every step.
+positioned to see the action". Built:
+- The policy is a pure module, `tools/live-play/camera.mjs` (tested in `test/tier1-watcher-camera.test.mjs`): a pull
+  at the start of each enemy turn (`W.beginTurn`), before an attack (framed between attacker and target when both
+  fit, else on the target), and before a move of more than three squares (framing its start and end). Never two
+  pulls within 2.5 s (except a new turn), never to where everyone already looks.
+- The hand glides to the spot first, then `canvas.ping(point, {pull: true})` pans every screen, hers included.
+  Foundry pulls everyone to the zoom the ping names, so it names a steady table zoom (the scene's opening zoom, kept
+  between 0.5 and 1.25, else 0.85), never the agent's own.
+- Proved from a player's seat in the local world (a headless player, 50 s): its view, parked at (200, 200) at zoom
+  0.4, was pulled to the far token (3570, 2310) at zoom 0.85, then to the exact midpoint of a framed attack (770, 630);
+  a third pull 2 s later was held back as too soon.
 
 ## 4. Walls, rooms, doors, and enemies who can't see anyone (planned)
 

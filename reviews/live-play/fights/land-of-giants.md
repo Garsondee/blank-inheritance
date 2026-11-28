@@ -47,8 +47,10 @@ Perception all match her world; no elite or weak adjustment. Read the compendium
   immune visual (it has no eyes: it can't be fooled by sight, nor see a flier). Land 25, burrow 40. Athletics +5,
   Stealth +4.
   - Mouth +6 melee, 1d4+2 piercing. Spitting Teeth +6, range 40, agile (MAP -4/-8), 1d4 piercing.
-  - Bursting Rubble (2 actions): burrows up to its Speed (its burrow Speed, 40 ft: the GM's reading in the first test)
-    and surfaces; every creature adjacent when it ends makes a DC 13 Reflex save or is knocked prone.
+  - Burrow (1 action): 40 ft through the ground.
+  - Bursting Rubble (2 actions): burrows up to its **land Speed, 25 ft** (ruling 2 below), and surfaces; every creature
+    adjacent when it ends makes a DC 13 Reflex save or is knocked prone. So in one turn: Burrow 40 ft, then Bursting
+    Rubble 25 ft more (65 ft in all). The first test's 35 ft Bursting Rubble was 10 ft too far.
 
 ## The PCs (hers to play; what the enemies must reckon with)
 - **Dae** (lvl 3 Pahtra Solarian): HP 41, AC 19, F+8 R+9 W+7, Speed 30. Unarmed +9 (agile, finesse, nonlethal), Solar
@@ -79,14 +81,16 @@ Perception all match her world; no elite or weak adjustment. Read the compendium
 - **Reality-Warped Khefak.** A scrap-eating beast warped by stray magic, hungry and territorial. It wants the closest
   soft thing, and it likes to hold its prey (Grab). It fears fire and being outnumbered when hurt: below 8 HP it climbs
   into the east trees and away. Clicks, hisses, the crackle of its tail.
-- **Drillworm.** An animal ambusher that hunts by tremor. It goes for whoever stands still on the ground with others
-  near (more creatures to knock down). It flees (burrows away) at 3 HP or less. What tremorsense can and can't
-  feel: look it up in the SRD before relying on it. Grinding, the rumble of earth.
+- **Drillworm.** An animal ambusher that hunts by tremor. It goes for whoever **moved** on the ground (it senses
+  nothing else: ruling 1), best where others moved near them too (more creatures to knock down). It flees (burrows
+  away) at 3 HP or less. Grinding, the rumble of earth.
 
 ## The opening plan (round 1)
-- **Drillworm:** Bursting Rubble, surfacing where it touches two PCs if the save request can catch them both (Dae and
-  Chk Chk stand two squares apart: c15r24 or c15r25 touches both, 45-50 ft, so only if its burrow reaches; otherwise
-  beside Chk Chk, the weaker save). Then bite whoever fell prone; if nobody did, bite the weakest it touches.
+- **Drillworm:** it senses only PCs who moved (ruling 1), so in round 1, before anyone has moved, it may sense nobody:
+  then it Burrows 40 ft toward the noise of the fight (the trail between the groups) and waits under the ground.
+  Once PCs move: Burrow 40 ft, then Bursting Rubble 25 ft (65 ft in all), surfacing where it touches two PCs who moved
+  (Dae and Chk Chk stand two squares apart: c15r24 or c15r25 touches both), else beside the one who moved. With only
+  two actions left it can't reach them from the start (c11r17 is 35-50 ft away): it Burrows closer instead.
 - **Gunner:** Assess Target on Iseph (the shooter), fire, Reload. If Iseph is out of sight, the same on Chk Chk.
 - **Khefak:** Tail Blast along a line that hits two PCs and none of its allies if there is one; otherwise at the PC
   furthest from Dae. Then Stride to close, ending out of Dae's reach.
@@ -97,7 +101,9 @@ Perception all match her world; no elite or weak adjustment. Read the compendium
 - **Dae reaches the Khefak.** It claws Dae, Grabs on a hit, and mandibles the grabbed Dae (off-guard). If it must leave,
   it Steps.
 - **A PC goes into the trees.** One tree line between: the enemies still see them. Two: the Gunner and Khefak go to
-  where they last saw them; the Drillworm may still feel them by tremorsense (look up its limits first).
+  where they last saw them; the Drillworm feels them only if they moved on the ground (ruling 1), wherever the trees.
+- **The PCs stand still.** The Drillworm can't sense a still PC at all: it guesses a square, or Seeks (Perception +4,
+  and nothing reaches the surface while it is burrowed). A PC who stood still since its last turn is unnoticed by it.
 - **A PC is dying.** No enemy attacks a dying PC while another PC stands. The Khefak may drag a grabbed, unconscious PC
   one square, as an animal would, if no one is near it; it does not maul.
 - **Tail Blast is recharging** (see the recharge whisper): the Khefak fights with claw, Grab, mandibles.
@@ -109,6 +115,18 @@ Perception all match her world; no elite or weak adjustment. Read the compendium
 - Tail Blast through the Drillworm or the Gunner.
 - The Gunner firing or reloading, or the Drillworm spitting, inside Dae's reach.
 - Acting on what a creature can't sense: the Drillworm by sight, the others on a PC behind two tree lines.
+
+## Rulings (Paizo Rules and Mechanics Agent, 28 November; ◇ marks its call where the text is silent)
+1. **Tremorsense** (Player Core pg. 425, in reference/srd/player-core/449-perception-and-detection.json): it feels
+   vibrations of movement through a solid surface, and works only if the subject is on the same surface and moving
+   along (or burrowing through) it. The Drillworm's is **precise, 90 ft** (its statblock; a creature's own entry beats
+   Player Core's "usually imprecise"): a moving creature within 90 ft is observed, attacked with no flat check (Player
+   Core pg. 424). **Only what moves**: a still creature isn't sensed; a flying or hovering one never is (Hover, Player
+   Core pg. 412). Climbing: sensed only on a surface that is one with the ground ◇ (rock, a wall, a rooted tree; not a
+   rope or a free-standing structure). On a vehicle: it senses the vehicle's squares, not who rides it ◇. Not through
+   water, air or a break between surfaces ◇. Stepping lightly to avoid it is Sneak against its Perception DC (pg. 425).
+2. **Bursting Rubble's Speed is its land Speed, 25 ft** (Player Core pg. 412: a Speed with no type named is the land
+   Speed). The burrow Speed, 40 ft, is for its plain Burrow action.
 
 ## For my helper (not yet in it)
 - A `W.step(token, square)`: one square, land Speed only, no reactions (pg. 410).
