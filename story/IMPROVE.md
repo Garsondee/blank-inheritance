@@ -29,6 +29,10 @@ and the pen stays with the writer, who here is the Plot Agent.
    - **Her ideas and her taste.** Which of her ideas this part could carry, where it drifts from her tone, theme or
      taste file, and whether an idea was replaced when it could have been added.
    - **Clarity.** Anything ambiguous ("the worse crime"), anything weird, and whether the GM's truth is plain.
+
+   When the part is too long for one reader to hold, the panel is split by text instead. Each reader takes a stretch
+   of it and reads it with every lens, and one more reader takes the arc across the whole. Book One is about 145,000
+   words, so round 1 was split this way (`../reviews/improve/round-1/BRIEF.md`).
 3. **Attack.** Each note is argued against the text before it is kept. A note the text already answers is dropped,
    with the line that answers it.
 4. **Synthesis.** The Boss ranks the notes that survive:
@@ -41,5 +45,5 @@ and the pen stays with the writer, who here is the Plot Agent.
 
 ## Where it is kept
 
-Each round's notes and verdicts live in `../reviews/improve/round-<n>/`, one file per lens, and the commit that
-answers them names the notes it closed.
+Each round's notes and verdicts live in `../reviews/improve/round-<n>/`, one file per lens or per part, and the
+commit that answers them names the notes it closed.
