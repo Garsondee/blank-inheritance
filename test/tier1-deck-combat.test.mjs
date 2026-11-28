@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { initiativeKeyState, pageForIndex, turnCaptionName, turnKeyState } from "../module/blank-inheritance/scripts/core/deck-combat.mjs";
+import { initiativeKeyState, turnCaptionName, turnKeyState } from "../module/blank-inheritance/scripts/core/deck-combat.mjs";
 
 test("the Director's Turn key builds, begins, then drives the encounter", () => {
   assert.equal(turnKeyState({ seat: "director" }).action, "joinCombat");
@@ -50,9 +50,3 @@ test("the collar names whose turn it is only to someone who may know (Law 11)", 
   assert.equal(turnCaptionName({ name: "X", isGM: true }), null, "no running encounter, no caption");
 });
 
-test("the board follows the turn to the page it is on", () => {
-  assert.equal(pageForIndex(0, 6), 0);
-  assert.equal(pageForIndex(5, 6), 0);
-  assert.equal(pageForIndex(6, 6), 1);
-  assert.equal(pageForIndex(-1, 6), -1, "no current combatant keeps the GM's own page");
-});

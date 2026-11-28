@@ -34,7 +34,6 @@ import { openEquipmentPanel } from "./equipment-panel.mjs";
 import { openSceneCloseDialogue } from "./scene-close.mjs";
 import { openInductionTerminal } from "./induction-terminal.mjs";
 import { openAdminPanel } from "./admin-panel.mjs";
-import { selectCastRow } from "./cast.mjs";
 import { refreshCommandBar } from "./command-bar.mjs";
 import { objectivesBoardData } from "./objectives-board.mjs";
 import { openJournal } from "./journal.mjs";
@@ -273,7 +272,8 @@ export class ConsoleWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onSelectPartyRow(_event, target) {
     const token = canvas?.tokens?.placeables?.find((t) => t.actor?.id === target.dataset.actorId);
     if (!token) return;
-    selectCastRow(token.id);
+    // Through the token's own control(), so the canvas and the deck never disagree about what is selected.
+    token.control({ releaseOthers: true });
     refreshCommandBar(["right"]);
   }
 

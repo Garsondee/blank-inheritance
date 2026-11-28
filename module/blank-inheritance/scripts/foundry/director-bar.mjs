@@ -6,21 +6,21 @@
  * hidden, which is the standard doctrine Law 11 holds every surface to.
  *
  * The key banks and the central instrument are filled by the shared chassis
- * (command-bar.mjs) for whatever token is selected. This seat owns its two
- * shoulders — who is here (cast) and what just happened (log) — and the one
- * key on the instrument a player's deck does not carry: winding the day.
+ * (command-bar.mjs) for whatever token is selected on the canvas. This seat owns its two
+ * shoulders — the objectives or the Watcher (the live-play agent's lamp, which
+ * replaced the Cast board on 2026-11-28) and what just happened (log) — and the
+ * one key on the instrument a player's deck does not carry: winding the day.
  */
 
 import { CommandBar, currentMode, refreshCommandBar } from "./command-bar.mjs";
 import { SEATS } from "../core/console-model.mjs";
 import { actorForSeat, rollCheck } from "./rolls.mjs";
 import { askForWay } from "./check-console.mjs";
-import { selectCastRow } from "./cast.mjs";
-import { openCharacterCard } from "./character-card.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { quarterAt, quarterIndex } from "../core/day-ring.mjs";
 import { advanceSegment } from "./campaign-state.mjs";
-import { deckCastFor, deckDirectorFor } from "./deck.mjs";
+import { deckDirectorFor } from "./deck.mjs";
+import { deckWatcherFor } from "./watcher-lamp.mjs";
 import { toggleBook } from "./book.mjs";
 import { toggleSoundDesk } from "./sound-desk.mjs";
 import { toggleDirectorPalette } from "./director-palette.mjs";
@@ -35,9 +35,6 @@ export class DirectorBar extends CommandBar {
     classes: ["bi-deck--director"],
     actions: {
       rollCheck: DirectorBar.#onRollCheck,
-      selectCast: DirectorBar.#onSelectCast,
-      openCard: DirectorBar.#onOpenCard,
-      castPage: DirectorBar.#onCastPage,
       advanceSegment: DirectorBar.#onAdvanceSegment,
       openRunner: DirectorBar.#onOpenRunner,
       openSoundDesk: DirectorBar.#onOpenSoundDesk,
@@ -52,21 +49,12 @@ export class DirectorBar extends CommandBar {
     }
   };
 
-  /**
-   * Which page of the cast board is showing, and which turn it last followed.
-   * Client memory — a hand position (foundry/deck.mjs#deckCastFor).
-   */
-  #castMemory = { page: 0, turnKey: null };
-
   /** @override */
   async _decorateZone(zone) {
-    if (zone.id === "cast") {
-      // the objectives by default; the switch in the header (or a fight) shows the cast board (foundry/objectives-deck.mjs)
-      this._decorateShoulder(zone);
-      if (!zone.showObjectives || zone.fighting) {
-        zone.showObjectives = false;
-        zone.cast = deckCastFor(this.#castMemory);
-      }
+    if (zone.id === "watcher") {
+      // the objectives by default; the switch in the header shows the Watcher. A fight changes nothing here.
+      this._decorateShoulder(zone, { followFight: false });
+      zone.watcher = deckWatcherFor();
       return;
     }
     if (zone.id === "director") {
@@ -137,20 +125,6 @@ export class DirectorBar extends CommandBar {
       subject: `day ${before.day} ${before.quarter}`
     });
     refreshCommandBar();
-  }
-
-  static async #onSelectCast(event, target) {
-    selectCastRow(target.dataset.tokenId);
-  }
-
-  static async #onOpenCard(event, target) {
-    openCharacterCard(target.dataset.actorId);
-  }
-
-  /** The cast board's hardware page keys. Clamped by core/deck-layout.mjs#pageOf. */
-  static #onCastPage(event, target) {
-    this.#castMemory.page = Math.max(0, this.#castMemory.page + Number(target.dataset.step || 0));
-    this.render({ parts: ["left"] });
   }
 
   /**

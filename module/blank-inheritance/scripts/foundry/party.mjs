@@ -4,9 +4,9 @@
  * Collection of full Actor documents, populated via
  * `party.update({"system.details.members":[{uuid}, ...]})`) rather than
  * scanning scene tokens, so a PC not currently placed on the viewed scene
- * still shows up here. See foundry/cast.mjs for the scene-token board this
- * is deliberately NOT reusing — that one drives the bar's quick-roll
- * selection and is scene-scoped on purpose.
+ * still shows up here. (The deck's scene-token Cast board, which this
+ * deliberately did not reuse, was removed on 2026-11-28; the deck now reads
+ * whatever token is selected on the canvas.)
  */
 
 import { partyOverview } from "../core/party-overview.mjs";

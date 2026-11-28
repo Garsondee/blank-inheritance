@@ -8347,7 +8347,7 @@
    the plate's corner screws — the edge that meets its key bank the lighter,
    so both pairs read as reflections of each other. */
 .bi-deck-ident,
-.bi-deck-cast     { padding-left: 19px; padding-right: 14px; }
+.bi-deck-watcher  { padding-left: 19px; padding-right: 14px; }
 .bi-deck-director,
 .bi-deck-selectors { padding-left: 14px; padding-right: 19px; }
 
@@ -8432,114 +8432,77 @@
   box-shadow: 0 0 0 1px rgb(0 0 0 / 55%), 0 0 6px rgb(255 255 255 / 75%);
 }
 
-/* --- The Director's cast board ----------------------------------------- */
+/* --- The shoulder header's count (both seats' left shoulders) ------------ */
 
-.bi-deck-cast__well { display: flex; flex-direction: column; padding: 6px 7px 7px; }
-.bi-deck-cast__count {
+.bi-deck-shoulder__count {
   display: block;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--bi-font-plate);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--bi-ns-ink-soft);
   white-space: nowrap;
 }
-.bi-deck-cast__rows {
+
+/* --- The Director's Watcher face (2026-11-28) ----------------------------
+   Ingram: "replace 'Cast' in the bottom UI with this panel with 'Watcher' as
+   the title." The live-play agent's lamp on one of the deck's black screens:
+   green and breathing while it is active, amber when it has gone quiet, dim
+   when it stands by, dark when it is not connected; under it the line or two
+   of what it is thinking (foundry/watcher-lamp.mjs#deckWatcherFor). Sizes are
+   authored px, about 1.2 times larger on her screen. */
+
+.bi-deck-watcher__well { display: flex; flex-direction: column; padding: 6px 7px 7px; }
+.bi-deck-watcher__screen {
   flex: 1 1 auto;
   min-height: 0;
-  margin: 0;
-  padding: 3px 3px;
-  list-style: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(6, minmax(0, 1fr));
-}
-/* min-width: 0 on the grid item itself, or a long name widens the row past
-   the screen's edge and pushes the HP gauge and card key off it (a grid
-   item's default min-width is its content's — found live 2026-09-23 with
-   the "TEST FIXTURE — Map Journey PC 1 (delete after review)" tokens). */
-.bi-deck-cast__slot { display: flex; align-items: stretch; min-width: 0; min-height: 0; margin: 0; }
-/* Faint rules between rows, so an empty row still reads as a line on a screen. */
-.bi-deck-cast__slot + .bi-deck-cast__slot { box-shadow: inset 0 1px 0 rgb(255 184 102 / 9%); }
-.bi-deck-cast__row {
-  appearance: none;
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  height: auto;
-  margin: 0;
-  padding: 0 5px;
-  border: none;
-  border-radius: 3px;
   display: flex;
-  align-items: center;
-  /* Foundry's base button centres its content; a board row reads from the left. */
-  justify-content: flex-start;
-  gap: 5px;
-  background: none;
-  color: #e3c8a2;
-  font-family: var(--bi-font-plate);
-  font-size: 11px;
-  line-height: 1;
-  text-align: left;
-  cursor: pointer;
-  transition: none;
-}
-.bi-deck-cast__row:hover { background: rgb(255 138 31 / 12%); }
-.bi-deck-cast__row:disabled { cursor: default; opacity: 0.5; }
-.bi-deck-cast__row.is-selected { background: rgb(255 138 31 / 26%); color: #ffe0b8; }
-/* The combatant whose turn it is: a lit bar down the row's leading edge. */
-.bi-deck-cast__row.is-current { box-shadow: inset 2px 0 0 var(--bi-vu-orange); color: #fff0d8; }
-.bi-deck-cast__row.is-defeated .bi-deck-cast__name { text-decoration: line-through; opacity: 0.55; }
-.bi-deck-cast__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bi-deck-cast__lamp { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #5d6166; }
-.bi-deck-cast__row[data-disposition="friendly"] .bi-deck-cast__lamp { background: #e9eef0; box-shadow: 0 0 4px rgb(255 255 255 / 60%); }
-.bi-deck-cast__row[data-disposition="neutral"]  .bi-deck-cast__lamp { background: var(--bi-vu-orange); box-shadow: 0 0 4px rgb(255 138 31 / 70%); }
-.bi-deck-cast__row[data-disposition="hostile"]  .bi-deck-cast__lamp { background: var(--bi-vu-red); box-shadow: 0 0 4px rgb(212 38 29 / 80%); }
-.bi-deck-cast__init {
-  flex: none;
-  width: 16px;
-  font-family: var(--bi-font-readout);
-  font-size: 10.5px;
-  text-align: right;
-  color: #c79a63;
-}
-.bi-deck-cast__row.is-current .bi-deck-cast__init { color: var(--bi-vu-bright); }
-.bi-deck-cast__flag { flex: none; font-family: var(--bi-font-readout); font-size: 10px; color: #8a8f93; }
-/* A hairline HP gauge on every row — who is hurt, readable across the room.
-   Tiers match core/cast.mjs#castHp, which matches the Console's own. */
-.bi-deck-cast__hp {
-  flex: none;
-  position: relative;
-  width: 30px;
-  height: 4px;
-  border-radius: 2px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
   overflow: hidden;
-  background: rgb(255 184 102 / 12%);
 }
-.bi-deck-cast__hp i { position: absolute; left: 0; top: 0; bottom: 0; background: #e3c8a2; }
-.bi-deck-cast__hp[data-tier="hurt"] i { background: var(--bi-vu-orange); }
-.bi-deck-cast__hp[data-tier="critical"] i,
-.bi-deck-cast__hp[data-tier="down"] i { background: var(--bi-vu-red); box-shadow: 0 0 4px rgb(212 38 29 / 80%); }
-.bi-deck-cast__card {
-  appearance: none;
+.bi-deck-watcher__status { display: flex; align-items: center; gap: 8px; }
+.bi-deck-watcher__lamp {
   flex: none;
-  width: 18px;
-  min-height: 0;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  color: #8e7456;
-  font-size: 11px;
-  line-height: 1;
-  cursor: pointer;
-  transition: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3a3d40;
+  box-shadow: inset 0 0 2px rgb(0 0 0 / 70%);
 }
-.bi-deck-cast__card:hover { color: var(--bi-vu-orange); }
-.bi-deck__pills--pager { justify-content: space-between; align-items: flex-end; padding-left: 4px; padding-right: 4px; }
+.bi-deck-watcher__screen[data-state="ready"] .bi-deck-watcher__lamp {
+  background: var(--bi-phosphor);
+  box-shadow: 0 0 8px var(--bi-phosphor), 0 0 2px var(--bi-phosphor);
+  animation: bi-deck-watcher-breathe 2.4s ease-in-out infinite;
+}
+.bi-deck-watcher__screen[data-state="stale"] .bi-deck-watcher__lamp { background: var(--bi-amber); box-shadow: 0 0 6px var(--bi-amber-dim); }
+.bi-deck-watcher__screen[data-state="idle"] .bi-deck-watcher__lamp { background: var(--bi-phosphor-dim); }
+.bi-deck-watcher__state {
+  font-family: var(--bi-font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e3c8a2;
+}
+.bi-deck-watcher__line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--bi-font-plate);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #f0d9b8;
+}
+.bi-deck-watcher__line--quiet { color: #8e7456; font-style: italic; }
+@keyframes bi-deck-watcher-breathe { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) {
+  .bi-deck-watcher__screen[data-state="ready"] .bi-deck-watcher__lamp { animation: none; }
+}
 
 /* --- The Director's log ------------------------------------------------ */
 
@@ -11506,49 +11469,3 @@
   font-size: 13px;
 }
 .bi-scene-close__writedown-input:focus { outline: none; border-color: var(--sr-focus); box-shadow: 0 0 0 1px var(--sr-focus); }
-
-/* The Watcher's lamp (foundry/watcher-lamp.mjs; Ingram, 2026-11-28): GM screens only; never takes a click. */
-#bi-watcher-lamp {
-  position: fixed;
-  top: 72px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 560px;
-  padding: 8px 14px 8px 10px;
-  background: color-mix(in srgb, var(--bi-void) 88%, transparent);
-  border: 1px solid var(--bi-brass-dark);
-  border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-  color: var(--bi-bone);
-  font-family: var(--bi-font-gothic);
-  font-size: 14px;
-  line-height: 1.35;
-  pointer-events: none;
-}
-.bi-watcher-lamp__light {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  margin-top: 3px;
-  border-radius: 50%;
-  background: var(--bi-phosphor-dim);
-  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
-}
-#bi-watcher-lamp[data-state="ready"] .bi-watcher-lamp__light {
-  background: var(--bi-phosphor);
-  box-shadow: 0 0 8px var(--bi-phosphor), 0 0 2px var(--bi-phosphor);
-  animation: bi-watcher-lamp-breathe 2.4s ease-in-out infinite;
-}
-#bi-watcher-lamp[data-state="stale"] .bi-watcher-lamp__light { background: var(--bi-amber); box-shadow: 0 0 6px var(--bi-amber-dim); }
-#bi-watcher-lamp[data-state="idle"] { opacity: 0.75; }
-.bi-watcher-lamp__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bi-watcher-lamp__name { color: var(--bi-brass-lit); font-size: 12px; letter-spacing: 0.04em; }
-.bi-watcher-lamp__line { color: var(--bi-bone); overflow-wrap: anywhere; }
-@keyframes bi-watcher-lamp-breathe { 50% { opacity: 0.6; } }
-@media (prefers-reduced-motion: reduce) {
-  #bi-watcher-lamp[data-state="ready"] .bi-watcher-lamp__light { animation: none; }
-}

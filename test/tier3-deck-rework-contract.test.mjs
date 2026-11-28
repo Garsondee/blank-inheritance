@@ -182,10 +182,6 @@ test("the log shows six timestamped lines, and the number of rows the CSS draws 
   // Local wall-clock time: the stored ISO string is UTC, and slicing it would
   // read an hour early all summer.
   assert.match(directorTemplate, /data-action="openConsoleTab" data-tab="log"/, "one press from the deck to the whole log");
-
-  const rows = Number(deckAdapter.match(/export const CAST_ROWS_PER_PAGE = (\d+)/)?.[1]);
-  assert.match(rule(components, ".bi-deck-cast__rows"), new RegExp(`grid-template-rows:\\s*repeat\\(${rows},`));
-  assert.match(rule(components, ".bi-deck-cast__slot"), /min-width:\s*0/, "a long name must not push the HP gauge off the board");
 });
 
 test("any log entry, from anywhere, repaints the deck's log and the rail (regression: only the deck's own field refreshed it)", () => {

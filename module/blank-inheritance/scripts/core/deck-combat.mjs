@@ -75,12 +75,3 @@ export function turnCaptionName({ isGM = false, started = false, name = null, hi
   return visible ? name : null;
 }
 
-/**
- * Which page of the board the current combatant is on, so the board follows
- * the turn rather than making the GM page to find it. -1 (no current
- * combatant) keeps whatever page the GM chose.
- */
-export function pageForIndex(index, perPage) {
-  if (!(index >= 0) || !(perPage > 0)) return -1;
-  return Math.floor(index / perPage);
-}

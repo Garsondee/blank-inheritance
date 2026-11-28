@@ -26,7 +26,7 @@ const wiring = read("scripts/foundry/objectives.mjs");
 const entry = read("scripts/blank-inheritance.mjs");
 const bridge = read("scripts/foundry/stagecraft-bridge.mjs");
 const css = read("styles/bi-objectives.css");
-const castTpl = read("templates/console/deck/deck-cast.hbs");
+const watcherTpl = read("templates/console/deck/deck-watcher.hbs");
 const identTpl = read("templates/console/deck/deck-ident.hbs");
 const objectivesTpl = read("templates/console/deck/deck-objectives.hbs");
 const manifest = JSON.parse(read("module.json"));
@@ -34,20 +34,22 @@ const manifest = JSON.parse(read("module.json"));
 const actionsOf = (src) => new Set([...src.matchAll(/^\s{6}([a-zA-Z]+): [A-Za-z]+\.#on[A-Za-z]+,?$/gm)].map((m) => m[1]));
 const usedActions = (tpl) => new Set([...tpl.matchAll(/data-action="([a-zA-Z]+)"/g)].map((m) => m[1]));
 
-test("the objectives are the default face of the deck's left shoulder, on the GM's and a player's, and a fight shows the other", () => {
+test("the objectives are the default face of the deck's left shoulder, on the GM's and a player's; a fight shows a player's dossier", () => {
   assert.deepEqual([...DECK_SHOULDER], ["objectives", "other"]);
   assert.equal(deckShoulder(undefined), "objectives", "nothing chosen: the objectives");
   assert.equal(deckShoulder("other"), "other");
-  assert.equal(deckShoulder("objectives", { fighting: true }), "other", "a fight: the turn order (GM) or the dossier (player)");
+  assert.equal(deckShoulder("objectives", { fighting: true }), "other", "a fight: a player's dossier");
   assert.equal(deckShoulder("nonsense"), "objectives");
-  for (const [name, tpl, own] of [["the GM's", castTpl, "BLANKINHERITANCE.Deck.Cast"], ["a player's", identTpl, "BLANKINHERITANCE.Deck.Dossier"]]) {
+  for (const [name, tpl, own] of [["the GM's", watcherTpl, "BLANKINHERITANCE.Deck.Watcher"], ["a player's", identTpl, "BLANKINHERITANCE.Deck.Dossier"]]) {
     assert.match(tpl, /data-action="deckShoulder" data-face="objectives"/, `${name} shoulder has the Objectives key`);
     assert.ok(tpl.includes(`data-face="other"`) && tpl.includes(own), `${name} shoulder's other key names its own face`);
     assert.ok(tpl.includes('{{> "modules/blank-inheritance/templates/console/deck/deck-objectives.hbs"}}'), `${name} shoulder draws the objectives`);
-    assert.match(tpl, /\{\{#if fighting\}\}/, `${name} shoulder shows the fight's face in a fight, without the switch`);
   }
+  assert.match(identTpl, /\{\{#if fighting\}\}/, "a player's shoulder shows the dossier in a fight, without the switch");
+  // The GM's shoulder keeps the chosen face in a fight: the turn order went with the Cast board (Ingram, 2026-11-28).
+  assert.doesNotMatch(watcherTpl, /\{\{#if fighting\}\}/);
   assert.match(commandBar, /OBJECTIVES_PARTIAL = `\$\{TEMPLATE_ROOT\}\/deck\/deck-objectives\.hbs`/, "the partial is preloaded with the deck's own");
-  assert.match(read("scripts/foundry/director-bar.mjs"), /this\._decorateShoulder\(zone\);/);
+  assert.match(read("scripts/foundry/director-bar.mjs"), /this\._decorateShoulder\(zone, \{ followFight: false \}\);/);
   assert.match(read("scripts/foundry/player-bar.mjs"), /this\._decorateShoulder\(zone\);/);
 });
 
@@ -61,9 +63,8 @@ test("the shoulder's list is the deck's own hardware: six a page, paged from its
 
 test("every button on the deck's objectives and in the Journal has a handler", () => {
   const deckActions = actionsOf(commandBar);
-  for (const tpl of [castTpl, identTpl, objectivesTpl]) {
+  for (const tpl of [watcherTpl, identTpl, objectivesTpl]) {
     for (const action of usedActions(tpl)) {
-      if (["selectCast", "openCard", "castPage"].includes(action)) continue; // the Director's own (director-bar.mjs)
       if (["openSheet"].includes(action)) continue; // the player's own (player-bar.mjs)
       assert.ok(deckActions.has(action), `the deck uses data-action="${action}", which the command bar does not handle`);
     }

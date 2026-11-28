@@ -50,11 +50,6 @@
           "Coerce": "Coerce"
         }
       },
-      "Cast": {
-        "Empty": "No tokens in this scene.",
-        "Summary": "{players} PC / {others} other",
-        "Hidden": "Hidden from players"
-      },
       "Log": {
         "Placeholder": "What just happened…",
         "SaveFailed": "The session log could not be saved. Your note is kept and will retry on the next entry.",
@@ -65,11 +60,11 @@
         "Dome": "Day",
         "Checks": "Checks",
         "Segment": "Schedule",
-        "Cast": "Cast",
         "Log": "Log",
         "Orb": "Instrument",
         "Selectors": "Selectors",
-        "Director": "Log and session"
+        "Director": "Log and session",
+        "Watcher": "Watcher"
       },
       "Quarter": {
         "Morning": "Morning",
@@ -164,7 +159,6 @@
       "Sound": "Sound",
       "NowPlaying": "Playing",
       "Staged": "Staged",
-      "Cast": "Cast",
       "FaceLabel": "What this shoulder shows",
       "FaceTip": "Show the objectives here, or this shoulder's own face (O switches them; in a fight it shows the fight's face by itself)",
       "Prev": "Prev",
@@ -188,12 +182,6 @@
       "TapToMark": "Tap the ring to mark it",
       "Natural": "nat {n}",
       "DC": "DC",
-      "Disposition": {
-        "secret": "Secret",
-        "hostile": "Hostile",
-        "neutral": "Neutral",
-        "friendly": "Friendly"
-      },
       "Outcome": {
         "criticalSuccess": "Critical success",
         "success": "Success",
@@ -217,7 +205,6 @@
         "EndHint": "Your turn: hand it on",
         "NotYours": "Live on your own turn"
       },
-      "TurnOrder": "Round {round} · {count} in order",
       "Dying": "DYING",
       "DyingWounded": "DYING · W{wounded}",
       "Wounded": "Wounded",
@@ -258,7 +245,9 @@
       "Demo": "Demo",
       "DemoSub": "The scripted walkthrough runner",
       "Journal": "Journal",
-      "JournalSub": "Objectives, papers, people and the story so far"
+      "JournalSub": "Objectives, papers, people and the story so far",
+      "Watcher": "Watcher",
+      "WatcherQuiet": "Nothing said yet."
     },
     "Equipment": {
       "Title": "Equipment Locker",

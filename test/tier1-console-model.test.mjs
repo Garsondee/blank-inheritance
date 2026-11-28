@@ -102,21 +102,21 @@ const GOLDEN = {
     ["selectors", "right", "strikes", false]
   ],
   "director/theatre": [
-    ["cast", "left", "cast", false],
+    ["watcher", "left", "watcher", false],
     ["checks-left", "left", "checks", false],
     ["orb", "instrument", "orb", false],
     ["checks-right", "right", "checks", false],
     ["director", "right", "director", false]
   ],
   "director/personnel": [
-    ["cast", "left", "cast", false],
+    ["watcher", "left", "watcher", false],
     ["checks-left", "left", "checks", false],
     ["orb", "instrument", "orb", false],
     ["checks-right", "right", "checks", false],
     ["director", "right", "director", false]
   ],
   "director/frame": [
-    ["cast", "left", "cast", false],
+    ["watcher", "left", "watcher", false],
     ["checks-left", "left", "checks", false],
     ["orb", "instrument", "orb", false],
     ["checks-right", "right", "checks", false],
@@ -239,7 +239,7 @@ test("the two seats are different shapes, not the same shape with more buttons",
   const onlyDirector = directorZones.filter((id) => !playerZones.includes(id));
 
   assert.deepEqual(onlyPlayer, ["ident", "selectors"], "the player sheet lost what makes it a sheet");
-  assert.deepEqual(onlyDirector, ["cast", "director"], "the Director board lost what makes it a board");
+  assert.deepEqual(onlyDirector, ["watcher", "director"], "the Director board lost what makes it its own (the Watcher replaced the Cast board, 2026-11-28)");
 
   // Shared zones are shared on purpose and are the same zone, not a copy.
   const shared = playerZones.filter((id) => directorZones.includes(id));
@@ -284,10 +284,10 @@ test("no track is ever shed on the deck — every module keeps a face in every m
   }
 });
 
-test("the Director keeps a cast and a log in every mode — running and recording are one act", () => {
+test("the Director keeps the Watcher and a log in every mode — running and recording are one act", () => {
   for (const mode of MODE_LIST) {
     const zones = zonesFor(mode, SEATS.DIRECTOR);
-    assert.equal(zones.find((z) => z.id === "cast").hidden, false, `${mode} hid the cast`);
+    assert.equal(zones.find((z) => z.id === "watcher").hidden, false, `${mode} hid the Watcher`);
     assert.equal(zones.find((z) => z.id === "director").hidden, false, `${mode} hid the log`);
   }
 });

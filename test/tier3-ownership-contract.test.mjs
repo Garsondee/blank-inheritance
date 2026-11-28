@@ -10,7 +10,7 @@
 //   into a world Actor  ->  the hub's fixture tokens were UNLINKED, so each
 //   token's actor is a synthetic copy whose parent is the token  ->  anything
 //   asking that copy about a non-GM user (Foundry's hasPlayerOwner, sf2e's
-//   alliance/initiative in prepareData, our cast board) loops forever.
+//   alliance/initiative in prepareData, the deck's turn caption) loops forever.
 //
 // Part 1 pins what Foundry and sf2e actually do, against their real source, so
 // an upgrade that changes it fails loudly. Part 2 reads our own source for the
@@ -191,15 +191,14 @@ test("repairActorOwnership is GM-only and replaces the map whole", () => {
   assert.match(repair, /from "\.\.\/core\/ownership\.mjs"/);
 });
 
-test("our readers ask the world actor: the cast board and the deck never call hasPlayerOwner on a token's or combatant's actor", () => {
-  for (const rel of ["foundry/cast.mjs", "foundry/deck.mjs"]) {
+test("our readers ask the world actor: the deck never calls hasPlayerOwner on a token's or combatant's actor", () => {
+  // The Cast board (foundry/cast.mjs) read it too, until it was removed on 2026-11-28 (the Watcher took its place).
+  for (const rel of ["foundry/deck.mjs"]) {
     const source = readScript(rel);
     assert.match(source, /import \{ isPlayerOwned \} from "\.\.\/core\/ownership\.mjs";/, `${rel} no longer imports isPlayerOwned`);
     assert.doesNotMatch(code(source), /\bactor\?\.hasPlayerOwner\b/, `${rel} reads hasPlayerOwner off a token/combatant actor again -- that loops on an unlinked token with an INHERIT entry`);
   }
-  assert.match(readScript("foundry/cast.mjs"), /isPC: isPlayerOwned\(token\.actor\),/);
   const deck = readScript("foundry/deck.mjs");
-  assert.match(deck, /isPC: isPlayerOwned\(c\.actor\),/);
   assert.match(deck, /hasPlayerOwner: isPlayerOwned\(current\?\.actor\)/);
 });
 

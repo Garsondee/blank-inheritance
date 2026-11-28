@@ -93,7 +93,7 @@ const ZONE_TABLE = Object.freeze({
     })
   ]),
   [SEATS.DIRECTOR]: Object.freeze([
-    Object.freeze({ id: "cast", track: "left", slot: "outer", partials: EVERY_MODE("cast"), labelKey: "BLANKINHERITANCE.Console.Zone.Cast" }),
+    Object.freeze({ id: "watcher", track: "left", slot: "outer", partials: EVERY_MODE("watcher"), labelKey: "BLANKINHERITANCE.Console.Zone.Watcher" }),
     Object.freeze({ id: "checks-left", track: "left", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
     Object.freeze({ id: "orb", track: "instrument", slot: "spine", partials: EVERY_MODE("orb"), labelKey: "BLANKINHERITANCE.Console.Zone.Orb" }),
     Object.freeze({ id: "checks-right", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),

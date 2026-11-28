@@ -23,7 +23,6 @@ import {
   lampRow,
   loreDisplayName,
   deckFitBesideChat,
-  pageOf,
   selectorState,
   splitChecks,
   variantShort
@@ -45,15 +44,13 @@ import {
 } from "../core/orb-geometry.mjs";
 import { dayLabelKey, quarterAt, quarterIndex, ringFlare, ringNotches, ringSlices, ringState } from "../core/day-ring.mjs";
 import { actionListFor, actionRows } from "../core/deck-actions.mjs";
-import { initiativeKeyState, pageForIndex, turnCaptionName, turnKeyState } from "../core/deck-combat.mjs";
-import { buildTurnOrder } from "../core/cast.mjs";
+import { initiativeKeyState, turnCaptionName, turnKeyState } from "../core/deck-combat.mjs";
 import { isPlayerOwned } from "../core/ownership.mjs";
 import { buildCheckGroups, FALLBACK_SKILL_SLUGS, SAVE_SLUGS } from "../core/skills.mjs";
 import { formatLogEntriesForDisplay } from "../core/phone.mjs";
 import { sheetOverview, sheetSkillGroups, sheetStrikes } from "./sheet-data.mjs";
 import { actionRegistryFor, initiativeMod, tableSeesResults } from "./rolls.mjs";
 import { currentMoment, segmentContext } from "./campaign-state.mjs";
-import { castForScene } from "./cast.mjs";
 import { currentEntries, localClock } from "./session-log.mjs";
 import { directorState } from "./audio-director.mjs";
 import { leftDrawerEdge } from "./drawer-edge.mjs";
@@ -556,76 +553,6 @@ export async function deckSelectorsFor(actor, { mode, indices, checks }) {
       // One lamp per slice this quarter, lit while it is still unspent.
       budgetLamps: lampRow(segment.budget?.remaining ?? 0, segment.budget?.total ?? 0)
     }
-  };
-}
-
-/** Six since the 2026-09-23 widening (the shoulder's grille became its header). */
-export const CAST_ROWS_PER_PAGE = 6;
-
-/** Full keys, not a template string, so the localisation lint can see all four. */
-const DISPOSITION_KEYS = Object.freeze({
-  secret: "BLANKINHERITANCE.Deck.Disposition.secret",
-  hostile: "BLANKINHERITANCE.Deck.Disposition.hostile",
-  neutral: "BLANKINHERITANCE.Deck.Disposition.neutral",
-  friendly: "BLANKINHERITANCE.Deck.Disposition.friendly"
-});
-
-/**
- * The Director's left shoulder. Out of a fight, everyone in the scene
- * (core/cast.mjs#buildCast's stable order). In one, the turn order
- * (buildTurnOrder) — and the board FOLLOWS the turn: whenever the turn moves,
- * the page jumps to whoever now has it, so the GM never pages to find the
- * current combatant. A manual page holds until the turn next moves.
- *
- * `memory` is the bar's own `{ page, turnKey }`, written back.
- */
-export function deckCastFor(memory = { page: 0, turnKey: null }) {
-  const combat = game.combat;
-  const fighting = !!combat?.started && (combat.scene?.id ?? canvas?.scene?.id) === canvas?.scene?.id;
-  let rows;
-  let summaryText;
-  if (fighting) {
-    const turns = combat.turns ?? [];
-    rows = buildTurnOrder(
-      turns.map((c) => ({
-        id: c.token?.id ?? c.tokenId ?? null,
-        actorId: c.actor?.id ?? null,
-        combatantId: c.id,
-        name: c.token?.name ?? c.name ?? c.actor?.name ?? null,
-        isPC: isPlayerOwned(c.actor),
-        hidden: c.hidden ?? false,
-        selected: !!canvas?.tokens?.get(c.token?.id ?? c.tokenId)?.controlled,
-        disposition: c.token?.disposition ?? 0,
-        hasActor: !!c.actor,
-        hp: c.actor?.system?.attributes?.hp ?? null,
-        initiative: c.initiative,
-        defeated: c.isDefeated ?? c.defeated ?? false
-      })),
-      combat.turn ?? -1
-    );
-    const turnKey = `${combat.id}:${combat.round}:${combat.turn}`;
-    if (turnKey !== memory.turnKey) {
-      memory.turnKey = turnKey;
-      const follow = pageForIndex(combat.turn ?? -1, CAST_ROWS_PER_PAGE);
-      if (follow >= 0) memory.page = follow;
-    }
-    summaryText = game.i18n.format("BLANKINHERITANCE.Deck.TurnOrder", { round: combat.round ?? 0, count: rows.length });
-  } else {
-    const cast = castForScene();
-    rows = cast.rows;
-    memory.turnKey = null;
-    summaryText = game.i18n.format("BLANKINHERITANCE.Console.Cast.Summary", { players: cast.summary.players, others: cast.summary.others });
-  }
-  const paged = pageOf(rows, memory.page ?? 0, CAST_ROWS_PER_PAGE);
-  memory.page = paged.page;
-  return {
-    ...paged,
-    fighting,
-    summaryText,
-    slots: paged.slots.map((row) => row && {
-      ...row,
-      dispositionLabel: game.i18n.localize(DISPOSITION_KEYS[row.disposition] ?? DISPOSITION_KEYS.neutral)
-    })
   };
 }
 

@@ -1,8 +1,10 @@
 /**
  * The Watcher's lamp — the Foundry half (core/watcher-lamp.mjs decides; this sends, listens and draws).
  *
- * In every GM's browser, a small plate: a lamp, lit while the live-play agent is connected, active and recently heard
- * from, and one or two lines of what it is thinking and doing. Players never see it, and their browsers never hold the
+ * In every GM's browser, the WATCHER face of the deck's left shoulder (templates/console/deck/deck-watcher.hbs; Ingram,
+ * 2026-11-28: "replace 'Cast' in the bottom UI with this panel with 'Watcher' as the title"): a lamp, lit while the
+ * live-play agent is connected, active and recently heard from, and one or two lines of what it is thinking and doing.
+ * The Director's bar, which only a GM's browser ever builds, is the only thing that draws it. Players never see it, and their browsers never hold the
  * lines: the agent's User flag carries only { active, at }, and the lines come by the module socket to the connected
  * GMs alone (`recipients`). A GM who joins later asks the agent once; it answers that GM alone.
  *
@@ -16,24 +18,18 @@ import {
 
 const MODULE_ID = "blank-inheritance";
 const SOCKET = `module.${MODULE_ID}`;
-const ID = "bi-watcher-lamp";
 const TICK_MS = 30 * 1000; // re-read the age, so a silent agent's lamp goes stale on its own
 
 const STATE_LABEL = {
-  ready: "The Watcher: active",
-  stale: "The Watcher: not heard from lately",
-  idle: "The Watcher: standing by"
+  ready: "Active",
+  stale: "Not heard from lately",
+  idle: "Standing by",
+  offline: "Not connected"
 };
 
 /** In a GM's browser: the lines last heard. In the agent's own browser: what it last said, to answer a late GM. */
 let heard = [];
 let said = null;
-
-function escapeText(text) {
-  const el = document.createElement("span");
-  el.textContent = text;
-  return el.innerHTML;
-}
 
 /**
  * The agent says what it is doing. Its flag gets { active, at } (and loses any lines an older version left there);
@@ -53,30 +49,23 @@ export async function watcherSay({ active = true, lines = [] } = {}) {
   return { recipients: recipients.length, lines: said.lines };
 }
 
-export function renderWatcherLamp() {
-  if (!game.user?.isGM) return;
+/**
+ * What the Watcher face shows on this GM's deck: the lamp's state, its label and the lines last heard. Null outside a
+ * GM's browser, and in the agent's own.
+ */
+export function deckWatcherFor() {
+  if (!game.user?.isGM) return null;
   const user = findWatcherUser(game.users?.contents ?? []);
-  if (user?.id === game.user.id) return; // the agent's own browser draws nothing
-  let plate = document.getElementById(ID);
+  if (user?.id === game.user.id) return null;
   const view = user ? lampView({ online: Boolean(user.active), flag: user.getFlag(MODULE_ID, "watcher"), lines: heard, now: Date.now() })
     : { state: "offline", lit: false, lines: [] };
-  if (view.state === "offline") {
-    plate?.remove();
-    return;
-  }
-  if (!plate) {
-    plate = document.createElement("aside");
-    plate.id = ID;
-    plate.setAttribute("role", "status");
-    plate.setAttribute("aria-live", "polite");
-    document.body.appendChild(plate);
-  }
-  plate.dataset.state = view.state;
-  plate.title = STATE_LABEL[view.state];
-  plate.innerHTML = `<span class="bi-watcher-lamp__light" aria-hidden="true"></span>`
-    + `<span class="bi-watcher-lamp__body"><span class="bi-watcher-lamp__name">${escapeText(STATE_LABEL[view.state])}</span>`
-    + view.lines.map((line) => `<span class="bi-watcher-lamp__line">${escapeText(line)}</span>`).join("")
-    + `</span>`;
+  return { ...view, label: STATE_LABEL[view.state] };
+}
+
+/** Repaint the shoulder that carries the Watcher face (only a GM's deck has one). */
+function repaint() {
+  if (!game.user?.isGM) return;
+  import("./command-bar.mjs").then((m) => m.refreshCommandBar(["left"])).catch(() => {});
 }
 
 /** A GM asks the agent for its lines (on joining, or when the agent comes back online). */
@@ -90,12 +79,13 @@ function askForLines() {
 export function registerWatcherLamp() {
   const redraw = () => {
     try {
-      renderWatcherLamp();
+      repaint();
     } catch (err) {
       console.warn("Blank Inheritance | the Watcher's lamp could not be drawn", err);
     }
   };
-  Hooks.on("updateUser", redraw);
+  // Only the agent's own user matters: any other user's update would repaint the shoulder for nothing.
+  Hooks.on("updateUser", (user) => { if (user?.id === findWatcherUser(game.users?.contents ?? [])?.id) redraw(); });
   Hooks.on("userConnected", (user, connected) => {
     if (connected && user?.id === findWatcherUser(game.users?.contents ?? [])?.id) askForLines();
     redraw();

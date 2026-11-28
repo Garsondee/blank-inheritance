@@ -80,9 +80,25 @@ test("wired for GMs only: drawn only for a GM, lines kept only by a GM, sent onl
   assert.match(layer, /watcher\.-=lines/, "an older flag's lines are deleted on the next update");
   assert.match(layer, /WATCHER_ASK/);
   assert.ok(WATCHER_ASK && WATCHER_LINES && WATCHER_ASK !== WATCHER_LINES);
+});
+
+test("the Watcher is a face of the GM's deck, in Cast's old place; the floating plate is gone", () => {
+  // Ingram, 2026-11-28: "replace 'Cast' in the bottom UI with this panel with 'Watcher' as the title".
   const css = readFileSync(path.join(root, "styles/bi-components.css"), "utf8");
-  const block = css.slice(css.indexOf("#bi-watcher-lamp {"), css.indexOf("}", css.indexOf("#bi-watcher-lamp {")));
-  assert.match(block, /pointer-events: none;/);
+  assert.doesNotMatch(css, /#bi-watcher-lamp\b/, "no plate under the top band");
+  assert.doesNotMatch(css, /\.bi-deck-cast/, "nothing of the Cast board's styles left");
+  const layer = readFileSync(path.join(root, "scripts/foundry/watcher-lamp.mjs"), "utf8");
+  assert.doesNotMatch(layer, /document\.body\.appendChild/, "the lamp draws nothing of its own");
+  const director = readFileSync(path.join(root, "scripts/foundry/director-bar.mjs"), "utf8");
+  assert.match(director, /zone\.id === "watcher"[\s\S]*?zone\.watcher = deckWatcherFor\(\);/);
+  const model = readFileSync(path.join(root, "scripts/core/console-model.mjs"), "utf8");
+  const directorZones = model.slice(model.indexOf("[SEATS.DIRECTOR]"));
+  assert.match(directorZones, /id: "watcher", track: "left", slot: "outer"/, "the Watcher sits in the Director's left shoulder");
+  assert.doesNotMatch(model.slice(0, model.indexOf("[SEATS.DIRECTOR]")), /"watcher"/, "no player seat has a Watcher zone");
+  const tpl = readFileSync(path.join(root, "templates/console/deck/deck-watcher.hbs"), "utf8");
+  assert.match(tpl, /BLANKINHERITANCE\.Deck\.Watcher/);
+  assert.ok(!existsSync(path.join(root, "templates/console/deck/deck-cast.hbs")), "the Cast template is gone");
+  assert.ok(!existsSync(path.join(root, "scripts/foundry/cast.mjs")) && !existsSync(path.join(root, "scripts/core/cast.mjs")));
 });
 
 test("Foundry's server still delivers a module socket message only to the named recipients", (t) => {

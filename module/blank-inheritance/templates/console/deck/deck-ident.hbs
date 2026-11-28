@@ -31,7 +31,7 @@
         {{#if showObjectives}}
         <span class="bi-deck-shoulder__readouts">
             {{#if objectives.hasPrev}}<button type="button" class="bi-deck-obj__step" data-action="objectivesPage" data-step="-1" aria-label="{{localize 'BLANKINHERITANCE.Deck.Prev'}}">‹</button>{{/if}}
-            <span class="bi-deck-cast__count">{{#if objectives.hasNext}}{{objectives.label}}{{else}}{{#if objectives.hasPrev}}{{objectives.label}}{{else}}{{objectives.count}}{{/if}}{{/if}}</span>
+            <span class="bi-deck-shoulder__count">{{#if objectives.hasNext}}{{objectives.label}}{{else}}{{#if objectives.hasPrev}}{{objectives.label}}{{else}}{{objectives.count}}{{/if}}{{/if}}</span>
             {{#if objectives.hasNext}}<button type="button" class="bi-deck-obj__step" data-action="objectivesPage" data-step="1" aria-label="{{localize 'BLANKINHERITANCE.Deck.Next'}}">›</button>{{/if}}
         </span>
         {{/if}}

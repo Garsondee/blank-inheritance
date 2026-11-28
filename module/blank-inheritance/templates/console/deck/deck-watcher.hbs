@@ -1,0 +1,44 @@
+{{!--
+    The Director's left shoulder: the objectives by default, or the WATCHER face. Ingram, 2026-11-28: "replace 'Cast' in
+    the bottom UI with this panel with 'Watcher' as the title. Remember that the players should not be allowed to see
+    this, only GMs." She chose to let the Cast board go entirely (its token picking and its turn order: Foundry's own
+    combat tracker and the canvas do both), so a fight no longer takes the shoulder over.
+
+    The Watcher face is the live-play agent's lamp (lit while it is connected, active and recently heard from) and the
+    line or two of what it is thinking (foundry/watcher-lamp.mjs#deckWatcherFor). GM-only by construction: a player's
+    client never instantiates DirectorBar, so this partial is never reached there, and the lines never reach a player's
+    browser at all (they come by the module socket to the GMs alone).
+--}}
+<div class="bi-deck-shoulder bi-deck-watcher" data-face="{{#if showObjectives}}objectives{{else}}watcher{{/if}}">
+    <div class="bi-deck-shoulder__head">
+        <span class="bi-deck__grille bi-deck__grille--mini" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="bi-deck-face" role="group" aria-label="{{localize 'BLANKINHERITANCE.Deck.FaceLabel'}}">
+            <button type="button" class="bi-deck-face__key{{#if showObjectives}} is-on{{/if}}" data-action="deckShoulder" data-face="objectives" aria-pressed="{{#if showObjectives}}true{{else}}false{{/if}}" title="{{localize 'BLANKINHERITANCE.Deck.FaceTip'}}">{{localize "BLANKINHERITANCE.Objectives.Title"}}{{#if objectives.lit}}<i class="bi-deck-face__lamp" aria-hidden="true"></i>{{/if}}</button>
+            <button type="button" class="bi-deck-face__key{{#unless showObjectives}} is-on{{/unless}}" data-action="deckShoulder" data-face="other" aria-pressed="{{#if showObjectives}}false{{else}}true{{/if}}" title="{{localize 'BLANKINHERITANCE.Deck.FaceTip'}}">{{localize "BLANKINHERITANCE.Deck.Watcher"}}{{#if watcher.lit}}<i class="bi-deck-face__lamp" aria-hidden="true"></i>{{/if}}</button>
+        </span>
+        <span class="bi-deck-shoulder__readouts">
+            {{#if showObjectives}}
+            {{#if objectives.hasPrev}}<button type="button" class="bi-deck-obj__step" data-action="objectivesPage" data-step="-1" aria-label="{{localize 'BLANKINHERITANCE.Deck.Prev'}}">‹</button>{{/if}}
+            <span class="bi-deck-shoulder__count">{{#if objectives.hasNext}}{{objectives.label}}{{else}}{{#if objectives.hasPrev}}{{objectives.label}}{{else}}{{objectives.count}}{{/if}}{{/if}}</span>
+            {{#if objectives.hasNext}}<button type="button" class="bi-deck-obj__step" data-action="objectivesPage" data-step="1" aria-label="{{localize 'BLANKINHERITANCE.Deck.Next'}}">›</button>{{/if}}
+            {{/if}}
+        </span>
+    </div>
+    {{#if showObjectives}}
+    {{> "modules/blank-inheritance/templates/console/deck/deck-objectives.hbs"}}
+    {{else}}
+    <div class="bi-deck__well bi-deck-watcher__well">
+        <div class="bi-deck__screen bi-deck-watcher__screen" data-state="{{watcher.state}}" role="status" aria-live="polite">
+            <div class="bi-deck-watcher__status">
+                <i class="bi-deck-watcher__lamp" aria-hidden="true"></i>
+                <span class="bi-deck-watcher__state">{{watcher.label}}</span>
+            </div>
+            {{#each watcher.lines}}
+            <p class="bi-deck-watcher__line">{{this}}</p>
+            {{else}}
+            <p class="bi-deck-watcher__line bi-deck-watcher__line--quiet">{{localize "BLANKINHERITANCE.Deck.WatcherQuiet"}}</p>
+            {{/each}}
+        </div>
+    </div>
+    {{/if}}
+</div>

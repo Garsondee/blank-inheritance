@@ -57,8 +57,8 @@ export const shoulderFighting = () => {
 };
 
 /** What the left shoulder shows on this screen now: "objectives" or "other" (core/objectives.mjs#deckShoulder). */
-export function shoulderNow() {
-  return deckShoulder(getSetting(SETTING_SHOULDER, "objectives"), { fighting: shoulderFighting() });
+export function shoulderNow({ followFight = true } = {}) {
+  return deckShoulder(getSetting(SETTING_SHOULDER, "objectives"), { fighting: followFight && shoulderFighting() });
 }
 
 /**

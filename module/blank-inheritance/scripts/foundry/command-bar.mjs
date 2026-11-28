@@ -42,7 +42,7 @@ const ZONE_PARTIALS = Object.freeze({
   orb: `${TEMPLATE_ROOT}/deck/deck-orb.hbs`,
   downtime: `${TEMPLATE_ROOT}/deck/deck-selectors.hbs`,
   strikes: `${TEMPLATE_ROOT}/deck/deck-selectors.hbs`,
-  cast: `${TEMPLATE_ROOT}/deck/deck-cast.hbs`,
+  watcher: `${TEMPLATE_ROOT}/deck/deck-watcher.hbs`,
   director: `${TEMPLATE_ROOT}/deck/deck-director.hbs`
 });
 
@@ -138,12 +138,14 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
   _objectiveMemory = { page: 0 };
 
   /**
-   * The left shoulder's two faces (foundry/objectives-deck.mjs): the objectives by default, or the seat's own (the GM's cast,
-   * a player's dossier); a fight shows the seat's own. Fills `zone.objectives`, `zone.showObjectives` and `zone.fighting`.
+   * The left shoulder's two faces (foundry/objectives-deck.mjs): the objectives by default, or the seat's own (the GM's
+   * Watcher, a player's dossier). On a player's deck a fight shows the dossier; on the GM's the chosen face holds
+   * (`followFight: false`: the turn-order takeover went with the Cast board, 2026-11-28). Fills `zone.objectives`,
+   * `zone.showObjectives` and `zone.fighting`.
    */
-  _decorateShoulder(zone) {
+  _decorateShoulder(zone, { followFight = true } = {}) {
     zone.fighting = shoulderFighting();
-    zone.showObjectives = shoulderNow() === "objectives";
+    zone.showObjectives = shoulderNow({ followFight }) === "objectives";
     zone.objectives = deckObjectivesFor(this._objectiveMemory);
   }
 
