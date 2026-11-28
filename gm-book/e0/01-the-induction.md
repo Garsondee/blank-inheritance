@@ -19,21 +19,15 @@ Read the page for the players to the whole table first, before anybody makes a r
 >
 > How deadly. The hard fights are hard. But no recruit dies unless their player chooses it. If yours would die, they drop out of the fight alive instead, and the fight ends another way: they are captured or rescued, they surrender, or their side pulls back.
 >
-> When you miss an evening. Your recruit is away on another duty, or kept in by the doctors, and comes to no harm.
+> When you miss an evening. Your recruit stays with the group. Tell the GM beforehand, and in the fights the GM plays your recruit for you, as you would play them, by their sheet, and spends none of your consumables if it can be helped.
 >
 > Levels. You level at milestones in the story, and the GM tells you when.
 >
 > Talking. A good speech passes without a roll. If you would rather roll, roll.
 >
-> Hero points. You get one at the start of every evening, and more for heroic moments, up to three. Spend one to reroll a check, or all of them to come back from the brink.
->
-> Gear. You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section Nine is last in every queue. Every day you draw kit money at the stores hatch. From your second level, each level brings promotion, and credits to spend at the stores. What you find, win or are given in the story is yours to use. For something nobody stocks, ask the quartermaster.
->
-> Your machine. At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet. It goes out only when three things are true. The plate: the island's fitter has signed it off. The mile: it stays where it has leave to go. The door: it fits where it is going.
->
-> Liberty and standing. An hour a day in the city is yours, and brings small boons. What the city's groups think of Section Nine changes with what you do.
+> Hero points. You get one at the start of every evening, and more for heroic moments, up to three. Spend one to reroll a check, or all of them to come back from the brink. Or offer one in exchange for something in the scene that helps you: a rope where you need one, say, or a door that happens to be open. What it buys is always worked out between you and the GM.
 
-Take any questions on the terms, then read on: the rest is about their recruits.
+Take any questions on the terms, then read on: the rest is about their recruits. The page says nothing of gear or the machines, which are told when they arrive; the players hear what liberty gets them, with the kit money and promotion, just before their first liberty, on the first night (the Liberty handout, in Episode One).
 
 > Who you can be. Any people in the books, the made peoples too, like the android, and the mitflits of Kurose's hills. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
 >
@@ -115,7 +109,7 @@ Give it once you have read it out, at the start of the evening.
 
 ## If they
 - ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out, never who. Nobody official says why the date was brought forward.
-- ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines under the tarpaulin, beyond the machine they will pick at the live-fire exercise.
+- ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines under the tarpaulin: each is met in its own scene. Gear, kit money, promotion and liberty are told just before their first liberty, on the first night.
 - want a people the terminal does not have: An automaton or a poppet can be built for Foundry, faithful to Pathfinder's own, if the player asked a week before Session 0; otherwise, any of sf2e's 51.
 - name somebody their recruit knows: The recruit knows that person's public face, and nothing the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would. Write it in the record of the six.
 - tie two recruits together: Siblings, neighbours, a debt, an old quarrel: let them. It goes in the record, and the two arrive by the same road.

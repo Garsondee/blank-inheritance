@@ -113,6 +113,11 @@ Everybody is very serious about it. It is the city that crushes the smallest mon
 If they filed the requisition for the vial, Vetch is holding it: it has come back countersigned in green ink, over Medical's stamp, by somebody called Rand. Medical has no Rand. He has asked. If they handed nothing in, there is no paper at the ladder, and no green ink tonight.
 mark: A recruit talked to the constable. [+talked-to-the-constable]
 
+### Give · Before they choose {#before-they-choose}
+handout: liberty-for-the-players
+gets: When it is all over, and before the first liberty: what liberty is and what it gets them, the kit money at the stores hatch, and promotion, which comes in the morning with level 2.
+Read the players the Liberty handout, and give each of them a copy. Then ask where each of them is going tonight. On a three the trams stopped at dusk and the city went home, so tonight the island is all there is: a bunk, the night ward, the hall of names, or the barracks roof.
+
 ## People
 ### Whistle Sanza {#sanza}
 room: the sluice

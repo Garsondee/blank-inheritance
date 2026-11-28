@@ -21,7 +21,7 @@ The first evening begins on the From Up Here painting: the bay, the city under i
 >
 > Under the walls, in the fields, there is a crater. Beside it a temple stands with its doors open and its garden burned black. The crater is still warm. The ground in it has turned to glass, smooth and dark, and the dawn lies on it like water.
 
-Where and when, for you: the Isle of Kortos, on the twenty-first of Sarenith, 4721, and the city is Absalom; the temple is Sarenrae's, where she held the rift. Nobody says either name. The four old players knew this island in their own campaign, and may know it by its look: let them, and say nothing.
+Where and when, for you: the Isle of Kortos, on the twenty-first of Sarenith, 4721, and the city is Absalom; the temple is Sarenrae's, where she held the rift. Nobody says either name. The four old players knew this island in their own campaign, and may know it by its look: let them, and say nothing. What it did, as fact: for seventeen days it crossed Kortos, big enough to damage a cathedral, Pharasma's, outside the walls, and it wiped out whole villages that were in its way, while the priests and wizards who tried to hold it were dragged in, one after another.
 
 > Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and keep looking at their own hands.
 >
