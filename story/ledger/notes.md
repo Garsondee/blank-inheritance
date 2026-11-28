@@ -1634,3 +1634,11 @@ summary: A feature turned off by default is forgotten. Take some Episode One and
 words: 2026-11-28 · "a feature turned off by default ends up being forgotten about", and the rest, in the rants archive
 status: open
 did: Card bi-lh3. Intake Medicals, Flood Tunnel Clearance and Slack Water gained rooms tables and Place pieces (37f0ccbe, aa67953c, 08a0e726); the page's ## Rooms was built (f891a141), and the three pages written (921296a6, 1ea53f48; two rig only); the plans and the runtime, and Intake Medicals proved in the rig (eb72f604).
+
+## C158 · Her first live test of the GM Book, at the cold open: the scene first, its prose, and the Book's failings
+when: 28 Nov 2026
+where: her message to the Boss Agent after playing through the cold open in her live world, with eleven screenshots
+summary: Focus all energy on the cold open first. Its Land says one thing three times (what Steve added, his own way, told by you); all players must be there for the first evening, or it is cancelled. She cannot see in her Book what Steve is meant to say. "A sound like a river going over a weir" does not fit the churning maelstrom of energy. It needs an evocative introduction to Kortos and the land near Absalom, and is short on prose: two minutes, not five. The Book: Open, Play and Land become Intro, Main and Outro; no numbered circles; today's 90% text is the new 100%; one scroll, never two; Trackers, Record and the like may open in their own window; buttons that toggle and do nothing; the map strands her, and closing a scene on the Kurose map does not move to the next; the Lately log is unhelpful; no attitudes for characters the players play; the Lately panel overlaps the cards; CSS failings and no breathing room. The first fade from black ten seconds, really slow; between scenes about five.
+words: 2026-11-28 · "Let's just focus our entire energy on this one scene first", and the rest, in the rants archive and S002
+status: open
+did: Card bi-92s and its children (the Plot Agent's prose, the Book Agent's page and Book, the Style Agent's look, the Stagecraft Agent's fades).
