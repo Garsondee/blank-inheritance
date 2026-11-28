@@ -1546,3 +1546,11 @@ summary: In rooms mode the cards are hidden, by a key or button on the GM panel,
 words: 2026-11-26 · her four answers on the rooms redesign
 status: open
 did: Back to the Stagecraft and Scene Agent at max: research into SF2E's exploration activities, in the rules and in the sf2e system's own code, then the design revised on her answers, before any prototype.
+
+## C147 · Rooms mode: picks seen as they come, finds shown on her press, secret floors rarely, activities chosen on the plan
+when: 28 Nov 2026
+where: her answers to the four questions of the third rooms design (bi-yeu.21, design/stagecraft/rooms.md at 18c2c30a)
+summary: In a round the players see each other's room picks as they make them, and everybody moves together when she presses Go. A hidden door or room found by a Searcher's secret check appears on the players' plan only when she presses to reveal it, after she has described it, with a setting for scenes where it should appear by itself. A building may rarely have a secret floor, unlabelled until it is found, only where DEPTH.md says so. Each player chooses their exploration activity from their token on the plan, where the table can see it, and the choice is written to their character sheet, which stays the truth.
+words: 2026-11-28 · she pressed the four recommended answers
+status: open
+did: Into the design with the Rules Agent's answers to its fourteen questions, before the prototype.
