@@ -14,7 +14,7 @@ The point: The third glimpse: the mayor at a rally on a fish crate, his secretar
 ## Open
 > In the fish market, the mayor of Kurose stands on a fish crate at the top of the market steps. He is a tanuki in a good suit, with a belly like a temple drum and a voice like a foghorn. The porters and fishwives cheer him by name: *O-ka-be!* He promises the market a new roof by summer, and pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book.
 >
-> A fishwife asks the kitsune whether the mayor will keep his word. *The mayor always keeps his word,* he says, and for a breath there is a little blue fire at his ears.
+> A fishwife asks the kitsune, not the mayor, whether the roof will come: the whole market prices a promise by the kitsune's ears. *It is in the book,* he says, which is true. The mayor, laughing, makes him say *by summer*, and for a breath there is a little blue fire at his ears. The market roars, as it always does.
 >
 > A man in grey gloves hands up an envelope from a steelworks, for the roof.
 >
@@ -34,7 +34,7 @@ here: In his grey gloves, handing up the envelope.
 portrait: portrait-db4ed4dd
 
 ### The fishwife {#fishwife}
-here: Asking the secretary whether the mayor will keep his word.
+here: Asking the secretary, and not the mayor, whether the roof will come.
 portrait: portrait-3a155dd1
 
 ## Secrets

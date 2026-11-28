@@ -21,6 +21,9 @@ The point: The tram's road: nobody gets on at the stop for the temples, and four
 gets: Whoever takes the tram sees nobody get on at the stop for the temples, and four people get off who have not slept.
 A Tram Family recruit knows, with no roll, that the stop is never empty at that hour.
 
+## Secrets
+- Who the four at the temple stop are. The Dreamer has just rung, so the hill's people have stayed up the hill to listen, and nobody boards there. The four who get off are people from the city who heard it too, and have not slept, and have come up to listen with them.
+
 ## Landings
 ### On to the gate {#on}
 looks like: The tram has passed the temples.

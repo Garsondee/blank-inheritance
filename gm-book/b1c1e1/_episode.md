@@ -25,4 +25,5 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - compared-words (log): Compared words. The six compared what the doctor told them, and one heard clean: a road to what irregular means.
 - kept-their-secret (log): The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.
 - took-the-note (log): Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.
+- lied-on-the-form (log): Lied on the form. A recruit wrote something untrue on their Intake form, and what: kept, to be paid later; the doctor reads that line back to them, quietly, in Episode Three, the morning after.
 - refused-the-needle (log): Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.

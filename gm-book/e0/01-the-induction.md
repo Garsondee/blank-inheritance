@@ -51,7 +51,7 @@ Then the evening runs: the recruits made in the terminal (ninety minutes to two 
 ## Levers
 ### Do · Make the recruits {#make-the-recruits}
 gets: A recruit each, made in the terminal: their people, their background, its Lore and feat, and 150 credits of their own things.
-Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the terminal offers like any other people (D182): built from the adventure's own mitflit ancestry (MITFLIT-ANCESTRY.md), and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A mitflit is no people of the Pathfinder books, yet one of Golarion's own, whom the city knows and treats as vermin: a mitflit recruit walks as themselves and hides nothing, so the terms for a hidden recruit are not theirs. A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The terminal does not yet give the ten backgrounds below as working sf2e items: until it does, put a recruit's background on their sheet by hand, its two boosts, its skill and Lore, and its feat.
+Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the terminal offers like any other people (D182): built from the adventure's own mitflit ancestry (MITFLIT-ANCESTRY.md), and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A mitflit is no people of the Pathfinder books, yet one of Golarion's own, whom the city knows and treats as vermin: a mitflit recruit walks as themselves and hides nothing, so the terms for a hidden recruit are not theirs. A mitflit recruit was never sent for, because the call-up has never sent for a mitflit: they walked into the Intake Office and asked to be called, and their letter came like everybody else's. The island answers to the Council's law, under which a mitflit is a person, so it could not refuse them. It turns Nozomi's question round for them: not why they stayed, but why they came. A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The terminal does not yet give the ten backgrounds below as working sf2e items: until it does, put a recruit's background on their sheet by hand, its two boosts, its skill and Lore, and its feat.
 
 ### Look · The ten backgrounds {#the-backgrounds}
 gets: What each of Kurose's own backgrounds pays, which its recruit knows with no roll, wherever it falls in Book One.
@@ -114,7 +114,7 @@ Give it once you have read it out, at the start of the evening.
 
 ## If they
 - ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out, never who. Nobody official says why the date was brought forward.
-- ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines, beyond the machine they will pick at the live-fire exercise.
+- ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines under the tarpaulin, beyond the machine they will pick at the live-fire exercise.
 - want a people the terminal does not have: An automaton or a poppet can be built for Foundry, faithful to Pathfinder's own, if the player asked a week before Session 0; otherwise, any of sf2e's 51.
 - name somebody their recruit knows: The recruit knows that person's public face, and nothing the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would. Write it in the record of the six.
 - tie two recruits together: Siblings, neighbours, a debt, an old quarrel: let them. It goes in the record, and the two arrive by the same road.
@@ -139,7 +139,7 @@ becomes: That recruit is finished with you before Episode One, with the same fou
 told: Those of you with a letter report on Moonday next; the rest will have theirs before then.
 
 ## Notes
-Kept back: the marker, the screen and the machines. Nothing on the page or in the terminal says anything of them, since each is met in its own scene, and the marker is told only in Book Two.
+Kept back: the marker, the screen and the machines under the tarpaulin. Nothing on the page or in the terminal says anything of them, since each is met in its own scene, and the marker is told only in Book Two.
 
 Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
 

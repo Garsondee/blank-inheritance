@@ -46,7 +46,7 @@ here: At the wheel, waiting to be waved through.
 portrait: portrait-3ef63ca3
 
 ## Secrets
-- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has been paying for a secret for forty-two years. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.
+- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has spent forty-two years making up for something he saw at seventeen, and never understood. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.
 - Whoever heard the Banker can solve it tonight, in the storm drain.
 
 ## Stage

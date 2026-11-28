@@ -65,7 +65,7 @@ called: the man in grey gloves
 is: Of Croglang Works, the steelworks; later the face of the landlord's business. The envelope he hands up "for the roof" is his first appearance.
 
 ## The fishwife {#fishwife}
-is: A fishwife at the market steps who asks whether the mayor will keep his word.
+is: A fishwife at the market steps who asks the secretary, and not the mayor, whether the roof will come.
 
 ## Auntie Chalk {#chalk}
 npc: chalk
@@ -75,7 +75,7 @@ is: The goblin who runs the Day Board, the most dangerous room in the city and t
 ## Brother Nine {#brother-nine}
 npc: brother-nine
 called: the automaton
-is: An automaton of the Ninth Hour, off the ferry, who asks for a receipt for its own luggage.
+is: An automaton of the Ninth Hour, off the ferry and home from a job across the water with a receipt book in its hand, who asks for a receipt for its own luggage.
 
 ## The freelance who asks {#the-freelance}
 is: A freelance off the ferry who asks the goblin whether the little blue ones are her cousins, and gets the bell rung in his face.

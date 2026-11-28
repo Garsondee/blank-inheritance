@@ -26,6 +26,12 @@ Every road has ended at the causeway gate, and the six come in together. Until t
 - He will see each of you alone. Who goes first?
 
 ## Levers
+### Do · The form {#the-form}
+each: yes
+gets: Whether each recruit writes anything on their Intake form that is not true, and what: the player's answer, never a roll.
+Ask each player, as their recruit fills in the form, whether they write anything on it that is not true. Write down what each says, and keep it: a lie on an Intake form is something the island can find out later, and something you can pay off.
+mark: A recruit wrote something untrue on the form. [+lied-on-the-form]
+
 ### Do · Behind the screen, one at a time {#the-blood}
 each: yes
 gets: Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it.
@@ -57,7 +63,7 @@ mark: A recruit asked about his hand. [+asked-about-the-hand]
 
 ### Give · The note: six of six {#note-six}
 handout: the-note-six-of-six
-gets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born.
+gets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born. He writes it after the sixth needle, while the six roll their sleeves down together, so that is the moment it can be read.
 The note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.
 mark: A recruit read the note. [+read-the-note]
 
@@ -94,7 +100,7 @@ crit: As a success, and what the staff can see too: his blood screen is new this
 success: He is the head of Medical. He is plain-spoken: what he may not tell you, he says he may not. He does everything left-handed.
 fail: He is the doctor, and that is all anybody says.
 critfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.
-A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
+A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round: they know the drill of a medical queue from the inside, find the doctor's desk without being shown, and are the one he talks to as one of the trade. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
 
 ### Do · A recruit pockets the note {#pocket-the-note}
 gets: Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.
@@ -147,7 +153,7 @@ comes on: screen-folds
 - Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.
 - Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid.
 - Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.
-- The note. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.
+- The note. He leaves it on his desk unsent, and face up: he will not send a count that he does not trust yet, and his rule forbids him to say what irregular means, not to leave a note on his own desk. He keeps a stupid rule to its letter, and no further. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.
 - A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.
 - The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section, however many the note counts, must be kept together at any cost. Where it lives is for the six to find, in Book Two.
 - Why a hidden recruit is told. He knows what it is to be looked at: he is a skeleton in a white coat.
@@ -166,12 +172,12 @@ comes on: screen-folds
 ## Landings
 ### Every one born {#all-born}
 looks like: No recruit was made: each one he tested heard irregular.
-becomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.
+becomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ### One made {#one-made}
 looks like: One of the six was made, and heard clean, or refused.
-becomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down.
+becomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
 
 ## Notes
