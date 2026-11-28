@@ -109,17 +109,28 @@ the Watcher panel's GM-only socket (the lamp's `watcherSay`, which never reaches
 built with B (card bi-9wm.2) in the panel's own styles; the whisper stays only as the fallback when the module's call
 isn't there.
 
-## 6. Reading the players' turns (built in part)
+## 6. Reading the players' turns (built, A6, 28 November)
 
-Yes: my page records every PC move and every PC chat card (strikes, saves, actions) as it happens, and I read them
-when I wake. To add: a short reading of what each PC did and seems to intend, kept in the fight notes, so each
-creature can react to it (the one who shot it, the one guarding the wounded).
+Yes: my page records every PC move and every PC chat card as it happens (moves from their movement record: in
+`updateToken` a token's own x/y still read where it started, so where it went is the movement's destination;
+attacks with target and outcome, saves, spells, actions). `W.pcTurns()` gives a line per PC for the round and a guess at
+what it is after: "Hero: moved c6r4 to c6r5, toward Tough." with focus Tough (the enemy it attacked or approached most)
+and whom it healed. When I wake for an enemy turn I read them, and write the round's lines and each PC's focus into the
+fight notes' "During the fight", so each creature answers what the PCs did (the one who shot it, the one guarding the
+wounded). Pure parts: `tools/live-play/pc-reading.mjs`.
 
-## 7. Reactions, both ways, with a pause (planned; needs module work)
+## 7. Reactions, both ways, with a pause (enemy side built, A6; the flash and the PC window are B)
 
-- **Enemy reactions to a PC's action.** My page sees the trigger the instant it happens (a move in reach, a
-  manipulate action, an attack on the creature). It pauses the game on its own, without waiting for me, shows the
-  flash, and rings the doorbell. I wake, decide, resolve, write it in the three channels, and unpause.
+- **Enemy reactions to a PC's action (built, A6).** On each PC move and card during a PC's turn, my page asks
+  `tools/live-play/reactions.mjs` which enemy reactions it triggers. Each reaction is read from its own text: the
+  Reactive Strike shape (a move or manipulate action, a ranged attack, or leaving a square, in reach) or the targeted
+  shape (Warpwave); any other is decided by me when I read the turn. One reaction a round per enemy; none from an enemy
+  at 0 HP, unconscious, paralyzed or stunned. A one-square move may have been a Step (no reactions, Player Core
+  pg. 410), so it asks. On a trigger the page pauses the game at once, posts "ACTION NEEDED · Hero, wait: Tough may
+  react: Reactive Strike, because it left a square in reach" and rings the doorbell. I wake, decide, resolve (a
+  Reactive Strike after the fact: `W.strike(..., {reaction: true})`), mark it (`W.useReaction`), and `W.resume()`
+  (which also stops a ring still retrying). Proved locally: leaving reach, a used reaction not triggering again, an
+  attack on the Gunner (Warpwave), and the Step question; each paused the game, and the first woke me by the bell.
 - **The flash.** Her ask: "something flash on screen to show that you ARE taking a reaction". A short banner on
   every screen: "REACTION · Nodocite Gunner: Warpwave". Module work (a socket broadcast to all clients).
 - **PC reactions to an enemy's action.** Before each enemy action, the helper lists the PCs whose reactions its trigger

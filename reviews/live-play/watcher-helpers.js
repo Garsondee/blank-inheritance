@@ -33,12 +33,13 @@
   // Ingram: "it needs life and a bit more randomness". The motion is the pure module's; here it is only played out:
   // each point broadcast with User#broadcastActivity({cursor}), timed by a worker clock (a hidden page's own timers
   // can be slowed to once a minute by Chrome; a worker's are not).
-  let C = null, Cam = null, Chat = null, TS = null, Doors = null, Senses = null;
+  let C = null, Cam = null, Chat = null, TS = null, Doors = null, Senses = null, React = null, Reading = null;
   try { C = await import(`${BELL_URL}/lib/cursor.mjs`); } catch (err) { console.warn("Watcher | cursor module not loaded; plain glides", err); }
   try { Cam = await import(`${BELL_URL}/lib/camera.mjs`); } catch (err) { console.warn("Watcher | camera module not loaded; no pulls", err); }
   try { Chat = await import(`${BELL_URL}/lib/chat.mjs`); } catch (err) { console.warn("Watcher | chat module not loaded; plain whispers", err); }
   try { TS = await import(`${BELL_URL}/lib/turn-snapshot.mjs`); } catch (err) { console.warn("Watcher | snapshot module not loaded; no reset turn", err); }
   try { Doors = await import(`${BELL_URL}/lib/doors.mjs`); Senses = await import(`${BELL_URL}/lib/senses.mjs`); } catch (err) { console.warn("Watcher | doors/senses modules not loaded", err); }
+  try { React = await import(`${BELL_URL}/lib/reactions.mjs`); Reading = await import(`${BELL_URL}/lib/pc-reading.mjs`); } catch (err) { console.warn("Watcher | reactions/reading modules not loaded", err); }
   const clock = (() => {
     try {
       const w = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
@@ -467,6 +468,119 @@
     return out;
   }
 
+  // ---- Reading the PCs' turns, and pausing for enemy reactions (tools/live-play/pc-reading.mjs, reactions.mjs) -------
+  // Ingram: "Are you reading my character turns also", and a pause so a creature can react ("I don't mind allowing that
+  // built in pause"). The page watches every PC move and card. When one triggers an enemy's reaction it pauses the game
+  // at once, says so in the Action channel, and rings the doorbell; the agent decides, resolves it, and W.resume()s.
+  const pcLog = new Map();          // pcId -> [{round, ...event}]
+  const reactionUsedRound = new Map(); // enemyId -> round its reaction was used
+  const reactionTable = new Map();  // actorId -> [{name, kind}]
+  let pending = [];
+  const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  async function prepareReactions() {
+    for (const t of canvas.tokens.placeables.filter((x) => x.actor && side(x) !== "PC")) {
+      const list = [];
+      for (const i of t.actor.itemTypes.action.filter((i) => i.system.actionType?.value === "reaction")) {
+        const text = strip(await foundry.applications.ux.TextEditor.implementation.enrichHTML(i.system.description?.value ?? "", { rollData: t.actor.getRollData() }));
+        list.push({ name: i.name, kind: React ? React.classifyReaction(text) : "manual" });
+      }
+      reactionTable.set(t.id, list);
+    }
+    return Object.fromEntries([...reactionTable.entries()].map(([id, l]) => [tok(id)?.name ?? id, l.map((r) => `${r.name} (${r.kind})`)]));
+  }
+  const round = () => game.combat?.round ?? 0;
+  /** Edge-to-edge distance in feet from an enemy to a rectangle (a PC where it stood), the alternating rule. */
+  function feetTo(enemy, rect) {
+    const gr = g(), tb = enemy.mechanicalBounds;
+    const dx = Math.max(0, Math.max(tb.left - (rect.x + rect.width), rect.x - tb.right)) / gr.size;
+    const dy = Math.max(0, Math.max(tb.top - (rect.y + rect.height), rect.y - tb.bottom)) / gr.size;
+    const diag = Math.min(dx, dy), str = Math.max(dx, dy) - diag;
+    return (str + diag + Math.floor(diag / 2) + 1) * gr.distance;
+  }
+  function enemiesFor() {
+    return canvas.tokens.placeables.filter((x) => x.actor && side(x) !== "PC" && !x.document.hidden).map((e) => ({
+      id: e.id, name: e.name, token: e, reach: e.actor.getReach?.({ action: "attack" }) ?? 5,
+      reactions: reactionTable.get(e.id) ?? [], used: reactionUsedRound.get(e.id) === round(),
+      canAct: !(e.actor.system.attributes.hp?.value <= 0) && !["unconscious", "paralyzed", "stunned"].some((c) => e.actor.itemTypes.condition.some((x) => x.slug === c))
+    }));
+  }
+  const pcTurnNow = () => { const c = game.combat; return !!(c?.started && c.combatant?.actor?.type === "character"); };
+  function logPc(pcId, event) { const l = pcLog.get(pcId) ?? []; l.push({ round: round(), ...event }); pcLog.set(pcId, l); }
+  async function triggered(list, pcName, what) {
+    if (!list.length) return;
+    pending.push(...list.map((x) => ({ ...x, pc: pcName, what, at: Date.now() })));
+    if (!game.paused) game.togglePause(true, { broadcast: true });
+    for (const x of list) {
+      const step = x.askStep ? " If that was a Step, say so: a Step triggers no reactions." : "";
+      if (Chat) await send(Chat.actionMessage({ who: `${pcName}, wait`, what: `${x.name} may react: ${x.reaction}, because ${x.why}.${step}`, why: "game paused" }), x.enemyId);
+    }
+    ring(`reaction: ${list.map((x) => `${x.name} (${x.reaction}) to ${pcName}, ${x.why}`).join("; ")}`);
+  }
+  async function onPcMove(doc) {
+    if (!pcTurnNow() || !React) return;
+    const m = doc.movement, gr = g();
+    const o = m?.origin, dest = m?.destination;
+    if (!o || !dest) return;
+    // In updateToken the document's own x/y still read the origin (seen locally, 2026-11-28): where it went is the
+    // movement's destination, and passed.spaces how many squares it crossed.
+    const fromSq = gr.getOffset({ x: o.x, y: o.y }), toSq = gr.getOffset({ x: dest.x, y: dest.y });
+    const squares = m?.passed?.spaces || Math.max(Math.abs(toSq.i - fromSq.i), Math.abs(toSq.j - fromSq.j));
+    if (!squares) return;
+    const destRect = { x: dest.x, y: dest.y, width: (dest.width ?? 1) * gr.size, height: (dest.height ?? 1) * gr.size };
+    const rect = { x: o.x, y: o.y, width: (o.width ?? 1) * gr.size, height: (o.height ?? 1) * gr.size };
+    const enemies = enemiesFor();
+    const wasInReach = Object.fromEntries(enemies.map((e) => [e.id, feetTo(e.token, rect) <= e.reach]));
+    const nearestBefore = enemies.map((e) => [e, feetTo(e.token, rect)]), nearestAfter = enemies.map((e) => [e, feetTo(e.token, destRect)]);
+    const closer = nearestAfter.map(([e, d], k) => [e, nearestBefore[k][1] - d]).sort((a, b) => b[1] - a[1])[0];
+    logPc(doc.id, { kind: "move", from: fromSq, to: toSq, toward: closer && closer[1] > 0 ? closer[0].name : null });
+    await triggered(React.reactionTriggers({ kind: "move", pcId: doc.id, squares, wasInReach }, enemies), doc.name, "moved");
+  }
+  async function onPcCard(m) {
+    const actor = m.speaker?.actor ? game.actors.get(m.speaker.actor) : null;
+    if (actor?.type !== "character" || !pcTurnNow()) return;
+    const pc = (m.speaker.token && canvas.tokens.get(m.speaker.token)) || canvas.tokens.placeables.find((t) => t.actor?.id === actor.id);
+    const ctx = m.flags?.sf2e?.context ?? m.flags?.pf2e?.context ?? null;
+    const item = m.item ?? null;
+    const traits = new Set([...(item?.system?.traits?.value ?? []), ...((ctx?.traits ?? []).map((t) => (typeof t === "string" ? t : t?.name)).filter(Boolean)),
+      ...((ctx?.options ?? []).filter((o) => String(o).startsWith("trait:")).map((o) => String(o).slice(6)))]);
+    if (/\bManipulate\b/.test(strip(m.flavor) + " " + strip(m.content))) traits.add("manipulate");
+    const attack = ctx?.type === "attack-roll";
+    const ranged = attack && ((ctx?.options ?? []).includes("ranged") || !!item?.isRanged);
+    const targetUuid = ctx?.target?.token ?? null;
+    const targetId = targetUuid ? String(targetUuid).split(".").pop() : null;
+    const targetName = targetId ? canvas.tokens.get(targetId)?.name ?? null : null;
+    if (attack) logPc(pc?.id ?? actor.id, { kind: "attack", item: item?.name ?? strip(m.flavor).slice(0, 40), target: targetName, outcome: ctx?.outcome ?? null });
+    else if (ctx?.type === "saving-throw") logPc(pc?.id ?? actor.id, { kind: "save", save: ctx?.statistic ?? "save", dc: ctx?.dc?.value ?? null, outcome: ctx?.outcome ?? null });
+    else if (item?.type === "spell") logPc(pc?.id ?? actor.id, { kind: "spell", name: item.name, target: targetName });
+    else if (item) logPc(pc?.id ?? actor.id, { kind: "action", name: item.name });
+    if (!React || !pc) return;
+    const enemies = enemiesFor();
+    const inReach = Object.fromEntries(enemies.map((e) => [e.id, e.token.distanceTo(pc) <= e.reach]));
+    await triggered(React.reactionTriggers({ kind: "action", pcId: pc.id, traits: [...traits], attack, ranged, targetIds: targetId ? [targetId] : [], inReach }, enemies), pc.name, attack ? "attacked" : "acted");
+  }
+  /** Mark an enemy's reaction used this round (the agent does, when it takes one). */
+  function useReaction(ref) { reactionUsedRound.set(tok(ref).id, round()); pending = pending.filter((p) => p.enemyId !== tok(ref).id); }
+  /** Reactions the page paused for and the agent hasn't settled. */
+  const pendingReactions = () => pending.map((p) => ({ ...p }));
+  /** Settle: forget the pending list and unpause. */
+  async function resume() {
+    pending = [];
+    clearTimeout(retry); // a reaction ring still retrying would wake the agent again for nothing
+    if (game.paused) game.togglePause(false, { broadcast: true });
+    return "resumed";
+  }
+  /** This round's (or a given round's) reading of each PC: a line each, and what it seems to be after. */
+  function pcTurns(r = round()) {
+    const out = [];
+    for (const [id, log] of pcLog) {
+      const ev = log.filter((e) => e.round === r);
+      if (!ev.length) continue;
+      const name = canvas.tokens.get(id)?.name ?? game.actors.get(id)?.name ?? id;
+      out.push({ pc: name, line: Reading ? Reading.summarizeTurn(name, ev) : JSON.stringify(ev), intent: Reading ? Reading.readIntent(log) : null });
+    }
+    return out;
+  }
+
   // ---- The three chat channels (tools/live-play/chat.mjs; Ingram, 2026-11-28) -----------------------------------------
   //   W.plan(token, now, next)   GMs only: what this creature is doing and means to do, carried across turns
   //   W.ic(token, text, "emote"|"say")   everyone: its noises and actions, or its words if it can speak
@@ -512,7 +626,7 @@
     window.__watcherHooked = true;
     const stamp = () => new Date().toISOString().slice(11, 19);
     Hooks.on("updateToken", (doc, ch) => {
-      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const o = g().getOffset({ x: doc.x, y: doc.y }); window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); window.W?.noteRecent?.(doc.id); window.W?.noteMoved?.(doc.id); }
+      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const d = doc.movement?.destination ?? doc, o = g().getOffset({ x: d.x, y: d.y }); /* x/y still read the origin here */ window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); window.W?.noteRecent?.(doc.id); window.W?.noteMoved?.(doc.id); }
     });
     Hooks.on("createChatMessage", (m) => {
       if (m.speaker?.actor && game.actors.get(m.speaker.actor)?.type === "character") window.W?.noteRecent?.(m.speaker.token), window.W?.events.push(`${stamp()} ${m.speaker.alias}: ${(m.flavor || m.content).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 140)}`);
@@ -557,6 +671,11 @@
   async function armed() {
     try { const r = await fetch(`${BELL}/health`); return (await r.json()).armed === true; } catch { return false; }
   }
+  if (!window.__watcherReactHooked) {
+    window.__watcherReactHooked = true;
+    Hooks.on("updateToken", (doc, ch) => { if (("x" in ch || "y" in ch) && doc.actor?.type === "character") window.W?.onPcMove?.(doc); });
+    Hooks.on("createChatMessage", (m) => window.W?.onPcCard?.(m));
+  }
   if (!window.__watcherBellHooked) {
     window.__watcherBellHooked = true;
     Hooks.on("updateCombat", () => window.W?.ringForTurn());
@@ -576,7 +695,9 @@
   window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, plan, ic, need, plans, endTurn,
     beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
     claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, snap, previewReset, resetTurn, go, open, stepCrossing, senses, burrowed,
-    noteMoved: (id) => movedAt.set(id, Date.now()), memory: () => memory, noteRecent: (id) => { if (id) recent = id; } };
+    noteMoved: (id) => movedAt.set(id, Date.now()), memory: () => memory,
+    prepareReactions, onPcMove, onPcCard, useReaction, pendingReactions, resume, pcTurns, pcLog: () => pcLog, noteRecent: (id) => { if (id) recent = id; } };
+  prepareReactions().catch((err) => console.warn("Watcher | reactions not read", err));
   idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");
 })();
