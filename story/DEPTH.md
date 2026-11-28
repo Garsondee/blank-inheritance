@@ -5022,6 +5022,23 @@ of the hall, as the scene's picture shows it, and the doctor's desk is beyond it
 - **Clue · The cuff.** His right cuff is buttoned over nothing.
   - **Roads.** Two: asking him about it; and watching him work left-handed, with no roll.
   - **Points to.** The green ink; whoever asked about the hand sees it first.
+- **Check · The screen.** Medicine, standard (15), or Hospital Lore, easy (13) · whoever Investigates behind the
+  screen · in secret
+  - **Critical success.** As a success, and it has never been used before: these are its first needles.
+  - **Success.** The screen is new, and no part of a recruit's medical: whatever it looks for, it is not on the
+    ordinary panel.
+  - **Failure.** A needle and a screen, as at any intake.
+  - **Critical failure.** A false lead: it is the ordinary blood test that every intake has.
+- **Place · Medical.** One floor and three rooms; a round is one turn of the queue, a few minutes, with one
+  recruit called behind the screen each round. Medical stands on the Rock, which drinks magic, so no room has a
+  Magic part: a Detector is told once that there is none, and why.
+  - **The intake hall.** Nothing to find: the form and the whisper are everybody's, with no roll.
+  - **Behind the screen.**
+    - **Investigate.** Check · The screen.
+    - **Notice.** Doctor Mordant (he sees whoever passes to his desk, and a pocketed note, with no roll: the
+      scene's rule).
+  - **The doctor's desk.** Nothing to find: the note is read by whoever looks, with no roll, from the round after
+    the sixth needle.
 - **Pays.** Nothing in the rules. The scene pays knowledge, and, to a hidden recruit, an ally.
 
 ### Scene 4 · Assembly
@@ -5943,6 +5960,40 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
   (S-door-keepers). The knight's life: she leaves alive, even if she is carried, because she is the freelances'
   face for the whole Book.
 
+**The mechanics.** A search, and then a fight with a clock · level 1 · six players
+
+- **Check · Who keeps the panel.** Crafting or Survival, standard (15), or Old Kurose Lore, easy (13) · whoever
+  Investigates at the panel · in secret
+  - **Critical success.** As a success, and the tools on the ledge are a working set, each worn to the same small
+    grip: whoever uses them has kept this panel a long time.
+  - **Success.** The fuses were made by hand, and lately, by somebody who knows this panel better than the
+    Directorate does; and the footprint is today's.
+  - **Failure.** An old panel that somebody has patched.
+  - **Critical failure.** A false lead: the Directorate's own crews keep it, with spares from wherever they can
+    get them.
+- **Check · The crates.** Society or Crafting, standard (15) · whoever Investigates at the sluice · in secret
+  - **Critical success.** As a success, and the grey paste is like no chemical on any list they know.
+  - **Success.** The packing inside is the island's own stores packing, and its slip is a real one, not a forgery.
+  - **Failure.** Smuggled chemicals, in somebody's packing.
+  - **Critical failure.** A false lead: the grey paste is a common sealant, for the crates.
+- **Place · The drains under the old town.** One floor, the drain, and five rooms, with the ladder head in the
+  street; a round is ten minutes, until the fight, which is played on the grid.
+  - **The ladder head.** Nothing to find: Vetch hands back the requisition, if they filed one, with no roll.
+  - **The panel.**
+    - **Investigate.** Check · Who keeps the panel.
+  - **The sluice.**
+    - **Hidden.** The nest: Foe · Giant centipede, its Stealth DC, by a Searcher, who sees the old machinery stir;
+      or with no roll, when the machinery wakes it, as the sluice is worked or the water rises.
+    - **Investigate.** Check · The crates.
+    - **Magic.** None: the grey paste shows nothing to Detect Magic.
+    - **Environment.** The water, at the knee and rising with the tide; the air is good.
+    - **Notice.** Whistle Sanza and Nib (asleep, and so unconscious: −4 to Perception, Player Core pg. 440; each
+      wakes on a Perception check at the start of a round, against the Stealth DC of whoever is keeping quiet, or
+      at once to six uniforms in waders who are not, pg. 402).
+  - **The nest.** Nothing to find: it is the fight's, on the grid.
+  - **The outfall.**
+    - **Notice.** Dame Ottoline Marsh (with her company, when they come up from the sea).
+
 **The six reach level 2.**
 
 (Hope and fear. Ask each player again what their recruit hopes for here, and what they are afraid of, as the
@@ -6146,6 +6197,56 @@ six split to cover it and come back together for Vetch's thumbnail.
   nothing, which she makes quite clear. *Who kept the stave.*
 - **Kept back.** What was in the crate: nobody learns it here; it is empty but for its grey stain, and the table
   learns what the crates did in Episode Three (S-crates).
+
+**The mechanics.** A search, against the tide · level 2 · six players
+
+- **Knows · The tug yard's eye.** A Tug-Yard Hand knows the split crate's make, and the Salt Dogs' chalk on it,
+  with no roll.
+- **Check · The violet stencil.** Society, standard (16), or Stage Magic Lore or Kurose Lore, easy (14) · whoever
+  Investigates on the wall · in secret
+  - **Critical success.** As a success, and the violet marks are a showman's: each marks a place where a crowd
+    will gather.
+  - **Success.** It is one of the violet marks that somebody has been leaving on walls where people wait: a tram
+    stop in the city has one.
+  - **Failure.** Old paint, under the weed.
+  - **Critical failure.** A false lead: it is the wall gang's own mark, for a stretch already done.
+- **Check · The split crate.** Society, standard (16), or Sailing Lore, easy (14) · whoever Investigates in the
+  rocks · in secret
+  - **Critical success.** As a success, and it is a tug's deck crate, of the kind lashed down and lost: it came
+    off a boat, not over the wall.
+  - **Success.** The chalk on its stave is the Salt Dogs' mark.
+  - **Failure.** A smuggler's crate, washed up empty.
+  - **Critical failure.** A false lead: the chalk is a stevedore's tally, and means nothing.
+- **Check · The sheen.** Nature, standard (16), or Fishing Lore, easy (14) · whoever Investigates at the waterline
+  · in secret
+  - **Critical success.** As a success, and the gulls keep off the air above it too, as they keep off the air
+    under a hawk.
+  - **Success.** It is not oil: gulls land on oil, and they will not land on this.
+  - **Failure.** A sheen on the water, from a tug.
+  - **Critical failure.** A false lead: it is fuel oil, and gulls hate the smell.
+- **Check · The survey marks.** Nature or Society, standard (16), or Sailing Lore, easy (14) · whoever
+  Investigates at the end pier · in secret
+  - **Critical success.** As a success, and the sea round Kurose has not fallen in living memory: it is the pier
+    that has risen, and the steps are even, so whatever lifts it has not stopped.
+  - **Success.** Each mark was cut at the height of the sea in its year, and each is lower than the last.
+  - **Failure.** Old marks, a hand's breadth apart.
+  - **Critical failure.** A false lead: the sea is falling here, a hand's breadth at a time.
+- **Place · The stretch of sea wall.** One floor, all of it outside, and four rooms; a round is half an hour of
+  low water, and the tide turns at the end of the fourth. The wall is on the Rock, which drinks magic, so no room
+  has a Magic part: a Detector is told once that there is none, and why, and a charm held against the Rock goes
+  out.
+  - **The wall.**
+    - **Hidden.** The violet stencil: with no roll, for whoever scrapes that stretch; or Perception, standard
+      (16), by a Searcher, before the weed is off.
+    - **Investigate.** Check · The violet stencil.
+    - **Notice.** Evangeline Bright.
+  - **The rocks.**
+    - **Investigate.** Check · The split crate.
+  - **The waterline.**
+    - **Investigate.** Check · The sheen.
+    - **Environment.** The sheen: nothing wrong with the water or the air that anybody can measure.
+  - **The end pier.**
+    - **Investigate.** Check · The survey marks.
 
 ### Scene 4 · The Night Off
 
