@@ -30,7 +30,7 @@ const FLOORS = {
   "bi-deck-key__label": 13,   // skill names on the keys
   "bi-deck-key__ask": 12.5,   // "ASK" on the keys
   "bi-deck-round__mod": 12.5, // a round key's modifier or "ASK"
-  "bi-deck-round__label": 13, // Perception, Fortitude, Reflex, Will
+  "bi-deck-round__label": 12, // Perception, Fortitude, Reflex, Will (13 crowded the keys: C158, 2026-11-28)
   "bi-deck-pill__label": 12,  // Book, Sound, Find, Console, Comms, Demo, Init, Fight
   "bi-deck__legend": 15,      // SKILLS and the other section legends
   "bi-deck__engraved": 12,    // LOG and the other engraved plates

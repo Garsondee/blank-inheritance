@@ -523,32 +523,41 @@ body.bi-theme #players {
 body.bi-theme.bi-roster-in-bar #players { display: none; }
 
 /* --- The right-hand sidebar ("the accordion"), the field kit's way ---
-   An olive strip of keys (the pressed one a white plate) over a black
-   face in an olive frame; each tab's header a white plate. Its
-   collapse/expand behaviour and width are Foundry's and left alone. */
+   A column of olive keys over a black face; each tab's header a white
+   plate. Its collapse/expand behaviour and width are Foundry's and left
+   alone.
+
+   C158 (Ingram's live test, 2026-11-28: "Some CSS failings. Lack of
+   breathing room."): the first pass framed the strip as a box (a black
+   border, a rounded corner, a lit inner edge) that hung below its last
+   key, and gave the face a 4px olive border with a lit inner line, which
+   read as a stray bright rule beside the strip. Foundry pads the strip
+   16px on the right and 0 on the left, so inside that frame the keys sat
+   against its left edge and the pressed key's plate was jammed there.
+   Now: no frame, no rule; the keys stand in the middle of their own
+   column, 8px clear on both sides, 10px apart; the pressed key is an
+   olive cap with a khaki ring, which also stays legible when Foundry
+   fades the idle interface. */
 body.bi-theme #sidebar-tabs {
-  background: linear-gradient(90deg, var(--bi-mil-od-800), var(--bi-mil-od-700) 60%, var(--bi-mil-od-800));
-  border: 2px solid #000;
-  border-right: none;
-  border-radius: 6px 0 0 6px;
-  box-shadow: inset 1px 1px 0 var(--bi-mil-od-400);
+  padding: 14px 8px;
+}
+body.bi-theme #sidebar-tabs > menu {
+  gap: 10px;
 }
 body.bi-theme #sidebar-tabs button.ui-control {
   --button-text-color: var(--bi-mil-tan-200);
   color: var(--bi-mil-tan-200);
+  border-radius: 6px;
 }
 body.bi-theme #sidebar-tabs button.ui-control[aria-pressed=true] {
-  background: linear-gradient(180deg, var(--bi-mil-plate-hi), var(--bi-mil-plate-lo));
-  color: var(--bi-mil-ink);
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px #000, inset 0 1px 0 #fff;
+  background: var(--bi-mil-od-500);
+  color: var(--bi-mil-tan-100);
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 2px var(--bi-mil-tan-300);
 }
 body.bi-theme #sidebar-content {
   background:
     var(--bi-wear-grime-light),
     linear-gradient(180deg, var(--bi-mil-black-hi), var(--bi-mil-black) 30%, var(--bi-mil-black-lo));
-  border-left: 4px solid var(--bi-mil-od-700);
-  box-shadow: inset 1px 0 0 var(--bi-mil-od-400), -1px 0 0 #000;
   color: var(--bi-mil-tan-100);
 }
 body.bi-theme #sidebar-content .directory-header {

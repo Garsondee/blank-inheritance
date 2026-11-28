@@ -7784,7 +7784,10 @@
 .bi-deck-flank--left  { left: 0; }
 .bi-deck-flank--right { right: 0; }
 
-.bi-deck-defence { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+/* C158 (Ingram, 2026-11-28: "Lack of breathing room"): the flank column is 172px tall and holds two round keys, their
+   names and the Init or Fight pill. At 52px keys and 13px bold names the names touched the key below and the pill, so
+   the keys are 47px, the names 12px, and each name stands 5px clear of its key. */
+.bi-deck-defence { display: flex; flex-direction: column; align-items: center; gap: 5px; }
 /* A creature with no such defence keeps the hole in the panel, not a gap in the layout. */
 .bi-deck-defence--blank .bi-deck-round__label { visibility: hidden; }
 
@@ -7802,8 +7805,8 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  width: 52px;
-  height: 52px;
+  width: 47px;
+  height: 47px;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -7866,9 +7869,9 @@
 .bi-deck-round__mod { font-family: var(--bi-font-readout); font-size: 15px; line-height: 1; }
 .bi-deck-round__label {
   font-family: var(--bi-font-condensed);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   line-height: 1;
   color: var(--bi-ns-ink);
   white-space: nowrap;
