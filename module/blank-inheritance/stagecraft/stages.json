@@ -90,22 +90,22 @@
     "b1c1e1-cold-open-first-light": {
       "description": {
         "painting": {"src": "modules/blank-inheritance/assets/scenes/place-first-light.webp", "size": [1920, 960]},
-        "rig": {"horizon": 0.555, "floorFront": 0.99, "depth": 1.1, "vanish": 0.5, "lift": 250},
+        "rig": {"horizon": 0.43, "floorFront": 0.99, "depth": 1.157, "vanish": 0.5, "lift": 250},
         "cardScale": 0.91,
         "ambient": 1.6,
-        "focus": [0.5, 0.797],
-        "lights": [{"id": "first-light", "at": [0.01, 0.47], "below": 0.95, "colour": [255, 196, 140], "intensity": 0.9, "flicker": 0.05, "shadow": true}, {"id": "dawn-sky", "at": [0.6, 0.05], "below": 0.9, "colour": [110, 130, 190], "intensity": 0.35, "flicker": 0.01}],
+        "focus": [0.49, 0.83],
+        "lights": [{"id": "first-light", "at": [0.07, 0.41], "below": 0.95, "colour": [255, 190, 130], "intensity": 0.95, "flicker": 0.05, "shadow": true}, {"id": "dawn-sky", "at": [0.6, 0.05], "below": 0.9, "colour": [110, 130, 190], "intensity": 0.35, "flicker": 0.01}, {"id": "crater-heart", "at": [0.52, 0.8], "below": 0.9, "colour": [170, 110, 255], "intensity": 0.45, "flicker": 0.08}, {"id": "ember-channel", "at": [0.8, 0.62], "below": 0.85, "colour": [160, 100, 255], "intensity": 0.35, "flicker": 0.1}],
         "occluders": [],
-        "marks": [{"id": "the-huge-one", "at": [0.17, 0.89], "label": "the huge stooped one, at the edge"}, {"id": "the-tall-one", "at": [0.24, 0.91], "label": "the tall one"}, {"id": "the-thin-one", "at": [0.31, 0.89], "label": "the very thin one"}, {"id": "the-small-one", "at": [0.385, 0.87], "label": "the very small one"}, {"id": "apart-one", "at": [0.72, 0.9], "label": "the first who stands apart"}, {"id": "apart-two", "at": [0.79, 0.91], "label": "the second who stands apart"}, {"id": "the-bead", "at": [0.505, 0.8], "label": "the bottom of the crater, where the bead is"}],
+        "marks": [{"id": "the-huge-one", "at": [0.14, 0.9], "label": "the huge stooped one, at the edge"}, {"id": "the-tall-one", "at": [0.22, 0.91], "label": "the tall one"}, {"id": "the-thin-one", "at": [0.305, 0.9], "label": "the very thin one"}, {"id": "the-small-one", "at": [0.385, 0.88], "label": "the very small one"}, {"id": "apart-one", "at": [0.72, 0.92], "label": "the first who stands apart"}, {"id": "apart-two", "at": [0.82, 0.92], "label": "the second who stands apart"}, {"id": "the-bead", "at": [0.49, 0.83], "label": "the bottom of the crater, where the bead is"}],
         "chalk": {"mode": "off"},
         "party": "none",
         "dust": 0.3
       },
       "partyRow": {"y": 0.975, "wings": [0.12, 0.88], "step": 0.081, "back": 0.012, "of": 6},
-      "places": {"hyuck": [0.17, 0.89], "rupiah": [0.24, 0.91], "shucks": [0.31, 0.89], "anabala": [0.385, 0.87], "stranger-one": [0.72, 0.9], "stranger-two": [0.79, 0.91]},
+      "places": {"hyuck": [0.14, 0.9], "rupiah": [0.22, 0.91], "shucks": [0.305, 0.9], "anabala": [0.385, 0.88], "stranger-one": [0.72, 0.92], "stranger-two": [0.82, 0.92]},
       "yaws": {"hyuck": 4, "rupiah": 2, "shucks": -2, "anabala": 0, "stranger-one": -10, "stranger-two": -14},
       "life": {"stranger-one": {"kind": "wander", "radius": 0.02, "every": 6, "restless": 0.6, "gestures": ["shake", "nod"], "gestureChance": 0.5}, "stranger-two": {"kind": "wander", "radius": 0.02, "every": 7, "restless": 0.55, "gestures": ["shake"], "gestureChance": 0.45}, "hyuck": {"kind": "wander", "radius": 0.02, "every": 8, "restless": 0.5, "gestures": ["nod"], "gestureChance": 0.35}, "rupiah": {"kind": "pace", "width": 0.025, "every": 7, "restless": 0.6, "gait": "stroll", "gestures": ["shake", "nod"], "gestureChance": 0.4}, "shucks": {"kind": "wander", "radius": 0.025, "every": 6, "restless": 0.65, "gestures": ["shake", "nod"], "gestureChance": 0.45}, "anabala": {"kind": "wander", "radius": 0.03, "every": 5, "restless": 0.75, "gestures": ["hop", "nod"], "gestureChance": 0.5}},
-      "moments": {"the-gnoll-goes-down": {"label": "The gnoll goes down", "tip": "The huge one in horsehide walks down into the crater, alone, to the bottom of the glass.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 180, "gait": "walk"}}}, "he-looks-back": {"label": "He looks back", "tip": "At the bottom, with the bead in his hand, he turns to look back at the rim.", "places": {"hyuck": {"at": [0.505, 0.8], "yaw": 0, "gait": "walk"}}}},
+      "moments": {"the-gnoll-goes-down": {"label": "The gnoll goes down", "tip": "The huge one in horsehide walks down into the crater, alone, to the bottom of the glass.", "places": {"hyuck": {"at": [0.49, 0.83], "yaw": 180, "gait": "walk"}}}, "he-looks-back": {"label": "He looks back", "tip": "At the bottom, with the bead in his hand, he turns to look back at the rim.", "places": {"hyuck": {"at": [0.49, 0.83], "yaw": 0, "gait": "walk"}}}},
       "onTrigger": {"the-gnoll-goes-down": {"moment": "the-gnoll-goes-down"}, "he-looks-back": {"moment": "he-looks-back"}},
       "sizes": {"hyuck": 1.2, "anabala": 0.55}
     },

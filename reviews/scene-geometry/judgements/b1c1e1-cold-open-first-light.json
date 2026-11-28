@@ -1,238 +1,226 @@
 {
  "stage": "b1c1e1-cold-open-first-light",
  "by": "claude",
- "date": "2026-11-23",
- "approved": {
-  "by": "the Boss, under D153",
-  "date": "2026-11-23"
- },
+ "date": "2026-11-28",
+ "painting": "place-first-light.webp, the round 35 painting Ingram chose on 28 November ('A Storm Scar is better'): the storm's aftermath, with a channel of violet embers off the right edge. Replaces the round 21 judgement, which measured a different picture.",
  "corrections": [
   {
    "what": "horizon",
-   "value": 0.555,
-   "reason": "Flat country seen at a standing eye: the far edge of the fields, where the grass meets the line of trees under the walls, is the horizon (the machine found no horizon: a crater and a skyline give it almost no straight lines). The city stands on it, well beyond the crater."
+   "value": 0.43,
+   "reason": "The machine's 0.597 is rejected: it found no upright lines, its vanishing points lie outside the picture and it reads a roll of 6.9 degrees, so its 'lines' are the swirled wheat and the crater's curved rim, not perspective, and its horizon runs along the crater's back rim. The horizon is where the far plain meets the sky, under the city's walls: 0.43 by eye."
   },
   {
    "what": "vanish",
    "value": 0.5,
-   "reason": "A level, frontal view with nothing running into depth: the vanishing point stays in the middle, where the bead lies at the bottom of the crater."
+   "reason": "A frontal view across the crater with nothing running into depth: the middle, over the crater's bottom."
   },
   {
    "what": "eyeHeight",
    "value": 2.8,
-   "reason": "The painter is back from the rim and a little above it, the way a wide shot of the whole crater and the city is taken: at a standing eye (1.6 m, the first try) the six on the near rim stood taller than the city and overlapped. From 2.8 m they are about half that, the four can stand together without covering each other, and the walls still read behind them."
-  },
-  {
-   "what": "floor",
-   "replace": [
-    [
-     [
-      0,
-      1
-     ],
-     [
-      0,
-      0.56
-     ],
-     [
-      1,
-      0.56
-     ],
-     [
-      1,
-      1
-     ]
-    ]
-   ],
-   "reason": "The whole ground from the far fields to the near rim is where people may stand or walk: the near rim (bottom), the glass of the crater (the dark band) and the far rim. The crater is a hollow, but on the stage it reads as ground further off, so a card walking down into it gets smaller and darker towards the bead, which is what the scene wants."
+   "reason": "As in the old picture: a wide shot from back and above the rim, looking down into the bowl (the horizon sits high, at 0.43, over a floor that falls away into the crater). At a standing eye the six on the near rim would stand taller than the city."
   },
   {
    "what": "lamp",
    "id": "L1",
    "action": "reject",
-   "reason": "The sky's glow behind the left of the city, not a lamp: replaced by the sun below."
-  },
-  {
-   "what": "lamp",
-   "id": "L2",
-   "action": "reject",
-   "reason": "The sunlit line of the far fields."
+   "reason": "The low sun's whole glare round the sun: the sun itself is the hand light first-light."
   },
   {
    "what": "lamp",
    "id": "L3",
    "action": "reject",
-   "reason": "A sunlit tower."
+   "reason": "Sunlit cloud, not a light source."
   },
   {
    "what": "lamp",
    "id": "L4",
    "action": "reject",
-   "reason": "The sunlit spire."
-  },
-  {
-   "what": "lamp",
-   "id": "L5",
-   "action": "reject",
-   "reason": "A sunlit tower."
-  },
-  {
-   "what": "lamp",
-   "id": "L6",
-   "action": "reject",
-   "reason": "A sunlit tower."
-  },
-  {
-   "what": "lamp",
-   "id": "L7",
-   "action": "reject",
-   "reason": "A sunlit tower."
-  },
-  {
-   "what": "lamp",
-   "id": "L8",
-   "action": "reject",
-   "reason": "A sunlit tower."
-  },
-  {
-   "what": "lamp",
-   "id": "L9",
-   "action": "reject",
-   "reason": "A sunlit tower."
+   "reason": "Sunlit cloud, not a light source."
   },
   {
    "what": "lamp",
    "id": "L10",
    "action": "reject",
-   "reason": "A sunlit tower."
+   "reason": "Sunlit cloud, not a light source."
   },
   {
    "what": "lamp",
    "id": "L11",
    "action": "reject",
-   "reason": "A sunlit tower."
+   "reason": "Sunlit cloud, not a light source."
+  },
+  {
+   "what": "lamp",
+   "id": "L5",
+   "action": "reject",
+   "reason": "The sun's glare on the haze below it: the sun is the hand light first-light."
+  },
+  {
+   "what": "lamp",
+   "id": "L2",
+   "action": "reject",
+   "reason": "Sun on the swirled wheat: drawn by the key light, not a light of its own."
+  },
+  {
+   "what": "lamp",
+   "id": "L6",
+   "action": "reject",
+   "reason": "Sun on the swirled wheat: drawn by the key light."
+  },
+  {
+   "what": "lamp",
+   "id": "L7",
+   "action": "reject",
+   "reason": "Sun on the swirled wheat: drawn by the key light."
+  },
+  {
+   "what": "lamp",
+   "id": "L8",
+   "action": "reject",
+   "reason": "Sun on the swirled wheat: drawn by the key light."
+  },
+  {
+   "what": "lamp",
+   "id": "L9",
+   "action": "reject",
+   "reason": "Sun on the swirled wheat: drawn by the key light."
   },
   {
    "what": "lamp",
    "id": "L12",
    "action": "reject",
-   "reason": "A sunlit tower."
+   "reason": "Sun on the swirled wheat: drawn by the key light."
   },
   {
    "what": "lamp",
    "action": "add",
    "id": "first-light",
    "at": [
-    0.01,
-    0.47
+    0.07,
+    0.41
    ],
    "colour": [
     255,
-    196,
-    140
+    190,
+    130
    ],
-   "kind": "lamp",
-   "key": true,
-   "intensity": 0.9,
-   "below": 0.95,
-   "reason": "The sun, just up, low on the far left: the city's walls and towers are lit gold from that side, and the long shadows on the near grass run right. The key light, the one shadow, long and low."
+   "kind": "sun",
+   "intensity": 0.95,
+   "reason": "The low sun at the left, on the horizon: the key, warm, from the left, as the scene is named."
   },
   {
    "what": "lamp",
    "action": "add",
-   "id": "dawn-sky",
+   "id": "crater-heart",
    "at": [
-    0.6,
-    0.05
+    0.52,
+    0.8
    ],
    "colour": [
+    170,
     110,
-    130,
-    190
+    255
    ],
-   "kind": "window",
+   "kind": "glow",
+   "intensity": 0.45,
+   "reason": "The crater's violet heart, under the steam: a cold violet from below on whoever goes down to the bead."
+  },
+  {
+   "what": "lamp",
+   "action": "add",
+   "id": "ember-channel",
+   "at": [
+    0.8,
+    0.62
+   ],
+   "colour": [
+    160,
+    100,
+    255
+   ],
+   "kind": "glow",
    "intensity": 0.35,
-   "below": 0.9,
-   "reason": "The blue of the sky still going over from night: a cool fill from above, so the cards' faces away from the sun are blue, not black."
+   "reason": "The channel of violet embers running from the crater's right rim off the right edge: violet on the strangers standing apart below it."
+  },
+  {
+   "what": "shape",
+   "id": "S1",
+   "action": "reject",
+   "reason": "The burned temple on the right rim, cut by the frame: nobody stands behind it, so it need not hide anyone."
   },
   {
    "what": "mark",
    "id": "the-huge-one",
    "at": [
-    0.17,
-    0.89
+    0.14,
+    0.9
    ],
    "label": "the huge stooped one, at the edge",
-   "reason": "The four stand together on the near rim, left of the middle and clear of the deck's orb (which covers the front middle of every screen); the huge one at the end nearest the way down."
+   "reason": "Hyuck at the left of the four on the near rim, in the swirled wheat, clear of the log in the corner."
   },
   {
    "what": "mark",
    "id": "the-tall-one",
    "at": [
-    0.24,
+    0.22,
     0.91
    ],
    "label": "the tall one",
-   "reason": "Beside the huge one, a step back."
+   "reason": "Rupiah, in front of the dead shrub."
   },
   {
    "what": "mark",
    "id": "the-thin-one",
    "at": [
-    0.31,
-    0.89
+    0.305,
+    0.9
    ],
    "label": "the very thin one",
-   "reason": "With the four."
+   "reason": "Shucks, on the near rim."
   },
   {
    "what": "mark",
    "id": "the-small-one",
    "at": [
     0.385,
-    0.87
+    0.88
    ],
    "label": "the very small one",
-   "reason": "With the four, a step back so the orb does not cover her: in the first bench proof the smallest, at the front middle, vanished behind it."
+   "reason": "Anabala at the crater's front edge, nearest the glass."
   },
   {
    "what": "mark",
    "id": "apart-one",
    "at": [
     0.72,
-    0.9
+    0.92
    ],
    "label": "the first who stands apart",
-   "reason": "The two who stand a little apart: well to the right, a clear gap from the four."
+   "reason": "Apart from the four, at the right, below the ember channel."
   },
   {
    "what": "mark",
    "id": "apart-two",
    "at": [
-    0.79,
-    0.91
+    0.82,
+    0.92
    ],
    "label": "the second who stands apart",
-   "reason": "Beside the first stranger, apart from the four."
+   "reason": "Beside the first, nearer the smashed barn."
   },
   {
    "what": "mark",
    "id": "the-bead",
    "at": [
-    0.505,
-    0.8
+    0.49,
+    0.83
    ],
    "label": "the bottom of the crater, where the bead is",
-   "reason": "The small violet glint at the bottom of the glass: where the gnoll walks down to, alone."
+   "reason": "The crater's bottom, in the cracked black glass under the violet heart, where the gnoll walks down to."
   },
   {
    "what": "note",
-   "reason": "After the approval: the very small one moved from 0.37 to 0.385 across, so the very thin one hides no more of her than the visibility rule allows; still clear of the deck's orb. Approved by the Boss, under D153, 2026-11-23 (asked before building around it, by the Boss's rule)."
-  },
-  {
-   "what": "dust",
-   "value": 0.3,
-   "reason": "Open fields at first light: only a trace of dust in the low sun."
+   "reason": "The founders stand on the near rim at the left and the two strangers apart at the right, as in the old staging; the gnoll's walk down now ends at (0.49, 0.83). The city's towers lean pagoda-like (the Midjourney Agent's known nit); not a geometry matter. No person is painted in the picture."
   }
  ]
 }
