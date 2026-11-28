@@ -1594,3 +1594,11 @@ summary: For the QA Agent, or queued. Each point of the outside list is weighed:
 words: 2026-11-28 · "the worse crime which is ambiguous", and the rest of her message, in the rants archive under that date
 status: open
 did: Kept as given in reviews/feedback-wave-2-2026-11-28.md, and queued for the QA Agent as card bi-a67.89: its verdicts there, the fixes to the Plot Agent one round at a time, and the lessons proposed for HOUSE-STYLE.md.
+
+## C153 · Cheliax's troopers are Baldwin's agents on the island, there to weaken it, and the six must find them out
+when: 28 Nov 2026
+where: unprompted, to the Boss Agent, taking further her answer to the Plot Agent's thought (Cheliax sat on the Council that banished Baldwin, and he lived there for fifty years making weapons)
+summary: More than his fingerprints on their weapons: the Cheliaxian troopers offered to the island are Baldwin's agents, his cronies and his soldiers. They are offered because they are very good at fighting, and the Council accepts them for that. Their real work on the base is to rile people up, cause conflict and fights, and weaken the island; they are horrible people and a horrible influence. The six's work is to detect their duplicity, and at last to fight them and remove the threat directly. She loves Cheliax as the bad guys, and knows them well. It joins her 24 October Kurose note, where help from abroad brings trouble.
+words: 2026-11-28 · "I love Cheliax as bad guys and I'm familiar with them", and the rest, in the rants archive and S002 under that date
+status: open
+did: To the Plot Agent, with her gem list's kept ideas: into Kept for later in her words, and a discussion subject for where in Books Two to Four the troopers come.
