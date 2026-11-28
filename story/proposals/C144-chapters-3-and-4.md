@@ -5,8 +5,9 @@ November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-on
 answers (C144, in the rants archive word for word).*
 
 **Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Step 2 (R4) is
-done (e61b3291), and step 1 (7e0fdd8d). **Step 3 is done** by `tools/edition/c144-step3.mjs` and waits for the
-Boss's commit: the whole of Chapter 3 is cut (both episode headings, one rename), Episode Five is deepened, and
+done (e61b3291), and step 1 (7e0fdd8d). **Step 3 is done** (e2ad825c), and **step 4 is done** by
+`tools/edition/c144-step4.mjs`, waiting for the Boss's commit: Episode Six deepened. Next, step 5 (R5), then 6 and 7.
+Step 3: the whole of Chapter 3 is cut (both episode headings, one rename), Episode Five is deepened, and
 Playing the enemy is written (D192, locked). Step 4, deepening Episode Six, is next, once the Map Agent has said
 what "the canal" behind Croglang Works is. Each keyed scene's rooms follow in a round of their own once the rooms'
 form (C145) is agreed.

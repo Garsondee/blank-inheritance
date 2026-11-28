@@ -206,7 +206,7 @@ told: B1/the-people-of-book-one, B1.C4/the-ready-room
 kind: person
 names: Kage Ibuse | Kage
 is: A tengu of Section Four.
-told: B1/the-people-of-book-one, B1.C1.E1.S10
+told: B1/the-people-of-book-one, B1.C1.E1.S10, B1.C3.E6.S5
 
 ## oto · Big Oto
 kind: person
@@ -224,13 +224,13 @@ told: B1/the-people-of-book-one, B1.C2.E4.S3
 kind: person
 names: Instructor Dreng | Dreng
 is: A hobgoblin, who teaches civil defence.
-told: B1/the-people-of-book-one, B1.C2.E4.S6
+told: B1/the-people-of-book-one, B1.C2.E4.S6, B1.C3.E6
 
 ## kagami · Advocate Kagami
 kind: person
 names: Advocate Kagami | Kagami
 is: An old nagaji lawyer, who teaches civics and defends people held under the Calm Statute.
-told: B1/the-people-of-book-one, B1.C2.E4.S4, B1.C3.E5.S4
+told: B1/the-people-of-book-one, B1.C2.E4.S4, B1.C3.E5.S4, B1.C3.E6.S1
 
 ## hesk · Major Hesk
 kind: person
@@ -314,25 +314,25 @@ told: B1/faces-in-the-crowd, B1/the-hall-of-names
 kind: person
 names: Silver Heron | Lance Two
 is: An elf: Lance Two of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
 
 ## iron-plum · Iron Plum
 kind: person
 names: Iron Plum | Lance Four
 is: An orc: Lance Four of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
 
 ## gale · Gale
 kind: person
 names: Gale | Lance Five
 is: A tengu: Lance Five of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
 
 ## thimble · Thimble
 kind: person
 names: Thimble | Lance Seven
 is: A halfling: Lance Seven of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
 
 ## mitsu · Thunderclap Mitsu
 kind: person
@@ -350,7 +350,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C3.E6.S5
 kind: person
 names: Lark Ibuse | Lark
 is: A tengu of Section Eight, the six's own year.
-told: B1/the-people-of-book-one, B1.C1.E1.S10
+told: B1/the-people-of-book-one, B1.C1.E1.S10, B1.C3.E6.S5
 
 # Cicada
 

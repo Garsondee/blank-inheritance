@@ -247,7 +247,7 @@ next: *If most told the truth, or both:* Dreng's drill on Thursday. The relay on
 see: The drill, the relay, and a nod in the corridor.
 change: The drill can be theirs to run, if they ask.
 sway: What they said at the Board.
-at: B1.C3/the-world-answers, B1.C3.E6.S5
+at: B1.C3/the-world-answers, B1.C3.E6.S5, B1.C3.E6
 as-of: R4
 
 # The city
