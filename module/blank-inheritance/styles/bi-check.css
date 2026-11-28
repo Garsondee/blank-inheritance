@@ -297,6 +297,15 @@
    running off the bottom of the screen. */
 .bi-check-window .window-content { padding: 0; overflow-x: hidden; overflow-y: auto; max-height: calc(100vh - 70px); }
 
+/* The window moves on its own compositor layer. Ingram's live test, 2026-11-28: "This panel is very laggy when moving
+   around." Foundry moves a window by its left and top, and a window that is not its own layer is repainted at every
+   step of a drag: here that meant re-rasterising the panel's SVG noise textures (feTurbulence), its shadows and its row
+   of lamps, every frame. Measured in the local Foundry by a Chrome trace of a real mouse drag (the same 60-step drag
+   each time): 498 to 505 ms of paint as it was; 201 ms with the textures removed; 107 ms on its own layer with nothing
+   removed, which is this rule. The look is unchanged. Nothing inside the window is position: fixed, which a layer
+   would re-anchor. test/tier3-check-window-drag.test.mjs. */
+.bi-check-window { will-change: transform; }
+
 /* The plate: brushed silver held on by four screws, the deck's own silver
    module (bi-components.css, "Silver: the shoulders and the spine"). Its dirt
    is PLACED, not spread (2026-10-05): it settles along the bottom lip and
