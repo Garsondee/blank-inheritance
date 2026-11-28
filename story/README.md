@@ -55,8 +55,7 @@ have noticed. The answers are told in `DEPTH.md` under **The world answers**, an
 
 ## The pages every writer uses
 
-- `HOW-WE-WRITE.md`: the one page every writer reads before a job on the story (C122). It is kept under 2,500
-  words by a test, so a rule comes in only when another goes.
+- `HOW-WE-WRITE.md`: the one page every writer reads before a job on the story (C122).
 - `TEAM.md`: how the agents work together (D152 to D155): who owns what, and the line every scene goes down.
 - `HOUSE-STYLE.md`: what you respond to, from your own notes, read when a task needs it. Correct it whenever it is
   wrong.

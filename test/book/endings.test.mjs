@@ -7,7 +7,6 @@ import { readFileSync } from "node:fs";
 import { parseScene } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
 import { emptyBookState, normalizeBookState, tickSection, closeVisit, undoResult, resultsFor, picksFor, flagIsSet } from "../../module/blank-inheritance/scripts/core/book/state.mjs";
 import { SOMETHING_ELSE, asksForEnding, endingLogLine, endingsOf, recordEnding } from "../../module/blank-inheritance/scripts/core/book/endings.mjs";
-import { readBook } from "../../tools/book/build.mjs";
 
 const PAGE = `---
 id: t
@@ -128,11 +127,39 @@ test("the log line says how it ended, in the page's words", () => {
   assert.equal(endingLogLine("What they know", scene, "lever:known", SOMETHING_ELSE, ""), "Ended: What they know · Something else.");
 });
 
-test("on today's live pages, only Mordant's Known by asks", async () => {
-  const { books } = await readBook();
+const OTHER = `---
+id: u
+title: U
+---
+
+The point: A second test page.
+
+## Open
+> Read this.
+
+### Then say
+- Say this.
+
+## Levers
+### Look · Known by {#known-by}
+check: Medicine or Society DC 13
+success: They know him.
+fail: They do not.
+
+### Do · Only one way {#only}
+gets: One way.
+mark: Done. [+done-it]
+
+## Landings
+### Done {#done}
+looks like: Done.
+told: Done.
+`;
+
+test("across a book's pages, only the cards that can end several ways ask", () => {
   const asking = [];
-  for (const s of books.flatMap((b) => b.scenes)) for (const l of s.levers) if (asksForEnding(s, fresh(), `lever:${l.id}`)) asking.push(`${s.id}/${l.id}`);
-  assert.deepEqual(asking, ["b1c1e1s3-intake-medicals/known-by"]);
+  for (const s of [scene, parseScene(OTHER)]) for (const l of s.levers) if (asksForEnding(s, fresh(), `lever:${l.id}`)) asking.push(`${s.id}/${l.id}`);
+  assert.deepEqual(asking, ["t/known", "t/which-way", "u/known-by"]);
 });
 
 test("the Book asks in place on the card, after the tick is made, and never in a modal (PAT-4)", () => {

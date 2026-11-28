@@ -127,7 +127,7 @@ test('the card shows the numbers worked out, the four results in colour, the gal
   assert.match(html, /<span class="chip skill">Crafting<\/span><span class="chip skill">Thievery<\/span><span class="chip dc">DC 18 · hard<\/span>/);
   assert.match(html, /<span class="chip">rolled in the open<\/span>/);
   assert.match(html, /<span class="chip threat threat-severe">180 XP · severe for six<\/span>/);
-  assert.match(html, /<span class="chip warn">1 road to it<\/span>/, 'one road is fewer than the checklist asks for');
+  assert.match(html, /<span class="chip">1 road to it<\/span>/, 'the roads are counted, and reading judges how many is enough');
   assert.match(html, /<span class="chips" data-ui>/, 'the chips are furniture, so no mark is anchored to them');
   for (const lead of ['critical-success', 'success', 'failure-and-critical-failure']) assert.match(html, new RegExp(`<li data-lead="${lead}">`));
   assert.match(html, /<details class="entry" data-ui><summary><span class="entry-kind">Person<\/span> Whistle Sanza<\/summary>/);

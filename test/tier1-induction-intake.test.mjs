@@ -211,14 +211,11 @@ test("the player's page stays one page: a handful of questions, numbered 1..n, e
   }
 });
 
-test("the player's page follows the player-facing rules: no outside works, no real places, no promises, no stock shouting", () => {
+test("the player's page follows the player-facing rules: no outside works, no real places, no promises", () => {
   // design/craft and the standing rules: the table hears everything literally, so nothing here may cite a real work or place.
   const text = JSON.stringify(PROMPTS.playerQuestions);
   for (const banned of [/evangelion/i, /giant robo/i, /starfinder/i, /pathfinder/i, /japan/i, /1950/, /watcher/i, /claude/i, /\bAI\b/]) {
     assert.doesNotMatch(text, banned, `the player's page must not mention ${banned}`);
-  }
-  for (const q of PROMPTS.playerQuestions) {
-    assert.doesNotMatch(q.text, /[A-Z]{5,}/, `${q.id} shouts in capitals`);
   }
 });
 

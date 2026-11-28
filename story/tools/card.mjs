@@ -190,11 +190,6 @@ function readLine(node) {
 const skillsOf = (system) => [...(system === 'PF2E' ? PF2E_SKILLS : SF2E_SKILLS).filter((s) => s !== 'Lore'), ...ALSO_ROLLED];
 const skillPattern = (system) => `(?:${skillsOf(system).join('|')}|(?:[A-Z][\\w'’-]*\\s)+Lore)`;
 
-/** Every skill named in a piece of text. */
-export function skillsIn(text, system = 'SF2E') {
-  return [...tidy(text).matchAll(new RegExp(`(?<![\\w])${skillPattern(system)}(?![\\w])`, 'g'))].map((m) => m[0]);
-}
-
 /**
  * Every DC written in a piece of text, where a skill and a comma lead to it: "Crafting, hard (18)", "Crafting or
  * Thievery, hard for level 2 (18)", "Stealth, DC 16". The word is worked out for the level (the card's, unless the
@@ -279,12 +274,6 @@ export const personNames = (name) => tidy(name).split(/,\s+/)[0].split(/\s+and\s
 
 const has = (piece, lead) => piece.lines.some((l) => l.lead.toLowerCase() === lead.toLowerCase());
 
-/** The words that make a scene in machines a contest and not a fight, when it names no foe (bi-a67.70). */
-const MACHINE_CONTEST = /\b(races?|relays?|chases?|contests?|sports?|competitions?)\b/i;
-
-/** Whether a piece is a fight: every Fight, and a Machines piece read as one. */
-export const isFight = (p) => p.kind === 'Fight' || (p.kind === 'Machines' && p.machineKind !== 'contest');
-
 function readPiece(node, card) {
   const m = LEAD.exec(node.text);
   if (!m) {
@@ -333,8 +322,6 @@ function readPiece(node, card) {
   if (SUBSYSTEMS.includes(piece.kind)) {
     const pts = /(\d+)\s+(?:[\w-]+\s+){0,2}points?\b/i.exec(piece.first);
     piece.points = pts ? Number(pts[1]) : null;
-    piece.obstacles = piece.lines.filter((l) => !/^(ends?|net|wins?|points?|the end)$/i.test(l.lead))
-      .map((l) => ({ lead: l.lead, ways: new Set(skillsIn(`${l.text}`, card.system)).size }));
   }
 
   if (piece.kind === 'Clue') {
@@ -346,21 +333,6 @@ function readPiece(node, card) {
   }
 
   if (piece.kind === 'Person') piece.names = personNames(name);
-
-  if (piece.kind === 'Machines') {
-    // A scene in machines may be a fight or a race (bi-a67.70: Sports Day's relay is the rest before a peak). It is
-    // read from what the card already says: a creature named with its level makes it a fight, as a Fight piece's
-    // foes are written; failing that, a race, relay, chase or contest in its name, its first line or the card's
-    // kind makes it a contest; anything else stays a fight, so that no fight is ever hidden.
-    const { foes } = readFoes(piece.first);
-    const creatures = foes.filter((f) => !f.hazard);
-    piece.machineKind = creatures.length ? 'fight'
-      : MACHINE_CONTEST.test(`${name} ${piece.first} ${card.kind}`) ? 'contest' : 'fight';
-    if (piece.machineKind === 'fight' && creatures.length) {
-      piece.foes = foes;
-      if (card.level != null) piece.threat = threatOf(foes, card.level, card.players);
-    }
-  }
 
   if (piece.kind === 'Item') {
     piece.item = itemValue(piece.first);
@@ -512,7 +484,6 @@ export function judgeCard(card, ctx = {}, sectionId = '') {
         if (t.over) add('warning', 'threat', `${piece.label} is ${t.xp} XP, over the extreme budget for ${t.players} (${budgets(t.players).extreme})`, at);
         if (t.foundry) add('warning', 'threat-foundry', `${piece.label}: ${t.xp} XP is ${t.name} by GM Core for ${t.players}, and Foundry's XP window will call it ${t.foundry}`, at);
         for (const l of t.lines) if (l.outside) add('warning', 'foe-level', `${piece.label}: ${l.name} (level ${l.level}) is more than four levels from the party's ${card.level}`, at);
-        if (['severe', 'extreme'].includes(t.name) && !has(piece, 'Net')) add('warning', 'net', `${piece.label} is ${t.name} and has no Net: who steps in if it goes wrong`, at);
       }
       if (!has(piece, 'Ground')) add('warning', 'ground', `${piece.label} has no Ground`, at);
       if (!has(piece, 'Wins')) add('warning', 'wins', `${piece.label} has no Wins: what ends it in the players' favour`, at);
@@ -532,14 +503,8 @@ export function judgeCard(card, ctx = {}, sectionId = '') {
       if (!has(piece, 'Done')) add('error', 'want', `${piece.label} has no Done: what done looks like`, at);
       if (!has(piece, 'Gives')) add('error', 'want', `${piece.label} has no Gives`, at);
     }
-    if (piece.kind === 'Clue') {
-      if (piece.roads === null) add('error', 'roads', `${piece.label} has no Roads`, at);
-      else if (piece.roads < 2) add('warning', 'roads', `${piece.label} has ${piece.roads} road${piece.roads === 1 ? '' : 's'} to it; the checklist asks for two or more`, at);
-    }
-    if (SUBSYSTEMS.includes(piece.kind)) {
-      if (piece.points == null) add('error', 'points', `${piece.label} does not give its points for the table's size`, at);
-      for (const o of piece.obstacles || []) if (o.ways < 2) add('warning', 'ways', `${piece.label}: ${o.lead || 'an obstacle'} has ${o.ways} way${o.ways === 1 ? '' : 's'} past it; the checklist asks for two or more`, at);
-    }
+    if (piece.kind === 'Clue' && piece.roads === null) add('error', 'roads', `${piece.label} has no Roads`, at);
+    if (SUBSYSTEMS.includes(piece.kind) && piece.points == null) add('error', 'points', `${piece.label} does not give its points for the table's size`, at);
     if (piece.kind === 'Machines') for (const l of ['Seats', 'Wins', 'Net']) if (!has(piece, l)) add('warning', 'machines', `${piece.label} has no ${l}`, at);
     if (piece.kind === 'Pays' && /\bXP\b/.test([piece.first, ...piece.lines.map((l) => l.text)].join(' '))) {
       add('error', 'xp', `${piece.label} names XP: the six level by milestone only, so a scene pays a level at its milestone, treasure, a boon, standing or a hero point (D147)`, at);
@@ -582,14 +547,13 @@ export function stillMissing(findings) {
   return bits.length ? `Still missing: ${andList(bits)}.` : '';
 }
 
-// ---------------------------------------------------------------- across a level (PAIZO-CONTENT-COMPLETE.md)
+// ---------------------------------------------------------------- the six's gear, level by level
 //
-// The eleven things a level must hold, counted from the cards of its scenes (bi-a67.68). It warns and never stops
-// anything (D78 as changed): a count finds what is thin, and only reading finds what does not follow. The yardsticks
-// are GM Core's numbers for six (references/GM-CORE.md, steps 3 and 9) and Kingmaker's level (references/KINGMAKER.md, sections 3 and 10).
-// The treasure is GM Core's (pg. 58 to 61 and 137), looked up on 25 November 2026 in reference/tables/ and
-// reference/srd/gm-core/, and the six's gear by its three roads is the Rules Agent's ruling on the Quartermaster's plan
-// (references/GM-CORE.md, direction 13, as ruled on 25 November).
+// What each level gives the six, summed from the cards of its scenes against GM Core's treasure for six (bi-a67.68),
+// for `plot.mjs level`. It warns and never stops anything. The treasure is GM Core's (pg. 58 to 61 and 137), looked up
+// on 25 November 2026 in reference/tables/ and reference/srd/gm-core/, and the six's gear by its three roads is the
+// Rules Agent's ruling on the Quartermaster's plan (references/GM-CORE.md, direction 13, as ruled on 25 November).
+// Everything else a level holds (PAIZO-CONTENT-COMPLETE.md, Across a level) is read, not counted (C155, 28 November).
 
 /** GM Core's party treasure for four, by level (pg. 58): [total value, currency, currency for each player beyond four]. */
 export const TREASURE = { 1: [1750, 400, 100], 2: [3000, 700, 180], 3: [5000, 1200, 300], 4: [8500, 2000, 500],
@@ -657,37 +621,6 @@ export function gearFor(level, placed, players = 6) {
     total: promotion + rate * days + finds, share: gm?.share ?? null, gm };
 }
 
-/** The families of skill, for "a scene where each family of skills matters" (the Rules Agent's grouping). */
-export const SKILL_FAMILIES = {
-  body: ['Acrobatics', 'Athletics'],
-  talk: ['Deception', 'Diplomacy', 'Intimidation', 'Performance'],
-  knowledge: ['Arcana', 'Nature', 'Occultism', 'Religion', 'Society', 'Lore'],
-  'tools and machines': ['Computers', 'Crafting', 'Piloting'],
-  'stealth and hands': ['Stealth', 'Thievery'],
-  'care and the wild': ['Medicine', 'Survival'],
-  perception: ['Perception'],
-};
-export const familyOf = (skill) => (/\sLore$/.test(skill) ? 'knowledge'
-  : Object.entries(SKILL_FAMILIES).find(([, s]) => s.includes(skill))?.[0] ?? null);
-
-/**
- * What a level holds at about ten of her evenings (PAIZO-CONTENT-COMPLETE.md, Across a level): [fewest, most], with
- * Kingmaker's own per-level number beside it (references/KINGMAKER.md, section 3). A shorter level is scaled by its evenings,
- * never below one.
- */
-export const LEVEL_HOLDS = {
-  fights: { want: [5, 6], kingmaker: 'about 10 on the main line and 5 in the wilds' },
-  contest: { want: [1, null], kingmaker: 'one a chapter' },
-  wants: { want: [2, 3], kingmaker: '3 errands' },
-  people: { want: [5, 6], kingmaker: '6 new people worth naming' },
-  places: { want: [1, 2], kingmaker: '29 keyed areas on 2 or 3 maps' },
-  checks: { want: [25, 35], kingmaker: '32 checks written with a DC' },
-};
-export const scaled = ([lo, hi], f) => {
-  const a = Math.max(1, Math.round(lo * f));
-  return [a, hi == null ? null : Math.max(a, Math.ceil(hi * f))];
-};
-
 /**
  * Book One's scenes in order, each with the level the six are at, from the Induction (E0) through every section of
  * the book's chapters. A section that says "The six reach level N." ends the level; the next section begins it.
@@ -704,160 +637,44 @@ export function scenesByLevel(sections, { book = 'B1', start = 1 } = {}) {
   return out;
 }
 
-/** The shape (DEPTH.md): the evenings at most for each level, from its table, and what the world does at each mark. */
-export function readShape(text) {
-  const evenings = {};
-  const marks = {};
-  for (const line of String(text ?? '').split('\n')) {
-    const row = /^\|([^|]*)\|([^|]*)\|\s*(\d+)\b[^|]*\|([^|]*)\|\s*(\d+)\s*\|\s*$/.exec(line);
-    if (row) evenings[row[3]] = (evenings[row[3]] ?? 0) + Number(row[5]);
-    const mark = /^- \*\*Level (\d+),\*\*\s*(.*)$/.exec(line);
-    if (mark) marks[mark[1]] = tidy(mark[2]);
-  }
-  return { evenings, marks };
-}
-
-const TALK = new Set(SKILL_FAMILIES.talk);
-const PEAKS = ['severe', 'extreme'];
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 /**
- * The count of every level: for each, the eleven things, each as { key, label, count, want, status, detail }, where
- * status is "ok", "thin", "over", or "read" (counted as far as a script can, then to be read). `shape` is readShape's.
- * Pure: the caller reads the files.
+ * Each level's gear for the six, summed from the cards of its scenes: for each level, { level, scenes, carded,
+ * uncarded, mismatched, gear }, where gear is { total, status, detail } and status is "ok", "thin" or "over". The
+ * running totals carry on from level to level, from the credits the six bring. Pure: the caller reads the files.
  */
-export function countLevels(sections, { shape = { evenings: {}, marks: {} }, players = 6, book = 'B1' } = {}) {
+export function gearByLevel(sections, { players = 6, book = 'B1' } = {}) {
   const scenes = scenesByLevel(sections, { book });
   const levels = [...new Set(scenes.map((s) => s.level))];
-  const seenPeople = new Set();
-  const seenKinds = new Set();
   let running = ROADS.start;
   let gmRunning = ROADS.start;
   let floor = ROADS.start;
-  let lastPeak = null;
-  let restSince = true;
   const out = [];
   for (const level of levels) {
     const here = scenes.filter((s) => s.level === level);
     const carded = here.filter((s) => s.card);
-    const evenings = shape.evenings[level] ?? null;
-    const f = evenings == null ? 1 : Math.min(1, evenings / 10);
-    const pieces = carded.flatMap((s) => s.card.pieces.map((p) => ({ ...p, scene: s.section.id })));
-    const of = (...kinds) => pieces.filter((p) => kinds.includes(p.kind));
-    const m = [];
-    const add = (key, label, count, want, detail = [], status = null) => {
-      let st = status;
-      if (!st && want) st = count < want[0] ? 'thin' : want[1] != null && count > want[1] ? 'over' : 'ok';
-      m.push({ key, label, count, want, status: st ?? 'read', detail, kingmaker: LEVEL_HOLDS[key]?.kingmaker ?? null });
-    };
-    const want = (key) => scaled(LEVEL_HOLDS[key].want, f);
-
-    // 1. Its deed, and what the world does at the mark.
-    const deed = here.find((s) => s.section.levelAfter);
-    const mark = deed ? shape.marks[deed.section.levelAfter] : null;
-    add('deed', 'Its deed, marked by something the world does', deed ? 1 : 0, [1, 1],
-      [deed ? `${deed.section.id} · ${deed.section.title}: the six reach level ${deed.section.levelAfter}` : 'no scene ends the level',
-        mark ? `The shape: ${mark}` : 'The shape names nothing the world does at this mark'],
-      deed && mark ? 'ok' : 'thin');
-
-    // 2. Fights: on foot and in machines, their threats, and the great fight.
-    const fights = pieces.filter(isFight);
-    const fd = fights.map((p) => `${p.label} (${p.scene})${p.threat ? `: ${p.threat.xp} XP, ${p.threat.name}` : p.kind === 'Machines' ? ': in machines' : ': no threat worked out'}`);
-    const inMachines = fights.filter((p) => p.kind === 'Machines').length;
-    fd.push(`${of('Fight').length} on foot, ${inMachines} in machines`);
-    if (level >= 2 && !inMachines) fd.push('none in machines: from level 2 a level should have one');
-    if (fights.length && !fights.some((p) => p.threat?.name === 'extreme')) fd.push('no extreme fight: the chapter\'s great fight is extreme, with its way out written');
-    add('fights', 'Five or six fights', fights.length, want('fights'), fd);
-
-    // 3. A contest that is not a fight.
-    const contests = pieces.filter((p) => SUBSYSTEMS.includes(p.kind) || (p.kind === 'Machines' && !isFight(p)));
-    add('contest', 'One contest that is not a fight', contests.length, want('contest'), contests.map((p) => `${p.label} (${p.scene})`));
-
-    // 4. Small wants, each with a giver, an end and a reward.
-    const wants = of('Want');
-    add('wants', 'Two or three small wants', wants.length, want('wants'),
-      wants.map((p) => `${p.label} (${p.scene})${has(p, 'Done') && has(p, 'Gives') ? '' : ': no Done or no Gives'}`));
-
-    // 5. New people: named in a Person piece here and in no earlier level.
-    const fresh = [];
-    for (const p of of('Person')) for (const n of p.names || []) {
-      const k = nameKey(n);
-      if (!seenPeople.has(k)) { seenPeople.add(k); fresh.push(`${n} (${p.scene})`); }
-    }
-    add('people', 'Five or six new people', fresh.length, want('people'), fresh);
-
-    // 6. Places keyed room by room.
-    const places = of('Place').filter((p) => (p.rooms?.listed ?? 0) > 0);
-    add('places', 'One or two places keyed room by room', places.length, want('places'),
-      places.map((p) => `${p.label} (${p.scene}): ${plural(p.rooms.listed, 'room')}`));
-
-    // 7. Checks written with a DC, most of them not talk.
-    const dcs = pieces.flatMap((p) => [...new Map((p.dcs || []).map((d) => [d.text, d])).values()].map((d) => ({ ...d, scene: p.scene })));
-    const talk = dcs.filter((d) => d.skills.every((s) => TALK.has(s))).length;
-    const cd = [`${talk} of them talk only`];
-    const mostTalk = dcs.length > 0 && talk * 2 > dcs.length;
-    if (mostTalk) cd.push('most of them are talk: the checklist asks for most not to be');
-    add('checks', 'About thirty checks with a DC, most not talk', dcs.length, want('checks'), cd, mostTalk ? 'thin' : null);
-
-    // 8. Ordinary life, a step on a mystery from a found clue, and a new thing to play with.
-    const clues = of('Clue').filter((p) => (p.roads ?? 0) > 0);
-    const kinds = new Set(pieces.map((p) => p.kind));
-    const newKinds = [...kinds].filter((k) => !seenKinds.has(k));
-    for (const k of kinds) seenKinds.add(k);
-    add('life', 'Ordinary life, a step on a mystery, a new thing to play with', clues.length, null,
-      [`${plural(clues.length, 'clue')} with a road: ${clues.map((p) => p.label).join('; ') || 'none'}`,
-        `first at this level: ${newKinds.join(', ') || 'nothing new'}`,
-        `ordinary life, to be read: ${carded.map((s) => s.card.kind).join('; ') || 'no cards'}`],
-      !clues.length || !newKinds.length ? 'thin' : 'read');
-
-    // 9. Rest before each peak (a severe or extreme fight): a scene with no fight since the last peak.
-    const unrested = [];
-    let peaks = 0;
-    for (const s of here) {
-      if (!s.card) continue;
-      const fs = s.card.pieces.filter(isFight);
-      if (!fs.length) { restSince = true; continue; }
-      if (fs.some((p) => PEAKS.includes(p.threat?.name) || p.threat?.over)) {
-        peaks += 1;
-        if (!restSince) unrested.push(`${s.section.id}: no scene without a fight since ${lastPeak ?? 'the level began'}`);
-        lastPeak = s.section.id;
-        restSince = false;
-      }
-    }
-    add('rest', 'Rest and healing before each peak', peaks - unrested.length, [peaks, peaks],
-      peaks ? (unrested.length ? unrested : [`${plural(peaks, 'peak')}, each after a scene with no fight`]) : ['no severe or extreme fight'],
-      unrested.length ? 'thin' : 'ok');
-
-    // 10. The six's gear, by the three roads.
-    const items = of('Item');
+    const items = carded.flatMap((s) => s.card.pieces.filter((p) => p.kind === 'Item'));
     const placed = items.reduce((n, p) => n + (p.item?.value ?? 0), 0);
     const g = gearFor(level, placed, players);
     running += g.total;
     gmRunning += g.share ?? 0;
     floor += g.promotion + g.allowance;
     const next = CHARACTER_WEALTH[level + 1];
-    const gd = [
+    const detail = [
       `each recruit: promotion ${g.promotion}, allowance ${g.allowance} (${g.rate} a day for ${g.days}), finds ${g.finds} placed of ${g.findsTarget} (${plural(items.length, 'item')}, ${placed} for the six)`,
       `the level: ${g.total} against GM Core's share of ${g.share}; running, with the ${ROADS.start} they bring: ${running} against ${gmRunning}`,
     ];
-    let gs = 'ok';
-    if (g.finds < g.findsTarget) { gs = 'thin'; gd.push(`finds fall short of their share by ${g.findsTarget - g.finds} each`); }
-    if (g.finds > g.findsTarget * 1.4) { gs = 'over'; gd.push(`finds are over 1.4 times their share (placed as if for seven is about ${Math.round(g.findsTarget * 7 / 6)})`); }
-    if (Math.abs(running - gmRunning) > gmRunning / 5) { gs = running < gmRunning ? 'thin' : 'over'; gd.push('the running total is more than a fifth from GM Core\'s'); }
-    if (next && floor < next) { gs = 'thin'; gd.push(`promotion and allowance come to ${floor}, under a new character's wealth at level ${level + 1} (${next})`); }
-    add('gear', "The six's gear, as GM Core gives it for six", g.total, null, gd, gs);
-
-    // 11. A scene where each family of skills matters.
-    const fams = new Set(dcs.flatMap((d) => d.skills.map(familyOf)).filter(Boolean));
-    const missing = Object.keys(SKILL_FAMILIES).filter((k) => !fams.has(k));
-    add('families', 'A scene where each family of skills matters', fams.size, [Object.keys(SKILL_FAMILIES).length, null],
-      [missing.length ? `none for ${andList(missing)}` : 'every family has a check'], missing.length ? 'thin' : 'ok');
-
+    let status = 'ok';
+    if (g.finds < g.findsTarget) { status = 'thin'; detail.push(`finds fall short of their share by ${g.findsTarget - g.finds} each`); }
+    if (g.finds > g.findsTarget * 1.4) { status = 'over'; detail.push(`finds are over 1.4 times their share (placed as if for seven is about ${Math.round(g.findsTarget * 7 / 6)})`); }
+    if (Math.abs(running - gmRunning) > gmRunning / 5) { status = running < gmRunning ? 'thin' : 'over'; detail.push('the running total is more than a fifth from GM Core\'s'); }
+    if (next && floor < next) { status = 'thin'; detail.push(`promotion and allowance come to ${floor}, under a new character's wealth at level ${level + 1} (${next})`); }
     const mismatched = carded.filter((s) => s.card.level != null && s.card.level !== level && s.card.system !== 'PF2E')
       .map((s) => `${s.section.id}'s card says level ${s.card.level}, and the book puts it at ${level}`);
-    out.push({ level, evenings, scale: f, scenes: here.length, carded: carded.length,
+    out.push({ level, scenes: here.length, carded: carded.length,
       uncarded: here.filter((s) => !s.card && !/^B\d+\.C[\d-]+(\.E\d+)?$/.test(s.section.id)).map((s) => s.section.id),
-      mismatched, measures: m });
+      mismatched, gear: { total: g.total, status, detail } });
   }
   return out;
 }

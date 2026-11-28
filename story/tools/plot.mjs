@@ -19,7 +19,7 @@
 //   node tools/plot.mjs selftest                      proves that the checks catch what they should
 //   node tools/plot.mjs places [show|look|set|valid]  where each place stands on the map, checked one by one (C35)
 //   node tools/plot.mjs card <section>                a scene's mechanics card: its numbers for six, and what is missing (D145)
-//   node tools/plot.mjs level <n|all>                 what a level holds, counted against the checklist; warns, never fails
+//   node tools/plot.mjs level <n|all>                 each level's gear for the six against GM Core's treasure; warns, never fails
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -30,7 +30,7 @@ import {
 } from './lib.mjs';
 import { runChecks, cardNameTests, norm, noteKey, cardContextFor } from './checks.mjs';
 import { gitHistory, rippleSince, rippleSummary, personLines, SHOWN, readMarker, writeMarker, MARKER } from './ripple.mjs';
-import { parseCard, judgeCard, stillMissing, countLevels, readShape } from './card.mjs';
+import { parseCard, judgeCard, stillMissing, gearByLevel } from './card.mjs';
 import { buildOverview, whereIs } from './overview.mjs';
 import { foundIn, piecesOf, skeleton, norm as quoteNorm } from './quotes.mjs';
 import { harvestMarks, answerMark, describeMarks, readingSummary } from './reader/ledger.mjs';
@@ -93,7 +93,7 @@ function buildState(root, r) {
   lines.push(imports.length ? imports.map((x) => `- ${x.id} · ${x.title} (from ${x.fields.origin})`).join('\n') : 'None.', '');
   const unused = r.info.filter((i) => i.code === 'unused-name');
   if (unused.length) lines.push('## Cards the story never names', '', unused.map((i) => `- ${i.msg}`).join('\n'), '');
-  lines.push(`*Other warnings: ${['reveal-order', 'note-left-in', 'reaction-pass'].map((c) => `${c} ${count(c, r.warnings)}`).join(' · ')}.*`, '');
+  lines.push(`*Other warnings: ${['note-left-in', 'reaction-pass'].map((c) => `${c} ${count(c, r.warnings)}`).join(' · ')}.*`, '');
   return lines.join('\n');
 }
 
@@ -185,25 +185,21 @@ function cmdCard(root) {
   console.log(`\n${stillMissing(f) || 'Nothing is missing.'}`);
 }
 
-/** What each level of Book One holds, counted (PAIZO-CONTENT-COMPLETE.md, Across a level; bi-a67.68). Warns only. */
+/** Each level's gear for the six, summed from its cards against GM Core's treasure (bi-a67.68). Warns only. */
 function cmdLevel(root) {
   const which = args[1] || 'all';
   const sections = depthSections(read(root, 'DEPTH.md'));
-  const shape = readShape(sections.find((s) => s.id === 'B1/the-shape')?.text);
-  const tag = { ok: 'ok  ', thin: 'thin', over: 'over', read: 'read' };
-  for (const l of countLevels(sections, { shape })) {
+  const tag = { ok: 'ok  ', thin: 'thin', over: 'over' };
+  for (const l of gearByLevel(sections)) {
     if (which !== 'all' && String(l.level) !== which) continue;
-    console.log(`Level ${l.level} · ${l.scenes} sections, ${l.carded} with a card · ${l.evenings ?? '?'} evenings, so a share of ${l.scale} of a full level`);
+    console.log(`Level ${l.level} · ${l.scenes} sections, ${l.carded} with a card`);
     if (l.uncarded.length) console.log(`  not counted yet (no card): ${l.uncarded.join(', ')}`);
     for (const m of l.mismatched) console.log(`  look at · ${m}`);
-    for (const m of l.measures) {
-      const want = m.want ? ` (wanted ${m.want[0]}${m.want[1] == null ? ' or more' : m.want[1] === m.want[0] ? '' : ` to ${m.want[1]}`})` : '';
-      console.log(`  ${tag[m.status]} · ${m.label}: ${m.count}${want}${m.kingmaker ? ` · Kingmaker: ${m.kingmaker}` : ''}`);
-      for (const d of m.detail) console.log(`         ${d}`);
-    }
+    console.log(`  ${tag[l.gear.status]} · The six's gear, as GM Core gives it for six: ${l.gear.total}`);
+    for (const d of l.gear.detail) console.log(`         ${d}`);
     console.log('');
   }
-  console.log('A count finds what is thin; only reading finds what does not follow (D78).');
+  console.log('Only the gear is counted. What else a level holds is read (PAIZO-CONTENT-COMPLETE.md, Across a level; C155).');
 }
 
 /**
@@ -383,7 +379,6 @@ function cmdSelftest() {
   expect('a voice with the old never: field, now would-rather-not: (D183)', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('would-rather-not: N.\n', 'never: N.\n')), 'renamed');
   expect('a scene card with the old Cannot happen, now Kept back (D183)', () => put('DEPTH.md', depth('\n\n- **Cannot happen.** Nothing is ever said.')), 'renamed');
   expect('a voice worked out by a pass that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('as-of: R1', 'as-of: R9')), 'ref');
-  expect('a move that the six can see nothing of', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('see: S.', 'see: No. It happens far away.')), 'shut');
   expect('a window in a scene that does not exist', () => put('ledger/voices.md', read(dir, 'ledger/voices.md').replace('at: E0', 'at: B9.C99')), 'ref');
   const profile = (marker, life = '') => `\n\n${marker}\n\n${OPEN('names')}\n${CLOSE}\n\n${OPEN('life')}\n${life}${CLOSE}\n\n${OPEN('kept')}\n${CLOSE}\n\n${OPEN('told')}\n${CLOSE}`;
   expect('a profile whose built blocks no longer match the ledger (D188)', () => put('DEPTH.md', depth(profile('<!-- profile anna · she -->', '- **4900** · Something the spine never said.\n\n'))), 'profile-stale');

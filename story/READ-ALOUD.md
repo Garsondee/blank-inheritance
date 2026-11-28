@@ -166,11 +166,11 @@ For each page, in play order, from the first thing she reads at the Induction to
    to her through the Boss, with the line before and after.
 5. **Keep DEPTH.md in step.** DEPTH.md holds the same read-aloud. The Book Agent sends the Plot Agent each changed
    line, before and after, and the Plot Agent, who holds the only pen on DEPTH.md, mirrors it there.
-6. **Let the check hold the line.** What a machine can see, the check finds (`tools/book/aloud.mjs`): a sentence
-   too long for one breath, brackets, dashes, the model's stock words and frames, and the same line said twice at
-   a seam. `npm test` runs it over the whole Book, so a new page that breaks a rule fails the suite. What only an
-   ear can hear (rhythm, the strong word last, the right detail) is the pass's work, done again whenever a page is
-   written or changed.
+6. **Read the whole list by ear.** `node tools/book/aloud.mjs --lines` lists every spoken line, page by page in
+   play order. Read it through for a sentence too long for one breath, a bracket, a dash, the model's stock words
+   and frames, and the same line said twice where one page ends and the next begins. No test judges any of this:
+   the ear does, as it judges the rhythm, the strong word last and the right detail (C155). The pass is done again
+   whenever a page is written or changed.
 
 A page is passed when every line on it has been read aloud against both lodestones, every small finding is fixed,
 and every larger one is either settled with her or listed as open in the pass log below.

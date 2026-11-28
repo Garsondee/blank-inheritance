@@ -135,10 +135,9 @@ them the truth: that the few mitflits in the city are treated like vermin), neve
   secrets (Takamine's Advisor Deception), ordinary for an ordinary person, never dropped because someone is honest;
 - no text of ours on a person says they never lie as a trait of character; say what they are, plainly.
 
-The one exception is Mr. Ibuki, who cannot lie because of a Fey's curse, literally and by her design (C83, S-ibuki-curse). He is
-on the allowlist in `tools/npc-agent/honesty.mjs`. That file reads our words on every person, and a roster row that sets
-`skills.deception` to `null`, and `npm run check:npc-agent` prints what it finds as warnings, before it opens Foundry: a phrase
-is caught, but only the person's story says whether it is wrong (Ingram approved the warning on 25 November).
+The one exception is Mr. Ibuki, who cannot lie because of a Fey's curse, literally and by her design (C83, S-ibuki-curse). No
+check looks for these phrases, or for a dropped Deception, any more (C155, 28 November): the sheet is read against the person's
+story, and only that story says whether a line is wrong.
 
 **Mitflits** (the Rules Agent's ruling, 25 November, from the Plot Agent's reading of Evangeline's sheet). In this story mitflits
 are the makers' own people, and "gremlin" is a slur that people in the story use. So a mitflit's sheet is Small and humanoid,

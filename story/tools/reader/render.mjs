@@ -137,7 +137,7 @@ function chipsOf(p) {
     chip(`${t.xp} XP · ${t.name} for ${SIZES[t.players] || t.players}`, `threat threat-${t.name}`);
     if (t.foundry) chip(`Foundry calls it ${t.foundry}`, 'warn');
   }
-  if (p.kind === 'Clue' && p.roads != null) chip(`${p.roads} road${p.roads === 1 ? '' : 's'} to it`, p.roads < 2 ? 'warn' : '');
+  if (p.kind === 'Clue' && p.roads != null) chip(`${p.roads} road${p.roads === 1 ? '' : 's'} to it`);
   if (SUBSYSTEMS.includes(p.kind) && p.points != null) chip(`${p.points} points`);
   if (p.kind === 'Place' && p.rooms) chip(`${p.rooms.listed} room${p.rooms.listed === 1 ? '' : 's'} keyed`);
   return chips.length ? `<span class="chips" data-ui>${chips.join('')}</span>` : '';

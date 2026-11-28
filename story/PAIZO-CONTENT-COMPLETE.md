@@ -343,7 +343,7 @@ be made into history, with a reason a decent person would have had, and a road b
 - **Numbers for six.** Are the Chase Points written for six (four or five an obstacle, by GM Core), with the quarry's
   pace and the end? *mechanics · the check · chase, first draft*
 - **Each obstacle.** Has each two or three ways past, one easier than the other, a small choice inside it, and is it
-  a picture of the world? *both · the check (the ways) and reading (the picture) · chase*
+  a picture of the world? *both · reading · chase*
 - **The start, and the ends.** Does initiative come from what each player says they do? Are both endings written,
   each leading on with its price, and is a lost trail told as lost? *both · reading · chase, stalker*
 
@@ -443,9 +443,9 @@ be made into history, with a reason a decent person would have had, and a road b
 
 ## Across a level, and across the Book
 
-Some things are not one scene's to carry. They are counted when a level's scenes are done, against the yardstick of
-`references/KINGMAKER.md` (section 10, and its findings) and GM Core's numbers for six (`references/GM-CORE.md`, step 9). A count finds
-what is thin; only reading finds what does not follow.
+Some things are not one scene's to carry. They are read for when a level's scenes are done, against the yardstick of
+`references/KINGMAKER.md` (section 10, and its findings) and GM Core's numbers for six (`references/GM-CORE.md`, step 9). Only
+the six's gear is summed by script (C155).
 
 **Across a level.** At your table a level is about ten evenings from level 3 on, and about three for each of levels
 1 and 2 (The shape, in `DEPTH.md`), and ten evenings hold about one level of Kingmaker. So a level holds:
@@ -466,7 +466,8 @@ what is thin; only reading finds what does not follow.
   its share up to about 1.4 times it (`references/GM-CORE.md`, direction 13, as ruled; no automatic bonus progression);
 - and a scene where each family of skills matters.
 
-*mechanics and narrative · counted by script (`node tools/plot.mjs level <n>`), then read · from: Kingmaker, GM Core*
+*mechanics and narrative · reading; the gear alone is summed by script (`node tools/plot.mjs level <n>`) · from:
+Kingmaker, GM Core*
 
 **Across the Book.**
 
@@ -517,7 +518,7 @@ gallery, through `node tools/plot.mjs check` and, for one scene, `node tools/plo
 - Core 4, and the search's first question: every check has its skills, a DC (a word, or a number within GM Core's
   range for the level), and its four results, or the ones that change nothing.
 - Core 7, in part: every clue lists its roads, and how many; every handout named is in the gallery.
-- The chase's and the fight's numbers: Chase Points for six and two ways past each obstacle, and the threat for six,
+- The chase's and the fight's numbers: Chase Points for six, and the threat for six,
   worked out from the foes' levels, with Foundry's own label where it differs (`references/GM-CORE.md`, under its budget table).
 - The rest's small wants, each with its three lines; and a keyed place's rooms, counted.
 - In Foundry: the place, the picture and every statblock (D145), each still wanted named as an open task.
@@ -531,7 +532,6 @@ Still to build, each before the first scene that needs it:
 - Core 12: every scene has its card, its guard and a time.
 - A machine scene's sheets; each keyed room's parts; the contest's influence sheet (what learns, what moves,
   the thresholds for six, and what each gives); and the rest's first question, the trouble's four results.
-- Across a level: the fights, new people, wants, keyed places and written checks of each level, counted.
 
 Everything else is answered by reading, in the narrative pass or the mechanics pass as each question is marked,
 and written into How Book One is built, in `DEPTH.md`.

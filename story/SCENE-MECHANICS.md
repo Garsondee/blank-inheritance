@@ -176,7 +176,7 @@ tables wherever `reference/` is present.
 - That every check has at least one skill and a DC, that a DC written as a number sits within GM Core's range for the
   scene's level, and that its results are given as the checklist asks.
 - That every fight names its foes with their levels, and that its threat for six is worked out, not typed.
-- That every chase has its points for six, and at least two ways past each obstacle.
+- That every chase has its points for six.
 - That everybody named in a card has a gallery entry, and that every person's entry says what moves them and what
   each step gives.
 - That every handout named in a scene is in the gallery, and every handout in the gallery is given somewhere. (The
@@ -192,16 +192,11 @@ tables wherever `reference/` is present.
   boon, standing or a hero point.
 - That every Item has a price that can be read.
 
-**Across a level** (built 25 November, bi-a67.68). `node tools/plot.mjs level <n|all>` counts the cards of a level's
-scenes against the checklist's eleven things (`PAIZO-CONTENT-COMPLETE.md`, Across a level). Each one comes out as
-ok, thin, over, or to be read. The numbers come from GM Core for six and Kingmaker's level, and a level shorter than
-ten evenings is scaled by its evenings (The shape). The six's gear is counted by its three roads, as ruled
-(`references/GM-CORE.md`, direction 13): promotion, the allowance, and the Items placed. It warns and never fails (D78 as
-changed): a count finds what is thin, and only reading finds what does not follow. The families of skill it counts
-are body, talk, knowledge, tools and machines, stealth and hands, care and the wild, and Perception. A scene in
-machines counts as a fight when it names a foe with its level. If it names none, and its name, its first line or the
-card's kind says race, relay, chase, contest or sports, it counts as a contest and as a rest before a peak (bi-a67.70).
-Otherwise it stays a fight, so that none is hidden.
+**Across a level** (built 25 November, bi-a67.68; cut to the gear on 28 November, C155). `node tools/plot.mjs level
+<n|all>` sums the six's gear at each level by its three roads, as ruled (`references/GM-CORE.md`, direction 13):
+promotion, the allowance, and the Items placed in the level's cards, against GM Core's treasure for six. It comes out as
+ok, thin or over, and it warns and never fails. Everything else a level holds (`PAIZO-CONTENT-COMPLETE.md`, Across a
+level) is read, not counted.
 
 ## How it is built, and when
 

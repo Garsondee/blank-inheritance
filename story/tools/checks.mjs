@@ -39,12 +39,17 @@ export function teamWordsOnPages(repo) {
   }
   return out;
 }
-import { findHonesty, mask } from './honesty.mjs';
 import { refreshProfiles, withoutBuilt } from './profiles.mjs';
+
+// Her words and the people's are blanked out, keeping every line break, so that a line number still points home.
+const mask = (text) => text
+  .replace(/^>.*$/gm, (s) => s.replace(/[^\n]/g, ' '))
+  .replace(/"[^"\n]*(?:\n[^"\n]*){0,6}"/g, (s) => s.replace(/[^\n]/g, ' '))
+  .replace(/“[^”]*”/g, (s) => s.replace(/[^\n]/g, ' '));
 
 /**
  * Where DEPTH.md still names the old form, in any words: "Cannot happen" as a card's field, or a sentence about it
- * (D183, change 4). Her quotations and the people's are masked first, as the honesty check masks them. [{ line }]
+ * (D183, change 4). Her quotations and the people's are masked first (mask, above). [{ line }]
  */
 export function oldFormLines(text) {
   const src = String(text).replace(/\r\n/g, '\n');
@@ -102,7 +107,6 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
   if (!depthText) err('depth-missing', 'DEPTH.md is missing');
   const sections = depthText ? depthSections(depthText) : [];
   const secIds = new Map(sections.map((s) => [s.id, s]));
-  const order = new Map(sections.map((s, i) => [s.id, i]));
   const known = (id) => L.all.has(id) || secIds.has(id);
 
   // ------------------------------------------------------------ the ledger's own shape
@@ -144,7 +148,7 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
     for (const b of list(e.fields.because)) if (!L.all.has(b)) err('ref', `${e.id}: "because" names ${b}, which does not exist`);
   }
 
-  // secrets: everything they point at exists, and the table never learns after the six
+  // secrets: everything they point at exists
   for (const s of secrets) {
     for (const e of list(s.fields.rests)) if (!spine.some((x) => x.id === e)) err('ref', `${s.id}: "rests" names ${e}, which is not an event`);
     for (const r of list(s.fields.roads)) if (!secIds.has(r)) err('ref', `${s.id}: a road names ${r}, which is not a section of DEPTH.md`);
@@ -152,9 +156,6 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
       const v = s.fields[f];
       if (v && !SPECIAL.has(v) && !secIds.has(v)) err('ref', `${s.id}: "${f}" names ${v}, which is not a section of DEPTH.md`);
     }
-    const t = order.get(s.fields.table);
-    const x = order.get(s.fields.six);
-    if (t !== undefined && x !== undefined && t > x) warn('reveal-order', `${s.id}: the six learn it (${s.fields.six}) before the table does (${s.fields.table})`);
   }
 
   // decisions: each names where it came from and where it is carried out
@@ -200,9 +201,6 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
   for (const v of voices) {
     if (v.id.startsWith('V-')) {
       if (v.fields['as-of'] && !passes.has(v.fields['as-of'])) err('ref', `${v.id}: "as-of" names ${v.fields['as-of']}, which is not a pass in ledger/voices.md`);
-      // D101: what the six can witness of this force's move, what they can change in it, and what sways it.
-      // They may be unable to change it. They may never be unable to see anything of it.
-      if (v.fields.see && /^(no|none|nothing|never|not)[ .,:]/i.test(v.fields.see.trim() + ' ')) err('shut', `${v.id}: the six can see nothing of its move. Open a window, however small (D101)`);
       for (const t of list(v.fields.at)) if (!secIds.has(t)) err('ref', `${v.id}: "at" names ${t}, which is not a section of DEPTH.md`);
     } else {
       for (const t of [...list(v.fields.covers), ...list(v.fields.wrote)]) if (!secIds.has(t)) err('ref', `${v.id} names ${t}, which is not a section of DEPTH.md`);
@@ -417,16 +415,6 @@ export function runChecks(root = ROOT, { history = gitHistory(root) } = {}) {
   // sheets' notes a warning, by owner, since those files are the Book Agent's and the NPC Agent's (D187).
   if (depthText) for (const h of findTeamWords(depthText)) err('attribution', `DEPTH.md:${h.line}: "${h.word}" is the team's word, not the story's (${h.kind}). Say what is meant without it (N054)`);
   for (const t of teamWordsOnPages(history.top)) warn('team-words', `${t.owner}: ${t.where}: "${t.words.join('", "')}"`);
-
-  // ------------------------------------------------------------ "never lies" as a trait (C103): a warning to read, never a rule
-  // Ingram approved turning it from an error into a warning on 25 November: a check can catch a phrase, never tell an honest
-  // person from a robot, so a hit is read against the person's story, and the plot says plainly what is meant (rule 17).
-  for (const f of ['DEPTH.md', 'ledger/voices.md', 'ledger/cards.md']) {
-    if (!exists(root, f)) continue;
-    for (const h of findHonesty(read(root, f))) {
-      warn('honesty', `${f}:${h.line}: "${h.text}". Read it against the person's story, and say plainly what is meant (HOUSE-STYLE rule 17)`);
-    }
-  }
 
   // ------------------------------------------------------------ the forms renamed by D183 (change 4)
   // Three forms asked for an absolute about a person, and got one. "Cannot happen" is now an optional Kept back; a

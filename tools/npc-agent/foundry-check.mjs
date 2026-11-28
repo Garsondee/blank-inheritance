@@ -19,7 +19,6 @@ import path from "node:path";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { make, actorFor } from "./agent.mjs";
-import { treeHonesty } from "./honesty.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(here, "..", "..");
@@ -45,12 +44,6 @@ const actorData = await Promise.all(entities.map((e) => actorFor(e, ART[e.id] ??
 
 const results = [];
 const check = (name, pass, detail = "") => { results.push(!!pass); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  ${detail}` : ""}`); };
-
-// before Foundry, read from the files: a warning, never a failure (Ingram approved it on 25 November). A phrase can be caught,
-// but only the person's story says whether it is wrong, so each hit is read against their brief (tools/npc-agent/honesty.mjs)
-const dishonest = treeHonesty(repo);
-for (const f of dishonest.slice(0, 10)) console.log(`WARN  ${f.where}: ${f.text} (read it against their story)`);
-if (dishonest.length > 10) console.log(`WARN  ...and ${dishonest.length - 10} more`);
 
 const browser = await puppeteer.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",

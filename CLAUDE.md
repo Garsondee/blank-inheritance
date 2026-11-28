@@ -72,9 +72,11 @@ story, and never for how to work.
 
 ## Working rules
 
-- **Every feature ships with an automated test, in the same commit,** and every bug found becomes a regression test
-  (`design/testing-strategy.md`). `npm test` takes about 25 to 30 seconds, runs the plot tools' own tests too
-  (`story/tools`), and leaves out the battle simulator's fights; `npm run test:all` runs everything;
+- **Every code feature ships with an automated test, in the same commit,** and every bug found in code becomes a
+  regression test (`design/testing-strategy.md`). The story is never tested by code: a narrative concept is judged by
+  reading it in context and attacking the idea, and a story finding is fixed where it is (C155). `npm test` takes
+  about 25 to 30 seconds, runs the plot tools' own tests too (`story/tools`), and leaves out the battle simulator's
+  fights; `npm run test:all` runs everything;
   `npm run test:stagecraft` runs Stagecraft's.
 - **Only the Boss commits,** on this machine, and nobody pushes (D155).
 - **The board is Beads** (`bd`). File new work as a card, never as a GitHub issue: GitHub issues are retired, and

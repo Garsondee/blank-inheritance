@@ -29,11 +29,7 @@ function startTags(html) {
   return tags;
 }
 
-test("the Book's papers: E0's page for the players and its letter, personal; the cold open's five lines, for one player", () => {
-  const ids = handouts.map((h) => h.handout.id).sort();
-  assert.deepEqual(ids, ["steves-five-lines", "the-letter", "the-note-five-of-five", "the-note-five-of-five-made", "the-note-five-of-six", "the-note-four-of-five", "the-note-six-of-six", "the-page-for-the-players"]);
-  assert.equal(handouts.find((h) => h.handout.id === "steves-five-lines").handout.to, "one");
-  assert.equal(handouts.find((h) => h.handout.id === "the-letter").handout.personal, true);
+test("every paper says which gallery entry of DEPTH.md its words come from", () => {
   for (const { handout } of handouts) assert.match(handout.from, /^DEPTH\.md, the gallery, Handout · /, `${handout.id} says which gallery entry its words come from`);
 });
 

@@ -1,9 +1,10 @@
 /**
  * The GM Book's checks: what makes a Book page well built, as findings rather than hopes.
  *
- * design/gm-book.md §5 and §9. Run by tools/book/build.mjs (an error stops the build) and by
- * test/book/corpus.test.mjs. Pure: it is handed the compiled episodes and the ids that exist elsewhere in the
- * campaign (encounters, old briefs for backdrops, soundscapes, handouts), and returns findings.
+ * design/gm-book.md §5 and §9. Run by tools/book/build.mjs (an error stops the build), by test/book/corpus.test.mjs
+ * over the whole Book, and by test/book/validate.test.mjs on small made-up books. Pure: it is handed the compiled
+ * episodes and the ids that exist elsewhere in the campaign (encounters, old briefs for backdrops, soundscapes,
+ * handouts), and returns findings.
  *
  * The rules that carry the design:
  * - a flag that is set must be read somewhere (a Because, an `only if:`), or be declared `(log)`: no choice lands in a void;
@@ -12,17 +13,19 @@
  * - a choice has a question, at least two options, and each option a player's line and a GM's line;
  * - every landing says what the players are told;
  * - a scene with things to do has a "Then say", the spoken menu (review PAT-2);
- * - a scene fits: at most ten levers, six people, five landings, and a read-aloud a GM can say without losing the table.
+ * - a scene fits its screen: at most ten levers, six people and five landings, and a player's line of at most 90 characters.
+ *
+ * How long the read-aloud is, how many ways a scene can land, and what a player's line says are read, not checked here
+ * (C155, 28 November 2026).
  */
 
-import { wordCount } from "./view.mjs";
 import { normalizeRumourSets, rumourSetProblems } from "../rumours.mjs";
 import { renderHandoutBody } from "../handouts.mjs";
 
 /** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
 export const TOOLS = Object.freeze(["equipment-locker", "record-of-the-six"]);
 
-export const BUDGET = Object.freeze({ levers: 10, people: 6, landings: 5, readWords: 520, speechWords: 1500, blurb: 90 });
+export const BUDGET = Object.freeze({ levers: 10, people: 6, landings: 5, blurb: 90 });
 
 /** The names a cast entry holds back from the table (bi-a67.17): its name and short while it has a `called:`, and any true name. */
 function heldBackOf(entry) {
@@ -97,8 +100,6 @@ export function validateBook(books, known = {}) {
         continue;
       }
       if (!scene.point) finding(out, "error", at(), "a scene needs its \"The point:\" line");
-      const isSpeech = (scene.shape ?? []).includes("speech");
-      const isQuiet = (scene.shape ?? []).some((s) => s === "breather" || s === "ending");
 
       // references out of the Book
       // A backdrop names a Scene Set entry, by its briefRef or, when it has none (the landing), by its id; `known.backdrops` holds both, and the old briefs while any remain.
@@ -132,10 +133,7 @@ export function validateBook(books, known = {}) {
       }
 
       // the Open
-      const readWords = (scene.open?.read ?? []).reduce((n, r) => n + r.paragraphs.reduce((m, p) => m + wordCount(p), 0), 0);
       if (!(scene.open?.read ?? []).length) finding(out, "error", at(), "a scene needs read-aloud in its ## Open (lines starting with >)");
-      const limit = isSpeech ? BUDGET.speechWords : BUDGET.readWords;
-      if (readWords > limit) finding(out, "error", at(), `the read-aloud is ${readWords} words; a ${isSpeech ? "speech" : "scene"} may have at most ${limit}`);
       if ((scene.levers ?? []).length && !(scene.open?.say ?? []).length) finding(out, "error", at(), 'a scene with levers needs "### Then say": the options, said out loud');
 
       // budgets
@@ -147,7 +145,6 @@ export function validateBook(books, known = {}) {
       if (people.size > BUDGET.people) finding(out, "error", at(), `${people.size} people; at most ${BUDGET.people} in one scene`);
       if ((scene.landings ?? []).length > BUDGET.landings) finding(out, "error", at(), `${scene.landings.length} landings; at most ${BUDGET.landings}`);
       if (!(scene.landings ?? []).length) finding(out, "error", at(), "a scene needs at least one landing");
-      if ((scene.landings ?? []).length === 1 && !isQuiet && !isSpeech) finding(out, "warn", at(), "only one way for this scene to land: is there really no other?");
 
       // levers
       for (const lever of scene.levers ?? []) {
@@ -162,7 +159,6 @@ export function validateBook(books, known = {}) {
           if (o.id === "something-else") finding(out, "error", l, '"Something else" is added to every question by itself');
           if (!o.blurb) finding(out, "error", l, `option "${o.label}" needs the player's line (Label | player's line | GM's line)`);
           else if (o.blurb.length > BUDGET.blurb) finding(out, "error", l, `option "${o.label}": the player's line is ${o.blurb.length} characters; at most ${BUDGET.blurb}`);
-          if (o.blurb && /\bDC\b|\d+\s*%|\bd\d+\b|\broll(s|ing)?\s+(a|for|to|the dice|dice|against)\b/i.test(o.blurb)) finding(out, "error", l, `option "${o.label}": the player's line must not talk about dice or DCs`);
           if (!o.consequence) finding(out, "error", l, `option "${o.label}" needs the GM's line: what choosing it means`);
         }
         if (lever.check && !lever.outcomes) finding(out, "error", l, "a check needs its results (success:, fail:, … or any:)");
@@ -269,8 +265,6 @@ function validateHaunt(haunt, at, out, known) {
   if (haunt.sound && known.soundscapes && !known.soundscapes.has(haunt.sound)) finding(out, "error", at(), `sound "${haunt.sound}" is not a soundscape`);
   const read = haunt.open?.read ?? [];
   if (!read.length) finding(out, "error", at(), "a haunt needs read-aloud in its ## Open (lines starting with >)");
-  const words = read.reduce((n, r) => n + r.paragraphs.reduce((m, p) => m + wordCount(p), 0), 0);
-  if (words > BUDGET.readWords) finding(out, "error", at(), `the read-aloud is ${words} words; a haunt may have at most ${BUDGET.readWords}`);
   if (!haunt.placeNotes?.everyVisit) finding(out, "error", at(), 'a haunt says what the place is like on every visit (## The place, "every visit:")');
   if (!(haunt.regulars ?? []).length) finding(out, "error", at(), "a haunt needs its regulars: the people who remember the group here");
   if ((haunt.regulars ?? []).length > BUDGET.people) finding(out, "error", at(), `${haunt.regulars.length} regulars; at most ${BUDGET.people}`);

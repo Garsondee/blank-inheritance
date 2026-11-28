@@ -209,16 +209,16 @@ test('a fight: its threat is worked out, a typed threat that disagrees is an err
   const t = threatOf(foes, 1, 6);
   assert.equal(t.xp, 80 + 60, 'the queen at +2 is 80; two drones at −1 are 30 each');
   assert.equal(t.name, 'severe');
-  const bare = judgeCard(card(STORM.replace(/  - \*\*Net\.\*\*.*\n/, '').replace(/  - \*\*Ground\.\*\*.*\n/, '')), {}, '');
-  assert.deepEqual(codes(bare, 'warning').filter((x) => ['ground', 'net'].includes(x)), ['ground', 'net']);
+  const bare = judgeCard(card(STORM.replace(/  - \*\*Ground\.\*\*.*\n/, '')), {}, '');
+  assert.deepEqual(codes(bare, 'warning').filter((x) => x === 'ground'), ['ground']);
 });
 
-test('a clue counts its roads, a want needs Done and Gives, and a chase its points and two ways past', () => {
+test('a want needs Done and Gives, a chase its points, and a clue its Roads', () => {
   const f = judgeCard(card(withPiece('- **Want · The lost cat.** Mrs Oda asks.\n  - **Done.** The cat is home.\n- **Chase · The tram.** The tram leaves the depot.\n  - **The crowd.** Athletics, DC 16.\n  - **The gate.** Thievery or Athletics, DC 16.')), {}, '');
   assert.ok(only(f, 'error').some((x) => x.code === 'want' && /Gives/.test(x.msg)));
   assert.ok(only(f, 'error').some((x) => x.code === 'points'));
-  assert.ok(only(f, 'warning').some((x) => x.code === 'ways' && /The crowd has 1 way/.test(x.msg)));
-  assert.ok(only(f, 'warning').some((x) => x.code === 'roads' && /1 road/.test(x.msg)));
+  const roadless = judgeCard(card(STORM.replace(/  - \*\*Roads\.\*\*.*\n/, '')), {}, '');
+  assert.ok(only(roadless, 'error').some((x) => x.code === 'roads' && /has no Roads/.test(x.msg)));
   assert.deepEqual(personNames('Dame Ottoline Marsh, the knight from the tram stop'), ['Dame Ottoline Marsh']);
 });
 
@@ -249,7 +249,7 @@ test('a finished card with its Foundry content open: open tasks for the NPC, Map
   const ctx = cardContext({ sections: sections(), art: [], places: '', cards: [] });
   const f = judgeCard(card(STORM), ctx, SCENE);
   assert.deepEqual(only(f, 'error'), []);
-  assert.deepEqual(codes(f, 'warning'), ['roads']);
+  assert.deepEqual(codes(f, 'warning'), []);
   assert.deepEqual(only(f, 'open').map((x) => [x.code, x.agent]), [['statblock', 'NPC Agent'], ['statblock', 'NPC Agent'],
     ['place', 'Map Agent'], ['picture', 'Midjourney Agent']]);
   assert.equal(stillMissing(f), 'Still missing: 2 statblocks (the NPC Agent), its place (the Map Agent) and its picture (the Midjourney Agent).');
@@ -288,11 +288,11 @@ test("a person's entry says what moves them and what each step gives (core 3), o
   assert.match(att[0].msg, /Whistle Sanza has no Loses and Each step/);
 });
 
-// ---------------------------------------------------------------- across a level (bi-a67.68)
+// ---------------------------------------------------------------- the six's gear, level by level (bi-a67.68)
 
 import {
-  TREASURE, PERMANENT_PRICE, CONSUMABLE_PRICE, CHARACTER_WEALTH, ROADS, treasureFor, gearFor, itemValue, familyOf,
-  scaled, scenesByLevel, readShape, countLevels,
+  TREASURE, PERMANENT_PRICE, CONSUMABLE_PRICE, CHARACTER_WEALTH, ROADS, treasureFor, gearFor, itemValue, scenesByLevel,
+  gearByLevel,
 } from './card.mjs';
 
 const GM_CORE = path.resolve(ROOT, '..', 'reference', 'srd', 'gm-core');
@@ -350,27 +350,8 @@ test('an Item piece is priced from its first line, case-blind, and an unpriced o
   assert.ok(only(judgeCard(card(bare), {}, ''), 'error').some((f) => f.code === 'item-price'));
 });
 
-test('the families of skill, and a shorter level scaled by its evenings', () => {
-  assert.equal(familyOf('Athletics'), 'body');
-  assert.equal(familyOf('Sailing Lore'), 'knowledge');
-  assert.equal(familyOf('Fortitude'), null);
-  assert.deepEqual(scaled([5, 6], 1), [5, 6]);
-  assert.deepEqual(scaled([5, 6], 0.3), [2, 2]);
-  assert.deepEqual(scaled([1, null], 0.3), [1, null]);
-  assert.deepEqual(scaled([25, 35], 0.3), [8, 11]);
-});
-
-const SHAPE = `| | In the story | Level | What the six are | Evenings, at most |
-| --- | --- | --- | --- | --- |
-| Episode One | The first day | 1 | Recruits | 3 |
-| Episode Two | The second day | 2 | Recruits | 3 |
-
-- **Level 2,** after the storm drain. Somebody chalks a 9 on the hatch.
-- **Level 3,** after the third day.
-`;
-
-// A made-up book: the Induction, a quiet scene with an item, the storm drain (a severe fight that ends level 1), and
-// at level 2 a severe fight straight after it, a card that says the wrong level, and a scene with no card.
+// A made-up book: the Induction, a quiet scene with an item, the storm drain (which ends level 1), and at level 2 a
+// fight, a card that says the wrong level, and a scene with no card.
 const book = () => [
   { id: 'E0', title: 'Episode 0', text: '**The mechanics.** A talk · level 1 · six players\n\n- **Check · The welcome.** Diplomacy, standard (15) · anyone · in the open\n  - **Success, critical success.** A friend.\n  - **Failure and critical failure.** Nothing changes.\n' },
   { id: 'B1/the-gallery', title: 'The gallery', text: GALLERY },
@@ -385,81 +366,19 @@ test('scenes by level: the Induction and the chapters, a level ending where the 
   const s = scenesByLevel(book());
   assert.deepEqual(s.map((x) => [x.section.id, x.level]), [['E0', 1], ['B1.C1.E1.S1', 1], ['B1.C1.E1.S11', 1],
     ['B1.C1.E2.S1', 2], ['B1.C1.E2.S2', 2], ['B1.C1.E2.S3', 2]]);
-  const shape = readShape(SHAPE);
-  assert.deepEqual(shape.evenings, { 1: 3, 2: 3 });
-  assert.match(shape.marks[2], /chalks a 9/);
 });
 
-test('the count of a level: the eleven things, each ok, thin, over or to be read, and it never throws', () => {
-  const [one, two] = countLevels(book(), { shape: readShape(SHAPE) });
-  assert.equal(one.measures.length, 11);
-  const at = (lv, key) => lv.measures.find((x) => x.key === key);
-  assert.equal(at(one, 'deed').status, 'ok');
-  assert.equal(at(two, 'deed').status, 'thin', 'nothing ends level 2');
-  assert.deepEqual([at(one, 'fights').count, at(one, 'fights').want, at(one, 'fights').status], [1, [2, 2], 'thin']);
-  assert.ok(at(one, 'people').detail.some((d) => /Whistle Sanza/.test(d)));
-  assert.ok(!at(two, 'people').detail.some((d) => /Whistle Sanza/.test(d)), 'a person met before is not new');
-  assert.ok(at(two, 'people').detail.some((d) => /Saba/.test(d)));
-  assert.equal(at(one, 'rest').status, 'ok', 'the drain comes after a scene with no fight');
-  assert.equal(at(two, 'rest').status, 'thin', 'the second peak follows the drain with no rest');
-  const gear = at(one, 'gear');
-  assert.equal(gear.status, 'thin');
-  assert.ok(gear.detail.some((d) => /finds 10 placed of 50/.test(d)));
-  assert.ok(at(one, 'checks').detail[0].startsWith('1 of them talk only'));
-  assert.match(at(one, 'families').detail[0], /none for/);
+test("the gear of a level: each recruit's three roads against GM Core's share, ok, thin or over, and it never throws", () => {
+  const [one, two] = gearByLevel(book());
+  assert.equal(one.gear.status, 'thin');
+  assert.ok(one.gear.detail.some((d) => /finds 10 placed of 50/.test(d)));
+  assert.ok(one.gear.detail.some((d) => /^the level: 475 against GM Core's share of 438/.test(d)));
   assert.deepEqual(two.uncarded, ['B1.C1.E2.S3']);
   assert.ok(two.mismatched.some((m) => /B1\.C1\.E2\.S2's card says level 1/.test(m)));
-  assert.equal(one.scale, 0.3);
 });
 
-test('the real DEPTH.md is counted level by level, from level 1', () => {
-  const secs = depthSections(read(ROOT, 'DEPTH.md'));
-  const shape = readShape(secs.find((s) => s.id === 'B1/the-shape')?.text);
-  assert.equal(shape.evenings[1], 3);
-  const levels = countLevels(secs, { shape });
+test('the real DEPTH.md is summed level by level, from level 1', () => {
+  const levels = gearByLevel(depthSections(read(ROOT, 'DEPTH.md')));
   assert.equal(levels[0].level, 1);
-  assert.ok(levels.length >= 5);
-  for (const l of levels) assert.equal(l.measures.length, 11);
-  assert.equal(levels[0].measures.find((x) => x.key === 'deed').status, 'ok');
-});
-
-// ---------------------------------------------------------------- a race in machines is not a fight (bi-a67.70)
-
-import { isFight } from './card.mjs';
-
-const machines = (kind, piece) => `**The mechanics.** ${kind} · level 1 · six players
-
-${piece}
-  - **Seats.** Each tool's role action.
-  - **Wins.** Over the line first.
-  - **Net.** The marshals.
-`;
-
-test('a race in machines is a contest, and the rest before a peak; a machine fight with foes is a fight, with its threat (bi-a67.70)', () => {
-  const relay = card(machines('A race in machines, on Sports Day', '- **Machines · The relay.** The six machines, three laps of the harbour.'));
-  assert.equal(relay.pieces[0].machineKind, 'contest');
-  assert.equal(isFight(relay.pieces[0]), false);
-  const named = card(machines('A day out', '- **Machines · The harbour race.** The six machines against Section Eight\'s.'));
-  assert.equal(named.pieces[0].machineKind, 'contest', 'the word in its own name is enough');
-  const rigs = card(machines('A fight in machines', '- **Machines · The canal.** Two hired rigs, level 3; the six machines.'));
-  assert.equal(rigs.pieces[0].machineKind, 'fight');
-  assert.equal(rigs.pieces[0].threat.xp, 160, 'two creatures of level +2 for six');
-  const plain = card(machines('A night in machines', '- **Machines · The patrol.** The six machines, out past the breakwater.'));
-  assert.equal(plain.pieces[0].machineKind, 'fight', 'with nothing to say otherwise, it stays a fight, so none is hidden');
-  assert.equal(isFight(card(STORM).pieces.find((p) => p.kind === 'Fight')), true);
-
-  // Sports Day's shape: a peak, the relay, then another peak. The relay is the rest between them.
-  const peak = (id) => ({ id, title: id, text: STORM.replace('- **Pays.** The six reach level 2.', '').replace('**The six reach level 2.**', '') });
-  const secs = [
-    peak('B1.C3.E5.S1'),
-    { id: 'B1.C3.E5.S2', title: 'Sports Day', text: machines('A race in machines, on Sports Day', '- **Machines · The relay.** The six machines, three laps of the harbour.') },
-    peak('B1.C3.E5.S3'),
-  ];
-  const [one] = countLevels(secs, { shape: { evenings: { 1: 10 }, marks: {} } });
-  const at = (key) => one.measures.find((x) => x.key === key);
-  assert.equal(at('rest').status, 'ok', 'the relay is a scene with no fight');
-  assert.equal(at('fights').count, 2, 'the relay is not counted as a fight');
-  assert.ok(at('contest').detail.some((d) => /The relay/.test(d)), 'it is counted as a contest');
-  const noRelay = countLevels([secs[0], secs[2]], { shape: { evenings: { 1: 10 }, marks: {} } })[0];
-  assert.equal(noRelay.measures.find((x) => x.key === 'rest').status, 'thin', 'with no scene between, the second peak has no rest');
+  for (const l of levels) assert.ok(['ok', 'thin', 'over'].includes(l.gear.status), `level ${l.level}`);
 });

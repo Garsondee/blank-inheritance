@@ -138,7 +138,7 @@ therefore we need to get the scene generation process perfect".
    (her standing order: "give plenty of life to the scenes", 23 November); its soundscape bound; the handouts and
    objectives; the way in and the way out. All of it in the playtest rig first. Every line she will read at the table,
    aloud or to herself, passes the Book Agent's pass for readability and good writing (`READ-ALOUD.md`) before
-   go-live; `tools/book/aloud.mjs` holds what a machine can hear in `npm test`.
+   go-live. The pass is a reading, by ear; `node tools/book/aloud.mjs --lines` lists every spoken line for it.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. A fight is
    played on the grid, won and lost, the loss ending in its way out that is not death. The cards move and the sound
    plays. Its page is read against `DEPTH.md` and its card, and read again for holes and weak writing, with fresh
@@ -154,7 +154,8 @@ therefore we need to get the scene generation process perfect".
    me how the scene improved and then I tell you to move to the next scene" (24 November).
 
 After the last scene of an episode, the reaction pass (PROTOCOL section 12) runs before the next episode starts. After
-the last scene of a level, the level is counted against the checklist's Across a level.
+the last scene of a level, the level is read against the checklist's Across a level. Only the six's gear is counted,
+by `plot.mjs level`, against GM Core's treasure.
 
 ## How the scenes flow
 
@@ -270,8 +271,7 @@ Ingram, 25 November: "we need a process that keeps an eye on this sort of proble
   copy, never in the real files; the sweep reads that copy too, and `plant --score` says how many it caught.
 - **At each review of the process** (the Boss, with the QA Agent). `plot.mjs warnings` names any kind of warning that
   never leads to a fix, to be mended or dropped. A rule nobody used since the last review goes to its document's
-  appendix, word for word. The pages everyone reads keep to their budget (`HOW-WE-WRITE.md` under 2,500 words): a
-  new rule comes in only by merging or retiring another.
+  appendix, word for word.
 - **Any cause that grows** goes to her through the Boss, told from the ground up, before it becomes a sweep's worth.
 
 ## Done (D153)

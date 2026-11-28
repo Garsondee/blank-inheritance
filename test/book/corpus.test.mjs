@@ -32,24 +32,3 @@ test("data/book holds exactly what the pages compile to, the pages still on the 
     assert.deepEqual(built, JSON.parse(JSON.stringify(compile(book))), `data/book/${book.episode.id}.json is stale`);
   }
 });
-
-test("every choice in every episode carries forward into a later scene", () => {
-  // The brief: "fun choices ... that have fun impacts". A choice whose options set nothing would be a menu, not a choice.
-  for (const scene of books.flatMap((b) => b.scenes)) {
-    for (const lever of scene.levers.filter((l) => l.kind === "choice")) {
-      const sets = lever.options.some((o) => o.effects.length);
-      assert.ok(sets, `${scene.id} / ${lever.id}: no option changes anything`);
-    }
-  }
-});
-
-test("the scenes stay readable at the table: no read-aloud page longer than a GM can say in one breath of attention", () => {
-  for (const book of books) {
-    for (const scene of book.scenes) {
-      for (const page of scene.open.read) {
-        const words = page.paragraphs.join(" ").split(/\s+/).length;
-        assert.ok(words <= 420, `${scene.id} / ${page.id} is ${words} words`);
-      }
-    }
-  }
-});
