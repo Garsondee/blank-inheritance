@@ -21,7 +21,7 @@
  * that the Book shows at once and after every deploy, until tools/book/edits.mjs has merged it home.
  */
 
-import { bookView, closeTakesTheTable, indexBook, TABS, tabLabel } from "../core/book/view.mjs";
+import { bookView, closeTakesTheTable, indexBook, pageAfter, ringAsideOf, sceneList, TABS, tabLabel, titleBarOf } from "../core/book/view.mjs";
 import { roomsPageView } from "../core/book/rooms-view.mjs";
 import { renderProse } from "../core/emphasis.mjs";
 import { BOOK_WIDTH, bookWidthCss, bookZoomOf, clampBookWidth, stepTextSize, textSizeOf, textSizeView } from "../core/book/layout.mjs";
@@ -177,6 +177,8 @@ const ARM_MS = 6000;
 
 /* ------------------------------------------------------------------ settings and state */
 
+let lastAside = null;
+
 export function registerBookSettings() {
   registerSessionNotesSettings();
   // The haunts' decks, the places' attitudes and the factions' standing (core/event-deck.mjs, core/haunt-regulars.mjs,
@@ -187,7 +189,15 @@ export function registerBookSettings() {
     config: false,
     type: Object,
     default: emptyBookState(),
-    onChange: () => refreshBook()
+    onChange: (value) => {
+      refreshBook();
+      // the day ring shows a page's own words while it stands outside the story's clock (C159): repaint it when they change
+      const aside = value?.liveAside ?? null;
+      if (aside !== lastAside) {
+        lastAside = aside;
+        import("./command-bar.mjs").then((m) => m.refreshCommandBar?.()).catch(() => {});
+      }
+    }
   });
   game.settings.register(MODULE_ID, SETTING_WIDTH, {
     scope: "client",
@@ -364,6 +374,16 @@ export function resetBookCache() {
   resetImprovCache();
 }
 
+/** Every episode in play order, `[{ episode, scenes }]`: the scene list's groups, and the page after a close (C159). */
+async function allBooks() {
+  const out = [];
+  for (const ep of (await loadIndex()).episodes ?? []) {
+    const book = await loadEpisode(ep.id);
+    if (book?.episode) out.push({ episode: book.episode, scenes: book.scenes ?? [] });
+  }
+  return out;
+}
+
 /** Every Book scene across every episode, by id: to know which episode a scene id (or a backdrop) belongs to. */
 async function allScenes() {
   const out = [];
@@ -519,6 +539,9 @@ async function splitContext(city, roster, names) {
  * or a scene off the map on purpose (a view from above, a dream: core/siting.mjs OFF_MAP_REASONS), is a straight cut.
  * A scene already on show only walks whoever is joining it.
  */
+/** The Foundry scene the Book itself is activating, so Foundry's activate hook does not take it for her press (C159). */
+let bookActivating = null;
+
 async function goLiveTo(scene, { goers = null } = {}) {
   const target = backdropScene(scene.backdrop);
   const toRef = target?.getFlag(MODULE_ID, "locationRef") ?? null;
@@ -526,19 +549,25 @@ async function goLiveTo(scene, { goers = null } = {}) {
   const roster = city.cityRoster();
   const going = goers ?? roster.map((m) => m.userId);
   const onMap = Boolean(toRef) && city.hasPawns();
-  if (target && game.scenes.active?.id !== target.id) {
-    const fromRef = game.scenes.active?.getFlag(MODULE_ID, "locationRef") ?? null;
-    if (onMap) await city.sendGoersTo(going, toRef, target.id);
-    else if (needsTravel(fromRef, toRef)) {
-      const { runTravelSequence } = await import("./travel.mjs");
-      await runTravelSequence(fromRef, toRef, target.id);
-    } else {
-      // through black, on every screen (foundry/scene-curtain.mjs, bi-92s.4: "We need a much much longer fade from black")
-      const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
-      await changeSceneThroughBlack(target.id);
+  // the scene this changes to is the Book's own doing, not her press of Activate in Foundry (the hook below, C159)
+  bookActivating = target?.id ?? null;
+  try {
+    if (target && game.scenes.active?.id !== target.id) {
+      const fromRef = game.scenes.active?.getFlag(MODULE_ID, "locationRef") ?? null;
+      if (onMap) await city.sendGoersTo(going, toRef, target.id);
+      else if (needsTravel(fromRef, toRef)) {
+        const { runTravelSequence } = await import("./travel.mjs");
+        await runTravelSequence(fromRef, toRef, target.id);
+      } else {
+        // through black, on every screen (foundry/scene-curtain.mjs, bi-92s.4: "We need a much much longer fade from black")
+        const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+        await changeSceneThroughBlack(target.id);
+      }
+    } else if (target && onMap) {
+      await city.sendGoersTo(going, toRef, target.id, { cueIt: false });
     }
-  } else if (target && onMap) {
-    await city.sendGoersTo(going, toRef, target.id, { cueIt: false });
+  } finally {
+    bookActivating = null;
   }
   if (scene.sound) applySoundscape(scene.sound).catch((err) => console.warn("Blank Inheritance | The Book could not set the sound:", err));
   const episodeId = await episodeOf(scene.id);
@@ -547,7 +576,7 @@ async function goLiveTo(scene, { goers = null } = {}) {
     // Who is in the scene now: the goers, joined to whoever was already in it; null when that is everyone.
     const joined = goers && s.live === scene.id && Array.isArray(s.here) ? [...new Set([...s.here, ...goers])] : goers;
     const here = joined && !isEveryone(roster, joined) ? joined : null;
-    return goLive(s, scene.id, Date.now(), { episodeId, isHaunt, here });
+    return goLive(s, scene.id, Date.now(), { episodeId, isHaunt, here, aside: ringAsideOf(scene) });
   });
   await followDayRing(scene).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   await recordLogEntry({ text: `Live: ${scene.title}.`, nowIso: new Date().toISOString(), scene: target?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
@@ -567,11 +596,6 @@ function awayFromLive(view, page) {
 /** The GM moved her own view (the Map, a scene opened by hand): the Book's way back shows, or goes. */
 Hooks.on("canvasReady", () => refreshBook());
 
-/** The page after a closed one: its landing's next, else the next page in the episode. */
-function nextAfterClose(scene, book, landing) {
-  return (landing?.next && book.scenes.find((s) => s.id === landing.next)) || book.scenes[book.scenes.indexOf(book.scenes.find((s) => s.id === scene.id)) + 1] || null;
-}
-
 /** The City's record changed (a pick, Go, a group done, a player moved): the Book's party line follows it. */
 Hooks.on("updateSetting", (setting) => {
   if (setting?.key !== `${MODULE_ID}.cityState`) return;
@@ -586,15 +610,21 @@ Hooks.on("updateSetting", (setting) => {
  * haunts for the story again, a Book still on a haunt page follows it back.
  */
 Hooks.on("updateScene", async (doc, change) => {
-  if (!game.user?.isGM || change?.active !== true) return;
-  const briefRef = doc.getFlag(MODULE_ID, "briefRef");
-  if (!briefRef) return;
+  // Foundry's Activate moves the Book, as if she had pressed Activate in it (C159: "When I activate a scene in Foundry VTT
+  // that should automatically change the state of the Book too but only if I activate. 'View Scene' is previewing"). Only
+  // the acting GM's client acts (two GMs in the world would otherwise both write), and never on a scene the Book is
+  // activating itself. Only a scene that belongs to a page counts: a battlemap of her own changes nothing.
+  if (!game.users?.activeGM?.isSelf || change?.active !== true) return;
+  if (bookActivating && doc.id === bookActivating) return;
+  const key = doc.getFlag(MODULE_ID, "briefRef") ?? doc.getFlag(MODULE_ID, "sourceId");
+  if (!key) return;
   const state = bookState();
-  const found = (await allScenes()).find(({ scene }) => scene.backdrop === briefRef);
+  const found = await pageForScene(doc);
   if (!found) return;
+  const briefRef = key;
   const isHaunt = found.scene.kind === "haunt";
-  const readingHaunt = state.episode === "haunts";
-  const follow = isHaunt || readingHaunt;
+  // the Book follows her: the page goes live, and it is the page she reads
+  const follow = true;
   await followDayRing(found.scene).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   if (state.live === found.scene.id && (!follow || state.reading === found.scene.id)) return;
   // When The City runs one group's scene after a split, the scene's people are that group.
@@ -608,11 +638,24 @@ Hooks.on("updateScene", async (doc, change) => {
     console.warn("Blank Inheritance | The Book could not ask The City who is in this scene:", err);
   }
   await updateBook((s) => {
-    let next = goLive(s, found.scene.id, Date.now(), { episodeId: found.episodeId, isHaunt, here });
+    let next = goLive(s, found.scene.id, Date.now(), { episodeId: found.episodeId, isHaunt, here, aside: ringAsideOf(found.scene) });
     if (follow) next = setReading(setEpisode(next, found.episodeId), found.scene.id);
     return next;
   });
 });
+
+/**
+ * The page a Foundry scene belongs to: the page whose backdrop is the scene's briefRef, or its sourceId when it has none (as
+ * Go live matches them, backdropScene), the live page first when several share it. A sub scene (a room's own picture) has
+ * no page of its own. Returns `{ scene, episodeId }` or null.
+ */
+async function pageForScene(doc) {
+  if (doc.getFlag(MODULE_ID, "kind") === "sub") return null;
+  const key = doc.getFlag(MODULE_ID, "briefRef") ?? doc.getFlag(MODULE_ID, "sourceId");
+  if (!key) return null;
+  const all = (await allScenes()).filter(({ scene }) => scene.backdrop === key);
+  return all.find(({ scene }) => scene.id === bookState().live) ?? all[0] ?? null;
+}
 
 /**
  * Tell the Stagecraft stage a cue has come (the hook the Runner's triggers used, so foundry/stagecraft-bridge.mjs
@@ -835,6 +878,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       clockAuto: GMBook.#onClockAuto,
       stageCue: GMBook.#onStageCue,
       backToScene: GMBook.#onBackToScene,
+      previewScene: GMBook.#onPreviewScene,
+      activateScene: GMBook.#onActivateScene,
       rooms: GMBook.#onRooms,
       locations: GMBook.#onLocations,
       improvise: GMBook.#onImprovise,
@@ -1009,11 +1054,20 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       awayFrom: awayFromLive(view, page),
       armedCloseRead: this.#armed === "close:read",
       armedCloseLive: this.#armed === "close:live",
+      moving: this.#moving,
       // the second closing key, only where the next page has a scene the table can be taken to
-      closeCanGo: (() => {
-        const next = page && book ? nextAfterClose(page, book, null) : null;
-        return next && closeTakesTheTable(next) ? { title: next.title } : null;
+      // what closing this page leads to, across episodes, so a close is never a dead end (C159)
+      closeNext: await (async () => {
+        if (!page) return null;
+        const stamp = state.landings?.[page.id];
+        const landing = stamp && !stamp.custom ? page.landings?.find((l) => l.id === stamp.id) : null;
+        const after = pageAfter(await allBooks(), page.id, landing?.next ?? null);
+        return after ? { title: after.scene.title, canGo: closeTakesTheTable(after.scene) } : null;
       })(),
+      // the title bar: where this page is, plainly, and how long it runs (C159)
+      titleBar: view.empty ? null : titleBarOf(book?.episode, view.scene),
+      // the scene list behind the title key and the Episode key, every episode divided by Book, Chapter and Episode (C159)
+      sceneGroups: this.#drawer === "episode" ? sceneList(await allBooks(), state, { armed: this.#armed }) : null,
       readOut: this.#readOut ? { ...this.#readOut, page: view.open?.read?.[this.#readOut.page] ?? null, total: view.open?.read?.length ?? 0, n: this.#readOut.page + 1, last: this.#readOut.page >= (view.open?.read?.length ?? 1) - 1 } : null,
       episodes: (idx.episodes ?? []).map((e) => ({ ...e, on: e.id === episodeId })),
       stamped: view.stamp && !view.closed ? view.stamp : null,
@@ -1668,6 +1722,43 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     refreshBook();
   }
 
+  /**
+   * Preview, from the scene list: the page opens here to read, in whatever episode it is, and the table stays where it is
+   * (C159: "two small square buttons ... one for previewing the scene and one for activating it").
+   */
+  static async #onPreviewScene(event, target) {
+    if (this.#blockedByEdit()) return;
+    const { sceneId, episodeId } = target.dataset;
+    if (!sceneId) return;
+    this.#tab = "open";
+    this.#readOut = null;
+    this.#focus = null;
+    await updateBook((s) => setReading(episodeId ? setEpisode(s, episodeId) : s, sceneId));
+  }
+
+  /** Activate, from the scene list: the table goes to that page, by Go live's own way. One-way: it arms on the first press. */
+  static async #onActivateScene(event, target) {
+    if (this.#blockedByEdit() || this.#moving) return;
+    const { sceneId, episodeId } = target.dataset;
+    if (!sceneId || !this.#arm(`activate:${sceneId}`)) return;
+    const book = await loadEpisode(episodeId);
+    const scene = book?.scenes?.find((s) => s.id === sceneId);
+    if (!scene) return;
+    this.#tab = "open";
+    await updateBook((s) => setReading(episodeId ? setEpisode(s, episodeId) : s, sceneId));
+    this.#moving = scene.title;
+    this.render();
+    try {
+      await goLiveTo(scene);
+    } catch (err) {
+      console.error("Blank Inheritance | The Book could not move the table:", err);
+      ui.notifications.warn("The Book could not move the table to that scene. It is open here to read.");
+    } finally {
+      this.#moving = null;
+    }
+    this.render();
+  }
+
   /** Back to the live page's scene, on this screen only: the table never moved (C158). */
   static async #onBackToScene() {
     const { scene } = await this.#current();
@@ -1790,12 +1881,13 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     // If this scene was one group's turn after a split on The City, the next group's scene starts (or the muster
     // opens). A scene The City did not send anyone to is left alone: its own departure is a card, pressed by hand.
     const queued = await advanceCityQueue(scene.backdrop);
-    // The GM's page moves on; with "live" the table goes too, unless The City is running the party's groups in turn and
-    // moves them itself.
-    const next = nextAfterClose(scene, book, landing);
+    // The GM's page moves on, into the next episode when this was its last page (C159: no dead ends); with "live" the
+    // table goes too, unless The City is running the party's groups in turn and moves them itself.
+    const after = pageAfter(await allBooks(), scene.id, landing?.next ?? null);
+    const next = after?.scene ?? null;
     if (next) {
       this.#tab = "open";
-      await updateBook((s) => setReading(s, next.id));
+      await updateBook((s) => setReading(after.episodeId ? setEpisode(s, after.episodeId) : s, next.id));
       if (then === "live" && !queued && closeTakesTheTable(next)) {
         this.#moving = next.title;
         this.render();

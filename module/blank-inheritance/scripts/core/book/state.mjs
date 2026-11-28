@@ -42,6 +42,9 @@ export function emptyBookState() {
     reading: null,
     live: null,
     liveSince: null,
+    // the live page's own words for when it is, where it stands outside the story's clock (the Induction, the cold open):
+    // the day ring shows them, dimmed, instead of claiming a time of day (C159)
+    liveAside: null,
     // Who is in the live scene, by user id, when only some of the party went there (core/book/party.mjs); null when
     // everyone did, or nobody has said.
     here: null,
@@ -133,15 +136,17 @@ export function setReading(state, sceneId) {
  * The table is now on this scene (the GM pressed Go live, or the active Foundry scene is this scene's backdrop). A
  * story scene also says which episode the table is in, which the haunts read their rumour sets and events by.
  */
-export function goLive(state, sceneId, at, { episodeId = null, isHaunt = false, here = undefined } = {}) {
+export function goLive(state, sceneId, at, { episodeId = null, isHaunt = false, here = undefined, aside = undefined } = {}) {
   const story = !isHaunt && episodeId && episodeId !== state.story ? episodeId : state.story;
   // `here` unsaid keeps who is here on the same scene (the table-follow hook says nothing about it) and clears it on a
   // new one; said, it is the players in the scene, and an empty or missing list means everyone.
   const said = here !== undefined;
   const who = said ? (Array.isArray(here) && here.length ? [...here] : null) : state.live === sceneId ? state.here ?? null : null;
   const sameWho = JSON.stringify(who) === JSON.stringify(state.here ?? null);
-  if (state.live === sceneId && story === state.story && sameWho) return state;
-  return { ...state, live: sceneId, liveSince: state.live === sceneId ? state.liveSince : at, story, here: who };
+  // `aside` said is the live page's own words for when it is, or null for a page on the story's clock; unsaid, it is kept
+  const liveAside = aside !== undefined ? aside ?? null : state.live === sceneId ? state.liveAside ?? null : null;
+  if (state.live === sceneId && story === state.story && sameWho && liveAside === (state.liveAside ?? null)) return state;
+  return { ...state, live: sceneId, liveSince: state.live === sceneId ? state.liveSince : at, story, here: who, liveAside };
 }
 
 /* ------------------------------------------------------------------ a night at a haunt */

@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s2-lorry
 title: The Road In · The lorry
-shape: arrival, talk
+shape: talk
 minutes: 4
 backdrop: b1c1e1s2-lorry
 where: The checkpoint on the hill road, north of the city station.

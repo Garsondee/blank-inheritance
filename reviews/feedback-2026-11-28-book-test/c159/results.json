@@ -1,0 +1,122 @@
+[
+  {
+    "name": "the title bar says where the page is",
+    "ok": true,
+    "detail": "Book One · Chapter One · Episode One · Cold open"
+  },
+  {
+    "name": "the running time is in the title bar",
+    "ok": true,
+    "detail": "5 min"
+  },
+  {
+    "name": "the text size and Admin are off the title bar, after Edit page",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "the words say 100% (the old 90%)",
+    "ok": true,
+    "detail": "100%"
+  },
+  {
+    "name": "no 'arrival' chip",
+    "ok": true,
+    "detail": "The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here."
+  },
+  {
+    "name": "the short cards carry no bold title, and lead with their words",
+    "ok": true,
+    "detail": "Before the evening, give it to Steve's p | Steve's few moments. He has these five l | What the gnoll finds, read when his hand"
+  },
+  {
+    "name": "a ticked card turns green and folds",
+    "ok": true,
+    "detail": "rgb(220, 239, 225), folded true"
+  },
+  {
+    "name": "unticking opens it again",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "the title is a key: it opens the scene list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "the list fits the screen, and scrolls inside itself",
+    "ok": true,
+    "detail": "auto; top 56, bottom 1215, of 1271"
+  },
+  {
+    "name": "divided by Book, Chapter and Episode",
+    "ok": true,
+    "detail": "Before the story / Book One; Session 0 · Induction / Episode One / Episode Two"
+  },
+  {
+    "name": "every row has its Preview and Activate keys, and the row itself is no key",
+    "ok": true,
+    "detail": "18 rows"
+  },
+  {
+    "name": "Preview reads the page, and the table stays where it is",
+    "ok": true,
+    "detail": "reading b1c1e1s1-dawn, live null"
+  },
+  {
+    "name": "Activate arms on the first press",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Activate takes the table there",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "the cold open live: the ring shows the page's own words, dimmed",
+    "ok": true,
+    "detail": "Two hundred years ago, a long way west; aside 1"
+  },
+  {
+    "name": "the Induction's Outro offers Preview and Activate of the cold open",
+    "ok": true,
+    "detail": "Preview: Cold open · First light | Activate: Cold open · First light"
+  },
+  {
+    "name": "closing the Induction leads on: the cold open is open to read, in Episode One",
+    "ok": true,
+    "detail": "reading b1c1e1-cold-open-first-light, episode b1c1e1"
+  },
+  {
+    "name": "Dawn has its scene in the rig",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "View Scene changes nothing in the Book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Foundry's Activate moves the Book: Dawn is live, and open to read",
+    "ok": true,
+    "detail": "live b1c1e1s1-dawn, reading b1c1e1s1-dawn"
+  },
+  {
+    "name": "and the ring reads the story's clock again",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "a scene of her own changes nothing in the Book",
+    "ok": true,
+    "detail": "live b1c1e1s1-dawn"
+  },
+  {
+    "name": "a room's own picture (a sub scene) changes nothing in the Book",
+    "ok": true,
+    "detail": "unchanged"
+  }
+]

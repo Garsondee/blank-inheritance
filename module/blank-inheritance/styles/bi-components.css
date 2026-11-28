@@ -11469,3 +11469,7 @@
   font-size: 13px;
 }
 .bi-scene-close__writedown-input:focus { outline: none; border-color: var(--sr-focus); box-shadow: 0 0 0 1px var(--sr-focus); }
+
+/* the day ring while the live page stands outside the story's clock (C159): dimmed, and its words are the page's own */
+.bi-orb-deck[data-aside="1"] .bi-orb__arc, .bi-orb-deck[data-aside="1"] .bi-orb__glyphs { opacity: 0.35; animation: none; }
+.bi-orb-deck[data-aside="1"] .bi-orb__caption { font-style: italic; }

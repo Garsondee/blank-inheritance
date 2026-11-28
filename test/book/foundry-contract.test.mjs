@@ -32,7 +32,7 @@ test("reading is not cueing: opening a scene never moves the table (review M3)",
 
 test("the two closing keys are both on the page, and each arms on the first press (C158; review G7, PAT-4)", () => {
   assert.match(hbs, /data-action="closeScene" data-then="read"/, "Close, and read the next page");
-  assert.match(hbs, /\{\{#if closeCanGo\}\}[\s\S]*data-action="closeScene" data-then="live"/, "Close, and go live on it, where it has a scene");
+  assert.match(hbs, /\{\{#if closeNext\.canGo\}\}[\s\S]*data-action="closeScene" data-then="live"/, "Activate: the next page, where it has a scene");
   assert.match(method("onCloseScene"), /if \(!this\.#arm\(`close:\$\{then\}`\)\) return;/);
 });
 

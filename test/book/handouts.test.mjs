@@ -99,7 +99,7 @@ test("a broken paper stops the build, and a Give card must name one that exists"
     put("index.json", JSON.stringify({ episodes: ["t1"] }));
     put("t1/_episode.md", "---\nid: t1\ntitle: T\n---\n\nThe point: A test.\n");
     put("t1/handouts/bad.md", '---\nid: bad\ntitle: Bad\n---\n<p><typed field="nobody"/></p>');
-    put("t1/01-page.md", "---\nid: t1-page\ntitle: P\nshape: quiet\n---\n\nThe point: A page.\n\n## Open\n> A room.\n\n### Then say\n- Take it.\n\n## Levers\n### Give · A paper {#a-paper}\nhandout: missing\n\n## Landings\n### A {#a}\ntold: Done.\n\n### B {#b}\ntold: Not done.\n");
+    put("t1/01-page.md", "---\nid: t1-page\ntitle: P\nshape: talk\n---\n\nThe point: A page.\n\n## Open\n> A room.\n\n### Then say\n- Take it.\n\n## Levers\n### Give · A paper {#a-paper}\nhandout: missing\n\n## Landings\n### A {#a}\ntold: Done.\n\n### B {#b}\ntold: Not done.\n");
     const { findings, failed } = await buildBook({ dir: root, write: false, known: {} });
     assert.equal(failed, true);
     assert.ok(findings.some((f) => /handout "bad" does not render/.test(f.message)), "a paper whose tags cannot render");

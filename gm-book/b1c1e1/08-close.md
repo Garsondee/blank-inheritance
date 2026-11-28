@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-close
 title: The Mind's Eye · The six
-shape: arrival, talk
+shape: talk
 minutes: 5
 backdrop: b1c1e1s1-close
 where: Over the From Up Here painting, at night, with each recruit's card where their player says they are tonight. Seen, never travelled to.

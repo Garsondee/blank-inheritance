@@ -200,7 +200,9 @@ try {
     await press('#bi-book [data-action="goLive"]');
     await settle(400);
     await press('#bi-book [data-action="goLive"]');
-    await settle(6000);
+    // Go live goes through the curtain now (about 11.5 s off the first scene): wait for the move, not a fixed time
+    await page.waitForFunction(async (id) => (await import("/modules/blank-inheritance/scripts/foundry/book.mjs")).bookState().live === id, { timeout: 90000, polling: 1000 }, COLD_OPEN).catch(() => {});
+    await settle(1500);
   }
   check("the cold open is live", await isLive());
   await press('#bi-book [data-action="locations"]');
@@ -223,7 +225,7 @@ try {
   await press('#bi-book [data-action="closeScene"][data-then="live"]');
   await settle(500);
   const armed = await book(() => document.querySelector('#bi-book [data-action="closeScene"][data-then="live"]')?.textContent.trim());
-  check("Close the scene says it will take the table on", /take the table to/.test(armed ?? ""), armed ?? "");
+  check("Close the scene says it will take the table on", /then activate/.test(armed ?? ""), armed ?? "");
   await shot("09-close-armed");
   await press('#bi-book [data-action="closeScene"][data-then="live"]');
   await page.waitForFunction(async (id) => { const m = await import("/modules/blank-inheritance/scripts/foundry/book.mjs"); const l = m.bookState().live; return l && l !== id; }, { timeout: 90000, polling: 1000 }, COLD_OPEN).catch(() => {});

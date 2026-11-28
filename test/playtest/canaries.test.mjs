@@ -136,7 +136,7 @@ told: They went through the right door.
 const VAULT = `---
 id: t1-the-vault
 title: The Vault
-shape: quiet
+shape: talk
 ---
 
 The point: A second page whose Because line is for the GM alone.

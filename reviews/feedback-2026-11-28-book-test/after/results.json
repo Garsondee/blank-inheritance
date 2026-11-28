@@ -32,7 +32,7 @@
   {
     "name": "open tab, episode: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "open tab, episode: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -42,7 +42,7 @@
   {
     "name": "open tab, people: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "open tab, people: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -62,7 +62,7 @@
   {
     "name": "open tab, record: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "open tab, record: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -92,7 +92,7 @@
   {
     "name": "play tab, episode: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "play tab, episode: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -102,7 +102,7 @@
   {
     "name": "play tab, people: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "play tab, people: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -122,7 +122,7 @@
   {
     "name": "play tab, record: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "play tab, record: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -152,7 +152,7 @@
   {
     "name": "land tab, episode: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "land tab, episode: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -162,7 +162,7 @@
   {
     "name": "land tab, people: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "land tab, people: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -182,7 +182,7 @@
   {
     "name": "land tab, record: pressed on a scrolled page, its window is on screen",
     "ok": true,
-    "detail": "top 56, height 1300, left 1123"
+    "detail": "top 56, height 1159, left 1123"
   },
   {
     "name": "land tab, record: still one scroll in the page (the window scrolls by itself only if it must)",
@@ -267,12 +267,12 @@
   {
     "name": "two closing keys: read the next page, or go live on it",
     "ok": true,
-    "detail": "Close, and read The Mind's Eye · Dawn, the count | Close, and go live on The Mind's Eye · Dawn, the count"
+    "detail": "Preview: The Mind's Eye · Dawn, the count | Activate: The Mind's Eye · Dawn, the count"
   },
   {
     "name": "Close the scene says it will take the table on",
     "ok": true,
-    "detail": "Press again: close Cold open · First light for good, and take the table to The Mind's Eye · Dawn, the count"
+    "detail": "Press again: close, then activate The Mind's Eye · Dawn, the count"
   },
   {
     "name": "closing the cold open took the table to the next page",

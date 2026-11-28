@@ -158,11 +158,16 @@ function rule(css, selector) {
   return lines.slice(start + 1, end).join("\n");
 }
 
-test("the Admin key stands on the GM Book's top line, wide and bold, and the square key by the macro bar is gone (2026-11-21)", () => {
+test("the Admin key stands at the end of the GM Book's keys, after Edit page, wide and bold, and the square key by the macro bar is gone (2026-11-21; C159)", () => {
   // Ingram: "the admin button, could we move that into the Scene Runner too please. Make it big and bold, but it doesn't need to
   // be square."
-  const corner = bookTemplate.slice(bookTemplate.indexOf('<span class="bi-book__corner">'), bookTemplate.indexOf('<span class="bi-book__tools">'));
-  assert.match(corner, /<span class="bi-akey__body bi-akey--wide">\s*<button type="button" class="bi-akey__button bi-book__admin[^"]*" data-action="admin"/, "on the top line, beside A- and A+");
+  // C159: her arrow moved A- / A+ and Admin off the title bar, to the end of the second row of keys, after Edit page
+  const corner = bookTemplate.slice(bookTemplate.indexOf('<span class="bi-book__corner">'), bookTemplate.indexOf("</header>"));
+  assert.match(corner, /<span class="bi-akey__body bi-akey--wide">\s*<button type="button" class="bi-akey__button bi-book__admin[^"]*" data-action="admin"/, "beside A- and A+");
+  const tools = bookTemplate.slice(bookTemplate.indexOf('<span class="bi-book__tools">'), bookTemplate.indexOf("</header>"));
+  assert.ok(tools.indexOf('data-action="editPage"') < tools.indexOf('<span class="bi-book__corner">'), "after Edit page, in the row of keys");
+  const titleBar = bookTemplate.slice(bookTemplate.indexOf('<div class="bi-book__topline">'), bookTemplate.indexOf('<div class="bi-book__toolrow">'));
+  assert.doesNotMatch(titleBar, /bi-book__admin|textSize/, "never on the title bar");
   assert.match(corner, /bi-akey__face[^>]*><b>\{\{localize "BLANKINHERITANCE\.Admin\.Key\.Legend"\}\}<\/b>/, "it says what it is");
   assert.match(bookCss, /#bi-book \.bi-akey--wide \{ width: 128px; height: 40px; \}/, "wide, not square");
   assert.match(bookSource, /admin: GMBook\.#onAdmin,/);

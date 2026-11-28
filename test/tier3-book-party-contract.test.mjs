@@ -57,9 +57,9 @@ test("with the party on the map, Go live walks each goer's pawn there and leaves
 });
 
 test("the Book remembers who is in a scene: the goers on Go live, and the group The City sends after a split", () => {
-  assert.match(book, /return goLive\(s, scene\.id, Date\.now\(\), \{ episodeId, isHaunt, here \}\);/);
+  assert.match(book, /return goLive\(s, scene\.id, Date\.now\(\), \{ episodeId, isHaunt, here, aside: ringAsideOf\(scene\) \}\);/);
   assert.match(book, /const entry = \(st\.queue \?\? \[\]\)\.find\(\(e\) => e\.key === st\.currentKey && e\.briefRef === briefRef\);/);
-  assert.match(book, /let next = goLive\(s, found\.scene\.id, Date\.now\(\), \{ episodeId: found\.episodeId, isHaunt, here \}\);/);
+  assert.match(book, /let next = goLive\(s, found\.scene\.id, Date\.now\(\), \{ episodeId: found\.episodeId, isHaunt, here, aside: ringAsideOf\(found\.scene\) \}\);/);
 });
 
 test("the party block is back: whose turn it is, and every player's destination the GM can change after Go", () => {

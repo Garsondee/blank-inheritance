@@ -20,8 +20,21 @@
     {{!-- ======================================================== header --}}
     <header class="bi-book__head">
       <div class="bi-book__topline">
-        <span class="bi-book__episode">{{#if view.episode.isHaunts}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{view.episode.title}}{{else if view.episode.number}}Episode {{view.episode.number}} · {{view.episode.title}}{{else}}<i class="fa-solid fa-plus" aria-hidden="true"></i> {{view.episode.title}}{{/if}}</span>
-        <span class="bi-book__corner">
+        <span class="bi-book__episode">{{#if view.episode.isHaunts}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{/if}}{{titleBar.text}}</span>
+        {{#if titleBar.minutes}}<span class="bi-book__runtime"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{titleBar.minutes}}</span>{{/if}}
+      </div>
+      <div class="bi-book__toolrow">
+        <span class="bi-book__tools">
+          <button type="button" class="bi-book__tool bi-book__stagekey {{#if (eq drawer 'stage')}}is-on{{/if}}" data-action="drawer" data-drawer="stage" aria-pressed="{{#if (eq drawer 'stage')}}true{{else}}false{{/if}}" title="The stage's controls: this scene's moments, who could still come on, the light, the chalk, how every screen is coping, and set-up"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Stage</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'episode')}}is-on{{/if}}" data-action="drawer" data-drawer="episode" aria-pressed="{{#if (eq drawer 'episode')}}true{{else}}false{{/if}}"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Episode</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'people')}}is-on{{/if}}" data-action="drawer" data-drawer="people" aria-pressed="{{#if (eq drawer 'people')}}true{{else}}false{{/if}}" title="Make someone, or bring one in from the compendium, and put them on the stage"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Bring on</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'trackers')}}is-on{{/if}}" data-action="drawer" data-drawer="trackers" aria-pressed="{{#if (eq drawer 'trackers')}}true{{else}}false{{/if}}" title="Keep score of any task: progress, influence, a chase, an infiltration, a countdown"><i class="fa-solid fa-bars-progress" aria-hidden="true"></i> Trackers</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'record')}}is-on{{/if}}" data-action="drawer" data-drawer="record" aria-pressed="{{#if (eq drawer 'record')}}true{{else}}false{{/if}}"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record</button>
+          <button type="button" class="bi-book__tool {{#if (eq drawer 'notes')}}is-on{{/if}}" data-action="drawer" data-drawer="notes" aria-pressed="{{#if (eq drawer 'notes')}}true{{else}}false{{/if}}" title="Your notes for Claude: what the players want to do next, and what they thought. End the session here."><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Notes</button>
+          <button type="button" class="bi-book__tool" data-action="locations" title="The Location Editor on the Campaign Map: place a scene, draw a building or a pin"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Map</button>
+          <button type="button" class="bi-book__tool {{#if improvising}}is-on{{/if}}" data-action="improvise" aria-pressed="{{#if improvising}}true{{else}}false{{/if}}" title="The table went somewhere nobody planned: make a page for it now"><i class="fa-solid fa-plus" aria-hidden="true"></i> New scene</button>
+          {{#if canEdit}}<button type="button" class="bi-book__tool {{#if editing}}is-on{{/if}}" data-action="editPage" aria-pressed="{{#if editing}}true{{else}}false{{/if}}" title="Rewrite this page. Your words are kept on the server the moment you save."><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit page</button>{{/if}}
+          <span class="bi-book__corner">
             <span class="bi-book__sizes bi-book__textsize" role="group" aria-label="Size of the Book's words">
               <button type="button" class="bi-book__size" data-action="textSize" data-step="-1" title="Smaller words" aria-label="Smaller words" {{#unless textSize.canDown}}disabled{{/unless}}>A−</button>
               <span class="bi-book__size bi-book__textsize-now" title="The size of the Book's words, kept in this browser">{{textSize.label}}</span>
@@ -36,22 +49,12 @@
                 <span class="bi-akey__face" aria-hidden="true"><b>{{localize "BLANKINHERITANCE.Admin.Key.Legend"}}</b></span>
               </button>
             </span>
-        </span>
-        <span class="bi-book__tools">
-          <button type="button" class="bi-book__tool bi-book__stagekey {{#if (eq drawer 'stage')}}is-on{{/if}}" data-action="drawer" data-drawer="stage" aria-pressed="{{#if (eq drawer 'stage')}}true{{else}}false{{/if}}" title="The stage's controls: this scene's moments, who could still come on, the light, the chalk, how every screen is coping, and set-up"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Stage</button>
-          <button type="button" class="bi-book__tool {{#if (eq drawer 'episode')}}is-on{{/if}}" data-action="drawer" data-drawer="episode" aria-pressed="{{#if (eq drawer 'episode')}}true{{else}}false{{/if}}"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Episode</button>
-          <button type="button" class="bi-book__tool {{#if (eq drawer 'people')}}is-on{{/if}}" data-action="drawer" data-drawer="people" aria-pressed="{{#if (eq drawer 'people')}}true{{else}}false{{/if}}" title="Make someone, or bring one in from the compendium, and put them on the stage"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Bring on</button>
-          <button type="button" class="bi-book__tool {{#if (eq drawer 'trackers')}}is-on{{/if}}" data-action="drawer" data-drawer="trackers" aria-pressed="{{#if (eq drawer 'trackers')}}true{{else}}false{{/if}}" title="Keep score of any task: progress, influence, a chase, an infiltration, a countdown"><i class="fa-solid fa-bars-progress" aria-hidden="true"></i> Trackers</button>
-          <button type="button" class="bi-book__tool {{#if (eq drawer 'record')}}is-on{{/if}}" data-action="drawer" data-drawer="record" aria-pressed="{{#if (eq drawer 'record')}}true{{else}}false{{/if}}"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record</button>
-          <button type="button" class="bi-book__tool {{#if (eq drawer 'notes')}}is-on{{/if}}" data-action="drawer" data-drawer="notes" aria-pressed="{{#if (eq drawer 'notes')}}true{{else}}false{{/if}}" title="Your notes for Claude: what the players want to do next, and what they thought. End the session here."><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Notes</button>
-          <button type="button" class="bi-book__tool" data-action="locations" title="The Location Editor on the Campaign Map: place a scene, draw a building or a pin"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Map</button>
-          <button type="button" class="bi-book__tool {{#if improvising}}is-on{{/if}}" data-action="improvise" aria-pressed="{{#if improvising}}true{{else}}false{{/if}}" title="The table went somewhere nobody planned: make a page for it now"><i class="fa-solid fa-plus" aria-hidden="true"></i> New scene</button>
-          {{#if canEdit}}<button type="button" class="bi-book__tool {{#if editing}}is-on{{/if}}" data-action="editPage" aria-pressed="{{#if editing}}true{{else}}false{{/if}}" title="Rewrite this page. Your words are kept on the server the moment you save."><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit page</button>{{/if}}
+          </span>
         </span>
       </div>
 
       <div class="bi-book__titleline">
-        <h1 class="bi-book__title"><span class="bi-book__n">{{view.scene.n}}</span>{{view.scene.title}}</h1>
+        <h1 class="bi-book__title"><button type="button" class="bi-book__titlekey {{#if (eq drawer 'episode')}}is-on{{/if}}" data-action="drawer" data-drawer="episode" aria-pressed="{{#if (eq drawer 'episode')}}true{{else}}false{{/if}}" title="Every scene, by Book, Chapter and Episode: preview one, or activate it"><span class="bi-book__n">{{view.scene.n}}</span>{{view.scene.title}}<i class="fa-solid fa-chevron-down bi-book__titlekey-chev" aria-hidden="true"></i></button></h1>
         {{#if view.scene.isDraft}}<span class="bi-book__draft" title="Not yet read and sealed by Ingram">Draft</span>{{/if}}
         {{#if canSeal}}<button type="button" class="bi-book__oneway bi-book__seal {{#if armedSeal}}is-armed{{/if}}" data-action="sealPage" title="Your approval of this page as it reads now">{{#if armedSeal}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: seal {{view.scene.title}} as it reads now{{else}}<i class="fa-solid fa-stamp" aria-hidden="true"></i> Seal this page{{/if}}</button>{{/if}}
         {{#if sealInfo}}<span class="bi-book__sealed" title="Sealed in the Book; shown as sealed until the seal is merged and deployed"><i class="fa-solid fa-stamp" aria-hidden="true"></i> Sealed · {{sealInfo.since}}</span>{{/if}}
@@ -60,7 +63,6 @@
 
       <div class="bi-book__meta">
         {{#each view.scene.shapes}}<span class="bi-book__shape"><i class="fa-solid {{icon}}" aria-hidden="true"></i>{{label}}</span>{{/each}}
-        {{#if view.scene.minutes}}<span class="bi-book__minutes"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{#if view.scene.minutesLabel}}{{view.scene.minutesLabel}}{{else}}{{view.scene.minutes}}{{/if}} min</span>{{/if}}
         {{#if view.scene.where}}<span class="bi-book__where">{{view.scene.where}}</span>{{/if}}
       </div>
 
@@ -388,7 +390,7 @@
             <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{tick.key}}" aria-pressed="{{#if tick.on}}true{{else}}false{{/if}}" title="{{#if tick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if tick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
             <button type="button" class="bi-lever__head" data-action="focusLever" data-lever-id="{{id}}" aria-expanded="{{#if focused}}true{{else}}false{{/if}}">
               <span class="bi-lever__kind"><i class="fa-solid {{icon}}" aria-hidden="true"></i>{{kindLabel}}</span>
-              <span class="bi-lever__title">{{title}}</span>
+              {{#if (eq leadWith "gets")}}<span class="bi-lever__lead">{{{biProse gets}}}</span>{{else if (eq leadWith "text")}}<span class="bi-lever__lead">{{{biProse text}}}</span>{{else}}<span class="bi-lever__title">{{title}}</span>{{/if}}
               <span class="bi-lever__tags">
                 {{#if (eq weight "matters")}}<span class="bi-tag bi-tag--matters" title="Something here changes the story">Matters</span>{{/if}}
                 {{#if (eq weight "texture")}}<span class="bi-tag bi-tag--texture" title="Colour: nothing later depends on it">Texture</span>{{/if}}
@@ -414,7 +416,7 @@
             {{#each because}}<p class="bi-lever__because"><i class="fa-solid fa-link" aria-hidden="true"></i> <strong>Because{{#if who}} {{who}}{{/if}}:</strong> {{{biProse text}}}</p>{{/each}}
             {{#unless focused}}
             <div class="bi-lever__tile">
-              {{#if gets}}<p class="bi-lever__gets">{{{biProse gets}}}</p>{{/if}}
+              {{#if showTitle}}{{#if gets}}<p class="bi-lever__gets">{{{biProse gets}}}</p>{{/if}}{{/if}}
               <p class="bi-lever__line">
                 {{#if who}}<span class="bi-lever__with"><i class="fa-solid fa-user" aria-hidden="true"></i> {{who}}</span>{{/if}}
                 {{#if check}}<span class="bi-lever__checkmini"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{check.waysLabel}} <strong>DC {{check.dc}}</strong></span>{{/if}}
@@ -435,8 +437,8 @@
             {{else}}
             <div class="bi-lever__open">
             {{#if who}}<p class="bi-lever__who">With {{who}}</p>{{/if}}
-            {{#if gets}}<p class="bi-lever__gets"><span class="bi-book__label">Gets them</span>{{{biProse gets}}}</p>{{/if}}
-            {{#if text}}<p class="bi-lever__text">{{{biProse text}}}</p>{{/if}}
+            {{#if showTitle}}{{#if gets}}<p class="bi-lever__gets"><span class="bi-book__label">Gets them</span>{{{biProse gets}}}</p>{{/if}}{{/if}}
+            {{#if text}}{{#unless (eq leadWith "text")}}<p class="bi-lever__text">{{{biProse text}}}</p>{{/unless}}{{/if}}
             {{#if read.length}}
             <div class="bi-book__read bi-lever__read {{#if isRead}}is-read{{/if}}">
               {{#each read}}<p>{{{biProse this}}}</p>{{/each}}
@@ -846,7 +848,7 @@
 
       {{#if (and (eq tab "land") (not view.haunt))}}
       <section class="bi-book__part bi-book__part--land" aria-label="Outro">
-        <p class="bi-book__gmnote">Stamp how the scene is landing as soon as you can see it; you can change your mind until you close the scene. Closing it makes it final and files what the players are told. Then either read the next scene here while the table stays where it is, or take the table there.</p>
+        <p class="bi-book__gmnote">Stamp how the scene is landing as soon as you can see it; you can change your mind until you close the scene. Closing it makes it final and files what the players are told. Then Preview reads the next scene here while the table stays where it is; Activate takes the table there.</p>
         <div class="bi-book__landings">
           {{#each view.landings}}
           <article class="bi-landing {{#if stamped}}is-stamped{{/if}} {{#if tick.on}}is-ticked{{/if}}">
@@ -888,14 +890,22 @@
           {{#if view.closed}}
             <p class="bi-book__closed"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Closed{{#if view.stamp.title}}: {{view.stamp.title}}{{/if}}</p>
           {{else}}
-            {{!-- two ways to close (C158): read the next page with the table where it is, or take the table there --}}
-            <button type="button" class="bi-book__oneway {{#if armedCloseRead}}is-armed{{/if}}" data-action="closeScene" data-then="read" title="The table stays where it is">
-              {{#if armedCloseRead}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: close {{view.scene.title}} for good{{#if view.next}}, and read {{view.next.title}}{{/if}}{{else}}<i class="fa-solid fa-book-open" aria-hidden="true"></i> Close{{#if view.next}}, and read {{view.next.title}}{{else}} the scene{{/if}}{{/if}}
+            {{!-- closing leads on (C159): Preview reads the next page with the table where it is; Activate takes the table there.
+                  Each closes this scene for good, so each arms on the first press. --}}
+            {{#if closeNext}}
+            <button type="button" class="bi-go bi-go--preview {{#if armedCloseRead}}is-armed{{/if}}" data-action="closeScene" data-then="read" title="Close this scene and read the next; the table stays where it is">
+              <span class="bi-go__icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>{{#if armedCloseRead}}Press again: close, then preview {{closeNext.title}}{{else}}Preview: {{closeNext.title}}{{/if}}
             </button>
-            {{#if closeCanGo}}
-            <button type="button" class="bi-book__oneway {{#if armedCloseLive}}is-armed{{/if}}" data-action="closeScene" data-then="live" title="Everyone goes there">
-              {{#if armedCloseLive}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: close {{view.scene.title}} for good, and take the table to {{closeCanGo.title}}{{else}}<i class="fa-solid fa-play" aria-hidden="true"></i> Close, and go live on {{closeCanGo.title}}{{/if}}
+            {{#if closeNext.canGo}}
+            <button type="button" class="bi-go bi-go--activate {{#if armedCloseLive}}is-armed{{/if}}" data-action="closeScene" data-then="live" title="Close this scene and take the table to the next">
+              <span class="bi-go__icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span>{{#if armedCloseLive}}Press again: close, then activate {{closeNext.title}}{{else}}Activate: {{closeNext.title}}{{/if}}
             </button>
+            {{/if}}
+            {{else}}
+            <button type="button" class="bi-book__oneway {{#if armedCloseRead}}is-armed{{/if}}" data-action="closeScene" data-then="read">
+              {{#if armedCloseRead}}<i class="fa-solid fa-flag" aria-hidden="true"></i> Press again: close {{view.scene.title}} for good{{else}}<i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Close the scene{{/if}}
+            </button>
+            <span class="bi-lever__hint">This is the last page written so far.</span>
             {{/if}}
             {{#unless stamped}}<span class="bi-lever__hint">Nothing stamped yet: closing records that nothing was decided.</span>{{/unless}}
           {{/if}}
@@ -1075,27 +1085,29 @@
       {{/if}}
 
       {{#if (eq drawer "episode")}}
-      <aside class="bi-book__drawer" aria-label="The episode">
+      <aside class="bi-book__drawer bi-scenes" aria-label="Every scene">
         <header class="bi-book__drawerhead">
-          <h2>{{view.episode.title}}</h2>
+          <h2>Every scene</h2>
           <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="episode">Close</button>
         </header>
-        {{#if episodes.length}}<p class="bi-book__episodes">{{#each episodes}}<button type="button" class="bi-book__size {{#if on}}is-on{{/if}}" data-action="episode" data-episode-id="{{id}}">{{#if number}}Episode {{number}} · {{title}}{{else if (eq kind "improvised")}}<i class="fa-solid fa-plus" aria-hidden="true"></i> {{title}}{{else}}<i class="fa-solid fa-moon" aria-hidden="true"></i> {{title}}{{/if}}</button>{{/each}}</p>{{/if}}
-        {{#if view.episode.point}}<p class="bi-book__point"><span class="bi-book__label">The point</span>{{view.episode.point}}</p>{{/if}}
-        <ol class="bi-book__order">
-          {{#each view.order}}
-          <li class="bi-step {{#if isLive}}is-live{{/if}} {{#if isReading}}is-reading{{/if}} {{#if isClosed}}is-closed{{/if}}">
-            <button type="button" data-action="openScene" data-scene-id="{{id}}">
-              <span class="bi-step__n">{{n}}</span>
-              <span class="bi-step__body">
-                <span class="bi-step__title">{{title}}{{#if isLive}} <span class="bi-step__live">Live</span>{{/if}}</span>
-                <span class="bi-step__shape">{{#each shapes}}<i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}} {{/each}}{{#if minutes}}· {{minutes}} min{{/if}}{{#if readMinutes}} · {{readMinutes}} min read aloud{{/if}}</span>
-                {{#if landing}}<span class="bi-step__landing"><i class="fa-solid fa-stamp" aria-hidden="true"></i> {{landing}}</span>{{/if}}
-              </span>
-            </button>
-          </li>
-          {{/each}}
-        </ol>
+        <p class="bi-book__gmnote"><span class="bi-go__icon bi-go__icon--preview" aria-hidden="true"><i class="fa-solid fa-eye"></i></span> Preview opens a scene here to read; the table stays where it is. <span class="bi-go__icon bi-go__icon--activate" aria-hidden="true"><i class="fa-solid fa-play"></i></span> Activate takes the table there (press it twice).</p>
+        {{#each sceneGroups}}
+        <section class="bi-scenes__group {{#if isLiveHere}}is-live-here{{/if}}">
+          {{#if book}}<h3 class="bi-scenes__book">{{book}}</h3>{{/if}}
+          {{#if chapter}}<h4 class="bi-scenes__chapter">{{chapter}}</h4>{{/if}}
+          {{#if episode}}<h4 class="bi-scenes__episode">{{episode}}</h4>{{/if}}
+          <ol class="bi-scenes__rows">
+            {{#each rows}}
+            <li class="bi-scenes__row {{#if isLive}}is-live{{/if}} {{#if isReading}}is-reading{{/if}} {{#if isClosed}}is-closed{{/if}}">
+              <span class="bi-scenes__n">{{n}}</span>
+              <span class="bi-scenes__title">{{title}}{{#if isLive}} <span class="bi-step__live">Live</span>{{/if}}{{#if isReading}} <span class="bi-scenes__here">Reading</span>{{/if}}{{#if isClosed}} <i class="fa-solid fa-circle-check bi-scenes__done" title="Closed" aria-label="Closed"></i>{{/if}}</span>
+              <button type="button" class="bi-go bi-go--preview bi-go--square" data-action="previewScene" data-scene-id="{{id}}" data-episode-id="{{episodeId}}" title="Preview: {{title}} (the table stays where it is)" aria-label="Preview: {{title}}"><span class="bi-go__icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></span></button>
+              {{#if canActivate}}<button type="button" class="bi-go bi-go--activate bi-go--square {{#if armed}}is-armed{{/if}}" data-action="activateScene" data-scene-id="{{id}}" data-episode-id="{{episodeId}}" title="{{#if armed}}Press again: activate {{title}}{{else}}Activate: {{title}} (the table goes there){{/if}}" aria-label="Activate: {{title}}"><span class="bi-go__icon" aria-hidden="true"><i class="fa-solid {{#if armed}}fa-flag{{else}}fa-play{{/if}}"></i></span>{{#if armed}}<span class="bi-go__again">Again</span>{{/if}}</button>{{else}}<span class="bi-go bi-go--square bi-go--none" title="No scene of its own to take the table to"></span>{{/if}}
+            </li>
+            {{/each}}
+          </ol>
+        </section>
+        {{/each}}
       </aside>
       {{/if}}
 

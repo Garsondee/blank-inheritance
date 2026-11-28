@@ -30,12 +30,121 @@ export const TABS = Object.freeze(["open", "play", "land"]);
  */
 export const closeTakesTheTable = (next) => Boolean(next?.backdrop) && next.kind !== "haunt";
 
+const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const inWords = (n) => NUMBER_WORDS[Number(n)] ?? String(n);
+
+/**
+ * Where an episode sits in the story, in words, from its id: b1c1e2 is Book One, Chapter One, Episode Two; e0 is the
+ * Induction, before the story. Each part is a level of the scene list's dividers (C159: "organised by Episode and Chapter
+ * and Book so that it's very clear where we are going").
+ */
+export function episodePlace(episode) {
+  const id = String(episode?.id ?? "");
+  const m = /^b(\d+)c(\d+)e(\d+)$/.exec(id);
+  if (m) return { book: `Book ${inWords(m[1])}`, chapter: `Chapter ${inWords(m[2])}`, episode: `Episode ${inWords(m[3])}` };
+  if (/^e0$/.test(id)) return { book: "Before the story", chapter: null, episode: "Session 0" };
+  if (episode?.kind === "haunts" || id === "haunts") return { book: "The haunts", chapter: null, episode: null };
+  if (episode?.kind === "improvised") return { book: "Made at the table", chapter: null, episode: null };
+  return { book: episode?.title ?? id, chapter: null, episode: null };
+}
+
+/**
+ * The title bar: where this page is, plainly, and how long it runs (C159: "Why does it say 'Episode 1 - Episode One'? We need
+ * this bar to be more clear and sensible"). A page's short name is its title before " · " (Cold open · First light is the
+ * Cold open), so the bar never repeats the page's own heading in full.
+ */
+export function titleBarOf(episode, scene) {
+  const p = episodePlace(episode);
+  const short = String(scene?.title ?? "").split(" · ")[0];
+  const parts = [p.book, p.chapter, p.episode, short].filter(Boolean);
+  return { text: [...new Set(parts)].join(" · "), minutes: scene?.minutesLabel ?? (scene?.minutes ? `${scene.minutes} min` : null) };
+}
+
+/**
+ * The page after a closed one, so a close always leads on (C159: closing the Induction's Outro was a dead end): the landing's
+ * own next, else the next page of its episode, else the first page of the next episode that has one. `books` is every
+ * episode in play order, `[{ episode, scenes }]`. Returns `{ scene, episodeId }` or null at the end of what is written.
+ */
+export function pageAfter(books, sceneId, landingNext = null) {
+  const all = books.flatMap((b) => (b.scenes ?? []).map((scene) => ({ scene, episodeId: b.episode?.id ?? null })));
+  if (landingNext) {
+    const named = all.find((x) => x.scene.id === landingNext);
+    if (named) return named;
+  }
+  const at = all.findIndex((x) => x.scene.id === sceneId);
+  if (at < 0) return null;
+  const here = all[at];
+  // a haunt or a page made at the table leads nowhere by order: the story's own pages are not "after" them
+  if (here.scene.kind === "haunt" || here.scene.kind === "improvised") return null;
+  for (let i = at + 1; i < all.length; i++) if (!["haunt", "improvised"].includes(all[i].scene.kind)) return all[i];
+  return null;
+}
+
+/**
+ * The scene list behind the title button (C159): every page of every episode, divided by Book, Chapter and Episode, each row
+ * marked where the table is (live), what is being read, and what is closed, with its own Preview and Activate keys.
+ */
+export function sceneList(books, state, { armed = null } = {}) {
+  const groups = [];
+  let lastBook = null, lastChapter = null;
+  for (const b of books) {
+    if (!b?.scenes?.length) continue;
+    const place = episodePlace(b.episode);
+    groups.push({
+      episodeId: b.episode.id,
+      book: place.book !== lastBook ? place.book : null,
+      chapter: place.chapter && (place.chapter !== lastChapter || place.book !== lastBook) ? place.chapter : null,
+      episode: place.episode ? `${place.episode}${b.episode.title && !/^Episode /.test(b.episode.title) ? ` · ${b.episode.title}` : ""}` : b.episode.title ?? null,
+      isLiveHere: b.scenes.some((s) => s.id === state.live),
+      rows: b.scenes.map((s, i) => ({
+        id: s.id,
+        episodeId: b.episode.id,
+        n: i + 1,
+        title: s.title,
+        minutes: s.minutes ?? null,
+        isLive: state.live === s.id,
+        isReading: state.reading === s.id,
+        isClosed: Boolean(state.landings?.[s.id]?.closed),
+        canActivate: closeTakesTheTable(s),
+        armed: armed === `activate:${s.id}`
+      }))
+    });
+    lastBook = place.book;
+    lastChapter = place.chapter;
+  }
+  return groups;
+}
+
+/**
+ * Box titles, sparingly (C159: "Maybe use titles sparingly and only for very large text boxes?"): a card shows its own bold
+ * title only when its words run long enough to need a heading, BOX_TITLE_WORDS or more; a shorter card is its words,
+ * under its kind.
+ */
+export const BOX_TITLE_WORDS = 90;
+export function boxWords(lever) {
+  const text = [lever?.gets, lever?.text, ...(lever?.points ?? []), ...(lever?.read ?? [])].filter(Boolean).join(" ");
+  return text.split(/\s+/).filter(Boolean).length;
+}
+export const boxTitleShown = (lever) => boxWords(lever) >= BOX_TITLE_WORDS;
+
+/**
+ * What the day ring says while a page is live (C159: "where is this text coming from and is it intelligently used/adaptive to
+ * different scenes?"): null for a page on the story's clock, so the ring reads the world's day and quarter; for a page of the
+ * story with no clock of its own (the Induction, a cold open two hundred years ago), its own `when:` words, or "Outside the
+ * story's time", which the ring shows dimmed. A haunt and a page made at the table stand in the story's time.
+ */
+export function ringAsideOf(scene) {
+  if (!scene || scene.clock || scene.kind === "haunt" || scene.kind === "improvised") return null;
+  return scene.when ?? "Outside the story's time";
+}
+
 /** What each part of a page is called on its tab: Intro, Main and Outro (C158); a haunt's Main and Outro are its night and morning. */
 export const tabLabel = (id, haunt = false) => (haunt ? { open: "Intro", play: "The night", land: "Morning" } : { open: "Intro", play: "Main", land: "Outro" })[id];
 
 /** The tickbox at the head of a section (core/book/sections.mjs for the keys). */
 const tickOf = (state, sceneId, key) => ({ key, on: isTicked(state, sceneId, key) });
 
+/** The shape words a page may use, each with its chip; any other is an error (C159: "arrival" printed as a raw word). */
 export const SHAPES = Object.freeze({
   speech: { label: "Speech", icon: "fa-scroll" },
   talk: { label: "Conversations", icon: "fa-comments" },
@@ -320,6 +429,11 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
   const cues = (scene.stage ?? []).map((c, index) => ({ ...c, index }));
   const levers = (scene.levers ?? []).map((l) => ({
     ...leverView(scene, l, state, idx, partyNames, because),
+    // a card's own title only for a long card (C159: "use titles sparingly and only for very large text boxes")
+    showTitle: boxTitleShown(l),
+    // what a short card leads with in place of its title: its "gets", else its own words (Steve's five lines' card has only
+    // words: "'Five lines for Steve alone' would be just as good in the body of the text")
+    leadWith: boxTitleShown(l) ? null : l.gets ? "gets" : l.text ? "text" : null,
     objectives: chips.filter((c) => c.lever === l.id),
     stageCues: cues.filter((c) => c.lever === l.id),
     clockView: leverClock(scene, l, state, subsystems[l.clock])

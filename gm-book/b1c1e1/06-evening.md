@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-evening
 title: The Mind's Eye · Evening, the Harbour Gnoll
-shape: arrival, speech
+shape: speech
 minutes: 3
 backdrop: b1c1e1s1-evening
 where: The harbour square, with the island's causeway gate and its range across the water. Seen, never travelled to.

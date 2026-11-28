@@ -25,7 +25,7 @@
     defences flank the instrument on the spine, Perception and Fortitude left,
     Reflex and Will right.
 --}}
-<div class="bi-orb-deck" data-bezel="{{orb.bezel.kind}}" data-tier="{{orb.hp.tier}}"{{#unless orb.subject}} data-empty="1"{{/unless}}{{#if orb.asking}} data-asking="1"{{/if}}>
+<div class="bi-orb-deck" data-bezel="{{orb.bezel.kind}}"{{#if orb.bezel.aside}} data-aside="1"{{/if}} data-tier="{{orb.hp.tier}}"{{#unless orb.subject}} data-empty="1"{{/unless}}{{#if orb.asking}} data-asking="1"{{/if}}>
     <div class="bi-deck-flank bi-deck-flank--left">
         {{#each orb.flanks.left}}
         <div class="bi-deck-defence{{#unless this}} bi-deck-defence--blank{{/unless}}">

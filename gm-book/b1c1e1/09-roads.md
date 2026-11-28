@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s2-roads
 title: The Road In · Five roads
-shape: arrival, choice
+shape: choice
 minutes: 3
 backdrop: b1c1e1s1-close
 where: Over the city, the morning the six report. Off the map: each road is its own page.

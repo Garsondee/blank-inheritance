@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s2-ferry
 title: The Road In · The ferry
-shape: arrival, talk
+shape: talk
 minutes: 4
 backdrop: b1c1e1s2-ferry
 where: The morning ferry across the bay, to the ferry terminal.

@@ -28,7 +28,7 @@ The point: A test episode for the rig's own checks.
 const LIVE = `---
 id: t1-live
 title: The Live Page
-shape: quiet
+shape: talk
 ---
 
 The point: A page that is live.
@@ -49,7 +49,7 @@ told: It was not.
 const ON_THE_LINE = `---
 id: t1-on-the-line
 title: The Page on the Line
-shape: quiet
+shape: talk
 rig only: yes
 ---
 

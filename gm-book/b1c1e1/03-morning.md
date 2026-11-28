@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-morning
 title: The Mind's Eye · Morning, the arm
-shape: arrival, speech
+shape: speech
 minutes: 3
 backdrop: b1c1e1s1-morning
 where: The temple hill, and Sarenrae's temple. Seen, never travelled to.

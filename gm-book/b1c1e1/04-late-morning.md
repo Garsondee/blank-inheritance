@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-late-morning
 title: The Mind's Eye · Late morning, open for business
-shape: arrival, speech
+shape: speech
 minutes: 3
 backdrop: b1c1e1s1-late-morning
 where: The market steps, in the fish market district. Seen, never travelled to.

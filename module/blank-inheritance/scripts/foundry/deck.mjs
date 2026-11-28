@@ -295,6 +295,10 @@ function bezelFor(actor, { mode, canAdvance }) {
   }
 
   const ring = ringState(currentMoment(), geometry);
+  // A live page outside the story's clock (the Induction, a cold open two hundred years ago) gives the ring its own words,
+  // and the ring dims rather than claim a time of day (C159: "where is this text coming from and is it intelligently
+  // used/adaptive to different scenes?"). The Book keeps them with the live page (core/book/view.mjs#ringAsideOf).
+  const aside = ringAside();
   const nextIndex = (quarterIndex(ring.quarter) + 1) % 4;
   const next = quarterAt(nextIndex);
   const nextTitle = game.i18n.localize("BLANKINHERITANCE.Deck.NextQuarter");
@@ -323,8 +327,19 @@ function bezelFor(actor, { mode, canAdvance }) {
           previewSub: game.i18n.localize(next.labelKey)
         }]
       : [],
-    caption: `${game.i18n.format(dayLabelKey(ring.day, "BLANKINHERITANCE.Console.Ring.Day"), { day: ring.day })} · ${game.i18n.localize(ring.quarterLabelKey)}`
+    caption: aside ?? `${game.i18n.format(dayLabelKey(ring.day, "BLANKINHERITANCE.Console.Ring.Day"), { day: ring.day })} · ${game.i18n.localize(ring.quarterLabelKey)}`,
+    aside: Boolean(aside)
   };
+}
+
+/** The live page's own words for when it is, while it stands outside the story's clock; null on the story's clock. */
+function ringAside() {
+  try {
+    const words = game.settings.get(MODULE_ID, "bookState")?.liveAside;
+    return typeof words === "string" && words.trim() ? words.trim() : null;
+  } catch {
+    return null;
+  }
 }
 
 /**

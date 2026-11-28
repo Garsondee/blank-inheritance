@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-dawn
 title: The Mind's Eye · Dawn, the count
-shape: arrival, speech
+shape: speech
 minutes: 3
 backdrop: b1c1e1s1-dawn
 where: The Bell Office, at the foot of the temple hill, and a lane on the Slope. Seen, never travelled to.

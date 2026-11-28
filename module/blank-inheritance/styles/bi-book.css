@@ -217,8 +217,12 @@
   flex-wrap: wrap;
 }
 #bi-book .bi-book__topline .bi-book__episode { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#bi-book .bi-book__corner { order: 2; flex: none; display: inline-flex; align-items: center; gap: 12px; }
-#bi-book .bi-book__topline .bi-book__tools { order: 3; flex: 1 0 100%; }
+/* the title bar on a row of its own; the keys on the next, with the text size and Admin at their end (C159) */
+#bi-book .bi-book__runtime { order: 2; flex: none; display: inline-flex; align-items: center; gap: 6px; font: 15px/1.2 var(--book-mono); color: var(--book-ink-2); }
+#bi-book .bi-book__toolrow { margin-top: 10px; }
+#bi-book .bi-book__toolrow .bi-book__tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#bi-book .bi-book__tools-keys { display: contents; }
+#bi-book .bi-book__corner { flex: none; display: inline-flex; align-items: center; gap: 12px; }
 
 /* the Admin key: the old launch key's red face and hazard ring (bi-components.css), drawn wide and short */
 #bi-book .bi-akey--wide { width: 128px; height: 40px; }
@@ -332,6 +336,8 @@
 #bi-book .bi-book__minutes { display: inline-flex; align-items: center; gap: 6px; }
 #bi-book .bi-book__shape { font-weight: 600; color: var(--book-ink); }
 #bi-book .bi-book__where::before { content: "·"; margin-right: 16px; color: var(--book-ink-3); }
+/* no separator before the first thing on the line (a page with no shape: the cold open, C159) */
+#bi-book .bi-book__meta > .bi-book__where:first-child::before { content: none; }
 
 #bi-book .bi-book__live {
   display: flex;
@@ -878,7 +884,8 @@
   /* clear of the spine and of Foundry's own tool column beside the Book */
   left: calc((var(--bi-book-width, clamp(620px, 38vw, 1040px)) + 150px) / var(--bi-book-zoom, 1));
   width: calc(min(640px, 40vw) / var(--bi-book-zoom, 1));
-  max-height: calc((100% - 112px) / var(--bi-book-zoom, 1));
+  /* the screen's own height, never the frame's: the window fits and scrolls inside itself (C159: "goes off the bottom") */
+  max-height: calc((100vh - 112px) / var(--bi-book-zoom, 1));
   zoom: var(--bi-book-zoom, 1);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1487,8 +1494,7 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
   cursor: pointer;
 }
 #bi-book .bi-tick[aria-pressed="true"] { border-color: var(--book-green); color: var(--book-green); background: var(--book-green-bg); }
-#bi-book .is-ticked { opacity: 0.6; transition: opacity 120ms ease-out; }
-#bi-book .is-ticked:hover, #bi-book .is-ticked:focus-within { opacity: 1; }
+/* a ticked section: green, and folded (C159; the rule is at the end of this sheet) */
 #bi-book .bi-book__read, #bi-book .bi-book__say, #bi-book .bi-lever { position: relative; }
 #bi-book .bi-book__read > .bi-tick, #bi-book .bi-book__say > .bi-tick { position: absolute; top: 12px; right: 12px; }
 #bi-book .bi-lever > .bi-tick { position: absolute; top: 9px; left: 10px; z-index: 1; }
@@ -1539,3 +1545,60 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 
 /* the way back from the map to the live page's scene (C158) */
 #bi-book .bi-book__back { margin-left: auto; }
+
+/* ---------------------------------------------------------------- C159: the way between scenes, the boxes, green for done */
+
+/* the page's title is the key to the scene list, and looks like one */
+#bi-book .bi-book__titlekey {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 4px 14px 4px 8px; width: auto;
+  border: 1px solid var(--book-rule-2); border-radius: 10px; background: var(--book-card);
+  font: inherit; color: inherit; text-align: left; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+#bi-book .bi-book__titlekey:hover, #bi-book .bi-book__titlekey.is-on { border-color: var(--book-brass); background: var(--book-brass-bg); }
+#bi-book .bi-book__titlekey-chev { font-size: 0.6em; color: var(--book-ink-3); }
+
+/* Preview and Activate: the same two looks in the scene list and at the foot of the Outro */
+#bi-book .bi-go {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px 8px 8px; width: auto; min-height: 0;
+  border-radius: 8px; font-size: 17px; font-weight: 600; cursor: pointer; line-height: 1.2;
+}
+#bi-book .bi-go__icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; font-size: 14px; flex: none; }
+#bi-book .bi-go--preview { border: 2px solid var(--book-blue); background: var(--book-card); color: var(--book-blue); }
+#bi-book .bi-go--preview .bi-go__icon, #bi-book .bi-go__icon--preview { border: 2px solid var(--book-blue); color: var(--book-blue); background: var(--book-blue-bg); }
+#bi-book .bi-go--activate { border: 2px solid var(--book-green); background: var(--book-green); color: #fff; }
+#bi-book .bi-go--activate .bi-go__icon, #bi-book .bi-go__icon--activate { background: #fff; color: var(--book-green); border: 2px solid var(--book-green); }
+#bi-book .bi-go.is-armed { outline: 3px solid var(--book-amber); outline-offset: 1px; }
+#bi-book .bi-go--square { padding: 3px; gap: 4px; border-radius: 8px; }
+#bi-book .bi-go--square .bi-go__icon { width: 30px; height: 30px; border: 0; }
+#bi-book .bi-go--none { visibility: hidden; width: 40px; height: 40px; border: 0; }
+#bi-book .bi-go__again { padding: 0 6px 0 2px; font-size: 14px; }
+#bi-book .bi-go__icon--preview, #bi-book .bi-go__icon--activate { display: inline-grid; width: 24px; height: 24px; vertical-align: middle; margin: 0 4px; }
+
+/* the scene list: divided by Book, Chapter and Episode; it scrolls inside its window */
+#bi-book .bi-scenes__group { display: grid; gap: 6px; }
+#bi-book .bi-scenes__book { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--book-rule-2); font: 700 20px/1.2 var(--book-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--book-ink); }
+#bi-book .bi-scenes__chapter { margin: 4px 0 0; font: 600 16px/1.2 var(--book-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--book-ink-2); }
+#bi-book .bi-scenes__episode { margin: 6px 0 2px; font-size: 18px; font-weight: 700; color: var(--book-ink); }
+#bi-book .bi-scenes__group.is-live-here .bi-scenes__episode::after { content: " · the table is here"; font-weight: 400; color: var(--book-green); }
+#bi-book .bi-scenes__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#bi-book .bi-scenes__row { display: grid; grid-template-columns: 36px 1fr auto auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--book-card); border: 1px solid var(--book-rule); }
+#bi-book .bi-scenes__row.is-live { border-color: var(--book-green); background: var(--book-green-bg); }
+#bi-book .bi-scenes__row.is-reading { box-shadow: inset 4px 0 0 var(--book-brass); }
+#bi-book .bi-scenes__n { font-family: var(--book-mono); color: var(--book-ink-3); text-align: right; }
+#bi-book .bi-scenes__title { font-size: 17px; }
+#bi-book .bi-scenes__here { font-size: 13px; padding: 1px 6px; border-radius: 999px; background: var(--book-brass-bg); color: var(--book-ink-2); }
+#bi-book .bi-scenes__done { color: var(--book-green); }
+
+/* a card's words lead when it has no title of its own */
+#bi-book .bi-lever__lead { flex: 1 1 auto; min-width: 0; font-weight: 400; text-align: left; }
+
+/* green for done (C159: "When a box in the Book is ticked we should turn that whole section green and close it"): a ticked
+   section turns green and folds to its head line; unticking opens it again */
+#bi-book .is-ticked { opacity: 1; background: var(--book-green-bg); border-color: var(--book-green); }
+#bi-book .bi-lever.is-ticked > :not(.bi-tick, .bi-lever__head) { display: none; }
+#bi-book .bi-person.is-ticked > :not(.bi-person__head) { display: none; }
+#bi-book .bi-landing.is-ticked > :not(.bi-landing__head) { display: none; }
+#bi-book .bi-book__say.is-ticked > ul { display: none; }
+#bi-book .bi-book__read.is-ticked > p:not(:first-of-type), #bi-book .bi-book__read.is-ticked > .bi-book__readmark { display: none; }
+#bi-book .bi-book__read.is-ticked > p:first-of-type { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 48px; }
+#bi-book .bi-scenes { gap: 12px; }

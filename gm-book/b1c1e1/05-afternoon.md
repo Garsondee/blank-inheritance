@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-afternoon
 title: The Mind's Eye · Afternoon, the Day Board
-shape: arrival, speech
+shape: speech
 minutes: 3
 backdrop: b1c1e1s1-afternoon
 where: The Day Board, on the waterfront. Seen, never travelled to.

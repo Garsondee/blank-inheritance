@@ -1,8 +1,8 @@
 ---
 id: b1c1e1-cold-open-first-light
 title: Cold open · First light
-shape: arrival
 minutes: 5
+when: Two hundred years ago, a long way west
 backdrop: b1c1e1-cold-open-first-light
 where: The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.
 cast: hyuck, rupiah, shucks, anabala, stranger-one, stranger-two

@@ -22,6 +22,7 @@
 import { normalizeRumourSets, rumourSetProblems } from "../rumours.mjs";
 import { renderHandoutBody } from "../handouts.mjs";
 import { roomsProblems } from "./rooms.mjs";
+import { SHAPES } from "./view.mjs";
 
 /** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
 export const TOOLS = Object.freeze(["equipment-locker", "record-of-the-six"]);
@@ -101,6 +102,8 @@ export function validateBook(books, known = {}) {
         continue;
       }
       if (!scene.point) finding(out, "error", at(), "a scene needs its \"The point:\" line");
+      // a shape the Book does not know prints as a raw word beside a plain circle, and does nothing (C159: "arrival")
+      for (const shape of scene.shape ?? []) if (!SHAPES[shape]) finding(out, "error", at(), `shape "${shape}" is not one the Book knows (${Object.keys(SHAPES).join(", ")})`);
 
       // references out of the Book
       // A backdrop names a Scene Set entry, by its briefRef or, when it has none (the landing), by its id; `known.backdrops` holds both, and the old briefs while any remain.

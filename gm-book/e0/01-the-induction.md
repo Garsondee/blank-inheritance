@@ -3,6 +3,7 @@ id: e0-the-induction
 title: The Induction
 shape: speech, talk
 minutes: 180
+when: Session 0, out of character
 where: Out of character, over the landing scene, From Up Here.
 backdrop: lobby
 ---

@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s2-tram
 title: The Road In · The tram
-shape: arrival, speech
+shape: speech
 minutes: 2
 backdrop: b1c1e1s2-tram
 where: The tram, past the stop for the temples at the foot of the hill.

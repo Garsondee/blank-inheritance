@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s2-home
 title: The Road In · From home
-shape: arrival, talk
+shape: talk
 minutes: 3
 backdrop: b1c1e1s2-home
 where: The recruit's own home in Kurose, with no place on the map.

@@ -1,7 +1,7 @@
 ---
 id: b1c1e1s1-night
 title: The Mind's Eye · Night, the open window
-shape: arrival, speech
+shape: speech
 minutes: 3
 backdrop: b1c1e1s1-night
 where: A tea house on the Slope, closed for the night, with the tram depot below its window. Seen, never travelled to.
