@@ -1012,6 +1012,119 @@
         "B1.C1.E1.S4"
       ],
       "note": "The Boss, 2026-11-24 (B1.C1.E1.S4 stage 4): a recruit of the six's year, level 1. NPC Core's Astronomer (L2) made weak, the gallery's one who wants truth from numbers: Perception high, Astronomy Lore made Mathematics Lore, the astrolabe a slide rule; every spell, the staff, Reject Myth and Living Sextant dropped, Arcana and Occultism gone; Poetry Lore low (terrible at verse); elf-blooded (aiuvarin and elf)."
+    },
+    {
+      "npcId": "sanza",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.MNb1Hjd2gKimnfvV",
+        "adjustment": "weak",
+        "drop": [
+          "Sling"
+        ],
+        "replace": {
+          "ruffians": "collectors",
+          "ruffian": "collector",
+          "Ruffians": "Collectors",
+          "Ruffian": "Collector"
+        },
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "orc"
+          ]
+        },
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "languages": [
+          "common",
+          "orcish"
+        ],
+        "skills": {
+          "intimidation": 9,
+          "deception": 8
+        },
+        "notes": {
+          "publicNotes": "<p>A wiry orc of the Salt Dogs, the harbour's tug gang, who collects what is owed and whistles through his tusks when he is thinking of hitting somebody. He would always rather have the money than the fight.</p>",
+          "privateNotes": "<p>Starts indifferent. The Salt Dogs' collector: Dry Jiro pays him to be frightening, so that he never has to be. He keeps to himself who the load in the drain is for, because it is worth more to him than a night in a cell, and he lies about it as easily as he counts money. He runs for the outfall the moment he is losing: below half his Hit Points, or with the boy down.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S11",
+        "B1.C1.E2.S4"
+      ],
+      "note": "bi-lh3, 28 November: DEPTH.md's gallery, \"an orc with a club, level 1\", for a fight and for talk, from his whole brief. NPC Core's Ruffian (L2), an enforcer for a criminal boss, made weak: the club, the fist, Brutal Beating, Sneak Attack, Reactive Strike and Combat Grab kept; the sling dropped (a club only). An orc, so human is swapped for orc, with darkvision and Orcish. Intimidation +7 on the sheet (9 before the weak adjustment), GM Core's high band at level 1, for a man paid to be frightening; Deception +6 (8 before), moderate, because he keeps who paid for the load and lies about it (people can lie, C103). His Perception DC, less 4 asleep (Player Core pg. 440), is the sluice's Notice line."
+    },
+    {
+      "npcId": "nib",
+      "level": 0,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Wv4jaiD6X8negvH2",
+        "drop": [
+          "Bottle",
+          "Swig",
+          "Heft Crate",
+          "Empty Bottle",
+          "Whiskey"
+        ],
+        "replace": {
+          "dockhands": "tug-yard hands",
+          "dockhand": "tug-yard boy"
+        },
+        "size": "small",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "goblin"
+          ]
+        },
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "languages": [
+          "common",
+          "goblin"
+        ],
+        "skills": {
+          "deception": 3
+        },
+        "add": {
+          "strikes": [
+            {
+              "name": "Boat-Hook",
+              "attackBonus": 7,
+              "traits": [
+                "reach-10",
+                "trip"
+              ],
+              "damage": [
+                {
+                  "dice": "1d6",
+                  "bonus": 3,
+                  "damageType": "piercing"
+                }
+              ]
+            }
+          ]
+        },
+        "notes": {
+          "publicNotes": "<p>A goblin boy of fifteen with a boat-hook, from the tug yards. He keeps people at the end of it.</p>",
+          "privateNotes": "<p>Starts indifferent. A Salt Dog, and Auntie Chalk's nephew, though at the Day Board she will swear she has never seen him; Dry Jiro is teaching him the tide tables. Asked anything, he gives his name and nothing else. He wants his boat-hook back more than he wants to be let go, and runs for the outfall with Sanza the moment they are losing.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S11"
+      ],
+      "note": "bi-lh3, 28 November: DEPTH.md's gallery, \"a goblin of fifteen with a boat-hook, level 0\", for a fight, from his whole brief. NPC Core's Dockhand (L0), a harbour labourer, as it is: Athletics, Intimidation and Labor Lore kept; the bottle, Swig and Heft Crate dropped (a boy of fifteen); the Boat-Hook added at the Dockhand's own fist bonus (+7, its high band) with a d6 for the hook, reach 10 feet and trip, so he can keep a uniform off Sanza as the fight's Tactics say. A goblin: Small, darkvision, Goblin. Deception +3, low, because he gives his name and nothing else."
     }
   ],
   "existing": []

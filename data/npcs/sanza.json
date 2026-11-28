@@ -1,0 +1,828 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "sanza",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Whistle Sanza",
+  "role": "The Salt Dogs' collector",
+  "pole": null,
+  "ancestry": null,
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0: DEPTH.md's gallery entry (Person · Whistle Sanza, \"an orc with a club, level 1\") and his card `sanza` in story/ledger/cards.md, read with his whole brief (D132; the drain, the Paper Lantern, the tug yard, the cells, Book Two's enemies who got away). Asleep on the crates in Flood Tunnel Clearance (B1.C1.E1.S11, Fight · The sleepers); met again collecting at the Paper Lantern (B1.C1.E2.S4), at the tug yard, and in the cells in Chapter Four, where who paid the Salt Dogs is his price. Starts indifferent. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-28 by the NPC Agent, for B1.C1.E1.S11 (bi-lh3)",
+  "reskin": {
+    "level": 1,
+    "source": {
+      "uuid": "Compendium.pf2e.pathfinder-npc-core.Actor.MNb1Hjd2gKimnfvV",
+      "name": "Ruffian",
+      "package": "pf2e",
+      "pack": "pathfinder-npc-core",
+      "packLabel": "NPC Core",
+      "license": "ORC",
+      "title": "Pathfinder NPC Core"
+    },
+    "base": {
+      "_id": "MNb1Hjd2gKimnfvV",
+      "img": "systems/pf2e/icons/default-icons/npc.svg",
+      "items": [
+        {
+          "_id": "1gLrx7OTMtRPbK9N",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Brutal Beating",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "offensive",
+            "description": {
+              "value": "<p>The ruffian's brutality shakes foes' confidence.</p>\n<p>When the ruffian deals damage on a critical hit, the target is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}, and the ruffian can push the target up to 10 feet.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [
+              {
+                "key": "Note",
+                "outcome": [
+                  "criticalSuccess"
+                ],
+                "selector": "strike-damage",
+                "text": "{item|system.description.value}",
+                "title": "{item|name}",
+                "visibility": "owner"
+              }
+            ],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "56cyk7mzdI82QDva",
+          "img": "systems/pf2e/icons/equipment/weapons/sling-bullets.webp",
+          "name": "Sling Bullets",
+          "system": {
+            "baseItem": "sling-bullets",
+            "bulk": {
+              "value": 0.1
+            },
+            "containerId": null,
+            "craftableAs": null,
+            "description": {
+              "value": "<p>These are small metal balls, typically either iron or lead, designed to be used as ammunition in slings.</p>"
+            },
+            "level": {
+              "value": 0
+            },
+            "price": {
+              "per": 10,
+              "value": {
+                "cp": 1
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 10,
+            "rules": [],
+            "size": "med",
+            "slug": "sling-bullets",
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "consumable"
+              ]
+            },
+            "uses": {
+              "autoDestroy": true,
+              "max": 1,
+              "value": 1
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "ammo",
+          "effects": []
+        },
+        {
+          "_id": "6sHclJAOjSOIHd1o",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "Q5SFRwPF55cicZ7k"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Club",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 8
+            },
+            "damageRolls": {
+              "DNqKo9wcmZy88mhd": {
+                "damage": "1d6+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "thrown-10"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "JvZxJP0lRCsfWDyI",
+          "img": "systems/pf2e/icons/equipment/weapons/sling.webp",
+          "name": "Sling",
+          "system": {
+            "ammo": {
+              "baseType": "sling-bullets",
+              "builtIn": false,
+              "capacity": 1
+            },
+            "baseItem": "sling",
+            "bonus": {
+              "value": 0
+            },
+            "bonusDamage": {
+              "value": 0
+            },
+            "bulk": {
+              "value": 0.1
+            },
+            "category": "simple",
+            "containerId": null,
+            "damage": {
+              "damageType": "bludgeoning",
+              "dice": 1,
+              "die": "d6"
+            },
+            "description": {
+              "value": "<p>Little more than a leather cup attached to a pair of straps, a sling can be used to fling smooth stones or sling bullets at a range.</p>"
+            },
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "invested": null
+            },
+            "expend": 1,
+            "group": "sling",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {}
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "range": 50,
+            "reload": {
+              "value": "1"
+            },
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "striking": 0
+            },
+            "size": "med",
+            "slug": "sling",
+            "splashDamage": {
+              "value": 0
+            },
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "propulsive"
+              ]
+            },
+            "usage": {
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "weapon",
+          "effects": []
+        },
+        {
+          "_id": "Q5SFRwPF55cicZ7k",
+          "img": "icons/weapons/clubs/club-banded-brown.webp",
+          "name": "Club",
+          "system": {
+            "baseItem": "club",
+            "bonus": {
+              "value": 0
+            },
+            "bonusDamage": {
+              "value": 0
+            },
+            "bulk": {
+              "value": 1
+            },
+            "category": "simple",
+            "containerId": null,
+            "damage": {
+              "damageType": "bludgeoning",
+              "dice": 1,
+              "die": "d6"
+            },
+            "description": {
+              "value": "<p>This is a piece of stout wood shaped or repurposed to bludgeon an enemy. Clubs can be intricately carved pieces of martial art or as simple as a tree branch or piece of wood.</p>"
+            },
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "invested": null
+            },
+            "expend": null,
+            "group": "club",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {}
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "range": null,
+            "reload": {
+              "value": "-"
+            },
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "striking": 0
+            },
+            "size": "med",
+            "slug": "club",
+            "splashDamage": {
+              "value": 0
+            },
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "thrown-10"
+              ]
+            },
+            "usage": {
+              "canBeAmmo": false,
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "weapon",
+          "effects": []
+        },
+        {
+          "_id": "VQPPHF2M9xHf5XD3",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Sneak Attack",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "offensive",
+            "description": {
+              "value": "<p>The ruffian deals an extra 1d6 precision damage to @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{Off-Guard} creatures.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Bestiary"
+            },
+            "rules": [
+              {
+                "category": "precision",
+                "diceNumber": 1,
+                "dieSize": "d6",
+                "key": "DamageDice",
+                "predicate": [
+                  "target:condition:off-guard"
+                ],
+                "selector": "strike-damage"
+              },
+              {
+                "key": "RollOption",
+                "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+                "option": "target:condition:off-guard",
+                "toggleable": "totm"
+              }
+            ],
+            "slug": "sneak-attack",
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "WFByucZQz0Q9slLk",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "JvZxJP0lRCsfWDyI"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Sling",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 8
+            },
+            "damageRolls": {
+              "mlgzwacs5fzwkmfhll2l": {
+                "damage": "1d6+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": {
+              "increment": 50,
+              "max": null
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "propulsive",
+                "reload-1"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "Y0Qo7VtwsV35iBtE",
+          "img": "icons/equipment/chest/breastplate-layered-leather-studded-brown.webp",
+          "name": "Studded Leather Armor",
+          "system": {
+            "acBonus": 2,
+            "baseItem": "studded-leather-armor",
+            "bulk": {
+              "value": 1
+            },
+            "category": "light",
+            "checkPenalty": -1,
+            "containerId": null,
+            "description": {
+              "value": "<p>This leather armor is reinforced with metal studs and sometimes small metal plates, providing most of the flexibility of leather armor with more robust protection.</p>"
+            },
+            "dexCap": 3,
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "inSlot": true,
+              "invested": null
+            },
+            "group": "leather",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "gp": 3
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "resilient": 0
+            },
+            "size": "med",
+            "slug": "studded-leather-armor",
+            "speedPenalty": 0,
+            "strength": 1,
+            "traits": {
+              "rarity": "common",
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "armor",
+          "effects": []
+        },
+        {
+          "_id": "kJFSnvY1LCq24wAM",
+          "img": "systems/pf2e/icons/actions/Reaction.webp",
+          "name": "Reactive Strike",
+          "system": {
+            "actionType": {
+              "value": "reaction"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "defensive",
+            "description": {
+              "value": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Monster Core"
+            },
+            "rules": [],
+            "slug": "reactive-strike",
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "nFYahNWZUkU0gnJ9",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "Q5SFRwPF55cicZ7k"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Club",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 9
+            },
+            "damageRolls": {
+              "kkov790b8uhfc6xv2sdw18": {
+                "damage": "1d6+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "qy60SQR1jiyW4CXc",
+          "img": "systems/pf2e/icons/actions/OneAction.webp",
+          "name": "Combat Grab",
+          "system": {
+            "actionType": {
+              "value": "action"
+            },
+            "actions": {
+              "value": 1
+            },
+            "category": "offensive",
+            "description": {
+              "value": "<p><strong>Requirements</strong> The ruffian has one hand free</p><hr /><p><strong>Effect</strong> The ruffian makes a melee Strike while keeping one hand free. If this Strike hits, the ruffian Grabs the target using their free hand. The creature remains @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{Grabbed} until the end of the ruffian's next turn or until it @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escapes}, whichever comes first.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "sCsRpD25k35SJXKJ",
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Fist",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 9
+            },
+            "damageRolls": {
+              "iPzVz92KmnWjAkJG": {
+                "damage": "1d4+5",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "agile",
+                "nonlethal",
+                "unarmed"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        }
+      ],
+      "name": "Ruffian",
+      "system": {
+        "abilities": {
+          "cha": {
+            "mod": 0
+          },
+          "con": {
+            "mod": 3
+          },
+          "dex": {
+            "mod": 2
+          },
+          "int": {
+            "mod": -1
+          },
+          "str": {
+            "mod": 3
+          },
+          "wis": {
+            "mod": 2
+          }
+        },
+        "attributes": {
+          "ac": {
+            "details": "",
+            "value": 18
+          },
+          "allSaves": {
+            "value": ""
+          },
+          "hp": {
+            "details": "",
+            "max": 30,
+            "temp": 0,
+            "value": 30
+          },
+          "speed": {
+            "otherSpeeds": [],
+            "value": 25
+          }
+        },
+        "details": {
+          "blurb": "",
+          "languages": {
+            "details": "",
+            "value": [
+              "common"
+            ]
+          },
+          "level": {
+            "value": 2
+          },
+          "privateNotes": "",
+          "publicNotes": "<p>Ruffians often work as bodyguards and enforcers for powerful criminals, using their strength to bully others into submission.</p><hr /><p>In the underbelly of society, the lawless reign supreme.</p>",
+          "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder NPC Core"
+          }
+        },
+        "initiative": {
+          "statistic": "perception"
+        },
+        "perception": {
+          "details": "",
+          "mod": 8,
+          "senses": []
+        },
+        "resources": {},
+        "saves": {
+          "fortitude": {
+            "saveDetail": "",
+            "value": 9
+          },
+          "reflex": {
+            "saveDetail": "",
+            "value": 8
+          },
+          "will": {
+            "saveDetail": "",
+            "value": 6
+          }
+        },
+        "skills": {
+          "athletics": {
+            "base": 7
+          },
+          "intimidation": {
+            "base": 6
+          },
+          "stealth": {
+            "base": 6
+          }
+        },
+        "traits": {
+          "rarity": "common",
+          "size": {
+            "value": "med"
+          },
+          "value": [
+            "human",
+            "humanoid"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "npc",
+      "effects": []
+    },
+    "recipe": {
+      "kind": "reskin",
+      "id": "sanza",
+      "name": "Whistle Sanza",
+      "authoring": {
+        "status": "drafted"
+      },
+      "from": "Compendium.pf2e.pathfinder-npc-core.Actor.MNb1Hjd2gKimnfvV",
+      "adjustment": "weak",
+      "drop": [
+        "Sling"
+      ],
+      "replace": {
+        "ruffians": "collectors",
+        "ruffian": "collector",
+        "Ruffians": "Collectors",
+        "Ruffian": "Collector"
+      },
+      "traits": {
+        "remove": [
+          "human"
+        ],
+        "add": [
+          "orc"
+        ]
+      },
+      "senses": [
+        {
+          "type": "darkvision"
+        }
+      ],
+      "languages": [
+        "common",
+        "orcish"
+      ],
+      "skills": {
+        "intimidation": 9,
+        "deception": 8
+      },
+      "notes": {
+        "publicNotes": "<p>A wiry orc of the Salt Dogs, the harbour's tug gang, who collects what is owed and whistles through his tusks when he is thinking of hitting somebody. He would always rather have the money than the fight.</p>",
+        "privateNotes": "<p>Starts indifferent. The Salt Dogs' collector: Dry Jiro pays him to be frightening, so that he never has to be. He keeps to himself who the load in the drain is for, because it is worth more to him than a night in a cell, and he lies about it as easily as he counts money. He runs for the outfall the moment he is losing: below half his Hit Points, or with the boy down.</p>"
+      }
+    }
+  }
+}
