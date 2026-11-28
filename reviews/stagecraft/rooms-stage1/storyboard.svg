@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1450" viewBox="0 0 1600 1450">
+<defs><linearGradient id="dim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d24"/><stop offset="1" stop-color="#14160f"/></linearGradient></defs>
+<rect width="1600" height="1450" fill="#0f100c"/>
+<rect x="0" y="0" width="1600" height="470" fill="url(#dim)"/>
+<text x="40" y="34" fill="#eee5cd" font-size="22" font-family="Signika, Segoe UI, sans-serif" font-weight="600">1 · Rooms mode opens: Round 1, the picks as they come</text>
+<text x="40" y="58" fill="#8d8770" font-size="15" font-family="Signika, Segoe UI, sans-serif">Only the ground floor is drawn; the other three are labelled, waiting. A goes down, B into the front office, C up. Nobody moves until Go.</text>
+<rect x="40" y="70" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="221" y="89" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">CELLAR</text>
+<text x="221" y="250" text-anchor="middle" fill="#8d8770" font-size="13" font-style="italic" font-family="Signika, Segoe UI, sans-serif">not yet reached</text>
+<rect x="426" y="70" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="607" y="89" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">GROUND FLOOR</text>
+<polygon points="532,114 670.4615384615385,114 670.4615384615385,344.7692307692308 532,344.7692307692308" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="812" y="70" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="993" y="89" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">FIRST FLOOR</text>
+<text x="993" y="250" text-anchor="middle" fill="#8d8770" font-size="13" font-style="italic" font-family="Signika, Segoe UI, sans-serif">not yet reached</text>
+<rect x="1198" y="70" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="1379" y="89" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">TOP FLOOR</text>
+<text x="1379" y="250" text-anchor="middle" fill="#8d8770" font-size="13" font-style="italic" font-family="Signika, Segoe UI, sans-serif">not yet reached</text>
+<polygon points="555.0769230769231,379.38461538461536 601.2307692307693,379.38461538461536 601.2307692307693,414 555.0769230769231,414" fill="none" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="574.3076923076923" y="390.6923076923077" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">KIOSK</text>
+<text x="581.2307692307693" y="406" fill="#eee5cd" font-size="12">+3</text>
+<polygon points="532,114 624.3076923076923,114 624.3076923076923,344.7692307692308 532,344.7692307692308" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<text x="578.1538461538462" y="165.69230769230768" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">FRONT OFFICE</text>
+<polygon points="624.3076923076923,114 670.4615384615385,114 670.4615384615385,183.23076923076923 624.3076923076923,183.23076923076923" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<line x1="627.3076923076923" y1="125.53846153846153" x2="667.4615384615385" y2="125.53846153846153" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="137.07692307692307" x2="667.4615384615385" y2="137.07692307692307" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="148.6153846153846" x2="667.4615384615385" y2="148.6153846153846" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="160.15384615384616" x2="667.4615384615385" y2="160.15384615384616" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="171.69230769230768" x2="667.4615384615385" y2="171.69230769230768" stroke="#8d8770" stroke-width="1"/>
+<line x1="566.6153846153846" y1="344.7692307692308" x2="589.6923076923077" y2="344.7692307692308" stroke="#0f100c" stroke-width="5"/>
+<line x1="624.3076923076923" y1="125.53846153846153" x2="624.3076923076923" y2="148.6153846153846" stroke="#0f100c" stroke-width="5"/>
+<text x="647.3846153846154" y="177.23076923076923" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">DOWN ▼</text>
+<text x="647.3846153846154" y="128" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">UP ▲</text>
+<circle cx="625.3846153846154" cy="143.23076923076923" r="14" fill="none" stroke="#5aa0d8" stroke-width="2.5" stroke-dasharray="4 3"/><text x="625.3846153846154" y="147.23076923076923" text-anchor="middle" fill="#5aa0d8" font-size="11">A▼</text>
+<circle cx="578.1538461538462" cy="304.7692307692308" r="14" fill="none" stroke="#d8a35a" stroke-width="2.5" stroke-dasharray="4 3"/><text x="578.1538461538462" y="308.7692307692308" text-anchor="middle" fill="#d8a35a" font-size="11">B</text>
+<circle cx="669.3846153846154" cy="143.23076923076923" r="14" fill="none" stroke="#8fd85a" stroke-width="2.5" stroke-dasharray="4 3"/><text x="669.3846153846154" y="147.23076923076923" text-anchor="middle" fill="#8fd85a" font-size="11">C▲</text>
+<rect x="0" y="490" width="1600" height="470" fill="url(#dim)"/>
+<text x="40" y="524" fill="#eee5cd" font-size="22" font-family="Signika, Segoe UI, sans-serif" font-weight="600">2 · Go: everybody moves at once, and two floors unfold</text>
+<text x="40" y="548" fill="#8d8770" font-size="15" font-family="Signika, Segoe UI, sans-serif">The cellar and the first floor are drawn now, with their rooms in plain sight. Round 2 offers 10 places, the stair told apart by floor, and Something else.</text>
+<rect x="40" y="560" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="221" y="579" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">CELLAR</text>
+<polygon points="122.92307692307692,638.6153846153846 261.38461538461536,638.6153846153846 261.38461538461536,869.3846153846155 122.92307692307692,869.3846153846155" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="426" y="560" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="607" y="579" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">GROUND FLOOR</text>
+<polygon points="532,604 670.4615384615385,604 670.4615384615385,834.7692307692307 532,834.7692307692307" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="812" y="560" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="993" y="579" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">FIRST FLOOR</text>
+<polygon points="918,638.6153846153846 1056.4615384615386,638.6153846153846 1056.4615384615386,869.3846153846155 918,869.3846153846155" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="1198" y="560" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="1379" y="579" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">TOP FLOOR</text>
+<text x="1379" y="740" text-anchor="middle" fill="#8d8770" font-size="13" font-style="italic" font-family="Signika, Segoe UI, sans-serif">not yet reached</text>
+<polygon points="555.0769230769231,869.3846153846154 601.2307692307693,869.3846153846154 601.2307692307693,904 555.0769230769231,904" fill="none" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="574.3076923076923" y="880.6923076923076" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">KIOSK</text>
+<polygon points="532,604 624.3076923076923,604 624.3076923076923,834.7692307692307 532,834.7692307692307" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<text x="578.1538461538462" y="655.6923076923077" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">FRONT OFFICE</text>
+<circle cx="552" cy="681.6923076923077" r="15" fill="#23261d" stroke="#d8a35a" stroke-width="3"/><text x="552" y="686.6923076923077" text-anchor="middle" fill="#eee5cd" font-size="14" font-family="Signika, Segoe UI, sans-serif">B</text>
+<polygon points="215.23076923076923,638.6153846153846 261.38461538461536,638.6153846153846 261.38461538461536,707.8461538461538 215.23076923076923,707.8461538461538" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<line x1="218.23076923076923" y1="650.1538461538462" x2="258.38461538461536" y2="650.1538461538462" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="661.6923076923077" x2="258.38461538461536" y2="661.6923076923077" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="673.2307692307693" x2="258.38461538461536" y2="673.2307692307693" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="684.7692307692307" x2="258.38461538461536" y2="684.7692307692307" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="696.3076923076923" x2="258.38461538461536" y2="696.3076923076923" stroke="#8d8770" stroke-width="1"/>
+<circle cx="235.23076923076923" cy="658.6153846153846" r="15" fill="#23261d" stroke="#5aa0d8" stroke-width="3"/><text x="235.23076923076923" y="663.6153846153846" text-anchor="middle" fill="#eee5cd" font-size="14" font-family="Signika, Segoe UI, sans-serif">A</text>
+<polygon points="624.3076923076923,604 670.4615384615385,604 670.4615384615385,673.2307692307693 624.3076923076923,673.2307692307693" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<line x1="627.3076923076923" y1="615.5384615384615" x2="667.4615384615385" y2="615.5384615384615" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="627.0769230769231" x2="667.4615384615385" y2="627.0769230769231" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="638.6153846153846" x2="667.4615384615385" y2="638.6153846153846" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="650.1538461538462" x2="667.4615384615385" y2="650.1538461538462" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="661.6923076923077" x2="667.4615384615385" y2="661.6923076923077" stroke="#8d8770" stroke-width="1"/>
+<polygon points="1010.3076923076923,638.6153846153846 1056.4615384615386,638.6153846153846 1056.4615384615386,707.8461538461538 1010.3076923076923,707.8461538461538" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<line x1="1013.3076923076923" y1="650.1538461538462" x2="1053.4615384615386" y2="650.1538461538462" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="661.6923076923077" x2="1053.4615384615386" y2="661.6923076923077" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="673.2307692307693" x2="1053.4615384615386" y2="673.2307692307693" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="684.7692307692307" x2="1053.4615384615386" y2="684.7692307692307" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="696.3076923076923" x2="1053.4615384615386" y2="696.3076923076923" stroke="#8d8770" stroke-width="1"/>
+<circle cx="1030.3076923076924" cy="658.6153846153846" r="15" fill="#23261d" stroke="#8fd85a" stroke-width="3"/><text x="1030.3076923076924" y="663.6153846153846" text-anchor="middle" fill="#eee5cd" font-size="14" font-family="Signika, Segoe UI, sans-serif">C</text>
+<polygon points="918,638.6153846153846 1010.3076923076923,638.6153846153846 1010.3076923076923,707.8461538461538 1056.4615384615386,707.8461538461538 1056.4615384615386,869.3846153846155 918,869.3846153846155" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<text x="987.2307692307693" y="767.2307692307693" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">LEDGER ROOM</text>
+<polygon points="122.92307692307692,638.6153846153846 215.23076923076923,638.6153846153846 215.23076923076923,707.8461538461538 261.38461538461536,707.8461538461538 261.38461538461536,869.3846153846155 122.92307692307692,869.3846153846155" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<text x="192.15384615384613" y="767.2307692307693" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">CELLAR ROOM</text>
+<line x1="566.6153846153846" y1="834.7692307692307" x2="589.6923076923077" y2="834.7692307692307" stroke="#0f100c" stroke-width="5"/>
+<line x1="624.3076923076923" y1="615.5384615384615" x2="624.3076923076923" y2="638.6153846153846" stroke="#0f100c" stroke-width="5"/>
+<line x1="226.76923076923077" y1="707.8461538461538" x2="249.84615384615384" y2="707.8461538461538" stroke="#0f100c" stroke-width="5"/>
+<line x1="1021.8461538461538" y1="707.8461538461538" x2="1044.923076923077" y2="707.8461538461538" stroke="#0f100c" stroke-width="5"/>
+<line x1="1056.4615384615386" y1="754" x2="1056.4615384615386" y2="777.0769230769231" stroke="#0f100c" stroke-width="5"/>
+<text x="238.3076923076923" y="652.6153846153846" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">UP ▲</text>
+<text x="647.3846153846154" y="618" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">UP ▲</text>
+<text x="1033.3846153846155" y="652.6153846153846" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">UP ▲</text>
+<rect x="0" y="980" width="1600" height="470" fill="url(#dim)"/>
+<text x="40" y="1014" fill="#eee5cd" font-size="22" font-family="Signika, Segoe UI, sans-serif" font-weight="600">3 · A Searcher's secret look finds the coal door; she reveals it</text>
+<text x="40" y="1038" fill="#8d8770" font-size="15" font-family="Signika, Segoe UI, sans-serif">A's secret Perception (21) beat the coal door's DC 18, on the GM's page only. On her press the door is drawn; what lies beyond is not, yet. Smoke on the first floor; the stair above it blocked.</text>
+<rect x="40" y="1050" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="221" y="1069" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">CELLAR</text>
+<polygon points="122.92307692307692,1128.6153846153845 261.38461538461536,1128.6153846153845 261.38461538461536,1359.3846153846152 122.92307692307692,1359.3846153846152" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="426" y="1050" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="607" y="1069" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">GROUND FLOOR</text>
+<polygon points="532,1094 670.4615384615385,1094 670.4615384615385,1324.7692307692307 532,1324.7692307692307" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="812" y="1050" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="993" y="1069" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">FIRST FLOOR</text>
+<polygon points="918,1128.6153846153845 1056.4615384615386,1128.6153846153845 1056.4615384615386,1359.3846153846152 918,1359.3846153846152" fill="none" stroke="#dccfab" stroke-width="2.5" stroke-opacity="0.9"/>
+<rect x="1198" y="1050" width="362" height="360" rx="6" fill="#171913" fill-opacity="0.82" stroke="#8d8770" stroke-opacity="0.35"/>
+<text x="1379" y="1069" text-anchor="middle" fill="#dccfab" font-size="14" letter-spacing="3" font-family="Signika, Segoe UI, sans-serif">TOP FLOOR</text>
+<text x="1379" y="1230" text-anchor="middle" fill="#8d8770" font-size="13" font-style="italic" font-family="Signika, Segoe UI, sans-serif">not yet reached</text>
+<polygon points="555.0769230769231,1359.3846153846152 601.2307692307693,1359.3846153846152 601.2307692307693,1394 555.0769230769231,1394" fill="none" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="574.3076923076923" y="1370.6923076923076" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">KIOSK</text>
+<polygon points="532,1094 624.3076923076923,1094 624.3076923076923,1324.7692307692307 532,1324.7692307692307" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<text x="578.1538461538462" y="1145.6923076923076" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">FRONT OFFICE</text>
+<circle cx="552" cy="1171.6923076923076" r="15" fill="#23261d" stroke="#d8a35a" stroke-width="3"/><text x="552" y="1176.6923076923076" text-anchor="middle" fill="#eee5cd" font-size="14" font-family="Signika, Segoe UI, sans-serif">B</text>
+<polygon points="215.23076923076923,1128.6153846153845 261.38461538461536,1128.6153846153845 261.38461538461536,1197.8461538461538 215.23076923076923,1197.8461538461538" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<line x1="218.23076923076923" y1="1140.1538461538462" x2="258.38461538461536" y2="1140.1538461538462" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="1151.6923076923076" x2="258.38461538461536" y2="1151.6923076923076" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="1163.230769230769" x2="258.38461538461536" y2="1163.230769230769" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="1174.7692307692307" x2="258.38461538461536" y2="1174.7692307692307" stroke="#8d8770" stroke-width="1"/>
+<line x1="218.23076923076923" y1="1186.3076923076924" x2="258.38461538461536" y2="1186.3076923076924" stroke="#8d8770" stroke-width="1"/>
+<polygon points="624.3076923076923,1094 670.4615384615385,1094 670.4615384615385,1163.2307692307693 624.3076923076923,1163.2307692307693" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<line x1="627.3076923076923" y1="1105.5384615384614" x2="667.4615384615385" y2="1105.5384615384614" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="1117.076923076923" x2="667.4615384615385" y2="1117.076923076923" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="1128.6153846153848" x2="667.4615384615385" y2="1128.6153846153848" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="1140.1538461538462" x2="667.4615384615385" y2="1140.1538461538462" stroke="#8d8770" stroke-width="1"/>
+<line x1="627.3076923076923" y1="1151.6923076923076" x2="667.4615384615385" y2="1151.6923076923076" stroke="#8d8770" stroke-width="1"/>
+<polygon points="1010.3076923076923,1128.6153846153845 1056.4615384615386,1128.6153846153845 1056.4615384615386,1197.8461538461538 1010.3076923076923,1197.8461538461538" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<polygon points="1010.3076923076923,1128.6153846153845 1056.4615384615386,1128.6153846153845 1056.4615384615386,1197.8461538461538 1010.3076923076923,1197.8461538461538" fill="#9a9a90" fill-opacity="0.28"/>
+<line x1="1013.3076923076923" y1="1140.1538461538462" x2="1053.4615384615386" y2="1140.1538461538462" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="1151.6923076923076" x2="1053.4615384615386" y2="1151.6923076923076" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="1163.230769230769" x2="1053.4615384615386" y2="1163.230769230769" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="1174.7692307692307" x2="1053.4615384615386" y2="1174.7692307692307" stroke="#8d8770" stroke-width="1"/>
+<line x1="1013.3076923076923" y1="1186.3076923076924" x2="1053.4615384615386" y2="1186.3076923076924" stroke="#8d8770" stroke-width="1"/>
+<text x="1033.3846153846155" y="1144.6153846153845" text-anchor="middle" fill="#9a9a90" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">SMOKE</text>
+<circle cx="1030.3076923076924" cy="1148.6153846153845" r="15" fill="#23261d" stroke="#8fd85a" stroke-width="3"/><text x="1030.3076923076924" y="1153.6153846153845" text-anchor="middle" fill="#eee5cd" font-size="14" font-family="Signika, Segoe UI, sans-serif">C</text>
+<polygon points="918,1128.6153846153845 1010.3076923076923,1128.6153846153845 1010.3076923076923,1197.8461538461538 1056.4615384615386,1197.8461538461538 1056.4615384615386,1359.3846153846152 918,1359.3846153846152" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<polygon points="918,1128.6153846153845 1010.3076923076923,1128.6153846153845 1010.3076923076923,1197.8461538461538 1056.4615384615386,1197.8461538461538 1056.4615384615386,1359.3846153846152 918,1359.3846153846152" fill="#9a9a90" fill-opacity="0.28"/>
+<text x="987.2307692307693" y="1257.230769230769" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">LEDGER ROOM</text>
+<text x="987.2307692307693" y="1273.230769230769" text-anchor="middle" fill="#9a9a90" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">SMOKE</text>
+<polygon points="122.92307692307692,1128.6153846153845 215.23076923076923,1128.6153846153845 215.23076923076923,1197.8461538461538 261.38461538461536,1197.8461538461538 261.38461538461536,1359.3846153846152 122.92307692307692,1359.3846153846152" fill="#2b3121" fill-opacity="0.75" stroke="#dccfab" stroke-width="1.4" />
+<text x="192.15384615384613" y="1257.230769230769" text-anchor="middle" fill="#eee5cd" font-size="14" letter-spacing="1.5" font-family="Signika, Segoe UI, sans-serif">CELLAR ROOM</text>
+<circle cx="142.9230769230769" cy="1283.230769230769" r="15" fill="#23261d" stroke="#5aa0d8" stroke-width="3"/><text x="142.9230769230769" y="1288.230769230769" text-anchor="middle" fill="#eee5cd" font-size="14" font-family="Signika, Segoe UI, sans-serif">A</text>
+<line x1="566.6153846153846" y1="1324.7692307692307" x2="589.6923076923077" y2="1324.7692307692307" stroke="#0f100c" stroke-width="5"/>
+<line x1="624.3076923076923" y1="1105.5384615384614" x2="624.3076923076923" y2="1128.6153846153845" stroke="#0f100c" stroke-width="5"/>
+<line x1="226.76923076923077" y1="1197.8461538461538" x2="249.84615384615384" y2="1197.8461538461538" stroke="#0f100c" stroke-width="5"/>
+<line x1="1021.8461538461538" y1="1197.8461538461538" x2="1044.923076923077" y2="1197.8461538461538" stroke="#0f100c" stroke-width="5"/>
+<line x1="261.38461538461536" y1="1244" x2="261.38461538461536" y2="1267.0769230769229" stroke="#e8c76a" stroke-width="6"/>
+<text x="271.38461538461536" y="1259.5384615384614" fill="#e8c76a" font-size="12" font-family="Signika, Segoe UI, sans-serif">found</text>
+<line x1="1056.4615384615386" y1="1244" x2="1056.4615384615386" y2="1267.0769230769229" stroke="#0f100c" stroke-width="5"/>
+<text x="238.3076923076923" y="1142.6153846153845" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">UP ▲</text>
+<text x="647.3846153846154" y="1108" text-anchor="middle" fill="#dccfab" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">UP ▲</text>
+<text x="1033.3846153846155" y="1142.6153846153845" text-anchor="middle" fill="#c0563a" font-size="11" letter-spacing="2" font-family="Signika, Segoe UI, sans-serif">✕ UP ▲</text>
+</svg>

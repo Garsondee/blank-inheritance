@@ -1,10 +1,16 @@
 # Rooms: a floor plan over the scene, for investigation
 
-*A design by the Stagecraft and Scene Agent, for the Boss's review (card bi-yeu.21; C144, C145, C146). This is its
-third version, 26 November 2026. The first, a painted cutaway, was turned down (C145). The second, on her model, was
-committed as c9773b99, and her answers to its four questions (C146) widen it: this version takes them in, with the
-research she asked for into SF2E's exploration activities, in the rules and in the sf2e system's code. Nothing is
-built. No module file is touched until the Boss has read this and paused the auto-sync.*
+*A design by the Stagecraft and Scene Agent (card bi-yeu.21; C144 to C147, C149). This is its fourth version, 28
+November 2026.*
+- *The first, a painted cutaway, was turned down (C145).*
+- *The second, on her model, was committed as c9773b99, and her answers to its questions (C146) widened it.*
+- *The third took those in, with the research she asked for into SF2E's exploration activities, in the rules and in
+  the sf2e system's code (18c2c30a).*
+- *This one takes in her answers to the third's four questions (C147), and the Paizo Rules and Mechanics Agent's answers
+  to its fourteen (`design/stagecraft/rooms-rules.md`, 6cb78bdb), whose rulings it now follows.*
+
+*The Boss approved the prototype on 28 November and paused the auto-sync. It is built in three stages, each committed
+by the Boss (§13).*
 
 ## Her words
 
@@ -51,6 +57,11 @@ On the second design's four questions (C146):
 
 > (Other people) She pressed "Show them, hideable".
 
+On the third design's four questions (C147, 28 November): she pressed the four recommended answers (§15).
+
+On the Rules Agent's proposal for a check that holds a scene's rooms consistent (C149, 28 November): she pressed "Yes,
+warn-only (Recommended)".
+
 ## 0. In one page
 
 - **Rooms mode.** A scene with rooms opens on its own picture, the building from outside, with its cards. The GM
@@ -62,32 +73,49 @@ On the second design's four questions (C146):
   and then they unfold from the stair's landing outwards (§5). The building is a map that fills in as the table
   explores it.
 - **The round.** The GM opens a round, and every player picks, by clicking it on the plan, the room their character
-  will spend the round in. Everybody picks at the same time. When the GM closes the round, all the tokens move
-  together. Then she goes from room to room and asks each what they do (§4). It is her standing choice prompt, one GM
-  button and a pick from every player, with "Something else" always there, drawn on the plan.
-- **SF2E's exploration activities do some of the work by themselves.** Each token shows its character's exploration
-  activity, read from their own sheet. When the tokens land, some activities trigger on their own: a Searching
-  recruit's secret Perception check against the room's hidden things, an Investigating recruit's secret Recall
-  Knowledge, the auras for whoever is Detecting Magic, initiative by Stealth for whoever is Avoiding Notice. The results
-  go to the GM's page alone, beside what each room should reveal, why, when and how. A find appears on the plan when
-  she presses to reveal it. Everything else she reads in the Book and asks (§2, §3, §4.6).
+  will spend the round in. Everybody picks at once, and everybody sees the others' picks as they come (C147). When the
+  GM presses **Go**, all the tokens move together. Then she goes from room to room and asks each what they do (§4). It
+  is her standing choice prompt, drawn on the plan: one GM button, a pick from every player, and "Something else"
+  always there.
+- **Two kinds of round** (the Rules Agent): an exploration round is ten minutes, and the activities run; a danger
+  round, such as the fire's, is about a minute, with one move and one task for each character and no activities
+  (§4.7).
+- **SF2E's exploration activities do some of the work by themselves.** Each token shows its character's activity,
+  chosen on the token and saved to their sheet, the sheet being the truth (C147). In an exploration round, as the
+  tokens land, some activities trigger on their own:
+  - a Searcher's secret Perception check against the room's hidden things;
+  - an Investigator's secret Recall Knowledge;
+  - "magic here" for whoever is Detecting Magic;
+  - a secret Stealth check, and initiative by Stealth, for whoever is Avoiding Notice.
+  In any round, everybody who walks into a hazard that needs no special skill to notice gets a secret Perception
+  check. The results go to the GM's page alone, beside what each room should reveal, why, when and how. A find appears
+  on the plan when she presses to reveal it, or by itself in a scene set that way (C147). Everything else she reads in
+  the Book and asks (§2 to §4).
 - **People are shown as tokens, and the GM can hide any** (C146).
 - **A critical conversation can leave the plan** for a stage of its own, and come back with every token where it was.
-- **One form, from `DEPTH.md` to the page to the stage.** The Plot Agent's keyed rooms for Chapters 3 and 4 already
-  have nearly every column the plan needs. This design aligns with them (§8): a rooms table in the scene's story for
-  the narrative, a Place piece in its mechanics card for the checks, the same facts on the page, and only shapes in the
-  stage's plan, with tests holding all of it equal.
-- **Fourteen rules questions** go to the Paizo Rules and Mechanics Agent (§14), and **four questions** to Ingram (§15).
-- **A prototype first**, on the bench and in the local Foundry, with screenshots, never on her live world (§13).
+- **One form, from `DEPTH.md` to the page to the stage.**
+  - The rooms table, in the scene's story, holds the story (the Plot Agent's).
+  - The Place piece of its mechanics card holds the mechanics, in a syntax the Rules Agent has settled.
+  - The page carries both for the table.
+  - The stage's plan holds only shapes.
+  - A warn-only check holds the two layers of `DEPTH.md` together (her yes, C149), and tests hold the page and the
+    plan to them (§8).
+- **The prototype is approved** (28 November): the pure cores and their tests, then the bench, then the playtest rig
+  as the GM and two players. Each stage is committed by the Boss, with screenshots, and none of it is on her live world
+  (§13).
 
 ## 1. What her answers settled, and what they opened
 
-| Her answer (C146) | What it settles | What it opens |
+| Her answer | What it settles | What it opens |
 | --- | --- | --- |
-| Cards: "A key or button on the GM panel" | The cards are hidden in rooms mode, always. A key on the GM's Stage panel (Stagecraft's controls, docked in the Book's Stage drawer) shows them for a moment and hides them again | The players' hands are on the plan, not on cards. Exploration activities should drive the Book and the stage: research, §2 and §3 |
-| Floors: "All floors, side by side, labelled but we only reveal floors once the players use the stair" | Every floor is a labelled sheet from the start. A floor's contents are drawn only once somebody takes the stair to it | The building unfolding as a discovery, as play: §5 |
-| Moves: "ask all the players at the same time to pick a room and I'll ask them what they are doing in each" | Movement is by rounds of simultaneous picks, not free clicks. The second design's switch of Free, Ask first and Hold is withdrawn | The round's shape, and what triggers by itself when a pick lands: §4 |
-| Other people: "Show them, hideable" | The people in a found room show as round tokens; the GM can hide any | |
+| Cards: "A key or button on the GM panel" (C146) | The cards are hidden in rooms mode, always. A key on the GM's Stage panel (Stagecraft's controls, docked in the Book's Stage drawer) shows them for a moment and hides them again | The players' hands are on the plan, not on cards. Exploration activities should drive the Book and the stage: research, §2 and §3 |
+| Floors: "All floors, side by side, labelled but we only reveal floors once the players use the stair" (C146) | Every floor is a labelled sheet from the start. A floor's contents are drawn only once somebody takes the stair to it | The building unfolding as a discovery, as play: §5 |
+| Moves: "ask all the players at the same time to pick a room and I'll ask them what they are doing in each" (C146) | Movement is by rounds of simultaneous picks, not free clicks. The second design's switch of Free, Ask first and Hold is withdrawn | The round's shape, and what triggers by itself when a pick lands: §4 |
+| Other people: "Show them, hideable" (C146) | The people in a found room show as round tokens; the GM can hide any | |
+| Picks: seen as they come (C147) | Everybody sees the others' picks as they arrive. Nobody moves until the GM presses Go | |
+| Finds: on her press (C147) | A find from a secret check is drawn on the plan only when she presses Reveal, after she has described it. A scene can be set so that its finds appear by themselves | |
+| Secret floors: rarely (C147) | A floor may be secret, unlabelled until found, only where `DEPTH.md` says so | |
+| Activities: on the plan (C147) | Each player chooses their activity on their token, and it is saved to their sheet, which stays the truth | |
 
 ## 2. The rules: SF2E's exploration activities, looked up
 
@@ -119,21 +147,27 @@ What follows is in my words, with the source of each point. The Rules Agent is t
 
 ### 2.3 Each activity, and what it means in a room
 
-| Activity | What it does (Player Core, from sf2e's compendium; GM Core advice where noted) | In a room, this design proposes |
+The right-hand column is now the Rules Agent's ruling (`design/stagecraft/rooms-rules.md`), and ◇ marks that agent's
+own calls where the rules leave a thing to the GM.
+
+| Activity | What it does (Player Core, from sf2e's compendium; GM Core advice where noted) | In a room |
 | --- | --- | --- |
-| **Search** | You Seek carefully for hidden doors, hazards and things, at half speed. When you come across something hidden, the GM makes a free secret Seek for you. GM Core pg. 42: one Perception result is compared against every hidden thing's DC in the area. It shows that something is there, not everything about it. A second chance needs a different approach | The first round a Searcher spends in a room, one secret check, rolled by itself, against everything hidden there. The GM sees what it found |
-| **Seek** (the action under Search) | The GM rolls one secret Perception check for you, against the Stealth DC of any hidden creature and the DC of each hidden thing in the area. A success finds an object's place, or a clue to it | The same check, pressed by the GM in a danger round (§4.7) |
-| **Investigate** | You look for clues at half speed, with Recall Knowledge as a secret check, in any skill that has one, if the GM finds it relevant. GM Core pg. 42: it gives a lead, rarely everything | The first round in a room, one secret Recall Knowledge with the character's best skill among those the room lists. The GM sees the clue for that degree |
+| **Search** | You Seek carefully for hidden doors, hazards and things, at half speed. When you come across something hidden, the GM makes a free secret Seek for you. GM Core pg. 42: one Perception result is compared against every hidden thing's DC in the area. It shows that something is there, not everything about it. A second chance needs a different approach | Each Searcher's first round in a room: one secret check, rolled by itself, against everything hidden there. A thing in an inconspicuous place, marked *only by a thorough search*, is checked on a second round of Searching there, or on a Seek. A second chance at anything else needs another way: the GM's press **Search again, another way**. In a calm room she may press **Found, in time** instead, with no roll (GM Core pg. 42) |
+| **Seek** (the action under Search) | The GM rolls one secret Perception check for you, against the Stealth DC of any hidden creature and the DC of each hidden thing in an area of about 30 feet. A success finds an object's place, or a clue to it | In a danger round, the task that replaces Search: the GM presses **Seek** for a token, and the same check is rolled |
+| **A hazard** (GM Core pg. 102) | A hazard with no minimum proficiency is noticed by a secret Perception check for everybody who first enters its area, Searching or not. One with a minimum proficiency is noticed only by a Searcher or Seeker of that rank | Everybody who first enters a room with such a hazard, in any round: a secret check against its Stealth DC |
+| **Investigate** | You look for clues at half speed, with Recall Knowledge as a secret check, in any skill that has one, if the GM finds it relevant. GM Core pg. 42: it gives a lead, rarely everything | Each Investigator's first round in a room: one secret Recall Knowledge, in the skill the player chose on their token, or else their best among those the room lists. A critical failure gives the room's false lead |
 | **Recall Knowledge** | One question, a secret check, the GM sets the DC. A critical success answers it with more; a critical failure answers it falsely | (Investigate's check) |
-| **Detect Magic** | You cast it at regular intervals, at half speed or slower. At a careful pace you overlook no magic aura. GM Core pg. 41: hazards that need a minimum proficiency cannot be found this way, nor illusions of equal or higher rank | Each round in a room, the room's magic is listed to the GM, with no roll |
-| **Analyze Environment** | With environmental protection or a field scientist's kit, you check your gauges at half speed, and automatically detect the environmental hazards your armour protects against | Each round in a room, the room's environmental hazards are listed to the GM |
-| **Avoid Notice** | A Stealth check, at half speed. If you are Avoiding Notice when an encounter starts, you usually roll Stealth for initiative, which also says whether the enemy notices you | Entering a room with people who might notice: Stealth against their Perception DCs (if the Rules Agent agrees). While it is chosen, the character's initiative is set to Stealth |
-| **Scout** | You scout ahead and behind at half speed. At the start of the next encounter every creature in your party gets +1 to initiative (sf2e's "Effect: Scout") | If a fight starts in a room this round, the effect is applied by itself to whoever the Rules Agent says it covers |
-| **Follow the Expert** | You follow an ally who is at least expert in a recurring skill, and add your level to the check, plus +2, +3 or +4 for their rank (sf2e's "Effect: Follow The Expert"). GM Core pg. 41: usually you can then do no other activity | The follower's pick goes with their expert's by itself. The effect gives the bonus |
-| **Defend** | Half speed, shield raised; at a fight's start you have Raised a Shield | Nothing in the room. Shown on the token |
-| **Hustle** | Double speed, for Constitution × 10 minutes | Nothing indoors (§14, question 13) |
+| **Detect Magic** | The spell tells only whether magic is there. Heightened to rank 3 it adds the rank of the strongest, and at rank 4 it pinpoints that source. Nobody overlooks an aura at a room's pace. GM Core pg. 41: it never finds an illusion of equal or higher rank, nor a hazard with a minimum proficiency | Each Detector's first round in a room: "magic here", or nothing, with the rank or the source their spell allows. No roll, and never a list of auras |
+| **Analyze Environment** | With environmental protection or a field scientist's kit, you check your gauges at half speed. You detect by yourself the environmental hazards your armour protects against, and read how severe they are: the heat, and whether there is air. Armour does not protect against smoke (GM Core pg. 43), so smoke is not flagged as a danger, though anybody can see it | The room's heat and air, read to the GM. In a danger round, "I check my gauges" is a task, with no roll ◇ |
+| **Avoid Notice** | A Stealth check, at half speed. If you are Avoiding Notice when an encounter starts, you usually roll Stealth for initiative, which also says whether the enemy notices you. Blend In (Player Core, level 1): Society instead of Stealth in a crowd of ten or more | First entering a room with somebody who might notice: a secret Stealth check against each of their Perception DCs (Society, for a character with Blend In, in a crowd). While it is chosen, initiative is Stealth, and the token says so; the GM may put it back when a fight starts |
+| **Scout** | You scout ahead and behind at half speed. At the start of the next encounter every creature in your party gets +1 to initiative (sf2e's "Effect: Scout", removed after the roll) | If a fight starts in the Scout's room, the effect goes on each person in that room, the Scout included, and on nobody elsewhere ◇ |
+| **Follow the Expert** | You follow an ally who is at least expert in a recurring skill, and add your level to the check, plus +2, +3 or +4 for their rank (sf2e's "Effect: Follow The Expert", which asks for the skill and the rank when it is made). GM Core pg. 41: usually you can then do no other activity | The follower spends the round in their expert's room, and their pick goes with the expert's. A pick anywhere else ends the following for that round. The module makes the effect with the expert's skill and rank filled in, so nobody sees a prompt |
+| **Defend** | Half speed, shield raised; at a fight's start you have Raised a Shield | Nothing in the room. It still counts if a fight starts |
+| **Hustle** | Double speed, for Constitution × 10 minutes | An exploration round: no change, because distance is not what a round limits. A danger round: two moves and no task |
 | **Repeat a Spell**, **Livestream**, **Recharge**, **Install Upgrade** | A spell kept up, footage recorded, a battery charged, an upgrade fitted | Nothing by itself. Shown on the token, for the GM to use |
-| **Skill activities** (Hack, Access Infosphere, Decipher Writing, Repair, Treat Wounds, Gather Information and the rest) | Single tasks | Said by the player in the round, and asked for by the GM from the room's levers, as checks are today |
+| **Skill activities** (Hack, Access Infosphere, Decipher Writing, Repair, Treat Wounds, Gather Information and the rest) | Single tasks | Said by the player in the round, and asked for by the GM from the room's levers, as checks are today. In a danger round, a task |
+
+**One activity at a time,** and a second only when the sheet has one of five feats that say so (§3.1).
 
 ### 2.4 Secret checks
 
@@ -165,7 +199,8 @@ and `foundryvtt/`. The citation style is design/foundry-technical-reference.md's
 | A check whose options include `secret`, rolled by a GM, goes to a GM-only message, unless the world's "secret checks" metagame setting is on | `sf2e.mjs:19208-19209` |
 | That setting is off by default | `sf2e.mjs:114450-114458` |
 | A check's roll reports its degree of success | `sf2e.mjs:19163` |
-| "Effect: Scout" is in the `feat-effects` pack, and "Effect: Follow The Expert" in `other-effects` | `packs/feat-effects`, `packs/other-effects` |
+| "Effect: Scout" (`effect-scout`) and "Effect: Follow The Expert" (`effect-follow-the-expert`) are both in the `other-effects` pack. The first is a +1 to one actor's initiative, removed after the roll; the second asks for a skill and a rank when it is made (rooms-rules.md, questions 9 and 10) | `packs/other-effects` |
+| The five feats that let a second activity run beside the first are in the `feats` pack: `reflexive-hypotheses` (level 5, Galaxy Guide), `always-on-alert` (6, Player Core), `cautious-trespasser` (9, Galaxy Guide), `arcane-adept` (13, Guilt of the Grave World) and `legendary-sneak` (15, Player Core). So is `blend-in` (1, Player Core), which changes Avoid Notice in a crowd | `packs/feats` |
 | Foundry calls the `update<Document>` hook on every client after a change, so a changed `system.exploration` arrives as `updateActor` | `foundryvtt/.../client/data/client-backend.mjs:337` |
 
 ### 3.2 What the module may do, safely
@@ -173,15 +208,21 @@ and `foundryvtt/`. The citation style is design/foundry-technical-reference.md's
 Every change goes through Foundry's Document API, as `design/foundry-module-design.md`'s Safety section requires.
 
 - **Read, always:** each party member's `system.exploration` and the slugs of those items (`search`, `investigate`,
-  `avoid-notice` and so on); their Perception and skill modifiers; the people's Perception DCs from their actors. A
-  change arrives as `updateActor` on every screen, so a token's activity badge is always current.
-- **Write, on the player's word:** a player changes their own activity from their token on the plan, which is an
-  `actor.update({ "system.exploration": [id] })` on their own actor, exactly what their sheet's toggle does. The plan
-  keeps one activity at a time, by GM Core's intent (pg. 38), unless the Rules Agent rules otherwise (§14, question 11).
+  `avoid-notice` and so on); their feats' slugs; their Perception and skill modifiers and ranks; the people's
+  Perception DCs from their actors. A change arrives as `updateActor` on every screen, so a token's activity badge is
+  always current.
+- **Write, on the player's word:** a player chooses their activity on their token on the plan (C147), which is an
+  `actor.update({ "system.exploration": [id] })` on their own actor, exactly what their sheet's toggle does. The
+  sheet stays the truth: a change made on the sheet shows on the token at once. The plan keeps one activity at a time
+  (GM Core pg. 38), and a second only when the sheet has one of the five feats in §3.1, for the pairs that feat allows
+  (rooms-rules.md, question 11).
 - **Write, by the GM's screen, as the rules say:**
-  - Avoid Notice sets the character's initiative statistic to Stealth, and choosing something else puts it back. The
-    token says so ("initiative: Stealth"), so nothing is changed behind anybody's back.
-  - Scout and Follow the Expert apply sf2e's own effects from its packs, and take them off when the activity ends.
+  - Avoid Notice sets the character's initiative statistic to Stealth, and choosing something else puts back what it
+    was. The token says so ("initiative: Stealth"), so nothing is changed behind anybody's back.
+  - When a fight starts in a Scout's room, sf2e's Effect: Scout goes on each person in that room; sf2e takes it off
+    after the roll.
+  - Follow the Expert's effect is made with the expert's skill and rank filled in, and taken off when the following
+    ends.
 - **Roll, on the GM's screen:** a secret check with `traits: ["secret", ...]`, which sf2e itself routes to the GM
   alone. The roll is an ordinary sf2e check, so its chat message carries the outcome, and the roll catcher already
   planned (design/book-follows-the-table.md part 3) records it with the rest.
@@ -228,12 +269,16 @@ sf2e update that breaks one fails `npm test` before it reaches the table.
   stair's **Up** or **Down** ("I go up", which is how a floor is reached, §5); **Stay**, for the room they are in; and
   **Something else**, for anything that is not a room. Something else is always there, by her standing rule for every
   group choice.
-- **Fair, as she asked.** Everybody picks at once, so nobody's turn comes first, and nobody is left out. Whether the
-  players see each other's picks as they arrive is her call (§15, question 1).
-- **Each token shows its activity**: a small badge with the activity's icon, taken from the character's sheet. A
-  player can change it from their token while picking, and it is written to their sheet (§3.2).
-- **Follow the Expert picks itself:** the follower's pick moves with their expert's, unless the player picks
-  otherwise.
+- **How far** (the Rules Agent, question 13): in an exploration round, any found room the token can reach through
+  found ways, however far, or one way into the unknown, which reaches one new room or one new floor. Nobody passes
+  through a room nobody has found. In a danger round, one move: the next room through a found way, or one floor by the
+  stair. A character who Hustles takes two moves and no task.
+- **Fair, as she asked.** Everybody picks at once, so nobody's turn comes first and nobody is left out. Everybody sees
+  the others' picks as they come, and nobody moves until Go (C147).
+- **Each token shows its activity**: a small badge with the activity's icon. A player chooses it on their token while
+  picking, and it is saved to their sheet (C147).
+- **Follow the Expert picks itself:** the follower's pick goes with their expert's. A player who picks elsewhere stops
+  following for that round.
 - **People**: the GM's tokens move when she moves them, at any time.
 
 ### 4.3 It is her choice prompt
@@ -256,19 +301,28 @@ new kind:
 | When | What happens by itself | Who sees it |
 | --- | --- | --- |
 | A token enters a room nobody had entered, through a found way | The room is found and drawn, with its label | Everybody |
-| A token takes a stair to a floor nobody has reached | The floor unfolds (§5) | Everybody |
+| A token takes a stair to a floor nobody has reached, or passes one on the way | The floor unfolds (§5) | Everybody |
 | A found room's people | Their tokens appear, unless the GM has hidden them | Everybody |
-| A Searcher spends their first round in a room that holds hidden things | One secret Perception check against each hidden thing's DC | The GM: who, the total, what it found and what it missed, and what to tell |
-| An Investigator spends their first round in a room with a clue | One secret Recall Knowledge, their best of the skills the room lists | The GM: the degree, and the room's words for it |
-| Somebody Detecting Magic is in a room with magic | Its auras listed, no roll | The GM |
-| Somebody Analyzing their Environment is in a room with an environmental hazard | The hazard listed | The GM |
-| Somebody Avoiding Notice enters a room with people who might notice | Their Stealth against those people's Perception DCs (if the Rules Agent agrees) | The GM |
-| A fight starts in a room this round | Scout's +1 to initiative applied; Avoid Notice's Stealth initiative already set | Everybody, as sf2e shows it |
+| Anybody first enters a room with a hidden hazard that needs no minimum proficiency (any round) | A secret Perception check against its Stealth DC | The GM |
+| A Searcher's first round in a room (an exploration round) | One secret Perception check against every hidden thing there, and every hazard their rank allows. A thing marked *only by a thorough search* waits for their second round there | The GM: who, the total, what it found and what it missed, and what to tell |
+| An Investigator's first round in a room with a clue (an exploration round) | One secret Recall Knowledge, in their chosen skill or their best listed one | The GM: the degree, and the room's words for it |
+| A Detector's first round in a room with magic (an exploration round) | "Magic here", with the rank or the source their spell allows. No roll | The GM |
+| Somebody Analyzing their Environment in a room with heat or bad air (an exploration round) | The gauges' reading | The GM |
+| Somebody Avoiding Notice first enters a room with somebody who might notice (an exploration round) | A secret Stealth check (Society, with Blend In, in a crowd) against each of their Perception DCs | The GM |
+| A fight starts in a room | Scout's effect on each person in the Scout's room; Avoid Notice's Stealth initiative already set; Defend's raised shield | Everybody, as sf2e shows it |
 | A room is found for the first time | The page's cue anchored to that room fires (`@room:<id>`): somebody comes on, a sound, a light | Everybody |
 
-**A find is revealed when she says.** A secret check that finds something puts it on her page with **Reveal**. She
-describes it, and one press draws it on the plan for everybody. A rolled check never draws anything by itself, because
-the moment of telling is hers. Whether some finds should appear without her press is her call (§15, question 2).
+**One look, one roll** ◇. A character gets one secret Perception roll for a room in a round, compared with everything
+they are entitled to notice there: as a Searcher on their first round, every hidden thing and every hazard their rank
+allows; otherwise only a hazard that needs no minimum proficiency. Nobody rolls twice for one look. This is my reading
+of the Rules Agent's questions 3 and 5, for that agent to confirm.
+
+**A find is revealed when she says** (C147). A secret check that finds something puts it on her page with **Reveal**.
+She describes it, and one press draws it on the plan for everybody. A scene's `rooms` entry may be set so that its
+finds appear by themselves. Her other presses are:
+- **Search again, another way:** a second check, for a new approach.
+- **Found, in time:** a calm room's thorough search, granted with no roll.
+- **Seek**, in a danger round, for a token that spends its task on it.
 
 ### 4.5 What she reads
 
@@ -291,14 +345,25 @@ So when she asks "what do you do?", what each answer can find, and why, when and
 | The record of every pick, move, roll and find | The danger's clock, which she sets each round |
 | A cue anchored to a room, when it is first found | Whatever the players think of that the page did not |
 
-### 4.7 Two kinds of round
+### 4.7 Two kinds of round (settled by the Rules Agent)
 
-- **An exploration round**: about ten minutes of the story, by GM Core's step (pg. 34), unless the scene says
-  otherwise. The cells take ten minutes a cell. Exploration activities apply.
-- **A danger round**, where the scene runs "a round at a time" (the Counting House's fire). Whether that is an
-  encounter round, in which activities stop and the GM presses **Seek** for a token instead of Search firing by itself,
-  is the first question for the Rules Agent (§14, questions 1 and 2). The plan shows which kind is running ("Round 3 ·
-  the fire").
+- **An exploration round** is ten minutes, unless the scene says otherwise (GM Core pg. 34; its infiltration
+  subsystem lets a scene set its own, pg. 218). The activities run, and a pick may be any found room the token can
+  reach, however far, or one way into the unknown.
+- **A danger round** is the danger's own step, about a minute ◇: the fire's, which takes a floor's stair or a floor's
+  air each round.
+  - It is a subsystem's round, not an encounter round, as GM Core's chases (pg. 214) and Victory Points against a clock
+    (pg. 206) have.
+  - The activities stop. Each character has **one move** (the next room through a found way, or one floor by the
+    stair) and **one task** (a check, a Seek, carrying something, a word with somebody), with Something else always
+    there.
+  - Search is replaced by a secret **Seek**, which the GM presses.
+  - A character who **Hustles** takes two moves and no task.
+  - What a character was doing before the danger began still counts if a fight breaks out: Scout's bonus, Stealth
+    initiative, Defend's shield.
+- **When it becomes an encounter:** a fight, or a complex hazard whose routine calls for initiative (GM Core pg. 102
+  and pg. 38). Then rooms mode gives way to the fight (§6).
+- The plan shows which kind is running ("Round 3 · the fire"), and the Place piece's first line says which a place has.
 
 ### 4.8 The record of a round
 
@@ -348,8 +413,10 @@ room by room. That is her "much better record of session", for rooms.
 
 ### 5.4 Secret floors
 
-A building may have a floor nobody suspects, such as a cellar under the cellar. Whether a floor may be secret, with no
-label until it is found, or whether every floor is always labelled, as her answer says, is her call (§15, question 3).
+Rarely, and only where `DEPTH.md` says so (C147). A secret floor has no label until something finds it: a hidden way
+up or down, with what finds it, as any hidden thing has (R1's second test holds that). The Counting House's cellar is
+not one: it is found by going down the stair, and only its coal door is hidden (rooms-rules.md §3), so the press, one
+of the scene's three choices, is always on the plan.
 
 ## 6. At the table, from start to end
 
@@ -376,11 +443,22 @@ label until it is found, or whether every floor is always labelled, as her answe
 - **Sheets**: each floor's name above its sheet in letter-spaced small capitals. An unrevealed sheet is the same paper,
   blank but for its name.
 - **Labels**: what each room is for, in the restyle's panel-legend face (`--bi-font-plate`), tan, small capitals,
-  never under 14 px. A second, smaller line holds a condition (SMOKE) or a state (LOCKED, SEARCHED).
+  never under 14 px. A second, smaller line holds a condition (SMOKE) or a state (LOCKED, SEARCHED). A label sits at the
+  room's most open point, the one farthest from its walls, so that a room wrapped round a stair is not labelled on top
+  of the stair (`core/rooms.mjs#labelPoint`). **A stair or a climb is drawn as treads and has no word**: its landing is
+  too small for one, and it is plain to see; its name is on its buttons ("Stair, first floor"). Each flight says only
+  **Up** or **Down** from its drawn end, never where it leads.
 - **Tokens**: circles about 44 px across on a 1080 screen, the character's own token picture ringed in their player's
-  colour, with a small activity badge at the lower right. The GM's people have a thinner tan ring.
-- **Picks**: a player's own pick is a dashed ring of their colour on the place they picked, with a faint copy of their
-  token. When the round closes, the copies become the tokens' destinations.
+  colour, with a small activity badge at the lower right. The GM's people have a thinner tan ring. **A small room
+  shrinks its tokens**, down to about 22 px, before anybody is hidden as "+n" (`core/rooms.mjs#tokenSpots`).
+- **Found in stage one, for stage two's drawing** (the storyboard, `reviews/stagecraft/rooms-stage1/`): at four floors
+  side by side on a narrow screen, a room eight metres wide is about 90 px, narrower than "FRONT OFFICE" at 14 px; and a
+  four-metre kiosk outside cannot hold three tokens. R5 (every label fitting at 14 px on 1280 by 720) is the guard. A
+  real plan keeps its rooms large enough, and stage two measures the room the plan actually gets on her screen and the
+  players'.
+- **Picks**: every pick is a dashed ring in its player's colour on the place picked, with a faint copy of their token,
+  seen by everybody as it comes (C147); a player's own is a little stronger. On Go, the copies become the tokens'
+  destinations.
 - **The room being played** has a bright edge and a little light inside, and the rest dim a little.
 - **Conditions**: smoke a slow grey haze, fire a warm glow, a blocked way a cross, a locked one a small lock. Calm mode
   keeps the colours and drops the movement.
@@ -417,10 +495,11 @@ Two rules follow:
 
 ### 8.2 In DEPTH.md: the rooms table and the Place piece
 
-**The narrative layer: the rooms table, in the scene's story (the Plot Agent's).** The Plot Agent's keyed rooms for
-Chapters 3 and 4 (`story/proposals/C144-chapters-3-and-4.md`) are already tables with the columns Room, What is there,
-Who is there, What happens, Connects to, What can be searched and Starts. This design keeps them, renames two, and adds
-one:
+**Settled by the Paizo Rules and Mechanics Agent** (`design/stagecraft/rooms-rules.md` §2), for the Plot Agent to agree
+through the Boss. Each fact is written once: the story in the rooms table, the mechanics in the Place piece.
+
+**The rooms table, in the scene's story (the Plot Agent's).** It keeps the Plot Agent's own keyed rooms for Chapters 3
+and 4 (`story/proposals/C144-chapters-3-and-4.md`), with two columns renamed and one added:
 
 | Column | What it holds |
 | --- | --- |
@@ -428,52 +507,77 @@ one:
 | **Floor** | *Cellar*, *Ground*, *First*, *Second*, *Top*, *Roof*; *Every floor* for a stair through all of them; *Outside* for a place outside the building; *Outside, every floor* for something like an outside wall |
 | **What is there**, **Who is there**, **What happens** | As the Plot Agent writes them |
 | **Leads to** (was Connects to) | Each place one move away, by its label; *Every floor* for a stair; *by* a named door or a climb (*the quay, by the coal door*); *(hidden)* or *(locked)* after a way that is |
-| **To find** (was What can be searched) | What there is to find, in the story's words. The checks are the mechanics card's |
-| **Starts** | One of: *discovered* (in plain sight, once its floor is reached); *found by going in*; *hidden*, with what finds it; *hidden, its door seen* (the Plot Agent's "glimpsed": the way is found, the room is not); *when the record says* what (the cells) |
+| **To find** (was What can be searched) | What there is to find, named as the card names it ("the coal door", "the slip") |
+| **Starts** | One of: *discovered* (in plain sight, once its floor is reached); *found by going in*; *hidden*, with what finds it in the story's words; *hidden, its door seen* (the Plot Agent's "glimpsed": the way is found, the room is not); *when the record says* what (the cells) |
 
-A room played on its own picture says so in What happens: *on its own picture*.
+A room played on its own picture says so in What happens: *on its own picture*. The table never holds a skill, a DC or
+a degree. A hidden way is a hidden thing of the room it leaves from: the coal door is the cellar's.
 
-**The mechanics layer: the Place piece, in the scene's mechanics card (the Rules Agent's).** `SCENE-MECHANICS.md`
-already has it: "a place keyed room by room", one line for each room. Its lines give each room's mechanics, in the
-card's own syntax:
+**The Place piece, in the scene's mechanics card (the Rules Agent's).**
+- **Its first line**: the place, how many floors and rooms, and what a round is (*a round is ten minutes*, or *a round
+  is the fire's, about a minute*, naming the Hazard or the Clock that drives it).
+- **Then one line for each room**, in the table's order, led by its label. A room with nothing says *Nothing to find.*
+  Under a room, up to five parts:
+  - **Hidden**: each hidden thing and hidden way, with what finds it: a DC in the syntax's words, a Hazard's Stealth DC,
+    a hider's Stealth DC, or a *Knows*, and *only by a thorough search* where that applies;
+  - **Investigate**: a secret Check of the same card, with its skills, its DC and four degrees, the critical failure a
+    false lead;
+  - **Magic**: what Detect Magic shows (magic here, and the strongest's rank and source), or *hidden from detect magic*;
+  - **Environment**: heat, air, radiation, or a Hazard by name;
+  - **Notice**: who there could notice an intruder, by name, whose statblock holds the Perception DC, and *a crowd*
+    where ten or more people stand.
+- The full example, the Counting House's, is in rooms-rules.md §2.
 
-- the checks that find each hidden thing, by Search or by a lever, with their DCs and four degrees;
-- what Investigate can learn there: the skills, the DC, and the words for each degree;
-- the room's magic, for Detect Magic, and its environmental hazards, for Analyze Environment;
-- who there could notice an intruder, for Avoid Notice (their Perception DCs come from their statblocks);
-- and, in its first line, what a round is in this place.
+**The check that holds the two layers together (R1)** is warn-only, by her yes (C149). It has the seven tests of
+rooms-rules.md §2:
+1. the same rooms in both layers;
+2. every hidden thing found by something;
+3. every DC in range;
+4. every Investigate whole;
+5. every name under Notice somebody real;
+6. a round said;
+7. no numbers in the story.
 
-The words of each line are the Rules Agent's to settle (§14, question 14). The parts are what the automation needs.
+It goes into `card.mjs`, with the Place row of `SCENE-MECHANICS.md`, once the Plot Agent agrees the split.
+
+**What the module reads** is not `DEPTH.md`, which is not shipped, but the page's `## Rooms`. The Book Agent carries
+the Place piece's five parts there (§8.3), and R2 holds them to it.
 
 ### 8.3 On the GM Book page
 
-The Book Agent's page gains one section, `## Rooms`, and one kind of line, `room:`:
+The Book Agent's page gains one section, `## Rooms`, and one kind of line, `room:`. In the page's own style, and for
+the Book Agent to settle:
 
 ```md
 ## Rooms
 place: at-counting-house
 arrive: the paper stall
-round: the fire
+round: the fire, about a minute
+finds: on her press
 
 ### The cellar {#cellar}
 floor: cellar
-starts: found by going in
+starts: discovered
 leads: the stair; the quay, by the coal door (hidden)
-here: A seal press bolted to the floor, with the Directorate's crest in its casting.
-find: the coal door | search standard | knows: A Tug-Yard Hand | tell: A coal door, behind the press, to the quay.
-find: the slip | lever: read-the-slip
+here: A seal press bolted to the floor, with a crest in its casting.
+hidden: the coal door | perception 18 | knows: tug-yard-hand | reveals: coal-door | tell: A coal door behind the press, to the quay.
+investigate: the press | crafting, society | 16 | (critical success) | (success) | (failure) | (critical failure: a false lead)
+environment: heat, rising; air, thin
 ```
 
 - **The `{#id}`** is the label made into an id by rule (*The cellar* gives `cellar`), the same rule the tests apply to
   `DEPTH.md`, so nobody chooses ids by hand.
-- **`find:`** lines carry what the automatic checks need: what is found, by what (a search and its DC, a Knows, a lever),
-  and what to tell. They come from the Place piece; R2 holds them to it.
+- **The five parts** of the Place piece become five kinds of line: `hidden:` (what, by what DC or Knows, what it
+  reveals on the plan, and what to tell), `investigate:`, `magic:`, `environment:` and `notice:`. They are what the
+  automatic checks need. R2 holds them to the Place piece.
+- **`finds:`** at the head is the scene's setting for finds: *on her press* (the usual), or *by themselves* (C147).
 - **`room:` on the page's other pieces** (levers, people, cues, landings) groups them under their rooms. A person's
   `room:` is where they are when the scene opens.
 - **The ticks** get one key for each room, `room:<id>`. A cue anchored `@room:<id>` fires when that room is first found,
   by the same machinery as the stage following the Book.
 - **The keys**, at the head of `## Rooms`: **Show the rooms** and **Back to the stage**; **Where do you go?** and
-  **Go**; on each room **We're here**, **Reveal**, and **Play this room** where it has a stage.
+  **Go**; on each room **We're here**, **Reveal**, **Search again, another way**, **Found, in time**, **Seek** (in a
+  danger round), and **Play this room** where it has a stage.
 
 ### 8.4 In the stage's data
 
@@ -505,14 +609,16 @@ find: the slip | lever: read-the-slip
 
 | Test | What it holds | Where | Built by |
 | --- | --- | --- | --- |
-| **R1** | A rooms table reads: every room has its floor, its ways and how it starts; ways name rooms of the same place or an outside place, and go both ways; every hidden thing has what finds it; labels short and unique on a floor; one label, one room, at one place. Its Place piece has a line for every room with something to find | `story/tools/card.mjs` | the plot tools' owner |
-| **R2** | The page's `## Rooms` matches its scene: the same rooms, floors, ways and starts; every `find:` matches the Place piece; every person's `room:` matches who is there | beside the Book's page tests | Book Agent |
+| **R1** | The two layers of `DEPTH.md` agree: the rooms table and the Place piece, by rooms-rules.md §2's seven tests. Warn-only, by her yes (C149) | `story/tools/card.mjs` | the Rules Agent, once the Plot Agent agrees |
+| **R2** | The page's `## Rooms` matches its scene: the same rooms, floors, ways and starts; its five kinds of line match the Place piece; every person's `room:` matches who is there | beside the Book's page tests | Book Agent |
 | **R3** | The plan matches the page: a shape for every room on each of its floors, an opening for every way, of the right kind and hidden alike; nothing more | `test/rooms-plan.test.mjs` | Stagecraft and Scene |
 | **R4** | The stage matches both: its plan exists; each room on its own picture has its stage; the plan's place is in `ledger/places.md` | `test/rooms-plan.test.mjs` | Stagecraft and Scene |
 | **R5** | The plan is drawable: rooms inside their floor's outline, none overlapping, doors on shared walls, exits on the outline, every label fitting at 14 px on a 1280 by 720 screen, the outline within 15% of the map's footprint | `test/rooms-plan.test.mjs` | Stagecraft and Scene |
-| **R6** | Stagecraft's rules: reachability through landings and found ways; what a pick may target; floors unfolding by the stair and on the way; a player's view never holding anything unfound (serialised and searched) | `module/stagecraft/test/rooms.test.mjs` | Stagecraft and Scene |
-| **R7** | The round and the activities: a round opens, takes one pick per player and Something else, and closes into moves; each activity triggers exactly what §4.4 says, once where it should be once; a secret check is always secret | `test/rooms-round.test.mjs` | Stagecraft and Scene |
-| **R8** | The sf2e contract of §3.4 | `test/sf2e-exploration-contract.test.mjs` | Stagecraft and Scene |
+| **R6** | Stagecraft's rules: reachability through landings and found ways; what a pick may target in each kind of round; floors unfolding by the stair and on the way; a player's view never holding anything unfound (serialised and searched) | `module/stagecraft/test/rooms.test.mjs` | Stagecraft and Scene |
+| **R7** | The round and the activities: a round opens, takes one pick per player and Something else, and closes into moves; each activity triggers exactly what §4.4 says, once where it should be once; one look, one roll; a secret check is always secret | `test/rooms-round.test.mjs`, `test/rooms-explore.test.mjs` | Stagecraft and Scene |
+| **R8** | The sf2e contract of §3.4 | `test/tier3-sf2e-exploration-contract.test.mjs` | Stagecraft and Scene |
+
+R3 to R5 wait for the first real plan. The prototype builds R6 to R8 (§13).
 
 ### 8.7 What changes in the team's line (TEAM.md, for the Boss)
 
@@ -526,46 +632,56 @@ find: the slip | lever: read-the-slip
 
 ## 9. The case: the Counting House, in the Plot Agent's rooms
 
-*Episode Six. The rooms are the Plot Agent's, from `story/proposals/C144-chapters-3-and-4.md`; what I add is how they
-play on the plan. Their reading of where the cellar starts is theirs to confirm (below).*
+*Episode Six. The rooms are the Plot Agent's, from `story/proposals/C144-chapters-3-and-4.md`; the rules are the Rules
+Agent's, from rooms-rules.md; what I add is how they play on the plan.*
 
-**The rooms.** The paper stall (outside, discovered). The street door, with its three brass plates (ground,
-discovered). The stair, the one stair through every floor, with Mr. Nezu coughing on it with his deed box (every floor,
-discovered). The ledgers' floor (first, discovered). The wager room, with Abacus who will not leave his book (top,
-discovered). The cellar, with the press and its slip, and the coal door to the quay (hidden: a Tug-Yard Hand knows the
-coal door). The outside wall, its drainpipes and every floor's window, which a mitflit recruit can climb unseen
-(outside, every floor, hidden). The fire takes a floor's stair or a floor's air each round, and the cellar burns last.
+**The rooms.**
+- The paper stall (outside, discovered).
+- The street door, with its three brass plates (ground, discovered).
+- The stair, the one stair through every floor, with Mr. Nezu coughing on it with his deed box (every floor,
+  discovered).
+- The ledgers' floor (first, discovered).
+- The wager room, with Abacus, who will not leave his book (top, discovered).
+- The cellar, with the press and its slip (cellar, discovered once somebody goes down), and its coal door to the quay
+  (hidden: a Tug-Yard Hand knows it).
+- The outside wall, its drainpipes and every floor's window, which a mitflit recruit can climb unseen (outside, every
+  floor, hidden).
 
-**One question for the Plot Agent.** Their table says the cellar starts hidden, with the Tug-Yard Hand's coal door. On
-the plan I read it as: the cellar is found by going down the stair, like any floor, and it is the coal door, its way to
-the quay, that is hidden until a Tug-Yard Hand says so, or somebody finds it. If they mean the cellar itself is hidden
-(nobody knows the building has one), it is a secret floor (§5.4).
+The fire takes a floor's stair or a floor's air each round, and the cellar burns last.
 
-**How it plays.**
+**The cellar** (settled, rooms-rules.md §3). It is found by going down the stair, like any floor, and only its coal door
+is hidden. That door is a secret door of the place, at the scene's level DC. It is found by a Seek in the fire (or a
+Searcher's first round there, before it), and a Tug-Yard Hand knows it with no roll. A secret cellar would hide one of
+the scene's three choices.
 
-1. The scene opens on its own picture, the building from the street at night. Rooms mode: four sheets, CELLAR, GROUND,
-   FIRST, TOP. GROUND is drawn: the street door, the stair's foot with **Up** and **Down**, the paper stall outside.
-   Mr. Nezu's token is on the stair. If a recruit was at the evening's wager, their token is already on TOP, and TOP is
-   drawn, because they are in it.
-2. The plan says "Round 1 · the fire". The GM presses **Where do you go?**. Two players pick **Up**. One picks **Down**.
-   One picks the stair, to take Mr. Nezu's box. The mitflit recruit's player picks Something else and says they go up
-   the outside. One stays at the paper stall.
-3. **Go.** The tokens move together. FIRST unfolds from the stair's landing as two tokens pass it, and the ledgers'
-   floor appears. The cellar unfolds as one token goes down, with the press in it. The GM reveals the outside wall for
-   the climber, and that token goes up it.
-4. **By itself:** the recruit in the cellar is Searching. Their secret Perception check is rolled against the coal
-   door's DC, and her page says what they found. She describes what they found; **Reveal**, and the coal door is drawn in
-   the cellar wall, with its flourish. If the cellar recruit is a Tug-Yard Hand, the door is on her page
-   before any roll, as theirs to tell.
-5. **Resolve:** she presses **We're here** on the ledgers' floor, then the stair, then the cellar, then the wall, asking
-   each what they do. Abacus's refusal is played on the plan, because it is short and in the smoke: no stage of its own.
-6. **The fire moves:** she sets SMOKE on FIRST and blocks the stair's landing above it. Everybody sees who is cut off,
-   and the climber's way down the wall is now the one way down from TOP.
+**How it plays: the fire's rounds are danger rounds** (one move and one task each, no activities, Seek in place of
+Search).
+
+1. The scene opens on its own picture, the building from the street at night (the Midjourney Agent's, from `ART.md`).
+   Rooms mode: four sheets, CELLAR, GROUND, FIRST, TOP.
+   - GROUND is drawn: the street door, the stair's foot with **Up** and **Down**, the paper stall outside.
+   - Mr. Nezu's token is on the stair.
+   - If a recruit was at the evening's wager, their token is already on TOP, and TOP is drawn, because they are in it.
+2. The plan says "Round 1 · the fire". The GM presses **Where do you go?**. Everybody sees the picks arrive:
+   - two pick **Up**, and one picks **Down**;
+   - one picks the stair, to take Mr. Nezu's box;
+   - the mitflit recruit's player picks Something else, and says they climb the outside;
+   - one stays at the paper stall.
+3. **Go.** The tokens move together, one move each:
+   - FIRST unfolds from the stair's landing as two tokens reach it, and the ledgers' floor appears with it.
+   - The cellar unfolds as one token goes down, with the press in it.
+   - The GM reveals the outside wall for the climber, whose token goes onto it.
+4. **Tasks.** The recruit in the cellar spends their task on a Seek. The GM presses **Seek**, a secret Perception check
+   is rolled against the coal door's DC, and her page says what it found. She describes it; **Reveal**, and the coal
+   door is drawn in the cellar wall, with its flourish. If that recruit is a Tug-Yard Hand, the door is on her page
+   before any roll, theirs to tell.
+5. **Resolve:** she presses **We're here** on the ledgers' floor, then the stair, then the cellar, then the wall,
+   asking each what they do. Abacus's refusal is played on the plan, because it is short and in the smoke: no stage of
+   its own.
+6. **The fire moves:** she sets SMOKE on FIRST and blocks the stair's flight above it. Everybody sees who is cut off,
+   and the climber's way up the wall is now the one way to TOP.
 7. Round 2, and so on, to the end. The record holds every round. The finished plan, with the stair blocked above the
    first floor, is the story of the night.
-
-Whether the fire's rounds are encounter rounds, in which Search does not fire and she presses **Seek** for a token
-instead, is the Rules Agent's (§14, questions 1 and 2). The plan works either way.
 
 ## 10. The other shapes in the Plot Agent's list
 
@@ -588,9 +704,17 @@ instead, is the Rules Agent's (§14, questions 1 and 2). The plan works either w
 **Stagecraft**, a module of its own, knows plans, floors, rooms, ways, tokens and picks, and never the Book, sf2e or
 Kurose. The boundary test holds it.
 
-- `core/rooms.mjs`, pure: the sheets laid out in the room the screen leaves; reachability through found ways and
-  landings; what a pick may target; floors unfolding, on arrival and on the way; conditions on a room, a landing or a
-  floor; token places in a room, clear of its label; the player's view, with everything unfound left out.
+- `core/rooms.mjs`, pure (**built in stage one**): the sheets laid out in the room the screen leaves; reachability
+  through found ways and landings; what a pick may target; floors unfolding, on arrival and on the way; conditions on a
+  room, a landing or a floor; token places in a room, clear of its label; the player's view, with everything unfound
+  left out. Its words are generic (plan, floor, room, landing, way, token), with nothing of the campaign in it.
+  - A position is a **landing**, `room@floor`. A stair or an outside wall is one room with a landing on each floor it
+    reaches, and the file makes its flights itself.
+  - A player's screen knows a way into the unknown only by its number (`way:<n>`), in a pick, an option or the view, so
+    no id names a room nobody has found. The GM's view has every id.
+  - `targetsFor`, `resolveMoves`, `reveal`, `setWayState`, `setCondition`, `placeToken`, `setFocus`, `viewFor`,
+    `layoutSheets`, `labelPoint`, `tokenSpots`, `checkPlan`; every one returns a new state and changes nothing it is
+    given.
 - `foundry/rooms.mjs`: the plan as an SVG layer above the stage's canvas and below Foundry's own windows, in the open
   middle the deck already measures; the dark wash; the unfolding; clicks and the GM's right-click menu. While the plan
   is up the cards are hidden (each card's `setShown`, as the deck does), the view goes home and stays, and the stage
@@ -602,12 +726,19 @@ Kurose. The boundary test holds it.
 
 **The adventure:**
 
-- `core/rooms/round.mjs`, pure: the round, as a kind of the choice prompt: open, picks, Something else, close into
-  moves, and the resolve order.
-- `core/rooms/explore.mjs`, pure: given the page's rooms, the tokens' places and activities, and what each has already
-  tried where, the checks to roll and the facts to show (§4.4); and, given a degree, what it finds.
+- `core/rooms/round.mjs`, pure (**built in stage one**): the round, as a kind of the choice prompt, using its own
+  core (`openPrompt`, `applyPromptPick`, `promptTally`, `settlePrompt`): open, picks (refused with a reason when the
+  character cannot make them), Something else, Follow the Expert's picks, close into moves, and the resolve order. Its
+  buttons name a stair's landing by its floor ("Stair, first floor"), a flight by the floor it reaches when a player
+  may see that floor ("Up the stair to the first floor"), and a way into the unknown only as a way.
+- `core/rooms/explore.mjs`, pure (**built in stage one**): given the page's rooms, the tokens' places and activities,
+  and what each has already tried where, the checks to roll and the facts to show (§4.4); and, given a total and the
+  die, what it finds, by Player Core's degrees (pg. 393). It also holds one activity at a time and the five feats, Scout's
+  cover, Follow the Expert's effect, Stealth initiative, and the GM's presses (Seek, Search again, Found, in time).
 - `foundry/rooms/explore.mjs`: reads the activities (§3.2), rolls the secret checks through sf2e's own statistics, sets
-  Stealth initiative, applies sf2e's effects, and writes the record.
+  Stealth initiative, applies sf2e's effects, and writes the record. A secret check is rolled with the `secret` trait
+  (sf2e keeps only action traits, and `secret` is one: R8 holds it) and with the GM-only message mode as well, so it
+  stays secret even if a trait were ever dropped.
 - The page's `## Rooms` parse, its keys and the round's prompt (the Book Agent's), and the bridge between them and
   `api.rooms`.
 
@@ -626,87 +757,87 @@ before any live Foundry check.
 - **So rooms mode costs less than the stage it covers.** The bench measures it on SwiftShader as a relative number. Her
   real GPU is measured only with her OK.
 
-## 13. The prototype, before anything is built for real
+## 13. The prototype (approved, 28 November)
 
-On the bench and in the local Foundry only (the playtest rig on 30100, one holder at a time), never on her live world,
-with screenshots at every step. The Boss pauses the auto-sync before step 1.
+On the bench and in the playtest rig on 30100 only, never on her live world and never on the local world on 30000.
+The rig is held by this agent alone for the prototype, until it reports. Rendering is on the CPU (SwiftShader); her
+GPU is used only with her OK, since she games on it. The bundle is rebuilt before every Foundry check. The auto-sync
+was paused by the Boss before step 1. Each stage stops for the Boss's commit, with screenshots it can show her.
 
-1. **Pure first** (a day): Stagecraft's `core/rooms.mjs`, and the adventure's `round.mjs` and `explore.mjs`, with R6
-   and R7's tests, on a test fixture of the Counting House's shape (four floors, a stair through all of them, an outside
-   wall, a hidden coal door), never shipped. R8's contract test.
-2. **On the bench** (a day): the plan over a stand-in stage picture. Screenshots at 1920 by 1080 and 1280 by 720: rooms
-   mode in; a round's picks; **Go** and the moves; a floor unfolding from its landing; a hidden door revealed; smoke on a
-   floor and a blocked landing; the cards' key; rooms mode out. And the drawing rate under the plan.
-3. **In the rig, as the GM and two players** (a day), with two test recruits who have the activities on their sheets:
-   a round on both players' screens; one Searching in a room with a hidden door, the secret check on the GM's screen
-   alone and nothing on the players'; **Reveal** reaching both; one Avoiding Notice, and their initiative statistic
-   Stealth; a reload in the middle of a round; **Play this room** and back; the record afterwards.
-4. **Her look**: the screenshots to the Boss for Ingram, with her four questions.
-5. **Then for real**, after the rules questions are answered and the forms agreed: the Book Agent's `## Rooms`, R1 to
-   R5, and the first real scene with rooms, a scene at a time down the line.
+1. **The pure cores and their tests** (stage one):
+   - Stagecraft's `core/rooms.mjs`;
+   - the adventure's `core/rooms/round.mjs` and `core/rooms/explore.mjs`;
+   - R6 and R7's tests, on a test fixture of the Counting House's shape (four floors, a stair through all of them, an
+     outside wall, a hidden coal door), never shipped;
+   - R8's contract test against the local sf2e tree.
+   The Place piece's final syntax is the Rules and Plot Agents' to settle, so the prototype reads its own fixture, in
+   the shape of §8.3's page lines.
+2. **On the bench** (stage two): the plan over a stand-in stage picture. Screenshots at 1920 by 1080 and 1280 by 720:
+   - rooms mode in;
+   - a round's picks, seen as they come;
+   - **Go** and the moves;
+   - a floor unfolding from its landing;
+   - a hidden door revealed;
+   - smoke on a floor and a blocked flight;
+   - the cards' key;
+   - rooms mode out.
+   And the drawing rate under the plan, against without it.
+3. **In the rig, as the GM and two players** (stage three), with two test recruits who have the activities on their
+   sheets:
+   - a round on both players' screens;
+   - one Searching in a room with a hidden door, the secret check on the GM's screen alone and nothing on the players';
+   - **Reveal** reaching both;
+   - one Avoiding Notice, with their initiative statistic set to Stealth;
+   - an activity chosen on a token and seen on the sheet;
+   - a reload in the middle of a round;
+   - **Play this room** and back;
+   - the record afterwards.
+4. **Her look**: the screenshots to the Boss for Ingram.
+5. **Then for real**, once the forms are agreed: the Book Agent's `## Rooms`, R1 to R5, and the first real scene with
+   rooms, a scene at a time down the line.
 
-## 14. Questions for the Paizo Rules and Mechanics Agent
+## 14. The rules, as the Rules Agent answered them
 
-Each is in plain words, with the rule it rests on. The design takes whatever the answers are.
+The fourteen questions are answered in `design/stagecraft/rooms-rules.md` (6cb78bdb), looked up, never recalled. This
+design follows them. In short:
 
-1. **How long is a round in a rooms scene?** GM Core says exploration time can be counted in steps of about ten minutes
-   (pg. 34). Is one exploration round ten minutes, or does each scene say?
-2. **A danger that runs "a round at a time".** The Counting House's fire takes a floor's stair or air each round. Are
-   those encounter rounds, so that exploration activities stop and the GM uses Seek, Stride and Interact, or longer
-   steps in which activities still apply?
-3. **Search, once per room?** GM Core says the GM rolls a free secret check for a Searcher when they come across a
-   hidden thing in a place that stands out, and that a second chance needs a different approach (pg. 42). Is it right
-   to roll one secret check for each Searcher, the first round they spend in a room, and to need the GM's press ("search
-   again, another way") for a second?
-4. **The DC of a hidden thing** (a secret door, a slip inside a press, a cache): set by the level-based DC table, by our
-   syntax's words (standard, hard), or, for a hazard, by its own Stealth DC?
-5. **Several Searchers in one room:** a secret check each, each compared to every hidden DC there?
-6. **Investigate in a room:** may the module roll each Investigator's best skill among those the room lists, once per
-   room? And what does a critical failure give: a false clue, as Recall Knowledge's does?
-7. **Detect Magic in a room:** does a character Detecting Magic learn every magic aura in a room they spend a round in,
-   with no roll, except what GM Core excludes (hazards with a minimum proficiency, illusions of equal or higher rank,
-   pg. 41)?
-8. **Avoid Notice on entering a room with people:** roll the character's Stealth then, against those people's
-   Perception DCs, and is that roll secret? And should the module set their initiative statistic to Stealth while it is
-   chosen, since Player Core says they usually roll Stealth for initiative?
-9. **Scout, when the party is split:** if a fight starts in one room, does the +1 to initiative go to the whole party,
-   or only to those with the Scout?
-10. **Follow the Expert:** must a follower spend the round in their expert's room? And is sf2e's own Effect: Follow The
-    Expert the whole of the bonus, so the module only applies it?
-11. **One activity at a time:** sf2e's sheet lets a character tick several activities at once. GM Core says activities
-    say what a character is focusing on, so nobody does everything at once (pg. 38). Should the plan allow only one, and
-    are there feats that allow two?
-12. **Analyze Environment and smoke:** does it detect the fire's smoke and its danger by itself? GM Core says armour's
-    environmental protections do not protect against smoke (pg. 43), and the activity detects the hazards the armour
-    protects against.
-13. **How far a pick can go:** in an exploration round, any found room the token can reach, however far, or only the
-    next one? In a danger round, how many rooms is a move? And does Hustle change either?
-14. **The Place piece's syntax:** the words for each room's line in the mechanics card (§8.2): the checks for its hidden
-    things, Investigate's skills, DC and degrees, its magic, its environmental hazards, and who could notice an
-    intruder. Yours to settle with the Plot Agent.
+| Question | The answer | In this design |
+| --- | --- | --- |
+| 1. An exploration round | Ten minutes, unless the scene says otherwise | §4.7 |
+| 2. A danger round | The danger's own step, about a minute ◇; not an encounter round; one move and one task, no activities; Seek replaces Search | §4.7 |
+| 3. Search once per room | Yes, each Searcher's first round in a room, against every hidden thing; a second chance needs another way; *only by a thorough search* on a second round; **Found, in time** in a calm room. And a hazard with no minimum proficiency is checked for everybody who enters | §2.3, §4.4 |
+| 4. A hidden thing's DC | The level-based DC for a thing hidden by the place; a hazard's own Stealth DC; a hider's Stealth DC; a creature's Stealth DC | §8.2 |
+| 5. Several Searchers | A secret check each, each against every DC; what any finds is found | §4.4 |
+| 6. Investigate | Once per Investigator per room; the player's chosen skill wins, the best listed is the default; a critical failure is a false lead | §2.3, §4.4 |
+| 7. Detect Magic | "Magic here" or nothing, with the strongest's rank at spell rank 3 and its source at rank 4; never a list | §2.3, §4.4 |
+| 8. Avoid Notice | A secret Stealth check on entering, against each Perception DC; Stealth initiative while chosen; Society with Blend In in a crowd | §2.3, §3.2, §4.4 |
+| 9. Scout | Only those in the Scout's own room ◇ | §2.3, §3.2 |
+| 10. Follow the Expert | The follower stays in the expert's room; sf2e's effect is the whole bonus, with skill and rank filled in | §2.3, §3.2, §4.2 |
+| 11. One activity | One; a second only with one of five feats | §3.1, §3.2 |
+| 12. Analyze Environment | Not smoke through armour; the gauges give heat and air | §2.3 |
+| 13. How far a pick goes | Any found room in an exploration round, or one way into the unknown; one move in a danger round; Hustle two moves and no task | §4.2 |
+| 14. The Place piece | Settled: five parts under each room, and a first line that says what a round is | §8.2 |
 
-## 15. Questions for Ingram
+Two corrections it made are folded in: Detect Magic never lists auras (§2.3), and both effects are in
+`packs/other-effects` (§3.1). One reading of mine is left for it to confirm: one look, one roll (§4.4).
 
-Each in plain words, with what it changes. My recommendation comes first.
+## 15. Her answers (C147)
 
-1. **Seeing each other's picks.** When you open a round, should the players see each other's picks as they make them,
-   or only when you press Go? Seeing them lets them plan together, as your choice prompt does today, where picks are
-   public. Hiding them stops anybody simply following the first player to pick. *I recommend seeing them as they come,
-   since your table talks its plans over anyway, with everybody moving at once when you press Go.*
-2. **Finds that appear by themselves.** When a Searching recruit's secret check finds a hidden door, should it appear on
-   the plan only when you press to reveal it, after you have described it, or by itself at once? *I recommend your
-   press, so the moment of telling stays yours, with a setting for scenes where you would rather it happened by
-   itself.*
-3. **Secret floors.** May a building have a floor that is not labelled until it is found, such as a cellar nobody
-   suspects, or should every floor always be labelled, as you said? *I recommend allowing it, rarely, only where
-   `DEPTH.md` says so.*
-4. **Choosing an activity on the plan.** Should each player choose their exploration activity from their token on the
-   plan, where everybody can see it, written to their sheet, or only on their character sheet? *I recommend on the
-   plan, so the table sees at a glance who is Searching and who is Avoiding Notice, and your sheet stays the truth.*
+She pressed the four recommended answers on 28 November:
 
-Decided as small calls, unless she says otherwise: what the six find in a building stays found on later visits; a
-room's label is what it is for, the same in every scene at that place; floors run from the lowest at the left to the
-highest at the right.
+1. **Picks are seen as they come**, and everybody moves together on Go (§4.2).
+2. **A find from a secret check is drawn on the plan only on her press**, after she has described it, with a setting
+   for scenes where finds appear by themselves (§4.4, §8.3).
+3. **A secret floor only rarely**, where `DEPTH.md` says so (§5.4).
+4. **Each player's activity is chosen on their token** on the plan and saved to their sheet, the sheet being the truth
+   (§3.2).
+
+And on the Rules Agent's proposal (C149), "Yes, warn-only": a check that holds a scene's two layers of rooms together,
+which warns and never fails (§8.2).
+
+Small calls, decided unless she says otherwise: what the six find in a building stays found on later visits; a room's
+label is what it is for, the same in every scene at that place; floors run from the lowest at the left to the highest
+at the right.
 
 ## 16. Not in this design, and later
 
@@ -719,7 +850,25 @@ highest at the right.
 
 ## 17. Where this stands
 
-Researched and designed, not built. Waiting for the Boss's review, and for the Boss to route: §14 to the Paizo Rules and
-Mechanics Agent; §8.2 to the Plot Agent and the Rules Agent (the rooms table and the Place piece), with §9's one
-question on the cellar; §4.3 and §8.3 to the Book Agent (the round's prompt and the page); §7 to the CSS / Style Agent;
-§8.7 to the Boss; and §15 to Ingram. When it is approved, the next step is §13 step 1, after the auto-sync is paused.
+The design is researched and answered (C146, C147, C149; rooms-rules.md), and the prototype is approved.
+
+**Stage one, the pure cores and their tests, is built** (28 November), waiting for the Boss's commit:
+- **Stagecraft's `core/rooms.mjs`**, with R6: 28 tests on the test house (`module/stagecraft/test/rooms-fixture.mjs`),
+  among them a leak check that serialises a player's view after every step and finds nothing unfound in it. A
+  scratch check proved the leak check can fail: run on the GM's view, it finds 21 leaks.
+- **The adventure's `core/rooms/round.mjs` and `core/rooms/explore.mjs`**, with R7: 10 and 17 tests
+  (`test/rooms-round.test.mjs`, `test/rooms-explore.test.mjs`). One of them runs a whole round on the test house
+  through all three cores: picks, Go, a Searcher's secret look, her reveal, and the door it opens.
+- **R8**, `test/tier3-sf2e-exploration-contract.test.mjs`: 8 tests against sf2e 1.4.1.
+- **A storyboard** of what the cores compute (`reviews/stagecraft/rooms-stage1/storyboard.png`): three moments, from a
+  player's view. Drawing it found four defects, each fixed where it was and held by a regression test:
+  - three landings of one stair all labelled "Stair";
+  - every flight drawn as "Down";
+  - tokens hidden as "+n" in a small room;
+  - a label set on top of a stair.
+
+Stage two, the bench, comes next, after the commit. Waiting elsewhere, and routed by the Boss:
+- the rooms table and the Place piece, for the Plot Agent and the Rules Agent to agree (§8.2), and then R1;
+- the page's `## Rooms` and the round's prompt, for the Book Agent (§4.3, §8.3);
+- the plan's look, for the CSS / Style Agent (§7);
+- TEAM.md's four lines, for the Boss (§8.7).
