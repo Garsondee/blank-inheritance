@@ -10,8 +10,18 @@
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-/** The darkest a card goes (a card in the blackest corner is still a card you can read), and how much of the colour it takes on. */
-export const GRADE = Object.freeze({ floor: 0.4, gain: 1.25, tint: 0.5, lift: 0 });
+/**
+ * How a card takes the painting's light. `floor`: the darkest it goes, in the blackest corner (still a card you can read).
+ * `knee`: the painting's brightness from which a card stands at its full brightness; below it the card dims smoothly to
+ * the floor, so only truly dark ground (a night street, a tunnel) dims a card, and any lit ground leaves it bright.
+ * `tint`: how far it leans to the colour of the light there.
+ * Was { floor 0.4, gain 1.25, tint 0.5 }: a straight line that left every card on a sunlit market at two thirds of its
+ * brightness (Ingram, C159: "is it just me or are the cards quite dark? It would help them to pop if they weren't so dark").
+ */
+export const GRADE = Object.freeze({ floor: 0.55, knee: 0.32, tint: 0.3 });
+
+/** 0 at 0, 1 from 1 on, easing in and out between. */
+const smooth = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
 
 /** A grid of 0..1 colours from an image's RGBA bytes (already small: the caller shrinks it). */
 export function gridFromPixels(data, w, h) {
@@ -55,7 +65,7 @@ export function lightAt(grid, fx, fy, { strength = 1 } = {}) {
   const face = colourAt(grid, fx, fy - 0.09);
   const c = [0, 1, 2].map((i) => (feet[i] + face[i]) / 2);
   const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  const exposure = clamp(GRADE.floor + GRADE.gain * lum + GRADE.lift, GRADE.floor, 1);
+  const exposure = GRADE.floor + (1 - GRADE.floor) * smooth(lum / GRADE.knee);
   const peak = Math.max(c[0], c[1], c[2], 1e-3);
   const lean = GRADE.tint * clamp(peak / 0.12, 0, 1);       // almost-black has no colour to lean towards
   const out = c.map((v) => exposure * (1 - lean * (1 - v / peak)));

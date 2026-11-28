@@ -38,6 +38,17 @@ test("a card takes the colour of the light: cold in teal, warm in amber", () => 
   assert.ok(amber[2] < amber[0], `amber: blue below red (${amber})`);
 });
 
+test("a card on lit ground stands at full brightness, and only dark ground dims it, never below the floor (Ingram, C159: the cards should pop, not be \"quite dark\")", () => {
+  const flat = (v) => grid(4, 4, () => [Math.ceil(v * 255), Math.ceil(v * 255), Math.ceil(v * 255)]);
+  const at = (v) => lightAt(flat(v), 0.5, 0.5)[1];
+  assert.ok(at(GRADE.knee) > 0.999, "lit ground at the knee: the card as drawn");
+  assert.ok(at(0.6) > 0.999, "a sunlit street: the card as drawn");
+  assert.ok(at(0.22) >= 0.85, `a shaded midday street keeps a card bright (${at(0.22).toFixed(2)}; it was 0.67)`);
+  assert.ok(at(0.08) <= 0.7 && at(0.08) >= GRADE.floor, `a night street or a tunnel still dims it (${at(0.08).toFixed(2)})`);
+  assert.ok(at(0.22) - at(0.08) >= 0.2, "day and night stay plainly apart");
+  for (let v = 0; v < 1; v += 0.05) assert.ok(at(v + 0.05) >= at(v) - 1e-9, "brighter ground never gives a darker card");
+});
+
 test("it follows the painting under the card, and strength 0 is no grading", () => {
   const g = grid(8, 2, (x) => (x < 4 ? [20, 20, 20] : [240, 240, 240]));
   assert.ok(lightAt(g, 0.1, 0.9)[0] < lightAt(g, 0.9, 0.9)[0]);
