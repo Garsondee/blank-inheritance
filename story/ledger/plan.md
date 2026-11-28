@@ -323,6 +323,11 @@ beat: The things go for a locked cold room at Croglang Works, and for exactly wh
 ## B1.C4 · Chapter 4 · Irregular
 kind: chapter
 
+## B1.C4/the-world-answers · The world answers
+kind: note
+key: yes
+beat: What every power in the city saw of the refit week, what each makes of it, and what each does next, in its own voice. The Lance stays at the Rock, and the city asks why. The last week is built from the answers, and one scene in it is new: the Soldier's word.
+
 ## B1.C4/the-ready-room · The ready room
 kind: scene
 
