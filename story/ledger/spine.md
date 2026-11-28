@@ -696,7 +696,7 @@ told: P1.11
 
 ## E-first-on-the-rock · The four open the door and go down
 when: 4771-07 | Erastus 4771
-what: The four row out to the Rock, and find under a great sealed door a shaft that nobody on the coast has ever known was there. They go down. One of them is a mitflit, so the doors open. At the bottom they find the dig face and hundreds of bodies that are not dead: tall, blue, and nothing like the mitflits they know. They lay the second vial there and carve a warning over the last door
+what: The four row out to the Rock, and find under a great sealed door a shaft that nobody on the coast has ever known was there. They go down. One of them is a mitflit, so the doors open. At the bottom they find the dig face and hundreds of bodies that are not dead: tall, blue, and nothing like the mitflits they know. They lay the second vial there and carve a warning over the last door, on huge granite blocks, in every language they can write
 leaves: The sleepers go on the books as *Inventory, cold. Inert.*
 mark: ◆ · ● the warning
 told: P1.11, F4, F6

@@ -4,14 +4,15 @@
 November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-one-read-2026-11-26.md`) and her four
 answers (C144, in the rants archive word for word).*
 
-**Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Step 2 (R4) is
-done (e61b3291), and step 1 (7e0fdd8d). **Step 3 is done** (e2ad825c), and **step 4** (c5c64d14). **Step 5
-(R5) is done**, written on her C150, by `tools/edition/r5-world-answers.mjs`, and waits for the Boss's commit. Then 6
-and 7.
-Step 3: the whole of Chapter 3 is cut (both episode headings, one rename), Episode Five is deepened, and
-Playing the enemy is written (D192, locked). Step 4, deepening Episode Six, is next, once the Map Agent has said
-what "the canal" behind Croglang Works is. Each keyed scene's rooms follow in a round of their own once the rooms'
-form (C145) is agreed.
+**Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Steps 1 to 5 are
+done: step 1 (7e0fdd8d), step 2, R4 (e61b3291), step 3 (e2ad825c), step 4 (c5c64d14) and step 5, R5 (0414499e).
+**Round A** comes between 5 and 6, out of her C150 and C151: why the island keeps its best at home, carried
+through Book One, and the warning over the vault's last door restored in her words
+(`tools/edition/round-a-the-rock-first.mjs`). It waits for the Boss's commit. Then 6 and 7.
+Step 3 cut the whole of Chapter 3 (both episode headings, one rename), deepened Episode Five, and wrote Playing
+the enemy (D192, locked). Step 6 cuts Chapter 4 into Episodes Seven and Eight the same way, with one rename, and
+deepens Seven; step 7 deepens Eight, with the Soldier's word (a new D). Each keyed scene's rooms follow in a round
+of their own once the rooms' form (C145) is agreed.
 If the weekly limit stops me in the middle of a step, this line says which step and how far.
 
 ---

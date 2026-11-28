@@ -984,9 +984,39 @@ thousands more in the sealed halls above, switched off. These are the High mitfl
 Three decisions were made at the bottom of that shaft, and the island your players walk on is built from them.
 
 The sleepers stayed where they lay, because it was already the coldest, driest and safest place in the world. The
-second vial of fuel was laid down beside them, under a warning carved over the last door. The nine great round
-cells near the top, which the diggers had built for their machines, became cells for the Gifts. And almost nobody
-was told. On the Directorate's books three thousand people are a single line: *Inventory, cold. Inert.*
+second vial of fuel was laid down beside them, behind the last door of what the island now calls Cold Storage.
+Over that door, and on huge granite blocks arranged before it, the four carved a warning in every language they
+could write between them. The nine great round cells near the top, which the diggers had built for their machines,
+became cells for the Gifts. And almost nobody was told. On the Directorate's books three thousand people are a
+single line: *Inventory, cold. Inert.*
+
+The warning reads the same in each of its languages:
+
+> This place is a message... and part of a system of messages... pay attention to it!
+>
+> Sending this message was important to us. We considered ourselves to be a powerful culture.
+>
+> This place is not a place of honor... no highly esteemed deed is commemorated here... nothing valued is here.
+>
+> What is here was dangerous and repulsive to us. This message is a warning about danger.
+>
+> The danger is in a particular location... it increases towards a center... the center of danger is here... of a
+> particular size and shape, and below us.
+>
+> The danger is still present, in your time, as it was in ours.
+>
+> The danger is to the body, and it can kill.
+>
+> The form of the danger is an emanation of energy.
+>
+> The danger is unleashed only if you substantially disturb this place physically. This place is best shunned and
+> left uninhabited.
+
+(Why those words. The four knew exactly what the fuel had done in 4721, and they wrote for whoever would come
+after them, in whatever tongue that person spoke, and long after anybody remembered why. The words are an homage
+to the warnings that people in our own world have written for places that must never be disturbed. Your old
+players carve them in Flashback 6. The six read them on the ride down in Book Two, and learn what is behind the
+door. In Book Three everybody in the deepest vault stands under them, and nobody there dares strike a blow.)
 
 Then they struck a bargain with the court of Minkai. The Directorate told the court the truth about the prophecy.
 Minkai gave it the Rock, and nothing but the Rock, and made one condition of its own: on the day, the city is to
@@ -1814,6 +1844,8 @@ people round it; the island; the city; Kamo-ya; and the keeper of the stone, in 
 
 - **The makers' weapons hold, and do not kill** (S-weapons-hold). *The table and the six learn it:* Book IV,
   Chapter 14: The Waking. *The world:* Book V, Chapter 20.
+- **The last vial lies under the Rock** (S-vial). *The table and the six learn it:* Book II, Chapter 8: Down. *The
+  world:* Book IV, Chapter 13: A city that knows.
 - **Three thousand sleepers under the Rock** (S-sleepers). *The table learns it:* Book II, Chapter 8: The grey
   building. *The six:* Book III, Chapter 12: The empty cradle. *The world:* Book IV, Chapter 14: The Waking.
 - **The keeper of the stone** (S-keeper). Told whole in the profile of the keeper of the stone. *The table and the
@@ -1903,6 +1935,8 @@ own.
 <!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **What she keeps to herself, and when it comes out.** The secrets she holds, or is.
 
+- **The last vial lies under the Rock** (S-vial). *The table and the six learn it:* Book II, Chapter 8: Down. *The
+  world:* Book IV, Chapter 13: A city that knows.
 - **Three thousand sleepers under the Rock** (S-sleepers). *The table learns it:* Book II, Chapter 8: The grey
   building. *The six:* Book III, Chapter 12: The empty cradle. *The world:* Book IV, Chapter 14: The Waking.
 - **Why small blue people mend the drains** (S-door-keepers). *The table and the six learn it:* Book I, Episode
@@ -2031,6 +2065,8 @@ about how the city treats mitflits, and keeps what she does to herself.
 - **The ship under the Rock, and who buried it** (S-second-ship). *The table and the six learn it:* Book II,
   Chapter 8: Down. *The world:* Book IV, Chapter 13: A city that knows.
 - **Who dug the Shaft** (S-shaft). *The table and the six learn it:* Book II, Chapter 8: Down. *The world:* never.
+- **The last vial lies under the Rock** (S-vial). *The table and the six learn it:* Book II, Chapter 8: Down. *The
+  world:* Book IV, Chapter 13: A city that knows.
 - **Three thousand sleepers under the Rock** (S-sleepers). *The table learns it:* Book II, Chapter 8: The grey
   building. *The six:* Book III, Chapter 12: The empty cradle. *The world:* Book IV, Chapter 14: The Waking.
 - **The four caused the first rift** (S-four-caused). *The table learns it:* four of your players already know it,
@@ -2627,6 +2663,8 @@ Sora.
 <!-- built: kept (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **What he keeps to himself, and when it comes out.** The secrets he holds, or is.
 
+- **The last vial lies under the Rock** (S-vial). *The table and the six learn it:* Book II, Chapter 8: Down. *The
+  world:* Book IV, Chapter 13: A city that knows.
 - **Who the four founders are** (S-founders). Told whole in the profile of the four founders. *The table learns
   it:* Book I, Episode One: Intake Medicals. *The six:* Book III, Chapter 12: The list. *The world:* never.
 - **The Lid, and the Glass Shoal** (S-lid). *The table learns it:* Book II, Chapter 8: Down. *The six:* Book III,
@@ -4115,7 +4153,9 @@ knows teaches it, and each card that changes with the count names this rule.
 - **Its numbers.** One for a bad day; three and run home; seven's the red count; twenty's the end. The rhyme is
   older than the rule of 4798, from the years when all twenty were counted: its twenty is the day that every bell
   rings, the Dawnflower with them. On a three the Duty Lance is at one hour's notice, with its crews in the mess;
-  on a nought it stands down altogether.
+  on a nought it stands down altogether. From the third day the Deputy Director keeps it on the island whatever
+  the count, at five minutes for the Rock and never for the city: the most it sends to a call is one machine, to
+  watch (Chapter 2's world answers).
 - **In the rules.** The count is never rolled. It is the story's, set day by day, and the GM reads it out. What
   changes with it in a scene is written in that scene's own card, never here.
 - **What it keeps back.** What a nought can mean is the story's secret, and no card may let a check find it before
@@ -6726,11 +6766,15 @@ fight itself. A watcher whom the six could never have noticed is a cheat, and th
 - **The Deputy Director.** *I have two boxes for a thing in the sky, and I ticked the smaller one, aloud, in front
   of the people it concerns. I will not punish six recruits for being right, and I will not reward them for
   disobeying. So I keep them busy, I keep them off a firing point, and I read what they write.* He posts the
-  official line, forbids Section Nine to speak to the papers, puts the Duty Lance at an hour's notice whatever the
-  count, and answers a police sergeant's question with a stores audit. *If they obeyed:* *I will not punish six
-  recruits for obeying me, and the city will not forgive them for it. I can at least see that they are not
-  wasted.* The rest is the same. **The six:** It is all on the board, and they do the audit's lifting. They cannot
-  shift the line. What they say to the papers, and write in the report, is what he weighs.
+  official line, forbids Section Nine to speak to the papers, and answers a police sergeant's question with a
+  stores audit. He keeps the Duty Lance on the island whatever the count, at five minutes for the Rock and never
+  for the city: the most it sends to a call is one machine, to watch, and that only because its Captain asks. In
+  public the Lance stays home because the island comes first. The true reason is what lies under the Rock
+  (S-vial), and the thing that stood up out of the channel onto his own range beach without a minute's warning.
+  *If they obeyed:* *I will not punish six recruits for obeying me, and the city will not forgive them for it. I
+  can at least see that they are not wasted.* The rest is the same. **The six:** It is all on the board, and they
+  do the audit's lifting. They cannot shift the line. What they say to the papers, and write in the report, is
+  what he weighs.
 - **Major Hesk, who is Plot.** *Last spring I declared the Event by the book, and there was nothing. On the third
   I waited for a count, and there was something. Give me a section at five minutes, and give me the rule in
   writing.* He gets one, and it is Section Four. He calls Section Nine as well, because Wren asks him to. **The
@@ -8862,9 +8906,11 @@ noticed is a cheat, and this story does not keep any.
   which Mr. Ibuki brings with a bow. The tip for it came over lunch from a gentleman at the steelworks. *If the
   tug yard was broken,* he knows that his tugs are gone, and asks nobody why. **The six:** Mr. Ibuki and a folder.
   The radio, and the date. Asked well about the tugs, he still says only that he needed them.
-- **The papers.** *The market held*, or *the market ran*, and the porter's name, and the mayor's photograph. *If
-  the dozen were taken,* every paper prints *summoners*. All three want the six for Sports Day, by their name if
-  they have one. **The six:** Reporters at the gate again. The order not to speak still stands.
+- **The papers.** *The market held*, or *the market ran*, and the porter's name, and the mayor's photograph. And
+  they ask again what the Lance is for: the Young One stood at the edge of the fish market in a Lance machine,
+  with his hatch open, and did not fire. *If the dozen were taken,* every paper prints *summoners*. All three want
+  the six for Sports Day, by their name if they have one. **The six:** Reporters at the gate again. The order not
+  to speak still stands.
 - **Bell Street.** *No count, no claim,* says the clerk behind the grille: the market was a nought as well. The
   queue is longer than it was. Three doors down, the bookmaker's nightly wager on tomorrow's count is the busiest
   it has ever been. **The six:** The queue, and whatever they told it. Whoever plays the evening's wager at the
@@ -9587,8 +9633,8 @@ the range. He needs it to go home believing that the island is worth another yea
 six. On Saturday, look like something worth paying for. And when they are asked about the third day, be careful
 what they hand to people who are looking for a reason to stop.
 
-He does not tell them to lie. He tells them what is at stake: the budget, the Duty Lance at an hour's notice,
-Hulda Brack's shop, the school. Then he asks what they intend to say.
+He does not tell them to lie. He tells them what is at stake: the budget, the Duty Lance at five minutes for the
+Rock, Hulda Brack's shop, the school. Then he asks what they intend to say.
 
 (He is the administrator, an ally and a stern boss at once, and what he asks of the six is always about keeping
 the Directorate, or the city, from falling down. He is right about the money. He is also doing, politely, what
@@ -10491,7 +10537,7 @@ If some of the six went one way and some another, every voice answers each recru
 | Three things went for a cold room at Croglang Works, and two hundred workers came out, or did not all come out | Two hundred workers, the gatehouse, and every paper | *Two hundred out*, or the number, and who pulled them out. Section Four's two machines sat down in the crane track |
 | A shape the size of a house was seen under a tarpaulin, for one breath | Whoever was in the east shed's wall when it broke | Nothing. Nobody who saw it can say what it was |
 | A hamper and six letters came from W. Croglang | The hangar | Nothing in the city. On the island, whether anybody ate |
-| The Duty Lance did not leave the island all week, and Section Nine was made Duty Section | The island, and then the city | Where was the Lance? Why does the island keep its best at home? |
+| At the Works Yard the Duty Lance only watched, and Section Nine was made Duty Section | The island, and then the city | Where was the Lance? Why does the island keep its best at home? |
 | No bell rang for the Works Yard | The hill, and every wireless set | No count, no claim, again |
 
 (Why the Lance stays home, for you. Two things keep it on the Rock. The city is too big to know where to be: a
@@ -10742,6 +10788,12 @@ exactly what six recruits in the island's leftovers did that her Lance has never
 the hand, and means it. **Bonfire Kessel** still calls them the plumbers, and buys the first round. And **Lance
 Six**, whom the papers call the Young One, is the easiest company of the three, and has already been kind to them
 more than once.
+
+(Why the Lance is still in its ready room. The order of the day keeps it on the island whatever the count, at five
+minutes for the Rock and never for the city: the most it sends to a call is one machine, to watch. If anybody asks
+Captain Oshiro why the Lance sits on a rock while recruits answer the city's calls, she gives them the island's
+answer, that the island comes first, and does not pretend to like it. That is the official half, and all she has
+been told. The true half is under the Rock (S-vial), and the six learn it on the ride down in Book Two.)
 
 (If they turned Nozomi in. The Young One is perfectly civil to the six, as he has been since, and never easy. He
 shakes the hand of whoever reported her, and lets go first.)
@@ -11644,8 +11696,8 @@ Sumida, who wants nobody hurt on this street again. A file of temple guards is c
 with their own eyes a thing their gods cannot. The garrison is at the tram depot, never asked. Three companies of
 stewards are in the side streets, about a hundred people who have waited their whole lives for exactly this. And
 the Duty Lance is on the island with its engines warm, waiting to be told whether tonight, for the first time in
-its history, it walks into the city. If it does, it walks one machine short. Lance Six has reported a fault, and
-afterwards no fitter can find it.
+its history, it walks into the city to fight. If it does, it walks one machine short. Lance Six has reported a
+fault, and afterwards no fitter can find it.
 
 The lamp oil is Manako's chemical. As the lanterns catch, four things rise among the kneeling people.
 
@@ -13745,6 +13797,12 @@ were built for this hole. And somebody else says the other thing: we did not dig
 (Whoever put a hand on the door at pump watch knows the black glass of the upper half, and has stood in it
 before.)
 
+Halfway down, the cage passes a gallery mouth, and the lamp catches the last door of Cold Storage, and the huge
+granite blocks before it, cut with the same words in language after language. The engineer riding with them reads
+it aloud, as it is read to every new face on this ride (Part One, section 11, gives the words; read them in full).
+Then he tells them what is behind it, because officers who ride this cage are told: the second vial of the fuel
+that opened the first rift. That is why the island keeps its best machines at home.
+
 At the bottom there is a working face, and in the rock, a hull. Through a lens, the thing from the sky is packed
 round it like frost round a pipe.
 
@@ -13758,7 +13816,9 @@ armoured convoy goes down to the vaults, and an official who has been refused an
 slip a word: the Lid.
 
 (What is learned here. The six and your table see the ship, and the call it has made, and that the island reads
-their messages. Your table hears of the Lid; the six hear a word, and what it is waits for Book Three.)
+their messages. And they learn the true half of why the Lance stays home: the last vial lies behind the door they
+rode past (S-vial). The city does not know, and the six may not tell it. Your table hears of the Lid; the six hear
+a word, and what it is waits for Book Three.)
 
 (The Book's answer is the picture at the bottom of the shaft. Nobody is doing it. A pair of eyes has found the
 ship it crossed the world for, and cannot get in.)
@@ -14119,8 +14179,10 @@ known since Intake Medicals. The world never does.)
 
 The evening before, your players go down the lower levels of the Rock: a maze built against an invasion, a gallery
 where the Shadow presses close, and at the bottom a dig face, and hundreds of tall blue bodies in rows. One of
-them can tell the others that these are not dead. They lay down a vial, and carve a warning over the last door, in
-their own words: the danger is unleashed only if this place is disturbed.
+them can tell the others that these are not dead. They lay down a vial, and carve a warning over the last door,
+and on the granite blocks before it, in every language the four can write between them: the nine lines of Part
+One, section 11. Give your old players the words, and let them read the nine lines aloud in turn, as their
+founders cut them.
 
 ### Three parties underground
 
@@ -14129,7 +14191,8 @@ That same night, in the present, three parties go down into the deepest vault.
 Manako, accused and out of time, sends his people to break the Lid before morning, because he believes it is the
 weapon that will turn his city into a field of craters. Mr. Croglang's people go down for fuel. And the six go
 down for the truth, with a mitflit beside them, because the old doors open for a mitflit. Nobody in that dark
-dares strike a blow, because of what is carved over the last door, and your old players carved it.
+dares strike a blow, because of what is carved over the last door, and your old players carved it: the warning of
+Part One, section 11, in every language the four could write, over all their heads.
 
 (The mitflit beside them is Pip, if Pip is a friend, or one of the six, if one of them is a mitflit, or Anabala.)
 

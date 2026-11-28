@@ -68,6 +68,18 @@ pays: The first hard proof that somebody was here before the founders.
 rests: E-camp-on-rock, E-first-on-the-rock, E-gen-one
 mark: ◆ D35
 
+## S-vial · The last vial lies under the Rock
+truth: The second vial of the ship's fuel, the only fuel within ten thousand miles, lies behind the last door of Cold Storage under the Rock, beside the three thousand sleepers, under the warning that the four carved in several languages on huge granite blocks. It is what the Directorate guards. It keeps its best machines on the island for fear that the things from the sea will reach it, and tells the city only that the island comes first. Kurose does not know that the chemical behind the first rift is stored beside it. By the end of Book Three the cradle is empty: the fitter took it.
+cover: The island comes first.
+holders: the four · the senior Directorate · the Council · Evangeline · Baldwin.
+table: B2.C8/down
+six: B2.C8/down
+world: B4.C13/a-city-that-knows
+roads: B1.C2/the-world-answers, B1.C4/the-world-answers, B1.C4/the-ready-room, F6, B3.C12/three-parties-underground, B3.C12/the-empty-cradle
+pays: The Directorate guards the wrong door: by the end of Book Three the cradle is empty, and the fitter is not surprised. And when the city learns what was kept beside it, the island loses what trust it had left.
+rests: E-first-on-the-rock, E-second-vial
+mark: ◆ C150, C151 (the warning, her words of 24 October)
+
 ## S-sleepers · Three thousand sleepers under the Rock
 truth: About three thousand High mitflits are switched off in Cold Storage: the branch that walked across the world and dug. They are not dead. Forty-one were stolen on Whale Night and woken without their memories. Those are the old hands, whose tiny weapons Kurose's gangs carry.
 cover: One line in the Directorate's books: "Inventory, cold. Inert."
