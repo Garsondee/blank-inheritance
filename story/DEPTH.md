@@ -69,8 +69,9 @@ behind a door. The campaign ends by opening it.
 
 - **The thing in the sky** (the Watcher). A ship's lost eyes. It means no harm, and it learns from whatever the
   six do.
-- **Manako.** The kind old chemist at the corner table. He founded the cult the city fears. He is right about what
-  he has seen, and spreads nothing false about it, though he will lie to keep his people safe.
+- **Manako.** The kind old chemist at the corner table, and the most driven man in the city. He founded the cult
+  the city fears. He is right about what he has seen, and spreads nothing false about it, though he will lie to
+  keep his people safe.
 - **Mr. Croglang**, who is **Baldwin**. Charming, and the least redeemable person in the story. He wants a place
   among the gods.
 - **Evangeline, the fitter.** The six's prickly, outspoken friend, who tells them the harsh truth about how the
@@ -1666,6 +1667,10 @@ What he could do was stop asking first. The circle became Cicada. "Friends" came
 venues and a great still, which has poured Sap into the sky day and night since the autumn. He does not look
 closely at what they want in return. A share of every batch goes up a pipe he has never seen.
 
+Of its hundred, about twenty-five are its hard core, and its officers now, under the four lieutenants. Most of
+them were in Bell Street that night. They saw the violence, and they saw the first thing the sky had ever shown
+the city, and it only made them surer. They are his closest, and the strongest people Cicada has.
+
 (Baldwin owns the roofs that Cicada meets under, so he is Manako's landlord, and the landlord is young for the
 first time in two centuries, which is why he can step out. Baldwin is a corrupting force, and not a patron. He
 does not care whether Cicada wins. He wants the still. And he wants the city frightened, because frightened people
@@ -2388,10 +2393,24 @@ founders, above.
 
 <!-- /built -->
 
-**Who he is.** A kind old chemist, who keeps the corner table at Shigure-an, his tea house, and founded Cicada.
+**Who he is.** A kind old chemist, who keeps the corner table at Shigure-an, his tea house, and founded Cicada. He
+is kind, and he is driven. For forty years he has worked himself to the bone at one goal, to make the city see
+what is in its sky, and where others would have bent he has stood up for himself: before six hundred scientists
+who ruined him, and through his circle's trial. He regrets his rash choices, and the first of them most: the night
+in 4879 when a trusting thing came near him and he struck at it with fire. He is sixty-two, grey and robust, a
+broad, vigorous man and no frail old gentleman, and he is larger in a room than anybody expects. His teas and
+remedies do more than a chemist's should, and whatever else he can do, he has never shown anybody.
 
 **What he wants.** To be asked a real question, and the city to see what is in its sky before the Directorate
 decides what to do about it.
+
+**What he does for the crime lords.** He makes them what they ask, chemicals, processes and powders, with one line
+that they all know: nothing that can only hurt. Acid to burn through a vault door, yes; anything to use on a
+person, never. Inks and fixatives for the forgers he makes gladly, and street drugs never. The crime lords know
+that he finds out how his work is used, and for now they use it without violence. That will not always be so. Each
+of their jobs uses a different compound of his, so the trail of them leads back to him in the end. Its first link
+is the forgers' ink in the Counting House's cellar, in Book One, and its end is the corner table, in Book Two
+(S-manako).
 
 <!-- built: told (plot.mjs profiles writes this from the ledger; do not edit it) -->
 **Where the story tells it.**
@@ -4838,6 +4857,10 @@ A clerk stamps it at a grilled counter: Mr. Seki, from the registry, who hums, a
 mood. On the benches, waiting their turn, sit the other first-years, Section Eight: Thunderclap Mitsu, loudly;
 Ren, writing on something; and Lark. The staff are whispering about a pilot who walked out.
 
+(Ask each player, as their recruit fills in the form, whether they write anything on it that is not true. Write
+down what each says, and keep it: a lie on an Intake form is something the island can find out later, and
+something you can pay off.)
+
 A skeleton in a white coat takes their blood, one at a time, and tells each of them alone that the screen came
 back irregular, nothing to worry about. His badge says MORDANT. He does everything left-handed. His right cuff is
 buttoned over nothing, and if anybody asks, he says that it went its own way a long time ago, and that he does not
@@ -4915,7 +4938,8 @@ Four (What irregular means).)
   compliment. From now on that player sees the green ink first. *Who heard clean.* If one of the six was made, and
   the six compare their words, one heard a different word; nobody can say why, and it is a road to what irregular
   means. *Who was told privately.* A hidden recruit has the doctor for a friend, and he keeps their secret always.
-  *Who refused.* The doctor writes *deferred*, and asks once more at the second queue.
+  *Who refused.* The doctor writes *deferred*, and asks once more at the second queue. *Who lied on the form,* and
+  what: kept, to be paid later.
 - **Kept back.** Each recruit's word, and who is hiding: nobody hears another recruit's word unless that recruit
   tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their
   player chooses (D161).
@@ -5475,8 +5499,9 @@ finished explaining. He was sent for the same bubble, forty-two years ago. He sh
 take the docket at its word, and file a real requisition for a real glass vial, which is an expensive part and
 must be countersigned by a desk above the one that sent them. He writes it out for them on the back of their own
 docket, in his careful chemist's hand, and they need only sign. He is warm and funny and talks too much about
-chemistry, and he is the kindest person they have met all day. He will not be paid. Tell me how it went, he says.
-That is the price.
+chemistry, and he is the kindest person they have met all day. He is bigger than they expected, too: a broad,
+grey, vigorous man of sixty-two, with a chemist's scarred hands, who fills the corner he sits in and laughs from
+the chest. He will not be paid. Tell me how it went, he says. That is the price.
 
 On a shelf beside the window is a small household shrine: a photograph of a woman laughing, a cup of tea, still
 warm, and a folded paper umbrella. He does not point at it and he does not hide it. If somebody asks, she was his
@@ -9970,7 +9995,10 @@ not the one the six came for.
 press is the Directorate's own: condemned, and written off as scrap twelve years ago, on a slip initialled N. The
 clerk is Mr. Nezu, the Bookkeeper: the last of Manako's four lieutenants, who was a teller in Abadar's bank until
 he looked through a lens. He came for Cicada's own accounts, and they are in that box. He knows that the circle
-has a landlord. He has been careful not to learn who.)
+has a landlord. He has been careful not to learn who. And the permits pass because of their ink. Beside the press
+is a shelf of inks and a tray of powders that no printer in Kurose sells, made by a chemist who works for the
+crime lords and will make them anything except a thing that can only hurt (Part One, Manako's profile). It is the
+first link of a trail: a different compound at each of their jobs, which ends, in Book Two, at the corner table.)
 
 (Who lit it. Mr. Pell. A raid would have given the police the ledgers, and the ledgers lead upward. A fire gives
 the police ashes. It also gives the Tally Men a debt that they cannot pay, which a new counting house in the same
@@ -10020,6 +10048,9 @@ before the fire, and the ledgers burn: **spared**, and he knows who warned him.)
   does not forget.
 - **They go to the cellar first.** The press is bolted down, too heavy to move, and the slip is pasted inside its
   cover. Reading it costs the round that somebody else needed.
+- **They take a sample from the shelf by the press.** The island's labs can tell them what it does: it is a
+  fixative that lets ink take a seal and pass the Directorate's tests, beautifully made, and nobody in Kurose
+  sells it. Who makes it, nothing in Book One says.
 - **They report the man in grey gloves.** Inspector Sumida writes it down, and a sergeant visits the stall.
   Nothing comes of it. Mr. Pell hears of it at lunch, and is pleased to have been noticed by the right people.
 - **They are not there that night.** It burns. The police find ashes and a press at dawn, and the six read about
@@ -10032,8 +10063,9 @@ Fish-Market Family recruit has played Abacus's game since they were small, and h
 Orderly brings the coughing out in the right order. A mitflit recruit (D182) can go up the outside of the building
 by the drainpipes, which nobody else can, and is not seen doing it.)
 
-**What can be found, given or taken.** *Abacus's thanks,* if he and his book came out: the evening's whole pot,
-paid out to the section, because a bookmaker pays his debts first. *The ledgers,* as evidence. *Cicada's
+**What can be found, given or taken.** *A phial of the forgers' ink,* from the shelf by the press, if somebody
+thinks to take one: the first link of a trail. *Abacus's thanks,* if he and his book came out: the evening's whole
+pot, paid out to the section, because a bookmaker pays his debts first. *The ledgers,* as evidence. *Cicada's
 accounts,* if they searched the box. *A fireman's axe and smoke hood,* from the brigade, for whoever went up the
 stair twice. *Mr. Pell's gifts,* if they waited at the stall, or asked at the works: one each, left with the
 seller or sent down, and each exactly right.
@@ -10054,10 +10086,10 @@ for whoever carries a kobold and his book down a stair that is already alight.
   Three when he could ruin them. *The trade:* **broken**, **spared**, or **third**. *The press:* **seen**, and the
   initial on its slip read, or not. *The man in grey gloves:* **noticed**, if anybody asks the newspaper seller,
   and **waited for**, with his parcel, if they go back to the stall.
-- **Kept back.** Nobody dies in the fire, Abacus included, whatever the six choose to save. Croglang's name:
-  nothing in the building carries it, because who pays for the Slope is Book Two's (S-broom). Mr. Pell: nothing
-  ties him to the fire but a seller's word and a pair of gloves, and no roll learns more than his intentions
-  (S-broom).
+- **Kept back.** Nobody dies in the fire, Abacus included, whatever the six choose to save. Whose ink it is:
+  nobody in the building names him (S-manako). Croglang's name: nothing in the building carries it, because who
+  pays for the Slope is Book Two's (S-broom). Mr. Pell: nothing ties him to the fire but a seller's word and a
+  pair of gloves, and no roll learns more than his intentions (S-broom).
 
 ### Scene 3 · The ambush
 
@@ -13271,7 +13303,7 @@ and the secrets keep the times their records give them.)
 | --- | --- | --- |
 | The Mind's Eye | Each answer about the bells, and *nobody told me*; where each spent the night; any glimpse | The Errand's tea room; Bell Street |
 | The Road In | *Who heard which bell*; *who saw the tug*; *who reported it*; *who was kind to the knight*; *whose home is in Kurose* | The drain; Slack Water; the tug yard; the Point; the gate book on the third day; the tram stop |
-| Intake Medicals | *Who read the note*; *who took it*; *who asked about the hand*; *who heard clean*; *who was told privately*; *who refused* | The green ink, from then on; What irregular means; the second queue; the doctor's friendship |
+| Intake Medicals | *Who read the note*; *who took it*; *who asked about the hand*; *who heard clean*; *who was told privately*; *who refused*; *who lied on the form* | The green ink, from then on; What irregular means; the second queue; the doctor's friendship |
 | Assembly | *Each player's face*; *the first name in Vetch's book*; *a recruit who walked out*; *Mitsu*, paid or collecting; *Wren's ear* and *Brack's eye*; *the question that was asked*; *the three plates* and *the gap* | The Hearing; the Canteen; every scene in which that face speaks first |
 | First Period | *Who groaned*; *who asked why* | Bell Street; Mister Ota, at a back-street show |
 | Kit Issue | *Straight* or *bluffed*, for each; *what Nobu found them*; *a refused docket* | The refit's second answer; the stores audit; Banba's slip; the Hearing; the audit, in Book Three |
@@ -15518,8 +15550,8 @@ holds it: D163, D171.
 
 *People.*
 
-**Manako's fire** (31 October, 1 and 21 November; decided 28 November). For Book One, in a round of its own: his
-profile, and the voice he speaks in. The ledger holds it: C154.
+**Manako's fire** (31 October, 1 and 21 November; decided 28 November). Done: his profile, the Book's people at
+the top, and the Errand, where the six first meet him. The ledger holds it: C154.
 
 "Manako could be considered the main antagonist but he is not meant to be a typical TTRPG villain. I'm hoping to
 make a rounded human man who regrets their rash life choices, who stands up for themselves when others might bend
@@ -15530,8 +15562,8 @@ than life, a bit more fantasy". He is kind and driven at once. DEPTH.md opens hi
 kindness stays, because it is why the city underestimates him, and the round adds the drive, the regret and the
 strength. His new picture is made from your words.
 
-**Manako's chemistry for the crime lords** (31 October; kept 28 November). For Book One's crimes, and Book Two.
-The ledger holds it: C154.
+**Manako's chemistry for the crime lords** (31 October; kept 28 November). Begun: its rule is in his profile, and
+its first link in the Counting House's cellar; the rest is for Book Two. The ledger holds it: C154.
 
 "he'll provide them with chemicals, processes, powders and generally he'll do anything for them but will steer
 clear of explosives, acids or anything which can only harm. He might provide acid to burn a hole in a vault door,
@@ -15541,8 +15573,7 @@ a trail, and it must not reach him before the table and the six may learn who he
 Two (S-manako). Its first links can be laid in Book One's crimes. It sits beside the one standing order he fills
 for Baldwin.
 
-**Cicada's hard core** (31 October; kept 28 November). For Book One, with Manako's round. The ledger holds it:
-C154.
+**Cicada's hard core** (31 October; kept 28 November). Done: Part One, section 14. The ledger holds it: C154.
 
 "Cicada is a cult of around 100 members, a small number of about 25 are very hard core and are officers", and "the
 core of people who were there that day will be Manako's closest allies and henchmen, some of them will be the most
@@ -15591,8 +15622,8 @@ D169.
 not their fault if a mad pilot does it but people might still point and laugh and they lose some HP before the
 first frame scale combat."
 
-**The lies on the forms** (18 October; kept 28 November). For Book One, Intake Medicals, a sealed scene, so the
-line goes in with a note. The ledger holds it: C154.
+**The lies on the forms** (18 October; kept 28 November). Done: Book One, Intake Medicals. The ledger holds it:
+C154.
 
 "I might ask players if any of their characters write down lies on their forms which IS something we can use
 later." Intake Medicals implies it, but the GM never asks. The scene gains one line for the GM, and the record of
