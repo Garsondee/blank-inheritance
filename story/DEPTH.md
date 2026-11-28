@@ -720,17 +720,20 @@ In that time the rift crossed Kortos. It moved in fits and starts, and changed d
 wherever it turned it left a splinter of itself standing open in a field or a village street. A council of the
 island's powers and their neighbours came together to oversee the fight. Help arrived from the whole region:
 priests, wizards and sorcerers, the finest of their generation, and those who stood guard over them while they
-worked. They tried wards. They tried counter-workings. They tried to clear the country in its path. One thing
-after another failed. A moving, changing vortex can only be held by people standing close to it, and it dragged
-them in as they worked, one after another, each of them knowing what had happened to the last. By the end it had
-taken about three thousand nine hundred people, and it was at the walls of Absalom.
+worked. They tried wards. They tried counter-workings. They tried to clear the country in its path, and mostly
+they did. It wiped out whole villages that were in its way, their houses, wells and orchards with them, and left
+bare earth where they had stood, but most of their people had gone before it came. One thing after another failed.
+A moving, changing vortex can only be held by people standing close to it, and it dragged them in as they worked,
+one after another, each of them knowing what had happened to the last. By the end it had taken about three
+thousand nine hundred people, and it was at the walls of Absalom.
 
-It cut through a temple of Pharasma without slowing. At dusk on the eighteenth it reached the holy ground of a
-temple of Sarenrae that stands in the fields under the city's walls, and the other gods allowed her to do what
-gods almost never do: stand in the world herself. She took hold of it. She did what a goddess would do with any
-great working of magic, which is to grip it and bind it. But the makers' work is not magic. It is older than the
-gods, outside anything a god's power can take hold of, and it does not know what a goddess is. It took her arm,
-the way it takes everything. She held on with the other.
+It was big enough to damage a cathedral: it tore open the side of Pharasma's cathedral, in the fields outside the
+walls, without slowing. At dusk on the eighteenth it reached the holy ground of a temple of Sarenrae that stands
+in the fields under the city's walls, and the other gods allowed her to do what gods almost never do: stand in the
+world herself. She took hold of it. She did what a goddess would do with any great working of magic, which is to
+grip it and bind it. But the makers' work is not magic. It is older than the gods, outside anything a god's power
+can take hold of, and it does not know what a goddess is. It took her arm, the way it takes everything. She held
+on with the other.
 
 Afterwards she said that she could still feel her fingers. Her followers believed her. Everybody else wondered,
 politely, whether a goddess could suffer from a phantom limb.
@@ -3186,9 +3189,11 @@ when somebody misses an evening, the house rules, and who a recruit can be. It a
 them what their recruit hopes for and fears.
 
 (The terms it settles. No recruit dies unless the player chooses it (D148). Levels come by milestone only (D147).
-Gear comes as promotion, and the quartermaster makes what nobody stocks (D149). The adventure's own backgrounds
-and Lore are chosen tonight (D150). It is read first, before anybody makes a recruit, as GM Core's session zero
-settles the terms of a game.)
+Gear comes as promotion, and the quartermaster makes what nobody stocks (D149); the page says nothing of gear or
+the machines, which are told when they arrive, and the players hear what liberty gets them, with the kit money and
+promotion, just before their first liberty, on the first night (Handout · Liberty, for the players; C159). The
+adventure's own backgrounds and Lore are chosen tonight (D150). It is read first, before anybody makes a recruit,
+as GM Core's session zero settles the terms of a game.)
 
 **Who a recruit can be.** Anybody, of any people in the books (D160). A recruit is a young person who has just
 been called up. The call-up takes the young people of Kurose and the country round it in the spring they come of
@@ -4017,16 +4022,9 @@ words:
 - **Levels.** You level at milestones in the story, and the GM tells you when.
 - **Talking.** A good speech passes without a roll. If you would rather roll, roll.
 - **Hero points.** You get one at the start of every evening, and more for heroic moments, up to three. Spend one
-  to reroll a check, or all of them to come back from the brink.
-- **Gear.** You bring 150 credits of your own things. The Directorate issues the rest when you arrive, and Section
-  Nine is last in every queue. Every day you draw kit money at the stores hatch. From your second level, each
-  level brings promotion, and credits to spend at the stores. What you find, win or are given in the story is
-  yours to use. For something nobody stocks, ask the quartermaster.
-- **Your machine.** At the live-fire exercise you pick a Frame or a vehicle. It becomes a second character sheet.
-  It goes out only when three things are true. The plate: the island's fitter has signed it off. The mile: it
-  stays where it has leave to go. The door: it fits where it is going.
-- **Liberty and standing.** An hour a day in the city is yours, and brings small boons. What the city's groups
-  think of Section Nine changes with what you do.
+  to reroll a check, or all of them to come back from the brink. Or offer one in exchange for something in the
+  scene that helps you: a rope where you need one, say, or a door that happens to be open. What it buys is always
+  worked out between you and the GM.
 - **Who you can be.** Any people in the books, the made peoples too, like the android, and the mitflits of
   Kurose's hills. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do
   seven Lore skills of the city's own.
@@ -4043,6 +4041,21 @@ Its words:
 > To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of ~~the 24th of Pharast~~ *Moonday next*, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court.
 >
 > *for the Adjutant*
+
+**Handout · Liberty, for the players.** Read aloud just before the first liberty, on the first night, before
+anybody chooses where to go, with a copy for each player. Its words:
+
+- **Liberty.** Every day ends with an hour that is yours: from the end of the day's duties until the wire shuts,
+  at eleven. Each of you goes where you like, alone or together, and you will not all choose the same place.
+- **What it gets you.** A night out can bring you something small: help with a roll, a better word from somebody,
+  a regular who wants a word with you, or a problem of your own to solve. Most nights are only the city, and that
+  is worth having too.
+- **Kit money.** At the end of every day's duties, before liberty, the quartermaster pays you kit money at the
+  stores hatch: 25 credits a day as a recruit, and more as you rise. It is yours to spend.
+- **Promotion.** Each new level brings promotion, and credits to spend at the stores. What you find, win or are
+  given in the story is yours to use, and for something nobody stocks, ask the quartermaster.
+- **Standing.** What the city's groups think of Section Nine changes with what you do, on duty and off.
+- **Charges.** A recruit on a charge has liberty on the island only, and one on defaulters' parade has none.
 
 **Rule · No death without the player's choice.** D148, as a rule at the table.
 
@@ -4526,7 +4539,11 @@ on it like water.
 
 (Where and when, for you. It is the Isle of Kortos, on the twenty-first of Sarenith, 4721, and the city is
 Absalom; the temple is Sarenrae's, where she held the rift (Part One, section 8). Nobody says either name. The
-four old players knew this island in their own campaign, and may know it by its look: let them, and say nothing.)
+four old players knew this island in their own campaign, and may know it by its look: let them, and say nothing.
+What it did, as fact: for seventeen days it crossed Kortos, big enough to damage a cathedral, Pharasma's, outside
+the walls, and it wiped out whole villages that were in its way, while the priests and wizards who tried to hold
+it were dragged in, one after another (Part One, section 8). The read-aloud above falls short of that scale, and
+is waiting to be written to it.)
 
 Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of
 horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and
@@ -6091,6 +6108,9 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
     for.
   - **Force.** A blade or a shot at her company makes it a fight with the freelances, which is a bad fight in a
     flooding room (the fight's Net).
+- **Handout · Liberty, for the players.** Read aloud before the first liberty, with a copy for each player.
+  - **What it does.** A manual: what liberty is and what it gets them, the kit money and promotion, told when they
+    first need them.
 - **Place · The drains under the old town.** One floor, the drain, and five rooms, with the ladder head in the
   street; a round is ten minutes, until the fight, which is played on the grid.
   - **The ladder head.** Nothing to find: Vetch hands back the requisition, if they filed one, with no roll.
@@ -6114,6 +6134,10 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
 (Hope and fear. Ask each player again what their recruit hopes for here, and what they are afraid of, as the
 Induction promised. Then look for one place in Episode Two to put each in front of them: First Contact's three
 roads, and the cheering on the Apron, are the natural ones.)
+
+**Before they choose.** Read the players Handout · Liberty, for the players, and give each of them a copy. It
+tells them what liberty is and what it gets them, the kit money at the stores hatch, and promotion, which comes in
+the morning with level 2. Then ask where each of them is going tonight.
 
 Then the first liberty, and it is a short one. On a three the trams stopped at dusk and the city went home, so the
 island is all there is: a bunk, the night ward, the hall of names, or the barracks roof, from which the whole lit
@@ -13055,6 +13079,11 @@ arguing, and the dark opens.
 crossing a broken island after a rift that stands at the walls of Absalom, where a goddess is holding it. They
 carry a flower with seven petals, and an order from a goddess to break it whole. In a field by the road a splinter
 stands open, with nobody left to hold it.
+
+(The road behind the rift, for you. For sixteen days it has crossed Kortos. It has wiped out whole villages that
+were in its way, though most of their people were cleared before it came, and near the walls it has torn open the
+side of Pharasma's cathedral without slowing (Part One, section 8). The four are walking that road tonight. The
+passage above is waiting to be written to that scale.)
 
 They have been told the flower must be whole. They spend a petal anyway. The splinter closes gently, the way a
 wound closes, and two people fall out of the light.
