@@ -1618,3 +1618,11 @@ summary: A narrative concept can only be tested by reading it in context, attack
 words: 2026-11-28 · "programming tests on narrative concepts", and her press "Remove the reading-load caps too", in the rants archive
 status: open
 did: CLAUDE.md's rule given its story exception by the Boss; the removals done by one helper from the audit's line list, and the reading-pass questions and the ledger's four taste corrections left to the Plot Agent.
+
+## C156 · A process of story improvement by research and iterative critique, and the playable plot from the players' side for her oversight
+when: 28 Nov 2026
+where: her brief to the Boss Agent before eight or more hours' sleep
+summary: Improve DEPTH.md and implement ideas. Start by creating a process of story improvement, by research and iterative critiques in passes, to get to the best version, and apply it for several rounds. The final product is a document of the playable plot, not the history, from the players' perspective: what they will be doing and what they will experience, readable over two cups of tea, and designed to give critical oversight. More agents at once are allowed, or new ones with their own models and effort, while not hitting the usage limits.
+words: 2026-11-28 · "two cups of tea which is designed to give critical oversight", and the rest, in the rants archive
+status: open
+did: The process is story/IMPROVE.md (a panel of critics with five lenses, attack, synthesis, one revision round at a time, again); the night's plan is reviews/improve/PLAN-2026-11-28.md.
