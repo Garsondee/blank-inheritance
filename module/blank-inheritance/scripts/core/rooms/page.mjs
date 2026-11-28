@@ -45,6 +45,8 @@ export function mergeRoomsEntry(page = null, stage = null) {
     roundSays: page.roundSays ?? null,
     // what each floor's sheet is called on screen, from the page: the plan holds no words
     sheets: { ...(page.sheets ?? {}) },
+    // the words for the places a way out leads to (the island, the sea), which the plan holds as ids only
+    outside: { ...(page.outside ?? {}) },
     finds: FINDS[page.finds] ?? "press",
     people: (page.people ?? []).map((p) => ({ id: p.id, at: p.at, name: p.name ?? p.id, img: pictures.get(p.id) ?? null, hidden: !!p.hidden })),
     rooms: Object.fromEntries((page.order ?? Object.keys(page.rooms ?? {})).map((id) => [id, roomForTable(page.rooms[id])])),

@@ -226,17 +226,31 @@ function parseHidden(item, file) {
 
 const DEGREE_LABEL = /^(?:critical success|success|failure|critical failure)\s*:\s*/i;
 
-/** `investigate: name | skill, skill | DC | critical success | success | failure | critical failure`. */
+/**
+ * `investigate: name | skill, skill | DC | critical success | success | failure | critical failure`. The DC is one number for
+ * every skill, or a DC per skill where the Check gives each its own (`medicine 15, hospital lore 13`): then `dcBySkill`
+ * holds them (core/rooms/explore.mjs rolls each skill at its own DC) and `dc` is the first, the fallback.
+ */
 function parseInvestigate(item, file) {
   const parts = item.text.split("|").map((s) => s.trim());
   if (parts.length !== 7) throw new RoomsParseError(file, item.line, `investigate is "name | skills | DC | critical success | success | failure | critical failure" (got ${parts.length} parts)`);
   const [name, skills, dc, ...degrees] = parts;
-  if (!/^\d+$/.test(dc)) throw new RoomsParseError(file, item.line, `investigate's DC is a number (got "${dc}")`);
   const list = skills.split(/\s*,\s*|\s+or\s+/i).map((s) => slugify(s)).filter(Boolean);
   if (!list.length) throw new RoomsParseError(file, item.line, "investigate names no skill");
+  let dcBySkill = null;
+  if (!/^\d+$/.test(dc)) {
+    dcBySkill = {};
+    for (const part of dc.split(/\s*,\s*/).filter(Boolean)) {
+      const m = part.match(/^(.+?)\s+(\d+)$/);
+      if (!m) throw new RoomsParseError(file, item.line, `investigate's DC is a number, or "<skill> <DC>, <skill> <DC>" (got "${dc}")`);
+      dcBySkill[slugify(m[1])] = Number(m[2]);
+    }
+    const named = Object.keys(dcBySkill);
+    if (named.join() !== list.join()) throw new RoomsParseError(file, item.line, `investigate's DCs name ${named.join(", ")}, and its skills are ${list.join(", ")}: give each skill its DC, in the same order`);
+  }
   const [criticalSuccess, success, failure, criticalFailure] = degrees.map((d) => d.replace(DEGREE_LABEL, "").trim());
   if (![criticalSuccess, success, failure, criticalFailure].every(Boolean)) throw new RoomsParseError(file, item.line, "investigate needs all four degrees");
-  return { id: roomId(name), name, skills: list, dc: Number(dc), degrees: { criticalSuccess, success, failure, criticalFailure } };
+  return { id: roomId(name), name, skills: list, dc: dcBySkill ? dcBySkill[list[0]] : Number(dc), ...(dcBySkill ? { dcBySkill } : {}), degrees: { criticalSuccess, success, failure, criticalFailure } };
 }
 
 /** A room's `magic:`: `here, rank 2, arcane`, `hidden` (hidden from detect magic), or `none`. */
@@ -357,6 +371,8 @@ export function parseRooms(section, file = "scene.md") {
     placeRule: v.magic ? parsePlaceMagic(v.magic.text, at("magic")) : null,
     floors: [...building, ...(rooms.some((r) => r.floors.includes(OUTSIDE)) ? [OUTSIDE] : [])],
     sheets: v.sheets ? parseSheets(v.sheets.text, at("sheets")) : {},
+    // the places a way "(out)" leads to, which the page does not key, by id with their words: { island: "The island" }
+    outside: Object.fromEntries(rooms.flatMap((r) => r.leads.filter((l) => l.out && l.to).map((l) => [l.to, l.toLabel.replace(/^./, (c) => c.toUpperCase())]))),
     order: rooms.map((r) => r.id),
     rooms: Object.fromEntries(rooms.map((r) => [r.id, r])),
     people: [],
@@ -450,6 +466,7 @@ export function roomsProblems(rooms, { cast = null, people = [] } = {}) {
       if (x.reveals && !findable.has(x.reveals)) err(r.line, `"${x.name}" reveals "${x.reveals}", which is neither a room nor a way of the page`);
       for (const dc of [x.dc, x.stealthDc]) if (dc != null && (dc < 5 || dc > 50)) err(r.line, `"${x.name}" has DC ${dc}, out of any scene's range`);
     }
+    for (const [skill, dc] of Object.entries(r.investigate?.dcBySkill ?? {})) if (dc < 5 || dc > 50) err(r.line, `"${r.investigate.name}" has DC ${dc} for ${skill}, out of any scene's range`);
     if (r.investigate && (r.investigate.dc < 5 || r.investigate.dc > 50)) err(r.line, `"${r.investigate.name}" has DC ${r.investigate.dc}, out of any scene's range`);
     if (r.starts === "hidden" || r.starts === "glimpsed") {
       const found = Object.values(all).some((o) => o.hidden.some((x) => x.reveals === r.id || x.id === r.id));

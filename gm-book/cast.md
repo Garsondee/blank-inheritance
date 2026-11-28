@@ -162,3 +162,17 @@ is: Of Section Eight: elf-blooded, brilliant at sums and terrible at verse, who 
 ## Lark Ibuse {#lark}
 short: Lark
 is: Of Section Eight: a tengu, Kage Ibuse's little cousin, and from the week after the third day Section Nine's greatest admirer. She collects the Duty Lance's cigarette cards.
+
+## Section Officer Vetch {#vetch}
+npc: vetch
+short: Vetch
+is: The six's section officer: petty, frightened of his superiors, and hardly ever right on the merits. He writes in his little book the name of every recruit he catches at an offence of the scrubbing-brush kind, with the day. A section officer of long standing, who knows every form on the island.
+wants: Forms done right, and on time, and a recruit who makes him look good to his superiors; nothing in his book, and no recruit who is right when he was wrong, in front of anybody.
+start: unfriendly
+
+## Evangeline Bright {#evangeline}
+npc: evangeline
+short: Evangeline
+is: The Certifying Fitter, a mitflit, whose plate is on every machine. Her crate by the stores door is cold iron, and she touches it only with the tongs she keeps on its lid. On the sea wall she walks with a gauge, certifying mooring rings.
+wants: Kit kept as it should be, a machine brought back, a plate checked without being told; no machine hurt by carelessness, and no lie about a plate.
+start: indifferent

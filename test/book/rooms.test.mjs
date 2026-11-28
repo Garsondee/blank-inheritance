@@ -162,6 +162,21 @@ test("every floor's sheet is named by the page; a sheet for a floor no room is o
   throwsAt(HOUSE.replace("first, the loft", "attic, the loft"), /a sheet is "<floor>, <what it is called>"/);
 });
 
+test("investigate may give a DC for each skill; the first is the fallback", () => {
+  const s = read(HOUSE.replace("| society, accounting lore | 16 |", "| society, accounting lore | society 16, accounting lore 14 |"));
+  assert.deepEqual(s.rooms.rooms.office.investigate.dcBySkill, { society: 16, "accounting-lore": 14 });
+  assert.equal(s.rooms.rooms.office.investigate.dc, 16);
+  const r = roundTriggers({ positions: { b: "office@ground" }, rooms: s.rooms.rooms, pcs: { b: { activities: ["investigate"], investigateSkill: "accounting-lore", skills: {} } } });
+  assert.equal(r.checks[0].statistic, "accounting-lore");
+  throwsAt(HOUSE.replace("| society, accounting lore | 16 |", "| society, accounting lore | society 16 |"), /give each skill its DC, in the same order/);
+  throwsAt(HOUSE.replace("| society, accounting lore | 16 |", "| society, accounting lore | sixteen |"), /investigate's DC is a number, or/);
+});
+
+test("the places a way out leads to are named by the page, for the plan", () => {
+  const s = read(HOUSE.replace("leads: the office; the store, by the loading door (locked)", "leads: the office; the store, by the loading door (locked); the street, by the gate (out)"));
+  assert.deepEqual(s.rooms.outside, { street: "The street" });
+});
+
 test("every mistake names its line", () => {
   throwsAt(HOUSE.replace("place: at-test-warehouse\n", ""), /needs its place:/);
   throwsAt(HOUSE.replace("round: explore, ten minutes", "round: brisk"), /a round is "explore/);

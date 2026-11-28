@@ -27,7 +27,8 @@ test("no flag is read before a scene that could set it", () => {
 });
 
 test("data/book holds exactly what the pages compile to, the pages still on the line (rig only: yes) left out (run npm run book after editing a page)", () => {
-  for (const book of liveBooks(books)) {
+  // an episode with no page yet is not written (tools/book/build.mjs#bookFiles), so there is no file to compare
+  for (const book of liveBooks(books).filter((b) => b.scenes.length)) {
     const built = JSON.parse(readFileSync(path.join(REPO, "data", "book", `${book.episode.id}.json`), "utf8"));
     assert.deepEqual(built, JSON.parse(JSON.stringify(compile(book))), `data/book/${book.episode.id}.json is stale`);
   }

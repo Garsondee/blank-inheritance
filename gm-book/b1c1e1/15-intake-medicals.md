@@ -217,10 +217,10 @@ floor: ground
 starts: found by going in
 leads: the intake hall; the doctor's desk
 here: The doctor's screen, a chair, and the needle. One recruit at a time.
-investigate: the screen | medicine, hospital lore | 15 | As a success, and it has never been used before: these are its first needles. | The screen is new, and no part of a recruit's medical: whatever it looks for, it is not on the ordinary panel. | A needle and a screen, as at any intake. | A false lead: it is the ordinary blood test that every intake has.
+investigate: the screen | medicine, hospital lore | medicine 15, hospital lore 13 | As a success, and it has never been used before: these are its first needles. | The screen is new, and no part of a recruit's medical: whatever it looks for, it is not on the ordinary panel. | A needle and a screen, as at any intake. | A false lead: it is the ordinary blood test that every intake has.
 notice: mordant 35
 
-The Check is Medicine 15, or Hospital Lore 13: a recruit who Investigates with Hospital Lore succeeds at 13, which the automatic roll does not yet know, so read their total against 13 yourself. The doctor sees whoever passes to his desk, and a pocketed note, with no roll: that is the scene's rule, and his notice line is only for the automatic check.
+The doctor sees whoever passes to his desk, and a pocketed note, with no roll: that is the scene's rule, and his notice line is only for the automatic check.
 
 ### The doctor's desk {#doctors-desk}
 floor: ground

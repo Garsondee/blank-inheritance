@@ -89,7 +89,7 @@ export function placePiece(text) {
         const name = plain(String(parts.investigate).replace(/^Check\s*·\s*/i, "").replace(/\.$/, ""));
         const check = checks.get(slugify(name));
         const ways = check ? readDcs(String(check.first).split(" · ")[0], card) : [];
-        return { id: roomId(name), name, dc: check?.check?.dc ?? null, skills: [...new Set(ways.flatMap((d) => d.skills).map(slugify))], dcs: ways.map((d) => d.dc), found: !!check };
+        return { id: roomId(name), name, dc: check?.check?.dc ?? null, skills: [...new Set(ways.flatMap((d) => d.skills).map(slugify))], dcs: ways.map((d) => d.dc), ways: ways.map((d) => ({ skills: d.skills, dc: d.dc })), found: !!check };
       })() : null,
       magic: parts.magic ? { hidden: /hidden from detect magic/i.test(parts.magic) } : null,
       environment: parts.environment ?? null,
@@ -121,7 +121,7 @@ const tableStarts = (s) => {
  * Where a page's rooms and its scene part: findings `{ level: "warn", line, message }`, each led by "R2". `rooms` is the
  * compiled page's `rooms`; `text` is the scene's section of DEPTH.md; `people` the page's people (for their names).
  */
-export function r2(rooms, text, { people = [], section = "the scene" } = {}) {
+export function r2(rooms, text, { people = [], section = "the scene", names = {} } = {}) {
   const out = [];
   const warn = (line, message) => out.push({ level: "warn", line: line ?? rooms?.line ?? 1, message: `R2: ${message}` });
   if (!rooms) return out;
@@ -162,8 +162,11 @@ export function r2(rooms, text, { people = [], section = "the scene" } = {}) {
     }
     for (const p of rooms.people ?? []) {
       const row = table.find((r) => roomId(r.room) === p.at.split("@")[0]);
+      // any name the story gives them: their first name on the page, or a name on their card ("the fitter" is Evangeline)
       const first = String(p.name ?? p.id).replace(/^(Mr|Mrs|Ms|Dr|Doctor|Dame|Sir)\.?\s+/i, "").split(/\s+/)[0];
-      if (row && !new RegExp(`\\b${first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(row.who ?? "")) warn(null, `${p.name ?? p.id} starts in "${row.room}" on the page, but DEPTH.md's Who is there for it does not name them`);
+      const any = [first, ...(names[p.id] ?? [])].map((n) => n.replace(/^the\s+/i, ""));
+      const said = (n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(row.who ?? "");
+      if (row && !any.some(said)) warn(null, `${p.name ?? p.id} starts in "${row.room}" on the page, but DEPTH.md's Who is there for it does not name them`);
     }
   }
 
@@ -195,7 +198,10 @@ export function r2(rooms, text, { people = [], section = "the scene" } = {}) {
       else if (p.investigate) {
         if (!p.investigate.found) warn(r.line, `the Place piece's Investigate names "${p.investigate.name}", which is no Check of the card`);
         if (p.investigate.id !== r.investigate.id) warn(r.line, `"${r.label}" investigates "${r.investigate.name}" on the page and "${p.investigate.name}" in the Place piece`);
-        if (p.investigate.dc != null && p.investigate.dc !== r.investigate.dc) warn(r.line, `"${r.investigate.name}": the page's DC is ${r.investigate.dc}, the Check's ${p.investigate.dc}`);
+        const byCheck = Object.fromEntries((p.investigate.ways ?? []).flatMap((d) => d.skills.map((s) => [slugify(s), d.dc])));
+        const byPage = r.investigate.dcBySkill ?? Object.fromEntries(r.investigate.skills.map((s) => [s, r.investigate.dc]));
+        for (const [skill, dc] of Object.entries(byCheck)) if (byPage[skill] != null && dc != null && byPage[skill] !== dc) warn(r.line, `"${r.investigate.name}": the page's DC for ${skill} is ${byPage[skill]}, the Check's ${dc}`);
+        if (Object.keys(byCheck).length < 2 && p.investigate.dc != null && p.investigate.dc !== r.investigate.dc) warn(r.line, `"${r.investigate.name}": the page's DC is ${r.investigate.dc}, the Check's ${p.investigate.dc}`);
         if (p.investigate.skills.length && !same(p.investigate.skills, r.investigate.skills)) warn(r.line, `"${r.investigate.name}": the page's skills are ${r.investigate.skills.join(", ")}, the Check's ${p.investigate.skills.join(", ")}`);
       }
       const magic = r.magic ? { hidden: !!r.magic.hidden } : null;
@@ -210,8 +216,22 @@ export function r2(rooms, text, { people = [], section = "the scene" } = {}) {
   return out;
 }
 
+/** Every name each person or thing goes by, from the story's cards (story/ledger/cards.md): { id: [names] }. */
+export function cardNames(cardsText) {
+  const out = {};
+  let id = null;
+  for (const line of String(cardsText ?? "").replace(/\r\n/g, "\n").split("\n")) {
+    const h = /^## ([a-z0-9-]+) · /.exec(line);
+    if (h) id = h[1];
+    const n = /^names:\s*(.+)$/.exec(line);
+    if (id && n) out[id] = n[1].split("|").map((s) => s.trim()).filter(Boolean);
+  }
+  return out;
+}
+
 /** R2 over a whole Book: each scene with rooms, against its section of DEPTH.md's text. Findings carry their file. */
-export function r2Book(books, depthText) {
+export function r2Book(books, depthText, { cards = "" } = {}) {
+  const names = cardNames(cards);
   const sections = depthText ? depthSections(depthText) : [];
   const out = [];
   for (const book of books) {
@@ -224,7 +244,7 @@ export function r2Book(books, depthText) {
         out.push({ level: "warn", file, line: scene.rooms.line, message: `R2: no section ${id ?? "for this page"} in DEPTH.md to hold the page's rooms to` });
         continue;
       }
-      for (const f of r2(scene.rooms, sec.text, { people: scene.people, section: id })) out.push({ ...f, file });
+      for (const f of r2(scene.rooms, sec.text, { people: scene.people, section: id, names })) out.push({ ...f, file });
     }
   }
   return out;

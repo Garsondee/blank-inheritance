@@ -335,7 +335,8 @@ function judge(set, known, { draft, dir }) {
   // R2: each page's ## Rooms held to its scene in DEPTH.md (design/stagecraft/rooms.md §8.6), warn-only as R1 is (C149)
   if (set.some((b) => b.scenes.some((s) => s.rooms))) {
     const depth = path.join(REPO, "story", "DEPTH.md");
-    found.push(...r2Book(set, existsSync(depth) ? readFileSync(depth, "utf8") : ""));
+    const cards = path.join(REPO, "story", "ledger", "cards.md");
+    found.push(...r2Book(set, existsSync(depth) ? readFileSync(depth, "utf8") : "", { cards: existsSync(cards) ? readFileSync(cards, "utf8") : "" }));
   }
   return found;
 }
@@ -397,8 +398,13 @@ export async function pruneEpisodes(out, files) {
   return removed;
 }
 
-/** The compiled files of a set of episodes, by file name, byte for byte as a build writes them: one per episode, and the index. */
-export function bookFiles(set) {
+/**
+ * The compiled files of a set of episodes, by file name, byte for byte as a build writes them: one per episode, and the index.
+ * An episode with no page yet (its _episode.md written ahead of its first page) is left out until it has one, so the
+ * Book never lists an empty episode, and its file always has a scene (the schema asks for one).
+ */
+export function bookFiles(all) {
+  const set = all.filter((b) => b.scenes.length);
   const files = new Map();
   for (const book of set) files.set(`${book.episode.id}.json`, JSON.stringify(compile(book), null, 2) + "\n");
   const index = { $schema: "../schema/book-index.schema.json", $comment: "Built by tools/book/build.mjs; never edit by hand.", episodes: set.map((b) => ({ id: b.episode.id, title: b.episode.title, number: b.episode.number, kind: b.episode.kind, scenes: b.scenes.length })) };
@@ -421,6 +427,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const line = onTheLine ? `; ${onTheLine} page(s) on the line (${RIG_ONLY}) ${rig ? "included" : "left out"}` : "";
   // What a clean check proves, said with it: a pass had been read as "good" (D183, 25 November 2026).
   const proves = check ? " (form only: the pages parse, their flags, choices, landings and seals hold together, and each fits its budget; it does not read the prose)" : "";
-  console.log(`${check ? "CHECKED" : "BUILT"}${rig ? " FOR THE RIG" : ""}${proves}: ${target.length} episode(s), ${count(target)} scene(s), ${findings.length} warning(s)${line}${check ? "" : ` -> ${path.relative(REPO, out)}`}.`);
+  console.log(`${check ? "CHECKED" : "BUILT"}${rig ? " FOR THE RIG" : ""}${proves}: ${target.filter((b) => b.scenes.length).length} episode(s), ${count(target)} scene(s), ${findings.length} warning(s)${line}${check ? "" : ` -> ${path.relative(REPO, out)}`}.`);
   if (removed?.length) console.log(`Removed, no longer built: ${removed.join(", ")}.`);
 }

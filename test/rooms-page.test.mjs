@@ -14,6 +14,7 @@ const PAGE = {
   roundSays: "the fire, about a minute",
   finds: "auto",
   sheets: { outside: "the yard", ground: "the office" },
+  outside: { island: "The island" },
   placeRule: { magic: "none", why: "the Rock drinks magic" },
   order: ["yard", "office"],
   people: [{ id: "porter", name: "Mr. Porter", at: "office@ground", hidden: true }],
@@ -38,6 +39,7 @@ test("the page gives every story field and the stage the drawing's; the table re
   assert.deepEqual(e.stages, { office: "test-office-stage" });
   assert.equal(roomsEntry(mergeRoomsEntry(PAGE, { ...STAGE, plan: "at-other" })).plan, "at-other", "a stage may still name its own plan");
   assert.deepEqual(mergeRoomsEntry(PAGE, STAGE).sheets, { outside: "the yard", ground: "the office" }, "the sheets' names are the page's");
+  assert.deepEqual(mergeRoomsEntry(PAGE, STAGE).outside, { island: "The island" }, "and the names of the places a way out leads to");
 });
 
 test("with no page rooms the stage's entry is used as it is; with neither there is no building", () => {

@@ -96,7 +96,7 @@ test("it reads the rooms table and the Place piece as DEPTH.md writes them", () 
   assert.equal(p.round, "explore");
   const office = p.rooms.find((r) => r.id === "office");
   assert.deepEqual(office.hidden, [{ id: "ledger", name: "The ledger", dc: 15, stealth: false, knows: true, thorough: false }], "a '; or Knows' stays with its entry");
-  assert.deepEqual(office.investigate, { id: "desk", name: "The desk", dc: 15, skills: ["society"], dcs: [15], found: true });
+  assert.deepEqual(office.investigate, { id: "desk", name: "The desk", dc: 15, skills: ["society"], dcs: [15], ways: [{ skills: ["Society"], dc: 15 }], found: true });
   const two = placePiece(SECTION.replace("**Check · The desk.** Society, standard (15)", "**Check · The desk.** Society, standard (15), or Accounting Lore, easy (13)"));
   assert.deepEqual(two.rooms.find((r) => r.id === "office").investigate.skills, ["society", "accounting-lore"], "every skill the Check names");
   assert.deepEqual(office.notice, ["Mr. Porter"]);
@@ -139,11 +139,27 @@ test("the round's kind, a place where no magic works, and a name's own notes und
   assert.ok(!run(ROOMS.replace("round: explore, ten minutes", "round: explore, a turn of the queue\nmagic: none, the Rock drinks magic"), queue).some((m) => /magic/.test(m)));
 });
 
+test("a Check with a DC for each skill is held to the page's DC for each skill", () => {
+  const two = SECTION.replace("**Check · The desk.** Society, standard (15)", "**Check · The desk.** Society, standard (15), or Accounting Lore, easy (13)");
+  const page2 = (dcs) => ROOMS.replace("| society | 15 |", `| society, accounting lore | ${dcs} |`);
+  assert.deepEqual(run(page2("society 15, accounting lore 13"), two), []);
+  assert.ok(run(page2("society 15, accounting lore 15"), two).some((m) => /the page's DC for accounting-lore is 15, the Check's 13/.test(m)));
+});
+
 test("a person's room is one whose Who is there names them", () => {
   assert.ok(run().every((m) => !/Who is there/.test(m)), "Mr. Porter is in the office, as the table has him");
   const moved = page(ROOMS);
   moved.rooms.people[0].at = "store@ground";
   assert.ok(r2(moved.rooms, SECTION).some((f) => /Mr. Porter starts in "The store" on the page, but DEPTH.md's Who is there/.test(f.message)));
+});
+
+test("a person is named in Who is there by any name their card gives them", async () => {
+  const { cardNames } = await import("../../tools/book/rooms-r2.mjs");
+  const names = cardNames("## porter · Mr. Porter\nkind: person\nnames: Mr. Porter | Porter | the watchman\n");
+  assert.deepEqual(names, { porter: ["Mr. Porter", "Porter", "the watchman"] });
+  const section = SECTION.replace("| A stove | Mr. Porter |", "| A stove | The watchman |");
+  assert.ok(r2(page(ROOMS).rooms, section).some((f) => /Who is there/.test(f.message)), "his first name alone does not find him");
+  assert.ok(!r2(page(ROOMS).rooms, section, { names }).some((f) => /Who is there/.test(f.message)), "his card's name does");
 });
 
 test("warn-only, and a scene not yet keyed says so rather than failing the build", () => {
