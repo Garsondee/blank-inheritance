@@ -32,6 +32,7 @@ import { LightDesk } from "./light-desk.mjs";
 import { BlockingBar } from "./blocking-bar.mjs";
 import { Wings } from "./wings.mjs";
 import { PartyDeck, partyDeckOn } from "./party-deck.mjs";
+import { RoomsLayer, roomsOn } from "./rooms.mjs";
 import { StageControls } from "./rail.mjs";
 import { sharedNow, serially, lifeOn, boardOn, speakerOf, setSpeaker, turnOf, setDown, coverShapes, coverOnPage } from "./blocking.mjs";
 import { lightCueOf, authoredLooksOf } from "./lighting.mjs";
@@ -270,6 +271,7 @@ export class StageHost {
     this.editor?.dispose();
     this.wings?.dispose();
     this.partyDeck?.dispose();
+    this.rooms?.dispose();
     this.tip?.dispose();
     this.menu?.dispose();
     this.tokens?.dispose();
@@ -282,7 +284,7 @@ export class StageHost {
     this.dice = null;
     this.backend?.dispose();
     this.root?.remove();
-    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.partyDeck = this.rail = this.backend = this.root = null;
+    this.chalk = this.kit = this.speed = this.health = this.healthBoard = this.tip = this.tokens = this.targetPill = this.bar = this.blocking = this.editor = this.lightKey = this.wings = this.partyDeck = this.rooms = this.rail = this.backend = this.root = null;
     this.targeting = false;
     this.hoverCard = null;
   }
@@ -314,7 +316,14 @@ export class StageHost {
       this.chalk?.wall?.flush?.();
       this.health?.frame(now, this.pace.scale(now));
       this.dice?.frame();                    // the dice, as they are at the shared clock, drawn with the stage
-      this.backend.draw(onStage(snap, partyDeckOn()));   // a party card waiting in the party's deck is drawn there, not on the stage
+      // under a floor plan (foundry/rooms.mjs) the cards are hidden and the stage is drawn once, to settle, and then not at
+      // all until the plan goes or the GM peeks at the cards: a WebGL canvas keeps its last picture
+      const covered = !!this.rooms?.covering;
+      if (!covered || !this.coveredDrawn) {
+        const drawn = onStage(snap, partyDeckOn());   // a party card waiting in the party's deck is drawn there, not on the stage
+        this.backend.draw(covered ? { ...drawn, cards: [] } : drawn);
+        this.coveredDrawn = covered;
+      }
       this.partyDeck?.frame();               // who waits in the party's deck
       this.wings?.frame();                   // the GM's faded cards stand where the picture now puts their places
       this.rail?.frame();                    // the chosen cards' toolbar stands over them
@@ -323,7 +332,7 @@ export class StageHost {
       this.frames++;
       // what covers the stage can change without the window changing (the deck folded away, the GM's drawer dragged wider):
       // the box keeps clear of it (the view itself is refitted by the margins' own watch, #watchMargins)
-      if (this.frames % 60 === 0) { this.#placeBox(); this.wings?.place(); this.rail?.place(); this.partyDeck?.place(); }
+      if (this.frames % 60 === 0) { this.#placeBox(); this.wings?.place(); this.rail?.place(); this.partyDeck?.place(); this.#placeRooms(); }
       for (const e of this.stage.drain()) {
         if (e.type === "visit") this.#visitCaption(e);
         Hooks.callAll(`stagecraft.${e.type}`, e, this);
@@ -674,6 +683,31 @@ export class StageHost {
     this.#placeBox();
     this.wings?.place();
     this.partyDeck?.place();
+    this.#placeRooms();
+  }
+
+  /* ---------------------------------------------------------------- rooms mode (foundry/rooms.mjs) */
+
+  /** The floor plan's layer, made the first time it is asked for, and only while rooms mode may be shown. */
+  get roomsLayer() {
+    if (!this.rooms && roomsOn() && this.root) this.rooms = new RoomsLayer(this);
+    return this.rooms ?? null;
+  }
+
+  /** The plan went up or came down, or the GM peeked at the cards: the stage is drawn once more, as it now should be. */
+  coverChanged() {
+    this.coveredDrawn = false;
+    this.pace.poke(performance.now());
+  }
+
+  /** The plan laid out again when what covers the window's edges moved (it is laid out on a resize as well). */
+  #placeRooms() {
+    if (!this.rooms?.shown) return;
+    const m = marginsNow();
+    const key = `${m.left}|${m.right}|${m.top}|${m.bottom}|${window.innerWidth}|${window.innerHeight}`;
+    if (key === this.roomsMargins) return;
+    this.roomsMargins = key;
+    this.rooms.place();
   }
 
   /** The home look on this screen now: the whole stage, clear of whatever another module's interface takes (margins.mjs). */
@@ -934,6 +968,9 @@ export class StageHost {
       this.wings?.place();
       this.partyDeck?.place();
       this.rail?.place();
+      // a resized canvas is cleared: draw it once more under the plan, and lay the plan out for the new window
+      this.coveredDrawn = false;
+      this.rooms?.place();
     };
     this.resizeObserver = new ResizeObserver(fit);
     this.resizeObserver.observe(this.root);

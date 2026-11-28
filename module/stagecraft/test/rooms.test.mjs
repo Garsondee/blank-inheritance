@@ -57,7 +57,8 @@ test("a broken plan says what is wrong with it", () => {
 test("rooms mode opens on the floor they arrive on, with every room in plain sight found", () => {
   const s = opening();
   assert.deepEqual(s.floors, ["ground"]);
-  assert.deepEqual(s.rooms, ["attic", "front", "kiosk", "ledger", "stair", "store"]);
+  assert.deepEqual(s.rooms, ["attic", "front", "kiosk", "ledger", "quay", "stair", "store"]);
+  assert.equal(s.wayStates["w-coal"], "barred", "a barred way starts barred");
   assert.equal(s.tokens.ann.at, "kiosk@ground");
   assert.equal(s.tokens.ann.kind, "pc");
 });
@@ -72,16 +73,17 @@ test("a player sees every floor's label, and only the floor they stand on drawn"
   const v = viewFor(PLAN, s, "player");
   assert.deepEqual(v.floors.map((f) => [f.id, f.unfolded]), [["cellar", false], ["ground", true], ["first", false], ["top", false]]);
   assert.deepEqual(v.floors.filter((f) => f.shell).map((f) => f.id), ["ground"], "an unfolded floor's outline is drawn; the rest are blank sheets");
-  assert.deepEqual(v.rooms.map((r) => r.landing).sort(), ["front@ground", "kiosk@ground", "stair@ground"]);
-  // the street, the stair's door, and the stair's flights up and down from the ground floor
-  assert.equal(v.ways.length, 4);
+  assert.deepEqual(v.rooms.map((r) => r.landing).sort(), ["front@ground", "kiosk@ground", "quay@ground", "stair@ground"]);
+  // the street door, the way round to the quay, the stair's door, and its flights up and down: not the hatch, which
+  // nobody has gone round to look at yet
+  assert.equal(v.ways.length, 5);
   assertNothingUnfound(PLAN, s, "at the start");
 });
 
 test("an exploration round offers every found room in reach, and one step into the unknown", () => {
   const s = opening();
   const t = targetsFor(PLAN, s, "ann");
-  assert.deepEqual(ids(t), ["go:front@ground", "go:stair@ground", "stay", wayNo(PLAN, "stair:cellar-ground"), wayNo(PLAN, "stair:ground-first")].sort());
+  assert.deepEqual(ids(t), ["go:front@ground", "go:quay@ground", "go:stair@ground", "stay", wayNo(PLAN, "stair:cellar-ground"), wayNo(PLAN, "stair:ground-first")].sort());
   const up = t.find((x) => x.id === wayNo(PLAN, "stair:ground-first"));
   assert.equal(up.kind, "stair");
   assert.equal(up.dir, "up");
@@ -127,8 +129,8 @@ test("never two steps into the unknown at once", () => {
 
 test("a danger round is one move, and a hustle two, with no task", () => {
   const s = opening();
-  assert.deepEqual(ids(targetsFor(PLAN, s, "ann", { round: "danger" })), ["go:front@ground", "stay"]);
-  assert.deepEqual(ids(targetsFor(PLAN, s, "ann", { round: "danger", hustle: true })), ["go:front@ground", "go:stair@ground", "stay"]);
+  assert.deepEqual(ids(targetsFor(PLAN, s, "ann", { round: "danger" })), ["go:front@ground", "go:quay@ground", "stay"]);
+  assert.deepEqual(ids(targetsFor(PLAN, s, "ann", { round: "danger", hustle: true })), ["go:front@ground", "go:quay@ground", "go:stair@ground", "stay"]);
   const onStair = pick(PLAN, s, "ann", "go:stair@ground");
   assert.deepEqual(ids(targetsFor(PLAN, onStair, "ann", { round: "danger" })),
     ["go:front@ground", "stay", wayNo(PLAN, "stair:cellar-ground"), wayNo(PLAN, "stair:ground-first")].sort(), "one floor by the stair is one move");
@@ -143,22 +145,42 @@ test("a blocked flight cuts a floor off, and a pick made before the block is ref
   assert.deepEqual(r.refused, [{ token: "ann", pick: "go:attic@top", reason: "no-way-through" }]);
   assert.equal(r.state.tokens.ann.at, "kiosk@ground");
   assert.equal(setWayState(blocked, "stair:first-top", "open").wayStates["stair:first-top"], undefined);
-  assert.throws(() => setWayState(s, "w-street", "ajar"), /open, locked or blocked/);
+  assert.throws(() => setWayState(s, "w-street", "ajar"), /open, locked, blocked or barred/);
 });
 
-test("a hidden way is drawn and walked only once it is revealed, and going through it finds what lies beyond", () => {
+// one move in a danger round is one way through, so it shows which ways a token can take from where it stands
+const oneMove = (state, token) => ids(targetsFor(PLAN, state, token, { round: "danger" }));
+
+test("a way hidden from inside is found by a Search, or by anybody who goes round to its plain side", () => {
   let s = opening();
   s = pick(PLAN, s, "ann", wayNo(PLAN, "stair:cellar-ground"));
   s = pick(PLAN, s, "ann", "go:store@cellar");
-  assert.ok(!ids(targetsFor(PLAN, s, "ann")).includes(wayNo(PLAN, "w-coal")));
+  assert.ok(!oneMove(s, "ann").includes("go:quay@ground"), "from the cellar room the hatch is hidden");
+  assert.ok(!viewFor(PLAN, s, "player").ways.some((w) => w.kind === "hatch"));
   assertNothingUnfound(PLAN, s, "in the cellar room, before the find");
-  s = reveal(s, { ways: ["w-coal"] });
-  const through = targetsFor(PLAN, s, "ann").find((t) => t.id === wayNo(PLAN, "w-coal"));
-  assert.equal(through.kind, "through");
-  assert.ok(!JSON.stringify(viewFor(PLAN, s, "player")).includes("Quay"), "the door is drawn; what lies beyond is not, yet");
-  const r = resolveMoves(PLAN, s, { ann: through.id });
-  assert.deepEqual(r.found.rooms, ["quay"]);
-  assert.ok(viewFor(PLAN, r.state, "player").rooms.some((x) => x.label === "Quay"));
+  // the GM reveals it after a Searcher's look: up through the hatch is one move from the cellar room
+  assert.ok(oneMove(reveal(s, { ways: ["w-coal"] }), "ann").includes("go:quay@ground"));
+  // or Bo goes round to the quay, where the hatch is plain to see: found with no roll
+  const r = resolveMoves(PLAN, s, { bo: "go:quay@ground" });
+  assert.deepEqual(r.found.ways, ["w-coal"]);
+  assert.ok(viewFor(PLAN, r.state, "player").ways.some((w) => w.kind === "hatch"));
+});
+
+test("a barred hatch opens only from inside, or by force: a way out for two, one in the cellar and one on the quay", () => {
+  let s = opening();
+  s = resolveMoves(PLAN, s, { ann: wayNo(PLAN, "stair:cellar-ground"), bo: "go:quay@ground" }).state;
+  s = resolveMoves(PLAN, s, { ann: "go:store@cellar" }).state;
+  assert.equal(s.wayStates["w-coal"], "barred");
+  assert.ok(!oneMove(s, "bo").includes("go:store@cellar"), "from the quay a barred hatch does not open");
+  assert.ok(oneMove(s, "ann").includes("go:quay@ground"), "from inside, the bar side, it does");
+  const r = resolveMoves(PLAN, s, { ann: "go:quay@ground" }, { round: "danger" });
+  assert.deepEqual(r.moves[0].path, ["store@cellar", "quay@ground"], "straight up through the hatch");
+  assert.deepEqual(r.opened, ["w-coal"], "whoever goes out draws the bar");
+  assert.ok(oneMove(r.state, "bo").includes("go:store@cellar"), "and now the quay can come in");
+  // the GM's two presses: a bar drawn from inside, or the hatch forced from the quay
+  const forced = setWayState(s, "w-coal", "open");
+  assert.ok(oneMove(forced, "bo").includes("go:store@cellar"));
+  assert.equal(setWayState(forced, "w-coal", "barred").wayStates["w-coal"], "barred", "and barred again");
 });
 
 test("a player's screen never holds anything unfound, all the way through a search", () => {
@@ -174,9 +196,9 @@ test("a player's screen never holds anything unfound, all the way through a sear
   s = placeToken(s, "host", "attic@top", { kind: "npc" });
   assertNothingUnfound(PLAN, s, "a person placed on a folded floor");
   s = reveal(s, { ways: ["w-coal"] });
-  assertNothingUnfound(PLAN, s, "the coal door revealed");
+  assertNothingUnfound(PLAN, s, "the hatch revealed");
   s = resolveMoves(PLAN, s, { bo: wayNo(PLAN, "w-coal") }).state;
-  assertNothingUnfound(PLAN, s, "through the coal door");
+  assertNothingUnfound(PLAN, s, "up through the hatch");
   // a window onto the outside wall is a way into the unknown: drawn, and naming nothing
   const toWall = targetsFor(PLAN, s, "ann").find((t) => t.kind === "through");
   assert.equal(toWall.id, wayNo(PLAN, "w-window-first"));
@@ -186,8 +208,9 @@ test("a player's screen never holds anything unfound, all the way through a sear
 test("the GM sees everything, each thing marked found or not", () => {
   const v = viewFor(PLAN, opening(), "gm");
   assert.equal(v.rooms.length, PLAN.rooms.reduce((n, r) => n + r.floors.length, 0));
-  assert.equal(v.rooms.find((r) => r.id === "quay").found, false);
+  assert.equal(v.rooms.find((r) => r.id === "wall").found, false);
   assert.equal(v.ways.find((w) => w.id === "w-coal").hidden, true);
+  assert.equal(v.ways.find((w) => w.id === "w-coal").state, "barred");
   assert.equal(v.floors.find((f) => f.id === "top").shell.length, 4, "the GM sees every floor's outline");
 });
 
@@ -203,12 +226,15 @@ test("a person's token shows once their room is drawn, unless the GM hides it", 
 
 test("a party token the GM puts somewhere finds that room and shows its floor; a person's does not", () => {
   const s = opening();
-  const npc = placeToken(s, "host", "quay@cellar", { kind: "npc" });
-  assert.equal(roomFound(npc, "quay"), false);
+  const npc = placeToken(s, "host", "wall@first", { kind: "npc" });
+  assert.equal(roomFound(npc, "wall"), false);
   assert.deepEqual(npc.floors, ["ground"]);
-  const pc = placeToken(s, "ann", "quay@cellar");
-  assert.equal(roomFound(pc, "quay"), true);
-  assert.deepEqual(pc.floors, ["cellar", "ground"]);
+  const pc = placeToken(s, "ann", "wall@first");
+  assert.equal(roomFound(pc, "wall"), true);
+  assert.deepEqual(pc.floors, ["first", "ground"]);
+  // given the plan, a party token put on the quay finds the hatch there
+  assert.ok(placeToken(s, "ann", "quay@ground", { plan: PLAN }).revealed.includes("w-coal"));
+  assert.ok(!placeToken(s, "host", "quay@ground", { kind: "npc", plan: PLAN }).revealed.includes("w-coal"), "a person's token finds nothing for the six");
 });
 
 test("smoke on a floor is on every landing of it, beside a landing's own condition", () => {
@@ -327,7 +353,7 @@ test("nothing changes the plan or the state it is given", () => {
     reveal(s, { ways: ["w-coal"], rooms: ["quay"], floors: ["cellar"] });
     setWayState(s, "w-street", "locked");
     setCondition(s, "floor:ground", "smoke");
-    placeToken(s, "ann", "quay@cellar");
+    placeToken(s, "ann", "quay@ground", { plan });
     setTokenHidden(s, "ann", true);
     setFocus(s, "front@ground");
     viewFor(plan, s, "player");

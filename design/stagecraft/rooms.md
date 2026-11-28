@@ -301,12 +301,14 @@ new kind:
 | When | What happens by itself | Who sees it |
 | --- | --- | --- |
 | A token enters a room nobody had entered, through a found way | The room is found and drawn, with its label | Everybody |
+| A token stands on the plain side of a way hidden from one side only (the quay, outside the coal door) | The way is found and drawn, with no roll | Everybody |
+| A token passes a barred way from its bar's side (somebody in the cellar draws the coal door's bar) | The way opens, for anybody, from then on. From the other side it opens only by force, on her press | Everybody |
 | A token takes a stair to a floor nobody has reached, or passes one on the way | The floor unfolds (§5) | Everybody |
 | A found room's people | Their tokens appear, unless the GM has hidden them | Everybody |
 | Anybody first enters a room with a hidden hazard that needs no minimum proficiency (any round) | A secret Perception check against its Stealth DC | The GM |
 | A Searcher's first round in a room (an exploration round) | One secret Perception check against every hidden thing there, and every hazard their rank allows. A thing marked *only by a thorough search* waits for their second round there | The GM: who, the total, what it found and what it missed, and what to tell |
 | An Investigator's first round in a room with a clue (an exploration round) | One secret Recall Knowledge, in their chosen skill or their best listed one | The GM: the degree, and the room's words for it |
-| A Detector's first round in a room with magic (an exploration round) | "Magic here", with the rank or the source their spell allows. No roll | The GM |
+| A Detector's first round in a room with magic (an exploration round) | "Magic here", with the rank or the source their spell allows. No roll. On the Rock, where "the Rock drinks magic", a Detector is told once a room that there is none, and why | The GM |
 | Somebody Analyzing their Environment in a room with heat or bad air (an exploration round) | The gauges' reading | The GM |
 | Somebody Avoiding Notice first enters a room with somebody who might notice (an exploration round) | A secret Stealth check (Society, with Blend In, in a crowd) against each of their Perception DCs | The GM |
 | A fight starts in a room | Scout's effect on each person in the Scout's room; Avoid Notice's Stealth initiative already set; Defend's raised shield | Everybody, as sf2e shows it |
@@ -437,28 +439,50 @@ of the scene's three choices, is always on the plan.
 ## 7. How it looks
 
 - **The plan**: fine tan walls on rooms filled with the dark olive at about half strength, so the darkened picture shows
-  through; the building's outline a little stronger. Doors are gaps with a small tick. A stair is three treads with
-  **Up** and **Down**. An exit is a gap in the outline with a short arrow and the outside place's name. Plain polygons
-  and straight lines.
+  through; the building's outline a little stronger. The scene's own picture stays the ground of it: darkened by about a
+  third, under sheets of paper about a third opaque (stage two's bench, over the tea house at night). Doors are gaps with
+  a small tick. A stair is drawn with treads and its **Up** and **Down**. An exit is a gap in the outline with a short
+  arrow and the outside place's name. A place outside is dashed. Plain polygons and straight lines.
 - **Sheets**: each floor's name above its sheet in letter-spaced small capitals. An unrevealed sheet is the same paper,
   blank but for its name.
 - **Labels**: what each room is for, in the restyle's panel-legend face (`--bi-font-plate`), tan, small capitals,
-  never under 14 px. A second, smaller line holds a condition (SMOKE) or a state (LOCKED, SEARCHED). A label sits at the
-  room's most open point, the one farthest from its walls, so that a room wrapped round a stair is not labelled on top
-  of the stair (`core/rooms.mjs#labelPoint`). **A stair or a climb is drawn as treads and has no word**: its landing is
-  too small for one, and it is plain to see; its name is on its buttons ("Stair, first floor"). Each flight says only
-  **Up** or **Down** from its drawn end, never where it leads.
+  never under 14 px. A second, smaller line holds a condition (SMOKE) or a state (LOCKED, SEARCHED). **A label is fitted
+  inside its room** (`core/rooms-draw.mjs#fitLabel`): at the room's top first, as a plan names its rooms, which leaves
+  the room below for its people; then at its most open point, the one farthest from its walls, so that a room wrapped
+  round a stair is not labelled on top of the stair (`core/rooms.mjs#labelPoint`); on one line, then two, then with
+  tighter letter-spacing, and always clear of a stair's Up and Down. **A label that still does not fit gives way to a
+  small numbered key** in the room, read in a legend just below the sheets (KEY ① KIOSK ② QUAY).
+- **A stair or a climb is drawn as treads and has no word**: its landing is too small for one, and it is plain to see;
+  its name is on its buttons ("Stair, first floor"). Each flight says only **Up** or **Down** from each drawn end (Up at
+  the lower landing, Down at the upper), never where it leads. **Up and Down stand inside the landing** at that end when
+  they fit; else just past that end, or beside the landing; else, on a landing too narrow for the word, the arrow alone
+  (▲, ▼) inside. They lie on another room only when nothing clear is left, never on another chip, a label or a key, and
+  never off their sheet. On a landing with people on it they step outside, if that lets more of the people be seen. A
+  blocked flight's chip is drawn with a cross (✕ UP).
 - **Tokens**: circles about 44 px across on a 1080 screen, the character's own token picture ringed in their player's
-  colour, with a small activity badge at the lower right. The GM's people have a thinner tan ring. **A small room
-  shrinks its tokens**, down to about 22 px, before anybody is hidden as "+n" (`core/rooms.mjs#tokenSpots`).
-- **Found in stage one, for stage two's drawing** (the storyboard, `reviews/stagecraft/rooms-stage1/`): at four floors
-  side by side on a narrow screen, a room eight metres wide is about 90 px, narrower than "FRONT OFFICE" at 14 px; and a
-  four-metre kiosk outside cannot hold three tokens. R5 (every label fitting at 14 px on 1280 by 720) is the guard. A
-  real plan keeps its rooms large enough, and stage two measures the room the plan actually gets on her screen and the
-  players'.
-- **Picks**: every pick is a dashed ring in its player's colour on the place picked, with a faint copy of their token,
-  seen by everybody as it comes (C147); a player's own is a little stronger. On Go, the copies become the tokens'
-  destinations.
+  colour, with a small activity badge at the lower right. The GM's people have a thinner tan ring. Tokens keep clear of
+  labels, keys and chips. **A small room shrinks its tokens**, down to 22 px, before anybody is hidden
+  (`core/rooms.mjs#tokenSpots`). **On open ground outside, people stand round their place** at their own size, in front
+  of it first, then beside it: inside its sheet, off every room and off the building's outline. When there is no room
+  round it, every sheet grows a strip at its foot for them, up to three rows. **Whoever still cannot be seen is
+  counted**, "+n" on the last spot the room had, never silently dropped.
+- **Nothing leaves its own sheet**: no label, key, chip, token or "+n". The sheets are as large as the building needs and
+  sit centred in the screen's open middle, the picture round them.
+- **What the screens give, measured on the bench** (the test house, four floors side by side, 17 by 26 metres on its
+  largest floor):
+
+  | Screen | The plan's box | Scale | What gives way |
+  | --- | --- | --- | --- |
+  | A player at 1920 by 1080 | 1510 by 970 | 19.3 px a metre | Nothing: every label on one line, everybody at full size |
+  | A laptop at 1280 by 720 | 870 by 610 | 9.9 px a metre | Two-line labels; keys for the kiosk and the quay; Down as ▼ on a narrow landing; the six at the kiosk in a strip at the sheets' foot |
+  | The GM at 2560 by 1271, the Book open | 1430 by 1161 | 18.1 px a metre | Nothing |
+
+  At 9.9 px a metre a four-metre stair is 40 px, too narrow for DOWN at 14 px. A real plan's rooms should be at least
+  five metres across where a label matters, or the laptop's players read it from the legend.
+- **Picks**: every pick is a dashed ring in its player's colour, seen by everybody as it comes (C147); a player's own is
+  a little stronger. **A room picked is marked on the spot its picker will stand on**, so that two picks of one room stand
+  apart. A way picked (a stair's Up, a door into the unknown) is marked on its chip or on the way, at the picker's end,
+  and a second pick of the same way is a ring round the first. On Go, the tokens glide to their places.
 - **The room being played** has a bright edge and a little light inside, and the rest dim a little.
 - **Conditions**: smoke a slow grey haze, fire a warm glow, a blocked way a cross, a locked one a small lock. Calm mode
   keeps the colours and drops the movement.
@@ -519,10 +543,15 @@ a degree. A hidden way is a hidden thing of the room it leaves from: the coal do
 - **Then one line for each room**, in the table's order, led by its label. A room with nothing says *Nothing to find.*
   Under a room, up to five parts:
   - **Hidden**: each hidden thing and hidden way, with what finds it: a DC in the syntax's words, a Hazard's Stealth DC,
-    a hider's Stealth DC, or a *Knows*, and *only by a thorough search* where that applies;
+    a hider's Stealth DC, or a *Knows*, and *only by a thorough search* where that applies. A way may be hidden from one
+    side only (*hidden from inside*): the coal door is hidden in the cellar and a plain iron hatch from the quay, found
+    with no roll by anybody who goes round to look. A way may be *barred* on one side: it opens from that side only, and
+    from the other only by force (the Plot Agent, 28 November);
   - **Investigate**: a secret Check of the same card, with its skills, its DC and four degrees, the critical failure a
     false lead;
-  - **Magic**: what Detect Magic shows (magic here, and the strongest's rank and source), or *hidden from detect magic*;
+  - **Magic**: what Detect Magic shows (magic here, and the strongest's rank and source), or *hidden from detect magic*.
+    Detect Magic works as the rules say in the city. On the Rock, "the Rock drinks magic", so the island's rooms have no
+    Magic part, and a place there says so once for all its rooms (the Plot Agent, 28 November);
   - **Environment**: heat, air, radiation, or a Hazard by name;
   - **Notice**: who there could notice an intruder, by name, whose statblock holds the Perception DC, and *a crowd*
     where ten or more people stand.
@@ -643,7 +672,7 @@ Agent's, from rooms-rules.md; what I add is how they play on the plan.*
 - The ledgers' floor (first, discovered).
 - The wager room, with Abacus, who will not leave his book (top, discovered).
 - The cellar, with the press and its slip (cellar, discovered once somebody goes down), and its coal door to the quay
-  (hidden: a Tug-Yard Hand knows it).
+  (hidden from inside: a Tug-Yard Hand knows it; from the quay, a plain iron hatch, barred inside).
 - The outside wall, its drainpipes and every floor's window, which a mitflit recruit can climb unseen (outside, every
   floor, hidden).
 
@@ -653,6 +682,13 @@ The fire takes a floor's stair or a floor's air each round, and the cellar burns
 is hidden. That door is a secret door of the place, at the scene's level DC. It is found by a Seek in the fire (or a
 Searcher's first round there, before it), and a Tug-Yard Hand knows it with no roll. A secret cellar would hide one of
 the scene's three choices.
+
+**The coal door from the quay** (the Plot Agent, 28 November). From outside it is a plain iron hatch at the foot of the
+wall, with no roll for anybody who goes round to the quay to look: their token standing there draws it. It is barred
+inside, so from the quay it opens only by force (her press) or when somebody in the cellar draws the bar by going
+through it. It is a way out for two: one in the cellar, one on the quay. The plan says both in two words on the way,
+`hidden: "b"` (hidden from its cellar side) and `bar: "b"` (barred on that side); the stage-two bench plays it, with a
+recruit on the quay finding the hatch, drawn barred.
 
 **How it plays: the fire's rounds are danger rounds** (one move and one task each, no activities, Seek in place of
 Search).
@@ -715,14 +751,28 @@ Kurose. The boundary test holds it.
   - `targetsFor`, `resolveMoves`, `reveal`, `setWayState`, `setCondition`, `placeToken`, `setFocus`, `viewFor`,
     `layoutSheets`, `labelPoint`, `tokenSpots`, `checkPlan`; every one returns a new state and changes nothing it is
     given.
-- `foundry/rooms.mjs`: the plan as an SVG layer above the stage's canvas and below Foundry's own windows, in the open
-  middle the deck already measures; the dark wash; the unfolding; clicks and the GM's right-click menu. While the plan
-  is up the cards are hidden (each card's `setShown`, as the deck does), the view goes home and stays, and the stage
-  stops drawing.
-- `api.rooms`: `show`, `hide`, `unfold`, `reveal`, `setWay`, `setCondition`, `focus`, `move`, `setPicks` (draws the
-  round's picks it is given), `setBadges` (a token's activity badge, given by the adventure). Hooks: `roomsChanged` (the
-  whole state, once, on the GM's screen, for the record), `roomClicked` (a player's click, which the adventure turns into
-  a pick), `roomPlay` (the GM asks to play a room on its own picture).
+  - Stage two added a way hidden from one side only (`hidden: "a"` or `"b"`, found by a party token standing on its
+    plain side) and a bar (`bar: "a"` or `"b"`: the way starts `barred`, opens from that side, and from the other only
+    by her press); people outside standing round their place, inside their sheet (`tokenSpots` with `around`); and a
+    strip at the sheets' foot and room for the legend in `layoutSheets` (`foot`, `reserve`).
+- `core/rooms-draw.mjs`, pure (**built in stage two**): the plan drawn for one seat, as SVG markup built from `viewFor`
+  (so a player's drawing is leak-safe), with where every token and pick stands and a report of how it fitted (§7):
+  labels fitted or keyed, Up and Down placed, people placed or counted, the legend, and nothing off its sheet. It takes a
+  measure of a word's width (the page's canvas in Foundry, an estimate in the tests).
+- `foundry/rooms.mjs` (**built in stage two**, behind the switch): the drawing put on the page as a layer above the
+  stage's canvas and below Foundry's own windows, in the open middle the margins leave, with a dark wash; tokens kept
+  from one drawing to the next so that a move is a glide; what is new marked to unfold or glow (none of it in calm
+  mode); the GM's key for the cards (**Show the cards**, just below the plan's corner); and a press on a room, a way or a
+  token said as `stagecraft.roomClicked`. While the plan covers the stage the cards are hidden and the stage draws once,
+  then not at all; the key lets the cards show under the plan for a moment. The right-click menu comes in stage three.
+- `api.rooms` (0.23.0, built in stage two): `on`, `show`, `update`, `hide`, `peekCards`, `showing`, `drawn`, and `core`
+  (the pure functions above, so that the adventure keeps the state and Stagecraft only draws it). The hook
+  `stagecraft.roomClicked` is built. Still to come, in stage three: `roomsChanged` (the whole state, once, on the GM's
+  screen, for the record), `roomPlay` (the GM asks to play a room on its own picture), and a token's activity badge.
+- **The switch.** Rooms mode cannot be shown until it is switched on: Stagecraft's own switch is off
+  (`ROOMS_SWITCH`), and only a bench page turns it on for itself (`?rooms=1`). In stage three the adventure turns it on
+  for a scene that has rooms, behind a world setting of its own that is off by default, so that a deploy never shows
+  the table half a feature (the Boss, 28 November).
 
 **The adventure:**
 
@@ -772,16 +822,20 @@ was paused by the Boss before step 1. Each stage stops for the Boss's commit, wi
    - R8's contract test against the local sf2e tree.
    The Place piece's final syntax is the Rules and Plot Agents' to settle, so the prototype reads its own fixture, in
    the shape of §8.3's page lines.
-2. **On the bench** (stage two): the plan over a stand-in stage picture. Screenshots at 1920 by 1080 and 1280 by 720:
-   - rooms mode in;
+2. **On the bench** (stage two, **built**): the plan over a real 2.0 stage picture (the tea house at night), darkened,
+   with the cards hidden, behind Stagecraft's switch (§11). `tools/stagecraft/bench/rooms-check.mjs` plays it on a GM's
+   screen and a player's, at 1920 by 1080 and 1280 by 720, with stand-ins for Foundry's controls, sidebar and lower
+   interface, and for the adventure's skin. Screenshots (`reviews/stagecraft/rooms-stage2/`):
+   - rooms mode in, the six at the kiosk;
    - a round's picks, seen as they come;
-   - **Go** and the moves;
-   - a floor unfolding from its landing;
-   - a hidden door revealed;
-   - smoke on a floor and a blocked flight;
+   - **Go** and the moves, the cellar and the first floor unfolding from their landings;
+   - a way hidden from inside found from its plain side (the hatch on the quay), drawn barred;
+   - smoke on a floor, a blocked flight, the room being played;
+   - the GM's screen, with the whole building;
    - the cards' key;
    - rooms mode out.
-   And the drawing rate under the plan, against without it.
+   The drawing rate under the plan, against without it: the stage is drawn no times in 2.5 seconds under the plan, and
+   draws its cards again the moment the plan goes or the GM peeks.
 3. **In the rig, as the GM and two players** (stage three), with two test recruits who have the activities on their
    sheets:
    - a round on both players' screens;
@@ -852,7 +906,7 @@ at the right.
 
 The design is researched and answered (C146, C147, C149; rooms-rules.md), and the prototype is approved.
 
-**Stage one, the pure cores and their tests, is built** (28 November), waiting for the Boss's commit:
+**Stage one, the pure cores and their tests, is built and committed** (28 November, a8b547ad):
 - **Stagecraft's `core/rooms.mjs`**, with R6: 28 tests on the test house (`module/stagecraft/test/rooms-fixture.mjs`),
   among them a leak check that serialises a player's view after every step and finds nothing unfound in it. A
   scratch check proved the leak check can fail: run on the GM's view, it finds 21 leaks.
@@ -867,7 +921,33 @@ The design is researched and answered (C146, C147, C149; rooms-rules.md), and th
   - tokens hidden as "+n" in a small room;
   - a label set on top of a stair.
 
-Stage two, the bench, comes next, after the commit. Waiting elsewhere, and routed by the Boss:
+**Stage two, the bench, is built** (28 November), waiting for the Boss's commit:
+- **The drawing**, `core/rooms-draw.mjs` (pure), and **its layer**, `foundry/rooms.mjs`, behind Stagecraft's switch, which
+  is off (§11); `api.rooms` in Stagecraft 0.23.0.
+- **The Plot Agent's three facts** folded in: the cellar found by going down; the coal door hidden from inside, a plain
+  hatch from the quay, barred inside (a way out for two); Detect Magic as the rules say in the city, and no Magic part
+  on the Rock (§4.4, §8.2, §9).
+- **Tests**: 29 on the core (`module/stagecraft/test/rooms.test.mjs`) and 27 on the drawing
+  (`module/stagecraft/test/rooms-draw.test.mjs`), which measure the space on three screens: a player's at 1920 by 1080, a
+  laptop's at 1280 by 720, and the GM's at 2560 by 1271 with her Book open. On the adventure's side, 10 and 18
+  (`test/rooms-round.test.mjs`, `test/rooms-explore.test.mjs`).
+- **The bench**, `tools/stagecraft/bench/rooms-check.mjs`: 38 checks, 19 at each size, every one measured in the page
+  as the browser drew it, on the player's screen and the GM's. Among them: nothing off its own sheet; no chip on a label
+  or a key; every pick marked; nothing unfound in a player's page; the stage not drawn under the plan; nothing shown with
+  the switch off.
+- **What it found**, each fixed where it was and held by a test or a bench check:
+  - the Boss's three, from stage one's storyboard: FRONT OFFICE clipped by the stair; the stair's Up under the tokens;
+    three at the kiosk shown as "+3";
+  - from the first screenshots: the picture lost under a dark wash and darker paper; sheets stretched to the box's
+    edges; a flight's Down missing at its upper landing; the kiosk's people drawn tiny; the GM's key on a title;
+  - from their review: Up and Down off the edge of their sheet on the laptop; the people beside the kiosk hanging over
+    the sheet's foot and into the next sheet; a chip on the quay's key; the legend far below the plan; a blocked
+    flight's cross wider than its chip; anybody who could not fit dropped without a "+n"; a room's pick drawn on the
+    clerk standing there; two picks of one way drawn as one ring; a token drawn at 22 px under an Up that could stand
+    above it; the GM's screen marking no pick of a stair; the Stage key, standing on the stage, on the cellar's title.
+
+Stage three, the rig as the GM and two players, comes next, after the commit. Waiting elsewhere, and routed by the Boss:
+- the Rules Agent's confirmation of one look, one roll (§4.4);
 - the rooms table and the Place piece, for the Plot Agent and the Rules Agent to agree (§8.2), and then R1;
 - the page's `## Rooms` and the round's prompt, for the Book Agent (§4.3, §8.3);
 - the plan's look, for the CSS / Style Agent (§7);

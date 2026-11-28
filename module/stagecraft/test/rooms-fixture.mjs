@@ -1,7 +1,9 @@
 // A test building for rooms mode, never shipped: a narrow house of four floors on a corner by the water, shaped for the
 // hardest case design/stagecraft/rooms.md §9 describes. A stair runs through every floor; an outside wall runs from the
-// street to the top floor's window; a back room by the water is reached only by a hidden door; and a stretch at the back
-// of the ground floor is a part of the outline that no room accounts for. Distances are metres.
+// street to the top floor's window; and a stretch at the back of the ground floor is a part of the outline that no room
+// accounts for. The quay is round the corner from the kiosk, and an iron hatch at the foot of the wall there leads down
+// into the cellar room: plain to anybody on the quay, hidden from inside, and barred inside, so that from the quay it
+// opens only when somebody in the cellar draws the bar, or by force. Distances are metres.
 
 const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 // a floor whose stair stands in its far corner: the room wraps round it
@@ -28,7 +30,7 @@ export const PLAN = {
     { id: "ledger", label: "Ledger room", floors: ["first"], shapes: { first: wrap(20) }, starts: "discovered" },
     { id: "attic", label: "Top room", floors: ["top"], shapes: { top: wrap(14) }, starts: "discovered" },
     { id: "store", label: "Cellar room", floors: ["cellar"], shapes: { cellar: wrap(20) }, starts: "discovered" },
-    { id: "quay", label: "Quay", floors: ["cellar"], outside: true, shapes: { cellar: rect(13.5, 8, 17, 14) }, starts: "unfound" },
+    { id: "quay", label: "Quay", floors: ["ground"], outside: true, shapes: { ground: rect(13.5, 8, 17, 14) }, starts: "discovered" },
     {
       id: "wall", label: "Outside wall", kind: "climb", outside: true, floors: ["ground", "first", "top"],
       shapes: { ground: BAND, first: BAND, top: rect(12, 7, 13, 13) }, starts: "unfound"
@@ -40,7 +42,11 @@ export const PLAN = {
     { id: "w-stair-cellar", kind: "door", a: "stair@cellar", b: "store@cellar", at: [[9, 6], [11, 6]] },
     { id: "w-stair-first", kind: "door", a: "stair@first", b: "ledger@first", at: [[9, 6], [11, 6]] },
     { id: "w-stair-top", kind: "door", a: "stair@top", b: "attic@top", at: [[9, 6], [11, 6]] },
-    { id: "w-coal", kind: "exit", a: "store@cellar", b: "quay@cellar", hidden: true, at: [[12, 10], [12, 12]] },
+    { id: "w-round", kind: "exit", a: "kiosk@ground", b: "quay@ground" },
+    {
+      id: "w-coal", kind: "hatch", a: "quay@ground", b: "store@cellar", hidden: "b", bar: "b",
+      at: { ground: [[13.5, 10], [13.5, 11.5]], cellar: [[12, 10], [12, 11.5]] }
+    },
     { id: "w-wall-foot", kind: "exit", a: "kiosk@ground", b: "wall@ground", hidden: true },
     { id: "w-window-first", kind: "window", a: "ledger@first", b: "wall@first", at: [[12, 10], [12, 12]] },
     { id: "w-window-top", kind: "window", a: "attic@top", b: "wall@top", at: [[12, 9], [12, 11]] }

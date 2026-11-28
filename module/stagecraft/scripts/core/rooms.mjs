@@ -7,11 +7,15 @@
  *   - rooms, each on one floor or running through several (a stair, an outside wall), with a shape on each floor it
  *     reaches; a room `outside` the building stands beyond the outline; a room of `kind` "stair" or "climb" joins its
  *     own landings floor to floor, by flights this file makes itself;
- *   - ways between landings: a door, an exit, a window, or (authored) a stair or a climb; a way may be `hidden`.
+ *   - ways between landings: a door, an exit, a window, a hatch (which may join two floors), or (authored) a stair or a
+ *     climb. A way may be `hidden` from both sides (true: found only when revealed), or from one side only ("a" or "b":
+ *     plain to see from the other, so it is found the moment one of the party stands on that other side, as a coal
+ *     hatch is plain to anybody who goes round to the quay). A way may have a `bar` on one side ("a" or "b"): it starts
+ *     barred, opens from that side only (whoever passes draws the bar), and from the other only by force.
  * Distances are metres. A position is a LANDING: a room on one of its floors, written "room@floor".
  *
  * A STATE is what the table has found and where everybody is: the floors unfolded, the rooms found, the hidden ways
- * revealed, each way's state (open, locked or blocked), conditions, the tokens, and the room being played. Every
+ * revealed, each way's state (open, locked, blocked or barred), conditions, the tokens, and the room being played. Every
  * function here returns a new state and never changes the plan or the state it was given.
  *
  * What a player may see is built by `viewFor`, which leaves out everything not yet found: no unfound room, no hidden
@@ -20,8 +24,10 @@
 
 import { pointInPolygon, centroid, distanceToPolygon } from "./zones.mjs";
 
-export const WAY_KINDS = Object.freeze(["door", "exit", "window", "stair", "climb"]);
-export const WAY_STATES = Object.freeze(["open", "locked", "blocked"]);
+export const WAY_KINDS = Object.freeze(["door", "exit", "window", "hatch", "stair", "climb"]);
+export const WAY_STATES = Object.freeze(["open", "locked", "blocked", "barred"]);
+/** The kinds of way that may join two floors. */
+export const VERTICAL_WAYS = Object.freeze(["hatch", "stair", "climb"]);
 export const ROUND_KINDS = Object.freeze(["explore", "danger"]);
 /** Conditions with a look of their own; a scene may name others, shown as a word. */
 export const CONDITIONS = Object.freeze(["smoke", "fire", "dark", "water", "searched"]);
@@ -104,8 +110,10 @@ export function checkPlan(plan) {
       if (!room) problems.push(`way "${w.id}" leads to room "${end.room}", which the plan does not have`);
       else if (!has(room.floors, end.floor)) problems.push(`way "${w.id}" meets room "${end.room}" on floor "${end.floor}", where it is not`);
     }
-    if (ends[0] && ends[1] && ["door", "exit", "window"].includes(w.kind) && ends[0].floor !== ends[1].floor) problems.push(`way "${w.id}" is a ${w.kind} between two floors`);
+    if (ends[0] && ends[1] && !VERTICAL_WAYS.includes(w.kind) && ends[0].floor !== ends[1].floor) problems.push(`way "${w.id}" is a ${w.kind} between two floors`);
     if (ends[0] && ends[1] && ends[0].room === ends[1].room && ends[0].floor === ends[1].floor) problems.push(`way "${w.id}" leads nowhere`);
+    if (w.hidden !== undefined && ![true, false, "a", "b"].includes(w.hidden)) problems.push(`way "${w.id}" is hidden "${w.hidden}": it is hidden from both sides (true) or from one ("a" or "b")`);
+    if (w.bar !== undefined && !["a", "b"].includes(w.bar)) problems.push(`way "${w.id}" has a bar on side "${w.bar}": a bar is on side "a" or "b"`);
   }
   return problems;
 }
@@ -119,21 +127,43 @@ export function checkPlan(plan) {
  * what the six already know of the place). Unfolded: the floor they arrive on, and every floor a party token stands on.
  */
 export function startState(plan, { arrive, tokens = {}, found = [], revealed = [], unfolded = [] } = {}) {
-  const { rooms } = indexPlan(plan);
+  const { rooms, ways } = indexPlan(plan);
   const placed = {};
   for (const [id, t] of Object.entries(tokens)) placed[id] = { at: t?.at ?? arrive, kind: t?.kind ?? "pc", hidden: !!t?.hidden };
   const standing = Object.values(placed).filter((t) => t.kind === "pc").map((t) => parseLanding(t.at)).filter(Boolean);
   const arriving = parseLanding(arrive);
-  return {
+  const state = {
     v: 1,
     floors: uniq([...(arriving ? [arriving.floor] : []), ...standing.map((l) => l.floor), ...unfolded]),
     rooms: uniq([...[...rooms.values()].filter((r) => (r.starts ?? "discovered") === "discovered").map((r) => r.id), ...standing.map((l) => l.room), ...found]),
     revealed: uniq(revealed),
-    wayStates: {},
+    // a barred way starts barred
+    wayStates: Object.fromEntries(ways.filter((w) => w.bar).map((w) => [w.id, "barred"])),
     conditions: {},
     tokens: placed,
     focus: null
   };
+  return seenByStanding(plan, state);
+}
+
+/** Which side of a way a landing is: "a", "b", or null. */
+const sideOf = (way, landing) => (way.a === landing ? "a" : way.b === landing ? "b" : null);
+
+/**
+ * A way hidden from one side only is plain to see from the other: it is found the moment one of the party stands on its
+ * plain side (anybody who goes round to the quay sees the coal hatch there).
+ */
+function seenByStanding(plan, state) {
+  const { at } = indexPlan(plan);
+  const seen = [];
+  for (const t of Object.values(state.tokens ?? {})) {
+    if (t.kind !== "pc") continue;
+    for (const way of at.get(t.at) ?? []) {
+      if (way.hidden !== "a" && way.hidden !== "b") continue;
+      if (sideOf(way, t.at) !== way.hidden && !has(state.revealed, way.id)) seen.push(way.id);
+    }
+  }
+  return seen.length ? { ...state, revealed: uniq([...state.revealed, ...seen]) } : state;
 }
 
 export const floorUnfolded = (state, floor) => has(state.floors, floor);
@@ -146,13 +176,21 @@ export function landingVisible(state, landing) {
   return !!l && roomFound(state, l.room) && floorUnfolded(state, l.floor);
 }
 
-/** A way is drawn when it is not hidden (or has been revealed), and one of its ends is a drawn landing. */
+/**
+ * A way is drawn when one of its ends is a drawn landing and it is not hidden, or has been revealed (by the GM, or, for a
+ * way hidden from one side only, by one of the party standing on its plain side).
+ */
 export function wayVisible(state, way) {
   if (way.hidden && !has(state.revealed, way.id)) return false;
   return landingVisible(state, way.a) || landingVisible(state, way.b);
 }
 
-const usable = (state, way) => wayVisible(state, way) && wayState(state, way.id) === "open";
+/** Can a token at `from` go through this way now? It must be drawn and open, or barred with its bar on `from`'s side. */
+function usable(state, way, from) {
+  if (!wayVisible(state, way)) return false;
+  const st = wayState(state, way.id);
+  return st === "open" || (st === "barred" && !!way.bar && sideOf(way, from) === way.bar);
+}
 const otherEnd = (way, from) => (way.a === from ? way.b : way.a);
 
 /** The conditions at a landing: its own, and its floor's. */
@@ -176,7 +214,7 @@ function reach(plan, state, from, limit = Infinity) {
     const { steps } = seen.get(here);
     if (steps >= limit) continue;
     for (const way of at.get(here) ?? []) {
-      if (!usable(state, way)) continue;
+      if (!usable(state, way, here)) continue;
       const next = otherEnd(way, here);
       const l = parseLanding(next);
       if (!l || seen.has(next) || !roomFound(state, l.room)) continue;
@@ -221,13 +259,13 @@ export function targetsFor(plan, state, tokenId, { round = "explore", hustle = f
   for (const [landing, r] of reached) {
     if (r.steps >= limit || !(landing === token.at || landingVisible(state, landing))) continue;
     for (const way of at.get(landing) ?? []) {
-      if (!usable(state, way)) continue;
+      if (!usable(state, way, landing)) continue;
       const next = otherEnd(way, landing);
       if (landingVisible(state, next)) continue;
       const known = unknown.get(next);
       if (known && known.steps <= r.steps + 1) continue;
       const kind = way.kind === "stair" || way.kind === "climb" ? way.kind : "through";
-      unknown.set(next, { id: `way:${way.n}`, kind, to: next, via: way.id, from: landing, steps: r.steps + 1, dir: direction(plan, landing, next) });
+      unknown.set(next, { id: `way:${way.n}`, kind, wayKind: way.kind, to: next, via: way.id, from: landing, steps: r.steps + 1, dir: direction(plan, landing, next) });
     }
   }
   return [...out, ...unknown.values()];
@@ -242,9 +280,13 @@ function pathTo(plan, state, token, target, limit) {
   const end = target.kind === "room" || target.kind === "stay" ? target.to : target.from;
   if (!reached.has(end)) return null;
   const path = [];
-  for (let here = end; here; here = reached.get(here).prev) path.unshift(here);
-  if (target.kind !== "room" && target.kind !== "stay") path.push(target.to);
-  return path;
+  const ways = [];
+  for (let here = end; here; here = reached.get(here).prev) {
+    path.unshift(here);
+    if (reached.get(here).via) ways.unshift({ id: reached.get(here).via, from: reached.get(here).prev });
+  }
+  if (target.kind !== "room" && target.kind !== "stay") { path.push(target.to); ways.push({ id: target.via, from: target.from }); }
+  return { path, ways };
 }
 
 /**
@@ -252,15 +294,18 @@ function pathTo(plan, state, token, target, limit) {
  * judged against the state before anybody moves, so the order of the picks changes nothing. A pick that is no longer
  * possible (a way blocked while the table was choosing) is refused, with its reason, and that token stays.
  *
- * Returns `{ state, moves, found: { rooms, floors }, refused }`: every landing a token passes unfolds its floor, and the
- * room it ends in is found.
+ * Returns `{ state, moves, found: { rooms, floors, ways }, opened, refused }`: every landing a token passes unfolds its
+ * floor; the room it ends in is found; a way hidden from one side is found by whoever now stands on its plain side; and a
+ * barred way that somebody passes from the bar's side is open from then on (`opened`: they drew the bar).
  */
 export function resolveMoves(plan, state, picks = {}, { round = "explore", hustle = {} } = {}) {
+  const { waysById } = indexPlan(plan);
   const moves = [];
   const refused = [];
   const tokens = { ...state.tokens };
   const floors = new Set(state.floors);
   const rooms = new Set(state.rooms);
+  const opened = new Set();
   for (const [tokenId, targetId] of Object.entries(picks)) {
     const token = state.tokens?.[tokenId];
     if (!token) { refused.push({ token: tokenId, reason: "no-such-token" }); continue; }
@@ -269,24 +314,29 @@ export function resolveMoves(plan, state, picks = {}, { round = "explore", hustl
     if (!target) { refused.push({ token: tokenId, pick: targetId, reason: "no-way-through" }); continue; }
     if (target.kind === "stay") { moves.push({ token: tokenId, from: token.at, to: token.at, path: [token.at] }); continue; }
     const limit = round === "danger" ? (fast ? 2 : 1) : Infinity;
-    const path = pathTo(plan, state, token, target, limit);
-    if (!path) { refused.push({ token: tokenId, pick: targetId, reason: "no-way-through" }); continue; }
+    const route = pathTo(plan, state, token, target, limit);
+    if (!route) { refused.push({ token: tokenId, pick: targetId, reason: "no-way-through" }); continue; }
     tokens[tokenId] = { ...token, at: target.to };
-    moves.push({ token: tokenId, from: token.at, to: target.to, path });
+    moves.push({ token: tokenId, from: token.at, to: target.to, path: route.path });
+    for (const { id } of route.ways) if (wayState(state, id) === "barred" && waysById.get(id)?.bar) opened.add(id);
     if (token.kind === "pc") {
-      for (const landing of path) floors.add(parseLanding(landing).floor);
+      for (const landing of route.path) floors.add(parseLanding(landing).floor);
       rooms.add(parseLanding(target.to).room);
     }
   }
-  const next = { ...state, tokens, floors: uniq([...floors]), rooms: uniq([...rooms]) };
+  const wayStates = { ...state.wayStates };
+  for (const id of opened) delete wayStates[id];
+  const next = seenByStanding(plan, { ...state, tokens, floors: uniq([...floors]), rooms: uniq([...rooms]), wayStates });
   const { floors: order } = indexPlan(plan);
   return {
     state: next,
     moves,
     found: {
       rooms: next.rooms.filter((r) => !has(state.rooms, r)),
-      floors: next.floors.filter((f) => !has(state.floors, f)).sort((a, b) => (order.get(a)?.index ?? 0) - (order.get(b)?.index ?? 0))
+      floors: next.floors.filter((f) => !has(state.floors, f)).sort((a, b) => (order.get(a)?.index ?? 0) - (order.get(b)?.index ?? 0)),
+      ways: next.revealed.filter((w) => !has(state.revealed, w))
     },
+    opened: [...opened].sort(),
     refused
   };
 }
@@ -298,9 +348,12 @@ export function reveal(state, { rooms = [], ways = [], floors = [] } = {}) {
   return { ...state, rooms: uniq([...state.rooms, ...rooms]), revealed: uniq([...state.revealed, ...ways]), floors: uniq([...state.floors, ...floors]) };
 }
 
-/** A way opened, locked or blocked (the fire takes a stair's flight). */
+/**
+ * A way opened, locked, blocked (the fire takes a stair's flight) or barred again. Opening a barred way is the GM's
+ * press for a bar drawn from inside, or a way forced from outside.
+ */
 export function setWayState(state, wayId, value) {
-  if (!WAY_STATES.includes(value)) throw new Error(`a way is open, locked or blocked, not "${value}"`);
+  if (!WAY_STATES.includes(value)) throw new Error(`a way is open, locked, blocked or barred, not "${value}"`);
   const wayStates = { ...state.wayStates };
   if (value === "open") delete wayStates[wayId];
   else wayStates[wayId] = value;
@@ -322,13 +375,14 @@ export function setCondition(state, key, condition, on = true) {
  * A token put somewhere by the GM. A party token finds the room it is put in and unfolds its floor, because somebody of
  * the six is there; anybody else's token changes nothing a player can see.
  */
-export function placeToken(state, tokenId, landing, { kind, hidden } = {}) {
+export function placeToken(state, tokenId, landing, { kind, hidden, plan = null } = {}) {
   const before = state.tokens?.[tokenId] ?? { kind: kind ?? "pc", hidden: false };
   const token = { ...before, at: landing, kind: kind ?? before.kind, hidden: hidden ?? before.hidden };
   let next = { ...state, tokens: { ...state.tokens, [tokenId]: token } };
   const l = parseLanding(landing);
   if (token.kind === "pc" && l) next = reveal(next, { rooms: [l.room], floors: [l.floor] });
-  return next;
+  // given the plan, a way hidden from one side is found by a party token put on its plain side
+  return plan && token.kind === "pc" ? seenByStanding(plan, next) : next;
 }
 
 export const setTokenHidden = (state, tokenId, hidden) =>
@@ -402,35 +456,45 @@ function extents(plan, floorId) {
 /**
  * The floors as sheets, side by side, lowest at the left, in the box the screen leaves (rooms.md §5.1): one row for up to
  * four floors, two rows for more. Every sheet is drawn at one scale, the largest at which every floor fits, so the
- * building reads as one building. Returns `{ k, sheets: [{ floor, label, x, y, w, h, title: { x, y }, toPx }] }`, where
- * `toPx([x, y])` turns a point in metres into the screen's pixels.
+ * building reads as one building. `foot` is a strip added at the foot of every sheet, under its drawing, for people who
+ * stand outside and found no room round their place; `reserve` is kept free just below the sheets, for the legend, and
+ * centred with them. Returns `{ k, sheets: [{ floor, label, x, y, w, h, title: { x, y }, toPx }], left, right, bottom }`,
+ * where `toPx([x, y])` turns a point in metres into the screen's pixels and `bottom` is where the sheets end.
  */
-export function layoutSheets(plan, state, box, { seat = "player", gap = 24, title = 28, pad = 16 } = {}) {
+export function layoutSheets(plan, state, box, { seat = "player", gap = 24, title = 28, pad = 16, foot = 0, reserve = 0 } = {}) {
   const shown = viewFor(plan, state, seat).floors;
-  if (!shown.length) return { k: 0, sheets: [] };
+  if (!shown.length) return { k: 0, sheets: [], left: box.x, right: box.x, bottom: box.y };
   const rows = shown.length <= 4 ? 1 : 2;
   const cols = Math.ceil(shown.length / rows);
   const cw = (box.w - gap * (cols - 1)) / cols;
-  const ch = (box.h - gap * (rows - 1)) / rows;
+  const ch = (box.h - reserve - gap * (rows - 1)) / rows;
   const ext = new Map(shown.map((f) => [f.id, extents(plan, f.id)]));
   let k = Infinity;
   for (const e of ext.values()) {
     const sx = Math.max(e.maxX - e.minX, 1e-6);
     const sy = Math.max(e.maxY - e.minY, 1e-6);
-    k = Math.min(k, (cw - 2 * pad) / sx, (ch - title - 2 * pad) / sy);
+    k = Math.min(k, (cw - 2 * pad) / sx, (ch - title - 2 * pad - foot) / sy);
   }
   k = Math.max(0, k);
+  // every sheet as large as the largest floor needs, no larger, and the whole row centred in the box: the plan sits in
+  // the middle of the screen with the picture round it, not on paper stretched to the box's edges
+  const exts = [...ext.values()];
+  const sw = Math.min(cw, Math.max(...exts.map((e) => (e.maxX - e.minX) * k)) + 2 * pad);
+  const sh = Math.min(ch, Math.max(...exts.map((e) => (e.maxY - e.minY) * k)) + title + 2 * pad + foot);
+  const x0 = box.x + (box.w - (cols * sw + (cols - 1) * gap)) / 2;
+  const y0 = box.y + (box.h - (rows * sh + (rows - 1) * gap + reserve)) / 2;
   const sheets = shown.map((f, i) => {
     const row = Math.floor(i / cols);
     const col = i % cols;
-    const x = box.x + col * (cw + gap);
-    const y = box.y + row * (ch + gap);
+    const x = x0 + col * (sw + gap);
+    const y = y0 + row * (sh + gap);
     const e = ext.get(f.id);
-    const ox = x + (cw - (e.maxX - e.minX) * k) / 2 - e.minX * k;
-    const oy = y + title + (ch - title - (e.maxY - e.minY) * k) / 2 - e.minY * k;
-    return { floor: f.id, label: f.label, unfolded: f.unfolded, x, y, w: cw, h: ch, title: { x: x + cw / 2, y: y + title / 2 }, toPx: ([px, py]) => [ox + px * k, oy + py * k] };
+    const ox = x + (sw - (e.maxX - e.minX) * k) / 2 - e.minX * k;
+    // the drawing is centred in the sheet above its foot strip
+    const oy = y + title + (sh - foot - title - (e.maxY - e.minY) * k) / 2 - e.minY * k;
+    return { floor: f.id, label: f.label, unfolded: f.unfolded, x, y, w: sw, h: sh, title: { x: x + sw / 2, y: y + title / 2 }, toPx: ([px, py]) => [ox + px * k, oy + py * k] };
   });
-  return { k, sheets };
+  return { k, sheets, left: x0, right: x0 + cols * sw + (cols - 1) * gap, bottom: y0 + rows * sh + (rows - 1) * gap };
 }
 
 /**
@@ -465,35 +529,100 @@ export function labelPoint(shape, authored = null) {
 
 /**
  * Where `n` tokens stand inside a room's shape (in pixels): a neat grid of circles, row by row, below the label's box
- * when there is one, each wholly inside the shape and clear of the label and of each other. A small room first shrinks
- * its tokens, a step at a time down to `minSize`, so that everybody in it is seen (a stair's landing, a kiosk); only a
- * room too small even then keeps the rest as `overflow`, shown as "+n". Returns `{ spots, overflow, size }`.
+ * when there is one, each wholly inside the shape and clear of the label, of every box in `avoid` (a key, a stair's Up
+ * and Down) and of each other. A small room first shrinks its tokens, a step at a time down to `minSize`, so that
+ * everybody in it is seen (a stair's landing, a kiosk). A place outside the building is open ground: with `spill`, those
+ * who still do not fit stand round it (`spilled`), inside `around.bounds` (their sheet) and clear of `around.shapes` (the
+ * floor's other rooms and its outline) and `around.boxes` (its labels, keys, chips and the tokens already placed). Whoever
+ * still has no spot is `overflow`, shown as "+n". Returns `{ spots, overflow, size, spilled }`.
  */
-export function tokenSpots(shape, n, { size = 44, minSize = 22, gap = 6, label = null } = {}) {
+export function tokenSpots(shape, n, { size = 44, minSize = 22, gap = 6, label = null, avoid = [], spill = false, around = null } = {}) {
   const sizes = [];
-  for (let s = size; s > minSize; s = Math.floor(s * 0.85)) sizes.push(s);
-  sizes.push(Math.min(size, minSize));
+  // on open ground, people would rather stand beside the place at their own size than be made small inside it
+  const floor = spill ? Math.floor(size * 0.85) : minSize;
+  for (let s = size; s > floor; s = Math.floor(s * 0.85)) sizes.push(s);
+  sizes.push(Math.min(size, floor));
+  const boxes = [...(label ? [label] : []), ...avoid];
   let best = null;
   for (const s of sizes) {
-    const tried = { ...spotsAt(shape, n, { size: s, gap: Math.max(2, Math.round((gap * s) / size)), label }), size: s };
+    const tried = { ...spotsAt(shape, n, { size: s, gap: Math.max(2, Math.round((gap * s) / size)), label, boxes }), size: s, spilled: 0 };
     if (tried.overflow === 0) return tried;
     if (!best || tried.spots.length > best.spots.length) best = tried;
+  }
+  if (spill && best.overflow > 0) {
+    // open ground: the rest stand round the place, at the size the place could give
+    const more = spillSpots(shape, best.overflow, { size: best.size, gap: Math.max(2, Math.round((gap * best.size) / size)), ...(around ?? {}) });
+    best = { ...best, spots: [...best.spots, ...more], spilled: more.length, overflow: best.overflow - more.length };
   }
   return best;
 }
 
-function spotsAt(shape, n, { size, gap, label }) {
+/**
+ * Where `n` people stand on open ground round a place outside (pixels): on a lattice laid from the place's foot, the
+ * nearest spots first, in front of it (below) before beside it, and beside it before behind it (above). Each spot is
+ * wholly inside `bounds`, off the place itself and off every shape in `shapes`, clear of every box in `boxes` by a gap,
+ * and clear of the others by construction. Two lattices are tried, columns on the place's middle and halfway between, so
+ * that an odd or an even number can stand evenly in front of it; the one that seats more, and then nearer, wins. Without
+ * `bounds`, people stand within a few steps of the place.
+ */
+function spillSpots(shape, n, { size, gap, bounds = null, shapes = [], boxes = [] }) {
+  if (n <= 0) return [];
+  const r = size / 2;
+  const step = size + gap;
+  const xs = shape.map((p) => p[0]);
+  const ys = shape.map((p) => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const mid = (x0 + x1) / 2;
+  const reach = (n + 2) * step;
+  const b = bounds ?? { x: x0 - reach, y: y0 - reach, w: x1 - x0 + 2 * reach, h: y1 - y0 + 2 * reach };
+  const keepOff = [shape, ...shapes].filter((p) => p?.length >= 3);
+  const clearOf = gap / 2;
+  const free = (cx, cy) =>
+    cx - r >= b.x && cx + r <= b.x + b.w && cy - r >= b.y && cy + r <= b.y + b.h &&
+    keepOff.every((poly) => !pointInPolygon(poly, cx, cy) && distanceToPolygon(poly, cx, cy) >= r + clearOf) &&
+    boxes.every((q) => cx + r + clearOf <= q.x || cx - r - clearOf >= q.x + q.w || cy + r + clearOf <= q.y || cy - r - clearOf >= q.y + q.h);
+  // how far a spot is from the place, with in front of it before beside it, and beside it before behind it
+  const near = (cx, cy) => {
+    const dx = Math.max(x0 - cx, 0, cx - x1);
+    const dy = Math.max(y0 - cy, 0, cy - y1);
+    const side = cy > y1 ? 0 : cy >= y0 - r ? 0.25 : 0.6;
+    return Math.hypot(dx, dy) + side * step + Math.abs(cx - mid) * 0.01;
+  };
+  const rowFrom = y1 + gap + r;
+  const iLo = Math.ceil((b.y + r - rowFrom) / step);
+  const iHi = Math.floor((b.y + b.h - r - rowFrom) / step);
+  let best = null;
+  for (const half of [0, 0.5]) {
+    const jLo = Math.ceil((b.x + r - mid) / step - half);
+    const jHi = Math.floor((b.x + b.w - r - mid) / step - half);
+    const found = [];
+    for (let i = iLo; i <= iHi; i++) {
+      for (let j = jLo; j <= jHi; j++) {
+        const cx = mid + (j + half) * step;
+        const cy = rowFrom + i * step;
+        if (free(cx, cy)) found.push({ at: [cx, cy], d: near(cx, cy) });
+      }
+    }
+    found.sort((p, q) => p.d - q.d);
+    const taken = found.slice(0, n);
+    const score = taken.reduce((sum, p) => sum + p.d, 0);
+    if (!best || taken.length > best.taken.length || (taken.length === best.taken.length && score < best.score - 1e-6)) best = { taken, score };
+  }
+  return best.taken.map((p) => p.at);
+}
+
+function spotsAt(shape, n, { size, gap, label, boxes = [] }) {
   const xs = shape.map((p) => p[0]);
   const ys = shape.map((p) => p[1]);
   const step = size + gap;
   const top = label ? Math.max(Math.min(...ys), label.y + label.h) + gap : Math.min(...ys) + gap;
   const r = size / 2;
   const inside = (cx, cy) => [[cx, cy], [cx - r, cy - r], [cx + r, cy - r], [cx - r, cy + r], [cx + r, cy + r]].every(([x, y]) => pointInPolygon(shape, x, y));
-  const clearOfLabel = (cx, cy) => !label || cx + r <= label.x || cx - r >= label.x + label.w || cy + r <= label.y || cy - r >= label.y + label.h;
+  const clear = (cx, cy) => boxes.every((b) => cx + r <= b.x || cx - r >= b.x + b.w || cy + r <= b.y || cy - r >= b.y + b.h);
   const spots = [];
   for (let cy = top + r; cy + r <= Math.max(...ys) && spots.length < n; cy += step) {
     for (let cx = Math.min(...xs) + gap + r; cx + r <= Math.max(...xs) && spots.length < n; cx += step) {
-      if (inside(cx, cy) && clearOfLabel(cx, cy)) spots.push([cx, cy]);
+      if (inside(cx, cy) && clear(cx, cy)) spots.push([cx, cy]);
     }
   }
   return { spots, overflow: Math.max(0, n - spots.length) };

@@ -19,6 +19,8 @@
  *   moves   the round's moves (the stage's own record): [{ token, from, to }]
  *   found   ids of hidden things already found
  *   history what each character has already done where (returned updated)
+ *   place   what holds for the whole place: `{ magic: "none", why }` where no magic works at all (on the Rock, "the Rock
+ *           drinks magic": its rooms have no Magic part, and a Detector there is told that it finds nothing, and why)
  */
 
 export const ACTIVITY = Object.freeze({
@@ -95,7 +97,7 @@ function readingOf(environment) {
  * everything they are entitled to notice there (as a Searcher on their first round, every hidden thing and every hazard
  * their rank allows; otherwise only a hazard that needs no minimum proficiency).
  */
-export function roundTriggers({ round = { kind: "explore", n: 1 }, positions = {}, moves = [], rooms = {}, pcs = {}, found = [], history = null } = {}) {
+export function roundTriggers({ round = { kind: "explore", n: 1 }, positions = {}, moves = [], rooms = {}, pcs = {}, found = [], history = null, place = null } = {}) {
   let h = history ? structuredClone(history) : emptyHistory();
   const done = new Set(found);
   const moved = new Set(moves.filter((m) => m.from !== m.to).map((m) => m.token));
@@ -164,8 +166,12 @@ export function roundTriggers({ round = { kind: "explore", n: 1 }, positions = {
       }
     }
 
-    // Detect Magic: "magic here" or nothing; the strongest's rank at spell rank 3, its source at rank 4; no roll
-    if (acts.has(ACTIVITY.detectMagic) && room.magic?.here && !room.magic.hidden && !listed(h.detected, who).includes(roomId)) {
+    // Detect Magic: "magic here" or nothing; the strongest's rank at spell rank 3, its source at rank 4; no roll. Where no
+    // magic works at all, the GM is told that the spell finds nothing, and why, so she can tell the player it went flat
+    if (acts.has(ACTIVITY.detectMagic) && place?.magic === "none" && !listed(h.detected, who).includes(roomId)) {
+      facts.push({ kind: "magic", who, room: roomId, landing, here: false, why: place.why ?? null });
+      h = { ...h, detected: add(h.detected, who, roomId) };
+    } else if (acts.has(ACTIVITY.detectMagic) && room.magic?.here && !room.magic.hidden && !listed(h.detected, who).includes(roomId)) {
       const rank = pc.detectMagicRank ?? 1;
       facts.push({ kind: "magic", who, room: roomId, landing, here: true, rank: rank >= 3 ? room.magic.rank ?? null : null, source: rank >= 4 ? room.magic.source ?? null : null });
       h = { ...h, detected: add(h.detected, who, roomId) };

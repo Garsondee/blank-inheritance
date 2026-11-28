@@ -35,8 +35,11 @@ export function targetLabel(target, rooms = {}, { floors = {}, spans = [] } = {}
   }
   if (target.kind === "stair") return `${target.dir === "down" ? "Down" : "Up"} the stair${onFloor}`;
   if (target.kind === "climb") return `Climb ${target.dir === "down" ? "down" : "up"}${onFloor}`;
-  return "Through the way";
+  // a way into the unknown says what it is, never where it leads
+  return WAY_WORDS[target.wayKind] ?? "Through the way";
 }
+
+const WAY_WORDS = Object.freeze({ door: "Through the door", window: "Out of the window", hatch: "Through the hatch", exit: "Outside" });
 
 /**
  * The round's options: every target any party token may pick, once each, in a steady order: stay, the rooms, the

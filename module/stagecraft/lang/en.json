@@ -349,6 +349,14 @@
       "diceReact_Name": "Cards react to results",
       "diceReact_Hint": "The roller's card is delighted, pleased, annoyed or upset at a check's result. A player can still turn reactions off on their own screen."
     },
+    "Rooms": {
+      "NotYet": "not yet reached",
+      "Up": "UP",
+      "Down": "DOWN",
+      "Key": "KEY",
+      "ShowCards": "Show the cards",
+      "HideCards": "Hide the cards"
+    },
     "PartyDeck": {
       "Label": "The party’s deck",
       "Yours": "{name}: yours. Drag onto the stage to bring them on",

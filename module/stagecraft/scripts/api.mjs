@@ -23,8 +23,13 @@ import { registerDeskStrip } from "./foundry/light-desk.mjs";
 import { BUILT_IN_LOOK_IDS } from "./core/looks.mjs";
 import { setDiceChooser, throwDice, DIE_KINDS } from "./foundry/dice.mjs";
 import { MOODS } from "./core/dice/decide.mjs";
+import { roomsOn } from "./foundry/rooms.mjs";
+import {
+  checkPlan, startState, targetsFor, publicTarget, resolveMoves, reveal as revealRooms, setWayState, setCondition, placeToken,
+  setTokenHidden, setFocus, viewFor, landingOf, parseLanding
+} from "./core/rooms.mjs";
 
-export const API_VERSION = "0.22.0";
+export const API_VERSION = "0.23.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -188,6 +193,30 @@ export function createApi({ skins, current }) {
     desk: {
       /** Add your own strip to the desk (the music desk's own, say): provider() -> an HTMLElement, or a promise of one, mounted every time the desk opens. Returns a function that takes it away. */
       addStrip: (provider) => registerDeskStrip(provider)
+    },
+
+    /**
+     * Rooms mode (design/stagecraft/rooms.md): a building's floor plan over the darkened stage, the cards hidden, the people
+     * as round tokens in the rooms they are in. Off until it may be shown (`on`). The caller keeps the plan's state, and
+     * every screen is shown its own seat's view of it: nothing the table has not found is drawn for a player.
+     */
+    rooms: {
+      /** Whether rooms mode may be shown. */
+      on: () => roomsOn(),
+      /** Show the plan on this screen: { plan, state, seat?, tokens?, picks?, words? }. Returns whether it is shown. */
+      show: (payload) => current.host?.roomsLayer?.show(payload) ?? false,
+      /** The same plan with a new state, tokens or picks: what is new unfolds, a token that moved glides. */
+      update: (payload) => current.host?.roomsLayer?.update(payload) ?? false,
+      /** Take the plan away: the stage and its cards come back. */
+      hide: () => current.host?.rooms?.hide() ?? false,
+      /** The GM's key: the cards for a moment, under the plan (true), and hidden again (false). */
+      peekCards: (on) => current.host?.rooms?.peek(on) ?? false,
+      /** Is a plan up on this screen? */
+      showing: () => !!current.host?.rooms?.shown,
+      /** The drawing as it stands on this screen (its report, tokens and picks), for checks; null when none is up. */
+      drawn: () => (current.host?.rooms?.shown ? current.host.rooms.drawn() : null),
+      /** The plan's rules, pure: where anybody can go, what a round's moves find, what each seat may see (core/rooms.mjs). */
+      core: Object.freeze({ checkPlan, startState, targetsFor, publicTarget, resolveMoves, reveal: revealRooms, setWayState, setCondition, placeToken, setTokenHidden, setFocus, viewFor, landingOf, parseLanding })
     },
 
     /** The stage on screen now, or null: { stage, backend, dice } (dice: its dice, for checks and inspection). */

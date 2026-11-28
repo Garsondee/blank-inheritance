@@ -1843,3 +1843,164 @@
 #stagecraft-stage .stagecraft-deck-tile.is-mine:hover {
   transform: translateY(-4px);
 }
+
+/*
+ * Rooms mode (foundry/rooms.mjs, design/stagecraft/rooms.md): a building's floor plan over the darkened stage. Plain
+ * polygons and straight lines, words never under 14 px. The colours and the face are variables in neutral greys, for a
+ * module's own skin to set (the adventure gives them its olive and tan). The plan lies over the picture, the ink and the
+ * party's deck, and under the hints and notices.
+ */
+#stagecraft-stage .stagecraft-rooms {
+  --rooms-font: "Signika", "Segoe UI", system-ui, sans-serif;
+  --rooms-wash: rgba(12, 13, 10, 0.32);
+  --rooms-paper: rgba(26, 27, 24, 0.34);
+  --rooms-paper-edge: rgba(200, 196, 180, 0.22);
+  --rooms-room: rgba(48, 50, 44, 0.66);
+  --rooms-wall: #d8d2c0;
+  --rooms-wall-dim: #8a867a;
+  --rooms-label: #efeadb;
+  --rooms-title: #d8d2c0;
+  --rooms-door: #20211c;
+  --rooms-found: #e8c76a;
+  --rooms-warn: #c0563a;
+  --rooms-smoke: rgba(140, 140, 132, 0.55);
+  --rooms-fire: rgba(196, 104, 52, 0.45);
+  --rooms-focus: #f3e3b0;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+#stagecraft-stage .stagecraft-rooms[hidden] { display: none; }
+#stagecraft-stage .stagecraft-rooms .rooms-wash {
+  position: absolute;
+  inset: 0;
+  background: var(--rooms-wash);
+  animation: rooms-fade-in 700ms ease-out;
+}
+#stagecraft-stage .stagecraft-rooms.is-peeking .rooms-wash { opacity: 0.4; }
+#stagecraft-stage .stagecraft-rooms.is-peeking .rooms-plan,
+#stagecraft-stage .stagecraft-rooms.is-peeking .rooms-marks { opacity: 0.45; }
+#stagecraft-stage .stagecraft-rooms .rooms-plan,
+#stagecraft-stage .stagecraft-rooms .rooms-marks { position: absolute; inset: 0; transition: opacity 300ms ease; }
+#stagecraft-stage .stagecraft-rooms .rooms-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  font-family: var(--rooms-font);
+  pointer-events: none;
+  animation: rooms-fade-in 700ms ease-out;
+}
+#stagecraft-stage .rooms-svg .rooms-paper { fill: var(--rooms-paper); stroke: var(--rooms-paper-edge); stroke-width: 1; }
+#stagecraft-stage .rooms-svg .rooms-title { fill: var(--rooms-title); font-size: 14px; letter-spacing: 3px; }
+#stagecraft-stage .rooms-svg .rooms-waiting { fill: var(--rooms-wall-dim); font-size: 14px; font-style: italic; }
+#stagecraft-stage .rooms-svg .rooms-shell { fill: none; stroke: var(--rooms-wall); stroke-width: 2.5; stroke-linejoin: round; }
+#stagecraft-stage .rooms-svg .rooms-room {
+  fill: var(--rooms-room);
+  stroke: var(--rooms-wall);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  pointer-events: all;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#stagecraft-stage .rooms-svg .rooms-room.is-outside { fill: rgba(0, 0, 0, 0.18); stroke: var(--rooms-wall-dim); stroke-dasharray: 6 4; }
+#stagecraft-stage .rooms-svg .rooms-room.is-stair,
+#stagecraft-stage .rooms-svg .rooms-room.is-climb { fill: rgba(0, 0, 0, 0.28); }
+#stagecraft-stage .rooms-svg .rooms-room.cond-smoke { fill: var(--rooms-smoke); }
+#stagecraft-stage .rooms-svg .rooms-room.cond-fire { fill: var(--rooms-fire); }
+#stagecraft-stage .rooms-svg .rooms-room.cond-dark { fill: rgba(0, 0, 0, 0.62); }
+#stagecraft-stage .rooms-svg .rooms-room.cond-water { fill: rgba(70, 96, 120, 0.5); }
+#stagecraft-stage .rooms-svg .rooms-room.is-focus { stroke: var(--rooms-focus); stroke-width: 3; filter: drop-shadow(0 0 6px var(--rooms-focus)); }
+#stagecraft-stage .rooms-svg .rooms-tread { stroke: var(--rooms-wall-dim); stroke-width: 1; }
+#stagecraft-stage .rooms-svg .rooms-label { fill: var(--rooms-label); font-size: 14px; }
+#stagecraft-stage .rooms-svg .rooms-label .rooms-condition { fill: var(--rooms-wall-dim); letter-spacing: 2px; }
+#stagecraft-stage .rooms-svg .rooms-key circle { fill: var(--rooms-paper); stroke: var(--rooms-wall); stroke-width: 1.4; }
+#stagecraft-stage .rooms-svg .rooms-key text { fill: var(--rooms-label); font-size: 14px; }
+#stagecraft-stage .rooms-svg .rooms-key { pointer-events: all; cursor: pointer; }
+/* a crowd too big for its room to show whole: "+n" on the last spot it had */
+#stagecraft-stage .rooms-svg .rooms-crowd circle { fill: var(--rooms-paper); stroke: var(--rooms-wall); stroke-width: 1.4; stroke-dasharray: 3 2; }
+#stagecraft-stage .rooms-svg .rooms-crowd text { fill: var(--rooms-label); font-size: 14px; font-weight: 600; }
+#stagecraft-stage .rooms-svg .rooms-crowd { pointer-events: all; cursor: pointer; }
+#stagecraft-stage .rooms-svg .rooms-legend-head { fill: var(--rooms-title); font-size: 14px; letter-spacing: 3px; }
+#stagecraft-stage .rooms-svg .rooms-legend-item { fill: var(--rooms-label); font-size: 14px; letter-spacing: 1px; }
+#stagecraft-stage .rooms-svg .rooms-way { pointer-events: all; cursor: pointer; }
+#stagecraft-stage .rooms-svg .rooms-door,
+#stagecraft-stage .rooms-svg .rooms-exit { stroke: var(--rooms-door); stroke-width: 5; stroke-linecap: butt; }
+#stagecraft-stage .rooms-svg .rooms-window { stroke: var(--rooms-wall); stroke-width: 4; stroke-dasharray: 2 2; }
+#stagecraft-stage .rooms-svg .rooms-hatch { fill: var(--rooms-door); stroke: var(--rooms-wall); stroke-width: 1.4; }
+#stagecraft-stage .rooms-svg .rooms-way.is-barred,
+#stagecraft-stage .rooms-svg .rooms-way.is-locked,
+#stagecraft-stage .rooms-svg .rooms-way.is-blocked { stroke: var(--rooms-warn); }
+#stagecraft-stage .rooms-svg .rooms-chip { pointer-events: all; cursor: pointer; }
+#stagecraft-stage .rooms-svg .rooms-chip rect { fill: var(--rooms-paper); stroke: var(--rooms-wall-dim); stroke-width: 1; }
+#stagecraft-stage .rooms-svg .rooms-chip text { fill: var(--rooms-wall); font-size: 14px; letter-spacing: 1px; }
+#stagecraft-stage .rooms-svg .rooms-chip.is-blocked text { fill: var(--rooms-warn); }
+#stagecraft-stage .rooms-svg .rooms-chip.is-blocked rect { stroke: var(--rooms-warn); }
+#stagecraft-stage .stagecraft-rooms .rooms-token {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--token-colour, var(--rooms-wall));
+  background: #23261d center / cover no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  color: var(--rooms-label);
+  font: 600 16px var(--rooms-font);
+  pointer-events: all;
+  cursor: pointer;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1), width 300ms ease, height 300ms ease;
+}
+#stagecraft-stage .stagecraft-rooms .rooms-token.is-person { border-width: 2px; border-color: var(--rooms-wall-dim); }
+#stagecraft-stage .stagecraft-rooms .rooms-pick {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2.5px dashed var(--token-colour, var(--rooms-wall));
+  opacity: 0.75;
+  pointer-events: none;
+  transition: transform 300ms ease;
+}
+#stagecraft-stage .stagecraft-rooms .rooms-pick.is-mine { opacity: 1; border-width: 3px; }
+#stagecraft-stage .stagecraft-rooms .rooms-gm { position: absolute; }
+#stagecraft-stage .stagecraft-rooms:not(.is-gm) .rooms-gm { display: none; }
+#stagecraft-stage .stagecraft-rooms .rooms-cards-key {
+  pointer-events: all;
+  padding: 6px 14px;
+  border: 1px solid var(--rooms-wall-dim);
+  border-radius: 4px;
+  background: var(--rooms-paper);
+  color: var(--rooms-label);
+  font: 14px var(--rooms-font);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+/* a floor newly reached unfolds from its stair's landing: its outline draws itself, its rooms appear outwards */
+#stagecraft-stage .rooms-svg .rooms-floor.is-unfolding .rooms-shell { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rooms-draw 1100ms ease-out forwards; }
+#stagecraft-stage .rooms-svg .rooms-floor.is-unfolding .rooms-room { opacity: 0; animation: rooms-appear 500ms ease-out forwards; animation-delay: calc(350ms + var(--delay, 0ms)); }
+#stagecraft-stage .rooms-svg .rooms-floor.is-unfolding :is(.rooms-label, .rooms-key, .rooms-crowd, .rooms-chip, .rooms-way, .rooms-tread) { opacity: 0; animation: rooms-fade-in 500ms ease-out 900ms forwards; }
+/* a new find glows for a moment */
+#stagecraft-stage .rooms-svg :is(.rooms-room, .rooms-way, .rooms-chip).is-new { animation: rooms-glow 1800ms ease-out; }
+#stagecraft-stage .stagecraft-rooms.is-calm,
+#stagecraft-stage .stagecraft-rooms.is-calm * { animation: none !important; transition: none !important; }
+@keyframes rooms-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rooms-draw { to { stroke-dashoffset: 0; } }
+@keyframes rooms-appear { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes rooms-glow {
+  0% { filter: drop-shadow(0 0 0 var(--rooms-found)); }
+  25% { filter: drop-shadow(0 0 9px var(--rooms-found)); }
+  100% { filter: drop-shadow(0 0 0 var(--rooms-found)); }
+}
+/* the stage under the plan: the party's deck waits out of sight */
+#stagecraft-stage.rooms-on .stagecraft-party-deck { display: none; }
+/* the GM sees the whole building: what the players have not found is drawn faint and dashed */
+#stagecraft-stage .rooms-svg .rooms-floor.is-folded { opacity: 0.55; }
+#stagecraft-stage .rooms-svg .rooms-room.is-unfound { stroke-dasharray: 3 3; fill-opacity: 0.35; }
+#stagecraft-stage .rooms-svg .rooms-way.is-unfound { opacity: 0.45; }

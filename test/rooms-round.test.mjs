@@ -28,7 +28,7 @@ test("a round's options are every target any party token may pick, once each, wi
   const targets = targetsAll(opening());
   const options = roundOptions(targets, LABELS, CONTEXT);
   assert.equal(new Set(options.map((o) => o.id)).size, options.length, "no option twice");
-  assert.deepEqual(options.map((o) => o.label), ["Stay here", "Front office", "Stair, ground floor", "Up the stair to the first floor", "Down the stair to the cellar"]);
+  assert.deepEqual(options.map((o) => o.label), ["Stay here", "Front office", "Quay", "Stair, ground floor", "Up the stair to the first floor", "Down the stair to the cellar"]);
   const round = openRoomsRound({ id: "r1", sceneId: "test-scene", round: 1, kind: "explore", options });
   assert.equal(round.kind, ROOMS_PROMPT);
   assert.equal(round.question, ROUND_QUESTION);
@@ -42,8 +42,8 @@ test("no option names a room nobody has found", () => {
   s = resolveMoves(PLAN, s, { ann: "go:ledger@first" }).state;
   const options = roundOptions(targetsAll(s), LABELS);
   const said = JSON.stringify(options);
-  for (const hidden of ["Quay", "Outside wall", "quay", "wall"]) assert.ok(!said.includes(hidden), `an option names ${hidden}`);
-  assert.ok(options.some((o) => o.label === "Through the way"), "the window onto the wall is offered, naming nothing");
+  for (const hidden of ["Outside wall", "wall"]) assert.ok(!said.includes(hidden), `an option names ${hidden}`);
+  assert.ok(options.some((o) => o.label === "Out of the window"), "the window onto the wall is offered as a window, naming nothing beyond it");
 });
 
 test("a pick the character cannot make is refused, with its reason; Something else is always allowed", () => {
@@ -124,13 +124,16 @@ test("a whole round on the test house: picks, Go, a Searcher's secret look, her 
   const result = outcomes(look, { total: 21, die: 14 });
   assert.deepEqual(result.found.map((f) => f.id), ["coal-door"]);
 
-  // nothing is drawn until she presses Reveal; then the door is, and what lies beyond is not, yet
-  assert.ok(!targetsFor(PLAN, s, "ann").some((t) => t.via === "w-coal"));
+  // nothing is drawn until she presses Reveal; then the hatch is, and from the cellar room the quay is one move away
+  // through it, since it is barred on this side: the bar is drawn by whoever goes out (a danger round shows the one move)
+  const oneMove = (state) => targetsFor(PLAN, state, "ann", { round: "danger" }).map((t) => t.id);
+  assert.ok(!viewFor(PLAN, s, "player").ways.some((w) => w.kind === "hatch"));
+  assert.ok(!oneMove(s).includes("go:quay@ground"));
   s = reveal(s, { ways: result.found.map((f) => f.reveals?.way).filter(Boolean) });
-  const through = targetsFor(PLAN, s, "ann").find((t) => t.via === "w-coal");
-  assert.equal(through.kind, "through");
-  assert.ok(!JSON.stringify(viewFor(PLAN, s, "player")).includes("Quay"));
-  assert.ok(roundOptions(targetsAll(s), LABELS).some((o) => o.id === through.id), "the next round offers the door the find opened");
+  assert.ok(viewFor(PLAN, s, "player").ways.some((w) => w.kind === "hatch"), "the hatch is drawn on her press");
+  assert.ok(oneMove(s).includes("go:quay@ground"), "the next round offers the way the find opened");
+  const out = resolveMoves(PLAN, s, { ann: "go:quay@ground" }, { round: "danger" });
+  assert.deepEqual(out.opened, ["w-coal"]);
 });
 
 test("a label for every kind of target", () => {
@@ -141,6 +144,9 @@ test("a label for every kind of target", () => {
   assert.equal(targetLabel({ kind: "stair", dir: "down" }), "Down the stair");
   assert.equal(targetLabel({ kind: "climb", dir: "up", to: "wall@top" }, LABELS, CONTEXT), "Climb up to the top floor");
   assert.equal(targetLabel({ kind: "through" }), "Through the way");
+  assert.equal(targetLabel({ kind: "through", wayKind: "door" }), "Through the door");
+  assert.equal(targetLabel({ kind: "through", wayKind: "window" }), "Out of the window");
+  assert.equal(targetLabel({ kind: "through", wayKind: "hatch" }), "Through the hatch");
   // a secret floor still folded is not in what a player may see, so a way down to it names no floor
   assert.equal(targetLabel({ kind: "stair", dir: "down", to: "vault@under" }, LABELS, CONTEXT), "Down the stair");
 });

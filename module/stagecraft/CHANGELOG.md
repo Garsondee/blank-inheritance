@@ -4,6 +4,29 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.23.0 — 2026-11-28
+
+**Rooms mode, behind its switch (off).** Ingram, 2026-11-26: "we have a mode that slightly darkens this graphic and
+displays the polygon building floor plan ABOVE where the Stagecraft cards are normally. Then we allow players to click on
+rooms and move a small circular version of their token/character into rooms to say where they are." A building's floor
+plan in plain polygons over the darkened stage: every floor a labelled sheet, side by side, drawn only once somebody has
+reached it, unfolding from its stair's landing; the cards and the party's deck hidden, and the stage not drawn at all
+while the plan covers it (once, to settle); the people as round tokens in their rooms. Nothing leaves its own sheet.
+Labels are fitted inside their rooms, never under 14 px, on one line, two, or with tighter spacing, and give way to a
+numbered key read in a legend just below the sheets. A stair's Up and Down stand inside its landing, or just past it or
+beside it, or as the arrow alone, never on another chip, a label or a key, and step outside a landing with people on it
+when that shows them better. Tokens keep clear of labels, keys and chips, shrink in a small room, and on open ground
+outside stand round their place, off every room, the sheets growing a strip at their foot if need be; whoever still
+cannot be seen is counted, "+n". A room picked is marked where its picker will stand. Nothing a player has not found is
+drawn for them, and a way into the unknown is known only by its number. Design: design/stagecraft/rooms.md; rules:
+design/stagecraft/rooms-rules.md.
+
+- core/rooms.mjs (the plan's rules: landings, ways hidden from both sides or one, bars, what a pick may target in an
+  exploration round and a danger round, a round's moves all at once, floors unfolding, the views), core/rooms-draw.mjs
+  (the drawing, its fitting and its report) and foundry/rooms.mjs (the layer on the page).
+- `api.rooms` and the `stagecraft.roomClicked` hook. The switch is `ROOMS_SWITCH` in foundry/rooms.mjs: off until the
+  adventure turns rooms mode on behind a world setting of its own.
+
 ## 0.22.0 — 2026-11-24
 
 **The party's deck.** Ingram, 2026-11-23: "I feel like we need a 'deck' for the players to be in so they are held

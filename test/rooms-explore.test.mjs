@@ -137,6 +137,16 @@ test("Detect Magic says only that magic is here, more with a heightened spell, a
   assert.deepEqual(r2.facts, [], "once per room");
 });
 
+test("where no magic works at all, a Detector is told so, and why, once per room (the Rock drinks magic)", () => {
+  const ann = recruit({ activities: ["detect-magic"], detectMagicRank: 4 });
+  const rock = { magic: "none", why: "the Rock drinks magic" };
+  let history = null;
+  const run = (landing, moved) => { const out = roundTriggers({ round: explore(), positions: { ann: landing }, moves: moved ? [moveIn("ann", landing)] : [], rooms: ROOMS, pcs: { ann }, place: rock, history }); history = out.history; return out.facts.filter((f) => f.kind === "magic"); };
+  assert.deepEqual(run("ledger@first", true).map((f) => [f.here, f.why, f.rank ?? null]), [[false, "the Rock drinks magic", null]], "even a room that would have magic elsewhere");
+  assert.deepEqual(run("ledger@first", false), [], "once per room");
+  assert.deepEqual(run("store@cellar", true).map((f) => f.here), [false]);
+});
+
 test("Analyze Environment reads the gauges, again only when the reading changes, and never without the kit", () => {
   const pcs = { ann: recruit({ activities: ["analyze-environment"], canAnalyze: true }) };
   const hot = { ...ROOMS, store: { ...ROOMS.store, environment: { heat: "searing", air: "going" } } };
