@@ -569,8 +569,8 @@ mark: ● a briefing quotes a private message · ◇ the clause
 truth: The foxfire at his ears when he says anything untrue is a curse. Six years ago (4915) Ondine Ninebells, a Fey of great power, came to Kurose hunting servants who had run from her household in the First World: a gnome family. Ibuki, then a junior clerk at City Hall's register of residents, looked her in the eye, lied beautifully, and sent her the wrong way. When she found out she cursed him, so that no lie of his would ever pass unseen again, meaning to break him and make him unemployable in politics (C87). He has never told anyone why. So the most honest man in City Hall is honest because he once told the bravest lie in the city. He was clever enough to make it his fortune: the one honest man in City Hall, the keeper of the mayor's book of promises.
 cover: All of City Hall knows that his lies show. Nobody asks why.
 holders: Mr. Ibuki · Ondine Ninebells, the Fey who cursed him (C86, C87) · the gnome family he saved, who never learned his name.
-table: never
-six: never
+table: B3
+six: B3
 world: never
 roads: B1.C1.E1.S1
 pays: A side quest, much later: the six help him find the Fey and undo the curse (S-ibuki-free).
