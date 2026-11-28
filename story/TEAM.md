@@ -120,28 +120,31 @@ therefore we need to get the scene generation process perfect".
    directions; small things decided and fixed, and listed for Ingram; any new or moved place asked of the Map Agent; questions for Ingram sent
    to the Boss.
 2. **Mechanics pass** (Paizo Rules and Mechanics). Section 15, step 3, written into the working file: the mechanics
-   card and the gallery entries it needs, with the numbers for six. Out: statblocks asked of the NPC Agent; a top-down
-   map asked of the Combat Map Agent wherever the card has a fight or keyed rooms.
+   card and the gallery entries it needs, with the numbers for six, and the Place piece's exploration lines wherever the
+   scene keys rooms. Out: statblocks asked of the NPC Agent; a top-down map asked of the Combat Map Agent wherever the
+   card has a fight on the grid (D146); a room plan, wherever it keys rooms (`design/stagecraft/rooms.md`).
 3. **Edition** (Plot). Section 15, step 4: the story's changes and the card go into `DEPTH.md` by script, and the check
    passes.
 4. **What the scene needs**, side by side. Its place (Map). Its picture, upscaled and then measured by scene geometry
    (Midjourney, then Stagecraft and Scene). A stage picture never paints a person who will stand on the stage as a card
    (Ingram, 23 November): the people are cards, the picture is the place. Its statblocks and tokens (NPC), each built from the person's whole story, never from one scene's entry (Build for the use, from the whole story). Its top-down
-   map (Combat Map). Its sound: the soundscape and its cues (Stagecraft and Scene), worked out with the Audio
+   map (Combat Map). Its room plan (Stagecraft and Scene), wherever the scene keys rooms. Its sound: the soundscape and its cues (Stagecraft and Scene), worked out with the Audio
    Technician for every scene with ambience or music ("scenes with background ambience and music will need to work
    with the audio technician too", 24 November), which also makes or finds any sound the library lacks. For now a
    sound to be found is flagged on the Audio Technician's wanted list, not fetched ("You only need to flag sounds
    you'd like for now", 24 November), and the GM says it at the table until it comes. Every person's pictures (token, stage card, sheet) ship under a
    neutral id, never a name: a name lives only in the actor, the registry and GM data, because a file's path reaches
    every player's browser (H11, 23 November).
-5. **Built** (Book, with Stagecraft and Scene). The GM Book page; the stage and its cast, every card with some life
+5. **Built** (Book, with Stagecraft and Scene). The GM Book page, with its `## Rooms` wherever the scene keys rooms;
+   the stage and its cast, every card with some life
    (her standing order: "give plenty of life to the scenes", 23 November); its soundscape bound; the handouts and
    objectives; the way in and the way out. All of it in the playtest rig first. Every line she will read at the table,
    aloud or to herself, passes the Book Agent's pass for readability and good writing (`READ-ALOUD.md`) before
    go-live. The pass is a reading, by ear; `node tools/book/aloud.mjs --lines` lists every spoken line for it.
 6. **Proved** (QA). The scene is played in the rig: a success, a failure, a refusal and a split party. A fight is
-   played on the grid, won and lost, the loss ending in its way out that is not death. The cards move and the sound
-   plays. Its page is read against `DEPTH.md` and its card, and read again for holes and weak writing, with fresh
+   played on the grid, won and lost, the loss ending in its way out that is not death. A scene with rooms is played
+   in rooms mode: a round with a split party, a floor unfolded by the stair, a Searcher's secret find revealed, and
+   rooms mode in and out. The cards move and the sound plays. Its page is read against `DEPTH.md` and its card, and read again for holes and weak writing, with fresh
    eyes. Each person in it is read against their whole story (`plot.mjs brief <id>` and the sections it lists):
    written as that story makes them, never as a function, and never handed a secret to fill a box. Every finding goes to its owner, who fixes it, and QA checks it again.
 7. **Live** (Boss). The scene is deployed, the server's files are checked, and the world is opened with the Boss's GM
