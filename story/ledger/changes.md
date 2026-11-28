@@ -147,3 +147,5 @@
 - 2026-11-28 · C154: her answer of 28 November. The Rock is black marble, like obsidian (D33, as changed); her standing order keeps her ideas in Kept for later (D194). · added D194 · changed D33 · removed none
 
 - 2026-11-28 · C144 step 7: D193, the Soldier's word · added D193 · changed none · removed none
+
+- 2026-11-28 · C156 round 1a: D192, the Lance's one watching machine at Bell Street · added none · changed D192 · removed none

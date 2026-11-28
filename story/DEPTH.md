@@ -712,13 +712,14 @@ priests, wizards and sorcerers, the finest of their generation, and those who st
 worked. They tried wards. They tried counter-workings. They tried to clear the country in its path. One thing
 after another failed. A moving, changing vortex can only be held by people standing close to it, and it dragged
 them in as they worked, one after another, each of them knowing what had happened to the last. By the end it had
-taken about three thousand nine hundred people, and it was inside the walls of Absalom.
+taken about three thousand nine hundred people, and it was at the walls of Absalom.
 
 It cut through a temple of Pharasma without slowing. At dusk on the eighteenth it reached the holy ground of a
-temple of Sarenrae, and the other gods allowed her to do what gods almost never do: stand in the world herself.
-She took hold of it. She did what a goddess would do with any great working of magic, which is to grip it and bind
-it. But the makers' work is not magic. It is older than the gods, outside anything a god's power can take hold of,
-and it does not know what a goddess is. It took her arm, the way it takes everything. She held on with the other.
+temple of Sarenrae that stands in the fields under the city's walls, and the other gods allowed her to do what
+gods almost never do: stand in the world herself. She took hold of it. She did what a goddess would do with any
+great working of magic, which is to grip it and bind it. But the makers' work is not magic. It is older than the
+gods, outside anything a god's power can take hold of, and it does not know what a goddess is. It took her arm,
+the way it takes everything. She held on with the other.
 
 Afterwards she said that she could still feel her fingers. Her followers believed her. Everybody else wondered,
 politely, whether a goddess could suffer from a phantom limb.
@@ -776,10 +777,10 @@ the door still exists, and the reason everyone behind it can come home, two hund
 
 (Why they crushed it, and did not close it gently. One petal closes a small tear gently, as it had closed the
 splinter, the way a small wound closes. The rift had run for seventeen days across Kortos, and by that morning it
-was inside Absalom, where Sarenrae held it with the hand it had left her. Closing it gently would have taken days
-that the city did not have. Only the whole flower, broken at once, was fast enough, and breaking crushes. The risk
-to the world was too great. So the four chose the city in front of them over the thousands behind the light,
-knowing who those people were.)
+was at the walls of Absalom, where Sarenrae held it with the hand it had left her. Closing it gently would have
+taken days that the city did not have. Only the whole flower, broken at once, was fast enough, and breaking
+crushes. The risk to the world was too great. So the four chose the city in front of them over the thousands
+behind the light, knowing who those people were.)
 
 For eleven days afterwards every temple in Absalom rang at the same hour. A monument was raised near Sarenrae's
 temple, with every name cut into it. Long afterwards a second was made, inside the Directorate's island at Kurose.
@@ -9670,12 +9671,12 @@ proudest anybody has seen him. If the Lance paints them, he is the first in the 
 else can laugh at him for it. Either way the form goes in his book, under *exercise, by order*, and nothing else
 does.)
 
-(What Oshiro takes away, and where it is read again. It is what the Lance does when it walks at Bell Street. If
-the six played the things as they really are, she has written down that they turn only on whoever strikes them,
-and on the night she asks on the net whether anybody in the street is in danger before her Lance is in sight of
-it. If they fought as soldiers, she asks it all the same, because she is a good officer, and a true answer from
-the six still stops her. If they played monsters, she does not ask, and the Lance comes into the street with its
-guns out.)
+(What Oshiro takes away, and where it is read again. It is what she does at Bell Street, in the one machine the
+Lance sends to watch. If the six played the things as they really are, she has written down that they turn only on
+whoever strikes them, and on the night she asks on the net whether anybody in the street is in danger before she
+is in sight of it. If they fought as soldiers, she asks it all the same, because she is a good officer, and a true
+answer from the six still stops her. If they played monsters, she does not ask, and if she is sent on, she comes
+into the street with her guns out.)
 
 (If they obeyed, on the third day. She asks for them all the same: they were closer than anybody, and watched the
 things turn on the freelances who struck them. They can play exactly what they saw.)
@@ -9720,7 +9721,7 @@ the longest while a Lance machine looks at them down its gun.
   the one who fires first. What to say on the net, which the tower can hear. What to tell Oshiro at the end.
 - **Landings.** *The exercise:* **won**, **lost with honour**, or **no contact**, as Hesk writes it up. *How they
   played it:* **as soldiers**, **as monsters**, or **as the things really are**. *Oshiro's notebook:* what she
-  wrote down, which is read again at Bell Street when the Lance walks. *The one who never fired:* noticed, and
+  wrote down, which is read again at Bell Street, where she watches. *The one who never fired:* noticed, and
   asked, or not. *Thimble's question:* who answered it. *Kanbara's slip:* who read the underlined time.
 - **Kept back.** Nobody is hurt: it is practice rounds, and the shingle is soft. Why the Young One never fires: he
   says that his orders were to watch, and who he is waits for Book Three (S-young-one). Why the gulls left: nobody
@@ -10206,9 +10207,9 @@ Somebody may ask whom, and the Lance's youngest pilot is on the list.)
 
 **Where, and how.** He chooses the ground, and has had a day to walk it: a covered lane behind the tram depot, at
 the hour the shift changes, when the six are carrying what they found. He knows their road because the boy with
-the brush has seen them on it all week, and the man with the hook told him. There are nine of them. They wear no
-uniform, they carry staves and weighted nets, and they do everything in pairs. Nobody among them speaks but him.
-It is over in a minute, and it is meant to be.
+the brush has seen them on it all week, and the man with the hook told him. There are nine of them: eight in four
+pairs, and him. They wear no uniform, they carry staves and weighted nets, and they do everything in pairs. Nobody
+among them speaks but him. It is over in a minute, and it is meant to be.
 
 (A rest before it. If you run this as a severe or extreme fight, play a scene with no fight in it first: the
 interview, Kiri's show, pump watch, or a liberty night. The six come to it rested, and the count of the chapter
@@ -10733,9 +10734,9 @@ cheat, and this story does not keep any.
   anniversary, he puts in his own drawer, and reads.
 - **Major Hesk, who is Plot.** *I asked for the rule in writing, and I have it.* Over the Commander's signature:
   no Frame leaves the gate unarmed, and hostiles in a crowd are to be engaged. *If the six said on the net at the
-  market that stillness held the hall,* his request quoted them, and the Commander signed the other rule. **The
-  six:** The standing order, read at muster and pinned in the Duty Section's bay. They cannot unsign it. What they
-  do when he calls is theirs.
+  market that stillness held the hall,* his request quoted them word for word, and the Commander signed the engage
+  rule all the same. **The six:** The standing order, read at muster and pinned in the Duty Section's bay. They
+  cannot unsign it. What they do when he calls is theirs.
 - **Captain Oshiro, of the Duty Lance.** *My Lance is ordered to stay on the Rock, at five minutes for the island
   and never for the city. I have never once been in a fight, and now I am told that I never will be, while
   recruits do it for me.* She hates the order, and keeps it. *If the six played the things as they really are on
@@ -11197,6 +11198,11 @@ still alive. They can say so.
 
 Taka is not in the queue. He has walked past it four times.
 
+(If one of the six refused the needle at Intake Medicals. The doctor asks again here, as he promised, and only
+once: a nurse comes down the queue with a note in his left hand, asking whether they will give it now. Write down
+the answer. *Yes:* their blood is in the second count, and on Thursday they hear what the others hear. *No:* he
+writes *declined* again, and asks nothing more.)
+
 (More testing follows the six, and it finds others, the Young One among them. The queue, and who is in it, is the
 plainest way to show your table that they are not chosen: a cook has it. It is also the one scene in which the six
 know more than everybody else in the room, and can be kind with it.)
@@ -11507,7 +11513,7 @@ mud, walk up to the gantry, and talk to a woman who was sacked by the people the
 delivers the small exact weapons, and on which nights, in exchange for one thing: somebody from that island saying
 to her face that it was wrong to let her go. Hulda Brack will say it, if she is asked. And then Shimazu shows them
 a letter that she has not answered, with a drum of oil beside it: four rigs and their drivers wanted for one night
-next week, signed for a steelworks by a Mr. Pell.
+next week, at a warehouse on the canal, signed for a steelworks by a Mr. Pell.
 
 **The lane, and the lieutenant.** The yard is well inside the mile: its landward gate opens onto the open mud
 flats, not the city. A lane runs from the gate across the flats, past the long sheds, to the head of the flats
@@ -11624,6 +11630,10 @@ and no more, and he says it to the six first, because theirs was the first secti
 made, and there is no mother's line in you for my screen to find. Five in one section is still a lottery won.
 Their seat is their own machine, as it has been from the first day (Rule · A made recruit).)
 
+(If one of the six still declined at the second queue. He has nothing of their blood, and says so, plainly and
+without reproach. The note on his desk still says *One declined*. Whatever he tells the others is true of them
+too, or not, and he cannot say which.)
+
 (There is nothing special about the six. They are not chosen. Many people in Kurose carry the marker, and many
 across Golarion, and these six were lucky enough to land in one group. He gives no names. Anybody who saw the
 second queue has a few. It gives your table something better than destiny. The machines under the tarpaulin would
@@ -11671,7 +11681,7 @@ question he writes down and underlines.
 
 A fight with another of the lieutenants, a man with a hook and a chain, in an office that fronts for Cicada. On
 the wall is a calendar of the squares to come. One entry, in a careful hand: Bell Street, a date, and two words:
-*for A.*
+*for A.* Under it, smaller, the same date and hour again, in a square two tram stops on.
 
 (If any player was given a name beside a shrine on the first day, they are holding it now. Do not point at them.
 Wait.)
@@ -11839,6 +11849,10 @@ does that.
 in them to answer (D160). Their seat is their own machine, as it always has been, and it is a match for any of
 these. The made recruit's way into one of these machines comes later, and at a price, and it is not for Book One.)
 
+(If one of the six declined both needles. They walk into the far hangar not knowing, and they are the one player
+for whom a waking machine is news. Whether one wakes for them is a fact about their recruit's mother's line, and
+that is the player's to say, as their recruit's story is (D75).)
+
 (If one of the six is a mitflit (D182). Their machine wakes as the others do, and nothing at the table marks it
 out. The fitter at the door sees it wake for one of her own people. She says nothing. From this evening she
 watches that recruit more closely than any of the others, and she is kinder to them, and it is not entirely
@@ -11918,18 +11932,22 @@ hour before your late train. Come as you are.*
 behind the tram depot. He has asked the old man three times to call the memorial off, because there will be too
 many guns in that street, and on Sunday he stopped asking. The whole city knows by now that Section Nine is Duty
 Section, and from Cicada's source on the island he knows the standing order too: no Frame leaves the gate unarmed,
-and hostiles in a crowd are to be engaged. He cannot be seen by his own people to bargain with the Directorate,
-and he does not trust a promise he has not tested. So he tells them in the only way he knows. He puts them on the
-ground, and then he tells them.)
+and hostiles in a crowd are to be engaged. He cannot let the old man or the other three lieutenants see him
+bargain with the Directorate (his eight are his own, and say nothing), and he does not trust a promise he has not
+tested. So he tells them in the only way he knows. He puts them on the ground, and then he tells them.)
 
 **The stair.** Three flights of stone steps below the Tortoise Bath, between shops with their shutters down, too
 narrow for a handcart, with washing lines across them and a shrine lantern at each landing. No machine on the
 island could climb it, which is why he chose it. Every shutter on the stair is down, and every lamp behind them is
 out. The Slope has lent him the stair for an hour, as it would lend him anything.
 
-There are nine of them again, in pairs, with staves and weighted nets, and nobody speaks but him. He is on the top
-landing, masked. He says: good evening, Nine. Then his pairs come down the steps, and off the roof gardens on
-either side.
+There are nine of them again: eight in four pairs, with staves and weighted nets, and him, and nobody speaks but
+him. He is on the top landing, masked. He says: good evening, Nine. Then his pairs come down the steps, and off
+the roof gardens on either side.
+
+(What *as you are* means. On liberty a recruit carries nothing from the armoury unless it is signed out, so the
+six as they are have their hands and whatever is their own. A table that signs weapons out, or brings its own, has
+come armed. That is the test.)
 
 (His new trick, and the way he is beaten. Each time he comes back he has one thing that the six have not seen, and
 this time it is the stair itself. The shutters are down because he asked, so there is no night-soil man and no
@@ -11949,7 +11967,7 @@ nearest:
 *The fourteenth. A year. Keep your guns off the Slope.*
 
 He says nothing else about it. He does not name the street, and he does not say who will be there. He has told the
-Directorate's own Duty Section when and where his people will be, and he will tell neither the old man nor the
+Directorate's own Duty Section when his people will be on the Slope, and he will tell neither the old man nor the
 other three lieutenants that he did. It is all that he will tell.
 
 (Why it is enough. Anybody in Kurose can tell them what happened a year ago at the foot of the Slope, and a table
@@ -11963,7 +11981,7 @@ did nothing, and he has not stood still since. It is the most he has said about 
 wakes on a step with a coat folded under their head. Nobody dies on the stair, and nobody is robbed. He takes
 nothing tonight, because he came to give something.
 
-(How it is fought. It is severe for six, by GM Core's budget for six, on foot: nine trained people and their
+(How it is fought. It is severe for six, by GM Core's budget for six, on foot: eight trained people and their
 teacher, on ground they chose, with the roofs above. Every blow of theirs is struck to knock out, never to kill
 (Player Core, Nonlethal Attacks), so whoever drops is knocked out and not dying, and the six may fight the same
 way, or not. Its numbers come with the scene's mechanics card. Its way out is written into him: he stops for a
@@ -11996,7 +12014,7 @@ Its rest came before it: Visiting Day and the tarp, with no fight in either.)
   steps outruns any constable in the city.
 - **They talk first.** He listens to one sentence and answers it honestly, as he did in the lane. Then he says:
   not yet. He speaks his word only when one side is on the ground.
-- **They put a life in his way.** He stops, and his nine stop with him, where they stand. Then he says his word
+- **They put a life in his way.** He stops, and his eight stop with him, where they stand. Then he says his word
   standing, to all of them at once, which is how he would rather have said it. If they stopped him without hurting
   anybody of his, he takes off the mask.
 - **They win.** It can happen, by forethought and a door that opened. He says it from the ground, and is not
@@ -12009,15 +12027,15 @@ Its rest came before it: Visiting Day and the tarp, with no fight in either.)
 - **They tell Vetch.** He writes it in his book as an approach by a person unknown, and it changes nothing he does
   on Monday. If they tell Wren, she writes the date on the plan.)
 
-(Afterwards. He tells nobody what he said on the stair, and his nine say nothing, because nobody among them speaks
-but him. If a gun was fired, the old man has heard of it by the morning, and is sad rather than angry. The Slope
-tells itself whatever it saw from behind its shutters. Its standing rises a step if a shutter opened and nobody
-was badly hurt, and falls a step if a gun was fired on its stair.)
+(Afterwards. He tells nobody what he said on the stair, and his eight say nothing, because nobody among them
+speaks but him. If a gun was fired, the old man has heard of it by the morning, and is sad rather than angry. The
+Slope tells itself whatever it saw from behind its shutters. Its standing rises a step if a shutter opened and
+nobody was badly hurt, and falls a step if a gun was fired on its stair.)
 
 (Where it bends for the six you have. A recruit with family on the Slope knows whose shutter will open for them,
 and whose never will. A Constable's Child knows when the night beat passes the foot of the stair, and can bring a
 constable there on purpose. A Temple-Hill Child knows the stair by heart, and which shrine lantern can be lit from
-below. A Night-Ward Orderly sees again that every blow is pulled, and that he has taught his nine to catch a
+below. A Night-Ward Orderly sees again that every blow is pulled, and that he has taught his eight to catch a
 falling head. A mitflit recruit (D182) can be between the walls and up on the roofs before his pairs, and he steps
 round them every time, as he would round a child.)
 
@@ -12037,8 +12055,8 @@ point, if you give one, is for whoever gets a shutter to open.
   fired. *His trust:* **given**, if they came as they were or stopped him with a life, and nobody fired;
   **withheld**, otherwise. It is read again in Bell Street, where his squad waits in the alleys. *His face:*
   **seen**, if he took the mask off.
-- **Kept back.** He is not taken, and he does not say who sent him, or who told him the standing order (S-manako,
-  S-young-one). He never names the street: the calendar does.
+- **Kept back.** He is not taken, and he does not say whom he answers to, or who told him the standing order
+  (S-manako, S-young-one). He never names the street: the calendar does.
 
 ### Scene 6 · Getting there first
 
@@ -12098,13 +12116,21 @@ already written.
 
 - **Bell Street.** The gathering itself. It is two tram stops outside the mile, so a machine there has no leave to
   be. Lieutenant Arima is at the depot, and knows it.
-- **The small square,** two stops on. Another section will be sent, and it is Section Four. If they are allies,
-  and if the island had its drill, they stand their machines still, and nothing happens there. If they are rivals,
-  they do it by the book, and the book says engage.
+- **The small square,** two stops on. Another section will be sent, and it is Section Four. (Why anything rises
+  there, and how Four gets there. The calendar on the booking office's wall has a second vigil under the first, at
+  the same hour: twenty of the Faithful in a square two stops on, with lanterns filled from the same oil, and the
+  six can read it there. Hulda Brack signs Four's two mended machines back on the morning of the fourteenth, and
+  Reika says so at breakfast, so the six know who will be sent. When the second call comes, Hesk sends Section
+  Four to it by the book.) If they are allies, and if the island had its drill, they stand their machines still,
+  and nothing happens there. If they are rivals, they do it by the book, and the book says engage.
 - **The warehouse,** across the city, by the canal. Mr. Pell's hired rigs empty it at the hour when every eye is
   on the hill. Whoever goes there finds a fight in machines, a watchman tied to a chair, and a ratfolk clerk on
   the roof who has been trying all night to telephone somebody. If the warehouse is saved, Cicada keeps its own
-  stock, and the old man never has to buy from his landlord.
+  stock, and the old man never has to buy from his landlord. (How the six can know of it. Two roads, both already
+  in the world. On a liberty night of the last week, by the South Grid pier, carts unload drums after dark and a
+  small grey clerk counts them in, and whoever met him on the Counting House's stair knows him. And if Mr. Nezu
+  was helped out of the Counting House and not searched, the six are the first people he telephones, at dusk on
+  the day. Shimazu's letter at the scrapyard names the canal.)
 
 (The small square and the warehouse are real places to be. A table that splits has three evenings running at once.
 A table that stays together chooses which two to lose.)
@@ -12128,8 +12154,10 @@ A table that stays together chooses which two to lose.)
   who was warned does not come home early (`Kept for later`: Kamo-ya, the quacking shop).)
 
 (Ways it can go, and what to do.
-- **They obey Vetch, and stay on the island.** It is a lawful order. Then Bell Street happens without them, as
-  Bell Street says, and the island hears it on the net.
+- **They obey Vetch, and stay on the island.** It is a lawful order, and the Plot Room cannot send them over his
+  head tonight: Bell Street is outside the mile, Hesk asks the fort for the Duty Section's leave when the call
+  comes, and it does not come in time. So the Duty Section stands at the causeway with its engines warm. Then Bell
+  Street happens without them, as Bell Street says, and the island hears it on the net.
 - **They have none of the three.** The Soldier's word and Wren's footnote bring them, late, as the bracket above
   says. Bell Street is played as written from the moment they arrive.
 - **They go on foot.** No plate is needed for a walk in the city. They are six people in uniform in a crowd, which
@@ -12141,7 +12169,7 @@ A table that stays together chooses which two to lose.)
 - **They tell Inspector Sumida.** He puts constables in Bell Street, not armed, and asks the six to keep their
   machines at the end of the street. If he was shown nothing on the third day, he puts armed ones.
 - **They warn the old man.** He thanks them, and says that it is a memorial, and that it will not be cancelled,
-  and that he hopes they will come.)
+  and that he hopes they will come. Why he hopes it is in Bell Street, beside the lamp oil.)
 
 (Where it bends for the six you have. A Tram Family recruit knows Bell Street's tram stop, its timetable on an
 anniversary, and that the last tram will be packed. A Temple-Hill Child knows what the hill will do on the night,
@@ -12182,11 +12210,23 @@ Everyone in Kurose with a weapon is within a hundred yards. The police have a co
 Sumida, who wants nobody hurt on this street again. A file of temple guards is coming down the hill steps, to see
 with their own eyes a thing their gods cannot. The garrison is at the tram depot, never asked. Three companies of
 stewards are in the side streets, about a hundred people who have waited their whole lives for exactly this. And
-the Duty Lance is on the island with its engines warm, waiting to be told whether tonight, for the first time in
-its history, it walks into the city to fight. If it does, it walks one machine short. Lance Six has reported a
-fault, and afterwards no fitter can find it.
+the Duty Lance is on the island with its engines warm, at five minutes for the Rock, as the order of the day keeps
+it. To this call, as to every call, it sends one machine to watch, and tonight that should be Lance Six's. Lance
+Six has reported a fault, and afterwards no fitter can find it. So Captain Oshiro takes the watching machine
+herself, with her notebook on her knee, and stops at the edge of the harbour mile, which is as far as any machine
+of the island has leave to go.
 
 The lamp oil is Manako's chemical. As the lanterns catch, four things rise among the kneeling people.
+
+(Who filled the lanterns, and what each of them hoped. The circle filled them, as it fills every lantern it lights
+for Aoi: with the grey, burned as a prayer, as it has been all year with nothing rising. Kiri chose the street,
+the crowd and the children, and she means the whole city to look: she believes, as the old man taught her, that
+what comes means no harm, and she wants it seen. The Soldier forbade the grey near a crowd after the third day,
+begged three times for the night to be called off, and was not heard. The Anchor wanted only one man there. And
+the old man warns the one friend who answered his question honestly to keep away, because he is fond of them, and
+still hopes that the six will come, because of what they told the Young One over Kessel's round: if they said that
+they would stand still in front of a thing that was doing nothing, he hopes, and if they did not, he only warns.
+None of them chose a massacre. Each of them made one possible.)
 
 They do nothing. They stand round one paving stone, and look at it.
 
@@ -12210,7 +12250,8 @@ a classroom, laughed at over tea, ignored on the net, also heard at a fish marke
 table that did the sum in Episode Four knows it as the one bell that rang when the first Child of the Watcher
 stood in this street. Tonight is the first time it could occur to them to do what it says.)
 
-(A crumb, for later. One pilot of the Duty Lance would not walk into this street tonight, and found a way not to.)
+(A crumb, for later. One pilot of the Duty Lance would not be the one sent to this street tonight, and found a way
+not to be.)
 
 (Who gives the order. Major Hesk, as Plot, under this week's standing order: hostiles in a crowd are to be
 engaged. Vetch repeats it on the section's own channel, because he is their officer and it is an order. Then Wren
@@ -12248,10 +12289,12 @@ with that group, if they are indifferent, and if they are unfriendly or worse.
   walks up and asks, correctly, by whose leave they are here, and one player has to answer him. *Unfriendly:* he
   sends a runner to the fort. Within the hour the road out of the city is closed, to the letter of the Bargain, as
   it was on Whale Night.
-- **The island,** across the water: the Duty Lance with its engines warm, and Major Hesk on the net. *Friendly:*
-  Wren says that she believes them, and Captain Oshiro holds her Lance on the island on a recruit's word.
-  *Indifferent:* the Major asks twice, and somebody has to tell him the truth in ten words. *Unfriendly:* the
-  Lance walks.
+- **The island,** across the water: Major Hesk on the net, and Captain Oshiro in the Lance's one watching machine
+  at the edge of the mile. *Friendly:* Wren says that she believes them, and Oshiro keeps her guns housed at the
+  mile's edge on a recruit's word. *Indifferent:* the Major asks twice, and somebody has to tell him the truth in
+  ten words. *Unfriendly:* Hesk orders the watching machine on, past the mile, and it comes to the end of the
+  street with its guns out: one more party in the street that can fire. It is the only machine the order lets him
+  send, and he sends it further than the order meant.
 - **The Slope,** in the street itself: sixty people on their knees, Kiri among the children, the Soldier's squad
   in the alleys, and the Anchor at the far end, ten feet from the first name on his list. *Friendly:* the kneeling
   stay down, because somebody they trust has asked them to, and the Soldier steps out with his hands open.
@@ -12272,7 +12315,7 @@ tables will have three of each, and that is the best evening of the three.)
   what they are going to do.
 - **The Soldier.** If they spoke for the dozen at the fish market, he knows it, and he steps out first. If they
   let the dozen be taken, he waits in the alley until the last moment. A table that noticed his word in the lane
-  knows how to stop him. And if he trusted them on the stair below the Tortoise Bath, his nine stay still on one
+  knows how to stop him. And if he trusted them on the stair below the Tortoise Bath, his eight stay still on one
   word from any of the six; if he did not, they stay still only on his.
 - **The Anchor.** If they gave the boy back, he will take a word from one of them, once. If they handed the boy
   over, he takes none.
@@ -12287,10 +12330,10 @@ tables will have three of each, and that is the best evening of the three.)
 What happens next is the first great fork of the campaign, and it belongs entirely to the table.
 
 If somebody says the true thing out loud, that nothing in this street is attacking anyone, let it work without a
-roll. Otherwise there is a job for every seat. Countermand Vetch, and accept the hearing that follows. Talk the
-police out of drawing. Put a machine, slowly, between the street and the guns. Keep the crowd on its knees and the
-tram's doors shut. Keep the Duty Lance on the island by telling Wren the truth. And hold the heroes: somebody has
-to stop about a hundred people who crossed the world for this.
+roll. Otherwise there is a job for every seat. Refuse the order to fire, and accept the hearing that follows. Talk
+the police out of drawing. Put a machine, slowly, between the street and the guns. Keep the crowd on its knees and
+the tram's doors shut. Keep the Lance's watching machine at the edge of the mile by telling Wren the truth. And
+hold the heroes: somebody has to stop about a hundred people who crossed the world for this.
 
 If your players made a friend of the knight at the tram stop, and showed her at the fish market how stillness
 works, she walks out into the middle of the road, turns her back on four monsters, grounds her sword, and tells
@@ -12345,7 +12388,7 @@ into the hangar that night, counts the ammunition, finds every round still there
   whatever else she thinks of the six. If they are rivals, they engage, by the book. Nobody dies, because Reika
   Asano is very good. A square is wrecked, and the morning papers have a second story that contradicts the first.
 - **The warehouse.** If nobody went, it is empty by morning. From tomorrow the old man buys what his still runs on
-  from his landlord, and does not yet know that he has one. If some of the six went, it is a fight in machines
+  from his landlord, and does not yet know who his landlord is. If some of the six went, it is a fight in machines
   beside a canal, against hired rigs, with Mr. Pell watching from a motor car with the hood up. Win it, and Mr.
   Nezu comes down off the roof with a ledger under his arm, and a great deal to think about.
 
@@ -12364,17 +12407,19 @@ doors to hold, and owes them twice.)
 
 (Ways it can go, and what to do.
 - **They obeyed Vetch, and stayed on the island.** It is a lawful order. They hear it on the net: Wren reading out
-  what she can see, Hesk's order, and the Lance walking one short. Whether it holds is decided by whoever else is
+  what she can see, Hesk's order, and Captain Oshiro at the edge of the mile. They are not idle: the net reaches
+  Wren and Oshiro, the ready room's telephone reaches Inspector Sumida and Miss Tanuma, and somebody on the island
+  has to keep the island from firing, which can be one of them. Whether it holds is decided by whoever else is
   friendly to them in the street, which is the measure of the whole Book. The knight may still hold. Sumida may
   still turn his cordon. There is no hearing, and the Deputy Director's morning is the same as if they had gone.
 - **They went on foot.** There are no machines outside the mile, and Arima has nothing to write down. They cannot
   put a machine between the street and the guns, and they can do everything else, from the middle of the crowd.
 - **They split three ways.** Three evenings run at once. Cut between them at each turn of the bell.
 - **One of the six fires.** Write down who. It is the first shot, or the second, and the bell goes on ringing.
-- **The Lance walks.** It arrives one machine short, and Captain Oshiro asks on the net, once, whether anybody in
-  the street is in danger. A true answer from the six stops her at the end of the street. If they played the enemy
-  as the things really are, she has asked before the Lance is in sight of the street. If they played monsters, she
-  does not ask, and the Lance comes in with its guns out.
+- **The watching machine is sent on.** Captain Oshiro asks on the net, once, whether anybody in the street is in
+  danger. A true answer from the six stops her at the end of the street. If they played the enemy as the things
+  really are, she has asked before she is in sight of the street. If they played monsters, she does not ask, and
+  comes in with her guns out.
 - **The hill comes in armour.** Dame Sabine wants to fight something her goddess can see. A sentence from somebody
   she will listen to keeps her on the steps. Nothing else does.
 - **The tram's doors open.** Forty frightened people come out into the street at a run, and everything moving is
@@ -12416,17 +12461,22 @@ does. A hero point, if you give one, is for whoever says the true thing out loud
 ### Out From Under
 
 There is a hearing first, because the six walked machines out of the gate against their officer's refusal, and
-outside the mile. Advocate Kagami sits beside them, if they ever sat beside anybody in his court. Lieutenant Arima
-gives evidence, to the letter. Vetch gives evidence, and it is the worst morning of his life, because every word
-of his complaint is correct. Then the Deputy Director rules, and what he rules depends on the street.
+outside the mile, and because, in the street, they refused Plot's order to open fire. Major Hesk gives evidence
+first: the times of his orders, and nothing else. Advocate Kagami sits beside them, if they ever sat beside
+anybody in his court. Lieutenant Arima gives evidence, to the letter. Vetch gives evidence, and it is the worst
+morning of his life, because every word of his complaint is correct. Wren's plan, in her own hand, is among the
+papers on the table, and she says, before anybody asks her, that she wrote it. Then the Deputy Director rules, and
+what he rules depends on the street.
 
 (If they stayed on the island, or went on foot. There is no hearing, because nothing walked out of the gate. Vetch
 has nothing to complain of, and says so, and is not pleased. The Deputy Director's ruling is the same as below,
 and it depends on the street all the same.)
 
-**If Bell Street held.** He reads their report, and changes the Directorate's line in front of them. He strikes
-the word *counterfeit* from the form, and writes in whatever word they gave him on the third day, or, if they gave
-him none, the police's word, *occurrence*. If they filed the guns in Chapter Two, he takes that page out of his
+**If Bell Street held.** He reads their report, and rules on the refused order first: it was lawful, and refusing
+it was right, and that is why he changes the Directorate's line in front of them. Major Hesk, whose order was
+refused, is not the man who got it wrong twice after all, and he knows whom to thank. He strikes the word
+*counterfeit* from the form, and writes in whatever word they gave him on the third day, or, if they gave him
+none, the police's word, *occurrence*. If they filed the guns in Chapter Two, he takes that page out of his
 drawer, and puts it on the desk between them. If one of them swore to the old word in the Harbour Court, he reads
 that back to them too, without comment. Then he moves them out from under Vetch, onto the Plot Room's own roster.
 The city wakes to a story it has not heard before: something stood in Bell Street, every armed party in Kurose was
@@ -12434,10 +12484,11 @@ there, and nobody fired. The knight is the name the papers print. Section Nine i
 
 **If it did not hold.** He reads their report, and it is a list of the hurt. There is an inquiry, and the
 Directorate's line hardens: hostiles in a crowd, engaged, with loss of life among persons unlawfully assembled.
-Nobody on the island believes it, and it is filed. The six are not broken, because the Directorate cannot spare
-the only pilots who have ever stood in front of these things. And they are not left where the city can see them.
-He moves them out from under Vetch, onto the Plot Room's own roster, which this morning is a way of putting them
-in a drawer. The word *counterfeit* stays on the form, and he does not look at them when he signs it.
+Nobody on the island believes it, and it is filed, and so is the refused order, where there was one. The six are
+not broken, because the Directorate cannot spare the only pilots who have ever stood in front of these things. And
+they are not left where the city can see them. He moves them out from under Vetch, onto the Plot Room's own
+roster, which this morning is a way of putting them in a drawer. The word *counterfeit* stays on the form, and he
+does not look at them when he signs it.
 
 (The second morning: both mornings end in the same place, on Wren's roster and at level 6, so that Book Two begins
 from one door. Everything else is different, and the record at the end of this Book says where each difference
@@ -12502,8 +12553,11 @@ new ones*
 (Your old players have the founders only in the flashbacks (D137). In the present each of them plays one of the
 six, and you play the founders.)
 
-A few days after Bell Street, the hill asks to see the six. Sister Marit walks them through Sarenrae's temple.
-Somebody stops at the window of two figures in violet light, and asks who they were.
+A few days after Bell Street, the hill asks to see the six. If the street held, it is because the Dawnflower
+stopped, and the hill would like to thank whoever stopped it. If it did not, it is because the bell rang all
+night, and Sister Marit would like to ask the people who were closest what it was asking for. She walks them
+through Sarenrae's temple, and stops at the window of two figures in violet light. A player may ask first who they
+were. If nobody does, a child on the temple's tour asks it, and she answers.
 
 She tells it the way the temple tells it: four heroes on the road to Absalom, carrying the goddess's flower, and
 the lost going before them into the light. The table plays what happened.
@@ -12527,9 +12581,9 @@ alone in there. At some point a warmth comes round them, like a closed hand. The
 arguing, and the dark opens.
 
 **Then your four old players.** They are the four, two hundred years younger, half a day out of the last portal,
-crossing a broken island after a rift that is nearly at the walls of Absalom. They carry a flower with seven
-petals, and an order from a goddess to break it whole. In a field by the road a splinter stands open, with nobody
-left to hold it.
+crossing a broken island after a rift that stands at the walls of Absalom, where a goddess is holding it. They
+carry a flower with seven petals, and an order from a goddess to break it whole. In a field by the road a splinter
+stands open, with nobody left to hold it.
 
 They have been told the flower must be whole. They spend a petal anyway. The splinter closes gently, the way a
 wound closes, and two people fall out of the light.
@@ -12537,9 +12591,10 @@ wound closes, and two people fall out of the light.
 Nobody expected that. For sixteen days a whole island has believed that the rift kills. From this moment six
 people know that it does not, and they are the only six in the world.
 
-Further down the road they pass another splinter, and somebody has got there before them. Men in a lord's livery,
-with brass instruments on tripods, are taking careful measurements of the light. They have pulled nobody out, and
-have not tried. Four of your players will know the livery.
+Further down the road they pass another splinter, and somebody has got there before them. It is no small tear: it
+has been growing all day, and the instruments on their tripods say so. Men in a lord's livery, with brass
+instruments on tripods, are taking careful measurements of the light. They have pulled nobody out, and have not
+tried. Four of your players will know the livery.
 
 (What is fixed, and what is not. The splinter closes. Two come out. A petal is spent. The surveyors are there.
 Everything else belongs to the players: what the two do with their first minutes outside, what the six of them do
@@ -12575,8 +12630,10 @@ reaches them is theirs.
 - **The four argue about the petal.** Let them. The order was the goddess's, and it was plain. Somebody spends it,
   and the table decides who, and on whose argument. The cold open showed six on the rim, so the table already
   knows that it happened; what it plays is why.
-- **They try to pull out more.** Nobody else comes. The splinter is closed, and every petal spent tonight is one
-  that the flower will not have at the walls tomorrow. Somebody says so, and it is the hardest sum of the evening.
+- **They try to pull out more.** Nobody else comes out of the first splinter, which is closed. The second is no
+  small tear, and one petal closes only a small one: laid against the second, a petal would be lost, and every
+  petal spent tonight is one that the flower will not have at the walls tomorrow. Somebody says so, and it is the
+  hardest sum of the evening.
 - **They question the surveyors.** The men are polite, frightened, and well paid, and they know nothing but their
   instructions: measure the light, and write it down. They name the lord, if pressed, because everybody knows
   whose livery it is.
@@ -13637,13 +13694,13 @@ and the secrets keep the times their records give them.)
 
 | Where it is set | What is written down | Where it is read again |
 | --- | --- | --- |
-| The ready room | *Section Four:* **allies**, or **rivals**; *the Lance*; *the case*; *his answer:* **asked which tea house**; *Oshiro's notebook* | The small square; the tea house, on liberty; Bell Street, when the Lance walks; Book Two |
+| The ready room | *Section Four:* **allies**, or **rivals**; *the Lance*; *the case*; *his answer:* **asked which tea house**; *Oshiro's notebook* | The small square; the tea house, on liberty; Bell Street, where Oshiro watches; Book Two |
 | The discredited papers | *The method:* **learned**; *the author:* **known**; *the afternoon* | Getting there first; the tea house; Book Two's corner table |
 | The cells | For each: **released on their word**, or left; *what was learned*; *Nozomi:* **held**, and the visitors' book **read**; or the notice **served**, **left**, or **taken down**; *Banba:* **told**, or not | Bell Street; the record's Nozomi, below |
 | The scrapyard | *The yard:* **broken**, **third**, or **untouched**; *the weapons:* **one kept**, and whether Pip was shown it; *the fitter:* **checked**, or trusted; *Shimazu:* **an enemy**, or **in their debt**; *the garrison:* **asked**, **crossed without leave**, or **let go**; *the hire:* **refused**, **taken**, or **sold with the yard** | The warehouse's rigs; the delivery night; Bell Street; Book Two |
 | The reopening rally | *The square:* **cleared**, **shared**, or **spoiled for the mayor**; *the book:* **opened**; *the stewards*; *the mayor's question* | The Paper Lantern; Bell Street; Book Five's ports of call |
 | The booking office | *The office:* **broken**, or **left standing**; *the calendar:* **read**, or **lost**; *the list:* **found**; *the Anchor:* **fought**, or **parted from** | Getting there first; Bell Street; Book Three |
-| The second queue | *Reika:* **told**, or **left**; *the queue*; *Taka* | The small square; the tarp |
+| The second queue | *Reika:* **told**, or **left**; *the queue*; *Taka*; *the refused needle:* **given**, or **declined again** | The small square; the tarp |
 | What irregular means | *What he told them*; *what they asked that he could not answer* | The tarp; Book Two, where he answers every question in order |
 | Visiting Day | *The visitors*, by name; *the question:* **asked at home**; *Taka* | Close to home, in Chapter Seven |
 | The tarp | For each: **the new machine**, or **their own**; *the fitter at the door*; *the machine that turned* | The mark to level 6; the first walk, in Book Two; the Gathering; the night she takes the ship |

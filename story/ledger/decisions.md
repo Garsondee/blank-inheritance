@@ -1509,7 +1509,7 @@ in: E0
 status: fixed
 
 ## D192 · Playing the enemy: Section Nine plays the hostiles against the Duty Lance
-says: In Episode Five, at Captain Oshiro's request, the Duty Lance holds an exercise on the range at low water with practice rounds, and Section Nine plays the hostiles: as soldiers, as monsters, or as the things really are. What the Captain writes down is how the Lance behaves when it walks at Bell Street. It is also where the thing in the sky watches the six fight with their refits, which the Works Yard's things then go for. A new fight at level 4, plot-critical, under her C144 ("Add a few, each plot-critical"); the Boss ruled that it stands, and she may strike it.
+says: In Episode Five, at Captain Oshiro's request, the Duty Lance holds an exercise on the range at low water with practice rounds, and Section Nine plays the hostiles: as soldiers, as monsters, or as the things really are. What the Captain writes down is how she behaves at Bell Street, in the one machine the Lance sends to watch. It is also where the thing in the sky watches the six fight with their refits, which the Works Yard's things then go for. A new fight at level 4, plot-critical, under her C144 ("Add a few, each plot-critical"); the Boss ruled that it stands, and she may strike it.
 topic: kurose
 from: C144
 in: B1.C3.E5.S5, B1.C3/the-world-answers, B1.C4/bell-street
