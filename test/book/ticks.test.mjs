@@ -29,15 +29,15 @@ test("every section of a page has a key of its own, with its kind in front", () 
   assert.deepEqual(sectionsOf({ cast: ["x"], people: [] }).map((x) => x.key), ["person:x"], "a cast member with no block of their own");
 });
 
-test("a tick is kept per page and section, with its time, and goes into the episode's record", () => {
+test("a tick is kept per page and section, with its time, and logged nowhere (C158: Lately was full of them)", () => {
   let s = S.tickSection(S.emptyBookState(), page.id, "open:say", true, { at: "2026-11-25T21:14:00Z", title: "Then say" });
   assert.equal(S.isTicked(s, page.id, "open:say"), true);
   assert.equal(S.tickedAt(s, page.id, "open:say"), "2026-11-25T21:14:00Z");
-  assert.equal(s.events.at(-1).text, "Ticked: Then say.");
+  assert.deepEqual(s.events, [], "the record of the episode is not told of a tick");
   assert.equal(S.tickSection(s, page.id, "open:say", true, { at: "later" }), s, "ticking twice changes nothing");
   s = S.tickSection(s, page.id, "open:say", false, { at: "2026-11-25T21:15:00Z", title: "Then say" });
   assert.equal(S.isTicked(s, page.id, "open:say"), false);
-  assert.equal(s.events.at(-1).text, "Unticked: Then say.");
+  assert.deepEqual(s.events, [], "nor of an untick");
   assert.deepEqual(s.ticks, {}, "an untouched page leaves no empty record");
 });
 
@@ -73,5 +73,6 @@ test("the template puts a box on every section, and the Book answers it for the 
   const app = readFileSync(path.join(REPO, "module/blank-inheritance/scripts/foundry/book.mjs"), "utf8");
   assert.match(app, /tick: GMBook\.#onTick/);
   assert.match(app, /static async #onTick\(event, target\) \{\s*if \(!game\.user\?\.isGM\) return;/);
-  assert.match(app, /recordLogEntry\(\{ text: `\$\{on \? "Ticked" : "Unticked"\}/, "each tick goes into the session log");
+  const onTick = app.slice(app.indexOf("static async #onTick("), app.indexOf("static async #onEndingPick("));
+  assert.doesNotMatch(onTick, /recordLogEntry/, "a tick goes into no session log");
 });

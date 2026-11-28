@@ -24,6 +24,15 @@ import {
 
 export const TABS = Object.freeze(["open", "play", "land"]);
 
+/**
+ * Whether closing the live scene also takes the table to the next page (C158): yes, when the next page has a scene of its
+ * own; a page still on the line in the rig goes too. Not a haunt's night, which is opened from its own place.
+ */
+export const closeTakesTheTable = (next) => Boolean(next?.backdrop) && next.kind !== "haunt";
+
+/** What each part of a page is called on its tab: Intro, Main and Outro (C158); a haunt's Main and Outro are its night and morning. */
+export const tabLabel = (id, haunt = false) => (haunt ? { open: "Intro", play: "The night", land: "Morning" } : { open: "Intro", play: "Main", land: "Outro" })[id];
+
 /** The tickbox at the head of a section (core/book/sections.mjs for the keys). */
 const tickOf = (state, sceneId, key) => ({ key, on: isTicked(state, sceneId, key) });
 
@@ -164,13 +173,16 @@ function personView(scene, person, state, idx) {
   const base = idx.cast[person.id] ?? {};
   const merged = { ...base, ...person, name: person.name ?? base.name, id: person.id };
   const step = attitudeOf(state, person.id, idx.cast);
+  // a person a player plays has no attitude to the group: they are of it (C158)
+  const playedBy = merged["played by"] ?? null;
   return {
     ...merged,
+    playedBy,
     tick: tickOf(state, scene.id, `person:${person.id}`),
     attitude: step,
     attitudeLabel: ATTITUDE_LABEL[step],
     attitudeIndex: ATTITUDES.indexOf(step),
-    steps: ATTITUDES.map((a, i) => ({ id: a, label: ATTITUDE_LABEL[a], on: a === step, index: i })),
+    steps: playedBy ? [] : ATTITUDES.map((a, i) => ({ id: a, label: ATTITUDE_LABEL[a], on: a === step, index: i })),
     dcs: merged.dc ? Object.entries(merged.dc).map(([k, v]) => ({ name: k[0].toUpperCase() + k.slice(1), dc: v })) : []
   };
 }
@@ -386,7 +398,7 @@ export function recordView(book, state, idx = indexBook(book)) {
     who: listNames(whoSet(state, f.id)) || null
   }));
   const attitudes = Object.values(idx.cast)
-    .filter((p) => state.attitudes[p.id] || p.start)
+    .filter((p) => !p["played by"] && (state.attitudes[p.id] || p.start))
     .map((p) => ({ id: p.id, name: p.name, attitude: attitudeOf(state, p.id, idx.cast), label: ATTITUDE_LABEL[attitudeOf(state, p.id, idx.cast)], moved: Boolean(state.attitudes[p.id]) }));
   const threads = (book.episode?.threads ?? []).map((t) => ({ ...t, state: state.threads[t.id] ?? null }));
   return { flags, attitudes, threads, events: [...(state.events ?? [])].reverse().slice(0, 40) };

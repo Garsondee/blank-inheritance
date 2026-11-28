@@ -215,9 +215,10 @@ export const isRead = (state, sceneId, readId) => (state.read[sceneId] ?? []).in
 /* ------------------------------------------------------------------ the GM's ticks */
 
 /**
- * Tick a section off as presented, or untick it. The time is kept, and the episode's record says so in plain words
- * ("Ticked: Then say"), so the debrief can read what was presented and in what order. Unticking files nothing new
- * beyond its own line, and fires nothing (design/book-follows-the-table.md).
+ * Tick a section off as presented, or untick it. The time is kept on the tick itself, so the debrief can read what was
+ * presented and in what order. Nothing goes into the episode's record: Ingram, 28 November 2026 (C158), of "Ticked: Then
+ * say" and "Unticked: Then say" filling Lately: "Notice this log of very unhelpful information". Fires nothing
+ * (design/book-follows-the-table.md).
  */
 export function tickSection(state, sceneId, key, on = true, { at = null, title = key } = {}) {
   const page = { ...(state.ticks?.[sceneId] ?? {}) };
@@ -234,7 +235,7 @@ export function tickSection(state, sceneId, key, on = true, { at = null, title =
     endings = { ...endings, [sceneId]: notes };
     if (!Object.keys(notes).length) delete endings[sceneId];
   }
-  return withEvent({ ...state, ticks, endings }, at, sceneId, `${on ? "Ticked" : "Unticked"}: ${title}.`);
+  return { ...state, ticks, endings };
 }
 
 export const isTicked = (state, sceneId, key) => Object.prototype.hasOwnProperty.call(state.ticks?.[sceneId] ?? {}, key);

@@ -114,3 +114,37 @@ test("the running order marks the live scene, the one being read, and how closed
   const order = runningOrder(book, state);
   assert.deepEqual(order.map((o) => [o.n, o.isLive, o.isReading, o.isClosed, o.landing]), [[1, true, false, true, "L"], [2, false, true, false, null]]);
 });
+
+test("a person a player plays has no attitude dial and no standing in the record: who plays them is shown instead (C158)", async () => {
+  const { bookView } = await import("../../module/blank-inheritance/scripts/core/book/view.mjs");
+  const { emptyBookState, setReading } = await import("../../module/blank-inheritance/scripts/core/book/state.mjs");
+  const book = {
+    episode: { id: "t", flags: [], threads: [] },
+    cast: [{ id: "hyuck", name: "Hyuck", "played by": "Steve, in the flashbacks" }, { id: "clerk", name: "The clerk", start: "indifferent" }],
+    scenes: [{ id: "s", title: "S", point: "p", open: { read: [], say: [] }, levers: [], landings: [], cast: ["hyuck", "clerk"], people: [] }]
+  };
+  const v = bookView(book, setReading(emptyBookState(), "s"), { now: 0 });
+  const hyuck = v.people.find((p) => p.id === "hyuck");
+  assert.equal(hyuck.playedBy, "Steve, in the flashbacks");
+  assert.deepEqual(hyuck.steps, [], "no attitude to the group: he is of it");
+  assert.equal(v.people.find((p) => p.id === "clerk").steps.length, 5);
+  assert.deepEqual(v.record.attitudes.map((a) => a.id), ["clerk"], "the record's standings leave him out");
+});
+
+test("closing can take the table to the next page, and the GM has a way back from the map (C158)", async () => {
+  const { closeTakesTheTable } = await import("../../module/blank-inheritance/scripts/core/book/view.mjs");
+  assert.equal(closeTakesTheTable({ backdrop: "b1c1e1s1-dawn" }), true);
+  assert.equal(closeTakesTheTable({ backdrop: null }), false, "a page with no scene of its own: nowhere to take the table");
+  assert.equal(closeTakesTheTable({ backdrop: "x", kind: "haunt" }), false, "a haunt's night is opened from its own place");
+  assert.equal(closeTakesTheTable(undefined), false);
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync("module/blank-inheritance/scripts/foundry/book.mjs", "utf8");
+  const close = app.slice(app.indexOf("static async #onCloseScene("), app.indexOf("static async #onToggleFlag("));
+  assert.match(close, /const queued = await advanceCityQueue/, "The City's own queue still moves a split party");
+  assert.match(close, /if \(then === "live" && !queued && closeTakesTheTable\(next\)\)[\s\S]*await goLiveTo\(next\)/, "the activate key takes the table with the page");
+  assert.match(app, /backToScene: GMBook\.#onBackToScene/);
+  assert.match(app, /static async #onBackToScene\(\) \{[\s\S]*await target\.view\(\);/, "back views the scene on her screen only, never activates it");
+  assert.match(app, /Hooks\.on\("canvasReady", \(\) => refreshBook\(\)\)/, "the key shows and goes as her view moves");
+  const hbs = readFileSync("module/blank-inheritance/templates/book/book.hbs", "utf8");
+  assert.match(hbs, /\{\{#if awayFrom\}\}<button[^>]*data-action="backToScene"/);
+});

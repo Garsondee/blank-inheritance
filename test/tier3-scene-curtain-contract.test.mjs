@@ -34,6 +34,14 @@ test("a screen lifts its curtain only once it has drawn the target scene, listen
   assert.match(curtain, /decideCurtain\(\{ payload, senderIsGM: game\.users\?\.get\(senderId\)\?\.isGM === true, handled \}\)/, "whether a GM sent it comes from Foundry's relayed id, never from the message");
 });
 
+test("the GM Book's Go live goes through the curtain: its straight cut was the hard cut she saw at the cold open (C158)", () => {
+  const book = read("foundry/book.mjs");
+  const fn = book.match(/async function goLiveTo\([\s\S]*?\n\}/);
+  assert.ok(fn, "goLiveTo is missing");
+  assert.match(fn[0], /await changeSceneThroughBlack\(target\.id\)/, "Go live's straight cut no longer passes through the black curtain");
+  assert.doesNotMatch(fn[0], /cueScene\(target\.id\)/, "Go live cuts straight to the scene again, with no fade");
+});
+
 test("the table's scene changes in play go through the curtain: travel, the pawns' walks", () => {
   const travel = read("foundry/travel.mjs");
   const city = read("foundry/city-state.mjs");

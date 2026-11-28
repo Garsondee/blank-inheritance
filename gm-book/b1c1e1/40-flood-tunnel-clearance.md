@@ -3,6 +3,7 @@ id: b1c1e1s11-flood-tunnel-clearance
 title: Flood Tunnel Clearance
 shape: journey, look, talk, fight
 minutes: 60
+backdrop: b1c1e1s11-flood-tunnel-clearance
 where: The drains under the old town, down a ladder from the street, on the first night: a three-bell night.
 cast: sanza, nib, seasick-knight, vetch
 rig only: yes

@@ -1,0 +1,282 @@
+[
+  {
+    "name": "the tabs say Intro, Main and Outro",
+    "ok": true,
+    "detail": "Intro, Main, Outro"
+  },
+  {
+    "name": "no numbered circle or count on a tab",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "100% is drawn at 0.9",
+    "ok": true,
+    "detail": "100%, zoom 0.9"
+  },
+  {
+    "name": "one scroll in the Book",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "open tab, stage: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 541, left 1035"
+  },
+  {
+    "name": "open tab, stage: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "open tab, episode: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "open tab, episode: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "open tab, people: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "open tab, people: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "open tab, trackers: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 597, left 1035"
+  },
+  {
+    "name": "open tab, trackers: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "open tab, record: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "open tab, record: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "open tab, notes: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 586, left 1035"
+  },
+  {
+    "name": "open tab, notes: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "play tab, stage: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 541, left 1035"
+  },
+  {
+    "name": "play tab, stage: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "play tab, episode: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "play tab, episode: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "play tab, people: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "play tab, people: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "play tab, trackers: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 597, left 1035"
+  },
+  {
+    "name": "play tab, trackers: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "play tab, record: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "play tab, record: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "play tab, notes: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 586, left 1035"
+  },
+  {
+    "name": "play tab, notes: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "land tab, stage: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 541, left 1035"
+  },
+  {
+    "name": "land tab, stage: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "land tab, episode: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "land tab, episode: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "land tab, people: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "land tab, people: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "land tab, trackers: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 597, left 1035"
+  },
+  {
+    "name": "land tab, trackers: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "land tab, record: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 732, left 1035"
+  },
+  {
+    "name": "land tab, record: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book, bi-book__window"
+  },
+  {
+    "name": "land tab, notes: pressed on a scrolled page, its window is on screen",
+    "ok": true,
+    "detail": "top 56, height 586, left 1035"
+  },
+  {
+    "name": "land tab, notes: still one scroll in the page (the window scrolls by itself only if it must)",
+    "ok": true,
+    "detail": "bi-book"
+  },
+  {
+    "name": "no shadow on the label \"Here\"",
+    "ok": true,
+    "detail": "shadow none; weight 600; Antonio; synthesis weight style small-caps"
+  },
+  {
+    "name": "no shadow on the label \"Here\"",
+    "ok": true,
+    "detail": "shadow none; weight 600; Antonio; synthesis weight style small-caps"
+  },
+  {
+    "name": "no shadow on the label \"Here\"",
+    "ok": true,
+    "detail": "shadow none; weight 600; Antonio; synthesis weight style small-caps"
+  },
+  {
+    "name": "no shadow on the label \"Here\"",
+    "ok": true,
+    "detail": "shadow none; weight 600; Antonio; synthesis weight style small-caps"
+  },
+  {
+    "name": "Hyuck Bonebox: no attitude dial, played by a player",
+    "ok": true,
+    "detail": "Played by Steve, in the flashbacks"
+  },
+  {
+    "name": "Rupiah: no attitude dial, played by a player",
+    "ok": true,
+    "detail": "Played by Liam, in the flashbacks"
+  },
+  {
+    "name": "Shucks: no attitude dial, played by a player",
+    "ok": true,
+    "detail": "Played by Craig, in the flashbacks"
+  },
+  {
+    "name": "Anabala Macthata: no attitude dial, played by a player",
+    "ok": true,
+    "detail": "Played by Pippa, in the flashbacks"
+  },
+  {
+    "name": "a tick is kept, and Lately is not told of it",
+    "ok": true,
+    "detail": "events 0 → 0"
+  },
+  {
+    "name": "the cold open has its own scene in the rig",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "the cold open is live",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "on the map, the Book offers the way back",
+    "ok": true,
+    "detail": "01. The City: Back to Cold open · First light"
+  },
+  {
+    "name": "the way back returns to the cold open's scene, and the key goes",
+    "ok": true,
+    "detail": "viewing 77d15cc2bc8f38f0"
+  },
+  {
+    "name": "two closing keys: read the next page, or go live on it",
+    "ok": true,
+    "detail": "Close, and read The Mind's Eye · Dawn, the count | Close, and go live on The Mind's Eye · Dawn, the count"
+  },
+  {
+    "name": "Close the scene says it will take the table on",
+    "ok": true,
+    "detail": "Press again: close Cold open · First light for good, and take the table to The Mind's Eye · Dawn, the count"
+  },
+  {
+    "name": "closing the cold open took the table to the next page",
+    "ok": true,
+    "detail": "live b1c1e1s1-dawn, active scene 01. The Mind's Eye: Dawn"
+  }
+]

@@ -15,7 +15,13 @@ export const BOOK_WIDTH = Object.freeze({
   step: 24             // an arrow key on the grip
 });
 
-/** The sizes A- and A+ step through, as a share of the Book's own; 1 is the Book as it was designed. */
+/**
+ * The size the Book is drawn at when its words are at 100%: what was 90% until 28 November 2026. Ingram: "I find the text at
+ * 90% scale to be perfectly readable and not too small, let's make that the new default 100%" (C158).
+ */
+export const BOOK_BASE_ZOOM = 0.9;
+
+/** The sizes A- and A+ step through, as a share of the Book's 100%; 1 is the new 100%. */
 export const TEXT_SIZES = Object.freeze([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.35]);
 
 /** A width drawn by hand, kept between the least and the most for this window; anything not a width is the usual one (0). */
@@ -36,6 +42,9 @@ export function textSizeOf(value) {
   const v = Number.isFinite(value) && value > 0 ? value : 1;
   return TEXT_SIZES.reduce((best, s) => (Math.abs(s - v) < Math.abs(best - v) ? s : best), 1);
 }
+
+/** The zoom the Book is drawn at for a kept size: the size's step, on the 100% baseline. */
+export const bookZoomOf = (value) => Math.round(textSizeOf(value) * BOOK_BASE_ZOOM * 1000) / 1000;
 
 /** One step smaller (-1) or bigger (+1), never past either end. */
 export function stepTextSize(value, step) {

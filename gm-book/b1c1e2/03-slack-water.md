@@ -3,6 +3,7 @@ id: b1c1e2s3-slack-water
 title: Slack Water
 shape: job, look, talk, choice
 minutes: 20
+backdrop: b1c1e2s3-slack-water
 where: The sea wall on the island, at low water, on the second day.
 when: From half past two in the afternoon: low water, and the tide turns at half past four, as Vetch inspects.
 clock: day 2, afternoon

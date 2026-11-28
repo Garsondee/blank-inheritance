@@ -21,11 +21,23 @@ test("reading is not cueing: opening a scene never moves the table (review M3)",
   const open = method("onOpenScene");
   assert.ok(open, "#onOpenScene is missing");
   assert.doesNotMatch(open, /goLiveTo|cueScene|activate\(/);
-  assert.doesNotMatch(method("onCloseScene"), /goLiveTo|cueScene/, "closing a scene opens the next one for reading, never for the table");
+  // Closing has two keys (C158, Ingram 28 November 2026: "Two buttons then, one previews the next scene and the other one
+  // activates it. Simple."). The preview opens the next page for reading and never moves the table, as M3 asks; only the
+  // activate key, data-then="live", goes live there.
+  const close = method("onCloseScene");
+  assert.match(close, /const then = target\?\.dataset\?\.then === "live" \? "live" : "read";/, "a close is a preview unless it says live");
+  assert.match(close, /if \(then === "live" && !queued && closeTakesTheTable\(next\)\)[\s\S]*await goLiveTo\(next\)/, "only the activate key moves the table");
+  assert.equal((close.match(/goLiveTo|cueScene/g) ?? []).length, 1, "and nowhere else in closing");
+});
+
+test("the two closing keys are both on the page, and each arms on the first press (C158; review G7, PAT-4)", () => {
+  assert.match(hbs, /data-action="closeScene" data-then="read"/, "Close, and read the next page");
+  assert.match(hbs, /\{\{#if closeCanGo\}\}[\s\S]*data-action="closeScene" data-then="live"/, "Close, and go live on it, where it has a scene");
+  assert.match(method("onCloseScene"), /if \(!this\.#arm\(`close:\$\{then\}`\)\) return;/);
 });
 
 test("every one-way action arms on the first press and acts on the second, and no modal is ever opened (review G7, PAT-4)", () => {
-  for (const [name, key] of [["onGoLive", '"goLive"'], ["onGive", "`lever:${lever.id}`"], ["onFight", "`lever:${lever.id}`"], ["onCloseScene", '"close"']]) {
+  for (const [name, key] of [["onGoLive", '"goLive"'], ["onGive", "`lever:${lever.id}`"], ["onFight", "`lever:${lever.id}`"], ["onCloseScene", "`close:${then}`"]]) {
     assert.ok(method(name).includes(`this.#arm(${key})`), `${name} does not arm first`);
   }
   assert.doesNotMatch(src, /DialogV2|Dialog\.confirm|\.prompt\(/, "the Book must not open a modal");

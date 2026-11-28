@@ -21,10 +21,10 @@
  * that the Book shows at once and after every deploy, until tools/book/edits.mjs has merged it home.
  */
 
-import { bookView, indexBook, TABS } from "../core/book/view.mjs";
+import { bookView, closeTakesTheTable, indexBook, TABS, tabLabel } from "../core/book/view.mjs";
 import { roomsPageView } from "../core/book/rooms-view.mjs";
 import { renderProse } from "../core/emphasis.mjs";
-import { BOOK_WIDTH, bookWidthCss, clampBookWidth, stepTextSize, textSizeOf, textSizeView } from "../core/book/layout.mjs";
+import { BOOK_WIDTH, bookWidthCss, bookZoomOf, clampBookWidth, stepTextSize, textSizeOf, textSizeView } from "../core/book/layout.mjs";
 import {
   clearLanding,
   closeScene,
@@ -168,7 +168,9 @@ const MODULE_ID = "blank-inheritance";
 const TEMPLATE = `modules/${MODULE_ID}/templates/book/book.hbs`;
 const SETTING_STATE = "bookState";
 const SETTING_WIDTH = "bookWidth";
-const SETTING_TEXT = "bookTextSize";
+// A new key on 28 November 2026 (C158): the old 90% is the new 100%, so every browser starts from the new baseline rather than
+// carrying a size chosen against the old one (her 90% would otherwise have become 81%).
+const SETTING_TEXT = "bookTextScale";
 const DEGREE_FROM_CONSOLE = { criticalSuccess: "crit", success: "success", failure: "fail", criticalFailure: "critfail" };
 const DEGREE_TO_CONSOLE = { crit: "criticalSuccess", success: "success", fail: "failure", critfail: "criticalFailure" };
 const ARM_MS = 6000;
@@ -255,7 +257,7 @@ const setting = (key, fallback) => {
 /** The Book's width and the size of its words, as kept in this browser, drawn: --bi-book-width and --bi-book-zoom. */
 function applyBookWidth() {
   document.body.style.setProperty("--bi-book-width", bookWidthCss(setting(SETTING_WIDTH, 0), window.innerWidth));
-  document.body.style.setProperty("--bi-book-zoom", String(textSizeOf(setting(SETTING_TEXT, 1))));
+  document.body.style.setProperty("--bi-book-zoom", String(bookZoomOf(setting(SETTING_TEXT, 1))));
 }
 
 /**
@@ -531,8 +533,9 @@ async function goLiveTo(scene, { goers = null } = {}) {
       const { runTravelSequence } = await import("./travel.mjs");
       await runTravelSequence(fromRef, toRef, target.id);
     } else {
-      const { cueScene } = await import("./director-panel.mjs");
-      await cueScene(target.id);
+      // through black, on every screen (foundry/scene-curtain.mjs, bi-92s.4: "We need a much much longer fade from black")
+      const { changeSceneThroughBlack } = await import("./scene-curtain.mjs");
+      await changeSceneThroughBlack(target.id);
     }
   } else if (target && onMap) {
     await city.sendGoersTo(going, toRef, target.id, { cueIt: false });
@@ -548,6 +551,25 @@ async function goLiveTo(scene, { goers = null } = {}) {
   });
   await followDayRing(scene).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   await recordLogEntry({ text: `Live: ${scene.title}.`, nowIso: new Date().toISOString(), scene: target?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+}
+
+/**
+ * Where the GM is looking, when it is not the live page's own scene: `{ title, scene }` for the key back, or null. Only for
+ * the page the table is live on, and only when that page has a scene of its own (a page off the map has none to go back to).
+ */
+function awayFromLive(view, page) {
+  if (!game.user?.isGM || !view?.live?.isLive || !page?.backdrop) return null;
+  const target = backdropScene(page.backdrop);
+  if (!target || canvas?.scene?.id === target.id) return null;
+  return { title: page.title, scene: canvas?.scene?.name ?? null };
+}
+
+/** The GM moved her own view (the Map, a scene opened by hand): the Book's way back shows, or goes. */
+Hooks.on("canvasReady", () => refreshBook());
+
+/** The page after a closed one: its landing's next, else the next page in the episode. */
+function nextAfterClose(scene, book, landing) {
+  return (landing?.next && book.scenes.find((s) => s.id === landing.next)) || book.scenes[book.scenes.indexOf(book.scenes.find((s) => s.id === scene.id)) + 1] || null;
 }
 
 /** The City's record changed (a pick, Go, a group done, a player moved): the Book's party line follows it. */
@@ -812,6 +834,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       clockNudge: GMBook.#onClockNudge,
       clockAuto: GMBook.#onClockAuto,
       stageCue: GMBook.#onStageCue,
+      backToScene: GMBook.#onBackToScene,
       rooms: GMBook.#onRooms,
       locations: GMBook.#onLocations,
       improvise: GMBook.#onImprovise,
@@ -847,7 +870,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   // The body keeps its scroll across a re-render, so a press never throws the GM back to the top of the page.
-  static PARTS = { book: { template: TEMPLATE, scrollable: [".bi-book__body"] } };
+  // one scroll for the page, and the window beside it keeps its own place too (C158)
+  static PARTS = { book: { template: TEMPLATE, scrollable: [".bi-book", ".bi-book__window"] } };
 
   #open = false;
   #tab = "open";
@@ -972,22 +996,24 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       showTabs: !this.#editing && !this.#improvising,
       view,
       tab: this.#tab,
-      tabs: TABS.map((id, i) => ({
-        id,
-        n: i + 1,
-        label: view.haunt ? { open: "Open", play: "The night", land: "Morning" }[id] : { open: "Open", play: "Play", land: "Land" }[id],
-        on: id === this.#tab,
-        count: view.haunt
-          ? id === "play" ? view.haunt.deck.drawn.length : id === "land" ? (view.haunt.rest?.applied ? 0 : 1) : view.open?.read?.length ?? 0
-          : id === "play" ? view.leverCounts?.available ?? 0 : id === "land" ? view.landings?.length ?? 0 : view.open?.read?.length ?? 0
-      })),
+      // Intro, Main and Outro, with no numbers or counts (C158, Ingram 28 November 2026)
+      tabs: TABS.map((id) => ({ id, label: tabLabel(id, Boolean(view.haunt)), on: id === this.#tab })),
       drawer: this.#drawer,
       notes: this.#drawer === "notes" ? this.#notesContext() : null,
       textSize: textSizeView(setting(SETTING_TEXT, 1)),
       adminOpen: Boolean(foundry.applications.instances.get("bi-admin")?.rendered),
       armedGoLive: this.#armed === "goLive",
       moving: this.#moving,
-      armedClose: this.#armed === "close",
+      // the GM is looking at another scene (the Map, a scene she opened herself): the way back to the live page's own
+      // (C158: "I clicked the Map button and now I can't work out how to get back to the first scene")
+      awayFrom: awayFromLive(view, page),
+      armedCloseRead: this.#armed === "close:read",
+      armedCloseLive: this.#armed === "close:live",
+      // the second closing key, only where the next page has a scene the table can be taken to
+      closeCanGo: (() => {
+        const next = page && book ? nextAfterClose(page, book, null) : null;
+        return next && closeTakesTheTable(next) ? { title: next.title } : null;
+      })(),
       readOut: this.#readOut ? { ...this.#readOut, page: view.open?.read?.[this.#readOut.page] ?? null, total: view.open?.read?.length ?? 0, n: this.#readOut.page + 1, last: this.#readOut.page >= (view.open?.read?.length ?? 1) - 1 } : null,
       episodes: (idx.episodes ?? []).map((e) => ({ ...e, on: e.id === episodeId })),
       stamped: view.stamp && !view.closed ? view.stamp : null,
@@ -1363,7 +1389,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const on = !(state.ticks?.[scene.id] && Object.prototype.hasOwnProperty.call(state.ticks[scene.id], key));
     const nowIso = new Date().toISOString();
     await updateBook((st) => tickSection(st, scene.id, key, on, { at: nowIso, title: section.title }));
-    await recordLogEntry({ text: `${on ? "Ticked" : "Unticked"}: ${section.title}.`, nowIso, scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
+    // a tick is the GM's own mark: it is kept on the page with its time, and logged nowhere (C158: Lately was full of them)
     // A section the page gives several endings asks what the players did, in place on its card, never in a modal
     // (design/book-follows-the-table.md §1b; PAT-4). The tick is already made: "Just the tick", or Escape, leaves it so.
     if (on && asksForEnding(scene, bookState(), key)) this.#asking = { sceneId: scene.id, key };
@@ -1642,6 +1668,15 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     refreshBook();
   }
 
+  /** Back to the live page's scene, on this screen only: the table never moved (C158). */
+  static async #onBackToScene() {
+    const { scene } = await this.#current();
+    const target = backdropScene(scene?.backdrop);
+    if (!target) return ui.notifications.warn("This page has no scene of its own to go back to.");
+    await target.view();
+    this.render();
+  }
+
   static async #onStageCue(event, target) {
     const { scene } = await this.#current();
     const cue = scene?.stage?.[Number(target.dataset.index)];
@@ -1736,8 +1771,14 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await updateBook((s) => clearLanding(s, scene.id));
   }
 
-  static async #onCloseScene() {
-    if (!this.#arm("close")) return;
+  /**
+   * Close the scene, two ways (C158, Ingram 28 November 2026: "Two buttons then, one previews the next scene and the other one
+   * activates it. Simple."): `data-then="read"` opens the next page for reading and the table stays where it is (review M3);
+   * `data-then="live"` takes the table there too, by Go live's own way. Both arm on the first press, as every one-way key does.
+   */
+  static async #onCloseScene(event, target) {
+    const then = target?.dataset?.then === "live" ? "live" : "read";
+    if (!this.#arm(`close:${then}`)) return;
     const { scene, book, state } = await this.#current();
     if (!scene) return;
     const stamp = state.landings[scene.id];
@@ -1748,12 +1789,25 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await recordLogEntry({ text: `Closed ${scene.title}${stamp?.title ? `: ${stamp.title}` : ""}.`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
     // If this scene was one group's turn after a split on The City, the next group's scene starts (or the muster
     // opens). A scene The City did not send anyone to is left alone: its own departure is a card, pressed by hand.
-    await advanceCityQueue(scene.backdrop);
-    // Move the GM's page on; the table moves only when they press Go live.
-    const next = (landing?.next && book.scenes.find((s) => s.id === landing.next)) || book.scenes[book.scenes.indexOf(scene) + 1];
+    const queued = await advanceCityQueue(scene.backdrop);
+    // The GM's page moves on; with "live" the table goes too, unless The City is running the party's groups in turn and
+    // moves them itself.
+    const next = nextAfterClose(scene, book, landing);
     if (next) {
       this.#tab = "open";
       await updateBook((s) => setReading(s, next.id));
+      if (then === "live" && !queued && closeTakesTheTable(next)) {
+        this.#moving = next.title;
+        this.render();
+        try {
+          await goLiveTo(next);
+        } catch (err) {
+          console.error("Blank Inheritance | The Book could not move the table on:", err);
+          ui.notifications.warn(`The scene is closed, but the table could not be moved to ${next.title}. Press Go live there.`);
+        } finally {
+          this.#moving = null;
+        }
+      }
     }
   }
 

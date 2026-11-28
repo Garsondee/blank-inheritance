@@ -28,3 +28,22 @@ test("A- and A+ step through the sizes and stop at either end; the header shows 
   assert.deepEqual(textSizeView(TEXT_SIZES[0]), { value: TEXT_SIZES[0], label: "70%", canDown: false, canUp: true });
   assert.ok(TEXT_SIZES.includes(1), "the Book as designed is one of the steps");
 });
+
+test("the old 90% is the new 100%: the Book is drawn at 0.9 of the chosen size (C158)", async () => {
+  const { BOOK_BASE_ZOOM, bookZoomOf } = await import("../../module/blank-inheritance/scripts/core/book/layout.mjs");
+  assert.equal(BOOK_BASE_ZOOM, 0.9);
+  assert.equal(bookZoomOf(1), 0.9, "100% is drawn as 90% was");
+  assert.equal(bookZoomOf(undefined), 0.9, "a browser with no size kept starts at the new 100%");
+  assert.equal(bookZoomOf(1.1), 0.99);
+  assert.equal(textSizeView(1).label, "100%", "and it says 100%");
+});
+
+test("the parts of a page are Intro, Main and Outro, with no numbers or counts on their tabs (C158)", async () => {
+  const { tabLabel, TABS } = await import("../../module/blank-inheritance/scripts/core/book/view.mjs");
+  assert.deepEqual(TABS.map((id) => tabLabel(id)), ["Intro", "Main", "Outro"]);
+  assert.deepEqual(TABS.map((id) => tabLabel(id, true)), ["Intro", "The night", "Morning"]);
+  const { readFileSync } = await import("node:fs");
+  const hbs = readFileSync("module/blank-inheritance/templates/book/book.hbs", "utf8");
+  const tabs = hbs.slice(hbs.indexOf('<nav class="bi-book__tabs"'), hbs.indexOf("</nav>", hbs.indexOf('<nav class="bi-book__tabs"')));
+  assert.doesNotMatch(tabs, /tab-n|tab-count|\{\{n\}\}|\{\{count\}\}/, "the tab holds its name and nothing else");
+});
