@@ -31,7 +31,7 @@ import { PlayerBar } from "./foundry/player-bar.mjs";
 import { DirectorBar } from "./foundry/director-bar.mjs";
 import { installDeckFitting, noteRoll, resetActionPips, spendActionsFor } from "./foundry/deck.mjs";
 import { registerRollEcho } from "./foundry/roll-echo.mjs";
-import { registerWatcherLamp } from "./foundry/watcher-lamp.mjs";
+import { registerWatcherLamp, watcherSay } from "./foundry/watcher-lamp.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
 import { checkStorageRoot } from "./foundry/storage-check.mjs";
 import { ensureIntelVault, writeAuthoredProfile } from "./foundry/social-store.mjs";
@@ -134,6 +134,8 @@ Hooks.once("init", () => {
   // hand until a sync step carries them automatically.
   if (mod) {
     mod.api = {
+      // The live-play agent publishes its lamp through this (foundry/watcher-lamp.mjs): lines to the GMs only.
+      watcherSay,
       runDiagnosticTestSync,
       runRealContentSync,
       deriveFoundryId,
