@@ -1351,7 +1351,7 @@ status: fixed
 says: The range is a skill test to see whether the six's new vehicles or Frames take damage on their very first outing. It is not their fault if a mad pilot does it, but people may still point and laugh, and the six lose some Hit Points before the first fight at Frame scale.
 topic: table
 from: C77
-in: pending, B1.C1.E2.S6
+in: B1.C1.E2.S6
 status: fixed
 
 ## D170 · The four's research reaches Baldwin through the fitter

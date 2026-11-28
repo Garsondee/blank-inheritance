@@ -3996,7 +3996,7 @@ Its words:
 
 > THE DIRECTORATE · INTAKE OFFICE · THE ISLAND, KUROSE
 >
-> To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of ~~the 27th of Pharast~~ *Moonday next*, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court.
+> To [the recruit's name]. You are called to service with the Directorate in this spring's intake. You will report to the Intake Office at the island end of the causeway at eight o'clock in the morning of ~~the 24th of Pharast~~ *Moonday next*, under a red stamp, BROUGHT FORWARD. You have been placed in Section Nine. Bring one bag, and this letter. Failure to report is a matter for the Harbour Court.
 >
 > *for the Adjutant*
 
@@ -4164,9 +4164,10 @@ knows teaches it, and each card that changes with the count names this rule.
 - **Its numbers.** One for a bad day; three and run home; seven's the red count; twenty's the end. The rhyme is
   older than the rule of 4798, from the years when all twenty were counted: its twenty is the day that every bell
   rings, the Dawnflower with them. On a three the Duty Lance is at one hour's notice, with its crews in the mess;
-  on a nought it stands down altogether. From the third day the Deputy Director keeps it on the island whatever
-  the count, at five minutes for the Rock and never for the city: the most it sends to a call is one machine, to
-  watch (Chapter 2's world answers).
+  on a nought it stands down altogether, and is free to train far from the base, as it was on the third day, in
+  the mountains behind the city. From the third day the Deputy Director keeps it on the island whatever the count,
+  at five minutes for the Rock and never for the city: the most it sends to a call is one machine, to watch
+  (Chapter 2's world answers).
 - **In the rules.** The count is never rolled. It is the story's, set day by day, and the GM reads it out. What
   changes with it in a scene is written in that scene's own card, never here.
 - **What it keeps back.** What a nought can mean is the story's secret, and no card may let a check find it before
@@ -5414,8 +5415,9 @@ It has five stops, and they choose how long to spend at each. They must be back 
 **Bell Street.** A short street of shops selling ear plugs, charms, and insurance against the count. At the foot
 of a tram pole there is a jar of flowers, four days old. Nobody near it looks at it.
 
-(This is where Aoi died, and where most of the bells were cast. The flowers are fresh every Thursday. Do not say
-so. The old soldier on the train said it already, wrongly.)
+(This is where Aoi died, and where most of the bells were cast. The flowers are fresh every Thursday, the evening
+the old man's circle meets, and not the day she died. Do not say so. The old soldier on the train said it already,
+wrongly.)
 
 **The Bell Office.** A building the size of a tobacconist's, with a slate outside that says 2. A knot of residents
 is asking a patient clerk, Miss Tanuma, what the two is for. "We do not know what they are for, madam. We know
@@ -5651,8 +5653,8 @@ from the Directorate will attest to what the siren is, and nobody has. Nobody de
 department did an ordinary thing. That is how the Directorate does harm, and your players will meet it again.)
 
 (Where the Duty Lance is tonight. Its readiness follows the count. On a three it is at one hour's notice, with
-crews in the mess. On a nought it stands down altogether. That is not important tonight. It is the whole reason
-six recruits are alone on the third morning.)
+crews in the mess. On a nought it stands down altogether, and is free to train far from the base. That is not
+important tonight. It is the whole reason six recruits are alone on the third morning.)
 
 (Taka is exactly what he seems, and he stays that way. Your table needs somebody on its side: a friend who likes
 them, who can be trusted, and who explains what nobody official will say. That is his whole job in this plan, in
@@ -6207,8 +6209,10 @@ right order. So the best pilots of their year obey, and if the six go, they watc
 refusing. Nobody in Section Four will say that this is unfair. All of them will think it.)
 
 Something enormous and badly painted tears past the other way at a dead run, with a gnoll whooping over the open
-net, and Range Officer Grell orders it off his range, with his whistle. At the edge of the island they fire out to
-sea, at floats. A test siren sounds. The gulls lift off the water all together.
+net, and Range Officer Grell orders it off his range, with his whistle. It passes close enough to touch, and every
+pilot on the course has to get out of its way. A miss is not their fault. It costs that machine some Hit Points,
+which it carries into whatever comes next, and the crews in the butts point and laugh all the same. At the edge of
+the island they fire out to sea, at floats. A test siren sounds. The gulls lift off the water all together.
 
 The last float does not sink.
 
@@ -6216,11 +6220,17 @@ The last float does not sink.
 body your old players knew: it is his sixth, he says, or his seventh. Four of them will know that laugh all the
 same, and may notice that there seems to be more than one of it.)
 
+(The near miss is a check for every machine on the course, and its DC and its damage come with the scene's
+mechanics card (D169). The six go into First Contact within the hour with whatever it cost them, which is one more
+reason that fight is written to be easy.)
+
 (Ways it can go, and what to do.
 - **None of the six took a Frame.** Kage makes it the vehicles against the clock instead, and sets the time hard,
   from the Duty Lance's own record. A jeep is still a jeep, he says, but a fast one.
 - **They refuse the wager.** Kage tells the range that Nine would not take it. It is the first thing Section Four
   says to anybody about them.
+- **A machine is dented by the near miss.** The butts laugh, and so does Section Four if the wager is on: Kage
+  loudest. The clock does not stop for it.
 - **A recruit fires at the last float again, or at the water round it.** The round goes in, and the float does not sink. Wren logs it, and asks them to cease firing until the range
   officer has looked.
 - **A recruit goes to speak to the pilot watching the gulls.** He is courteous, says he came to see the new section,
@@ -6243,10 +6253,10 @@ pilot at the butts.
 - **Landings.** *The wager:* **taken and won**, **taken and lost**, or **refused**. Whoever wins, nobody ever
   collects: by noon no one is thinking about spoil chutes. It is the first thing either section says to the other
   after the third day. *Who noticed the pilot who was watching the gulls.* It is read again on the beach, within
-  the hour.
+  the hour. *The near miss:* who was dented, and who was laughed at.
 - **Kept back.** Who the gnoll is: nobody names him; he is Hyuck, and the table learns it in Book Two, at the
-  challenge (S-hyuck). The range: no machine fails on it, because the one that would have failed was held back in
-  the hangar.
+  challenge (S-hyuck). The range: no machine breaks down on it, because the one that would have was held back in
+  the hangar, though the near miss can dent one.
 
 ### Scene 7 · First Contact
 
@@ -6272,9 +6282,10 @@ in their stomach. The twenty towers are in plain sight in the morning sun, and n
 Then one bell begins, thin and light. Wren says, in the voice of someone reading out a footnote: the Dawnflower is
 ringing, for what that is worth. Nobody on the net answers her.
 
-Vetch orders the six to withdraw. The Duty Lance is stood down, because it is a nought: its pilots are ashore, and
-the nearest real fighting machine is forty minutes away. Wren tells the six exactly what each of the three things
-is doing, where it will be in two minutes, and who is in front of it. She refuses to choose for them.
+Vetch orders the six to withdraw. The Duty Lance is stood down, because it is a nought, and on a nought it trains:
+at dawn it walked out to an exercise in the mountains behind the city, where the net can hardly reach it, and the
+nearest real fighting machine is forty minutes away. Wren tells the six exactly what each of the three things is
+doing, where it will be in two minutes, and who is in front of it. She refuses to choose for them.
 
 Then you ask for initiative.
 
@@ -6443,9 +6454,10 @@ out of it feeling like heroes. The scolding comes afterwards.
 
 For ten minutes they are heroes. Wren asks to hear their names. The crews who watched cheer them in.
 
-The Duty Lance comes over the causeway forty minutes after it was called, to a fight that is finished. One of its
-machines has been standing at the edge of the range for half of that time. Its pilot is the youngest of them, and
-he says he had a feeling.
+The Duty Lance comes down out of the mountains and over the causeway forty minutes after it was called, to a fight
+that is finished. One of its machines has been standing at the edge of the range for half of that time. Its pilot
+is the youngest of them, who stayed behind that morning to watch the new section go out, and he says he had a
+feeling.
 
 (He did not have a feeling. He was the only person on that range who was watching the birds, and he left at a run
 before the last float failed to sink. Remember him. Chapter Three says what he is.)
@@ -6792,12 +6804,12 @@ fight itself. A watcher whom the six could never have noticed is a cheat, and th
   six:** They hear him on the net at every call, and Taka knows who asked for the duty. They cannot change whom he
   calls. What they do when he calls is why the duty is theirs in Chapter Four.
 - **Captain Oshiro, of the Duty Lance.** *For twenty years I have trained for one morning. When it came, the count
-  was nought, and I was ashore drinking tea, by order. I will not have those six punished: they did my work. I
-  will have them in my ready room, and they will tell me how those things move.* *If they obeyed:* *They did what
-  I would have been ordered to do, and I would have hated it as much. They were closest. They will tell me how
-  those things move.* Either way she asks for one Lance machine at every call, to watch and not to fight, and her
-  youngest pilot volunteers. **The six:** They are sent for, and asked. The Lance will not take the calls back.
-  What they tell her decides whether she is their friend.
+  was nought, and I was in the mountains on an exercise, by order, where the net could hardly find me. I will not
+  have those six punished: they did my work. I will have them in my ready room, and they will tell me how those
+  things move.* *If they obeyed:* *They did what I would have been ordered to do, and I would have hated it as
+  much. They were closest. They will tell me how those things move.* Either way she asks for one Lance machine at
+  every call, to watch and not to fight, and her youngest pilot volunteers. **The six:** They are sent for, and
+  asked. The Lance will not take the calls back. What they tell her decides whether she is their friend.
 - **Vetch.** *I gave a lawful order on an open net, and every officer in the mess heard my section ignore it. The
   Deputy Director has ruled, so I say nothing. I would confine them to the island, if every errand that takes them
   off it did not come from above me. But I can still work them until they are too tired to be heroes.* The roster
@@ -7486,9 +7498,9 @@ it felt like to watch. The Young One's question is the same, and on that day it 
 - **They give the official line.** The Captain writes it down, says thank you, and does not send for them again
   until the Point.
 - **They boast.** Kessel loves it, and buys the round. The Captain stops writing.
-- **They ask the Lance questions of their own.** Where were you? The Captain answers it straight: ashore, by order,
-  drinking tea, and she will not be again. It is the first time an officer has told them the truth about the third
-  day without being asked twice.
+- **They ask the Lance questions of their own.** Where were you? The Captain answers it straight: in the mountains
+  on an exercise, by order, because it was a nought, and she will not be again. It is the first time an officer
+  has told them the truth about the third day without being asked twice.
 - **They answer the Young One's question with the truth:** nothing, it was not there, it stood up afterwards. Then it
   has been said aloud on the island for the first time. He thanks them, and nothing else shows.)
 
@@ -9628,8 +9640,8 @@ the longest while a Lance machine looks at them down its gun.
 
 On Wednesday a launch brings seven people in good coats across the harbour. They are the benefactors' delegation,
 sent by the powers that have paid for this island since it was poured, to see what the money buys. Last spring it
-bought four minutes of bells, and a night of nothing. Not three weeks ago it bought three things in the harbour
-that no bell saw coming.
+bought four minutes of bells, and a night of nothing. Three weeks ago it bought three things in the harbour that
+no bell saw coming.
 
 (Why now. A wire came the week the fortnight ended: last spring, four minutes of bells, and nothing; this spring,
 no bells, and something, twice; what are we paying for? The Deputy Director handed it, and the delegation, to the
@@ -13278,7 +13290,7 @@ and the secrets keep the times their records give them.)
 | Slack Water | **Reported**, or **not**; **asked her**, or did not; *who kept the stave* | Rand's notice; Vetch's inspection; Banba |
 | The Night Off | *Where each of them went*; *the Lantern:* **stood up**, **paid**, **talked him down**, or **looked away**; *the captain*; *who looked the machines over* | The Paper Lantern; the harbour's standing; Dry Jiro |
 | Hangar Two | *Which machine each pilot took*, and its fault; *which machine she held back*; *each pilot's crew chief* | The Range; the refit; the tarp; the Spoil Heap |
-| The Range | *The wager:* **taken and won**, **taken and lost**, or **refused**; *who noticed the pilot watching the gulls* | First Contact; the first words between the sections after it |
+| The Range | *The wager:* **taken and won**, **taken and lost**, or **refused**; *who noticed the pilot watching the gulls*; *the near miss:* who was dented | First Contact; the first words between the sections after it |
 | First Contact | For each road, **stopped** or **reached**, and the hurt; *who obeyed*, and *who went*; *who struck first*; *the watchers*, and whether Lance Six was **hailed** | The Hearing; the fortnight's papers; every voice of the world answers; the report (*who struck first*, never said aloud); the Lance wants a word |
 | The Apron | *The word*; *the quay:* **spoke for her**, or **were not there**; *the girl*; *the boy:* **sign up**, or **don't**; *the cheering:* **heroes**, or **silence** | The tug yard; Visiting Day (Noboru); the rally; the tug, at the end of Book Four |
 | The Hearing | *The police:* **told plainly**, or **stonewalled**. *The garrison:* **asked**, or **assumed**. *The hill:* **curiosity**, or **fear**. *The word*. *The ruling:* **went** or **obeyed**, and every entry in Vetch's book | Every chapter's standings; Bell Street; Out From Under |
@@ -15317,16 +15329,16 @@ most, against standing with whoever owns those streets, and each fight's card sa
 
 *The Duty Lance.*
 
-**The Lance in the mountains, the first time** (23 and 28 November). Decided, for Book One, Episode Two, in a
-round of its own with the mad pilot at the range. The ledger holds it: C154.
+**The Lance in the mountains, the first time** (23 and 28 November). Done: Book One, Episode Two, and Chapter 2,
+where the Lance speaks of it. The ledger holds it: C154.
 
 On the third day the count was nought, so the Duty Lance stood down and went on an exercise a long way from the
 base, in the mountains behind the city, where it was hard to reach on the net. That is its excuse the first time.
 Your two reasons of 28 November are why it stays on the Rock ever after, and both stand: "It doesn't have to be
-one or the other, it can be an additional idea on top or alongside." The round changes First Contact, the Apron,
-Captain Oshiro's voice in Chapter 2's world answers, which has her "ashore drinking tea", the Rule of the count,
-and V-lance. The forty minutes stay, and so does the Young One's machine at the edge of the range: he came back
-from the mountains early, and says he had a feeling.
+one or the other, it can be an additional idea on top or alongside." First Contact, the Apron, the Rule of the
+count, Captain Oshiro in Chapter 2 and V-lance now say so. The forty minutes stay, and so does the Young One's
+machine at the edge of the range: he stayed behind that morning to watch the new section, and says he had a
+feeling.
 
 **The Lance worn down and outgrown** (28 November). For Books Two to Four. The ledger holds it: C148.
 
@@ -15572,8 +15584,8 @@ holds it: C83, S-ibuki-curse, S-ibuki-free.
 
 *Book One, in hand.*
 
-**The mad pilot at the range** (23 November). Decided (D169), for Book One, Episode Two, The Range, in a round of
-its own with the Lance in the mountains. The ledger holds it: D169.
+**The mad pilot at the range** (23 November). Done (D169): Book One, Episode Two, The Range. The ledger holds it:
+D169.
 
 "Sounds like a skill test to see if they get damage on their new vehicles / frame on their very first outing. It's
 not their fault if a mad pilot does it but people might still point and laugh and they lose some HP before the

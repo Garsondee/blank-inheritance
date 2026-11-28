@@ -96,7 +96,7 @@ speaks: Captain Oshiro
 wants: The fight it has been kept ready for, for twenty years.
 fears: That the day will come and go while it is stood down by a rule.
 would-rather-not: Ask for the recruits to be broken.
-knows: That it arrived forty minutes late, in front of the city. That one of its own was on the range before the call, and says he had a feeling. *After the fortnight:* That its watching machine stood at the edge of the Point and of the market with its guns housed, while six recruits did what the Lance has trained twenty years to do. What the six told it in the ready room. *After the refit week:* That it is ordered to stay on the Rock, at five minutes for the island and never for the city. What Oshiro wrote in her notebook on the range.
+knows: That it was in the mountains on an exercise, because the count was nought, and arrived forty minutes late, in front of the city. That one of its own was on the range before the call, and says he had a feeling. *After the fortnight:* That its watching machine stood at the edge of the Point and of the market with its guns housed, while six recruits did what the Lance has trained twenty years to do. What the six told it in the ready room. *After the refit week:* That it is ordered to stay on the Rock, at five minutes for the island and never for the city. What Oshiro wrote in her notebook on the range.
 next: Oshiro asks to take what she learned into the city at the next call, and is refused. She gives the six her maps of the old town and the night-call drill instead. On the night of Bell Street the Lance waits on the island, engines warm, one machine short.
 see: Six pegs at the end of the Lance's row; Oshiro's maps, drill and notebook, for the asking.
 change: No: the order is the Deputy Director's.

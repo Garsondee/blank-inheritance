@@ -7,13 +7,13 @@ answers (C144, in the rants archive word for word).*
 **Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Steps 1 to 6 are
 done: step 1 (7e0fdd8d), step 2, R4 (e61b3291), step 3 (e2ad825c), step 4 (c5c64d14), step 5, R5 (0414499e), and
 step 6 (1961fe28), with round A between 5 and 6, out of her C150 and C151 (bfdcfa6d). Episode Eight's Scene 5 is
-left for the Soldier's word (D193, granted), so that step 7 renames nothing.
-Before step 7 come her answers to the gem list (C154), one round each, by the Boss's order: Kept for later,
-rebuilt by subject under her standing order (D194, `tools/edition/kept-for-later-c154.mjs`); then a round in
-Episode Two, for D169 and the Lance in the mountains on the third day; then Manako's round. Step 7 then deepens
+left for the Soldier's word (D193, granted), so that step 7 renames nothing. Before step 7 come her answers to the
+gem list (C154), one round each, by the Boss's order: Kept for later, rebuilt by subject under her standing order
+(D194, `tools/edition/kept-for-later-c154.mjs`); then a round in Episode Two, for D169 and the Lance in the
+mountains on the third day (`tools/edition/episode-two-c154.mjs`); then Manako's round. Step 7 then deepens
 Episode Eight and writes the Soldier's word. Each keyed scene's rooms follow in a round of their own once the
-rooms' form (C145) is agreed.
-If the weekly limit stops me in the middle of a step, this line says which step and how far.
+rooms' form (C145) is agreed. If the weekly limit stops me in the middle of a step, this line says which step and
+how far.
 
 ---
 
