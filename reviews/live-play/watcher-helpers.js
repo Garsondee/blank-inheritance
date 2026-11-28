@@ -33,11 +33,12 @@
   // Ingram: "it needs life and a bit more randomness". The motion is the pure module's; here it is only played out:
   // each point broadcast with User#broadcastActivity({cursor}), timed by a worker clock (a hidden page's own timers
   // can be slowed to once a minute by Chrome; a worker's are not).
-  let C = null, Cam = null, Chat = null, TS = null;
+  let C = null, Cam = null, Chat = null, TS = null, Doors = null, Senses = null;
   try { C = await import(`${BELL_URL}/lib/cursor.mjs`); } catch (err) { console.warn("Watcher | cursor module not loaded; plain glides", err); }
   try { Cam = await import(`${BELL_URL}/lib/camera.mjs`); } catch (err) { console.warn("Watcher | camera module not loaded; no pulls", err); }
   try { Chat = await import(`${BELL_URL}/lib/chat.mjs`); } catch (err) { console.warn("Watcher | chat module not loaded; plain whispers", err); }
   try { TS = await import(`${BELL_URL}/lib/turn-snapshot.mjs`); } catch (err) { console.warn("Watcher | snapshot module not loaded; no reset turn", err); }
+  try { Doors = await import(`${BELL_URL}/lib/doors.mjs`); Senses = await import(`${BELL_URL}/lib/senses.mjs`); } catch (err) { console.warn("Watcher | doors/senses modules not loaded", err); }
   const clock = (() => {
     try {
       const w = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
@@ -158,6 +159,7 @@
     const t = tok(ref);
     claim();
     snap();
+    turnStartedAt.set(t.id, Date.now());
     return act(async () => { const why = await pull({ x: t.center.x, y: t.center.y }, "turn"); await beat(600); return why; });
   }
 
@@ -263,7 +265,20 @@
    * Foundry's own collision test, never ending on another token, never passing through the other side's. Diagonals
    * cost 5 then 10 (the alternating rule; core gridDiagonals). Returns {cost, squares:[{i,j}], end} or null.
    */
-  function path(ref, targetRef, reach = null, maxCost = 400) {
+  /** The movement walls a step crosses, as Foundry's own collision test finds them, classified for this creature. */
+  function stepCrossing(a, b, { knowsSecrets = false } = {}) {
+    const hits = CONFIG.Canvas.polygonBackends.move.testCollision(a, b, { type: "move", mode: "all" }) ?? [];
+    const walls = [];
+    for (const v of hits) for (const e of v.edges ?? []) {
+      // Foundry 14: a wall edge's object is the WallDocument itself (older: the Wall placeable). Seen 2026-11-28.
+      const w = e.object?.documentName === "Wall" ? e.object : e.object?.document;
+      if (!w || w.documentName !== "Wall") return { kind: "blocked", why: "the edge of the map" };
+      walls.push({ id: w.id, door: w.door, ds: w.ds });
+    }
+    if (!Doors) return walls.length ? { kind: "blocked", why: "a wall" } : { kind: "clear" };
+    return Doors.classifyCrossing(walls, { knowsSecrets });
+  }
+  function path(ref, targetRef, reach = null, maxCost = 400, { knowsSecrets = false } = {}) {
     const t = tok(ref), tgt = tok(targetRef), gr = g(), step = gr.distance;
     reach ??= t.actor.getReach({ action: "attack" });
     const w = t.document.width, h = t.document.height, occupied = new Map();
@@ -285,22 +300,30 @@
       return feet <= Math.max(reach, step) && !coll(centre(i, j), tgt.center);
     };
     const start = sq(t), key = (i, j, p) => `${i},${j},${p}`;
-    const dist = new Map([[key(start.i, start.j, 0), 0]]), prev = new Map(), open = [[0, start.i, start.j, 0]];
+    const dist = new Map([[key(start.i, start.j, 0), 0]]), prev = new Map(), doorAt = new Map(), open = [[0, start.i, start.j, 0]];
+    const doorCost = Math.max(step, speed(t)); // a door costs an action: about a Stride's worth, so open routes win
     while (open.length) {
       open.sort((a, b) => a[0] - b[0]);
       const [c, i, j, par] = open.shift();
       if (c > (dist.get(key(i, j, par)) ?? Infinity)) continue;
       if ((!blockedEnd(i, j) || (i === start.i && j === start.j)) && reachFrom(i, j)) {
         const squares = []; let k = key(i, j, par);
-        while (k) { const [a, b] = k.split(",").map(Number); squares.unshift({ i: a, j: b }); k = prev.get(k); }
-        return { cost: c, squares, end: { i, j } };
+        while (k) { const [a, b] = k.split(",").map(Number); const d = doorAt.get(k); squares.unshift(d ? { i: a, j: b, doorIds: d } : { i: a, j: b }); k = prev.get(k); }
+        return { cost: c, squares, end: { i, j }, doors: squares.filter((q) => q.doorIds).flatMap((q) => q.doorIds) };
       }
       for (const [di, dj] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]]) {
         const ni = i + di, nj = j + dj, diag = di && dj;
-        const sc = diag ? (par ? 2 * step : step) : step, np = diag ? 1 - par : par, nc = c + sc;
-        if (nc > maxCost || blockedPass(ni, nj) || coll(centre(i, j), centre(ni, nj))) continue;
+        const sc = diag ? (par ? 2 * step : step) : step, np = diag ? 1 - par : par;
+        if (blockedPass(ni, nj)) continue;
+        let nc = c + sc, doors = null;
+        if (coll(centre(i, j), centre(ni, nj))) {
+          const cross = stepCrossing(centre(i, j), centre(ni, nj), { knowsSecrets });
+          if (cross.kind === "blocked" || diag) continue; // through a door square-on only, never diagonally
+          if (cross.kind === "door") { doors = cross.ids; nc += doorCost; }
+        }
+        if (nc > maxCost) continue;
         const nk = key(ni, nj, np);
-        if (nc < (dist.get(nk) ?? Infinity)) { dist.set(nk, nc); prev.set(nk, key(i, j, par)); open.push([nc, ni, nj, np]); }
+        if (nc < (dist.get(nk) ?? Infinity)) { dist.set(nk, nc); prev.set(nk, key(i, j, par)); if (doors) doorAt.set(nk, doors); else doorAt.delete(nk); open.push([nc, ni, nj, np]); }
       }
     }
     return null;
@@ -375,6 +398,75 @@
     await t.actor.applyDamage({ damage, token: t.document });
     return { before, after: t.actor.system.attributes.hp.value };
   }
+  // ---- Doors and a turn's movement (tools/live-play/doors.mjs; Interact opens a door, Player Core pg. 408) ----------
+  /** Open doors as an Interact: the hand goes to the door, the door opens, a beat. Narrated by the caller. */
+  async function open(doorIds) {
+    return act(async () => {
+      for (const id of doorIds) {
+        const w = canvas.walls.get(id);
+        if (!w) continue;
+        const [x1, y1, x2, y2] = w.document.c;
+        await glide({ x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
+        await sleep(300 + Math.random() * 250);
+        if (w.document.ds === CONST.WALL_DOOR_STATES.CLOSED) await w.document.update({ ds: CONST.WALL_DOOR_STATES.OPEN });
+      }
+      await beat(700);
+      return doorIds.length;
+    });
+  }
+  /**
+   * Spend up to `actions` moving toward `targetRef` (into reach), opening closed doors on the way. Returns what it did
+   * and how many actions are left for the rest of the turn.
+   */
+  async function go(ref, targetRef, { actions = 3, reach = null, knowsSecrets = false } = {}) {
+    const t = tok(ref), p = path(t, targetRef, reach, 600, { knowsSecrets });
+    if (!p) return { error: "no way there", actionsLeft: actions };
+    if (p.squares.length < 2) return { done: [], actionsLeft: actions, inReach: true };
+    const plan = Doors.planTurn(p.squares.slice(1), { speed: speed(t), actions, from: p.squares[0] });
+    const done = [];
+    for (const a of plan.actions) {
+      if (a.type === "interact") { await open(a.doorIds); done.push(`opened ${a.doorIds.length} door(s)`); continue; }
+      const from = sq(t);
+      const r = await move(t, [{ i: from.i, j: from.j }, ...a.squares], a.feet);
+      done.push(`stride ${r.moved} ft to ${r.now}`);
+    }
+    const left = actions - plan.actionsUsed;
+    return { done, actionsLeft: left, inReach: plan.reached >= p.squares.length - 1 };
+  }
+
+  // ---- What an enemy senses (tools/live-play/senses.mjs): it acts only on what it perceives -----------------------
+  // A PC "moved" if it changed square since this enemy's own last turn began; burrowed enemies are kept in W.burrowed.
+  const movedAt = new Map(), turnStartedAt = new Map(), burrowed = new Set();
+  // Where each enemy last sensed each PC, kept in this browser's storage so a reload doesn't wipe it.
+  const MEMORY_KEY = () => `watcher-senses:${canvas.scene?.id}`;
+  let memory = (() => { try { return JSON.parse(localStorage.getItem(MEMORY_KEY()) ?? "{}"); } catch { return {}; } })();
+  const conditionSlugs = (a) => new Set((a?.itemTypes?.condition ?? []).map((c) => c.slug));
+  function senses(ref) {
+    const e = tok(ref), a = e.actor, since = turnStartedAt.get(e.id) ?? 0, round = game.combat?.round ?? 0;
+    const observer = {
+      senses: (a.system.perception?.senses ?? []).map((x) => ({ type: x.type, acuity: x.acuity, range: Number.isFinite(x.range) ? x.range : Infinity })),
+      blinded: conditionSlugs(a).has("blinded"), burrowed: burrowed.has(e.id), flying: (e.document.elevation ?? 0) > 0
+    };
+    const out = [];
+    for (const pc of canvas.tokens.placeables.filter((x) => side(x) === "PC" && x.actor)) {
+      const c = conditionSlugs(pc.actor);
+      const subject = {
+        distance: e.distanceTo(pc),
+        sightBlocked: CONFIG.Canvas.polygonBackends.sight.testCollision(e.center, pc.center, { type: "sight", mode: "any" }),
+        invisible: c.has("invisible"), hidden: c.has("hidden") || pc.document.hidden, undetected: c.has("undetected") || c.has("unnoticed"),
+        onGround: (pc.document.elevation ?? 0) <= 0, moved: (movedAt.get(pc.id) ?? 0) > since
+      };
+      const p = Senses ? Senses.perceive(observer, subject) : { level: subject.sightBlocked ? null : "precise", by: "sight" };
+      if (p.level && Senses) {
+        memory = Senses.remember(memory, e.id, pc.id, { square: sq(pc), round, level: p.level });
+        try { localStorage.setItem(MEMORY_KEY(), JSON.stringify(memory)); } catch { /* storage full: memory stays in the page */ }
+      }
+      const known = Senses?.lastKnown(memory, e.id, pc.id);
+      out.push({ pc: pc.name, id: pc.id, distance: subject.distance, level: p.level, by: p.by, lastKnown: p.level ? null : known && `c${known.square.j}r${known.square.i} (round ${known.round})` });
+    }
+    return out;
+  }
+
   // ---- The three chat channels (tools/live-play/chat.mjs; Ingram, 2026-11-28) -----------------------------------------
   //   W.plan(token, now, next)   GMs only: what this creature is doing and means to do, carried across turns
   //   W.ic(token, text, "emote"|"say")   everyone: its noises and actions, or its words if it can speak
@@ -420,7 +512,7 @@
     window.__watcherHooked = true;
     const stamp = () => new Date().toISOString().slice(11, 19);
     Hooks.on("updateToken", (doc, ch) => {
-      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const o = g().getOffset({ x: doc.x, y: doc.y }); window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); window.W?.noteRecent?.(doc.id); }
+      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const o = g().getOffset({ x: doc.x, y: doc.y }); window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); window.W?.noteRecent?.(doc.id); window.W?.noteMoved?.(doc.id); }
     });
     Hooks.on("createChatMessage", (m) => {
       if (m.speaker?.actor && game.actors.get(m.speaker.actor)?.type === "character") window.W?.noteRecent?.(m.speaker.token), window.W?.events.push(`${stamp()} ${m.speaker.alias}: ${(m.flavor || m.content).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 140)}`);
@@ -483,7 +575,8 @@
 
   window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, plan, ic, need, plans, endTurn,
     beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
-    claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, snap, previewReset, resetTurn, noteRecent: (id) => { if (id) recent = id; } };
+    claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, snap, previewReset, resetTurn, go, open, stepCrossing, senses, burrowed,
+    noteMoved: (id) => movedAt.set(id, Date.now()), memory: () => memory, noteRecent: (id) => { if (id) recent = id; } };
   idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");
 })();

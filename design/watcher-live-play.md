@@ -53,16 +53,29 @@ positioned to see the action". Built:
   0.4, was pulled to the far token (3570, 2310) at zoom 0.85, then to the exact midpoint of a framed attack (770, 630);
   a third pull 2 s later was held back as too soon.
 
-## 4. Walls, rooms, doors, and enemies who can't see anyone (planned)
+## 4. Walls, rooms, doors, and enemies who can't see anyone (built, A5, 28 November)
 
-- **Doors.** The path search treats a closed door as passable at the cost of an Interact action (1 action; Player
-  Core pg. 408, manipulate trait, so it can trigger reactions). Locked: Force Open (Athletics) or Pick a Lock, if the
-  creature could. I open it through the wall's door state, as a step of the turn, said in chat.
-- **Seeing.** Each enemy acts only on what it can perceive: its token's line of sight (the sight walls), its senses,
-  and hidden or invisible PCs. An enemy with no one in sight goes to the last place it saw or heard a PC (kept in the
-  fight notes), or Seeks, or holds a door, or calls to its allies, by its nature. No GM knowledge leaks into a
-  creature's choices.
-- **Exploration** outside combat is not The Watcher's job unless she asks; in combat, the above.
+- **Doors.** `W.path` goes through a closed, unlocked door (square-on, never diagonally), costed an action's worth extra
+  so an open route wins when there is one. `W.go(enemy, target)` spends up to three actions as Strides and Interacts:
+  Stride to the door, Interact to open it (1 action, manipulate: Player Core pg. 408), Stride through. `W.open` puts the
+  hand on the door first. A locked door, or a secret one the creature doesn't know (`knowsSecrets`), is a wall: Force
+  Open or Pick a Lock is the GM's call, by the fight notes. Pure parts: `tools/live-play/doors.mjs`. Which walls a
+  step crosses comes from Foundry's own collision test (in Foundry 14 a wall edge's `object` is the WallDocument).
+- **Senses.** `W.senses(enemy)` says, for each PC, whether the enemy senses them precisely, imprecisely or not at all,
+  and how: sight along Foundry's sight walls (a limited wall, a tree line, lets sight through once and blocks the
+  second), minus invisible, hidden (imprecise only) and undetected; tremorsense only of a PC on the ground who moved
+  since this enemy's turn began (the Rules Agent's ruling); other senses by range and acuity. A burrowed enemy
+  (`W.burrowed`) has no sight. Light and darkness are not judged: the fight notes say when a scene is dark. Pure parts:
+  `tools/live-play/senses.mjs`.
+- **Memory.** Each enemy remembers where it last sensed each PC and when (kept in the browser's storage, so a reload
+  keeps it); a PC it can't sense now shows its last known square, where it goes looking, or it Seeks or holds, by its
+  nature in the fight notes. No GM knowledge leaks into a creature's choices.
+- **Exploration** outside combat is not The Watcher's job unless she asks.
+- Proved in the local world on a scratch map: through a closed room's door in three actions (Stride 20 ft, opened,
+  Stride 15 ft, in reach); the Tough could not see the PC in the room, nor one behind two tree lines, and saw one behind
+  one; after the door opened it saw the PC inside; the burrowed Drillworm sensed no one while all stood still, then the
+  one who moved, by tremorsense, and still not the one who kept still; after a helper reload, a PC moved out of sight
+  showed its last known square.
 
 ## 5. Three chat channels (built, A3, 28 November; the plan log decided, to build in B)
 
