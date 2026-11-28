@@ -64,7 +64,7 @@ positioned to see the action". Built:
   creature's choices.
 - **Exploration** outside combat is not The Watcher's job unless she asks; in combat, the above.
 
-## 5. Three chat channels (planned)
+## 5. Three chat channels (built, A3, 28 November; the plan log decided, to build in B)
 
 Her ask, in her words: a "private out of character chatlog for me to understand what that token is doing and what your
 plan is for that creature, even across multiple turns"; the "In-Character noises or actions of the creature" visible
@@ -77,7 +77,24 @@ to the players, which she will "read out or vamp around", and speech for creatur
 | In character | everyone | the creature's noises, moves and words, as an emote or speech from its token |
 | Action needed | everyone | "ACTION NEEDED · Dae: Reflex save DC 13 (Bursting Rubble). Roll: [button]" |
 
-Dice cards stay GM-only, except a result a player must see to act on.
+Built: the messages are made by a pure module, `tools/live-play/chat.mjs` (tested in
+`test/tier1-watcher-chat.test.mjs`), and sent by the helper: `W.plan(token, now, next)` (kept per creature; a plan
+carried into a later round says "the plan since round N"), `W.ic(token, text, "emote" | "say")` (Foundry's EMOTE and
+IC styles, spoken as the token), `W.need({who, what, why, check}, token)` (sf2e's own roll button). Every message
+carries `flags.blank-inheritance.watcherChannel`. Free text is escaped, and a written "@Check[...]" or "[[/...]]" is
+broken so it never becomes a button (Foundry enriches the text after parsing, so an HTML entity would not stop it).
+Dice cards stay GM-only, except a result a player must see to act on. sf2e's button shows its DC to GMs only.
+
+Proved from both seats in the local world: the GM saw all six test messages. The player saw the emote, the speech and
+the action request (one roll button), and the written "@Check" as plain text.
+
+**Decided (the Boss, 28 November, by her rule for the lamp: "the players should not be allowed to see this, only
+GMs"):** plans go truly GM-only. Found: a whispered plan is invisible on a player's screen but **is in the player's
+browser data** (it reached the player's `game.messages`, `visible: false`): Foundry sends every GM whisper to every
+client, GM-only dice included. A player with the browser's developer tools could read the plans. So the plan channel moves to
+the Watcher panel's GM-only socket (the lamp's `watcherSay`, which never reaches a player), as a plan log in the panel,
+built with B (card bi-9wm.2) in the panel's own styles; the whisper stays only as the fallback when the module's call
+isn't there.
 
 ## 6. Reading the players' turns (built in part)
 
@@ -99,11 +116,21 @@ creature can react to it (the one who shot it, the one guarding the wounded).
 - **Pausing.** `game.togglePause(true, {broadcast: true})` from my page; the reason in the Action-needed channel;
   unpause when resolved.
 
-## 8. Reset turn (planned)
+## 8. Reset turn (built, A4, 28 November)
 
-Her ask: "a sort of 'reset turn' function". At the start of each enemy turn the helper snapshots every combatant (square,
-HP, temp HP, conditions, effects, consumed ammunition and uses), the tracker (round, turn) and the chat messages that
-turn creates. `W.resetTurn()` puts it all back, when she asks; my turn's chat messages are removed only if she says so.
+Her ask: "a sort of 'reset turn' function". Built:
+- `W.beginTurn` snapshots every combatant (PCs too: square, elevation, hidden, HP and temp HP, every item in full) and
+  the tracker, in the page and in that browser's own storage, so a reload doesn't lose it. `W.snap()` takes one by hand.
+- `W.previewReset()` says what a reset would undo; `W.resetTurn()` does it, when she asks: tokens back, HP back, items
+  the turn made deleted (a condition, an effect), items it used up or removed recreated under their own ids, and on
+  the rest only the fields a turn changes (quantity, uses, frequency, a condition's value, what is held, what is
+  loaded); then the tracker. `W.resetTurn({chat: true})` also removes my own messages from that turn. A GM note says
+  what was undone. The plan is a pure module, `tools/live-play/turn-snapshot.mjs` (tested in
+  `test/tier1-watcher-turn-snapshot.test.mjs`). A token that is gone is reported, never recreated.
+- Proved in the local world: a real enemy turn (two Strides, a Strike, 5 damage, frightened 2 on the target, a grenade
+  spent, the turn ended) was undone in full: square, 24 HP, no condition, the grenade back, the tracker back on the
+  enemy's turn, the turn's 5 messages removed; a second preview found nothing to undo; a move after a simulated reload
+  was undone from the stored snapshot.
 
 ## 9. Absent players (open: a rule for the Book)
 

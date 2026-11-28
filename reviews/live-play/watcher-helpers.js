@@ -33,9 +33,11 @@
   // Ingram: "it needs life and a bit more randomness". The motion is the pure module's; here it is only played out:
   // each point broadcast with User#broadcastActivity({cursor}), timed by a worker clock (a hidden page's own timers
   // can be slowed to once a minute by Chrome; a worker's are not).
-  let C = null, Cam = null;
+  let C = null, Cam = null, Chat = null, TS = null;
   try { C = await import(`${BELL_URL}/lib/cursor.mjs`); } catch (err) { console.warn("Watcher | cursor module not loaded; plain glides", err); }
   try { Cam = await import(`${BELL_URL}/lib/camera.mjs`); } catch (err) { console.warn("Watcher | camera module not loaded; no pulls", err); }
+  try { Chat = await import(`${BELL_URL}/lib/chat.mjs`); } catch (err) { console.warn("Watcher | chat module not loaded; plain whispers", err); }
+  try { TS = await import(`${BELL_URL}/lib/turn-snapshot.mjs`); } catch (err) { console.warn("Watcher | snapshot module not loaded; no reset turn", err); }
   const clock = (() => {
     try {
       const w = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
@@ -91,10 +93,71 @@
     await sleep(CONFIG.Canvas.pings.pullSpeed + 300);
     return "pulled: " + reason;
   }
-  /** An enemy's turn begins: claim it (no doorbell for it), pull every camera to it, and rest the hand on it. */
+  // ---- Reset turn (tools/live-play/turn-snapshot.mjs; Ingram: "a sort of 'reset turn' function") ------------------
+  // A snapshot of every combatant (square, HP, every item) and the tracker, taken at the start of each enemy turn and
+  // kept in this browser's storage, so a reload doesn't lose it. W.resetTurn() puts the board back to it.
+  const SNAP_KEY = () => `watcher-turn-snapshot:${canvas.scene?.id}`;
+  function capture() {
+    const c = game.combat;
+    const tokensNow = (c?.combatants?.size ? c.combatants.map((cb) => cb.token?.object) : canvas.tokens.placeables).filter((t) => t?.actor);
+    const hpOf = (a) => ({ value: a.system.attributes.hp?.value ?? null, temp: a.system.attributes.hp?.temp ?? 0 });
+    return {
+      at: Date.now(),
+      combat: c ? { id: c.id, round: c.round, turn: c.turn } : null,
+      tokens: Object.fromEntries(tokensNow.map((t) => [t.id, {
+        name: t.name, x: t.document.x, y: t.document.y, elevation: t.document.elevation, hidden: t.document.hidden,
+        hp: hpOf(t.actor), items: Object.fromEntries(t.actor.items.map((i) => [i.id, i.toObject()]))
+      }]))
+    };
+  }
+  function snap() {
+    const data = capture();
+    try { localStorage.setItem(SNAP_KEY(), JSON.stringify(data)); } catch (err) { console.warn("Watcher | snapshot not stored", err); }
+    window.__watcherSnapshot = data;
+    return { at: new Date(data.at).toISOString(), combatants: Object.keys(data.tokens).length, round: data.combat?.round ?? null };
+  }
+  function lastSnap() {
+    return window.__watcherSnapshot ?? JSON.parse(localStorage.getItem(SNAP_KEY()) ?? "null");
+  }
+  /** What a reset would do, without doing it. */
+  function previewReset() {
+    const was = lastSnap();
+    if (!was || !TS) return "no snapshot";
+    const ops = TS.planRestore(was, capture());
+    return TS.describeRestore(ops, Object.fromEntries(Object.entries(was.tokens).map(([id, t]) => [id, t.name])));
+  }
+  /** Put the board back to the start of the turn. Her call only. chat: true also removes the turn's own messages. */
+  async function resetTurn({ chat = false } = {}) {
+    const was = lastSnap();
+    if (!was || !TS) return "no snapshot to reset to";
+    const ops = TS.planRestore(was, capture());
+    const tokenOf = (id) => canvas.tokens.get(id);
+    for (const op of ops) {
+      const t = op.tokenId ? tokenOf(op.tokenId) : null;
+      if (op.kind === "token") await t.document.update(op.update, { animate: false });
+      else if (op.kind === "hp") await t.actor.update(op.update);
+      else if (op.kind === "deleteItems") await t.actor.deleteEmbeddedDocuments("Item", op.ids);
+      else if (op.kind === "createItems") await t.actor.createEmbeddedDocuments("Item", op.items, { keepId: true });
+      else if (op.kind === "updateItems") await t.actor.updateEmbeddedDocuments("Item", op.updates);
+      else if (op.kind === "combat") await game.combats.get(op.combatId)?.update(op.update);
+    }
+    let removed = 0;
+    if (chat) {
+      const mine = game.messages.contents.filter((m) => m.timestamp >= was.at && m.author?.id === game.user.id);
+      await ChatMessage.deleteDocuments(mine.map((m) => m.id));
+      removed = mine.length;
+    }
+    const text = TS.describeRestore(ops, Object.fromEntries(Object.entries(was.tokens).map(([id, t]) => [id, t.name])));
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ user: game.user }), whisper: gms(),
+      content: `<p><strong>Watcher · turn reset</strong> to ${new Date(was.at).toLocaleTimeString()}: ${text}${chat ? `; ${removed} of my messages removed` : ""}.</p>` });
+    return { undone: text, ops: ops.length, messagesRemoved: removed };
+  }
+
+  /** An enemy's turn begins: claim it (no doorbell for it), snapshot the board, pull every camera to it. */
   async function beginTurn(ref) {
     const t = tok(ref);
     claim();
+    snap();
     return act(async () => { const why = await pull({ x: t.center.x, y: t.center.y }, "turn"); await beat(600); return why; });
   }
 
@@ -312,11 +375,32 @@
     await t.actor.applyDamage({ damage, token: t.document });
     return { before, after: t.actor.system.attributes.hp.value };
   }
-  /** Narration, whispered to the GMs. */
-  async function say(ref, text) {
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: tok(ref).document }), content: `<p>${text}</p>`, whisper: gms() });
+  // ---- The three chat channels (tools/live-play/chat.mjs; Ingram, 2026-11-28) -----------------------------------------
+  //   W.plan(token, now, next)   GMs only: what this creature is doing and means to do, carried across turns
+  //   W.ic(token, text, "emote"|"say")   everyone: its noises and actions, or its words if it can speak
+  //   W.need({who, what, why, check: {type, dc, basic}}, token)   everyone: what a player must do, with the button
+  function send(m, ref) {
+    const speaker = ref ? ChatMessage.getSpeaker({ token: tok(ref).document }) : ChatMessage.getSpeaker({ user: game.user });
+    return ChatMessage.create({ speaker, content: m.content, style: m.style, flags: m.flags, whisper: m.whisperToGMs ? gms() : [] });
   }
-  /** A roll request for the players: the one kind of message everyone sees (e.g. "@Check[reflex|dc:13]"). */
+  const plans = new Map();
+  async function plan(ref, now, next = null) {
+    const t = tok(ref), round = game.combat?.round ?? null, held = plans.get(t.id);
+    const since = held && held.now === now ? held.since : round;
+    plans.set(t.id, { now, next, since });
+    if (!Chat) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: t.document }), content: `<p>${now}</p>`, whisper: gms() });
+    return send(Chat.planMessage({ creature: t.name, round, now, next, since }), t);
+  }
+  async function ic(ref, text, kind = "emote") {
+    if (!Chat) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: tok(ref).document }), content: text, style: kind === "say" ? 2 : 3 });
+    return send(Chat.icMessage({ kind, text }), ref);
+  }
+  async function need(request, ref = null) {
+    if (!Chat) throw new Error("chat module not loaded: no action request sent");
+    return send(Chat.actionMessage(request), ref);
+  }
+  // Older names, kept so older notes still work: say is the plan channel, ask posts raw to everyone.
+  const say = (ref, text) => plan(ref, text);
   async function ask(ref, html) {
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: tok(ref).document }), content: `<p>${html}</p>` });
   }
@@ -397,9 +481,9 @@
     if (busy || await armed()) { lastArmed = Date.now(); if (game.user.getFlag("blank-inheritance", "watcher")?.active) game.user.setFlag("blank-inheritance", "watcher.at", Date.now()); }
   }, 60 * 1000);
 
-  window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, endTurn,
+  window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, plan, ic, need, plans, endTurn,
     beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
-    claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, noteRecent: (id) => { if (id) recent = id; } };
+    claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, snap, previewReset, resetTurn, noteRecent: (id) => { if (id) recent = id; } };
   idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");
 })();
