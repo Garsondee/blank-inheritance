@@ -4017,8 +4017,9 @@ words:
 - **How deadly.** The hard fights are hard. But no recruit dies unless their player chooses it. If yours would
   die, they drop out of the fight alive instead, and the fight ends another way: they are captured or rescued,
   they surrender, or their side pulls back.
-- **When you miss an evening.** Your recruit is away on another duty, or kept in by the doctors, and comes to no
-  harm.
+- **When you miss an evening.** Your recruit stays with the group. Tell the GM beforehand, and in the fights the
+  GM plays your recruit for you, as you would play them, by their sheet, and spends none of your consumables if it
+  can be helped.
 - **Levels.** You level at milestones in the story, and the GM tells you when.
 - **Talking.** A good speech passes without a roll. If you would rather roll, roll.
 - **Hero points.** You get one at the start of every evening, and more for heroic moments, up to three. Spend one
