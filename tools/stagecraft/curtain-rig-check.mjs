@@ -68,13 +68,20 @@ check("setup: the landing scene and two scenes to go to", setup.landing && setup
 const startSampling = (p) => p.evaluate(() => {
   window.__curtain = [];
   const t0 = performance.now();
+  const tl0 = document.timeline.currentTime;
   clearInterval(window.__curtainTimer);
   window.__curtainTimer = setInterval(() => {
     const el = document.getElementById("bi-scene-curtain");
-    window.__curtain.push([performance.now() - t0, el ? Number(getComputedStyle(el).opacity) : 0]);
+    // [wall ms, the curtain's opacity as drawn, the opacity it is going to, the length it was asked to take, the page's animation clock]
+    window.__curtain.push([performance.now() - t0, el ? Number(getComputedStyle(el).opacity) : 0, el ? el.dataset.to ?? "" : "", el ? el.dataset.fadeMs ?? "" : "", document.timeline.currentTime - tl0]);
   }, 100);
 });
-/** The fades in the samples: how long it took to go from clear to black, how long held black, and from black to clear. */
+/**
+ * The fades in the samples: how long it took to go from clear to black, how long held black, and from black to clear.
+ * Measured between 2% and 98% black: an ease-in-out fade spends its first and last tenth inside those margins, so a fade
+ * of length L measures as SPAN x L (a ten-second fade as eight seconds).
+ */
+const SPAN = 0.8;
 const readFades = (p) => p.evaluate(() => {
   clearInterval(window.__curtainTimer);
   const s = window.__curtain;
@@ -82,7 +89,12 @@ const readFades = (p) => p.evaluate(() => {
   const firstBlack = s.find(([, o]) => o > 0.98)?.[0] ?? null;
   const lastBlack = [...s].reverse().find(([, o]) => o > 0.98)?.[0] ?? null;
   const clearAfter = lastBlack === null ? null : s.find(([t, o]) => t > lastBlack && o < 0.02)?.[0] ?? null;
-  return { downMs: firstBlack !== null && firstAbove !== null ? firstBlack - firstAbove : null, holdMs: lastBlack !== null && firstBlack !== null ? lastBlack - firstBlack : null, upMs: clearAfter !== null ? clearAfter - lastBlack : null, gone: !document.getElementById("bi-scene-curtain"), samples: s.length };
+  // the schedule: the length each fade was asked to take (what the curtain set), whatever the page managed to draw
+  const asked = (target) => { const ms = s.find(([, , to]) => to === target)?.[3]; return ms ? `${Number(ms) / 1000}s` : null; };
+  // the page's animation clock against the wall's: a page that draws few frames (SwiftShader building a stage) cannot show a fade in real time
+  const last = s.at(-1);
+  const clockRatio = last ? last[4] / Math.max(1, last[0]) : null;
+  return { askedDown: asked("1"), askedUp: asked("0"), clockRatio, downMs: firstBlack !== null && firstAbove !== null ? firstBlack - firstAbove : null, holdMs: lastBlack !== null && firstBlack !== null ? lastBlack - firstBlack : null, upMs: clearAfter !== null ? clearAfter - lastBlack : null, gone: !document.getElementById("bi-scene-curtain"), samples: s.length };
 });
 const go = (sceneId) => gm.evaluate(async (id) => {
   const { changeSceneThroughBlack } = await import("/modules/blank-inheritance/scripts/foundry/scene-curtain.mjs");
@@ -98,18 +110,24 @@ try {
   // 1. off the landing scene: the session's first scene, up from black over ten seconds
   await startSampling(pl);
   const fade1 = await go(setup.first);
-  await sleep(1500);
+  // each screen lifts its own curtain once its own stage is drawn: read the player's curve once it is gone there
+  await pl.waitForFunction(() => !document.getElementById("bi-scene-curtain"), { timeout: 60000, polling: 200 }).catch(() => {});
+  await sleep(300);
   let f = await readFades(pl);
-  check("off the landing scene, the first scene comes up from black over about ten seconds", fade1?.first === true && f.upMs !== null && f.upMs >= 9000 && f.upMs <= 11500, `down ${Math.round(f.downMs)} ms, held black ${Math.round(f.holdMs)} ms, up ${Math.round(f.upMs)} ms`);
+  check("off the landing scene, the curtain is asked to come up from black over ten seconds", fade1?.first === true && f.askedUp === "10s", `asked: down ${f.askedDown}, up ${f.askedUp}`);
+  check("and the player's screen draws it so: up from black over about ten seconds", f.upMs !== null && Math.abs(f.upMs - SPAN * 10000) <= 0.15 * SPAN * 10000, `drawn: down ${Math.round(f.downMs)} ms, held black ${Math.round(f.holdMs)} ms, up ${Math.round(f.upMs)} ms between 2% and 98% black, so a fade of about ${(f.upMs / SPAN / 1000).toFixed(1)} s; the page's animation clock ran at ${Math.round(f.clockRatio * 100)}% of the wall's`);
   check("its dip to black off the landing scene is short", f.downMs !== null && f.downMs <= 2500, `${Math.round(f.downMs)} ms`);
   if (SHOTS) { await pl.bringToFront(); await pl.screenshot({ path: path.join(SHOTS, "1-player-first-scene.png") }); }
 
   // 2. between two scenes: to black and back in about five seconds
   await startSampling(pl);
   const fade2 = await go(setup.second);
-  await sleep(1500);
+  // each screen lifts its own curtain once its own stage is drawn: read the player's curve once it is gone there
+  await pl.waitForFunction(() => !document.getElementById("bi-scene-curtain"), { timeout: 60000, polling: 200 }).catch(() => {});
+  await sleep(300);
   f = await readFades(pl);
-  check("between two scenes, to black and back in about five seconds (the scene's loading held at black, not counted)", fade2?.first === false && f.downMs !== null && f.upMs !== null && Math.abs(f.downMs + f.upMs - 5000) <= 1200, `down ${Math.round(f.downMs)} ms, held black ${Math.round(f.holdMs)} ms, up ${Math.round(f.upMs)} ms`);
+  check("between two scenes, the curtain is asked to go to black and back in five seconds", fade2?.first === false && f.askedDown === "2.5s" && f.askedUp === "2.5s", `asked: down ${f.askedDown}, up ${f.askedUp}`);
+  check("and the player's screen draws it so (the scene's loading held at black, not counted)", f.downMs !== null && f.upMs !== null && Math.abs(f.downMs + f.upMs - SPAN * 5000) <= 0.15 * SPAN * 5000, `drawn: down ${Math.round(f.downMs)} ms, held black ${Math.round(f.holdMs)} ms, up ${Math.round(f.upMs)} ms; the page's animation clock ran at ${Math.round(f.clockRatio * 100)}% of the wall's`);
   check("the curtain is gone from the player's screen after each change", f.gone, f.gone ? "gone" : "still there");
   if (SHOTS) { await pl.bringToFront(); await pl.screenshot({ path: path.join(SHOTS, "2-player-second-scene.png") }); }
   check("no error on either screen", errors.length === 0, [...new Set(errors)].slice(0, 3).join(" | ") || "none");

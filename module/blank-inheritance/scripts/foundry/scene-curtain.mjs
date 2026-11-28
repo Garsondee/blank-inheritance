@@ -7,6 +7,7 @@
  */
 
 import { sceneFade, curtainMessage, decideCurtain, CURTAIN_HOLD_MOST_MS } from "../core/scene-fade.mjs";
+import { stageDrawnFor } from "./stagecraft-curtain.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SOCKET = `module.${MODULE_ID}`;
@@ -31,15 +32,45 @@ function curtain() {
   return curtainEl;
 }
 
-/** Fade the curtain to an opacity over `ms`; resolves when it has got there. */
-async function fadeTo(opacity, ms) {
+/** Ease in and out: slow off the mark, slow into the end. */
+const easeInOut = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+
+/**
+ * Fade the curtain to an opacity over `ms`, from wherever it is now; resolves when it has got there. Driven by the wall
+ * clock, each frame setting the opacity for this moment, so a frame the page could not draw in time is caught up by the
+ * next, and the fade always ends on time. Not a CSS transition or a keyframe animation: those run on the page's own
+ * animation clock, which in the rig stalled while a stage was built (running at 4% of the wall's), so a transition back
+ * to clear never began and the curtain held black, then vanished at once (2026-11-28). A tick every 50 ms keeps it
+ * moving where the page sends no frames at all.
+ */
+function fadeTo(opacity, ms) {
   const el = curtain();
-  el.style.transition = `opacity ${Math.max(0, ms)}ms ease-in-out`;
-  void el.offsetWidth; // the transition starts from where the curtain is now
-  el.style.opacity = String(opacity);
+  const from = Number(el.style.opacity) || 0;
+  el.style.transition = "none";
   el.style.pointerEvents = opacity > 0 ? "auto" : "none";
-  await wait(ms);
-  if (opacity === 0) el.remove();
+  el.dataset.to = String(opacity);
+  el.dataset.fadeMs = String(Math.max(0, ms));
+  const t0 = performance.now();
+  return new Promise((resolve) => {
+    let ended = false;
+    let timer = null;
+    const update = () => {
+      if (ended) return;
+      const k = ms > 0 ? Math.min(1, (performance.now() - t0) / ms) : 1;
+      el.style.opacity = String(from + (opacity - from) * easeInOut(k));
+      if (k < 1) return;
+      ended = true;
+      clearInterval(timer);
+      if (opacity === 0) el.remove();
+      resolve();
+    };
+    const frame = () => {
+      update();
+      if (!ended) requestAnimationFrame(frame);
+    };
+    timer = setInterval(update, 50);
+    frame();
+  });
 }
 
 /**
@@ -65,11 +96,26 @@ function sceneDrawn(sceneId, mostMs) {
   });
 }
 
-/** One screen's pass through the curtain: down, hold until the scene is drawn here, up. */
+/** Two frames drawn (the new stage on screen under the curtain), or a second, whichever comes first. */
+const twoFrames = () => Promise.race([
+  new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  wait(1000)
+]);
+
+/**
+ * One screen's pass through the curtain: down, hold until the scene is drawn here (Foundry's canvas, and the stage over
+ * it when the scene is a stage), up. The lift waits for the stage because building it is the heaviest work a change
+ * does: begun under it, the ten-second fade stutters (found in the rig, 2026-11-28: the page drew no frames while the
+ * stage was built).
+ */
 async function play({ sceneId, downMs, upMs }) {
-  const drawn = sceneDrawn(sceneId, downMs + CURTAIN_HOLD_MOST_MS);
+  const most = downMs + CURTAIN_HOLD_MOST_MS;
+  const drawn = sceneDrawn(sceneId, most);
+  const staged = stageDrawnFor(sceneId, most);
   await fadeTo(1, downMs);
   await drawn;
+  await staged;
+  await twoFrames();
   await fadeTo(0, upMs);
 }
 

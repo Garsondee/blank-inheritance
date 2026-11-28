@@ -29,6 +29,11 @@ test("a screen lifts its curtain only once it has drawn the target scene, listen
   const play = curtain.match(/async function play\([\s\S]*?\n\}/)[0];
   assert.ok(play.indexOf("sceneDrawn(") < play.indexOf("fadeTo(1"), "it listens for the scene before the curtain goes down");
   assert.ok(play.indexOf("await drawn") < play.indexOf("fadeTo(0"), "it lifts after the scene is drawn");
+  assert.ok(play.indexOf("stageDrawnFor(") < play.indexOf("fadeTo(1"), "it listens for the stage before the curtain goes down");
+  assert.ok(play.indexOf("await staged") < play.indexOf("fadeTo(0"), "it lifts only once the stage is drawing (regression: begun under the stage's build, the fade stuttered)");
+  const bridge = read("foundry/stagecraft-curtain.mjs");
+  assert.match(bridge, /Hooks\.on\(`\$\{NS\}\.stageReady`/, "it hears Stagecraft's own word that the stage is drawing");
+  assert.match(bridge, /api\.scenes\?\.isStage\?\.\(scene\)/, "a scene that is not a stage is not waited for");
   assert.match(curtain, /CURTAIN_HOLD_MOST_MS/, "a scene that never loads does not hold the table in the dark");
   assert.match(curtain, /Hooks\.on\("canvasReady"/);
   assert.match(curtain, /decideCurtain\(\{ payload, senderIsGM: game\.users\?\.get\(senderId\)\?\.isGM === true, handled \}\)/, "whether a GM sent it comes from Foundry's relayed id, never from the message");
