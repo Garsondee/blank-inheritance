@@ -94,14 +94,16 @@ now questions in the reading passes. 5,073 tests remain, and all of them pass.
 
 | What | Where it stands |
 | --- | --- |
-| Rounds 1 and 2 | In DEPTH.md, committed. Not yet in the GM Book. |
-| The GM Book's pages for E0, the Mind's Eye, the Road In and Intake Medicals | Behind DEPTH.md. Their seals are open until the Book Agent brings the pages in step after the usage window resets at 12:30; then a deploy, a probe and a fresh seal. |
+| Rounds 1 and 2 | In DEPTH.md, committed. In the GM Book wherever a page exists: the four sections below. The other scenes they changed have no page yet. |
+| The GM Book's pages for E0, the Mind's Eye, the Road In and Intake Medicals | In step with DEPTH.md (the Book Agent, 8a0c7de2), live in build 8e9e2379 (09:32 UTC, probed byte-identical), and re-sealed (cfc98ca4). The plot check shows no errors. Not yet seen in your world: it updates itself at your next login. |
 | The Soldier's word (Episode Eight, Scene 5, D193) | Written in DEPTH.md tonight. Its place, card, page and picture are on card bi-tz7. |
 | Rooms mode | Live, and switched off. Unseen. |
 | The narrative-tests cleanup | Done, and live. |
-| The letter's two copies | Waiting for the Book Agent (bi-a67.92). |
+| The letter's two copies | Done: the struck date is the 24th of Pharast, so Moonday next is the 10th. Live in the same build. |
 
 ## Next, at your word
 
 - The ten questions, as a Q&A when you are ready. Round 3 follows from your answers.
-- After 12:30: the Book Agent's pages, then the four re-seals.
+- After 12:30, when the usage window resets: the Soldier's word down the line (bi-tz7): its place, its card, its
+  page and a picture. The Rules Agent's warn-only check (R1) and the Place row for rooms. The Map Agent's black marble
+  in places.md.
