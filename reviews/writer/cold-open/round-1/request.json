@@ -1,0 +1,12 @@
+{
+  "round": 1,
+  "model": "claude-opus-5-5",
+  "max_tokens": 20000,
+  "effort": "high",
+  "betas": [
+    "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default",
+  "chars": 39856,
+  "estimated_input_tokens": 9964
+}
