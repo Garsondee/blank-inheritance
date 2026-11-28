@@ -1,0 +1,27 @@
+{
+  "stage": "b1c1e2s3-slack-water",
+  "by": "claude",
+  "date": "2026-11-28",
+  "corrections": [
+    {
+      "what": "horizon",
+      "value": 0.62,
+      "reason": "The machine found no vanishing point (too few slanted lines in a wall seen square on, and the uprights lean 2.7 degrees). The hand's 0.62 stands by eye: it lies where the sea meets the haze at the right edge, the picture's own horizon."
+    },
+    {
+      "what": "eyeHeight",
+      "value": 1.55,
+      "reason": "A standing eye on the rocks at low water, looking across at the wall."
+    },
+    {
+      "what": "lamp",
+      "id": "L2",
+      "action": "reject",
+      "reason": "The pale sky between the wall's two masses, not a light source: the day's light is the haze off the open sea at the right, the hand light sea-haze."
+    },
+    {
+      "what": "note",
+      "reason": "For rooms mode (bi-lh3) the stage takes the one light, the sea haze from the right. The wall, the rocks, the waterline and the end pier are the plan's rooms; the wreck below the wall stands in the middle. Marks and Vetch's walk come with the scene's full staging. No person is painted in the picture."
+    }
+  ]
+}

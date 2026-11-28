@@ -15,6 +15,7 @@
  */
 
 import { ELSE_ID } from "../choice-prompt.mjs";
+import { mergeRoomsEntry } from "./page.mjs";
 
 export const ROOMS_LIVE_VERSION = 1;
 
@@ -81,18 +82,31 @@ export function roomsEntry(raw) {
 }
 
 /**
+ * A scene's rooms entry made plain from its two halves, named so they cannot be swapped: `page`, the GM Book page's
+ * compiled `rooms` (the story's half), and `stage`, the stage entry's `rooms` in stages.json (the drawing's half). The
+ * page wins on every story field (core/rooms/page.mjs#mergeRoomsEntry). Null when neither names a building.
+ * (Regression: the merge's arguments were swapped under the bridge, the stage was taken for the page, and no desk opened.)
+ */
+export function roomsEntryOf({ page = null, stage = null } = {}) {
+  return roomsEntry(mergeRoomsEntry(page, stage));
+}
+
+/**
  * The words the players may see now, which the GM's screen writes into the live record beside the ids (rooms.md §8.5):
  * the label of every room the table has found, and the name and picture of every person standing in one, not hidden.
  * Nothing else of the page reaches a player's screen (a doctor behind a screen nobody has looked behind is not named).
  */
-export function publicWords(entry, state) {
+export function publicWords(entry, state, plan = null) {
   const found = new Set(state?.rooms ?? []);
   const labels = Object.fromEntries(Object.entries(entry?.labels ?? {}).filter(([id]) => found.has(id)));
-  // a floor's title once the table has reached it (a floor not reached is drawn untitled, or not at all)
   const reached = new Set(state?.floors ?? []);
-  const sheets = Object.fromEntries(Object.entries(entry?.sheets ?? {}).filter(([id]) => reached.has(id)));
+  // every floor's title, so no sheet falls back to the plan's bare word (CELLAR where it is the drain); a secret floor's
+  // only once the table has reached it (`plan` says which floors are secret; with none given, only the floors reached)
+  const open = new Set((plan?.floors ?? []).filter((f) => !f.secret).map((f) => f.id));
+  const sheets = Object.fromEntries(Object.entries(entry?.sheets ?? {}).filter(([id]) => reached.has(id) || open.has(id)));
   const people = (entry?.people ?? [])
-    .filter((p) => { const t = state?.tokens?.[p.id]; return t && !t.hidden && found.has(String(t.at ?? "").split("@")[0]); })
+    // in a found room on a floor the table has reached (Sanza asleep in the sluice is not named before anybody goes down)
+    .filter((p) => { const t = state?.tokens?.[p.id]; const [room, floor] = String(t?.at ?? "").split("@"); return t && !t.hidden && found.has(room) && reached.has(floor); })
     .map((p) => ({ id: p.id, at: p.at, name: p.name, img: p.img ?? null, hidden: false }));
   return { labels, sheets, people };
 }

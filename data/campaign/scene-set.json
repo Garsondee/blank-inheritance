@@ -30,7 +30,8 @@
       "colour": "#5a5a6e",
       "numbered": false
     },
-    { "id": "b1c1e1", "name": "Episode One", "colour": "#7a2d1e" }
+    { "id": "b1c1e1", "name": "Episode One", "colour": "#7a2d1e" },
+    { "id": "b1c1e2", "name": "Episode Two", "colour": "#2d4f3a" }
   ],
   "scenes": [
     {
@@ -307,6 +308,40 @@
       "briefRef": "b1c1e1s3-intake-medicals",
       "locationRef": "the-medical-block",
       "locationNote": "Medical, the white building by the sea wall: at-medical in ledger/places.md, valid, on the map as the-medical-block (the Map Agent, D153). Intake Medicals (B1.C1.E1.S3), live since 2026-11-24."
+    },
+    {
+      "id": "b1c1e1s11-flood-tunnel-clearance",
+      "name": "Flood Tunnel Clearance",
+      "art": "place-the-flood-tunnel",
+      "group": "b1c1e1",
+      "kind": "beat",
+      "order": 21,
+      "briefRef": "b1c1e1s11-flood-tunnel-clearance",
+      "rigOnly": true,
+      "locationNote": "The drains under the old town: at-flood-tunnel in ledger/places.md, valid, sited as a point on the Slope (3654, 5293), not yet a map location. Flood Tunnel Clearance (B1.C1.E1.S11), on the line (bi-lh3)."
+    },
+    {
+      "id": "b1c1e1s11-ladder-head",
+      "name": "Flood Tunnel Clearance: the ladder head",
+      "art": "place-three-bell-night",
+      "group": "b1c1e1",
+      "kind": "sub",
+      "order": 22,
+      "navigation": false,
+      "briefRef": "b1c1e1s11-flood-tunnel-clearance",
+      "rigOnly": true,
+      "locationNote": "The street at the drain's grating, above at-flood-tunnel: the ladder head's own picture, played from the plan's room (Play this room; bi-lh3)."
+    },
+    {
+      "id": "b1c1e2s3-slack-water",
+      "name": "Slack Water",
+      "art": "place-the-sea-wall",
+      "group": "b1c1e2",
+      "kind": "beat",
+      "order": 3,
+      "briefRef": "b1c1e2s3-slack-water",
+      "rigOnly": true,
+      "locationNote": "The stretch of sea wall below Medical: at-sea-wall in ledger/places.md, valid, sited as a point in the Garrison (7230, 5100), not yet a map location. Slack Water (B1.C1.E2.S3), on the line (bi-lh3)."
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "stage": "b1c1e1s11-flood-tunnel-clearance",
+  "by": "claude",
+  "date": "2026-11-28",
+  "corrections": [
+    {
+      "what": "horizon",
+      "value": 0.604,
+      "reason": "Kept the machine's 0.604 over the hand's 0.5: thirty-five lines of the tunnel's courses and the water's edges meet at one point in the far arch's opening, and a standing eye there runs through the middle of the crate stack, as the painting reads."
+    },
+    {
+      "what": "vanish",
+      "value": 0.674,
+      "reason": "Kept the machine's 0.674: the vanishing point sits in the far arch, where the tunnel runs out towards the sea light."
+    },
+    {
+      "what": "eyeHeight",
+      "value": 1.55,
+      "reason": "A standing eye in the drain, ankle-deep: the painter stands in the water at the foot of the ladder."
+    },
+    {
+      "what": "note",
+      "reason": "For rooms mode (bi-lh3) the stage takes three lights read off the picture: the lantern over the crates (L1), the panel's lamps (L6, L8) and the cold sea light through the far arch (L3). The other candidates (L2, L4, L5, L7, L9) are the lantern's glow on the crates and the wall, and are left to the scene's full staging with its marks. No person is painted in the picture."
+    }
+  ]
+}

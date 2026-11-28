@@ -1,0 +1,26 @@
+{
+  "stage": "b1c1e1s11-ladder-head",
+  "by": "claude",
+  "date": "2026-11-28",
+  "corrections": [
+    {
+      "what": "horizon",
+      "value": 0.724,
+      "reason": "Kept the machine's 0.724 over the hand's 0.55, a wide miss: eighty-six lines (the rails, the kerbs, the shop fronts' sills) meet at one point by the tram's lower body. The camera stands low in the street, close to the grating the scene begins at."
+    },
+    {
+      "what": "vanish",
+      "value": 0.244,
+      "reason": "Kept the machine's 0.244: the street turns away to the left behind the tram, and the rails run there."
+    },
+    {
+      "what": "eyeHeight",
+      "value": 1.55,
+      "reason": "Kept the standing eye: the stage's card scale (1.0, from a life-size 0.87) puts a recruit at the grating as tall as the shop doors beside it."
+    },
+    {
+      "what": "note",
+      "reason": "For rooms mode (bi-lh3) the stage takes three lights read off the picture: the red lanterns on the left (L5) and on the right (L10), and the warm windows on the right (L3). The other candidates are more of the same lanterns and windows, left to the scene's full staging. The grating in the foreground, left of the rails, is the ladder head: the scene's focus. No person is painted in the picture."
+    }
+  ]
+}

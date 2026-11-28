@@ -3,7 +3,8 @@
 // check and to the story's rooms tables in DEPTH.md (design/stagecraft/rooms.md §8.3, R3): every room of a table is a
 // room of its plan, on its floor, starting as the table says; every way the Leads to column names is a way of the plan,
 // with the id the rule gives it, between those two rooms; a room that starts hidden is behind hidden ways. The plan holds
-// no story words: no room of a table is labelled in it. Only the places an "(out)" way leads to, which no table keys, are.
+// no words at all: its rooms' labels, its floors' sheet titles and the names of the places an "(out)" way leads to all
+// come from the GM Book page (its ## Rooms, sheets: line and "(out)" leads), which a test below compiles.
 // This judges the plan's form against the table; it never judges the story (C155).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { checkPlan, startState, targetsFor } from "../module/stagecraft/scripts/core/rooms.mjs";
 import { roomId, wayIdBetween } from "../module/blank-inheritance/scripts/core/book/rooms.mjs";
 import { readRoomsTables } from "../story/tools/card.mjs";
+import { parseScene } from "../module/blank-inheritance/scripts/core/book/parse.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "module/blank-inheritance/stagecraft/plans");
@@ -79,9 +81,21 @@ for (const [id, first] of Object.entries(KEYED)) {
     // nothing in the plan beyond the table's rooms and the places its "(out)" ways lead to
     const outs = new Set(table.rows.flatMap((r) => r.ways.filter(isOut).map((w) => roomId(w.to))));
     for (const r of plan.rooms) assert.ok(keyed.has(r.id) || outs.has(r.id), `the plan's room "${r.id}" is in the table`);
-    for (const r of plan.rooms.filter((x) => outs.has(x.id))) assert.ok(r.label, `the outside place "${r.id}" says its own name`);
+    for (const r of plan.rooms) assert.equal(r.label, undefined, `the plan's room "${r.id}" carries no label: the page names it`);
+    for (const f of plan.floors) assert.equal(f.label, undefined, `the plan's floor "${f.id}" carries no title: the page's sheets: line gives it`);
   });
 }
+
+test("each plan's GM Book page names every sheet and every place a way out leads to, so nothing on the plan goes unnamed", () => {
+  const PAGES = { "at-medical": "gm-book/b1c1e1/15-intake-medicals.md", "at-flood-tunnel": "gm-book/b1c1e1/40-flood-tunnel-clearance.md", "at-sea-wall": "gm-book/b1c1e2/03-slack-water.md" };
+  for (const [id, file] of Object.entries(PAGES)) {
+    const rooms = parseScene(readFileSync(path.join(root, file), "utf8"), { file }).rooms;
+    assert.equal(rooms?.place, id, `${file} keys the rooms of ${id}`);
+    const plan = plans[id];
+    for (const f of plan.floors) assert.ok(rooms.sheets?.[f.id], `${file} titles the ${f.id} sheet`);
+    for (const r of plan.rooms) assert.ok(rooms.rooms?.[r.id]?.label || rooms.outside?.[r.id], `${file} names the plan's room "${r.id}"`);
+  }
+});
 
 test("each scene starts with somewhere to go: from where the six arrive, a lit way or place on the first round", () => {
   const ARRIVE = { "at-medical": "intake-hall@ground", "at-flood-tunnel": "ladder-head@outside", "at-sea-wall": "wall@ground" };
@@ -90,5 +104,20 @@ test("each scene starts with somewhere to go: from where the six arrive, a lit w
     const state = startState(plan, { arrive, tokens: { a: {} } });
     const moves = targetsFor(plan, state, "a").filter((t) => t.id !== "stay");
     assert.ok(moves.length > 0, `${id}: a player at ${arrive} has a move`);
+  }
+});
+
+test("everywhere a player may go at the start of each scene is drawn to be pressed (regression: the sea wall's ways were not drawn, so nobody could reach the rocks)", async () => {
+  const { drawPlan, clickables } = await import("../module/stagecraft/scripts/core/rooms-draw.mjs");
+  const ARRIVE = { "at-medical": "intake-hall@ground", "at-flood-tunnel": "ladder-head@outside", "at-sea-wall": "wall@ground" };
+  for (const [id, arrive] of Object.entries(ARRIVE)) {
+    const plan = plans[id];
+    const state = startState(plan, { arrive, tokens: { a: {} } });
+    const targets = targetsFor(plan, state, "a");
+    const can = clickables(drawPlan({ plan, state, seat: "player", box: { x: 0, y: 0, w: 1500, h: 900 }, targets }));
+    for (const t of targets.filter((x) => x.id !== "stay")) {
+      const pressable = t.id.startsWith("way:") ? can.ways.includes(t.id) : can.landings.includes(t.id.replace(/^go:/, ""));
+      assert.ok(pressable, `${id}: ${t.id} is lit but nothing is drawn to press`);
+    }
   }
 });

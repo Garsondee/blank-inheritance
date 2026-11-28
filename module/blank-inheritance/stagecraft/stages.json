@@ -383,6 +383,54 @@
       "yaws": {"mordant": -20, "seki": 10, "mitsu": 15, "ren": -15, "lark": 20},
       "life": {"mordant": {"kind": "wander", "radius": 0.012, "every": 6, "restless": 0.6, "gestures": ["shake", "nod"], "gestureChance": 0.45}, "seki": {"kind": "wander", "radius": 0.008, "every": 4, "restless": 0.75, "gestures": ["hop", "nod"], "gestureChance": 0.55}, "mitsu": {"kind": "wander", "radius": 0.012, "every": 4, "restless": 0.8, "gestures": ["hop", "shake", "nod"], "gestureChance": 0.6}, "ren": {"kind": "wander", "radius": 0.006, "every": 9, "restless": 0.35, "gestures": ["nod"], "gestureChance": 0.3}, "lark": {"kind": "wander", "radius": 0.01, "every": 5, "restless": 0.7, "gestures": ["hop", "nod"], "gestureChance": 0.5}},
       "onTrigger": {"screen-folds": {}}
+    },
+    "b1c1e1s11-flood-tunnel-clearance": {
+      "rooms": {"wash": 0.25, "stages": {"ladder-head": "b1c1e1s11-ladder-head"}},
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-the-flood-tunnel.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.604, "floorFront": 0.99, "depth": 1.1, "vanish": 0.674, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.1,
+        "focus": [0.6, 0.86],
+        "lights": [{"id": "lantern", "at": [0.44, 0.33], "below": 0.7, "colour": [255, 178, 96], "intensity": 0.85, "flicker": 0.05, "shadow": true},
+          {"id": "panel-lamps", "at": [0.17, 0.3], "below": 0.6, "colour": [255, 196, 120], "intensity": 0.25, "flicker": 0.03},
+          {"id": "sea-arch", "at": [0.74, 0.58], "below": 0.75, "colour": [150, 190, 210], "intensity": 0.35, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [],
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      }
+    },
+    "b1c1e1s11-ladder-head": {
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-three-bell-night.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.724, "floorFront": 0.99, "depth": 1.1, "vanish": 0.244, "lift": 250},
+        "cardScale": 1.0,
+        "ambient": 1.2,
+        "focus": [0.42, 0.86],
+        "lights": [{"id": "lanterns-left", "at": [0.09, 0.38], "below": 0.8, "colour": [255, 150, 96], "intensity": 0.55, "flicker": 0.03, "shadow": true},
+          {"id": "lanterns-right", "at": [0.73, 0.47], "below": 0.8, "colour": [255, 150, 96], "intensity": 0.5, "flicker": 0.03},
+          {"id": "windows-right", "at": [0.76, 0.6], "below": 0.85, "colour": [255, 200, 130], "intensity": 0.3, "flicker": 0.01}],
+        "occluders": [],
+        "marks": [],
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      }
+    },
+    "b1c1e2s3-slack-water": {
+      "rooms": {"wash": 0.45},
+      "description": {
+        "painting": {"src": "modules/blank-inheritance/assets/scenes/place-the-sea-wall.webp", "size": [1920, 960]},
+        "rig": {"horizon": 0.62, "floorFront": 0.99, "depth": 1.1, "vanish": 0.6, "lift": 250},
+        "cardScale": 1.32,
+        "ambient": 1.7,
+        "focus": [0.5, 0.82],
+        "lights": [{"id": "sea-haze", "at": [0.95, 0.3], "below": 0.9, "colour": [222, 230, 232], "intensity": 0.8, "flicker": 0, "shadow": true}],
+        "occluders": [],
+        "marks": [],
+        "chalk": {"mode": "off"},
+        "party": "rack"
+      }
     }
   }
 }

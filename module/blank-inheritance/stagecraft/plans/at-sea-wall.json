@@ -3,7 +3,6 @@
   "floors": [
     {
       "id": "ground",
-      "label": "The sea wall",
       "shell": [
         [
           0,
@@ -143,25 +142,65 @@
       "id": "rocks--wall",
       "kind": "exit",
       "a": "wall@ground",
-      "b": "rocks@ground"
+      "b": "rocks@ground",
+      "at": [
+        [
+          6,
+          3
+        ],
+        [
+          11,
+          3
+        ]
+      ]
     },
     {
       "id": "wall--waterline",
       "kind": "exit",
       "a": "wall@ground",
-      "b": "waterline@ground"
+      "b": "waterline@ground",
+      "at": [
+        [
+          15,
+          3
+        ],
+        [
+          22,
+          3
+        ]
+      ]
     },
     {
       "id": "end-pier--wall",
       "kind": "exit",
       "a": "wall@ground",
-      "b": "end-pier@ground"
+      "b": "end-pier@ground",
+      "at": [
+        [
+          30,
+          0.5
+        ],
+        [
+          30,
+          2.5
+        ]
+      ]
     },
     {
       "id": "rocks--waterline",
       "kind": "exit",
       "a": "rocks@ground",
-      "b": "waterline@ground"
+      "b": "waterline@ground",
+      "at": [
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          6.5
+        ]
+      ]
     }
   ]
 }

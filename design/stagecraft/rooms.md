@@ -1014,3 +1014,40 @@ Stage four is her look: the screenshots to the Boss for Ingram. Waiting elsewher
 - the page's `## Rooms` and the round's prompt, for the Book Agent (§4.3, §8.3);
 - the plan's look, for the CSS / Style Agent (§7);
 - TEAM.md's four lines, for the Boss (§8.7).
+
+**Stage three is committed** (a619a61a). **Real scenes (bi-lh3), built 28 November**, Intake Medicals passing end to end:
+- **Her word, via the Boss:** "a feature turned off by default ends up being forgotten about … take some Episode 1 and
+  Episode 2 scenes and build them a layout for this mode and some content". The Plot Agent's rooms tables (37f0ccbe)
+  for Intake Medicals, Flood Tunnel Clearance and Slack Water; the Book Agent's `## Rooms` on their pages.
+- **The plans**, `module/blank-inheritance/stagecraft/plans/{at-medical,at-flood-tunnel,at-sea-wall}.json`: ids by the
+  rule of §8.3, shapes in metres, no story words. Medical is its intake wing at a readable scale, not the whole
+  5,600 m² block. The drain is `cellar`, its ladder head `outside`, joined by a climb named `ladder`. An "(out)" way
+  leads to a small outside place (the island, the sea), since a way needs a room at each end. `test/rooms-plans.test.mjs`
+  holds each plan to its table in DEPTH.md (R3).
+- **The page wins, and players never read it.** The bridge's `roomsEntryFor` merges the page over the stage
+  (`core/rooms/page.mjs#mergeRoomsEntry(page, stage)`) on the GM's screen alone. Her screen writes the words a player
+  may see into the live record (`core/rooms/live.mjs#publicWords`): the labels of found rooms, the titles of floors
+  reached, the people standing in found rooms, and the wash. A doctor behind a screen nobody has looked behind is not
+  named. The plan is drawn with those words put on it (`labelledPlan`). The place's memory (`roomsPlaces`) is kept
+  when she goes back to the stage, and the next visit starts from it.
+- **Clear of what stands over the plan** (Stagecraft 0.25.0): Foundry's chat input beside a folded sidebar, and the
+  windows a module reports through `api.rooms.setObstacles`. The plan is laid out in the boxes beside them, on all four
+  sides (`core/rooms-draw.mjs#boxesClearOf`), at the larger scale. The adventure reports its rooms windows and keeps
+  the corner where the round's prompt opens reserved all visit (`ROOMS_CORNERS`), so the plan keeps still. The rooms
+  prompt lost its intro line, and the activity menu closes once a choice is made.
+- **Smaller pieces:** an Investigate with a DC per skill (`dcBySkill`, the screen's Medicine 15 or Hospital Lore 13);
+  a stage's `rooms.wash` (0 to 0.85; Intake 0.45, matched to the tea house's darkness and capped so a day scene stays
+  day); a token's letter past a title (Mr. Seki is S, Doctor Mordant M).
+- **Checks:** the bench 44 (the chat box and a stand-in prompt among them, the sidebar folded as on the real screens);
+  `rooms-rig-check.mjs --scene b1c1e1s3-intake-medicals`, 14 on the real page, plan and stage, as the GM and two
+  players (`reviews/stagecraft/rooms-intake-rig/`).
+- **What the rig found**, each fixed: the round's prompt over the cellar a player had to press; Mordant's name
+  published before his room was found; the merge's arguments swapped by its owner under the bridge (the entry came back
+  null, so no desk opened); token letters from titles; and in the check itself, a label on two lines read as missing,
+  and a GM's page measured while its tokens' glides were paused.
+- **Parked for C158 (bi-92s), 28 November:** the stages of Flood Tunnel Clearance (with the ladder head's own picture)
+  and Slack Water are in stages.json and the Scene Set (rig only), measured and judged (`reviews/scene-geometry/`), their
+  plans without words and every start target pressable (`test/rooms-plans.test.mjs`). Not yet proven in Foundry: card
+  **bi-guo** (the tunnel's rerun; Stagecraft could not take over the sea wall's scene). Still to build: Play this room
+  switching to a room's own picture and back; each scene's full staging. A held-back name on an actor and its token:
+  card **bi-7wy**.

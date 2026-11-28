@@ -66,7 +66,7 @@ const roomLabel = (plan, landing, entry = null) => roomLabels(plan, entry)[Strin
  */
 async function saveLive(live, entry = null) {
   const e = entry ?? (await roomsEntryFor(game.scenes.get(live.sceneId)));
-  const words = e ? { ...publicWords(e, live.state), wash: e.wash ?? null } : live.words ?? null;
+  const words = e ? { ...publicWords(e, live.state, planLoaded(live.planId)), wash: e.wash ?? null } : live.words ?? null;
   await writeLive({ ...live, words });
 }
 

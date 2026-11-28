@@ -169,12 +169,13 @@ test("the entry keeps the page's place and labels and the stage's wash; the play
   assert.equal(roomsEntry({ plan: "p" }).wash, null, "none given: the skin's own");
   assert.equal(roomsEntry({ plan: "p" }).placeId, null);
 
-  const state = { rooms: ["hall"], tokens: { doc: { at: "back@ground", kind: "npc", hidden: false }, clerk: { at: "hall@ground", kind: "npc", hidden: false }, spy: { at: "hall@ground", kind: "npc", hidden: true } } };
+  const state = { rooms: ["hall"], floors: ["ground"], tokens: { doc: { at: "back@ground", kind: "npc", hidden: false }, clerk: { at: "hall@ground", kind: "npc", hidden: false }, spy: { at: "hall@ground", kind: "npc", hidden: true } } };
   const words = publicWords(e, state);
   assert.deepEqual(words.labels, { hall: "The hall" }, "behind the screen is not found yet: its label stays off the players' screens");
   assert.deepEqual(words.people.map((p) => p.id), ["clerk"], "the hidden one is left out, and so is the doctor, in a room not found yet");
   assert.ok(!["Behind the screen", "A spy", "The doctor"].some((w) => JSON.stringify(words).includes(w)));
   assert.deepEqual(publicWords(e, { ...state, rooms: ["hall", "back"] }).people.map((p) => p.id), ["doc", "clerk"], "found, the room names its doctor");
+  assert.deepEqual(publicWords(e, { ...state, rooms: ["hall", "back"], floors: [] }).people, [], "nobody is named on a floor the table has not reached (Sanza asleep in the sluice, before anybody goes down)");
 
   const plan = { id: "at-x", rooms: [{ id: "hall" }, { id: "back" }, { id: "island", label: "The island" }] };
   assert.deepEqual(labelledPlan(plan, words.labels).rooms.map((r) => r.label ?? null), ["The hall", null, "The island"], "an outside place keeps the plan's own name");
@@ -187,8 +188,29 @@ test("each floor's sheet is titled as the page says, and the players are given a
   assert.deepEqual(e.sheets, { cellar: "The drain", outside: "The street" });
   assert.deepEqual(e.labels, { sea: "The sea", panel: "The panel" });
   const words = publicWords(e, { rooms: ["panel", "sea"], floors: ["outside"], tokens: {} });
-  assert.deepEqual(words.sheets, { outside: "The street" }, "the drain is not reached yet: untitled for the players");
+  assert.deepEqual(words.sheets, { outside: "The street" }, "with no plan to say which floors are secret, only the floors reached");
+  const open = publicWords(e, { rooms: [], floors: ["outside"], tokens: {} }, { floors: [{ id: "cellar" }, { id: "outside" }] });
+  assert.deepEqual(open.sheets, { cellar: "The drain", outside: "The street" }, "the drain is titled before anybody goes down: no sheet falls back to CELLAR");
+  const secret = publicWords(e, { rooms: [], floors: ["outside"], tokens: {} }, { floors: [{ id: "cellar", secret: true }, { id: "outside" }] });
+  assert.deepEqual(secret.sheets, { outside: "The street" }, "a secret floor's title waits until it is reached");
   const plan = { id: "at-flood-tunnel", floors: [{ id: "cellar" }, { id: "outside" }], rooms: [] };
   assert.deepEqual(labelledPlan(plan, {}, e.sheets).floors.map((f) => f.label), ["The drain", "The street"]);
   assert.deepEqual(labelledPlan(plan, {}, words.sheets).floors.map((f) => f.label ?? null), [null, "The street"]);
+});
+
+test("a scene's entry from its two halves, by name: the page's story wins and the stage's drawing is kept, whichever is passed first (regression: the halves were swapped under the bridge, and no desk opened)", async () => {
+  const { roomsEntryOf } = await import("../module/blank-inheritance/scripts/core/rooms/live.mjs");
+  const { readFileSync } = await import("node:fs");
+  const { parseScene } = await import("../module/blank-inheritance/scripts/core/book/parse.mjs");
+  const file = "gm-book/b1c1e1/15-intake-medicals.md";
+  const page = parseScene(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), { file }).rooms;
+  const stage = { wash: 0.45 };
+  for (const e of [roomsEntryOf({ page, stage }), roomsEntryOf({ stage, page })]) {
+    assert.equal(e.plan, "at-medical", "the plan is the page's place");
+    assert.equal(e.arrive, "intake-hall@ground", "where the six arrive is the page's");
+    assert.equal(e.labels["behind-the-screen"], "Behind the screen");
+    assert.equal(e.wash, 0.45, "the darkness is the stage's");
+  }
+  assert.equal(roomsEntryOf({ stage }), null, "a stage with no plan and no page is no building");
+  assert.equal(roomsEntryOf({}), null);
 });

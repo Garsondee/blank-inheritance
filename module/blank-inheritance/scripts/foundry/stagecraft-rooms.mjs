@@ -13,8 +13,7 @@ import { MODULE_ID } from "./stage-store.mjs";
 import { fetchModuleJson } from "./io.mjs";
 import { loadStages } from "./stagecraft-bridge.mjs";
 import { STAGECRAFT_ID as NS, entryFor } from "../core/stagecraft-bridge.mjs";
-import { roomsEntry, roomsObstacles } from "../core/rooms/live.mjs";
-import { mergeRoomsEntry } from "../core/rooms/page.mjs";
+import { roomsEntryOf, roomsObstacles } from "../core/rooms/live.mjs";
 
 const rooms = () => game.modules.get(NS)?.api?.rooms ?? null;
 
@@ -114,7 +113,9 @@ export async function roomsEntryFor(scene) {
   const sourceId = scene.getFlag?.(MODULE_ID, "sourceId") ?? null;
   const stage = entryFor(stages, sourceId)?.rooms ?? null;
   let page = null;
-  if (game.user?.isGM) {
+  // a room's own picture (a scene-set `sub`, like the flood tunnel's ladder head) never carries its building's plan, though
+  // it names the building's page as its brief
+  if (game.user?.isGM && scene.getFlag?.(MODULE_ID, "kind") !== "sub") {
     try {
       const { bookPageFor } = await import("./book.mjs");
       page = (await bookPageFor(sourceId, { briefRef: scene.getFlag?.(MODULE_ID, "briefRef") ?? null }))?.rooms ?? null;
@@ -122,5 +123,5 @@ export async function roomsEntryFor(scene) {
       console.warn("Blank Inheritance | could not read the page's rooms:", err);
     }
   }
-  return roomsEntry(mergeRoomsEntry(page, stage));
+  return roomsEntryOf({ page, stage });
 }

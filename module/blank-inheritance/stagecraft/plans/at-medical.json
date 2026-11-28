@@ -3,7 +3,6 @@
   "floors": [
     {
       "id": "ground",
-      "label": "Medical",
       "shell": [
         [
           0,
@@ -108,7 +107,6 @@
     },
     {
       "id": "island",
-      "label": "The island",
       "outside": true,
       "floors": [
         "ground"

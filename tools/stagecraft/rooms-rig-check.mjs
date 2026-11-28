@@ -46,13 +46,29 @@ const RECRUITS = ["Rooms test recruit A", "Rooms test recruit B"];
 const REAL = args.includes("--scene") ? args[args.indexOf("--scene") + 1] : null;
 const SCENE = REAL ? `Rooms test: ${REAL} (rig)` : "Rooms test (rig)";
 const STAGE = REAL ?? "test-bed-rooms";
-// for each real scene: where the six arrive, a room behind a door to go into, what must stay off a player's page until it
-// is found, and the page's labels the GM's plan must carry
+// for each real scene: where the six arrive; the way A takes (its plan id) and the room it leads to; what must stay off a
+// player's page until it is found; the page's words the GM's plan must carry (labels and sheet titles); someone a player
+// sees once there; and what the round leaves in the record (in words, never an id)
 const REAL_SCENES = {
   "b1c1e1s3-intake-medicals": {
-    arrive: "intake-hall@ground", into: "behind-the-screen@ground", intoLabel: "Behind the screen",
+    arrive: "intake-hall@ground", way: "behind-the-screen--intake-hall", into: "behind-the-screen@ground", intoLabel: "Behind the screen",
     leaks: ["Behind the screen", "BEHIND THE SCREEN", "behind-the-screen", "desk", "DESK", "Mordant", "MORDANT"],
-    stillHidden: ["desk", "DESK", "doctors-desk"], gmWords: ["THE INTAKE HALL", "BEHIND THE SCREEN", "DESK"], person: "Mordant", place: "at-medical"
+    stillHidden: ["desk", "DESK", "doctors-desk"], gmWords: ["THE INTAKE HALL", "BEHIND THE SCREEN", "DESK", "MEDICAL"], person: "Mordant", place: "at-medical",
+    recordWords: /Through the door/, recordIds: /behind-the-screen|doctors-desk|intake-hall@/
+  },
+  "b1c1e1s11-flood-tunnel-clearance": {
+    arrive: "ladder-head@outside", way: "ladder", into: "panel@cellar", intoLabel: "The panel",
+    leaks: ["Sanza", "SANZA", "Nib", "NEST", "OUTFALL", "Marsh", "MARSH", "Vetch", "VETCH", "nest@", "outfall@"],
+    stillHidden: ["NEST", "OUTFALL", "nest@", "outfall@", "Marsh", "MARSH", "Vetch", "VETCH"],
+    gmWords: ["THE LADDER HEAD", "THE PANEL", "THE SLUICE", "THE NEST", "THE OUTFALL", "THE STREET", "THE DRAIN"], person: "Sanza", place: "at-flood-tunnel",
+    recordWords: /Climb down/, recordIds: /ladder-head@|panel@|@cellar|nest|outfall/
+  },
+  "b1c1e2s3-slack-water": {
+    arrive: "wall@ground", way: "rocks--wall", into: "rocks@ground", intoLabel: "The rocks",
+    leaks: ["ROCKS", "WATERLINE", "rocks@", "waterline@", "Vetch", "VETCH"],
+    stillHidden: ["WATERLINE", "waterline@", "Vetch", "VETCH"],
+    gmWords: ["THE WALL", "THE ROCKS", "THE WATERLINE", "THE END PIER", "THE SEA WALL"], person: "Evangeline", place: "at-sea-wall",
+    recordWords: /Rooms test recruit A/, recordIds: /rocks@|wall@|waterline@|end-pier@/
   }
 };
 const R = REAL ? REAL_SCENES[REAL] : null;
@@ -90,6 +106,15 @@ writeFileSync(path.join(MODULE_DIR, "stagecraft", "stages.json"), JSON.stringify
 writeFileSync(path.join(MODULE_DIR, "stagecraft", "plans", `${PLAN.id}.json`), JSON.stringify(PLAN, null, 2));
 // the adventure's own plans (push-rig does not copy stagecraft/)
 cpSync(path.join(REPO, "module", "blank-inheritance", "stagecraft", "plans"), path.join(MODULE_DIR, "stagecraft", "plans"), { recursive: true });
+// a real scene's paintings, its rooms' own pictures with them (push-rig copies the backdrops and people, not the scene
+// pictures; regression: the flood tunnel's new painting was not in the rig, and its scene came up a bare grid)
+if (REAL) {
+  mkdirSync(path.join(MODULE_DIR, "assets", "scenes"), { recursive: true });
+  for (const id of [STAGE, ...Object.values(stages.stages[STAGE]?.rooms?.stages ?? {})]) {
+    const src = stages.stages[id]?.description?.painting?.src;
+    if (src) cpSync(path.join(REPO, "module", "blank-inheritance", "assets", "scenes", path.basename(src)), path.join(MODULE_DIR, "assets", "scenes", path.basename(src)));
+  }
+}
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
 /* ---------------------------------------------------------------- the rig is free? */
@@ -517,13 +542,16 @@ async function realFlow({ gm, pa, pb, A }) {
   check("Where do you go?: the places each player may go light up, the GM's none", a.lit > 0 && b.lit > 0 && g.lit === 0, `lit ${a.lit} and ${b.lit}; the GM's ${g.lit}`);
   check("the round's prompt, the GM's desk and the chat box lie on no sheet of the plan, on any of the three screens", [a, b, g].every((x) => x.windowClash === 0 && x.chatClash === 0), `prompt/desk: ${a.windowClash}, ${b.windowClash}, ${g.windowClash}; chat: ${a.chatClash}, ${b.chatClash}, ${g.chatClash}`);
   await shot(pa, "2-player-a-picking"); await shot(pb, "2-player-b-picking");
-  // A presses the lit door into the room not found yet; B presses their own room (stay)
-  const door = await pa.evaluate(() => {
-    const el = [...document.querySelectorAll(".stagecraft-rooms .rooms-way.is-target")][0];
+  // A presses the lit way the scene names (a door, the ladder's chip, the wall's foot), found by its number in the plan;
+  // B presses their own room (stay)
+  const door = await pa.evaluate(async ({ way, place }) => {
+    const plan = await fetch(`/modules/blank-inheritance/stagecraft/plans/${place}.json`).then((r) => r.json());
+    const n = game.modules.get("stagecraft").api.rooms.core.indexPlan(plan).waysById.get(way)?.n;
+    const el = document.querySelector(`.stagecraft-rooms [data-way="way:${n}"].is-target`);
     const r = el?.getBoundingClientRect();
     return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
-  });
-  await press(pa, door, "the lit door");
+  }, { way: R.way, place: R.place });
+  await press(pa, door, `the lit way, ${R.way}`);
   await press(pb, await roomPoint(pb, R.arrive), "Stay (B's own room)");
   await until(gm, () => document.querySelectorAll(".stagecraft-rooms .rooms-pick").length >= 2, null, 20000);
   await press(gm, '#bi-rooms-desk [data-action="go"]', "Go");
@@ -532,15 +560,15 @@ async function realFlow({ gm, pa, pb, A }) {
   a = await plan(pa); b = await plan(pb);
   a.named = await named(pa); b.named = await named(pb);
   const shows = (x) => x.named;
-  check(`Go: A is through the door, and "${R.intoLabel}" is named on both players' plans now it is found`, a.tokens[A] === R.into && shows(a) && shows(b), `A in ${a.tokens[A]}; named for A ${shows(a)}, for B ${shows(b)}`);
+  check(`Go: A has gone by ${R.way}, and "${R.intoLabel}" is named on both players' plans now it is reached`, a.tokens[A] === R.into && shows(a) && shows(b), `A in ${a.tokens[A]}; named for A ${shows(a)}, for B ${shows(b)}`);
   const hiddenLeft = R.stillHidden.filter((w) => a.html.includes(w) || b.html.includes(w));
-  check(`${R.person}, who stands there, is on the players' plans now, and what is still unfound is not`, [a, b].every((x) => x.html.toUpperCase().includes(R.person.toUpperCase())) && hiddenLeft.length === 0, hiddenLeft.join(",") || "clean");
+  check(`${R.person} is on the players' plans now, and what is still unfound is not`, [a, b].every((x) => x.html.toUpperCase().includes(R.person.toUpperCase())) && hiddenLeft.length === 0, hiddenLeft.join(",") || "clean");
   await shot(pa, "3-player-a-through"); await shot(pb, "3-player-b-laptop-after");
   // the round is in the record in words: a way into a room not found is written as what it is ("Through the door"),
   // never where it leads, and no id or landing reaches the record
   const lines = await gm.evaluate(() => JSON.stringify(game.settings.get("blank-inheritance", "bookState") ?? {}));
-  const inWords = /Through the door/.test(lines) && !/behind-the-screen|doctors-desk|intake-hall@/.test(lines);
-  check("the record holds the round in words: the door A went through, and no id", inWords, inWords ? "in words" : lines.slice(-300));
+  const inWords = R.recordWords.test(lines) && !R.recordIds.test(lines);
+  check("the record holds the round in words, and no id", inWords, inWords ? "in words" : lines.slice(-300));
   await press(gm, '#bi-rooms-desk [data-action="back"]', "Back to the stage");
   for (const p of [gm, pa, pb]) await until(p, () => !game.modules.get("stagecraft").api.rooms.showing(), null, 20000);
   const kept = await gm.evaluate((place) => game.settings.get("blank-inheritance", "roomsPlaces")?.places?.[place]?.found ?? [], R.place);

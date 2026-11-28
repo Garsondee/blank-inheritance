@@ -3,7 +3,6 @@
   "floors": [
     {
       "id": "cellar",
-      "label": "The drain",
       "shell": [
         [
           0,
@@ -25,7 +24,6 @@
     },
     {
       "id": "outside",
-      "label": "The street",
       "shell": [
         [
           0,
@@ -185,7 +183,6 @@
     },
     {
       "id": "sea",
-      "label": "The sea",
       "outside": true,
       "floors": [
         "cellar"
