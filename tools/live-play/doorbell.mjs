@@ -14,6 +14,7 @@
  *   GET  /health  -> {"armed": true, "since": ...}   the page asks, to keep the GM's lamp honest
  *   GET  /helper.js -> reviews/live-play/watcher-helpers.js, loaded after a reload with
  *                      eval(await (await fetch("http://127.0.0.1:30031/helper.js")).text())
+ *   GET  /lib/<name>.mjs -> a pure module beside this file (cursor.mjs), which the helper imports
  *   POST /ring    -> body is the reason (text or JSON) ; prints `RING <reason>` and exits 0
  *   --max-minutes N : exit with `TIMEOUT` after N minutes (a wake-up to look around); default: never
  *
@@ -29,7 +30,8 @@ import { parseArgs } from "node:util";
 import { readFile } from "node:fs/promises";
 
 export const DOORBELL_PORT = 30031;
-const DEFAULT_HELPER = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../reviews/live-play/watcher-helpers.js");
+const LIB_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_HELPER = path.join(LIB_DIR, "../../reviews/live-play/watcher-helpers.js");
 const MAX_BODY = 4096;
 
 const CORS = {
@@ -68,6 +70,15 @@ export function startDoorbell({ port = DOORBELL_PORT, host = "127.0.0.1", onRing
     // The agent's page helper, so a reload costs one short line (eval of this text) instead of pasting the file.
     if (req.method === "GET" && req.url === "/helper.js" && helperPath) {
       readFile(helperPath, "utf8").then((text) => {
+        res.writeHead(200, { ...CORS, "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
+        res.end(text);
+      }, () => { res.writeHead(404, CORS); res.end(); });
+      return;
+    }
+    // The pure modules beside this file (cursor.mjs ...), for the page to import: names only, no paths.
+    const lib = req.method === "GET" && /^\/lib\/([a-z][a-z-]*\.mjs)$/.exec(req.url ?? "");
+    if (lib && lib[1] !== "doorbell.mjs") {
+      readFile(path.join(LIB_DIR, lib[1]), "utf8").then((text) => {
         res.writeHead(200, { ...CORS, "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
         res.end(text);
       }, () => { res.writeHead(404, CORS); res.end(); });

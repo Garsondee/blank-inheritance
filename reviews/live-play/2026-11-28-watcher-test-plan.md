@@ -79,7 +79,7 @@ She asked that I never fall asleep during a fight. I only act while working on a
 start one, so I sleep with a doorbell instead of polling:
 
 1. Arm: `node tools/live-play/doorbell.mjs` with run_in_background (127.0.0.1:30031). It prints `ARMED`, then waits.
-2. After any (re)load of my page: `eval(await (await fetch("http://127.0.0.1:30031/helper.js")).text())`, then
+2. After any (re)load of my page: `await eval(await (await fetch("http://127.0.0.1:30031/helper.js")).text())` (it starts the idle hand), then
    `W.status([...], true)` and `W.idle(true)`.
 3. My page rings the bell the instant an enemy's turn starts (`updateCombat`, `combatStart`), or when a GM types
    `!watcher ...` in chat. A failed ring retries every 5 s while the reason still holds.

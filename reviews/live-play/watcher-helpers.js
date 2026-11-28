@@ -1,12 +1,16 @@
 // The Watcher's turn helpers (Blank Inheritance - The Watcher Live Play Agent, 2026-11-28).
-// Pasted whole into a Foundry page (browser pane, javascript_tool) after each load; defines window.W.
+// Loaded into a Foundry page after each load, from the doorbell (tools/live-play/doorbell.mjs):
+//   await eval(await (await fetch("http://127.0.0.1:30031/helper.js")).text())
+// It defines window.W and starts the idle hand.
 // Reads the board as text and takes an NPC's turn through Foundry's and sf2e's own API, never by clicking pixels.
 // Acts only on the combat: its NPC tokens, the dice, chat, the turn order, and The Watcher's own user flag.
 // Ingram's asks after the first live test (2026-11-28): narration private to the GMs except roll requests, an organic
 // cursor over the tokens being picked, pauses between actions, a lamp and a line or two of thought on her screen.
-(() => {
+(async () => {
+  window.W?.idle?.(false); // a reload of this helper stops the old hand first
+  const BELL_URL = "http://127.0.0.1:30031";
   const g = () => canvas.grid;
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const gms = () => game.users.filter((u) => u.isGM).map((u) => u.id);
   const tok = (ref) => {
     if (!ref) return null;
@@ -25,67 +29,97 @@
     return { shiftKey: !!game.user.settings[key], ctrlKey: true, metaKey: true, altKey: false };
   };
 
-  // ---- Pace and the hand -------------------------------------------------------------------------------------------
+  // ---- Pace and the hand (tools/live-play/cursor.mjs, served by the doorbell) ----------------------------------------
+  // Ingram: "it needs life and a bit more randomness". The motion is the pure module's; here it is only played out:
+  // each point broadcast with User#broadcastActivity({cursor}), timed by a worker clock (a hidden page's own timers
+  // can be slowed to once a minute by Chrome; a worker's are not).
+  let C = null;
+  try { C = await import(`${BELL_URL}/lib/cursor.mjs`); } catch (err) { console.warn("Watcher | cursor module not loaded; plain glides", err); }
+  const clock = (() => {
+    try {
+      const w = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
+      const waiting = new Map(); let n = 0;
+      w.onmessage = (e) => { waiting.get(e.data)?.(); waiting.delete(e.data); };
+      return (ms) => new Promise((r) => { const id = ++n; waiting.set(id, r); w.postMessage({ id, ms }); });
+    } catch { return null; }
+  })();
+  sleep = clock ?? sleep;
   /** A pause between actions, so a person can follow the turn. */
   const beat = (ms = 1500) => sleep(ms + Math.random() * 500);
-  let mouse = null, busy = 0;
-  /** Glide the cursor others see along an eased, slightly bent path with a little tremor. */
-  async function glide(to, ms = 900) {
-    mouse ??= { x: canvas.dimensions.width / 2, y: canvas.dimensions.height / 2 };
-    const from = { ...mouse }, steps = Math.max(8, Math.round(ms / 40));
-    const span = Math.hypot(to.x - from.x, to.y - from.y);
-    const bend = { x: (Math.random() - 0.5) * Math.min(160, span / 3), y: (Math.random() - 0.5) * Math.min(160, span / 3) };
-    for (let s = 1; s <= steps; s++) {
-      const t = s / steps, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, arc = Math.sin(Math.PI * t);
-      const p = { x: from.x + (to.x - from.x) * e + bend.x * arc + (Math.random() - 0.5) * 5, y: from.y + (to.y - from.y) * e + bend.y * arc + (Math.random() - 0.5) * 5 };
-      game.user.broadcastActivity({ cursor: p });
-      await sleep(40);
+  let mouse = null, busy = 0, motion = 0;
+  const bounds = () => ({ width: canvas.dimensions.width, height: canvas.dimensions.height });
+  const home = () => (mouse ??= { x: canvas.dimensions.width / 2, y: canvas.dimensions.height / 2 });
+  /** Play a list of {x, y, t} points; a newer motion cuts an older one short. */
+  async function play(points) {
+    const mine = ++motion, t0 = performance.now();
+    for (const p of points) {
+      if (mine !== motion) return false;
+      const wait = p.t - (performance.now() - t0);
+      if (wait > 4) await sleep(wait);
+      game.user.broadcastActivity({ cursor: { x: Math.round(p.x), y: Math.round(p.y) } });
+      mouse = { x: p.x, y: p.y };
     }
-    mouse = { ...to };
-    game.user.broadcastActivity({ cursor: to });
+    return true;
   }
-  async function point(ref, ms) {
-    const t = tok(ref);
-    await glide({ x: t.center.x + (Math.random() - 0.5) * 30, y: t.center.y + (Math.random() - 0.5) * 30 }, ms);
+  /** Move the hand to a point, as a person would (curved, eased, sometimes overshooting). */
+  async function glide(to, { jitter = 0 } = {}) {
+    const from = home();
+    if (!C) { await play([{ ...to, t: 0 }]); return; }
+    await play(C.gesturePath(from, to, { jitter, bounds: bounds() }));
   }
+  async function point(ref) { const t = tok(ref); await glide(t.center, { jitter: Math.min(30, (t.w ?? 100) * 0.25) }); }
   async function target(ref) {
     await point(ref);
-    await sleep(350);
+    await sleep(250 + Math.random() * 300);
     tok(ref).setTarget(true, { releaseOthers: true, groupSelection: false });
   }
   function untarget() { for (const t of [...game.user.targets]) t.setTarget(false, { releaseOthers: false, groupSelection: false }); }
 
-  /** Idle drift: every few seconds the cursor wanders a little, or drifts to a token and rests, never while acting. */
-  let idleTimer = null;
-  function idle(on = true) {
-    clearTimeout(idleTimer);
-    if (!on) return "idle off";
-    const tick = async () => {
-      if (!busy && canvas.ready) {
-        mouse ??= { x: canvas.dimensions.width / 2, y: canvas.dimensions.height / 2 };
-        const tokens = canvas.tokens.placeables.filter((t) => !t.document.hidden);
-        if (tokens.length && Math.random() < 0.3) await point(tokens[Math.floor(Math.random() * tokens.length)], 1800 + Math.random() * 1500);
-        else {
-          const r = 30 + Math.random() * 150, a = Math.random() * Math.PI * 2;
-          await glide({ x: mouse.x + Math.cos(a) * r, y: mouse.y + Math.sin(a) * r }, 900 + Math.random() * 1600);
-        }
-      }
-      idleTimer = setTimeout(tick, 3000 + Math.random() * 7000);
+  /** What the idle hand may look at: whoever acts, who acts next, who last moved, any visible token. */
+  let recent = null;
+  function idleContext() {
+    const c = game.combat, centre = (t) => (t?.center ? { x: t.center.x, y: t.center.y } : null);
+    const turns = c?.turns ?? [], i = c?.turn ?? -1;
+    return {
+      current: centre(c?.combatant?.token?.object),
+      next: turns.length ? centre(turns[(i + 1) % turns.length]?.token?.object) : null,
+      recent: centre(recent ? tok(recent) : null),
+      tokens: canvas.tokens.placeables.filter((t) => !t.document.hidden).map(centre)
     };
-    idleTimer = setTimeout(tick, 1000);
-    return "idle on";
   }
-  /** Run an action with the idle drift held off. */
-  async function act(fn) { busy++; try { return await fn(); } finally { busy--; } }
+  /** Idle life: rest, fidget, wander, glance; on by default, held off while acting. */
+  let idleOn = false;
+  async function idleLoop() {
+    while (idleOn) {
+      if (busy || !canvas.ready || !C) { await sleep(800); continue; }
+      const choice = C.chooseIdle(idleContext());
+      if (choice.kind === "fidget") await play(C.fidgetPath(home(), { bounds: bounds() }));
+      else if (choice.kind === "wander") await play(C.gesturePath(home(), C.wanderTarget(home(), { bounds: bounds() }), { bounds: bounds() }));
+      else if (choice.target) await play(C.gesturePath(home(), choice.target, { jitter: 35, bounds: bounds() }));
+      await sleep(choice.waitMs);
+    }
+  }
+  function idle(on = true) {
+    if (on && !idleOn) { idleOn = true; idleLoop(); }
+    if (!on) { idleOn = false; motion++; }
+    return on ? "idle on" : "idle off";
+  }
+  /** Run an action with the idle hand held off (and its current motion cut short). */
+  async function act(fn) { busy++; motion++; try { return await fn(); } finally { busy--; } }
 
   // ---- The lamp (module part foundry/watcher-lamp.mjs draws it on GM screens) -----------------------------------
   // The lamp's "still here" refresh is the doorbell heartbeat below: only while I'm acting or the bell is armed.
+  // The lines go to the connected GMs only, by the module's socket (api.watcherSay, CSS / Style Agent, 2026-11-28:
+  // "the players should not be allowed to see this, only GMs"). Until that is in her world, the flag gets only
+  // { active, at }: no line ever sits on the User, which every player's browser holds.
   let lastLines = [];
   async function status(lines = lastLines, active = true) {
     const list = (Array.isArray(lines) ? lines : [lines]).map((l) => String(l ?? "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 2);
     lastLines = list;
-    await game.user.setFlag("blank-inheritance", "watcher", { active: !!active, lines: list, at: Date.now() });
-    return list;
+    const api = game.modules.get("blank-inheritance")?.api;
+    if (api?.watcherSay) return api.watcherSay({ active: !!active, lines: list });
+    await game.user.update({ "flags.blank-inheritance.watcher.active": !!active, "flags.blank-inheritance.watcher.at": Date.now(), "flags.blank-inheritance.watcher.-=lines": null });
+    return { recipients: 0, lines: [], note: "watcherSay not in this world yet: lines withheld" };
   }
 
   // ---- Reading -----------------------------------------------------------------------------------------------------
@@ -275,10 +309,10 @@
     window.__watcherHooked = true;
     const stamp = () => new Date().toISOString().slice(11, 19);
     Hooks.on("updateToken", (doc, ch) => {
-      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const o = g().getOffset({ x: doc.x, y: doc.y }); window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); }
+      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const o = g().getOffset({ x: doc.x, y: doc.y }); window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); window.W?.noteRecent?.(doc.id); }
     });
     Hooks.on("createChatMessage", (m) => {
-      if (m.speaker?.actor && game.actors.get(m.speaker.actor)?.type === "character") window.W?.events.push(`${stamp()} ${m.speaker.alias}: ${(m.flavor || m.content).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 140)}`);
+      if (m.speaker?.actor && game.actors.get(m.speaker.actor)?.type === "character") window.W?.noteRecent?.(m.speaker.token), window.W?.events.push(`${stamp()} ${m.speaker.alias}: ${(m.flavor || m.content).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 140)}`);
     });
   }
   const enemyTurn = () => { const c = game.combat; return !!(c?.started && c.combatant && c.combatant.actor?.type !== "character" && !c.combatant.defeated); };
@@ -293,7 +327,7 @@
   // ---- The doorbell (tools/live-play/doorbell.mjs): how I sleep between turns and still wake for each one ---------
   // The bell runs on this PC; this page rings it the moment an enemy's turn starts, or when a GM types the wake word.
   // Ringing makes the bell exit, and Claude Code wakes me when a background command exits.
-  const BELL = "http://127.0.0.1:30031";
+  const BELL = BELL_URL;
   const WAKE_WORD = /^\s*!watcher\b/i;
   const turnKey = () => { const c = game.combat; return c ? `${c.id}:${c.round}:${c.turn}` : null; };
   let handled = null, rungFor = null, retry = null, lastArmed = 0;
@@ -338,6 +372,7 @@
 
   window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, endTurn,
     beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
-    claim, ring, ringForTurn, armed, turnKey };
+    claim, ring, ringForTurn, armed, turnKey, noteRecent: (id) => { if (id) recent = id; } };
+  idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");
 })();

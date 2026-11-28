@@ -1,0 +1,105 @@
+# The Watcher: live play (design)
+
+The Watcher Live Play Agent plays the enemies' turns in Ingram's live Foundry world while she and the players play the
+PCs. First live test: 28 November 2026 ([test log](../reviews/live-play/2026-11-28-watcher-test-log.md),
+[plan](../reviews/live-play/2026-11-28-watcher-test-plan.md)). This page holds what she asked for after it, and how
+each is to be done. Status of each: **built**, **planned**, or **open** (needs her answer).
+
+## 1. Fight notes, read before every fight (planned; folder started)
+
+Her ask: "a place to store your notes for every fight so that before a fight you can refer to your notes", planned
+with Opus, "pre-reading all the statblocks and abilities and generally working out how you want to run it".
+
+- One file per fight: `reviews/live-play/fights/<scene-slug>.md`, from the template in that folder's README: the
+  enemies (every Strike, ability, reaction, save, IWR, in a line each, read from the actors, never recalled), the map
+  (walls, doors, cover, chokepoints, squares by column and row), each creature's mind (what it wants, what it fears,
+  when it flees, what it says), the opening plan, the plans B, and what not to do (cruelty, folly).
+- Read automatically: the doorbell's ring names the scene, and my role note (in every session's memory index) says to
+  open `fights/<scene-slug>.md` before the first enemy turn. A fight with no notes: I write them at once, before acting.
+- Notes grow during the fight (what each creature knows, where it last saw a PC) and after it (what to do better).
+
+**Models.** My recommendation: Opus plans (the notes, by a pass before the session); Sonnet plays the turns from them,
+since a planned turn is mostly reading the board and calling the helper; Opus again when something unplanned happens
+(a door, a PC out of sight, a reaction choice that matters, an absent player's PC). The Boss sets model and effort per
+piece of work, so this is the Boss's call to make and to adjust after a Sonnet-run fight.
+
+## 2. The cursor (built, A1, 28 November)
+
+Her report: "still isn't visibly moving around, it needs life and a bit more randomness." Found: the idle drift was
+never switched on in the live page. Now:
+- The motion is a pure module, `tools/live-play/cursor.mjs` (tested in `test/tier1-watcher-cursor.test.mjs`): curved
+  paths bent to one side, a quick start and soft landing (minimum jerk), longer moves taking longer but not
+  proportionally, about a third of long moves overshooting and correcting, a tremor that fades on landing, fidgets of a
+  few pixels, and an idle choice among rest, fidget, wander, glance at whoever acts, look ahead to who acts next,
+  follow whoever last moved or rolled, and browse a token; mostly 1.2-5 s between, now and then a still 6-14 s.
+- The page imports it from the doorbell (`/lib/cursor.mjs`), times it with a worker clock (a hidden page's timers can
+  be slowed to once a minute; a worker's are not), and starts the idle hand whenever the helper loads.
+- Proved from a player's seat (a headless player in the local world, 45 s): 9 separate motions, 118 positions, drawn
+  in every sample. Each player's Foundry eases the cursor a tenth of the way to each new point per frame, which softens
+  the curves a little and keeps every motion smooth.
+
+## 3. The camera (planned)
+
+Her ask: use Foundry's pull-everyone's-view ping during my turns, "so that the cameras of all the players are
+positioned to see the action". Done by `canvas.ping(point, {pull: true})` (what shift-click does), at the start of each
+enemy turn on that enemy, and on the target before an attack. Not on every step.
+
+## 4. Walls, rooms, doors, and enemies who can't see anyone (planned)
+
+- **Doors.** The path search treats a closed door as passable at the cost of an Interact action (1 action; Player
+  Core pg. 408, manipulate trait, so it can trigger reactions). Locked: Force Open (Athletics) or Pick a Lock, if the
+  creature could. I open it through the wall's door state, as a step of the turn, said in chat.
+- **Seeing.** Each enemy acts only on what it can perceive: its token's line of sight (the sight walls), its senses,
+  and hidden or invisible PCs. An enemy with no one in sight goes to the last place it saw or heard a PC (kept in the
+  fight notes), or Seeks, or holds a door, or calls to its allies, by its nature. No GM knowledge leaks into a
+  creature's choices.
+- **Exploration** outside combat is not The Watcher's job unless she asks; in combat, the above.
+
+## 5. Three chat channels (planned)
+
+Her ask, in her words: a "private out of character chatlog for me to understand what that token is doing and what your
+plan is for that creature, even across multiple turns"; the "In-Character noises or actions of the creature" visible
+to the players, which she will "read out or vamp around", and speech for creatures that can speak; and a channel for
+"things to the chat which the players must do something in response to ... stated clearly and concisely".
+
+| Channel | Who sees it | Looks like |
+|---|---|---|
+| Plan (OOC) | GMs only (whisper) | "Watcher plan · Khefak: Tail Blast is recharging (round 4); closing on Chk Chk, who hurt it. Next turn: claws." |
+| In character | everyone | the creature's noises, moves and words, as an emote or speech from its token |
+| Action needed | everyone | "ACTION NEEDED · Dae: Reflex save DC 13 (Bursting Rubble). Roll: [button]" |
+
+Dice cards stay GM-only, except a result a player must see to act on.
+
+## 6. Reading the players' turns (built in part)
+
+Yes: my page records every PC move and every PC chat card (strikes, saves, actions) as it happens, and I read them
+when I wake. To add: a short reading of what each PC did and seems to intend, kept in the fight notes, so each
+creature can react to it (the one who shot it, the one guarding the wounded).
+
+## 7. Reactions, both ways, with a pause (planned; needs module work)
+
+- **Enemy reactions to a PC's action.** My page sees the trigger the instant it happens (a move in reach, a
+  manipulate action, an attack on the creature). It pauses the game on its own, without waiting for me, shows the
+  flash, and rings the doorbell. I wake, decide, resolve, write it in the three channels, and unpause.
+- **The flash.** Her ask: "something flash on screen to show that you ARE taking a reaction". A short banner on
+  every screen: "REACTION · Nodocite Gunner: Warpwave". Module work (a socket broadcast to all clients).
+- **PC reactions to an enemy's action.** Before each enemy action, the helper lists the PCs whose reactions its trigger
+  could meet (reach, being targeted, an ally hit; read from their own reaction items). If any, the game pauses and a
+  dialog goes to that PC's player and the GMs: "Chk Chk may react: Reactive Strike (the Khefak is leaving a square in
+  your reach). React / Pass." I wait for the answer (it rings the doorbell), then continue. Module work.
+- **Pausing.** `game.togglePause(true, {broadcast: true})` from my page; the reason in the Action-needed channel;
+  unpause when resolved.
+
+## 8. Reset turn (planned)
+
+Her ask: "a sort of 'reset turn' function". At the start of each enemy turn the helper snapshots every combatant (square,
+HP, temp HP, conditions, effects, consumed ammunition and uses), the tracker (round, turn) and the chat messages that
+turn creates. `W.resetTurn()` puts it all back, when she asks; my turn's chat messages are removed only if she says so.
+
+## 9. Absent players (open: a rule for the Book)
+
+The players' guide says a missing player's recruit "is away on another duty, or kept in by the doctors, and comes to
+no harm". She prefers "to keep the group together": when a player is missing, The Watcher plays that PC in the fights.
+She tells me before the session (to the Boss, or to me: "!watcher Dae's player is away tonight"). I play the PC as its
+player would by its sheet and what I've read of their play; I spend no consumables if I possibly can, and say so in the
+Plan channel. The players' guide's line belongs to the Book and Plot Agents to change (sent to the Boss).

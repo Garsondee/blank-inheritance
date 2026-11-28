@@ -60,6 +60,21 @@ test("it serves the agent's page helper, uncached, so a reload costs one line", 
   } finally { server.close(); }
 });
 
+test("it serves the pure modules beside it by name, and nothing by path", async () => {
+  const server = await startDoorbell({ port: 0, onRing: () => {} });
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const ok = await fetch(`${base}/lib/cursor.mjs`);
+    assert.equal(ok.status, 200);
+    assert.match(ok.headers.get("content-type"), /^text\/javascript/);
+    assert.equal(ok.headers.get("access-control-allow-origin"), "*");
+    assert.match(await ok.text(), /export function gesturePath/);
+    for (const bad of ["/lib/../doorbell.mjs", "/lib/doorbell.mjs", "/lib/%2e%2e%2fdoorbell.mjs", "/lib/nope.mjs", "/lib/Cursor.mjs"]) {
+      assert.equal((await fetch(base + bad)).status, 404, bad);
+    }
+  } finally { server.close(); }
+});
+
 test("only the first ring wakes the agent; a second is answered but not acted on", async () => {
   const rings = [];
   const server = await startDoorbell({ port: 0, onRing: (r) => rings.push(r) });

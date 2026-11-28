@@ -44,3 +44,15 @@ Plan: [2026-11-28-watcher-test-plan.md](2026-11-28-watcher-test-plan.md). Helper
 - She asked to reset to before initiative: HP back to full (Iseph, Chk Chk, Gunner), Drillworm to c11r17, Khefak to
   c15r15, initiatives cleared, round 0, Warpwave and Tail Blast recharge cleared. Iseph's pistol left drawn with 9
   rounds (her PC's items, left to her).
+
+### Stood down (28 November, at her word: usage at capacity)
+- Logged out, bell stopped, tunnel closed; my flag left {active: false}. The fight was reset to before initiative earlier.
+- Worked: reading the board as text; wall-aware paths; Strikes with the MAP variants; damage applied through sf2e;
+  inline save requests she clicked; a burrow move; area damage by her save; Warpwave taken after the trigger; the
+  cursor she saw; the lamp she saw; the doorbell (sleep, ring, wake), proved live.
+- Failed or limited: `move()` resolving early (fixed); all tokens Hostile, so sides by actor type and flanking judged by
+  me; extra damage (Assess Target) and basic-save halves applied as plain numbers (no IWR); no templates drawn;
+  polling while awake cost too much (replaced by the doorbell).
+- For a module tool to take over from my helper: the GM-only lines (done, api.watcherSay); ringing on an enemy turn
+  and the wake word (now in my pasted helper, so lost on reload until re-evaluated); sides from token disposition once
+  her PCs are set Friendly; a "basic save then apply" action that keeps IWR.
