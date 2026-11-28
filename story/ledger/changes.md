@@ -145,3 +145,5 @@
 - 2026-11-26 · C144: D192, Playing the enemy, ruled to stand by the Boss · added D192 · changed none · removed none
 
 - 2026-11-28 · C154: her answer of 28 November. The Rock is black marble, like obsidian (D33, as changed); her standing order keeps her ideas in Kept for later (D194). · added D194 · changed D33 · removed none
+
+- 2026-11-28 · C144 step 7: D193, the Soldier's word · added D193 · changed none · removed none

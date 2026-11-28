@@ -1515,6 +1515,13 @@ from: C144
 in: B1.C3.E5.S5, B1.C3/the-world-answers, B1.C4/bell-street
 status: fixed
 
+## D193 · The Soldier's word: the Soldier tells the six, on a stair of the Slope, to keep their guns off it
+says: In Episode Eight, on the Sunday night before the anniversary, the Soldier sends Section Nine an envelope and meets the six on a shuttered stair below the Tortoise Bath, where no machine fits. He puts them on the ground, and tells them the one thing he will: the fourteenth, a year, and keep your guns off the Slope. A life put in his way stops him, as it always has. A new fight at level 5, severe and plot-critical: it is the floor under Getting there first for a table that found none of its three things, and it decides whether he trusts the six in Bell Street. Under her C144 ("Add a few, each plot-critical"); the Boss ruled that it stands, and she may strike it.
+topic: kurose
+from: C144
+in: B1.C4.E8.S5, B1.C4.E8.S6, B1.C4/the-world-answers, B1.C4/bell-street
+status: fixed
+
 ## D194 · Her ideas are kept by standing order, organized, summarized, and with their depth
 says: A standing order: her story ideas are kept as a record, organized and summarized, so that it stays logically ordered and does not grow too big, and each is written to preserve the idea's depth and complexity, its implications, and how it might shake up events, so that it can be rebuilt later without losing anything important. Where its place in the story is certain, it goes in as a scene; otherwise it is kept as a note. The record is DEPTH.md's last section, Kept for later (D174), grouped by subject, with her words quoted where they matter and checked; her full words stay in the rants archive and her story talk.
 topic: method

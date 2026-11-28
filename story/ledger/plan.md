@@ -369,6 +369,11 @@ kind: scene
 key: yes
 beat: Six machines of living flesh and metal, which have answered nobody but their builder, answer the six who carry the marker. If one of the six was made, not born, the sixth stays dark for them: ◇ they fight in their own machine from Hangar Two, and their way into a Gen Two is the makers' medicine, offered later and at a price (D160).
 
+## B1.C4.E8.S5 · Scene 5 · The Soldier's word
+kind: scene
+key: yes
+beat: The Soldier puts them on the ground on a shuttered stair of the Slope, to tell them the one thing he will: the fourteenth, a year, and keep your guns off the Slope. A life put in his way stops him, as it always has.
+
 ## B1.C4.E8.S6 · Scene 6 · Getting there first
 kind: scene
 key: yes

@@ -11,9 +11,10 @@ left for the Soldier's word (D193, granted), so that step 7 renames nothing. Bef
 gem list (C154), one round each, by the Boss's order: Kept for later, rebuilt by subject under her standing order
 (D194, `tools/edition/kept-for-later-c154.mjs`); then a round in Episode Two, for D169 and the Lance in the
 mountains on the third day (`tools/edition/episode-two-c154.mjs`); then Manako's round
-(`tools/edition/manako-c154.mjs`). Step 7 then deepens Episode Eight and writes the Soldier's word. Each keyed
-scene's rooms follow in a round of their own once the rooms' form (C145) is agreed. If the weekly limit stops me
-in the middle of a step, this line says which step and how far.
+(`tools/edition/manako-c154.mjs`). Step 7 deepened Episode Eight and wrote the Soldier's word
+(`tools/edition/c144-step7.mjs`), for the Boss's commit. Each keyed scene's rooms follow in a round of their own
+once the rooms' form (C145) is agreed. If the weekly limit stops me in the middle of a step, this line says which
+step and how far.
 
 ---
 

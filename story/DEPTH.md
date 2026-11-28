@@ -2172,6 +2172,7 @@ the four founders, above.
 - What the night left behind, in section 12 (Part One)
 - The test pilot, in section 13 (Part One)
 - Book I, Episode Five: The test pilot's school
+- Book I, Episode Eight: The tarp
 
 <!-- /built -->
 
@@ -2260,6 +2261,8 @@ their secrets, is in the profile of the four founders, above.
 - Book I: The gallery
 - Book I, Episode One: Intake Medicals
 - Book I, Episode Seven: The second queue
+- Book I, Episode Eight: What irregular means
+- Book I, Episode Eight: The tarp
 
 <!-- /built -->
 
@@ -2505,6 +2508,7 @@ Kuze.
 
 - Book I: The people of Book One
 - Book I, Episode Six: The ambush
+- Book I, Episode Eight: The Soldier's word
 
 <!-- /built -->
 
@@ -10134,7 +10138,7 @@ two things: what kind of man he is, and that he can be stopped by anybody who gi
 
 (He is an enemy who wins, leaves, and comes back, and is worth meeting again. He was in Bell Street last spring as
 one of Aoi's guests, an instructor on his evening off, and he stood still while a constable fired. He has not
-stood still since. The next time he comes is the last week of this Book, in the lanes of the Slope, for their
+stood still since. The next time he comes is the last week of this Book, on a stair of the Slope, about their
 guns.)
 
 (Ways it can go, and what to do.
@@ -10187,9 +10191,9 @@ Assembly, insolence before the delegation. If the book is empty, pump watch does
 against the Lance is in it too, under *exercise, by order*, and that alone sends nobody down.)
 
 It is the first time any of them has been inside the island, and three things are plain at once. It is cold, and
-perfectly dry. Every charm they own goes out at the hoist gate. And the gallery is round: a smooth bore in black
-glass, cut as cleanly as cheese, running away into the dark in both directions. The old diggers did good work,
-says whoever brought the cocoa.
+perfectly dry. Every charm they own goes out at the hoist gate. And the gallery is round: a smooth bore in the
+Rock's black marble, as glassy as obsidian, cut as cleanly as cheese, running away into the dark in both
+directions. The old diggers did good work, says whoever brought the cocoa.
 
 The pumps are the Directorate's: iron, noisy, and older than anybody on the island. The logbook goes back to the
 island's first winter, and every entry says the same thing: *pumps kept.* At the end of the gallery there is a
@@ -10539,13 +10543,14 @@ And Wren tells them the truth, and will not choose for them.)
 
 **How it is cut.** The week is two episodes, and it ends on a fixed evening, which is an anniversary: the
 fourteenth, the Monday after Visiting Day. Episode Seven, Monday to Wednesday, opens with the ready room and ends
-with the scrapyard. Episode Eight, Thursday to the fourteenth, has Visiting Day on the last Sunday of term, and
-ends with Getting there first. Each says how its scenes are dealt. Getting there first is planned from three
-things: the discredited papers, the calendar in the booking office, and the walls that a boy has been painting.
-Two of them let the six plan the night; one, and Sumida trades; none, and the night still finds them (Getting
-there first says how). Liberty goes on every evening until the anniversary, and Nobu pays a hundred a day at the
-hatch now (Rule · The allowance). This week a back-street show can still turn, if it has not already; home can,
-for anybody whose family is in the city; and the Spoil Heap can, on the night the fitter signs the walk.
+with the scrapyard. Episode Eight, Thursday to the fourteenth, has Visiting Day on the last Sunday of term and the
+Soldier's word that night, and ends with Getting there first. Each says how its scenes are dealt. Getting there
+first is planned from three things: the discredited papers, the calendar in the booking office, and the walls that
+a boy has been painting. Two of them let the six plan the night; one, and Sumida trades; none, and the night still
+finds them (Getting there first says how). Liberty goes on every evening until the anniversary, and Nobu pays a
+hundred a day at the hatch now (Rule · The allowance). This week a back-street show can still turn, if it has not
+already; home can, for anybody whose family is in the city; and the Spoil Heap can, on the night the fitter signs
+the walk.
 
 **What there is to find this week.** Level 5's finds come to about 1,235 credits a recruit across the level (Rule
 · Found and taken), and the mill's gift at the mark was the first of them. Each scene says what it holds, and its
@@ -10754,8 +10759,8 @@ Cicada makes ready to remember somebody, and its four lieutenants disagree again
 - **The Soldier.** *There will be too many guns in that street, and I am not going to let a single one of them be
   pointed at my people by children who were taught to fire.* He wants the memorial called off, and the old man
   will not call it off. So he comes for the six once more, in the last week, in the lanes of the Slope, to tell
-  them in the only way he knows. **The six:** The Soldier's word, a new scene in Episode Eight. The trick that
-  beats him has not changed.
+  them in the only way he knows. **The six:** The Soldier's word, a new scene in Episode Eight: an envelope at the
+  gate on Visiting Day, and a shuttered stair that night. The trick that beats him has not changed.
 - **The Anchor.** *One man in particular will be there.* He means Hori, and the list in his desk has a constable's
   name at the top. **The six:** The booking office over a tram stop, and a calendar on its wall.
 - **The Bookkeeper.** *The landlord burns what he cannot buy. I will not keep our stock where he can reach it.* He
@@ -10809,7 +10814,7 @@ Cicada makes ready to remember somebody, and its four lieutenants disagree again
 - the cells are the Duty Section's right to question, and the record of everybody the six put there;
 - the scrapyard is the city's third request, and a breaker's yard whose rigs Mr. Pell would like to hire;
 - the reopening rally is the mayor's date, and Kiri's forged permit for the same square;
-- the booking office is the bounty traced, or the boy with the brush, or the calendar's own trail;
+- the booking office is the bounty traced, or the boy with the brush, or the stamp on Kiri's permit;
 - the second queue and what irregular means are the doctor's leave to speak at last;
 - Visiting Day is the school's;
 - the tarp is the screen's answer;
@@ -11327,10 +11332,12 @@ privately, before she shows the page to anybody. A made recruit recognises Mrs. 
 they recognise the recruit; nobody needs to say it. A mitflit recruit (D182) is not in the book, because the book
 is for people from elsewhere, and Mrs. Sen says so with some embarrassment.)
 
-**What can be found, given or taken.** *A household's thanks,* for each one they call on: Mr. Kaji's pick of his
-pawnshop's back shelf, Mrs. Kinu's tailoring, Mr. Zaa's mending of their radios, better than new. *Captain Momo's
-part,* if they find it for her later: not this week, and worth remembering. *The gilt scissors,* which the mayor
-gives to whoever stopped the rally going wrong.
+**What can be found, given or taken.** *Kiri's permit,* if they clear the square, or ask to see it: forged by the
+Tally Men, and booked by a theatrical office over a tram stop, whose stamp is on the back (the booking office, in
+Episode Eight). *A household's thanks,* for each one they call on: Mr. Kaji's pick of his pawnshop's back shelf,
+Mrs. Kinu's tailoring, Mr. Zaa's mending of their radios, better than new. *Captain Momo's part,* if they find it
+for her later: not this week, and worth remembering. *The gilt scissors,* which the mayor gives to whoever stopped
+the rally going wrong.
 
 **Room to show off.** A square, a band, a mayor, a magician and three hundred hired witnesses. A hero point, if
 you give one, is for whoever makes the mayor laugh and Kiri bow at once.
@@ -11479,8 +11486,9 @@ is for whoever gets out from under the magnet crane on their own.
 
 The doctor says at last what his screen is for, and the six learn what their blood has in common with a cook's. A
 man with a hook keeps a calendar with Bell Street written on it. On the last Sunday of term the families come
-across the causeway, and that evening six machines under a tarpaulin wake for the six who carry the marker. Then
-it is the fourteenth, and they must be in Bell Street before anybody else.
+across the causeway, and that evening six machines under a tarpaulin wake for the six who carry the marker. That
+night a man in a mask puts them on the ground on a shuttered stair of the Slope, to tell them one thing. Then it
+is the fourteenth, and they must be in Bell Street before anybody else.
 
 **The episode's question:** whose are we?
 
@@ -11490,10 +11498,11 @@ five of the recruits born round this bay carry the marker that six living machin
 chosen, only first. On the fourteenth, in Bell Street, they decide whose orders they keep.)
 
 **How to run it.** What irregular means is the doctor's talk on Thursday, with the six first. The booking office
-comes whenever its trail leads there: the bounty traced, the boy's brush, or the calendar's own. Visiting Day is
-the last Sunday of term, and the tarp is that evening, once the families have gone home. Getting there first is
-the fourteenth, the Monday after, and ends the episode, and Bell Street is that night. Every evening until then
-ends with liberty.
+comes whenever its trail leads there: the bounty traced, the boy's brush, or the stamp on the back of Kiri's
+permit at the rally. Visiting Day is the last Sunday of term, and the tarp is that evening, once the families have
+gone home. The Soldier's word is that night, at the end of liberty, and the envelope that asks for it comes to the
+gate with the families' parcels. Getting there first is the fourteenth, the Monday after, and ends the episode,
+and Bell Street is that night. Every evening until then ends with liberty.
 
 ### Scene 1 · What irregular means
 
@@ -11505,6 +11514,11 @@ in twenty of everybody else. He will not say who. He is kind and exact, and he h
 
 So why so many in one section? He has had four weeks to think about it, he says, and he has an answer. Somebody
 wins every lottery.
+
+(Why now. The second queue's results reached the Deputy Director's desk on Wednesday, and the doctor's leave to
+speak came back with them. On Sunday the six are to be shown what is under the tarpaulin in the far hangar, and
+nobody is put in front of a machine that needs their blood without being told that it does. So he says that much,
+and no more, and he says it to the six first, because theirs was the first section through his door.)
 
 (If one of the six was made. Their result was clean, and the doctor says so to them first, and kindly: you were
 made, and there is no mother's line in you for my screen to find. Five in one section is still a lottery won.
@@ -11561,6 +11575,13 @@ the wall is a calendar of the squares to come. One entry, in a careful hand: Bel
 
 (If any player was given a name beside a shrine on the first day, they are holding it now. Do not point at them.
 Wait.)
+
+(How they find it. Three roads lead here, and any one of them is enough. The Day Board's bounty on grey, traced,
+is drawn on a booking office. The boy with the brush, given back or turned, can say where the man with the hook
+keeps his desk, if somebody asks him. And the permit that Kiri's Faithful held at the reopening rally was made by
+the Tally Men, but the square was booked, like every square Cicada has stood in this spring, by a theatrical
+office over a tram stop, and its stamp is on the back. A table that found none of the three never comes here, and
+the calendar is not read: Getting there first says what then.)
 
 **The office.** Two rooms over a tram stop, with a painted sign: theatrical bookings, halls and squares. There are
 filing cabinets, a wall of handbills for magic shows, and a calendar. Four dockers are playing cards on a trunk.
@@ -11679,7 +11700,8 @@ she sees them.)
 
 **What can be found, given or taken.** *Captain Momo's cake,* for the whole section. *Whatever a family brings,*
 which the player says: a parcel from home, a grandfather's old charm, a little brother's drawing. *Noboru's
-enlistment paper,* shown proudly.
+enlistment paper,* shown proudly. *An envelope for Section Nine,* among the parcels the families leave at the
+gate, in a square, careful hand (the Soldier's word, that night).
 
 **Room to show off.** Being somebody's child in front of the whole island. A hero point, if you give one, is for
 the player who makes the table go still with something a grandmother says.
@@ -11699,6 +11721,14 @@ Anabala built about twenty years ago, and which, as far as anybody on the island
 but her. They wake for the six who carry the marker. Inside one it feels like being inside a giant body. Each
 player who woke one chooses whether to take it, and their own machine from Hangar Two is a real alternative, not a
 worse one.
+
+(Who takes them, and why now. Doctor Mordant does, across the yard once the families have gone, with the Deputy
+Director's leave, which came with his leave to speak. He has the key: the engineer who built the machines gave it
+to him, and does not come. Hulda Brack comes, because she has wanted to see under that tarpaulin since the day she
+came to the island. And the Laughing Stock is parked by the hangar door, where it should not be, with the gnoll
+sitting on its track. Asked why, he laughs, and says nothing about the far hangar at all. For you: the doctor and
+the gnoll are two of the four founders, and each knows more about these machines than he says. The founder who
+built them stays away.)
 
 The fitter stands at the hangar door and will not come in. They are not machines, she says. I do not sign for
 animals. It is the one shop on the island that her key does not open. When she speaks, one of the six machines
@@ -11778,6 +11808,138 @@ says the first thing to their machine and makes the others go still.
   It is read again at the Gathering, and on the night she takes the ship.
 - **Kept back.** Nobody walks one tonight: that is the first scene of Book Two.
 
+### Scene 5 · The Soldier's word
+
+On Visiting Day, among the parcels that the families leave at the gate, there is an envelope addressed to Section
+Nine in a square, careful hand. Inside is one line: *Nine. The stair below the Tortoise Bath, at ten tonight, an
+hour before your late train. Come as you are.*
+
+(Who sent it, and why, for you. The Soldier: Cicada's armed wing, the man who put them on the ground in the lane
+behind the tram depot. He has asked the old man three times to call the memorial off, because there will be too
+many guns in that street, and on Sunday he stopped asking. The whole city knows by now that Section Nine is Duty
+Section, and from Cicada's source on the island he knows the standing order too: no Frame leaves the gate unarmed,
+and hostiles in a crowd are to be engaged. He cannot be seen by his own people to bargain with the Directorate,
+and he does not trust a promise he has not tested. So he tells them in the only way he knows. He puts them on the
+ground, and then he tells them.)
+
+**The stair.** Three flights of stone steps below the Tortoise Bath, between shops with their shutters down, too
+narrow for a handcart, with washing lines across them and a shrine lantern at each landing. No machine on the
+island could climb it, which is why he chose it. Every shutter on the stair is down, and every lamp behind them is
+out. The Slope has lent him the stair for an hour, as it would lend him anything.
+
+There are nine of them again, in pairs, with staves and weighted nets, and nobody speaks but him. He is on the top
+landing, masked. He says: good evening, Nine. Then his pairs come down the steps, and off the roof gardens on
+either side.
+
+(His new trick, and the way he is beaten. Each time he comes back he has one thing that the six have not seen, and
+this time it is the stair itself. The shutters are down because he asked, so there is no night-soil man and no
+child sent out for noodles, and nobody walks into this fight by chance. His pairs drop their nets off the washing
+lines from above. But the way to beat him has not changed: put a life in his way, and he stops. Tonight the six
+have to make one. They can knock on a shutter, call up to a window, or bring somebody with them. Whether a shutter
+opens depends on the Slope.)
+
+(What the Slope does, by its standing. *Friendly:* the first shutter they knock on goes up, and a grandmother in
+slippers comes out onto her step with a lamp, to see what the noise is. *Indifferent:* it takes three shutters,
+and a good reason shouted through them. *Unfriendly:* nobody on the stair opens a door to a uniform tonight, and
+the six must find their life somewhere else, or lose.)
+
+**What he says.** When one side is on the ground, his or theirs, he says it once, standing over whoever is
+nearest:
+
+*The fourteenth. A year. Keep your guns off the Slope.*
+
+He says nothing else about it. He does not name the street, and he does not say who will be there. He has told the
+Directorate's own Duty Section when and where his people will be, and he will tell neither the old man nor the
+other three lieutenants that he did. It is all that he will tell.
+
+(Why it is enough. Anybody in Kurose can tell them what happened a year ago at the foot of the Slope, and a table
+that stood in Bell Street by daylight knows already. The fourteenth, a year, and the Slope: a table that has
+nothing else can work out a street and a date. It is the floor under Getting there first.)
+
+(If they ask him why he is telling them. Because a year ago he stood in that street while a constable fired, and
+did nothing, and he has not stood still since. It is the most he has said about himself to anybody.)
+
+**How it ends.** He withdraws by the book, as he always does, and his pairs carry their own. Whoever went down
+wakes on a step with a coat folded under their head. Nobody dies on the stair, and nobody is robbed. He takes
+nothing tonight, because he came to give something.
+
+(How it is fought. It is severe for six, by GM Core's budget for six, on foot: nine trained people and their
+teacher, on ground they chose, with the roofs above. Every blow of theirs is struck to knock out, never to kill
+(Player Core, Nonlethal Attacks), so whoever drops is knocked out and not dying, and the six may fight the same
+way, or not. Its numbers come with the scene's mechanics card. Its way out is written into him: he stops for a
+life, and he withdraws by the book, so the worst that can happen is a cold step and a word heard from the ground.
+Its rest came before it: Visiting Day and the tarp, with no fight in either.)
+
+(What carries in.
+- **The ambush.** If they spoke for the dozen at the fish market, his pairs use the nets and not the staves, as
+  before. If the evidence was kept from him by forethought, he says so, once, with something like approval. If his
+  face was seen, he takes the mask off himself at the end, since they know it anyway.
+- **The word, noticed.** A table that noticed it in the lane knows how this ends, and knows that tonight it has to
+  make the stranger itself.
+- **The cold pool.** Whoever met him at the Tortoise Bath knows the voice at once, and he knows that they know.
+  The bath is at the top of this stair.
+- **The Test Pilot's school.** A trick from the gnoll works once, if it has not been used on him. If it has, he
+  has been practising against it since, and says so.
+- **The booking office.** If they read the calendar, they have the date already. He says his word anyway, because
+  the calendar does not say *guns*.
+- **The Slope.** Its standing, which decides the shutters: the boy with the brush given back, the twelve under the
+  statute stood by, a tea house that likes them.)
+
+(Ways it can go, and what to do.
+- **They come as they are.** It is the fight above, and his word at the end of it.
+- **They come armed.** He sees it from the top landing, and it is exactly what he came about. The fight is the
+  same. If anybody fires, his people go back up the stair by the book at once, and he says his word from the top
+  landing over the noise, and then: *That. That is what I came to tell you about.* The Slope heard a gun fired on
+  its steps.
+- **They bring the police.** A constable is a life too. He stops at the first uniform, says his word over the
+  constable's head, and goes up the stair. Nobody can be arrested for talking, and a masked man on the Slope's
+  steps outruns any constable in the city.
+- **They talk first.** He listens to one sentence and answers it honestly, as he did in the lane. Then he says:
+  not yet. He speaks his word only when one side is on the ground.
+- **They put a life in his way.** He stops, and his nine stop with him, where they stand. Then he says his word
+  standing, to all of them at once, which is how he would rather have said it. If they stopped him without hurting
+  anybody of his, he takes off the mask.
+- **They win.** It can happen, by forethought and a door that opened. He says it from the ground, and is not
+  ashamed of it.
+- **They ask him to keep his people still in Bell Street.** He says that it depends on what they bring. Whether he
+  trusts them is the landing below.
+- **They do not come.** On Monday morning an unsigned card is in Section Nine's post, in the same hand: *The
+  fourteenth. A year. Keep your guns off the Slope.* It is the only other way left to him, and he trusts them less
+  for it.
+- **They tell Vetch.** He writes it in his book as an approach by a person unknown, and it changes nothing he does
+  on Monday. If they tell Wren, she writes the date on the plan.)
+
+(Afterwards. He tells nobody what he said on the stair, and his nine say nothing, because nobody among them speaks
+but him. If a gun was fired, the old man has heard of it by the morning, and is sad rather than angry. The Slope
+tells itself whatever it saw from behind its shutters. Its standing rises a step if a shutter opened and nobody
+was badly hurt, and falls a step if a gun was fired on its stair.)
+
+(Where it bends for the six you have. A recruit with family on the Slope knows whose shutter will open for them,
+and whose never will. A Constable's Child knows when the night beat passes the foot of the stair, and can bring a
+constable there on purpose. A Temple-Hill Child knows the stair by heart, and which shrine lantern can be lit from
+below. A Night-Ward Orderly sees again that every blow is pulled, and that he has taught his nine to catch a
+falling head. A mitflit recruit (D182) can be between the walls and up on the roofs before his pairs, and he steps
+round them every time, as he would round a child.)
+
+**What can be found, given or taken.** *The envelope,* and its one line in a square instructor's hand. *A weighted
+net,* off a washing line. *His mask,* if he takes it off, or a hand gets on it. *His word,* which is the point of
+it.
+
+**Room to show off.** Finding a life to put in a good man's way, on a stair where every door is shut. A hero
+point, if you give one, is for whoever gets a shutter to open.
+
+**To run it.** About thirty minutes.
+
+- **Levers.** Go, or not. What to carry, and whom to bring. Which shutter to knock on. Fight, talk, or stand
+  still.
+- **Landings.** *The word:* **heard**, on the stair or by the post. *How it ended:* **stopped by a life**,
+  **won**, **lost**, or **not met**. *What they carried:* **as they were**, or **armed**, and whether anybody
+  fired. *His trust:* **given**, if they came as they were or stopped him with a life, and nobody fired;
+  **withheld**, otherwise. It is read again in Bell Street, where his squad waits in the alleys. *His face:*
+  **seen**, if he took the mask off.
+- **Kept back.** He is not taken, and he does not say who sent him, or who told him the standing order (S-manako,
+  S-young-one). He never names the street: the calendar does.
+
 ### Scene 6 · Getting there first
 
 Whoever has Manako's number gets one message this week, and it is a kind one: keep away from a certain street on a
@@ -11818,17 +11980,18 @@ Commander's signature: no Frame leaves the gate unarmed. She has done exactly wh
 booking office gives a street and a date. The discredited papers give a method: the dogs, the glass and the radio
 all agree that something is paying attention to the foot of the hill. And a boy with paint on his hands, or a
 doorman, or a kind message, gives a place where crowds wait and the hill can be seen. If the six have only one,
-Inspector Sumida has another, and will trade.
+Inspector Sumida has another, and will trade. The Soldier's word is not one of the three: it gives a date and a
+district, and leaves the street to be worked out, and it is the floor under a table that has none of them.
 
-(If they have none of the three. The night still finds them, by two roads that are already in the world. In the
-last week the Soldier comes for them once more, in the lanes of the Slope, and tells them in the only way he knows
-to keep their guns off the Slope on the fourteenth: the Soldier's word, in Episode Eight. And at dusk on the day,
-if nobody has telephoned them the count, Wren says it on the net in her footnote voice: the count is nought, and
-it is a year tonight. She does not say go. So they can be in Bell Street, knowing less than a table that planned.
-They have no method, so they cannot know what will rise, or when. Nothing is known of the stewards or the
-warehouse, Section Four and the inspector have not been told, and there is no plan on the fitter's bench. They
-come from the island as the lanterns catch, and if they ask the fitter for their machines, she signs them out,
-live, as the standing order says. A table that chose to obey Vetch has heard both, and stays where it chose.)
+(If they have none of the three. The night still finds them, by two roads that are already in the world. On the
+Sunday night the Soldier comes for them once more, on a shuttered stair of the Slope, and tells them in the only
+way he knows: the fourteenth, a year, and keep your guns off the Slope (the Soldier's word, Scene 5). And at dusk
+on the day, if nobody has telephoned them the count, Wren says it on the net in her footnote voice: the count is
+nought, and it is a year tonight. She does not say go. So they can be in Bell Street, knowing less than a table
+that planned. They have no method, so they cannot know what will rise, or when. Nothing is known of the stewards
+or the warehouse, Section Four and the inspector have not been told, and there is no plan on the fitter's bench.
+They come from the island as the lanterns catch, and if they ask the fitter for their machines, she signs them
+out, live, as the standing order says. A table that chose to obey Vetch has heard both, and stays where it chose.)
 
 **Three places, and six people.** They cannot cover all of it, and each place they leave has a price that is
 already written.
@@ -12009,7 +12172,8 @@ tables will have three of each, and that is the best evening of the three.)
   what they are going to do.
 - **The Soldier.** If they spoke for the dozen at the fish market, he knows it, and he steps out first. If they
   let the dozen be taken, he waits in the alley until the last moment. A table that noticed his word in the lane
-  knows how to stop him.
+  knows how to stop him. And if he trusted them on the stair below the Tortoise Bath, his nine stay still on one
+  word from any of the six; if he did not, they stay still only on his.
 - **The Anchor.** If they gave the boy back, he will take a word from one of them, once. If they handed the boy
   over, he takes none.
 - **Yuu,** if he was freed, is on a roof above the street with his brush, watching. If he is in a cell, he is not.
@@ -13383,6 +13547,7 @@ and the secrets keep the times their records give them.)
 | What irregular means | *What he told them*; *what they asked that he could not answer* | The tarp; Book Two, where he answers every question in order |
 | Visiting Day | *The visitors*, by name; *the question:* **asked at home**; *Taka* | Close to home, in Chapter Seven |
 | The tarp | For each: **the new machine**, or **their own**; *the fitter at the door*; *the machine that turned* | The mark to level 6; the first walk, in Book Two; the Gathering; the night she takes the ship |
+| The Soldier's word | *The word:* **heard**, on the stair or by the post; *how it ended:* **stopped by a life**, **won**, **lost**, or **not met**; *what they carried:* **as they were**, or **armed**, and whether anybody fired; *his trust:* **given**, or **withheld**; *his face* | Getting there first; Bell Street; Book Three |
 | Getting there first | *Who goes where*; *Vetch:* **defied**, or **obeyed**; *the message*; *the rounds* | Bell Street; Out From Under |
 | Bell Street | **Held**, or **did not hold**, and if not, who fired first and the hurt; *each party*; *the knight*; *the rounds:* **counted back in**; *the warehouse:* **saved**, or **emptied**; *the small square:* **still**, or **wrecked**; *the broom's last word* | Out From Under; the opening of Book Two; everything after it |
 | Out From Under | *The line:* **changed**, or **hardened**, and the word on the form; *Vetch*; *the roster* | Book Two; the plan for emptying the city, in Book Four |
@@ -14077,7 +14242,8 @@ gone mad. Then it finds the six, who are officers now.
   sent her there, and then the six must write to her, or go.
 - **The Young One has one of the new machines,** the one nobody woke at the tarp, or a seventh if all six were
   taken. That kind of machine can mean almost any strength, so he is as dangerous as the story needs him to be.
-- **The Soldier's word.** Anybody who noticed it in a lane behind the tram depot knows how he is stopped.
+- **The word that stops the Soldier.** Anybody who noticed it, in a lane behind the tram depot or on a stair of
+  the Slope, knows how he is stopped.
 - **Section Four and the Lance.** Allies or rivals, as the ready room and the Works Yard left them. Captain
   Oshiro's Lance has never fired a shot, and in this Book it is asked to.
 - **The Home, and its letters.** Every letter the camps send home crosses Mr. Pell's desk. A table that broke open

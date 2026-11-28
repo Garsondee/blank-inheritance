@@ -16,7 +16,7 @@ what `DEPTH.md` says. Nothing here was taken from the old plot.
 kind: person
 names: Hyuck | Hyuck Bonebox | the Test Pilot | the Harbour Gnoll
 is: A founder: a gnoll, who talks to his ancestors. On the island he is the Test Pilot.
-told: P1.7, P1.12/what-the-night-left-behind, P1.13/the-test-pilot, B1.C3.E5.S2, P1/hyuck-the-test-pilot
+told: P1.7, P1.12/what-the-night-left-behind, P1.13/the-test-pilot, B1.C3.E5.S2, P1/hyuck-the-test-pilot, B1.C4.E8.S4
 
 ## rupiah · Rupiah
 kind: person
@@ -28,7 +28,7 @@ told: P1.7, P1.9, B1/the-people-of-book-one, B1.C3.E5.S6, P1/rupiah-the-administ
 kind: person
 names: Shucks | Shucks Mord | Doctor Mordant | Mordant
 is: A founder: a skeleton with a doctor's hands. On the island he is Doctor Mordant, head of Medical.
-told: P1.7, P1.13/the-machines-nobody-could-wake, B1/the-gallery, B1.C1.E1.S3, P1/shucks-doctor-mordant, B1.C4.E7.S3
+told: P1.7, P1.13/the-machines-nobody-could-wake, B1/the-gallery, B1.C1.E1.S3, P1/shucks-doctor-mordant, B1.C4.E7.S3, B1.C4.E8.S1, B1.C4.E8.S4
 
 ## rand · Rand
 kind: person
@@ -156,7 +156,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4, B1.C3.E5.S5
 kind: person
 names: Hulda Brack | Brack
 is: A minotaur, who runs the machine shop.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E2.S5
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E2.S5, B1.C4.E8.S4
 
 ## nobu · Nobu
 kind: person
@@ -364,7 +364,7 @@ told: B1/the-people-of-book-one, B1.C3.E6.S1, P1/kiri, B1.C4.E7.S5
 kind: person
 names: the Soldier | Kuze
 is: One of Manako's four lieutenants: once a Directorate instructor.
-told: B1/the-people-of-book-one, B1.C3.E6.S3, P1/the-soldier
+told: B1/the-people-of-book-one, B1.C3.E6.S3, P1/the-soldier, B1.C4.E8.S5
 
 ## fixer · The Bookkeeper
 kind: person
@@ -1025,7 +1025,7 @@ told: B1/the-hall-of-names, B2.C5/the-two-hundredth-reading
 kind: place
 names: the Tortoise Bath
 is: A public bath on the Slope.
-told: B1/the-tortoise-bath
+told: B1/the-tortoise-bath, B1.C4.E8.S5
 
 ## night-tram · The night tram
 kind: place
@@ -1160,7 +1160,7 @@ told: P1.12/what-the-night-left-behind, B1.C1.E2.S2
 kind: thing
 names: the Laughing Stock
 is: The worst prototype on the island, which only the Test Pilot will sit in.
-told: B1.C3.E5.S2
+told: B1.C3.E5.S2, B1.C4.E8.S4
 
 ## count-book · The count book
 kind: thing

@@ -494,11 +494,11 @@ wants: Nobody dead, ever again.
 fears: A count that is no longer nought.
 would-rather-not: Kill. Leave a stranger in danger. Rob.
 knows: The manual that those recruits were never taught: he wrote some of it. Who taught them to walk. *After the fortnight:* That a dozen of his knelt in a market the day before, against his word, and did not think he meant a prayer. *After the refit week:* That there will be too many guns in that street, and that the old man will not call it off.
-next: Comes for the six once more, in the last week, in the lanes of the Slope, to tell them in the only way he knows to keep their guns off the Slope on the fourteenth (the Soldier's word, Episode Eight).
-see: The Soldier's word.
+next: On the Sunday of the last week, sends Section Nine an envelope and meets the six on a shuttered stair below the Tortoise Bath, to tell them in the only way he knows to keep their guns off the Slope on the fourteenth (the Soldier's word, Episode Eight).
+see: An envelope at the gate on Visiting Day, and nine people on a shuttered stair that night (the Soldier's word).
 change: A life put in his way ends any fight with him.
-sway: What they carry, and what they say, in the lane.
-at: B1.C4/the-world-answers, B1.C4.E8.S6, B1.C4/bell-street
+sway: What they carry, and what they say, on the stair, and whether a door on the Slope will open for them.
+at: B1.C4/the-world-answers, B1.C4.E8.S5, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 ## V-anchor · The Anchor
