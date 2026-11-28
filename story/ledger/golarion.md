@@ -57,7 +57,7 @@ source: https://pathfinderwiki.com/wiki/Test_of_the_Starstone
 
 ## G-minkai · Minkai
 published: An empire of Tian Xia, on the far side of the world from the Inner Sea, between the Okaiyo Ocean and the Xidao Gulf. Its capital is Kasai. Its five imperial families are said to have been blessed by the goddess Shizuru about the year 100. A shogunate ruled from 112, and the empire of today was formed in 3619. The name is spelt Minkai.
-ours: Kurose is ours: the published page for Minkai names no such place. In this story it is a fishing village on Minkai's coast, named by the gods in 4725, which became the city. Minkai's court gave the Directorate the Rock in 4771, on one condition. The Empress's bell on the hill is Shizuru's.
+ours: Kurose is ours: the published page for Minkai names no such place. In this story it is a fishing village on Minkai's coast, named by the gods in 4725, which became the city. Minkai's court gave the Directorate the Rock in 4771, on one condition. The Empress's bell on the hill is Shizuru's. Minkai is isolationist, and the Directorate is a thorn in its side: it was allowed the Rock only because it told the court the truth, that Kurose would be the site of the next eruption of exotic matter (C154). Minkai's fey and kami live inside its society, and are treated with more respect than elsewhere, so tensions are low, except where industry wounds the edge of the First World (C148).
 source: https://pathfinderwiki.com/wiki/Minkai
 
 ## G-calendar · The calendar

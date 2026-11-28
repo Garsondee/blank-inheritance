@@ -235,9 +235,9 @@ in: S-evangeline, B3.C12/the-empty-cradle
 status: fixed
 
 ## D33 · The Rock rose in fire, and was a forbidden island
-says: The Rock burst out of the sea in one violent eruption of black volcanic glass. The coast took it for a forbidden island, and drew the wrong conclusions when strangers arrived and camped on it
+says: The Rock burst out of the sea in one violent eruption of black marble, as glassy as obsidian: an unusual stone, and effectively fictional (C154). The coast took it for a forbidden island, and drew the wrong conclusions when strangers arrived and camped on it
 topic: kurose
-from: N036
+from: N036, C154
 in: E-rock-erupts, E-coast-war
 status: fixed
 
@@ -1513,4 +1513,11 @@ says: In Episode Five, at Captain Oshiro's request, the Duty Lance holds an exer
 topic: kurose
 from: C144
 in: B1.C3.E5.S5, B1.C3/the-world-answers, B1.C4/bell-street
+status: fixed
+
+## D194 · Her ideas are kept by standing order, organized, summarized, and with their depth
+says: A standing order: her story ideas are kept as a record, organized and summarized, so that it stays logically ordered and does not grow too big, and each is written to preserve the idea's depth and complexity, its implications, and how it might shake up events, so that it can be rebuilt later without losing anything important. Where its place in the story is certain, it goes in as a scene; otherwise it is kept as a note. The record is DEPTH.md's last section, Kept for later (D174), grouped by subject, with her words quoted where they matter and checked; her full words stay in the rants archive and her story talk.
+topic: method
+from: C154
+in: doc:DEPTH.md, doc:ledger/PROTOCOL.md
 status: fixed

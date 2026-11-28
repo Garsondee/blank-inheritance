@@ -891,9 +891,8 @@ told: P1.15
 ## rock · The Rock
 kind: place
 names: the Rock | the black island
-is: The black island of volcanic glass at Kurose, over the second ship.
+is: The black island of marble, as glassy as obsidian, at Kurose, over the second ship.
 told: P1.3, P1.5
-not: black marble
 
 ## shaft · The Shaft
 kind: place

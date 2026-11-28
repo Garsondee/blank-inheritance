@@ -143,3 +143,5 @@
 - 2026-11-26 · C138: a mitflit recruit counts as one of Golarion's own peoples, the one exception to her rule of 26 September (D191) · added D191 · changed none · removed none
 
 - 2026-11-26 · C144: D192, Playing the enemy, ruled to stand by the Boss · added D192 · changed none · removed none
+
+- 2026-11-28 · C154: her answer of 28 November. The Rock is black marble, like obsidian (D33, as changed); her standing order keeps her ideas in Kept for later (D194). · added D194 · changed D33 · removed none
