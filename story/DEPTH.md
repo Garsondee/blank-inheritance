@@ -4504,10 +4504,27 @@ its causeway. It is on the screen while the table gathers, and nobody is told th
 everybody is in, the screen leaves Kurose, and before anybody plays a recruit the table is shown one picture.
 Nobody is told where it is, or when.
 
-It is first light, on the longest day of the year. In the fields under the walls of a great city there is a
-crater, and it is still warm. The ground in it has turned to glass. For seventeen days there has been a sound in
-the world like a river going over a weir, and this morning it has stopped. Across the fields, every tower in the
-city is ringing its bells at once.
+It is first light, on the longest day of the year. An island lies in a warm sea, green and gold, with a spine of
+hills and white roads between its villages. The roads are empty. In the fields the wheat lies flattened in long
+curves, as if a great hand had smoothed it the wrong way. Here and there a village has lost its roofs, and a
+church its tower.
+
+For seventeen days a storm has crossed this island under a clear sky. It was a wheel of light and wind as tall as
+a hill, turning on itself and roaring like a forge with its doors thrown open. It tore hedges out by the roots,
+and it changed its road without warning. The priests and wizards who tried to hold it had to stand close to do it,
+and it dragged them in, one after another. This morning the island is still.
+
+Across the fields stands a city so big that its walls run out of sight in both directions. Above the walls rise
+more towers than anybody could count, and on every one of them the bells are ringing, all at once. For seventeen
+days nobody could hear them over the storm.
+
+Under the walls, in the fields, there is a crater. Beside it a temple stands with its doors open and its garden
+burned black. The crater is still warm. The ground in it has turned to glass, smooth and dark, and the dawn lies
+on it like water.
+
+(Where and when, for you. It is the Isle of Kortos, on the twenty-first of Sarenith, 4721, and the city is
+Absalom; the temple is Sarenrae's, where she held the rift (Part One, section 8). Nobody says either name. The
+four old players knew this island in their own campaign, and may know it by its look: let them, and say nothing.)
 
 Six people are standing on the rim. Four of them stand together: one huge and stooped, in a long coat of
 horsehide; one tall; one very thin; one very small. The other two stand a little apart, in borrowed coats, and
@@ -4518,10 +4535,17 @@ looking at their own hands. Nothing about them rests on who they are until you h
 
 The one in horsehide goes down into the crater alone.
 
-The player who played him in your old campaign, Steve, has been asked beforehand, and has five lines on a screen
-that nobody else can see. Go down. Find what is left of it. Pick it up. Look back at your friends. Put it in your
-coat. He may do it however he likes, and he may add one thing of his own (Handout · Steve's five lines). If Steve
-is not at the table, you tell the gnoll yourself, and nobody adds a thing.
+**Steve's five lines.** Steve, who played him in your old campaign, has been asked beforehand, and has five lines
+on a screen that nobody else can see (Handout · Steve's five lines). These are their words:
+
+- Go down.
+- Find what is left of it.
+- Pick it up.
+- Look back at your friends.
+- Put it in your coat.
+
+Steve says aloud, in his own words, what the gnoll does at each line. That is all he is asked to say. He may play
+it however he likes and add one thing of his own, and whatever he adds is true from then on.
 
 What is left is at the very bottom, in the glass: a dark bead with a violet heart, about the size of a plum stone.
 It is warm. Nothing else remains of the thing that crossed an island.
@@ -4530,18 +4554,14 @@ Then the opening titles play, and Scene 1 begins: the mind's eye comes back to t
 first words anybody says in it come from every kitchen wireless: two hundred years since a rift opened on the far
 side of the world, and four heroes closed it.
 
-(Why it opens here. It is a cold open of pure mystery, told by you, which asks nothing of your two new players,
-with one old player prepared in advance and five lines on a screen. It ends on the discovery of something crucial,
-and then the story moves to Kurose. The bead is that discovery for four reasons (D167). It is a mystery to all six
-of your players, because your old table never played these days: their campaign ended before the last portal. It
-turns the first words of Scene 1 into a cover story, because the table has just watched one of the four heroes put
-the rift in his pocket. The two who stand apart are your two new players' own characters from the past, shown to
-them most of a year before they know it. And it is the campaign's last picture as well as its first: that bead is
-the door that everybody comes home through.)
-
-(On purpose. Five of your players watch while one old player acts. It is five minutes, told by you as a mystery,
-and it asks nothing of anybody but Steve, who has his five lines in advance; everybody plays a recruit by the end
-of Scene 1 (D167, D99).)
+(Why it opens here. It is a cold open of pure mystery, told by you, which asks nothing of your two new players and
+nothing of anybody but Steve, who has his five lines in advance; everybody plays a recruit by the end of Scene 1
+(D99). It ends on the discovery of something crucial, and then the story moves to Kurose. The bead is that
+discovery for four reasons (D167). It is a mystery to all six of your players, because your old table never played
+these days: their campaign ended before the last portal. It turns the first words of Scene 1 into a cover story,
+because the table has just watched one of the four heroes put the rift in his pocket. The two who stand apart are
+your two new players' own characters from the past, shown to them most of a year before they know it. And it is
+the campaign's last picture as well as its first: that bead is the door that everybody comes home through.)
 
 (What it is, for you. It is what was left when the flower was broken: the first rift, crushed and not destroyed,
 as Part One, section 8, tells. Everybody it took is behind it. History says that the rift was either destroyed or
@@ -4556,23 +4576,20 @@ clergy believe that a rift unmakes souls. So the four kept it, and said nothing,
 opened. It is the first secret they keep from the people who keep secrets.)
 
 (Ways it can go, and what to do.
-- **Steve has the gnoll do something the lines do not say:** speak, hesitate, show it to the others, nearly throw
-  it back. Let him. The five lines still happen, in his way, and whatever he adds, the bead ends in the coat,
-  because it is in the coat for two hundred years. If the gnoll speaks, he names nobody, and says nothing of what
-  the bead is.
+- **Steve goes beyond the lines.** Whatever he adds, the bead ends in the coat, because it is in the coat for two
+  hundred years. If the gnoll speaks, he names nobody, and says nothing of what the bead is.
 - **An old player says a name aloud.** Four of your players will know their old characters by their shapes. It
-  costs little: the founders are famous, and the mind's eye keeps their names back for effect, not as a secret. Ask
-  your old players beforehand to keep the names to themselves if they can, and let it go if they cannot.
-- **A new player asks who they are, or where this is.** The answer is: you will see.
-- **Steve is not at the table.** You tell the gnoll yourself, from the five lines, and nobody adds a thing.)
+  costs little: the founders are famous, and the mind's eye keeps their names back for effect, not as a secret.
+  Ask your old players beforehand to keep the names to themselves if they can, and let it go if they cannot.
+- **A new player asks who they are, or where this is.** The answer is: you will see.)
 
 The opening titles come between this and Scene 1, kept, and made new (D165).
 
 **To run it.** Five minutes.
 
 - **Levers.** None for the table. For one player: how a gnoll picks up the end of the world.
-- **Landings.** *What he added.* Write it down. It is true from now on, and it is read again in Flashback 8, and
-  wherever the bead is next seen.
+- **Landings.** *What Steve added,* if anything: write it down. It is read again in Flashback 8, and wherever the
+  bead is next seen.
 - **Kept back.** Names, the bead and the place: nobody is named, nobody says what the bead is or where this is,
   and the two who stand apart are not explained. The cold open is a mystery to all six of your players (D99), and
   the bead waits for Flashback 8 (S-bead).
@@ -4580,7 +4597,7 @@ The opening titles come between this and Scene 1, kept, and made new (D165).
 **The mechanics.** An arrival, told by the GM · level 8 · PF2E · six players
 
 - **Handout · Steve's five lines.** Before the evening, to Steve alone, on a private screen.
-  - **What it does.** A key: the gnoll's few moments, which Steve plays, and what he adds is true from then on.
+  - **What it does.** A key: the gnoll's few moments, which Steve plays.
 - **Knows · The old players.** The four old players know their own characters on the rim by their shapes, with no
   roll; they keep the names to themselves if they can.
 - **Pays.** Nothing in the rules. The cold open pays wonder, and one old player's moment.
