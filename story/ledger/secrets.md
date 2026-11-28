@@ -75,7 +75,7 @@ holders: the four · the senior Directorate · the Council · Evangeline · Bald
 table: B2.C8/down
 six: B2.C8/down
 world: B4.C13/a-city-that-knows
-roads: B1.C2/the-world-answers, B1.C4/the-world-answers, B1.C4/the-ready-room, F6, B3.C12/three-parties-underground, B3.C12/the-empty-cradle
+roads: B1.C2/the-world-answers, B1.C4/the-world-answers, B1.C4.E7.S1, F6, B3.C12/three-parties-underground, B3.C12/the-empty-cradle
 pays: The Directorate guards the wrong door: by the end of Book Three the cradle is empty, and the fitter is not surprised. And when the city learns what was kept beside it, the island loses what trust it had left.
 rests: E-first-on-the-rock, E-second-vial
 mark: ◆ C150, C151 (the warning, her words of 24 October)
@@ -87,7 +87,7 @@ holders: the four · a few in the Directorate · Baldwin · Evangeline.
 table: B2.C8/the-grey-building
 six: B3.C12/the-empty-cradle
 world: B4.C14/the-waking
-roads: B1.C2.E3.S4, B1.C4/the-scrapyard, B2.C8/the-grey-building, F6, B3.C12/the-empty-cradle, B4.C14/the-waking, B1.C3.E6.S4
+roads: B1.C2.E3.S4, B1.C4.E7.S6, B2.C8/the-grey-building, F6, B3.C12/the-empty-cradle, B4.C14/the-waking, B1.C3.E6.S4
 pays: The Waking. They have never met one of their own kind who lies.
 rests: E-sleepers-seal, E-first-on-the-rock, E-old-hands
 mark: ◆ D16, D52 · ◇ three thousand; forty-one
@@ -241,7 +241,7 @@ holders: Evangeline · the keeper.
 table: B2.C7/founding-day
 six: B3.C11/a-name
 world: B4.C14/the-ransom
-roads: B1.C1.E1.S7, B1.C3.E6.S6, B1.C4/the-reopening-rally, B2.C7/founding-day, B3.C9/the-audit, B3.C11/a-name
+roads: B1.C1.E1.S7, B1.C3.E6.S6, B1.C4.E7.S5, B2.C7/founding-day, B3.C9/the-audit, B3.C11/a-name
 pays: He walks up the hill and offers the gods a saviour, at a price. Then the six fight his machine.
 rests: E-reported-dead, E-croglang-comes-east, E-croglang-works
 mark: ● alive, and trading as Croglang · ◇ the works; the false notice of his death; the three generations, and the firm's own story of its name
@@ -301,7 +301,7 @@ holders: Baldwin. Nobody else.
 table: B4.C15/the-rug
 six: B4.C15/the-rug
 world: B4.C15/the-rug
-roads: B1.C1.E1.S4, B1.C1.E1.S9, B1.C2.E3.S4, B1.C4/the-scrapyard, B1.C4/getting-there-first, B2.C6/the-gathering, B3.C10/in-proof, B3.C12/the-empty-cradle, B4.C13/the-stone, B4.C15/the-rug, B1.C2.E4.S6, B1.C3.E5.S1, B1.C4/the-tarp, B2.C8/the-grey-building, B1/the-spoil-heap
+roads: B1.C1.E1.S4, B1.C1.E1.S9, B1.C2.E3.S4, B1.C4.E7.S6, B1.C4.E8.S6, B2.C6/the-gathering, B3.C10/in-proof, B3.C12/the-empty-cradle, B4.C13/the-stone, B4.C15/the-rug, B1.C2.E4.S6, B1.C3.E5.S1, B1.C4.E8.S4, B2.C8/the-grey-building, B1/the-spoil-heap
 pays: The rug. Then the chase, and the return, where she can be saved by somebody telling her that she is right.
 rests: E-evangeline-found, E-evangeline-hired, E-certifying-fitter, E-benefactor
 mark: ◆ D17, D18, D32, D71, D86, D88, D103, D104 · ◇ thirty-six years; the live rounds; the fuel that opens the hull; that she saw the rift coming
@@ -313,7 +313,7 @@ holders: Baldwin · Mr. Pell. The mayor does not look closely at his tips, and M
 table: B2.C7/founding-day
 six: B3.C9/the-audit
 world: never
-roads: B1.C2.E3.S7, B1.C3.E5.S7, B1.C3.E6.S2, B1.C4/the-scrapyard, B1.C4/the-reopening-rally, B1.C4/the-booking-office, B2.C7/founding-day, B3.C9/the-audit, B1/the-count-book
+roads: B1.C2.E3.S7, B1.C3.E5.S7, B1.C3.E6.S2, B1.C4.E7.S6, B1.C4.E7.S5, B1.C4.E8.S2, B2.C7/founding-day, B3.C9/the-audit, B1/the-count-book
 pays: Each raid has a third answer that keeps a gang its own master, and its boss then owes the six. A table that found the third answers has an underworld that will talk in Book Three.
 mark: ◆ D09, N026 · ◇ the broom, Mr. Pell, and new management
 strike: The raids are what they seem, and the gangs stay as they are.
@@ -325,7 +325,7 @@ holders: the mayor · Dry Jiro, who knows that City Hall pays for his tallies, a
 table: B1.C2.E3.S7
 six: B1.C2.E3.S7
 world: B4.C15/the-city-empties
-roads: B1/the-mayors-lifeboat, B1.C2.E3.S7, B1.C4/the-reopening-rally, B2.C7/founding-day, B4.C15/the-city-empties
+roads: B1/the-mayors-lifeboat, B1.C2.E3.S7, B1.C4.E7.S5, B2.C7/founding-day, B4.C15/the-city-empties
 pays: What the six did at the tug yard decides whether the Salt Dogs' tugs are at the quay on the day the city empties. Telling Mr. Ibuki is the honest thing, and Mr. Pell hears it at his next lunch.
 mark: ◆ D130 · ◇ the half of the plan on Vetch's desk
 strike: The mayor is only a showman, and the tugs are only a gang's.
@@ -351,7 +351,7 @@ holders: Manako, who has seen it and half understands it · his circle · the ch
 table: B3.C11/four-directions
 six: B3.C11/four-directions
 world: B3.C10/lenses
-roads: B1.C4/the-discredited-papers, B2.C6/look-up, B2.C6/the-flower, B2.C6/two-small-things, B2.C8/the-line-on-the-map, B2.C8/down, B3.C10/lenses, B3.C11/four-directions, B1.C2.E4.S3, B1/a-back-street-show, B1.C3.E5.S5
+roads: B1.C4.E7.S4, B2.C6/look-up, B2.C6/the-flower, B2.C6/two-small-things, B2.C8/the-line-on-the-map, B2.C8/down, B3.C10/lenses, B3.C11/four-directions, B1.C2.E4.S3, B1/a-back-street-show, B1.C3.E5.S5
 pays: The ship needs eyes. The stray can become them, and the last scene is asking it to call the rest home.
 rests: E-watcher-born, E-swarm-gathers, E-swarm-drifts, E-swarm-arrives
 mark: ● the Watcher · ◆ D51, D29
@@ -375,7 +375,7 @@ holders: nobody. Manako noticed the noughts forty years ago, and never knew why.
 table: B1.C4/bell-street
 six: B1.C4/bell-street
 world: never
-roads: B1.C1.E1.S5, B1.C1.E1.S8, B1.C1.E2.S7, B1.C2.E3.S2, B1.C2.E4.S2, B1/the-night-tram, B1.C3.E6.S1, B1.C4/the-discredited-papers, B1.C4/bell-street, B1.C2.E4.S6
+roads: B1.C1.E1.S5, B1.C1.E1.S8, B1.C1.E2.S7, B1.C2.E3.S2, B1.C2.E4.S2, B1/the-night-tram, B1.C3.E6.S1, B1.C4.E7.S4, B1.C4/bell-street, B1.C2.E4.S6
 pays: At Bell Street somebody finally does what it asks, and it stops. At the Second Impact all twenty ring, nineteen stop, and it goes on.
 rests: E-hill, E-six-changes, E-envoy-dawnflower, E-envoy-dawn-bell
 mark: ◆ D13, D69, D72 · ◇ its history since Whale Night; the blind day
@@ -399,7 +399,7 @@ holders: Manako · Kiri and the Soldier, who were there · Hori · the police fi
 table: B1.C2.E4.S2
 six: B3.C11/four-directions
 world: B1.C4/bell-street
-roads: B1.C1.E1.S2, B1.C1.E1.S8, B1.C2.E3.S2, B1.C2.E4.S2, B1/the-night-tram, B1.C4/the-booking-office, B1.C4/bell-street, B3.C11/four-directions
+roads: B1.C1.E1.S2, B1.C1.E1.S8, B1.C2.E3.S2, B1.C2.E4.S2, B1/the-night-tram, B1.C4.E8.S2, B1.C4/bell-street, B3.C11/four-directions
 pays: Bell Street is played on its anniversary, in front of the man it was done to.
 rests: E-envoy, E-envoy-doll, E-envoy-shot, E-two-trials
 mark: ● the Envoy · ◆ D56, C141 (that Hori heard the Dawnflower)
@@ -411,7 +411,7 @@ holders: the visitors, each a part of it.
 table: B2.C8/down
 six: B2.C8/down
 world: never
-roads: B1.C2.E3.S7, B1.C4/the-reopening-rally, B2.C8/the-line-on-the-map, B2.C8/down, B1/the-paper-lantern
+roads: B1.C2.E3.S7, B1.C4.E7.S5, B2.C8/the-line-on-the-map, B2.C8/down, B1/the-paper-lantern
 pays: Every port of call in Book V starts as a neighbour's trouble.
 rests: E-second-call, E-visitors, E-second-helping
 mark: ● the call · ◆ D19, D68
@@ -449,7 +449,7 @@ holders: his four lieutenants (Kiri, the Soldier, the Anchor and Mr. Nezu) · hi
 table: B2.C7/the-corner-table
 six: B2.C7/the-corner-table
 world: B3.C12/the-list
-roads: B1.C1.E1.S8, B1.C4/the-discredited-papers, B1.C4/the-booking-office, B1.C4/getting-there-first, B1.C4/bell-street, B2.C7/the-corner-table, B3.C12/the-list, B1.C2.E3.S6, B1.C2.E3.S5
+roads: B1.C1.E1.S8, B1.C4.E7.S4, B1.C4.E8.S2, B1.C4.E8.S6, B1.C4/bell-street, B2.C7/the-corner-table, B3.C12/the-list, B1.C2.E3.S6, B1.C2.E3.S5
 pays: Three stages: suspect, know, name. He is found out by a question that he answers truthfully. Asked too soon, by a table that turned his own question aside, he says no, and that is a lie it can catch.
 rests: E-congress, E-shigure-an, E-column
 mark: ● he founded Cicada · ◆ D127: he lies if he needs to, and is right about what he has seen · ◇ the three stages; when he lies, for whom, and his one tell
@@ -461,7 +461,7 @@ holders: Manako's other lieutenants (Kiri, the Soldier, the Anchor and Mr. Nezu)
 table: B3.C12/the-list
 six: B3.C12/the-list
 world: B3.C12/the-list
-roads: B1.C1.E1.S10, B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C3, B1.C3.E5.S1, B1.C3.E6.S3, B1.C3.E6.S5, B1.C4/the-ready-room, B1.C4/bell-street, B2.C6/look-up, B3.C10/lenses, B3.C12/the-list, B1.C2.E4.S3, B1.C2.E3.S3, B1.C2.E3.S8, B1.C2.E4.S7, B1.C4/the-second-queue, B1/the-night-tram, B1/the-harbour-kinema, B1.C3.E5.S5
+roads: B1.C1.E1.S10, B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C3, B1.C3.E5.S1, B1.C3.E6.S3, B1.C3.E6.S5, B1.C4.E7.S1, B1.C4/bell-street, B2.C6/look-up, B3.C10/lenses, B3.C12/the-list, B1.C2.E4.S3, B1.C2.E3.S3, B1.C2.E3.S8, B1.C2.E4.S7, B1.C4.E7.S3, B1/the-night-tram, B1/the-harbour-kinema, B1.C3.E5.S5
 pays: He is the answer to how a cult knows the name of their section.
 mark: ● the Young One · ◆ D91 · ◇ the Duty Lance; his name; the trail
 
@@ -472,7 +472,7 @@ holders: Nobu · Manako · the doctor, from Chapter Four.
 table: B3.C9/the-audit
 six: B3.C9/the-audit
 world: never
-roads: B1.C1.E1.S2, B1.C1.E1.S6, B3.C9/the-audit, B1.C1.E1.S11, B1.C3.E6.S2, B1.C4/the-cells, B1.C2.E3.S4, B1/the-spoil-heap
+roads: B1.C1.E1.S2, B1.C1.E1.S6, B3.C9/the-audit, B1.C1.E1.S11, B1.C3.E6.S2, B1.C4.E7.S2, B1.C2.E3.S4, B1/the-spoil-heap
 pays: Every repair the six rely on depends on him.
 rests: E-inert-12-opened, E-inert-12-dawnflower
 mark: ● the lab boy · ◇ that he pays for the still · ◆ D138: the slip, and that nothing came from the stores
@@ -484,7 +484,7 @@ holders: the Anchor · two or three of his crew.
 table: B3.C12/the-list
 six: B3.C12/the-list
 world: B3.C12/the-list
-roads: B1.C2.E4.S5, B1.C4/the-booking-office, B1.C4/bell-street, B3.C12/the-list
+roads: B1.C2.E4.S5, B1.C4.E8.S2, B1.C4/bell-street, B3.C12/the-list
 pays: At Bell Street the first name on it is standing at the end of the street. In Book Three the hunt becomes a rescue.
 mark: ◇ that the Anchor keeps it, and that Hori is first on it
 
@@ -497,7 +497,7 @@ holders: Doctor Mordant · Rand · Anabala · Evangeline, who read the sheet.
 table: B2.C6/the-gathering
 six: B2.C6/the-gathering
 world: never
-roads: B1.C1.E1.S3, B1.C2.E3.S1, B1.C4/the-second-queue, B1.C4/what-irregular-means, B1.C4/the-tarp, B2.C6/the-gathering, B1/the-night-ward, B1/home-and-the-tea-house
+roads: B1.C1.E1.S3, B1.C2.E3.S1, B1.C4.E7.S3, B1.C4.E8.S1, B1.C4.E8.S4, B2.C6/the-gathering, B1/the-night-ward, B1/home-and-the-tea-house
 pays: The pilots the city has waited for are distant kin of the people it looks through.
 rests: E-gen-two, E-marker-found
 mark: ● the marker · ◆ D96: not chosen, and the marker is common; D97: the screening is new
@@ -509,7 +509,7 @@ holders: Anabala · the fitter · Baldwin.
 table: B2.C6/the-gathering
 six: B2.C6/the-gathering
 world: never
-roads: B1.C4/the-tarp, B2.C5/the-fitters-questions, B2.C6/the-gathering, B1.C4/what-irregular-means, B4.C15/the-rug
+roads: B1.C4.E8.S4, B2.C5/the-fitters-questions, B2.C6/the-gathering, B1.C4.E8.S1, B4.C15/the-rug
 pays: The fitter's private wound: she was asked once, and the asking was taken back. Anabala's to confess. And the root of the quarrel between the two.
 rests: E-gen-two
 mark: ◆ D66, D97, D106 · ◇ that the machine turns its head at the tarp; that Baldwin was glad
@@ -521,7 +521,7 @@ holders: Anabala · the Council, and through it some very powerful people across
 table: B2.C6/the-gathering
 six: B2.C6/the-gathering
 world: B5.C20/bell-street-again
-roads: B1.C1.E1.S5, B1.C3.E5.S3, B1.C4/the-tarp, B2.C6/the-gathering, B2.C7/founding-day, B5.C20/bell-street-again
+roads: B1.C1.E1.S5, B1.C3.E5.S3, B1.C4.E8.S4, B2.C6/the-gathering, B2.C7/founding-day, B5.C20/bell-street-again
 pays: The fitter's grievance has a second author, and it is a founder. At the end the founders' picture can be painted again, with a mitflit in it.
 rests: E-sitting, E-gen-two
 mark: ◆ D107, D109 · ◇ the picture; that the six learn it at the Gathering; the Gauntlight as the Council's cover

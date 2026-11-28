@@ -2251,6 +2251,7 @@ their secrets, is in the profile of the four founders, above.
 - The machines nobody could wake, in section 13 (Part One)
 - Book I: The gallery
 - Book I, Episode One: Intake Medicals
+- Book I, Episode Seven: The second queue
 
 <!-- /built -->
 
@@ -2440,6 +2441,7 @@ decides what to do about it.
 
 - Book I: The people of Book One
 - Book I, Episode Six: Kiri's card, and her show
+- Book I, Episode Seven: The reopening rally
 
 <!-- /built -->
 
@@ -2728,6 +2730,7 @@ the city, under the roof of Sarenrae's temple, with the island's honest archive,
 **Where the story tells it.**
 
 - Book I: The people of Book One
+- Book I, Episode Seven: The discredited papers
 - Book III, Chapter 11: The arm
 
 <!-- /built -->
@@ -2771,6 +2774,7 @@ the city, under the roof of Sarenrae's temple, with the island's honest archive,
 - Book I: The people of Book One
 - Book I, Episode One: Kit Issue
 - Book I, Episode Three: The stores audit
+- Book I, Episode Seven: The cells
 
 <!-- /built -->
 
@@ -2816,6 +2820,7 @@ tanuki and a kitsune, the two great tricksters of the old stories, and both of t
 
 - Book I: The mayor's lifeboat
 - Book I: The people of Book One
+- Book I, Episode Seven: The reopening rally
 
 <!-- /built -->
 
@@ -2866,6 +2871,7 @@ other of its two tricksters, and is being played as the mayor is.
 
 - Book I: The mayor's lifeboat
 - Book I: The people of Book One
+- Book I, Episode Seven: The scrapyard
 
 <!-- /built -->
 
@@ -2902,6 +2908,7 @@ other of its two tricksters, and is being played as the mayor is.
 
 - Book I: The landlord's broom
 - Book I: The people of Book One
+- Book I, Episode Seven: The scrapyard
 
 <!-- /built -->
 
@@ -3316,7 +3323,8 @@ get deeper, and not longer.)
 | Episode Four | The second week | 3 | The section that gets sent | 6 |
 | Episode Five | Monday to Wednesday of the refit week | 4 | The section that gets noticed | 5 |
 | Episode Six | The rest of that week | 4, then 5 | The section that gets noticed | 5 |
-| Chapter 4, which becomes Episodes Seven and Eight | One week | 5 | Duty Section | 7 |
+| Episode Seven | Monday to Wednesday of the last week | 5 | Duty Section | 3 |
+| Episode Eight | The rest of that week, to the fourteenth | 5 | Duty Section | 4 |
 | Episode Nine: Bell Street, and the Proof | One evening, and one in the past | 5, then 6 | | 4 |
 
 (Even at the slow end, the first two levels take six evenings, which you wanted to be fast, and each of the next
@@ -10467,7 +10475,7 @@ and the mill's gift is the first of them.
 
 ## Chapter 4 · Irregular
 
-*Up to seven evenings, and then Bell Street · level 5 · they get there first*
+*Two episodes, up to seven evenings, and then Bell Street · level 5 · they get there first*
 
 Section Nine is made Duty Section, in Section Four's place. They can send themselves to a contact, ask for files
 and question detainees. For the first time the where and the when are theirs.
@@ -10482,8 +10490,10 @@ And Wren tells them the truth, and will not choose for them.)
 
 **The chapter's question:** what does irregular mean?
 
-**How to deal it.** The week ends on a fixed evening, which is an anniversary. Before it there is a deck of ten.
-The ready room opens the week, and Getting there first closes it. Getting there first is planned from three
+**How it is cut.** The week is two episodes, and it ends on a fixed evening, which is an anniversary: the
+fourteenth, the Monday after Visiting Day. Episode Seven, Monday to Wednesday, opens with the ready room and ends
+with the scrapyard. Episode Eight, Thursday to the fourteenth, has Visiting Day on the last Sunday of term, and
+ends with Getting there first. Each says how its scenes are dealt. Getting there first is planned from three
 things: the discredited papers, the calendar in the booking office, and the walls that a boy has been painting.
 Two of them let the six plan the night; one, and Sumida trades; none, and the night still finds them (Getting
 there first says how). Liberty goes on every evening until the anniversary, and Nobu pays a hundred a day at the
@@ -10774,7 +10784,31 @@ knows the date the market will reopen before the mayor says it. A Tram Family re
 stop on an anniversary. A Back-Street Showman knows how Kiri sets a square. A mitflit recruit (D182) hears from
 the little ones that the dogs have left Bell Street, if they go where the little ones are.)
 
-### The ready room
+## Episode Seven · Duty Section
+
+*Monday to Wednesday of the last week · level 5 · six scenes*
+
+The brassard is theirs, and for three days the bell is Section Nine's to answer. The job comes with things that
+nobody on the island has handed them before: a bay that somebody else wanted, pegs in the Duty Lance's own ready
+room, the right to question whoever is in a cell, and a mayor who asks for them by name. And everybody in the city
+is getting ready for the same evening, each in their own way.
+
+**The episode's question:** who is getting ready for the fourteenth?
+
+(The answer, for you. Everybody, and no two of them are planning the same evening. The mayor hires a crowd to
+cheer and stewards to keep order, and a steelworks pays for both. Kiri books his square with a forged permit, to
+be seen. Mr. Pell wants four loader rigs for one night. Inspector Sumida plans a cordon. And forty years ago an
+old man worked out how to tell where the things will come, and the paper that says so is in the island's own
+archive, filed as discredited. A Duty Section is the one office in Kurose that goes everywhere, so only the six
+can see all of it.)
+
+**How to run it.** The order of the day is read at muster on Monday morning, and the ready room follows it. The
+second queue runs all week, and is met on whichever morning the six pass Medical. The cells fall on any day the
+six go down to them, ten minutes a cell. The discredited papers start whenever they read the green ink, and run
+across the days as research. The reopening rally is at noon on Tuesday, on the mayor's date. The scrapyard is the
+city's third request, and its raid on Wednesday evening ends the episode. Every evening ends with liberty.
+
+### Scene 1 · The ready room
 
 Six pegs in the Duty Lance's ready room, at the end of the row, under a board of every pilot who has ever worn the
 brassard. On the shelf of one locker there is a lens case. It is for his eyes, its owner says. He has the best
@@ -10782,6 +10816,16 @@ eyes on the island.
 
 (A crumb: the case. And if they ask anybody what Duty Section really means, it is Taka who tells them, with some
 awe.)
+
+The pegs go up after muster on Monday, where the order of the day is read out to every section at once. Section
+Nine is Duty Section, in Section Four's place, until further orders. The Duty Lance remains on the island, at five
+minutes for the Rock, whatever the count. Nobody on the parade ground says anything. Kage Ibuse looks at the sea.
+
+(Why now. The Deputy Director gave Section Nine the brassard on Sunday night, because two of Section Four's
+machines are in Brack's shop with the plates off, and Hulda Brack will not let Four walk on them. The pegs are
+Captain Oshiro's doing. Her Lance may not go into the city, and the Duty Section goes nowhere else, so she has
+given it the next best thing she has: a place in the Lance's own room, among its maps and its drills, where
+whatever the Lance knows is within reach.)
 
 The six have known three of the Lance's pilots since the week after the third day. **Captain Oshiro** knows
 exactly what six recruits in the island's leftovers did that her Lance has never done. She shakes each of them by
@@ -10794,6 +10838,15 @@ minutes for the Rock and never for the city: the most it sends to a call is one 
 Captain Oshiro why the Lance sits on a rock while recruits answer the city's calls, she gives them the island's
 answer, that the island comes first, and does not pretend to like it. That is the official half, and all she has
 been told. The true half is under the Rock (S-vial), and the six learn it on the ride down in Book Two.)
+
+(The rest of the Lance, in their own room. *Silver Heron* is first into it every morning, and has been for as long
+as anybody can remember. If one of the six told him on Tuesday that he always is, he comes in second this week, a
+minute behind one of them, and says nothing about it; Kessel notices, and for once says nothing either. *Iron
+Plum* has never found a tea bowl that suits Kessel, though he has been trying for years, and he asks the six to
+choose one. *Gale* has a photographer from the papers in to take the six's names going up on the board, and poses
+beside it. Kage, carrying Section Four's lockers past the door, does not look, and then does. And *Thimble*, who
+has not said a word since Tuesday, leaves a signed cigarette card on the shelf above the peg of whoever answered
+his question on the net. If nobody answered it, he does not look at them.)
 
 (If they turned Nozomi in. The Young One is perfectly civil to the six, as he has been since, and never easy. He
 shakes the hand of whoever reported her, and lets go first.)
@@ -10827,6 +10880,11 @@ the island from then on.)
 - **They left Section Four to itself at the Works Yard.** Kage does not say his line. Reika says it for him.
 - **They ask the Lance for something.** Oshiro gives them what she can: the Lance's maps of the old town, and its
   night-call drill. Kessel gives them his autograph, which nobody asked for.
+- **They ask Oshiro what she wrote on Tuesday.** She shows them the page. If they played the things as they really
+  are, it says that the things turn only on whoever strikes them, and under it, in another ink: *Asked to take
+  this into the city. Refused.* She says nothing about that, and does not need to.
+- **Nozomi was never turned in.** The provost's notice for her is on the Duty Section's board when they move in,
+  with its small reward, and Hanae watches them read it. What serving it does is in the cells.
 - **They tell the Young One the truth about what they would do.** He looks at them for a long moment, and says
   that is the right answer. It is repeated on the Slope word for word.
 - **They ask him which tea house.** He laughs, and says that there are a hundred on the Slope. Write down who
@@ -10848,83 +10906,25 @@ says something to Reika that she cannot answer.
 
 **To run it.** About twenty minutes.
 
-- **Levers.** How to take over somebody else's bay. What to say to Kage. Whether to ask the Lance for anything.
-  What to answer the Young One.
+- **Levers.** How to take over somebody else's bay. What to say to Kage. Whether to ask the Lance for anything:
+  its maps, its drill, Oshiro's notebook. A tea bowl for Kessel. What to answer the Young One. The notice on the
+  board, if Nozomi was never taken.
 - **Landings.** *Section Four:* **allies**, or **rivals**. Allies, they hold the small square for the six on the
   night of Bell Street. Rivals, they are sent there anyway, and do it by the book. *The Lance:* what each of the
   three made of them. *The case:* who noticed, and who asked. *His answer:* **asked which tea house**, or not.
+  *Oshiro's notebook:* **read**, or not.
 
-### The discredited papers
-
-A reference is left on their desk, in green ink. It leads to a forty-year-old paper in the archive, filed as
-discredited: a method for telling where *something* is paying attention. The animals leave. The air pressure
-drops. A radio hisses. In an appendix there is a table of test nights against the Bell Office's strips. On every
-night that the method found something, the count was nought. Under it the author wrote one line: *It comes where
-the hill is not listening, or the hill does not listen where it comes. I cannot yet tell which.*
-
-The paper has no author's name. But the handwriting in its margins is on a bill in somebody's pocket, from a tea
-house. The acknowledgements thank the instrument makers for the loan of a recorder, and the woman there remembers
-who borrowed it. And anyone who looked up the old man's name on the first day found a chemist, a congress and a
-disgrace, in 4882. And if a quartermaster promised somebody that he would go to the doctor, he has gone, and the
-doctor has a name: a slip a month, for crates that he never opened, for a man whom he once wronged. (From that
-night the doctor knows whose crates they are, and says nothing. Part One, section 13, The chemist, says why.)
-
-(This is the first half of how Manako is found out. Any two of those roads make it certain, and what they prove is
-exactly this and no more: the kind old man who helped them with a docket once wrote the best study ever made of
-where these things appear. Nothing says that he leads anything. A table that goes to ask him about it gets a true
-answer and a very happy afternoon, because nobody has asked him a real question in forty years.)
-
-(Which it is. The second. The bells are foresight, and the gods cannot foresee anything that runs through the
-makers' work. On a day when the swarm's attention is gathering over some part of the city, a good piece of
-tomorrow is hidden from them, and the hill falls silent. So a nought is not always a calm day. Sometimes it is a
-blind one. He noticed that forty years before the Directorate did, and he has never known why.)
-
-(The green ink is the hand's, as it was at the Point. Whoever asked about the doctor's cuff on the first day knows
-the ink at a glance.)
-
-(Ways it can go, and what to do.
-- **They take it to the Deputy Director.** He reads it, and puts it in his own drawer, with the rest of what he
-  cannot file. He says that it was discredited for a reason, and does not say what the reason was.
-- **They try the method at once.** It works, roughly, on the first night: a radio that hisses over the old town,
-  and gulls that leave a roof. They cannot yet tell what it means.
-- **They go to the tea house.** He is delighted, and tells them everything in the paper, and one thing that is not
-  in it: that he stopped because nobody would look. He does not say what he did instead.
-- **They answered his letter in person.** He greets them as people who have already been honest with him, and the
-  afternoon is longer.
-- **They burned his letter.** He does not know it was them. The afternoon is the same.
-- **They report him.** There is nothing to report: an old paper, honestly written. Sumida says so, and asks why
-  they thought there was.)
-
-(Where it bends for the six you have. A Temple-Hill Child understands at once what *the hill does not listen*
-means, and does not like it. A recruit who took the sciences reads the appendix's table as the only good
-statistics in the archive. A Back-Street Showman knows the instrument makers' counter, and Madam Plink tells them
-who borrowed the recorder before they ask. A Tram Family recruit knows the old man's tram and stop. A mitflit
-recruit (D182) can tell, from the radio's hiss, something the paper does not say: it is louder near the drains.)
-
-**What can be found, given or taken.** *The paper itself,* copied out, or taken from the archive against a slip.
-*A pocket barometer and a crystal set,* from the instrument makers, for whoever means to try the method. *Manako's
-offprint,* signed, if they go to the tea house: the only copy he kept, and he gives it to the one who asked the
-best question.
-
-**Room to show off.** Reading a forty-year-old paper better than the people who discredited it. A hero point, if
-you give one, is for whoever asks the old man the question that makes him stop and look out of the window.
-
-**To run it.** About forty minutes.
-
-- **Levers.** Follow the green ink to the archive. Three roads to the author: a bill, a recorder, a name looked up
-  on the first day. A fourth, if the quartermaster promised. Go and ask him.
-- **Landings.** *The method:* **learned**. From now on the six can tell where something is paying attention: by
-  the animals, the glass and the radio. *The author:* **known**, by two roads, or by asking. *The afternoon:*
-  whether anybody went to the tea house and asked him about his own paper. He remembers it for the rest of his
-  life.
-- **Kept back.** That he leads anything: nothing in the archive says it (S-manako).
-
-### The cells
+### Scene 2 · The cells
 
 A Duty Section may question detainees, in two places. The city's cells, under the Harbour Court, hold whoever the
 police took. The island's own cells, behind the provost's office, hold whoever the island took. By now both hold
 people whom the six put there, or did not keep out. Who is in them depends on the record. Look down it, and deal
 whoever applies.
+
+(Why now. The brassard came with the right to question, and this week the city's cells are fuller than they have
+been since last summer. Sergeant Banba asked to be the one who signs a Duty Section in, the first time, and nobody
+else wanted the job. He has followed one delivery slip since the morning of the lorry, and been told very politely
+how the island writes off its stores. He would like to hear what the island's own people ask, and of whom.)
 
 In the city's cells:
 
@@ -10944,11 +10944,27 @@ In the city's cells:
 - **One of the forty,** if Kiri's show was reported: a schoolteacher, who asks them, quite calmly, what they
   thought they were protecting.
 
+**At the custody desk.** Sergeant Banba signs them in, and reads them a Duty Section's rules below the Harbour
+Court from a card, slowly: they may ask, they may not promise, and what they are told is the court's before it is
+the island's. Then he asks for something in return, mildly, as he asks for everything. Whatever anybody down here
+knows about who paid for grey crates to move on the island's own slips, he would like to know too.
+
+(The price is real. Whistle Sanza's word is a quartermaster's runner, paid in cash, every month, for years, and
+the runner is Nobu's: the lorry, in Episode One, says why. Told to Banba, it takes the police one step up the
+paper, to the island's own stores. Kept from him, it stays the six's, and Nobu has a little longer. Neither is
+wrong. Banba never forgets who kept something from him, and never holds it against them either.)
+
+On the bench in the corridor Advocate Kagami is waiting to see a client, as he is most days now: Doctor Hirata, if
+she is held, or the schoolteacher, if Kiri's show was reported. He does not object to a Duty Section. He asks only
+to be in the room. If he is not asked, he stops the six on their way out, and asks them the question that nobody
+in this building has answered for him: under which section of the Statute is a prayer an alarm? He writes down
+whatever they say.
+
 In the island's cells:
 
-- **Nozomi,** if she was turned in, waiting for her court martial. She will not talk to them about anything. The
-  visitors' book at the provost's desk has two names in it, every evening since she came: Hanae's, and Lance
-  Six's.
+- **Nozomi,** if she was turned in, waiting for her court martial, which is set for the week after the
+  anniversary, before officers senior to her own (D181). She will not talk to them about anything. The visitors'
+  book at the provost's desk has two names in it, every evening since she came: Hanae's, and Lance Six's.
 
 (If Nozomi was not turned in. The island's cells are empty, and the provost's notice for her is on the Duty
 Section's own board. Serving it is now theirs to do, or not. Hanae watches them read it, and says nothing.
@@ -10965,6 +10981,8 @@ comes to the truth, and it is said in a cell.)
   will sit, and is read.
 - **They offer Whistle Sanza his word to the magistrate.** He keeps his side. The runner's name is not in it: only
   *a quartermaster's runner*, and the cash.
+- **They tell Banba what Sanza said, or keep it.** Told, he writes it down, thanks them, and is one step warmer to
+  the six from then on, and one step nearer the island's stores. Kept, he does not ask twice.
 - **They read the visitors' book.** The two names are there for anybody with a Duty Section's right to look. What
   they make of a Lance pilot visiting a deserter every evening is theirs to make.
 - **They ask Hanae about it.** She says that Nozomi was her bunkmate, and that she would visit her too. She does
@@ -10989,127 +11007,195 @@ is for whoever gets a word out of somebody who has every reason to give them not
 
 **To run it.** Ten minutes a cell.
 
-- **Levers.** Whom to ask, and what to offer. A Duty Section can recommend a release, and the magistrate usually
-  agrees. The visitors' book. The notice on their board.
+- **Levers.** The custody desk, Sergeant Banba's rules, and what he asks in return. Whom to ask, at which cell,
+  and what to offer: Sanza's, Yuu's, Shinobu's, Hirata's, the doorman's and the teacher's, as the record fills
+  them. Advocate Kagami on the bench in the corridor. A Duty Section can recommend a release, and the magistrate
+  usually agrees. The provost's desk and its visitors' book, and Nozomi's cell. The notice on their board.
 - **Landings.** For each: **released on their word**, or left. *What was learned:* the runner and the cash, the
   walls, the hours, the brass plate. *Nozomi:* **held** for her court martial, and the visitors' book **read**, or
-  not; or, if she was never taken, the notice **served**, **left**, or **taken down**.
+  not; or, if she was never taken, the notice **served**, **left**, or **taken down**. *Banba:* **told** what
+  Sanza said, or not.
 - **Kept back.** Who founded Cicada, and who owns the steelworks: nobody in a cell knows (S-manako, S-croglang).
   Who took Nozomi to the show: she does not say (S-young-one).
 
-### The scrapyard
+### Scene 3 · The second queue
 
-Mr. Ibuki's third request. A breaker's yard on the mud flats is running unlicensed loader rigs, and selling arms
-to anybody with money. It is inside the mile, and it is the first raid that calls for machines.
+All week Medical calls people back, a dozen at a time, for a second needle and a longer one. Nobody is told why.
+They are the ones whose first blood said yes, and there are a great many more of them than six.
 
-**The yard.** Half a mile of wrecks on the mud: hulls, boilers, tram bodies, and a magnet crane on a gantry that
-can lift a lighter. The Scrap Sisters run it. There are a dozen of them, all women, and most were once crew in
-Hulda Brack's shop. Their boss is Big Sister Shimazu, a sarangay with horns like a water buffalo's, whom the
-harbour calls the Magnet. She was a crew chief on the island for twenty years, and was let go in the same cut that
-took the legal desk. Her loader rigs are four old diggers that the island sold for scrap. She has rebuilt them
-better than the island ever kept them.
+(Why now. Doctor Mordant has been allowed at last to say what his screen is for. Before he says it to anybody, he
+wants to know how many on the island carry what the six carry, so all week Medical calls back everybody whose
+first blood said yes. He will tell the six first, on Thursday, in his own room (What irregular means). Until then
+nobody in the queue is told anything.)
 
-**The fight.** The six's odd machines against four old diggers, driven by people who know every weakness in a
-digger, on ground they chose. A stencilled digger in the six's line is a machine they know to the last rivet. The
-others are strangers to them, and they are wary, and then curious. The magnet crane is the twist. Whatever is
-standing under the gantry when it swings is picked up, pilot and all, and set down somewhere worse, and a light
-vehicle goes further than a Frame. The Scrap Sisters do not want to kill anybody in a Directorate machine. They
-want to put them in the mud, and send in the bill.
+The six pass the queue, or are sent to carry its paperwork. They know some of the faces. Lady Ladle from the
+canteen, who has brought her knitting. Mr. Seki from the registry, grey with worry. Thunderclap Mitsu and Ren, of
+Section Eight, holding hands, and for once Mitsu says nothing at all, except one thing: if one of the six caught
+Ren's digger on the quay at Sports Day, she tells the whole queue who it was, at the top of her voice. Reika
+Asano, standing very straight at the back, looking at nobody. And Lance Six, who gives his place to the cook, and
+goes to the end again.
 
-(She is the island's own doing: twenty years of skill, thrown out to balance a budget, and gone into business. She
-sells arms to the freelances because the freelances pay. She has no idea what three of the things on her shelves
-are. They came in a job lot, from a man who delivers at night, and they are the only stock she has ever been
-afraid of.)
+The mess still believes that Medical is testing for whatever the things leave on a person. So everybody in the
+queue thinks the same thing: that they are the ones it left something on. Mr. Seki has written to his wife. Reika
+has worked out that a section leader who is taken off duty for her health does not get her section back.
 
-In the wreckage, or on her shelves, are three weapons of tiny, exact workmanship that no workshop on Golarion
-could have made. Under the maker's mark on each is a line of script too small to read. Shown one, Pip goes very
-still.
+The six are the only people on the island who know what this queue is. On their first morning a doctor looked at
+their results, said irregular, and told them that it was nothing to worry about. Four weeks later they are all
+still alive. They can say so.
 
-The weapons need a certificate to be held as evidence. The fitter turns each of them over once, as she does with
-everything that crosses her bench. I am not signing that. She takes all three away for assessment. One comes back.
-Two have been sent to the mainland, with paperwork that is perfectly in order.
+Taka is not in the queue. He has walked past it four times.
 
-(They were made by the old hands: High mitflits, woken without their memories, in a workshop under this city. The
-script is a promise that four adventurers made in 4721 to the people of a lord's workshop. The ones who stayed at
-his benches have stamped it into every weapon since, where only a mitflit can read it: the one offer anybody ever
-made them, kept half as a prayer that it would reach the people who made it, and half as a habit. Pip can read it.
-The fitter has just removed two-thirds of the evidence, lawfully. Rand makes a small mark beside her signature,
-and tells nobody what it means.)
+(More testing follows the six, and it finds others, the Young One among them. The queue, and who is in it, is the
+plainest way to show your table that they are not chosen: a cook has it. It is also the one scene in which the six
+know more than everybody else in the room, and can be kind with it.)
 
-**Three ways it goes.** A **raid** done to the letter takes the yard, the stock and the customers' book, and
-within the week all three are sold to an agent as scrap: **broken**. **Leaving it** is not possible: the rigs come
-out to meet them. The **third answer** is to win the fight and spare the yard: **third**. Put four rigs in the
-mud, walk up to the gantry, and talk to a woman who was sacked by the people they work for. She will tell them who
-delivers the small exact weapons, and on which nights, in exchange for one thing: somebody from that island saying
-to her face that it was wrong to let her go. Hulda Brack will say it, if she is asked.
-
-**The lane, and the lieutenant.** The yard is well inside the mile: its landward gate opens onto the open mud
-flats, not the city. A lane runs from the gate across the flats, past the long sheds, to the head of the flats
-lane, a third of a mile up, where it meets the first city street. That corner is the edge of the mile, and
-Lieutenant Arima is standing on it with his notebook, as he stood at the Point, because this is the first raid in
-machines. When the fight turns, one of the four rigs makes a run for the city. Whatever follows it has a third of
-a mile of open flats to cross before it leaves the mile, with the lieutenant at the end of the lane, and the run
-up the lane can be the evening's best moment. Asked on the way, he gives leave for that street and that hour, and
-writes it down: the garrison's standing rises a step. Followed past him without asking, it is a machine where it
-has no leave, and the standing falls. Let go, the rig is gone into the city with its Sister, and the city's bounty
-for it goes with it.
-
-(If they check the fitter. A sharp table will, here or after the night of Bell Street. Let them. Everything she
-has done has an innocent reading, and each reading is true. A weapon with an unregistered maker's mark must go to
-the proof house on the mainland: that is the law, it was made after Whale Night, and it allows one in three to be
-kept as evidence. She kept one. The books were forty-one seals short before she was Certifying Fitter. And she is
-the last person on the island who would leave an unsafe thing in a recruit's locker. If they take it to Brack,
-Brack is furious with them. If they take it to the Deputy Director, he has the regulation read out. And if they
-take it to her, she is not in the least offended. You checked, she says. Good. Then she tells them the one thing
-in her paperwork that they missed, which is harmless. So the trap closes a little tighter: the more they test her,
-the better she passes.)
+(A crumb. Lance Six is the only one in the queue who is not afraid. The rest think that the things left something
+on them. He does not believe that the things leave anything on anybody. That night a corner table on the Slope
+hears that the island is sorting its people by their blood.)
 
 (Ways it can go, and what to do.
-- **They warn Shimazu before they come.** The rigs come out all the same: she will not be warned off her own yard.
-  But she knows who warned her, and she is gentler in the mud, and the third answer is easier to reach.
-- **They lose the fight.** They are put in the mud, and sent the bill, which Vetch pays and does not forget. The
-  yard is untouched, and Shimazu tells them, from the gantry, to come back when they can drive.
-- **They bring Hulda Brack.** She will not fight her own old crew. She stands at the gate, and when it is over she
-  says the thing that Shimazu wants, without being asked.
-- **They show Pip the weapon.** Pip goes very still, and then asks to hold it, and then gives it back, and leaves.
-  Pip does not come to the hangar for two nights.
-- **They take a weapon before the fitter can.** It is evidence without a certificate, and nobody can hold it
-  lawfully. The fitter asks for it, politely, and once.
-- **They ask the Magnet who delivers at night.** On the third answer she tells them: a man, a cart, a night of the
-  week. Otherwise she spits in the mud.)
+- **They tell the queue what irregular felt like.** The queue relaxes by a dozen people at a time. Mr. Seki tears
+  up his letter.
+- **They tell Reika, privately.** She thanks them, stiffly, and stands a little less straight.
+- **They tell Reika in front of the queue.** It is kind, and it costs her something, and she does not forgive the
+  way it was done.
+- **They ask Lance Six why he is not worried.** He says that the things have never gone for anybody who stood
+  still. It is what he believes, and it is more than anybody else on the island has said aloud.
+- **They ask Taka why he walks past.** He says that he was tested, and is not on the list, and that he does not
+  want to stand in a line of people who are frightened when he is not. It is the truest thing he says all week.
+- **They stay away.** The mess's story stands until the doctor's talk, and a dozen people write to their
+  families.)
 
-(Where it bends for the six you have. A Tug-Yard Hand knows the mud flats' tides, and when the rigs will sink. A
-recruit in the stencilled digger knows these four rigs as well as their own seat. A Night-Ward Orderly brings a
-Scrap Sister out of a cab the crane has crushed, and is thanked by all twelve. A Saucer Family recruit knows that
-the small weapons are older than anything in the yard. A mitflit recruit (D182) can read the script, as Pip can,
-and need not say so: it is a promise, made long ago to the people of a lord's workshop, that somebody would come
-back for them. It does not say who made it. A made recruit is looked at by Shimazu, who knows machines, and asks
-who built them, as one engineer to another.)
+(Where it bends for the six you have. A Night-Ward Orderly knows a hospital queue, and how to sit with somebody in
+it. A Fish-Market Family recruit knows Lady Ladle from the auction, where she buys. A made recruit was the one
+result on their first morning that said clean, and knows the least of anybody about what the others felt; the
+queue does not know that, and talks to them as if they were in it. A hidden recruit knows what it is to be sorted
+by what you are, and may have something to say to the queue that the others do not. A mitflit recruit (D182) was
+told irregular like the rest, and is treated in the queue like the rest, which is new.)
 
-**What can be found, given or taken.** *The one weapon kept,* as evidence, and never theirs. *The customers'
-book,* if it was a raid. *The city's bounty on unlicensed rigs,* paid to the section for every rig in the mud.
-*Shimazu's thanks,* on the third answer: one part for each of their machines, rebuilt in her shop better than the
-island makes it.
+**What can be found, given or taken.** *Lady Ladle's knitting,* a scarf, for whoever sat with her. *Mr. Seki's
+thanks,* a stamp from his collection, for whoever told him the truth. *Mitsu's thanks,* at the top of her voice,
+which is worth something on the island.
 
-**Room to show off.** A machine fight in the mud against people who know machines. A hero point, if you give one,
-is for whoever gets out from under the magnet crane on their own.
+**Room to show off.** Being kind with what you know. A hero point, if you give one, is for whoever makes the queue
+laugh.
 
-**To run it.** An evening.
+**To run it.** About twenty minutes.
 
-- **Levers.** Four rigs, a magnet, and mud. What to do about a woman who is right to be angry. Three weapons.
-  Whether to check a signature. A rig on the flats lane, and a lieutenant at the end of it.
-- **Landings.** *The yard:* **broken**, or **third**. *The weapons:* **one kept**, and whether Pip was shown it.
-  *The fitter:* **checked**, or trusted. Checked, she rates them higher. *Shimazu:* **an enemy**, or **in their
-  debt**, with a night and a place where a delivery is made. *The garrison:* **asked** at the head of the lane,
-  **crossed without leave**, or the rig **let go**.
-- **Kept back.** No Scrap Sister is killed: they want nobody dead either, and their yard is the island's own
-  doing. What the script says: Pip does not say it, and the old hands who made the weapons are Book Two's
-  (S-sleepers).
+- **Levers.** Say what irregular felt like, four weeks on. Sit with the cook. Speak to Reika, or leave her her
+  dignity. Ask Lance Six why he is not worried.
+- **Landings.** *Reika:* **told**, or **left**. Told, it weighs with her in the small square, whatever she said in
+  the ready room. *The queue:* whether the mess's story was put right, and by whom. *Taka:* who noticed.
+- **Kept back.** What the screen is for: nobody learns it, and the doctor does not come out to explain, because
+  that is his talk, in What irregular means (S-marker). Nobody in the queue is sent home: the marker is common
+  (S-marker).
 
-### The reopening rally
+### Scene 4 · The discredited papers
+
+A reference is left on their desk, in green ink. It leads to a forty-year-old paper in the archive, filed as
+discredited: a method for telling where *something* is paying attention. The animals leave. The air pressure
+drops. A radio hisses. In an appendix there is a table of test nights against the Bell Office's strips. On every
+night that the method found something, the count was nought. Under it the author wrote one line: *It comes where
+the hill is not listening, or the hill does not listen where it comes. I cannot yet tell which.*
+
+(Why now. On its nights on the island the hand has read the six's report, the fitter's two books, and this paper,
+and it has laid the three side by side. It leaves the reference on the Duty Section's desk because the six are the
+only people on the island who go where a reference leads. What it has begun to suspect of the fitter, it does not
+write down.)
+
+The paper has no author's name. But the handwriting in its margins is on a bill in somebody's pocket, from a tea
+house. The acknowledgements thank the instrument makers for the loan of a recorder, and the woman there remembers
+who borrowed it. And anyone who looked up the old man's name on the first day found a chemist, a congress and a
+disgrace, in 4882. And if a quartermaster promised somebody that he would go to the doctor, he has gone, and the
+doctor has a name: a slip a month, for crates that he never opened, for a man whom he once wronged. (From that
+night the doctor knows whose crates they are, and says nothing. Part One, section 13, The chemist, says why.)
+
+(This is the first half of how Manako is found out. Any two of those roads make it certain, and what they prove is
+exactly this and no more: the kind old man who helped them with a docket once wrote the best study ever made of
+where these things appear. Nothing says that he leads anything. A table that goes to ask him about it gets a true
+answer and a very happy afternoon, because nobody has asked him a real question in forty years.)
+
+(Which it is. The second. The bells are foresight, and the gods cannot foresee anything that runs through the
+makers' work. On a day when the swarm's attention is gathering over some part of the city, a good piece of
+tomorrow is hidden from them, and the hill falls silent. So a nought is not always a calm day. Sometimes it is a
+blind one. He noticed that forty years before the Directorate did, and he has never known why.)
+
+(The green ink is the hand's, as it was at the Point. Whoever asked about the doctor's cuff on the first day knows
+the ink at a glance.)
+
+**How it runs: as research.** The fourteenth is coming, so the paper is run as GM Core's research, with these five
+places as its library. Each round is an afternoon, and each place gives only so much:
+- **The archive beside the registry,** where the paper is, filed as discredited. Anything taken out of it goes in
+  Mr. Seki's book. If one of the six told him the truth in the second queue, he finds it for them himself,
+  humming, and stamps the slip without looking up.
+- **The margins,** in the author's own hand, set against whatever the six carry from the old man's tea house.
+- **The instrument makers' counter,** where Madam Plink remembers who borrowed a recorder forty years ago.
+- **A name looked up on the first day,** wherever it was looked up: a chemist, a congress and a disgrace, in 4882.
+- **The doctor,** if the quartermaster kept his promise: a slip a month, for crates that he never opened.
+
+What it gives, in order:
+1. **The method,** and its table against the strips: on every night that it found something, the count was nought.
+   It is the crucial clue, so it comes at the first threshold, and the trail is never behind a roll.
+2. **The means to try it:** a pocket barometer and a crystal set, from the instrument makers, and how to read the
+   animals, the glass and the radio together.
+3. **The author,** by any two of the roads.
+4. **The afternoon,** for whoever goes to the tea house to ask him about his own paper.
+
+(The research's checks, its caps and its thresholds are set at the mechanics pass. Anything the six say about the
+paper in the ready room reaches a corner table on the Slope by evening, and the old man learns that somebody is
+reading it at last. It makes him very happy.)
+
+(Ways it can go, and what to do.
+- **They take it to the Deputy Director.** He reads it, and puts it in his own drawer, with the rest of what he
+  cannot file. He says that it was discredited for a reason, and does not say what the reason was.
+- **They try the method at once.** It works, roughly, on the first night: a radio that hisses over the old town,
+  and gulls that leave a roof. They cannot yet tell what it means.
+- **They try it again in the last week.** Round Bell Street the dogs have left the streets, the glass falls, and a
+  radio hisses in a shop where it is tuned to nothing. Getting there first says what that gives them.
+- **They go to the tea house.** He is delighted, and tells them everything in the paper, and one thing that is not
+  in it: that he stopped because nobody would look. He does not say what he did instead.
+- **They answered his letter in person.** He greets them as people who have already been honest with him, and the
+  afternoon is longer.
+- **They burned his letter.** He does not know it was them. The afternoon is the same.
+- **They report him.** There is nothing to report: an old paper, honestly written. Sumida says so, and asks why
+  they thought there was.)
+
+(Where it bends for the six you have. A Temple-Hill Child understands at once what *the hill does not listen*
+means, and does not like it. A recruit who took the sciences reads the appendix's table as the only good
+statistics in the archive. A Back-Street Showman knows the instrument makers' counter, and Madam Plink tells them
+who borrowed the recorder before they ask. A Tram Family recruit knows the old man's tram and stop. A mitflit
+recruit (D182) can tell, from the radio's hiss, something the paper does not say: it is louder near the drains.)
+
+**What can be found, given or taken.** *The paper itself,* copied out, or taken from the archive against a slip.
+*A pocket barometer and a crystal set,* from the instrument makers, for whoever means to try the method. *Manako's
+offprint,* signed, if they go to the tea house: the only copy he kept, and he gives it to the one who asked the
+best question.
+
+**Room to show off.** Reading a forty-year-old paper better than the people who discredited it. A hero point, if
+you give one, is for whoever asks the old man the question that makes him stop and look out of the window.
+
+**To run it.** About forty minutes.
+
+- **Levers.** Follow the green ink to the archive beside the registry, and Mr. Seki's book. Three roads to the
+  author: a bill, a recorder, a name looked up on the first day. A fourth, if the quartermaster promised. Try the
+  method, now and in the last week. Go and ask him.
+- **Landings.** *The method:* **learned**. From now on the six can tell where something is paying attention: by
+  the animals, the glass and the radio. *The author:* **known**, by two roads, or by asking. *The afternoon:*
+  whether anybody went to the tea house and asked him about his own paper. He remembers it for the rest of his
+  life.
+- **Kept back.** That he leads anything: nothing in the archive says it (S-manako).
+
+### Scene 5 · The reopening rally
 
 The mayor reopens the fish market with a ribbon, a band and a hired crowd. Cicada has booked the same square with
 a forged permit. One face in the hired crowd slips its glamour for a second, and is not human.
+
+(Why now. The mayor promised the porters their market back, and with the date that is coming he wants it open,
+cheering and photographed before the fourteenth; if the market ran in the fortnight, he has brought the day
+forward over the porters' heads. Kiri means to hold the memorial in front of the whole city, and the whole city
+will be at the fish market at noon on Tuesday, so she has booked the same square, to be seen there first. And half
+of O-Riku's regulars are in the hired crowd, because cheering on cue pays, under glamours bought cheap on the high
+street. A cheap glamour slips.)
 
 If Captain Momo is a friend, the six can simply ask her: who else? She takes them to a woman who keeps a laundry,
 and a list of people who will cheer on cue, and one other book. A dozen households from other worlds live in
@@ -11132,6 +11218,11 @@ Street next week, and Mr. Croglang has paid for them.)
 gilt scissors, and a voice that needs no loudhailer. The hired crowd is three hundred strong, and cheers on a
 signal from a woman in the front row with a fan. The other booking is across the square: thirty of the Faithful
 with paper lanterns, a permit that the Tally Men made, and Kiri in a silk hat.
+
+**The speech.** It is short, funny and on the wireless, and it ends with the question he has asked every day this
+week: the island has the finest machines in the world, and keeps them at home, and the city would like to know
+why. Three hundred hired voices cheer it. The six are standing behind him in the island's uniform, and every
+camera in the square turns round to look at them.
 
 **The choice.** The six are Duty Section now, and the mayor's office has asked for them by name. They can clear
 the Faithful off the square on a forged permit, which is the law, and is done in front of three hundred hired
@@ -11174,6 +11265,9 @@ not come to help. The other is the nearest thing in Kurose to an instrument that
   photographer gets it.
 - **They ask who is paying for the stewards.** Mr. Ibuki tells them at once, proudly: Croglang Works. The same
   firm whose workers they brought out last week.
+- **A reporter asks the six why the Lance stays home.** The order not to speak to the papers still stands, and all
+  they know is the island's answer, that the island comes first. Whatever they say is printed, and the island
+  reads it.
 - **They open the book, and call on a household.** Each is an evening of its own, now or later, and each is
   grateful to be asked and frightened to be found.)
 
@@ -11197,16 +11291,222 @@ you give one, is for whoever makes the mayor laugh and Kiri bow at once.
 **To run it.** About forty minutes, and longer if they open the book.
 
 - **Levers.** A forged permit. A hired crowd. A glamour that slips. A tug captain who can be asked a straight
-  question.
+  question. The mayor's question, and every camera in the square.
 - **Landings.** *The square:* **cleared**, **shared**, or **spoiled for the mayor**. Cleared, the Slope's standing
   falls, and the mayor's office is delighted. Shared, Kiri makes the ribbon vanish, and the mayor laughs, because
   he is a showman too. *The book:* **opened**, and which households they called on. *The stewards:* whether
-  anybody asked who is paying for them.
+  anybody asked who is paying for them. *The mayor's question:* what the six said to it, which is printed.
 - **Kept back.** Glamours: none is shown to the crowd, and the one that slips does it for a second, for whoever is
   looking, because the twelve households have to be able to go on living here. The mayor is not made an enemy: he
   cannot afford one, and nor can they.
 
-### The booking office
+### Scene 6 · The scrapyard
+
+Mr. Ibuki's third request. A breaker's yard on the mud flats is running unlicensed loader rigs, and selling arms
+to anybody with money. It is inside the mile, and it is the first raid that calls for machines.
+
+(Why now. The request is true: the rigs are unlicensed, and the yard sells arms. Mr. Ibuki brings it with a bow,
+as he brought the first two, and does not wonder why a gentleman from the steelworks mentioned the yard to him
+over lunch. Mr. Pell has written to Big Sister Shimazu for four loader rigs and their drivers, for one night next
+week, with no questions and very good money, and, as everything from Mr. Pell comes, the letter came with a gift:
+a drum of good oil for her rigs. She has not answered it. A raid sells her rigs as scrap to an agent, and Mr. Pell
+has them anyway.)
+
+**The yard.** Half a mile of wrecks on the mud: hulls, boilers, tram bodies, and a magnet crane on a gantry that
+can lift a lighter. The Scrap Sisters run it. There are a dozen of them, all women, and most were once crew in
+Hulda Brack's shop. Their boss is Big Sister Shimazu, a sarangay with horns like a water buffalo's, whom the
+harbour calls the Magnet. She was a crew chief on the island for twenty years, and was let go in the same cut that
+took the legal desk. Her loader rigs are four old diggers that the island sold for scrap. She has rebuilt them
+better than the island ever kept them.
+
+**The fight.** The six's odd machines against four old diggers, driven by people who know every weakness in a
+digger, on ground they chose. A stencilled digger in the six's line is a machine they know to the last rivet. The
+others are strangers to them, and they are wary, and then curious. The magnet crane is the twist. Whatever is
+standing under the gantry when it swings is picked up, pilot and all, and set down somewhere worse, and a light
+vehicle goes further than a Frame. The Scrap Sisters do not want to kill anybody in a Directorate machine. They
+want to put them in the mud, and send in the bill.
+
+(She is the island's own doing: twenty years of skill, thrown out to balance a budget, and gone into business. She
+sells arms to the freelances because the freelances pay. She has no idea what three of the things on her shelves
+are. They came in a job lot, from a man who delivers at night, and they are the only stock she has ever been
+afraid of.)
+
+In the wreckage, or on her shelves, are three weapons of tiny, exact workmanship that no workshop on Golarion
+could have made. Under the maker's mark on each is a line of script too small to read. Shown one, Pip goes very
+still.
+
+The weapons need a certificate to be held as evidence. The fitter turns each of them over once, as she does with
+everything that crosses her bench. I am not signing that. She takes all three away for assessment. One comes back.
+Two have been sent to the mainland, with paperwork that is perfectly in order.
+
+(They were made by the old hands: High mitflits, woken without their memories, in a workshop under this city. The
+script is a promise that four adventurers made in 4721 to the people of a lord's workshop. The ones who stayed at
+his benches have stamped it into every weapon since, where only a mitflit can read it: the one offer anybody ever
+made them, kept half as a prayer that it would reach the people who made it, and half as a habit. Pip can read it.
+The fitter has just removed two-thirds of the evidence, lawfully. Rand makes a small mark beside her signature,
+and tells nobody what it means.)
+
+**Three ways it goes.** A **raid** done to the letter takes the yard, the stock and the customers' book, and
+within the week all three are sold to an agent as scrap: **broken**. **Leaving it** is not possible: the rigs come
+out to meet them. The **third answer** is to win the fight and spare the yard: **third**. Put four rigs in the
+mud, walk up to the gantry, and talk to a woman who was sacked by the people they work for. She will tell them who
+delivers the small exact weapons, and on which nights, in exchange for one thing: somebody from that island saying
+to her face that it was wrong to let her go. Hulda Brack will say it, if she is asked. And then Shimazu shows them
+a letter that she has not answered, with a drum of oil beside it: four rigs and their drivers wanted for one night
+next week, signed for a steelworks by a Mr. Pell.
+
+**The lane, and the lieutenant.** The yard is well inside the mile: its landward gate opens onto the open mud
+flats, not the city. A lane runs from the gate across the flats, past the long sheds, to the head of the flats
+lane, a third of a mile up, where it meets the first city street. That corner is the edge of the mile, and
+Lieutenant Arima is standing on it with his notebook, as he stood at the Point, because this is the first raid in
+machines. When the fight turns, one of the four rigs makes a run for the city. Whatever follows it has a third of
+a mile of open flats to cross before it leaves the mile, with the lieutenant at the end of the lane, and the run
+up the lane can be the evening's best moment. Asked on the way, he gives leave for that street and that hour, and
+writes it down: the garrison's standing rises a step. Followed past him without asking, it is a machine where it
+has no leave, and the standing falls. Let go, the rig is gone into the city with its Sister, and the city's bounty
+for it goes with it.
+
+(If they check the fitter. A sharp table will, here or after the night of Bell Street. Let them. Everything she
+has done has an innocent reading, and each reading is true. A weapon with an unregistered maker's mark must go to
+the proof house on the mainland: that is the law, it was made after Whale Night, and it allows one in three to be
+kept as evidence. She kept one. The books were forty-one seals short before she was Certifying Fitter. And she is
+the last person on the island who would leave an unsafe thing in a recruit's locker. If they take it to Brack,
+Brack is furious with them. If they take it to the Deputy Director, he has the regulation read out. And if they
+take it to her, she is not in the least offended. You checked, she says. Good. Then she tells them the one thing
+in her paperwork that they missed, which is harmless. So the trap closes a little tighter: the more they test her,
+the better she passes.)
+
+(Ways it can go, and what to do.
+- **They warn Shimazu before they come.** The rigs come out all the same: she will not be warned off her own yard.
+  But she knows who warned her, and she is gentler in the mud, and the third answer is easier to reach.
+- **They lose the fight.** They are put in the mud, and sent the bill, which Vetch pays and does not forget. The
+  yard is untouched, and Shimazu tells them, from the gantry, to come back when they can drive. Then she answers
+  Mr. Pell's letter, and takes his money, and on the fourteenth the rigs at the warehouse are hers, with the
+  Sisters in them (Bell Street).
+- **They bring Hulda Brack.** She will not fight her own old crew. She stands at the gate, and when it is over she
+  says the thing that Shimazu wants, without being asked.
+- **They show Pip the weapon.** Pip goes very still, and then asks to hold it, and then gives it back, and leaves.
+  Pip does not come to the hangar for two nights.
+- **Pip is a friend.** Pip is at the landward gate before them, having come alone the night before to see what
+  very small weapons were for sale on the mud flats, and been chased off by the magnet before seeing any.
+- **They take a weapon before the fitter can.** It is evidence without a certificate, and nobody can hold it
+  lawfully. The fitter asks for it, politely, and once.
+- **They ask the Magnet who delivers at night.** On the third answer she tells them: a man, a cart, a night of the
+  week. Otherwise she spits in the mud.)
+
+(Where it bends for the six you have. A Tug-Yard Hand knows the mud flats' tides, and when the rigs will sink. A
+recruit in the stencilled digger knows these four rigs as well as their own seat. A Night-Ward Orderly brings a
+Scrap Sister out of a cab the crane has crushed, and is thanked by all twelve. A Saucer Family recruit knows that
+the small weapons are older than anything in the yard. A mitflit recruit (D182) can read the script, as Pip can,
+and need not say so: it is a promise, made long ago to the people of a lord's workshop, that somebody would come
+back for them. It does not say who made it. A made recruit is looked at by Shimazu, who knows machines, and asks
+who built them, as one engineer to another.)
+
+**What can be found, given or taken.** *The one weapon kept,* as evidence, and never theirs. *The customers'
+book,* if it was a raid. *The city's bounty on unlicensed rigs,* paid to the section for every rig in the mud.
+*Shimazu's thanks,* on the third answer: one part for each of their machines, rebuilt in her shop better than the
+island makes it.
+
+**Room to show off.** A machine fight in the mud against people who know machines. A hero point, if you give one,
+is for whoever gets out from under the magnet crane on their own.
+
+**To run it.** An evening.
+
+- **Levers.** The landward gate, and who is brought to it. The wreck field, where four rigs come out to meet them.
+  The gantry and its magnet. The mud, and the tide. Shimazu's shop among the wrecks, its shelves and its
+  customers' book. A rig on the flats lane, and a lieutenant at the end of it. What to do about a woman who is
+  right to be angry, and a letter she has not answered. Three weapons. Whether to check a signature.
+- **Landings.** *The yard:* **broken**, **third**, or **untouched**, if they lost. *The weapons:* **one kept**,
+  and whether Pip was shown it. *The fitter:* **checked**, or trusted. Checked, she rates them higher. *Shimazu:*
+  **an enemy**, or **in their debt**, with a night and a place where a delivery is made. *The garrison:* **asked**
+  at the head of the lane, **crossed without leave**, or the rig **let go**. *The hire:* **refused**, on the third
+  answer, and the six have seen the letter; **taken**, if they lost and the yard stands; or **sold with the
+  yard**, if it was broken. Each decides whose rigs are at the warehouse on the fourteenth (Bell Street).
+- **Kept back.** No Scrap Sister is killed: they want nobody dead either, and their yard is the island's own
+  doing. What the script says: Pip does not say it, and the old hands who made the weapons are Book Two's
+  (S-sleepers).
+
+## Episode Eight · Next of Kin
+
+*Thursday to the fourteenth · level 5*
+
+The doctor says at last what his screen is for, and the six learn what their blood has in common with a cook's. A
+man with a hook keeps a calendar with Bell Street written on it. On the last Sunday of term the families come
+across the causeway, and that evening six machines under a tarpaulin wake for the six who carry the marker. Then
+it is the fourteenth, and they must be in Bell Street before anybody else.
+
+**The episode's question:** whose are we?
+
+(The answer, for you. Their families', who come on Sunday and are not told what their children do. The island's,
+which sorts its people by their blood and tells them a little of why. And, in the blood, the makers': about one in
+five of the recruits born round this bay carry the marker that six living machines answer, so the six are not
+chosen, only first. On the fourteenth, in Bell Street, they decide whose orders they keep.)
+
+**How to run it.** What irregular means is the doctor's talk on Thursday, with the six first. The booking office
+comes whenever its trail leads there: the bounty traced, the boy's brush, or the calendar's own. Visiting Day is
+the last Sunday of term, and the tarp is that evening, once the families have gone home. Getting there first is
+the fourteenth, the Monday after, and ends the episode, and Bell Street is that night. Every evening until then
+ends with liberty.
+
+### Scene 1 · What irregular means
+
+Doctor Mordant tells them, as far as he is allowed. There is a marker in the blood. There is a kind of Frame that
+needs it. His screen is new: theirs was the first section through his door, every one of them who was born came
+back irregular, and he thought that it was broken. So he took the island's blood. The screen is not broken, and
+they are not rare. About one in five of the recruits who were born round this bay carry the marker, and about one
+in twenty of everybody else. He will not say who. He is kind and exact, and he has waited until he was permitted.
+
+So why so many in one section? He has had four weeks to think about it, he says, and he has an answer. Somebody
+wins every lottery.
+
+(If one of the six was made. Their result was clean, and the doctor says so to them first, and kindly: you were
+made, and there is no mother's line in you for my screen to find. Five in one section is still a lottery won.
+Their seat is their own machine, as it has been from the first day (Rule · A made recruit).)
+
+(There is nothing special about the six. They are not chosen. Many people in Kurose carry the marker, and many
+across Golarion, and these six were lucky enough to land in one group. He gives no names. Anybody who saw the
+second queue has a few. It gives your table something better than destiny. The machines under the tarpaulin would
+have answered one recruit in five, in any year of the last eighteen, and nobody thought to ask.)
+
+(What he does not say. The marker is a trace of mitflit descent, thinned over generations. He knows. The table
+learns it in Book Two, from people who are simply glad to see family.)
+
+(This scene pays Episode One's clue: the word *irregular*, and the count on the note. A table that compared words
+on the first morning, and found that one of them was told *clean*, has been waiting for this. A table that asked
+him then was told plainly that he could not say, and now he can, a little.)
+
+(Ways it can go, and what to do.
+- **They ask who else.** He will not say. He says that they may already know some, if they passed the queue.
+- **They ask whether it is dangerous.** No. He says it the same way three times.
+- **They ask what a kind of Frame means.** The ones under the tarpaulin in the far hangar. That is all he says,
+  and he looks as if he has said too much.
+- **They ask about their mothers.** He says that he asked for a maiden name because the marker comes down a
+  mother's line, and that it is very common, and that is all.
+- **A mitflit recruit asks whether they carry it.** He says yes, as the others do, and nothing else. He writes
+  their question down with the rest.)
+
+(Where it bends for the six you have. A Saucer Family recruit hears *a mother's line* and thinks of the
+great-grandmother nobody talks about, before Visiting Day. A Night-Ward Orderly knows how a doctor sounds when he
+is saying exactly as much as he is allowed. A recruit who took the sciences asks him how the screen works, and he
+answers that question in full, with pleasure, because it is the one he may.)
+
+**What can be found, given or taken.** *Their own result sheets,* if they ask for them: one line each, and the
+word on it.
+
+**Room to show off.** Asking a careful man the questions he can answer. A hero point, if you give one, is for the
+question he writes down and underlines.
+
+**To run it.** About twenty minutes.
+
+- **Levers.** Ask him anything. Ask who else. Ask what the marker is, three ways: he gives the same answer each
+  time.
+- **Landings.** *What he told them:* a marker, a kind of Frame, and that they are far from the only ones. *What
+  they asked that he could not answer,* in their own words. He writes each question down, and in Book Two he
+  answers every one of them, in order.
+- **Kept back.** What the marker is a trace of: he says that he may not; it is told in Book Two, at the Gathering
+  (S-marker).
+
+### Scene 2 · The booking office
 
 A fight with another of the lieutenants, a man with a hook and a chain, in an office that fronts for Cicada. On
 the wall is a calendar of the squares to come. One entry, in a careful hand: Bell Street, a date, and two words:
@@ -11279,130 +11579,7 @@ give one, is for whoever takes the chain out of his hand.
 - **Kept back.** The man with the hook is not taken: he is the Anchor, and his list is Book Three's (S-list). The
   old man: nothing in the office names him (S-manako).
 
-### The second queue
-
-All week Medical calls people back, a dozen at a time, for a second needle and a longer one. Nobody is told why.
-They are the ones whose first blood said yes, and there are a great many more of them than six.
-
-The six pass the queue, or are sent to carry its paperwork. They know some of the faces. Lady Ladle from the
-canteen, who has brought her knitting. Mr. Seki from the registry, grey with worry. Thunderclap Mitsu and Ren, of
-Section Eight, holding hands, and for once Mitsu says nothing at all. Reika Asano, standing very straight at the
-back, looking at nobody. And Lance Six, who gives his place to the cook, and goes to the end again.
-
-The mess still believes that Medical is testing for whatever the things leave on a person. So everybody in the
-queue thinks the same thing: that they are the ones it left something on. Mr. Seki has written to his wife. Reika
-has worked out that a section leader who is taken off duty for her health does not get her section back.
-
-The six are the only people on the island who know what this queue is. On their first morning a doctor looked at
-their results, said irregular, and told them that it was nothing to worry about. Four weeks later they are all
-still alive. They can say so.
-
-Taka is not in the queue. He has walked past it four times.
-
-(More testing follows the six, and it finds others, the Young One among them. The queue, and who is in it, is the
-plainest way to show your table that they are not chosen: a cook has it. It is also the one scene in which the six
-know more than everybody else in the room, and can be kind with it.)
-
-(A crumb. Lance Six is the only one in the queue who is not afraid. The rest think that the things left something
-on them. He does not believe that the things leave anything on anybody. That night a corner table on the Slope
-hears that the island is sorting its people by their blood.)
-
-(Ways it can go, and what to do.
-- **They tell the queue what irregular felt like.** The queue relaxes by a dozen people at a time. Mr. Seki tears
-  up his letter.
-- **They tell Reika, privately.** She thanks them, stiffly, and stands a little less straight.
-- **They tell Reika in front of the queue.** It is kind, and it costs her something, and she does not forgive the
-  way it was done.
-- **They ask Lance Six why he is not worried.** He says that the things have never gone for anybody who stood
-  still. It is what he believes, and it is more than anybody else on the island has said aloud.
-- **They ask Taka why he walks past.** He says that he was tested, and is not on the list, and that he does not
-  want to stand in a line of people who are frightened when he is not. It is the truest thing he says all week.
-- **They stay away.** The mess's story stands until the doctor's talk, and a dozen people write to their
-  families.)
-
-(Where it bends for the six you have. A Night-Ward Orderly knows a hospital queue, and how to sit with somebody in
-it. A Fish-Market Family recruit knows Lady Ladle from the auction, where she buys. A made recruit was the one
-result on their first morning that said clean, and knows the least of anybody about what the others felt; the
-queue does not know that, and talks to them as if they were in it. A hidden recruit knows what it is to be sorted
-by what you are, and may have something to say to the queue that the others do not. A mitflit recruit (D182) was
-told irregular like the rest, and is treated in the queue like the rest, which is new.)
-
-**What can be found, given or taken.** *Lady Ladle's knitting,* a scarf, for whoever sat with her. *Mr. Seki's
-thanks,* a stamp from his collection, for whoever told him the truth. *Mitsu's thanks,* at the top of her voice,
-which is worth something on the island.
-
-**Room to show off.** Being kind with what you know. A hero point, if you give one, is for whoever makes the queue
-laugh.
-
-**To run it.** About twenty minutes.
-
-- **Levers.** Say what irregular felt like, four weeks on. Sit with the cook. Speak to Reika, or leave her her
-  dignity. Ask Lance Six why he is not worried.
-- **Landings.** *Reika:* **told**, or **left**. Told, it weighs with her in the small square, whatever she said in
-  the ready room. *The queue:* whether the mess's story was put right, and by whom. *Taka:* who noticed.
-- **Kept back.** What the screen is for: nobody learns it, and the doctor does not come out to explain, because
-  that is his talk, in What irregular means (S-marker). Nobody in the queue is sent home: the marker is common
-  (S-marker).
-
-### What irregular means
-
-Doctor Mordant tells them, as far as he is allowed. There is a marker in the blood. There is a kind of Frame that
-needs it. His screen is new: theirs was the first section through his door, every one of them who was born came
-back irregular, and he thought that it was broken. So he took the island's blood. The screen is not broken, and
-they are not rare. About one in five of the recruits who were born round this bay carry the marker, and about one
-in twenty of everybody else. He will not say who. He is kind and exact, and he has waited until he was permitted.
-
-So why so many in one section? He has had four weeks to think about it, he says, and he has an answer. Somebody
-wins every lottery.
-
-(If one of the six was made. Their result was clean, and the doctor says so to them first, and kindly: you were
-made, and there is no mother's line in you for my screen to find. Five in one section is still a lottery won.
-Their seat is their own machine, as it has been from the first day (Rule · A made recruit).)
-
-(There is nothing special about the six. They are not chosen. Many people in Kurose carry the marker, and many
-across Golarion, and these six were lucky enough to land in one group. He gives no names. Anybody who saw the
-second queue has a few. It gives your table something better than destiny. The machines under the tarpaulin would
-have answered one recruit in five, in any year of the last eighteen, and nobody thought to ask.)
-
-(What he does not say. The marker is a trace of mitflit descent, thinned over generations. He knows. The table
-learns it in Book Two, from people who are simply glad to see family.)
-
-(This scene pays Episode One's clue: the word *irregular*, and the count on the note. A table that compared words
-on the first morning, and found that one of them was told *clean*, has been waiting for this. A table that asked
-him then was told plainly that he could not say, and now he can, a little.)
-
-(Ways it can go, and what to do.
-- **They ask who else.** He will not say. He says that they may already know some, if they passed the queue.
-- **They ask whether it is dangerous.** No. He says it the same way three times.
-- **They ask what a kind of Frame means.** The ones under the tarpaulin in the far hangar. That is all he says,
-  and he looks as if he has said too much.
-- **They ask about their mothers.** He says that he asked for a maiden name because the marker comes down a
-  mother's line, and that it is very common, and that is all.
-- **A mitflit recruit asks whether they carry it.** He says yes, as the others do, and nothing else. He writes
-  their question down with the rest.)
-
-(Where it bends for the six you have. A Saucer Family recruit hears *a mother's line* and thinks of the
-great-grandmother nobody talks about, before Visiting Day. A Night-Ward Orderly knows how a doctor sounds when he
-is saying exactly as much as he is allowed. A recruit who took the sciences asks him how the screen works, and he
-answers that question in full, with pleasure, because it is the one he may.)
-
-**What can be found, given or taken.** *Their own result sheets,* if they ask for them: one line each, and the
-word on it.
-
-**Room to show off.** Asking a careful man the questions he can answer. A hero point, if you give one, is for the
-question he writes down and underlines.
-
-**To run it.** About twenty minutes.
-
-- **Levers.** Ask him anything. Ask who else. Ask what the marker is, three ways: he gives the same answer each
-  time.
-- **Landings.** *What he told them:* a marker, a kind of Frame, and that they are far from the only ones. *What
-  they asked that he could not answer,* in their own words. He writes each question down, and in Book Two he
-  answers every one of them, in order.
-- **Kept back.** What the marker is a trace of: he says that he may not; it is told in Book Two, at the Gathering
-  (S-marker).
-
-### Visiting Day
+### Scene 3 · Visiting Day
 
 On the last Sunday of the first term the causeway is opened to families. There is a band, a tea tent, and a tour
 of the parts of the island that can be shown. Vetch has had the section's boots inspected twice.
@@ -11468,7 +11645,7 @@ the player who makes the table go still with something a grandmother says.
 - **Kept back.** Families: nobody's is harmed, threatened or taken in this Book, because home is always open (Home
   and the tea house). What the marker means: nobody is told; it is Book Two's (S-marker).
 
-### The tarp
+### Scene 4 · The tarp
 
 They are shown what is under the tarpaulin in the far hangar: six machines of living flesh and metal, which
 Anabala built about twenty years ago, and which, as far as anybody on the island knows, have never answered anyone
@@ -11554,7 +11731,7 @@ says the first thing to their machine and makes the others go still.
   It is read again at the Gathering, and on the night she takes the ship.
 - **Kept back.** Nobody walks one tonight: that is the first scene of Book Two.
 
-### Getting there first
+### Scene 6 · Getting there first
 
 Whoever has Manako's number gets one message this week, and it is a kind one: keep away from a certain street on a
 certain evening.
@@ -11864,7 +12041,9 @@ into the hangar that night, counts the ammunition, finds every round still there
 (Whose rigs they are. If the scrapyard was raided, the four old diggers it lost were sold to an agent as scrap,
 and they are the rigs at the warehouse tonight, with hired men in them who do not know them half as well as the
 Scrap Sisters did. If the yard was spared, Shimazu refused the hire, and the rigs are a worse crew's; her rebuilt
-parts are on the six's machines, and she told them which night a cart delivers, which is not this one.)
+parts are on the six's machines, and she told them which night a cart delivers, which is not this one. If the six
+lost at the scrapyard, she took Mr. Pell's money, and the rigs are her own, with the Sisters in them: they know
+the six's machines already, and they want nobody dead.)
 
 (At the warehouse. It is a severe fight, and its way out is written into the job: the rigs are hired by the hour
 to load a warehouse, not to fight the Directorate, and if the six stand between them and the doors long enough,
@@ -13147,11 +13326,11 @@ and the secrets keep the times their records give them.)
 
 | Where it is set | What is written down | Where it is read again |
 | --- | --- | --- |
-| The ready room | *Section Four:* **allies**, or **rivals**; *the Lance*; *the case*; *his answer:* **asked which tea house** | The small square; the tea house, on liberty; Book Two |
+| The ready room | *Section Four:* **allies**, or **rivals**; *the Lance*; *the case*; *his answer:* **asked which tea house**; *Oshiro's notebook* | The small square; the tea house, on liberty; Bell Street, when the Lance walks; Book Two |
 | The discredited papers | *The method:* **learned**; *the author:* **known**; *the afternoon* | Getting there first; the tea house; Book Two's corner table |
-| The cells | For each: **released on their word**, or left; *what was learned*; *Nozomi:* **held**, and the visitors' book **read**; or the notice **served**, **left**, or **taken down** | Bell Street; the record's Nozomi, below |
-| The scrapyard | *The yard:* **broken**, or **third**; *the weapons:* **one kept**, and whether Pip was shown it; *the fitter:* **checked**, or trusted; *Shimazu:* **an enemy**, or **in their debt**; *the garrison:* **asked**, **crossed without leave**, or **let go** | The warehouse's rigs; the delivery night; Bell Street; Book Two |
-| The reopening rally | *The square:* **cleared**, **shared**, or **spoiled for the mayor**; *the book:* **opened**; *the stewards* | The Paper Lantern; Bell Street; Book Five's ports of call |
+| The cells | For each: **released on their word**, or left; *what was learned*; *Nozomi:* **held**, and the visitors' book **read**; or the notice **served**, **left**, or **taken down**; *Banba:* **told**, or not | Bell Street; the record's Nozomi, below |
+| The scrapyard | *The yard:* **broken**, **third**, or **untouched**; *the weapons:* **one kept**, and whether Pip was shown it; *the fitter:* **checked**, or trusted; *Shimazu:* **an enemy**, or **in their debt**; *the garrison:* **asked**, **crossed without leave**, or **let go**; *the hire:* **refused**, **taken**, or **sold with the yard** | The warehouse's rigs; the delivery night; Bell Street; Book Two |
+| The reopening rally | *The square:* **cleared**, **shared**, or **spoiled for the mayor**; *the book:* **opened**; *the stewards*; *the mayor's question* | The Paper Lantern; Bell Street; Book Five's ports of call |
 | The booking office | *The office:* **broken**, or **left standing**; *the calendar:* **read**, or **lost**; *the list:* **found**; *the Anchor:* **fought**, or **parted from** | Getting there first; Bell Street; Book Three |
 | The second queue | *Reika:* **told**, or **left**; *the queue*; *Taka* | The small square; the tarp |
 | What irregular means | *What he told them*; *what they asked that he could not answer* | The tarp; Book Two, where he answers every question in order |

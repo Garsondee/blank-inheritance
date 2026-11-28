@@ -5,14 +5,13 @@ November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-on
 answers (C144, in the rants archive word for word).*
 
 **Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Steps 1 to 5 are
-done: step 1 (7e0fdd8d), step 2, R4 (e61b3291), step 3 (e2ad825c), step 4 (c5c64d14) and step 5, R5 (0414499e).
-**Round A** comes between 5 and 6, out of her C150 and C151: why the island keeps its best at home, carried
-through Book One, and the warning over the vault's last door restored in her words
-(`tools/edition/round-a-the-rock-first.mjs`). It waits for the Boss's commit. Then 6 and 7.
-Step 3 cut the whole of Chapter 3 (both episode headings, one rename), deepened Episode Five, and wrote Playing
-the enemy (D192, locked). Step 6 cuts Chapter 4 into Episodes Seven and Eight the same way, with one rename, and
-deepens Seven; step 7 deepens Eight, with the Soldier's word (a new D). Each keyed scene's rooms follow in a round
-of their own once the rooms' form (C145) is agreed.
+done: step 1 (7e0fdd8d), step 2, R4 (e61b3291), step 3 (e2ad825c), step 4 (c5c64d14) and step 5, R5 (0414499e),
+and round A, out of her C150 and C151 (bfdcfa6d). **Step 6 is done:** Chapter 4 is cut into Episodes Seven and
+Eight with one rename, and Episode Seven is deepened (`tools/edition/c144-step6.mjs`). It waits for the Boss's
+commit. Then step 7.
+Episode Eight's Scene 5 is left for the Soldier's word (D193, granted), so that Getting there first already has
+its final number, Scene 6, and step 7 renames nothing. Step 7 deepens Episode Eight and writes the Soldier's word.
+Each keyed scene's rooms follow in a round of their own once the rooms' form (C145) is agreed.
 If the weekly limit stops me in the middle of a step, this line says which step and how far.
 
 ---

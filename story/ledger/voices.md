@@ -37,7 +37,7 @@ covers: B1.C1.E1, B1.C1.E2, B1.C2.E3, B1.C2.E4
 assumes: As R1. Nothing new has happened. Every answer of R1 was asked three more things, about the players (D101): can the six see it, can they change it, and does anything they chose or said sway it.
 found: Most answers already had a window, because the scenes were built out of them. Eleven did not, and each was given one. Two watchers on the range can now be noticed in the fight itself, and one of them can be hailed. The landing that recorded who noticed the pilot at the butts was never read again, and now is. The fitter's report to her patron can be glimpsed as a second book. The quartermaster can be made to promise. Whoever waits up meets the gnoll early. The little ones' absence can be noticed. The Anchor's eyes, the dawn circle's prayer, the Soldier's ban, the people who pay and the administrator can each be seen once.
 objections: The Young One would not fire if hailed, and would not refuse to stand where he was told: so he stands, with his guns housed. The gnoll would have come, so his machine has fallen over, and he shouts. Nobu would not go to the doctor before the audit reached him, but he would promise to go.
-wrote: B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C2/the-world-answers, B1.C2.E3.S1, B1.C2.E3.S3, B1.C2.E3.S4, B1.C2.E3.S7, B1.C2.E4, B1.C2.E4.S7, B1.C2.E4.S8, B1.C3.E5.S2, B1.C4/the-discredited-papers
+wrote: B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C2/the-world-answers, B1.C2.E3.S1, B1.C2.E3.S3, B1.C2.E3.S4, B1.C2.E3.S7, B1.C2.E4, B1.C2.E4.S7, B1.C2.E4.S8, B1.C3.E5.S2, B1.C4.E7.S4
 
 ## R3 · After the rewrite: both roads out of First Contact
 when: 25 Nov 2026
@@ -75,7 +75,7 @@ next: Keeps the Lance on the Rock, at five minutes for the island and never for 
 see: The order of the day that keeps the Lance home, read at muster; the brassard.
 change: No: the Lance stays on the Rock this week.
 sway: What they bring him before the anniversary goes into his own drawer, and is read.
-at: B1.C4/the-world-answers, B1.C4/the-ready-room, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E7.S1, B1.C4.E8.S6
 as-of: R5
 
 ## V-hesk · The Plot Room
@@ -101,7 +101,7 @@ next: Oshiro asks to take what she learned into the city at the next call, and i
 see: Six pegs at the end of the Lance's row; Oshiro's maps, drill and notebook, for the asking.
 change: No: the order is the Deputy Director's.
 sway: What Oshiro took away on Tuesday is what the Lance does if it walks into Bell Street.
-at: B1.C4/the-world-answers, B1.C4/the-ready-room, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E7.S1, B1.C4/bell-street
 as-of: R5
 
 ## V-vetch · Section Officer Vetch
@@ -114,7 +114,7 @@ next: Signs their leave, their punishments and their walking orders, and refuses
 see: His initials on every walk, and his refusal of their plan.
 change: No: nothing of theirs walks without his initials, unless the fitter signs it out.
 sway: Obeying him is a lawful choice, and on the night it keeps them on the island.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E8.S6
 as-of: R5
 
 ## V-four · Section Four
@@ -127,7 +127,7 @@ next: Stood down, with two machines in Brack's shop; clears the Duty Section's b
 see: The bay, its key, and what Reika hands over with it; Kage's line.
 change: No: the brassard is the Deputy Director's to give.
 sway: What Reika hands them, and how she stands in the small square, is what the six did for her section.
-at: B1.C4/the-world-answers, B1.C4/the-ready-room, B1.C4/the-second-queue, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E7.S1, B1.C4.E7.S3, B1.C4.E8.S6
 as-of: R5
 
 ## V-wren · Wren
@@ -140,7 +140,7 @@ next: Plans the anniversary with them, if they ask, and does not choose for them
 see: Her plan, in her own hand, and her voice at dusk.
 change: No: she tells the truth, and never chooses.
 sway: Whether they ask her to plan with them.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E8.S6
 as-of: R5
 
 ## V-brack · The machine shop
@@ -153,7 +153,7 @@ next: Stands Section Four down until they are mended. Fits the six's promotion, 
 see: Her shop, and Four's two machines in it.
 change: No: nobody walks Four's machines until she says.
 sway: Machines brought home whole, and credit shared.
-at: B1.C4/the-world-answers, B1.C4/the-ready-room
+at: B1.C4/the-world-answers, B1.C4.E7.S1
 as-of: R5
 
 ## V-mordant · Medical
@@ -166,7 +166,7 @@ next: Calls people back all week for a second needle, and tells the six first.
 see: The second queue, and the talk in his room.
 change: No: what the marker means waits for Book Two.
 sway: Every question they ask is written down, and answered in Book Two in order.
-at: B1.C4/the-world-answers, B1.C4/the-second-queue, B1.C4/what-irregular-means
+at: B1.C4/the-world-answers, B1.C4.E7.S3, B1.C4.E8.S1
 as-of: R5
 
 ## V-rand · The hand
@@ -179,7 +179,7 @@ next: Leaves a reference to it on the six's desk, in green ink.
 see: The green ink.
 change: No: nobody on the island knows where it lives.
 sway: Whoever asked about the doctor's cuff knows its ink at a glance.
-at: B1.C4/the-world-answers, B1.C4/the-discredited-papers
+at: B1.C4/the-world-answers, B1.C4.E7.S4
 as-of: R5
 
 ## V-fitter · The Certifying Fitter
@@ -192,7 +192,7 @@ next: Reads the plan, and signs six machines out for a training walk, with live 
 see: Her signature on the walk.
 change: No: the walk is hers to sign.
 sway: Whoever she signed at night is in a part of her memory that her patron has no key to.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first, B1.C4/the-tarp
+at: B1.C4/the-world-answers, B1.C4.E8.S6, B1.C4.E8.S4
 as-of: R5
 
 ## V-nobu · The quartermaster
@@ -205,7 +205,7 @@ next: Pays a hundred a day at the hatch.
 see: The hatch, and a quartermaster who sleeps a little better.
 change: No: his story is Book Three's.
 sway: The promise, already kept or not.
-at: B1.C4/the-world-answers, B1.C4/the-discredited-papers
+at: B1.C4/the-world-answers, B1.C4.E7.S4
 as-of: R5
 
 ## V-test-pilot · The Test Pilot
@@ -218,7 +218,7 @@ next: Says nothing about the far hangar, and laughs when he is asked.
 see: The Laughing Stock, parked where it should not be.
 change: No: what is under the tarpaulin is not his to show.
 sway: Whether they ask him, and how.
-at: B1.C4/the-world-answers, B1.C4/the-tarp
+at: B1.C4/the-world-answers, B1.C4.E8.S4
 as-of: R5
 
 ## V-taka · Taka
@@ -230,7 +230,7 @@ next: Tells them, if they ask anybody.
 see: Supper, and his awe.
 change: No: he tells, and does not decide.
 sway: Whether anybody asks him to their own table on Visiting Day, when nobody comes for him.
-at: B1.C4/the-world-answers, B1.C4/the-ready-room, B1.C4/visiting-day
+at: B1.C4/the-world-answers, B1.C4.E7.S1, B1.C4.E8.S3
 as-of: R5
 
 ## V-elf · The administrator
@@ -243,7 +243,7 @@ next: *If they gave the clean account,* owes them a favour, honoured to the lett
 see: His favour, or his trust; the flute player at the Blue Pigeon, if it still stands.
 change: No: the delegation's answer is the people who pay's.
 sway: What they told the delegation.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E8.S6
 as-of: R5
 
 ## V-school · The school
@@ -255,7 +255,7 @@ next: Visiting Day: a band, a tea tent and a tour. Advocate Kagami has a client 
 see: Visiting Day, and who comes for each of them.
 change: No: Visiting Day comes.
 sway: What they say, and do not say, to whoever comes.
-at: B1.C4/the-world-answers, B1.C4/visiting-day
+at: B1.C4/the-world-answers, B1.C4.E8.S3
 as-of: R5
 
 # The city
@@ -270,7 +270,7 @@ next: Plans for the anniversary. *If the six have been plain with him,* asks wha
 see: His questions, and his file for the plain.
 change: The cordon he puts in Bell Street depends on what he is told.
 sway: Being plain with him.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 ## V-banba · Sergeant Banba
@@ -282,7 +282,7 @@ next: Keeps his counterfoil, and the city's cells open to a Duty Section's quest
 see: The city's cells.
 change: No: his doubt is his own.
 sway: A look at a stores slip, for a look at his file.
-at: B1.C4/the-world-answers, B1.C4/the-cells
+at: B1.C4/the-world-answers, B1.C4.E7.S2
 as-of: R5
 
 ## V-arima · The garrison
@@ -295,7 +295,7 @@ next: Renews the harbour mile for the fifth time. Stands at the head of the flat
 see: He is at the edge of the mile whenever their machines are near it.
 change: What they do there is what he writes.
 sway: Asking leave.
-at: B1.C4/the-world-answers, B1.C4/the-scrapyard, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E7.S6, B1.C4/bell-street
 as-of: R5
 
 ## V-mayor · City hall
@@ -308,7 +308,7 @@ next: Reopens the fish market with a band; *if it ran in the fortnight,* brings 
 see: The ribbon, the band, the hired crowd, and his question on the radio.
 change: No: the market reopens.
 sway: How the six share his square with Kiri, if they do.
-at: B1.C4/the-world-answers, B1.C4/the-reopening-rally
+at: B1.C4/the-world-answers, B1.C4.E7.S5
 as-of: R5
 
 ## V-papers · The papers
@@ -320,7 +320,7 @@ next: Every paper asks where the Lance was, and why the island keeps its best at
 see: Reporters at the gate, and the question in print.
 change: Whether the six speak, against the order.
 sway: Whatever they say is the city's sentence for them.
-at: B1.C4/the-world-answers, B1.C4/the-reopening-rally
+at: B1.C4/the-world-answers, B1.C4.E7.S5
 as-of: R5
 
 ## V-bell-street · The insurers and the bookmakers
@@ -344,7 +344,7 @@ next: Telephones the count at dusk on the day to whoever has been kind to her.
 see: The hatch, the strips, and her call at dusk.
 change: No: the count is the recorder's.
 sway: Whoever was kind to her has the call.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E8.S6
 as-of: R5
 
 ## V-day-board · The Day Board
@@ -356,7 +356,7 @@ next: Lucky Drago is happier than anybody has seen him: the first honest war he 
 see: The hall, and Drago's pride, for whoever asks who pays.
 change: No: the hire is signed.
 sway: Treating them as people who came to help.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 # The hill
@@ -409,7 +409,7 @@ next: *If she is a friend,* answers a straight question: who else, and the laund
 see: Her quay, and the laundress.
 change: Only a straight question opens the book.
 sway: Speaking up for people who have no papers.
-at: B1.C4/the-world-answers, B1.C4/the-reopening-rally
+at: B1.C4/the-world-answers, B1.C4.E7.S5
 as-of: R5
 
 ## V-curtain · The people behind the curtain
@@ -421,7 +421,7 @@ next: Keeps its twelve households out of sight.
 see: The Paper Lantern, and a glamour that slips for a second at the rally.
 change: No: the households have to go on living here.
 sway: Which households the six call on, and how.
-at: B1.C4/the-world-answers, B1.C4/the-reopening-rally
+at: B1.C4/the-world-answers, B1.C4.E7.S5
 as-of: R5
 
 ## V-jiro · The Salt Dogs
@@ -434,7 +434,7 @@ next: Leaves Sanza to his word to the magistrate.
 see: The cells, and Sanza's price.
 change: No: what Sanza says is Sanza's.
 sway: A word to the magistrate.
-at: B1.C4/the-world-answers, B1.C4/the-cells
+at: B1.C4/the-world-answers, B1.C4.E7.S2
 as-of: R5
 
 ## V-kudo · Mr. Kudo
@@ -446,7 +446,7 @@ next: *If she was taken again,* he is at the causeway gate, and Kagami has her c
 see: The radio, and the gate.
 change: Kagami has her home within the week.
 sway: What the six did at Kiri's show.
-at: B1.C4/the-world-answers, B1.C4/the-cells
+at: B1.C4/the-world-answers, B1.C4.E7.S2
 as-of: R5
 
 ## V-little-ones · The little ones
@@ -458,7 +458,7 @@ next: Things in the hangar are mended, and the saucers are empty in the morning 
 see: Pip, again, at the scrapyard.
 change: A gift with nothing asked; a thrown spanner, stopped or not.
 sway: Whether Pip is shown the weapon.
-at: B1.C4/the-world-answers, B1.C4/the-scrapyard
+at: B1.C4/the-world-answers, B1.C4.E7.S6
 as-of: R5
 
 # The other side
@@ -473,7 +473,7 @@ next: Sends one kind message, to whoever answered his question honestly: keep aw
 see: The message, if they have his number; his hand in the margins of an old paper.
 change: No: the memorial will not be cancelled.
 sway: Whether they warn him, and how; he hopes they will come.
-at: B1.C4/the-world-answers, B1.C4/the-discredited-papers, B1.C4/getting-there-first, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E7.S4, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 ## V-kiri · Kiri
@@ -482,10 +482,10 @@ wants: The whole city to look up, at once.
 would-rather-not: Wait for a letter to be answered. Ask a room to look without telling it why.
 knows: Twenty gods, a market, and not one bell. Who spoke for the dozen. *After the refit week:* Who said yes at her show, and who argued or reported.
 next: Wants a crowd, and children, as there were that night. *If one of the six said yes,* a programme, and the basin at a back-street show.
-see: The walls, the programme, and Bell Street.
+see: The walls, the programme, her lanterns in the mayor's square, and Bell Street.
 change: No: the memorial is the circle's.
 sway: What they did at her show.
-at: B1.C4/the-world-answers, B1/a-back-street-show, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1/a-back-street-show, B1.C4.E7.S5, B1.C4/bell-street
 as-of: R5
 
 ## V-soldier · The Soldier
@@ -498,7 +498,7 @@ next: Comes for the six once more, in the last week, in the lanes of the Slope, 
 see: The Soldier's word.
 change: A life put in his way ends any fight with him.
 sway: What they carry, and what they say, in the lane.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 ## V-anchor · The Anchor
@@ -510,7 +510,7 @@ next: Keeps the booking office over the tram stop, with a calendar on its wall.
 see: The booking office, and the calendar.
 change: His list is his.
 sway: What they did with the boy.
-at: B1.C4/the-world-answers, B1.C4/the-booking-office, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E8.S2, B1.C4/bell-street
 as-of: R5
 
 ## V-bookkeeper · The Bookkeeper
@@ -522,7 +522,7 @@ next: Fills a warehouse across the city, by the South Grid pier, with a year's s
 see: Carts unloading drums after dark by the South Grid pier, and a small grey clerk counting them in.
 change: Saved on the night, the warehouse keeps Cicada its own.
 sway: Helped out of the fire and not searched, he owes them, and tells them from the roof which doors to hold.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 ## V-dawn-circle · The dawn circle
@@ -534,7 +534,7 @@ next: *If free,* she sends her notebook of the nights to whoever released her. *
 see: The cells, and Hirata's new thought.
 change: Released on the six's word.
 sway: Whether they released her.
-at: B1.C4/the-world-answers, B1.C4/the-cells, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E7.S2, B1.C4.E8.S6
 as-of: R5
 
 ## V-young-one · The Young One
@@ -546,7 +546,7 @@ next: Asks the six one thing over Kessel's round: what would they do if the thin
 see: A lens case on his locker shelf, and his answer: a friend at a tea house on the Slope.
 change: No: he tells the old man.
 sway: What they answer him.
-at: B1.C4/the-world-answers, B1.C4/the-ready-room, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E7.S1, B1.C4/bell-street
 as-of: R5
 
 ## V-landlord · The landlord
@@ -555,10 +555,10 @@ wants: A place among the gods. Until then: the still, a frightened city, and eve
 would-rather-not: Show his face. Ask for anything. Leave a trail that ends at his own gate.
 knows: What the grey is, and where it went into the water. So he can see what the island cannot: that three things stood up exactly where it lay. Why, he does not know. And, from the fitter, that there are six carriers in one section. *After the fortnight:* *If the tug yard was broken:* that he has the tugs, and the mayor's way out with them. Every refit the fitter signs. *After the refit week:* *If the six saw into the east shed:* that they did, by the next lunch.
 next: The stewards paid for; a crew of loader rigs hired for one night; a warehouse across the city to be emptied while every eye is elsewhere. *If they saw the shed,* two policemen on the works' gate.
-see: Brass plates, a public-spirited steelworks on the radio, and two policemen at a gate.
+see: Brass plates, a public-spirited steelworks on the radio, two policemen at a gate, and a letter on a scrapyard's shelf with a drum of oil beside it.
 change: No: nothing ties the warehouse to him but the rigs' hire.
 sway: Whether anybody asks who is paying for the stewards.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first, B1.C4/bell-street
+at: B1.C4/the-world-answers, B1.C4.E7.S5, B1.C4.E7.S6, B1.C4.E8.S6, B1.C4/bell-street
 as-of: R5
 
 # The sky, and far away
@@ -582,7 +582,7 @@ next: On the anniversary the count is nought.
 see: The count on the radio, and Miss Tanuma's call at dusk.
 change: No: the bells ring for what the gods can see.
 sway: No: nothing the six do rings a bell.
-at: B1.C4/the-world-answers, B1.C4/getting-there-first
+at: B1.C4/the-world-answers, B1.C4.E8.S6
 as-of: R5
 
 ## V-benefactors · The people who pay

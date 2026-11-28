@@ -140,7 +140,7 @@ status: fixed
 says: Space starts small and personal. The players should already know people from other worlds and their troubles
 topic: the-end
 from: C3
-in: B5.C16, B1.C4/the-reopening-rally, momo
+in: B5.C16, B1.C4.E7.S5, momo
 status: fixed
 
 ## D20 · Manako's tea house, in earshot of the bells
@@ -504,7 +504,7 @@ status: fixed
 says: Evangeline can set the six up so that the night pays off for her and Baldwin, against Cicada, the Directorate and the city.
 topic: evangeline
 from: N026
-in: B1.C4/getting-there-first, B1.C4/bell-street, S-evangeline
+in: B1.C4.E8.S6, B1.C4/bell-street, S-evangeline
 status: fixed
 
 ## D72 · The Dawnflower is the least respected bell
@@ -833,14 +833,14 @@ status: fixed
 says: There is nothing special about the player characters. Many people in the city carry the mitflit marker, and many across Golarion. It is not destiny. The six were lucky enough to have the same marker and to end up in the same group: a lucky coincidence. She leans away from player characters as chosen ones, even where a cause for it could be written into the story.
 topic: table
 from: C13
-in: E0, P1.13/the-machines-nobody-could-wake, B1.C4/what-irregular-means, S-marker
+in: E0, P1.13/the-machines-nobody-could-wake, B1.C4.E8.S1, S-marker
 status: fixed
 
 ## D97 · Why the Gen Two machines failed, and where the screening comes from
 says: While the Gen Two machines were being built, Anabala sat in them herself to test their systems. She worked mostly alone, with a selection of pilots. None of those pilots was a mitflit, and none had the right marker, so when she had finished with a machine and it was given to them, it stopped working, or worked so badly that it was dangerous and could not be piloted. That shut the programme down. Shucks and others went looking for the reason elsewhere, and the screening is the result of that curiosity. The screening may have begun only very recently, when Section Nine walk into their induction. When all of them test positive, more testing follows soon afterwards. It finds that the Young One carries the marker too, so he can in time pilot a Gen Two: if he becomes an enemy of the six, or fights them, he needs one to be dangerous, and Gen Two can mean almost any level of rising power above Gen One. Evangeline can pilot one too. So can Baldwin, who is by now so full of the mitflit medicine that the machines answer him.
 topic: kurose
 from: C13
-in: P1.13/the-machines-nobody-could-wake, P1.15, B1.C1.E1.S3, B1.C2.E3.S1, B1.C4/what-irregular-means, B1.C4/the-tarp, E-gen-two, E-marker-found, S-gen-two
+in: P1.13/the-machines-nobody-could-wake, P1.15, B1.C1.E1.S3, B1.C2.E3.S1, B1.C4.E8.S1, B1.C4.E8.S4, E-gen-two, E-marker-found, S-gen-two
 status: fixed
 superseded-by: D160, for all of the six testing positive (C74: any people may be a recruit, and a recruit who was made tests clean, so it can be five of six; the rest of D97 stands)
 
@@ -904,7 +904,7 @@ status: fixed
 says: When the Gen Two machines were being built, Evangeline was a very junior assistant, and Anabala asked her to try one. It is a real event, and the players can find out about it. A Directorate told that its new and far more powerful machines can be piloted only with mitflits in the seats would use mitflits in exactly the role they would most want to avoid, and turn a nominally pacifist people into warriors because they were the only thing that made the machines work. So Anabala both started and ended the programme herself. Evangeline argued for using mitflits as pilots, and that put her in direct conflict with Anabala.
 topic: gen-two
 from: C17
-in: S-gen-two, E-gen-two, P1.13/the-machines-nobody-could-wake, B1.C4/the-tarp, B2.C5/the-fitters-questions, B2.C6/the-gathering
+in: S-gen-two, E-gen-two, P1.13/the-machines-nobody-could-wake, B1.C4.E8.S4, B2.C5/the-fitters-questions, B2.C6/the-gathering
 status: fixed
 
 ## D107 · Anabala keeps mitflits' gift a secret
@@ -1060,7 +1060,7 @@ status: fixed
 says: The PF2E ancestries are considered non-alien. The SF2E ancestries are characters who are hiding their identity, but whom the players can uncover. A huge amount of the cast being just humans is a worry: bring the cast into a more interesting mix, so that it feels more like a fantasy and science-fiction world, leaning away from human, with personalities and ancestries that spark off each other when they share a scene.
 topic: kurose
 from: C40
-in: B1/who-is-from-here-and-who-is-hiding, B1/faces-in-the-crowd, B1/the-people-of-book-one, B1.C4/the-reopening-rally, doc:HOUSE-STYLE.md
+in: B1/who-is-from-here-and-who-is-hiding, B1/faces-in-the-crowd, B1/the-people-of-book-one, B1.C4.E7.S5, doc:HOUSE-STYLE.md
 status: fixed
 
 ## D129 · Fewer fights than a Paizo adventure, each more plot-critical or interesting, and a lot harder
@@ -1074,7 +1074,7 @@ status: fixed
 says: Both Okabe and Ibuki are wonderful, and canon, as proposed on 22 November. Mayor Okabe is a tanuki, the fish auctioneer who opened the market on the morning after the nineteen bells, and so became mayor; he pats his belly when he bluffs. Mr. Ibuki is his kitsune secretary, who cannot lie (foxfire shows at his ears when he says anything untrue), keeps the mayor's book of promises, and lunches every week with Mr. Pell. They are a recurring double act. In secret the mayor is building a way to empty the city on the day, against the Bargain and the Calm Statute: City Hall pays the Salt Dogs to honour their brass tallies, and buys them for families who cannot afford one, and in return looks away from the gang's smuggling; he knows who lives under glamours, and has put them in the plan; he tells nobody, least of all Mr. Ibuki. Pell's tip sends the six to raid the Salt Dogs' yard; the mayor cannot stop it, and adds a line to the folder in his own hand. At Founding Day the penny drops for Mr. Ibuki in public, and the two fall out over confessing. At the audit his book of promises proves the broom. And in Book Four the city empties by the mayor's plan, or without it.
 topic: kurose
 from: C46
-in: B1/the-mayors-lifeboat, B1.C2.E3.S7, B1.C2.E4.S7, B1.C3.E6.S6, B1.C4/the-reopening-rally, B1/the-record-of-book-one, B2.C7/founding-day, B2, B3.C9/the-audit, B4.C15/the-city-empties
+in: B1/the-mayors-lifeboat, B1.C2.E3.S7, B1.C2.E4.S7, B1.C3.E6.S6, B1.C4.E7.S5, B1/the-record-of-book-one, B2.C7/founding-day, B2, B3.C9/the-audit, B4.C15/the-city-empties
 status: fixed
 
 ## D131 · The Dawnflower rings when someone can still be saved, and never says who
@@ -1130,7 +1130,7 @@ status: fixed
 says: Her ruling on the fixes proposed for the outside reader's four questions (FOUNDERS.md, section 8): "Your fixes look good." The approved picture of four humans is four courtesies agreed in 4726, kept by Kurose's politeness, and on the island the founders use other names. The Charter made the four its Directors, which is why Takamine is the Deputy Director, and their four chairs stand draped on the drill-hall platform. The harbour statue is the Harbour Gnoll, the unknown pilot of Whale Night, left unnamed at his own asking. After the Ban the Council put the fortress and its weapons under a Commander of its own: now Commander Sorn, a dwarf of Absalom, on notice since 4920, the first to resign at the hearing in Book Four. Nothing in the grey crates came from the stores: the quartermaster's monthly slip lets sealed crates from the town cross as island stores. Nobody shows the doctor the grey paste in Book One; from Chapter Four he knows whose crates they are, and keeps quiet, for the two who live on that supply. Bell Street keeps Doctor Hirata's rule: a thing rises where the grey and the thing's attention meet.
 topic: kurose
 from: C57
-in: P1.9, P1.12/what-the-night-left-behind, P1.12/the-ban, P1.13/the-chemist, P1.14, B1/the-people-of-book-one, B1.C1.E1.S2, B1.C1.E1.S4, B1.C1.E1.S5, B1.C2.E3.S4, B1.C4/the-discredited-papers, B1.C4/the-cells, B1.C4/bell-street, B3.C10/the-nine-doors, B4.C13/command
+in: P1.9, P1.12/what-the-night-left-behind, P1.12/the-ban, P1.13/the-chemist, P1.14, B1/the-people-of-book-one, B1.C1.E1.S2, B1.C1.E1.S4, B1.C1.E1.S5, B1.C2.E3.S4, B1.C4.E7.S4, B1.C4.E7.S2, B1.C4/bell-street, B3.C10/the-nine-doors, B4.C13/command
 status: fixed
 
 ## D139 · DEPTH.md is the master plan, and each scene's mechanics are written in a syntax of our own that the reader shows
@@ -1288,7 +1288,7 @@ status: fixed
 says: Any people may be a recruit, including one that was made and not born: an android, an automaton, a poppet. A made recruit has no mother's line and so no marker. Their blood screen comes back clean, and at the end of Book One five of the six Gen Two machines wake for the others. The made recruit's way into a Gen Two is the makers' medicine, as Baldwin's was, offered later and at a price. This changes D97, where all of the six test positive; the rest of D97 stands. The end of Book One needs a seat for the made recruit.
 topic: table
 from: C74
-in: E0, B1.C1.E1.S3, B1.C2.E3.S1, B1.C4/the-second-queue, B1.C4/what-irregular-means, B1.C4/the-tarp, B1/the-record-of-book-one
+in: E0, B1.C1.E1.S3, B1.C2.E3.S1, B1.C4.E7.S3, B1.C4.E8.S1, B1.C4.E8.S4, B1/the-record-of-book-one
 status: fixed
 
 ## D161 · A hidden recruit is told privately by the doctor, and their family knows only of the call
@@ -1435,7 +1435,7 @@ status: fixed
 says: Nozomi walked out of a service she was already in, so if she is taken she faces a court martial on the island, before officers senior to her own, as Vetch's rule at Assembly says of disobeying a direct order. The provost has her name, and the notice and its small reward stay. The Harbour Court stays the city's court, where Shinobu is tried, and is no longer named for her. Why: it fits a service with a provost and officers; it is her own first instinct in N053 ("That's a court martial isn't it?"); and it gives weight to the six's choice whether to turn her in. The one who said no, the cells in Chapter 4 (if turned in, she is held on the island), the record of Book One and the Canteen (Taka can say what she faces) take it when the rewrite reaches them.
 topic: kurose
 from: C108
-in: P0/the-whole-plot-on-one-page, B1.C2.E4.S3, B1.C4/the-cells, B1/the-record-of-book-one, B1.C1.E1.S10
+in: P0/the-whole-plot-on-one-page, B1.C2.E4.S3, B1.C4.E7.S2, B1/the-record-of-book-one, B1.C1.E1.S10
 status: fixed
 
 ## D182 · A player may play a mitflit, offered at the Induction like any people

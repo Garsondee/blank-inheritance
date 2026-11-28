@@ -34,7 +34,7 @@ checked: 2026-11-22 · the painted structure on the island's south shore, a fort
 status: valid
 
 ## at-causeway · The causeway
-meant: The line across the water between the city and the island, with a train on it: halfway across every charm goes flat; the Lance comes over it forty minutes late; on Visiting Day it is opened to families (B1.C1.E1.S9, B1.C1.E2.S8, B1.C4/visiting-day).
+meant: The line across the water between the city and the island, with a train on it: halfway across every charm goes flat; the Lance comes over it forty minutes late; on Visiting Day it is opened to families (B1.C1.E1.S9, B1.C1.E2.S8, B1.C4.E8.S3).
 about: A low embankment of stone across the causeway pool, carrying the line and a roadway wide enough for a walking machine, with gulls on the rail that leave when the train comes. Halfway across, every charm in a pocket goes flat, and the old hands say they can feel the moment. When the Duty Lance is called it takes forty minutes to come over; on Visiting Day the causeway is opened to families, with bunting at both ends. At the table: the only way onto the island for most people, a line where magic stops, and half a mile on which nobody can follow anybody unseen.
 stands: area 5905,6110; 6400,6262; 6395,6305; 5890,6150
 at: 6148, 6207 · in the map region causeway-pool (The Causeway Pool)
@@ -50,7 +50,7 @@ checked: 2026-11-22 · the building at the island end of the causeway, beside th
 status: valid
 
 ## at-medical · Medical, and the night ward
-meant: Intake medicals, a school crossed with a passport office, and Doctor Mordant’s blood screen; the second queue; and after dark the night ward: twelve iron beds, a lamp on the doctor’s desk, and a window onto the range (B1.C1.E1.S3, B1.C4/the-second-queue, B1.C4/what-irregular-means, B1/the-night-ward).
+meant: Intake medicals, a school crossed with a passport office, and Doctor Mordant’s blood screen; the second queue; and after dark the night ward: twelve iron beds, a lamp on the doctor’s desk, and a window onto the range (B1.C1.E1.S3, B1.C4.E7.S3, B1.C4.E8.S1, B1/the-night-ward).
 about: A white building by the sea wall that smells of carbolic and floor polish. By day: forms that ask for your mother's maiden name twice, queues, and a skeleton in a white coat who takes blood left-handed and tells each recruit alone that the screen came back irregular, nothing to worry about. By night, the ward: twelve iron beds, a lamp on the doctor's desk at the end of the row, and a window onto the range, where a recruit who wants to be mended by morning sleeps through everything. At the table: the doctor's questions, a note on his desk for anyone who looks, the ward's book of every bruise in Book One, and the second queue.
 stands: building 90d8c056e4a1d38e
 at: 7223, 5183 · in the map region garrison (The Garrison)
@@ -147,7 +147,7 @@ checked: 2026-11-22 · a square building (2,627 m2) across the street from the s
 status: valid
 
 ## at-lance-quarters · The Duty Lance's hangar and ready room
-meant: Across the yard from Section Nine: the Duty Lance, its captain, and its ready room, with six pegs at the end of a row under a board of every pilot who has worn the brassard (B1.C2.E3.S3, B1.C4/the-ready-room).
+meant: Across the yard from Section Nine: the Duty Lance, its captain, and its ready room, with six pegs at the end of a row under a board of every pilot who has worn the brassard (B1.C2.E3.S3, B1.C4.E7.S1).
 about: The painted hangar across the yard from Section Nine's, home to the island's film stars: seven gleaming machines, a ready room with leather chairs and a board of names in gold, and a runner in a better uniform than any recruit will own for years. At the end of the row of pegs are six more, under a board of every pilot who has ever worn the brassard. At the table: the Captain's compliments, cigarette cards signed in person, a captain who has never been in a fight, and six pegs that could one day be the six's.
 stands: area 6987,5779; 6909,5888; 7139,6014; 7200,5907; 7129,5863; 7111,5873; 7083,5871; 7064,5858; 7053,5843; 7051,5826; 7051,5815
 at: 7071, 5867 · in the map region long-sheds (The Long Sheds)
@@ -155,7 +155,7 @@ checked: 2026-11-22 · the island's painted hardened hangar: nine bays in a row 
 status: valid
 
 ## at-far-hangar · The far hangar (Hangar Four)
-meant: Hangar Four, the far hangar: six machines of living flesh and metal under a tarpaulin, waiting eighteen years for somebody they will answer (B1.C1.E2.S4; B1.C4/the-tarp).
+meant: Hangar Four, the far hangar: six machines of living flesh and metal under a tarpaulin, waiting eighteen years for somebody they will answer (B1.C1.E2.S4; B1.C4.E8.S4).
 about: A hangar at the island's far end, kept locked, its windows painted over, where six shapes stand under a tarpaulin that nobody has lifted in eighteen years. Inside it is warm and quiet, and now and then there is a sound like breathing. The fitter will not go in: they are not machines, she says, and she does not sign for animals. At the table: the island's best-kept rumour, the one door the fitter's key does not open, and six machines of living flesh and metal waiting for somebody they will answer.
 stands: building 52458f5fdb14cdfd
 at: 8810, 6160 · in no map region
@@ -453,7 +453,7 @@ checked: 2026-11-22 · a point at the root of the pier on the flats' north side,
 status: valid
 
 ## at-fish-market · The fish market
-meant: A dawn auction, three or four hundred people in a market hall, the loudest hour in the harbour, with a shrine corner; the market steps, from a fish crate at the top of which the mayor makes his promises and the market shouts KUROSE IS OPEN FOR BUSINESS back at him; its square, which the mayor reopens with a ribbon (B1.C1.E1.S1, B1.C2.E4.S7, B1.C4/the-reopening-rally).
+meant: A dawn auction, three or four hundred people in a market hall, the loudest hour in the harbour, with a shrine corner; the market steps, from a fish crate at the top of which the mayor makes his promises and the market shouts KUROSE IS OPEN FOR BUSINESS back at him; its square, which the mayor reopens with a ribbon (B1.C1.E1.S1, B1.C2.E4.S7, B1.C4.E7.S5).
 about: A great market hall on the southern flats, long sheds under one roof, with steps up to its doors from a forecourt and a shrine corner, where three or four hundred people come to the dawn auction: the loudest hour in the harbour, auctioneers singing prices and porters running with ice. Mayor Okabe was an auctioneer here for twenty years; he still makes his promises from a fish crate at the top of the market steps, and the whole market shouts KUROSE IS OPEN FOR BUSINESS back at him. At the table: fish, crowds, a square for the mayor's rally, and a floor that something comes up through.
 stands: building c87109e2384e1a9b
 at: 5388, 9483 · in the map region south-grid (The South Grid)
@@ -461,7 +461,7 @@ checked: 2026-11-22 · the middle and largest (11,017 m2) of a row of long aucti
 status: valid
 
 ## at-scrapyard · The scrapyard
-meant: A breaker’s yard on the mud flats, inside the mile, running unlicensed loader rigs (B1.C4/the-scrapyard).
+meant: A breaker’s yard on the mud flats, inside the mile, running unlicensed loader rigs (B1.C4.E7.S6).
 about: Half a mile of wrecks on the mud flats, inside the mile: hulls, boilers, tram bodies, and a magnet crane on a gantry that can lift a lighter. The Scrap Sisters run it, eleven women most of whom once crewed in Hulda Brack's shop, under Big Sister Shimazu, the Magnet, a sarangay with horns like a water buffalo's; they run unlicensed loader rigs and sell arms to anybody with money. At the table: the first raid that calls for machines, a boss who wants an apology from the island, and a fight among wrecks with a crane overhead.
 stands: area 5750,9350; 6150,9450; 6200,9900; 5850,10150; 5650,9800
 at: 5920, 9730 · in the map region south-waterfront (South Waterfront)
@@ -469,7 +469,7 @@ checked: 2026-11-22 · the wide, nearly empty ground of the southern flats beyon
 status: valid
 
 ## at-booking-office · The booking office
-meant: An office that fronts for Cicada, theatrical bookings, halls and squares, with a calendar of the squares to come on the wall (B1.C4/the-booking-office).
+meant: An office that fronts for Cicada, theatrical bookings, halls and squares, with a calendar of the squares to come on the wall (B1.C4.E8.S2).
 about: Two rooms over a tram stop on the new town's high street, behind a painted sign for theatrical bookings, halls and squares: filing cabinets, a wall of handbills for magic shows, four dockers playing cards on a trunk, and a calendar of squares to come with Bell Street on it, a date, and two words, for A. At the table: a fight with the man with the hook and the chain, a calendar that tells the six where Book One will end, and the business side of the shows.
 stands: building e2559ef611d004f4
 at: 4839, 5399 · in the map region old-landing (The Old Landing)
@@ -477,7 +477,7 @@ checked: 2026-11-22 · a small building (92 m2) on the new town's high street, a
 status: valid
 
 ## at-harbour-court · The Harbour Court
-meant: The court across the causeway, where a mitflit has no standing, and the cells under it (B1.C1.E2.S2, B1.C4/the-cells).
+meant: The court across the causeway, where a mitflit has no standing, and the cells under it (B1.C1.E2.S2, B1.C4.E7.S2).
 about: A big grey court building near the ferry pier, with a dock, a public gallery and the city's harbour law, under which a mitflit has no standing. Under it are the cells, where the people the six put away, or failed to keep out, wait to be questioned. Advocate Kagami sits beside defendants here, and says nothing until it matters. At the table: hearings, the Calm Statute at work, and detainees who will talk in exchange for a word to the magistrate.
 stands: building 763cc6ae5b59cb91
 at: 5410, 5880 · in the map region old-landing (The Old Landing)
@@ -630,7 +630,7 @@ checked: 2026-11-22 · a shop building of 280 m2 on the lane across from the Har
 status: valid
 
 ## at-harbour-square · The harbour square, and the Harbour Gnoll
-meant: Mine (◇), for a statue that DEPTH.md puts in the harbour square: the Harbour Gnoll (D138), whom the city takes for an unknown pilot of Whale Night, and who is a founder in bronze, in the body he wore that night, which one of the things at the fish market copies, because it copies whatever people look up at (B1.C2.E4.S7, P1.13/the-test-pilot). I also read the smaller square two tram stops from Bell Street, where another section is sent on the night of Bell Street, as this one: it is inside the mile, so machines may walk there (B1.C4/getting-there-first). The Mind's Eye's evening glimpse is here, looking across the water to the island (B1.C1.E1.S1).
+meant: Mine (◇), for a statue that DEPTH.md puts in the harbour square: the Harbour Gnoll (D138), whom the city takes for an unknown pilot of Whale Night, and who is a founder in bronze, in the body he wore that night, which one of the things at the fish market copies, because it copies whatever people look up at (B1.C2.E4.S7, P1.13/the-test-pilot). I also read the smaller square two tram stops from Bell Street, where another section is sent on the night of Bell Street, as this one: it is inside the mile, so machines may walk there (B1.C4.E8.S6). The Mind's Eye's evening glimpse is here, looking across the water to the island (B1.C1.E1.S1).
 about: The open paving between the ferry terminal and the Harbour Court, where everybody who comes to Kurose by sea takes their first steps on land. In the middle, on a granite plinth, stands the Harbour Gnoll: a gnoll in bronze twice the size of life, in a long coat, whom the city takes for an unknown pilot of Whale Night; children on their way home from cram school rub the toe of his boot for luck in tomorrow's examination, and it shines. Pigeons, a shoe-shine stand, a man who sells black paper whales on sticks all year round, porters with handcarts. At dusk the island's lamps come on across the water: the Rock, the fortress, the causeway, and over the causeway gate the founders' promise in iron letters, READY. On a three-bell night this is the first crowd in the city to start running. At the table: a meeting place everybody can find, a square inside the mile where machines may lawfully stand, the whole island in view, and a statue whose real face the city has never guessed.
 stands: point 5505, 5960
 at: 5505, 5960 · in the map region old-landing (The Old Landing)
@@ -670,7 +670,7 @@ checked: 2026-11-22 · a long stable-like building of 880 m2 in a yard of small 
 status: valid
 
 ## at-second-helping · The *Second Helping*'s berth
-meant: Mine (◇), for Captain Momo's tug, the *Second Helping*: a skittermander with six arms and the loudest laugh on the harbour, who came because somebody was calling for help and has needed one part for twelve years; the Harbour Office serves notice on her for an undeclared crew; she can carry the fish, so that the tug yard need not be raided (B1.C2.E3.S7, B1.C1.E2.S4, B1.C4/the-reopening-rally). Her berth, a few steps from the Paper Lantern.
+meant: Mine (◇), for Captain Momo's tug, the *Second Helping*: a skittermander with six arms and the loudest laugh on the harbour, who came because somebody was calling for help and has needed one part for twelve years; the Harbour Office serves notice on her for an undeclared crew; she can carry the fish, so that the tug yard need not be raided (B1.C2.E3.S7, B1.C1.E2.S4, B1.C4.E7.S5). Her berth, a few steps from the Paper Lantern.
 about: A short stretch of quay round the corner from the Paper Lantern, where a small, round, freshly painted tug lies with fenders made of old tyres and a row of flowerpots on the wheelhouse roof. The brass is polished, the paint is three colours more than a tug needs, and the galley chimney is nearly always going, because the captain feeds anybody who stops to admire the boat. In the engine room, behind a curtain, there is one place where a part should be, kept clean and empty. At the table: a friend with a boat, a straight answer to a straight question, and a captain who can be found here every morning she is not out towing.
 stands: point 5300, 6088
 at: 5300, 6088 · in the map region inner-harbour (The Inner Harbour)
@@ -678,7 +678,7 @@ checked: 2026-11-22 · a point at the edge of the quay along the north-west side
 status: valid
 
 ## at-wireless-shop · Mr. Zaa's wireless shop
-meant: Mine (◇), for Mr. Zaa, who mends radios: nobody is sure what he is; he will not say why he came; he can hear the call all day, and it is getting louder; at the Paper Lantern's bar he turns a set to an empty band and asks whoever is nearest whether they can hear it (B1/the-paper-lantern, B1.C4/the-reopening-rally). His shop, two doors from the bar he drinks in.
+meant: Mine (◇), for Mr. Zaa, who mends radios: nobody is sure what he is; he will not say why he came; he can hear the call all day, and it is getting louder; at the Paper Lantern's bar he turns a set to an empty band and asks whoever is nearest whether they can hear it (B1/the-paper-lantern, B1.C4.E7.S5). His shop, two doors from the bar he drinks in.
 about: A shop no wider than its door, in the lanes by the Paper Lantern, where every surface holds a wireless set with its back off and the shelves go up to the ceiling in valves, coils and dials. Mr. Zaa works with headphones on and one ear uncovered, mends anything fast and cheap, and never quite closes. One set on the top shelf has no knobs at all and is never switched off; it hisses, very quietly, all day. At the table: the cheapest repairs in Kurose, a man who will listen to anything a player brings him, and a sound under the hiss that nobody in Book One learns the meaning of.
 stands: building 1a745ed6037de34a
 at: 5147, 5984 · in the map region old-landing (The Old Landing)
@@ -694,7 +694,7 @@ checked: 2026-11-22 · a point on the old waterfront pier where the painted road
 status: valid
 
 ## at-locksmith · Tumbler's
-meant: Mine (◇), for Tumbler, a locksmith: an astrazoan, sent to watch the wreck, which has not reported in nine years and will be asked why; one of the two to watch (B1.C4/the-reopening-rally). Its shop, on the old waterfront, on the street nearest the island.
+meant: Mine (◇), for Tumbler, a locksmith: an astrazoan, sent to watch the wreck, which has not reported in nine years and will be asked why; one of the two to watch (B1.C4.E7.S5). Its shop, on the old waterfront, on the street nearest the island.
 about: A locksmith's and key-cutter's on the street that runs out to the north bridge, with a giant wooden key over the door and a window that looks straight down the road, over the bridge, at the island. Inside: a wall of blanks on hooks, a lathe, and a counter where Tumbler will open anything you have lost the key to while you wait, and talk about the weather. Whoever serves you, it is never quite the same face twice, and nobody on the waterfront has noticed, because nobody looks at a locksmith. At the table: a lock opened with no questions asked, a neighbour who watches the island all day for reasons of its own, and a day, sooner or later, when somebody comes to ask why it stopped writing home.
 stands: building c3f07a83c6eee85f
 at: 5798, 5120 · in the map region old-landing (The Old Landing)
@@ -710,7 +710,7 @@ checked: 2026-11-22 · a point at the market hall's west end, outside the buildi
 status: valid
 
 ## at-tamas-stall · Tama's stall
-meant: Mine (◇), for Tama, a fishmonger: a pahtra, taken for one of Kurose's catfolk, who came on a wager, won it, and cannot collect from here; met past the curtain at the Paper Lantern; Dry Jiro, who is catfolk, has never believed it, because she does not purr right (B1.C4/the-reopening-rally, B1/faces-in-the-crowd, B1/the-paper-lantern). Her stall, inside the fish market hall.
+meant: Mine (◇), for Tama, a fishmonger: a pahtra, taken for one of Kurose's catfolk, who came on a wager, won it, and cannot collect from here; met past the curtain at the Paper Lantern; Dry Jiro, who is catfolk, has never believed it, because she does not purr right (B1.C4.E7.S5, B1/faces-in-the-crowd, B1/the-paper-lantern). Her stall, inside the fish market hall.
 about: A stall in the middle of the hall, its slab of ice tilted towards the aisle and its prices chalked on a slate in a hand that loops like writing from much further away. Tama sells the best mackerel in the market, guts it faster than anybody can follow, and talks the whole time about a bet she once won, never quite saying with whom. She does not purr when she is pleased; she hums. At the table: fresh fish and the dawn auction's gossip, a friend in the hall when the floor starts moving, and a debt owed to her somewhere a very long way off.
 stands: point 5420, 9500
 at: 5420, 9500 · in the map region south-grid (The South Grid)
@@ -718,7 +718,7 @@ checked: 2026-11-22 · a point inside one of the market hall's long sheds, about
 status: valid
 
 ## at-city-hall · City hall, and the Mayor's Liaison Office
-meant: Mine (◇), for City Hall: Mayor Okabe, a tanuki, a fish auctioneer for twenty years with a voice like a foghorn, who says that Kurose is open for business and pats his belly when he is bluffing; Mr. Ibuki, a kitsune, the youngest clerk in City Hall, who took the Liaison Office when nobody else would, brings the city's requests to the island, keeps the mayor's book of promises, and cannot lie; the mayor's office hires three companies of freelances as stewards for Bell Street (B1/the-engine, B1/the-people-of-book-one, B1.C2.E3.S7, B1.C2.E4.S7, B1.C4/the-reopening-rally).
+meant: Mine (◇), for City Hall: Mayor Okabe, a tanuki, a fish auctioneer for twenty years with a voice like a foghorn, who says that Kurose is open for business and pats his belly when he is bluffing; Mr. Ibuki, a kitsune, the youngest clerk in City Hall, who took the Liaison Office when nobody else would, brings the city's requests to the island, keeps the mayor's book of promises, and cannot lie; the mayor's office hires three companies of freelances as stewards for Bell Street (B1/the-engine, B1/the-people-of-book-one, B1.C2.E3.S7, B1.C2.E4.S7, B1.C4.E7.S5).
 about: The tallest building in the new town, white stone and glass, with a flight of steps nobody can climb without feeling looked at. The mayor's room is at the top: a window on the harbour, an auctioneer's gavel on the desk, and Mayor Okabe, a tanuki with a voice like a foghorn and a belly like a temple drum, who talks in lots and prices and pats his belly when he is bluffing. The Liaison Office is at the end of a long corridor on the second floor: three desks, a kettle, a filing cabinet of tips and the mayor's book of promises, kept by Mr. Ibuki, a young kitsune with his tail folded into his coat, who cannot lie: when he says anything untrue, foxfire flickers at the tips of his ears. At the table: where the city asks for things, where the six are thanked in front of a photographer, and a secretary who will tell anybody truthfully where his tips come from.
 stands: building 4f30660e822ad685
 at: 4737, 5547 · in the map region old-landing (The Old Landing)
@@ -735,7 +735,7 @@ checked: 2026-11-22 · the map's long railway station (4,196 m2) beside the main
 status: valid
 
 ## at-the-bank · The bank, and its night porter
-meant: Mine (◇), for the bank where Honest Goro is the night porter: a vesk, in exile, who owes a debt of honour to a house that no longer exists (B1.C4/the-reopening-rally). The grandest bank in the new town.
+meant: Mine (◇), for the bank where Honest Goro is the night porter: a vesk, in exile, who owes a debt of honour to a house that no longer exists (B1.C4.E7.S5). The grandest bank in the new town.
 about: Columns, bronze doors and a banking hall of green marble, built when the old settlement was rich and meant to look as if it could not be robbed. By day it is clerks and brass rails; by night it is one porter, very large and very upright, walking the hall with a lantern every hour and saluting the bronze doors when he locks them. Honest Goro has never been late, never been ill and never taken a bribe, and the bank's directors are a little afraid of him. At the table: money, a vault, and a man of honour who would give his life for a house that no longer exists, if anybody could show him how to pay that debt instead.
 stands: building dac02649d0a53ce5
 at: 4778, 5797 · in the map region old-landing (The Old Landing)
@@ -743,7 +743,7 @@ checked: 2026-11-22 · the map's own bank (2,110 m2) in the old settlement's gri
 status: valid
 
 ## at-tailors · Mrs. Kinu's
-meant: Mine (◇), for Mrs. Kinu, a tailor, and her daughter Aya: two androids, taken for Numerians, who came to be nobody in particular; the daughter wants to go home, and has never seen it (B1.C4/the-reopening-rally). Their shop, on the old shopping street at the new town's edge.
+meant: Mine (◇), for Mrs. Kinu, a tailor, and her daughter Aya: two androids, taken for Numerians, who came to be nobody in particular; the daughter wants to go home, and has never seen it (B1.C4.E7.S5). Their shop, on the old shopping street at the new town's edge.
 about: A narrow tailor's on the old shopping street with a single suit in the window and a bell that rings a little too exactly. Mrs. Kinu takes measurements without a tape, cuts without chalk, and makes in a day a jacket a Numerian tailor would take a week over; she charges like a Numerian, because nobody in particular would charge less. Aya sits at the back sewing linings, and the linings are embroidered, inside, where nobody looks, with the same pattern of little dots, over and over: a map of somewhere. At the table: the best-dressed six in Kurose, if they want to be, a mother who wants nothing to happen, and a daughter who wants everything to.
 stands: building c5d8443dc970c85e
 at: 4332, 5783 · in the map region old-landing (The Old Landing)
@@ -783,7 +783,7 @@ checked: 2026-11-22 · the map's own studio building (2,039 m2) on the boulevard
 status: valid
 
 ## at-laundry · Mrs. Sen's laundry
-meant: Mine (◇), for Mrs. Sen, a laundress: the woman with the fan, a kasatha with four arms under her glamour, who can fold a sheet faster than anybody on the Slope; her ship came down in the hills and will never rise again, with four of her people still aboard, asleep; her other book lists the people from elsewhere and what troubles each of them; her brother Maestro Teo plays the organ at the Harbour Kinema (B1.C4/the-reopening-rally, B1/faces-in-the-crowd). Her laundry, on the Slope by the stream.
+meant: Mine (◇), for Mrs. Sen, a laundress: the woman with the fan, a kasatha with four arms under her glamour, who can fold a sheet faster than anybody on the Slope; her ship came down in the hills and will never rise again, with four of her people still aboard, asleep; her other book lists the people from elsewhere and what troubles each of them; her brother Maestro Teo plays the organ at the Harbour Kinema (B1.C4.E7.S5, B1/faces-in-the-crowd). Her laundry, on the Slope by the stream.
 about: A laundry on the stream that comes down off the hill, a few doors from where it goes under the old town, steam pouring out of its open front: copper tubs, mangles, and lines of sheets strung across the lane overhead, so that the whole street walks under washing. Mrs. Sen works at a speed that should not be possible, fans herself with the other hand, and knows the business of every household whose shirts she has ever starched. The other book is not kept here; she keeps it on her. At the table: clean clothes, the best gossip on the Slope, a list of people who will cheer on cue, and, for anybody she has come to trust, a second map of the city.
 stands: building e56926497f416953
 at: 3608, 5249 · in the map region slope (The Slope)
@@ -791,7 +791,7 @@ checked: 2026-11-22 · a building of 171 m2 on the bank of the stream that comes
 status: valid
 
 ## at-pawnshop · Mr. Kaji's pawnshop, over the Blue Pigeon
-meant: Mine (◇), for Mr. Kaji, a pawnbroker: a ysoki, taken for one of Kurose's ratfolk, who came to strip a wreck, found it, and it frightened him; he stayed to keep a pawnshop (B1.C4/the-reopening-rally). DEPTH.md puts the Blue Pigeon in a cellar under a pawnbroker's on the Slope: this is that shop, upstairs, in the same building (B1.C3.E5.S7).
+meant: Mine (◇), for Mr. Kaji, a pawnbroker: a ysoki, taken for one of Kurose's ratfolk, who came to strip a wreck, found it, and it frightened him; he stayed to keep a pawnshop (B1.C4.E7.S5). DEPTH.md puts the Blue Pigeon in a cellar under a pawnbroker's on the Slope: this is that shop, upstairs, in the same building (B1.C3.E5.S7).
 about: Three golden balls over a narrow door, and inside, everything a city about to end has decided it can do without: wedding kimonos, medals, clocks, a ship's sextant, a sword with a freelance's name scratched off it, and in a locked case at the back, things that nobody in Kurose could have made. Mr. Kaji gives a fair price and never asks where a thing came from. The jazz comes up through the floor every night until two. At the table: money for whatever the six can spare, something nobody else in the city sells, and a man who knows exactly how frightening the wreck is, and will not go back.
 stands: point 3933, 5190
 at: 3933, 5190 · in the map region slope (The Slope)
@@ -799,7 +799,7 @@ checked: 2026-11-22 · a point at the centre of the Blue Pigeon's own building (
 status: valid
 
 ## at-miss-nami-school · Miss Nami's school
-meant: Mine (◇), for Miss Nami, a schoolmistress: a lashunta, who came to study a city that listens to bells, and has begun to hear the thing that the bells cannot; her sister works on the island, in a headscarf (B1.C4/the-reopening-rally, B1/faces-in-the-crowd). Her school, on the Slope just below the temple hill.
+meant: Mine (◇), for Miss Nami, a schoolmistress: a lashunta, who came to study a city that listens to bells, and has begun to hear the thing that the bells cannot; her sister works on the island, in a headscarf (B1.C4.E7.S5, B1/faces-in-the-crowd). Her school, on the Slope just below the temple hill.
 about: A small school for the Slope's younger children, two classrooms and a yard with a single swing, a short walk below the temples, so that the bells are part of every lesson. Miss Nami teaches reading, sums and the names of the twenty bells, and is the only teacher in Kurose whose pupils never fidget: she seems to know what they are going to do before they do it. In the afternoons, when the children have gone home, she sits alone in the yard with her eyes shut, listening to something. At the table: children who notice everything and tell anybody, a teacher who hears more than she says, and a sister on the island who could carry a message either way.
 stands: building 89564da2a75f4ae7
 at: 3900, 4803 · in the map region slope (The Slope)
@@ -807,7 +807,7 @@ checked: 2026-11-22 · the map's own school for small children (338 m2) on the S
 status: valid
 
 ## at-piano-tuner · Mr. Ando's
-meant: Mine (◇), for Mr. Ando, a piano tuner: a shirren, who came out of curiosity; his people have stopped answering; met past the curtain at the Paper Lantern (B1.C4/the-reopening-rally, B1/the-paper-lantern). His rooms, next door to the instrument makers.
+meant: Mine (◇), for Mr. Ando, a piano tuner: a shirren, who came out of curiosity; his people have stopped answering; met past the curtain at the Paper Lantern (B1.C4.E7.S5, B1/the-paper-lantern). His rooms, next door to the instrument makers.
 about: A thin house next to the instrument makers, with a tuning fork painted on the door and a bicycle in the hall with a tool bag on its handlebars. Mr. Ando tunes every piano worth tuning in Kurose, the Blue Pigeon's included, and borrows Madam Plink's forks when his own will not do. He is cheerful, curious about everything, and asks more questions than he answers; at night he sits by an open window with a receiver of his own making, listening on a band nobody else uses, to a silence he knows by heart. At the table: a man who has been inside every music room in the city, a friend who asks good questions, and a people somewhere who have stopped answering him.
 stands: building 51fb8751626294a0
 at: 3955, 4906 · in the map region slope (The Slope)
@@ -815,7 +815,7 @@ checked: 2026-11-22 · a small house (113 m2) 21 m from the instrument makers, a
 status: valid
 
 ## at-lamp-store · Old Fuwa's lamp store
-meant: Mine (◇), for Old Fuwa, a lamplighter: a barathu, which drifted in on the call and is slowly forgetting what shape it was (B1.C4/the-reopening-rally). The lamplighters' store on the lower Slope, from which the old town's gas lamps are tended.
+meant: Mine (◇), for Old Fuwa, a lamplighter: a barathu, which drifted in on the call and is slowly forgetting what shape it was (B1.C4.E7.S5). The lamplighters' store on the lower Slope, from which the old town's gas lamps are tended.
 about: A brick store at a corner of the lower Slope where the old town's gas lamps are kept: ladders, wicks, mantles, cans of oil, and a board of hooks, one for every lamp, with the lane names painted under them. The other lamplighters leave at dusk with their ladders. Old Fuwa leaves without one, after everybody else has gone, and the lamps on its round are always lit first and always lit straight. It sleeps in the store, up in the rafters, and some mornings the children of the lane have to remind it what it looked like yesterday. At the table: the one person who has seen every street of the old town after dark, every night, for years, and a neighbour who is forgetting itself.
 stands: building e14c36db498954d8
 at: 3811, 5170 · in the map region slope (The Slope)
@@ -871,7 +871,7 @@ checked: 2026-11-22 · a building of 187 m2 on the main road along the temple hi
 status: valid
 
 ## at-market-garden · Sprout's market garden
-meant: Mine (◇), for Sprout, a market gardener: a khizar, who came for the soil, and is the only one of the twelve households who is happy; met past the curtain at the Paper Lantern (B1.C4/the-reopening-rally, B1/the-paper-lantern). Terraces on the hillside above the Slope's west edge, where the old town meets the woods.
+meant: Mine (◇), for Sprout, a market gardener: a khizar, who came for the soil, and is the only one of the twelve households who is happy; met past the curtain at the Paper Lantern (B1.C4.E7.S5, B1/the-paper-lantern). Terraces on the hillside above the Slope's west edge, where the old town meets the woods.
 about: A run of terraces on the hillside above the old dye-house, stone-walled and impossibly green, where the vegetables come up a fortnight before anybody else's and twice the size. Sprout works them barefoot from first light, talks to the beans, and takes a handcart down the steps to the Slope every other morning, singing. Children are let in to pick tomatoes as long as they say thank you to the plants. At the table: the best vegetables in Kurose, the one perfectly contented person the six will meet, and a quiet hillside where nobody comes looking.
 stands: area 3340,4870; 3440,4860; 3455,4920; 3350,4935
 at: 3396, 4896 · in the map region slope (The Slope)
@@ -879,7 +879,7 @@ checked: 2026-11-22 · an outline of about 6,500 m2 of hillside with no building
 status: valid
 
 ## at-sen-ship · Where Mrs. Sen's ship came down
-meant: Mine (◇), for Mrs. Sen's ship: it came down in the hills and will never rise again, and four of her people are still aboard, asleep (B1.C4/the-reopening-rally). A fold of the back ridges, an hour's hard climb above the Slope, where the woods have grown back over it.
+meant: Mine (◇), for Mrs. Sen's ship: it came down in the hills and will never rise again, and four of her people are still aboard, asleep (B1.C4.E7.S5). A fold of the back ridges, an hour's hard climb above the Slope, where the woods have grown back over it.
 about: A deep bowl among the back ridges, off every path, where the trees grow a little too straight and a little too young, as if they had all been planted at once. Under the moss along one side of the bowl runs a long curve of something that is not rock, and a door in it that Mrs. Sen opens with two hands while the other two hold the lantern. Inside it is warm and quiet, and four people from another world lie asleep in four glass beds, as they have since it came down. Mrs. Sen climbs up to them once a week, with clean sheets. At the table: a secret to be trusted with, a way to see what a starship is long before Book Five, and a debt a friend could one day help to pay.
 stands: point 1240, 4480
 at: 1240, 4480 · in the map region back-ridges (The Back Ridges)
@@ -919,7 +919,7 @@ checked: 2026-11-22 · a point inside the same headquarters building, at its cau
 status: valid
 
 ## at-chemical-warehouse · The chemical warehouse
-meant: Mine (◇), for the third place of Getting there first: a chemical warehouse across the city from Bell Street, emptied while every eye is elsewhere; the Bookkeeper, Mr. Nezu, fills a warehouse across the city with a year's supply of what the still runs on, because he does not trust the landlord; raided on the night of Bell Street, somebody is there (B1.C4/getting-there-first, B1.C4/bell-street, B1/the-landlords-broom). One shed among many on the South Grid's warehouse pier.
+meant: Mine (◇), for the third place of Getting there first: a chemical warehouse across the city from Bell Street, emptied while every eye is elsewhere; the Bookkeeper, Mr. Nezu, fills a warehouse across the city with a year's supply of what the still runs on, because he does not trust the landlord; raided on the night of Bell Street, somebody is there (B1.C4.E8.S6, B1.C4/bell-street, B1/the-landlords-broom). One shed among many on the South Grid's warehouse pier.
 about: A long shed at the end of a row of identical long sheds on the warehouse pier, with the same green doors, the same weighbridge and the same sign as its neighbours, painted with a name nobody has ever heard of. Inside, behind a wall of honest crates of soap and lamp oil, are drums stencilled in a clerk's neat hand, enough for a year, and a ledger of them kept as carefully as a bank's. It has a quay at the back, a night watchman who is paid more than night watchmen are paid, and nobody on the pier who remembers seeing its doors open. At the table: the night of Bell Street's third place, a raid easy to reach and easy to be too late for, and a ledger that leads to a clerk.
 stands: building 06a2030d94fbf2a4
 at: 5295, 8519 · in the map region south-grid (The South Grid)
@@ -935,7 +935,7 @@ checked: 2026-11-22 · the long straight of the course, drawn on the quay road a
 status: valid
 
 ## at-tram-depot · The tram depot
-meant: Where Hori, who was the constable, is the night watchman: he bows to uniforms, nobody has asked him anything in a year, and on his round he stops dead when a bell rings; seen from the Slope, down below it, on the first night; a section is posted here that night; the Soldier chooses a covered lane behind it, at the hour the shift changes, for nine in pairs with staves and weighted nets; on the night of Bell Street the garrison is here, never asked, under Lieutenant Arima, who knows that six machines are outside the mile (B1.C1.E1.S1, B1.C1.E1.S10, B1.C2.E4.S2, B1.C3.E6.S3, B1.C4/getting-there-first, B1.C4/bell-street, B3).
+meant: Where Hori, who was the constable, is the night watchman: he bows to uniforms, nobody has asked him anything in a year, and on his round he stops dead when a bell rings; seen from the Slope, down below it, on the first night; a section is posted here that night; the Soldier chooses a covered lane behind it, at the hour the shift changes, for nine in pairs with staves and weighted nets; on the night of Bell Street the garrison is here, never asked, under Lieutenant Arima, who knows that six machines are outside the mile (B1.C1.E1.S1, B1.C1.E1.S10, B1.C2.E4.S2, B1.C3.E6.S3, B1.C4.E8.S6, B1.C4/bell-street, B3).
 about: A long brick car shed on the boulevard at the foot of the Slope, where the temple line's trams sleep: three tracks under a sooty glass roof, an inspection pit, a sand bin, a board of duty rosters, and a yard where the night's cars wait in the order they will go out. After the last car is in, the shed is dark but for one lamp, and Hori, the night watchman who was once a constable, walks his round with a lantern, bows to any uniform, and stops dead whenever a bell rings on the hill. Behind it, under the eaves of a long lean-to, a lane runs from the cross street to the lane beyond, open at both ends, between the shed and the old gardens, with houses a few steps away; the drivers smoke there at the change of shift. It lies about a hundred yards from the Blue Pigeon, on the way down from the Slope to the station and the harbour. At the table: a watchman nobody has asked anything in a year, a lane with a way out at each end where the Soldier chooses his ground, and the yard where the garrison's soldiers wait on the night of Bell Street.
 stands: building c84b3e4e3692e6d6
 at: 4021, 5243 · in the map region slope (The Slope)
@@ -951,7 +951,7 @@ checked: 2026-11-22 · a point on the old sea wall at the west corner of the bas
 status: valid
 
 ## at-records · The Directorate's archive
-meant: Mine (◇), for the discredited papers: a reference in green ink leads the six to a forty-year-old paper in the archive, filed as discredited, a method for telling where something is paying attention; its roads lead on to a tea house, the instrument makers and the doctor (B1.C4/the-discredited-papers). The Directorate's own records, a room in the headquarters beside the registry; not the honest archive, which Rand took with it when it went.
+meant: Mine (◇), for the discredited papers: a reference in green ink leads the six to a forty-year-old paper in the archive, filed as discredited, a method for telling where something is paying attention; its roads lead on to a tea house, the instrument makers and the doctor (B1.C4.E7.S4). The Directorate's own records, a room in the headquarters beside the registry; not the honest archive, which Rand took with it when it went.
 about: A long room of steel cabinets in the headquarters, beside the registry, where everything the Directorate has ever been sent and decided not to believe is kept: reports, papers and letters, each in a buff folder stamped with a verdict, and a whole bay of cabinets marked DISCREDITED. A clerk with a card index fetches any file for a recruit with a chit, and writes down who asked. It smells of dust and carbon paper. At the table: forty years of things the island chose not to believe, a card index that remembers who borrowed what, and the paper a note in green ink sends the six to find.
 stands: point 6975, 6168
 at: 6975, 6168 · in the map region landing-end (The Landing End)

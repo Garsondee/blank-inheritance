@@ -328,42 +328,48 @@ kind: note
 key: yes
 beat: What every power in the city saw of the refit week, what each makes of it, and what each does next, in its own voice. The Lance stays at the Rock, and the city asks why. The last week is built from the answers, and one scene in it is new: the Soldier's word.
 
-## B1.C4/the-ready-room · The ready room
+## B1.C4.E7 · Episode Seven · Duty Section
+kind: episode
+
+## B1.C4.E7.S1 · Scene 1 · The ready room
 kind: scene
 
-## B1.C4/the-discredited-papers · The discredited papers
+## B1.C4.E7.S2 · Scene 2 · The cells
+kind: scene
+
+## B1.C4.E7.S3 · Scene 3 · The second queue
+kind: scene
+beat: The island calls back everybody whose blood said yes. A cook is in the queue, and Reika Asano, and Lance Six. The six are not chosen, and for once they know more than the room.
+
+## B1.C4.E7.S4 · Scene 4 · The discredited papers
 kind: scene
 key: yes
 beat: A forty-year-old paper on where something is paying attention. On every such night, the count was nought.
 
-## B1.C4/the-cells · The cells
+## B1.C4.E7.S5 · Scene 5 · The reopening rally
 kind: scene
 
-## B1.C4/the-scrapyard · The scrapyard
+## B1.C4.E7.S6 · Scene 6 · The scrapyard
 kind: scene
 
-## B1.C4/the-reopening-rally · The reopening rally
+## B1.C4.E8 · Episode Eight · Next of Kin
+kind: episode
+
+## B1.C4.E8.S1 · Scene 1 · What irregular means
 kind: scene
 
-## B1.C4/the-booking-office · The booking office
+## B1.C4.E8.S2 · Scene 2 · The booking office
 kind: scene
 
-## B1.C4/the-second-queue · The second queue
-kind: scene
-beat: The island calls back everybody whose blood said yes. A cook is in the queue, and Reika Asano, and Lance Six. The six are not chosen, and for once they know more than the room.
-
-## B1.C4/what-irregular-means · What irregular means
+## B1.C4.E8.S3 · Scene 3 · Visiting Day
 kind: scene
 
-## B1.C4/visiting-day · Visiting Day
-kind: scene
-
-## B1.C4/the-tarp · The tarp
+## B1.C4.E8.S4 · Scene 4 · The tarp
 kind: scene
 key: yes
 beat: Six machines of living flesh and metal, which have answered nobody but their builder, answer the six who carry the marker. If one of the six was made, not born, the sixth stays dark for them: ◇ they fight in their own machine from Hangar Two, and their way into a Gen Two is the makers' medicine, offered later and at a price (D160).
 
-## B1.C4/getting-there-first · Getting there first
+## B1.C4.E8.S6 · Scene 6 · Getting there first
 kind: scene
 key: yes
 beat: They predict the next gathering. The fitter signs them out for a training walk, with live rounds.

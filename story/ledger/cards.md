@@ -28,13 +28,13 @@ told: P1.7, P1.9, B1/the-people-of-book-one, B1.C3.E5.S6, P1/rupiah-the-administ
 kind: person
 names: Shucks | Shucks Mord | Doctor Mordant | Mordant
 is: A founder: a skeleton with a doctor's hands. On the island he is Doctor Mordant, head of Medical.
-told: P1.7, P1.13/the-machines-nobody-could-wake, B1/the-gallery, B1.C1.E1.S3, P1/shucks-doctor-mordant
+told: P1.7, P1.13/the-machines-nobody-could-wake, B1/the-gallery, B1.C1.E1.S3, P1/shucks-doctor-mordant, B1.C4.E7.S3
 
 ## rand · Rand
 kind: person
 names: Rand
 is: Shucks's right hand, with a life of its own, hidden in the city with the island's honest archive.
-told: B1/the-people-of-book-one, B3.C11/the-arm, P1/rand
+told: B1/the-people-of-book-one, B3.C11/the-arm, P1/rand, B1.C4.E7.S4
 
 ## anabala · Anabala
 kind: person
@@ -164,7 +164,7 @@ names: Nobu | the quartermaster
 born: 4862
 ages: 17@4879, 59@4921
 is: The quartermaster.
-told: P1.13/the-chemist, B1/the-people-of-book-one, B1.C1.E1.S6, B1.C2.E3.S4, P1/nobu
+told: P1.13/the-chemist, B1/the-people-of-book-one, B1.C1.E1.S6, B1.C2.E3.S4, P1/nobu, B1.C4.E7.S2
 
 ## taka · Taka
 kind: person
@@ -200,13 +200,13 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4, B1.C3.E5.S5
 kind: person
 names: Reika Asano | Reika
 is: Of the first families: the leader of Section Four, and the six's rival.
-told: B1/the-people-of-book-one, B1.C4/the-ready-room
+told: B1/the-people-of-book-one, B1.C4.E7.S1
 
 ## kage · Kage Ibuse
 kind: person
 names: Kage Ibuse | Kage
 is: A tengu of Section Four.
-told: B1/the-people-of-book-one, B1.C1.E1.S10, B1.C3.E6.S5
+told: B1/the-people-of-book-one, B1.C1.E1.S10, B1.C3.E6.S5, B1.C4.E7.S1
 
 ## oto · Big Oto
 kind: person
@@ -218,7 +218,7 @@ told: B1/the-people-of-book-one, B1.C1.E1.S10
 kind: person
 names: Hanae
 is: A wayang of Section Four, and Nozomi's bunkmate.
-told: B1/the-people-of-book-one, B1.C2.E4.S3
+told: B1/the-people-of-book-one, B1.C2.E4.S3, B1.C4.E7.S1
 
 ## dreng · Instructor Dreng
 kind: person
@@ -230,7 +230,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S6, B1.C3.E6
 kind: person
 names: Advocate Kagami | Kagami
 is: An old nagaji lawyer, who teaches civics and defends people held under the Calm Statute.
-told: B1/the-people-of-book-one, B1.C2.E4.S4, B1.C3.E5.S4, B1.C3.E6.S1
+told: B1/the-people-of-book-one, B1.C2.E4.S4, B1.C3.E5.S4, B1.C3.E6.S1, B1.C4.E7.S2
 
 ## hesk · Major Hesk
 kind: person
@@ -248,13 +248,13 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C3.E5.S3
 kind: person
 names: Captain Oshiro | Oshiro | Lance One
 is: The captain of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C4/the-ready-room, B1.C3.E5.S5
+told: B1/the-people-of-book-one, B1.C4.E7.S1, B1.C3.E5.S5
 
 ## kessel · Bonfire Kessel
 kind: person
 names: Bonfire Kessel | Kessel | Lance Three
 is: The loud one of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C4.E7.S1
 
 ## gribble · Gribble
 kind: person
@@ -302,7 +302,7 @@ told: B1/faces-in-the-crowd, B1.C1.E1.S10
 kind: person
 names: Mr. Seki
 is: The registry's clerk: elf-blooded.
-told: B1/faces-in-the-crowd, B1.C4/the-second-queue
+told: B1/faces-in-the-crowd, B1.C4.E7.S3, B1.C4.E7.S4
 
 ## orrin · Sergeant Orrin
 kind: person
@@ -314,37 +314,37 @@ told: B1/faces-in-the-crowd, B1/the-hall-of-names
 kind: person
 names: Silver Heron | Lance Two
 is: An elf: Lance Two of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5, B1.C4.E7.S1
 
 ## iron-plum · Iron Plum
 kind: person
 names: Iron Plum | Lance Four
 is: An orc: Lance Four of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5, B1.C4.E7.S1
 
 ## gale · Gale
 kind: person
 names: Gale | Lance Five
 is: A tengu: Lance Five of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5, B1.C4.E7.S1
 
 ## thimble · Thimble
 kind: person
 names: Thimble | Lance Seven
 is: A halfling: Lance Seven of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5, B1.C3.E6.S5, B1.C4.E7.S1
 
 ## mitsu · Thunderclap Mitsu
 kind: person
 names: Thunderclap Mitsu | Mitsu
 is: Orc-blooded, of Section Eight, the six's own year.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4, B1.C4.E7.S3
 
 ## ren · Ren
 kind: person
 names: Ren
 is: Elf-blooded, of Section Eight, the six's own year.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C3.E6.S5
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C3.E6.S5, B1.C4.E7.S3
 
 ## lark · Lark Ibuse
 kind: person
@@ -358,7 +358,7 @@ told: B1/the-people-of-book-one, B1.C1.E1.S10, B1.C3.E6.S5
 kind: person
 names: Kiri | Miss Kiri | the Magician
 is: A stage magician: one of Manako's four lieutenants.
-told: B1/the-people-of-book-one, B1.C3.E6.S1, P1/kiri
+told: B1/the-people-of-book-one, B1.C3.E6.S1, P1/kiri, B1.C4.E7.S5
 
 ## soldier · The Soldier
 kind: person
@@ -390,7 +390,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S5, P1/the-anchor
 kind: person
 names: Pip
 is: A young mitflit of the hill people.
-told: B1/the-people-of-book-one, B1.C3.E5.S3
+told: B1/the-people-of-book-one, B1.C3.E5.S3, B1.C4.E7.S6
 
 ## bobbin · Bobbin
 kind: person
@@ -498,7 +498,7 @@ told: B1/the-people-of-book-one, B1.C3.E5.S4
 kind: person
 names: the mayor | Mayor Okabe | Okabe
 is: A tanuki, once a fish auctioneer: the mayor of Kurose.
-told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mayor-okabe
+told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mayor-okabe, B1.C4.E7.S5
 
 ## the-six · The six
 kind: group
@@ -516,7 +516,7 @@ told: B1/the-people-of-book-one, B1/machines-and-when-they-may-walk
 kind: person
 names: Mr. Ibuki | Ibuki
 is: A kitsune: the mayor's secretary, who runs the Liaison Office.
-told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mr-ibuki
+told: B1/the-people-of-book-one, B1/the-mayors-lifeboat, P1/mr-ibuki, B1.C4.E7.S6
 
 ## ondine · Ondine Ninebells
 kind: person
@@ -534,13 +534,13 @@ told: B1.C2/liberty-in-the-fortnight-kamo-ya, P1/hinata
 kind: person
 names: Mr. Pell | Pell | the company secretary
 is: Company secretary of Croglang Works: Baldwin's face in Book One.
-told: B1/the-people-of-book-one, B1/the-landlords-broom, P1/mr-pell
+told: B1/the-people-of-book-one, B1/the-landlords-broom, P1/mr-pell, B1.C4.E7.S6
 
 ## banba · Sergeant Banba
 kind: person
 names: Sergeant Banba | Banba
 is: A lizardfolk police sergeant.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S2
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S2, B1.C4.E7.S2
 
 ## sabine · Dame Sabine Ardier
 kind: person
@@ -594,13 +594,13 @@ told: B1/the-people-of-book-one, B1/the-count-book
 kind: person
 names: Big Sister Shimazu | Shimazu | the Magnet
 is: A sarangay: the boss of the Scrap Sisters.
-told: B1/the-people-of-book-one, B1.C4/the-scrapyard
+told: B1/the-people-of-book-one, B1.C4.E7.S6
 
 ## riku · O-Riku
 kind: person
 names: O-Riku
 is: An azarketi, a retired harbour pilot, who keeps the Paper Lantern.
-told: B1/the-people-of-book-one, B1/the-paper-lantern
+told: B1/the-people-of-book-one, B1/the-paper-lantern, B1.C4.E7.S5
 
 ## ono · Magistrate Ono
 kind: person
@@ -672,7 +672,7 @@ told: B1.C2.E3.S4
 kind: person
 names: Mrs. Sen | the laundress
 is: A kasatha under a glamour: a laundress, who keeps a book of the people from elsewhere.
-told: B1/faces-in-the-crowd, B1.C4/the-reopening-rally
+told: B1/faces-in-the-crowd, B1.C4.E7.S5
 
 ## teo · Maestro Teo
 kind: person
@@ -684,37 +684,37 @@ told: B1/faces-in-the-crowd, B1/the-harbour-kinema
 kind: person
 names: Mr. Kaji
 is: A ysoki from another world: a pawnbroker.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 ## ando · Mr. Ando
 kind: person
 names: Mr. Ando
 is: A shirren under a glamour: a piano tuner.
-told: B1/the-paper-lantern, B1.C4/the-reopening-rally
+told: B1/the-paper-lantern, B1.C4.E7.S5
 
 ## nami · Miss Nami
 kind: person
 names: Miss Nami
 is: A lashunta under a glamour: a schoolmistress.
-told: B1/faces-in-the-crowd, B1.C4/the-reopening-rally
+told: B1/faces-in-the-crowd, B1.C4.E7.S5
 
 ## goro · Honest Goro
 kind: person
 names: Honest Goro
 is: A vesk in exile, under a glamour: the bank's night porter.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 ## kinu · Mrs. Kinu
 kind: person
 names: Mrs. Kinu
 is: An android from elsewhere: a tailor.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 ## aya · Aya
 kind: person
 names: Aya
 is: An android: Mrs. Kinu's daughter.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 ## tama · Tama
 kind: person
@@ -726,25 +726,25 @@ told: B1/faces-in-the-crowd, B1/the-paper-lantern
 kind: person
 names: Old Fuwa
 is: A barathu: a lamplighter.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 ## tumbler · Tumbler
 kind: person
 names: Tumbler
 is: An astrazoan: a locksmith.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 ## sprout · Sprout
 kind: person
 names: Sprout
 is: A khizar: a market gardener.
-told: B1/the-paper-lantern, B1.C4/the-reopening-rally
+told: B1/the-paper-lantern, B1.C4.E7.S5
 
 ## zaa · Mr. Zaa
 kind: person
 names: Mr. Zaa | the man who mends radios
 is: A man who mends radios, of a people nobody is sure of.
-told: B1.C4/the-reopening-rally
+told: B1.C4.E7.S5
 
 # Groups
 
@@ -860,7 +860,7 @@ told: B1/the-people-of-book-one, B1.C3.E6.S2
 kind: group
 names: the Scrap Sisters
 is: Big Sister Shimazu's riggers and ship-breakers.
-told: B1/the-people-of-book-one, B1.C4/the-scrapyard
+told: B1/the-people-of-book-one, B1.C4.E7.S6
 
 ## companies · The freelance companies
 kind: group
@@ -1119,7 +1119,7 @@ told: P1.11/the-machines
 kind: thing
 names: Gen Two
 is: Six machines of the makers' living technology, built by Anabala.
-told: P1.13/the-machines-nobody-could-wake, B1.C4/the-tarp
+told: P1.13/the-machines-nobody-could-wake, B1.C4.E8.S4
 
 ## first-ship · The first ship
 kind: thing
