@@ -31,6 +31,7 @@ import { PlayerBar } from "./foundry/player-bar.mjs";
 import { DirectorBar } from "./foundry/director-bar.mjs";
 import { installDeckFitting, noteRoll, resetActionPips, spendActionsFor } from "./foundry/deck.mjs";
 import { registerRollEcho } from "./foundry/roll-echo.mjs";
+import { registerWatcherLamp } from "./foundry/watcher-lamp.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
 import { checkStorageRoot } from "./foundry/storage-check.mjs";
 import { ensureIntelVault, writeAuthoredProfile } from "./foundry/social-store.mjs";
@@ -288,6 +289,10 @@ Hooks.once("init", () => {
 
   // Every check rolled anywhere goes into the session log, once, from the acting GM (foundry/roll-echo.mjs).
   registerRollEcho();
+
+  // The live-play agent's lamp and its line or two of thought, on GM screens only (foundry/watcher-lamp.mjs;
+  // Ingram, 2026-11-28).
+  registerWatcherLamp();
 
   // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
   // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).

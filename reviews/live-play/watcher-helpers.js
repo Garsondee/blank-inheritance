@@ -1,0 +1,298 @@
+// The Watcher's turn helpers (Blank Inheritance - The Watcher Live Play Agent, 2026-11-28).
+// Pasted whole into a Foundry page (browser pane, javascript_tool) after each load; defines window.W.
+// Reads the board as text and takes an NPC's turn through Foundry's and sf2e's own API, never by clicking pixels.
+// Acts only on the combat: its NPC tokens, the dice, chat, the turn order, and The Watcher's own user flag.
+// Ingram's asks after the first live test (2026-11-28): narration private to the GMs except roll requests, an organic
+// cursor over the tokens being picked, pauses between actions, a lamp and a line or two of thought on her screen.
+(() => {
+  const g = () => canvas.grid;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const gms = () => game.users.filter((u) => u.isGM).map((u) => u.id);
+  const tok = (ref) => {
+    if (!ref) return null;
+    if (ref.document) return ref;
+    return canvas.tokens.get(ref) ?? canvas.tokens.placeables.find((t) => t.name === ref) ?? null;
+  };
+  const conds = (a) => (a?.conditions?.active ?? a?.itemTypes?.condition ?? [])
+    .map((c) => c.system?.value?.value ? `${c.slug} ${c.system.value.value}` : c.slug);
+  const sq = (t) => g().getOffset({ x: t.document.x, y: t.document.y }); // top-left square {i: row, j: col}
+  // Sides by actor type: on her live map every token was disposition Hostile and alliance "opposition".
+  const side = (t) => (tok(t)?.actor?.type === "character" ? "PC" : "enemy");
+  // sf2e's eventToRollParams: shift inverts the user's dialog setting (so this always skips the dialog), and ctrl
+  // makes the roll GM-only.
+  const ev = (type) => {
+    const key = type === "damage" ? "showDamageDialogs" : "showCheckDialogs";
+    return { shiftKey: !!game.user.settings[key], ctrlKey: true, metaKey: true, altKey: false };
+  };
+
+  // ---- Pace and the hand -------------------------------------------------------------------------------------------
+  /** A pause between actions, so a person can follow the turn. */
+  const beat = (ms = 1500) => sleep(ms + Math.random() * 500);
+  let mouse = null, busy = 0;
+  /** Glide the cursor others see along an eased, slightly bent path with a little tremor. */
+  async function glide(to, ms = 900) {
+    mouse ??= { x: canvas.dimensions.width / 2, y: canvas.dimensions.height / 2 };
+    const from = { ...mouse }, steps = Math.max(8, Math.round(ms / 40));
+    const span = Math.hypot(to.x - from.x, to.y - from.y);
+    const bend = { x: (Math.random() - 0.5) * Math.min(160, span / 3), y: (Math.random() - 0.5) * Math.min(160, span / 3) };
+    for (let s = 1; s <= steps; s++) {
+      const t = s / steps, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, arc = Math.sin(Math.PI * t);
+      const p = { x: from.x + (to.x - from.x) * e + bend.x * arc + (Math.random() - 0.5) * 5, y: from.y + (to.y - from.y) * e + bend.y * arc + (Math.random() - 0.5) * 5 };
+      game.user.broadcastActivity({ cursor: p });
+      await sleep(40);
+    }
+    mouse = { ...to };
+    game.user.broadcastActivity({ cursor: to });
+  }
+  async function point(ref, ms) {
+    const t = tok(ref);
+    await glide({ x: t.center.x + (Math.random() - 0.5) * 30, y: t.center.y + (Math.random() - 0.5) * 30 }, ms);
+  }
+  async function target(ref) {
+    await point(ref);
+    await sleep(350);
+    tok(ref).setTarget(true, { releaseOthers: true, groupSelection: false });
+  }
+  function untarget() { for (const t of [...game.user.targets]) t.setTarget(false, { releaseOthers: false, groupSelection: false }); }
+
+  /** Idle drift: every few seconds the cursor wanders a little, or drifts to a token and rests, never while acting. */
+  let idleTimer = null;
+  function idle(on = true) {
+    clearTimeout(idleTimer);
+    if (!on) return "idle off";
+    const tick = async () => {
+      if (!busy && canvas.ready) {
+        mouse ??= { x: canvas.dimensions.width / 2, y: canvas.dimensions.height / 2 };
+        const tokens = canvas.tokens.placeables.filter((t) => !t.document.hidden);
+        if (tokens.length && Math.random() < 0.3) await point(tokens[Math.floor(Math.random() * tokens.length)], 1800 + Math.random() * 1500);
+        else {
+          const r = 30 + Math.random() * 150, a = Math.random() * Math.PI * 2;
+          await glide({ x: mouse.x + Math.cos(a) * r, y: mouse.y + Math.sin(a) * r }, 900 + Math.random() * 1600);
+        }
+      }
+      idleTimer = setTimeout(tick, 3000 + Math.random() * 7000);
+    };
+    idleTimer = setTimeout(tick, 1000);
+    return "idle on";
+  }
+  /** Run an action with the idle drift held off. */
+  async function act(fn) { busy++; try { return await fn(); } finally { busy--; } }
+
+  // ---- The lamp (module part foundry/watcher-lamp.mjs draws it on GM screens) -----------------------------------
+  let heartbeat = null, lastLines = [];
+  async function status(lines = lastLines, active = true) {
+    const list = (Array.isArray(lines) ? lines : [lines]).map((l) => String(l ?? "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 2);
+    lastLines = list;
+    await game.user.setFlag("blank-inheritance", "watcher", { active: !!active, lines: list, at: Date.now() });
+    clearInterval(heartbeat);
+    // The lamp goes stale after 3 minutes of silence; while active, say "still here" every minute.
+    if (active) heartbeat = setInterval(() => game.user.setFlag("blank-inheritance", "watcher.at", Date.now()), 60 * 1000);
+    return list;
+  }
+
+  // ---- Reading -----------------------------------------------------------------------------------------------------
+  const line = (t, cur) => {
+    const a = t.actor;
+    if (!a) return `${t.name} [${t.id}] no actor`;
+    const hp = a.system.attributes.hp, o = sq(t);
+    const d = cur && cur !== t ? ` ${cur.distanceTo(t)} ft` : "";
+    const owner = game.users.filter((u) => !u.isGM && a.testUserPermission(u, "OWNER")).map((u) => u.name).join(",");
+    return `${t.name} [${t.id}] ${side(t)} lvl ${a.level}${owner ? " (" + owner + ")" : ""} HP ${hp?.value}/${hp?.max}${hp?.temp ? "+" + hp.temp : ""}` +
+      ` AC ${a.system.attributes.ac?.value} at c${o.j}r${o.i}${d}${t.document.hidden ? " HIDDEN" : ""} ${conds(a).join(", ")}`;
+  };
+  function tokens() { return canvas.tokens.placeables.map((t) => "  " + line(t)).join("\n"); }
+  /** One line per combatant: who acts, where, HP, AC, conditions, distance from the actor in turn. */
+  function board() {
+    const c = game.combat;
+    if (!c) return "No combat.\n" + tokens();
+    const cur = c.combatant?.token?.object;
+    const lines = [`Round ${c.round}, turn ${c.turn + 1}/${c.turns.length}: ${c.combatant?.name ?? "-"}${c.started ? "" : " (not started)"}`];
+    for (const cb of c.turns) {
+      const t = cb.token?.object;
+      if (!t) { lines.push(`  ${cb.name}: no token on this scene`); continue; }
+      lines.push(`  ${cb === c.combatant ? ">" : " "}${cb.initiative ?? "?"} ${line(t, cur)}${cb.defeated ? " DEFEATED" : ""}`);
+    }
+    return lines.join("\n");
+  }
+  /** An actor's options: speeds, reach, strikes with their variants (the MAP), its actions and reactions. */
+  function sheet(ref) {
+    const t = tok(ref), a = t.actor;
+    // This sf2e build keeps speeds at system.movement.speeds.<type>.value (not attributes.speed).
+    const speeds = Object.values(a.system.movement?.speeds ?? {}).filter((s) => s && s.type !== "travel" && s.value).map((s) => `${s.type} ${s.value}`);
+    const strikes = (a.system.actions ?? []).map((s, i) =>
+      `  [${i}] ${s.label} (${s.type ?? "strike"}${s.item?.isRanged ? `, range ${s.item.range?.increment ?? s.item.range?.max}` : ", melee"}): ` +
+      s.variants.map((v, k) => `${k}=${v.label}`).join(" | ") +
+      ` dmg ${s.item?.system?.damageRolls ? Object.values(s.item.system.damageRolls).map((d) => d.damage + " " + d.damageType).join(" + ") : ""}` +
+      ` traits ${(s.item?.system?.traits?.value ?? []).join(",")}`);
+    const acts = a.itemTypes.action.map((i) => `  ${i.name} (${i.system.actionType.value}${i.system.actions?.value ? " " + i.system.actions.value : ""})`);
+    return [`${t.name}: level ${a.level}, HP ${a.system.attributes.hp.value}/${a.system.attributes.hp.max}, AC ${a.system.attributes.ac.value}, ` +
+      `speeds ${speeds.join(", ")}, reach ${a.getReach?.({ action: "attack" })} ft, perception ${a.system.perception?.mod ?? a.perception?.mod}`, ...strikes, ...acts].join("\n");
+  }
+  const speed = (ref) => tok(ref).actor.system.movement?.speeds?.land?.value ?? 0;
+  /** Walls between two tokens' centres (move or sight), for cover and line of sight. */
+  function between(aRef, bRef) {
+    const a = tok(aRef), b = tok(bRef), B = CONFIG.Canvas.polygonBackends;
+    return {
+      distance: a.distanceTo(b),
+      wallBlocksMove: B.move.testCollision(a.center, b.center, { type: "move", mode: "any" }),
+      wallBlocksSight: B.sight.testCollision(a.center, b.center, { type: "sight", mode: "any" })
+    };
+  }
+
+  // ---- Moving ------------------------------------------------------------------------------------------------------
+  /**
+   * The cheapest path for a token to a square from which `target` is within `reach` feet, routed around walls by
+   * Foundry's own collision test, never ending on another token, never passing through the other side's. Diagonals
+   * cost 5 then 10 (the alternating rule; core gridDiagonals). Returns {cost, squares:[{i,j}], end} or null.
+   */
+  function path(ref, targetRef, reach = null, maxCost = 400) {
+    const t = tok(ref), tgt = tok(targetRef), gr = g(), step = gr.distance;
+    reach ??= t.actor.getReach({ action: "attack" });
+    const w = t.document.width, h = t.document.height, occupied = new Map();
+    for (const o of canvas.tokens.placeables) {
+      if (o === t || o.document.hidden) continue;
+      const s = sq(o), hostile = side(o) !== side(t);
+      for (let di = 0; di < o.document.height; di++) for (let dj = 0; dj < o.document.width; dj++) occupied.set(`${s.i + di},${s.j + dj}`, hostile);
+    }
+    const blockedEnd = (i, j) => { for (let di = 0; di < h; di++) for (let dj = 0; dj < w; dj++) if (occupied.has(`${i + di},${j + dj}`)) return true; return false; };
+    const blockedPass = (i, j) => { for (let di = 0; di < h; di++) for (let dj = 0; dj < w; dj++) if (occupied.get(`${i + di},${j + dj}`) === true) return true; return false; };
+    const centre = (i, j) => { const p = gr.getTopLeftPoint({ i, j }); return { x: p.x + (w * gr.size) / 2, y: p.y + (h * gr.size) / 2 }; };
+    const coll = (a, b) => CONFIG.Canvas.polygonBackends.move.testCollision(a, b, { type: "move", mode: "any" });
+    const reachFrom = (i, j) => {
+      const p = gr.getTopLeftPoint({ i, j }), r = new PIXI.Rectangle(p.x, p.y, w * gr.size, h * gr.size), tb = tgt.mechanicalBounds;
+      const dx = Math.max(0, Math.max(tb.left - r.right, r.left - tb.right)) / gr.size;
+      const dy = Math.max(0, Math.max(tb.top - r.bottom, r.top - tb.bottom)) / gr.size;
+      const diag = Math.min(dx, dy), str = Math.max(dx, dy) - diag;
+      const feet = (str + diag + Math.floor(diag / 2) + 1) * step;
+      return feet <= Math.max(reach, step) && !coll(centre(i, j), tgt.center);
+    };
+    const start = sq(t), key = (i, j, p) => `${i},${j},${p}`;
+    const dist = new Map([[key(start.i, start.j, 0), 0]]), prev = new Map(), open = [[0, start.i, start.j, 0]];
+    while (open.length) {
+      open.sort((a, b) => a[0] - b[0]);
+      const [c, i, j, par] = open.shift();
+      if (c > (dist.get(key(i, j, par)) ?? Infinity)) continue;
+      if ((!blockedEnd(i, j) || (i === start.i && j === start.j)) && reachFrom(i, j)) {
+        const squares = []; let k = key(i, j, par);
+        while (k) { const [a, b] = k.split(",").map(Number); squares.unshift({ i: a, j: b }); k = prev.get(k); }
+        return { cost: c, squares, end: { i, j } };
+      }
+      for (const [di, dj] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+        const ni = i + di, nj = j + dj, diag = di && dj;
+        const sc = diag ? (par ? 2 * step : step) : step, np = diag ? 1 - par : par, nc = c + sc;
+        if (nc > maxCost || blockedPass(ni, nj) || coll(centre(i, j), centre(ni, nj))) continue;
+        const nk = key(ni, nj, np);
+        if (nc < (dist.get(nk) ?? Infinity)) { dist.set(nk, nc); prev.set(nk, key(i, j, par)); open.push([nc, ni, nj, np]); }
+      }
+    }
+    return null;
+  }
+  /** One Stride along squares (from path()), at most `feet`, with the hand on the token first and a beat after. */
+  async function move(ref, squares, feet) {
+    return act(async () => {
+      const t = tok(ref), gr = g(), step = gr.distance;
+      let cost = 0, par = 0; const out = [];
+      for (let k = 1; k < squares.length; k++) {
+        const a = squares[k - 1], b = squares[k], diag = a.i !== b.i && a.j !== b.j;
+        const sc = diag ? (par ? 2 * step : step) : step;
+        if (cost + sc > feet) break;
+        cost += sc; if (diag) par = 1 - par;
+        const p = gr.getTopLeftPoint(b); out.push({ x: p.x, y: p.y });
+      }
+      if (!out.length) return { moved: 0, completed: true };
+      await point(t); await sleep(400);
+      const completed = await t.document.move(out, { showRuler: true });
+      // move() can resolve before the new position lands (seen locally, 2026-11-28): wait for it and the animation,
+      // or the next Stride is planned from the old square.
+      const last = out[out.length - 1];
+      for (let k = 0; k < 50 && (t.document.x !== last.x || t.document.y !== last.y); k++) await sleep(100);
+      await t.movementAnimationPromise;
+      mouse = { ...t.center }; game.user.broadcastActivity({ cursor: mouse });
+      await beat();
+      const s = sq(t);
+      return { moved: cost, completed, now: `c${s.j}r${s.i}` };
+    });
+  }
+
+  // ---- Acting ------------------------------------------------------------------------------------------------------
+  /**
+   * Strike: strikes[strike].variants[variant] (0 = first attack, 1 = second (MAP), 2 = third), then damage on a hit.
+   * `reaction: true` for a Reactive Strike resolved after its trigger (variant 0: it ignores the MAP); sf2e checks
+   * range only for ranged Strikes, so the reach check for an ordinary melee Strike is ours. Rolls are GM-only.
+   */
+  async function strike(ref, targetRef, strikeIdx = 0, variant = 0, { damage = true, reaction = false } = {}) {
+    return act(async () => {
+      const t = tok(ref), tgt = tok(targetRef), s = t.actor.system.actions[strikeIdx];
+      if (!s.item?.isRanged && !reaction) {
+        const reach = t.actor.getReach({ action: "attack", weapon: s.item }) ?? 5;
+        if (t.distanceTo(tgt, { reach }) > reach) return { error: `${tgt.name} is ${t.distanceTo(tgt)} ft away, beyond ${reach} ft reach` };
+      }
+      await target(tgt); await sleep(700);
+      const roll = await s.variants[variant].roll({ event: ev("check"), target: tgt });
+      if (!roll) return { error: "no roll (out of range, or cancelled)" };
+      const dos = roll.degreeOfSuccess; // 0 crit fail, 1 fail, 2 success, 3 crit
+      const out = { strike: s.label, variant: s.variants[variant].label, total: roll.total, d20: roll.dice[0]?.total, degree: ["critical failure", "failure", "success", "critical success"][dos] };
+      if (damage && dos >= 2) {
+        await sleep(600);
+        const dmg = await (dos === 3 ? s.critical : s.damage)({ event: ev("damage"), target: tgt });
+        out.damageRoll = dmg;
+        out.damage = dmg?.total;
+      }
+      // The cards' rider notes (Pile On, Grab, Knockdown...): a GM must read them and act on them.
+      const strip = (x) => (x ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      const notes = game.messages.contents.slice(-3).map((m) => strip(m.flavor)).join(" | ");
+      if (/Note|When |Effect:/.test(notes)) out.notes = notes.slice(0, 600);
+      await beat(900);
+      return out;
+    });
+  }
+  /** Apply damage through sf2e's own applyDamage (IWR applied; the message can be reverted). A number skips IWR. */
+  async function apply(targetRef, dmg, multiplier = 1) {
+    const t = tok(targetRef), before = t.actor.system.attributes.hp.value;
+    const damage = typeof dmg === "number" ? Math.floor(dmg * multiplier) : multiplier === 1 ? dmg : dmg.alter(multiplier, 0);
+    await t.actor.applyDamage({ damage, token: t.document });
+    return { before, after: t.actor.system.attributes.hp.value };
+  }
+  /** Narration, whispered to the GMs. */
+  async function say(ref, text) {
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: tok(ref).document }), content: `<p>${text}</p>`, whisper: gms() });
+  }
+  /** A roll request for the players: the one kind of message everyone sees (e.g. "@Check[reflex|dc:13]"). */
+  async function ask(ref, html) {
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: tok(ref).document }), content: `<p>${html}</p>` });
+  }
+  /** End the turn: only when it is still this NPC's turn, so a double call never skips her PC. */
+  async function endTurn(ref) {
+    const c = game.combat, t = tok(ref);
+    if (!c || c.combatant?.tokenId !== t.id) return `not ${t?.name}'s turn: nothing done`;
+    untarget();
+    await c.nextTurn();
+    return `turn now: ${c.combatant?.name}`;
+  }
+
+  // ---- Waiting -----------------------------------------------------------------------------------------------------
+  // Events the PCs make (moves, chat cards), kept so reaction triggers can be checked after each of her actions.
+  const events = [];
+  if (!window.__watcherHooked) {
+    window.__watcherHooked = true;
+    const stamp = () => new Date().toISOString().slice(11, 19);
+    Hooks.on("updateToken", (doc, ch) => {
+      if (("x" in ch || "y" in ch) && doc.actor?.type === "character") { const o = g().getOffset({ x: doc.x, y: doc.y }); window.W?.events.push(`${stamp()} ${doc.name} moved to c${o.j}r${o.i}`); }
+    });
+    Hooks.on("createChatMessage", (m) => {
+      if (m.speaker?.actor && game.actors.get(m.speaker.actor)?.type === "character") window.W?.events.push(`${stamp()} ${m.speaker.alias}: ${(m.flavor || m.content).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 140)}`);
+    });
+  }
+  const enemyTurn = () => { const c = game.combat; return !!(c?.started && c.combatant && c.combatant.actor?.type !== "character" && !c.combatant.defeated); };
+  /** Wait (under the tool's 45 s limit) for an enemy's turn; returns the PCs' events since the last call and the board. */
+  async function wait(ms = 40000) {
+    const end = Date.now() + ms;
+    while (Date.now() < end && !enemyTurn()) await sleep(1000);
+    if (!game.combat) return "no combat yet";
+    return { enemyTurn: enemyTurn(), events: events.splice(0), board: board() };
+  }
+
+  window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, endTurn,
+    beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn };
+  return "W ready: " + Object.keys(window.W).join(", ");
+})();

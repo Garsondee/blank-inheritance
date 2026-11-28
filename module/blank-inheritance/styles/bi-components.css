@@ -11506,3 +11506,49 @@
   font-size: 13px;
 }
 .bi-scene-close__writedown-input:focus { outline: none; border-color: var(--sr-focus); box-shadow: 0 0 0 1px var(--sr-focus); }
+
+/* The Watcher's lamp (foundry/watcher-lamp.mjs; Ingram, 2026-11-28): GM screens only; never takes a click. */
+#bi-watcher-lamp {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 560px;
+  padding: 8px 14px 8px 10px;
+  background: color-mix(in srgb, var(--bi-void) 88%, transparent);
+  border: 1px solid var(--bi-brass-dark);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  color: var(--bi-bone);
+  font-family: var(--bi-font-gothic);
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.bi-watcher-lamp__light {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--bi-phosphor-dim);
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
+}
+#bi-watcher-lamp[data-state="ready"] .bi-watcher-lamp__light {
+  background: var(--bi-phosphor);
+  box-shadow: 0 0 8px var(--bi-phosphor), 0 0 2px var(--bi-phosphor);
+  animation: bi-watcher-lamp-breathe 2.4s ease-in-out infinite;
+}
+#bi-watcher-lamp[data-state="stale"] .bi-watcher-lamp__light { background: var(--bi-amber); box-shadow: 0 0 6px var(--bi-amber-dim); }
+#bi-watcher-lamp[data-state="idle"] { opacity: 0.75; }
+.bi-watcher-lamp__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bi-watcher-lamp__name { color: var(--bi-brass-lit); font-size: 12px; letter-spacing: 0.04em; }
+.bi-watcher-lamp__line { color: var(--bi-bone); overflow-wrap: anywhere; }
+@keyframes bi-watcher-lamp-breathe { 50% { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) {
+  #bi-watcher-lamp[data-state="ready"] .bi-watcher-lamp__light { animation: none; }
+}
